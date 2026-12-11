@@ -39,6 +39,8 @@ def stocks(material,s):
     return total,coherence,caloric
 
 def main(directory,output):
+    actual_reader=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)
     build=json.loads((directory/'BUILD.json').read_bytes());source=build['actual_source']
     assert build['status']=='PRODUCED_NOT_INDEPENDENTLY_QUALIFIED' and build['provider_count']==34
     assert build['full_own_hot_cold_final_bytes_exact']
@@ -155,8 +157,9 @@ def main(directory,output):
         for i in range(4,7):
             for suffix in ['before','direct','retry','committed','after-stale']:
                 name=f'step-{i}-{suffix}.bin';assert (directory/name).read_bytes()==(directory/'cold'/name).read_bytes()
+    assert actual_reader==subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     result=dict(status='BOUNDED_LOCAL_JOINT_WARM_ENERGY_INDEPENDENTLY_READ',actual_producer=source,
-        actual_reader=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),counts=counts,maxima={k:str(v) for k,v in maxima.items()},
+        actual_reader=actual_reader,reader_source_frozen_during_read=True,counts=counts,maxima={k:str(v) for k,v in maxima.items()},
         rows=rows,selected_beforeimage_sha256=images,actual_full_parent_native_bytes=816,full_own_hot_cold_exact=True,
         actual_late_heat_and_water_refusal_full_beforeimages_exact=True,shared_internal_water_double_count_refused=True,
         equal_opposite_local_energy_error_with_unchanged_column_refused=True,gas_exterior_omission_exceeds_fixed_energy_budget=True,
