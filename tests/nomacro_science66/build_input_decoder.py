@@ -12,7 +12,8 @@ def code(raw,free=False):
   if free and lines and lines[-1].rstrip().endswith('&'):lines[-1]=lines[-1].rstrip()[:-1]+' '+body.lstrip().removeprefix('&')
   elif not free and len(row)>5 and row[5] not in ' 0' and lines:lines[-1]+=' '+body
   else:lines.append(body)
- return '\n'.join(lines).lower()
+ text='\n'.join(lines).lower()
+ return re.sub(r'(?ims)^\s*(?:abstract\s+)?interface\b.*?^\s*end\s*interface[^\n]*','',text)
 def closure(z):
  sources={n:z.read(n) for n in z.namelist() if n.lower().endswith(('.for','.f90')) and not n.lower().endswith('/rdmodulettutil.f90')};mapping={};texts={n:code(b,n.lower().endswith('.f90')) for n,b in sources.items()};modules={}
  for name,s in texts.items():
