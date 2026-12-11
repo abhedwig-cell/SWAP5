@@ -113,6 +113,7 @@ def change(before,after,count=1):
  assert suffix.count(before)==count,(before,suffix.count(before),count)
  suffix=suffix.replace(before,after);changes.append(dict(before=before,after=after,count=count))
 change('obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls','obs%heat%phase_status,obs%heat%soil_status,obs%heat%iterations,obs%heat%soil_calls,obs%packet_status')
+change("  if(.not.ready)error stop 'accepted joint inspection refused'", "  if(.not.ready)error stop 'accepted joint inspection refused'\n  ! N34 warm-sky fixture: incoming LW is interval energy over the actual clock span.\n  if(nodes==34)f%longwave_down=p%sigma*(10d0+273.15d0)**4*p%seconds_per_time_unit*((clock+dt)-clock)")
 change(' policy%water%head_abs_tolerance=', ' if(nodes==34)then\n  policy%water%compartment_balance_tolerance=1e-11_real64;policy%water%total_balance_tolerance=1e-11_real64\n endif\n policy%water%head_abs_tolerance=')
 for before,after in [
  (' f%soil_heat=[0d0,0d0];f%soil_heat_known=[.true.,.true.]',' allocate(f%soil_heat(nodes),f%soil_heat_known(nodes),f%soil_source_temperature(nodes),f%soil_source_known(nodes), &\n  f%gas_source_temperature(nodes),f%gas_source_known(nodes))\n f%soil_heat=0;f%soil_heat_known=.true.'),

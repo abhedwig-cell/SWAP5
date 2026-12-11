@@ -142,6 +142,8 @@ program joint_driver66
   call save(trim(stem)//'-before.bin',before)
   call inspect_joint66(c,s,ready,generation,clock,head,theta,temperature,origin,exterior)
   if(.not.ready)error stop 'accepted joint inspection refused'
+  ! N34 warm-sky fixture: incoming LW is interval energy over the actual clock span.
+  if(nodes==34)f%longwave_down=p%sigma*(10d0+273.15d0)**4*p%seconds_per_time_unit*((clock+dt)-clock)
   write(u,*)'STEP',i,generation
   write(u,'(a,2(es46.35e4,1x))')'TIME ',clock,dt
   write(u,'(a,*(es46.35e4,1x))')'H0 ',head

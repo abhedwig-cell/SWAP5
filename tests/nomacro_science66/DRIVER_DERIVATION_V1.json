@@ -10,6 +10,11 @@
       "count": 1
     },
     {
+      "before": "  if(.not.ready)error stop 'accepted joint inspection refused'",
+      "after": "  if(.not.ready)error stop 'accepted joint inspection refused'\n  ! N34 warm-sky fixture: incoming LW is interval energy over the actual clock span.\n  if(nodes==34)f%longwave_down=p%sigma*(10d0+273.15d0)**4*p%seconds_per_time_unit*((clock+dt)-clock)",
+      "count": 1
+    },
+    {
       "before": " policy%water%head_abs_tolerance=",
       "after": " if(nodes==34)then\n  policy%water%compartment_balance_tolerance=1e-11_real64;policy%water%total_balance_tolerance=1e-11_real64\n endif\n policy%water%head_abs_tolerance=",
       "count": 1
@@ -155,7 +160,7 @@
       "count": 1
     }
   ],
-  "canonical_output_sha256": "1118a725ddbc45be921d0628126f48bdb9f52579f5d23f9d93ca769c7e84f45a",
+  "canonical_output_sha256": "b0019bc8ac45a13eadd938f183375b4cf0deee5364270271404fdd86d70a625c",
   "old_driver_unchanged": true,
   "original_E13_emitters_reused": true,
   "native_attempt_after_controls": 14,
