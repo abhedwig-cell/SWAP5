@@ -11,6 +11,8 @@ module mod_water_energy_observation66
   real(real64),allocatable::face_kg_m2(:),source_kg_m2(:),sink_kg_m2(:)
   real(real64),allocatable::actual_kmean_cm_day(:),actual_head_gradient(:)
   real(real128),allocatable::local_mass_kg_m2(:),native_local_mass_kg_m2(:)
+  ! Allocated only by the explicit distributed-port observer; no persistent state.
+  real(real64),allocatable::root_sink_kg_m2(:)
   real(real128)::column_mass_kg_m2=0
  end type
 end module

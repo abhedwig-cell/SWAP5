@@ -1,0 +1,52 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE70",
+  "baseline": "34643fac0681eea292d1165b10875eda269c7297",
+  "status": "EXPLICIT_COMPOSITION_CONTRACT_NOT_YET_IMPLEMENTED_OR_QUALIFIED",
+  "entry": "New opt-in trial_joint70_with_ports around the existing joint core; old66/69 entries and guards remain exact under inverse.",
+  "domain": "Warm liquid water, fixed-K0 mean1 actual Reference, nonmacro prescribed flux bottom2; existing material and numerical limits remain. Incoming irrigation and outgoing drainage/root rates are declared nonnegative per node; signed bottom already qualified69.",
+  "units": {
+    "irrigation_and_drainage_and_root": "cm/day per node; drainage may have explicit multiple levels summed by the unchanged provider",
+    "water_energy_faces": "Actual native integrated kg/m2 over representable dt; no requested-volume substitute",
+    "heat": "Integrated J/m2",
+    "temperature": "Celsius in existing caloric references"
+  },
+  "root_contract": "Keep the F-SI10 b110_source_sink_provider root argument identically zero. Positive prescribed root extraction uses the separate unchanged F-SI11 b110_root_sink_provider; this is declared external uptake forcing, not a crop physiology or plant-state qualification.",
+  "observation": "Add an explicit source-aware observer entry; keep observer66 zero-source/zero-root guards literal. Read actual native source/sink/root workspace values and compare native equation residual to independent local inventory. Do not copy requested inputs into a claimed native result.",
+  "surface": "Preserve SG63 wet/bare contract: evaporation is admitted only on a bare, zero-rain/zero-snow surface; no simultaneous rain and evaporation in this scope. Top Reference flux must match actual rain or bare evaporative liquid face. Existing vapor enthalpy/skin closure is retained.",
+  "exterior": "Atmosphere + rain enthalpy - vapor enthalpy + bottom heat - signed bottom advective enthalpy + irrigation sensible enthalpy - drainage/root actual accepted-cell sensible enthalpy + dry-gas source/outflow enthalpy + declared cell heat. All interior faces and surface liquid/contact exchange cancel once. Incoming water and gas donors must be known; outgoing donors are actual accepted cells.",
+  "balances": {
+    "local_and_whole_energy_J_m2": "1e-5",
+    "local_and_whole_water_gas_kg_m2": "1e-12",
+    "water_thermal_caloric_coherence_J_m2": "1e-5/64",
+    "changed_budgets": false
+  },
+  "state": "No new persistent column/crop state or native format. New port rates/donors are ephemeral interval forcing. Full own parent beforeimages, stale/rejected publication, direct retry and external-forcing-consistent own cold must remain exact. No universal private or plant/crop rollback claim.",
+  "invariants": [
+    3,
+    4,
+    7,
+    9,
+    13,
+    22,
+    23,
+    25
+  ],
+  "selected_feedback": [
+    "One checked O0 then O2 N1/N2 composition covering isolated irrigation, drainage, root, bare evaporation and coherent combined/alternating wet/bare intervals",
+    "Actual local mass/native coherence and independent thermal cell/full exterior energy, including source donor omission, real water/late heat refusal and retry",
+    "Old zero-source/root and old66/69 default preservation against accepted native bytes; reuse unchanged signed-bottom, N4/N34 and solver/FSI35 component evidence without old period campaigns",
+    "Affected native hosts/optimizations only after local compound feedback; record process/compile/read cost and retain failures/censors"
+  ],
+  "prior_admission": {
+    "code_M": "b4ee348f4341231591acd617d60ec321ed6a5610",
+    "metadata_M": "34643fac0681eea292d1165b10875eda269c7297",
+    "code_data": "951bea3dd45676bf3a950d8d60466e3fdc5ed70f",
+    "local_raw": "40d19efc9ede0d23108e6c7fe70444c57f059b77",
+    "native_read": "90c3a105999d8d6114dae466bac85e19a4d1884c"
+  },
+  "original_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

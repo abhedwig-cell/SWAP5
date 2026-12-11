@@ -7,9 +7,10 @@ module mod_joint_water_energy66
  use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX
  use mod_b110_default_mvg_provider
  use mod_b110_source_sink_provider
+ use mod_b110_root_sink_provider,only:b110_root_sink_provider_t,bind_b110_root_sink_provider
  use mod_fixed_flux_top_boundary_provider
  use mod_water_energy_observation66
- use mod_reference_water_energy_observer66,only:observe_reference_water_energy66
+ use mod_reference_water_energy_observer66,only:observe_reference_water_energy66,observe_reference_water_energy70
  use mod_surface_gas_energy63
  use mod_open_water_phase33,only:open_water33_state_t
  implicit none
@@ -46,6 +47,11 @@ module mod_joint_water_energy66
   logical::surface_guess_available=.false.
   real(real64)::surface_guess_C=0
  end type
+ type,public::joint70_water_ports_t
+  logical::known=.false.
+  character(128)::owner=''
+  real(real64),allocatable::irrigation_cm_day(:),drainage_cm_day(:,:),root_cm_day(:)
+ end type
  type,public::joint66_observation_t
   logical::available=.false.
   integer::status=J66_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0,packet_status=WE66_ROUTE
@@ -62,7 +68,7 @@ module mod_joint_water_energy66
   type(surface_gas63_trial_t)::heat_trial
  end type
  public::create_joint66,seed_joint66,trial_joint66,commit_joint66,inspect_joint66,inspect_trial_joint66
- public::trial_joint69_with_bottom
+ public::trial_joint69_with_bottom,trial_joint70_with_ports
  public::export_joint66,import_joint66,joint66_words,observe_joint66_heat_trial
 contains
  logical function hex(s)result(ok)
@@ -250,13 +256,24 @@ contains
   type(joint66_trial_t),intent(out)::out
   call trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)
  end subroutine
- subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)
+ subroutine trial_joint70_with_ports(c,s,dt,f,n,bottom_flux_cm_day,ports,out)
+  type(joint66_context_t),target,intent(in)::c
+  type(joint66_state_t),intent(in)::s
+  real(real64),intent(in)::dt,bottom_flux_cm_day
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint66_numerics_t),intent(in)::n
+  type(joint70_water_ports_t),intent(in)::ports
+  type(joint66_trial_t),intent(out)::out
+  call trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports)
+ end subroutine
+ subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out,ports)
   type(joint66_context_t),target,intent(in)::c
   type(joint66_state_t),intent(in)::s
   real(real64),intent(in)::dt,bottom_flux_cm_day
   type(surface_gas63_forcing_t),intent(in)::f
   type(joint66_numerics_t),intent(in)::n
   type(joint66_trial_t),intent(out)::out
+  type(joint70_water_ports_t),optional,intent(in)::ports
   type(joint66_state_t)::v
   type(soil_water_solve_request_t)::q
   type(soil_water_solve_result_t)::r
@@ -264,6 +281,8 @@ contains
   type(reference_richards_legacy_workspace_t)::workspace
   type(b110_default_mvg_provider_t),target::hyd
   type(b110_source_sink_provider_t),target::sources
+  type(b110_root_sink_provider_t),target::roots70
+  real(real64),allocatable,target::drain70(:,:),root70(:)
   type(fixed_flux_top_boundary_provider_t),target::top
   real(real64),target::drain(1,c%n),irrigation(c%n),root(c%n)
   type(surface_gas63_interval_t)::interval
@@ -281,20 +300,45 @@ contains
   if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return
   actual_dt=(s%time+dt)-s%time
   if(any(.not.ieee_is_finite([f%rain,f%rain_temperature])).or.f%rain>10)return
-  if(f%rain<=0.or.f%snow/=0.or.f%sublimation/=0.or.f%evaporation/=0)return
-  if(.not.f%rain_temperature_known.or.f%rain_temperature<=0)return
+  if(present(ports))then
+   if(.not.ports%known.or.len_trim(ports%owner)==0)return
+   if(.not.allocated(ports%irrigation_cm_day).or..not.allocated(ports%drainage_cm_day).or..not.allocated(ports%root_cm_day))return
+   if(size(ports%irrigation_cm_day)/=c%n.or.size(ports%root_cm_day)/=c%n)return
+   if(size(ports%drainage_cm_day,1)<1.or.size(ports%drainage_cm_day,2)/=c%n)return
+   if(any(.not.ieee_is_finite(ports%irrigation_cm_day)).or.any(.not.ieee_is_finite(ports%drainage_cm_day)).or.any(.not.ieee_is_finite(ports%root_cm_day)))return
+   if(any(ports%irrigation_cm_day<0).or.any(ports%drainage_cm_day<0).or.any(ports%root_cm_day<0))return
+   if(.not.ieee_is_finite(f%evaporation))return
+   if(f%rain<0.or.f%evaporation<0.or.f%snow/=0.or.f%sublimation/=0)return
+   if(f%rain>0.and.f%evaporation>0)return
+   if(f%rain>0.and.(.not.f%rain_temperature_known.or.f%rain_temperature<=0))return
+  else
+   if(f%rain<=0.or.f%snow/=0.or.f%sublimation/=0.or.f%evaporation/=0)return
+   if(.not.f%rain_temperature_known.or.f%rain_temperature<=0)return
+  endif
   q%parameters=>c%geometry;q%base_state%active_nodes=c%n;q%base_state%pressure_head=s%head;q%base_state%water_content=s%theta
   q%base_state%ponding_depth=s%pond;q%base_state%groundwater_level=s%gwl
   q%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX;q%boundary%bottom_mode=2
   q%boundary%top_flux=-f%rain/(10d0*actual_dt);q%boundary%bottom_flux=bottom_flux_cm_day
+  if(present(ports))q%boundary%top_flux=-(f%rain-f%evaporation)/(10d0*actual_dt)
   q%physical%macropore_active=.false.;q%numerical=n%water;q%step_duration=actual_dt
   call bind_b110_default_mvg_provider(hyd,c%hydraulic,actual_dt)
   drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)
+  if(present(ports))then
+   drain70=ports%drainage_cm_day;irrigation=ports%irrigation_cm_day;root70=ports%root_cm_day
+   call bind_b110_source_sink_provider(sources,drain70,irrigation,root)
+   if(any(root70>0))then
+    call bind_b110_root_sink_provider(roots70,root70);q%evaluation%root_sink=>roots70
+   endif
+  endif
   q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%top_boundary=>top
   call solver%solve(q,workspace,r)
   out%observation%water_status=r%status;out%observation%water_calls=r%diagnostics%headcalc_calls
   out%observation%status=J66_WATER;if(r%status/=SW_SOLVE_CONVERGED)return
-  call observe_reference_water_energy66(q,r,workspace,packet,code)
+  if(present(ports))then
+   call observe_reference_water_energy70(q,r,workspace,packet,code)
+  else
+   call observe_reference_water_energy66(q,r,workspace,packet,code)
+  endif
   out%observation%packet_status=code;if(code/=WE66_OK)return
   out%observation%water=packet
   interval%ready=.true.;interval%context=c%thermal_id;interval%generation=s%generation+1
