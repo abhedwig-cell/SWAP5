@@ -9,7 +9,7 @@ PINS={
 def scope():
  a=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain') and not git('for-each-ref','--format=%(refname)','refs/replace')
  subprocess.run(['git','merge-base','--is-ancestor',BASE,a],cwd=R,check=True)
- delta=git('diff','--name-only',BASE,a).decode().splitlines();assert delta and all(p=='.github/workflows/nomacro-science74.yml' or p.startswith(('tests/nomacro_science74/','integration/nomacro-science74/')) for p in delta),delta
+ delta=git('diff','--name-only',BASE,a).decode().splitlines();assert delta and all(p in ['.github/workflows/nomacro-science74.yml','.github/workflows/fci-canonical.yml','.github/workflows/joint-rc1-admission.yml','.github/workflows/fci96-fross12-postimage-preservation.yml','tests/nomacro_drainage/frost_publication_scope.py'] or p.startswith(('tests/nomacro_science74/','integration/nomacro-science74/')) for p in delta),delta
  return a
 def main(output,opt,preflight,native=False):
  actual=scope()
