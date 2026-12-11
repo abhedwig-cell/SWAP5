@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE66",
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "canonical_branch": "integration/f-ci-canonical",
-  "status": "LITERAL_ORIGINAL_INPUT_DECODER_PERSISTED_LOCAL_EXTRACTION_SELECTED",
+  "status": "LOCAL_ORIGINAL_INPUT_NUMERIC_SEMANTICS_QUALIFIED_TRANSPORT_INTERFACE_PREPARING",
   "root_task_active": true,
   "implemented": false,
   "persisted": true,
@@ -21,7 +21,7 @@
   "excluded_pair_actual_selections": 0,
   "source_audit": "EXACT_SOURCE_AUDIT_V1.json",
   "original_input_locator": "ORIGINAL_SCENARIO_INPUT_LOCATOR_V1.json",
-  "next_safe_step": "Build/run only the literal original TTUTIL input decoder in checked O0/O2; compare original porosity bits across12 retained receipts, then define exact provider/material mapping before selecting physical coupling.",
+  "next_safe_step": "Use exact decoded native material bits and retained warm34 H/theta/T/geometry; audit remaining original constitutive flags and thermal material units, then implement a generic readonly transport value contract/Reference adapter and warm own transaction while preserving all admitted65 source.",
   "relevant_paths": [
     "src/solver/mod_soil_water_solver_contract.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
@@ -51,6 +51,13 @@
   "physical_resource": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science66-original-warm-column-contract-audit-v1",
   "recovery_point": "Read STATUS, CONTRACT, exact source audit and actual65 admission receipts; use original retained Git bytes, no dependence on cleaned65 temporary copies",
   "input_decoder_implemented": true,
-  "input_decoder_tested": false,
-  "physical_model_implemented": false
+  "input_decoder_tested": true,
+  "physical_model_implemented": false,
+  "input_decoder_local_qualified": true,
+  "input_decoder_actual_source": "79d2a1210a6087477dee509f401833087f4a0d53",
+  "input_decoder_actual_reader": "b8ed79a8be5acfca7048cfc703d565b9cc5d159d",
+  "original_porosity_bits_preserved": 408,
+  "input_decoder_original_procedure_files": 39,
+  "input_decoder_compiler_source_custody": "LOCAL_INPUT_DECODER_CUSTODY.json",
+  "new_physical_coupling_qualified": false
 }
