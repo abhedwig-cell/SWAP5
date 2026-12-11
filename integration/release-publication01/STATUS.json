@@ -1,0 +1,30 @@
+{
+  "work_unit": "SWAP5-BOUNDED-RELEASE-PUBLICATION01",
+  "phase": "COMPLETE_PUBLISHED_AND_VERIFIED",
+  "date": "2026-12-11",
+  "owner_publication_authorized": true,
+  "release_url": "https://github.com/abhedwig-cell/SWAP5/releases/tag/swap5-water-profiles-2026.12.11",
+  "release_id": 478408938,
+  "tag": "swap5-water-profiles-2026.12.11",
+  "tag_target": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+  "final_release_published": true,
+  "prerelease": false,
+  "public_download_sha256": "de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+  "all_five_remote_assets_exact": true,
+  "profiles": "Both bounded A/B profiles from RELEASE_MANIFEST.json; later canonical expansions excluded",
+  "scientific_runtime_input_or_numerical_contract_changed": false,
+  "canonical_branch_modified_by_this_publication": false,
+  "remaining_release_blockers_within_bounded_profiles": [],
+  "tag_CI": {
+    "id": 48813458908,
+    "status": "completed",
+    "conclusion": "cancelled",
+    "scientific_validation_started": false,
+    "reason": "Owned full81.31GiB checkout cancelled before TRACE commands; four unchanged TRACE validation commands PASS locally on exact tag inputs. This is not a hosted CI PASS."
+  },
+  "operational_followup": "TRACE tag workflow should use a scoped checkout in future development. Frozen approved tag remains63ca899.",
+  "first_final_release_latest_fallback": true,
+  "models_executed_by_publication_work": 0,
+  "raw_terminal_CI_archive": "TAG_CI_LOGS.zip",
+  "recovery": "Audit-only codex/rc1-publication-record branch. Do not merge this metadata record as an admission of later canonical physics. Original preparation/candidate records remain historical snapshots; explicit owner approval and actual publication are recorded here."
+}

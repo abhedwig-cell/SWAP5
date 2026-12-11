@@ -1,0 +1,12 @@
+{
+  "run_id": 48813458908,
+  "owned_trigger": "This chat created the named release tag",
+  "target_commit": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+  "stage_at_decision": "checkout only; TRACE validation had not started",
+  "http_cancel_response": 202,
+  "reason": "Whole tag checkout has22694 tracked blobs and87300921256 logical bytes (81.31GiB); this is disproportionate for the administrative TRACE registry check and unsuitable for the unchanged standard ubuntu-latest full checkout. Avoid further unselected bulk materialization.",
+  "targeted_local_result": "PASS; all four unchanged workflow validation commands executed against exact tag blobs, separately identified Windows/Python context",
+  "hosted_run_success_claimed": false,
+  "models_executed": 0,
+  "raw_terminal_run_jobs_and_logs": "Retained separately after actual terminal status"
+}

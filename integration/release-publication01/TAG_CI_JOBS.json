@@ -1,0 +1,89 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 150082716210,
+      "run_id": 48813458908,
+      "workflow_name": "TRACE research integrity",
+      "head_branch": "swap5-water-profiles-2026.12.11",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48813458908",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAi8aCCMg",
+      "head_sha": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/150082716210",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48813458908/job/150082716210",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-11T15:26:02Z",
+      "started_at": "2026-12-11T15:26:04Z",
+      "completed_at": "2026-12-11T15:36:34Z",
+      "name": "validate",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T15:26:04Z",
+          "completed_at": "2026-12-11T15:26:05Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 2,
+          "started_at": "2026-12-11T15:26:05Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-12-11T15:36:31Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        },
+        {
+          "name": "Validate TRACE registry and case integrity",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-11T15:36:31Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        },
+        {
+          "name": "Validate TRACE JSON syntax",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-11T15:36:31Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T15:36:31Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T15:36:31Z",
+          "completed_at": "2026-12-11T15:36:31Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/150082716210",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000383226,
+      "runner_name": "GitHub Actions 1000383226",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

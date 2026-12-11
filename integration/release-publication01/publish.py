@@ -1,12 +1,14 @@
 """Controlled owner-approved bounded release; credentials remain only in memory."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 API = 'https://api.github.com/repos/abhedwig-cell/SWAP5'
@@ -19,8 +21,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['preflight', 'create', 'upload', 'publish', 'verify'])
+    p.add_argument('action', choices=['preflight', 'create', 'upload', 'publish', 'verify', 'observe-ci'])
     p.add_argument('--cache', type=Path, required=True)
+    p.add_argument('--run', type=int, default=48813458908)
     args = p.parse_args()
     m = json.loads((HERE / 'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
     tag = m['tag']['name']
@@ -63,9 +66,9 @@ def main():
                 return None
             raise
 
-    def raw_asset(asset):
+    def raw_asset(asset, api_accept='application/octet-stream'):
         h = dict(headers)
-        h['Accept'] = 'application/octet-stream'
+        h['Accept'] = api_accept
         try:
             with opener.open(urllib.request.Request(asset['url'], headers=h), timeout=60) as response:
                 return response.read()
@@ -80,6 +83,27 @@ def main():
 
     def sha(data):
         return hashlib.sha256(data).hexdigest()
+
+    if args.action == 'observe-ci':
+        run_path = '/actions/runs/' + str(args.run)
+        run = request('GET', run_path)
+        jobs = request('GET', run_path + '/jobs?per_page=100')
+        assert run['head_sha'] == target
+        save('TAG_CI_RUN.json', run)
+        save('TAG_CI_JOBS.json', jobs)
+        if run['status'] == 'completed':
+            logs = raw_asset({'url': API + run_path + '/logs'}, api_accept='application/vnd.github+json')
+            with zipfile.ZipFile(io.BytesIO(logs)) as archive:
+                assert archive.testzip() is None
+            (HERE / 'TAG_CI_LOGS.zip').write_bytes(logs)
+            save('TAG_CI_CUSTODY.json', {'run_id': args.run, 'head_sha': target,
+                'status': run['status'], 'conclusion': run['conclusion'],
+                'logs': 'TAG_CI_LOGS.zip', 'sha256': sha(logs), 'bytes': len(logs),
+                'archive_origin': API + run_path + '/logs', 'original_http_archive_preserved': True})
+        print(json.dumps({'run_id': args.run, 'status': run['status'], 'conclusion': run['conclusion'],
+            'jobs': [{'name': j['name'], 'status': j['status'], 'conclusion': j['conclusion'],
+                'active_steps': [s['name'] for s in j['steps'] if s['status'] == 'in_progress']} for j in jobs['jobs']]}))
+        return
 
     def tag_state():
         ref = request('GET', '/git/ref/tags/' + urllib.parse.quote(tag, safe=''))
