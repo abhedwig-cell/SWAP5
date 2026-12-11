@@ -1,0 +1,74 @@
+{
+  "schema": "SCIENCE65_EXACT_CURRENT_WATER_ENERGY_API_SOURCE_AUDIT_V1",
+  "actual_source": "a77385e17a9a30e57cb3c63fff2516af19e13270",
+  "source_inventory": {
+    "src/solver/mod_soil_water_solver_contract.f90": {
+      "bytes": 27383,
+      "sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712"
+    },
+    "src/solver/mod_reference_richards_state_binding.f90": {
+      "bytes": 5993,
+      "sha256": "11609ee59a2f1a888c408c611a54b773f931bb5e0b5c46bd3ebb4a016bcf32d2"
+    },
+    "src/solver/mod_reference_richards_workspace.f90": {
+      "bytes": 17020,
+      "sha256": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e"
+    },
+    "src/adapter/mod_reference_richards_legacy_binding.f90": {
+      "bytes": 37984,
+      "sha256": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c"
+    },
+    "src/runtime/mod_a23bu_worker_execution_context.f90": {
+      "bytes": 16113,
+      "sha256": "3bba0d4c16685c6af91e84285d1c296c396c72fcf91978c412ca1ca1d6a8270f"
+    },
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "bytes": 84995,
+      "sha256": "7dbc502f8216c45b58a8d53ac3a15bdc60305f6fc3de634f0aebc096daf98db2"
+    },
+    "src/process/mod_surface_gas_energy63.f90": {
+      "bytes": 34917,
+      "sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd"
+    },
+    "app/soil_energy64/input_receipt.py": {
+      "bytes": 4456,
+      "sha256": "154a7f6f3f627803cb89adc16b856c7a637163460e66c26bc1b35d643e04492e"
+    },
+    "integration/nomacro-science64/STATUS.json": {
+      "bytes": 5827,
+      "sha256": "690aec2918c163bb35e44f2843e2b503603656987339d127502167de4f43d0cb"
+    }
+  },
+  "findings": [
+    "The existing soil-water request carries an explicit physical base state, boundary, physical/numerical configuration, parameter reference, evaluation providers and step duration. The result carries an explicit candidate state.",
+    "The reference adapter initializes a worker-owned state binding from each actual request before invoking the typed production HeadCalc interface. This is a useful staging seam, not proof by itself of whole coupled rollback.",
+    "The adapter and production HeadCalc still declare legacy global dependencies and provider/fallback branches. Source presence alone does not demonstrate a leak; the selected explicit-provider route and all transitive mutable effects must be audited/tested before coupling.",
+    "The original standalone1a HeadCalc has a different interface and different bytes from the current typed production HeadCalc. Original energy28 provider headcalc.o cannot be borrowed as a typed production object without exact matching source/recipe proof.",
+    "The solver-independent integrated cell/column diagnostics have declared units and availability. The compatibility unrounded residual must not be used as a solver-independent mass gate or mistaken for the canonical transaction ledger.",
+    "Science63 has actual full surface/soil energy and complete own state evidence for prescribed water transport. Science64 supplies a qualified warm original pressure input boundary; neither is actual hydraulic/thermal feedback qualification."
+  ],
+  "original_standalone_source": {
+    "path": "reference/swap-4.3.1/source-archives/SWAP.ZIP",
+    "sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "member": "SWAP/headcalc.f90",
+    "member_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5"
+  },
+  "candidate_next_scope": "Investigate a bounded warm-soil no-macro coupled transaction using the existing real Reference Richards interface and literal63 surface/thermal parent. Preserve actual hydraulic H separately from any constitutive phase reference. Do not select active freezing/pressure feedback, root/chemistry or unknown external donors implicitly.",
+  "required_before_compilation": [
+    "Identify a measured small real production compile/link closure and exact production HeadCalc source; no standalone-object ABI substitution.",
+    "Select explicit constitutive/source/root/top providers and inspect actual transitive state ownership; forbid an unexamined legacy fallback.",
+    "Declare the same actual shared water packet, all local mass residuals and real exterior energy/ports at both component boundaries; never reconstruct a flux from a desired energy residual.",
+    "Declare accepted-state staging, genuine late refusal/direct retry and full own cold continuation for both actual water and thermal state before selecting a coupled driver.",
+    "Use manufactured parameters only with explicit synthetic identity when authentic material data are unavailable; never relabel them historical field calibration."
+  ],
+  "local_residual_qualification": "NOT_SELECTED_PENDING_EXPLICIT_COUPLING_CONTRACT",
+  "full_energy_qualification": "NOT_SELECTED_PENDING_EXPLICIT_COUPLING_CONTRACT",
+  "internal_rollback_qualification": "NOT_SELECTED_PENDING_EXPLICIT_COUPLING_CONTRACT",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "old_closed_owner_executed": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}
