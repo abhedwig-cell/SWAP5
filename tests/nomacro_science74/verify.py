@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science74.current_scope import check,tree
 from tests.nomacro_science74.evidence import canonical73,selected74
-SEAL='UNSEALED'
+SEAL='e3938ecd897d433b2d63a174eaa454ec8f00f9d2'
 META={'integration/nomacro-science74/'+name for name in ['STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Actual source/science candidate must be frozen before admission'
