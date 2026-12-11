@@ -27,7 +27,17 @@ def native(body):
 def main(directory,output):
     scope=check();actor=scope['actual_head'];b=json.loads((directory/'BUILD.json').read_bytes())
     assert b['status']=='ACTUAL_MATERIAL73_JOINT_HOT_COLD_EXECUTED_INDEPENDENT_READ_PENDING'
-    assert b['compiled_closure_files']==44 and b['actual_compiles']==8 and b['reused_exact_objects']==36 and b['actual_model_processes']==2*len(b['completed_variants'])
+    assert b['compiled_closure_files']==44 and b['reused_exact_objects']==36 and b['actual_model_processes']==2*len(b['completed_variants'])
+    if b['actual_compiles']==0:
+        provider=RetainedArchive(b['first_censor_custody']);prefix='first-'+b['optimization']+'-build/'
+        old=json.loads(provider.read(prefix+'BUILD.json'))
+        assert old['status']=='FAILED_OR_CENSORED_model_original_hot' and old['events'][-1]['censored_timeout_seconds']==45
+        assert old['events'][-1]['returncode'] is None and old['model_source_sha256']==b['model_source_sha256']
+        compiled=[e for e in old['events'] if e['kind'].startswith('compile')]
+        assert len(compiled)==8 and all(e['returncode']==0 for e in old['events'][:-1])
+        for event in compiled:provider.read(prefix+event['kind'][len('compile'):]+'.o')
+        assert H(provider.read(prefix+'original_profile73.exe'))==b['executable_sha256']==H((directory/'original_profile73.exe').read_bytes())
+    else:assert b['actual_compiles']==8
     models=b['model_source_sha256']
     assert {p:H(v) for p,v in blobs(actor,models).items()}==models
     assert {p:H(v) for p,v in blobs(b['actual_source'],models).items()}==models
