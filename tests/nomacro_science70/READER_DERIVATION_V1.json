@@ -46,6 +46,14 @@
     {
       "before": "    result=dict(status='BOUNDED_LOWER_BOUNDARY_JOINT_WARM_ENERGY_INDEPENDENTLY_READ',boundary_case=build.get('boundary_case',dict(label='zero',flux_cm_day=0,heat_in_J_m2=0)),actual_producer=source,",
       "after": "    result=dict(status='BOUNDED_DISTRIBUTED_WATER_ROOT_DRAINAGE_IRRIGATION_BARE_EVAP_WARM_ENERGY_INDEPENDENTLY_READ',input_profile=profile,actual_producer=source,"
+    },
+    {
+      "before": "rows.append(dict(mode=mode,step=i,true_exterior=[str(v) for v in expected],physical_residual=[str(v) for v in rr],local_energy_max=str(local_energy)))",
+      "after": "rows.append(dict(mode=mode,step=i,true_exterior=[str(v) for v in expected],physical_residual=[str(v) for v in rr],local_energy_max=str(local_energy),native_irrigation_kg_m2=[str(v) for v in native_source],native_combined_sink_kg_m2=[str(v) for v in native_sink],native_root_kg_m2=[str(v) for v in native_root],evaporation_kg_m2=str(evap),root_sensible_export_J_m2=str(sum((material[j][5]*native_root[j]*t1[j] for j in range(nodes)),D(0))),distributed_liquid_sensible_net_J_m2=str(distributed),vapor_export_J_m2=str(evap*hv(skin)),incoming_source_donor_actually_refused=any(v>0 for v in native_source)))"
+    },
+    {
+      "before": "    result=dict(status='BOUNDED_DISTRIBUTED_WATER_ROOT_DRAINAGE_IRRIGATION_BARE_EVAP_WARM_ENERGY_INDEPENDENTLY_READ'",
+      "after": "    features=dict(root_active_rows=sum(any(D(v)>0 for v in row['native_root_kg_m2']) for row in rows),irrigation_active_rows=sum(any(D(v)>0 for v in row['native_irrigation_kg_m2']) for row in rows),drainage_active_rows=sum(any(D(a)-D(b)>ML for a,b in zip(row['native_combined_sink_kg_m2'],row['native_root_kg_m2'])) for row in rows),bare_evaporation_rows=sum(D(row['evaporation_kg_m2'])>0 for row in rows),incoming_source_donor_refusals=sum(row['incoming_source_donor_actually_refused'] for row in rows),root_input_refusals=2*counts['accepted'])\n    assert features==dict(root_active_rows=5 if profile=='cycle' else 0,irrigation_active_rows=5 if profile=='cycle' else 0,drainage_active_rows=5 if profile=='cycle' else 0,bare_evaporation_rows=4 if profile=='cycle' else 0,incoming_source_donor_refusals=5 if profile=='cycle' else 0,root_input_refusals=18)\n    result=dict(features=features,root_physiology_or_plant_state_qualified=False,bounded_distributed_port_composition_qualified=profile=='cycle',status='BOUNDED_DISTRIBUTED_WATER_ROOT_DRAINAGE_IRRIGATION_BARE_EVAP_WARM_ENERGY_INDEPENDENTLY_READ'"
     }
   ]
 }

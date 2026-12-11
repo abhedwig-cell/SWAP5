@@ -283,7 +283,7 @@ def main(directory,output,nodes):
                 fields=next(lines).split();assert fields[:2]==['ACCEPTED',str(i)] and int(fields[2])>1
                 counts['accepted']+=1
                 for key,value in [('energy',abs(rr[0])),('water',abs(rr[1])),('gas',abs(rr[2])),('local_energy',local_energy),('local_water',max(map(abs,local))),('origin_energy',abs(origin_residual[0])),('caloric_coherence',abs(caloric)),('Darcy_cm_day',darcy),('constitutive_water_kg_m2',constitutive)]:maxima[key]=max(maxima[key],value)
-                rows.append(dict(mode=mode,step=i,true_exterior=[str(v) for v in expected],physical_residual=[str(v) for v in rr],local_energy_max=str(local_energy)))
+                rows.append(dict(mode=mode,step=i,true_exterior=[str(v) for v in expected],physical_residual=[str(v) for v in rr],local_energy_max=str(local_energy),native_irrigation_kg_m2=[str(v) for v in native_source],native_combined_sink_kg_m2=[str(v) for v in native_sink],native_root_kg_m2=[str(v) for v in native_root],evaporation_kg_m2=str(evap),root_sensible_export_J_m2=str(sum((material[j][5]*native_root[j]*t1[j] for j in range(nodes)),D(0))),distributed_liquid_sensible_net_J_m2=str(distributed),vapor_export_J_m2=str(evap*hv(skin)),incoming_source_donor_actually_refused=any(v>0 for v in native_source)))
             assert next(lines,None) is None
         assert (directory/'hot/final.bin').read_bytes()==(directory/'cold/final.bin').read_bytes()
         for i in range(4,7):
@@ -293,7 +293,9 @@ def main(directory,output,nodes):
     distinct=len(set(attempts));assert distinct==(13 if nodes==1 else 14)
     if nodes==1:assert attempts[4]==attempts[12]
     assert actual_reader==subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    result=dict(status='BOUNDED_DISTRIBUTED_WATER_ROOT_DRAINAGE_IRRIGATION_BARE_EVAP_WARM_ENERGY_INDEPENDENTLY_READ',input_profile=profile,actual_producer=source,
+    features=dict(root_active_rows=sum(any(D(v)>0 for v in row['native_root_kg_m2']) for row in rows),irrigation_active_rows=sum(any(D(v)>0 for v in row['native_irrigation_kg_m2']) for row in rows),drainage_active_rows=sum(any(D(a)-D(b)>ML for a,b in zip(row['native_combined_sink_kg_m2'],row['native_root_kg_m2'])) for row in rows),bare_evaporation_rows=sum(D(row['evaporation_kg_m2'])>0 for row in rows),incoming_source_donor_refusals=sum(row['incoming_source_donor_actually_refused'] for row in rows),root_input_refusals=2*counts['accepted'])
+    assert features==dict(root_active_rows=5 if profile=='cycle' else 0,irrigation_active_rows=5 if profile=='cycle' else 0,drainage_active_rows=5 if profile=='cycle' else 0,bare_evaporation_rows=4 if profile=='cycle' else 0,incoming_source_donor_refusals=5 if profile=='cycle' else 0,root_input_refusals=18)
+    result=dict(features=features,root_physiology_or_plant_state_qualified=False,bounded_distributed_port_composition_qualified=profile=='cycle',status='BOUNDED_DISTRIBUTED_WATER_ROOT_DRAINAGE_IRRIGATION_BARE_EVAP_WARM_ENERGY_INDEPENDENTLY_READ',input_profile=profile,actual_producer=source,
         actual_reader=actual_reader,reader_source_frozen_during_read=True,counts=counts,maxima={k:str(v) for k,v in maxima.items()},
         rows=rows,selected_beforeimage_sha256=images,actual_full_parent_native_bytes=8*(80+11*nodes),nodes=nodes,full_own_hot_cold_exact=True,
         actual_late_heat_and_water_refusal_full_beforeimages_exact=True,shared_internal_water_double_count_refused=True,
