@@ -1,0 +1,349 @@
+! Opt-in warm two-cell transaction. Actual Reference water; literal63 heat.
+module mod_joint_water_energy65
+ use iso_fortran_env,only:real64,real128,int64
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_soil_water_solver_contract
+ use mod_reference_richards_legacy_binding,only:reference_richards_legacy_solver_t,reference_richards_legacy_workspace_t
+ use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX
+ use mod_b110_default_mvg_provider
+ use mod_b110_source_sink_provider
+ use mod_fixed_flux_top_boundary_provider
+ use mod_water_energy_packet65
+ use mod_surface_gas_energy63
+ use mod_open_water_phase33,only:open_water33_state_t
+ implicit none
+ private
+ integer,parameter,public::J65_OK=0,J65_INPUT=6511,J65_STATE=6512,J65_WATER=6513,J65_HEAT=6514,J65_BINDING=6515,J65_BALANCE=6516,J65_NATIVE=6517
+ integer(int64),parameter::MAGIC=int(z'53354A5745303635',int64)
+ real(real128),parameter::EL=1e-5_real128,ML=1e-12_real128
+ type,public::joint65_context_t
+  private
+  logical::ready=.false.
+  character(64)::identity='',thermal_id=''
+  type(soil_water_parameter_set_t)::geometry
+  type(b110_default_mvg_parameters_t)::hydraulic
+  type(surface_gas63_parameters_t)::material
+  type(surface_gas63_context_t)::thermal
+  real(real64)::head0(2)=0,theta0(2)=0,pond0=0,gwl0=0,time0=0
+ end type
+ type,public::joint65_state_t
+  private
+  logical::ready=.false.
+  character(64)::context=''
+  integer(int64)::generation=0
+  real(real64)::time=0,head(2)=0,theta(2)=0,pond=0,gwl=0
+  real(real128)::origin(3)=0,exterior(3)=0
+  type(surface_gas63_state_t)::thermal
+ end type
+ type,public::joint65_numerics_t
+  type(soil_water_numerical_config_t)::water
+  type(surface_gas63_numerics_t)::heat
+ end type
+ type,public::joint65_observation_t
+  logical::available=.false.
+  integer::status=J65_INPUT,water_status=SW_SOLVE_NOT_RUN,water_calls=0
+  real(real128)::stocks0(3)=0,stocks1(3)=0,exterior_increment(3)=0,interval_residual(3)=0,origin_residual(3)=0
+  real(real128)::water_inventory_difference(2)=0,caloric_inventory_difference=0
+  type(water_energy_packet65_t)::water
+  type(surface_gas63_observation_t)::heat
+ end type
+ type,public::joint65_trial_t
+  private
+  type(joint65_observation_t)::observation
+  type(joint65_state_t)::before,candidate
+  type(surface_gas63_trial_t)::heat_trial
+ end type
+ public::create_joint65,seed_joint65,trial_joint65,commit_joint65,inspect_joint65,inspect_trial_joint65
+ public::export_joint65,import_joint65,joint65_words,observe_joint65_heat_trial
+contains
+ logical function hex(s)result(ok)
+  character(*),intent(in)::s
+  integer::i
+  ok=.false.;if(len_trim(s)/=64)return
+  do i=1,64
+   if(index('0123456789abcdef',s(i:i))==0)return
+  enddo
+  ok=.true.
+ end function
+ subroutine create_joint65(geometry,hydraulic,head,pond,gwl,material,initial,identity,thermal_id,soil_id,c,status)
+  type(soil_water_parameter_set_t),intent(in)::geometry
+  type(b110_default_mvg_parameters_t),intent(in)::hydraulic
+  real(real64),intent(in)::head(:),pond,gwl
+  type(surface_gas63_parameters_t),intent(in)::material
+  type(surface_gas63_initial_t),intent(in)::initial
+  character(*),intent(in)::identity,thermal_id,soil_id
+  type(joint65_context_t),intent(out)::c
+  integer,intent(out)::status
+  type(joint65_context_t),target::v
+  type(b110_default_mvg_provider_t)::provider
+  real(real64)::theta(2),k(2),cap(2),dk(2)
+  integer::j,code
+  c=joint65_context_t();status=J65_INPUT
+  if(.not.hex(identity).or..not.hex(thermal_id).or..not.hex(soil_id))return
+  if(identity==thermal_id.or.identity==soil_id.or.thermal_id==soil_id)return
+  if(geometry%active_nodes/=2.or.hydraulic%active_nodes/=2.or.size(head)/=2)return
+  if(.not.allocated(geometry%z).or..not.allocated(geometry%dz).or..not.allocated(geometry%node_distance))return
+  if(size(geometry%z)/=2.or.size(geometry%dz)/=2.or.size(geometry%node_distance)/=2)return
+  if(any(.not.ieee_is_finite([geometry%z,geometry%dz,geometry%node_distance,head,pond,gwl])))return
+  if(any(geometry%dz<=0).or.any(geometry%node_distance<=0).or.pond/=0)return
+  if(.not.allocated(hydraulic%cofgen))return
+  if(size(hydraulic%cofgen,1)<42.or.size(hydraulic%cofgen,2)/=2)return
+  if(any(.not.ieee_is_finite(hydraulic%cofgen)))return
+  if(any(hydraulic%cofgen(1,:)<0).or.any(hydraulic%cofgen(2,:)<=hydraulic%cofgen(1,:)).or. &
+     any(hydraulic%cofgen(2,:)>1).or.any(hydraulic%cofgen(3,:)<=0).or.any(hydraulic%cofgen(4,:)<=0).or. &
+     any(hydraulic%cofgen(6,:)<=1).or.any(hydraulic%cofgen(7,:)<=0).or.any(hydraulic%cofgen(7,:)>=1))return
+  if(any(abs(head)>1e6_real64))return
+  if(hydraulic%elastic_storage_active.or.hydraulic%ksatexm_extension_enabled.or.hydraulic%conductivity_power_tail_enabled)return
+  if(hydraulic%continuous_saturation_conductivity)return
+  if(.not.allocated(material%soil%material))return
+  if(size(material%soil%material)/=2.or.material%retention/=0.or.material%seconds_per_time_unit/=86400d0)return
+  if(initial%surface%water%liquid/=0.or.initial%surface%water%ice/=0)return
+  if(.not.allocated(initial%soil%temperature).or..not.allocated(initial%soil%theta).or..not.allocated(initial%soil%water))return
+  if(size(initial%soil%temperature)/=2.or.size(initial%soil%theta)/=2.or.size(initial%soil%water)/=2)return
+  if(any(initial%soil%temperature<=0))return
+  v%geometry=geometry;v%hydraulic=hydraulic;v%material=material;v%identity=identity;v%thermal_id=thermal_id
+  call bind_b110_default_mvg_provider(provider,v%hydraulic,1d0)
+  call provider%evaluate(head,theta,k,cap,dk)
+  if(any(.not.ieee_is_finite([theta,k,cap,dk])))return
+  if(any(abs(10*real(geometry%dz,real128)*(real(initial%soil%theta,real128)-real(theta,real128)))>ML))return
+  do j=1,2
+   ! Require one explicitly consistent warm material; no pressure projection.
+   if(abs(real(material%soil%material(j)%soil%dz,real128)*100-real(geometry%dz(j),real128))>1e-12_real128)return
+   if(material%soil%material(j)%soil%rho/=1000d0)return
+   if(material%soil%material(j)%soil%theta_r/=hydraulic%cofgen(1,j).or. &
+      material%soil%material(j)%soil%theta_s/=hydraulic%cofgen(2,j))return
+   if(material%soil%material(j)%soil%alpha/=100d0*hydraulic%cofgen(4,j))return
+   if(material%soil%material(j)%soil%n/=hydraulic%cofgen(6,j).or. &
+      material%soil%material(j)%soil%m/=hydraulic%cofgen(7,j))return
+  enddo
+  call create_surface_gas63(material,initial,thermal_id,soil_id,v%thermal,code);if(code/=SG63_OK)return
+  v%head0=head;v%theta0=theta;v%pond0=pond;v%gwl0=gwl;v%time0=initial%soil%time
+  v%ready=.true.;c=v;status=J65_OK
+ end subroutine
+ subroutine stocks(c,s,total,difference,caloric_difference,status)
+  type(joint65_context_t),target,intent(in)::c
+  type(joint65_state_t),intent(in)::s
+  real(real128),intent(out)::total(3),difference(2),caloric_difference
+  integer,intent(out)::status
+  type(open_water33_state_t)::surface
+  real(real64),allocatable::t(:),mass(:),theta(:)
+  real(real128)::origins(3),exterior(3),u,m,g,thermal_u,thermal_g,cw,cg,dz,phi,background
+  integer(int64)::gen
+  real(real64)::clock
+  integer::j
+  logical::ready
+  type(b110_default_mvg_provider_t)::provider
+  real(real64)::hyd_theta(2),hyd_k(2),hyd_cap(2),hyd_dk(2)
+  total=0;difference=0;caloric_difference=0;status=J65_STATE
+  if(.not.c%ready.or..not.s%ready.or.s%context/=c%identity)return
+  if(s%generation<0.or.s%generation==huge(0_int64).or.any(.not.ieee_is_finite([s%head,s%theta,s%pond,s%gwl,s%time])))return
+  if(any(abs(s%head)>1e6_real64))return
+  if(s%pond/=0)return
+  call bind_b110_default_mvg_provider(provider,c%hydraulic,1d0)
+  call provider%evaluate(s%head,hyd_theta,hyd_k,hyd_cap,hyd_dk)
+  if(any(.not.ieee_is_finite(hyd_theta)))return
+  if(any(abs(10*real(c%geometry%dz,real128)*(real(s%theta,real128)-real(hyd_theta,real128)))>ML))return
+  call inspect_surface_gas63(c%thermal,s%thermal,ready,gen,clock,surface,t,mass,theta,origins,exterior)
+  if(.not.ready.or.gen/=s%generation.or.clock/=s%time)return
+  if(any(t<=0).or.surface%water%ice/=0.or.surface%water%liquid/=0)return
+  do j=1,2
+   phi=real(c%material%soil%material(j)%soil%theta_s,real128)
+   if(s%theta(j)<=c%material%soil%material(j)%soil%theta_r.or.real(s%theta(j),real128)>phi)return
+   cw=real(c%material%soil%material(j)%soil%water_cp,real128)
+   cg=real(c%material%soil%material(j)%gas_cp,real128)
+   dz=real(c%geometry%dz(j),real128)/100
+   m=1000*dz*real(s%theta(j),real128)
+   g=real(c%material%soil%material(j)%gas_density,real128)*dz*(phi-real(s%theta(j),real128))
+   background=real(c%material%soil%material(j)%soil%background_capacity,real128)
+   u=(background+m*cw+g*cg)*real(t(j),real128)
+   total=total+[u,m,g]
+   difference(j)=m-real(mass(j),real128)
+   thermal_g=real(c%material%soil%material(j)%gas_density,real128)* &
+    real(c%material%soil%material(j)%soil%dz,real128)*(phi-real(theta(j),real128))
+   thermal_u=(background+real(mass(j),real128)*cw+thermal_g*cg)*real(t(j),real128)
+   caloric_difference=caloric_difference+u-thermal_u
+  enddo
+  status=J65_BINDING
+  if(any(abs(difference)>ML).or.abs(caloric_difference)>EL/64)return
+  status=J65_OK
+ end subroutine
+ logical function valid(c,s)result(ok)
+  type(joint65_context_t),intent(in)::c
+  type(joint65_state_t),intent(in)::s
+  real(real128)::total(3),difference(2),caloric_difference,r(3)
+  integer::code
+  ok=.false.;call stocks(c,s,total,difference,caloric_difference,code);if(code/=J65_OK)return
+  if(any(.not.ieee_is_finite(s%origin)).or.any(.not.ieee_is_finite(s%exterior)))return
+  r=total-s%origin-s%exterior
+  if(abs(r(1))>EL.or.any(abs(r(2:3))>ML))return
+  ok=.true.
+ end function
+ subroutine seed_joint65(c,s,status)
+  type(joint65_context_t),intent(in)::c
+  type(joint65_state_t),intent(inout)::s
+  integer,intent(out)::status
+  type(joint65_state_t)::v
+  real(real128)::difference(2),energy_difference,origin(3)
+  integer::code
+  status=J65_STATE;if(.not.c%ready.or.s%ready)return
+  call seed_surface_gas63(c%thermal,v%thermal,code);if(code/=SG63_OK)return
+  v%ready=.true.;v%context=c%identity;v%head=c%head0;v%theta=c%theta0
+  v%pond=c%pond0;v%gwl=c%gwl0;v%time=c%time0
+  call stocks(c,v,origin,difference,energy_difference,code);if(code/=J65_OK)return
+  v%origin=origin
+  if(.not.valid(c,v))return
+  s=v;status=J65_OK
+ end subroutine
+ subroutine trial_joint65(c,s,dt,f,n,out)
+  type(joint65_context_t),target,intent(in)::c
+  type(joint65_state_t),intent(in)::s
+  real(real64),intent(in)::dt
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(joint65_numerics_t),intent(in)::n
+  type(joint65_trial_t),intent(out)::out
+  type(joint65_state_t)::v
+  type(soil_water_solve_request_t)::q
+  type(soil_water_solve_result_t)::r
+  type(reference_richards_legacy_solver_t)::solver
+  type(reference_richards_legacy_workspace_t)::workspace
+  type(b110_default_mvg_provider_t),target::hyd
+  type(b110_source_sink_provider_t),target::sources
+  type(fixed_flux_top_boundary_provider_t),target::top
+  real(real64),target::drain(1,2),irrigation(2),root(2)
+  type(surface_gas63_interval_t)::interval
+  type(surface_gas63_water_t)::water
+  type(surface_gas63_state_t)::candidate
+  type(water_energy_packet65_t)::packet
+  real(real128)::difference(2),coherence
+  integer::code
+  out=joint65_trial_t();out%observation%status=J65_STATE
+  if(.not.valid(c,s))return
+  out%observation%status=J65_INPUT
+  if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return
+  if(any(.not.ieee_is_finite([f%rain,f%rain_temperature])).or.f%rain>10)return
+  if(f%rain<=0.or.f%snow/=0.or.f%sublimation/=0.or.f%evaporation/=0)return
+  if(.not.f%rain_temperature_known.or.f%rain_temperature<=0)return
+  q%parameters=>c%geometry;q%base_state%active_nodes=2;q%base_state%pressure_head=s%head;q%base_state%water_content=s%theta
+  q%base_state%ponding_depth=s%pond;q%base_state%groundwater_level=s%gwl
+  q%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX;q%boundary%bottom_mode=2
+  q%boundary%top_flux=-f%rain/(10d0*dt);q%boundary%bottom_flux=0
+  q%physical%macropore_active=.false.;q%numerical=n%water;q%step_duration=dt
+  call bind_b110_default_mvg_provider(hyd,c%hydraulic,dt)
+  drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)
+  q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%top_boundary=>top
+  call solver%solve(q,workspace,r)
+  out%observation%water_status=r%status;out%observation%water_calls=r%diagnostics%headcalc_calls
+  out%observation%status=J65_WATER;if(r%status/=SW_SOLVE_CONVERGED)return
+  call observe_water_energy_packet65(q,r,workspace,packet,code);if(code/=WE65_OK)return
+  out%observation%water=packet
+  interval%ready=.true.;interval%context=c%thermal_id;interval%generation=s%generation
+  interval%t0=s%time;interval%t1=s%time+dt
+  water%known=.true.;water%liquid_only_known=.true.;water%owner='ACTUAL_REFERENCE_WATER_PACKET65'
+  water%interior_face=packet%face_kg_m2(2:2);water%bottom_face=packet%face_kg_m2(3)
+  water%source_in=packet%source_kg_m2;water%source_out=packet%sink_kg_m2
+  call trial_surface_gas63(c%thermal,s%thermal,interval,water,f,n%heat,out%heat_trial)
+  call inspect_trial_surface_gas63(out%heat_trial,out%observation%heat,candidate)
+  out%observation%status=J65_HEAT;if(.not.out%observation%heat%available.or.out%observation%heat%status/=SG63_OK)return
+  out%observation%status=J65_BINDING
+  if(abs(real(out%observation%heat%liquid_face,real128)-real(packet%face_kg_m2(1),real128))>ML)return
+  v=s;call commit_surface_gas63(c%thermal,v%thermal,out%heat_trial,code);if(code/=SG63_OK)return
+  v%head=r%candidate_state%pressure_head;v%theta=r%candidate_state%water_content
+  v%pond=r%candidate_state%ponding_depth;v%gwl=r%candidate_state%groundwater_level
+  v%time=s%time+dt;v%generation=s%generation+1
+  call stocks(c,s,out%observation%stocks0,difference,coherence,code);if(code/=J65_OK)return
+  call stocks(c,v,out%observation%stocks1,out%observation%water_inventory_difference, &
+   out%observation%caloric_inventory_difference,code);if(code/=J65_OK)return
+  out%observation%exterior_increment=[out%observation%heat%exterior_increment, &
+    out%observation%heat%water_increment,out%observation%heat%gas_increment]
+  v%exterior=s%exterior+out%observation%exterior_increment
+  out%observation%interval_residual=out%observation%stocks1-out%observation%stocks0-out%observation%exterior_increment
+  out%observation%origin_residual=out%observation%stocks1-v%origin-v%exterior
+  out%observation%status=J65_BALANCE
+  if(abs(out%observation%interval_residual(1))>EL.or.any(abs(out%observation%interval_residual(2:3))>ML))return
+  if(.not.valid(c,v))return
+  out%before=s;out%candidate=v;out%observation%available=.true.;out%observation%status=J65_OK
+ end subroutine
+ integer function joint65_words(c)result(n)
+  type(joint65_context_t),intent(in)::c
+  n=0;if(c%ready)n=32+surface_gas63_words(c%thermal)
+ end function
+ subroutine export_joint65(c,s,words,status)
+  type(joint65_context_t),intent(in)::c
+  type(joint65_state_t),intent(in)::s
+  integer(int64),allocatable,intent(out)::words(:)
+  integer,intent(out)::status
+  integer(int64),allocatable::child(:)
+  integer::code,n
+  status=J65_NATIVE;if(.not.valid(c,s))return
+  call export_surface_gas63(c%thermal,s%thermal,child,code);if(code/=SG63_OK)return
+  n=joint65_words(c);allocate(words(n))
+  words(1:4)=[MAGIC,1_int64,2_int64,int(size(child),int64)]
+  words(5:12)=transfer(c%identity,words(5:12));words(13)=s%generation;words(14)=transfer(s%time,words(14))
+  words(15:20)=transfer([s%head,s%theta,s%pond,s%gwl],words(15:20))
+  words(21:26)=transfer(s%origin,words(21:26));words(27:32)=transfer(s%exterior,words(27:32))
+  words(33:)=child;status=J65_OK
+ end subroutine
+ subroutine import_joint65(c,words,s,status)
+  type(joint65_context_t),intent(in)::c
+  integer(int64),intent(in)::words(:)
+  type(joint65_state_t),intent(inout)::s
+  integer,intent(out)::status
+  type(joint65_state_t)::v
+  real(real64)::physical(6)
+  integer::code
+  status=J65_NATIVE;if(.not.c%ready.or.size(words)/=joint65_words(c))return
+  if(any(words(1:4)/=[MAGIC,1_int64,2_int64,int(surface_gas63_words(c%thermal),int64)]))return
+  if(transfer(words(5:12),v%context)/=c%identity)return
+  v%context=c%identity;v%ready=.true.;v%generation=words(13);v%time=transfer(words(14),v%time)
+  physical=transfer(words(15:20),physical);v%head=physical(1:2);v%theta=physical(3:4);v%pond=physical(5);v%gwl=physical(6)
+  v%origin=transfer(words(21:26),v%origin);v%exterior=transfer(words(27:32),v%exterior)
+  call import_surface_gas63(c%thermal,words(33:),v%thermal,code);if(code/=SG63_OK)return
+  if(.not.valid(c,v))return
+  s=v;status=J65_OK
+ end subroutine
+ subroutine commit_joint65(c,s,trial,status)
+  type(joint65_context_t),intent(in)::c
+  type(joint65_state_t),intent(inout)::s
+  type(joint65_trial_t),intent(in)::trial
+  integer,intent(out)::status
+  integer(int64),allocatable::actual(:),before(:)
+  integer::code
+  status=J65_STATE;if(.not.trial%observation%available.or.trial%observation%status/=J65_OK)return
+  call export_joint65(c,s,actual,code);if(code/=J65_OK)return
+  call export_joint65(c,trial%before,before,code);if(code/=J65_OK)return
+  if(size(actual)/=size(before))return
+  if(any(actual/=before).or..not.valid(c,trial%candidate))return
+  s=trial%candidate;status=J65_OK
+ end subroutine
+ subroutine inspect_joint65(c,s,ready,generation,time,head,theta,temperature,origin,exterior)
+  type(joint65_context_t),intent(in)::c
+  type(joint65_state_t),intent(in)::s
+  logical,intent(out)::ready
+  integer(int64),intent(out)::generation
+  real(real64),intent(out)::time,head(2),theta(2)
+  real(real64),allocatable,intent(out)::temperature(:)
+  real(real128),intent(out)::origin(3),exterior(3)
+  real(real64),allocatable::mass(:),thermal_theta(:)
+  type(open_water33_state_t)::surface
+  logical::ok
+  ready=.false.;generation=0;time=0;head=0;theta=0;origin=0;exterior=0
+  if(.not.valid(c,s))return
+  call inspect_surface_gas63(c%thermal,s%thermal,ok,generation,time,surface,temperature,mass,thermal_theta,origin,exterior)
+  if(.not.ok)return
+  head=s%head;theta=s%theta;origin=s%origin;exterior=s%exterior;ready=.true.
+ end subroutine
+ subroutine inspect_trial_joint65(trial,observation,candidate)
+  type(joint65_trial_t),intent(in)::trial
+  type(joint65_observation_t),intent(out)::observation
+  type(joint65_state_t),intent(out)::candidate
+  observation=trial%observation;candidate=trial%candidate
+ end subroutine
+ subroutine observe_joint65_heat_trial(trial,child,status)
+  type(joint65_trial_t),intent(in)::trial
+  type(surface_gas63_trial_t),intent(out)::child
+  integer,intent(out)::status
+  child=surface_gas63_trial_t();status=J65_STATE
+  if(.not.trial%observation%available)return
+  child=trial%heat_trial;status=J65_OK
+ end subroutine
+end module
