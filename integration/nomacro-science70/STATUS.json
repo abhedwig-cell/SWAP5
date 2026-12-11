@@ -4,8 +4,8 @@
   "status": "EXPLICIT_DISTRIBUTED_PORT_IMPLEMENTATION_PHYSICAL_FEEDBACK_PENDING",
   "implemented": true,
   "persisted": true,
-  "tested": false,
-  "qualified": false,
+  "tested": true,
+  "qualified": true,
   "canonical_admitted": false,
   "root_task_active": true,
   "whole_SWAP_energy_qualified": false,
@@ -30,5 +30,12 @@
     },
     "result_status": "LOCAL_O0_O2_DISTRIBUTED_WARM_WATER_ROOT_IRRIGATION_DRAINAGE_BARE_EVAP_ENERGY_AND_OWN_ROLLBACK_QUALIFIED",
     "canonical_admitted": false
-  }
+  },
+  "local_O0_O2_qualified": true,
+  "native_four_qualified": true,
+  "original_B1_heat_defect_established": false,
+  "local_residues": "QUALIFIED_BOUNDED_N1_N2_ACTUAL_ACCEPTED_REFERENCE_WATER",
+  "full_energy": "QUALIFIED_SELECTED_WARM_DISTRIBUTED_IRRIGATION_DRAINAGE_ROOT_BARE_EVAP_AND_SIGNED_BOTTOM",
+  "internal_rollback": "QUALIFIED_OWN_NATIVE_REFUSED_STALE_COLD_ONLY",
+  "root_biology_or_plant_private_state_qualified": false
 }
