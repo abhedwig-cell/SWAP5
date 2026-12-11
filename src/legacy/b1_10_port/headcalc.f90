@@ -1432,8 +1432,15 @@ subroutine vector_F(iTask)
    integer, intent(in)        :: iTask
 
 !  local
+   logical :: single_typed_flux_volume67
 !  functions
    real(8)                    :: afgen
+
+   ! One finite volume has both external ports and no interior face. Restrict
+   ! this assembly correction to the explicit fixed-conductivity flux route.
+   single_typed_flux_volume67 = .not. legacy_state_binding .and. NN == 1 .and. &
+        provider_constitutive_active .and. provider_top_active .and. &
+        swmacro == 0 .and. swbotb == 2 .and. SwKimpl == 0
 
    ! The constitutive provider owns the storage increment for every explicit
    ! geometry. Its stable difference avoids cancellation at short trial steps;
@@ -1446,8 +1453,13 @@ subroutine vector_F(iTask)
    end if
 
 !  top layer
+   if (single_typed_flux_volume67) then
+      fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &
+           fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1)
+   else
    fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &
         fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1) + state%kmean(2) * fsi_ws%head_gradient(2)
+   end if
 
 !  depending on iTask
    if (iTask == 2 .AND. swmacro == 1) QMpLatSsSav = QMpLatSs
@@ -1544,7 +1556,9 @@ subroutine vector_F(iTask)
       end if
       fsi_ws%residual(NN)       = fsi_ws%provider_water_content_increment(NN)*matrix_fraction(NN)*grid_dz(NN)/dt - state%kmean(NN) * fsi_ws%head_gradient(NN) + state%kmean(NN+1) * fsi_ws%head_gradient(NN+1) + fsi_ws%sink(NN) - fsi_ws%source(NN) + root_sink_term(NN)
    else
+      if (.not. single_typed_flux_volume67) then
       fsi_ws%residual(NN) = fsi_ws%provider_water_content_increment(NN)*matrix_fraction(NN)*grid_dz(NN)/dt - state%kmean(NN) * fsi_ws%head_gradient(NN) + fsi_ws%sink(NN) - fsi_ws%source(NN) + root_sink_term(NN) 
+      end if
       if (swbotb == 3 .and. .not. legacy_state_binding) then
          call evaluate_resistive_bottom_boundary(boundary_conditions,state%h(NN),grid_z(NN), &
               grid_disnod(NN+1),state%kmean(NN+1),state%qbot,typed_bottom_conductance,typed_bottom_ok)

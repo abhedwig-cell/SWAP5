@@ -1,9 +1,8 @@
 # SCIENCE67: explicit one-volume water equation
 
 Prospective, not qualified or canonically admitted. The source baseline is the
-merged SCIENCE66 code M b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc; its final
-postimage CI/metadata closure is still pending. Reconcile that actual closure
-before any SCIENCE67 admission. Keep the existing SCIENCE66 owner sealed.
+merged SCIENCE66 code M b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc; its final postimage CI passed11 PR and5 canonical gates; four metadata records
+are admitted at a6d004f79569d1ad03f4cfca098b0cb319092ef2. Keep the existing SCIENCE66 owner sealed.
 
 ## Local residuals
 

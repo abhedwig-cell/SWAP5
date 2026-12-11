@@ -1,8 +1,8 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE67",
   "baseline_merged_code": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
-  "status": "ACTUAL_N1_COUNTEREXAMPLE_RETAINED_CORRECTION_PROSPECTIVE",
-  "predecessor_final_postimage_CI_and_metadata_pending": true,
+  "status": "NARROW_ROW_ASSEMBLY_CORRECTION_PERSISTED_TESTS_PENDING",
+  "predecessor_final_postimage_CI_and_metadata_pending": false,
   "root_task_active": true,
   "actual_unchanged_counterexample_data": "d7a5747af930023a8417944abb6dc72d14475813",
   "actual_unchanged_production_source": "b6dd6ddb11b0ac8096c2dbd33f771d6e4cf4ffdc",
@@ -11,7 +11,7 @@
   "actual_missing_inflow_kg_m2": "0.100000000000000004792173602385929598312941379845142364501953125000",
   "actual_native_equation_residual_kg_m2": "0",
   "strict_observer66_correctly_refuses": true,
-  "implemented": false,
+  "implemented": true,
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
@@ -21,5 +21,6 @@
   "universal_private_rollback_qualified": false,
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
-  "next_safe_step": "Persist exact inverse row-assembly correction and current diagnostic recipe before local checked O0. Preserve old negative bytes; select only affected one-cell and N2 preservation gates. Reconcile actual66 admission before shared integration changes."
+  "next_safe_step": "Persist exact inverse row-assembly correction and current diagnostic recipe before local checked O0. Preserve old negative bytes; select only affected one-cell and N2 preservation gates. Reconcile actual66 admission before shared integration changes.",
+  "baseline_canonical_metadata": "a6d004f79569d1ad03f4cfca098b0cb319092ef2"
 }
