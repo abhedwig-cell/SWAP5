@@ -1,8 +1,8 @@
 # SCIENCE66: original warm-column transport and energy seam
 
 Current local result: checked O0/O2 N2,N4,N34 full-energy and own-state gates
-pass; four-host/optimization native qualification and canonical admission are
-pending. See LOCAL_RESULT_V1.json, LOCAL_WARM_CUSTODY.json and STATUS.json.
+pass; Windows/Ubuntu O0/O2 original-artifact independent qualification also
+passes. Canonical admission is pending. See LOCAL_RESULT_V1.json, LOCAL_WARM_CUSTODY.json and STATUS.json.
 The design below started prospectively at baseline2083ea288626197d2f3f615e3224aa5aa1ec5709, which
 contains actual code65 admission fd8174298fc92c1516a0ddbfb6c0a9dead6c93ef
 and exactly four metadata records. Preserve that complete admitted source and its
