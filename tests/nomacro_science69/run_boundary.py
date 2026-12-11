@@ -13,7 +13,7 @@ def main(output,opt,cache):
     for label,(flux,heat) in CASES.items():
         target=output/label;target.mkdir();report={**original,'events':[],'boundary_case':dict(label=label,flux_cm_day=flux,heat_in_J_m2=heat),'status':'RUNNING'}
         for name in ['joint66.exe','original-warm34.bits']:shutil.copyfile(output/'zero'/name,target/name)
-        exe=target/'joint66.exe';assert H(exe.read_bytes())==report['executable_sha256']
+        exe=output/'zero/joint66.exe';assert H(exe.read_bytes())==report['executable_sha256']
         def save():(target/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
         save()
         for grid in report['grids']:

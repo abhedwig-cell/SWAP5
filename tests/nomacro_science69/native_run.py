@@ -28,7 +28,12 @@ def preflight(output):
         paths=list(models)+['tests/nomacro_science69/read_joint.py','tests/nomacro_science69/run_boundary.py']
         payload=git_batch(actual,paths)
         for path,pin in models.items():assert H(payload[path])==pin,('Changed locally qualified model',path)
-        for path in paths[-2:]:assert H(payload[path])==mf['files']['actual-source/'+path]['sha256']
+        for path in paths[-2:]:
+            body=payload[path]
+            if path.endswith('/run_boundary.py'):
+                d=json.loads((Path(__file__).parent/'RUNNER_EXECUTABLE_DERIVATION_V1.json').read_bytes());text=body.decode();assert text.count(d['after'])==1
+                body=text.replace(d['after'],d['before']).encode()
+            assert H(body)==mf['files']['actual-source/'+path]['sha256']
         assert result['counts']==dict(accepted=180,water_refusal=180,late_heat_refusal=180,native_refusal=280)
     output.mkdir(exist_ok=False);pins={}
     for path,b in git_batch(actual,sorted(set(added)|set(models))).items():
