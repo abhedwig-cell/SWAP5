@@ -40,33 +40,38 @@ def native_water():
     return dict(status=r['status'],data='d3315ef14c0979bf728ff2824d1111c64f04634a',actual_native_actor=r['actual_native_actor'],actual_reader=r['actual_reader'],actual_receipts=24,specific_refusals=144,actual_one_Newton_refusals=24,whole_SWAP_energy_qualified=False)
 
 def native_joint():
-    z,mf=archive('d65e156ab1fa7c5c5dd113460f10b7c6486f4cec','integration/nomacro-science65/RAW/SCIENCE65_NATIVE_JOINT_WARM_INDEPENDENT_READ_V1.zip','47c1cbf36ad1334beeed09f74d84fe8a0f7070cb20a3771fa87a22e379050be2')
-    r=json.loads(z.read(mf['files']['INDEPENDENT_NATIVE_JOINT_WARM65.json']['member']))
-    actor='6ecc311e956673f289f594b1d379f7d93b637c24';reader='9bb1c454682348302b5182379bbd72c0973014f0'
-    assert r['actual_native_actor']==actor and r['actual_reader']==reader and r['native_four_joint_warm_qualified'] and mf['native_four_joint_warm_qualified']
+    z,mf=archive('923c146551f8798ce6ec3ca636cfde21d38cb2df','integration/nomacro-science65/RAW/SCIENCE65_NATIVE_FIXED_HISTORY_INDEPENDENT_READ_V2.zip','ed3fdf3725eedd5ee376ef57ab78876f62b9d802fcde9f87fa36851f60db1dd6')
+    r=json.loads(z.read(mf['files']['INDEPENDENT_NATIVE_FIXED_HISTORY65_V2.json']['member']))
+    actor='0bedc39b2ae69c76668138f270751f4e44bdab47';reader='501fb9938d9aac65014afb15f49085b6c0a6c9ed'
+    assert r['actual_native_actor']==actor and r['actual_reader']==reader and r['native_fixed_history_joint_four_qualified'] and mf['native_fixed_history_joint_four_qualified']
     assert r['actual_accepted_intervals']==36 and r['actual_water_refusals']==36 and r['actual_late_heat_refusals']==36
     assert r['actual_component_processes']==8 and r['actual_full_parent_native_bytes']==816 and r['all_four_own_full_cold_continuations_exact'] and r['all_actual_refusal_beforeimages_exact']
     assert not r['whole_SWAP_energy_qualified'] and r['historical_scientific_equivalence']=='NOT_QUALIFIED'
+    assert r['context_fixed_origins_and_shared_exterior_exact'] and r['all_twelve_actual_native_attempted_after_frames_each_route']
+    assert r['actual_native_refusals_with_full_attempt_and_after']==48
+    counter,cm=archive('88dec0d18359653f12b08fbdc7bc99c6213cd585','integration/nomacro-science65/RAW/SCIENCE65_COHERENT_NATIVE_HISTORY_COUNTEREXAMPLE_V1.zip','e71bb6dd3d922b72bd503b14d2431c3193be91dd913c4ef47599102032b97693')
+    assert cm['whole_import_history_contract_counterexample'] and cm['actual_component_processes']==1 and cm['original_v1_native_pass_and_six_isolated_refusal_roles_preserved']
     c=r['original_HTTP_custody'];raw=git('show',c['data']+':'+c['path']);assert len(raw)==c['bytes'] and H(raw)==c['sha256']
     outer=zipfile.ZipFile(io.BytesIO(raw));assert outer.testzip() is None;original=json.loads(outer.read('MANIFEST.json'))
     runs=json.loads(outer.read('ORIGINAL_RUNS65.json'))['workflow_runs'];jobs=json.loads(outer.read('ORIGINAL_JOBS65.json'))['jobs']
-    assert len(runs)==1 and runs[0]['id']==48711754596 and runs[0]['status']=='completed' and runs[0]['conclusion']=='success'
-    assert len(jobs)==4 and all(j['run_id']==48711754596 and j['status']=='completed' and j['conclusion']=='success' for j in jobs)
-    methods=json.loads(blob(actor,'tests/nomacro_science65/JOINT_READER_SOURCE_PATHS.json'))
+    assert len(runs)==1 and runs[0]['id']==48717700030 and runs[0]['status']=='completed' and runs[0]['conclusion']=='success'
+    assert len(jobs)==4 and all(j['run_id']==48717700030 and j['status']=='completed' and j['conclusion']=='success' for j in jobs)
+    methods=json.loads(blob(actor,'tests/nomacro_science65/JOINT_V2_READER_SOURCE_PATHS.json'))
     for p in methods:assert blob('HEAD',p)==blob(actor,p)==blob(reader,p)
     for route in r['routes']:
         a=route['artifact'];name=str(a['id'])+'.zip';entry=original['files'][name];body=outer.read(name)
         assert a==entry['original_artifact'] and len(body)==a['size_in_bytes'] and H(body)==a['digest'][7:]==entry['sha256'] and a['workflow_run']['head_sha']==actor
         inner=zipfile.ZipFile(io.BytesIO(body));assert inner.testzip() is None
         for path,pin in entry['member_sha256'].items():b=inner.read(path);assert len(b)==pin['bytes'] and H(b)==pin['sha256']
-        source=json.loads(inner.read('JOINT_SOURCE65.json'));assert source['actual_source']==actor and source['all_old_source_entries_literal']
+        source=json.loads(inner.read('JOINT_V2_SOURCE65.json'));assert source['actual_source']==actor and source['all_old_source_entries_literal_after_four_dispatch_inverses']
         for path,pin in source['source_snapshot_sha256'].items():
             b=inner.read('SOURCE_SNAPSHOT/'+path);assert b==blob(actor,path) and H(b)==pin
-        current=copy.deepcopy(route['report']);past=json.loads(inner.read('JOINT_PRODUCER_READ65.json'))
+        current=copy.deepcopy(route['report']);past=json.loads(inner.read('JOINT_V2_PRODUCER_READ65.json'))
         assert current.pop('actual_reader')==reader and past.pop('actual_reader')==actor and current==past
-        assert current['reader_source_frozen_during_read'] and current['counts']==dict(accepted=9,water_refusal=9,late_heat_refusal=9,native_refusal=6)
-    return dict(status=r['status'],data='d65e156ab1fa7c5c5dd113460f10b7c6486f4cec',actual_native_actor=actor,actual_reader=reader,
+        assert current['reader_source_frozen_during_read'] and current['counts']==dict(accepted=9,water_refusal=9,late_heat_refusal=9,native_refusal=12)
+    return dict(status=r['status'],data='923c146551f8798ce6ec3ca636cfde21d38cb2df',actual_native_actor=actor,actual_reader=reader,
                 actual_component_processes=8,actual_accepted_intervals=36,actual_water_refusals=36,actual_late_heat_refusals=36,
-                source_asserted_invalid_native_refusals=24,all_four_own_full_cold_exact=True,all_actual_refusal_beforeimages_exact=True,
+                actual_native_refusals_with_full_attempt_and_after=48,all_four_own_full_cold_exact=True,all_actual_refusal_beforeimages_exact=True,
+                context_fixed_origins_and_shared_exterior_exact=True,all_twelve_attempted_and_after_frames_each_route=True,original_counterexample_preserved=True,
                 actual_full_parent_native_bytes=816,current_model_and_reader_match_actual_qualified_dependencies=True,
                 whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED')

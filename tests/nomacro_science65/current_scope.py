@@ -3,7 +3,7 @@ import hashlib,json,os,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE='a77385e17a9a30e57cb3c63fff2516af19e13270'
-PINS=[BASE,'70b343635aa74af8e768162da32197002822620b','e827bfe095af5a23f153b8b7cfe357b9d84c063f','94e1461c26f1b582261bc5c1f991c4ab5ef3c8a3',
+PINS=['0bedc39b2ae69c76668138f270751f4e44bdab47', '501fb9938d9aac65014afb15f49085b6c0a6c9ed', '923c146551f8798ce6ec3ca636cfde21d38cb2df', 'd0715957fe20234c8bdc0c6d9e4b1825422b1de5', '1c22072a155c2392d136eabf1902944df46742ee', '88dec0d18359653f12b08fbdc7bc99c6213cd585']+[BASE,'70b343635aa74af8e768162da32197002822620b','e827bfe095af5a23f153b8b7cfe357b9d84c063f','94e1461c26f1b582261bc5c1f991c4ab5ef3c8a3',
  '62b9dc5f1bad9ed9462d554e54a17d3b13f6cffb','3f429928ab4c6093b6e14d6321002f391bff6d84',
  'f1b59d90c493c61a8b9f51805abe0e6f738a67f9','5956e23a945a873ea3168e486e6bba02565209ee',
  'd3315ef14c0979bf728ff2824d1111c64f04634a','e8eba021acf674d5b1ad4812777203b2eb350567','41aa76d849873e66722cb1a592d5ea4d117f987e',
@@ -27,7 +27,7 @@ def validate(current,read):
                 raw=insertion.encode();assert body.count(raw)==1,('Missing/duplicated owner arm',path);body=body.replace(raw,b'',1)
             assert body==blob(BASE,path),('Changed original shared body',path)
     added=sorted(set(current)-set(old))
-    for path in added:assert path.startswith(('tests/nomacro_science65/','integration/nomacro-science65/')) or path in ['src/process/mod_water_energy_packet65.f90','src/process/mod_joint_water_energy65.f90','.github/workflows/nomacro-science65.yml','.github/workflows/nomacro-science65-joint.yml'],path
+    for path in added:assert path.startswith(('tests/nomacro_science65/','integration/nomacro-science65/')) or path in ['src/process/mod_water_energy_packet65.f90','src/process/mod_joint_water_energy65.f90','.github/workflows/nomacro-science65.yml','.github/workflows/nomacro-science65-joint.yml','.github/workflows/nomacro-science65-joint-v2.yml'],path
     assert {'src/process/mod_water_energy_packet65.f90','src/process/mod_joint_water_energy65.f90'}.issubset(added)
     for path,row in contract['immutable_current_dependencies'].items():
         body=read(path);oid=hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest()

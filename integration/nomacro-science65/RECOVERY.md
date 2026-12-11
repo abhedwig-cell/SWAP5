@@ -31,3 +31,17 @@ Keep three separate judgements: local residue, full energy, internal rollback.
 The full warm energy and own internal rollback are qualified locally and on the
 four actual native joint routes. Whole SWAP energy and universal crop/private
 rollback remain unqualified. SWTILL1+SWBOTB9 is never selected.
+
+Current scientific version: FIXED_CONTEXT_ORIGIN_SHARED_EXTERIOR_V2.
+Before source admission an actual original V1 cold executable accepted coherent
+parent origin+1/exterior-1 history. That negative finding is retained in
+88dec0d18359653f12b08fbdc7bc99c6213cd585, without rewriting prior positive roles.
+The V2 parent binds origins to immutable context and exterior to the actual child;
+all twelve complete attempted/after frames refuse atomically per native route.
+The four actual V2 routes (run48717700030) have been independently read from
+original HTTP:36accepted,36water refusals,36lateheat refusals,48native refusals,
+full816-byte own cold exact. NATIVE_FIXED_HISTORY_CUSTODY_V2.json is current.
+V1 NATIVE_JOINT_CUSTODY.json remains historical, not current history admission.
+All132 prior valid native frames preserve physical/ledger bytes except the three
+declared context IDs; V2 O0/O2 all90native frames are exact. These are isolated
+opt-in warm N2 capabilities; no normal CLI/default B1 activation is selected.

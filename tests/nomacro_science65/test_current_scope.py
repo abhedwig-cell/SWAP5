@@ -16,7 +16,7 @@ for path,rows in contract['shared_inverse_insertions'].items():
     body=blob('HEAD',path).replace(rows[0].encode(),b'',1)
     oid=hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest();bad=dict(current);bad[path]=current[path].rsplit(' ',1)[0]+' '+oid
     refuses(bad,lambda p:body if p==path else blob('HEAD',p))
-for path in ['src/process/mod_joint_water_energy65.f90','tests/nomacro_science65/read_joint.py']:
+for path in ['src/process/mod_joint_water_energy65.f90','tests/nomacro_science65/read_joint_v2.py']:
     body=blob('HEAD',path)+b'\nUNDECLARED_ACTUAL_MODEL_OR_READER_DRIFT\n'
     oid=hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest();bad=dict(current);bad[path]='100644 blob '+oid
     refuses(bad,lambda p:body if p==path else blob('HEAD',p))
