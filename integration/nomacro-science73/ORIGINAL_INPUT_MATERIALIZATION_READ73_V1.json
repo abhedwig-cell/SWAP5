@@ -1,0 +1,136 @@
+{
+  "status": "EXACT_ORIGINAL_VERIFICATION_INPUT_MEMBERS_READ_FROM_RETAINED_GIT_PARTS",
+  "actual_reader": "b67102bee38446fb86960339b028af297591523f",
+  "locator": {
+    "data": "bbad2b6a9faa629100659407421f292c31e3dadb",
+    "index": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.parts.json",
+    "index_sha256": "231cff84cbce4633d6a597dc7de42603244addccb1a5070655870f72b85052dd",
+    "whole_raw_sha256": "836f5f2b11e8cc3ab1182cd70b0df355e6163d52c73a41a5fd0052dd3e3a9f6d",
+    "original_HTTP_member": "original-http/16373130052.zip",
+    "original_HTTP_sha256": "5f7d4e86d0a381563f48e2ddd3189ab486e24a8624e242dec9195f874ba74d86",
+    "member": "scenario/case/swap.swp",
+    "member_sha256": "e4fb626fbdd7bdd5fcf98d3e25b515799bcf9f0ada783cc5e662303de80793d5",
+    "role": "Byte-identical original manufactured verification input, not a new field dataset",
+    "retained_original_input_members": [
+      "scenario/case/283.met",
+      "scenario/case/control_plot.inp",
+      "scenario/case/grass.crp",
+      "scenario/case/maize.crp",
+      "scenario/case/plot_swap.cmd",
+      "scenario/case/potato.crp",
+      "scenario/case/run_swap.cmd",
+      "scenario/case/swap.dra",
+      "scenario/case/swap.swp"
+    ],
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "archive_parts": [
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part000",
+      "bytes": 8388608,
+      "sha256": "1bf3cde46c22e6c1f6f935a68fdaa38250f5b45f52f5980a2dde019da157d29d"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part001",
+      "bytes": 8388608,
+      "sha256": "9bf59d13e4b605a1ce97931ad09cb02371362cadae955164a66176313586e498"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part002",
+      "bytes": 8388608,
+      "sha256": "2204cd7014328306a505dcb7a1ebbda6fa411820a72fa618fc4dbdb2231847ae"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part003",
+      "bytes": 8388608,
+      "sha256": "afb7740deb2bb2ea62f6e2c22f771ce956c2a9227d10496f2c8c7662824e7b74"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part004",
+      "bytes": 8388608,
+      "sha256": "57af6cc5a74f01aabafa8442dffbac433ec71cc358427b52abcd5bacf38f9a4a"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part005",
+      "bytes": 8388608,
+      "sha256": "4a2d71ca9173ff8cc193a62b8836af5f68ce8c599264782a09cac1a5c3ea36c0"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part006",
+      "bytes": 8388608,
+      "sha256": "fb3d02d4ea245b648fe29375ad5bb3cb1c14ac03216cbf85324a51905b627652"
+    },
+    {
+      "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.part007",
+      "bytes": 1865651,
+      "sha256": "9536d49061b2cb69fc4347161a31da3fd0674a552057e467317f900eb5eae16e"
+    }
+  ],
+  "whole_archive_sha256": "836f5f2b11e8cc3ab1182cd70b0df355e6163d52c73a41a5fd0052dd3e3a9f6d",
+  "original_HTTP_sha256": "5f7d4e86d0a381563f48e2ddd3189ab486e24a8624e242dec9195f874ba74d86",
+  "members": {
+    "scenario/case/283.met": {
+      "bytes": 70724,
+      "sha256": "567d9c69a31211843809a6b130208ab5b3ab992eea724ce76ba46ed70301fa2c",
+      "original_HTTP_member": "scenario/case/283.met",
+      "cache_relative_path": "scenario/case/283.met"
+    },
+    "scenario/case/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+      "original_HTTP_member": "scenario/case/control_plot.inp",
+      "cache_relative_path": "scenario/case/control_plot.inp"
+    },
+    "scenario/case/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+      "original_HTTP_member": "scenario/case/grass.crp",
+      "cache_relative_path": "scenario/case/grass.crp"
+    },
+    "scenario/case/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+      "original_HTTP_member": "scenario/case/maize.crp",
+      "cache_relative_path": "scenario/case/maize.crp"
+    },
+    "scenario/case/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+      "original_HTTP_member": "scenario/case/plot_swap.cmd",
+      "cache_relative_path": "scenario/case/plot_swap.cmd"
+    },
+    "scenario/case/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+      "original_HTTP_member": "scenario/case/potato.crp",
+      "cache_relative_path": "scenario/case/potato.crp"
+    },
+    "scenario/case/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+      "original_HTTP_member": "scenario/case/run_swap.cmd",
+      "cache_relative_path": "scenario/case/run_swap.cmd"
+    },
+    "scenario/case/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+      "original_HTTP_member": "scenario/case/swap.dra",
+      "cache_relative_path": "scenario/case/swap.dra"
+    },
+    "scenario/case/swap.swp": {
+      "bytes": 36104,
+      "sha256": "e4fb626fbdd7bdd5fcf98d3e25b515799bcf9f0ada783cc5e662303de80793d5",
+      "original_HTTP_member": "scenario/case/swap.swp",
+      "cache_relative_path": "scenario/case/swap.swp"
+    }
+  },
+  "role": "Original manufactured verification input, not a new field dataset. No inferred/fitted texture fraction or pressure.",
+  "decoder": "Actual Git blob parts in ordered index, whole SHA256/ZIP CRC, original nested HTTP SHA256/CRC, exact input member bytes. Only small source inputs materialized in a separately registered temporary cache.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "old_closed_owner_executed": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
