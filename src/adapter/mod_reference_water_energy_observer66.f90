@@ -8,12 +8,13 @@ module mod_reference_water_energy_observer66
  use mod_b110_default_mvg_provider,only:b110_default_mvg_provider_t
  use mod_b110_source_sink_provider,only:b110_source_sink_provider_t
  use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
+ use mod_b110_root_sink_provider,only:b110_root_sink_provider_t
  use mod_water_energy_observation66
  implicit none
  private
  real(real128),parameter::MASS_LIMIT=1e-12_real128
 
- public::observe_reference_water_energy66
+ public::observe_reference_water_energy66,observe_reference_water_energy70
 contains
  subroutine observe_reference_water_energy66(q,r,w,packet,status)
   type(soil_water_solve_request_t),intent(in)::q
@@ -21,6 +22,23 @@ contains
   type(reference_richards_legacy_workspace_t),intent(in)::w
   type(water_energy_packet66_t),intent(out)::packet
   integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.false.)
+ end subroutine
+ subroutine observe_reference_water_energy70(q,r,w,packet,status)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.true.)
+ end subroutine
+ subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  integer,intent(out)::status
+  logical,intent(in)::allow_ports
   type(water_energy_packet66_t)::p
   integer::n,i
   real(real128)::storage,transport
@@ -33,7 +51,8 @@ contains
   if(q%numerical%conductivity_implicit_mode/=0.or.q%numerical%reuse_trial_head)return
   if(q%numerical%consistent_provider_conductivity.or.q%numerical%picard_conductivity_iteration.or. &
      q%numerical%conductivity_mean_method/=1)return
-  if(associated(q%evaluation%root_sink).or.associated(q%evaluation%macropore))return
+  if(associated(q%evaluation%macropore))return
+  if(.not.allow_ports.and.associated(q%evaluation%root_sink))return
   if(.not.associated(q%evaluation%constitutive).or..not.associated(q%evaluation%source_sink).or. &
      .not.associated(q%evaluation%top_boundary))return
   select type(hyd=>q%evaluation%constitutive)
@@ -53,6 +72,17 @@ contains
   class default
    return
   end select
+  if(associated(q%evaluation%root_sink))then
+   select type(root=>q%evaluation%root_sink)
+   type is(b110_root_sink_provider_t)
+    if(root%active_nodes/=n.or..not.associated(root%root_extraction_sink))return
+    if(size(root%root_extraction_sink)/=n)return
+    if(any(.not.ieee_is_finite(root%root_extraction_sink)))return
+    if(any(root%root_extraction_sink<0d0))return
+   class default
+    return
+   end select
+  endif
   select type(top=>q%evaluation%top_boundary)
   type is(fixed_flux_top_boundary_provider_t)
   class default
@@ -85,7 +115,23 @@ contains
     q%base_state%water_content,r%candidate_state%water_content,r%top_flux,r%bottom_flux, &
     w%state_binding%kmean,w%richards%head_gradient(2:n),w%richards%residual(1:n), &
     w%richards%source(1:n),w%richards%sink(1:n)])))return
-  if(any(w%richards%source(1:n)/=0d0).or.any(w%richards%sink(1:n)/=0d0))return
+  if(.not.allow_ports)then
+   if(any(w%richards%source(1:n)/=0d0).or.any(w%richards%sink(1:n)/=0d0))return
+  else
+   if(any(w%richards%source(1:n)<0d0).or.any(w%richards%sink(1:n)<0d0))return
+   allocate(p%root_sink_kg_m2(n));p%root_sink_kg_m2=0
+   if(associated(q%evaluation%root_sink))then
+    if(.not.allocated(w%richards%provider_root_sink))return
+    if(size(w%richards%provider_root_sink)<n)return
+    if(any(.not.ieee_is_finite(w%richards%provider_root_sink(1:n))))return
+    if(any(w%richards%provider_root_sink(1:n)<0d0))return
+    select type(root=>q%evaluation%root_sink)
+    type is(b110_root_sink_provider_t)
+     if(any(w%richards%provider_root_sink(1:n)/=root%root_extraction_sink))return
+    end select
+    p%root_sink_kg_m2=10d0*q%step_duration*w%richards%provider_root_sink(1:n)
+   endif
+  endif
   p%dt_day=q%step_duration;p%head_start_cm=q%base_state%pressure_head;p%head_end_cm=r%candidate_state%pressure_head
   p%theta_start=q%base_state%water_content;p%theta_end=r%candidate_state%water_content;p%dz_cm=q%parameters%dz
   p%actual_kmean_cm_day=w%state_binding%kmean;p%actual_head_gradient=w%richards%head_gradient(2:n)
@@ -97,6 +143,7 @@ contains
   enddo
   p%source_kg_m2=10d0*q%step_duration*w%richards%source(1:n)
   p%sink_kg_m2=10d0*q%step_duration*w%richards%sink(1:n)
+  if(allow_ports)p%sink_kg_m2=p%sink_kg_m2+p%root_sink_kg_m2
   if(any(.not.ieee_is_finite(p%face_kg_m2)))return
   do i=1,n
    storage=10*real(p%dz_cm(i),real128)*(real(p%theta_end(i),real128)-real(p%theta_start(i),real128))
