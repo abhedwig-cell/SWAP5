@@ -1,13 +1,13 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE72",
   "baseline": "3c265388d65cae38da91706463fcf58b101875df",
-  "status": "QUALIFIED_BOUNDED_ORIGINAL34_ROBIN_ENERGY_AND_AFFECTED_PRESERVATION_SOURCE_OWNER_READY_TO_FREEZE",
+  "status": "SEALED_HISTORICAL_CANDIDATE_WITH_ACTUAL_BOUNDED_CANONICAL_CODE_ADMISSION_RECORDED",
   "contract": "BOTTOM_THERMAL_CONTACT_CONTRACT_V1.json",
   "physical_resource": "C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science72-bottom-contact-contract-audit-v1",
   "implemented": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "separate_judgements": {
     "local_residues": "QUALIFIED_SELECTED_ORIGINAL34_AND_DECLARED_FORWARD_CONTROLS_O0_O2",
     "full_energy": "QUALIFIED_SELECTED_SOIL_GAS_BARE_SURFACE_ROBIN_EXTERIOR_ONLY",
@@ -20,7 +20,7 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Freeze actual source/evidence candidate, then current sealed owner and source/MC gates. Draft PR against actual3927 canonical, genuine S and C/S/M validation; hard guard observed exit0 in a separate prior call before merge. No model periods repeated.",
+  "next_safe_step": "Continue on a new explicitly scoped scientific frontier after metadata closure. Warm B1 thermal material/transport ownership, cold/water composition and real plant/crop private state remain distinct necessary contracts. Reuse unchanged actual-actor evidence, preserve fixed budgets and exclude SWTILL1/SWBOTB9. Never execute this sealed owner on a changed physical source postimage.",
   "source_derivation": "tests/nomacro_science72/SOURCE_DERIVATION_V1.json",
   "current_source_guard": "tests/nomacro_science72/current_scope.py",
   "source_guard_actual_passed_actor": "4accdc4d9034586fd02f111f9c70057df706f761",
@@ -84,6 +84,16 @@
       "native_selected_physical_energy_and_own_rollback_qualified": true,
       "whole_frame_cross_optimization_bitwise_qualified": false,
       "whole_SWAP_energy_qualified": false
+    },
+    "CODE_ADMISSION_CUSTODY_V1.json": {
+      "data": "f01b33b2c1d1e334e2d0b4027a0236a41a535061",
+      "ref": "refs/heads/codex/nomacro-science72-code-admission-data",
+      "path": "integration/nomacro-science72/AUDIT/SCIENCE72_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 173377,
+      "sha256": "067d1659c647313e4cae8269d25998595e51ff862ab995ebd7f86e5361c38214",
+      "logical_files": 59,
+      "all_actual_Git_and_original_CI_inner_report_bytes_read_back": true,
+      "whole_SWAP_energy_qualified": false
     }
   },
   "recovery_recipe": "Read each retained archive MANIFEST.json; local rows bodies/<SHA256>, external rows exact data/path/member with independently verified bytes/hash. Materialize only a separately registered temporary cache; no broad restoration. Scientific roles unchanged. Original inner64 coupling refusal and source71 Windows SIGSEGV remain original failures. No general equivalence claim.",
@@ -100,5 +110,25 @@
   "runtime_robustness_qualified": false,
   "current_composed_owner": "tests/nomacro_science72/verify.py",
   "shared_dispatch_inverses": 4,
-  "source_mutation_controls": 6
+  "source_mutation_controls": 6,
+  "actual_code_M": "bf7d89368851c25450c423138c922de57dbbbe82",
+  "actual_code_PR": 2022,
+  "actual_code_tree": "1d31d2f1d672c5a9850c6542dd8303877fde1aef",
+  "actual_code_science_seal": "91700b8897da6217a8b818def78ebc075d637206",
+  "actual_code_admission_custody": {
+    "data": "f01b33b2c1d1e334e2d0b4027a0236a41a535061",
+    "ref": "refs/heads/codex/nomacro-science72-code-admission-data",
+    "path": "integration/nomacro-science72/AUDIT/SCIENCE72_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 173377,
+    "sha256": "067d1659c647313e4cae8269d25998595e51ff862ab995ebd7f86e5361c38214",
+    "logical_files": 59,
+    "all_actual_Git_and_original_CI_inner_report_bytes_read_back": true,
+    "whole_SWAP_energy_qualified": false
+  },
+  "native_selected_domain": "Original34 warm interval513 through explicit Robin contact; four native host/optimization actors with own post-refusal retry/pristine cold equality. Separate original71 completed component/trajectory evidence retained at original actors.",
+  "original71_failed_Windows_O2_job_still_failure": true,
+  "original71_runtime_failure_cause": "UNRESOLVED_NOT_REPRODUCED",
+  "three_original_sanitizer_compiler_censors_still_censored": true,
+  "native72_Ubuntu_O2_pressure_head_one_ulp_difference_preserved": true,
+  "general_release_ready": false
 }
