@@ -83,7 +83,7 @@ program joint_driver71
    do j=1,n
     associate(m=>p%soil%material(j))
      m%soil%known=.true.;m%soil%owner=p%owner
-     m%soil%theta_r=coeff(1);m%soil%theta_s=coeff(2);m%soil%alpha=coeff(4)
+     m%soil%theta_r=coeff(1);m%soil%theta_s=coeff(2);m%soil%alpha=100d0*coeff(4)
      m%soil%n=coeff(6);m%soil%m=coeff(7);m%soil%psi0=0
      m%soil%rho=1000;m%soil%dz=depth(j)/100;m%soil%tm=273.15d0;m%soil%g=9.81d0
      m%soil%latent=333580;m%soil%water_cp=4180;m%soil%ice_cp=2100

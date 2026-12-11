@@ -55,7 +55,9 @@ def main(output,opt,cache,retained_compiler=None):
         def member(name):
             row=mf['files'][name];body=archive.read(row['member']);assert H(body)==row['sha256'] and len(body)==row['bytes'];return body
         original_build=member('original-failed-build/compiled/BUILD.json');old=json.loads(original_build)
-        assert old['status']=='FAILED_model_N2' and old['model_source_sha256']==models
+        assert old['status']=='FAILED_model_N2' and list(old['model_source_sha256'])==list(models)
+        changed=[path for path in models if old['model_source_sha256'][path]!=models[path]]
+        assert changed in [[],['tests/nomacro_science71/joint_driver71.f90']]
         assert old['compiler_sha256']==report['compiler_sha256']
         plain=lambda opts:[f for f in opts if not f.startswith(('-J','-I'))]
         assert plain(old['flags'])==plain(flags)
@@ -66,8 +68,26 @@ def main(output,opt,cache,retained_compiler=None):
         report['retained_compiler_custody']=pin
         report['executable_sha256']=H(body)
         report['actual_current_compiles']=0;report['actual_current_links']=0
-        report['reused_successful_compile_closure_files']=len(units)
+        report['reused_successful_compile_closure_files']=len(units)-len(changed)
         report['original_failed_physical_run_still_failed']=True;save()
+        if changed:
+            # Only the test driver's declared SI material conversion changed;
+            # all 37 real production/core compiler products stay exact.
+            for name in mf['files']:
+                if name.startswith('original-failed-build/compiled/') and name.lower().endswith(('.mod','.smod')):
+                    (output/Path(name).name).write_bytes(member(name))
+            objects=[]
+            for i,(path,source) in enumerate(zip(units,paths)):
+                obj=output/(str(i)+'.o')
+                if source in changed:
+                    run([fc,*flags,'-c',path,'-o',obj],'compile'+str(i))
+                else:
+                    body=member('original-failed-build/compiled/'+str(i)+'.o');obj.write_bytes(body)
+                    report['reused_objects'][source]=dict(object_sha256=H(body),source_sha256=models[source],retained_data=pin['data'],original_source=old['actual_source'])
+                objects.append(obj);save()
+            run([fc,*flags,*objects,'-o',exe],'link')
+            report['executable_sha256']=H(exe.read_bytes())
+            report['actual_current_compiles']=len(changed);report['actual_current_links']=1;save()
     else:
         save();objects=[]
         for i,(path,source) in enumerate(zip(units,paths)):
