@@ -4,8 +4,11 @@ module mod_surface_gas_energy63
  use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_phase_energy13
+ use mod_bottom_thermal_contact72,only:bottom_thermal_contact72_t,valid_bottom_thermal_contact72
  use mod_pure_water_phase31
  use mod_open_water_phase33
+ use mod_surface_water_observation71
+ use mod_surface_port_energy71
  use mod_atmosphere_phase_soil39,only:atmosphere39_forcing_t,query_atmosphere_heat39,AP39_OK
  use mod_soil_phase_inventory_binding56
  use mod_profile_gas_soil_energy62
@@ -57,6 +60,7 @@ module mod_surface_gas_energy63
  end type
  type,public::surface_gas63_numerics_t
   integer::max_iterations=64,max_bare_iterations=128
+  integer::max_surface_iterations=128
   real(real64)::relaxation=1
   type(profile_gas62_numerics_t)::soil
  end type
@@ -94,6 +98,10 @@ module mod_surface_gas_energy63
   type(profile_gas62_forcing_t)::active_soil
   type(phase_energy13_request_t)::soil_request
   type(soil_phase_binding56_result_t)::soil_binding
+  logical::actual_surface_water_used=.false.
+  integer::surface_scalar_evaluations=0
+  type(surface_water71_t)::actual_surface_water
+  type(surface_port_energy71_result_t)::surface_port
  end type
  type,public::surface_gas63_trial_t
   private
@@ -105,7 +113,8 @@ module mod_surface_gas_energy63
  public::inspect_surface_gas63,inspect_trial_surface_gas63,export_surface_gas63,import_surface_gas63
  public::surface_gas63_words,surface_gas63_cells
  public::observe_surface_gas63_child
- public::trial_surface_gas63_with_guess
+ public::trial_surface_gas63_with_guess,trial_surface_gas71
+ public::trial_surface_gas72_with_bottom_contact
 contains
  subroutine observe_surface_gas63_child(trial,child,status)
   type(surface_gas63_trial_t),intent(in)::trial
@@ -385,7 +394,89 @@ contains
   real(real64),intent(in)::guess_C
   call trial_surface_gas63_impl(c,s,interval,water,f,n,out,.true.,guess_C)
  end subroutine
- subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C)
+ subroutine trial_surface_gas71(c,s,interval,water,surface,f,n,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out)
+ end subroutine
+ subroutine trial_surface_gas72_with_bottom_contact(c,s,interval,water,surface,f,n,bottom72,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),intent(in)::bottom72
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
+ end subroutine
+ subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
+  type(surface_gas63_forcing_t)::active
+  real(real128)::limit,residual,scaled(7),actual(7),dt
+  logical::bare
+  out=surface_gas63_trial_t();out%observation%status=SG63_INPUT
+  if(present(bottom72))then
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+  endif
+  if(.not.c%ready.or..not.valid_state(c,s))return
+  if(c%ncells<2.or.c%p%retention/=0.or.c%p%seconds_per_time_unit/=86400)return
+  if(.not.surface%ready.or.surface%nodes/=c%ncells)return
+  if(n%max_surface_iterations<1.or.n%max_surface_iterations>256)return
+  if(any(.not.ieee_is_finite([interval%t0,interval%t1,surface%dt_day,surface%pond0_cm,surface%pond1_cm, &
+   surface%qtop_cm_day,surface%rain_cm_day,surface%bare_evaporation_cm_day,surface%pond_evaporation_cm_day, &
+   surface%runoff_cm,surface%pond0_kg_m2,surface%pond1_kg_m2,surface%rain_kg_m2,surface%infiltration_kg_m2, &
+   surface%bare_evaporation_kg_m2,surface%pond_evaporation_kg_m2,surface%runoff_kg_m2, &
+   f%rain,f%snow,f%sublimation,f%evaporation])))return
+  if(.not.ieee_is_finite(surface%surface_mass_residual_kg_m2))return
+  if(surface%dt_day<=0.or.surface%dt_day/=interval%t1-interval%t0)return
+  if(min(surface%pond0_cm,surface%pond1_cm,surface%rain_cm_day,surface%bare_evaporation_cm_day, &
+   surface%pond_evaporation_cm_day,surface%runoff_cm)<0)return
+  if(f%snow/=0.or.f%sublimation/=0.or.f%evaporation/=0)return
+  if(s%surface%water%ice/=0)return
+  if(s%surface%water%liquid>0.and.s%surface%water%temperature<=0)return
+  limit=real(PE_MASS_LIMIT,real128);dt=real(surface%dt_day,real128)
+  actual=real([surface%pond0_kg_m2,surface%pond1_kg_m2,surface%rain_kg_m2,surface%infiltration_kg_m2, &
+   surface%bare_evaporation_kg_m2,surface%pond_evaporation_kg_m2,surface%runoff_kg_m2],real128)
+  if(any(actual<0))return
+  scaled=10*[real(surface%pond0_cm,real128),real(surface%pond1_cm,real128),dt*real(surface%rain_cm_day,real128), &
+   dt*(real(surface%bare_evaporation_cm_day,real128)-real(surface%qtop_cm_day,real128)), &
+   dt*real(surface%bare_evaporation_cm_day,real128),dt*real(surface%pond_evaporation_cm_day,real128),real(surface%runoff_cm,real128)]
+  if(any(abs(actual-scaled)>limit))return
+  if(abs(actual(1)-real(s%surface%water%liquid,real128))>limit.or.abs(actual(3)-real(f%rain,real128))>limit)return
+  residual=10*(real(surface%pond1_cm,real128)-real(surface%pond0_cm,real128)) &
+   -10*dt*(real(surface%rain_cm_day,real128)-real(surface%bare_evaporation_cm_day,real128) &
+   -real(surface%pond_evaporation_cm_day,real128)+real(surface%qtop_cm_day,real128))+10*real(surface%runoff_cm,real128)
+  if(abs(residual)>limit.or.abs(residual-surface%surface_mass_residual_kg_m2)>limit)return
+  if(abs(actual(2)-actual(1)-actual(3)+actual(4)+actual(6)+actual(7))>limit)return
+  bare=surface%pond0_kg_m2==0.and.surface%rain_kg_m2==0
+  active=f;active%rain=surface%rain_kg_m2
+  if(active%rain==0)active%rain_temperature=0
+  active%snow_temperature=0
+  if(bare)then
+   if(any([surface%pond1_kg_m2,surface%infiltration_kg_m2,surface%pond_evaporation_kg_m2,surface%runoff_kg_m2]/=0))return
+   active%evaporation=surface%bare_evaporation_kg_m2
+  else
+   if(surface%bare_evaporation_kg_m2/=0)return
+  endif
+  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72)
+ end subroutine
+ subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -395,6 +486,9 @@ contains
   type(surface_gas63_trial_t),intent(out)::out
   logical,intent(in)::use_guess
   real(real64),intent(in)::guess_C
+  type(surface_water71_t),optional,intent(in)::surface71
+  type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
+  type(surface_port_energy71_result_t)::port71
   type(surface_gas63_trial_t)::v
   type(surface_gas63_observation_t)::obs
   type(atmosphere39_forcing_t)::a
@@ -420,8 +514,21 @@ contains
   if(.not.valid_state(c,s))return
   out%observation%status=SG63_INPUT
   if(.not.valid_input(c,s,interval,water,f,n))return
+  if(present(bottom72))then
+   if(.not.present(surface71))return
+   if(.not.valid_bottom_thermal_contact72(bottom72))return
+   ! Bound representability using this actual material's temperature domain.
+   ! The Robin law itself remains entirely inside the unchanged profile62.
+   if(abs(real(f%bottom_conduction,real128))+real(bottom72%conductance_J_m2_K,real128)* &
+    max(abs(real(bottom72%reservoir_temperature_C,real128)-real(c%p%soil%material(c%ncells)%soil%tmin,real128)), &
+        abs(real(bottom72%reservoir_temperature_C,real128)-real(c%p%soil%material(c%ncells)%soil%tmax,real128)))> &
+        real(huge(1d0),real128))return
+  endif
   call inspect_profile_gas62(c%soil,s%soil,ready,gen,clock,t0,mass,theta0,cell_ext,child_ext,origins)
   if(.not.ready)return
+  if(present(surface71))then
+   if(any(t0<=0))return
+  endif
   dt=(real(interval%t1,real128)-real(interval%t0,real128))*real(c%p%seconds_per_time_unit,real128)
   call atmosphere_forcing(c,f,dt,a)
   bare=s%surface%water%liquid==0.and.s%surface%water%ice==0.and.f%rain==0.and.f%snow==0
@@ -457,6 +564,21 @@ contains
     contact=real(c%p%surface_conductance,real128)*dt*(real(used,real128)-real(guess(1),real128))
     if(.not.ieee_is_finite(contact).or.abs(contact)>real(huge(1d0),real128))return
     contact64=real(contact,real64)
+   elseif(present(surface71))then
+    call trial_surface_port_energy71(c%p%surface,c%caloric_material,s%surface,surface71,a, &
+     c%p%surface_conductance,dt,guess(1),f%rain_temperature,f%rain_temperature_known,n%max_surface_iterations,port71)
+    out%observation%surface_port=port71
+    out%observation%actual_surface_water_used=.true.;out%observation%actual_surface_water=surface71
+    out%observation%surface_scalar_evaluations=out%observation%surface_scalar_evaluations+port71%evaluations
+    out%observation%phase_calls=out%observation%phase_calls+port71%phase_calls
+    out%observation%atmosphere_queries=out%observation%atmosphere_queries+port71%atmosphere_queries
+    out%observation%caloric_queries=out%observation%caloric_queries+port71%caloric_queries
+    if(port71%status/=SP71_OK.or..not.port71%available)then
+     out%observation%status=SG63_PHASE;return
+    endif
+    used=port71%temperature;qtop=surface71%infiltration_kg_m2
+    contact64=port71%contact_into_soil;atmos_used=port71%atmosphere;parts=port71%atmosphere_parts
+    obs%heat_rounding=port71%heat_rounding;obs%surface_port=port71
    else
     call query_atmosphere_heat39(a,surface_guess,.true.,atmos_used,parts,k)
     out%observation%atmosphere_queries=out%observation%atmosphere_queries+1
@@ -480,6 +602,10 @@ contains
     used=phase%heated%temperature;qtop=phase%liquid_export
     if(qtop>0.and.phase%liquid_export_t/=used)return
     obs%heat_rounding=real(phase_f%heat,real128)+real(contact64,real128)-atmos_used
+   endif
+   if(present(surface71))then
+    if(used<=0.or.used>c%p%surface%tmax)return
+    obs%actual_surface_water_used=.true.;obs%actual_surface_water=surface71
    endif
    sf=profile_gas62_forcing_t();sf%known=.true.;sf%conductance_known=.true.
    sf%owner=f%owner;sf%context=c%soil_id;sf%generation=interval%generation;sf%t0=interval%t0;sf%t1=interval%t1
@@ -505,6 +631,13 @@ contains
    sf%boundary_t(1,:)=[used,f%bottom_temperature];sf%boundary_known(1,:)=[.true.,f%bottom_temperature_known]
    sf%boundary_heat=[contact64,f%bottom_conduction];sf%boundary_heat_known=[.true.,f%bottom_conduction_known]
    sf%boundary_contact=0;sf%boundary_contact_known=.false.;sf%boundary_contact_t=0
+   if(present(bottom72))then
+    if(bottom72%conductance_J_m2_K>0)then
+     sf%boundary_contact(2)=bottom72%conductance_J_m2_K
+     sf%boundary_contact_t(2)=bottom72%reservoir_temperature_C
+     sf%boundary_contact_known(2)=.true.
+    endif
+   endif
    sf%conductance=real(real(c%p%interior_conductance,real128)*dt,real64)
    sf%heat=f%soil_heat;sf%heat_known=f%soil_heat_known
    call trial_profile_gas62(c%soil,s%soil,sf,n%soil,v%soil_trial)
@@ -520,6 +653,9 @@ contains
    endif
    call inspect_profile_gas62(c%soil,candidate_soil,ready,gen,clock,tnew,newmass,newtheta,cell_ext,child_ext,origins)
    if(.not.ready)return
+   if(present(surface71))then
+    if(any(tnew<=0))return
+   endif
    call observe_outer_advective_phase_energy13(request,top_adv,bottom_adv,k)
    out%observation%caloric_queries=out%observation%caloric_queries+1
    if(k/=PE_OK)then
@@ -543,6 +679,11 @@ contains
     call enthalpy(2,used,.true.,hv,k);if(k/=SG63_OK)return
     vapor=real(f%evaporation,real128)*hv
     obs%skin_residual=atmos_actual-real(contact64,real128)-vapor-top_adv
+   elseif(present(surface71))then
+    if(surface71%pond_evaporation_kg_m2>0)then
+     call enthalpy(2,used,.true.,hv,k);if(k/=SG63_OK)return
+     vapor=real(surface71%pond_evaporation_kg_m2,real128)*hv
+    endif
    elseif(phase%vapor_export>0)then
     call enthalpy(2,phase%vapor_export_t,.true.,hv,k);if(k/=SG63_OK)return
     vapor=real(phase%vapor_export,real128)*hv
@@ -556,10 +697,17 @@ contains
     ext=soil_exterior-real(contact64,real128)-top_adv+atmos_actual+precipitation-vapor
     mext=-real(water%bottom_face,real128)+sum(real(water%source_in,real128))-sum(real(water%source_out,real128)) &
      +real(f%rain,real128)+real(f%snow,real128)-real(f%sublimation,real128)-real(f%evaporation,real128)
+    if(present(surface71))then
+     call enthalpy(1,used,.true.,hv,k);if(k/=SG63_OK)return
+     ext=ext-real(surface71%runoff_kg_m2,real128)*hv
+     mext=mext-real(surface71%pond_evaporation_kg_m2,real128)-real(surface71%runoff_kg_m2,real128)
+    endif
     gext=sum(real(sf%source_in(2,:),real128))-sum(real(sf%source_out(2,:),real128))
     v%before=s;v%candidate=s;v%candidate%soil=candidate_soil
     if(bare)then
      v%candidate%surface=open_water33_state_t()
+    elseif(present(surface71))then
+     v%candidate%surface=port71%phase%candidate
     else
      v%candidate%surface=phase%candidate
     endif
@@ -577,6 +725,7 @@ contains
     obs%phase_status=out%observation%phase_status;obs%phase_stages=out%observation%phase_stages
     obs%soil_status=status;obs%soil_iterations=iterations;obs%soil_cell_status=cstatus;obs%parent_status=PE_OK
     obs%bare_evaluations=out%observation%bare_evaluations;obs%atmosphere_queries=out%observation%atmosphere_queries
+    obs%surface_scalar_evaluations=out%observation%surface_scalar_evaluations
     obs%caloric_queries=out%observation%caloric_queries;obs%surface_temperature_used=used;obs%liquid_face=qtop
     obs%liquid_donor_known=qtop/=0
     if(qtop>0)obs%liquid_donor_temperature=used

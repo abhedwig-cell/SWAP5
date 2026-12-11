@@ -1,0 +1,11 @@
+{
+  "baseline": "548431fc7ad24ae03388704686685a4eb3ff4087",
+  "path": "tests/nomacro_science71/read_trajectory.py",
+  "before": "features['incoming_lower']|=qbot<0;features['outgoing_lower']|=qbot>0",
+  "after": "features['incoming_lower']|=face[-1]<0;features['outgoing_lower']|=face[-1]>0",
+  "exact_single_replacement": true,
+  "reason": "Actual downward face is -10*dt*qbot. Incoming lower flow has negative downward face, not negative native qbot. Both signs were observed in prior accepted outputs; only feature labels were reversed, not fluxes or caloric computations.",
+  "physical_model_change": false,
+  "energy_or_mass_assertions_changed": false,
+  "new_model_runs_selected": false
+}

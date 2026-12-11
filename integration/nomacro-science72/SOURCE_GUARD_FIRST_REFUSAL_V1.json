@@ -1,0 +1,9 @@
+{
+  "actual_actor": "045f83286640a68f68d106af262594b91f99d4d2",
+  "status": "PURE_SOURCE_GUARD_PATH_REFUSAL",
+  "reason": "SRC is a Windows on-disk case alias; the actual tracked source path is src. No uppercase SRC tree exists at this Git postimage.",
+  "correction": "Compare app/reference/src/legacy trees, all other baseline entries except two declared inverses, and the complete actual default application compile closure. No assumption about an uppercase tracked tree.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "scientific_evidence_reclassified": false
+}
