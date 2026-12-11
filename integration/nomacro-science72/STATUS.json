@@ -1,17 +1,17 @@
 {
   "work_unit": "SWAP5-NOMACRO-SCIENCE72",
   "baseline": "3c265388d65cae38da91706463fcf58b101875df",
-  "status": "EXPLICIT_ROBIN_SOURCE_GUARD_PASSED_LOCAL_ORIGINAL_PROFILE_SELECTED_NOT_YET_EXECUTED",
+  "status": "LOCAL_ORIGINAL34_ROBIN_ENERGY_ROLLBACK_O0_O2_QUALIFIED_PRESERVATION_NATIVE_PENDING",
   "contract": "BOTTOM_THERMAL_CONTACT_CONTRACT_V1.json",
   "physical_resource": "C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science72-bottom-contact-contract-audit-v1",
   "implemented": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "separate_judgements": {
-    "local_residues": "NOT_YET_TESTED72",
-    "full_energy": "ACTIVE_BOTTOM_ROBIN_PORT_REQUIRES_EXPLICIT_BINDING72",
-    "internal_rollback": "OWN_OLD71_EVIDENCE_RETAINED_NEW72_PENDING"
+    "local_residues": "QUALIFIED_SELECTED_ORIGINAL34_AND_DECLARED_FORWARD_CONTROLS_O0_O2",
+    "full_energy": "QUALIFIED_SELECTED_SOIL_GAS_BARE_SURFACE_ROBIN_EXTERIOR_ONLY",
+    "internal_rollback": "OWN_FULL_INVALID_AND_LATE_REFUSAL_BEFOREIMAGES_DIRECT_RETRY_PRISTINE_COLD_EQUAL"
   },
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
@@ -20,12 +20,17 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_safe_step": "Pure39-unit preflight, then local O0 original variant only using35 compatible objects and4 real compiles. Independent native/local/exterior read and measured cost before other variants/O2; old default preservation remains separately required.",
+  "next_safe_step": "Affected-only old71 absence and admitted70 zero native preservation, then selected original34 native Windows/Ubuntu O0/O2 using source/compiler exact old native products. No broad periods.",
   "source_derivation": "tests/nomacro_science72/SOURCE_DERIVATION_V1.json",
   "current_source_guard": "tests/nomacro_science72/current_scope.py",
   "source_guard_actual_passed_actor": "4accdc4d9034586fd02f111f9c70057df706f761",
   "source_guard_mutation_controls_rejected": 5,
   "original_profile_driver_implemented": true,
   "original_profile_inputs_persisted": true,
-  "producer_selection": "tests/nomacro_science72/SELECT_ORIGINAL_PROFILE_V1.json"
+  "producer_selection": "tests/nomacro_science72/SELECT_ORIGINAL_PROFILE_V1.json",
+  "local_selected_energy_qualified": true,
+  "local_cell_balances": 544,
+  "whole_energy_max_J_m2": 7.291463959368984e-08,
+  "local_energy_max_J_m2": 1.2440684595860595e-08,
+  "full_O0_O2_native_pairs": 20
 }

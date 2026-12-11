@@ -32,7 +32,13 @@ def main(directory,output):
         for channel in ['stdout','stderr']:
             raw=(directory/(event['kind']+'.'+channel)).read_bytes();assert H(raw)==event[channel+'_sha256']
             if channel=='stderr':assert not raw
-    cache=RetainedArchive(b['retained_compiler_custody'])
+    pin=b['retained_compiler_custody']
+    if 'original_artifact' in pin:
+        from tests.nomacro_science72.native_cache import NativeCompilerArchive
+        cache=NativeCompilerArchive(b['optimization'],pin['original_artifact']);assert cache.pin==pin
+    else:cache=RetainedArchive(pin)
+    execution_actors=sorted({e['actual_execution_actor'] for e in b['events']})
+    for execution_actor in execution_actors:assert {p:H(v) for p,v in blobs(execution_actor,models).items()}==models
     for row in b['reused_objects'].values():assert H(cache.read(row['retained_logical_member']))==row['sha256']
     rows=[];maxima={};control_results=[]
     def limit(name,value,tolerance):

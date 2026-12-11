@@ -2,7 +2,7 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE72",
   "baseline": "3c265388d65cae38da91706463fcf58b101875df",
   "actual_canonical_last_observed": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
-  "status": "PERSISTED_PHYSICAL_INTERFACE_CONTRACT_BEFORE_IMPLEMENTATION",
+  "status": "LOCAL_BOUNDED_ORIGINAL34_FORWARD_ROBIN_ENERGY_AND_ROLLBACK_QUALIFIED",
   "source_sha256": {
     "src/process/mod_surface_gas_energy63.f90": "1a6667081c8fb97ddd30f4bbe856848e14ddebba6d7b9c1acac83d092a1156ae",
     "src/process/mod_joint_water_energy66.f90": "325a7cd1d973f8d71226dae1824fb2e49898031eaac2d41f425df2a84a6cc3b8",
@@ -55,7 +55,7 @@
   "compiler_reuse": "Only exact source/compiler/options and transitive ABI-compatible objects. New value module plus changed surface/joint and new driver compiled; no mutable old closure owner.",
   "producer_selected": true,
   "implemented": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
@@ -65,5 +65,6 @@
   "excluded_pair_actual_selections": 0,
   "shared_validation_design_reason": "Source inspection found roughly60 lines of surface71 raw/scaled-water and phase checks. Extract their original body into one helper for71/72 instead of creating divergent copies. No caloric equation or numerical physical kernel is copied.",
   "numeric_domain": "After existing thermal input validation, reject Robin/base-heat combinations whose conservative maximum over the actual material temperature bounds cannot be represented in binary64. Compute this bound in real128; do not cap a physical coefficient arbitrarily or loosen any residual budget.",
-  "producer_selection": "tests/nomacro_science72/SELECT_ORIGINAL_PROFILE_V1.json"
+  "producer_selection": "tests/nomacro_science72/SELECT_ORIGINAL_PROFILE_V1.json",
+  "local_selected_qualified": true
 }

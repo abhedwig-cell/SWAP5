@@ -6,7 +6,7 @@ from fortran_build import closure,MODULE
 from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 from tests.nomacro_science72.current_scope import check
 
-def main(output,opt,preflight_only=False,variants=None,continuation=False):
+def main(output,opt,preflight_only=False,variants=None,continuation=False,native_cache=False):
     scope=check();actual=scope['actual_head']
     selection=json.loads((Path(__file__).parent/'SELECT_ORIGINAL_PROFILE_V1.json').read_bytes())
     variants=variants or ['original'];assert len(variants)==len(set(variants)) and set(variants)<=set(selection['variants'])
@@ -24,11 +24,15 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
         if target.exists():assert target.read_bytes()==body
         else:target.write_bytes(body)
         inputs[variant]=pin
-    pin=json.loads((ROOT/'integration/nomacro-science71/LOCAL_JOINT_CUSTODY.json').read_bytes())
-    archive=RetainedArchive(pin);prefix='science71-joint-surface-'+opt+('-v3' if opt=='O0' else '-v1')+'/compiled/'
-    if opt=='O0':
-        pin=json.loads((ROOT/'integration/nomacro-science72/FIRST_INNER64_REFUSAL_CUSTODY_V1.json').read_bytes())
-        archive=RetainedArchive(pin);prefix='original-refused-build/compiled/'
+    if native_cache:
+        from tests.nomacro_science72.native_cache import NativeCompilerArchive
+        archive=NativeCompilerArchive(opt);pin=archive.pin;prefix='trajectory/'
+    else:
+        pin=json.loads((ROOT/'integration/nomacro-science71/LOCAL_JOINT_CUSTODY.json').read_bytes())
+        archive=RetainedArchive(pin);prefix='science71-joint-surface-'+opt+('-v3' if opt=='O0' else '-v1')+'/compiled/'
+        if opt=='O0':
+            pin=json.loads((ROOT/'integration/nomacro-science72/FIRST_INNER64_REFUSAL_CUSTODY_V1.json').read_bytes())
+            archive=RetainedArchive(pin);prefix='original-refused-build/compiled/'
     old=json.loads(archive.read(prefix+'BUILD.json'))
     owners={m.lower():p for p,body in source.items() for m in MODULE.findall(body.decode())}
     dependencies={p.relative_to(ROOT).as_posix():{owners[m] for m in imports[p] if m in owners} for p in units}
@@ -37,8 +41,8 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
         expanded=changed|{p for p,uses in dependencies.items() if uses&changed}
         if expanded==changed:break
         changed=expanded
-    expected=selection['compilation_by_optimization'][opt]
-    assert sorted(changed)==expected and len(changed)==(1 if opt=='O0' else 4)
+    expected=selection['actually_compiled_source_files'] if native_cache else selection['compilation_by_optimization'][opt]
+    assert sorted(changed)==expected and len(changed)==(4 if native_cache or opt=='O2' else 1)
     report=dict(status='PREFLIGHT_ONLY',actual_source=actual,scope=scope,host=dict(platform=sys.platform,machine=platform.machine()),optimization=opt,
                 compiled_closure_files=39,model_source_sha256=models,actual_compilation_selected=sorted(changed),
                 retained_compiler_custody=pin,inputs=inputs,events=[],reused_objects={},whole_SWAP_energy_qualified=False,
@@ -114,5 +118,5 @@ def main(output,opt,preflight_only=False,variants=None,continuation=False):
     save();print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','reused_exact_objects']}))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--optimization',choices=['O0','O2'],required=True);parser.add_argument('--preflight-only',action='store_true');parser.add_argument('--variants',nargs='+',choices=['original','hotter','colder','zero']);parser.add_argument('--continue-output',action='store_true')
-    args=parser.parse_args();main(args.output.resolve(),args.optimization,args.preflight_only,args.variants,args.continue_output)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--optimization',choices=['O0','O2'],required=True);parser.add_argument('--preflight-only',action='store_true');parser.add_argument('--variants',nargs='+',choices=['original','hotter','colder','zero']);parser.add_argument('--continue-output',action='store_true');parser.add_argument('--native-original-cache',action='store_true')
+    args=parser.parse_args();main(args.output.resolve(),args.optimization,args.preflight_only,args.variants,args.continue_output,args.native_original_cache)
