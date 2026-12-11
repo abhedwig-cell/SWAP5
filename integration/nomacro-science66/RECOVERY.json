@@ -2,9 +2,9 @@
   "work_unit": "SWAP5-NOMACRO-SCIENCE66",
   "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
   "canonical_branch": "integration/f-ci-canonical",
-  "status": "EXACT_ORIGINAL_INPUT_AND_WARM_MATERIAL_RESOLVED_GENERIC_TRANSACTION_CONTRACT_PERSISTED",
+  "status": "GENERIC_TRANSPORT_REFERENCE_ADAPTER_AND_WARM_TRANSACTION_IMPLEMENTED_NOT_TESTED",
   "root_task_active": true,
-  "implemented": false,
+  "implemented": true,
   "persisted": true,
   "tested": false,
   "qualified": false,
@@ -21,7 +21,7 @@
   "excluded_pair_actual_selections": 0,
   "source_audit": "EXACT_SOURCE_AUDIT_V1.json",
   "original_input_locator": "ORIGINAL_SCENARIO_INPUT_LOCATOR_V1.json",
-  "next_safe_step": "Implement the declared generic transport value contract/Reference observation adapter and warm own transaction, preserving original theta and fixed history. Reuse unchanged literal qualified core objects; persist source before bounded local O0/O2.",
+  "next_safe_step": "Materialize only compiler/source/flag-matched unchanged core objects from retained65 in a registered temporary cache; implement actual N1/N2/N4/N34 driver with original-state-seeded34 and literal65 N2 comparison. Persist driver/build source before checked local O0/O2; no shared admission dispatch yet.",
   "relevant_paths": [
     "src/solver/mod_soil_water_solver_contract.f90",
     "src/adapter/mod_reference_richards_legacy_binding.f90",
@@ -52,7 +52,7 @@
   "recovery_point": "Read STATUS, CONTRACT, exact source audit and actual65 admission receipts; use original retained Git bytes, no dependence on cleaned65 temporary copies",
   "input_decoder_implemented": true,
   "input_decoder_tested": true,
-  "physical_model_implemented": false,
+  "physical_model_implemented": true,
   "input_decoder_local_qualified": true,
   "input_decoder_actual_source": "79d2a1210a6087477dee509f401833087f4a0d53",
   "input_decoder_actual_reader": "b8ed79a8be5acfca7048cfc703d565b9cc5d159d",
@@ -62,5 +62,6 @@
   "new_physical_coupling_qualified": false,
   "original_material_four_contexts_identical": true,
   "original_material_units": "ORIGINAL_MATERIAL_OBSERVATION_V1.json",
-  "physical_plan": "TRANSPORT_AND_WARM_TRANSACTION_PLAN_V1.json"
+  "physical_plan": "TRANSPORT_AND_WARM_TRANSACTION_PLAN_V1.json",
+  "source_derivation": "tests/nomacro_science66/TRANSPORT_JOINT_DERIVATION_V1.json"
 }
