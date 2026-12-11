@@ -2,13 +2,12 @@
   "schema": "SCIENCE63_PROSPECTIVE_SURFACE_ATMOSPHERE_WATER_ICE_DRY_GAS_ENERGY_CONTRACT_V1",
   "role": "Prospective complete-equation and state contract before producer implementation; no current qualification claim",
   "actual_preceding_code_M": "f3c3b5aaa7cd96b130608053b621aee92ed516f8",
-  "canonical60_metadata_pending_at_original_authorship": true,
-  "reason": "Remove the proved two-cell spatial limitation before any claim about original project-node profiles. Keep water ports prescribed and explicit while qualifying the spatial thermal/state contract.",
+  "reason": "Compose the separately admitted surface/atmosphere and water/ice/dry-gas profile into one explicitly bounded complete control volume before application integration.",
   "scope": "New opt-in staged surface/atmosphere plus literal62 three-species rigid-soil thermal profile. No default B1 or application activation.",
   "spatial_domain": {
     "cells_min": 1,
     "cells_max": 256,
-    "materials": "One explicit58 material per cell; common water/ice specific heat, latent heat, reference and temperature domain, with independently known geometry, dry capacity and retention parameters.",
+    "materials": "One explicit62 material per cell; common water/ice/dry-gas calorics and density, with separately known geometry, dry capacity and retention parameters.",
     "interfaces": "N+1 downward-positive integrated liquid faces; N-1 nonnegative fixed known Fourier conductances. N=1 has an empty interior-face set, not a fictitious second cell."
   },
   "equations": {
@@ -16,7 +15,7 @@
     "energy": "U_i(M1_i,T1_i)-U_i(M0_i,T0_i)=H_i+A_i-A_(i+1)+S_i+Q_i-Q_(i+1)",
     "advective": "A_face=q_face*h_liquid(actual upwind endpoint); an active inward external face requires explicit true donor temperature.",
     "conduction": "Q_(i+1)=G_i*dt*(T1_i-T1_(i+1)); identical signed packet at both adjacent cells.",
-    "phase": "Literal57/58 rigid-soil MvG/Clapeyron phase partition and literal E13 caloric reference; RFCP is never a measured ice mass.",
+    "phase": "Literal57 phase partition through literal62 pure reference; explicit prescribed total water volume, rigid equal-density water/ice, zero-gauge saturation reference only when explicitly selected. RFCP is never an ice inventory.",
     "surface": "Literal60 staged E33 rain/snow/sublimation/heated export, E39 atmosphere, massless bare evaporation and returning ice. Genuine donor at heated export is retained across an empty final endpoint.",
     "whole": "True full surface+soil fixed-origin energy/water/gas stocks and actual exterior cumulatives. Cancel shared liquid/conduction once, keep atmosphere, precipitation/vapor, soil source/heat/bottom and dry-gas exterior terms. Never close from a residual.",
     "soil_stock": "U=Csolid*T+Ml*cw*T+Mi*(ci*T-Lf)+Mg*cg*T; literal57 phase partition through literal62, equal liquid/ice density and rigid skeleton",
@@ -2547,5 +2546,18 @@
     27,
     29,
     30
-  ]
+  ],
+  "prospective_execution": {
+    "source": "fdb68c5c281c0683ce878baa32913eb37960bfeb",
+    "contract_sha256": "dbdfdccd1b8e53425b444c3629edb71b6220993a9179753eedb3025c40c08ee1",
+    "report": "integration/nomacro-science63/PROSPECTIVE_PHYSICS_V2.json",
+    "clarification_only_paths": [
+      "reason",
+      "spatial_domain.materials",
+      "equations.phase",
+      "canonical60_metadata_pending_at_original_authorship",
+      "prospective_execution"
+    ],
+    "mathematical_inputs_and_methods_unchanged": true
+  }
 }
