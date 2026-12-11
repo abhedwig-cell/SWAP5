@@ -106,7 +106,7 @@ def variant(directory,contract,original_case,roots,build,producer):
    if o['available']:continue
    name=path.name.removesuffix('-observation.txt');assert name in actual_refusals and o['status']!=0
    checked_refusals.add(name)
-   step=int(name.split('-')[2]if name.startswith('unknown-gas-')else name.split('-')[1]);before=(base/f'step-{step}-before.bin').read_bytes();assert(base/(name+'-after.bin')).read_bytes()==before
+   step=int(name.split('-')[-1]if name.startswith('unknown-gas-')else name.split('-')[1]);before=(base/f'step-{step}-before.bin').read_bytes();assert(base/(name+'-after.bin')).read_bytes()==before
    absent=(base/(name+'-candidate-unavailable.txt')).read_text().split();assert len(absent)==2 and int(absent[0])!=0 and absent[1]=='F'
    assert not list(base.glob(name+'*-request.txt'))and not list(base.glob(name+'*-ledger.txt'))
    if '-refusal-'in name:

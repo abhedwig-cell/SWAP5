@@ -1,0 +1,18 @@
+{
+  "role": "Original fresh observer refused before a complete qualification report; actual producer c891 outputs unchanged and not reexecuted",
+  "actual_reader_source": "9a13e567d2ca32a358cb4887cc146cbd0ae3bc0f",
+  "actual_binary_source": "c891ab6518c3210bf77a588a87412ca7c499b7b5",
+  "error_type": "ValueError",
+  "error": "invalid literal for int() with base 10: 'step'",
+  "actual_failed_expression": "name.split('-')[2] for unknown-gas-step-i",
+  "source_hashes": {
+    "read.py": "de382287e021b2ba03c3260dac7280779e96d8156c86e8024ad50405f89850d8",
+    "surface_read.py": "de82244a4384dca392a7b2fb2a2e8fb5e0397e51f082cc1d7779cb0873faf8d6"
+  },
+  "static_additional_review": "Reused surface predicate body references t1. Bind its original outer-scope value from actual candidate child native cells in the new wrapper. This missing binding was not reached before the actual filename-parser refusal.",
+  "repair_changes_physics_or_tolerances": false,
+  "new_compiler_executions": 0,
+  "new_model_executions": 0,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false
+}

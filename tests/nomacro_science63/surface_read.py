@@ -6,6 +6,7 @@ from tests.nomacro_energy13.run import parse
 EX=D.from_float;EL=EX(1e-5);ML=EX(1e-12)
 def surface_check(folder,stem,o,b,a,case,properties,soil,f,dt,atm,step):
  p=case['material'][0];maximum=dict(bare_skin_energy=D(0),actual_staged_surface_energy=D(0))
+ t1=[cell['temperature']for cell in a['soil']['cell']]
  material=None
  if not o['bare']:material=packet_from_bytes((folder/(stem+'-mix-request.txt')).read_bytes())
  mixed_temperature=D(0)
