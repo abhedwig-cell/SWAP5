@@ -23,7 +23,8 @@ def predecessor():
     r=reports[2];assert r['bounded_warm_pressure_preserving_input_boundary_qualified'] and not r['whole_SWAP_energy_qualified']
     assert not r['old_closed_owners_executed'] and not r['old_owner_HEAD_projected']
     old,new=tree(a['M']),tree(BASE);exceptions=set(m['changed_metadata_paths'])
-    assert len(exceptions)==4 and set(old)==set(new)
+    assert len(exceptions)==4 and set(old)-exceptions==set(new)-exceptions
+    assert {p for p in set(old)|set(new) if old.get(p)!=new.get(p)}==exceptions
     assert all(v==new[p] for p,v in old.items() if p not in exceptions)
     return dict(status='ACTUAL_ADMITTED64_C_GENUINE_S_M_AND_FOUR_METADATA_SCOPE_PRESERVED',code_data='f1b59d90c493c61a8b9f51805abe0e6f738a67f9',metadata_data='5956e23a945a873ea3168e486e6bba02565209ee',
                 actual_code_M=a['M'],actual_metadata_M=m['M'],actual_original_M_report_sha256=H(code.read(cm['files']['M.json']['member'])),
