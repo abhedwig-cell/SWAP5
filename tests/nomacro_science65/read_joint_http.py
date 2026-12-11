@@ -22,6 +22,8 @@ def main(custody,cache,output):
     with zipfile.ZipFile(io.BytesIO(raw)) as outer:
         assert outer.testzip() is None;mf=json.loads(outer.read('MANIFEST.json'))
         assert mf['actual_native_actor']==ACTOR and mf['run']==48711754596
+        runs=json.loads(outer.read('ORIGINAL_RUNS65.json'))['workflow_runs']
+        assert len(runs)==1 and runs[0]['id']==48711754596 and runs[0]['status']=='completed' and runs[0]['conclusion']=='success'
         jobs=json.loads(outer.read('ORIGINAL_JOBS65.json'))['jobs']
         assert len(jobs)==4 and all(j['status']=='completed' and j['conclusion']=='success' for j in jobs)
         for name,row in mf['files'].items():
