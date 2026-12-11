@@ -109,7 +109,7 @@ program joint_driver66
  policy%water%ponding_tolerance=1e-13_real64;policy%water%min_step_duration=1e-12_real64
  policy%heat%max_iterations=64;policy%heat%relaxation=.5d0
  if(nodes==34)then
-  policy%heat%max_iterations=512;policy%heat%relaxation=.05d0
+  policy%heat%max_iterations=256;policy%heat%relaxation=.05d0
   policy%surface_guess_available=.true.
  endif
  policy%heat%soil%max_iterations=64;policy%heat%soil%relaxation=1
