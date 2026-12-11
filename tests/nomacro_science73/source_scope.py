@@ -6,7 +6,7 @@ def check():
  actual=git('rev-parse','HEAD').decode().strip()
  assert not git('status','--porcelain')
  delta=git('diff','--name-only',BASE,actual).decode().splitlines()
- assert all(p in SHARED or p=='src/process/mod_material_transport73.f90' or p.startswith(('tests/nomacro_science73/','integration/nomacro-science73/')) for p in delta),delta
+ assert all(p in SHARED or p in ['src/process/mod_material_transport73.f90','.github/workflows/nomacro-science73.yml'] or p.startswith(('tests/nomacro_science73/','integration/nomacro-science73/')) for p in delta),delta
  # All previous public types remain literal. New73 wrappers have their own domain.
  import re
  old=blobs(BASE,SHARED);new=blobs(actual,SHARED)

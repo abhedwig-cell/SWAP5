@@ -27,6 +27,7 @@ def native(body):
 def main(directory,output):
     scope=check();actor=scope['actual_head'];b=json.loads((directory/'BUILD.json').read_bytes())
     assert b['status']=='ACTUAL_MATERIAL73_JOINT_HOT_COLD_EXECUTED_INDEPENDENT_READ_PENDING'
+    assert H((directory/'original_profile73.exe').read_bytes())==b['executable_sha256']
     assert b['compiled_closure_files']==44 and b['reused_exact_objects']==36 and b['actual_model_processes']==2*len(b['completed_variants'])
     if b['actual_compiles']==0:
         provider=RetainedArchive(b['first_censor_custody']);prefix='first-'+b['optimization']+'-build/'
@@ -47,7 +48,10 @@ def main(directory,output):
             raw=(directory/(event['kind']+'.'+channel)).read_bytes();assert H(raw)==event[channel+'_sha256']
             if channel=='stderr':assert not raw
     pin=b['retained_compiler_custody']
-    if 'original_artifact' in pin:
+    if 'original72_artifact' in pin:
+        from tests.nomacro_science73.native_cache import NativeCompilerArchive73
+        cache=NativeCompilerArchive73(b['optimization'],pin['original72_artifact']);assert cache.pin==pin
+    elif 'original_artifact' in pin:
         from tests.nomacro_science72.native_cache import NativeCompilerArchive
         cache=NativeCompilerArchive(b['optimization'],pin['original_artifact']);assert cache.pin==pin
     else:cache=RetainedArchive(pin)
