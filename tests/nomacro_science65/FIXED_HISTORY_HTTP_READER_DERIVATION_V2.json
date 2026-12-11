@@ -90,5 +90,12 @@
     }
   ],
   "original_reader_unchanged": true,
-  "old_closed_owner_executed": false
+  "old_closed_owner_executed": false,
+  "post_derivation_corrections": [
+    {
+      "before": "raw=insertion.encode();assert b.count(raw)==1;b=b.replace(raw,b'',1)",
+      "after": "insertion_bytes=insertion.encode();assert b.count(insertion_bytes)==1;b=b.replace(insertion_bytes,b'',1)",
+      "reason": "Prevent shadowing retained outer archive bytes while checking inverse dispatch insertions"
+    }
+  ]
 }

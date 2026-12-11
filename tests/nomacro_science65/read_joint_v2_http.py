@@ -21,7 +21,7 @@ def main(custody,cache,output):
             assert native[p].rsplit(' ',1)[0]==v.rsplit(' ',1)[0]
             b=git('show',ACTOR+':'+p)
             for insertion in inverses[p]:
-                raw=insertion.encode();assert b.count(raw)==1;b=b.replace(raw,b'',1)
+                insertion_bytes=insertion.encode();assert b.count(insertion_bytes)==1;b=b.replace(insertion_bytes,b'',1)
             assert b==git('show',BASE+':'+p)
     added=sorted(set(native)-set(old))
     for p in added:assert p.startswith(('tests/nomacro_science65/','integration/nomacro-science65/')) or p in ['src/process/mod_water_energy_packet65.f90','src/process/mod_joint_water_energy65.f90','.github/workflows/nomacro-science65.yml','.github/workflows/nomacro-science65-joint.yml','.github/workflows/nomacro-science65-joint-v2.yml']
