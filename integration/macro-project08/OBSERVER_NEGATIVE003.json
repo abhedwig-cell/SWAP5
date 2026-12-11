@@ -1,9 +1,0 @@
-{
-  "source": "252b5d93bec",
-  "role": "Independent Windows reference locator refusal; zero compiler/native calls",
-  "failure": "The default-prefix lambda captured a loop variable subsequently overwritten by a native-state filename",
-  "repair": "Use a distinct immutable public-prefix name; parse Windows executable basenames explicitly when the immutable archive is read on Linux",
-  "actual_raw_evidence_unchanged": true,
-  "physics_changed": false,
-  "budgets_changed": false
-}
