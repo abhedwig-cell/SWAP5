@@ -1,0 +1,84 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE79",
+  "baseline": "50c2693711e14488205f88f93e28627817008147",
+  "status": "PROSPECTIVE_NO_MODEL_EXECUTION",
+  "scope": "Temporal refinement only of unchanged admitted78 rigid unsaturated N2 actual frozen/mixed liquid evaporation, fixed-ice Reference split and literal SG63/PG62 energy. No SRC/app/reference/old owner change.",
+  "short": {
+    "macro_dt_day": 0.001,
+    "refinements": [
+      1,
+      2,
+      4
+    ],
+    "coarse_role": "Read original78 three hot macro endpoints and balances from actual raw data, no rerun of unchanged short r1.",
+    "heat_J_m2_per_cell_per_macro": [
+      500,
+      -200,
+      300
+    ]
+  },
+  "long": {
+    "macro_dt_day": 0.01,
+    "refinements": [
+      1,
+      2,
+      4
+    ],
+    "heat_J_m2_per_cell_per_macro": [
+      5000,
+      -2000,
+      3000
+    ],
+    "role": "Explicit separate manufactured longer exposure at unchanged heat/radiation/evaporation rates. New r1/r2/r4 required; never changes original short result."
+  },
+  "cases": [
+    "frozen",
+    "mixed"
+  ],
+  "evaporation_rate_cm_day_per_macro": [
+    0.1,
+    0.2,
+    0.05
+  ],
+  "shortwave_W_m2_per_macro": [
+    1,
+    2,
+    0.5
+  ],
+  "longwave_W_m2": 310,
+  "clock_contract": "Use explicit shared binary64 macro target endpoints; each subinterval dt=target-actual_current_clock, last substep target equals that shared macro target. No accumulation drift across refinements. Heat macro dose divided by r exactly for dyadic1/2/4. Radiation rates converted over actual endpoint clocks; read and bound any binary64 rounding differences in integrated doses separately.",
+  "energy_limit_J_m2": 1e-05,
+  "water_gas_limit_kg_m2": 1e-12,
+  "primitive_interface_limit_J_m2": 9.765625e-09,
+  "per_step_read": "Every new subinterval full actual water local mass, hydraulic/thermal representation, independent phase stock, local complete energy, actual face/skin/vapor/atmosphere/vent and fixed-origin local/global cumulative balances; exact native material/phase/head bindings and own cold images.",
+  "temporal_fields": [
+    "soil_temperature_C",
+    "liquid_pressure_head_cm",
+    "reference_total_water_head_cm",
+    "total_theta",
+    "ice_theta",
+    "skin_temperature_C"
+  ],
+  "prospective_resolution_policy": "Compare all actual same-time cell endpoints separately and report max norm per field per scenario. Conservative diagnostic floor at least32 binary64 ULPs and unchanged accepted EL/ML converted to that field: T uses EL/min declared positive solid capacity; theta and ice use ML/(rho*dz) and ice additionally EL/(latent*rho*dz); each head uses ML divided by rho*dz times actual positive MvG capacity at the endpoint. Require fine difference>8*floor before any resolved-trend claim. Ratios within[1.75,2.25] qualify only an empirical first-order endpoint trend for resolved fields. Below floor always NOT_RESOLVED even ratio near2; no absolute continuum certificate or whole science promotion.",
+  "rollback": "Unchanged78 genuine own Newton/heat/gas/malformed-input/stale/forged proof inherited as data only. New independent process-cold continuation at first macro boundary through second macro for each newly executed refinement/exposure; every complete before/accepted image exact.",
+  "compiler_plan": "39 unchanged same-host/compiler physical objects from actual original78 packages or retained local78 including module78; compile only new79 fixture. Retain all original results and source/recipe; registered compressed caches released after last consumer.",
+  "original78_code_M": "aee74d05a621bed247bbac449c876be89963c684",
+  "original78_metadata_M": "50c2693711e14488205f88f93e28627817008147",
+  "original78_code_custody": "a195342229f894adb389be3309ec8b80ce05d708",
+  "original78_local_data": "1014cd6fc3e05300c49b07b284ac9d17f988637c",
+  "original78_native_data": "0b790015072a0463c9e0cb5d3cb9cbcc38755bb5",
+  "original_failure_censor_native_difference_roles_preserved": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_heat_defect_established": false,
+  "production_default_heat_change_selected": false,
+  "actual_original_frozen_material_transport_qualified": false,
+  "runtime_robustness_qualified": false,
+  "universal_private_rollback_qualified": false,
+  "absolute_continuum_accuracy_certified": false,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}
