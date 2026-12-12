@@ -1,3 +1,16 @@
+# Actual SCIENCE90 canonical code admission
+
+Code PR2058 is admitted at11f8a1ffa361c4eb127cbdfaf36ffa095b3b2e12. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 8dff31215cc2d9fd9a9bdbb96096419655ed25ca
+integration/nomacro-science90/AUDIT/SCIENCE90_CODE_ADMISSION_RAW_V1.zip
+SHA256 21d8683ae1ce204f9d903ccfc127943e751bda9902d12f9306e4a921d220cfd0.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE90 bounded persistent joint soil skin and cold root warm dry leaf
 
 Actual canonical base1c6ff128b0cf727ae92f213d8ca2632baba3be72, code89 PR2056,
