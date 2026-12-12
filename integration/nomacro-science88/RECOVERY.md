@@ -1,3 +1,16 @@
+# Actual SCIENCE88 canonical code admission
+
+Code PR2054 is admitted at5383ab4bf08fdd839f006d11935e672d08a3a728. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 8af2fe4c8dbd003118485f93c81ddc639635db7f
+integration/nomacro-science88/AUDIT/SCIENCE88_CODE_ADMISSION_RAW_V1.zip
+SHA256 b01b165a37c207316eea53d7eb25a5dca3f0ba5da847538439aa46dce311fc92.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE88 actual root and dynamic point same workspace
 
 Baseline actual canonical3290bedb0d90ef961809f564623807ab9eb84444.
