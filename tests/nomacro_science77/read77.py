@@ -1,5 +1,5 @@
 """Independent exact local/atmosphere balances and complete native77/SG63 read."""
-import argparse,json,struct
+import argparse,json,math,struct
 from decimal import Decimal as D,localcontext
 from fractions import Fraction as F
 from pathlib import Path
@@ -99,7 +99,14 @@ def main(directory,output):
      net=flux[j]-flux[j+1]+conduction[j]-conduction[j+1]+heat[j]+sum(sin[a+p]*h(p,st[a+p])-sout[a+p]*h(p,t1[j]) for p in range(3))
      energies0.append(e0);energies1.append(e1);nets.append(net)
      u0=binary64(r['cells'][j]['U0'])[0];u1=binary64(r['cells'][j]['U1'])[0];ln=binary64(r['cells'][j]['NET'])[0]
-     limit('caloric_u0_rounding',u0-e0,EL/64);limit('caloric_u1_rounding',u1-e1,EL/64);limit('independent_full_local_interface',ln-net,EL/1024)
+     limit('caloric_u0_rounding',u0-e0,EL/64);limit('caloric_u1_rounding',u1-e1,EL/64)
+     # Literal62 bounds each incident advective and conductive face separately.
+     # This selected N2 has exactly one nonzero incident face of each kind;
+     # fixed boundary contacts and own-temperature source terms are shared.
+     # Sum the measured primitive bounds and binary64 reporting roundoff.
+     primitive=qrow('SKIN_INTERFACE',4)[3];limit('unchanged_primitive_interface_max',primitive,EL/1024)
+     reporting=2*F(math.ulp(float(ln)))+sum(F(math.ulp(float(flux[k]))) for k in [j,j+1])
+     limit('independent_full_local_interface_sum',ln-net,2*primitive+reporting)
      limit('local_complete_energy',e1-e0-net,EL)
      c0=[quad(bc,28+9*j+2*p) for p in range(3)];c1=[quad(ac,28+9*j+2*p) for p in range(3)]
      assert c1[0]-c0[0]==ln;limit('fixed_origin_local_cumulative_energy',e1-origin_energy[j]-c1[0],EL)
