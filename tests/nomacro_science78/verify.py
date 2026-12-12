@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science78.current_scope import check,tree
 from tests.nomacro_science78.evidence import canonical77,selected78
-SEAL='PENDING_ACTUAL78_SEAL'
+SEAL='c09a7bb60e7b35a6ce1dd41f0da9155cb8d81595'
 META={'integration/nomacro-science78/'+n for n in ['STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Freeze actual77 candidate before admission'
