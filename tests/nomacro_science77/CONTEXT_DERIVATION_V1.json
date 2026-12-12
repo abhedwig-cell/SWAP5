@@ -4,7 +4,7 @@
   "original_path": "src/process/mod_frozen_water_energy75.f90",
   "new_path": "src/process/mod_frozen_bare_surface_energy77.f90",
   "original_sha256": "0f824fb4d88fc2709e7a1f635c6a06bc5c82d4def0edcfdeb2220f57ba747d95",
-  "new_sha256": "900c0f0113203e88f6ad5067c24c039cf72987f196570d1a458016101de836cc",
+  "new_sha256": "701b1135426cfb89cc1ca1d4222e2302a009fd229932e3291b65450d5b02de86",
   "replacements": [
     {
       "old": "mod_frozen_water_energy75",
@@ -215,10 +215,22 @@
       "old": "! Opt-in rigid, unsaturated fixed-ice Reference / literal PG62 split.\n! Declared thermal contacts and local dry-gas vent reservoirs; no B1 activation.",
       "new": "! Opt-in rigid unsaturated actual Reference / literal SG63 bare-surface split.\n! No rain/pond/vapor ports; active atmosphere/contact and local dry-gas enthalpy. No default B1 activation.",
       "count": 1
+    },
+    {
+      "old": "  real(real128)::interface_error=0,cumulative_residual(3)=0,energy_exterior_increment=0\n",
+      "new": "  real(real128)::interface_error=0,cumulative_residual(3)=0,energy_exterior_increment=0\n  real(real128),allocatable::hydraulic_thermal_inventory_error(:)\n",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.out%observation%surface%available.or.out%observation%heat_status/=SG63_OK)return\n",
+      "new": "  if(.not.out%observation%surface%available.or.out%observation%heat_status/=SG63_OK)return\n  ! Generic63 forms new stock from the actual faces. Keep the actual Reference\n  ! endpoint independent and require their local representation difference to\n  ! fit the unchanged subbudget; never infer or alter a missing face.\n  call inspect_surface_gas63(c%thermal,candidate,ready,generation,time,surface,t,water,theta,origins,exterior)\n  out%observation%status=FB77_BINDING;if(.not.ready)return\n  out%observation%hydraulic_thermal_inventory_error=10*real(c%geometry%dz,real128)* &\n   (real(theta,real128)-real(r%candidate_state%water_content,real128))\n  if(any(abs(out%observation%hydraulic_thermal_inventory_error)>ML/16))return\n  out%observation%status=FB77_HEAT\n",
+      "count": 1
     }
   ],
   "all_prior_source_unchanged": true,
   "prospective_not_yet_compiled": true,
   "compiler_executions": 0,
-  "model_executions": 0
+  "model_executions": 0,
+  "prior_prospective_module_compile_source": "6e16ed7e0beaf73dbba3dd31da2f3dd25aa11108",
+  "local_mass_representation_guard_added_before_any_model_execution": true
 }

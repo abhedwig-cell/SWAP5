@@ -51,6 +51,7 @@ module mod_frozen_bare_surface_energy77
   type(phase_energy13_request_t)::caloric
   type(phase_energy13_result_t),allocatable::ledgers(:)
   real(real128)::interface_error=0,cumulative_residual(3)=0,energy_exterior_increment=0
+  real(real128),allocatable::hydraulic_thermal_inventory_error(:)
  end type
  type,public::frozen_bare77_trial_t
   private
@@ -253,6 +254,15 @@ contains
   out%observation%heat_status=out%observation%surface%status
   out%observation%status=FB77_HEAT
   if(.not.out%observation%surface%available.or.out%observation%heat_status/=SG63_OK)return
+  ! Generic63 forms new stock from the actual faces. Keep the actual Reference
+  ! endpoint independent and require their local representation difference to
+  ! fit the unchanged subbudget; never infer or alter a missing face.
+  call inspect_surface_gas63(c%thermal,candidate,ready,generation,time,surface,t,water,theta,origins,exterior)
+  out%observation%status=FB77_BINDING;if(.not.ready)return
+  out%observation%hydraulic_thermal_inventory_error=10*real(c%geometry%dz,real128)* &
+   (real(theta,real128)-real(r%candidate_state%water_content,real128))
+  if(any(abs(out%observation%hydraulic_thermal_inventory_error)>ML/16))return
+  out%observation%status=FB77_HEAT
   call observe_surface_gas63_child(heat,child,k);if(k/=SG63_OK)return
   call inspect_trial_profile_gas62(child,k,ready,out%observation%heat_iterations, &
    out%observation%heat_attempts,out%observation%heat_evaluations,cell_status,root_calls, &
