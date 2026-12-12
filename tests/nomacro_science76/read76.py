@@ -126,7 +126,11 @@ def main(directory,output):
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']
  assert {p:H(v) for p,v in blobs(b['actual_source'],b['source_sha256']).items()}==b['source_sha256']
  assert H((directory/'temporal76.exe').read_bytes())==b['executable_sha256']
- ar=RetainedArchive(b['retained_provider']);prefix=b['provider_prefix']
+ if b.get('native_actor',False):
+  from tests.nomacro_science76.native_cache76 import OriginalNative75Cache
+  ar=OriginalNative75Cache(b['optimization'],b['retained_provider']['original75_artifact']);assert ar.pin==b['retained_provider']
+ else:ar=RetainedArchive(b['retained_provider'])
+ prefix=b['provider_prefix']
  for row in b['reused_objects'].values():assert H(ar.read(row['member']))==row['sha256']
  reused=json.loads((directory/'REUSED_COARSE75.json').read_bytes());assert reused['no_model_replay']
  for row in reused['members'].values():assert H(ar.read(row['member']))==row['sha256']
@@ -175,6 +179,7 @@ def main(directory,output):
   if isinstance(value,list):return [serial(v) for v in value]
   return value
  result=dict(status='TEMPORAL76_COMPLETE_BALANCES_PASS' if not unresolved else 'TEMPORAL76_COMPLETE_BALANCES_PASS_WITH_UNRESOLVED_TEMPORAL_FIELDS',actual_reader=actor,actual_producer=b['actual_source'],optimization=b['optimization'],duration_scale=scale,counts=dict(new_hot_intervals=42 if scale==10 else 39,targeted_cold_replay_intervals=1,reused_coarse_intervals_without_model_execution=0 if scale==10 else 3,independently_read_intervals=43,local_cells=86,actual_active_gas_donor_refusals=4,exact_direct_retry_images=4),maxima=serial(maxima),endpoint_states=serial(endpoints),temporal_comparisons=comparisons,unresolved_temporal_fields=unresolved,selected_complete_energy_and_local_mass_balances_qualified=True,selected_active_gas_donor_refusal_and_direct_retry_qualified=True,selected_full_endpoint_temporal_first_order_trend_qualified=not unresolved,temporal_resolution_assessment='CONSERVATIVE_OBSERVED_NUMERIC_FLOOR_DIAGNOSTIC_NOT_RIGOROUS_CONTINUUM_ERROR_CERTIFICATE',absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',production_B1_heat_defect_established=False,excluded_pair_actual_selections=0,compiler_executions=0,model_executions=0)
+ result['native_actor']=b.get('native_actor',False)
  output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result[k] for k in ['status','actual_reader','actual_producer','optimization','counts','maxima','temporal_comparisons','unresolved_temporal_fields']}))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())
