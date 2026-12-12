@@ -30,6 +30,15 @@ surface liquid export is the infiltration donor. Iterate that shared mass seam
 from zero; never accept either preview as a joint physical state on its own.
 Do not infer a missing face from a residual or force a stock to balance.
 
+The legacy Reference top flux is outward-positive, whereas the observed
+top mass face and phase export are downward-positive. The unchanged observer
+defines mass=-10*actual_dt*qtop; therefore the next requested qtop is
+-phase_liquid_export/(10*actual_dt). Both fixed and dynamic adapters retain
+the same legacy convention. The first pilot used the opposite conversion,
+exhausted16 previews, and committed no interval. Preserve that original
+protocol refusal; it establishes no production B1 heat defect. The corrected
+pilot changes only this conversion and uses a symmetric overflow guard.
+
 The actual representable duration is(time+dt)-time in both producers. A joint
 candidate requires the actual Reference top mass and phase liquid export to
 agree within the existing ML/16=1e-12/16 kg/m² interface budget, followed by the

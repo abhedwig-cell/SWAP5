@@ -291,8 +291,9 @@ contains
    if(abs(out%observation%surface_mass_interface_error)<=ML/16)exit
    out%observation%status=FP82_COUPLING
    if(pass==16)return
-   next_rate=real(out%observation%surface%liquid_face,real128)/(10*real(actual_dt,real128))
-   if(.not.ieee_is_finite(next_rate).or.next_rate>real(huge(1d0),real128))return
+   ! Legacy Reference qtop is outward-positive: observed downward mass=-10*dt*qtop.
+   next_rate=-real(out%observation%surface%liquid_face,real128)/(10*real(actual_dt,real128))
+   if(.not.ieee_is_finite(next_rate).or.abs(next_rate)>real(huge(1d0),real128))return
    q%boundary%top_flux=real(next_rate,real64)
   enddo
   out%observation%status=FP82_BINDING
