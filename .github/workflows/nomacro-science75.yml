@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE75 frozen Reference energy
+on:
+  push:
+    branches: [codex/nomacro-science75-frozen-water-energy]
+    paths: [tests/nomacro_science75/SELECT_NATIVE75.json]
+permissions:
+  contents: read
+concurrency:
+  group: science75-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  cold-reference-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science75.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science74/native_cache74.py
+            /tests/nomacro_science75/
+            /integration/nomacro-science75/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted baseline and original native compiler custody
+        run: git fetch --no-tags --filter=blob:none origin 2e7197bde90af1c3e4cb6f728d56925e8b313fb5 84de1f0ade454773ad6039e1907b02e362da0a36
+      - name: Actual frozen Reference and literal PG62 hot cold and inner refusal probes
+        run: python -B -m tests.nomacro_science75.build_cold75 --optimization ${{ matrix.opt }} --native-original-cache --output "${{ runner.temp }}/science75"
+      - name: Independent every-cell complete caloric cumulative and rollback read
+        run: python -B -m tests.nomacro_science75.read_cold75 --directory "${{ runner.temp }}/science75" --output "${{ runner.temp }}/science75/PRODUCER_INDEPENDENT_READ75.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE75-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science75
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

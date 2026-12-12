@@ -55,12 +55,16 @@ def parse(text):
 def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes())
  assert b['status']=='COLD_REFERENCE_PG62_EXECUTED_INDEPENDENT_READ_PENDING'
- assert b['actual_compiles']==4 and b['actual_links']==1 and b['actual_model_processes']==8
+ is_native=b.get('native_actor',False)
+ assert b['actual_compiles']==4 and b['actual_links']==1 and b['actual_model_processes']==(10 if is_native else 8)
  assert len(b['reused_objects'])==27 and len(b['source_sha256'])==31
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']
  assert {p:H(v) for p,v in blobs(b['actual_source'],b['source_sha256']).items()}==b['source_sha256']
  assert H((directory/'cold75.exe').read_bytes())==b['executable_sha256']
- ar=RetainedArchive(b['retained_provider'])
+ if is_native:
+  from tests.nomacro_science74.native_cache74 import OriginalNative73Cache
+  ar=OriginalNative73Cache(b['optimization'],b['retained_provider']['original73_artifact']);assert ar.pin==b['retained_provider']
+ else:ar=RetainedArchive(b['retained_provider'])
  for row in b['reused_objects'].values():assert H(ar.read(row['member']))==row['sha256']
  for e in b['events']:
   assert e['returncode']==0
@@ -89,7 +93,7 @@ def main(directory,output):
     before=(base/('step'+str(step)+'-before.bin')).read_bytes();after=(base/('step'+str(step)+'-accepted.bin')).read_bytes()
     bw,bi,bp,bc,bv=native(before,n);aw,ai,ap,ac,av=native(after,n)
     assert bi==ai and bc[3]==step-1 and ac[3]==step
-    assert bv(4)==F(.125+(step-1)*1e-4) or step>1 # actual binary64 repeated clock checked below
+    if step==1:assert bv(4)==F(.125)
     dt=row(r,'DT',1)[0];assert float(dt)==1e-4 and av(4)==F(float(bv(4))+float(dt))
     t0=row(r,'T0',n);t1=row(r,'T1',n);th0=row(r,'THETA0',n);th1=row(r,'THETA1',n)
     h0=row(r,'HEAD0',n);h1=row(r,'HEAD1',n);ref0=row(r,'REFERENCE0',n);ref1=row(r,'REFERENCE1',n)
@@ -167,7 +171,19 @@ def main(directory,output):
       assert (directory/('N'+str(n)+'-hot')/('step'+str(step)+'-'+suffix+'.bin')).read_bytes()==(base/('step'+str(step)+'-'+suffix+'.bin')).read_bytes();counts['cold_native_image_pairs']+=1
     rows.append(dict(n=n,mode=mode,step=step,source=b['actual_source'],before_sha256=H(before),accepted_sha256=H(after)))
  assert counts['committed_intervals']==12 and counts['local_cells']==18 and counts['late_donor_refusals']==2
+ internal_native=[]
+ if is_native:
+  for n in [1,2]:
+   r=parse((directory/('N'+str(n)+'_probe.stdout')).read_text());assert set(r)=={2};r=r[2]
+   expected=parse((directory/('N'+str(n)+'_hot.stdout')).read_text())[2]
+   assert r.pop('INTERNAL_ONE_NEWTON_REFUSAL')==['7513','2']
+   if n==2:assert r.pop('INTERNAL_ONE_HEAT_ITERATION_REFUSAL')==['7514','6209','1']
+   assert r.pop('BOUNDED_COLD_REFERENCE_PG62_ONLY_GLOBAL_ENERGY_NOT_QUALIFIED')==[]
+   assert r==expected
+   for suffix in ['before','accepted']:assert (directory/('N'+str(n)+'-probe')/('step2-'+suffix+'.bin')).read_bytes()==(directory/('N'+str(n)+'-hot')/('step2-'+suffix+'.bin')).read_bytes()
+   internal_native.append(dict(n=n,actual_one_Newton_water_refusal=True,actual_one_iteration_heat_refusal=n==2,all_accepted_physical_records_and_native_images_literal_to_same_actor_hot=True))
  result=dict(status='BOUNDED_COLD_REFERENCE_PG62_INDEPENDENT_LOCAL_READ_PASS',actual_reader=actor,actual_producer=b['actual_source'],optimization=b['optimization'],counts=counts,maxima={k:float(v) for k,v in maxima.items()},fixed_budgets=dict(energy_J_m2=float(EL),water_gas_kg_m2=float(ML),unchanged=True),rows=rows,bounded_manufactured_cold_profile_locally_qualified=True,temporal_convergence_qualified=False,actual_surface_atmosphere_cold_coupling_qualified=False,actual_original_frozen_material_transport_qualified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',production_B1_heat_defect_established=False,excluded_pair_actual_selections=0)
- output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result[k] for k in ['status','actual_reader','actual_producer','optimization','counts','maxima']}))
+ result.update(native_actor=is_native,actual_native_internal_refusals=internal_native)
+ output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result[k] for k in ['status','actual_reader','actual_producer','optimization','counts','maxima','actual_native_internal_refusals']}))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())
