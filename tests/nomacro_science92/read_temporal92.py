@@ -47,8 +47,15 @@ def read(directory,output=None):
     assert binary64(row['HEAD0'])+binary64(row['REFERENCE0'])+binary64(row['ICE0'])==bp and binary64(row['HEAD1'])+binary64(row['REFERENCE1'])+binary64(row['ICE1'])==ap
     t0,t1=binary64(row['T0']),binary64(row['T1']);th0,th1=binary64(row['THETA0']),binary64(row['THETA1'])
     assert t0==[bv(25+9*j) for j in range(2)] and t1==[av(25+9*j) for j in range(2)] and th0==[bv(27+9*j) for j in range(2)] and th1==[av(27+9*j) for j in range(2)]
-    assert t1==binary64(row['CALORIC_T1']) and th1==binary64(row['WATER_THETA1'])
+    assert t1==binary64(row['CALORIC_T1'])
     root=binary64(row['ACTUAL_ROOT_SINK_MASS']);assert root==binary64(row['CALORIC_SOURCE_OUT'])[0::3] and all(x>0 for x in root)
+    hydraulic_theta=binary64(row['WATER_THETA1']);faces=binary64(row['FACE']);actual_local=quads(row['LOCAL_WATER']);native_local=quads(row['NATIVE_LOCAL_WATER']);representation=quads(row['HYDRAULIC_THERMAL_INVENTORY_ERROR'])
+    for j in range(2):
+     residual=100*(hydraulic_theta[j]-th0[j])-faces[j]+faces[j+1]+root[j]
+     assert residual==actual_local[j] and representation[j]==100*(th1[j]-hydraulic_theta[j])
+     leaf.limit(maxima,'local_actual_reference_hydraulic_water_kg_m2',residual,ML)
+     leaf.limit(maxima,'native_vs_inventory_local_hydraulic_water_kg_m2',native_local[j]-residual,ML)
+     leaf.limit(maxima,'explicit_actual_hydraulic_thermal_inventory_representation_kg_m2',representation[j],ML/16)
     assert binary64(row['ROOT_REQUEST_RATE'])==binary64(row['NATIVE_ROOT_PROVIDER_RATE'])==[F(.001),F(.002)]
     for j in range(2):leaf.limit(maxima,'actual_root_rate_duration_binding_kg_m2',root[j]-10*dt*[F(.001),F(.002)][j],ML/16)
     assert binary64(row['RAIN_POND_EVAPORATION_RATES_CM_DAY'])==[F([.1,100,.1][period-1]),F([.0001,.0002,.0001][period-1])]
