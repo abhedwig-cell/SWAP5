@@ -5,7 +5,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs
 from tests.nomacro_science75.read_cold75 import parse as strict_parse,binary64,quads,quad
-from tests.nomacro_science85.build_persistent84 import scope,R
+from tests.nomacro_science85.build_persistent85 import scope,R
 EL=F(1,10**5);ML=F(1,10**12)
 
 def parse(text):
