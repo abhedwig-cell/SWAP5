@@ -61,7 +61,7 @@ program cold_driver75
  write(*,*)'CONSTRUCTOR',status;if(status/=FW75_OK)error stop 'frozen context'
  call seed_frozen_water75(c,s,status);if(status/=FW75_OK)error stop 'frozen seed'
  first=1;last=3
- if(trim(mode)=='cold')then
+ if(trim(mode)=='cold'.or.trim(mode)=='probe')then
   call get_command_argument(4,arg);read(arg,*)first;last=first
   call export_frozen_water75(c,s,before,status)
   open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)
@@ -93,7 +93,26 @@ program cold_driver75
   write(*,*)'STATUS',o%status,o%water_status,o%packet_status,o%heat_status,o%heat_iterations,o%heat_evaluations
   if(.not.o%available.or.o%status/=FW75_OK)error stop 'cold coupled trial'
   call export_frozen_water75(c,s,after,status);if(any(after/=before))error stop 'trial mutated committed state'
-  if(trim(mode)=='hot'.and.step==2)then
+  if((trim(mode)=='hot'.or.trim(mode)=='probe').and.step==2)then
+   if(trim(mode)=='probe')then
+    badwp=wp;badwp%max_iterations=1
+    call trial_frozen_water75(c,s,dt,-.1d0*step,0d0,f,badwp,hp,badtrial)
+    call inspect_trial_frozen_water75(badtrial,bado,refused)
+    if(bado%available.or.bado%status/=FW75_WATER.or.bado%water_status==SW_SOLVE_CONVERGED)error stop 'one Newton refusal absent'
+    call commit_frozen_water75(c,s,badtrial,status);if(status==FW75_OK)error stop 'inner water failure committed'
+    call export_frozen_water75(c,s,after,status);if(any(after/=before))error stop 'inner water failure mutated state'
+    write(*,*)'INTERNAL_ONE_NEWTON_REFUSAL',bado%status,bado%water_status
+    if(n==2)then
+     badhp=hp;badhp%max_iterations=1
+     call trial_frozen_water75(c,s,dt,-.1d0*step,0d0,f,wp,badhp,badtrial)
+     call inspect_trial_frozen_water75(badtrial,bado,refused)
+     if(bado%available.or.bado%status/=FW75_HEAT.or.bado%water_status/=SW_SOLVE_CONVERGED.or. &
+        bado%heat_status/=PG62_COUPLING.or.bado%heat_iterations/=1)error stop 'one heat iteration refusal absent'
+     call commit_frozen_water75(c,s,badtrial,status);if(status==FW75_OK)error stop 'inner heat failure committed'
+     call export_frozen_water75(c,s,after,status);if(any(after/=before))error stop 'inner heat failure mutated state'
+     write(*,*)'INTERNAL_ONE_HEAT_ITERATION_REFUSAL',bado%status,bado%heat_status,bado%heat_iterations
+    endif
+   endif
    badf=f;badf%boundary_known(1,1)=.false.
    call trial_frozen_water75(c,s,dt,-.1d0*step,0d0,badf,wp,hp,badtrial)
    call inspect_trial_frozen_water75(badtrial,bado,refused)
