@@ -1,3 +1,16 @@
+# Actual SCIENCE87 canonical code admission
+
+Code PR2052 is admitted atfd4d8fb4eff4258c9755ff6811e74c4c5bcd3f2e. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 21be290c80f8869bf39c882a5c5e082a4f8ffd17
+integration/nomacro-science87/AUDIT/SCIENCE87_CODE_ADMISSION_RAW_V1.zip
+SHA256 def4af32024be173042574adc3548ba55d3070ec15c311d2168e406d5a9fe585.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE87 actual root/dynamic frozen-surface complete energy
 
 Canonical base713c17771070fbfe753d1f683942e3f79a8207d6. Actual original four
