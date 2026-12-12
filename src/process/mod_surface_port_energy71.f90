@@ -20,7 +20,7 @@ module mod_surface_port_energy71
   real(real128)::atmosphere=0,atmosphere_parts(4)=0,heat_rounding=0,energy_residual=0,root_residual=0
   type(open_water71_result_t)::phase
  end type
- public::trial_surface_port_energy71
+ public::trial_surface_port_energy71,trial_surface_port_energy81
 contains
  subroutine trial_surface_port_energy71(p,material,prior,water,a,conductance,dt,soil_t,rain_t,rain_known, &
    max_iterations,out)
@@ -34,6 +34,37 @@ contains
   logical,intent(in)::rain_known
   integer,intent(in)::max_iterations
   type(surface_port_energy71_result_t),intent(out)::out
+  call trial_surface_port_energy71_core(p,material,prior,water,a,conductance,dt,soil_t,rain_t,rain_known, &
+   max_iterations,out,.false.)
+ end subroutine
+ subroutine trial_surface_port_energy81(p,material,prior,water,a,conductance,dt,soil_t,rain_t,rain_known, &
+   max_iterations,out)
+  type(pure_water31_properties_t),intent(in)::p
+  type(phase_energy13_request_t),intent(in)::material
+  type(open_water33_state_t),intent(in)::prior
+  type(surface_water71_t),intent(in)::water
+  type(atmosphere39_forcing_t),intent(in)::a
+  real(real64),intent(in)::conductance,soil_t,rain_t
+  real(real128),intent(in)::dt
+  logical,intent(in)::rain_known
+  integer,intent(in)::max_iterations
+  type(surface_port_energy71_result_t),intent(out)::out
+  call trial_surface_port_energy71_core(p,material,prior,water,a,conductance,dt,soil_t,rain_t,rain_known, &
+   max_iterations,out,.true.)
+ end subroutine
+ subroutine trial_surface_port_energy71_core(p,material,prior,water,a,conductance,dt,soil_t,rain_t,rain_known, &
+   max_iterations,out,cold_soil81)
+  type(pure_water31_properties_t),intent(in)::p
+  type(phase_energy13_request_t),intent(in)::material
+  type(open_water33_state_t),intent(in)::prior
+  type(surface_water71_t),intent(in)::water
+  type(atmosphere39_forcing_t),intent(in)::a
+  real(real64),intent(in)::conductance,soil_t,rain_t
+  real(real128),intent(in)::dt
+  logical,intent(in)::rain_known
+  integer,intent(in)::max_iterations
+  type(surface_port_energy71_result_t),intent(out)::out
+  logical,intent(in)::cold_soil81
   type(open_water71_forcing_t)::f
   type(pure_water31_result_t)::property
   real(real64)::lo,hi,mid,best,contact64
@@ -52,7 +83,14 @@ contains
   out%status=SP71_INPUT
   if(any(.not.ieee_is_finite([conductance,soil_t])))return
   if(.not.ieee_is_finite(dt))return
-  if(conductance<=0.or.dt<=0.or.soil_t<=0.or.soil_t>p%tmax)return
+  if(conductance<=0.or.dt<=0.or.soil_t>p%tmax)return
+  if(cold_soil81)then
+   ! Only the explicit81 entry admits a cold receiving soil temperature.
+   ! The skin and every outgoing liquid donor still remain strictly positive.
+   if(soil_t<material%tmin)return
+  else
+   if(soil_t<=0)return
+  endif
   if(max_iterations<1.or.max_iterations>256)return
   if(any(.not.ieee_is_finite([prior%water%liquid,prior%water%ice,prior%water%temperature])))return
   if(prior%water%liquid<0.or.prior%water%ice/=0)return
