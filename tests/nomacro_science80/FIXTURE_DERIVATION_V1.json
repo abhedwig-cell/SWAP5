@@ -1,0 +1,150 @@
+{
+  "original_ref": "767be3eae732e0d17508a2b74fe7c2e064665ecf",
+  "original_path": "tests/nomacro_science78/evaporation_driver78.f90",
+  "original_sha256": "ae532f9e2bf01dc09d352d568c01653cd97c1a9b59fff4e4ed9c64f1b65186b4",
+  "new_path": "tests/nomacro_science80/ice_surface_driver80.f90",
+  "new_sha256": "36d0f2ca879ae6def74d5d292119565d1496e760a8929c8de28be2acc11f90b7",
+  "replacements": [
+    {
+      "old": "evaporation_driver78",
+      "new": "ice_surface_driver80",
+      "count": 1
+    },
+    {
+      "old": "mod_frozen_bare_evaporation_energy78",
+      "new": "mod_frozen_ice_surface_energy80",
+      "count": 1
+    },
+    {
+      "old": "frozen_evap78",
+      "new": "frozen_ice80",
+      "count": 48
+    },
+    {
+      "old": "FE78",
+      "new": "FI80",
+      "count": 20
+    },
+    {
+      "old": "'7811781178117811781178117811781178117811781178117811781178117811'",
+      "new": "'8011801180118011801180118011801180118011801180118011801180118011'",
+      "count": 1
+    },
+    {
+      "old": "'7855785578557855785578557855785578557855785578557855785578557855'",
+      "new": "'8055805580558055805580558055805580558055805580558055805580558055'",
+      "count": 1
+    },
+    {
+      "old": "DECLARED_BARE_ATMOSPHERE_FROZEN_REFERENCE78",
+      "new": "DECLARED_PURE_ICE_ATMOSPHERE_FROZEN_REFERENCE80",
+      "count": 1
+    },
+    {
+      "old": "si%known=.true.;si%owner=p%owner;si%soil=initial",
+      "new": "si%known=.true.;si%owner=p%owner;si%soil=initial\n si%surface%water%liquid=0;si%surface%water%ice=10;si%surface%water%temperature=-1\n si%surface%temperature_available=.true.",
+      "count": 1
+    },
+    {
+      "old": "dt,evap(step),",
+      "new": "dt,",
+      "count": 6
+    },
+    {
+      "old": "dt,-evap(step),",
+      "new": "-dt,",
+      "count": 1
+    },
+    {
+      "old": "dt,ieee_value(dt,ieee_quiet_nan),",
+      "new": "ieee_value(dt,ieee_quiet_nan),",
+      "count": 1
+    },
+    {
+      "old": "EVAPORATION_RATE_CM_DAY",
+      "new": "UNSELECTED_EVAPORATION_RATE_CM_DAY",
+      "count": 1
+    },
+    {
+      "old": "bare context",
+      "new": "pure ice context",
+      "count": 1
+    },
+    {
+      "old": "bare seed",
+      "new": "pure ice seed",
+      "count": 1
+    },
+    {
+      "old": "bare cold coupled trial",
+      "new": "pure ice cold coupled trial",
+      "count": 1
+    },
+    {
+      "old": "negative evaporation accepted",
+      "new": "negative duration accepted",
+      "count": 1
+    },
+    {
+      "old": "nonfinite evaporation accepted",
+      "new": "nonfinite duration accepted",
+      "count": 1
+    },
+    {
+      "old": "negative rate committed",
+      "new": "negative duration committed",
+      "count": 1
+    },
+    {
+      "old": "nonfinite rate committed",
+      "new": "nonfinite duration committed",
+      "count": 1
+    },
+    {
+      "old": "negative rate mutated state",
+      "new": "negative duration mutated state",
+      "count": 1
+    },
+    {
+      "old": "nonfinite rate mutated state",
+      "new": "nonfinite duration mutated state",
+      "count": 1
+    },
+    {
+      "old": "call bits('T0',t);call bits('THETA0',theta);",
+      "new": "call bits('T0',t);call bits('THETA0',theta);\n  call bits('SURFACE0',[surface%water%liquid,surface%water%ice,surface%water%temperature]);",
+      "count": 1
+    },
+    {
+      "old": "f%soil_heat=heats(step);f%shortwave=",
+      "new": "f%snow=.001d0;f%snow_temperature=-2;f%snow_temperature_known=.true.;f%sublimation=.00001d0\n  call bits('SNOW_SOURCE',[f%snow,f%snow_temperature]);call bits('SUBLIMATION_MASS',[f%sublimation])\n  f%soil_heat=heats(step);f%shortwave=",
+      "count": 1
+    },
+    {
+      "old": "if(j==2)at=5+10+67*n",
+      "new": "if(j==2)at=5+14+67*n",
+      "count": 1
+    },
+    {
+      "old": "call bits('SKIN_T',[o%surface%surface_temperature_used])",
+      "new": "call bits('SKIN_T',[o%surface%surface_temperature_used])\n  call bits('PHASE_MIXED',[o%surface%phase%mixed%liquid,o%surface%phase%mixed%ice,o%surface%phase%mixed%temperature])\n  call bits('PHASE_AFTER_SUBLIMATION',[o%surface%phase%after_sublimation%liquid, &\n   o%surface%phase%after_sublimation%ice,o%surface%phase%after_sublimation%temperature])\n  call bits('PHASE_HEATED',[o%surface%phase%heated%liquid,o%surface%phase%heated%ice,o%surface%phase%heated%temperature])\n  call bits('PHASE_EXPORTS',[o%surface%phase%liquid_export,o%surface%phase%liquid_export_t, &\n   o%surface%phase%vapor_export,o%surface%phase%vapor_export_t])\n  call bits('PHASE_RESIDUALS',[o%surface%phase%full_mass_residual,o%surface%phase%full_energy_residual])\n  call bits('SURFACE_STAGE_HEAT',[o%surface%active_surface%heat,o%surface%phase%allocated_sublimation_heat, &\n   o%surface%phase%remaining_heat])",
+      "count": 1
+    },
+    {
+      "old": "sw(3)=[1d0,2d0,.5d0],evap(3)=[.1d0,.2d0,.05d0]",
+      "new": "sw(3)=[1d0,2d0,.5d0]",
+      "count": 1
+    },
+    {
+      "old": "call bits('UNSELECTED_EVAPORATION_RATE_CM_DAY',[evap(step)]);",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "DUPLICATE_OWNER_NEGATIVE_NONFINITE_RATE_REFUSALS",
+      "new": "UNSELECTED_EVAPORATION_NEGATIVE_NONFINITE_DURATION_REFUSALS",
+      "count": 1
+    }
+  ],
+  "role": "Exact ordered source derivation only; not scientific qualification."
+}
