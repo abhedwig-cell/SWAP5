@@ -1,0 +1,27 @@
+{
+  "stage": "SMALL_REAL_FIXED_ICE_PROVIDER_SELECTED",
+  "base": "2e7197bde90af1c3e4cb6f728d56925e8b313fb5",
+  "scope": "Actual original liquid constitutive callbacks plus immutable ice snapshot; no Reference/thermal steps or historical periods.",
+  "closure": [
+    "src/solver/mod_soil_water_solver_contract.f90",
+    "src/solver/mod_b110_default_mvg_provider.f90",
+    "src/solver/mod_frozen_liquid_hydraulics75.f90",
+    "tests/nomacro_science75/provider_driver75.f90"
+  ],
+  "actual_compiles_per_opt": 2,
+  "exact_reused_objects_per_opt": 2,
+  "actual_links_per_opt": 1,
+  "actual_component_processes_per_opt": 1,
+  "optimization": [
+    "O0",
+    "O2"
+  ],
+  "process_limit_seconds": 30,
+  "context": "The near-saturated/positive frozen evaluations are uncommitted numerical-extension diagnostics; they are not admitted physical pore states. The prospective coupled endpoint must reject theta_total>porosity. Saturated inverse without a known head refuses.",
+  "source_input": "Existing57 manufactured retention parameters; declared Ksat1cm/day and omega7 verification controls, not historical external coefficients or field calibration.",
+  "expected_cost": "Two new small compiles, one link and one subsecond component process per optimization; two unchanged compiled objects with exact source/compiler/flags/module custody.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}
