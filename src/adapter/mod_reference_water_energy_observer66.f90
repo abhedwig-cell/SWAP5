@@ -6,6 +6,8 @@ module mod_reference_water_energy_observer66
  use mod_reference_richards_legacy_binding,only:reference_richards_legacy_workspace_t
  use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX
  use mod_b110_default_mvg_provider,only:b110_default_mvg_provider_t
+ use mod_b110_default_mvg_provider,only:b110_default_mvg_parameters_t
+ use mod_frozen_liquid_hydraulics75,only:frozen_liquid75_provider_t,inspect_frozen_binding75
  use mod_b110_source_sink_provider,only:b110_source_sink_provider_t
  use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
  use mod_b110_root_sink_provider,only:b110_root_sink_provider_t
@@ -19,7 +21,17 @@ module mod_reference_water_energy_observer66
  real(real128),parameter::MASS_LIMIT=1e-12_real128
 
  public::observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71
+ public::observe_reference_water_energy75
 contains
+ ! Separate strict opt-in route. The old entries never accept the frozen type.
+ subroutine observe_reference_water_energy75(q,r,w,packet,status)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.false.,frozen75=.true.)
+ end subroutine
  subroutine observe_reference_water_energy66(q,r,w,packet,status)
   type(soil_water_solve_request_t),intent(in)::q
   type(soil_water_solve_result_t),intent(in)::r
@@ -45,7 +57,7 @@ contains
   integer,intent(out)::status
   call observe_reference_water_energy70_core(q,r,w,packet,status,.true.,surface)
  end subroutine
- subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71)
+ subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71,frozen75)
   type(soil_water_solve_request_t),intent(in)::q
   type(soil_water_solve_result_t),intent(in)::r
   type(reference_richards_legacy_workspace_t),intent(in)::w
@@ -53,11 +65,18 @@ contains
   integer,intent(out)::status
   logical,intent(in)::allow_ports
   type(surface_water71_t),optional,intent(out)::surface71
+  logical,optional,intent(in)::frozen75
+  logical::cold75,bound75
+  type(b110_default_mvg_parameters_t)::binding75
+  real(real64)::dt75
+  real(real64),allocatable::theta75(:),k75(:),cap75(:),dk75(:)
   type(surface_water71_t)::ps
   type(water_energy_packet66_t)::p
   integer::n,i
   real(real128)::storage,transport
   packet=water_energy_packet66_t();status=WE66_ROUTE
+  cold75=.false.;if(present(frozen75))cold75=frozen75
+  if(cold75.and.(allow_ports.or.present(surface71)))return
   if(present(surface71))surface71=surface_water71_t()
   if(r%status/=SW_SOLVE_CONVERGED.or..not.associated(q%parameters))return
   n=q%parameters%active_nodes
@@ -82,10 +101,16 @@ contains
   endif
   select type(hyd=>q%evaluation%constitutive)
   type is(b110_default_mvg_provider_t)
+   if(cold75)return
    if(.not.associated(hyd%parameters))return
    if(hyd%parameters%elastic_storage_active.or.hyd%parameters%ksatexm_extension_enabled.or. &
       hyd%parameters%conductivity_power_tail_enabled.or.hyd%parameters%continuous_saturation_conductivity)return
    if(hyd%parameters%active_nodes/=n.or.hyd%step_duration/=q%step_duration)return
+  type is(frozen_liquid75_provider_t)
+   if(.not.cold75)return
+   call inspect_frozen_binding75(hyd,bound75,binding75,dt75)
+   if(.not.bound75)return
+   if(binding75%active_nodes/=n.or.dt75/=q%step_duration)return
   class default
    return
   end select
@@ -189,6 +214,20 @@ contains
     w%state_binding%kmean,w%richards%head_gradient(2:n),w%richards%residual(1:n), &
     w%richards%source(1:n),w%richards%sink(1:n)])))return
   if(.not.allow_ports)then
+   if(cold75)then
+    allocate(theta75(n),k75(n),cap75(n),dk75(n))
+    call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)
+    if(any(.not.ieee_is_finite(theta75)))return
+    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &
+     real(q%base_state%water_content,real128)))>MASS_LIMIT/16))return
+    call q%evaluation%constitutive%evaluate(r%candidate_state%pressure_head,theta75,k75,cap75,dk75)
+    if(any(.not.ieee_is_finite(theta75)))return
+    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &
+     real(r%candidate_state%water_content,real128)))>MASS_LIMIT/16))return
+    ! Newton extensions are not admitted pore states. Never clip them.
+    if(any(q%base_state%water_content>=binding75%cofgen(2,:)).or. &
+       any(r%candidate_state%water_content>=binding75%cofgen(2,:)))return
+   endif
    if(any(w%richards%source(1:n)/=0d0).or.any(w%richards%sink(1:n)/=0d0))return
   else
    if(any(w%richards%source(1:n)<0d0).or.any(w%richards%sink(1:n)<0d0))return
