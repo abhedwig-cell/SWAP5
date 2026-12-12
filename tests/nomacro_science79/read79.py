@@ -72,7 +72,8 @@ def main(directory,output):
     def qrow(key,n):
      v=quads(r[key]);assert len(v)==n;return v
     macro,substep,rr=map(int,r['MACRO_GRID']);assert rr==refinement and macro==(step-1)//refinement+1 and substep==(step-1)%refinement+1
-    assert r['EXPOSURE_MODE']==[exposure]
+    labels=[k for k in r if k.startswith('EXPOSURE_MODE')];assert len(labels)==1
+    assert (labels[0]=='EXPOSURE_MODE' and r[labels[0]]==[exposure]) or (labels[0]=='EXPOSURE_MODE'+exposure and r[labels[0]]==[])
     macro_dt=row('MACRO_DT',1)[0];assert macro_dt==F(.001 if exposure=='short' else .01)
     target=F(.125+(macro-1+substep/refinement)*float(macro_dt))
     if substep==refinement:target=F(.125+macro*float(macro_dt))

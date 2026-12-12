@@ -3,7 +3,7 @@
   "original_path": "tests/nomacro_science78/read78.py",
   "original_sha256": "ea0a5161d7335f7706358cd695c52c3655e8a9ebedf99310b2f8b06c733f4fe2",
   "new_path": "tests/nomacro_science79/read79.py",
-  "new_sha256": "018acf548b526d262f977e2f85ea62f7e6fe5a91d0dd1e1b5f6bc0eb49947759",
+  "new_sha256": "39b72ddfe55d4aaca2d31cc8265b7725bf00ae02157d8ee07abb856ea880b0b3",
   "replacements": [
     {
       "old": "from tests.nomacro_science78.build78 import scope,NEW",
@@ -108,6 +108,11 @@
     {
       "old": "nonfinite_rate_duplicate_owner_negative_rate_refusals_per_hot_case=3",
       "new": "new_nonfinite_rate_duplicate_owner_negative_rate_refusals=0,short_original_coarse_model_replays=0,current_temporal_trend_qualified=False,absolute_continuum_accuracy_certified=False",
+      "count": 1
+    },
+    {
+      "old": "assert r['EXPOSURE_MODE']==[exposure]",
+      "new": "labels=[k for k in r if k.startswith('EXPOSURE_MODE')];assert len(labels)==1\n    assert (labels[0]=='EXPOSURE_MODE' and r[labels[0]]==[exposure]) or (labels[0]=='EXPOSURE_MODE'+exposure and r[labels[0]]==[])",
       "count": 1
     }
   ],
