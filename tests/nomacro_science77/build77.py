@@ -7,6 +7,7 @@ NEW=['src/process/mod_frozen_bare_surface_energy77.f90','tests/nomacro_science77
 WARM=dict(data='3434aceafa6a0f8074fb66d5cfd2f6a8488ba25a',path='integration/nomacro-science75/RAW/SCIENCE75_LOCAL_INTERNAL_REFUSALS_AND_AFFECTED_WARM_PRESERVATION_V1.zip',sha256='6e7dcd73363e4143fa9c20806351a3bbc2a778df26c296ea0aadd40a5d399525')
 COLD=dict(data='f1ddbb66e58bc59acb175aab21caea22cf42beee',path='integration/nomacro-science75/RAW/SCIENCE75_LOCAL_COLD_REFERENCE_PG62_WITH_ORIGINAL_FAILURES_V1.zip',sha256='490d219d645627b8fe2742d9e184f6763117e9ea8f00f02f872fce322e297b6e')
 MODS=dict(data='885dd86f6f42cac2c102014b371d842f09444594',path='integration/nomacro-science73/RAW/SCIENCE73_FIRST_O0_JOINT45_PROCESS_CENSOR_V1.zip',sha256='d722fc51c3aaca08cf28435fbd82e619033137399a3e2daadcc3e83f4d6b16a2')
+FIRST=dict(data='b8d326ce1a6a4ba0352b275cf5e3d2ab156f9ba4',path='integration/nomacro-science77/RAW/SCIENCE77_FIRST_O0_O2_INTEGRATED_RADIATION_FIXTURE_FAILURE_V1.zip',sha256='0465c9c9d968e79f3c2cab94342e5c5dfadeebbeb3930c69eb90c60d24039c6a')
 def scope():
  actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
  delta=git('diff','--name-only',BASE,actual).decode().splitlines();assert all(p.startswith(('tests/nomacro_science77/','integration/nomacro-science77/')) or p==NEW[0] for p in delta),delta
@@ -29,7 +30,12 @@ def main(output,opt,preflight):
  object_rows={p:(j,row) for j,(p,row) in enumerate(old['reused_objects'].items())}
  for p in paths:
   if p not in NEW:assert p in object_rows and models[p]==old['source_sha256'][p]
- if preflight:print(json.dumps(dict(status='EXACT77_PROSPECTIVE_40_UNIT_CLOSURE_PASS',actual_source=actor,new_compiles=2,reused_objects=38,source_sha256=models,model_executions=0)));return
+ first=RetainedArchive(FIRST);fp='first-'+opt+'/';fb=json.loads(first.read(fp+'BUILD.json'))
+ assert fb['actual_source']=='2000208a5e6b160f72d98361b5d17747a98098de' and fb['compiler_sha256']==old['compiler_sha256'] and fb['flags']==flags
+ assert all(models[p]==sha for p,sha in fb['source_sha256'].items() if p!=NEW[1])
+ assert first.read('actual-first-physical-closure/'+NEW[0])==git('show',actor+':'+NEW[0])
+ assert fb['events'][0]['kind']=='compile0' and fb['events'][0]['returncode']==0
+ if preflight:print(json.dumps(dict(status='EXACT77_PROSPECTIVE_40_UNIT_CLOSURE_PASS',actual_source=actor,new_compiles=1,reused_physical_objects=38,reused_identical_first_context_objects=1,source_sha256=models,model_executions=0)));return
  assert not output.exists();output.mkdir()
  report=dict(status='BUILDING',actual_source=actor,optimization=opt,source_sha256=models,compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,retained_physical_provider=WARM,retained_module_providers=[],original_modules={},events=[],reused_objects={},actual_compiles=0,actual_links=0,actual_model_processes=0,committed_intervals=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def flush():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -55,7 +61,12 @@ def main(output,opt,preflight):
   if q.returncode:report['status']='ACTUAL77_PRODUCER_FAILURE_PRESERVED_NOT_QUALIFIED'
   flush()
   assert q.returncode==0,(label,q.returncode,q.stderr.decode(errors='replace')[-2500:])
+ reused=first.read(fp+'new0.o');obj=output/'first-context77.o';obj.write_bytes(reused);objects.append(obj)
+ report['reused_objects'][NEW[0]]=dict(member=fp+'new0.o',sha256=H(reused),retained_provider=FIRST,original_compile_source=fb['actual_source'],original_refused_atmosphere_fixture_not_promoted=True)
+ mod='mod_frozen_bare_surface_energy77.mod';body=first.read(fp+mod);(output/mod).write_bytes(body)
+ report['original_modules'][mod]=dict(member=fp+mod,sha256=H(body),retained_provider=FIRST)
  for j,p in enumerate(NEW):
+  if j==0:continue
   obj=output/('new'+str(j)+'.o');report['actual_compiles']+=1;flush();run([compiler,*flags,'-J'+str(output),'-I'+str(output),'-c',R/p,'-o',obj],'compile'+str(j),output);objects.append(obj)
  exe=output/'bare77.exe';report['actual_links']=1;flush();run([compiler,*flags,*objects,'-o',exe],'link',output);report['executable_sha256']=H(exe.read_bytes())
  for scenario in ['frozen','mixed']:
