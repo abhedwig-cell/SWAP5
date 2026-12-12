@@ -2,7 +2,7 @@ name: NOMACRO SCIENCE88 root dynamic point same workspace reconstruction
 on:
   push:
     branches: [codex/nomacro-science88-root-point-workspace]
-    paths: [tests/nomacro_science88/SELECT_NATIVE86.json]
+    paths: [tests/nomacro_science88/SELECT_NATIVE88.json]
 permissions:
   contents: read
 concurrency:
