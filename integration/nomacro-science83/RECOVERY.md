@@ -1,3 +1,16 @@
+# Actual SCIENCE83 canonical code admission
+
+Code PR2044 is admitted atdd131b0f18d3e96d7481f02e8947584aab6153c6. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 9691a99d31488318d500a2bf00a3222ab4dea9ef
+integration/nomacro-science83/AUDIT/SCIENCE83_CODE_ADMISSION_RAW_V1.zip
+SHA256 29b0136ca47b7d4fef76b669292dca0c039358f6fbfe64270385389440ffcb14.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE83 bounded warm ice exhaustion and bare handoff
 
 Canonical base c573eeb38c8effa5f06585199de8146b2f1e1dc2; actual native
