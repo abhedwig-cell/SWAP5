@@ -7,7 +7,7 @@ from tests.nomacro_science86.current_scope import check,tree,validate,blob_entry
 from tests.nomacro_science86.evidence import PINS,bounded_report,controls_report,typed_differences
 
 def run(output):
- baseline=check();now=tree('HEAD');c=json.loads(git('show','HEAD:'+CONTRACT));paths=sorted(set(c['fixed_source_sha256'])|DISPATCH|{CONTRACT,'integration/nomacro-science86/STATUS.json','tests/nomacro_science85/verify.py'});original=blobs('HEAD',paths);refused=[]
+ baseline=check();now=tree('HEAD');c=json.loads(git('show','HEAD:'+CONTRACT));paths=sorted(set(c['fixed_source_sha256'])|DISPATCH|{CONTRACT,'integration/nomacro-science86/STATUS.json','tests/nomacro_science85/verify.py','app/hybrid_water/project_window.f90'});original=blobs('HEAD',paths);refused=[]
  def reject(label,fn):
   try:fn()
   except (AssertionError,KeyError,ValueError):refused.append(label)
