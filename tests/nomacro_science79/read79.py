@@ -7,6 +7,23 @@ from tests.nomacro_science71.git_bytes import H,git,blobs
 from tests.nomacro_science75.read_cold75 import parse,binary64,quads,quad
 from tests.nomacro_science79.build79 import scope,NEW,SELECTIONS
 EL=F(1,10**5);ML=F(1,10**12)
+def round_clock_binary64(value):
+ """Integer nearest/ties-even rounding on the normal binary64 lattice."""
+ assert value>0
+ exponent=value.numerator.bit_length()-value.denominator.bit_length()
+ if value<F(2)**exponent:exponent-=1
+ assert -1022<=exponent<=1023 and F(2)**exponent<=value<F(2)**(exponent+1)
+ scale=F(2)**(52-exponent);v=value*scale;n,rem=divmod(v.numerator,v.denominator)
+ if 2*rem>v.denominator or (2*rem==v.denominator and n%2):n+=1
+ return F(n)/scale
+
+def clock_targets79(macro,substep,refinement,macro_dt):
+ factor=F(macro-1)+F(substep,refinement)
+ separate=round_clock_binary64(F(1,8)+round_clock_binary64(factor*macro_dt))
+ contracted=round_clock_binary64(F(1,8)+factor*macro_dt)
+ # Macro endpoints remain exact preregistered targets, without a ULP tolerance.
+ return {separate} if substep==refinement else {separate,contracted}
+
 def quad_ulp(words,at):
  exponent=(words[at+1]>>48)&32767;assert exponent!=32767
  return F(2)**((exponent if exponent else 1)-16383-112)
@@ -75,9 +92,9 @@ def main(directory,output):
     labels=[k for k in r if k.startswith('EXPOSURE_MODE')];assert len(labels)==1
     assert (labels[0]=='EXPOSURE_MODE' and r[labels[0]]==[exposure]) or (labels[0]=='EXPOSURE_MODE'+exposure and r[labels[0]]==[])
     macro_dt=row('MACRO_DT',1)[0];assert macro_dt==F(.001 if exposure=='short' else .01)
-    target=F(.125+(macro-1+substep/refinement)*float(macro_dt))
-    if substep==refinement:target=F(.125+macro*float(macro_dt))
-    dt=row('DT',1)[0];assert dt>0 and dt==target-bv(4) and row('TIME0',1)==[bv(4)] and row('TARGET_TIME',1)==[target] and av(4)==target
+    target=row('TARGET_TIME',1)[0];allowed_targets=clock_targets79(macro,substep,refinement,macro_dt);assert target in allowed_targets
+    clock_evaluation='STRICT_MACRO_ENDPOINT' if substep==refinement else 'ROUNDING_FORMS_AGREE' if len(allowed_targets)==1 else 'EXACT_SEPARATE_OR_CONTRACTED_ARITHMETIC'
+    dt=row('DT',1)[0];assert dt>0 and dt==target-bv(4) and row('TIME0',1)==[bv(4)] and av(4)==target
     assert av(4)==F(float(bv(4))+float(dt))
     seconds=(av(4)-bv(4))*86400;assert qrow('ACTUAL_DURATION_SECONDS',1)==[seconds]
     t0=row('T0',2);t1=row('T1',2);th0=row('THETA0',2);th1=row('THETA1',2);wt1=row('WATER_THETA1',2)
@@ -165,9 +182,9 @@ def main(directory,output):
      for kind in ['before','accepted']:assert (d/f'step{step}-{kind}.bin').read_bytes()==(directory/(stem+'-hot')/f'step{step}-{kind}.bin').read_bytes();counts['cold_native_image_pairs']+=1
     liquid_capacity=row('LIQUID_CAPACITY_END',2);reference_capacity=row('REFERENCE_CAPACITY_END',2)
     assert min(liquid_capacity+reference_capacity)>0
-    rows.append(dict(exposure=exposure,refinement=refinement,macro=macro,substep=substep,actual_time=float(av(4)),soil_temperature_C=list(map(float,t1)),liquid_pressure_head_cm=list(map(float,head1)),reference_total_water_head_cm=list(map(float,ref1)),total_theta=list(map(float,th1)),ice_theta=list(map(float,ice1)),liquid_capacity_per_cm=list(map(float,liquid_capacity)),reference_capacity_per_cm=list(map(float,reference_capacity)),atmosphere_shortwave_J_m2=float(forcing[0]),atmosphere_longwave_down_J_m2=float(forcing[1]),declared_heat_J_m2_per_cell=list(map(float,heat)),scenario=scenario,mode=mode,step=step,before_sha256=H(before),accepted_sha256=H(after),actual_interior_liquid_face_kg_m2=float(face[1]),actual_evaporated_mass_kg_m2=float(evaporated),vapor_enthalpy_J_m2=float(vapor),liquid_top_advective_J_m2=float(flux[0]),atmosphere_heat_J_m2=float(atmosphere),skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)))
+    rows.append(dict(exposure=exposure,refinement=refinement,macro=macro,substep=substep,actual_time=float(av(4)),exact_clock_evaluation=clock_evaluation,soil_temperature_C=list(map(float,t1)),liquid_pressure_head_cm=list(map(float,head1)),reference_total_water_head_cm=list(map(float,ref1)),total_theta=list(map(float,th1)),ice_theta=list(map(float,ice1)),liquid_capacity_per_cm=list(map(float,liquid_capacity)),reference_capacity_per_cm=list(map(float,reference_capacity)),atmosphere_shortwave_J_m2=float(forcing[0]),atmosphere_longwave_down_J_m2=float(forcing[1]),declared_heat_J_m2_per_cell=list(map(float,heat)),scenario=scenario,mode=mode,step=step,before_sha256=H(before),accepted_sha256=H(after),actual_interior_liquid_face_kg_m2=float(face[1]),actual_evaporated_mass_kg_m2=float(evaporated),vapor_enthalpy_J_m2=float(vapor),liquid_top_advective_J_m2=float(flux[0]),atmosphere_heat_J_m2=float(atmosphere),skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)))
  assert counts==dict(committed_intervals=104,local_cells=208,cold_native_image_pairs=52,actual_one_Newton_water_refusals=0,actual_outer_heat_refusals=0,actual_active_gas_donor_refusals=0,exact_direct_retry_images=0,stale_refusals=104,forged_refusals=312)
- result=dict(status='BOUNDED79_NEW_TEMPORAL_SUBINTERVALS_COMPLETE_LOCAL_GLOBAL_ENERGY_AND_COLD_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=b['optimization'],counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_cold_bare_atmosphere_actual_water_energy_qualified=True,unchanged78_inner_refusal_qualification_reused_as_data_only=True,bounded_own_new_grid_process_cold_stale_forged_qualified=True,all_original_energy_and_mass_limits_unchanged=True,original_first_O0_O2_radiation_unit_failures_still_failure=True,original78_O0_nonfinite_guard_SIGFPE_still_failure=True,new_nonfinite_rate_duplicate_owner_negative_rate_refusals=0,short_original_coarse_model_replays=0,current_temporal_trend_qualified=False,absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',bounded_actual_liquid_evaporation_cold_coupling_qualified=True,actual_original_frozen_material_transport_qualified=False,production_B1_heat_defect_established=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
+ result=dict(status='BOUNDED79_NEW_TEMPORAL_SUBINTERVALS_COMPLETE_LOCAL_GLOBAL_ENERGY_AND_COLD_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=b['optimization'],counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_cold_bare_atmosphere_actual_water_energy_qualified=True,unchanged78_inner_refusal_qualification_reused_as_data_only=True,bounded_own_new_grid_process_cold_stale_forged_qualified=True,all_original_energy_and_mass_limits_unchanged=True,original_first_O0_O2_radiation_unit_failures_still_failure=True,original78_O0_nonfinite_guard_SIGFPE_still_failure=True,original79_Ubuntu_O2_clock_assertion_job_still_failure=True,clock_oracle_uses_exact_integer_rounding_no_ULP_tolerance=True,new_nonfinite_rate_duplicate_owner_negative_rate_refusals=0,short_original_coarse_model_replays=0,current_temporal_trend_qualified=False,absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',bounded_actual_liquid_evaporation_cold_coupling_qualified=True,actual_original_frozen_material_transport_qualified=False,production_B1_heat_defect_established=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
  result['native_actor']=native_actor
  output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='rows'}))
 if __name__=='__main__':

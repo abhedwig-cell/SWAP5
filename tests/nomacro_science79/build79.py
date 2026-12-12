@@ -9,7 +9,7 @@ SELECTIONS=[('short',2),('short',4),('long',1),('long',2),('long',4)]
 
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science79/','integration/nomacro-science79/')) or p=='.github/workflows/nomacro-science79.yml' for p in delta),delta
+ delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science79/','integration/nomacro-science79/')) or p in ['.github/workflows/nomacro-science79.yml','.github/workflows/nomacro-science79-read.yml'] for p in delta),delta
  d=json.loads(git('show',actor+':tests/nomacro_science79/FIXTURE_DERIVATION_V1.json'));body=git('show',BASE+':'+d['original_path']).decode();assert H(body.encode())==d['original_sha256']
  for row in d['replacements']:
   assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])

@@ -3,7 +3,7 @@
   "original_path": "tests/nomacro_science78/read78.py",
   "original_sha256": "ea0a5161d7335f7706358cd695c52c3655e8a9ebedf99310b2f8b06c733f4fe2",
   "new_path": "tests/nomacro_science79/read79.py",
-  "new_sha256": "39b72ddfe55d4aaca2d31cc8265b7725bf00ae02157d8ee07abb856ea880b0b3",
+  "new_sha256": "3fc1c9c4c51f74ae587ff4b17e033f9c4513d902d5f1ddf53c455d79fdcbc04d",
   "replacements": [
     {
       "old": "from tests.nomacro_science78.build78 import scope,NEW",
@@ -114,9 +114,31 @@
       "old": "assert r['EXPOSURE_MODE']==[exposure]",
       "new": "labels=[k for k in r if k.startswith('EXPOSURE_MODE')];assert len(labels)==1\n    assert (labels[0]=='EXPOSURE_MODE' and r[labels[0]]==[exposure]) or (labels[0]=='EXPOSURE_MODE'+exposure and r[labels[0]]==[])",
       "count": 1
+    },
+    {
+      "old": "def quad_ulp(words,at):",
+      "new": "def round_clock_binary64(value):\n \"\"\"Integer nearest/ties-even rounding on the normal binary64 lattice.\"\"\"\n assert value>0\n exponent=value.numerator.bit_length()-value.denominator.bit_length()\n if value<F(2)**exponent:exponent-=1\n assert -1022<=exponent<=1023 and F(2)**exponent<=value<F(2)**(exponent+1)\n scale=F(2)**(52-exponent);v=value*scale;n,rem=divmod(v.numerator,v.denominator)\n if 2*rem>v.denominator or (2*rem==v.denominator and n%2):n+=1\n return F(n)/scale\n\ndef clock_targets79(macro,substep,refinement,macro_dt):\n factor=F(macro-1)+F(substep,refinement)\n separate=round_clock_binary64(F(1,8)+round_clock_binary64(factor*macro_dt))\n contracted=round_clock_binary64(F(1,8)+factor*macro_dt)\n # Macro endpoints remain exact preregistered targets, without a ULP tolerance.\n return {separate} if substep==refinement else {separate,contracted}\n\ndef quad_ulp(words,at):",
+      "count": 1
+    },
+    {
+      "old": "target=F(.125+(macro-1+substep/refinement)*float(macro_dt))\n    if substep==refinement:target=F(.125+macro*float(macro_dt))\n    dt=row('DT',1)[0];assert dt>0 and dt==target-bv(4) and row('TIME0',1)==[bv(4)] and row('TARGET_TIME',1)==[target] and av(4)==target",
+      "new": "target=row('TARGET_TIME',1)[0];allowed_targets=clock_targets79(macro,substep,refinement,macro_dt);assert target in allowed_targets\n    clock_evaluation='STRICT_MACRO_ENDPOINT' if substep==refinement else 'ROUNDING_FORMS_AGREE' if len(allowed_targets)==1 else 'EXACT_SEPARATE_OR_CONTRACTED_ARITHMETIC'\n    dt=row('DT',1)[0];assert dt>0 and dt==target-bv(4) and row('TIME0',1)==[bv(4)] and av(4)==target",
+      "count": 1
+    },
+    {
+      "old": "actual_time=float(av(4)),soil_temperature_C",
+      "new": "actual_time=float(av(4)),exact_clock_evaluation=clock_evaluation,soil_temperature_C",
+      "count": 1
+    },
+    {
+      "old": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True",
+      "new": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True,original79_Ubuntu_O2_clock_assertion_job_still_failure=True,clock_oracle_uses_exact_integer_rounding_no_ULP_tolerance=True",
+      "count": 1
     }
   ],
   "all_original_physical_and_primitive_limits_unchanged": true,
   "temporal_trend_computed_separately": true,
-  "old_closed_owner_executed": false
+  "old_closed_owner_executed": false,
+  "original79_Ubuntu_O2_clock_assertion_failure_preserved": true,
+  "macro_endpoints_remain_exact_no_clock_tolerance": true
 }
