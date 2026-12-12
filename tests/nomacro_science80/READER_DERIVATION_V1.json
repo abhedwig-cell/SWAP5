@@ -3,7 +3,7 @@
   "original_path": "tests/nomacro_science78/read78.py",
   "original_sha256": "ea0a5161d7335f7706358cd695c52c3655e8a9ebedf99310b2f8b06c733f4fe2",
   "new_path": "tests/nomacro_science80/read80.py",
-  "new_sha256": "dd3e8b8300da00418fe3a40c117a97863519029f034921a1a4738600d3754d01",
+  "new_sha256": "514917ad1c33f1ff330396ae6481f978ae45b2f91483c144daea76dc7e2c0222",
   "replacements": [
     {
       "old": "from tests.nomacro_science78.build78 import scope,NEW",
@@ -128,6 +128,11 @@
     {
       "old": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True",
       "new": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True,original79_Ubuntu_O2_clock_assertion_job_still_failure=True,original79_first_read_only_Windows_audit_failures_still_failure=True,original71_runtime_failure_cause=\"UNRESOLVED_NOT_REPRODUCED\"",
+      "count": 1
+    },
+    {
+      "old": "bounded_cold_bare_atmosphere_actual_water_energy_qualified",
+      "new": "bounded_cold_pure_ice_atmosphere_actual_water_energy_qualified",
       "count": 1
     }
   ],
