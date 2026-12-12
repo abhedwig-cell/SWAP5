@@ -1,0 +1,99 @@
+{
+  "parent": "6ebce729bdc102377575af79a4be2db473cf263b",
+  "original_path": "tests/nomacro_science83/read_pilot83.py",
+  "replacements": [
+    {
+      "old": "from tests.nomacro_science83.build_pilot83 import scope,R",
+      "new": "from tests.nomacro_science83.build_persistent83 import scope,R"
+    },
+    {
+      "old": "LOCAL83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_PILOT_EXECUTED_INDEPENDENT_READ_PENDING",
+      "new": "LOCAL83_PERSISTENT_WARM_EXHAUSTION_TO_BARE_EXECUTED_INDEPENDENT_READ_PENDING"
+    },
+    {
+      "old": "b['actual_model_processes']==1 and b['committed_intervals']==1",
+      "new": "b['actual_model_processes']==2 and b['committed_intervals']==3"
+    },
+    {
+      "old": "assert set(hot)=={1}",
+      "new": "assert set(hot)=={1,2}"
+    },
+    {
+      "old": "for mode,steps in [('hot',[1])]:",
+      "new": "for mode,steps in [('hot',[1,2]),('cold2',[2])]:"
+    },
+    {
+      "old": "face=row('FACE',3);assert face[0]>0 and face[2]==0 and face[1]!=0",
+      "new": "face=row('FACE',3);bare=step==2\n    assert r['ACTUAL_SURFACE_MODE_BARE']==['1' if bare else '0'] and face[2]==0 and face[1]!=0\n    phase_calls,soil_calls=map(int,r['ACTUAL_PHASE_AND_SOIL_CALLS']);assert soil_calls>=1\n    if bare:assert face[0]==0 and phase_calls==0 and r['ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS']==['1']\n    else:assert face[0]>0 and phase_calls>=1 and r['ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE']==['1']"
+    },
+    {
+      "old": "actual_rate,actual_dt=row('MELT_FINAL_RATE_DURATION',2);assert actual_rate<0 and actual_dt==seconds/86400",
+      "new": "actual_rate,actual_dt=row('MELT_FINAL_RATE_DURATION',2);assert (actual_rate==0 if bare else actual_rate<0) and actual_dt==seconds/86400"
+    },
+    {
+      "old": "    assert r['ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE']==['1']\n",
+      "new": ""
+    },
+    {
+      "old": "assert pf[0]>0",
+      "new": "assert (pf[0]==0 if bare else pf[0]>0)"
+    },
+    {
+      "old": "assert bt[0]==row('SKIN_T',1)[0] and bt[0]>0 and bt[1:]==[F(0)]*5",
+      "new": "assert bt[0]==row('SKIN_T',1)[0] and (bare or bt[0]>0) and bt[1:]==[F(0)]*5"
+    },
+    {
+      "old": "assert flux[0]>EL # actual nonzero sensible enthalpy in the warm phase donor",
+      "new": "assert (flux[0]==0 if bare else flux[0]>EL) # no fictitious liquid donor on bare continuation"
+    },
+    {
+      "old": "assert rates==[F(260),F(310)]",
+      "new": "assert rates==[F(260 if step==1 else 1),F(310)]"
+    },
+    {
+      "old": "assert skin1==[F(0)]*3 and skin>0 # absent accepted stock temperature is not the warm interval donor",
+      "new": "assert skin1==[F(0)]*3 # absent accepted stock temperature is not the interval boundary diagnostic"
+    },
+    {
+      "old": "    assert snow==F(.001) and snow_t==F(-2) and sublimation==F(.00001)\n    mixed=row('PHASE_MIXED',3);after_sub=row('PHASE_AFTER_SUBLIMATION',3);heated=row('PHASE_HEATED',3)\n    exports=row('PHASE_EXPORTS',4);stage_heat,allocated,remaining=row('SURFACE_STAGE_HEAT',3)\n    for ss in [mixed,after_sub]:assert ss[0]==0 and ss[1]>0 and ss[2]<0\n    assert heated[0]>0 and heated[1]==0 and heated[2]>0 and skin1==[F(0)]*3\n    assert exports[0]==heated[0]==pf[0] and exports[1]==heated[2]==bt[0] and exports[1]>0 and exports[2]==sublimation and exports[3]==mixed[2]\n    assert skin==exports[1]>0 and skin0[2]<0\n    snow_enthalpy=snow*(2100*snow_t-333580)\n    vapor=sublimation*(2501000+1819*exports[3]);assert vapor>0\n    surface0_energy=surface_stock(skin0);surface1_energy=surface_stock(skin1)\n    limit('surface_mix_mass',mixed[1]-skin0[1]-snow,ML)\n    limit('surface_mix_energy',surface_stock(mixed)-surface0_energy-snow_enthalpy,EL)\n    limit('surface_sublimation_mass',after_sub[1]-mixed[1]+sublimation,ML)\n    assert after_sub[2]==mixed[2]\n    limit('surface_sublimation_allocated_heat',allocated-sublimation*((2501000+1819*mixed[2])-(2100*mixed[2]-333580)),EL/1024)\n    limit('surface_sublimation_energy',surface_stock(after_sub)-surface_stock(mixed)-allocated+vapor,EL)\n    limit('surface_remaining_heat_roundoff',remaining+allocated-stage_heat,EL/1024)\n    limit('surface_thermal_mass',sum(heated[:2])-sum(after_sub[:2]),ML)\n    limit('surface_thermal_energy',surface_stock(heated)-surface_stock(after_sub)-remaining,EL)\n    phase_mass=sum(skin1[:2])-sum(skin0[:2])-snow+sublimation+exports[0]\n    phase_energy=surface1_energy-surface0_energy-snow_enthalpy-stage_heat+vapor+exports[0]*h(0,exports[1])\n    reported_mass,reported_energy=row('PHASE_RESIDUALS',2)\n    limit('surface_full_mass',phase_mass,ML);limit('surface_full_phase_energy',phase_energy,EL)\n    limit('surface_reported_mass_roundoff',reported_mass-phase_mass,ML/16)\n    limit('surface_reported_energy_roundoff',reported_energy-phase_energy,EL/64)\n    limit('independent_skin_contact_law',contact-2*seconds*(skin-t1[0]),EL/1024)\n    limit('independent_surface_heat_ownership',stage_heat+contact-atmosphere,EL/1024)\n    limit('independent_stored_ice_snow_vapor_skin_energy',surface1_energy-surface0_energy-snow_enthalpy+vapor+exports[0]*h(0,exports[1])-atmosphere+contact,EL)\n    limit('actual_internal_warm_melt_enthalpy_binding',exports[0]*h(0,exports[1])-flux[0],EL/1024)\n    assert abs(surface1_energy-surface0_energy-snow_enthalpy+vapor-atmosphere+contact)>EL\n    assert abs(surface1_energy-surface0_energy-snow_enthalpy-atmosphere+contact)>EL\n    assert abs(snow_enthalpy)>EL and sublimation*2501000>EL\n",
+      "new": "    surface0_energy=surface_stock(skin0);surface1_energy=surface_stock(skin1)\n    if not bare:\n     assert snow==F(.001) and snow_t==F(-2) and sublimation==F(.00001)\n     mixed=row('PHASE_MIXED',3);after_sub=row('PHASE_AFTER_SUBLIMATION',3);heated=row('PHASE_HEATED',3)\n     exports=row('PHASE_EXPORTS',4);stage_heat,allocated,remaining=row('SURFACE_STAGE_HEAT',3)\n     for ss in [mixed,after_sub]:assert ss[0]==0 and ss[1]>0 and ss[2]<0\n     assert heated[0]>0 and heated[1]==0 and heated[2]>0 and skin1==[F(0)]*3\n     assert exports[0]==heated[0]==pf[0] and exports[1]==heated[2]==bt[0] and exports[1]>0 and exports[2]==sublimation and exports[3]==mixed[2]\n     assert skin==exports[1]>0 and skin0[2]<0\n     snow_enthalpy=snow*(2100*snow_t-333580)\n     vapor=sublimation*(2501000+1819*exports[3]);assert vapor>0\n     surface0_energy=surface_stock(skin0);surface1_energy=surface_stock(skin1)\n     limit('surface_mix_mass',mixed[1]-skin0[1]-snow,ML)\n     limit('surface_mix_energy',surface_stock(mixed)-surface0_energy-snow_enthalpy,EL)\n     limit('surface_sublimation_mass',after_sub[1]-mixed[1]+sublimation,ML)\n     assert after_sub[2]==mixed[2]\n     limit('surface_sublimation_allocated_heat',allocated-sublimation*((2501000+1819*mixed[2])-(2100*mixed[2]-333580)),EL/1024)\n     limit('surface_sublimation_energy',surface_stock(after_sub)-surface_stock(mixed)-allocated+vapor,EL)\n     limit('surface_remaining_heat_roundoff',remaining+allocated-stage_heat,EL/1024)\n     limit('surface_thermal_mass',sum(heated[:2])-sum(after_sub[:2]),ML)\n     limit('surface_thermal_energy',surface_stock(heated)-surface_stock(after_sub)-remaining,EL)\n     phase_mass=sum(skin1[:2])-sum(skin0[:2])-snow+sublimation+exports[0]\n     phase_energy=surface1_energy-surface0_energy-snow_enthalpy-stage_heat+vapor+exports[0]*h(0,exports[1])\n     reported_mass,reported_energy=row('PHASE_RESIDUALS',2)\n     limit('surface_full_mass',phase_mass,ML);limit('surface_full_phase_energy',phase_energy,EL)\n     limit('surface_reported_mass_roundoff',reported_mass-phase_mass,ML/16)\n     limit('surface_reported_energy_roundoff',reported_energy-phase_energy,EL/64)\n     limit('independent_skin_contact_law',contact-2*seconds*(skin-t1[0]),EL/1024)\n     limit('independent_surface_heat_ownership',stage_heat+contact-atmosphere,EL/1024)\n     limit('independent_stored_ice_snow_vapor_skin_energy',surface1_energy-surface0_energy-snow_enthalpy+vapor+exports[0]*h(0,exports[1])-atmosphere+contact,EL)\n     limit('actual_internal_warm_melt_enthalpy_binding',exports[0]*h(0,exports[1])-flux[0],EL/1024)\n     assert abs(surface1_energy-surface0_energy-snow_enthalpy+vapor-atmosphere+contact)>EL\n     assert abs(surface1_energy-surface0_energy-snow_enthalpy-atmosphere+contact)>EL\n     assert abs(snow_enthalpy)>EL and sublimation*2501000>EL\n    else:\n     assert snow==snow_t==sublimation==0 and skin0==skin1==[F(0)]*3\n     snow_enthalpy=vapor=F(0);exports=None\n     limit('independent_bare_zero_stock_surface_energy',contact-atmosphere+flux[0],EL/1024)\n     limit('independent_skin_contact_law',contact-2*seconds*(skin-t1[0]),EL/1024)\n"
+    },
+    {
+      "old": "r['ACTUAL_ONE_NEWTON_OUTCOME']==['8213','2','0']",
+      "new": "r['ACTUAL_ONE_NEWTON_OUTCOME']==['8313','2','0']"
+    },
+    {
+      "old": "r['ACTUAL_OUTER_HEAT_REFUSAL']==['8214','6307','1']",
+      "new": "r['ACTUAL_OUTER_HEAT_REFUSAL']==['8314','6307','1']"
+    },
+    {
+      "old": "assert r['INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE']==['1'] and max(sin[2::3])==0\n     assert r['ACTUAL_OUTER_HEAT_REFUSAL_DIRECT_RETRY_EXACT']==['1'];counts['exact_direct_retry_images']+=1",
+      "new": "assert max(sin[2::3])>0 and r['ACTUAL_ACTIVE_GAS_DONOR_REFUSAL']==['8314','6305','6205'];counts['actual_active_gas_donor_refusals']+=1\n     assert r['ACTUAL_WATER_REFUSAL_CALL_COUNTS']==['1','0'] and r['ACTUAL_HEAT_REFUSAL_CALL_COUNTS']==['1','1'] and r['ACTUAL_GAS_REFUSAL_CALL_COUNTS']==['1','1']\n     assert r['ACTUAL_REFUSAL_DIRECT_RETRY_EXACT']==['1'] and r['ACTUAL_RETRY_CALL_COUNTS']==['1','1'];counts['exact_direct_retry_images']+=1"
+    },
+    {
+      "old": "vapor_donor_temperature_C=float(exports[3])",
+      "new": "vapor_donor_temperature_C=(float(exports[3]) if not bare else None)"
+    },
+    {
+      "old": "actual_warm_melt_kg_m2=float(exports[0]),actual_warm_melt_donor_C=float(exports[1])",
+      "new": "phase_equations_selected=not bare,actual_warm_melt_kg_m2=(float(exports[0]) if not bare else F(0)),actual_warm_melt_donor_C=(float(exports[1]) if not bare else None)"
+    },
+    {
+      "old": "if not bare else F(0)),actual_warm_melt_donor_C",
+      "new": "if not bare else 0.),actual_warm_melt_donor_C"
+    },
+    {
+      "old": "dict(committed_intervals=1,local_cells=2,cold_native_image_pairs=0,actual_one_Newton_water_refusals=0,actual_outer_heat_refusals=0,actual_active_gas_donor_refusals=0,exact_direct_retry_images=0,stale_refusals=1,forged_refusals=3)",
+      "new": "dict(committed_intervals=3,local_cells=6,cold_native_image_pairs=2,actual_one_Newton_water_refusals=1,actual_outer_heat_refusals=1,actual_active_gas_donor_refusals=1,exact_direct_retry_images=1,stale_refusals=3,forged_refusals=9)"
+    },
+    {
+      "old": "BOUNDED83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_LOCAL_GLOBAL_READ_PASS",
+      "new": "BOUNDED83_PERSISTENT_WARM_EXHAUSTION_TO_BARE_LOCAL_GLOBAL_COLD_AND_REFUSAL_RETRY_READ_PASS"
+    },
+    {
+      "old": "persistent_rollback_and_cold_qualified=False",
+      "new": "bounded_own_accepted_state_refusal_retry_and_cold_qualified=True"
+    }
+  ],
+  "new_sha256": "95dc97172dda8e646d72cc6a3c2eaae057fc74661b23713ad1ceced56228e5df"
+}
