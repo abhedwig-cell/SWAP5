@@ -21,8 +21,18 @@ module mod_reference_water_energy_observer66
  real(real128),parameter::MASS_LIMIT=1e-12_real128
 
  public::observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71
- public::observe_reference_water_energy75
+ public::observe_reference_water_energy75,observe_reference_water_energy81
 contains
+ ! Strict opt-in frozen-liquid / dynamic-surface observation. No new solve.
+ subroutine observe_reference_water_energy81(q,r,w,packet,surface,status)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  type(surface_water71_t),intent(out)::surface
+  integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.false.,surface,.true.,.true.)
+ end subroutine
  ! Separate strict opt-in route. The old entries never accept the frozen type.
  subroutine observe_reference_water_energy75(q,r,w,packet,status)
   type(soil_water_solve_request_t),intent(in)::q
@@ -57,7 +67,7 @@ contains
   integer,intent(out)::status
   call observe_reference_water_energy70_core(q,r,w,packet,status,.true.,surface)
  end subroutine
- subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71,frozen75)
+ subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71,frozen75,frozen_surface81)
   type(soil_water_solve_request_t),intent(in)::q
   type(soil_water_solve_result_t),intent(in)::r
   type(reference_richards_legacy_workspace_t),intent(in)::w
@@ -65,8 +75,8 @@ contains
   integer,intent(out)::status
   logical,intent(in)::allow_ports
   type(surface_water71_t),optional,intent(out)::surface71
-  logical,optional,intent(in)::frozen75
-  logical::cold75,bound75
+  logical,optional,intent(in)::frozen75,frozen_surface81
+  logical::cold75,bound75,cold_surface81
   type(b110_default_mvg_parameters_t)::binding75
   real(real64)::dt75
   real(real64),allocatable::theta75(:),k75(:),cap75(:),dk75(:)
@@ -76,7 +86,11 @@ contains
   real(real128)::storage,transport
   packet=water_energy_packet66_t();status=WE66_ROUTE
   cold75=.false.;if(present(frozen75))cold75=frozen75
-  if(cold75.and.(allow_ports.or.present(surface71)))return
+  cold_surface81=.false.;if(present(frozen_surface81))cold_surface81=frozen_surface81
+  ! Default reproduces the closed75 guard exactly; only entry81 sets this flag.
+  if(cold75.and.allow_ports)return
+  if(cold75.and.present(surface71).and..not.cold_surface81)return
+  if(cold_surface81.and.(.not.cold75.or.allow_ports.or..not.present(surface71)))return
   if(present(surface71))surface71=surface_water71_t()
   if(r%status/=SW_SOLVE_CONVERGED.or..not.associated(q%parameters))return
   n=q%parameters%active_nodes
@@ -146,6 +160,25 @@ contains
     type is(b110_default_mvg_provider_t)
      if(.not.associated(top%hydraulics,hyd%parameters))return
     end select
+    if(cold_surface81)then
+     ! Fixed top conductivity is the actual frozen provider at the accepted
+     ! starting head. Never substitute unimpeded warm MvG conductivity.
+     if(top%hydraulics%active_nodes/=n)return
+     if(.not.allocated(top%hydraulics%cofgen))return
+     if(any(shape(top%hydraulics%cofgen)/=shape(binding75%cofgen)))return
+     if(any(.not.ieee_is_finite(top%hydraulics%cofgen)))return
+     if(any(top%hydraulics%cofgen/=binding75%cofgen))return
+     if(top%hydraulics%elastic_storage_active.or.top%hydraulics%ksatexm_extension_enabled.or. &
+        top%hydraulics%conductivity_power_tail_enabled.or.top%hydraulics%continuous_saturation_conductivity)return
+     if(.not.allocated(q%base_state%pressure_head))return
+     if(size(q%base_state%pressure_head)/=n)return
+     if(any(.not.ieee_is_finite(q%base_state%pressure_head)))return
+     allocate(theta75(n),k75(n),cap75(n),dk75(n))
+     call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)
+     if(any(.not.ieee_is_finite(k75)))return
+     if(top%fixed_top_node_conductivity/=k75(1))return
+     deallocate(theta75,k75,cap75,dk75)
+    endif
     if(.not.w%gross_surface_sources_available)return
     if(any(.not.ieee_is_finite([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day, &
        top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate])))return
