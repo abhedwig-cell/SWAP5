@@ -1,3 +1,16 @@
+# Actual SCIENCE89 canonical code admission
+
+Code PR2056 is admitted atef2c26dbc074adfe76ffe53a67cbb947b35b0f73. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 6c21e310d846b56204f7de9caee9684185967946
+integration/nomacro-science89/AUDIT/SCIENCE89_CODE_ADMISSION_RAW_V1.zip
+SHA256 2ba5cd2b4c71572325f7c7b044f63291735d90bf26cae2477139aa9622cc9def.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE89 cold liquid root to warm dry leaf
 
 Actual canonical base15091233db0c439476bfcd9b9be4ce573044a903.
