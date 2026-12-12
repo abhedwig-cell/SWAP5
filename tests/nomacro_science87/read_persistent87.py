@@ -228,7 +228,8 @@ def main(directory,output):
  assert counts==expected and counts['actual_active_gas_donor_refusals']>=1 and counts['actual_active_gas_donor_refusals']+counts['incoming_gas_probe_not_selected']==2
  result=dict(status='BOUNDED87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_HOT_CHAINED_COLD_AND_REFUSAL_RETRY_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=opt,native_actor=native_actor,counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_persistent_combined_root_point_complete_energy_qualified=True,same_actual_solve_observer_bindings_refused=12,additional_solver_or_heat_calls_for_observer_controls=0,all_original_energy_and_mass_limits_unchanged=True,original_default_B1_heat_source_unchanged=True,production_B1_heat_defect_established=False,unchanged_pilot_O0_images_preserved=not native_actor and opt=='O0',own_hot_chained_cold_native_images_exact=True,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',actual_original_frozen_material_transport_qualified=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,native_four_qualified=False,old_closed_owners_executed=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
- output.write_text(json.dumps(result,indent=2)+'\n');print(result['status']);return result
+ if output is not None:output.write_text(json.dumps(result,indent=2)+'\n')
+ print(result['status']);return result
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())

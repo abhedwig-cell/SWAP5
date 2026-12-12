@@ -13,7 +13,7 @@ def main(directory,output):
   return cache[key]
  reader.RetainedArchive=immutable_archive
  def run(destination):
-  with contextlib.redirect_stdout(io.StringIO()):return reader.main(directory,destination)
+  with contextlib.redirect_stdout(io.StringIO()):return reader.main(directory,None)
  refused=[]
  try:
   baseline=run(output.with_name(output.stem+'-BASELINE.json'))
@@ -48,7 +48,7 @@ def main(directory,output):
  finally:reader.parse=original_parse;reader.RetainedArchive=original_archive
  assert len(refused)==36 and before=={p.relative_to(directory).as_posix():H(p.read_bytes()) for p in directory.rglob('*') if p.is_file()}
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
- r=dict(status='THIRTY_SIX_COMBINED_ROOT_SURFACE_CALORIC_RECOVERY_AND_COLD_MUTATIONS_REFUSED',actual_reader=actor,actual_producer=baseline['actual_producer'],optimization=baseline['optimization'],refused=refused,immutable_retained_archives_transparently_cached=True,all_original_source_and_raw_bytes_unchanged=True,full_baseline_report_exact_after_controls=True,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0,whole_SWAP_energy_qualified=False,universal_private_rollback_qualified=False)
+ r=dict(status='THIRTY_SIX_COMBINED_ROOT_SURFACE_CALORIC_RECOVERY_AND_COLD_MUTATIONS_REFUSED',actual_reader=actor,actual_producer=baseline['actual_producer'],optimization=baseline['optimization'],refused=refused,positive_control_reports_kept_in_memory=True,baseline_report_sha256=H(json.dumps(baseline,sort_keys=True).encode()),immutable_retained_archives_transparently_cached=True,all_original_source_and_raw_bytes_unchanged=True,full_baseline_report_exact_after_controls=True,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0,whole_SWAP_energy_qualified=False,universal_private_rollback_qualified=False)
  output.write_text(json.dumps(r,indent=2)+'\n');print(r['status']);return r
 
 if __name__=='__main__':

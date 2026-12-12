@@ -1,0 +1,30 @@
+{
+  "schema": "SCIENCE87_ORIGINAL_FOUR_NATIVE_FINAL_CONTROL_INVENTORY_FAILURE_V1",
+  "actual_original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+  "actual_original_run": 48998246720,
+  "original_native_jobs_terminal_failure": 4,
+  "original_native_jobs_terminal_success": 0,
+  "original_model_steps_terminal_success": 4,
+  "original_independent_full_energy_read_steps_terminal_success": 4,
+  "original_36_case_control_loops_reached_final_inventory_assertion_in_all_four": true,
+  "all_original_positive_baseline_and_after_reports_equal_original_independent_report": true,
+  "reason": "Positive control BASELINE/AFTER JSON reports were written inside the model directory being checked for exact immutability. All four original native jobs remain failures at that final inventory guard.",
+  "correction": "Keep positive control reports in memory by allowing the current pure reader to return a report without writing a file; keep all original raw files and final immutability guard unchanged. Qualify corrected read-only controls on both hosts using the original packages; no compiler/model/heat-period replay.",
+  "original_HTTP_custody": {
+    "data": "798b51861010ede9ae25d8bab95299cccdbfdac0",
+    "ref": "refs/heads/codex/nomacro-science87-original-native-http-data",
+    "path": "integration/nomacro-science87/RAW/SCIENCE87_ORIGINAL_FOUR_NATIVE_HTTP_WITH_FINAL_CONTROL_INVENTORY_FAILURE_V1.zip",
+    "bytes": 11010188,
+    "sha256": "4feb63fe989c8a243bac64eb59707b7f189eebe70ecd3d23c42ed527e0697061",
+    "logical_files": 90,
+    "actual_original_producer": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+    "actual_original_run": 48998246720,
+    "original_native_jobs_remain_failure": true,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_nested_member_bytes_read_back": true
+  },
+  "production_source_or_physical_equation_changes": 0,
+  "all_original_limits_unchanged": true,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
