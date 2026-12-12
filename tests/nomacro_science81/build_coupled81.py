@@ -33,7 +33,7 @@ def scope():
  old=git('show',BASE+':'+NEW[2]).decode();now=git('show',actor+':'+NEW[2]).decode();start='  subroutine trial_guess_key(';end='  end subroutine trial_guess_key';assert old[old.index(start):old.index(end)+len(end)]==now[now.index(start):now.index(end)+len(end)]
  return actor
 
-def main(output,opt,preflight):
+def main(output,opt,preflight,old_policy_cache=None):
  actor=scope();sys.path.insert(0,str(R/'app/hybrid_water'));from fortran_build import closure
  units,_=closure(NEW[-1]);paths=[p.relative_to(R).as_posix() for p in units];assert len(paths)==39
  source={p:H(b) for p,b in blobs(actor,paths).items()};selection=json.loads(git('show',actor+':tests/nomacro_science81/SELECT_FULL_COUPLED_LOCAL_V1.json'));assert selection['stage']=='LOCAL_FULL_COLD_LIQUID_SURFACE_COMPOSITION_SELECTED' and source==selection['source_sha256']
@@ -48,7 +48,13 @@ def main(output,opt,preflight):
   assert partial['actual_links']==partial['actual_model_processes']==0 and partial['compiler_sha256']==old['compiler_sha256'] and partial['adjacent_GNU_runtime_files']==runtime and partial['flags']==old['flags']
   original_shared=['src/adapter/mod_reference_water_energy_observer66.f90','src/process/mod_surface_port_energy71.f90','src/process/mod_surface_gas_energy63.f90']
   reusable_shared={p:j for j,p in enumerate(original_shared) if source[p]==partial['source_sha256'][p]};assert set(reusable_shared)==set(NEW[4:6])
- if preflight:print(json.dumps(dict(status='COUPLED81_EXACT_POINT_FAMILY_AND_COMPILER_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=5 if first else 7,reused_objects=32,reused_successful_shared_compiles=2 if first else 0,links=1,selected_model_processes=4,selected_old_policy_control_processes=2,compiler_executions=0,model_executions=0)));return
+ point=None
+ if selection.get('reuse_exact_qualified_point_shared_compiles'):
+  pointpin=json.loads(git('show',actor+':integration/nomacro-science81/POINT_WATER_CUSTODY_V1.json'));point=RetainedArchive(pointpin);pointprefix='point-water-'+opt+'/'
+  pointbuild=json.loads(point.read(pointprefix+'BUILD.json'));assert pointbuild['status']=='CORRECTED_POINT_FAMILY_WATER81_EXECUTED_INDEPENDENT_READ_PENDING'
+  assert pointbuild['compiler_sha256']==old['compiler_sha256'] and pointbuild['flags']==old['flags'] and pointbuild['adjacent_GNU_runtime_files']==runtime
+  assert all(source[p]==pointbuild['source_sha256'][p] for p in NEW[:4])
+ if preflight:print(json.dumps(dict(status='COUPLED81_EXACT_POINT_FAMILY_AND_COMPILER_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=1 if first and point else 5 if first else 7,reused_objects=32,reused_successful_shared_compiles=2 if first else 0,reused_qualified_point_shared_compiles=4 if point else 0,links=1,selected_model_processes=4,selected_old_policy_control_processes=2,compiler_executions=0,model_executions=0)));return
  assert output.is_dir() and not list(output.iterdir())
  flags=old['flags'];report=dict(status='BUILDING_COUPLED81',actual_source=actor,optimization=opt,source_sha256=source,compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,retained_local78_pin=PIN,reused_objects={},original_modules={},events=[],actual_compiles=0,actual_links=0,actual_model_processes=0,committed_intervals=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def flush():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -65,6 +71,12 @@ def main(output,opt,preflight):
    report['reused_successful_shared_compiles'][p]=dict(member=name,sha256=H(b),actual_original_producer=partial['actual_source'],original_overall_build_role='COMPILER_FIXTURE_FAILURE_NOT_SCIENTIFIC_PASS')
   for leaf in ['mod_surface_port_energy71.mod','mod_surface_gas_energy63.mod']:
    name=firstprefix+leaf;b=first.read(name);(output/leaf).write_bytes(b);report.setdefault('reused_shared_module_files',{})[leaf]=dict(member=name,sha256=H(b))
+ if point:
+  report['reused_qualified_point_shared_compiles']={};report['qualified_point_water_pin']=pointpin
+  for j,p in enumerate(NEW[:4]):
+   name=pointprefix+'changed'+str(j)+'.o';b=point.read(name);(output/('cached-point'+str(j)+'.o')).write_bytes(b);report['reused_qualified_point_shared_compiles'][p]=dict(member=name,sha256=H(b),actual_original_producer=pointbuild['actual_source'])
+  for leaf in ['mod_b110_dynamic_top_boundary_provider.mod','mod_b110_dynamic_top_boundary_solver_adapter.mod','mod_reference_richards_legacy_binding.mod','mod_reference_water_energy_observer66.mod']:
+   name=pointprefix+leaf;b=point.read(name);(output/leaf).write_bytes(b);report.setdefault('reused_point_module_files',{})[leaf]=dict(member=name,sha256=H(b))
  env={**os.environ,'PATH':str(fc.parent)+os.pathsep+os.environ.get('PATH',''),'OMP_NUM_THREADS':'1','OMP_DYNAMIC':'false'}
  def run(argv,label,cwd):
   flush();start=time.monotonic()
@@ -75,9 +87,19 @@ def main(output,opt,preflight):
   flush();assert event['returncode']==0,event
  for j,p in enumerate(NEW):
   assert (R/p).read_bytes().replace(b'\r\n',b'\n')==git('show',actor+':'+p)
+  if point and j<4:objects.append(output/('cached-point'+str(j)+'.o'));continue
   if first and p in reusable_shared:objects.append(output/('cached-shared'+str(reusable_shared[p])+'.o'));continue
   obj=output/('new'+str(j)+'.o');report['actual_compiles']+=1;run([fc,*flags,'-J'+str(output),'-I'+str(output),'-c',R/p,'-o',obj],'compile'+str(j),output);objects.append(obj)
  exe=output/'coupled_surface81.exe';report['actual_links']=1;run([fc,*flags,*objects,'-o',exe],'link',output);report['executable_sha256']=H(exe.read_bytes())
+ assert old_policy_cache is not None
+ from tests.nomacro_science81.materialize_old_policy81 import PIN as OLD_POLICY_PIN
+ old_policy=RetainedArchive(OLD_POLICY_PIN);cache_manifest=json.loads((old_policy_cache/'MATERIALIZATION.json').read_bytes());assert cache_manifest['retained_pin']==OLD_POLICY_PIN
+ report['actual_old_policy_control_processes']=0;report['old_policy_input_custody']=dict(pin=OLD_POLICY_PIN,cache_manifest_sha256=H((old_policy_cache/'MATERIALIZATION.json').read_bytes()),rows=[])
+ for scenario in ['frozen','mixed']:
+  leaf=opt+'-'+scenario+'-before.bin';row=cache_manifest['files'][leaf];original=old_policy.read(row['original_member']);target=old_policy_cache/leaf;assert target.read_bytes()==original and H(original)==row['sha256']
+  control=output/(scenario+'-old-policy-control');control.mkdir();report['actual_old_policy_control_processes']+=1;label=scenario+'_old_policy_control';run([exe,scenario,'reject-old',target],label,control)
+  lines=(output/(label+'.stdout')).read_text().splitlines();assert len(lines)==2 and lines[0].split()==['CONSTRUCTOR','0'] and lines[1].split()==['OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL','231','232','0']
+  report['old_policy_input_custody']['rows'].append(dict(scenario=scenario,**row))
  for scenario in ['frozen','mixed']:
   hot=output/(scenario+'-hot');hot.mkdir();report['actual_model_processes']+=1;run([exe,scenario,'hot'],scenario+'_hot',hot)
   cold=output/(scenario+'-cold2');cold.mkdir();report['actual_model_processes']+=1;run([exe,scenario,'cold',hot/'step1-accepted.bin','2'],scenario+'_cold2',cold)
@@ -86,4 +108,4 @@ def main(output,opt,preflight):
  (output/'COMPILER_INPUT_CUSTODY.json').write_text(json.dumps(dict(pin=PIN,exact_read_members=ar.read_rows),indent=2)+'\n')
  report['status']='FULL_COUPLED_COLD_LIQUID_SURFACE81_EXECUTED_INDEPENDENT_READ_PENDING';flush();print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals']}))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--optimization',choices=['O0','O2'],required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--old-policy-cache',type=Path);a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only,a.old_policy_cache.resolve() if a.old_policy_cache else None)

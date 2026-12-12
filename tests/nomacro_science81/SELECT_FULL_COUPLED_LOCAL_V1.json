@@ -85,11 +85,15 @@
   "first_failure_retained_data": "38815f20b637f4b46bdabed72913340df929e8d5",
   "point_correction_stage": {
     "same_provider_for_node_atmospheric_saturated_K": true,
-    "new_compiles_per_opt": 5,
+    "new_compiles_per_opt": 1,
     "reused_old78_objects_per_opt": 32,
     "reused_unchanged_SP_SG_objects_per_opt": 2,
     "old_policy_control_processes_per_opt": 2,
     "old_warm_ghost_full_model_data": "561478832581a550bf7dc56c2fa34dd4e0cf4339",
-    "native_schema_is_research_only": true
-  }
+    "native_schema_is_research_only": true,
+    "reused_qualified_point_water_objects_per_opt": 4,
+    "old_policy_negative_input_frames_per_opt": 2,
+    "qualified_point_water_data": "477442f8dcca7b5c9bc1d2cd87f27a23b4b3c6b7"
+  },
+  "reuse_exact_qualified_point_shared_compiles": true
 }
