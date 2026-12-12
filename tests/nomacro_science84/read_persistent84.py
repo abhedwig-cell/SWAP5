@@ -175,14 +175,20 @@ def main(directory,output):
      assert ss[0]==0 or ss[2]==0
      assert ss==binary64([f'{v:016x}' for v in sg[24:27]]) and sg[23]==1
     assert skin1[2]==skin
-    snow,snow_t=row('SNOW_SOURCE',2);sublimation=row('SUBLIMATION_MASS',1)[0]
+    assert len(r['SNOW_SOURCE'])==2
+    snow=binary64(r['SNOW_SOURCE'][:1])[0];snow_t=binary64(r['SNOW_SOURCE'][1:])[0] if snow else None
+    sublimation=row('SUBLIMATION_MASS',1)[0]
     if step==1:
      assert snow==F(.001) and snow_t==F(-2) and sublimation==F(.00001)
      assert r['SNOW_DONOR_KNOWN']==r['VAPOR_DONOR_SELECTED']==['1']
     else:
-     assert snow==snow_t==sublimation==0 and r['SNOW_DONOR_KNOWN']==r['VAPOR_DONOR_SELECTED']==['0']
+     assert snow==sublimation==0 and snow_t is None and r['SNOW_DONOR_KNOWN']==r['VAPOR_DONOR_SELECTED']==['0']
     mixed=row('PHASE_MIXED',3);after_sub=row('PHASE_AFTER_SUBLIMATION',3);heated=row('PHASE_HEATED',3)
-    exports=row('PHASE_EXPORTS',4);stage_heat,allocated,remaining=row('SURFACE_STAGE_HEAT',3)
+    assert len(r['PHASE_EXPORTS'])==4
+    export_mass=binary64(r['PHASE_EXPORTS'][:1])[0];vapor_mass=binary64(r['PHASE_EXPORTS'][2:3])[0]
+    exports=[export_mass,binary64(r['PHASE_EXPORTS'][1:2])[0] if export_mass else None,vapor_mass,binary64(r['PHASE_EXPORTS'][3:4])[0] if vapor_mass else None]
+    export_energy=exports[0]*h(0,exports[1]) if exports[0] else F(0)
+    stage_heat,allocated,remaining=row('SURFACE_STAGE_HEAT',3)
     for ss in [mixed,after_sub]:
      if step==1:assert ss[0]==0 and ss[1]>0 and ss[2]<0
      else:assert ss[0]>0 and ss[1]>0 and ss[2]==0
@@ -190,13 +196,13 @@ def main(directory,output):
     limit('independent_existing_retention_law',exports[0]-max(F(0),heated[0]-F(.001)*heated[1]),ML/16)
     assert skin1[0]<=F(.001)*heated[1]+ML/16
     limit('independent_phase_drain_mass',heated[0]-skin1[0]-exports[0],ML/16)
-    limit('independent_phase_drain_energy',surface_stock(skin1)-surface_stock(heated)+exports[0]*h(0,exports[1]),EL)
+    limit('independent_phase_drain_energy',surface_stock(skin1)-surface_stock(heated)+export_energy,EL)
     assert r['ACTUAL_MIXED_PHASE_RETENTION_EXPORT' if step==1 else 'ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT']==['1']
-    assert 0<=exports[0]<heated[0] and exports[0]==pf[0] and exports[1]==0 and exports[2]==sublimation
-    if step==1:assert exports[0]>0 and exports[3]==mixed[2]
-    else:assert exports[0]==0 and heated[0]<skin0[0] and heated[1]>skin0[1]
+    assert 0<=exports[0]<heated[0] and exports[0]==pf[0] and exports[2]==sublimation
+    if step==1:assert exports[0]>0 and exports[1]==0 and exports[3]==mixed[2]
+    else:assert exports[0]==0 and exports[1] is exports[3] is None and heated[0]<skin0[0] and heated[1]>skin0[1]
     assert skin==0 and (skin0[2]<0 if step==1 else skin0[2]==0)
-    snow_enthalpy=snow*(2100*snow_t-333580)
+    snow_enthalpy=snow*(2100*snow_t-333580) if snow else F(0)
     vapor=sublimation*(2501000+1819*exports[3]) if sublimation else F(0)
     assert vapor>0 if step==1 else vapor==0
     surface0_energy=surface_stock(skin0);surface1_energy=surface_stock(skin1)
@@ -210,7 +216,7 @@ def main(directory,output):
     limit('surface_thermal_mass',sum(heated[:2])-sum(after_sub[:2]),ML)
     limit('surface_thermal_energy',surface_stock(heated)-surface_stock(after_sub)-remaining,EL)
     phase_mass=sum(skin1[:2])-sum(skin0[:2])-snow+sublimation+exports[0]
-    phase_energy=surface1_energy-surface0_energy-snow_enthalpy-stage_heat+vapor+exports[0]*h(0,exports[1])
+    phase_energy=surface1_energy-surface0_energy-snow_enthalpy-stage_heat+vapor+export_energy
     reported_mass,reported_energy=row('PHASE_RESIDUALS',2)
     limit('surface_full_mass',phase_mass,ML);limit('surface_full_phase_energy',phase_energy,EL)
     limit('surface_reported_mass_roundoff',reported_mass-phase_mass,ML/16)
