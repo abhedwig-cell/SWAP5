@@ -1,3 +1,9 @@
+# Actual canonical SCIENCE79 admission
+
+Code PR2036 M=8f70f6c1f44d280480745aeefec6bfce5fa69bfd, C=0c45bc97d49787ef845e7f2edc246e7d8fb23981, genuine S=f592ea0af7eee01b9622f6b17633eddae12fdfcc. All11 selected PR and4 selected canonical workflows succeeded. Standalone hard guard exited0 in tool chunk3b708e before a separate merge call. Genuine S retained at refs/heads/codex/nomacro-science79-genuine-s.
+
+CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json bind actual source HTTP and code custody. This four-file closure changes no source/science qualification and runs no closed owner at metadata actors. Automatic metadata contexts are NOT_SELECTED; pending cancellation remains pending, never new PASS. Root task remains active.
+
 # SCIENCE79 recovery and qualification boundary
 
 Read the four custody JSON pins. RetainedArchive verifies actual Git ZIP bodies,
