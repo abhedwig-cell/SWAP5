@@ -33,7 +33,7 @@ def main(output,opt,preflight):
   body=ar.read(prefix+leaf);rows[path]=dict(member=prefix+leaf,sha256=H(body),body=body)
  assert len(rows)==38
  fc=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert H(fc.read_bytes())==old['compiler_sha256'];runtime={n:H((fc.parent/n).read_bytes()) for n in old['adjacent_GNU_runtime_files']};assert runtime==old['adjacent_GNU_runtime_files']
- if preflight:print(json.dumps(dict(status='EXACT82_PILOT39_SOURCE_AND38_QUALIFIED_SHARED_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=1,links=1,selected_model_processes=1,compiler_executions=0,model_executions=0)));return
+ if preflight:print(json.dumps(dict(status='EXACT82_PERSISTENT39_SOURCE_AND38_QUALIFIED_SHARED_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=1,links=1,selected_model_processes=2,compiler_executions=0,model_executions=0)));return
  assert output.is_dir() and not list(output.iterdir())
  report=dict(status='BUILDING_PILOT82',actual_source=actor,optimization=opt,source_sha256=source,compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=old['flags'],retained_current_local81=PIN,reused_objects={},original_modules={},events=[],actual_compiles=0,actual_links=0,actual_model_processes=0,committed_intervals=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def flush():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
