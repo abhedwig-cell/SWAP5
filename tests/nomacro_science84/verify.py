@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science84.current_scope import check,tree
 from tests.nomacro_science84.evidence import canonical83,selected84
-SEAL='UNSEALED'
+SEAL='7841d01b8e5504444282a042e9661b0dd25da968'
 META={'integration/nomacro-science84/'+n for n in ['STATUS.json','RECOVERY.md','CANONICAL_ADMISSION_RECEIPT.json','CI_CUSTODY.json']}
 
 def sealed():
