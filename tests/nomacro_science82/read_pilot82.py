@@ -5,7 +5,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs
 from tests.nomacro_science75.read_cold75 import parse,binary64,quads,quad
-from tests.nomacro_science82.build_pilot82 import scope
+from tests.nomacro_science82.build_pilot82 import scope,R
 EL=F(1,10**5);ML=F(1,10**12)
 def quad_ulp(words,at):
  exponent=(words[at+1]>>48)&32767;assert exponent!=32767

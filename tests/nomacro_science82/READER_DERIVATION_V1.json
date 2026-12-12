@@ -5,7 +5,7 @@
   "replacements": [
     {
       "old": "from tests.nomacro_science80.build80 import scope,NEW",
-      "new": "from tests.nomacro_science82.build_pilot82 import scope"
+      "new": "from tests.nomacro_science82.build_pilot82 import scope,R"
     },
     {
       "old": "0x5335464943453830",
@@ -105,5 +105,5 @@
     }
   ],
   "result_scope_replaced": true,
-  "new_sha256": "f42b9d6cf4f35251fa1ea6a5067b6429ed8ecf293503d890308bc7ca1e47364e"
+  "new_sha256": "ad29055e47b9b86b5e02529dbc9de1f93cf8ae506333e10852cd46e994b23d75"
 }
