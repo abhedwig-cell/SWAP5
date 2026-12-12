@@ -1,0 +1,2050 @@
+{
+  "schema": "SCIENCE89_ACTUAL_RETAINED_ROOT_PACKET_INPUT_BINDINGS_V1",
+  "stage": "INPUT_BINDINGS_ONLY_NEW_LEAF_NOT_EXECUTED_NOT_QUALIFIED",
+  "actual_previous_metadata": "15091233db0c439476bfcd9b9be4ce573044a903",
+  "retained_complete_energy87": {
+    "data": "3c593d55e16e8b10432d32bad1dc24d09ca04890",
+    "ref": "refs/heads/codex/nomacro-science87-native-four-qualified-data",
+    "path": "integration/nomacro-science87/RAW/SCIENCE87_FOUR_ORIGINAL_NATIVE_MODELS_AND_CORRECTED_READ_ONLY_HOST_QUALIFICATION_V1.zip",
+    "bytes": 175928,
+    "sha256": "106a64406295d2b3a30dbd4c7b1019b5501d1039c24d355fa92506a288249b7c",
+    "logical_files": 155,
+    "actual_original_model_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+    "actual_corrected_readonly_source": "69cb8290d14f19854e458eb278897e7e2add7948",
+    "original_native_jobs_remain_failure": true,
+    "corrected_host_readonly_jobs_terminal_success": 4,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_nested_member_bytes_read_back": true
+  },
+  "binary_layout": {
+    "magic": "533543524c303839",
+    "version": 1,
+    "nodes": 2,
+    "cases": 6,
+    "word_bits": 64,
+    "byte_order": "little",
+    "header": [
+      "magic",
+      "version",
+      "nodes",
+      "cases"
+    ],
+    "case_integer_words": [
+      "scenario_id",
+      "step"
+    ],
+    "case_binary64_words": [
+      "actual_root_mass_kg_m2_cell1",
+      "actual_root_mass_kg_m2_cell2",
+      "root_withdrawal_cm_cell1",
+      "root_withdrawal_cm_cell2",
+      "actual_donor_temperature_C_cell1",
+      "actual_donor_temperature_C_cell2",
+      "transpiration_cm",
+      "net_radiation_J_cm2_per_interval",
+      "air_contact_J_cm2_K_per_interval",
+      "air_temperature_C"
+    ],
+    "total_words": 76
+  },
+  "contexts": {
+    "local-O0": {
+      "path": "tests/nomacro_science89/data/local-O0.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+      "optimization": "O0",
+      "original_packet": {
+        "retained_local87": {
+          "data": "aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c",
+          "ref": "refs/heads/codex/nomacro-science87-local-persistent-root-point-data",
+          "path": "integration/nomacro-science87/RAW/SCIENCE87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_CHAINED_COLD_AND_REAL_REFUSAL_RETRY_V1.zip",
+          "bytes": 2469335,
+          "sha256": "4ac7741c18c35cbac11260f20b9eda188641ade100b49c0fbc9bd565fd090dc8",
+          "logical_files": 430,
+          "actual_producer": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "actual_first_reader": "ec6422b5fe155422bd5331dd2ca8922733b83293",
+          "actual_current_reader": "ea2e4dcc3454e1e6ef8b4a04f44643a11c3bba5a",
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_original_member_bytes_read_back": true
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O0/frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "local-O0/frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+              "bytes": 1856,
+              "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+              "bytes": 1856,
+              "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O0/frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "local-O0/frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+              "bytes": 1856,
+              "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+              "bytes": 1856,
+              "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O0/frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "local-O0/frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+              "bytes": 1856,
+              "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+              "bytes": 1856,
+              "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O0/mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "local-O0/mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+              "bytes": 1856,
+              "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+              "bytes": 1856,
+              "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O0/mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "local-O0/mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+              "bytes": 1856,
+              "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+              "bytes": 1856,
+              "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O0/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O0/mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "local-O0/mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+              "bytes": 1856,
+              "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+              "bytes": 1856,
+              "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+            }
+          }
+        }
+      ]
+    },
+    "local-O2": {
+      "path": "tests/nomacro_science89/data/local-O2.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+      "optimization": "O2",
+      "original_packet": {
+        "retained_local87": {
+          "data": "aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c",
+          "ref": "refs/heads/codex/nomacro-science87-local-persistent-root-point-data",
+          "path": "integration/nomacro-science87/RAW/SCIENCE87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_CHAINED_COLD_AND_REAL_REFUSAL_RETRY_V1.zip",
+          "bytes": 2469335,
+          "sha256": "4ac7741c18c35cbac11260f20b9eda188641ade100b49c0fbc9bd565fd090dc8",
+          "logical_files": 430,
+          "actual_producer": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "actual_first_reader": "ec6422b5fe155422bd5331dd2ca8922733b83293",
+          "actual_current_reader": "ea2e4dcc3454e1e6ef8b4a04f44643a11c3bba5a",
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_original_member_bytes_read_back": true
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O2/frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "local-O2/frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+              "bytes": 1856,
+              "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+              "bytes": 1856,
+              "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O2/frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "local-O2/frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+              "bytes": 1856,
+              "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+              "bytes": 1856,
+              "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "local-O2/frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "local-O2/frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_stdout_archive_row": {
+              "member": "bodies/9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+              "bytes": 14006,
+              "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+              "bytes": 1856,
+              "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+              "bytes": 1856,
+              "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O2/mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "local-O2/mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+              "bytes": 1856,
+              "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+              "bytes": 1856,
+              "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O2/mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "local-O2/mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+              "bytes": 1856,
+              "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+              "bytes": 1856,
+              "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "224a1cb41eb62609701825f3498cd1a81f850871",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "local-O2/mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "local-O2/mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "local-O2/mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_stdout_archive_row": {
+              "member": "bodies/092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+              "bytes": 14003,
+              "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+            },
+            "actual_before_archive_row": {
+              "member": "bodies/6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+              "bytes": 1856,
+              "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+            },
+            "actual_accepted_archive_row": {
+              "member": "bodies/89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+              "bytes": 1856,
+              "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+            }
+          }
+        }
+      ]
+    },
+    "native-windows-O0": {
+      "path": "tests/nomacro_science89/data/native-windows-O0.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "optimization": "O0",
+      "original_packet": {
+        "original87": {
+          "retained_original_native87": {
+            "data": "798b51861010ede9ae25d8bab95299cccdbfdac0",
+            "path": "integration/nomacro-science87/RAW/SCIENCE87_ORIGINAL_FOUR_NATIVE_HTTP_WITH_FINAL_CONTROL_INVENTORY_FAILURE_V1.zip",
+            "sha256": "4feb63fe989c8a243bac64eb59707b7f189eebe70ecd3d23c42ed527e0697061"
+          },
+          "original_artifact": {
+            "id": 16626398572,
+            "node_id": "MDg6QXJ0aWZhY3QxNjYyNjM5ODU3Mg==",
+            "name": "SCIENCE87-windows-latest-O0",
+            "size_in_bytes": 2993818,
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626398572",
+            "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626398572/zip",
+            "expired": false,
+            "digest": "sha256:66c1cc6c5ed4297f51c53ea97cc7c41a74f06819027cc5c966615941a8a2637f",
+            "created_at": "2026-12-12T16:35:19Z",
+            "updated_at": "2026-12-12T16:35:19Z",
+            "expires_at": "2027-03-12T16:33:18Z",
+            "workflow_run": {
+              "id": 48998246720,
+              "repository_id": 1357193305,
+              "head_repository_id": 1357193305,
+              "head_branch": "codex/nomacro-science87-root-point-energy",
+              "head_sha": "7c66ccd7c478dd05b52efdec02e3c267051b7370"
+            }
+          },
+          "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "original_run": 48998246720,
+          "original_job_conclusion": "failure",
+          "original_model_and_independent_read_steps": "success",
+          "original_final_control_inventory_step": "failure",
+          "original_profile_matches_current_host": true
+        },
+        "outer_HTTP_logical_member": "original-http/16626398572.zip",
+        "actual_outer_archive_row": {
+          "member": "bodies/66c1cc6c5ed4297f51c53ea97cc7c41a74f06819027cc5c966615941a8a2637f",
+          "bytes": 2993818,
+          "sha256": "66c1cc6c5ed4297f51c53ea97cc7c41a74f06819027cc5c966615941a8a2637f"
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+              },
+              "frozen-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              },
+              "frozen-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              },
+              "frozen-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+              },
+              "mixed-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              },
+              "mixed-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              },
+              "mixed-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "native-windows-O2": {
+      "path": "tests/nomacro_science89/data/native-windows-O2.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "optimization": "O2",
+      "original_packet": {
+        "original87": {
+          "retained_original_native87": {
+            "data": "798b51861010ede9ae25d8bab95299cccdbfdac0",
+            "path": "integration/nomacro-science87/RAW/SCIENCE87_ORIGINAL_FOUR_NATIVE_HTTP_WITH_FINAL_CONTROL_INVENTORY_FAILURE_V1.zip",
+            "sha256": "4feb63fe989c8a243bac64eb59707b7f189eebe70ecd3d23c42ed527e0697061"
+          },
+          "original_artifact": {
+            "id": 16627062451,
+            "node_id": "MDg6QXJ0aWZhY3QxNjYyNzA2MjQ1MQ==",
+            "name": "SCIENCE87-windows-latest-O2",
+            "size_in_bytes": 2494865,
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16627062451",
+            "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16627062451/zip",
+            "expired": false,
+            "digest": "sha256:7f2264ac14ec083ee4704309ae3e1f859e2061be725290faaf92bb958162323e",
+            "created_at": "2026-12-12T16:35:15Z",
+            "updated_at": "2026-12-12T16:35:15Z",
+            "expires_at": "2027-03-12T16:33:18Z",
+            "workflow_run": {
+              "id": 48998246720,
+              "repository_id": 1357193305,
+              "head_repository_id": 1357193305,
+              "head_branch": "codex/nomacro-science87-root-point-energy",
+              "head_sha": "7c66ccd7c478dd05b52efdec02e3c267051b7370"
+            }
+          },
+          "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "original_run": 48998246720,
+          "original_job_conclusion": "failure",
+          "original_model_and_independent_read_steps": "success",
+          "original_final_control_inventory_step": "failure",
+          "original_profile_matches_current_host": true
+        },
+        "outer_HTTP_logical_member": "original-http/16627062451.zip",
+        "actual_outer_archive_row": {
+          "member": "bodies/7f2264ac14ec083ee4704309ae3e1f859e2061be725290faaf92bb958162323e",
+          "bytes": 2494865,
+          "sha256": "7f2264ac14ec083ee4704309ae3e1f859e2061be725290faaf92bb958162323e"
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+              },
+              "frozen-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              },
+              "frozen-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda",
+            "before_member": "frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 14006,
+                "sha256": "9f6cd5482a7bebf81de474514fa2c458fd2cb70de3fbc409f24e0913b9e79dda"
+              },
+              "frozen-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              },
+              "frozen-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+              },
+              "mixed-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              },
+              "mixed-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147",
+            "before_member": "mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 14003,
+                "sha256": "092c6888de0ad61af4e601571beb8181680cae53ee4010092b0f6b7f2ecc4147"
+              },
+              "mixed-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              },
+              "mixed-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "native-ubuntu-O0": {
+      "path": "tests/nomacro_science89/data/native-ubuntu-O0.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "optimization": "O0",
+      "original_packet": {
+        "original87": {
+          "retained_original_native87": {
+            "data": "798b51861010ede9ae25d8bab95299cccdbfdac0",
+            "path": "integration/nomacro-science87/RAW/SCIENCE87_ORIGINAL_FOUR_NATIVE_HTTP_WITH_FINAL_CONTROL_INVENTORY_FAILURE_V1.zip",
+            "sha256": "4feb63fe989c8a243bac64eb59707b7f189eebe70ecd3d23c42ed527e0697061"
+          },
+          "original_artifact": {
+            "id": 16626672711,
+            "node_id": "MDg6QXJ0aWZhY3QxNjYyNjY3MjcxMQ==",
+            "name": "SCIENCE87-ubuntu-latest-O0",
+            "size_in_bytes": 3003884,
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626672711",
+            "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626672711/zip",
+            "expired": false,
+            "digest": "sha256:f949fd8914dbb350a6352254f9e97ff0f5456bb3c9a2f6783e4b0ed3223a20dd",
+            "created_at": "2026-12-12T16:34:05Z",
+            "updated_at": "2026-12-12T16:34:05Z",
+            "expires_at": "2027-03-12T16:33:18Z",
+            "workflow_run": {
+              "id": 48998246720,
+              "repository_id": 1357193305,
+              "head_repository_id": 1357193305,
+              "head_branch": "codex/nomacro-science87-root-point-energy",
+              "head_sha": "7c66ccd7c478dd05b52efdec02e3c267051b7370"
+            }
+          },
+          "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "original_run": 48998246720,
+          "original_job_conclusion": "failure",
+          "original_model_and_independent_read_steps": "success",
+          "original_final_control_inventory_step": "failure",
+          "original_profile_matches_current_host": false
+        },
+        "outer_HTTP_logical_member": "original-http/16626672711.zip",
+        "actual_outer_archive_row": {
+          "member": "bodies/f949fd8914dbb350a6352254f9e97ff0f5456bb3c9a2f6783e4b0ed3223a20dd",
+          "bytes": 3003884,
+          "sha256": "f949fd8914dbb350a6352254f9e97ff0f5456bb3c9a2f6783e4b0ed3223a20dd"
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6",
+            "before_member": "frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6"
+              },
+              "frozen-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+              },
+              "frozen-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6",
+            "before_member": "frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6"
+              },
+              "frozen-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              },
+              "frozen-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6",
+            "before_member": "frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "e0b2c92e24bd138ab4083cc0c68d4e64e13a46ef4d113ef8e1fff0a2287db4d6"
+              },
+              "frozen-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              },
+              "frozen-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4",
+            "before_member": "mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4"
+              },
+              "mixed-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+              },
+              "mixed-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4",
+            "before_member": "mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4"
+              },
+              "mixed-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              },
+              "mixed-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4",
+            "before_member": "mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "ce8fed731de1fb9d6f4347b6abee044608932d6aa21ee2725a719e2c16d717a4"
+              },
+              "mixed-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              },
+              "mixed-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "native-ubuntu-O2": {
+      "path": "tests/nomacro_science89/data/native-ubuntu-O2.bin",
+      "bytes": 608,
+      "sha256": "e4619beefd56264ab5ab04be2486bf0f65a9962bcbdb3b5585eb637dbb362b4e",
+      "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "optimization": "O2",
+      "original_packet": {
+        "original87": {
+          "retained_original_native87": {
+            "data": "798b51861010ede9ae25d8bab95299cccdbfdac0",
+            "path": "integration/nomacro-science87/RAW/SCIENCE87_ORIGINAL_FOUR_NATIVE_HTTP_WITH_FINAL_CONTROL_INVENTORY_FAILURE_V1.zip",
+            "sha256": "4feb63fe989c8a243bac64eb59707b7f189eebe70ecd3d23c42ed527e0697061"
+          },
+          "original_artifact": {
+            "id": 16626288708,
+            "node_id": "MDg6QXJ0aWZhY3QxNjYyNjI4ODcwOA==",
+            "name": "SCIENCE87-ubuntu-latest-O2",
+            "size_in_bytes": 2525253,
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626288708",
+            "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16626288708/zip",
+            "expired": false,
+            "digest": "sha256:8594b22527ef9a8d0de94be110f5954cd4612fcdb21be9db3ef92dbe8bc3a220",
+            "created_at": "2026-12-12T16:34:14Z",
+            "updated_at": "2026-12-12T16:34:14Z",
+            "expires_at": "2027-03-12T16:33:18Z",
+            "workflow_run": {
+              "id": 48998246720,
+              "repository_id": 1357193305,
+              "head_repository_id": 1357193305,
+              "head_branch": "codex/nomacro-science87-root-point-energy",
+              "head_sha": "7c66ccd7c478dd05b52efdec02e3c267051b7370"
+            }
+          },
+          "original_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "original_run": 48998246720,
+          "original_job_conclusion": "failure",
+          "original_model_and_independent_read_steps": "success",
+          "original_final_control_inventory_step": "failure",
+          "original_profile_matches_current_host": false
+        },
+        "outer_HTTP_logical_member": "original-http/16626288708.zip",
+        "actual_outer_archive_row": {
+          "member": "bodies/8594b22527ef9a8d0de94be110f5954cd4612fcdb21be9db3ef92dbe8bc3a220",
+          "bytes": 2525253,
+          "sha256": "8594b22527ef9a8d0de94be110f5954cd4612fcdb21be9db3ef92dbe8bc3a220"
+        }
+      },
+      "rows": [
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.47203c8b2dea8p-6",
+            "-0x1.eb6a0764baa50p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822",
+            "before_member": "frozen-hot/step1-before.bin",
+            "before_sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff",
+            "accepted_member": "frozen-hot/step1-accepted.bin",
+            "accepted_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822"
+              },
+              "frozen-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "f2fbe109d2de2e97e673c350a1ac957d15949ff60125dacb4067a8666f9549ff"
+              },
+              "frozen-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4699acf7d0090p-6",
+            "-0x1.eb7556854c6b0p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822",
+            "before_member": "frozen-hot/step2-before.bin",
+            "before_sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191",
+            "accepted_member": "frozen-hot/step2-accepted.bin",
+            "accepted_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822"
+              },
+              "frozen-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "74110ec63cabfa9825e9fd61a8ea8dc534cf5ac3f1c642930114083df8f93191"
+              },
+              "frozen-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "frozen",
+          "scenario_id": 1,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.4609e12605e30p-6",
+            "-0x1.eb6538561c120p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "frozen_hot.stdout",
+            "stdout_sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822",
+            "before_member": "frozen-hot/step3-before.bin",
+            "before_sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987",
+            "accepted_member": "frozen-hot/step3-accepted.bin",
+            "accepted_sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5",
+            "actual_original_HTTP_members": {
+              "frozen_hot.stdout": {
+                "bytes": 13793,
+                "sha256": "00fb0970e5bda5a2c0976b9783be7d7d5c7d7f6e78f8df65f2ee35b5fe78b822"
+              },
+              "frozen-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "efc2f306bbbe5a862fbd4e75a86a1391ca8731ab9b60db3c4fc7572825195987"
+              },
+              "frozen-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "c22ffa61d87d1f5aef34c143432ddb1a5e7c6aa67ca7187b120f37c13d3b7cc5"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 1,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.471adcdef24b8p-6",
+            "0x1.831ee41edc000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2",
+            "before_member": "mixed-hot/step1-before.bin",
+            "before_sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de",
+            "accepted_member": "mixed-hot/step1-accepted.bin",
+            "accepted_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2"
+              },
+              "mixed-hot/step1-before.bin": {
+                "bytes": 1856,
+                "sha256": "b23bf3f623d5d23eb5165c1e38e84280c569fd4f0a7c464dd0029cb10e6e53de"
+              },
+              "mixed-hot/step1-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 2,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.468ef9f1545d0p-6",
+            "0x1.6b54ef7278000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2",
+            "before_member": "mixed-hot/step2-before.bin",
+            "before_sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de",
+            "accepted_member": "mixed-hot/step2-accepted.bin",
+            "accepted_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2"
+              },
+              "mixed-hot/step2-before.bin": {
+                "bytes": 1856,
+                "sha256": "e63bf6ad44ff4d6bc2a0f4f2b3b46d99f85528007d6acbcf848285e64f1355de"
+              },
+              "mixed-hot/step2-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              }
+            }
+          }
+        },
+        {
+          "scenario": "mixed",
+          "scenario_id": 2,
+          "step": 3,
+          "actual_original_soil_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+          "root_mass_kg_m2_hex": [
+            "0x1.4f8b588e368f6p-17",
+            "0x1.4f8b588e368f6p-16"
+          ],
+          "root_withdrawal_cm_hex": [
+            "0x1.0c6f7a0b5ed92p-20",
+            "0x1.0c6f7a0b5ed92p-19"
+          ],
+          "actual_root_donor_temperature_C_hex": [
+            "-0x1.45f9e7345ac60p-6",
+            "0x1.8efe5d3a34000p-6"
+          ],
+          "leaf_forcing_and_transpiration_hex": [
+            "0x1.92a737110e45bp-19",
+            "0x1.999999999999ap-4",
+            "0x1.47ae147ae147bp-7",
+            "0x1.e000000000000p+3"
+          ],
+          "actual_liquid_phase_owned": true,
+          "no_ice_root_source": true,
+          "original_packet_and_state": {
+            "logical_stdout_member": "mixed_hot.stdout",
+            "stdout_sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2",
+            "before_member": "mixed-hot/step3-before.bin",
+            "before_sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c",
+            "accepted_member": "mixed-hot/step3-accepted.bin",
+            "accepted_sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433",
+            "actual_original_HTTP_members": {
+              "mixed_hot.stdout": {
+                "bytes": 13790,
+                "sha256": "12159e13c1747c82b3c4238eb0ca2c1a75595df3db70831598373d8f059ef4f2"
+              },
+              "mixed-hot/step3-before.bin": {
+                "bytes": 1856,
+                "sha256": "6b31e686e386a1dac8389d3f18804f25de8bf6d7f06be7f6a9f386cd9a333e5c"
+              },
+              "mixed-hot/step3-accepted.bin": {
+                "bytes": 1856,
+                "sha256": "89e1d5c7abbac30daacfd1de6fc41dae31811f4e2c160c54ede26c32fcc9c433"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "all_actual_original_Git_members_read_and_hashed": true,
+  "actual_root_receipt_equals_thermal_liquid_sink_exactly": true,
+  "actual_temperature_equals_caloric_and_native_accepted_temperature_exactly": true,
+  "selected_leaf_cases_per_profile": 6,
+  "new_soil_skin_heat_periods": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "whole_crop_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
