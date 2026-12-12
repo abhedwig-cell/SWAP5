@@ -1,10 +1,10 @@
 """One shared thermal kernel and strict observer; isolated research state carrier."""
-import argparse,json,os,subprocess,sys,time
+import argparse,json,os,re,subprocess,sys,time
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 from tests.nomacro_science81.build_interface81 import PIN
 R=Path(__file__).resolve().parents[2];BASE='3286261986168fdaa86bb1aa21cee56e1b4e5d7d'
-NEW=['src/adapter/mod_reference_water_energy_observer66.f90','src/process/mod_surface_port_energy71.f90','src/process/mod_surface_gas_energy63.f90','tests/nomacro_science81/coupled_driver81.f90']
+NEW=['src/solver/mod_b110_dynamic_top_boundary_provider.f90','src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90','src/adapter/mod_reference_richards_legacy_binding.f90','src/adapter/mod_reference_water_energy_observer66.f90','src/process/mod_surface_port_energy71.f90','src/process/mod_surface_gas_energy63.f90','tests/nomacro_science81/coupled_driver81.f90']
 def transform(body,rows):
  for row in rows:
   assert body.count(row['old'])==row['count'],row['old']
@@ -13,20 +13,31 @@ def transform(body,rows):
  return body
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science81/','integration/nomacro-science81/')) or p in NEW[:3] for p in delta),delta
- for f,dest in [('OBSERVER_DERIVATION_V1.json',NEW[0]),('SCALAR_DERIVATION_V1.json',NEW[1]),('SG_DERIVATION_V1.json',NEW[2])]:
-  d=json.loads(git('show',actor+':tests/nomacro_science81/'+f));original=git('show',BASE+':'+d['original_path']).decode();assert H(original.encode())==d['original_sha256'];body=transform(original,d['replacements']);assert H(body.encode())==d['new_sha256'] and body.encode()==git('show',actor+':'+dest)
+ delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science81/','integration/nomacro-science81/')) or p in NEW[:-1] for p in delta),delta
+ for f,dest in [('POINT_RAW_BOUNDARY_DERIVATION_V1.json',NEW[0]),('POINT_ADAPTER_DERIVATION_V1.json',NEW[1]),('POINT_SOURCE_CAPTURE_DERIVATION_V1.json',NEW[2]),('OBSERVER_DERIVATION_V1.json',NEW[3]),('SCALAR_DERIVATION_V1.json',NEW[4]),('SG_DERIVATION_V1.json',NEW[5])]:
+  d=json.loads(git('show',actor+':tests/nomacro_science81/'+f));original=git('show',BASE+':'+d['original_path']).decode();assert H(original.encode())==d['original_sha256'];body=transform(original,d['replacements']);assert H(body.encode())==d['new_sha256']
+  if f=='OBSERVER_DERIVATION_V1.json':
+   extra=json.loads(git('show',actor+':tests/nomacro_science81/POINT_OBSERVER_DELTA_V1.json'));assert H(body.encode())==extra['original_sha256'];body=transform(body,extra['replacements']);assert H(body.encode())==extra['new_sha256']
+  assert body.encode()==git('show',actor+':'+dest)
  d=json.loads(git('show',actor+':tests/nomacro_science81/COUPLED_FIXTURE_DERIVATION_V1.json'));parts=[]
  for part in d['parts']:
   original=git('show',BASE+':'+part['original_path']).decode();assert H(original.encode())==part['original_sha256'];body=transform(original,part['replacements']);assert H(body.encode())==part['new_part_sha256'];parts.append(body)
- body=d['join_separator'].join(parts).encode();assert H(body)==d['new_sha256'] and body==git('show',actor+':'+NEW[-1])
+ body=d['join_separator'].join(parts);assert H(body.encode())==d['new_sha256']
+ extra=json.loads(git('show',actor+':tests/nomacro_science81/POINT_COUPLED_FIXTURE_DELTA_V1.json'));assert H(body.encode())==extra['original_sha256'];body=transform(body,extra['replacements']);assert H(body.encode())==extra['new_sha256'] and body.encode()==git('show',actor+':'+NEW[-1])
+ d=json.loads(git('show',actor+':tests/nomacro_science81/FIXTURE_DERIVATION_V1.json'));original=git('show',BASE+':'+d['original_path']).decode();assert H(original.encode())==d['original_sha256'];body=transform(original,d['replacements']);assert H(body.encode())==d['new_sha256']
+ extra=json.loads(git('show',actor+':tests/nomacro_science81/POINT_WATER_FIXTURE_DELTA_V1.json'));assert H(body.encode())==extra['original_sha256'];body=transform(body,extra['replacements']);assert H(body.encode())==extra['new_sha256'] and body.encode()==git('show',actor+':tests/nomacro_science81/water_driver81.f90')
+ for path,names in [(NEW[0],['b110_dynamic_top_boundary_request_t','b110_dynamic_top_boundary_result_t']),(NEW[1],['b110_dynamic_top_boundary_solver_provider_t'])]:
+  old=git('show',BASE+':'+path).decode();now=git('show',actor+':'+path).decode()
+  for name in names:
+   pattern=r'^\s*type\b[^\n]*::\s*'+name+r'\s*\n.*?^\s*end\s+type[^\n]*(?:\n|$)';a=re.search(pattern,old,re.I|re.M|re.S);z=re.search(pattern,now,re.I|re.M|re.S);assert a and z and a.group()==z.group()
+ old=git('show',BASE+':'+NEW[2]).decode();now=git('show',actor+':'+NEW[2]).decode();start='  subroutine trial_guess_key(';end='  end subroutine trial_guess_key';assert old[old.index(start):old.index(end)+len(end)]==now[now.index(start):now.index(end)+len(end)]
  return actor
 
 def main(output,opt,preflight):
  actor=scope();sys.path.insert(0,str(R/'app/hybrid_water'));from fortran_build import closure
  units,_=closure(NEW[-1]);paths=[p.relative_to(R).as_posix() for p in units];assert len(paths)==39
  source={p:H(b) for p,b in blobs(actor,paths).items()};selection=json.loads(git('show',actor+':tests/nomacro_science81/SELECT_FULL_COUPLED_LOCAL_V1.json'));assert selection['stage']=='LOCAL_FULL_COLD_LIQUID_SURFACE_COMPOSITION_SELECTED' and source==selection['source_sha256']
- ar=RetainedArchive(PIN);prefix='local-'+opt+'/';old=json.loads(ar.read(prefix+'BUILD.json'));oldpaths=list(old['source_sha256']);reused=[p for p in paths if p not in NEW];assert len(reused)==35
+ ar=RetainedArchive(PIN);prefix='local-'+opt+'/';old=json.loads(ar.read(prefix+'BUILD.json'));oldpaths=list(old['source_sha256']);reused=[p for p in paths if p not in NEW];assert len(reused)==32
  for p in reused:assert source[p]==old['source_sha256'][p]
  fc=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert H(fc.read_bytes())==old['compiler_sha256'];runtime={n:H((fc.parent/n).read_bytes()) for n in old['adjacent_GNU_runtime_files']};assert runtime==old['adjacent_GNU_runtime_files']
  first=None
@@ -35,8 +46,9 @@ def main(output,opt,preflight):
   partial=json.loads(first.read(firstprefix+'BUILD.json'))
   assert partial['status']=='FAILED_OR_CENSORED_compile3' and [e['returncode'] for e in partial['events']]==[0,0,0,1]
   assert partial['actual_links']==partial['actual_model_processes']==0 and partial['compiler_sha256']==old['compiler_sha256'] and partial['adjacent_GNU_runtime_files']==runtime and partial['flags']==old['flags']
-  assert all(source[p]==partial['source_sha256'][p] for p in NEW[:3])
- if preflight:print(json.dumps(dict(status='COUPLED81_EXACT_SOURCE_AND_COMPILER_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=1 if first else 4,reused_objects=35,reused_successful_shared_compiles=3 if first else 0,links=1,selected_processes=4,compiler_executions=0,model_executions=0)));return
+  original_shared=['src/adapter/mod_reference_water_energy_observer66.f90','src/process/mod_surface_port_energy71.f90','src/process/mod_surface_gas_energy63.f90']
+  reusable_shared={p:j for j,p in enumerate(original_shared) if source[p]==partial['source_sha256'][p]};assert set(reusable_shared)==set(NEW[4:6])
+ if preflight:print(json.dumps(dict(status='COUPLED81_EXACT_POINT_FAMILY_AND_COMPILER_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=5 if first else 7,reused_objects=32,reused_successful_shared_compiles=2 if first else 0,links=1,selected_model_processes=4,selected_old_policy_control_processes=2,compiler_executions=0,model_executions=0)));return
  assert output.is_dir() and not list(output.iterdir())
  flags=old['flags'];report=dict(status='BUILDING_COUPLED81',actual_source=actor,optimization=opt,source_sha256=source,compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,retained_local78_pin=PIN,reused_objects={},original_modules={},events=[],actual_compiles=0,actual_links=0,actual_model_processes=0,committed_intervals=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def flush():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -48,10 +60,10 @@ def main(output,opt,preflight):
    b=ar.read(name);target=output/Path(name).name;target.write_bytes(b);report['original_modules'][target.name]=dict(member=name,sha256=H(b))
  if first:
   report['reused_successful_shared_compiles']={};report['first_compiler_refusal_pin']=firstpin
-  for j,p in enumerate(NEW[:3]):
-   name=firstprefix+'new'+str(j)+'.o';b=first.read(name);target=output/('new'+str(j)+'.o');target.write_bytes(b)
+  for p,j in reusable_shared.items():
+   name=firstprefix+'new'+str(j)+'.o';b=first.read(name);target=output/('cached-shared'+str(j)+'.o');target.write_bytes(b)
    report['reused_successful_shared_compiles'][p]=dict(member=name,sha256=H(b),actual_original_producer=partial['actual_source'],original_overall_build_role='COMPILER_FIXTURE_FAILURE_NOT_SCIENTIFIC_PASS')
-  for leaf in ['mod_reference_water_energy_observer66.mod','mod_surface_port_energy71.mod','mod_surface_gas_energy63.mod']:
+  for leaf in ['mod_surface_port_energy71.mod','mod_surface_gas_energy63.mod']:
    name=firstprefix+leaf;b=first.read(name);(output/leaf).write_bytes(b);report.setdefault('reused_shared_module_files',{})[leaf]=dict(member=name,sha256=H(b))
  env={**os.environ,'PATH':str(fc.parent)+os.pathsep+os.environ.get('PATH',''),'OMP_NUM_THREADS':'1','OMP_DYNAMIC':'false'}
  def run(argv,label,cwd):
@@ -63,7 +75,7 @@ def main(output,opt,preflight):
   flush();assert event['returncode']==0,event
  for j,p in enumerate(NEW):
   assert (R/p).read_bytes().replace(b'\r\n',b'\n')==git('show',actor+':'+p)
-  if first and j<3:objects.append(output/('new'+str(j)+'.o'));continue
+  if first and p in reusable_shared:objects.append(output/('cached-shared'+str(reusable_shared[p])+'.o'));continue
   obj=output/('new'+str(j)+'.o');report['actual_compiles']+=1;run([fc,*flags,'-J'+str(output),'-I'+str(output),'-c',R/p,'-o',obj],'compile'+str(j),output);objects.append(obj)
  exe=output/'coupled_surface81.exe';report['actual_links']=1;run([fc,*flags,*objects,'-o',exe],'link',output);report['executable_sha256']=H(exe.read_bytes())
  for scenario in ['frozen','mixed']:

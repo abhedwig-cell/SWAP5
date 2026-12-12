@@ -13,7 +13,9 @@ module mod_reference_water_energy_observer66
  use mod_b110_root_sink_provider,only:b110_root_sink_provider_t
  use mod_water_energy_observation66
  use mod_surface_water_observation71,only:surface_water71_t
- use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t
+ use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t, &
+  point_law_dynamic_top81_provider_t,inspect_point_law_dynamic_top81
+ use mod_b110_dynamic_top_boundary_provider,only:B110_DYN_TOP_ATMOSPHERIC_HEAD_CM
  use mod_soil_water_solver_contract,only:SW_TOP_BOUNDARY_AVAILABLE,SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD
  use mod_reference_richards_state_binding,only:FSI_TOP_MODE_DYNAMIC_PROVIDER
  implicit none
@@ -76,9 +78,9 @@ contains
   logical,intent(in)::allow_ports
   type(surface_water71_t),optional,intent(out)::surface71
   logical,optional,intent(in)::frozen75,frozen_surface81
-  logical::cold75,bound75,cold_surface81
+  logical::cold75,bound75,cold_surface81,point_bound81,point_ok81
   type(b110_default_mvg_parameters_t)::binding75
-  real(real64)::dt75
+  real(real64)::dt75,atmospheric81,saturated81,expected_point81
   real(real64),allocatable::theta75(:),k75(:),cap75(:),dk75(:)
   type(surface_water71_t)::ps
   type(water_energy_packet66_t)::p
@@ -149,7 +151,15 @@ contains
   endif
   if(present(surface71))then
    select type(top=>q%evaluation%dynamic_top_boundary)
-   type is(b110_dynamic_top_boundary_solver_provider_t)
+   class is(b110_dynamic_top_boundary_solver_provider_t)
+    select type(kind81=>top)
+    type is(b110_dynamic_top_boundary_solver_provider_t)
+     if(cold_surface81)return
+    type is(point_law_dynamic_top81_provider_t)
+     if(.not.cold_surface81)return
+    class default
+     return
+    end select
     if(.not.associated(top%geometry,q%parameters).or..not.associated(top%hydraulics))return
     if(top%conductivity_mean_method/=1.or.top%implicit_conductivity.or.top%implicit_pond_evaporation)return
     if(top%matrix_source_area_partition.or.top%macropore_pond_donor_active)return
@@ -177,6 +187,24 @@ contains
      call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)
      if(any(.not.ieee_is_finite(k75)))return
      if(top%fixed_top_node_conductivity/=k75(1))return
+     if(.not.allocated(q%base_state%water_content))return
+     if(size(q%base_state%water_content)/=n)return
+     if(any(.not.ieee_is_finite(q%base_state%water_content)))return
+     select type(point81=>top)
+     type is(point_law_dynamic_top81_provider_t)
+      call inspect_point_law_dynamic_top81(point81,point_bound81,atmospheric81,saturated81)
+      if(.not.point_bound81)return
+     class default
+      return
+     end select
+     call q%evaluation%constitutive%evaluate_point_conductivity(1,B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, &
+      q%base_state%water_content(1),expected_point81,point_ok81)
+     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return
+     if(expected_point81/=atmospheric81)return
+     call q%evaluation%constitutive%evaluate_point_conductivity(1,0d0,q%base_state%water_content(1), &
+      expected_point81,point_ok81)
+     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return
+     if(expected_point81/=saturated81)return
      deallocate(theta75,k75,cap75,dk75)
     endif
     if(.not.w%gross_surface_sources_available)return

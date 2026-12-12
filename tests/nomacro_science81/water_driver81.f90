@@ -16,9 +16,10 @@ program water_driver81
  implicit none
  type(soil_water_parameter_set_t),target::geometry
  type(b110_default_mvg_parameters_t),target::hydraulic,alternate
- type(frozen_liquid75_provider_t),target::hyd
+ type(frozen_liquid75_provider_t),target::hyd,wrong_hyd
  type(b110_source_sink_provider_t),target::sources
- type(b110_dynamic_top_boundary_solver_provider_t),target::top
+ type(point_law_dynamic_top81_provider_t),target::top,wrong_top
+ type(b110_dynamic_top_boundary_solver_provider_t),target::warm_top
  type(reference_richards_legacy_solver_t)::solver
  type(reference_richards_legacy_workspace_t)::workspace
  type(soil_water_solve_request_t)::q
@@ -32,6 +33,8 @@ program water_driver81
  real(real64)::p0,rain,bare,pond_evap,pmax,rsro,saved,nan
  real(real64),allocatable::ice(:)
  integer::old71_status,old75_status
+ logical::point_ready
+ real(real64)::point_atmospheric,point_saturated
  integer::grid,n,i,j,status,calls,positive=0,negative=0
  character(16)::grid_arg
  call get_command_argument(1,grid_arg);read(grid_arg,*)n
@@ -76,7 +79,15 @@ program water_driver81
    q%numerical%compartment_balance_tolerance=1d-10;q%numerical%total_balance_tolerance=1d-10
    q%numerical%head_abs_tolerance=1d-13;q%numerical%head_rel_tolerance=1d-13
    q%numerical%ponding_tolerance=1d-13;q%numerical%min_step_duration=1d-12
-   call bind_b110_dynamic_top_boundary_solver_provider(top,geometry,hydraulic,1,p0,dt, &
+   call bind_point_law_dynamic_top81(top,geometry,hydraulic,hyd,theta(1),1,p0,dt, &
+    rain,0d0,0d0,0d0,bare,pond_evap,pmax,rsro,1d0,k(1),status)
+   if(status/=POINT81_OK)error stop 'point boundary bind'
+   call bind_frozen_liquid75(wrong_hyd,hydraulic,dt,ice,0d0,status)
+   if(status/=FH75_OK)error stop 'wrong ghost probe provider'
+   call bind_point_law_dynamic_top81(wrong_top,geometry,hydraulic,wrong_hyd,theta(1),1,p0,dt, &
+    rain,0d0,0d0,0d0,bare,pond_evap,pmax,rsro,1d0,k(1),status)
+   if(status/=POINT81_OK)error stop 'wrong ghost probe bind'
+   call bind_b110_dynamic_top_boundary_solver_provider(warm_top,geometry,hydraulic,1,p0,dt, &
     rain,0d0,0d0,0d0,bare,pond_evap,pmax,rsro,1d0,k(1))
    q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%dynamic_top_boundary=>top
    call solver%solve(q,workspace,r)
@@ -101,6 +112,10 @@ program water_driver81
    if(status/=WE66_OK.or..not.packet%ready.or..not.surface%ready)error stop 'surface packet refused'
    call bits('FORCING',[dt,p0,rain,bare,pond_evap,pmax,rsro,1d0])
    call bits('ICE',ice);call bits('OMEGA_TOPK',[2d0,k(1)])
+   call inspect_point_law_dynamic_top81(top,point_ready,point_atmospheric,point_saturated)
+   if(.not.point_ready)error stop 'point trace unavailable'
+   call bits('BOUNDARY_POINT_K',[point_atmospheric,point_saturated])
+   write(*,'(a,1x,i0)')'SURFACE_REGIME',surface%regime
    call bits('HYDRAULIC',coeff(1:7,1))
    call bits('DZ',geometry%dz);call bits('DISTANCE',geometry%node_distance)
    call bits('HEAD0',q%base_state%pressure_head);call bits('THETA0',q%base_state%water_content)
@@ -116,7 +131,7 @@ program water_driver81
    write(*,'(a,*(1x,es46.35e4))')'LOCAL_MASS',packet%local_mass_kg_m2
    write(*,'(a,1x,es46.35e4)')'SURFACE_RESIDUAL',surface%surface_mass_residual_kg_m2
    positive=positive+1
-   do j=1,12
+   do j=1,14
     select case(j)
     case(1);workspace%gross_surface_sources_available=.false.
     case(2);saved=workspace%precipitation_rate_cm_day;workspace%precipitation_rate_cm_day=saved+1
@@ -130,6 +145,8 @@ program water_driver81
     case(10);alternate=hydraulic;alternate%cofgen(3,1)=alternate%cofgen(3,1)+1;top%hydraulics=>alternate
     case(11);alternate=hydraulic;alternate%cofgen(3,1)=nan;top%hydraulics=>alternate
     case(12);saved=q%base_state%water_content(1);q%base_state%water_content(1)=saved+1d-6
+    case(13);q%evaluation%dynamic_top_boundary=>wrong_top
+    case(14);q%evaluation%dynamic_top_boundary=>warm_top
     end select
     call observe_reference_water_energy81(q,r,workspace,packet,surface,status)
     if(status==WE66_OK.or.packet%ready.or.surface%ready)error stop 'altered native witness accepted'
@@ -146,6 +163,7 @@ program water_driver81
     case(9);top%fixed_top_node_conductivity=saved
     case(10:11);top%hydraulics=>hydraulic
     case(12);q%base_state%water_content(1)=saved
+    case(13:14);q%evaluation%dynamic_top_boundary=>top
     end select
    enddo
    deallocate(before,after)

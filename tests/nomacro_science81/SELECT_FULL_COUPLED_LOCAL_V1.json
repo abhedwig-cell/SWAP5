@@ -6,8 +6,8 @@
     "src/solver/mod_soil_water_solver_contract.f90": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712",
     "src/solver/mod_b110_default_mvg_provider.f90": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11",
     "src/process/mod_restricted_surface_evaporation.f90": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475",
-    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "e622d52f8edd35cd50e1235226e52570c9be0e8e345c632b6b8f2e00a6fbcfcf",
-    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b",
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6",
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": "db0f4b50a673e3a552f1395270aa3aba9782e370d3a91fb883e2170163dc5ab2",
     "src/solver/mod_b110_source_sink_provider.f90": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
     "src/process/mod_phase_energy13.f90": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479",
     "src/process/mod_soil_phase_inventory_binding56.f90": "f07b5e4da275391eb2a161c9201652e68b03344b81d61a7488e6eed1d3413403",
@@ -29,10 +29,10 @@
     "src/solver/mod_fixed_flux_top_boundary_provider.f90": "83fac9a3f6bbae7f097b9f0d72d018b3d8d50553a8325f5a3f7b7f1d86f7e9e8",
     "src/solver/mod_reference_richards_temporal_indicator.f90": "68b4956d9bf2f2e52ac2623b5f64ce2c0285e8ed7121ca6752212b79e0a72f2a",
     "src/solver/mod_reference_richards_workspace.f90": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e",
-    "src/adapter/mod_reference_richards_legacy_binding.f90": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "5ca5be1c811638fb47cfdb78534df616349248cf120c89d22f6a07c960fca011",
     "src/process/mod_surface_water_observation71.f90": "9ddbb7e50048566f50e214cb91349a8dbe90cfc3846b0eff6ebf515319d6f88d",
     "src/process/mod_water_energy_observation66.f90": "be4540938bde6a9191b62e15688f49c63ecc98787e3e2293fbed1ac831d2affb",
-    "src/adapter/mod_reference_water_energy_observer66.f90": "cf12d71feca56b5aa92f82cdb9a9c0eb9c83ac2375fb6e22d9a9a568aa3a477d",
+    "src/adapter/mod_reference_water_energy_observer66.f90": "a05da107d8753b0a2c6e1871bb9e0a71f4b27efa0b21a94abff492c34231a56b",
     "src/process/mod_linear_mixture_sensible_storage.f90": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
     "src/process/mod_soil_energy08.f90": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
     "src/process/mod_atmosphere_phase_soil39.f90": "3c2232cf86379da10fef05b4804226380e70c9e5809b5f52090727e8f12f9ad4",
@@ -41,7 +41,7 @@
     "src/process/mod_surface_port_energy71.f90": "fc544b179ab1c9576685bc5042259b4295ba97eb388ec2e5fd4aba6c50286cf4",
     "src/process/mod_surface_gas_energy63.f90": "1bbdf501b7a446ba95e26263216da6722f266ee8a50a0f3e89864c6b3cbbaaac",
     "src/legacy/b1_10_port/headcalc.f90": "dfcafb3c01c603f2d5c92e6e8d91a8b5de8fa5f84c9daa53f041058f29f61168",
-    "tests/nomacro_science81/coupled_driver81.f90": "d899a70a76abf55cf3ae80f5ea8d46733dff3b4612825e91dba7add92b71ad76"
+    "tests/nomacro_science81/coupled_driver81.f90": "9b936d5219a84049fa16054f59f894923d4ce6f697011a3a0b0085c32524b8a8"
   },
   "A_reused": [
     "literal Reference and dynamic top boundary",
@@ -61,10 +61,10 @@
   ],
   "old_native_pure_ice_or_bare_routes_not_replayed_as_new_science": true,
   "new_research_carrier_only_not_production_native_schema": true,
-  "material_image_words_at_N2": 151,
-  "full_research_frame_words_at_N2": 231,
-  "per_opt_compiles": 4,
-  "per_opt_unchanged_objects_reused": 35,
+  "material_image_words_at_N2": 152,
+  "full_research_frame_words_at_N2": 232,
+  "per_opt_compiles": 7,
+  "per_opt_unchanged_objects_reused": 32,
   "per_opt_links": 1,
   "per_opt_processes": 4,
   "per_opt_committed_intervals": 8,
@@ -79,8 +79,17 @@
   "reuse_exact_first_successful_shared_compiles": true,
   "initial_compiler_invocations_per_opt": 4,
   "initial_compiler_failure_role": "Original fixture dummy-argument naming error, no link/model",
-  "retry_actual_compiles_per_opt": 1,
-  "retry_reused_shared_compiles_per_opt": 3,
+  "retry_actual_compiles_per_opt": 5,
+  "retry_reused_shared_compiles_per_opt": 2,
   "retry_shared_source_compiler_runtime_flags_exact": true,
-  "first_failure_retained_data": "38815f20b637f4b46bdabed72913340df929e8d5"
+  "first_failure_retained_data": "38815f20b637f4b46bdabed72913340df929e8d5",
+  "point_correction_stage": {
+    "same_provider_for_node_atmospheric_saturated_K": true,
+    "new_compiles_per_opt": 5,
+    "reused_old78_objects_per_opt": 32,
+    "reused_unchanged_SP_SG_objects_per_opt": 2,
+    "old_policy_control_processes_per_opt": 2,
+    "old_warm_ghost_full_model_data": "561478832581a550bf7dc56c2fa34dd4e0cf4339",
+    "native_schema_is_research_only": true
+  }
 }

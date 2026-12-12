@@ -1,5 +1,5 @@
 {
-  "stage": "WATER_AND_SCALAR_LOCAL_QUALIFIED_FULL_COUPLED_LOCAL_SELECTED_PENDING",
+  "stage": "POINT_GHOST_CONTRACT_CORRECTION_SOURCE_PREPARED_NEW_B_C_PENDING",
   "canonical_base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
   "candidate_admitted": false,
   "local_frozen_dynamic_water_interface_qualified": true,
@@ -26,5 +26,7 @@
     "scientific_equivalence": "NOT_QUALIFIED"
   },
   "root_task_active": true,
-  "original_coupled_fixture_compiler_failure_preserved": true
+  "original_coupled_fixture_compiler_failure_preserved": true,
+  "cold_top_all_point_conductivities_qualified": false,
+  "first_warm_ghost_full_models_preserved_as_unqualified": true
 }

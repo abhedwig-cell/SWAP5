@@ -7,7 +7,7 @@ module mod_reference_richards_legacy_binding
        soil_water_temporal_indicator_request_t, soil_water_temporal_indicator_result_t, &
        SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED, SW_SOLVE_FAILED, SW_TOP_BOUNDARY_AVAILABLE, &
        SW_TEMPORAL_INDICATOR_FAILED, validate_soil_water_request, evaluate_resistive_bottom_boundary
-  use mod_b110_dynamic_top_boundary_solver_adapter, only: b110_dynamic_top_boundary_solver_provider_t
+  use mod_b110_dynamic_top_boundary_solver_adapter, only: b110_dynamic_top_boundary_solver_provider_t,point_law_dynamic_top81_provider_t
   use mod_b110_default_mvg_provider, only: b110_default_mvg_provider_t
   use mod_b110_source_sink_provider, only: b110_source_sink_provider_t
   use mod_b110_root_sink_provider, only: b110_root_sink_provider_t
@@ -468,6 +468,12 @@ contains
           if (final_top%status == SW_TOP_BOUNDARY_AVAILABLE .and. associated(request%evaluation%dynamic_top_boundary)) then
              select type (top => request%evaluation%dynamic_top_boundary)
              type is (b110_dynamic_top_boundary_solver_provider_t)
+                ws%gross_surface_sources_available = .true.
+                ws%precipitation_rate_cm_day = top%precipitation_rate
+                ws%irrigation_rate_cm_day = top%irrigation_rate
+                ws%snowmelt_rate_cm_day = top%snowmelt_rate
+                ws%runon_rate_cm_day = top%runon_rate
+             type is (point_law_dynamic_top81_provider_t)
                 ws%gross_surface_sources_available = .true.
                 ws%precipitation_rate_cm_day = top%precipitation_rate
                 ws%irrigation_rate_cm_day = top%irrigation_rate

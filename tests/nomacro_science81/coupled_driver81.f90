@@ -23,7 +23,7 @@ module fixture_frozen_surface81
  private
  integer,parameter,public::FS81_OK=0,FS81_INPUT=8111,FS81_STATE=8112,FS81_WATER=8113, &
   FS81_HEAT=8114,FS81_BINDING=8115,FS81_NATIVE=8116
- integer(int64),parameter::MAGIC=int(z'5335465355523831',int64)
+ integer(int64),parameter::MAGIC=int(z'5335465347323831',int64)
  real(real128),parameter::ML=1e-12_real128
  type,public::frozen_surface81_context_t
   private
@@ -149,7 +149,7 @@ contains
   v%ponding_max_cm=ponding_max_cm;v%runoff_resistance_day=runoff_resistance_day;v%runoff_exponent=runoff_exponent
   call create_surface_gas63(thermal_parameters,initial,identity,soil_identity,v%thermal,k);if(k/=SG63_OK)return
   ! Full numeric material binding; PG62 separately validates all flags/domains.
-  allocate(image(17+67*n));image(1)=omega;at=2
+  allocate(image(18+67*n));image(1)=omega;at=2
   do j=1,n
    associate(m=>material%material(j),p=>material%material(j)%soil)
     image(at:at+65)=[geometry%z(j),geometry%dz(j),geometry%node_distance(j),hydraulic%cofgen(:,j), &
@@ -166,6 +166,7 @@ contains
    thermal_parameters%surface%tmin,thermal_parameters%surface%tmax]
   image(at+10:at+16)=[initial%surface%water%liquid,initial%surface%water%ice,initial%surface%water%temperature, &
    real(merge(1,0,initial%surface%temperature_available),real64),ponding_max_cm,runoff_resistance_day,runoff_exponent]
+  image(at+17)=1d0 ! Frozen point law also owns both boundary ghost conductivities.
   v%material_image=transfer(image,spread(0_int64,1,size(image)));v%ready=.true.
   do j=1,n
    v%material_image(1+66*j)=geometry%parameter_set_id
@@ -214,7 +215,7 @@ contains
   type(reference_richards_legacy_workspace_t)::workspace
   type(frozen_liquid75_provider_t),target::hyd
   type(b110_source_sink_provider_t),target::sources
-  type(b110_dynamic_top_boundary_solver_provider_t),target::top
+  type(point_law_dynamic_top81_provider_t),target::top
   real(real64),target::drain(1,c%n),irrigation(c%n),root(c%n)
   type(surface_gas63_forcing_t)::f
   type(surface_gas63_water_t)::water_receipt
@@ -251,8 +252,9 @@ contains
   q%boundary%bottom_flux=0;q%step_duration=actual_dt;q%numerical=water_policy
   call bind_frozen_liquid75(hyd,c%hydraulic,actual_dt,s%ice,c%omega,k);if(k/=FH75_OK)return
   call hyd%evaluate(s%head,top_theta,top_k,top_cap,top_dk)
-  call bind_b110_dynamic_top_boundary_solver_provider(top,c%geometry,c%hydraulic,1,q%base_state%ponding_depth,actual_dt, &
-   rain_rate,0d0,0d0,0d0,0d0,pond_evaporation_rate,c%ponding_max_cm,c%runoff_resistance_day,c%runoff_exponent,top_k(1))
+  call bind_point_law_dynamic_top81(top,c%geometry,c%hydraulic,hyd,theta(1),1,q%base_state%ponding_depth,actual_dt, &
+   rain_rate,0d0,0d0,0d0,0d0,pond_evaporation_rate,c%ponding_max_cm,c%runoff_resistance_day,c%runoff_exponent,top_k(1),k)
+  if(k/=POINT81_OK)return
   drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)
   q%evaluation%constitutive=>hyd;q%evaluation%source_sink=>sources;q%evaluation%dynamic_top_boundary=>top
   call solver%solve(q,workspace,r);out%observation%water_status=r%status;out%observation%status=FS81_WATER
@@ -405,10 +407,10 @@ program coupled_surface_driver81
  real(real64),parameter::dt=1e-3_real64,heats(3)=[500d0,-200d0,300d0],sw(3)=[1d0,2d0,.5d0],rain(3)=[.1d0,100d0,.1d0],pond_evap(3)=[.0001d0,.0002d0,.0001d0]
  real(real64)::time
  integer(int64)::generation
- integer(int64),allocatable::before(:),after(:),accepted(:),direct(:),damaged(:)
- integer::j,step,first,last,status,u,code,at
+ integer(int64),allocatable::before(:),after(:),accepted(:),direct(:),damaged(:),old_policy_frame(:)
+ integer::j,step,first,last,status,u,code,at,file_bytes
  logical::ready
- character(64),parameter::identity='8111811181118111811181118111811181118111811181118111811181118111'
+ character(64),parameter::identity='8121812181218121812181218121812181218121812181218121812181218121'
  character(64),parameter::soil_id='8155815581558155815581558155815581558155815581558155815581558155'
  character(1024)::checkpoint
  character(16)::mode,arg,stem,scenario
@@ -450,6 +452,17 @@ program coupled_surface_driver81
  call create_frozen_surface81(geometry,hydraulic,p,si,7d0,.1d0,.001d0,1d0,identity,soil_id,c,status)
  write(*,*)'CONSTRUCTOR',status;if(status/=FS81_OK)error stop 'bare context'
  call seed_frozen_surface81(c,s,status);if(status/=FS81_OK)error stop 'bare seed'
+ if(trim(mode)=='reject-old')then
+  inquire(file=trim(checkpoint),size=file_bytes)
+  if(file_bytes<=0.or.mod(file_bytes,8)/=0)error stop 'invalid old policy fixture bytes'
+  allocate(old_policy_frame(file_bytes/8))
+  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)old_policy_frame;close(u)
+  call export_frozen_surface81(c,s,before,status);if(status/=FS81_OK)error stop 'policy initial export'
+  call import_frozen_surface81(c,old_policy_frame,s,status);if(status==FS81_OK)error stop 'old warm ghost policy accepted'
+  call export_frozen_surface81(c,s,after,status);if(status/=FS81_OK.or.any(before/=after))error stop 'old policy mutated state'
+  write(*,*)'OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL',file_bytes/8,size(before),0
+  goto 999
+ endif
  first=1;last=3
  if(trim(mode)=='cold')then
   call get_command_argument(4,arg);read(arg,*)first;last=first
@@ -583,7 +596,7 @@ program coupled_surface_driver81
   do j=1,3
    damaged=accepted
    if(j==1)at=5
-   if(j==2)at=5+17+67*n
+   if(j==2)at=5+18+67*n
    if(j==3)at=size(damaged)
    damaged(at)=ieor(damaged(at),shiftl(1_int64,50))
    call import_frozen_surface81(c,damaged,s,status);if(status==FS81_OK)error stop 'forged frame accepted'
@@ -595,6 +608,7 @@ program coupled_surface_driver81
   write(*,*)'SURFACE_T_AVAILABLE',surface%temperature_available
   call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,3
  enddo
+999 continue
 contains
  subroutine save(path,words)
   character(*),intent(in)::path

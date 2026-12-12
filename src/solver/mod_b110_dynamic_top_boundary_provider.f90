@@ -76,7 +76,7 @@ module mod_b110_dynamic_top_boundary_provider
     character(len=48) :: route = 'not-run'
   end type b110_dynamic_top_boundary_result_t
 
-  public :: evaluate_b110_dynamic_top_boundary
+  public :: evaluate_b110_dynamic_top_boundary,evaluate_b110_dynamic_top_boundary_points81
 
 public :: evaluate_source_macropore_surface_conductivity
 contains
@@ -100,6 +100,27 @@ contains
     type(b110_dynamic_top_boundary_request_t), intent(in) :: request
     type(b110_dynamic_top_boundary_result_t), intent(out) :: result
 
+    call evaluate_b110_dynamic_top_boundary_core(geometry,hydraulics,request,result,.false.,0d0,0d0)
+  end subroutine evaluate_b110_dynamic_top_boundary
+
+  subroutine evaluate_b110_dynamic_top_boundary_points81(geometry, hydraulics, request, result, point_atmospheric, point_saturated)
+    type(soil_water_parameter_set_t), intent(in) :: geometry
+    type(b110_default_mvg_parameters_t), intent(in) :: hydraulics
+    type(b110_dynamic_top_boundary_request_t), intent(in) :: request
+    type(b110_dynamic_top_boundary_result_t), intent(out) :: result
+
+    real(real64),intent(in)::point_atmospheric,point_saturated
+    call evaluate_b110_dynamic_top_boundary_core(geometry,hydraulics,request,result,.true.,point_atmospheric,point_saturated)
+  end subroutine evaluate_b110_dynamic_top_boundary_points81
+
+  subroutine evaluate_b110_dynamic_top_boundary_core(geometry, hydraulics, request, result, point81, point_atmospheric, point_saturated)
+    type(soil_water_parameter_set_t), intent(in) :: geometry
+    type(b110_default_mvg_parameters_t), intent(in) :: hydraulics
+    type(b110_dynamic_top_boundary_request_t), intent(in) :: request
+    type(b110_dynamic_top_boundary_result_t), intent(out) :: result
+
+    logical,intent(in)::point81
+    real(real64),intent(in)::point_atmospheric,point_saturated
     type(surface_evaporation_demand_t) :: demand
     type(surface_evaporation_hydraulic_input_t) :: evap_hydraulic
     type(surface_evaporation_result_t) :: evaporation
@@ -123,6 +144,16 @@ contains
       return
     end if
 
+    if(point81)then
+      if(any(.not.ieee_is_finite([point_atmospheric,point_saturated,request%fixed_top_node_conductivity_cm_per_day])))then
+        result%status=B110_DYN_TOP_INVALID_INPUT;result%route='point81-nonfinite';return
+      endif
+      if(min(point_atmospheric,point_saturated,request%fixed_top_node_conductivity_cm_per_day)<0.or. &
+         request%conductivity_mean_method/=1.or.request%implicit_pond_evaporation.or. &
+         request%macropore_pond_donor_active.or.request%matrix_source_area_partition)then
+        result%status=B110_DYN_TOP_UNSUPPORTED;result%route='point81-outside-fixed-matrix-profile';return
+      endif
+    endif
     top_dz = geometry%dz(1)
     top_distance = geometry%node_distance(1)
     if (request%implicit_pond_evaporation) then
@@ -137,7 +168,11 @@ contains
       end if
     end if
 
-    call evaluate_b110_default_mvg_conductivity(hydraulics, 1, B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, k_atm, ok)
+    if(point81)then
+      k_atm=point_atmospheric;ok=.true.
+    else
+      call evaluate_b110_default_mvg_conductivity(hydraulics, 1, B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, k_atm, ok)
+    endif
     if (.not. ok) then
       result%status = B110_DYN_TOP_INVALID_INPUT
       result%route = 'invalid-atmospheric-k'
@@ -154,7 +189,11 @@ contains
       result%route = 'invalid-top-k'
       return
     end if
-    call evaluate_b110_default_mvg_conductivity(hydraulics, 1, 0.0_real64, k_sat, ok)
+    if(point81)then
+      k_sat=point_saturated;ok=.true.
+    else
+      call evaluate_b110_default_mvg_conductivity(hydraulics, 1, 0.0_real64, k_sat, ok)
+    endif
     if (.not. ok) then
       result%status = B110_DYN_TOP_INVALID_INPUT
       result%route = 'invalid-saturated-k'
@@ -378,7 +417,7 @@ contains
     else
       result%route = 'ponded-head-linear-runoff'
     end if
-  end subroutine evaluate_b110_dynamic_top_boundary
+  end subroutine evaluate_b110_dynamic_top_boundary_core
 
   pure subroutine evaluate_b110_macropore_pond_donor(h0max_cm,direct_macro_cm,threshold_cm,p1,ksmp_cm_day,dt_day, &
                                                         q_cm,dq_dh0max,ok)
