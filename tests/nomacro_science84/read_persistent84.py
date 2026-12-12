@@ -4,9 +4,28 @@ from decimal import Decimal as D,localcontext
 from fractions import Fraction as F
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs
-from tests.nomacro_science75.read_cold75 import parse,binary64,quads,quad
+from tests.nomacro_science75.read_cold75 import parse as strict_parse,binary64,quads,quad
 from tests.nomacro_science84.build_persistent84 import scope,R
 EL=F(1,10**5);ML=F(1,10**12)
+
+def parse(text):
+ # The literal pilot carrier prints a mass-preview trace on every successful
+ # trial, including the actual hot2 direct retry. Preserve that second trace
+ # under an explicit key; reject unequal, extra or out-of-context duplicates.
+ lines=[];seen={};retry_seen=set();after_heat=False;after_gas=False
+ for line in text.splitlines():
+  words=line.split();assert words
+  if words[0]=='STEP':seen={};retry_seen=set();after_heat=False;after_gas=False
+  if words[0]=='ACTUAL_HEAT_REFUSAL_CALL_COUNTS':after_heat=True
+  if words[0] in ['ACTUAL_GAS_REFUSAL_CALL_COUNTS','INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE']:after_gas=True
+  key=words[0]
+  if key.startswith('MELT_ITERATION_'):
+   if key in seen:
+    assert after_heat and after_gas and key not in retry_seen and words==seen[key],('unexpected retry trace',key)
+    retry_seen.add(key);words[0]='ACTUAL_RETRY_'+key;line=' '.join(words)
+   else:seen[key]=words
+  lines.append(line)
+ return strict_parse('\n'.join(lines))
 def quad_ulp(words,at):
  exponent=(words[at+1]>>48)&32767;assert exponent!=32767
  return F(2)**((exponent if exponent else 1)-16383-112)
@@ -229,6 +248,7 @@ def main(directory,output):
      else:
       assert r['INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE']==['1'];gas_roles.append('NOT_SELECTED_INACTIVE')
      assert r['ACTUAL_REFUSAL_DIRECT_RETRY_EXACT']==['1'] and r['ACTUAL_RETRY_CALL_COUNTS']==['1','1'];counts['exact_direct_retry_images']+=1
+     assert r['ACTUAL_RETRY_MELT_ITERATION_1']==r['MELT_ITERATION_1'] and not any(k.startswith('ACTUAL_RETRY_MELT_ITERATION_') and k!='ACTUAL_RETRY_MELT_ITERATION_1' for k in r)
     if mode=='cold2':
      for kind in ['before','accepted']:assert (d/f'step{step}-{kind}.bin').read_bytes()==(directory/(scenario+'-hot')/f'step{step}-{kind}.bin').read_bytes();counts['cold_native_image_pairs']+=1
     rows.append(dict(scenario=scenario,mode=mode,step=step,before_sha256=H(before),accepted_sha256=H(after),actual_interior_liquid_face_kg_m2=float(face[1]),actual_sublimated_ice_kg_m2=float(sublimation),actual_snowfall_kg_m2=float(snow),snow_enthalpy_J_m2=float(snow_enthalpy),stored_surface_liquid_kg_m2=float(skin1[0]),stored_surface_ice_kg_m2=float(skin1[1]),actual_liquid_export_kg_m2=float(exports[0]),existing_retention_ratio=.001,stored_surface_energy_J_m2=float(surface1_energy),vapor_donor_temperature_C=(float(exports[3]) if sublimation else None),liquid_export_donor_temperature_C=(float(exports[1]) if exports[0]>0 else None),phase_equations_selected=True,vapor_enthalpy_J_m2=float(vapor),liquid_top_advective_J_m2=float(flux[0]),atmosphere_heat_J_m2=float(atmosphere),skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)))
