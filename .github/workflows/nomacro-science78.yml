@@ -44,7 +44,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Exact admitted baseline and original native73 plus75 compiler custody
-        run: git fetch --no-tags --filter=blob:none origin 0622cba5415c62d2494cf49708576a31dec368e2 84de1f0ade454783ad6039e1907b02e362da0a36 7c49fad64bc4fd12e902ced263f71179b1aa2b20
+        run: git fetch --no-tags --filter=blob:none origin 0622cba5415c62d2494cf49708576a31dec368e2 84de1f0ade454773ad6039e1907b02e362da0a36 7c49fad64bc4fd12e902ced263f71179b1aa2b20
       - name: Actual frozen and mixed Reference bare surface atmosphere and own refusals
         run: python -B -m tests.nomacro_science78.native_build78 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science78"
       - name: Independent local complete phase and global atmosphere energy and own cold images
