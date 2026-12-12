@@ -35,7 +35,7 @@ def physical(theta,temp,reference,head):
 def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source']
  assert b['status']=='BUILDING_PILOT82'
- assert producer=='1ffdc7f5716e14a85b10f982c13aac8391b13bb2' if False else producer.startswith('1ffdc7f5716')
+ assert producer=='1ffdc7f5716ba5db75b6c0871c72178b4910a022'
  refusal=json.loads((R/'integration/nomacro-science82/PILOT_V2_POSTPROCESS_REFUSAL_V1.json').read_bytes())
  assert H((directory/'BUILD.json').read_bytes())==refusal['original_BUILD_sha256']
  assert refusal['actual_model_returncode']==0 and refusal['committed_intervals']==1 and refusal['compiler_or_model_reruns']==0
