@@ -1,0 +1,28 @@
+{
+  "schema": "SCIENCE88_ORIGINAL_READER_IMPORT_FAILURE_V1",
+  "role": "Original reader import failures remain failures. No model replay; correct only wrong new helper import and read original unchanged model bytes.",
+  "observations": [
+    {
+      "optimization": "O0",
+      "reader_source": "5222e559450",
+      "observed_tool_chunk": "884b2e",
+      "exit_code": 1,
+      "original_stderr": "Traceback (most recent call last):\r\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 8, in <module>\r\n    from tests.nomacro_science88.build_workspace86 import R,scope,PIN\r\nModuleNotFoundError: No module named 'tests.nomacro_science88.build_workspace86'\r\n",
+      "original_stderr_sha256": "692b90f7efe8a9e792be7dd78b97a6251252955057deeb714d28efa9922fd813",
+      "model_executions": 0,
+      "physical_reader_reached": false
+    },
+    {
+      "optimization": "O2",
+      "reader_source": "5222e559450",
+      "observed_tool_chunk": "74177c",
+      "exit_code": 1,
+      "original_stderr": "Traceback (most recent call last):\r\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 8, in <module>\r\n    from tests.nomacro_science88.build_workspace86 import R,scope,PIN\r\nModuleNotFoundError: No module named 'tests.nomacro_science88.build_workspace86'\r\n",
+      "original_stderr_sha256": "692b90f7efe8a9e792be7dd78b97a6251252955057deeb714d28efa9922fd813",
+      "model_executions": 0,
+      "physical_reader_reached": false
+    }
+  ],
+  "production_B1_heat_defect": false,
+  "whole_SWAP_energy_qualified": false
+}

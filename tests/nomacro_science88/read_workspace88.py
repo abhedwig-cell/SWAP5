@@ -5,7 +5,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 from tests.nomacro_science75.read_cold75 import quad
-from tests.nomacro_science88.build_workspace86 import R,scope,PIN
+from tests.nomacro_science88.build_workspace88 import R,scope,PIN
 ML=F(1,10**12)
 PRODUCER='6bc5eaba82ae4febb322d4aae5996a5b322322a2'
 
