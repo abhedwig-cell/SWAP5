@@ -1,0 +1,59 @@
+name: NOMACRO SCIENCE86 active root same workspace reconstruction
+on:
+  push:
+    branches: [codex/nomacro-science86-root-workspace]
+    paths: [tests/nomacro_science86/SELECT_NATIVE86.json]
+permissions:
+  contents: read
+concurrency:
+  group: science86-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  active-root-workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science86.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science86/
+            /integration/nomacro-science86/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Immutable canonical and exact original native85 compiler products
+        run: git fetch --no-tags --filter=blob:none origin d659357f8c16ac808d5a49ecceec5b419a5af674 8239a4c475412895edcdf8dde8a37a400a2633ae 327fdf60a14a4a65a38f2369d91e9893549d1dab 37a609ecec538053b176ad58fe264bb1fa63ba4a 03f1f8853444ffe5a170a4db5f0645e1d66ae506
+      - name: Actual root A baseline failed B same workspace A retry and pristine A
+        run: python -B -m tests.nomacro_science86.native_build86 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science86"
+      - name: Independent actual forcing diagnostic witnesses and local water closure
+        run: python -B -m tests.nomacro_science86.read_workspace86 --directory "${{ runner.temp }}/science86" --output "${{ runner.temp }}/science86/PRODUCER_INDEPENDENT_READ86.json"
+      - name: Twenty seven coherent physical and rollback corruptions without models
+        run: python -B -m tests.nomacro_science86.control_workspace86 --directory "${{ runner.temp }}/science86" --output "${{ runner.temp }}/science86/PRODUCER_READER_CONTROLS86.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE86-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science86
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

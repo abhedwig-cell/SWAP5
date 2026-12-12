@@ -1,0 +1,48 @@
+{
+  "parent": "ac82ac5af5302a7991dbdbda7accdc86249f189b",
+  "original_path": "tests/nomacro_science86/build_workspace86.py",
+  "original_sha256": "065d710db991d792d47e8a6eab7d7592e5a494f7ecd14c5f87443ec346c25b26",
+  "replacements": [
+    {
+      "old": "import argparse,json,os,subprocess,sys,time",
+      "new": "import argparse,json,os,shutil,subprocess,sys,time\nfrom tests.nomacro_science86.native_cache import OriginalNative85Cache,PRODUCER",
+      "count": 1
+    },
+    {
+      "old": "SELECT_WORKSPACE86_V1",
+      "new": "SELECT_NATIVE86",
+      "count": 1
+    },
+    {
+      "old": "ar=RetainedArchive(PIN);prefix='local-'+opt+'/';old=json.loads(ar.read(prefix+'BUILD.json'))",
+      "new": "ar=OriginalNative85Cache(opt);prefix='';old=json.loads(ar.read('BUILD.json'))",
+      "count": 1
+    },
+    {
+      "old": "old['actual_source']==dict(O0='1f4f146a55abfbd6bfaa1cfde926f30d3df8961e',O2='68979d71dde8b94019c2d63e1a3b39169369d1e9')[opt]",
+      "new": "old['actual_source']==PRODUCER",
+      "count": 1
+    },
+    {
+      "old": "fc=Path('C:/msys64/ucrt64/bin/gfortran.exe')",
+      "new": "fc=Path(shutil.which('gfortran')).resolve()",
+      "count": 1
+    },
+    {
+      "old": "assert output.is_dir() and not list(output.iterdir())",
+      "new": "assert not output.exists();output.mkdir()",
+      "count": 1
+    },
+    {
+      "old": "retained_complete_energy85_local=PIN",
+      "new": "retained_complete_energy85_native=ar.descriptor,native_actor=True",
+      "count": 1
+    },
+    {
+      "old": "assert actor==scope();report.update(",
+      "new": "(output/'COMPILER_INPUT_CUSTODY86.json').write_text(json.dumps(dict(original_native85=ar.descriptor,actual_read_members=ar.read_rows),indent=2)+'\\n')\n assert actor==scope();report.update(",
+      "count": 1
+    }
+  ],
+  "new_sha256": "7d8aaf9fb1e69aae9badad4c9184140d5c12da3862d0dc52ed7e919aca033ec1"
+}
