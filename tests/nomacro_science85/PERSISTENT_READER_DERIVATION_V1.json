@@ -1,0 +1,102 @@
+{
+  "parent": "2880f45a1148637efe19ff65bdb57f54e7509b33",
+  "original_path": "tests/nomacro_science84/read_persistent84.py",
+  "original_sha256": "8329462e44cf9c931581c9002e8847f0b69226fa8558059ef3fed910858de9d2",
+  "actual_compiled_source": "1f4f146a55abfbd6bfaa1cfde926f30d3df8961e",
+  "replacements": [
+    {
+      "old": "nomacro_science84",
+      "new": "nomacro_science85",
+      "count": 1
+    },
+    {
+      "old": "LOCAL84_PERSISTENT_MIXED_RETENTION_AND_COOLING",
+      "new": "LOCAL85_PERSISTENT_FROZEN_ROOT_RETENTION_AND_COOLING",
+      "count": 1
+    },
+    {
+      "old": "aaab629db070ff424302f84eed0c85f536205faf",
+      "new": "1f4f146a55abfbd6bfaa1cfde926f30d3df8961e",
+      "count": 1
+    },
+    {
+      "old": "b['actual_compiles']==1",
+      "new": "b['actual_compiles']==2",
+      "count": 1
+    },
+    {
+      "old": "len(b['source_sha256'])==39",
+      "new": "len(b['source_sha256'])==40",
+      "count": 1
+    },
+    {
+      "old": "phase_mixed84.exe",
+      "new": "phase_root85.exe",
+      "count": 1
+    },
+    {
+      "old": "0x5335464D49583834",
+      "new": "0x5335465254303835",
+      "count": 1
+    },
+    {
+      "old": "['8413'",
+      "new": "['8513'",
+      "count": 1
+    },
+    {
+      "old": "['8414'",
+      "new": "['8514'",
+      "count": 2
+    },
+    {
+      "old": "BOUNDED84_PERSISTENT_MIXED_RETENTION_COOLING",
+      "new": "BOUNDED85_PERSISTENT_FROZEN_ROOT_RETENTION_COOLING",
+      "count": 1
+    },
+    {
+      "old": "    local=qrow('LOCAL_WATER'",
+      "new": "    assert r['ACTUAL_CLOSED75_ROOT_SCOPE_REFUSAL']==['6601','0'] and r['ACTUAL_FROZEN_ROOT_PORT']==['1']\n    roots=row('ROOT_REQUEST_RATE',2);native_roots=row('NATIVE_ROOT_PROVIDER_RATE',2)\n    root_mass=row('ACTUAL_ROOT_SINK_MASS',2);gross_in=row('ACTUAL_GROSS_LIQUID_SOURCE',2);gross_out=row('ACTUAL_GROSS_LIQUID_SINK',2)\n    assert roots==native_roots==[F(.001),F(.002)] and gross_in==[F(0)]*2 and gross_out==root_mass\n    for j in range(2):\n     assert root_mass[j]>0\n     limit('actual_root_provider_mass_receipt',root_mass[j]-10*(av(4)-bv(4))*roots[j],ML/16)\n    local=qrow('LOCAL_WATER'",
+      "count": 1
+    },
+    {
+      "old": "res=100*(wt1[j]-th0[j])-face[j]+face[j+1];",
+      "new": "res=100*(wt1[j]-th0[j])-face[j]+face[j+1]-gross_in[j]+gross_out[j];",
+      "count": 1
+    },
+    {
+      "old": "thermal_face[j]-thermal_face[j+1],origin_water[j]",
+      "new": "thermal_face[j]-thermal_face[j+1]+sin[a]-sout[a],origin_water[j]",
+      "count": 1
+    },
+    {
+      "old": "     assert sin[a]==sin[a+1]==sout[a]==sout[a+1]==0 and st[a+2]==F(-.02)",
+      "new": "     assert sin[a]==sin[a+1]==sout[a+1]==0 and sout[a]==root_mass[j]==gross_out[j] and st[a+2]==F(-.02)\n     root_enthalpy=root_mass[j]*h(0,t1[j]);assert abs(root_enthalpy)>EL and root_enthalpy<0\n     assert abs(e1-e0-(net+root_enthalpy))>EL # Omitting this actual outgoing root port must fail locally.\n     limit('actual_root_liquid_caloric_port',sout[a]-root_mass[j],ML/16)",
+      "count": 1
+    },
+    {
+      "old": "limit('independent_full_exterior_energy',increments[0]-exterior,EL/64);assert increments[1]==snow-sublimation",
+      "new": "limit('independent_full_exterior_energy',increments[0]-exterior,EL/64);limit('independent_full_exterior_root_water',increments[1]-snow+sublimation-sum(gross_in)+sum(gross_out),ML/16)",
+      "count": 1
+    },
+    {
+      "old": "    assert r['STALE_AND_FORGED_REFUSALS']",
+      "new": "    assert r['ACTUAL_SAME_SOLVE_OBSERVER_BINDING_REFUSALS']==(['4'] if mode=='hot' and step==2 else ['0'])\n    assert r['STALE_AND_FORGED_REFUSALS']",
+      "count": 1
+    },
+    {
+      "old": "snow_enthalpy_J_m2=float(snow_enthalpy),stored_surface_liquid_kg_m2=",
+      "new": "snow_enthalpy_J_m2=float(snow_enthalpy),actual_root_sink_kg_m2=list(map(float,root_mass)),actual_root_rates_cm_day=list(map(float,roots)),outgoing_root_liquid_enthalpy_J_m2=[float(root_mass[j]*h(0,t1[j])) for j in range(2)],old75_same_actual_root_request_refused=True,stored_surface_liquid_kg_m2=",
+      "count": 1
+    },
+    {
+      "old": "bounded_own_accepted_state_refusal_retry_and_cold_qualified=True,",
+      "new": "bounded_own_accepted_state_refusal_retry_and_cold_qualified=True,same_actual_solve_observer_binding_controls_refused=4,additional_solves_for_observer_controls=0,",
+      "count": 1
+    }
+  ],
+  "new_sha256": "a07655bdce1f413a6dc5e353d949b9fc3859cd9abe4199618892a82af19a36e2",
+  "root_channel_logic_source": "1f4f146a55abfbd6bfaa1cfde926f30d3df8961e:tests/nomacro_science85/read_pilot85.py",
+  "compiler_executions": 0,
+  "model_executions": 0
+}
