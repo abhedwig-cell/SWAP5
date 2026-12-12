@@ -1,3 +1,7 @@
+# Actual canonical SCIENCE81 admission
+
+Code PR2040 M=aacee5e9b29a0757672f83c8f65526f694ee0b3e, C=c1085c2827a3d17e3f99a618f1bb228328ba4095, genuine S=60a6eac2cc50f5ddc62eea25bbfd6864a8c50323. All11 selected PR and4 selected canonical workflows succeeded. The standalone hard guard exited0 in tool chunk758382 before a separate merge call. Genuine S is retained at refs/heads/codex/nomacro-science81-genuine-s.
+
 # SCIENCE81 bounded frozen surface energy proof
 
 The selected frozen and mixed N2 columns use one frozen75 constitutive family
@@ -46,6 +50,4 @@ MANIFEST.json supplies member SHA256 and original identity/role. Use the pure
 temporary caches, preserving whole ZIP and nested member locators. Do not copy
 bulk proof into the checkout or rerun closed owners at a changed HEAD.
 
-Scientific code admission is pending actual C/genuineS/M source and original
-CI custody. No candidate merge, general release, tag or global equivalence is
-asserted by this recovery note. The root migration task remains active.
+Actual code/source custody: 04799e5ecd3eb6d43b4053e03151c51a7ea8732f; CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json bind the source HTTP packages and actual source/science reports. This exact four-file metadata closure changes no source or scientific qualification. Closed owners are not executed at metadata actors. Automatic metadata contexts are NOT_SELECTED, never new scientific PASS; pending ordinary cancellation stays pending. The root migration task remains active.
