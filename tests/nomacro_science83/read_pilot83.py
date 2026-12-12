@@ -119,8 +119,8 @@ def main(directory,output):
      u0=binary64(r['cells'][j]['U0'])[0];u1=binary64(r['cells'][j]['U1'])[0];ln=binary64(r['cells'][j]['NET'])[0]
      limit('caloric_u0_rounding',u0-e0,EL/64);limit('caloric_u1_rounding',u1-e1,EL/64)
      # Literal62 bounds each incident advective and conductive face separately.
-     # This selected N2 has exactly one nonzero incident face of each kind;
-     # fixed boundary contacts and own-temperature source terms are shared.
+     # This N2 has one mutable interior face of each kind. The fixed warm
+     # boundary donor/contact and own-temperature source terms are shared.
      # Sum the measured primitive bounds and binary64 reporting roundoff.
      primitive=qrow('SKIN_INTERFACE',4)[3];limit('unchanged_primitive_interface_max',primitive,EL/1024)
      reporting=2*F(math.ulp(float(ln)))+sum(F(math.ulp(float(flux[k]))) for k in [j,j+1])
