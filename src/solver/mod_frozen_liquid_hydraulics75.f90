@@ -24,7 +24,17 @@ module mod_frozen_liquid_hydraulics75
   procedure::evaluate_point_conductivity=>point75
  end type
  public::bind_frozen_liquid75,inspect_frozen_liquid75,invert_liquid_content75
+ public::inspect_frozen_binding75
 contains
+ subroutine inspect_frozen_binding75(self,ready,parameters,dt)
+  type(frozen_liquid75_provider_t),intent(in)::self
+  logical,intent(out)::ready
+  type(b110_default_mvg_parameters_t),intent(out)::parameters
+  real(real64),intent(out)::dt
+  ready=.false.;dt=0
+  if(.not.self%ready.or..not.associated(self%liquid%parameters))return
+  parameters=self%liquid%parameters;dt=self%liquid%step_duration;ready=.true.
+ end subroutine
  subroutine bind_frozen_liquid75(self,parameters,dt,ice,omega,status)
   type(frozen_liquid75_provider_t),intent(out)::self
   type(b110_default_mvg_parameters_t),target,intent(in)::parameters
