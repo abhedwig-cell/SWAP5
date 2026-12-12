@@ -1,0 +1,140 @@
+{
+  "original_ref": "767be3eae732e0d17508a2b74fe7c2e064665ecf",
+  "original_path": "tests/nomacro_science78/read78.py",
+  "original_sha256": "ea0a5161d7335f7706358cd695c52c3655e8a9ebedf99310b2f8b06c733f4fe2",
+  "new_path": "tests/nomacro_science80/read80.py",
+  "new_sha256": "514917ad1c33f1ff330396ae6481f978ae45b2f91483c144daea76dc7e2c0222",
+  "replacements": [
+    {
+      "old": "from tests.nomacro_science78.build78 import scope,NEW",
+      "new": "from tests.nomacro_science80.build80 import scope,NEW",
+      "count": 1
+    },
+    {
+      "old": "m=10+67*n",
+      "new": "m=14+67*n",
+      "count": 1
+    },
+    {
+      "old": "0x5335464556303738",
+      "new": "0x5335464943453830",
+      "count": 1
+    },
+    {
+      "old": "assert sg[23:27]==(0,0,0,0),'Bare skin must have no stored mass or temperature'",
+      "new": "skin=binary64([f'{v:016x}' for v in sg[24:27]])\n assert sg[23]==1 and skin[0]==0 and skin[1]>0 and skin[2]<0\n assert binary64([f'{v:016x}' for v in image[-4:]])==[F(0),F(10),F(-1),F(1)]",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL78_COLD_BARE_REFERENCE_SG63_EXECUTED_INDEPENDENT_READ_PENDING",
+      "new": "ACTUAL80_PURE_ICE_SURFACE_COLD_REFERENCE_EXECUTED_INDEPENDENT_READ_PENDING",
+      "count": 1
+    },
+    {
+      "old": "evaporation78.exe",
+      "new": "ice_surface80.exe",
+      "count": 1
+    },
+    {
+      "old": "  origin_water=[sum(mass_initial[3*j:3*j+2]) for j in range(2)];origin_gas=[mass_initial[3*j+2] for j in range(2)]",
+      "new": "  origin_water=[sum(mass_initial[3*j:3*j+2]) for j in range(2)];origin_gas=[mass_initial[3*j+2] for j in range(2)]\n  initial_skin=binary64(initial['SURFACE0']);assert initial_skin==[F(0),F(10),F(-1)]\n  surface_stock=lambda v:v[1]*(2100*v[2]-333580)\n  origin_skin_energy=surface_stock(initial_skin);origin_skin_water=initial_skin[1]",
+      "count": 1
+    },
+    {
+      "old": "    face=row('FACE',3);assert face[0]<0 and face[2]==0 and face[1]!=0\n    rate=row('EVAPORATION_RATE_CM_DAY',1)[0];assert rate==F([.1,.2,.05][step-1])\n    evaporated=row('ACTUAL_EVAPORATED_MASS',1)[0];assert evaporated==-face[0]\n    limit('actual_top_evaporation_rate_product',face[0]+10*dt*rate,ML/16)\n",
+      "new": "    face=row('FACE',3);assert face[0]==face[2]==0 and face[1]!=0\n    assert row('ACTUAL_EVAPORATED_MASS',1)==[F(0)]\n",
+      "count": 1
+    },
+    {
+      "old": "    vapor=evaporated*(F(2501000)+F(1819)*skin)\n    latent_conversion=vapor+flux[0];assert vapor>0 and latent_conversion>0\n    limit('independent_skin_contact_law',contact-2*seconds*(skin-t1[0]),EL/1024)\n    limit('independent_empty_skin_vapor_liquid_closure',atmosphere-contact-vapor-flux[0],EL/1024)\n    # Omitting vapor or its latent offset must fail the same physical EL.\n    assert abs(atmosphere-contact-flux[0])>EL and evaporated*2501000>EL\n    assert row('SURFACE_MASS',3)==[F(0)]*3 and r['SURFACE_T_AVAILABLE']==['F']\n",
+      "new": "    skin0=row('SURFACE0',3);skin1=row('SURFACE_MASS',3)\n    assert r['SURFACE_T_AVAILABLE']==['T']\n    for ss,sg in [(skin0,bs),(skin1,as_)]:\n     assert ss[0]==0 and ss[1]>0 and ss[2]<0\n     assert ss==binary64([f'{v:016x}' for v in sg[24:27]]) and sg[23]==1\n    assert skin1[2]==skin\n    snow,snow_t=row('SNOW_SOURCE',2);sublimation=row('SUBLIMATION_MASS',1)[0]\n    assert snow==F(.001) and snow_t==F(-2) and sublimation==F(.00001)\n    mixed=row('PHASE_MIXED',3);after_sub=row('PHASE_AFTER_SUBLIMATION',3);heated=row('PHASE_HEATED',3)\n    exports=row('PHASE_EXPORTS',4);stage_heat,allocated,remaining=row('SURFACE_STAGE_HEAT',3)\n    for ss in [mixed,after_sub,heated]:assert ss[0]==0 and ss[1]>0 and ss[2]<0\n    assert exports[0]==0 and exports[2]==sublimation and exports[3]==mixed[2] and heated==skin1\n    snow_enthalpy=snow*(2100*snow_t-333580)\n    vapor=sublimation*(2501000+1819*exports[3]);assert vapor>0\n    surface0_energy=surface_stock(skin0);surface1_energy=surface_stock(skin1)\n    limit('surface_mix_mass',mixed[1]-skin0[1]-snow,ML)\n    limit('surface_mix_energy',surface_stock(mixed)-surface0_energy-snow_enthalpy,EL)\n    limit('surface_sublimation_mass',after_sub[1]-mixed[1]+sublimation,ML)\n    assert after_sub[2]==mixed[2]\n    limit('surface_sublimation_allocated_heat',allocated-sublimation*((2501000+1819*mixed[2])-(2100*mixed[2]-333580)),EL/1024)\n    limit('surface_sublimation_energy',surface_stock(after_sub)-surface_stock(mixed)-allocated+vapor,EL)\n    limit('surface_remaining_heat_roundoff',remaining+allocated-stage_heat,EL/1024)\n    limit('surface_thermal_mass',heated[1]-after_sub[1],ML)\n    limit('surface_thermal_energy',surface_stock(heated)-surface_stock(after_sub)-remaining,EL)\n    phase_mass=skin1[1]-skin0[1]-snow+sublimation\n    phase_energy=surface1_energy-surface0_energy-snow_enthalpy-stage_heat+vapor\n    reported_mass,reported_energy=row('PHASE_RESIDUALS',2)\n    limit('surface_full_mass',phase_mass,ML);limit('surface_full_phase_energy',phase_energy,EL)\n    limit('surface_reported_mass_roundoff',reported_mass-phase_mass,ML/16)\n    limit('surface_reported_energy_roundoff',reported_energy-phase_energy,EL/64)\n    limit('independent_skin_contact_law',contact-2*seconds*(skin-t1[0]),EL/1024)\n    limit('independent_surface_heat_ownership',stage_heat+contact-atmosphere,EL/1024)\n    limit('independent_stored_ice_snow_vapor_skin_energy',surface1_energy-surface0_energy-snow_enthalpy+vapor-atmosphere+contact,EL)\n    assert abs(surface1_energy-surface0_energy-snow_enthalpy-atmosphere+contact)>EL\n    assert abs(snow_enthalpy)>EL and sublimation*2501000>EL\n",
+      "count": 1
+    },
+    {
+      "old": "origins[0]-sum(origin_energy)",
+      "new": "origins[0]-sum(origin_energy)-origin_skin_energy",
+      "count": 1
+    },
+    {
+      "old": "origins[1]-sum(origin_water)",
+      "new": "origins[1]-sum(origin_water)-origin_skin_water",
+      "count": 1
+    },
+    {
+      "old": "exterior=sum(nets)-contact-flux[0]+atmosphere-vapor;increments=qrow('GLOBAL_INCREMENT',3)",
+      "new": "exterior=sum(nets)-contact-flux[0]+atmosphere+snow_enthalpy-vapor;increments=qrow('GLOBAL_INCREMENT',3)",
+      "count": 1
+    },
+    {
+      "old": "assert increments[1]==face[0]",
+      "new": "assert increments[1]==snow-sublimation",
+      "count": 1
+    },
+    {
+      "old": "sum(energies1)-sum(energies0)-exterior",
+      "new": "sum(energies1)+surface1_energy-sum(energies0)-surface0_energy-exterior",
+      "count": 1
+    },
+    {
+      "old": "sum(energies1)-origins[0]-actual_ext[0]",
+      "new": "sum(energies1)+surface1_energy-origins[0]-actual_ext[0]",
+      "count": 1
+    },
+    {
+      "old": "sum(m1[a]+m1[a+1] for a in [0,3])-origins[1]-actual_ext[1]",
+      "new": "sum(m1[a]+m1[a+1] for a in [0,3])+skin1[1]-origins[1]-actual_ext[1]",
+      "count": 1
+    },
+    {
+      "old": "DUPLICATE_OWNER_NEGATIVE_NONFINITE_RATE_REFUSALS",
+      "new": "UNSELECTED_EVAPORATION_NEGATIVE_NONFINITE_DURATION_REFUSALS",
+      "count": 1
+    },
+    {
+      "old": "['7813','2','0']",
+      "new": "['8013','2','0']",
+      "count": 1
+    },
+    {
+      "old": "['7814','6307','1']",
+      "new": "['8014','6307','1']",
+      "count": 1
+    },
+    {
+      "old": "['7814','6305','6205']",
+      "new": "['8014','6305','6205']",
+      "count": 1
+    },
+    {
+      "old": "actual_evaporated_mass_kg_m2=float(evaporated)",
+      "new": "actual_sublimated_ice_kg_m2=float(sublimation),actual_snowfall_kg_m2=float(snow),snow_enthalpy_J_m2=float(snow_enthalpy),stored_surface_ice_kg_m2=float(skin1[1]),stored_surface_energy_J_m2=float(surface1_energy),vapor_donor_temperature_C=float(exports[3])",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED78_ACTUAL_REFERENCE_FROZEN_BARE_ATMOSPHERE_COMPLETE_LOCAL_AND_GLOBAL_READ_PASS",
+      "new": "BOUNDED80_ACTUAL_REFERENCE_PURE_ICE_SNOW_SUBLIMATION_COMPLETE_LOCAL_AND_GLOBAL_READ_PASS",
+      "count": 1
+    },
+    {
+      "old": "bounded_actual_liquid_evaporation_cold_coupling_qualified=True",
+      "new": "bounded_pure_ice_surface_snow_sublimation_cold_coupling_qualified=True,actual_surface_atmosphere_cold_coupling_qualified=False,actual_dynamic_liquid_surface_cold_coupling_qualified=False",
+      "count": 1
+    },
+    {
+      "old": "nonfinite_rate_duplicate_owner_negative_rate_refusals_per_hot_case=3",
+      "new": "nonfinite_duration_unselected_evaporation_negative_duration_refusals_per_hot_case=3",
+      "count": 1
+    },
+    {
+      "old": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True",
+      "new": "original78_O0_nonfinite_guard_SIGFPE_still_failure=True,original79_Ubuntu_O2_clock_assertion_job_still_failure=True,original79_first_read_only_Windows_audit_failures_still_failure=True,original71_runtime_failure_cause=\"UNRESOLVED_NOT_REPRODUCED\"",
+      "count": 1
+    },
+    {
+      "old": "bounded_cold_bare_atmosphere_actual_water_energy_qualified",
+      "new": "bounded_cold_pure_ice_atmosphere_actual_water_energy_qualified",
+      "count": 1
+    }
+  ],
+  "role": "Original soil/phase oracle remains literal; new independently observed staged ice/snow/vapor surface inventories and fixed-origin global stocks. Exact Fraction arithmetic, unchanged budgets. No physical source/model rerun."
+}
