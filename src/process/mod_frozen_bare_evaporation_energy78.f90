@@ -222,7 +222,9 @@ contains
   logical::ready
   out=frozen_evap78_trial_t();out%observation%status=FE78_STATE;if(.not.valid78(c,s))return
   out%observation%status=FE78_INPUT
-  if(any(.not.ieee_is_finite([dt,evaporation_rate])).or.dt<=0.or.evaporation_rate<0)return
+  if(any(.not.ieee_is_finite([dt,evaporation_rate])))return
+  ! Ordered comparisons occur only after a finite input is established.
+  if(dt<=0.or.evaporation_rate<0)return
   if(any(.not.ieee_is_finite([thermal_forcing%rain,thermal_forcing%snow, &
    thermal_forcing%evaporation,thermal_forcing%sublimation])))return
   if(any([thermal_forcing%rain,thermal_forcing%snow,thermal_forcing%evaporation,thermal_forcing%sublimation]/=0))return

@@ -4,7 +4,7 @@
   "original_path": "src/process/mod_frozen_bare_surface_energy77.f90",
   "new_path": "src/process/mod_frozen_bare_evaporation_energy78.f90",
   "original_sha256": "701b1135426cfb89cc1ca1d4222e2302a009fd229932e3291b65450d5b02de86",
-  "new_sha256": "b880adf8c73768af8a1a592225c2cd2bf10367a5c3e3fe628a51fe89f6579aa6",
+  "new_sha256": "d465298f3f44e9b9be835b091704fbe8adbfd50befd76780d24010fd313354d3",
   "replacements": [
     {
       "old": "mod_frozen_bare_surface_energy77",
@@ -94,6 +94,11 @@
     {
       "old": "if(any(out%observation%water%face_kg_m2([1,c%n+1])/=0))return",
       "new": "! Reference owns the only selected evaporating liquid mass. Caller thermal\n  ! evaporation remains a required zero placeholder; no second mass owner.\n  if(out%observation%water%face_kg_m2(1)>0.or.out%observation%water%face_kg_m2(c%n+1)/=0)return\n  f%evaporation=-out%observation%water%face_kg_m2(1)",
+      "count": 1
+    },
+    {
+      "old": "if(any(.not.ieee_is_finite([dt,evaporation_rate])).or.dt<=0.or.evaporation_rate<0)return",
+      "new": "if(any(.not.ieee_is_finite([dt,evaporation_rate])))return\n  ! Ordered comparisons occur only after a finite input is established.\n  if(dt<=0.or.evaporation_rate<0)return",
       "count": 1
     }
   ]
