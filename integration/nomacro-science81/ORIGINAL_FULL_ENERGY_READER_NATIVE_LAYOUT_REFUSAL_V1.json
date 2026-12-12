@@ -1,0 +1,24 @@
+{
+  "actual_original_reader": "006d6f4e9dba3aeee5598dc97c0f8cadbb3ea015",
+  "reader_sha256": "b52437cfb2b94dcc61ce83161cc7150166ba9b65e2c6c9463e9dc29799012f13",
+  "actual_model_producer": "696d19ffcc5460c108d85a9402adacebff3ea989",
+  "actors": [
+    "local-O0",
+    "local-O2"
+  ],
+  "original_failure": "Native decoder incorrectly treated SG zero-based word24 as ice and word26 as availability; the original bare reader had all four words zero and could not distinguish their order.",
+  "published_existing_SG_layout_1_based": {
+    "24": "temperature_available int64",
+    "25": "liquid mass float64",
+    "26": "ice mass float64",
+    "27": "temperature float64"
+  },
+  "original_failed_tool_chunks": [
+    "720ba5",
+    "9e98fd"
+  ],
+  "correction": "Decode the unchanged original SG63 public native layout from export/import source. No source physics, original frame, numerical limit, compilation or model rerun.",
+  "role": "INDEPENDENT_READER_LAYOUT_REFUSAL_NOT_PHYSICAL_MODEL_FAILURE",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

@@ -113,7 +113,7 @@ module mod_surface_gas_energy63
  public::inspect_surface_gas63,inspect_trial_surface_gas63,export_surface_gas63,import_surface_gas63
  public::surface_gas63_words,surface_gas63_cells
  public::observe_surface_gas63_child
- public::trial_surface_gas63_with_guess,trial_surface_gas71
+ public::trial_surface_gas63_with_guess,trial_surface_gas71,trial_surface_gas81_liquid_skin
  public::trial_surface_gas73_with_transport
  public::trial_surface_gas72_with_bottom_contact
 contains
@@ -431,7 +431,18 @@ contains
   type(surface_gas63_trial_t),intent(out)::out
   call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior_W_m2_K)
  end subroutine
- subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior73)
+ subroutine trial_surface_gas81_liquid_skin(c,s,interval,water,surface,f,n,out)
+  type(surface_gas63_context_t),intent(in)::c
+  type(surface_gas63_state_t),intent(in)::s
+  type(surface_gas63_interval_t),intent(in)::interval
+  type(surface_gas63_water_t),intent(in)::water
+  type(surface_water71_t),intent(in)::surface
+  type(surface_gas63_forcing_t),intent(in)::f
+  type(surface_gas63_numerics_t),intent(in)::n
+  type(surface_gas63_trial_t),intent(out)::out
+  call trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,cold_soil81=.true.)
+ end subroutine
+ subroutine trial_surface_gas71_core(c,s,interval,water,surface,f,n,out,bottom72,interior73,cold_soil81)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -442,9 +453,11 @@ contains
   type(surface_gas63_trial_t),intent(out)::out
   type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   real(real64),optional,intent(in)::interior73(:)
+  logical,optional,intent(in)::cold_soil81
   type(surface_gas63_forcing_t)::active
   real(real128)::limit,residual,scaled(7),actual(7),dt
-  logical::bare
+  logical::bare,cold81
+  cold81=.false.;if(present(cold_soil81))cold81=cold_soil81
   out=surface_gas63_trial_t();out%observation%status=SG63_INPUT
   if(present(bottom72))then
    if(.not.valid_bottom_thermal_contact72(bottom72))return
@@ -480,6 +493,8 @@ contains
   if(abs(residual)>limit.or.abs(residual-surface%surface_mass_residual_kg_m2)>limit)return
   if(abs(actual(2)-actual(1)-actual(3)+actual(4)+actual(6)+actual(7))>limit)return
   bare=surface%pond0_kg_m2==0.and.surface%rain_kg_m2==0
+  ! Explicit81 scope: positive liquid skin/export, no bare or new bottom law.
+  if(cold81.and.(bare.or.present(bottom72).or.present(interior73)))return
   active=f;active%rain=surface%rain_kg_m2
   if(active%rain==0)active%rain_temperature=0
   active%snow_temperature=0
@@ -489,9 +504,9 @@ contains
   else
    if(surface%bare_evaporation_kg_m2/=0)return
   endif
-  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72,interior73)
+  call trial_surface_gas63_impl(c,s,interval,water,active,n,out,.false.,0d0,surface,bottom72,interior73,cold81)
  end subroutine
- subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72,interior73)
+ subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C,surface71,bottom72,interior73,cold_soil81)
   type(surface_gas63_context_t),intent(in)::c
   type(surface_gas63_state_t),intent(in)::s
   type(surface_gas63_interval_t),intent(in)::interval
@@ -504,6 +519,7 @@ contains
   type(surface_water71_t),optional,intent(in)::surface71
   type(bottom_thermal_contact72_t),optional,intent(in)::bottom72
   real(real64),optional,intent(in)::interior73(:)
+  logical,optional,intent(in)::cold_soil81
   type(surface_port_energy71_result_t)::port71
   type(surface_gas63_trial_t)::v
   type(surface_gas63_observation_t)::obs
@@ -524,8 +540,10 @@ contains
   integer(int64)::gen
   integer::j,i,k,status,iterations,attempts,evaluations,parent,bcalls,bcaloric
   integer,allocatable::cstatus(:),root_calls(:)
-  logical::ready,available,bare
+  logical::ready,available,bare,allow_cold81
+  allow_cold81=.false.;if(present(cold_soil81))allow_cold81=cold_soil81
   out=surface_gas63_trial_t();out%observation%status=SG63_STATE
+  if(allow_cold81.and..not.present(surface71))return
   allocate(out%observation%soil_cell_status(c%ncells));out%observation%soil_cell_status=-1
   if(.not.valid_state(c,s))return
   out%observation%status=SG63_INPUT
@@ -552,7 +570,7 @@ contains
   call inspect_profile_gas62(c%soil,s%soil,ready,gen,clock,t0,mass,theta0,cell_ext,child_ext,origins)
   if(.not.ready)return
   if(present(surface71))then
-   if(any(t0<=0))return
+   if(any(t0<=0).and..not.allow_cold81)return
   endif
   dt=(real(interval%t1,real128)-real(interval%t0,real128))*real(c%p%seconds_per_time_unit,real128)
   call atmosphere_forcing(c,f,dt,a)
@@ -590,8 +608,13 @@ contains
     if(.not.ieee_is_finite(contact).or.abs(contact)>real(huge(1d0),real128))return
     contact64=real(contact,real64)
    elseif(present(surface71))then
-    call trial_surface_port_energy71(c%p%surface,c%caloric_material,s%surface,surface71,a, &
-     c%p%surface_conductance,dt,guess(1),f%rain_temperature,f%rain_temperature_known,n%max_surface_iterations,port71)
+    if(allow_cold81)then
+     call trial_surface_port_energy81(c%p%surface,c%caloric_material,s%surface,surface71,a, &
+      c%p%surface_conductance,dt,guess(1),f%rain_temperature,f%rain_temperature_known,n%max_surface_iterations,port71)
+    else
+     call trial_surface_port_energy71(c%p%surface,c%caloric_material,s%surface,surface71,a, &
+      c%p%surface_conductance,dt,guess(1),f%rain_temperature,f%rain_temperature_known,n%max_surface_iterations,port71)
+    endif
     out%observation%surface_port=port71
     out%observation%actual_surface_water_used=.true.;out%observation%actual_surface_water=surface71
     out%observation%surface_scalar_evaluations=out%observation%surface_scalar_evaluations+port71%evaluations
@@ -680,7 +703,7 @@ contains
    call inspect_profile_gas62(c%soil,candidate_soil,ready,gen,clock,tnew,newmass,newtheta,cell_ext,child_ext,origins)
    if(.not.ready)return
    if(present(surface71))then
-    if(any(tnew<=0))return
+    if(any(tnew<=0).and..not.allow_cold81)return
    endif
    call observe_outer_advective_phase_energy13(request,top_adv,bottom_adv,k)
    out%observation%caloric_queries=out%observation%caloric_queries+1

@@ -1,0 +1,63 @@
+{
+  "base": "9469bcf870e257db970032d103ef999004bd7b3a",
+  "original_path": "tests/nomacro_science81/coupled_driver81.f90",
+  "original_sha256": "d899a70a76abf55cf3ae80f5ea8d46733dff3b4612825e91dba7add92b71ad76",
+  "new_sha256": "9b936d5219a84049fa16054f59f894923d4ce6f697011a3a0b0085c32524b8a8",
+  "replacements": [
+    {
+      "old": "type(b110_dynamic_top_boundary_solver_provider_t),target::top",
+      "new": "type(point_law_dynamic_top81_provider_t),target::top",
+      "count": 1
+    },
+    {
+      "old": "  call bind_b110_dynamic_top_boundary_solver_provider(top,c%geometry,c%hydraulic,1,q%base_state%ponding_depth,actual_dt, &\n   rain_rate,0d0,0d0,0d0,0d0,pond_evaporation_rate,c%ponding_max_cm,c%runoff_resistance_day,c%runoff_exponent,top_k(1))",
+      "new": "  call bind_point_law_dynamic_top81(top,c%geometry,c%hydraulic,hyd,theta(1),1,q%base_state%ponding_depth,actual_dt, &\n   rain_rate,0d0,0d0,0d0,0d0,pond_evaporation_rate,c%ponding_max_cm,c%runoff_resistance_day,c%runoff_exponent,top_k(1),k)\n  if(k/=POINT81_OK)return",
+      "count": 1
+    },
+    {
+      "old": "5335465355523831",
+      "new": "5335465347323831",
+      "count": 1
+    },
+    {
+      "old": "allocate(image(17+67*n))",
+      "new": "allocate(image(18+67*n))",
+      "count": 1
+    },
+    {
+      "old": "   real(merge(1,0,initial%surface%temperature_available),real64),ponding_max_cm,runoff_resistance_day,runoff_exponent]",
+      "new": "   real(merge(1,0,initial%surface%temperature_available),real64),ponding_max_cm,runoff_resistance_day,runoff_exponent]\n  image(at+17)=1d0 ! Frozen point law also owns both boundary ghost conductivities.",
+      "count": 1
+    },
+    {
+      "old": "8111811181118111811181118111811181118111811181118111811181118111",
+      "new": "8121812181218121812181218121812181218121812181218121812181218121",
+      "count": 1
+    },
+    {
+      "old": "at=5+17+67*n",
+      "new": "at=5+18+67*n",
+      "count": 1
+    },
+    {
+      "old": " integer(int64),allocatable::before(:),after(:),accepted(:),direct(:),damaged(:)",
+      "new": " integer(int64),allocatable::before(:),after(:),accepted(:),direct(:),damaged(:),old_policy_frame(:)",
+      "count": 1
+    },
+    {
+      "old": " integer::j,step,first,last,status,u,code,at",
+      "new": " integer::j,step,first,last,status,u,code,at,file_bytes",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=3",
+      "new": " if(trim(mode)=='reject-old')then\n  inquire(file=trim(checkpoint),size=file_bytes)\n  if(file_bytes<=0.or.mod(file_bytes,8)/=0)error stop 'invalid old policy fixture bytes'\n  allocate(old_policy_frame(file_bytes/8))\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)old_policy_frame;close(u)\n  call export_frozen_surface81(c,s,before,status);if(status/=FS81_OK)error stop 'policy initial export'\n  call import_frozen_surface81(c,old_policy_frame,s,status);if(status==FS81_OK)error stop 'old warm ghost policy accepted'\n  call export_frozen_surface81(c,s,after,status);if(status/=FS81_OK.or.any(before/=after))error stop 'old policy mutated state'\n  write(*,*)'OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL',file_bytes/8,size(before),0\n  goto 999\n endif\n first=1;last=3",
+      "count": 1
+    },
+    {
+      "old": "  call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,3\n enddo\ncontains",
+      "new": "  call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,3\n enddo\n999 continue\ncontains",
+      "count": 1
+    }
+  ]
+}
