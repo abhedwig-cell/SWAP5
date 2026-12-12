@@ -65,5 +65,14 @@
   "actual_compiles_per_opt": 3,
   "actual_links_per_opt": 2,
   "actual_model_processes_per_opt": 4,
-  "reused_unchanged_objects_per_opt": 24
+  "reused_unchanged_objects_per_opt": 24,
+  "affected_cold75_preservation": {
+    "fixture": "literal78 frozen/mixed hot3 and exact own coldstep2",
+    "actual_compiles_per_opt": 1,
+    "reused_unchanged_objects_per_opt": 39,
+    "actual_links_per_opt": 1,
+    "actual_model_processes_per_opt": 4,
+    "full_original_native_images_compared_per_opt": 16,
+    "limits_unchanged": true
+  }
 }
