@@ -1,7 +1,0 @@
-{
-  "actual_reader": "013c3dab4dd",
-  "original_producer": "79d2a1210a6087477dee509f401833087f4a0d53",
-  "failure": "Original Windows token stdin SHA contains CRLF while canonical Git text uses LF; first reader refused at input hash before numeric output comparison",
-  "action": "Require the exact recorded SHA to equal one of the two explicitly reconstructed LF/CRLF bodies from unchanged canonical token source. Every token and decoded numeric bit still checked exactly; no model/parser rerun.",
-  "reader_model_executions": 0
-}
