@@ -1,3 +1,16 @@
+# Actual SCIENCE82 canonical code admission
+
+Code PR2042 is admitted at0640ef53bdee92e4154599238b5960fc52a3f00e. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: fd2660257a888e6f8c6d3b3cfcb9fd1e9598a2dc
+integration/nomacro-science82/AUDIT/SCIENCE82_CODE_ADMISSION_RAW_V1.zip
+SHA256 6e63e25fb550c1cde0d06da794385eb2cc4c0590526c9a8e47ef4661ee8eacfe.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE82 sealed candidate recovery
 
 Actual canonical base787544cc71ae84fafadbf683a64153c9a007454a. Actual native
