@@ -1,3 +1,16 @@
+# Actual SCIENCE84 canonical code admission
+
+Code PR2046 is admitted at352d0e35a7033a8b73c0b4d9f861cf5400afa0da. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 365091543108fa84f0365e27a0a098d08d643a73
+integration/nomacro-science84/AUDIT/SCIENCE84_CODE_ADMISSION_RAW_V1.zip
+SHA256 3cde76e95d72510dac94c9968db546fceda3b5873210a76699cee2af2f832374.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE84 bounded mixed phase retention and partial freezing
 
 Canonical base25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70; actual native
