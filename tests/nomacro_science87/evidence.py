@@ -46,6 +46,16 @@ def controls_report(r,native):
  assert r['compiler_executions']==r['model_executions']==r['excluded_pair_actual_selections']==0 and r['whole_SWAP_energy_qualified'] is r['universal_private_rollback_qualified'] is False
  if native:assert r['positive_control_reports_kept_in_memory']
 
+def readonly_receipt(r):
+ assert r['actual_reader']==QUALIFIED and r['actual_original_producer']==MODEL_SOURCE
+ assert r['original_native_jobs_remain_failure'] and r['original_regular_members_read_and_unchanged']==151 and r['corrected_physical_recovery_and_cold_controls_refused']==36
+ assert r['only_explicit_Git_children_permitted'] and r['observed_child_commands']
+ allowed={'show','status','diff','rev-parse','ls-tree','cat-file','for-each-ref','merge-base','fetch'}
+ assert all(Path(cmd[0]).name.lower() in ['git','git.exe'] and cmd[1] in allowed for cmd in r['observed_child_commands'])
+ assert r['compiler_executions']==r['model_executions']==r['new_heat_periods']==r['excluded_pair_actual_selections']==0
+ assert r['corrected_immutable_directory_guard_tested_with_output_inside_input_directory'] and r['only_declared_new_control_output_added']
+ d=r['original'];assert d['original_profile_matches_current_host'] and d['original_job_conclusion']=='failure' and d['original_final_control_inventory_step']=='failure' and d['original_model_and_independent_read_steps']=='success'
+
 def selected87():
  ars={k:RetainedArchive(p) for k,p in PINS.items()}
  for ar in ars.values():
@@ -75,7 +85,7 @@ def selected87():
   raw=native.read('corrected-readonly-http/'+str(aid)+'.zip');assert len(raw)==a['size_in_bytes'] and 'sha256:'+H(raw)==a['digest'];z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
   for name,row in nm['corrected_readonly_HTTP_members'][str(aid)].items():b=z.read(name);assert len(b)==row['bytes'] and H(b)==row['sha256'];count+=1
   names={Path(n).name:n for n in z.namelist() if not n.endswith('/')};r=json.loads(z.read(names['CURRENT_INDEPENDENT_READ87.json']));c=json.loads(z.read(names['CORRECTED_CURRENT_CONTROLS87.json']));receipt=json.loads(z.read(names['READ_ONLY87_RESULT.json']))
-  bounded_report(r,True);controls_report(c,True);assert r['actual_reader']==c['actual_reader']==receipt['actual_reader']==QUALIFIED and r['actual_producer']==MODEL_SOURCE
+  bounded_report(r,True);controls_report(c,True);readonly_receipt(receipt);assert r['actual_reader']==c['actual_reader']==receipt['actual_reader']==QUALIFIED and r['actual_producer']==MODEL_SOURCE
   desc=receipt['original'];old=desc['original_artifact'];oid=old['id'];seen.add(oid)
   assert desc['original_job_conclusion']=='failure' and desc['original_model_and_independent_read_steps']=='success' and desc['original_final_control_inventory_step']=='failure' and desc['original_profile_matches_current_host']
   assert receipt['original_native_jobs_remain_failure'] and receipt['only_explicit_Git_children_permitted'] and receipt['observed_child_commands'] and all(Path(cmd[0]).name.lower() in ['git','git.exe'] for cmd in receipt['observed_child_commands'])
