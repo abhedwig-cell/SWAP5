@@ -97,7 +97,12 @@ def validate_images(images,layout):
  for label,value in [('initial_pond',m0-10*p0),('accepted_pond',m1-10*p1),('rain',mrain-10*dt*rain),('pond_evap',mevap-10*dt*evap),('runoff',mrunoff-10*runoff),('infiltration',infil-face[0]),('top_flux',face[0]+10*dt*qtop)]:
   limit('surface_unit_binding:'+label,value,ML/16)
  surface=10*(p1-p0)-10*dt*(rain-evap+qtop)+10*runoff
- assert surface==q['surface_mass_residual'][0]
+ # Exact rational inventory and rounded native binary128 are separate values.
+ # A conservative forward bound covers the literal expression's <16 operations;
+ # this is an arithmetic identity check, never a relaxation of physical ML.
+ scale=10*(abs(p1)+abs(p0))+10*abs(dt)*(abs(rain)+abs(bare)+abs(evap)+abs(qtop))+10*abs(runoff)
+ limit('surface_rational_vs_quad_arithmetic',surface-q['surface_mass_residual'][0],16*F(1,2**112)*scale)
+ limit('native_quad_surface_mass_kg_m2',q['surface_mass_residual'][0],ML)
  limit('native_surface_mass_kg_m2',surface,ML)
  limit('extensive_surface_mass_kg_m2',m1-m0-mrain+infil+mevap+mrunoff,ML)
  limit('soil_plus_skin_exterior_mass_kg_m2',sum(storage)+m1-m0-mrain+mevap+mrunoff+sum(f['root_mass']),ML)
