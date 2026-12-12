@@ -1,0 +1,50 @@
+{
+  "stage": "SEALED_CANDIDATE_PENDING_ACTUAL_CODE_ADMISSION",
+  "actual_current_base": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "actual_qualified_native_source": "b05e9e9df724479d052b68ef3c7c825e8935228c",
+  "custody": {
+    "pilot": {
+      "data": "68489e53dea82728e43c2cd01e084c1068195513",
+      "ref": "refs/heads/codex/nomacro-science84-local-mixed-retention-pilot-data",
+      "path": "integration/nomacro-science84/RAW/SCIENCE84_LOCAL_ONE_INTERVAL_MIXED_PHASE_RETENTION_EXPORT_PILOT_V1.zip",
+      "bytes": 1242944,
+      "sha256": "52cf2a68540b536b771e1591f4edb1ae6f7cfe314ab2a29d50b8c87eba19c715",
+      "logical_files": 170,
+      "actual_producer": "2cea116c8d8fd3187ac68675eeb4d4473b6c2378",
+      "actual_first_reader": "d3b3d1c2f5d07c94dd8b415dd5dbdc92e2262fc7",
+      "actual_controls_reader": "6150fd0ef42df41bb9265961fa103a5230ec3dc2",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "local": {
+      "data": "452f8434558c56336e935827d045a166921655c8",
+      "ref": "refs/heads/codex/nomacro-science84-local-persistent-data",
+      "path": "integration/nomacro-science84/RAW/SCIENCE84_LOCAL_PERSISTENT_MIXED_PHASE_RETENTION_AND_COOLING_COMPLETE_ENERGY_AND_COLD_REFUSAL_RETRY_V1.zip",
+      "bytes": 2218931,
+      "sha256": "d871dc0bf7d9ae29005a244162ce5e9c5afb952b0b50d72eb25634f4376691d8",
+      "logical_files": 331,
+      "actual_producer": "aaab629db070ff424302f84eed0c85f536205faf",
+      "actual_first_reader": "5fa1b86f80e7fd55b0215abffe97beaffd8ea8e6",
+      "actual_current_reader": "25151f1e52c226fa136c335ede115e813bd4c7b4",
+      "actual_controls_reader": "25151f1e52c226fa136c335ede115e813bd4c7b4",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "native": {
+      "data": "efd4e5fb19a22aac2f442ab3b8c14944fdfef2b1",
+      "ref": "refs/heads/codex/nomacro-science84-native-four-data",
+      "path": "integration/nomacro-science84/RAW/SCIENCE84_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_LOCAL_READ_V1.zip",
+      "bytes": 9951833,
+      "sha256": "eed951e954ebbbf32c1ac91a951427095b6f8a352630acf385afaee81127e625",
+      "logical_files": 115,
+      "actual_producer": "b05e9e9df724479d052b68ef3c7c825e8935228c",
+      "actual_independent_reader": "b05e9e9df724479d052b68ef3c7c825e8935228c",
+      "original_HTTP_members": 492,
+      "all_actual_Git_and_original_nested_member_bytes_read_back": true,
+      "whole_SWAP_energy_qualified": false
+    }
+  },
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
