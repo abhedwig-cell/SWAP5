@@ -33,8 +33,9 @@ def physical(theta,temp,reference,head):
 def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source']
  assert b['status']=='ACTUAL77_COLD_BARE_REFERENCE_SG63_EXECUTED_INDEPENDENT_READ_PENDING'
- assert b['actual_compiles']==b['actual_links']==1 and b['actual_model_processes']==4 and b['committed_intervals']==8
- assert len(b['source_sha256'])==40 and len(b['reused_objects'])==39
+ native_actor=b.get('native_actor',False)
+ assert b['actual_compiles']==(2 if native_actor else 1) and b['actual_links']==1 and b['actual_model_processes']==4 and b['committed_intervals']==8
+ assert len(b['source_sha256'])==40 and len(b['reused_objects'])==(38 if native_actor else 39)
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']=={p:H(v) for p,v in blobs(producer,b['source_sha256']).items()}
  assert H((directory/'bare77.exe').read_bytes())==b['executable_sha256']
  for p,row in b['reused_objects'].items():
@@ -154,6 +155,7 @@ def main(directory,output):
     rows.append(dict(scenario=scenario,mode=mode,step=step,before_sha256=H(before),accepted_sha256=H(after),actual_interior_liquid_face_kg_m2=float(face[1]),atmosphere_heat_J_m2=float(atmosphere),skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)))
  assert counts==dict(committed_intervals=8,local_cells=16,cold_native_image_pairs=4,actual_one_Newton_water_refusals=2,actual_outer_heat_refusals=2,actual_active_gas_donor_refusals=2,exact_direct_retry_images=2,stale_refusals=8,forged_refusals=24)
  result=dict(status='BOUNDED77_ACTUAL_REFERENCE_FROZEN_BARE_ATMOSPHERE_COMPLETE_LOCAL_AND_GLOBAL_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=b['optimization'],counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_cold_bare_atmosphere_actual_water_energy_qualified=True,bounded_own_one_Newton_outer_heat_active_gas_rollback_qualified=True,all_original_energy_and_mass_limits_unchanged=True,original_first_O0_O2_radiation_unit_failures_still_failure=True,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',actual_dynamic_surface_mass_cold_coupling_qualified=False,actual_original_frozen_material_transport_qualified=False,production_B1_heat_defect_established=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
+ result['native_actor']=native_actor
  output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='rows'}))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())

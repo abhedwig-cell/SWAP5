@@ -10,7 +10,7 @@ MODS=dict(data='885dd86f6f42cac2c102014b371d842f09444594',path='integration/noma
 FIRST=dict(data='b8d326ce1a6a4ba0352b275cf5e3d2ab156f9ba4',path='integration/nomacro-science77/RAW/SCIENCE77_FIRST_O0_O2_INTEGRATED_RADIATION_FIXTURE_FAILURE_V1.zip',sha256='0465c9c9d968e79f3c2cab94342e5c5dfadeebbeb3930c69eb90c60d24039c6a')
 def scope():
  actual=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actual).decode().splitlines();assert all(p.startswith(('tests/nomacro_science77/','integration/nomacro-science77/')) or p==NEW[0] for p in delta),delta
+ delta=git('diff','--name-only',BASE,actual).decode().splitlines();assert all(p.startswith(('tests/nomacro_science77/','integration/nomacro-science77/')) or p in [NEW[0],'.github/workflows/nomacro-science77.yml'] for p in delta),delta
  d=json.loads(git('show',actual+':tests/nomacro_science77/CONTEXT_DERIVATION_V1.json'));body=git('show',BASE+':'+d['original_path']).decode();assert H(body.encode())==d['original_sha256']
  for row in d['replacements']:
   assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])
