@@ -4,6 +4,7 @@ from pathlib import Path
 from fractions import Fraction as F
 from tests.nomacro_science71.git_bytes import RetainedArchive,H,git
 from tests.nomacro_science79.build79 import scope,LOCAL78,SELECTIONS
+from tests.nomacro_science79.native_cache79 import OriginalNative78Cache
 from tests.nomacro_science78.read78 import native,binary64,parse
 EL=F(1,10**5);ML=F(1,10**12)
 FIELDS=['soil_temperature_C','liquid_pressure_head_cm','reference_total_water_head_cm','total_theta','ice_theta','skin_temperature_C']
@@ -18,11 +19,15 @@ def main(directory,balance_file,output):
  actor=scope();report=json.loads(balance_file.read_bytes());b=json.loads((directory/'BUILD.json').read_bytes())
  assert report['actual_reader']==actor and report['actual_producer']==b['actual_source'] and report['counts']['committed_intervals']==104
  assert report['compiler_executions']==report['model_executions']==report['short_original_coarse_model_replays']==0
- old=RetainedArchive(LOCAL78);opt=b['optimization'];endpoints={};doses=[];initials={}
+ opt=b['optimization']
+ if b.get('native_actor',False):
+  old=OriginalNative78Cache(opt,b['retained_native78_provider']['original_artifact']);coarse_pin=old.pin;root_prefix=''
+ else:old=RetainedArchive(LOCAL78);coarse_pin=LOCAL78;root_prefix='local-'+opt+'/'
+ endpoints={};doses=[];initials={}
  for exposure,r,case in [(a,b,c) for a,b in SELECTIONS for c in ['frozen','mixed']]:
   stem=exposure+'-r'+str(r)+'-'+case;hot=parse((directory/(stem+'_hot.stdout')).read_text())
   initial=(directory/(stem+'-hot')/'step1-before.bin').read_bytes();initials[(exposure,r,case)]=initial
-  original_initial=old.read('local-'+opt+'/'+case+'-hot/step1-before.bin');assert initial==original_initial,'Literal78 material, phase/head and native seed must be unchanged'
+  original_initial=old.read(root_prefix+case+'-hot/step1-before.bin');assert initial==original_initial,'Literal78 material, phase/head and native seed must be unchanged'
   rows=[v for v in report['rows'] if v['exposure']==exposure and v['refinement']==r and v['scenario']==case and v['mode']=='hot'];assert len(rows)==3*r
   for macro in [1,2,3]:
    selected=[v for v in rows if v['macro']==macro];assert len(selected)==r;last=selected[-1];assert last['substep']==r
@@ -39,10 +44,10 @@ def main(directory,balance_file,output):
    evaporation=sum(F(v['actual_evaporated_mass_kg_m2']) for v in selected);ideal=10*F([.1,.2,.05][macro-1])*(end-start);assert abs(evaporation-ideal)<=ML
    doses.append(dict(exposure=exposure,refinement=r,scenario=case,macro=macro,heat_exact_J_m2_per_cell=list(map(float,heat)),radiation=rad,evaporation_kg_m2=float(evaporation),ideal_evaporation_kg_m2=float(ideal),evaporation_roundoff_kg_m2=float(evaporation-ideal),all_original_limits_unchanged=True))
  for case in ['frozen','mixed']:
-  prefix='local-'+opt+'/'+case;records=parse(old.read(prefix+'_hot.stdout').decode())
+  prefix=root_prefix+case;records=parse(old.read(prefix+'_hot.stdout').decode())
   for macro in [1,2,3]:
    row=records[macro];body=old.read(prefix+'-hot/step'+str(macro)+'-accepted.bin');*_,val=native(body);head=binary64(row['HEAD1']);ref=binary64(row['REFERENCE1'])
-   endpoints[('short',1,case,macro)]=dict(actual_time=float(val(4)),soil_temperature_C=list(map(float,binary64(row['T1']))),liquid_pressure_head_cm=list(map(float,head)),reference_total_water_head_cm=list(map(float,ref)),total_theta=list(map(float,binary64(row['THETA1']))),ice_theta=list(map(float,binary64(row['ICE1']))),skin_temperature_C=float(binary64(row['SKIN_T'])[0]),liquid_capacity_per_cm=[capacity(float(x)) for x in head],reference_capacity_per_cm=[capacity(float(x)) for x in ref],accepted_sha256=H(body),original_coarse78_data=LOCAL78['data'],original_coarse78_member=prefix+'-hot/step'+str(macro)+'-accepted.bin')
+   endpoints[('short',1,case,macro)]=dict(actual_time=float(val(4)),soil_temperature_C=list(map(float,binary64(row['T1']))),liquid_pressure_head_cm=list(map(float,head)),reference_total_water_head_cm=list(map(float,ref)),total_theta=list(map(float,binary64(row['THETA1']))),ice_theta=list(map(float,binary64(row['ICE1']))),skin_temperature_C=float(binary64(row['SKIN_T'])[0]),liquid_capacity_per_cm=[capacity(float(x)) for x in head],reference_capacity_per_cm=[capacity(float(x)) for x in ref],accepted_sha256=H(body),original_coarse78_data=coarse_pin['data'],original_HTTP_member=coarse_pin.get('original_HTTP_member'),original_coarse78_member=prefix+'-hot/step'+str(macro)+'-accepted.bin')
  trends=[]
  for exposure in ['short','long']:
   for case in ['frozen','mixed']:
@@ -66,7 +71,7 @@ def main(directory,balance_file,output):
      status='NOT_RESOLVED' if not resolved else 'RESOLVED_EMPIRICAL_FIRST_ORDER' if 1.75<=ratio<=2.25 else 'RESOLVED_OUTSIDE_PREREGISTERED_FIRST_ORDER_WINDOW'
      trends.append(dict(exposure=exposure,scenario=case,macro=macro,actual_equal_time=times[0],field=field,cells=cells,max_norm_coarse_difference=coarse,max_norm_fine_difference=fine,max_resolution_floor=floor,max_norm_ratio=ratio,max_norm_status=status,all_cells_resolved_first_order=all(c['status']=='RESOLVED_EMPIRICAL_FIRST_ORDER' for c in cells)))
  assert len(trends)==72
- result=dict(status='TEMPORAL79_EQUAL_CLOCK_ENDPOINTS_AND_FORCING_DOSES_READ',actual_reader=actor,actual_producer=b['actual_source'],optimization=opt,prior_coarse78_data=LOCAL78,original_coarse_endpoints_read=6,original_coarse_model_replays=0,new_subinterval_balance_report_sha256=H(balance_file.read_bytes()),trends=trends,doses=doses,empirical_max_norm_first_order_all_short_fields=all(r['max_norm_status']=='RESOLVED_EMPIRICAL_FIRST_ORDER' for r in trends if r['exposure']=='short'),empirical_max_norm_first_order_all_long_fields=all(r['max_norm_status']=='RESOLVED_EMPIRICAL_FIRST_ORDER' for r in trends if r['exposure']=='long'),every_unresolved_field_preserved=True,absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
+ result=dict(status='TEMPORAL79_EQUAL_CLOCK_ENDPOINTS_AND_FORCING_DOSES_READ',actual_reader=actor,actual_producer=b['actual_source'],optimization=opt,prior_coarse78_data=coarse_pin,original_coarse_endpoints_read=6,original_coarse_model_replays=0,new_subinterval_balance_report_sha256=H(balance_file.read_bytes()),trends=trends,doses=doses,empirical_max_norm_first_order_all_short_fields=all(r['max_norm_status']=='RESOLVED_EMPIRICAL_FIRST_ORDER' for r in trends if r['exposure']=='short'),empirical_max_norm_first_order_all_long_fields=all(r['max_norm_status']=='RESOLVED_EMPIRICAL_FIRST_ORDER' for r in trends if r['exposure']=='long'),every_unresolved_field_preserved=True,absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
  output.write_text(json.dumps(result,indent=2)+'\n')
  from collections import Counter
  print(json.dumps(dict(status=result['status'],optimization=opt,endpoint_field_checks=len(trends),statuses={e:dict(Counter(r['max_norm_status'] for r in trends if r['exposure']==e)) for e in ['short','long']},compiler_executions=0,model_executions=0)))
