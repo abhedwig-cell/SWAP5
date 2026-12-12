@@ -30,7 +30,7 @@ def phase_oracle(theta,temp):
   assert capacity>D(10000) and abs(energy_theta)<D('1e8') and abs(dliq_dtheta)<D('.1')
   return dict(masses=list(map(F,[liquid,ice,gas])),energy=F(energy),capacity=F(capacity),dliq_dt=F(dliq_dt),dliq_dtheta=F(dliq_dtheta),head_dt=F(100*A),head_theta=F(100*dphasepsi_dref/slope(psi0)),reference_theta=F(100/slope(psi0)),inverse_liquid_slope=F(100/slope(psi)))
 
-def read_dataset(name,scenario,refinement,records,read_image,limit,coarse=False):
+def read_dataset(name,scenario,refinement,records,read_image,limit,coarse=False,duration_scale=1):
  n=2;cp=[F(4180),F(2100),F(1005)];href=[F(0),F(-333580),F(0)];enthalpy=lambda p,t:cp[p]*t+href[p]
  def row(r,key,count):
   values=binary64(r[key]);assert len(values)==count,(name,key,len(values),count);return values
@@ -40,12 +40,13 @@ def read_dataset(name,scenario,refinement,records,read_image,limit,coarse=False)
  for step,r in sorted(records.items()):
   macro=(step-1)//refinement+1;substep=(step-1)%refinement+1
   if not coarse:assert r['TEMPORAL_CONFIG']==[str(refinement),str(macro),str(substep),scenario]
+  if duration_scale!=1:assert r['DURATION_SCALE76']==[str(duration_scale)]
   assert r['n']==n and r['generation']==step-1 and r['STATUS'][:4]==['0','1','0','0']
   before,after=[read_image(step,kind) for kind in ['before','accepted']]
   if previous is not None:assert before==previous,'Discontinuous committed temporal state'
   previous=after
   bw,bi,bp,bc,bv=native(before,n);aw,ai,ap,ac,av=native(after,n);assert bi==ai and bc[3]==step-1 and ac[3]==step
-  dt=row(r,'DT',1)[0];assert dt==F(1e-4)/refinement
+  dt=row(r,'DT',1)[0];assert dt==F(float(duration_scale*1e-4))/refinement
   clock=.125
   for _ in range(step-1):clock+=float(dt)
   assert bv(4)==F(clock) and av(4)==F(clock+float(dt))
@@ -66,8 +67,8 @@ def read_dataset(name,scenario,refinement,records,read_image,limit,coarse=False)
   assert row(r,'CALORIC_T0',2)==t0 and row(r,'CALORIC_T1',2)==t1
   pf=row(r,'CALORIC_FACE',9);sin=row(r,'CALORIC_SOURCE_IN',6);sout=row(r,'CALORIC_SOURCE_OUT',6);st=row(r,'CALORIC_SOURCE_T',6);bt=row(r,'CALORIC_BOUNDARY_T',6)
   conduction=row(r,'CALORIC_CONDUCTION',3);heat=row(r,'CALORIC_HEAT',2)
-  assert heat==[F([500,-200,300][macro-1])/refinement]*2 and conduction[0]==conduction[-1]==0
-  limit('fixed_rate_interior_contact',conduction[1]-F(2,refinement)*(t1[0]-t1[1]),EL/1024)
+  assert heat==[F(duration_scale*[500,-200,300][macro-1])/refinement]*2 and conduction[0]==conduction[-1]==0
+  limit('fixed_rate_interior_contact',conduction[1]-F(2*duration_scale,refinement)*(t1[0]-t1[1]),EL/1024)
   for j in range(3):assert pf[3*j:3*j+3]==[face[j],F(0),F(0)]
   flux=[]
   for j in range(3):
@@ -116,10 +117,11 @@ def read_dataset(name,scenario,refinement,records,read_image,limit,coarse=False)
  return endpoint,trace,donor_refusals
 
 def main(directory,output):
- actor=scope();b=json.loads((directory/'BUILD.json').read_bytes())
+ b=json.loads((directory/'BUILD.json').read_bytes());scale=b.get('duration_scale',1);assert scale in [1,10]
+ actor=scope(scale==10)
  assert b['status']=='TEMPORAL76_EXECUTED_INDEPENDENT_BALANCE_AND_CONVERGENCE_READ_PENDING'
- assert (b['actual_compiles'],b['actual_links'],b['actual_model_processes'])==(1,1,6)
- assert b['selected_main_hot_intervals']==39 and b['targeted_cold_replay_intervals']==1 and b['unmodified_coarse_infiltration_periods_repeated']==0
+ assert (b['actual_compiles'],b['actual_links'],b['actual_model_processes'])==(1,1,7 if scale==10 else 6)
+ assert b['selected_main_hot_intervals']==(42 if scale==10 else 39) and b['targeted_cold_replay_intervals']==1 and b['unmodified_coarse_infiltration_periods_repeated']==0
  assert len(b['source_sha256'])==31 and len(b['reused_objects'])==30
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']
  assert {p:H(v) for p,v in blobs(b['actual_source'],b['source_sha256']).items()}==b['source_sha256']
@@ -139,18 +141,19 @@ def main(directory,output):
  maxima={};traces=[];endpoints={'infiltration':{},'extraction':{}};negative=0
  def limit(name,value,tolerance):
   value=abs(value);assert value<=tolerance,(name,float(value),float(tolerance));maxima[name]=max(maxima.get(name,F(0)),value)
- coarse=parse(ar.read(prefix+'N2_hot.stdout').decode());assert set(coarse)=={1,2,3}
- endpoint,rows,count=read_dataset('retained75-coarse','infiltration',1,coarse,lambda step,kind:ar.read(prefix+f'N2-hot/step{step}-{kind}.bin'),limit,coarse=True)
- endpoints['infiltration'][1]=endpoint;traces+=rows
- for scenario,levels in [('infiltration',[2,4]),('extraction',[1,2,4])]:
+ if scale==1:
+  coarse=parse(ar.read(prefix+'N2_hot.stdout').decode());assert set(coarse)=={1,2,3}
+  endpoint,rows,count=read_dataset('retained75-coarse','infiltration',1,coarse,lambda step,kind:ar.read(prefix+f'N2-hot/step{step}-{kind}.bin'),limit,coarse=True)
+  endpoints['infiltration'][1]=endpoint;traces+=rows
+ for scenario,levels in [('infiltration',[1,2,4] if scale==10 else [2,4]),('extraction',[1,2,4])]:
   for k in levels:
    name=scenario+'_r'+str(k);records=parse((directory/(name+'.stdout')).read_text());assert set(records)==set(range(1,3*k+1))
    d=directory/name
-   endpoint,rows,count=read_dataset(name,scenario,k,records,lambda step,kind:(d/f'step{step}-{kind}.bin').read_bytes(),limit)
+   endpoint,rows,count=read_dataset(name,scenario,k,records,lambda step,kind:(d/f'step{step}-{kind}.bin').read_bytes(),limit,duration_scale=scale)
    assert (d/'step1-before.bin').read_bytes()==ar.read(prefix+'N2-hot/step1-before.bin')
    endpoints[scenario][k]=endpoint;traces+=rows;negative+=count
  name='extraction_r4_cold_step2';d=directory/name;records=parse((directory/(name+'.stdout')).read_text());assert set(records)=={2}
- endpoint,rows,count=read_dataset(name,'extraction',4,records,lambda step,kind:(d/f'step{step}-{kind}.bin').read_bytes(),limit);traces+=rows;negative+=count
+ endpoint,rows,count=read_dataset(name,'extraction',4,records,lambda step,kind:(d/f'step{step}-{kind}.bin').read_bytes(),limit,duration_scale=scale);traces+=rows;negative+=count
  for kind in ['before','accepted']:assert (d/f'step2-{kind}.bin').read_bytes()==(directory/'extraction_r4'/f'step2-{kind}.bin').read_bytes()
  assert negative==4 and len(traces)==43
  comparisons={};unresolved=[]
@@ -171,7 +174,7 @@ def main(directory,output):
   if isinstance(value,dict):return {str(k):serial(v) for k,v in value.items()}
   if isinstance(value,list):return [serial(v) for v in value]
   return value
- result=dict(status='TEMPORAL76_COMPLETE_BALANCES_PASS' if not unresolved else 'TEMPORAL76_COMPLETE_BALANCES_PASS_WITH_UNRESOLVED_TEMPORAL_FIELDS',actual_reader=actor,actual_producer=b['actual_source'],optimization=b['optimization'],counts=dict(new_hot_intervals=39,targeted_cold_replay_intervals=1,reused_coarse_intervals_without_model_execution=3,independently_read_intervals=43,local_cells=86,actual_active_gas_donor_refusals=4,exact_direct_retry_images=4),maxima=serial(maxima),endpoint_states=serial(endpoints),temporal_comparisons=comparisons,unresolved_temporal_fields=unresolved,selected_complete_energy_and_local_mass_balances_qualified=True,selected_active_gas_donor_refusal_and_direct_retry_qualified=True,selected_full_endpoint_temporal_first_order_trend_qualified=not unresolved,temporal_resolution_assessment='CONSERVATIVE_OBSERVED_NUMERIC_FLOOR_DIAGNOSTIC_NOT_RIGOROUS_CONTINUUM_ERROR_CERTIFICATE',absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',production_B1_heat_defect_established=False,excluded_pair_actual_selections=0,compiler_executions=0,model_executions=0)
+ result=dict(status='TEMPORAL76_COMPLETE_BALANCES_PASS' if not unresolved else 'TEMPORAL76_COMPLETE_BALANCES_PASS_WITH_UNRESOLVED_TEMPORAL_FIELDS',actual_reader=actor,actual_producer=b['actual_source'],optimization=b['optimization'],duration_scale=scale,counts=dict(new_hot_intervals=42 if scale==10 else 39,targeted_cold_replay_intervals=1,reused_coarse_intervals_without_model_execution=0 if scale==10 else 3,independently_read_intervals=43,local_cells=86,actual_active_gas_donor_refusals=4,exact_direct_retry_images=4),maxima=serial(maxima),endpoint_states=serial(endpoints),temporal_comparisons=comparisons,unresolved_temporal_fields=unresolved,selected_complete_energy_and_local_mass_balances_qualified=True,selected_active_gas_donor_refusal_and_direct_retry_qualified=True,selected_full_endpoint_temporal_first_order_trend_qualified=not unresolved,temporal_resolution_assessment='CONSERVATIVE_OBSERVED_NUMERIC_FLOOR_DIAGNOSTIC_NOT_RIGOROUS_CONTINUUM_ERROR_CERTIFICATE',absolute_continuum_accuracy_certified=False,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',production_B1_heat_defect_established=False,excluded_pair_actual_selections=0,compiler_executions=0,model_executions=0)
  output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:result[k] for k in ['status','actual_reader','actual_producer','optimization','counts','maxima','temporal_comparisons','unresolved_temporal_fields']}))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())
