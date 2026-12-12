@@ -1,0 +1,60 @@
+name: NOMACRO SCIENCE88 root dynamic point same workspace reconstruction
+on:
+  push:
+    branches: [codex/nomacro-science88-root-point-workspace]
+    paths: [tests/nomacro_science88/SELECT_NATIVE88.json]
+permissions:
+  contents: read
+concurrency:
+  group: science88-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  active-root-workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science88.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science87/original_native87.py
+            /tests/nomacro_science88/
+            /integration/nomacro-science88/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Immutable canonical and exact qualified original native87 compiler products
+        run: git fetch --no-tags --filter=blob:none origin 3290bedb0d90ef961809f564623807ab9eb84444 798b51861010ede9ae25d8bab95299cccdbfdac0 3c593d55e16e8b10432d32bad1dc24d09ca04890 21be290c80f8869bf39c882a5c5e082a4f8ffd17 9a55299da50bf1748230d92ff87c77a3d7cdf19e aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c
+      - name: Actual root A baseline failed B same workspace A retry and pristine A
+        run: python -B -m tests.nomacro_science88.native_build88 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science88"
+      - name: Independent actual forcing diagnostic witnesses and local water closure
+        run: python -B -m tests.nomacro_science88.read_workspace88 --directory "${{ runner.temp }}/science88" --output "${{ runner.temp }}/science88/PRODUCER_INDEPENDENT_READ88.json"
+      - name: Forty seven coherent physical and rollback corruptions without models
+        run: python -B -m tests.nomacro_science88.control_workspace88 --directory "${{ runner.temp }}/science88" --output "${{ runner.temp }}/science88/PRODUCER_READER_CONTROLS88.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE88-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science88
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error
