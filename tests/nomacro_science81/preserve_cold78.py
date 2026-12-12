@@ -17,7 +17,12 @@ def main(output,opt):
  objects=[]
  for j,p in enumerate(paths):
   if p==OBSERVER:continue
-  name=prefix+'object'+str(j)+'.o';b=ar.read(name);target=output/('object'+str(j)+'.o');target.write_bytes(b);objects.append(target);report['reused_objects'][p]=dict(member=name,sha256=H(b))
+  name=prefix+'object'+str(j)+'.o'
+  if name not in ar.manifest['files']:
+   events=[e for e in old['events'] if e['kind'].startswith('compile') and '-c' in e['command'] and e['command'][e['command'].index('-c')+1].replace('\\','/').endswith('/'+p)]
+   assert len(events)==1 and events[0]['returncode']==0
+   name=prefix+events[0]['command'][-1].replace('\\','/').split('/')[-1]
+  b=ar.read(name);target=output/('object'+str(j)+'.o');target.write_bytes(b);objects.append(target);report['reused_objects'][p]=dict(member=name,sha256=H(b))
  for name in ar.manifest['files']:
   if name.startswith(prefix) and name.endswith(('.mod','.smod')):
    b=ar.read(name);target=output/Path(name).name;target.write_bytes(b);report['original_modules'][target.name]=dict(member=name,sha256=H(b))
