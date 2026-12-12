@@ -33,6 +33,7 @@ def leaf_balance(req,res):
  assert res['words'][4:8]==[0,0,1,1] and res['words'][9:16]==[0,0,0,1,1,0,0]
  q,hair,ta,evap,tlo,thi,dlo,dhi=rational(req['scalar']);x=rational(req['root']);soil=rational(req['soil']);donors=rational(req['donor'])
  assert [tlo,thi,dlo,dhi]==list(map(F,[0,50,-20,20])) and all(dlo<=v<=dhi for v in donors) and all(0<=a<=b for a,b in zip(x,soil))
+ assert bool(res['warm'])==all(tlo<=v<=thi for v in donors)
  assert hair>=0 and evap>=0
  maximum={};mass=sum(x)-evap;scale=sum(x)+evap
  limit(maximum,'leaf_native_mass_cm',mass,min(F(1,10**10),128*F(2)**-52*max(F(float.fromhex('0x1p-1022')),scale)))
