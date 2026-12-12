@@ -91,9 +91,10 @@ def main(directory,output):
   for stream in ['stdout','stderr']:assert H((directory/(e['kind']+'.'+stream)).read_bytes())==e[stream+'_sha256']
  context=b['input_context'] if native else 'local-'+b['optimization'];prior_prefix='' if native else context+'/'
  if native:
-  from tests.nomacro_science90.native_prior90 import OriginalLeaf89,original_soil87
+  from tests.nomacro_science90.native_prior90 import OriginalLeaf89,original_soil87,check_original_soil_descriptor90
   prior=original_soil87(context,b['optimization']);oldleaf=OriginalLeaf89(context);leaf_read=oldleaf.read
-  assert b['all45_objects_fresh_current_compiler'] and b['no_compiler_product_ABI_reuse'] and b['compiler_identity_queries'] and b['original_native87_provider']==prior.descriptor
+  assert b['all45_objects_fresh_current_compiler'] and b['no_compiler_product_ABI_reuse'] and b['compiler_identity_queries']
+  check_original_soil_descriptor90(b['original_native87_provider'],prior.descriptor)
  else:
   prior=RetainedArchive(selection['qualified_local87']);p89=json.loads(git('show',BASE+':integration/nomacro-science89/CURRENT_CUSTODY_V1.json'));oldleaf=RetainedArchive(p89['local89']);leaf_read=lambda n:oldleaf.read(context+'/'+n)
  bindings=json.loads(git('show',BASE+':tests/nomacro_science89/ROOT_PACKET_BINDINGS_V1.json'));roots=RetainedRoots89(context,bindings)

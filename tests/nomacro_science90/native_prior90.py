@@ -6,6 +6,13 @@ from tests.nomacro_science90.build_joint90 import BASE
 
 def native_context(opt,platform):return 'native-'+platform+'-'+opt
 
+def check_original_soil_descriptor90(publisher,current):
+ """Host-match is an observation, while every original identity/role is fixed."""
+ left,right=dict(publisher),dict(current);key='original_profile_matches_current_host'
+ a,b=left.pop(key),right.pop(key);assert type(a) is type(b) is bool
+ assert left==right,'Changed original87 artifact/source/hash or failure-role identity'
+ return dict(publisher_host_match_observation=a,current_reader_host_match_observation=b,all_original_scientific_identity_and_failure_role_fields_exact=True)
+
 class OriginalLeaf89:
  def __init__(self,context):
   pins=json.loads(git('show',BASE+':integration/nomacro-science89/CURRENT_CUSTODY_V1.json'));self.ar=RetainedArchive(pins['native89'])
