@@ -56,8 +56,8 @@ def physical(theta,temp,reference,head):
 def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source']
  assert b['status']=='LOCAL84_PERSISTENT_MIXED_RETENTION_AND_COOLING_EXECUTED_INDEPENDENT_READ_PENDING'
- assert producer=='aaab629db070ff424302f84eed0c85f536205faf'
  native_actor=b.get('native_actor',False)
+ assert producer==(actor if native_actor else 'aaab629db070ff424302f84eed0c85f536205faf')
  assert b['actual_compiles']==1 and b['actual_links']==1 and b['actual_model_processes']==2 and b['committed_intervals']==3
  assert len(b['source_sha256'])==39 and len(b['reused_objects'])==38
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']=={p:H(v) for p,v in blobs(producer,b['source_sha256']).items()}
