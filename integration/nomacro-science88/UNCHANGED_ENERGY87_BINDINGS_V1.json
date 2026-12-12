@@ -1,0 +1,60 @@
+{
+  "baseline": "3290bedb0d90ef961809f564623807ab9eb84444",
+  "pins": {
+    "code87": {
+      "data": "21be290c80f8869bf39c882a5c5e082a4f8ffd17",
+      "ref": "refs/heads/codex/nomacro-science87-code-admission-data",
+      "path": "integration/nomacro-science87/AUDIT/SCIENCE87_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 638429,
+      "sha256": "def4af32024be173042574adc3548ba55d3070ec15c311d2168e406d5a9fe585",
+      "logical_files": 257,
+      "actual_code_M": "fd4d8fb4eff4258c9755ff6811e74c4c5bcd3f2e",
+      "actual_C": "02685ad602d529ff6f47e854f1babd9f816b685c",
+      "actual_S": "8fe94172df89cfb2fbd81fa7779549b3bfc67ca1",
+      "hard_guard_observed_tool_chunk": "a10942",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "metadata87": {
+      "data": "9a55299da50bf1748230d92ff87c77a3d7cdf19e",
+      "ref": "refs/heads/codex/nomacro-science87-metadata-scope-data",
+      "path": "integration/nomacro-science87/AUDIT/SCIENCE87_METADATA_SCOPE_V1.zip",
+      "bytes": 90687,
+      "sha256": "e0e29699c3156b039938b0d7f5b2c379ce657ea63011e8cd93f5fa5fcee47c17",
+      "logical_files": 35,
+      "actual_metadata_M": "3290bedb0d90ef961809f564623807ab9eb84444",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "local87": {
+      "data": "aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c",
+      "ref": "refs/heads/codex/nomacro-science87-local-persistent-root-point-data",
+      "path": "integration/nomacro-science87/RAW/SCIENCE87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_CHAINED_COLD_AND_REAL_REFUSAL_RETRY_V1.zip",
+      "bytes": 2469335,
+      "sha256": "4ac7741c18c35cbac11260f20b9eda188641ade100b49c0fbc9bd565fd090dc8",
+      "logical_files": 430,
+      "actual_producer": "224a1cb41eb62609701825f3498cd1a81f850871",
+      "actual_first_reader": "ec6422b5fe155422bd5331dd2ca8922733b83293",
+      "actual_current_reader": "ea2e4dcc3454e1e6ef8b4a04f44643a11c3bba5a",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "native87": {
+      "data": "3c593d55e16e8b10432d32bad1dc24d09ca04890",
+      "ref": "refs/heads/codex/nomacro-science87-native-four-qualified-data",
+      "path": "integration/nomacro-science87/RAW/SCIENCE87_FOUR_ORIGINAL_NATIVE_MODELS_AND_CORRECTED_READ_ONLY_HOST_QUALIFICATION_V1.zip",
+      "bytes": 175928,
+      "sha256": "106a64406295d2b3a30dbd4c7b1019b5501d1039c24d355fa92506a288249b7c",
+      "logical_files": 155,
+      "actual_original_model_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "actual_corrected_readonly_source": "69cb8290d14f19854e458eb278897e7e2add7948",
+      "original_native_jobs_remain_failure": true,
+      "corrected_host_readonly_jobs_terminal_success": 4,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_nested_member_bytes_read_back": true
+    }
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}
