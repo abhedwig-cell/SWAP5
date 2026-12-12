@@ -23,7 +23,7 @@ def main(output,opt,cache,preflight):
   except subprocess.TimeoutExpired as e:out,err=e.stdout or b'',e.stderr or b'';event=dict(returncode=None,censored_timeout_seconds=300)
   (output/(label+'.stdout')).write_bytes(out);(output/(label+'.stderr')).write_bytes(err)
   event.update(kind=label,command=list(map(str,argv)),seconds=time.monotonic()-start,stdout_sha256=H(out),stderr_sha256=H(err));report['events'].append(event)
-  report['committed_intervals']=len(list(output.glob('*/step*-accepted.bin')))
+  report['committed_intervals']=len([p for p in output.glob('*/step*-accepted.bin') if re.fullmatch(r'step[0-9]+-accepted\.bin',p.name)])
   if event['returncode']!=0:report['status']='FAILED_OR_CENSORED_'+label
   flush();assert event['returncode']==0,event
  obj=output/'driver92.o';report['actual_compiles']=1;run([fc,*provider['flags'],'-J'+str(output),'-I'+str(output),'-I'+str(cache/opt),'-c',R/DRIVER,'-o',obj],'compile_driver',output)
