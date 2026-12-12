@@ -1,3 +1,16 @@
+# Actual SCIENCE85 canonical code admission
+
+Code PR2048 is admitted at053c97f841d845cdab968447938b727b41d2a88c. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 327fdf60a14a4a65a38f2369d91e9893549d1dab
+integration/nomacro-science85/AUDIT/SCIENCE85_CODE_ADMISSION_RAW_V1.zip
+SHA256 83c29df4cbe9944eebbd8cd5c4fd35cc1406f36d6af5e9d8353a47eb79723c42.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE85 actual frozen root caloric exterior port
 
 Canonical base2880f45a1148637efe19ff65bdb57f54e7509b33. Actual native source
