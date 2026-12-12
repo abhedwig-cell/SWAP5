@@ -16,6 +16,7 @@ class OriginalNative81Cache:
   self.pin={**PIN,'original_artifact':artifact,'original_HTTP_member':name,'original_HTTP_sha256':sha,'original_native_host':host,'actual_source':PRODUCER,'original_run':48955601976};self.read_rows={}
   b=json.loads(self.read('BUILD.json'));assert b['actual_source']==PRODUCER and b['native_actor'] and b['optimization']==opt
  def read(self,name):
-  row=self.manifest['files'][name];body=self.z.read(name);assert len(body)==row['bytes'] and H(body)==row['sha256'] and row['nested_member']==name and row['original_HTTP_member']==self.pin['original_HTTP_member']
+  row=self.manifest['files'][name];assert set(row)=={'bytes','sha256'}
+  body=self.z.read(name);assert len(body)==row['bytes'] and H(body)==row['sha256']
   self.read_rows[name]=dict(bytes=len(body),sha256=H(body),original_HTTP_member=self.pin['original_HTTP_member'],nested_member=name,decode='Read retained whole original HTTP ZIP; decompress exact member and verify CRC, SHA256.')
   return body
