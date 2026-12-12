@@ -1,3 +1,9 @@
+# Actual canonical SCIENCE80 admission
+
+Code PR2038 M=bbf46b9e73dba645607d971f74d7d886d84e8669, C=0eff05aeeaef9156dd0524ac0a587aeaa36e194e, genuine S=850e2f0ded8211b814e598ee13295e91d0c2c5c4. All11 selected PR and4 selected canonical workflows succeeded. Standalone hard guard exited0 in tool chunk31f962 before a separate merge call. Genuine S retained at refs/heads/codex/nomacro-science80-genuine-s.
+
+CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json bind actual source HTTP and code custody. First80 source status-guard refusal remains preserved;24 corrected source controls reject physical/source changes and erasure of old failure/unresolved roles. This four-file closure changes no source/science qualification and runs no closed owner at metadata actors. Automatic metadata contexts are NOT_SELECTED; pending cancellation remains pending, never new PASS. Root task remains active.
+
 # SCIENCE80 bounded pure-ice/snow/sublimation recovery
 
 LOCAL_CUSTODY_V1.json and NATIVE_CUSTODY_V1.json name immutable Git archive
