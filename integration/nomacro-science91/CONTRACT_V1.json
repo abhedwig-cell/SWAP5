@@ -1,0 +1,24 @@
+{
+  "schema": "SCIENCE91_PROSPECTIVE_ORIGINAL_THERMAL_BOUNDARY_AND_CROP_ATMOSPHERE_CONTRACT_V1",
+  "baseline": "e5919a774119dd69ed7ac1f78cfecb78cc01d468",
+  "B1_snapshot": "B1.12",
+  "B1_source_manifest_sha256": "5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e",
+  "question": "Does the literal original numerical temperature routine preserve the prescribed top thermal boundary for a one-cell constant-water column? Distinguish an intended-domain exclusion from an implementation defect before any B1 change.",
+  "source_observation_not_yet_a_defect": "Original calcgrid can form one cell from NCOMP=1; original input reader accepts that count. temperature_numeric builds the first and last rows sequentially; for N=1 these are the same row. No numerical defect or complete project admissibility is inferred from this source observation alone.",
+  "selected_probe": {
+    "scope": "Literal B1.12 temperature.f90 and tridag.f90, original arrays/variables/atmosphere declarations, declaration-only original swap_base/snow contexts. No original hydraulic/crop/project period.",
+    "manufactured_inputs": "N=1 and N=2; identical warm constant theta0=theta1=0.2, porosity0.4, one horizon, 10cm per cell, initial soil0C, air0C or20C, dt1day, top thermal boundary1 and bottom thermal boundary1, no snow/tillage/macropores. Declared clay0.1/sand0.6/silt0.3/organic mass fraction0.02. These are diagnostic controls, not historical field inputs.",
+    "execution_budget": "At most one local O0 and O2 build, four original Task11 material initializations and four actual Task2 heat steps per variant. No full model periods and no native campaign until local evidence and domain review justify it.",
+    "isolation": "The complete original temperature and tridiagonal bodies remain byte-identical. Only Intel standalone declaration selection and declaration-only context extraction are allowed. Unused I/O/table/error entry points are panic stubs; any execution refuses the probe. No successful stub may supply active physics or an interpolated boundary.",
+    "independent_gate": "Read raw binary64 inputs, actual original C and conductivity primitives and actual temperatures. Independently reconstruct the selected constant-capacity finite-volume boundary equation. N2 and zero-forcing controls discriminate a harness problem. Do not repair state, infer heat from a closing residual or call this a full-SWAP balance.",
+    "input_domain_review": "Inspect original grid and all applicable hydraulic/thermal constraints and documentation before deciding whether N1 is supported. A component discrepancy alone is not blanket historical or whole-model qualification."
+  },
+  "broader_energy_frontier": "Reuse accepted24/26 finite interception-water and liquid-export evidence and90 persistent dry-leaf evidence. PM net radiation and63 incident SW/LW are different forcing interfaces; no direct substitution or hidden compensating flux. Actual dry biomass/carbohydrate state is not automatically a thermal stock or a reaction enthalpy.",
+  "B1_changes_selected": false,
+  "production_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded_including_negative_tests": true,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}
