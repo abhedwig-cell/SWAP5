@@ -1,0 +1,59 @@
+name: NOMACRO SCIENCE78 frozen bare liquid evaporation energy
+on:
+  push:
+    branches: [codex/nomacro-science78-cold-evaporation]
+    paths: [tests/nomacro_science78/SELECT_NATIVE78.json]
+permissions:
+  contents: read
+concurrency:
+  group: science78-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  frozen-bare-atmosphere-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science78.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science74/native_cache74.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science76/native_cache76.py
+            /tests/nomacro_science78/
+            /integration/nomacro-science78/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted baseline and original native73 plus75 compiler custody
+        run: git fetch --no-tags --filter=blob:none origin 0622cba5415c62d2494cf49708576a31dec368e2 84de1f0ade454773ad6039e1907b02e362da0a36 7c49fad64bc4fd12e902ced263f71179b1aa2b20
+      - name: Actual frozen and mixed Reference bare surface atmosphere and own refusals
+        run: python -B -m tests.nomacro_science78.native_build78 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science78"
+      - name: Independent local complete phase and global atmosphere energy and own cold images
+        run: python -B -m tests.nomacro_science78.read78 --directory "${{ runner.temp }}/science78" --output "${{ runner.temp }}/science78/PRODUCER_INDEPENDENT_READ78.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE78-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science78
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

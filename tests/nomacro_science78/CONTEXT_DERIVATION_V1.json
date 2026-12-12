@@ -1,0 +1,105 @@
+{
+  "schema": "SCIENCE78_NEW_OPT_IN_CONTEXT_DERIVATION_V1",
+  "baseline": "0622cba5415c62d2494cf49708576a31dec368e2",
+  "original_path": "src/process/mod_frozen_bare_surface_energy77.f90",
+  "new_path": "src/process/mod_frozen_bare_evaporation_energy78.f90",
+  "original_sha256": "701b1135426cfb89cc1ca1d4222e2302a009fd229932e3291b65450d5b02de86",
+  "new_sha256": "d465298f3f44e9b9be835b091704fbe8adbfd50befd76780d24010fd313354d3",
+  "replacements": [
+    {
+      "old": "mod_frozen_bare_surface_energy77",
+      "new": "mod_frozen_bare_evaporation_energy78",
+      "count": 1
+    },
+    {
+      "old": "frozen_bare77",
+      "new": "frozen_evap78",
+      "count": 53
+    },
+    {
+      "old": "FB77",
+      "new": "FE78",
+      "count": 36
+    },
+    {
+      "old": "77(",
+      "new": "78(",
+      "count": 10
+    },
+    {
+      "old": "7711",
+      "new": "7811",
+      "count": 1
+    },
+    {
+      "old": "7712",
+      "new": "7812",
+      "count": 1
+    },
+    {
+      "old": "7713",
+      "new": "7813",
+      "count": 1
+    },
+    {
+      "old": "7714",
+      "new": "7814",
+      "count": 1
+    },
+    {
+      "old": "7715",
+      "new": "7815",
+      "count": 1
+    },
+    {
+      "old": "7716",
+      "new": "7816",
+      "count": 1
+    },
+    {
+      "old": "5335464253303737",
+      "new": "5335464556303738",
+      "count": 1
+    },
+    {
+      "old": "! No rain/pond/vapor ports; active atmosphere/contact and local dry-gas enthalpy. No default B1 activation.",
+      "new": "! Actual outgoing liquid evaporation; no rain/pond/ice sublimation. No default B1 activation.",
+      "count": 1
+    },
+    {
+      "old": "trial_frozen_evap78(c,s,dt,thermal_forcing,",
+      "new": "trial_frozen_evap78(c,s,dt,evaporation_rate,thermal_forcing,",
+      "count": 1
+    },
+    {
+      "old": "real(real64),intent(in)::dt\n",
+      "new": "real(real64),intent(in)::dt,evaporation_rate\n",
+      "count": 1
+    },
+    {
+      "old": "if(.not.ieee_is_finite(dt).or.dt<=0)return",
+      "new": "if(any(.not.ieee_is_finite([dt,evaporation_rate])).or.dt<=0.or.evaporation_rate<0)return",
+      "count": 1
+    },
+    {
+      "old": "q%boundary%top_flux=0;q%boundary%bottom_flux=0",
+      "new": "q%boundary%top_flux=evaporation_rate;q%boundary%bottom_flux=0",
+      "count": 1
+    },
+    {
+      "old": "water_receipt%owner='ACTUAL_REFERENCE_FROZEN_BARE77'",
+      "new": "water_receipt%owner='ACTUAL_REFERENCE_FROZEN_EVAP78'",
+      "count": 1
+    },
+    {
+      "old": "if(any(out%observation%water%face_kg_m2([1,c%n+1])/=0))return",
+      "new": "! Reference owns the only selected evaporating liquid mass. Caller thermal\n  ! evaporation remains a required zero placeholder; no second mass owner.\n  if(out%observation%water%face_kg_m2(1)>0.or.out%observation%water%face_kg_m2(c%n+1)/=0)return\n  f%evaporation=-out%observation%water%face_kg_m2(1)",
+      "count": 1
+    },
+    {
+      "old": "if(any(.not.ieee_is_finite([dt,evaporation_rate])).or.dt<=0.or.evaporation_rate<0)return",
+      "new": "if(any(.not.ieee_is_finite([dt,evaporation_rate])))return\n  ! Ordered comparisons occur only after a finite input is established.\n  if(dt<=0.or.evaporation_rate<0)return",
+      "count": 1
+    }
+  ]
+}
