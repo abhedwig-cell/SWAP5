@@ -1,0 +1,15 @@
+{
+  "schema": "SCIENCE89_COLD_ROOT_DONOR_CALORIC_SOURCE_LINEAGE_V1",
+  "baseline": "15091233db0c439476bfcd9b9be4ce573044a903",
+  "parent_path": "src/process/mod_dry_canopy_energy19.f90",
+  "parent_sha256": "a9f6062b0fd67cb3c50c16fcafcdb60937bdb80ac45d9f0be17b38b425edf84a",
+  "new_path": "src/process/mod_cold_root_warm_leaf89.f90",
+  "new_sha256": "7661a33badd6ea2e624e4eb912a91feda838f406093254cce0311df122609514",
+  "equation": "Same signed0C liquid caloric reference and dry massless leaf radiation/contact/root/vapor equation as literal19. Separate explicitly known liquid donor interval[-20,20]C and warm leaf interval[0,50]C. Existing warm domain delegated to original19 after explicit new-domain guards.",
+  "existing_source_changes": 0,
+  "new_isolated_kernel": true,
+  "original_default_B1_heat_source_changed": false,
+  "production_B1_heat_defect_established": false,
+  "phase_or_donor_temperature_inferred": false,
+  "whole_SWAP_energy_qualified": false
+}
