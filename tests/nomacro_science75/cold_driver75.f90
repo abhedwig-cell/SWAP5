@@ -129,7 +129,9 @@ program cold_driver75
    ! Explicit own frame fields, not unknown child word guesses.
    if(j==1)at=5
    if(j==2)at=5+1+66*n
-   if(j==3)at=size(damaged)-1
+   ! PG62 uses binary128 low/high pairs. Perturb the HIGH word so the
+   ! gas-integral corruption exceeds ML; low-word noise can be admissible.
+   if(j==3)at=size(damaged)
    damaged(at)=ieor(damaged(at),shiftl(1_int64,50))
    call import_frozen_water75(c,damaged,s,status);if(status==FW75_OK)error stop 'forged frame accepted'
    call export_frozen_water75(c,s,after,status);if(any(after/=accepted))error stop 'bad import mutated state'
