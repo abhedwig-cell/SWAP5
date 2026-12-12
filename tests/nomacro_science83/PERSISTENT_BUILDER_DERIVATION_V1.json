@@ -1,0 +1,55 @@
+{
+  "parent": "6ebce729bdc102377575af79a4be2db473cf263b",
+  "original_path": "tests/nomacro_science83/build_pilot83.py",
+  "replacements": [
+    {
+      "old": "TARGET='tests/nomacro_science83/phase_exhaustion_driver83.f90'",
+      "new": "TARGET='tests/nomacro_science83/phase_exhaustion_persistent83.f90'"
+    },
+    {
+      "old": "PILOT_FIXTURE_DERIVATION_V1.json'));assert d['parent']==BASE",
+      "new": "PERSISTENT_FIXTURE_DERIVATION_V1.json'));assert d['parent']=='6ebce729bdc102377575af79a4be2db473cf263b'"
+    },
+    {
+      "old": "body=git('show',BASE+':'+d['original_path']).decode()",
+      "new": "body=git('show',d['parent']+':'+d['original_path']).decode()"
+    },
+    {
+      "old": "def main(output,preflight):",
+      "new": "def main(output,opt,preflight):"
+    },
+    {
+      "old": "SELECT_PILOT_V1.json'));assert selection['optimization']=='O0'",
+      "new": "SELECT_PERSISTENT_V1.json'));assert opt in selection['optimizations']"
+    },
+    {
+      "old": "prefix='coupled-O0/'",
+      "new": "prefix='coupled-'+opt+'/'"
+    },
+    {
+      "old": "optimization='O0'",
+      "new": "optimization=opt"
+    },
+    {
+      "old": "EXACT83_PILOT39_SOURCE_AND38_LITERAL_SHARED_PRODUCTS_PREFLIGHT_PASS",
+      "new": "EXACT83_PERSISTENT39_SOURCE_AND38_LITERAL_SHARED_PRODUCTS_PREFLIGHT_PASS"
+    },
+    {
+      "old": "selected_model_processes=1",
+      "new": "selected_model_processes=2"
+    },
+    {
+      "old": "BUILDING_PILOT83",
+      "new": "BUILDING_PERSISTENT83"
+    },
+    {
+      "old": " hot=output/'frozen-hot';hot.mkdir();report['actual_model_processes']=1;run([exe,'frozen','hot'],'frozen_hot',hot)\n lines=(output/'frozen_hot.stdout').read_text().splitlines();count=[s.split() for s in lines if s.lstrip().startswith('ACTUAL_MELT_COUPLING')];assert len(count)==1;values=list(map(int,count[0][1:]));assert len(values)==3 and 1<=values[0]<=16 and values[0]==values[1]==values[2]\n assert report['committed_intervals']==1 and actor==scope()\n assert [s.split() for s in lines if s.lstrip().startswith('ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE')]==[['ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE','1']]\n report.update(status='LOCAL83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_PILOT_EXECUTED_INDEPENDENT_READ_PENDING',actual_coupling_previews=values[0],actual_Reference_calls=values[1],actual_thermal_calls=values[2]);flush()\n print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals','actual_coupling_previews']}))\n\n",
+      "new": " hot=output/'frozen-hot';hot.mkdir();report['actual_model_processes']+=1;run([exe,'frozen','hot'],'frozen_hot',hot)\n cold=output/'frozen-cold2';cold.mkdir();report['actual_model_processes']+=1;run([exe,'frozen','cold',hot/'step1-accepted.bin','2'],'frozen_cold2',cold)\n for kind in ['before','accepted']:assert (hot/('step2-'+kind+'.bin')).read_bytes()==(cold/('step2-'+kind+'.bin')).read_bytes()\n assert report['committed_intervals']==3 and actor==scope()\n lines=(output/'frozen_hot.stdout').read_text().splitlines();counts=[list(map(int,s.split()[1:])) for s in lines if s.lstrip().startswith('ACTUAL_MELT_COUPLING')];assert len(counts)==2 and all(1<=v[0]<=16 and v[0]==v[1]==v[2] for v in counts)\n assert [s.split() for s in lines if s.lstrip().startswith('ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE')]==[['ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE','1']]\n assert [s.split() for s in lines if s.lstrip().startswith('ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS')]==[['ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS','1']]\n report.update(status='LOCAL83_PERSISTENT_WARM_EXHAUSTION_TO_BARE_EXECUTED_INDEPENDENT_READ_PENDING',baseline_accepted_coupling_previews=counts,additional_refusal_retry_calls='Actual printed call counts; baseline counts exclude negative/retry calls.');flush()\n print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals']}))\n\n"
+    },
+    {
+      "old": "p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.preflight_only)",
+      "new": "p.add_argument('--preflight-only',action='store_true');p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only)"
+    }
+  ],
+  "new_sha256": "f1f91ec1f04ce50ec9f4642e66e6a9380052273a07bb2cd8c6033825603dd2f1"
+}
