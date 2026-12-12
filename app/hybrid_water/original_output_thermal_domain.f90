@@ -9,7 +9,7 @@ contains
     integer,intent(in)::unit
     logical,intent(in)::restoring
     integer::expected(10),header(10),witness(10),ios
-    if(numnod<1.or.swmacro/=0.or.swsolu<0.or.swsolu>1.or.swhyst<0.or.swhyst>2.or. &
+    if(numnod<2.or.swmacro/=0.or.swsolu<0.or.swsolu>1.or.swhyst<0.or.swhyst>2.or. &
        swsnow/=1.or.swhea/=1.or.swcalt/=2.or.swfrost<0.or.swfrost>1.or.swdra<0.or.swdra>1) &
       error stop 'Invalid original thermal output domain'
     expected=[1,numnod,swmacro,swsolu,swhyst,swsnow,swfrost,swdra,swhea,swcalt]
