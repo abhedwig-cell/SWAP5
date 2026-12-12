@@ -1,0 +1,172 @@
+{
+  "status": "BOTH_ORIGINAL_UBUNTU55_SUCCESS_ARTIFACTS_OFFICIAL_API_DIGESTS_AND_HTTP_LOGS_EXACT_IN_GIT",
+  "actual_workflow_source": "adaef41405e3346837a8746f67fba91028fec4ce",
+  "original_run_id": 47262953951,
+  "original_conclusion": "success",
+  "artifacts": [
+    {
+      "optimization": "O0",
+      "artifact_id": 15808835152,
+      "archive_sha256": "32800a871e7086b6a8e5b9750e775b7c94ddc3744b83ea66092e98cfff3e9e69",
+      "original_bytes": 322110280,
+      "manifest_sha256": "cc96363e56e85c94cd9272dbcd7412714657761c92ec1e869366cf43fe87cd06",
+      "all_original_members_CRC_and_SHA_checked_at_capture": true
+    },
+    {
+      "optimization": "O2",
+      "artifact_id": 15809850145,
+      "archive_sha256": "1069644b904abd98e30f185e263e4f09a6d4bb6cfacae59081077c7fe5e0ec42",
+      "original_bytes": 322172675,
+      "manifest_sha256": "296204b67b10233a5ec9c7b8d63dd9e6b9e3d0271b215c3aec576bc315ca4d4f",
+      "all_original_members_CRC_and_SHA_checked_at_capture": true
+    }
+  ],
+  "original_HTTP_job_logs": 2,
+  "entries": {
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_ACTUAL_UBUNTU_TERMINAL_RUN_V2.json": {
+      "bytes": 945,
+      "sha256": "195b725f8476d231e14003b95697a3895357f8159358291d8578e1ef77ee8d16",
+      "actual_Git_blob": "cf8323bffef978499ddbe506ac78553109669f39"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_JOB_144806655383_ORIGINAL_HTTP_V1.json": {
+      "bytes": 502,
+      "sha256": "747fc9ec14e359e478493f0f8e1c24d22922ead2e3c49592191a3c907978f82c",
+      "actual_Git_blob": "d966f18e9479930e495d55090a9c012373f0a360"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_JOB_144806655383_ORIGINAL_HTTP_V1.log": {
+      "bytes": 608857,
+      "sha256": "f310c3924f951ab2043c6d126c2debaab7b335ceb13f98db17fa2088f131bfff",
+      "actual_Git_blob": "05e2bb3a455b37aea987be901acc94b0d2bb2d38"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_JOB_144806655665_ORIGINAL_HTTP_V1.json": {
+      "bytes": 502,
+      "sha256": "37ef3fc4ba109400a8cc31b1d24c22e29e5affd6e88ce6936f202089cffd2f5c",
+      "actual_Git_blob": "68c54d01e735343bfe3221e8ef74bcc76911608f"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_JOB_144806655665_ORIGINAL_HTTP_V1.log": {
+      "bytes": 607845,
+      "sha256": "829aa544d0616be7d2802de10e148294d3ef7f9e5659a433ee0a1e92deb41a53",
+      "actual_Git_blob": "12869dac2b2d9a3f3f04cbfe836070142c193440"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_O0_AVAILABLE_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 767,
+      "sha256": "c70b6e9ad9ec905f4801dbcfc70861ec441f1d2e011779aa17f5903ec218e51c",
+      "actual_Git_blob": "9fe1011fdfa7e492ddaf5cb5a2de88eabfc9a940"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_TERMINAL_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 1503,
+      "sha256": "f05c6eff3203c2f67bcf94318981d0efa4963edebc3abe1cbfa58603a9d896cc",
+      "actual_Git_blob": "190bd8dea00aed89f2ab9fe0cd06d51750a385bc"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_TERMINAL_JOBS_ORIGINAL_API_V1.json": {
+      "bytes": 3976,
+      "sha256": "379154c4575517c19f6b5bffb071da509fb19aec51af71c2a243f22886517b64",
+      "actual_Git_blob": "508b94471e1874c41a405fe31fe86ff707ccbb50"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_TERMINAL_ORIGINAL_HTTP_CUSTODY_V1.json": {
+      "bytes": 1486,
+      "sha256": "685a586c494ae563e4a42a548779aadbc0e9bfb6a56e7599ea8181e92ec25752",
+      "actual_Git_blob": "2b91e2e29d1918b5d52a0caa21584b1851cd6e19"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_PORTABLE_TERMINAL_RUN_ORIGINAL_API_V1.json": {
+      "bytes": 12422,
+      "sha256": "bcc67e2204ebe9f7617f9e04a00d4f2101139c0fe9f21872ebf91e1e1fa0bbcf",
+      "actual_Git_blob": "7c649b8602ed4d934716b2701cf89d5769be83eb"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.json": {
+      "bytes": 1841892,
+      "sha256": "cc96363e56e85c94cd9272dbcd7412714657761c92ec1e869366cf43fe87cd06",
+      "actual_Git_blob": "4270962f616c0d664b12fd97f7e319e502d3eeeb"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part001": {
+      "bytes": 50331648,
+      "sha256": "1b9bd028fc8ae05a1317ed1f96b832d959d89fefae5517cdda727a5240edb045",
+      "actual_Git_blob": "8207b3fc5f1b3d491c4f9234d5d06cdddea9e087"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part002": {
+      "bytes": 50331648,
+      "sha256": "35fb2c0b75e81aac6adcd9c86b2b7157dde8a3d8dea424202084c4eacad2cf48",
+      "actual_Git_blob": "435cee7a44d13348804a13d850318ddb02f17032"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part003": {
+      "bytes": 50331648,
+      "sha256": "280a3556e7495400059fe064b764fa29cc25f26cd287ff2bc1b23fdf5aada2c6",
+      "actual_Git_blob": "2832e486683e09afeb62311aa7fda8d0140f7fc5"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part004": {
+      "bytes": 50331648,
+      "sha256": "e863f26723a21966d663fd9412206cf3cc29f43f56f06eae77ae5ff3ff991815",
+      "actual_Git_blob": "aa1c27a256dfd520719441ec3cc997dad6a96be0"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part005": {
+      "bytes": 50331648,
+      "sha256": "af30d5097f6838923a4c6f41df549add258d023d0ad31561df0b5c7be9151a18",
+      "actual_Git_blob": "f10ea8d5f3646f0fc6faec2a02ed0ec936df0bca"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part006": {
+      "bytes": 50331648,
+      "sha256": "c7101e5fa6336856ed524ccb51552bbd8e573a030c491e7403cafd3082282c92",
+      "actual_Git_blob": "506cdb3487f2600ea4cfe507987bedd073dcf95c"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O0_ORIGINAL_ARTIFACT_V1.zip.part007": {
+      "bytes": 20120392,
+      "sha256": "786dd117596fff3106248265d90f8c039290f636ba25ca39de5a4e6192e61309",
+      "actual_Git_blob": "88bedef1a4dcea163232e31d5b72ab88369cdf70"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.json": {
+      "bytes": 1841881,
+      "sha256": "296204b67b10233a5ec9c7b8d63dd9e6b9e3d0271b215c3aec576bc315ca4d4f",
+      "actual_Git_blob": "375777407e16d221d40225ebc33f0e93fc7464f7"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part001": {
+      "bytes": 50331648,
+      "sha256": "6c95f5310fdd19e388df1f3468051f5fcd426077cfafe97dc82347c99e58815d",
+      "actual_Git_blob": "b94938c2db8f6ea483f996a270ff8ef95fab0bcc"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part002": {
+      "bytes": 50331648,
+      "sha256": "f3fccde66139f0327a208bd960da5bd42151bcd56cc0be1d5116eb0a62fb2276",
+      "actual_Git_blob": "77f0019096adb7964a828a7c3f60d11a71c66c20"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part003": {
+      "bytes": 50331648,
+      "sha256": "3c268bc6c42a6252fb9e8f5aeb90a5e3e5664f6e9c7ee8ed066dc45a5c1e9b7f",
+      "actual_Git_blob": "ba98324557adafecf3aa36f5f7c352304d816bf6"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part004": {
+      "bytes": 50331648,
+      "sha256": "d0848cf8594feda9cf254542f85f1fe64e916845fc843c38dfced496c96649e5",
+      "actual_Git_blob": "faea36bbfa6a7db8bc9430191e96a8fb209798e2"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part005": {
+      "bytes": 50331648,
+      "sha256": "2b39a281f840369b44bfb9d317744c74de4a6ea1232bf7740ffd4e3eaccbf262",
+      "actual_Git_blob": "b50cfc9a8885c446b1cbf60999f68c3561ec8ff2"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part006": {
+      "bytes": 50331648,
+      "sha256": "8e241684fc61b1509628f5d66cfac1a76d6340e47e0e6fa173b3c573989e9549",
+      "actual_Git_blob": "ad4f01ab82c971b7a4dc1cf319e3bfc6a9a976b3"
+    },
+    "integration/f-ci/nomacro-complete01/COEFFICIENT55_UBUNTU_O2_ORIGINAL_ARTIFACT_V1.zip.part007": {
+      "bytes": 20182787,
+      "sha256": "5f4e82b4a58690b4fff9dc29fc775d152b0097b9dfe09c6d057353b19807b0c7",
+      "actual_Git_blob": "daaa9d32023e1f8721533f61903b91f8b2df7f29"
+    },
+    "integration/f-ci/nomacro-complete01/coefficient55-original-portable-artifact-capture-v1.py": {
+      "bytes": 4648,
+      "sha256": "366193ae90de01928d39d8ab8623104e7a9c822a14a4c57c94a000b5519946b8",
+      "actual_Git_blob": "617de20b4e4587c6747a0b52b4d9213520a567a8"
+    },
+    "integration/f-ci/nomacro-complete01/coefficient55-portable-original-http-ci-v1.py": {
+      "bytes": 3565,
+      "sha256": "00f0ab968e819df5b9e718dc0f5546a3cb97e07a192d61d60170d9db76f596e0",
+      "actual_Git_blob": "6662db81248d0458fa90ab08d4a5dbba6b73d710"
+    }
+  },
+  "original_artifact_zip_or_SOURCE_BUILD_native_bytes_rewritten": false,
+  "original_protocol_exit100_not_normalized": true,
+  "scientific_independent_archive_readers": "Separate reports; one initial O0 observer exit-schema failure retained, no original CI or model role reassignment",
+  "canonical_admission": false,
+  "goal_active": true
+}

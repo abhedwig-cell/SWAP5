@@ -1,0 +1,48 @@
+{
+  "status": "SELECTED_READ_ONLY_CDE_NATIVE_CONSTITUTIVE_CONTRACT_AFTER_REAL_MEAN7_GAP",
+  "actual_original_model_source": "0bc5da3a9218468fd4c43afba7de691e0b7966be",
+  "actual_original_BUILD_sha256": "5ae70129f59e6f2886a5ac2805bdbaa4f91a13d7ab74c3c997dc0e3572fb704b",
+  "actual_gap_observer": "1f6e66a2170c3215c7736a6553cb172e2ae5b562",
+  "actual_gap_report_sha256": "e1f810072494ab91dd2ff93fa8c9ae547b05833f16ced34741aa8a75059f6fb1",
+  "actual_gap": "Finite positive1percent CML-only change with unchanged CMSY/native macro reached READY in genuine compiled donor; three zero-day native controls, no physical day",
+  "dynamic_owners": "Existing theta,CML,CMSY,dz and original saved adsorption parameters in solute_CDE",
+  "required_read_only_contract": "Integrated absolute constitutive residual sum(abs(theta*CML + sorbed(CML) - CMSY)*dz) <=1e-10 mg/cm2; use exact original SWSP0/SWSP1 law and actual saved parameters; no state writes",
+  "parameter_owner": "Existing original solute_CDE task1 saved parameters",
+  "native_placement": "After native restore before readiness and before native state write; no frame field or state layout rewrite",
+  "new_equation_or_store": false,
+  "flux_or_numeric_acceptance_limits_relaxed": false,
+  "validation_selection": [
+    "Fresh actual O0 CDE module with pure read-only native witness and exact inverse",
+    "Original retained day2 native state as explicit compatible scientific-control input; preserve original manifest and source/BUILD identities",
+    "Genuine-before, finite CML-only/CMSY inconsistency, genuine-after with zero physical days",
+    "Targeted new day2-to4 cold continuation from unchanged retained origin, bind new outputs to actual new BUILD/source, compare full physical/native/output to retained original primary; no day1-to2 prefix replay",
+    "Current native footer/kind and public transaction checks on actual new interface; original pilot remains literal old producer evidence"
+  ],
+  "old_original_source_and_failure_roles_retained": true,
+  "excluded_tillage9_model_selections": 0,
+  "canonical_admission": false,
+  "public_current_build_selection": {
+    "required_origin": "Actual new accepted day3 step published by current build from explicitly verified original day2 native origin; no manifest rebinding",
+    "setup_days": [
+      3,
+      4
+    ],
+    "comparison": "Exact existing guarded bridge physical rows and complete day4 native state",
+    "public_window": [
+      3,
+      4
+    ],
+    "calls": [
+      "prepare",
+      "discard",
+      "prepare",
+      "accept",
+      "disk-reopen-day4"
+    ],
+    "public_one_day_trials": 2,
+    "disk_reopen_following_day": "NOT_SELECTED_IN_THIS_ONE_DAY_CONTROL; remaining ordinary matrix owns two-day recovery",
+    "purpose": "New current-binding checkpoint and public rejection/replay semantics after native CDE witness; old prefix days1-2 never reexecuted",
+    "expected_seconds": 30,
+    "Fortran_compilations": 0
+  }
+}

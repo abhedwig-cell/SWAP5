@@ -1,0 +1,152 @@
+{
+  "status": "SIX_WINDOWS_CURRENT_PARENT_NATIVE_CONTEXTS_COMPLETE_LEDGER_AND_NATIVE_BYTES_EXACT_COMPILED_REFUSALS_PASS",
+  "actual_source": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+  "groups": [
+    {
+      "optimization": "O0",
+      "actual_source": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+      "original_record_sha256": "2ef066cf35a1d590fe6979fa912e314653df19759d6f6c4defd29ffead4aa67e",
+      "contexts": [
+        {
+          "case": "noheat-water-d1-b6-mean1-i1-h0-v1",
+          "actual_original_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "07bc9ba86f3984614c35b834defd11a99d7d4bdd1452fcb98fa21c68eb94a8bc",
+          "current_profile_sha256": "adf78a72913a3a6a9ac2f2e889d9516a97d7e70678e2550bad3199faf3b32e05",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1466176,
+              "sha256": "d535140ec5e2c43a606d8cf7a046cb81fd627d4155948884f827603ac7e824e8"
+            },
+            "result.end": {
+              "bytes": 460,
+              "sha256": "cc4c3ee0c293a07273abf5ba21a3d1a424268679196fdc2c2391a480f5d62dab"
+            }
+          },
+          "current_compiled_native_refusals": 30,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        },
+        {
+          "case": "thermal-water-snow0-mean6-i0-h1-v0",
+          "actual_original_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "131cc43c2b4bf50dc1104be6599f6b305a90313419815a0973832b118cf3a4f6",
+          "current_profile_sha256": "7f66a49de90718a3e71139e3a664529f9aaff9d8e226c2d8115f710f23f2b63f",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1466048,
+              "sha256": "4d5b71b49076de0ab6c243b3b814964043a6261cf5bf67fd0a9bb7e1d9ff71ef"
+            },
+            "result.end": {
+              "bytes": 740,
+              "sha256": "723276054fba5aae3ca02de2d8a764bba72b5bfe1b3d8ebad61331ab1b13a09e"
+            }
+          },
+          "current_compiled_native_refusals": 27,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        },
+        {
+          "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+          "actual_original_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "7e1b12248f49cda1003ceacdf6d30f49ae25a703f2b5a77dee25383367fd61c7",
+          "current_profile_sha256": "adb199e997fa225df8c4a97b00fd5dcc57c62fdf1127bfc4bd4e1cdf3d12ef15",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1468100,
+              "sha256": "8b9ac16f31ecad8ecdd03000b6d33bc05f02b1dff07d065f09e0399995affa23"
+            },
+            "result.end": {
+              "bytes": 1064,
+              "sha256": "c1adf5f577c78838de5639eed5dfcf4be4f9007f93afb37b31bc9287edcf2058"
+            }
+          },
+          "current_compiled_native_refusals": 30,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        }
+      ],
+      "seconds": 97.646837499924
+    },
+    {
+      "optimization": "O2",
+      "actual_source": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+      "original_record_sha256": "d30da87afdb1b539a8e3325f7f3d3514e3030cf19b2351b37c5d2bb4516c5f83",
+      "contexts": [
+        {
+          "case": "noheat-water-d1-b6-mean1-i1-h0-v1",
+          "actual_original_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "56de97830916500b04af30dba1c970c1d512b9766b435c96bbdb0b4a8db7bd28",
+          "current_profile_sha256": "fe841d6bb24f2e0788604537ea0bf251bc09d6086ea3bb8176e5d33daa822805",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1466176,
+              "sha256": "d535140ec5e2c43a606d8cf7a046cb81fd627d4155948884f827603ac7e824e8"
+            },
+            "result.end": {
+              "bytes": 460,
+              "sha256": "cc4c3ee0c293a07273abf5ba21a3d1a424268679196fdc2c2391a480f5d62dab"
+            }
+          },
+          "current_compiled_native_refusals": 30,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        },
+        {
+          "case": "thermal-water-snow0-mean6-i0-h1-v0",
+          "actual_original_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "bd36821e973e40a6959fb014e1ac5c726b1426667653766ea5bb383a7f35b65f",
+          "current_profile_sha256": "6bfd9b2b8d5921ea578f6d9bc4f3c71054ee818f9fcd8529bf1ce85ef1aa78a3",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1466048,
+              "sha256": "4d5b71b49076de0ab6c243b3b814964043a6261cf5bf67fd0a9bb7e1d9ff71ef"
+            },
+            "result.end": {
+              "bytes": 740,
+              "sha256": "723276054fba5aae3ca02de2d8a764bba72b5bfe1b3d8ebad61331ab1b13a09e"
+            }
+          },
+          "current_compiled_native_refusals": 27,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        },
+        {
+          "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+          "actual_original_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_current_binary_producer": "3a8008d1ebdf398a24fc6fd0c49e6ea2dde4d0d7",
+          "original_profile_sha256": "69fb22535ec4534ae6eb5cbb930212d4b26b4b6d17beb55ca3d60676e4dc7f8b",
+          "current_profile_sha256": "370a6cd5f0df7b80ec112deaef43cd55956c7ec9605bc6f762b3aa71fd62d4c3",
+          "all_actual_physical_ledger_fields_original_bytes_exact": true,
+          "complete_native_payload_exact": {
+            "macro.bin": {
+              "bytes": 1468100,
+              "sha256": "8b9ac16f31ecad8ecdd03000b6d33bc05f02b1dff07d065f09e0399995affa23"
+            },
+            "result.end": {
+              "bytes": 1064,
+              "sha256": "c1adf5f577c78838de5639eed5dfcf4be4f9007f93afb37b31bc9287edcf2058"
+            }
+          },
+          "current_compiled_native_refusals": 30,
+          "original_reader_parameters_exact": true,
+          "old_BUILD_or_namespace_rebound": false
+        }
+      ],
+      "seconds": 127.04013689979911
+    }
+  ],
+  "primary_days": 12,
+  "unchanged_full35_periods_repeated": 0,
+  "all_original_BUILD_and_scientific_roles_preserved": true,
+  "canonical_admission": false
+}

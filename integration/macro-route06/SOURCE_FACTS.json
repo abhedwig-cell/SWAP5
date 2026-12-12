@@ -1,0 +1,616 @@
+{
+  "work_unit": "SWAP5-MACRO-ROUTE06",
+  "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "scope": "Read-only source facts; implemented code or parser range is not qualification. No numerical model or original task1 initialization was executed.",
+  "legacy_source": {
+    "path": "reference/swap-4.3.1/source-archives/SWAP.ZIP",
+    "sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "bytes": 411215,
+    "role": "Immutable original B0 reader inventory; not a current B1 or v5 scientific equivalence verdict",
+    "members": [
+      {
+        "member": "SWAP/macropore.f90",
+        "sha256": "1cb5a2ce30610c05a4da5655bff217d6f52052d57d99efe8af7928f1d2187d0b",
+        "anchors": [
+          {
+            "needle": "swabs = 1;",
+            "line": 1909,
+            "text": "swabs = 1; if (RDinqr('swabs')) call rdsinr ('swabs',1,2,swabs)"
+          },
+          {
+            "needle": "swsep = 1;",
+            "line": 1910,
+            "text": "swsep = 1; if (RDinqr('swsep')) call rdsinr ('swsep',1,2,swsep)"
+          },
+          {
+            "needle": "swmbf = 1;",
+            "line": 1911,
+            "text": "swmbf = 1; if (RDinqr('swmbf')) call rdsinr ('swmbf',1,2,swmbf)"
+          },
+          {
+            "needle": "'SwShrInp',1,3",
+            "line": 1963,
+            "text": "call rdfinr('SwShrInp',1,3,SwShrInp,MaHo,numlay)"
+          },
+          {
+            "needle": "Combination SWSOLU > 0",
+            "line": 1984,
+            "text": "if (swsolu > 0) call swap_error ('read_macropore', 'Combination SWSOLU > 0 and SWMACRO = 1 not (yet) allowed')"
+          },
+          {
+            "needle": "Factor for modifying Parlange",
+            "line": 33,
+            "text": "real(8), dimension(maho),      save :: SorpFacParl     = 0.d0    ! Factor for modifying Parlange function (-)"
+          }
+        ]
+      },
+      {
+        "member": "SWAP/readswap.f90",
+        "sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+        "anchors": [
+          {
+            "needle": "Combination of frost",
+            "line": 750,
+            "text": "if (swfrost == 1 .AND. swmacro == 1) call swap_error ('readswap', 'Combination of frost (SWFROST=1) and macropore-flow (SWMACRO=1) is not operational !')"
+          },
+          {
+            "needle": "I/O of macropore variables",
+            "line": 1159,
+            "text": "if (swmacro == 1) call swap_warning ('readswap', 'I/O of macropore variables from file (SWINCO=3) not implemented yet!')"
+          },
+          {
+            "needle": "Combination of macro-pore option",
+            "line": 1175,
+            "text": "if (swmacro == 1)                  call swap_error ('readswap', 'Combination of macro-pore option (swmacro == 1) and iHWCKmodel > 1 is impossible!')"
+          }
+        ]
+      }
+    ],
+    "read_macropore_fields": [
+      {
+        "name": "SWABS",
+        "reader": "rdsinr",
+        "original_line": 1909,
+        "statement": "swabs = 1; if (RDinqr('swabs')) call rdsinr ('swabs',1,2,swabs)"
+      },
+      {
+        "name": "SWSEP",
+        "reader": "rdsinr",
+        "original_line": 1910,
+        "statement": "swsep = 1; if (RDinqr('swsep')) call rdsinr ('swsep',1,2,swsep)"
+      },
+      {
+        "name": "SWMBF",
+        "reader": "rdsinr",
+        "original_line": 1911,
+        "statement": "swmbf = 1; if (RDinqr('swmbf')) call rdsinr ('swmbf',1,2,swmbf)"
+      },
+      {
+        "name": "NKWT",
+        "reader": "rdsdor",
+        "original_line": 1912,
+        "statement": "if (swmbf == 2) call rdsdor('nkwt',2.d0,4.d0,nkwt)"
+      },
+      {
+        "name": "Z_IC",
+        "reader": "rdsdor",
+        "original_line": 1915,
+        "statement": "call rdsdor('Z_Ic',maxdepth,0.d0,Z_Ic)"
+      },
+      {
+        "name": "Z_ST",
+        "reader": "rdsdor",
+        "original_line": 1916,
+        "statement": "call rdsdor('Z_St',maxdepth,0.d0,Z_St)"
+      },
+      {
+        "name": "VLMPSTSS",
+        "reader": "rdsdor",
+        "original_line": 1917,
+        "statement": "call rdsdor('VlMpStSs',0.0d0,0.5d0,VlMpStSs)"
+      },
+      {
+        "name": "NUMSBDM",
+        "reader": "rdsinr",
+        "original_line": 1918,
+        "statement": "call rdsinr('NumSbDm',0,(MaDm-2),NumSbDm)"
+      },
+      {
+        "name": "DIPOMI",
+        "reader": "rdsdor",
+        "original_line": 1919,
+        "statement": "call rdsdor('DiPoMi',0.1d0,1000.0d0,DiPoMi)"
+      },
+      {
+        "name": "DIPOMA",
+        "reader": "rdsdor",
+        "original_line": 1920,
+        "statement": "call rdsdor('DiPoMa',0.1d0,1000.0d0,DiPoMa)"
+      },
+      {
+        "name": "ZNCRAR",
+        "reader": "rdsdor",
+        "original_line": 1921,
+        "statement": "call rdsdor('ZnCrAr',-100.0d0,0.0d0,ZnCrAr)"
+      },
+      {
+        "name": "ZDIPOMA",
+        "reader": "rdsdor",
+        "original_line": 1924,
+        "statement": "if (NumSbDm == 0) call rdsdor('ZDiPoMa',maxdepth,0.d0,ZDiPoMa)"
+      },
+      {
+        "name": "Z_TP",
+        "reader": "rdsdor",
+        "original_line": 1927,
+        "statement": "if (rdinqr('Z_Tp')) call rdsdor('Z_Tp',Z_St,0.d0,Z_Tp)"
+      },
+      {
+        "name": "Z_MB50",
+        "reader": "rdsdor",
+        "original_line": 1929,
+        "statement": "Z_MB50 = 0.5d0*(Z_Ic+Z_St); if (rdinqr('Z_MB50')) call rdsdor('Z_MB50',Z_St,Z_Ic,Z_MB50)"
+      },
+      {
+        "name": "PPICSS",
+        "reader": "rdsdor",
+        "original_line": 1933,
+        "statement": "call rdsdor('PpIcSs',0.0d0,0.99d0,PpIcSs)"
+      },
+      {
+        "name": "Z_AH",
+        "reader": "rdsdor",
+        "original_line": 1936,
+        "statement": "if (rdinqr('Z_ah')) call rdsdor('Z_Ah',maxdepth,0.d0,Z_Ah)"
+      },
+      {
+        "name": "RZAH",
+        "reader": "rdsdor",
+        "original_line": 1939,
+        "statement": "if (rdinqr('Rzah')) call rdsdor('Rzah',0.0d0,1.0d0,Rzah)        ! default 0.0"
+      },
+      {
+        "name": "POWM",
+        "reader": "rdsdor",
+        "original_line": 1941,
+        "statement": "if (rdinqr('PowM')) call rdsdor('PowM',0.0d0,100.0d0,PowM)         ! default 1.0"
+      },
+      {
+        "name": "SPOINT",
+        "reader": "rdsdor",
+        "original_line": 1942,
+        "statement": "if (rdinqr('Spoint')) call rdsdor('Spoint',0.0d0,1.0d0,Spoint)     ! default 1.0"
+      },
+      {
+        "name": "SWPOWM",
+        "reader": "rdsinr",
+        "original_line": 1943,
+        "statement": "if (rdinqr('SwPowM')) call rdsinr('SwPowM',0,1,SwPowM)             ! default 0"
+      },
+      {
+        "name": "PNDMXMP",
+        "reader": "rdsdor",
+        "original_line": 1947,
+        "statement": "call rdsdor('PndmxMp',0.0d0,10.0d0,PndmxMp)"
+      },
+      {
+        "name": "SHAPEFACMP",
+        "reader": "rdsdor",
+        "original_line": 1948,
+        "statement": "call rdsdor('ShapeFacMp',0.0d0,100.0d0,ShapeFacMp)"
+      },
+      {
+        "name": "CRITUNDSATVOL",
+        "reader": "rdsdor",
+        "original_line": 1949,
+        "statement": "call rdsdor('CritUndSatVol',0.0d0,10.0d0,CritUndSatVol)"
+      },
+      {
+        "name": "SWDARCY",
+        "reader": "rdsinr",
+        "original_line": 1950,
+        "statement": "call rdsinr('SwDarcy',0,1,SwDarcy)"
+      },
+      {
+        "name": "SWDRRAP",
+        "reader": "rdsinr",
+        "original_line": 1953,
+        "statement": "call rdsinr('SwDrRap',0,1,SwDrRap)"
+      },
+      {
+        "name": "RAPDRARESREF",
+        "reader": "rdsdor",
+        "original_line": 1955,
+        "statement": "call rdsdor ('RapDraResRef',0.d0,1.d10,RapDraResRef(1))"
+      },
+      {
+        "name": "RAPDRAREAEXP",
+        "reader": "rdsdor",
+        "original_line": 1957,
+        "statement": "call rdsdor('RapDrareaExp',0.0d0,100.0d0,RapDraReaExp)"
+      },
+      {
+        "name": "NUMLEVRAPDRA",
+        "reader": "rdsinr",
+        "original_line": 1958,
+        "statement": "call rdsinr('NumLevRapDra',1,5,NumLevRapDra)"
+      },
+      {
+        "name": "SWSOILSHR",
+        "reader": "rdfinr",
+        "original_line": 1962,
+        "statement": "call rdfinr('SwSoilShr',0,2,SwSoilShr,MaHo,numlay)"
+      },
+      {
+        "name": "SWSHRINP",
+        "reader": "rdfinr",
+        "original_line": 1963,
+        "statement": "call rdfinr('SwShrInp',1,3,SwShrInp,MaHo,numlay)"
+      },
+      {
+        "name": "THETCRMP",
+        "reader": "rdfdor",
+        "original_line": 1964,
+        "statement": "call rdfdor('ThetCrMP',0.0d0,1.0d0,ThetCrMp,MaHo,numlay)"
+      },
+      {
+        "name": "GEOMFAC",
+        "reader": "rdfdor",
+        "original_line": 1965,
+        "statement": "call rdfdor('GeomFac',0.0d0,10.0d0,GeomFac,MaHo,numlay)"
+      },
+      {
+        "name": "SHRPARA",
+        "reader": "rdfdor",
+        "original_line": 1966,
+        "statement": "call rdfdor('ShrParA',0.0d0,10.0d0,ShrParA,MaHo,numlay)"
+      },
+      {
+        "name": "SHRPARB",
+        "reader": "rdfdor",
+        "original_line": 1967,
+        "statement": "call rdfdor('ShrParB',-10.0d0,100.0d0,ShrParB,MaHo,numlay)"
+      },
+      {
+        "name": "SHRPARC",
+        "reader": "rdfdor",
+        "original_line": 1968,
+        "statement": "call rdfdor('ShrParC',-10.0d0,100.0d0,ShrParC,MaHo,numlay)"
+      },
+      {
+        "name": "SHRPARD",
+        "reader": "rdfdor",
+        "original_line": 1969,
+        "statement": "call rdfdor('ShrParD',0.0d0,100.0d0,ShrParD,MaHo,numlay)"
+      },
+      {
+        "name": "SHRPARE",
+        "reader": "rdfdor",
+        "original_line": 1970,
+        "statement": "call rdfdor('ShrParE',-10.0d0,10.0d0,ShrParE,MaHo,numlay)"
+      },
+      {
+        "name": "SWSORP",
+        "reader": "rdfinr",
+        "original_line": 1973,
+        "statement": "call rdfinr('SwSorp',1,2,SwSorp,MaHo,numlay)"
+      },
+      {
+        "name": "SORPFACPARL",
+        "reader": "rdfdor",
+        "original_line": 1974,
+        "statement": "call rdfdor('SorpFacParl',0.0d0,1.0d2,SorpFacParl,MaHo,numlay)"
+      },
+      {
+        "name": "SORPMAX",
+        "reader": "rdfdor",
+        "original_line": 1975,
+        "statement": "call rdfdor('SorpMax',0.0d0,100.0d0,SorpMax,MaHo,numlay)"
+      },
+      {
+        "name": "SORPALFA",
+        "reader": "rdfdor",
+        "original_line": 1976,
+        "statement": "call rdfdor('SorpAlfa',-10.0d0,10.0d0,SorpAlfa,MaHo,numlay)"
+      },
+      {
+        "name": "SWBMA",
+        "reader": "rdsinr",
+        "original_line": 1979,
+        "statement": "if (RDinqr('swbma')) call rdsinr ('swbma',0,1,swbma)"
+      }
+    ]
+  },
+  "original_case": {
+    "path": "reference/swap-4.3.1/projects/3.macroporeflow/swap.swp",
+    "sha256": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+    "selectors": {
+      "SWSCRE": 0,
+      "SWERROR": 0,
+      "SWMONTH": 0,
+      "SWRES": 0,
+      "SWODAT": 0,
+      "SWYRVAR": 0,
+      "SWHEADER": 0,
+      "SWBAL": 0,
+      "SWBLC": 0,
+      "SWSBA": 0,
+      "SWBMA": 0,
+      "SWCSV": 1,
+      "SWDISCRVERT": 0,
+      "SWEND": 0,
+      "SWETR": 1,
+      "SWRAIN": 3,
+      "SWCROP": 1,
+      "SWIRFIX": 0,
+      "SWINCO": 2,
+      "SWPONDMX": 0,
+      "SWRUNON": 0,
+      "SWCFBS": 1,
+      "SWREDU": 2,
+      "SWSOPHY": 0,
+      "SWHYST": 0,
+      "SWMACRO": 1,
+      "SWMBF": 1,
+      "SWABS": 1,
+      "SWSEP": 1,
+      "SWPOWM": 0,
+      "SWDARCY": 1,
+      "SWDRRAP": 1,
+      "SWSNOW": 0,
+      "SWFROST": 0,
+      "SWKMEAN": 1,
+      "SWKIMPL": 0,
+      "SWDRA": 1,
+      "SWBBCFILE": 1,
+      "SWHEA": 1,
+      "SWCALT": 2,
+      "SWTOPBHEA": 1,
+      "SWBOTBHEA": 1,
+      "SWSOLU": 0
+    },
+    "heat_requested": true,
+    "shrink_and_sorption_table_lines": {
+      "shrink": [
+        378,
+        386
+      ],
+      "sorption": [
+        397,
+        405
+      ]
+    }
+  },
+  "current_source_facts": [
+    {
+      "id": "profile",
+      "path": "src/runtime/mod_fmr_macropore_core_profile.f90",
+      "git_blob": "5910fdb0d55d932f4c112394ccd4ba9765f21032",
+      "sha256": "825cbf416e68ceb47473cf26f4474f9bf2e0b7d41d540247a23fab6993fa74a3",
+      "anchors": [
+        {
+          "needle": "FMR_MACRO_HYDRAULIC_WALL_OPERATOR_NAME",
+          "line": 12,
+          "text": "character(*),parameter,public::FMR_MACRO_HYDRAULIC_WALL_OPERATOR_NAME='hydraulic-potential-wall-v5'"
+        },
+        {
+          "needle": "if(swkimpl/=0)return",
+          "line": 24,
+          "text": "if(swkimpl/=0)return"
+        },
+        {
+          "needle": "if(config%rate_template%unsaturated%entry_transition_width_cm/=0.0_real64)return",
+          "line": 28,
+          "text": "if(config%rate_template%unsaturated%entry_transition_width_cm/=0.0_real64)return"
+        },
+        {
+          "needle": "hydraulic_potential_wall=hydraulic_potential_wall",
+          "line": 71,
+          "text": "config%rate_template%hydraulic_potential_wall=hydraulic_potential_wall"
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "path": "src/runtime/mod_fmr_macropore_configuration.f90",
+      "git_blob": "9a9b5ac4cbba1d2e4cd097149ba5873e8f23018d",
+      "sha256": "8c71e63e5d4787b1c1b8d167542c3226bcc37ac1c607c59e0823f663c149283c",
+      "anchors": [
+        {
+          "needle": "subroutine initialize_fmr_macropore_standard_config",
+          "line": 57,
+          "text": "subroutine initialize_fmr_macropore_standard_config(config, top_node, static_volume_cp, domain_fraction, &"
+        },
+        {
+          "needle": "if (self%rate_template%unsaturated%sorptivity%swmbf /= 1) return",
+          "line": 332,
+          "text": "if (self%rate_template%unsaturated%sorptivity%swmbf /= 1) return"
+        }
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "path": "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "git_blob": "074b170b3615c6f11e1b3b92985f99ecad7ea69d",
+      "sha256": "6ab684083636ef7003e417f1a74e25ebc1cd533deab8036dc8783c7c70271267",
+      "anchors": [
+        {
+          "needle": "if(n/=1.or.config%groundwater_parallel_workers/=1",
+          "line": 513,
+          "text": "if(n/=1.or.config%groundwater_parallel_workers/=1.or.config%explicit_pmdirect_interception.or. &"
+        },
+        {
+          "needle": "logical function standard_macro_tile_valid",
+          "line": 2837,
+          "text": "logical function standard_macro_tile_valid(tile)result(valid)"
+        },
+        {
+          "needle": "tile%parameters%soil_temperature_active.or.tile%parameters%snow_active.or.tile%parameters%frost_active",
+          "line": 2849,
+          "text": "if(tile%parameters%soil_temperature_active.or.tile%parameters%snow_active.or.tile%parameters%frost_active.or. &"
+        }
+      ]
+    },
+    {
+      "id": "public_project",
+      "path": "app/hybrid_water/experimental_project.py",
+      "git_blob": "7cd0df93820da7c8c94f46d482f263a12fcfd701",
+      "sha256": "70d77d112a991f8977cd4f79f3ad95716ecb80857a600c8955b5258b78c15877",
+      "anchors": [
+        {
+          "needle": "mandatory = {'SWMACRO': {0}",
+          "line": 111,
+          "text": "mandatory = {'SWMACRO': {0}, 'SWSOLU': {0, 1, 2}, 'SWHYST': {0, 1, 2},"
+        }
+      ]
+    },
+    {
+      "id": "public_output",
+      "path": "app/hybrid_water/original_output.py",
+      "git_blob": "d29bab9a8962cd14ded239fcc85d38ed03b8a534",
+      "sha256": "2408e708f2b7cf73eacb16eda2db68546800129ada40a58b845a5ced7b48836d",
+      "anchors": [
+        {
+          "needle": "if project.macro or not project.input_directory:raise ValueError",
+          "line": 16,
+          "text": "if project.macro or not project.input_directory:raise ValueError('Original output requires an explicit nonmacro original project')"
+        }
+      ]
+    },
+    {
+      "id": "initialization_oracle",
+      "path": "tests/macro_core/extract_original_initial.py",
+      "git_blob": "421d12a8f3e9811c623f51cbdf780817f8dc5aab",
+      "sha256": "a2f02d4a1f3290bb6e395ca0d342e9725b62f2d6752fbab8f5c9b7ef86c05045",
+      "anchors": [
+        {
+          "needle": "Stops before any dynamic model call",
+          "line": 1,
+          "text": "\"\"\"Original reference task1 IO exporter. Stops before any dynamic model call.\"\"\""
+        },
+        {
+          "needle": "Original source-backed task1 initialization oracle",
+          "line": 16,
+          "text": "result=dict(scope='Original source-backed task1 initialization oracle; not an evolved model, second production runtime or FMR accepted state.',original_source_archive_sha256=sha(archive),authority_sha256=sha(a.authority),selector_sha256=sha(a.selector),compiler_sha256=sha(FC),source_proof={},objects=[],compile=[],model_periods_launched=0,dynamic_steps_launched=0,complete=False)"
+        }
+      ]
+    },
+    {
+      "id": "research_binding",
+      "path": "tests/macro_core/andelst_initial_case.f90",
+      "git_blob": "86e7452061ff3a0607c73e24e0211d028bfcf5fc",
+      "sha256": "8566a6c68fc0a9ee9204a5e6e85ddbc2ea86fc843a3c85a695e08e9a40ac729f",
+      "anchors": [
+        {
+          "needle": "p%cofgen=o_coefficients(:24,:)",
+          "line": 201,
+          "text": "p%z=o_z;p%dz=o_dz;p%node_distance=o_distance(:n);p%cofgen=o_coefficients(:24,:)"
+        },
+        {
+          "needle": "smax(i)=o_sorption_max(l);alpha(i)=o_sorption_alpha(l)",
+          "line": 237,
+          "text": "smax(i)=o_sorption_max(l);alpha(i)=o_sorption_alpha(l);parallel(i)=o_sorption_parallel(l)"
+        },
+        {
+          "needle": "p%bottom_mode=3;p%swkimpl=0;p%swkmean=1;p%swsophy=0",
+          "line": 202,
+          "text": "p%bottom_mode=3;p%swkimpl=0;p%swkmean=1;p%swsophy=0"
+        },
+        {
+          "needle": "call require(o_shrink_kind(l)==1,'source Kim shrink law')",
+          "line": 233,
+          "text": "l=int(o_layer(i));call require(o_shrink_kind(l)==1,'source Kim shrink law')"
+        }
+      ]
+    },
+    {
+      "id": "v5_rates",
+      "path": "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+      "git_blob": "31216d99f6a7eec73aa2d33c3d0cc22cf305e918",
+      "sha256": "26806684e30deeffcd8e00e713cffcea1b77d4ff78c122e6a95a220e89a7d756",
+      "anchors": [
+        {
+          "needle": "if(unsat%sorptivity%swmbf/=1",
+          "line": 37,
+          "text": "if(unsat%sorptivity%swmbf/=1.or.sat%flow_reduction/=unsat%sorptivity%flow_reduction)return"
+        },
+        {
+          "needle": "call evaluate_sorptivity",
+          "line": 43,
+          "text": "call evaluate_sorptivity_rate(sorp_request,sorp)"
+        }
+      ]
+    },
+    {
+      "id": "sorptivity",
+      "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+      "git_blob": "add647d2f4bc3dd480fa18adf8c2d78f30a5ace1",
+      "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d",
+      "anchors": [
+        {
+          "needle": "integer :: swmbf = 1",
+          "line": 14,
+          "text": "integer :: swmbf = 1"
+        },
+        {
+          "needle": "request%sorptivity_max(ic)",
+          "line": 133,
+          "text": "sorp_seed = request%sorptivity_max(ic) * &"
+        },
+        {
+          "needle": "request%sorptivity_alpha(ic)",
+          "line": 135,
+          "text": "(request%theta_s(ic)-request%theta_r(ic)))**request%sorptivity_alpha(ic)"
+        }
+      ]
+    },
+    {
+      "id": "native_standard",
+      "path": "src/adapter/mod_fmr_macropore_standard_restart_file.f90",
+      "git_blob": "4bf88c7290e0d9cfc39454fa9d9ea1663615e6ac",
+      "sha256": "81725f9c9eeba6fc66a37f0441eccea8f2a95aba38128e27173d350306717806",
+      "anchors": [
+        {
+          "needle": "subroutine read_fmr_macropore_standard_restart",
+          "line": 29,
+          "text": "subroutine read_fmr_macropore_standard_restart(path,column,template,parameter_id,config,owner,status)"
+        },
+        {
+          "needle": "read_fmr_macropore_container",
+          "line": 9,
+          "text": "use mod_fmr_macropore_restart_container,only:write_fmr_macropore_container,read_fmr_macropore_container, &"
+        }
+      ]
+    },
+    {
+      "id": "native_surface",
+      "path": "src/adapter/mod_fmr_macropore_surface_restart_file.f90",
+      "git_blob": "dc33b1bcba1d38a6338623029a57f60701da5116",
+      "sha256": "dc91053dd832318c2ea1193296b37d088f8718cd8bbf54a47542c539f1c86200",
+      "anchors": [
+        {
+          "needle": "read_fmr_certified_macropore_surface_restart",
+          "line": 16,
+          "text": "public::write_fmr_certified_macropore_surface_restart,read_fmr_certified_macropore_surface_restart"
+        }
+      ]
+    },
+    {
+      "id": "redistribution_evidence",
+      "path": "tests/macro_core/package_hydraulic_wall.py",
+      "git_blob": "12e1470fe847661a65fa6e5d8b3afbc61f4cab43",
+      "sha256": "edb3aadc1f100b1cca704d3dcc210de8706d016c66feb4df72102b80647e9180",
+      "anchors": [
+        {
+          "needle": "Derivative availability refused",
+          "line": 30,
+          "text": "receipt=dict(scope='Explicit v5 component/interface/selected production applications and authentic original first day only. Transferred old refusal is a separate interface role; original day0 trajectory is not transfer-seeded. No full481, dual-host v5, or canonical admission claim.',physical_operator='hydraulic-potential-wall-v5',original_parameter_id=509801,statistics=statistics,archive=storage['archive'],archive_sha256=storage['sha256'],actual_frozen_full_rate_stock_tangent_maximum_error=1.443588e-10,active_cross_domain_redistribution='Derivative availability refused; no qualification of that missing coupling.',MACRO_CORE_READY=False,canonical_admitted=False,full_macro_goal_achieved=False)"
+        }
+      ]
+    }
+  ],
+  "native_model_calls": 0,
+  "compiler_calls": 0,
+  "historical_functional_denominator": "UNKNOWN_OUTSIDE_ENUMERATED_READER_AND_INTERACTION_SCOPE"
+}

@@ -1,0 +1,192 @@
+{
+  "status": "ACTUAL_CANONICAL1404_BOUNDED_ORIGINAL_IMPLICIT_RIA12_MEANS_ADMISSION_VERIFIED",
+  "PR": 1820,
+  "actual_packaging_observer": "38b9cf1306d487d40988ef18e12e3d1143e95301",
+  "actual_merge": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "previous_canonical": "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
+  "ordered_parents": [
+    "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
+    "39f6db5aba659a64e4f2359f6c98a4e66525df1f"
+  ],
+  "qualified_candidate": "39f6db5aba659a64e4f2359f6c98a4e66525df1f",
+  "synthetic_merge": "1a409f038e4403a0c758a43c3ef9938753cf22b0",
+  "whole_tree": "a636040dde23a3ee08c3a668958ea15d9c77d676",
+  "actual_public_observations": {
+    "IMPLICIT_RIA12_MEANS22_CANDIDATE1_PUBLIC_V1": {
+      "actual_head": "39f6db5aba659a64e4f2359f6c98a4e66525df1f",
+      "seconds": 400.7802853998728,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 1952648,
+          "sha256": "ec068b217f0f15a87b631db7f0de561109be9eabb93d53c359daa474b353fe83"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_MEANS22_CANDIDATE1_PUBLICATION_V1": {
+      "actual_head": "39f6db5aba659a64e4f2359f6c98a4e66525df1f",
+      "seconds": 276.89657089998946,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_MEANS22_ACTUAL_MERGE1_PUBLIC_V1": {
+      "actual_head": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+      "seconds": 243.67415620014071,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 1952648,
+          "sha256": "bf65ff64f57e06bc0134a379c7de24b089661267a94ce3ee88a8ed327997a481"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "IMPLICIT_RIA12_MEANS22_ACTUAL_MERGE1_PUBLICATION_V1": {
+      "actual_head": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+      "seconds": 120.93508500000462,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "successful_PR_workflows": 15,
+  "successful_PR_checks": 29,
+  "skipped_PR_checks": 17,
+  "canonical_push_workflows_success": 4,
+  "original_terminal_PR_logs": 29,
+  "original_terminal_canonical_logs": 5,
+  "actual_committed_pushed_negatives": 4,
+  "coadmission": {
+    "contexts": 1404,
+    "short35_contexts": 1294,
+    "year367_contexts": 2,
+    "new_short_calendar_contexts": 12,
+    "new_frost_calendar_state_contexts": 28,
+    "new_frost_boundary_contexts": 24,
+    "new_frost_boundary_state_calendar_contexts": 44,
+    "reopened_parent_plate_contexts": 8,
+    "native_calendar_samples": 7122,
+    "exact_cold_windows": 4152,
+    "compiled_initialization_postimages": 375,
+    "current_unselected_dense_compiled_postimages": 4,
+    "current_bottom5_generated_compiled_postimages": 16,
+    "current_bottom5_object_comparisons": 432,
+    "previous_canonical": "574d6fa2952fde87cec6157cd7bf401f3a1e1ab8",
+    "new_frost_implicit_plate_contexts": 32,
+    "new_frost_implicit_plate_current_postimages": 16,
+    "new_frost_implicit_plate_object_comparisons": 468,
+    "new_frost_implicit_hys2_contexts": 48,
+    "requalified_implicit5_contexts": 16,
+    "new_frost_implicit_hys2_current_postimages": 32,
+    "new_frost_implicit_hys2_object_comparisons": 916,
+    "new_frost_undrained_contexts": 64,
+    "new_frost_undrained_year12_contexts": 16,
+    "new_frost_undrained_unchanged_drained_postimages": 32,
+    "new_frost_undrained_whole_object_comparisons": 932,
+    "new_frost_analytical_contexts": 48,
+    "new_frost_analytical_year12_contexts": 16,
+    "new_frost_analytical_model1_postimages": 32,
+    "new_frost_analytical_whole_object_comparisons": 848,
+    "new_frost_analytical_boundary_contexts": 64,
+    "new_frost_analytical_boundary_year12_contexts": 16,
+    "new_frost_analytical_boundary_unaffected_postimages": 32,
+    "new_frost_analytical_boundary_whole_object_comparisons": 808,
+    "new_implicit_analytical_hydraulic_state_contexts": 56,
+    "new_implicit_analytical_hydraulic_state_primary_days": 1960,
+    "new_implicit_analytical_hydraulic_state_compiled_refusals": 320,
+    "new_implicit_analytical_hydraulic_state_external_transactions": 56,
+    "new_implicit_analytical_hydraulic_state_unaffected_objects": 648,
+    "new_implicit_analytical_hydraulic_state_original_parent_postimages": 16,
+    "new_closed_gardner_state_contexts": 68,
+    "new_closed_gardner_state_primary_days": 2380,
+    "new_closed_gardner_state_compiled_refusals": 1140,
+    "new_closed_gardner_state_external_transactions": 68,
+    "new_closed_implicit_state_contexts": 56,
+    "new_closed_implicit_state_primary_days": 1960,
+    "new_closed_implicit_state_compiled_refusals": 1608,
+    "new_closed_implicit_state_external_transactions": 56,
+    "new_closed_default_calendar_contexts": 20,
+    "new_closed_default_calendar_primary_days": 700,
+    "new_closed_default_calendar_compiled_refusals": 584,
+    "new_closed_default_calendar_external_transactions": 20,
+    "new_closed_initialization_contexts": 20,
+    "new_closed_initialization_primary_days": 700,
+    "new_closed_initialization_compiled_refusals": 584,
+    "new_closed_initialization_external_transactions": 20,
+    "new_closed_joint_history_contexts": 24,
+    "new_closed_joint_history_primary_days": 840,
+    "new_closed_joint_history_compiled_refusals": 744,
+    "new_closed_joint_history_external_transactions": 24,
+    "new_corrected_original_TSPACK_contexts": 8,
+    "new_corrected_original_TSPACK_primary_days": 8768,
+    "new_corrected_original_TSPACK_cold_windows": 32,
+    "new_implicit_tabular_contexts": 8,
+    "new_implicit_tabular_primary_days": 8768,
+    "new_implicit_tabular_exact_cold_windows": 32,
+    "new_implicit_RIA12_contexts": 16,
+    "new_implicit_RIA12_primary_days": 560,
+    "new_implicit_RIA12_exact_cold_windows": 48,
+    "new_implicit_RIA12_native_positives": 16,
+    "new_implicit_RIA12_compiled_native_refusals": 320,
+    "new_implicit_RIA12_transactions": 16,
+    "new_implicit_RIA12_NoHeat_contexts": 64,
+    "new_implicit_RIA12_NoHeat_primary_days": 2240,
+    "new_implicit_RIA12_NoHeat_exact_cold_windows": 192,
+    "new_implicit_RIA12_NoHeat_native_positives": 64,
+    "new_implicit_RIA12_NoHeat_compiled_native_refusals": 1280,
+    "new_implicit_RIA12_NoHeat_transactions": 64,
+    "new_implicit_RIA12_means_contexts": 240,
+    "new_implicit_RIA12_means_primary_days": 8400,
+    "new_implicit_RIA12_means_exact_cold_windows": 720,
+    "new_implicit_RIA12_means_native_positives": 240,
+    "new_implicit_RIA12_means_compiled_native_refusals": 4800,
+    "new_implicit_RIA12_means_transactions": 240,
+    "new_implicit_RIA12_means_native_samples": 2640
+  },
+  "new_contexts": 240,
+  "new_primary_days": 8400,
+  "new_exact_cold_windows": 720,
+  "new_native_own_positives": 240,
+  "new_compiled_native_refusals": 4800,
+  "new_public_transactions": 240,
+  "scope": "Original all12 means2..6 NoHeat eight boundary/drainage/wet surfaces and numerical heat/Snow four primary1/6 surfaces; Windows/Ubuntu O0/O2 original35. Explicit paired precision on NoHeat wet-primary and explicit existing event closure on Snow/CDE mean6.",
+  "family_specific_water_CDE_limits_unchanged": true,
+  "thermal_global_water_limit_not_invented": true,
+  "original_default_day7_refusals_preserved": 2,
+  "original_build_preflight_refusals_preserved": 4,
+  "automatic_fallback": false,
+  "old_BUILD_or_scientific_identities_rebound": false,
+  "canonical_admission": true,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_counts": "UNKNOWN",
+  "global_gap_counts": "UNKNOWN",
+  "fixed_RC3_changed": false,
+  "macro_work_touched": false,
+  "admission_archive": {
+    "file": "IMPLICIT_RIA12_MEANS22_ADMISSION_RAW_V1.zip",
+    "bytes": 6858086,
+    "sha256": "da2370aa70723b5428a55cb34bd8048a6be63f42f5d8380305435324172b8401"
+  },
+  "next_functional_batch": "Original RIA12 active HeatOn/Vapor constitutive derivatives, immutable flags and temperature-cache native/rollback composition; coefficient-table input/legacy derivative and tillage/reconsolidation remain separate open questions"
+}

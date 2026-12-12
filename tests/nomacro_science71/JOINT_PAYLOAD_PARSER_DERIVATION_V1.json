@@ -1,0 +1,17 @@
+{
+  "predecessor": "tests/nomacro_science71/read_joint.py",
+  "predecessor_source_sha256": "5a7383ba6b6671d6f3f030da5a294120026ede5e1a5c8c413a3880b1adaaa799",
+  "critical_original_section_sha256": "5985cc2cae191e33ce6aa257e87a5cec96f3354c654d8c133c728a849186bbf6",
+  "changes": [
+    {
+      "before": "(directory/'model_N2.stdout').read_text().splitlines()",
+      "after": "payloads[2].decode().splitlines()"
+    },
+    {
+      "before": "(directory/'model_N4.stdout').read_text().splitlines()",
+      "after": "payloads[4].decode().splitlines()"
+    }
+  ],
+  "all_numeric_assertions_and_budgets_literal": true,
+  "purpose": "Read completed original N2 and actual completed original-binary N4 probe logs under distinct explicit producer envelopes; never fabricate a successful BUILD or reclassify the failed original N4 process."
+}

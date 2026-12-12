@@ -1,0 +1,114 @@
+{
+  "core_data": "a77f85171066d75ca53c90da80a26b83e829ffc1",
+  "pre_admission_audit": "45ce11eda29cdd8d3c6b5c024fa25207d2794c77",
+  "final_audit": "081684180aba5111f1774c975b80159bcddf19a8",
+  "core_archive": "integration/nomacro-energy08/RAW/ENERGY08_LOCAL_RAW_V1.zip",
+  "core_archive_sha256": "af0898d384756b6616f417f420586c47f0007b1472c01294f174c90baa9b3293",
+  "final_archive": "integration/nomacro-energy08/AUDIT/ENERGY08_FINAL_ADMISSION_RAW_V1.zip",
+  "final_archive_sha256": "82b9750569d9d1f3e2d31234a259e8d978e4f96a473e6d03925c0e3afb475632",
+  "all_actual_Git_bytes_read_back": true,
+  "original_HTTP_science_archives": [
+    {
+      "id": 16073494410,
+      "digest": "90cd65ca78c8568ce3f626fd76a4bc8b01691010778bb273e1e311c874c175f9",
+      "name": "energy08-windows-2022-O2-0061c3a656bbf535550aafb36e84460e6d12c15a"
+    },
+    {
+      "id": 16074553333,
+      "digest": "df6cfc9a3f1f892958a1926993cf1cecc9c8c03ac30aa5aabe8b20cc962ed20f",
+      "name": "energy08-windows-2022-O0-0061c3a656bbf535550aafb36e84460e6d12c15a"
+    },
+    {
+      "id": 16075627388,
+      "digest": "48cf5a16209fdce706adfb7ed6bebdeec65ff1d29ddc4fbbc4d27f1e9681ca9c",
+      "name": "energy08-ubuntu-26.04-O0-0061c3a656bbf535550aafb36e84460e6d12c15a"
+    },
+    {
+      "id": 16076076067,
+      "digest": "19612a599fb09917091384b7eff0305c394dbbea7cdd6a8578200511a790cb2c",
+      "name": "energy08-ubuntu-26.04-O2-0061c3a656bbf535550aafb36e84460e6d12c15a"
+    }
+  ],
+  "original_HTTP_FCI_archives": [
+    {
+      "artifact_id": 16077233594,
+      "sha256": "f5d3a195acca84fe8cb44082f0bc21bb7882f789922eeef95cd70f4a3fe6294b",
+      "bytes": 4050,
+      "actual_owner_head": "54e872522a0d186013959c24ecffb511f3432a36",
+      "actual_owner_tree": "6b8093c61155c271db3b481a71d5fecd28875187"
+    },
+    {
+      "artifact_id": 16077923505,
+      "sha256": "2bb7e81810fd0f8d3f67383d4bc987b4995c9fedc08e28008879baab05a591ad",
+      "bytes": 4050,
+      "actual_owner_head": "2739b34b1240f093c4068bd11326f6f8c0fb9103",
+      "actual_owner_tree": "6b8093c61155c271db3b481a71d5fecd28875187"
+    },
+    {
+      "artifact_id": 16081009708,
+      "sha256": "f43098dbb0576de2bbf25082ffe7675ace75bcda8815e8c3ff7f82496cbbfe1e",
+      "bytes": 4375,
+      "actual_owner_head": "31b6ca978461e81b38fe3d2b9e83b50684c2ce5f",
+      "actual_owner_tree": "54fda27872dd5d52b4e5c7958184a5aaa7b8ae9b"
+    },
+    {
+      "artifact_id": 16083641620,
+      "sha256": "b0cce703e17c307ead2674e89f029d2b2adf9c2dc5ed0b3acade22fbdd3b7454",
+      "bytes": 4375,
+      "actual_owner_head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "actual_owner_tree": "54fda27872dd5d52b4e5c7958184a5aaa7b8ae9b"
+    }
+  ],
+  "native_original_job_logs": [
+    {
+      "job": 146807699967,
+      "run": 47870313918,
+      "actual_source": "31b6ca978461e81b38fe3d2b9e83b50684c2ce5f"
+    },
+    {
+      "job": 146815634082,
+      "run": 47872559525,
+      "actual_source": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5"
+    }
+  ],
+  "decoded_native_logs_not_claimed_raw_HTTP": true,
+  "final_actual_M_runs": [
+    {
+      "id": 47872559516,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47872559525,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47872559623,
+      "name": "F-CI canonical qualification",
+      "head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47872559620,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47872559727,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "head": "29b89e0493abfb2570f58b9fbe463dbc5b64e2f5",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "unselected_and_superseded_roles_preserved_not_PASS": true,
+  "previous_science07": "fffd066361d6cd2621e82354d119f16c286803f3"
+}

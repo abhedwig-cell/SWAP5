@@ -1,0 +1,39 @@
+{
+  "status": "ORIGINAL_WATER_OUTPUT_ABSENT_INACTIVE_SELECTOR_AND_EXPLICIT_REFUSAL_UNIT_PASS",
+  "cases": [
+    {
+      "case": "absent",
+      "accepted": true,
+      "reason": null,
+      "input_sha256": "2f21cc9d269b435a9b20d1072bce6433b945946cd72ebebd5285c67acb2ab196"
+    },
+    {
+      "case": "explicit-zero",
+      "accepted": true,
+      "reason": null,
+      "input_sha256": "41b0fdfc70f3749df6823e3ff6af23946d3465e387ca189920d45b2e9e656ee2"
+    },
+    {
+      "case": "explicit-one",
+      "accepted": false,
+      "reason": "Original output pilot currently excludes SWBR",
+      "input_sha256": "3545dfc869ac1461e9f1dd0634828191196ac45f63e7a873ab662ee809c2cd97"
+    },
+    {
+      "case": "ambiguous",
+      "accepted": false,
+      "reason": "Ambiguous/noninteger process selector: SWBR",
+      "input_sha256": "60d035543a2c633742c6dcb6c09b81817514ccad376ad476eac4471b5ea28c94"
+    },
+    {
+      "case": "malformed",
+      "accepted": false,
+      "reason": "Ambiguous/noninteger process selector: SWBR",
+      "input_sha256": "70c8d124f67861bd64c5f600923d4f40a6d25311d42324ee91c7faa32b6ceb5d"
+    }
+  ],
+  "original_input_unchanged": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "scope": "Output-selector consumer unit checks, not physical qualification"
+}

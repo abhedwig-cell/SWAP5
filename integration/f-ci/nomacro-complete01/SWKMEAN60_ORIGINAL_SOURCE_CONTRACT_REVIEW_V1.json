@@ -1,0 +1,36 @@
+{
+  "role": "PROSPECTIVE_ORIGINAL_MEAN7_SOURCE_CONTRACT_REVIEW_NOT_TEST_SELECTION_OR_QUALIFICATION",
+  "actual_observer": "75ad0f492b346fce8916de679dd24eb29bfb71f9",
+  "candidate59": "3d7197946d7cfb144a106515812d4f7677b90f50",
+  "original_files": {
+    "MOD_Kavg_Szym.f90": {
+      "raw_sha256": "8fbde60630f9af3c49daaf0c07d1ff3c763c730e107e515d3c00ae5f70980a91",
+      "LF_sha256": "9c0dc1115bab0645337d7e60cd9de59eb5f28f7bb19faa8a0c0acf2261cfedc5",
+      "bytes": 5818
+    },
+    "functions.f90": {
+      "raw_sha256": "b32dee127747e619cb92965d0473173ec7fd93c56128a0dbd5ebf5942c300527",
+      "LF_sha256": "c33ee3145daf0f0276448433090128104890d2bf5f71d79146d98639e524a661",
+      "bytes": 10557
+    },
+    "readswap.f90": {
+      "raw_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+      "LF_sha256": "e6fc217798d3f0424641c61b92fb8831fcdeb78c19670def00695b82ab8e80fe",
+      "bytes": 61300
+    }
+  },
+  "findings": [
+    "Original initialization fixes profile1 and reads Kavg_Szymkiewicz_0001_<numnod4digits>.unf, five unformatted sequential records: five integer header fields, per-node layer integers, dz doubles, head-axis doubles, and full boundary/top/bottom conductivity matrix.",
+    "Original header checks profile, node count, final layer count, all layer assignments, and dz with1e-6 tolerance. The retained original numerical tolerance is not permission to change native input identity.",
+    "Original static module owns numh/iLogh81/hvalues/K_Szym saved allocations. New input custody, fresh-process initialization, complete native state and cold continuation must account explicitly for this immutable lookup owner; water-state evidence alone is insufficient.",
+    "Ordinary branch uses locate, specialized iLogh81 uses the original piecewise index formula. Both clamp cell indices but preserve bilinear interpolation/extrapolation weights, which are linear in actual head values, not log10(head).",
+    "Function hcomean calls sub_Kavg_Szym with iboundary; the module increments boundary by1. Its matrix read nested-loop order must be verified independently of Fortran in-memory array ordering.",
+    "Explicit-only SWKMEAN7 is original-valid. Original SWKIMPL1 plus SWKMEAN7 is forbidden; no derivative, implicit campaign, or missing-function claim is justified.",
+    "Current project adapters and external-coefficient55 selectors admit SWKMEAN1..6 only; no source or guard has been changed by this review.",
+    "User permits labelled synthetic software fixtures. Any future matrix fixture must state its formula and byte format explicitly; it is not recovered historical field calibration."
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false,
+  "excluded_tillage9_model_selections": 0
+}

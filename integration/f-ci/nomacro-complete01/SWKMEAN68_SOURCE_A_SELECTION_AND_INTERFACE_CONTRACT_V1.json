@@ -1,0 +1,70 @@
+{
+  "status": "SNOW_CROP68_SOURCE_A_SELECTED_BEFORE_EXECUTION_B_C_NOT_YET_SELECTED",
+  "actual_source_read": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623",
+  "audit": "978f4a6a472511a1e02c508e8b7febfb6b619169",
+  "source_pins": {
+    "app/hybrid_water/mean7_crop63.py": "ea135a300be417b6512f89f42a261f638f65455fd610ffb2bb686927de3785c4",
+    "app/hybrid_water/mean7_crop_boundary66.py": "40af284ff80b4594ba98a40ec600f2d14a18d805ac6d7ed43662e1c6450bfe1d",
+    "app/hybrid_water/mean7_snow67.py": "d2d6c7b881e1c98cda4daf43dbd527c6ea2955ce4dd38b81ba34b6acfb7efdf1",
+    "app/hybrid_water/mean7_thermal_boundary65.py": "a67c3aeea37ebdfb0432ea2578b18a22e420ea2ea3c248d4e183d3982d396ca2",
+    "app/hybrid_water/mean7_table60.py": "a8aa50cb24e893ba802aa28330611cd70b97dfa623fde3a649fec787def38535",
+    "app/hybrid_water/mean7_constituents61.py": "aeaef32d4412838ebe0b0799d4a84cf4aa63ae698297947eb98957a3d29cb7fc",
+    "app/hybrid_water/mean7_table60_native.py": "476d039811f9ed6ce8b148bd0aa474d6cb5a3f3b80aa7a2637549e32efc4ca14",
+    "app/hybrid_water/mean7_constituents61_native.py": "02e3f99c32a722240ab4e6d1eaa99811dc4b518931cf64ff00bed4fc54d09723",
+    "app/hybrid_water/snow_water_groundwater.py": "161220f22c7b1494492964228819462e34e6ae4315c6bf4d6d170b2347fab84e",
+    "app/hybrid_water/snow_water_groundwater_state.py": "b7d1dbffb493dde24593d337fc2049f2cae85d00e3c507438ecaec4c3763ddcb",
+    "app/hybrid_water/snow_water_groundwater_source_guard.py": "d033a909f7bd5cb35b7edebbf887c74e053092d5fb0469d4e66413048f145b35",
+    "app/hybrid_water/groundwater_history_native.py": "581fed1c8bf8b426d2362e63666aae0200848c8bc5006ab29e0f545d59024626"
+  },
+  "equation_delta": "None selected: retain original Snow, crop, root, heat, water and conservative CDE equations; explicit previously accepted WOFOST root-unit correction remains separately named.",
+  "parameter_delta": "Bound only Snow1 Frost0 crop1 simple/WOFOST, numerical heat2, ordinary original mean7 matrix, drainage1 groundwater1 water/conservative CDE. No new parameter coefficients.",
+  "state_owner": "Existing original Snow previous accepted thermal coefficients, managed crop/root/harvest, hydraulic and CDE owners; existing immutable mean7 footer appended after complete Snow parent.",
+  "cache_interface_risk": "Actual Snow top boundary consumes previous accepted HEACON/HEACAP/TETOP/TEBOT; crop/root event changes uptake and state. Full parent must be emitted, hashed and inverted before selector admission.",
+  "flux_units": "Unchanged original water cm and conservative CDE mg/cm2, existing signs; daily and every prefix guards each1e-10.",
+  "event_risk": "New joint accumulation-to-melt plus crop emergence/growth/harvest and future groundwater knot across own cold boundary. Measure activity; no presumed crop activation.",
+  "transaction_contract": "Existing reject/discard/replay/accept/disk cold recovery full-native and original output identity, no universal inner rollback claim.",
+  "A": {
+    "selected_for_future_persisted_factory": true,
+    "scope": "Four actual source-only means7 and2 parent controls; no compiler or model child allowed; whole generated Snow native parent and crop source reference identities distinct.",
+    "mean2_is_corrected_WOFOST_reference": false,
+    "source_driver": "tests/nomacro_drainage/mean7_snow_crop68_source_interfaces.py",
+    "input_factory": "tests/nomacro_drainage/mean7_snow_crop68_inputs.py",
+    "expected_seconds": "UNKNOWN; existing source-only emitter measured below300s per selected context; no compiler or model selection.",
+    "expected_preimage": "Four original mean2 complete Snow native parents emit; four mean7 crop+Snow selections may refuse before compiler. Actual outcomes retained."
+  },
+  "B": {
+    "selected": false,
+    "required_before_qualification": true,
+    "scope": "Joint Snow/crop/root/thermal/hydraulic/CDE state and cache interaction; full-native cold window crossing next melt/harvest/groundwater event; pointwise laws and unchanged budgets."
+  },
+  "C": {
+    "selected": false,
+    "scope": "Only representative new full composition on exact persisted postimage after Windows focused B; no rerun of old67/66 periods."
+  },
+  "invariants": [
+    3,
+    4,
+    7,
+    13,
+    21,
+    23,
+    25,
+    27,
+    30
+  ],
+  "primary_model_periods_selected": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+  "global_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "global_scientific_equivalence": "NOT_QUALIFIED",
+  "canonical_admission": false,
+  "prospective_event_observer_design": {
+    "selected": false,
+    "reason": "Original66 crop oracle assumes active DVS at day2 in warm fixture. New cold Snow forcing can delay growth. Do not copy that old activity claim or weaken it silently.",
+    "required_observation": "Measure pre-harvest positive growth, uptake, root distribution and temperature on actual warm melt day3 as well as native days1/2/4; retain dormant cold day2 as its actual role. Own cold2to4 must cross melt, groundwater knot and harvest.",
+    "new_native_readonly_observations_per_context": 4,
+    "old_qualified_periods_reexecuted": 0
+  },
+  "source_base": "14f4a0ab91e34e354c57b86932c3b9e3f6cba53a"
+}

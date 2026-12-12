@@ -1,0 +1,24 @@
+{
+  "role": "ORIGINAL_GROWTH_START_CAUSAL_READ_ONLY_NOT_NEW_MODEL_EVIDENCE",
+  "weather_sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf",
+  "crop_sha256": "d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616",
+  "original_source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_wofost_member_sha256": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b",
+  "rule": "SWTSUM=1: dtsum=max(0,tav); growth enabled when tsum+dtsum>=200; tsum+=dtsum*delt",
+  "rows": [
+    {
+      "date": "1980-04-04",
+      "day": 35,
+      "temperature_sum": 172.9,
+      "previous": 167.15
+    },
+    {
+      "date": "1980-04-09",
+      "day": 40,
+      "temperature_sum": 202.20000000000002,
+      "previous": 196.85000000000002
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0
+}

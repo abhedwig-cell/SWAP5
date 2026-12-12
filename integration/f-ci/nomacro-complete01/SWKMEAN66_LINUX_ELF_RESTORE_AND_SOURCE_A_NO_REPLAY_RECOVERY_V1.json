@@ -1,0 +1,62 @@
+{
+  "status": "EXACT_ORIGINAL_LINUX_ELF_OWNER_EXECUTE_RESTORATION_AND_UNCHANGED_SOURCE_A_REUSE_SELECTED",
+  "actual_retained_data": "ac6747a0fbabcb74a5796f11b440c70bb3081ada",
+  "optimizations": {
+    "O2": {
+      "stem": "SWKMEAN66_UBUNTU_O2_ORIGINAL_C3_RESTORE_PERMISSION_ARTIFACT_V3",
+      "archive_sha256": "b2b1efac8fc4de9a8da807804e9d2ca16319c7ce0fe10a2c4d9c4bd8bad04e3a",
+      "actual_source_A_sha256": "62b7e2abbd588469249181d1f392b2c5eeaf5e89e2038a6ef95957cedf5f9578",
+      "actual_original_source_A": "0665a71946f0a61c350699899e22b96ba103f3db",
+      "actual_PREPARED_sha256": "439cf7c71aa2fd8ccf780c68b27ba0ba6125708acb146787d5536ee61eb16394",
+      "original_failed_feedback_sha256": "d7cf9dcbd134b8a173bf9420921b81f822fa039e604dfd705380d5cfa7098bec",
+      "original_verified_ELF_programs": [
+        {
+          "name": "day_kernel",
+          "sha256": "7c64c94cea2c9ad4dfce3675ae5476cd233e402e1b3b350ea0388ccd03e911da",
+          "original_zip_external_unix_mode": "0o644"
+        },
+        {
+          "name": "day_donor",
+          "sha256": "4ac83a2744ad7d43a6b9a4f502cee9d53a01ba1a2d549d5f9331756b29c009ae",
+          "original_zip_external_unix_mode": "0o644"
+        }
+      ],
+      "new_primary_days": 0,
+      "new_completed_cold_windows": 0
+    },
+    "O0": {
+      "stem": "SWKMEAN66_UBUNTU_O0_ORIGINAL_C3_RESTORE_PERMISSION_ARTIFACT_V3",
+      "archive_sha256": "c22c8ae823dd3f9265a3613b7024b8d67f0efa75a86778214e1efa4b1dc46e63",
+      "actual_source_A_sha256": "c80b427f22eb4bbfdc602dc7d2b6aad3d2d49efd3f751d15158010f700cea9fa",
+      "actual_original_source_A": "0665a71946f0a61c350699899e22b96ba103f3db",
+      "actual_PREPARED_sha256": "a98f0fd9b6f7533250ef5fa5b722a71215d86479abd641c8a107da84f5016a18",
+      "original_failed_feedback_sha256": "7f8757393887d5538beda8d5f19a31d5f14b10614eddca934928b0395a6cbe10",
+      "original_verified_ELF_programs": [
+        {
+          "name": "day_kernel",
+          "sha256": "d7d19c847002342dd650fb16997692457320c55ebc74b788e8eaca00983b2b23",
+          "original_zip_external_unix_mode": "0o644"
+        },
+        {
+          "name": "day_donor",
+          "sha256": "1ccb3812f66bd5d4082955be174b297407f90b1c78498505509dd10e50970dad",
+          "original_zip_external_unix_mode": "0o644"
+        }
+      ],
+      "new_primary_days": 0,
+      "new_completed_cold_windows": 0
+    }
+  },
+  "original_failure_source": "0665a71946f0a61c350699899e22b96ba103f3db",
+  "program_scope": [
+    "day_kernel",
+    "day_donor"
+  ],
+  "program_verification": "Original BUILD executable SHA256 and ELF64 little-endian magic before and after restoring only owner-execute on reconstructed temporary files.",
+  "original_program_SOURCE_BUILD_and_native_bytes_changed": false,
+  "physics_or_conservation_limits_changed": false,
+  "old_primary_periods_selected_for_reexecution": 0,
+  "source_A_reexecution_when_exact_provider_and_production_unchanged": 0,
+  "Windows_working_source_or_HEAD_changed": false,
+  "canonical_admission": false
+}

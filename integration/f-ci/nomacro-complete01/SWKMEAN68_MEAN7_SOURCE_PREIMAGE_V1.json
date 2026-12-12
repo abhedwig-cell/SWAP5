@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_SELECTED_BOUNDARY_SOURCE_INTERFACE_OUTCOMES_RETAINED_NOT_RUNTIME_QUALIFIED",
+  "actual_source": "d2e7acfbd3bf60da8047beaf1f193017061cc3db",
+  "actual_manifest_sha256": "bc3212ae895ca24df3669cdca1e88ed7e70fcca6b2b1242e14e2a8d01d26314c",
+  "source_only_mean2_baseline": false,
+  "selected_source_contexts": 4,
+  "contexts": [
+    {
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-source",
+      "bottom": 1,
+      "kind": "water",
+      "crop": "simple",
+      "crop_type": 1,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Outside bounded mean7 crop/lower-boundary66 composition",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 88, in inspect\n    mean7=mean61 if mean61 is not None else describe_mean7(directory,selected,original_output)\n                                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_table60.py\", line 160, in describe\n    crop63=crop_selection(directory,selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop63.py\", line 16, in selection\n    composed=crop_boundary_domain(selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop_boundary66.py\", line 10, in boundary_domain\n    if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop/lower-boundary66 composition')\n                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Outside bounded mean7 crop/lower-boundary66 composition\n",
+      "seconds": 0.023573600221425295
+    },
+    {
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-source",
+      "bottom": 1,
+      "kind": "water",
+      "crop": "wofost",
+      "crop_type": 2,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Outside bounded mean7 crop/lower-boundary66 composition",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 88, in inspect\n    mean7=mean61 if mean61 is not None else describe_mean7(directory,selected,original_output)\n                                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_table60.py\", line 160, in describe\n    crop63=crop_selection(directory,selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop63.py\", line 16, in selection\n    composed=crop_boundary_domain(selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop_boundary66.py\", line 10, in boundary_domain\n    if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop/lower-boundary66 composition')\n                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Outside bounded mean7 crop/lower-boundary66 composition\n",
+      "seconds": 0.006206599995493889
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-source",
+      "bottom": 1,
+      "kind": "conservative-cde",
+      "crop": "simple",
+      "crop_type": 1,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Outside bounded mean7 crop/lower-boundary66 composition",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 87, in inspect\n    mean61=describe_mean61(directory,selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_constituents61.py\", line 14, in describe\n    crop63=crop_selection(directory,s,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop63.py\", line 16, in selection\n    composed=crop_boundary_domain(selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop_boundary66.py\", line 10, in boundary_domain\n    if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop/lower-boundary66 composition')\n                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Outside bounded mean7 crop/lower-boundary66 composition\n",
+      "seconds": 0.005535100121051073
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-source",
+      "bottom": 1,
+      "kind": "conservative-cde",
+      "crop": "wofost",
+      "crop_type": 2,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Outside bounded mean7 crop/lower-boundary66 composition",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 87, in inspect\n    mean61=describe_mean61(directory,selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_constituents61.py\", line 14, in describe\n    crop63=crop_selection(directory,s,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop63.py\", line 16, in selection\n    composed=crop_boundary_domain(selected,original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\mean7_crop_boundary66.py\", line 10, in boundary_domain\n    if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop/lower-boundary66 composition')\n                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Outside bounded mean7 crop/lower-boundary66 composition\n",
+      "seconds": 0.0058281999081373215
+    }
+  ],
+  "blocked_calls": [],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false,
+  "emitted": 0,
+  "refused": 4
+}

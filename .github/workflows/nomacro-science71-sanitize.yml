@@ -1,0 +1,47 @@
+name: NOMACRO SCIENCE71 bounded N4 memory diagnostic
+on:
+  push:
+    branches: [codex/nomacro-science71-surface-storage-energy]
+    paths: [tests/nomacro_science71/SELECT_SANITIZE_N4_V1.json]
+permissions:
+  contents: read
+concurrency:
+  group: science71-sanitize-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  linux-memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science71-sanitize.yml
+            /app/hybrid_water/fortran_build.py
+            /app/hybrid_water/source_identity.py
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/nomacro_science71/
+            /integration/nomacro-science71/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Retained baseline and unchanged fixture identity
+        run: git fetch --no-tags --filter=blob:none origin 392723bf2973d6a72c8fe9c3d1bf4e4621d4551e aec3288487b246f50326fd9a215cd31c35a5a7a0 56a4e7c9ae94882f5903ad08a083f2473eddfb9d
+      - name: One mixed O2 O0 N4 process with full address instrumentation
+        run: python -B tests/nomacro_science71/sanitize_n4.py --resume-compiler-capsule --mixed-last-four --output "${{ runner.temp }}/science71-sanitize"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE71-SANITIZE-linux-MIXED-O2-O0-ASAN-N4
+          path: ${{ runner.temp }}/science71-sanitize
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

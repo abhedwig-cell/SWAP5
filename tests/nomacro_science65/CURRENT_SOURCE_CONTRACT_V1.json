@@ -1,0 +1,279 @@
+{
+  "baseline": "a77385e17a9a30e57cb3c63fff2516af19e13270",
+  "scope": "Fixed context origins and shared exterior history V2: actual Reference warm N2 full exterior/local energy, real water/late heat refusals, twelve full native attempts/afterimages per route and own cold. Original V1 positives and coherent-history counterexample retain their roles.",
+  "shared_inverse_insertions": {
+    ".github/workflows/fci-canonical.yml": [
+      "if [[ -f tests/nomacro_science65/verify.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B tests/nomacro_science65/verify.py --output \"$RUNNER_TEMP/modular-feedback/nomacro-science65.json\"\n          el",
+      "            ${{ runner.temp }}/modular-feedback/nomacro-science65.json\n"
+    ],
+    "tests/nomacro_drainage/frost_publication_scope.py": [
+      "    if (Path(__file__).resolve().parents[2]/'tests/nomacro_science65/verify.py').exists():\n        import importlib.util\n        path=Path(__file__).resolve().parents[2]/'tests/nomacro_science65/verify.py'\n        spec=importlib.util.spec_from_file_location('science65_actual_current_scope',path)\n        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)\n        return owner.publication_dependencies_unchanged()\n"
+    ],
+    ".github/workflows/joint-rc1-admission.yml": [
+      "if Path('tests/nomacro_science65/verify.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science65/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science65/verify.py','--output',str(out/'RESULT.json')]]\n          el"
+    ],
+    ".github/workflows/fci96-fross12-postimage-preservation.yml": [
+      "if [[ -f tests/nomacro_science65/verify.py ]]; then\n            python3 -B tests/nomacro_science65/unchanged_fross.py --output \"$RUNNER_TEMP/science65-fross-source.json\"\n          el"
+    ]
+  },
+  "immutable_scientific_actor": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+  "immutable_independent_reader": "501fb9938d9aac65014afb15f49085b6c0a6c9ed",
+  "immutable_current_dependencies": {
+    ".github/workflows/nomacro-science65-joint.yml": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "58b28b601c9cfa1a7a13bdc2dfc24a306f4fcd644c77dcd792359e4588a9723f"
+    },
+    "app/solute_column/link_context.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "418ab24436bc529eeafd4402d827935ccd6ee6a69426e60b99e9d1bda79bb811"
+    },
+    "integration/nomacro-science65/LOCAL_JOINT_CUSTODY.json": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "1414bf65cea4a8262966349cd1e2d854436f05e4f5e4a81939c003faae92db2e"
+    },
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b"
+    },
+    "src/adapter/mod_reference_richards_legacy_binding.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c"
+    },
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "7dbc502f8216c45b58a8d53ac3a15bdc60305f6fc3de634f0aebc096daf98db2"
+    },
+    "src/process/mod_atmosphere_phase_soil39.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "3c2232cf86379da10fef05b4804226380e70c9e5809b5f52090727e8f12f9ad4"
+    },
+    "src/process/mod_closed_soil_freezing57.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "aec100c5a513afad215cf6351c14d57f37d701d12b3f2a098a952f430a5f42a8"
+    },
+    "src/process/mod_joint_water_energy65.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "ffd3606f9ebcb213da0f012d3e696f2871a1905c5fb3ecb50614c40b2da73773"
+    },
+    "src/process/mod_linear_mixture_sensible_storage.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd"
+    },
+    "src/process/mod_open_water_phase33.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05"
+    },
+    "src/process/mod_phase_energy13.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479"
+    },
+    "src/process/mod_profile_gas_soil_energy62.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "6f95e825eb9a9b770c316716bffff4d191031f312a92a86f3ce562b444b8fdd4"
+    },
+    "src/process/mod_pure_water_phase31.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "b960ad8c443e9e9ef368a905624c959901c1625b4768aca4c3538ed2f480fb00"
+    },
+    "src/process/mod_restricted_surface_evaporation.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+    },
+    "src/process/mod_soil_energy08.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334"
+    },
+    "src/process/mod_soil_phase_inventory_binding56.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "f07b5e4da275391eb2a161c9201652e68b03344b81d61a7488e6eed1d3413403"
+    },
+    "src/process/mod_surface_gas_energy63.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd"
+    },
+    "src/process/mod_water_energy_packet65.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "2b4c72c04661b4837a7116f50fa8982005413b3a07a92e1219132571942345a0"
+    },
+    "src/runtime/mod_a23bu_worker_execution_context.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "3bba0d4c16685c6af91e84285d1c296c396c72fcf91978c412ca1ca1d6a8270f"
+    },
+    "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "40ed0f09d7ab29007cb89008c9e95d9b8dee2be882972775a8385798ebffe55b"
+    },
+    "src/solver/mod_b110_default_mvg_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+    },
+    "src/solver/mod_b110_direct_retention_core.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "6bdc5210911803a9b36e41b38aa706c92b8cab3e30ca797cc6d6be2586153336"
+    },
+    "src/solver/mod_b110_direct_retention_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "fd2d6134778af5f20c5815fc7a6a6addb7fcf850ab73f48a32df714029cac0b9"
+    },
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "e622d52f8edd35cd50e1235226e52570c9be0e8e345c632b6b8f2e00a6fbcfcf"
+    },
+    "src/solver/mod_b110_root_sink_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "7679dec5f23ea59ceabd3f5a1f7de65b30728b4ca6999dc33d499665acd0cd2e"
+    },
+    "src/solver/mod_b110_source_sink_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d"
+    },
+    "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "83fac9a3f6bbae7f097b9f0d72d018b3d8d50553a8325f5a3f7b7f1d86f7e9e8"
+    },
+    "src/solver/mod_reference_linear_solver.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33"
+    },
+    "src/solver/mod_reference_richards_state_binding.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "11609ee59a2f1a888c408c611a54b773f931bb5e0b5c46bd3ebb4a016bcf32d2"
+    },
+    "src/solver/mod_reference_richards_temporal_indicator.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "68b4956d9bf2f2e52ac2623b5f64ce2c0285e8ed7121ca6752212b79e0a72f2a"
+    },
+    "src/solver/mod_reference_richards_workspace.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e"
+    },
+    "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "5aa7639b9205c14af72242900de4aa7ba9a83474dd783e2c07560f1f41abb810"
+    },
+    "src/solver/mod_soil_water_solver_contract.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712"
+    },
+    "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "dbd8e777ed74724ae827c655ec3bc5e63aa6ff2f06e0186bfaae0a7190586e6f"
+    },
+    "tests/nomacro_energy13/driver.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "872514b07513e03b4bfcf4a415502be74ad15ef96a71bb088b361dee4fd20f0c"
+    },
+    "tests/nomacro_energy13/oracle.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "67dc2ef01f3de688204bff2efc9e9a06ca283c3bcd4ebf6bb54d574f9bfb9289"
+    },
+    "tests/nomacro_energy13/run.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "c499031c5e922937f37dccd535fde7a83b763b4269b18617992547e005cf0293"
+    },
+    "tests/nomacro_science57/packet.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "ad7d45015138b012ebb125ae1b3e08dc509e08712eb579a6c00fbf0873fe7e60"
+    },
+    "tests/nomacro_science58/read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "419d7cd233539b54b16224367a2c2325fd502e1e3daedf7be86261dbf90852cd"
+    },
+    "tests/nomacro_science59/read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "139b8df876187a79d92c44aa99dc9c20d51b8bf238db82c0022a9dc55b27c43b"
+    },
+    "tests/nomacro_science60/physics.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "05439add6f7c229ef04b4ee5e138a88b4964792f868df41e6df7d67b1b01ffc1"
+    },
+    "tests/nomacro_science60/read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "76a3e17a67692da0dd59a6564c0255723e78967062946bc89d465b1483c4af0c"
+    },
+    "tests/nomacro_science62/physics.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "a534b485bc776071ebf6379eabb88ff08d0fa9f69ec8ecc35299ed9031d8f866"
+    },
+    "tests/nomacro_science62/read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "bd81af398addd218b5789c56442a49820ee5591e7ec116a31e301fbfc1ffaf78"
+    },
+    "tests/nomacro_science63/physics.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "19853b5e70e781accb1c4cf7ba0a588324f4e433818206b0082a7b3c969c80fc"
+    },
+    "tests/nomacro_science63/read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "20b9ecc1a14309200501e67a2c0110c6b25fb7db151760c93bb67cae75fa7f0d"
+    },
+    "tests/nomacro_science63/surface_read.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "7694c2162aed2f06a815f3c3e49a6db27bf0d69c48943d15eb66fbd362507102"
+    },
+    "tests/nomacro_science65/JOINT_COMPILE_SOURCE_PATHS.json": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "2e44ac1999d6f484aa55cb059252d69561ecfb28cc53eb2c74e08139eb4dc708"
+    },
+    "tests/nomacro_science65/JOINT_READER_SOURCE_PATHS.json": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "93c664f5f24fc6aa5ec91bc2e6c547d4a77a6e5235e26d1fc37131f809a280e3"
+    },
+    "tests/nomacro_science65/SELECT_NATIVE_JOINT65.json": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "2472f03f2e584e18a767ea0710e74e3d4d7b27aa6eac911f5f79042250d1ccc2"
+    },
+    "tests/nomacro_science65/build_run.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "3afb7e6ab6fdc358d8b3b4d860dea3e138dade068e1891d50f04478684fdab43"
+    },
+    "tests/nomacro_science65/joint_driver65.f90": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "1342cc38b3b442cfb201d866d648bd2bee43dd71ecaf16ba2d7f4ff57728d5d5"
+    },
+    "tests/nomacro_science65/native_joint_run.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "49fe181c73b7b8af675136aff66b54bbf05e18248d85adfd13a39e56f0081928"
+    },
+    "tests/nomacro_science65/read_joint.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "27310a5e4ffa910e9b9399d2dd46c11d6e6cef6cb56a3ef9a7f4a614c5cee711"
+    },
+    "tests/nomacro_science65/read_joint_http.py": {
+      "source": "9bb1c454682348302b5182379bbd72c0973014f0",
+      "sha256": "444484ede2f1d0a89070811002bcfa729aae66d7ca969707c01f0450f8410c5b"
+    },
+    "tests/nomacro_science65/read_joint_v2.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "10417a800037e3903fd63f50627ac87e4eaa0e578ac64fe27792c0798393c910"
+    },
+    ".github/workflows/nomacro-science65-joint-v2.yml": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "b912c0233aca9c02daf8b513620fb20dcd1e6f92f700671936d67b0b00f47992"
+    },
+    "tests/nomacro_science65/native_joint_v2_run.py": {
+      "source": "0bedc39b2ae69c76668138f270751f4e44bdab47",
+      "sha256": "c713ba5e50a7a415e8532cadf42b5cd5d1ed3ff4c382211a22373622b5b8529f"
+    },
+    "tests/nomacro_science65/read_joint_v2_http.py": {
+      "source": "501fb9938d9aac65014afb15f49085b6c0a6c9ed",
+      "sha256": "57854d0b9adc0f6997ea2562bcec70c0872d9493898b76c6c83a6fc4742fa453"
+    },
+    "tests/nomacro_science65/FIXED_HISTORY_HTTP_READER_DERIVATION_V2.json": {
+      "source": "501fb9938d9aac65014afb15f49085b6c0a6c9ed",
+      "sha256": "123d238dd4380cf1113cf21f2bc51638b9943492c54c007a4c89db3f2d561571"
+    }
+  },
+  "architecture_invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9
+  ],
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

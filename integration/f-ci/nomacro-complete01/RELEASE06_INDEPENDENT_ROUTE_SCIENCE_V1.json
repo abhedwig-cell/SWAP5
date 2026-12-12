@@ -1,0 +1,142 @@
+{
+  "status": "INDEPENDENT_DAILY_WATER_AND_SOLUTE_BALANCES_PASS_ORIGINAL_CONVERGENCE_DIAGNOSTICS_READ",
+  "cases": [
+    {
+      "application": "grass",
+      "days": 1827,
+      "actual_daily_rows_sha256": "9ab2e91de87e20d006a510cd382ad10cf3f315501d10ceea2c3e049fb383ffdf",
+      "independent_daily_water_max_cm": "1.2864840706112951E-13",
+      "independent_water_prefix_max_cm": "2.7180127241312951E-13",
+      "constituent_days": 0,
+      "independent_daily_solute_max_mg_cm2": "0",
+      "independent_solute_prefix_max_mg_cm2": "0",
+      "stronger_absolute_prefix_bound_claimed": false,
+      "original_convergence_diagnostics": {
+        "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+        "files": [
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-grass-full-v1\\kernel.stdout",
+            "sha256": "abed0304f7302fc7e680481cdeac2534c9993c1002e4159b5fc2f16e7d087f90"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-grass-full-v1\\original\\donor.stdout",
+            "sha256": "9fcb53113ce2646378e49cc772133d151832fae98eb388effd9a9fc2db8f5813"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-grass-full-v1\\original\\swap.log",
+            "sha256": "30cdc5cbd63289cb61a941481d757d7ca753dc291261444236fcf4504f5b856a"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-grass-full-v1\\original\\swap.wrn",
+            "sha256": "8d356facb864ff5e1d8f99a13a355d60d463d9ce6246e54f6eec7a9b7855fc53"
+          }
+        ],
+        "unconverged_continuations": 0
+      }
+    },
+    {
+      "application": "hupsel",
+      "days": 1096,
+      "actual_daily_rows_sha256": "40826f5dba21b6a0f79ea5646a3172e06fb732cf67bef5dccd638eacae7cbad4",
+      "independent_daily_water_max_cm": "9.99765498E-11",
+      "independent_water_prefix_max_cm": "2.6692277665000000000000000E-10",
+      "constituent_days": 1096,
+      "independent_daily_solute_max_mg_cm2": "2.17214028E-13",
+      "independent_solute_prefix_max_mg_cm2": "2.65087077333E-12",
+      "stronger_absolute_prefix_bound_claimed": false,
+      "original_convergence_diagnostics": {
+        "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+        "files": [
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-hupsel-full-v1\\kernel.stdout",
+            "sha256": "df2ca9068b170d16a2d39fc5a2cab7fdf9fbb508c7265c92b1b33c4c54a7a1fa"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-hupsel-full-v1\\original\\donor.stdout",
+            "sha256": "773e0f9ce509809536dbd6a49c11ab32bc25a61e6346eeefda0d715cf1121948"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-hupsel-full-v1\\original\\swap.log",
+            "sha256": "1386a9b77ab950912a0fb2431a85c918a75d014096b709f3485f074037b7df4c"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-hupsel-full-v1\\original\\swap.wrn",
+            "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+          }
+        ],
+        "unconverged_continuations": 0
+      }
+    },
+    {
+      "application": "saltfarm",
+      "days": 1461,
+      "actual_daily_rows_sha256": "2695351c8c277a476fd0bc89fda033f1b24fba7cd8c7b48ce37be00257b3692e",
+      "independent_daily_water_max_cm": "5.1042653E-11",
+      "independent_water_prefix_max_cm": "2.091077023882827652402319300E-8",
+      "constituent_days": 1461,
+      "independent_daily_solute_max_mg_cm2": "7.7572E-12",
+      "independent_solute_prefix_max_mg_cm2": "1.4377089E-11",
+      "stronger_absolute_prefix_bound_claimed": false,
+      "original_convergence_diagnostics": {
+        "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+        "files": [
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\kernel.stdout",
+            "sha256": "f9164cea5873c72fa4b7d853c681f7ca7aceaacbb3ff9bc7d382fb4a4481c15e"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\donor.stdout",
+            "sha256": "580a09966b7ee99491b973db478067fa5d2a5ce1d7b0f8ad7c7682fc3e75aafa"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\swap.log",
+            "sha256": "d3f06990122ebedf91c130cb2ce8aac93d9b69cf74d682685e895debc3526aaa"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-saltfarm-full-v1\\original\\swap.wrn",
+            "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+          }
+        ],
+        "unconverged_continuations": 0
+      }
+    },
+    {
+      "application": "generic-hupsel",
+      "days": 1096,
+      "actual_daily_rows_sha256": "9e9884a1d685f040cb6b834d87c63b7d09d6936494f1d51e4189c74ce620c625",
+      "independent_daily_water_max_cm": "9.996955534E-11",
+      "independent_water_prefix_max_cm": "2.667432399020000000000000000E-10",
+      "constituent_days": 1096,
+      "independent_daily_solute_max_mg_cm2": "2.656039037E-13",
+      "independent_solute_prefix_max_mg_cm2": "2.79247974010E-12",
+      "stronger_absolute_prefix_bound_claimed": false,
+      "original_convergence_diagnostics": {
+        "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+        "files": [
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\kernel.stdout",
+            "sha256": "3235230fb76066d20e1dc7af9f9e1a6c401aabab332198e8fa8541dffe1b9af0"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\donor.stdout",
+            "sha256": "61181634c7b078b5da0751ca522cc83f0685466c76bda58277b3bb41443ec363"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\swap.log",
+            "sha256": "d1852b90ba977b6d2b7c6bd793129d8e7f15e1a03626a8dd3893fedaec73ec7b"
+          },
+          {
+            "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\release06-generic-hupsel-full-v1\\original\\swap.wrn",
+            "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+          }
+        ],
+        "unconverged_continuations": 0
+      }
+    }
+  ],
+  "full_discrete_convergence_authority": "FURTHER_RELEASE_RECONCILIATION_REQUIRED",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_scientific_equivalence": "NOT_QUALIFIED",
+  "general_release_ready": false
+}

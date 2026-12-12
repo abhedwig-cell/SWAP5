@@ -1,0 +1,176 @@
+{
+  "status": "ORIGINAL_RIA_ACTIVE_CONSTITUTIVE_FLAGS_AND_EXACT_RETENTION_DERIVATIVE_DEPENDENCIES_IDENTIFIED_NOT_IMPLEMENTED",
+  "actual_observer": "d2ff5f7e30ee40ef58ee0eeed99a4665ede0fc3d",
+  "original_source_archive_Git_path": "reference/swap-4.3.1/source-archives/SWAP.ZIP",
+  "original_source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_member": "SWAP/MOD_RIA.f90",
+  "original_member_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+  "selected_original_procedures": {
+    "SingleKcomponents": {
+      "first_line": 629,
+      "last_line": 718,
+      "raw_bytes": 4448,
+      "raw_sha256": "a629be3df76c26bfc702d45c8fa00995206717b7ec2dece372f16ed7aeccf042",
+      "original_body_cp1252": " SUBROUTINE SingleKcomponents(hIn, Temp, K, Kliq_out, Kvap_out)\r\n! SingleKcomponents calculates all constitutive conductivities and the resulting overall conductivity value based on given\r\n! parameter values, a matric potential, and the inclusion or exclusion of the vapor conductivity. See de Rooij (2024b, in prep.)\r\n! for details.\r\n! \r\n! N.B. The code requires that the unit of length is cm, the unit of time is day, and the unit of temperature is degrees Celsius.\r\n!\r\n! Interface:\r\n!\r\n! Input\r\n! \r\n! Input argument list:\r\n! - hIn: the matric potential for which the hydraulic conductivity is sought\r\n! - Temp: the temperature (deg Celcius) needed for the calculation of the vapor conductivity\r\n!\r\n! Input from Modules: \r\n! - Numbers in high precision are provided by Module Numbers.\r\n! - The smallest permissible value of the hydraulic conductivity below which it is set to zero is given by Module SmallestValues.\r\n! - The SWRC parameters (SWRCpars) and UHCC parameters (UHCCpars), derived parameters from both sets, and LOGICAL HeatOn are\r\n!   provided by Module SHPvariables.\r\n! - The LOGICAL VaporCond (determining wether or not the vapor conductivity is needed) is provided by Module KVapor.\r\n! - The derived type KvapV (with temperature-dependent derived variables for the vapor conductivity is given by Module KVapor.\r\n!\r\n! Output\r\n! \r\n! Output argument list:\r\n! - K: the total hydraulic conductivity (liquid plus vapor if VaporCond = .TRUE.; liquid only if VaporCond = .FALSE.)\r\n! - Kliq: the hydraulic conductivity of liquid water\r\n! - Kvap: the equivalent hydraulic conductivity of water vapor                                                                                                                                                                            \r\n! All output variables have units cm/d\r\n!\r\n! Gerrit de Rooij, October 2024. Modified: May 2025. Modified for Richards' solvers: June 2025\r\n!\r\n USE DoublePrec\r\n USE SmallestValues, ONLY: Kmin\r\n USE Numbers, ONLY: zero, one\r\n USE SHPvariables, ONLY : iLayer, mu, UHCCGhae, UHCChj, UHCCExpo, hdTarget, JU3, JU4, SWRCpars, UHCCpars, HeatOn\r\n USE KVapor, ONLY: VaporCond, KvapV\r\n IMPLICIT NONE\r\n! \r\n REAL (KIND = DP), Intent(In) :: hIn, Temp\r\n REAL (KIND = DP), Intent(Out) :: K\r\n REAL (KIND = DP), Intent(Out), optional :: Kliq_out, Kvap_out\r\n REAL (KIND = DP) :: h, alpha, Ghae, vGh, gamma, tau, Kad, Kcap, Kliq, Kvap\r\n! Ensure that the matric potential is negative.\r\n h = -ABS(hIn)\r\n gamma = UHCCpars(iLayer,5)\r\n tau = UHCCpars(iLayer,6)\r\n! Use precalculated values of various derived variables.\r\n alpha = UHCCpars(iLayer,2)\r\n Ghae = UHCCGhae(iLayer)\r\n! Calculate the conductivities of the capillary-bound (Kcap) and adsorbed (Kad) water for the various parameterizations.\r\n IF (hIn > UHCCpars(iLayer,1)) THEN\r\n   Kad = zero\r\n   Kcap = UHCCpars(iLayer,4)\r\n ELSE IF (h < -ABS(hdTarget(iLayer))) THEN ! The soil is oven-dry.\r\n   Kad = zero\r\n   Kcap = zero\r\n ELSE IF (h >= -ABS(UHCCpars(iLayer,1))) THEN ! The soil is saturated.\r\n   Kcap = UHCCpars(iLayer,4)\r\n   Kad = zero\r\n ELSE IF (h < -ABS(UHCChj(iLayer))) THEN ! The soil is in the dry, logarithmic branch.\r\n  Kad = JU4(iLayer) * ((ABS(h / UHCChj(iLayer)))**mu)\r\n  Kcap = zero\r\n ELSE ! The soil is in the intermediate and wet, sigmoidal branch.\r\n   vGh = vGfactor(h, alpha, UHCCpars(iLayer,3))\r\n   Kcap = one - (((ABS(alpha * h))**UHCCExpo(iLayer)) * vGh)\r\n   Kcap = UHCCpars(iLayer,4) * ((vGh / Ghae)**tau) * ((Kcap / JU3(iLayer))**gamma)\r\n   Kad = zero\r\n END IF\r\n IF (Kcap < Kmin) Kcap = zero\r\n IF (Kad < Kmin) Kad = zero\r\n! Compute the bulk hydraulic conductivity of all liquid water.\r\n Kliq = Kcap + Kad ! One of these is zero.\r\n K = Kliq \r\n! Include the vapor conductivity if necessary. Initialize Kvap first.\r\n Kvap = zero\r\n IF (VaporCond) THEN\r\n   IF (h < -ABS(SWRCpars(iLayer,2))) THEN\r\n!    If the heat flow equation is solved, calculate temperature-dependent properties needed for vapor conductivity that are\r\n!    independent of the matric potential.\r\n     IF (HeatOn) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)\r\n!    Calculate the vapor conductivity.\r\n     Kvap = CondVap(h, SWRCpars(iLayer,1), WCRIA(h), KvapV%T, KvapV%WaterDensity, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)\r\n     K = Kliq + Kvap\r\n   END IF\r\n END IF\r\n if (present(Kliq_out)) Kliq_out = Kliq\r\n if (present(Kvap_out)) Kvap_out = Kvap\r\n END SUBROUTINE SingleKcomponents\r\n"
+    },
+    "CondVap": {
+      "first_line": 1446,
+      "last_line": 1499,
+      "raw_bytes": 2520,
+      "raw_sha256": "d80877a8da3f056ca32243ffee454a20945dbaac8cd45371012cd601c5d25125",
+      "original_body_cp1252": " pure FUNCTION CondVap(h_in_cm, Porosity, WaterContent, T, WaterDensity, SaturatedVaporDensity, Diffusivity)\r\n! Function CondVap calculates the equivalent hydraulic conductivity caused by vapor flow according to Peters (2013). \r\n!\r\n! Interface: \r\n!\r\n! Input\r\n!\r\n! Input argument list:\r\n! - h_in_cm: the matric potential or the suction (the code can handle either). Unit: cm H2O\r\n! - Porosity: the porosity of the soil\r\n! - WaterContent: the actual water content\r\n! - T: the temperature (Kelvin)\r\n! - WaterDensity: the water density for T\r\n! - SaturatedVaporDensity: the density of saturated water vapor for T (both densities in kg m**-3)\r\n! - Diffusivity: the diffusivity of water vapor in air for T (cm**2 per day)\r\n!\r\n! Input from Modules:\r\n! - Module KVapor supplies various physical constants, coefficients and other factors.\r\n! - Kmin from Module SmallestValues is the largest conductivity that is not set to zero.\r\n! - Module Numbers provides several numbers in high precision.\r\n!\r\n! Output\r\n!\r\n! - The value of the equivalent vapor conductivity (cm per day) is returned through the function (CondVap).\r\n!\r\n! N.B. The following units are assumed. mass: kg; length: m; temperature: degrees Celcius; Time: second.\r\n!      The diffusivity in air (Diffusivity in the argument list) is given in cm**2 per day.\r\n!      At the end, conductivity is converted to cm per day.\r\n!\r\n! Gerrit de Rooij, June 2016. Modified May 2021 and July 2022\r\n!\r\n USE DoublePrec\r\n USE Numbers, ONLY: zero, two, three, ten, hundred\r\n USE KVapor, ONLY: M_H2O, g, R\r\n USE SmallestValues, ONLY: Kmin\r\n IMPLICIT NONE\r\n!\r\n REAL (KIND = DP), INTENT(IN) :: h_in_cm, Porosity, WaterContent, T, WaterDensity, SaturatedVaporDensity, Diffusivity\r\n REAL (KIND = DP) :: CondVap, RelativeHumidity\r\n!\r\n! Calculate the relative humidity of the soil air.\r\n RelativeHumidity = EXP(-M_H2O * g * ABS(h_in_cm / hundred) / (R * T)) ! h_in_cm is converted from cm to m H2O.\r\n! Find the effective diffusion coefficient of water vapor.\r\n IF (Porosity > WaterContent) THEN\r\n   CondVap = Diffusivity * ((Porosity - WaterContent)**(ten / three)) / (Porosity**two)\r\n!  Calculate the vapor conductivity in meters per day.\r\n   CondVap = SaturatedVaporDensity * CondVap * M_H2O * g * RelativeHumidity / (R * T * WaterDensity)\r\n!  Convert to cm per day. The group Mg/RT has units 1/m, so its value is 100 times too large for the target unit cm.\r\n   CondVap = Condvap / hundred\r\n   IF (CondVap < Kmin) CondVap = zero\r\n ELSE\r\n   CondVap = zero\r\n END IF\r\n END FUNCTION CondVap\r\n"
+    },
+    "RIAderivative": {
+      "first_line": 1643,
+      "last_line": 1689,
+      "raw_bytes": 2247,
+      "raw_sha256": "459fd90a2ba1ab5ad4692ce7466a1cab8a9c8a35b2f4844b276ca6fc6bbd1533",
+      "original_body_cp1252": " pure FUNCTION RIAderivative(h)\r\n! RIAderivative calculates the derviative d theta/ d h of the RIA SWRC for a given matric potential h according to de Rooij et al. (2021).\r\n! A zero derivative can cause numerical difficulties. Therefore, the specific storage for confined aquifers is invoked through parameter\r\n! SpecificStorage to ensure a non-zero derivative as long as the soil has liquid water in it. The term with the specific storage will\r\n! generally be negligible compared to the derivative of RIA for unsaturated soils (h < hae).\r\n!\r\n! Interface:\r\n!\r\n! Input\r\n!\r\n! Argument list input:\r\n! - h: the matric potential or suction for which the function value is sought\r\n!\r\n! Input from modules:\r\n! - Module SHPvariables provides the array SWRCpars with the parameters of the RIA SWRC, and several derived parameters.\r\n! - Module Numbers provides several numbers in high precision.\r\n! \r\n! Output\r\n!\r\n! - The computed value is returned as the function value.\r\n!\r\n! Gerrit de Rooij, June 2025.\r\n! \r\n USE DoublePrec\r\n USE Numbers, ONLY: zero, one, two\r\n USE SHPvariables, ONLY : iLayer, SWRCpars, SWRCbeta, SWRCGhae, SWRChj, SWRCExpo, hdTarget, SpecificStorage\r\n IMPLICIT NONE \r\n!\r\n REAL (KIND = DP), INTENT(IN) :: h \r\n REAL (KIND = DP) :: Help, RIAderivative\r\n!\r\n! IF (ABS(h) < ABS(SWRCpars(iLayer,2))) THEN ! The soil is saturated.\r\n IF (h > SWRCpars(iLayer,2)) THEN ! The soil is saturated.\r\n   RIAderivative = SpecificStorage\r\n ELSE IF (ABS(h) >= ABS(hdTarget(iLayer))) THEN ! The soil is dry.\r\n   RIAderivative = zero\r\n ELSE ! The soil is unsaturated but not dry.\r\n   IF (ABS(h) < ABS(hdTarget(iLayer)) .AND. ABS(h) >= ABS(SWRChj(iLayer))) THEN ! The matric potential is in the dry branch.\r\n     RIAderivative = (SWRCpars(iLayer,1) * SWRCbeta(iLayer) / ABS(h))\r\n   ELSE ! The matric potential is in the intermediate/wet branch.\r\n     Help = ABS(SWRCpars(iLayer,4) * h)\r\n     RIAderivative = SWRCpars(iLayer,1) * SWRCpars(iLayer,4) * (Help**SWRCExpo(iLayer)) * SWRCExpo(iLayer) / SWRCGhae(iLayer)\r\n     RIADerivative = RIAderivative * (((Help**SWRCpars(iLayer,5)) + one)**((one/SWRCpars(iLayer,5)) - two))\r\n   END IF\r\n   RIAderivative = RIAderivative + (SpecificStorage * WCRIA(h) / SWRCpars(iLayer,1))\r\n END IF\r\n END FUNCTION RIAderivative\r\n"
+    },
+    "WCRIA": {
+      "first_line": 1722,
+      "last_line": 1771,
+      "raw_bytes": 2231,
+      "raw_sha256": "d0f7a757aa1136914a82b67894e8eac8acc9f6c5ad9de22316200aed4c92e83c",
+      "original_body_cp1252": " pure FUNCTION WCRIA(h)\r\n! WCRIA calculates the volumetric water content as a function of the matric potential, based on the retention function of\r\n! de Rooij et al. (2021) and de Rooij (2022).\r\n!\r\n! Interface:\r\n!\r\n! Input\r\n!\r\n! Input argument list:\r\n! - h: the matric potential or suction (the code can handle either)\r\n!\r\n! Input from Modules:\r\n! - The parameters of the SWRC (SWRCpars) and all derived parameters, including the corrected value of he matric potential at\r\n!   oven-dryness (hdTarget), are obtained from Module SHPvariables.\r\n!   The order of the parameters in array SWRCpars is:\r\n!   - saturated water content\r\n!   - air-entry value\r\n!   - fitted matric potential at oven-dryness (needs to be multiplied by (1+c)\r\n!   - alpha\r\n!   - n\r\n! - The number one is obtained from Module Numbers.\r\n!\r\n! Output\r\n!\r\n! - The volumetric water content is returned as the function value\r\n!\r\n! Gerrit de Rooij, May 2021. Modified: April 2022, February 2023, August 2024. Modified for Richards' solvers: June 2025\r\n!\r\n USE DoublePrec\r\n USE Numbers, ONLY: zero\r\n USE SHPvariables, ONLY: iLayer, SWRCpars, SWRCbeta, SWRChj, SWRCGhae, hdTarget\r\n IMPLICIT None\r\n!\r\n REAL (KIND = DP), Intent(In) :: h ! The matric potential or suction for which the volumetric water content is sought.\r\n REAL (KIND = DP) :: WCRIA\r\n!\r\n IF (h > SWRCpars(iLayer,2)) THEN\r\n    WCRIA = SWRCpars(iLayer,1)   ! saturated\r\n ELSE IF (ABS(h) >= ABS(hdTarget(iLayer))) THEN ! The soil is completely dry.\r\n   WCRIA = zero ! The top line of Eq. (1) in de Rooij (2022)\r\n ELSE IF (ABS(h) >= ABS(SWRChj(iLayer))) THEN ! The soil is in the dry, logarithmic branch.\r\n   WCRIA = SWRCbeta(iLayer) * SWRCpars(iLayer,1) * LOG(ABS(hdTarget(iLayer) / h)) ! Eq. (10) in de Rooij (2022).\r\n ELSE ! The wet and intermediate sigmoid branch of the retention curve apply.\r\n   IF (ABS(h) >= ABS(SWRCpars(iLayer,2))) THEN ! The soil is in the intermediate, sigmoid branch.\r\n     WCRIA = SWRCpars(iLayer,1) * vGfactor(h, SWRCpars(iLayer,4), SWRCpars(iLayer,5)) / SWRCGhae(iLayer) ! The 3rd line of Eq. (1) in de Rooij (2022).\r\n   ELSE ! The soil is saturated.\r\n     WCRIA = SWRCpars(iLayer,1) ! The bottom line of Eq. (1) of de Rooij (2022)    \r\n   END IF\r\n END IF\r\n END FUNCTION WCRIA\r\n"
+    },
+    "TempDependentTerms": {
+      "first_line": 1047,
+      "last_line": 1091,
+      "raw_bytes": 2237,
+      "raw_sha256": "8dce1bb77ba471880d955f2d3da30cba2efe1a7c1f779e28755f2de291c10ef3",
+      "original_body_cp1252": " SUBROUTINE TempDependentTerms(Temp, WaterDensity, AbsoluteTemp, SaturatedVaporDensity, VaporDiffusivity)\r\n! TempDependentTerms computes temperature-dependent terms needed to calculate the vapor conductivity.\r\n!\r\n! Interface:\r\n!\r\n! Input\r\n!\r\n! Argument list input\r\n! - Temp: the temperature in degrees Celcius\r\n!\r\n! Input from modules:\r\n! - constants that appear in the relevant equations, and temperature limits that apply to one of the equations, are obtained from\r\n!   Module KVapor \r\n!\r\n! Output\r\n!\r\n! Argument list output:\r\n! - WaterDensity: the density of liquid water (arbitrary units, as long as they are consistent with those of the density of\r\n!   saturated water vapor)\r\n! - AbsoluteTemp: the absolute temperature (Kelvin)\r\n! - SaturatedVaporDensity: the density of saturated water vapor (arbitrary units, as long as they are consistent with those\r\n!   of the density of liquid water)\r\n! -VaporDiffusivity: the diffusivity of water vapor (cm^2 / d)\r\n!\r\n! Gerrit de Rooij, June 2025\r\n USE DoublePrec\r\n USE KVapor, ONLY: RefDiffusivity, DiffusivityRefTemp, DiffusivityExp, DensC1, DensC2, DensC3, DensC4, VaporC1, VaporC2,         &\r\n                   VaporC3, VaporC4, AbsTemp, LowTemp, HighTemp\r\n IMPLICIT None\r\n!\r\n REAL (KIND = DP), Intent(In) :: Temp\r\n REAL (KIND = DP), Intent(Out) :: WaterDensity, AbsoluteTemp, SaturatedVaporDensity, VaporDiffusivity\r\n!\r\n! The approximation of Brutsaert (2005, p. 17) for the density of liquid water is valiud between 0 and 40 degrees Celcius.\r\n IF (Temp < LowTemp) THEN \r\n   WaterDensity = DensC1 + (DensC2 * LowTemp) - (DensC3 * (LowTemp**2)) + (DensC4 * (LowTemp**3))\r\n ELSE IF (Temp > HighTemp) THEN\r\n   WaterDensity = DensC1 + (DensC2 * HighTemp) - (DensC3 * (HighTemp**2)) + (DensC4 * (HighTemp**3))\r\n ELSE ! The temperature is in the range for which Brusaert's (2005, p. 17) approximation is valid.\r\n   WaterDensity = DensC1 + (DensC2 * Temp) - (DensC3 * (Temp**2)) + (DensC4 * (Temp**3))\r\n END IF\r\n AbsoluteTemp = Temp - AbsTemp\r\n SaturatedVaporDensity = VaporC1 * (EXP(VaporC2 - (VaporC3 / AbsoluteTemp) - (VaporC4 * AbsoluteTemp))) / AbsoluteTemp\r\n VaporDiffusivity = RefDiffusivity * ((AbsoluteTemp / DiffusivityRefTemp)**DiffusivityExp)\r\n END SUBROUTINE TempDependentTerms\r\n"
+    },
+    "RIA_Reader": {
+      "first_line": 1276,
+      "last_line": 1345,
+      "raw_bytes": 3283,
+      "raw_sha256": "8c4d47058a11da522f1afb750f79aae2f9bd69fd1b992af539de4bf9786d3587",
+      "original_body_cp1252": "SUBROUTINE RIA_Reader()\r\n!  See header of subroutine WCKplotReader\r\n   use DoublePrec,            ONLY: DP\r\n   USE Numbers,               ONLY: one\r\n   USE ParameterInformation,  ONLY: CaseLabel, ErrorVal\r\n   USE SHPvariables,          ONLY: allocate_SHPvariables, nLayer, iLayer, SWRCpars, UHCCpars, hdFitted, HeatOn\r\n   USE KVapor,                ONLY: Temp, DefaultTemperature, VaporCond\r\n   implicit none\r\n   ! global\r\n   ! local\r\n   real(8), dimension(:), allocatable  :: dum\r\n   logical                             :: rdinqr\r\n!\r\n   ! input file is already opened by calling routine\r\n   call rdscha('case',      CaseLabel) \r\n   call rdslog('HeatOn',    HeatOn)\r\n   call rdslog('VaporCond', VaporCond)\r\n   \r\n   ! detemine number of soil layers from length of input records\r\n   call rdinne('RIA_SWRC_wcsat', nLayer)\r\n\r\n   ! allocate SHP variables\r\n   call allocate_SHPvariables()\r\n   SWRCpars = ErrorVal\r\n   UHCCpars = ErrorVal\r\n   \r\n   allocate(dum(1:nLayer))\r\n   ! RIA_SWRC_wcsat, RIA_SWRC_hae, RIA_SWRC_hod, RIA_SWRC_alpha, RIA_SWRC_n, RIA_hdfitted\r\n   call rdfdor('RIA_SWRC_wcsat',  0.0d0,   1.0d0, dum, nLayer, nLayer); SWRCpars(1:nLayer,1) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_SWRC_hae',   -1.0d3,   0.0d0, dum, nLayer, nLayer); SWRCpars(1:nLayer,2) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_SWRC_hod',   -1.0d8,  -1.0d4, dum, nLayer, nLayer); SWRCpars(1:nLayer,3) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_SWRC_alpha',  0.0d0,   1.0d1, dum, nLayer, nLayer); SWRCpars(1:nLayer,4) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_SWRC_n',      1.05d0,  1.0d2, dum, nLayer, nLayer); SWRCpars(1:nLayer,5) = mytransfer(nLayer, dum)\r\n   call rdflog('RIA_hdfitted', hdfitted, nLayer, nLayer)\r\n\r\n   ! RIA_UHCC_hae, RIA_UHCC_alpha, RIA_UHCC_n, RIA_UHCC_ksat, RIA_UHCC_gamma, RIA_UHCC_tau\r\n   call rdfdor('RIA_UHCC_hae',   -1.0d3,   0.0d0, dum, nLayer, nLayer); UHCCpars(1:nLayer,1) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_UHCC_alpha',  0.0d0,   1.0d1, dum, nLayer, nLayer); UHCCpars(1:nLayer,2) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_UHCC_n',      1.05d0,  1.0d2, dum, nLayer, nLayer); UHCCpars(1:nLayer,3) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_UHCC_ksat',   0.0d0,   1.0d4, dum, nLayer, nLayer); UHCCpars(1:nLayer,4) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_UHCC_gamma',  0.0d0,   1.0d1, dum, nLayer, nLayer); UHCCpars(1:nLayer,5) = mytransfer(nLayer, dum)\r\n   call rdfdor('RIA_UHCC_tau',    0.0d0,   1.0d2, dum, nLayer, nLayer); UHCCpars(1:nLayer,6) = mytransfer(nLayer, dum)\r\n      \r\n   Temp = DefaultTemperature\r\n   if (rdinqr('Temp')) then\r\n      call rdsdou('Temp', dum(1))\r\n      Temp = dum(1) * one\r\n   end if\r\n      \r\n   ! Some additional derived parameters\r\n   do iLayer = 1, nLayer\r\n      CALL RIAjunctionDerivedPars()\r\n   end do\r\n   \r\n   deallocate(dum)\r\n   \r\ncontains\r\n\r\n   function mytransfer(n, vals) result(res)\r\n   implicit none\r\n   integer,                intent(in)  :: n\r\n   real(8),  dimension(n), intent(in)  :: vals\r\n   real(dp), dimension(n)              :: res\r\n   integer(8), dimension(n)            :: long\r\n   integer(8), parameter               :: mult = 100000000000_8\r\n   long = int(vals * mult, kind = 8)\r\n   res = (long * one)/(mult * one)\r\n   end function mytransfer\r\n   \r\nEND SUBROUTINE RIA_Reader\r\n"
+    }
+  },
+  "original_flag_and_storage_references": [
+    {
+      "line": 121,
+      "original_statement": "LOGICAL :: VaporCond"
+    },
+    {
+      "line": 170,
+      "original_statement": "LOGICAL :: HeatOn"
+    },
+    {
+      "line": 175,
+      "original_statement": "REAL (KIND = DP), PARAMETER :: mu = -1.50000000000000000000_DP, SpecificStorage = 1.0E-8_DP"
+    },
+    {
+      "line": 580,
+      "original_statement": "USE SHPvariables,  ONLY: iLayer, hdFitted, HeatOn, JU1, JU2, JU3, JU4, SWRCalpha, SWRCbeta, SWRChj, SWRCcorrectionFactor, SWRCGhae,       &"
+    },
+    {
+      "line": 582,
+      "original_statement": "USE KVapor,        ONLY: VaporCond, Temp, KvapV"
+    },
+    {
+      "line": 616,
+      "original_statement": "IF (VaporCond .AND. (.NOT. HeatOn)) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)"
+    },
+    {
+      "line": 665,
+      "original_statement": "USE SHPvariables, ONLY : iLayer, mu, UHCCGhae, UHCChj, UHCCExpo, hdTarget, JU3, JU4, SWRCpars, UHCCpars, HeatOn"
+    },
+    {
+      "line": 666,
+      "original_statement": "USE KVapor, ONLY: VaporCond, KvapV"
+    },
+    {
+      "line": 706,
+      "original_statement": "IF (VaporCond) THEN"
+    },
+    {
+      "line": 710,
+      "original_statement": "IF (HeatOn) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)"
+    },
+    {
+      "line": 857,
+      "original_statement": "USE SHPvariables, ONLY: iLayer, SWRCpars, UHCCpars, SWRChj, UHCChj, hdTarget, hdFitted, HeatOn"
+    },
+    {
+      "line": 858,
+      "original_statement": "USE KVapor, ONLY: Temp, VaporCond"
+    },
+    {
+      "line": 897,
+      "original_statement": "WRITE(23, '(\"hdFitted: \",l1,\".  HeatOn: \",l1,\".  VaporCond: \",l1,\".\",/)') hdFitted(iLayer), HeatOn, VaporCond"
+    },
+    {
+      "line": 1239,
+      "original_statement": "USE SHPvariables, ONLY: iLayer, SWRCpars, UHCCpars, hdFitted, HeatOn"
+    },
+    {
+      "line": 1240,
+      "original_statement": "USE KVapor, ONLY: Temp, DefaultTemperature, VaporCond"
+    },
+    {
+      "line": 1256,
+      "original_statement": "READ (22, *, ERR = 210) (SWRCpars(iLayer,I), I = 1, 5), hdFitted(iLayer), HeatOn"
+    },
+    {
+      "line": 1264,
+      "original_statement": "READ (22, *, ERR = 220) (UHCCpars(iLayer,I), I = 1, 6), VaporCond"
+    },
+    {
+      "line": 1281,
+      "original_statement": "USE SHPvariables,          ONLY: allocate_SHPvariables, nLayer, iLayer, SWRCpars, UHCCpars, hdFitted, HeatOn"
+    },
+    {
+      "line": 1282,
+      "original_statement": "USE KVapor,                ONLY: Temp, DefaultTemperature, VaporCond"
+    },
+    {
+      "line": 1291,
+      "original_statement": "call rdslog('HeatOn',    HeatOn)"
+    },
+    {
+      "line": 1292,
+      "original_statement": "call rdslog('VaporCond', VaporCond)"
+    }
+  ],
+  "current_inactive_flag_contracts": {
+    "app/hybrid_water/original_ria12_thermal.py": {
+      "actual_Git_sha256": "3bdfcaeb7cc3d01b8f246ed803069ed7f41c16146241abf630ffcafe7c44036c",
+      "actual_Git_blob": "def38502a85cc9c3e258a759a08a4c40a006727d"
+    },
+    "app/hybrid_water/implicit_ria12_noheat_state.py": {
+      "actual_Git_sha256": "524f10e1795a45f3b2f742e6d6ee0a2cfd5f8ce7948255ba59d4e1f6dd4cd371",
+      "actual_Git_blob": "bbcd0ef3de90b1e07d3ae794d5ee05f1ae60319c"
+    },
+    "app/hybrid_water/implicit_ria12_state_native.f90": {
+      "actual_Git_sha256": "b8dfe24cac5eef45ba73dd2ba0d665791e97dd099ddf95a8bb76dff3a4b64114",
+      "actual_Git_blob": "776b6060ccdb729760c352fbb1888677d81f8523"
+    }
+  },
+  "source_proven_findings": [
+    "Original SingleKcomponents includes vapor through CondVap(h,WCRIA(h),temperature-dependent terms), with independent liquid and vapor floors/branches.",
+    "Original RIAderivative contains SpecificStorage in saturated capacity and adds SpecificStorage*WCRIA/porosity in unsaturated capacity; original WCRIA itself contains no SpecificStorage. Capacity is therefore not exactly dWCRIA/dh.",
+    "HeatOn controls refresh of vapor temperature terms; current qualified liquid/native domains require HeatOn=false and VaporCond=false. Active constitutive flags require separately implemented and qualified derivative/native composition."
+  ],
+  "symbolic_next_derivative": {
+    "scope": "Unfloored original vapor branch at negative physical h, fixed T, porosity greater than WCRIA(h); not a qualified implementation",
+    "formula": "dKvap/dh = Kvap * (M_H2O*g/(100*R*T) - (10/3)*dWCRIA_dh/(porosity-WCRIA(h)))",
+    "capacity_substitution_warning": "Using RIAderivative directly adds the original SpecificStorage contribution that is absent from dWCRIA/dh.",
+    "additional_original_branches_to_derive": [
+      "h=-abs(hIn) sign for positive original arguments",
+      "strict vapor air-entry test",
+      "liquid saturated and oven-dry branches",
+      "individual Kcap/Kad/Kvap Kmin floors",
+      "dry/intermediate retention junctions",
+      "HeatOn=false constant initialized temperature cache and HeatOn=true per-call temperature refresh"
+    ]
+  },
+  "valid_reader_reachability_of_all_flag_compositions": "NOT_SOLVED",
+  "global_family_and_gap_counts": "UNKNOWN",
+  "implementation_changed": false,
+  "physics_changed": false,
+  "model_or_compiler_executions": 0,
+  "macro_work_touched": false
+}

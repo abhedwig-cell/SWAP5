@@ -1,0 +1,12 @@
+{
+  "status": "PROPOSED_CDE56_NATIVE_CONSTITUTIVE_WITNESS_BEFORE_IMPLEMENTATION",
+  "reference_gap": "COEFFICIENT56_COMPILED_NATIVE_STOCK_GAP_V1.json",
+  "physical_state_owner": "Existing original MOD_Solute_CDE saved CMSY and original result.end CML; no new store",
+  "implementation": "Add read-only internal CDE task56 using original privately initialized theta, BDENS*KF*CREF, CREF and FREXP. Call it in existing hybrid_solute_checkpoint after native restore and before native publication. Preserve original values and reject nonfinite/negative or integrated absolute forward-law mismatch>1e-10.",
+  "validation": "Original compiled CDE procedure evaluates the existing equation with actual original initialized parameter bytes. Do not duplicate the parameter reader or insert Python decimal values. Existing CDE mass residual numerical policy remains separate.",
+  "scope": "Only original external coefficient/CDE56 namespace; unchanged water55 and other CDE domains are not patched. Preserve the observed pre-guard readiness gap and normal return100 observer failure.",
+  "new_physical_store": false,
+  "physical_equations_changed": false,
+  "acceptance_limit_mg_cm2": 1e-10,
+  "canonical_admission": false
+}

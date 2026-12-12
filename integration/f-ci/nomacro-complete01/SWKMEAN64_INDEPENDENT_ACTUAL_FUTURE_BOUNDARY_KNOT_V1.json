@@ -1,0 +1,120 @@
+{
+  "status": "INDEPENDENT_FUTURE_BOUNDARY_KNOT_SIGN_RESPONSE_AND_EXACT_COLD_CONTINUATION_PASS",
+  "contexts": [
+    {
+      "name": "reactive-cde-ordinary-groundwater1",
+      "actual_model_producer": "09dd589937d6d937158abf89536519fdc535de9a",
+      "actual_BUILD_sha256": "66d3a980e4e79395d51f2dc37f432ec4ac1e63e259b9d26f225c7e8f1d8e336b",
+      "future_knot_original_clock": 37346,
+      "cold_window_original_clocks": [
+        37345.0,
+        37347.0
+      ],
+      "actual_table": [
+        [
+          "2002-03-29",
+          -95.0
+        ],
+        [
+          "2002-03-31",
+          -95.0
+        ],
+        [
+          "2002-04-01",
+          -110.0
+        ],
+        [
+          "2002-04-04",
+          -110.0
+        ]
+      ],
+      "exact_cold_continuation_across_future_knot": true,
+      "actual_groundwater_level_cm": [
+        -95.00000000022762,
+        -94.99999999999956,
+        -109.99999999997598,
+        -110.00000000001542
+      ],
+      "actual_maximum_prescribed_level_error_cm": 2.276152599733905e-10,
+      "unchanged_original_absolute_head_convergence_cm": 0.1,
+      "event_detection_is_not_new_head_precision_or_tolerance_claim": true
+    },
+    {
+      "name": "age-log81-groundwater1",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_BUILD_sha256": "63862fdac6f2e127d998c34620100359f8fe1bc32d2b478e71ee8cc2848c8d4e",
+      "future_knot_original_clock": 37346,
+      "cold_window_original_clocks": [
+        37345.0,
+        37347.0
+      ],
+      "actual_table": [
+        [
+          "2002-03-29",
+          -95.0
+        ],
+        [
+          "2002-03-31",
+          -95.0
+        ],
+        [
+          "2002-04-01",
+          -110.0
+        ],
+        [
+          "2002-04-04",
+          -110.0
+        ]
+      ],
+      "exact_cold_continuation_across_future_knot": true,
+      "actual_groundwater_level_cm": [
+        -95.00000000001361,
+        -95.00000000001349,
+        -109.99999999883525,
+        -110.0000000000632
+      ],
+      "actual_maximum_prescribed_level_error_cm": 1.1647500741673866e-09,
+      "unchanged_original_absolute_head_convergence_cm": 0.1,
+      "event_detection_is_not_new_head_precision_or_tolerance_claim": true
+    },
+    {
+      "name": "water-ordinary-flux2",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_BUILD_sha256": "9828a155d85e4f131bd13f93baaba927419691f543e5b960ae2acccb7ee7e86d",
+      "future_knot_original_clock": 37346,
+      "cold_window_original_clocks": [
+        37345.0,
+        37347.0
+      ],
+      "actual_table": [
+        [
+          "2002-03-29",
+          -0.02
+        ],
+        [
+          "2002-03-31",
+          -0.02
+        ],
+        [
+          "2002-04-01",
+          0.015
+        ],
+        [
+          "2002-04-04",
+          0.015
+        ]
+      ],
+      "exact_cold_continuation_across_future_knot": true,
+      "actual_signed_outward_bottom_cm": [
+        0.019999999999998602,
+        0.020000000000000018,
+        0.0024018746828939107,
+        -0.014999999999999833
+      ],
+      "full_constant_day_flux_error_cm": 1.3981871216373065e-15,
+      "transition_day_is_original_adaptive_integration_not_claimed_exact_linear_quadrature": true
+    }
+  ],
+  "model_days_this_read": 0,
+  "canonical_admission": false
+}

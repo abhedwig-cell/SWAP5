@@ -1,0 +1,58 @@
+{
+  "status": "FOUR_ACTUAL_COMPLETE_SNOW_NATIVE_PARENT_AND_EXACT_CROP_REFERENCE_SOURCE_INVERSIONS_PASS_NOT_RUNTIME_QUALIFIED",
+  "actual_observer": "f5bd835baa0ffa2a1fff0063eaa3f4ed7d1db941",
+  "actual_original_parent_source": "3438e2e4205b7abdad52c0e80550a7b3a86bc5fe",
+  "actual_postimage_source": "f5bd835baa0ffa2a1fff0063eaa3f4ed7d1db941",
+  "exact_observer_sha256": "d8a19c1d907d9a92b48973c47a0461b1819e6933b59571060801e968c9267b6a",
+  "contexts": [
+    {
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-source",
+      "whole_Snow_native_parent_inverse_equal": true,
+      "actual_parent_sha256": "99e1d0b84d20161fa83662d586eec873ef4b4b7712d6ae8f2a195974b8f659ec",
+      "actual_generated_macro_sha256": "14aca0260a3ba7306fad8cf45aeaf8bd5b9d2a95c21305041178e9b627cd8cdd",
+      "exact_original_simple_or_separate_accepted_WOFOST_source": true,
+      "crop_type": 1,
+      "reference_policy": "original-simple-crop-v1",
+      "original_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77",
+      "actual_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77"
+    },
+    {
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-source",
+      "whole_Snow_native_parent_inverse_equal": true,
+      "actual_parent_sha256": "99e1d0b84d20161fa83662d586eec873ef4b4b7712d6ae8f2a195974b8f659ec",
+      "actual_generated_macro_sha256": "14aca0260a3ba7306fad8cf45aeaf8bd5b9d2a95c21305041178e9b627cd8cdd",
+      "exact_original_simple_or_separate_accepted_WOFOST_source": true,
+      "crop_type": 2,
+      "reference_policy": "corrected-root-mass-concentration-kg-m3-mean7-v1",
+      "original_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77",
+      "actual_crop_source_sha256": "1f9c5d4c722a79b12027f719982c38167b0d336f7a7d6037c034c54a28a061e1"
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-source",
+      "whole_Snow_native_parent_inverse_equal": true,
+      "actual_parent_sha256": "38a7460e326417924944de0593ee1ffa7d7bff79ff51a54e7a4c819358e79a3a",
+      "actual_generated_macro_sha256": "0c9821ab27a0e7c659c8325c74170807531be83201bc1c15fab50d2e843a0219",
+      "exact_original_simple_or_separate_accepted_WOFOST_source": true,
+      "crop_type": 1,
+      "reference_policy": "original-simple-crop-v1",
+      "original_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77",
+      "actual_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77"
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-source",
+      "whole_Snow_native_parent_inverse_equal": true,
+      "actual_parent_sha256": "38a7460e326417924944de0593ee1ffa7d7bff79ff51a54e7a4c819358e79a3a",
+      "actual_generated_macro_sha256": "0c9821ab27a0e7c659c8325c74170807531be83201bc1c15fab50d2e843a0219",
+      "exact_original_simple_or_separate_accepted_WOFOST_source": true,
+      "crop_type": 2,
+      "reference_policy": "corrected-root-mass-concentration-kg-m3-mean7-v1",
+      "original_crop_source_sha256": "ba17ff17327a997064fe3be9f874ae656b3a4ac6031faddd1fe23f6779cdcf77",
+      "actual_crop_source_sha256": "1f9c5d4c722a79b12027f719982c38167b0d336f7a7d6037c034c54a28a061e1"
+    }
+  ],
+  "previous_accepted_HEACON_HEACAP_TETOP_TEBOT_preserved": true,
+  "new_physical_equation_or_state_schema": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

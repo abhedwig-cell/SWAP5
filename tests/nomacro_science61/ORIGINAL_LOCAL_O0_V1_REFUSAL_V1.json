@@ -1,0 +1,35 @@
+{
+  "role": "Original real61 O0 producer refusal retained, not qualified and not relabelled as numerical success.",
+  "actual_failed_source": "56c0e97047e2ed67fb1246d7e7e52726d33d90d9",
+  "build": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science61-profile-thermal-O0-v1",
+  "compile_link_exit_code": 0,
+  "actual_processes": [
+    {
+      "cells": 1,
+      "mode": "hot",
+      "command": [
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science61-profile-thermal-O0-v1\\surface-profile61.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science61-profile-thermal-O0-v1\\N1\\parameters.txt",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science61-profile-thermal-O0-v1\\N1\\forcing.txt",
+        "hot",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science61-profile-thermal-O0-v1\\N1\\hot\\checkpoint.bin"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.9068560000159778
+    }
+  ],
+  "actual_first_profile_cells": 1,
+  "actual_first_trial_status": 6155,
+  "actual_soil_status": 6106,
+  "actual_caloric_parent_status": 1,
+  "actual_leaf_statuses": [
+    0
+  ],
+  "actual_phase_status": 0,
+  "actual_phase_completed_stages": 4,
+  "cause": "New profile caller allocated E13 inventory_known as phase x cell. The literal E13 contract requires phase x2 begin/end availability, independently of cell count. The former two-cell caller shape masked that distinction.",
+  "correction": "Only the new61 caller allocation changes from(2,N) to(2,2). All old E13/58/59/60 bodies, phase/forcing/material, equations and acceptance budgets remain literal.",
+  "no_physics_or_budget_relaxation": true,
+  "failed_raw_released": false,
+  "whole_SWAP_energy_qualified": false
+}

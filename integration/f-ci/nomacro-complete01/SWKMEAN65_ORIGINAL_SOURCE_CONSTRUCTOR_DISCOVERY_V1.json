@@ -1,0 +1,29 @@
+{
+  "status": "ACTUAL_SOURCE_ONLY_THERMAL_BOUNDARY65_CONSTRUCTOR_GAPS_BEFORE_ANY_PRODUCTION_CHANGE",
+  "actual_source": "814f522c2af88a95a950f289e98828d4ab2041c8",
+  "actual_constructor_report_sha256": "51af47b166444e17b2f4d33946d6adf28dd918fc152b01d22138750b2ee89316",
+  "actual_input_manifest_sha256": "b7256df1fec47e815656256fb76d5b9485ded3a25710c3fbac1b7628554b6792",
+  "mean7_refusals": 80,
+  "mean2_acceptances": 78,
+  "mean7_reason_counts": {
+    "Outside bounded mean7 lower-boundary64 composition": 80
+  },
+  "mean2_refusals": [
+    {
+      "name": "age-ordinary-groundwater1-analytical",
+      "accepted": false,
+      "error_type": "ValueError",
+      "reason": "Prescribed groundwater CDE trial receipt requires analytical daily no-frost/no-aquifer process history"
+    },
+    {
+      "name": "age-log81-groundwater1-analytical",
+      "accepted": false,
+      "error_type": "ValueError",
+      "reason": "Prescribed groundwater CDE trial receipt requires analytical daily no-frost/no-aquifer process history"
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "source_only_not_runtime_qualified": true,
+  "canonical_admission": false
+}

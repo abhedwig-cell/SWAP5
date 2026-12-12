@@ -1,0 +1,64 @@
+name: Nonmacro coupled bare soil surface energy qualification
+on:
+  push:
+    branches: [codex/nomacro-energy15-science]
+    paths:
+      - '.github/workflows/nomacro-energy15.yml'
+      - 'src/process/mod_soil_energy08.f90'
+      - 'src/process/mod_bare_surface_energy15.f90'
+      - 'tests/nomacro_energy15/**'
+      - 'integration/nomacro-energy15/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy15-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  surface:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/nomacro_energy15/
+            /integration/nomacro-energy15/
+            /.github/workflows/nomacro-energy15.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact admitted E08 parent
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 1b78bb7c3b65dd79a2c6ce3259ecc1a34ddb830a
+      - name: Real single solver coupling and independent complete bare soil energy
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy15" -ErrorAction Stop
+          python -B tests/nomacro_energy15/source.py --output "$env:RUNNER_TEMP/energy15/SOURCE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy15/run.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy15/qualification"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy15-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy15
+          retention-days: 30

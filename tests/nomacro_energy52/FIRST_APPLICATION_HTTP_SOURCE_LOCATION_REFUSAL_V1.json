@@ -1,0 +1,32 @@
+{
+  "schema": "E52_ACTUAL_HTTP_UNCHANGED_SOURCE_LOCATION_REFUSAL_V1",
+  "actual_reader_source": "0e53873598f3fdd66efa94f908f71d08424129ae",
+  "before_independent_arithmetic": true,
+  "original_refusals": [
+    {
+      "artifact_id": 16373130052,
+      "stderr_bytes": 1763,
+      "stderr_sha256": "a19498bf65f1a025315e8e77f226da1f835b6a651e9cd27c3a0d0b4a8a746833"
+    },
+    {
+      "artifact_id": 16372901104,
+      "stderr_bytes": 1763,
+      "stderr_sha256": "a19498bf65f1a025315e8e77f226da1f835b6a651e9cd27c3a0d0b4a8a746833"
+    },
+    {
+      "artifact_id": 16372256897,
+      "stderr_bytes": 1763,
+      "stderr_sha256": "a19498bf65f1a025315e8e77f226da1f835b6a651e9cd27c3a0d0b4a8a746833"
+    },
+    {
+      "artifact_id": 16371847710,
+      "stderr_bytes": 1763,
+      "stderr_sha256": "a19498bf65f1a025315e8e77f226da1f835b6a651e9cd27c3a0d0b4a8a746833"
+    }
+  ],
+  "reason": "The E52 SOURCE_SNAPSHOT intentionally contains new E52 paths. The actual build also records the unchanged E51 partial source, already preserved in the accepted original product Git ZIP.",
+  "correction": "Read exactly that one unchanged source from the actual original partial product ZIP; verify original producer SHA and literal SCI/current Git bytes. Record its real location, never a phantom HTTP member.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "physics_and_gates_unchanged": true
+}

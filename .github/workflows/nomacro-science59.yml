@@ -1,0 +1,56 @@
+name: Nonmacro Science59 coupled two-cell thermal and atomic rollback
+on:
+  push:
+    branches: [codex/nomacro-science59-coupled-thermal]
+    paths: [tests/nomacro_science59/SELECT_NATIVE59.json]
+permissions:
+  contents: read
+concurrency:
+  group: science59-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/process/mod_phase_energy13.f90
+            /src/process/mod_soil_phase_inventory_binding56.f90
+            /src/process/mod_closed_soil_freezing57.f90
+            /src/process/mod_open_soil_energy58.f90
+            /src/process/mod_coupled_soil_energy59.f90
+            /tests/nomacro_science58/read.py
+            /tests/nomacro_science57/driver57.py
+            /tests/nomacro_science57/packet.py
+            /tests/nomacro_science59/
+            /tests/nomacro_energy13/
+            /integration/nomacro-science59/
+            /.github/workflows/nomacro-science59.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Selected physical thermal owner and actual refusal cold controls only
+        shell: bash
+        run: python -B tests/nomacro_science59/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science59"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE59-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science59
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,70 @@
+name: Nonmacro Energy51 partial liquid drainage full energy cold refusal
+on:
+  push:
+    branches: [codex/nomacro-energy51-original-b1-contract]
+    paths: [tests/nomacro_energy51/SELECT_NATIVE51.json]
+permissions:
+  contents: read
+concurrency:
+  group: energy51-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy51/
+            /.github/workflows/nomacro-energy51.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact retained compiler products and actual source actors
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 53e0f6b2f871a3cdbf2961ebefab2ea743e64009 b0723e759cd7ce0b08be4061aa015a1caace2ab3 2213abea6633fb591f7e2745def1695195586879 5476bb991ea392778a8204a0bfd1eeba378b5076 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Current partial-drain component owner actual water energy and complete cold proof
+        shell: bash
+        run: python -B tests/nomacro_energy51/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy51"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY51-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy51/SOURCE.json
+            ${{ runner.temp }}/energy51/SOURCE_SNAPSHOT
+            ${{ runner.temp }}/energy51/RESULT.json
+            ${{ runner.temp }}/energy51/retained/PRODUCT_CUSTODY.json
+            ${{ runner.temp }}/energy51/physics
+            ${{ runner.temp }}/energy51/component
+            ${{ runner.temp }}/energy51/COMPONENT_INDEPENDENT.json
+            ${{ runner.temp }}/energy51/owned
+            ${{ runner.temp }}/energy51/OWNED_INDEPENDENT.json
+            ${{ runner.temp }}/energy51/recovered-provider/REUSED.json
+            ${{ runner.temp }}/energy51/scenario
+            ${{ runner.temp }}/energy51/application-build
+            ${{ runner.temp }}/energy51/full
+            ${{ runner.temp }}/energy51/cold
+            ${{ runner.temp }}/energy51/FULL_INDEPENDENT.json
+          compression-level: 9
+          if-no-files-found: error

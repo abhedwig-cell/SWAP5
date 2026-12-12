@@ -1,0 +1,78 @@
+"""Genuine native footer and public early refusals; no model day or Fortran rebuild."""
+from pathlib import Path
+import argparse,hashlib,io,json,math,struct,subprocess,sys,time,traceback,zipfile
+R=Path(__file__).resolve().parents[2];sys.path[:0]=[str(R/'app/hybrid_water'),str(R/'tests/nomacro_drainage')]
+from explicit_bottom9_runtime import m
+from mean7_table60_native import validate_candidate,FOOTER,TAG
+from daily_coupling import CoupledDailyColumn
+H=lambda b:hashlib.sha256(b).hexdigest()
+
+
+def main():
+ p=argparse.ArgumentParser()
+ for key in ['inputs','reference-work','build','profile','output']:p.add_argument('--'+key,type=Path,required=True)
+ a=p.parse_args();a.output.mkdir();project=m.e.load(a.inputs,original_output=True);meta,inputs=m.validate_bundle(a.build,a.reference_work,project)
+ build=(a.build/'BUILD.json').read_bytes();prior=json.loads((a.profile/'RESULT.json').read_bytes());assert prior['status']=='BOUNDED_MEAN7_FOURDAY_WATER_DAILY_PREFIX_FULL_NATIVE_AND_USER_OUTPUT_EXACT_COLD_PASS_NOT_ADMITTED' and prior['actual_BUILD_sha256']==H(build)
+ source=a.profile/'trajectory/accepted-column-1-day-2.zip';original=source.read_bytes()
+ with zipfile.ZipFile(io.BytesIO(original)) as z:files={n:z.read(n) for n in z.namelist()}
+ raw=files['macro.bin'];manifest=json.loads(files['checkpoint.json']);receipt=manifest['receipt'];validate_candidate(raw,receipt,project);at=len(raw)-FOOTER.size;assert raw[at:at+8]==TAG
+ variants=[]
+ def changed(name,edits):
+  b=bytearray(raw)
+  for pos,fmt,value in edits:struct.pack_into('<'+fmt,b,pos,value)
+  variants.append((name,bytes(b)))
+ changed('old-water-codec',[(0,'8s',b'S5IOW001')]);changed('foreign-input-tag',[(at,'8s',b'S5KAV061')])
+ for index in range(6):
+  value=struct.unpack_from('<i',raw,at+8+4*index)[0]+1
+  changed('header-one-copy-'+str(index),[(at+8+4*index,'i',value)])
+  changed('header-both-consistent-copies-'+str(index),[(at+8+4*index,'i',value),(at+32+4*index,'i',value)])
+ for name,start,mirror in [('table-sha',56,120),('project-binding',184,248)]:
+  other=ord('0') if raw[at+start]!=ord('0') else ord('1')
+  changed(name+'-one-copy',[(at+start,'B',other)]);changed(name+'-both-consistent-copies',[(at+start,'B',other),(at+mirror,'B',other)])
+ clock=struct.unpack_from('<d',raw,at+312)[0]
+ changed('clock-one-copy',[(at+312,'d',clock-1.)]);changed('clock-both-consistent-copies',[(at+312,'d',clock-1.),(at+320,'d',clock-1.)])
+ for name,value in [('nan',math.nan),('infinite',math.inf)]:changed('clock-both-'+name,[(at+312,'d',value),(at+320,'d',value)])
+ changed('footer-size-small',[(at+328,'i',FOOTER.size-1)]);changed('footer-size-negative',[(at+328,'i',-1)])
+ variants.extend([('truncated',raw[:-1]),('trailing',raw+b'X'),('absent-input-footer',raw[:-FOOTER.size])]);assert len(variants)==27
+ q=dict(status='RUNNING_ACTUAL_MEAN7_COMPILED_FOOTER_AND_PUBLIC_REFUSALS',actual_observer=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),actual_model_producer=prior['actual_source'],actual_BUILD_sha256=H(build),actual_original_profile_result_sha256=H((a.profile/'RESULT.json').read_bytes()),actual_original_checkpoint_sha256=H(original),controls=[],Fortran_compiler_executions=0,support_C_compiler_commands=[],physical_model_days=0,original_BUILD_native_or_source_rebound=False,canonical_admission=False)
+ save=lambda:(a.output/'RESULT.json').write_text(json.dumps(q,indent=2)+'\n',encoding='utf8');save()
+ try:
+  for role,value in [('genuine-before',raw),*variants,('genuine-after',raw)]:
+   target=a.output/role;target.mkdir();origin=target/'origin';verified=m.h.verify_checkpoint(source,2,meta['binding'],origin);(origin/'macro.bin').write_bytes(value)
+   worker=target/'original';m.h.prepare_column(inputs,worker,m.h.ColumnStart('original',2,origin,verified),True,True,project)
+   started=time.perf_counter();v=subprocess.run([str(m.h.executable(a.build,'day_donor')),'./swap.swp'],cwd=worker,input=b'0 0\n',capture_output=True,timeout=20);(target/'donor.stdout').write_bytes(v.stdout);(target/'donor.stderr').write_bytes(v.stderr)
+   genuine=role.startswith('genuine');ready=b'HYBRID_READY' in v.stdout;assert ready==genuine and b'HYBRID_DAY_RETURN' not in v.stdout,(role,v.stdout[-800:],v.stderr[-800:])
+   if genuine:assert v.returncode==100 and b'Swap normal completion!' in v.stdout
+   else:assert v.returncode!=0
+   try:validate_candidate(value,receipt,project)
+   except ValueError as error:refusal=str(error)
+   else:refusal=None
+   assert (refusal is None)==genuine
+   item=dict(role=role,native_sha256=H(value),ready=ready,returncode=v.returncode,python_structural_refusal=refusal,native_initialization_seconds=time.perf_counter()-started)
+   if not genuine:
+    parts=dict(files);bad=json.loads(files['checkpoint.json']);bad['files']['macro.bin']=H(value);parts['macro.bin']=value;parts['checkpoint.json']=(json.dumps(bad,indent=2)+'\n').encode();forged=target/'coherent-manifest-forgery.zip'
+    with zipfile.ZipFile(forged,'x',zipfile.ZIP_DEFLATED) as z:
+     for name,b in parts.items():z.writestr(name,b)
+    old=subprocess.Popen;attempts=[]
+    def guarded(command,*args,**kwargs):
+     stem=Path(str(command[0])).stem.lower()
+     if stem in ('day_donor','day_kernel'):
+      attempts.append(list(map(str,command)));raise AssertionError('Model launch before mean7 structural refusal')
+     if stem=='gfortran':q['Fortran_compiler_executions']+=1;raise AssertionError('Physical rebuild forbidden in native footer controls')
+     if stem in ('gcc','clang','cc'):q['support_C_compiler_commands'].append(list(map(str,command)))
+     return old(command,*args,**kwargs)
+    subprocess.Popen=guarded
+    try:CoupledDailyColumn(a.build,a.reference_work,target/'public',project,'mean7-table60',origin=forged,day=2,adopt_native=True)
+    except ValueError as error:item.update(public_constructor_refusal=str(error),forged_zip_sha256=H(forged.read_bytes()))
+    else:raise AssertionError('Mean7 footer forgery accepted by public constructor')
+    finally:subprocess.Popen=old
+    assert not attempts;item['public_model_process_attempts']=attempts
+   q['controls'].append(item);save();print('ACTUAL_MEAN7_NATIVE_CONTROL',role,flush=True)
+  assert source.read_bytes()==original and (a.build/'BUILD.json').read_bytes()==build and q['Fortran_compiler_executions']==0
+  q.update(status='TWENTY_SEVEN_GENUINE_COMPILED_MEAN7_FOOTER_REFUSALS_PUBLIC_EARLY_REFUSALS_AND_TWO_GENUINE_INITIALIZATIONS_PASS',compiled_refusals=27,public_early_refusals=27,genuine_compiled_controls=2,native_initializations=29)
+ except Exception as error:q.update(status='FAILED_ACTUAL_MEAN7_NATIVE_CONTROLS_NOT_QUALIFIED',error=repr(error),traceback=traceback.format_exc());raise
+ finally:save()
+ print(q['status'],flush=True)
+
+
+if __name__=='__main__':main()

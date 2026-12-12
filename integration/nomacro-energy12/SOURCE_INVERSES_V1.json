@@ -1,0 +1,207 @@
+{
+  "baseline": "55c8d2d69b9ef5653bb7c123f429410b9b2bf350",
+  "files": {
+    "src/process/mod_soil_energy08.f90": {
+      "original_sha256": "ada221e47084b67223725a7ca70e4ed73a2f4f3529d92e104d9cf6e9ee66a39f",
+      "target_sha256": "fbf1e260cad270e3afa7251d048e4e0c465c6ff86500391052720633485ae515",
+      "edits": [
+        {
+          "old_start": 30,
+          "old_end": 30,
+          "new_start": 30,
+          "new_end": 32,
+          "old": "",
+          "new": "  logical::top_temperature_constrained=.false.\n  real(real64)::top_reaction_energy=0d0\n"
+        },
+        {
+          "old_start": 36,
+          "old_end": 37,
+          "new_start": 38,
+          "new_end": 39,
+          "old": " subroutine trial_soil_energy08(r,result)\n",
+          "new": " subroutine trial_soil_energy08(r,result,top_node_temperature_c)\n"
+        },
+        {
+          "old_start": 39,
+          "old_end": 39,
+          "new_start": 41,
+          "new_end": 42,
+          "old": "",
+          "new": "  real(real64),intent(in),optional::top_node_temperature_c\n"
+        },
+        {
+          "old_start": 43,
+          "old_end": 43,
+          "new_start": 46,
+          "new_end": 47,
+          "old": "",
+          "new": "  real(real128)::reaction\n"
+        },
+        {
+          "old_start": 57,
+          "old_end": 57,
+          "new_start": 61,
+          "new_end": 70,
+          "old": "",
+          "new": "  if(present(top_node_temperature_c))then\n   result%status=E08_DOMAIN\n   if(n<2.or..not.ieee_is_finite(top_node_temperature_c))return\n   if(top_node_temperature_c<0d0)return\n   if(r%heat_into(1)/=0d0.or.r%contact(1)/=0d0)then\n    result%status=E08_HEAT;return\n   end if\n   result%status=E08_INVALID\n  end if\n"
+        },
+        {
+          "old_start": 132,
+          "old_end": 132,
+          "new_start": 145,
+          "new_end": 150,
+          "old": "",
+          "new": "  if(present(top_node_temperature_c))then\n   ! A prescribed node replaces its balance row; its thermostat reaction is\n   ! subsequently determined by the complete original inventory/flux owner.\n   lower(1)=0d0;diag(1)=1d0;upper(1)=0d0;rhs(1)=top_node_temperature_c-ref\n  end if\n"
+        },
+        {
+          "old_start": 137,
+          "old_end": 137,
+          "new_start": 155,
+          "new_end": 160,
+          "old": "",
+          "new": "  if(present(top_node_temperature_c))then\n   if(abs(x(1)-top_node_temperature_c)>1d-10)then\n    result%status=E08_NUMERIC;return\n   end if\n  end if\n"
+        },
+        {
+          "old_start": 150,
+          "old_end": 151,
+          "new_start": 173,
+          "new_end": 174,
+          "old": "  total_stock=0;total_external=0\n",
+          "new": "  total_stock=0;total_external=0;reaction=0\n"
+        },
+        {
+          "old_start": 158,
+          "old_end": 158,
+          "new_start": 181,
+          "new_end": 192,
+          "old": "",
+          "new": "   if(present(top_node_temperature_c).and.i==1)then\n    reaction=node_residual\n    if(.not.ieee_is_finite(reaction).or.abs(reaction)>real(huge(1d0),real128))then\n     result%status=E08_NUMERIC;return\n    end if\n    ! The transmitted boundary amount is binary64. Its actual rounded value,\n    ! not an unavailable higher-precision amount, must pass the same budget.\n    reaction=real(real(reaction,real64),real128)\n    cc_face(1)=cc_face(1)+reaction;energy_in=energy_in+reaction\n    node_residual=stock1-stock0-energy_in\n   end if\n"
+        },
+        {
+          "old_start": 173,
+          "old_end": 173,
+          "new_start": 207,
+          "new_end": 209,
+          "old": "",
+          "new": "  result%top_temperature_constrained=present(top_node_temperature_c)\n  if(present(top_node_temperature_c))result%top_reaction_energy=real(reaction,real64)\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_project.py": {
+      "original_sha256": "c86edb87d4b72642992e140743b1a99bd3d73bf58b5c976f624ebed6ea4bdc1d",
+      "target_sha256": "5be4833b11abe16ef358f15298d8584c6d46bb9a8ce2674284a0f631c160f277",
+      "edits": [
+        {
+          "old_start": 37,
+          "old_end": 39,
+          "new_start": 37,
+          "new_end": 39,
+          "old": " if top not in (1,2,3):raise ValueError('Energy bridge requires original temperature1/2 or prescribed heat-flux3 boundary; combined top4 needs a separate contract')\n if (top==3 or bottom==2) and forcing is not None:\n",
+          "new": " if top not in (1,2,3,4):raise ValueError('Energy bridge requires original temperature1/2, prescribed heat-flux3 or explicit top4 nodal reaction boundary')\n if (top in (3,4) or bottom==2) and forcing is not None:\n"
+        },
+        {
+          "old_start": 62,
+          "old_end": 63,
+          "new_start": 62,
+          "new_end": 64,
+          "old": " identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model='soil-liquid-gas-energy08-v1',legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)\n",
+          "new": " model_name='soil-liquid-gas-energy08-top4-reaction-v1' if inputs.one((case/'swap.swp').read_text(encoding='cp1252'),'SWTOPBHEA',r'[+-]?\\d+')=='4' else 'soil-liquid-gas-energy08-v1'\n identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=model_name,legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_temperature.f90": {
+      "original_sha256": "b459b0cbddb15992a1c3c985a8940f88516a4ecdb3fca16a075a2902deb79322",
+      "target_sha256": "8931255e7eb22c1433f06df1e745501259e1c039b597f8babf54fd51d4767000",
+      "edits": [
+        {
+          "old_start": 9,
+          "old_end": 9,
+          "new_start": 9,
+          "new_end": 10,
+          "old": "",
+          "new": " use mod_soiltemperature,only:temtoptab,ntemtoptab,ipos_tetop\n"
+        },
+        {
+          "old_start": 28,
+          "old_end": 28,
+          "new_start": 29,
+          "new_end": 30,
+          "old": "",
+          "new": " real(real64)::constraint_temperature,original_first_temperature,surface_temperature\n"
+        },
+        {
+          "old_start": 33,
+          "old_end": 33,
+          "new_start": 35,
+          "new_end": 36,
+          "old": "",
+          "new": " integer,save::constraint_trace=0\n"
+        },
+        {
+          "old_start": 37,
+          "old_end": 37,
+          "new_start": 40,
+          "new_end": 41,
+          "old": "",
+          "new": " integer::surface_cursor\n"
+        },
+        {
+          "old_start": 68,
+          "old_end": 69,
+          "new_start": 72,
+          "new_end": 73,
+          "old": "  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot\n",
+          "new": "  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot;surface_cursor=ipos_tetop\n"
+        },
+        {
+          "old_start": 71,
+          "old_end": 72,
+          "new_start": 75,
+          "new_end": 76,
+          "old": " if(swtopbhea==3.and.boundary_mode/=0)error stop 'Prescribed heat flux requires source boundary mode0'\n",
+          "new": " if((swtopbhea==3.or.swtopbhea==4).and.boundary_mode/=0)error stop 'Prescribed heat flux/constraint requires source boundary mode0'\n"
+        },
+        {
+          "old_start": 79,
+          "old_end": 80,
+          "new_start": 83,
+          "new_end": 84,
+          "old": " if((swtopbhea<1.or.swtopbhea>3).or.(swbotbhea/=1.and.swbotbhea/=2)) &\n",
+          "new": " if((swtopbhea<1.or.swtopbhea>4).or.(swbotbhea/=1.and.swbotbhea/=2)) &\n"
+        },
+        {
+          "old_start": 109,
+          "old_end": 110,
+          "new_start": 113,
+          "new_end": 114,
+          "old": " if(swtopbhea==3)then\n",
+          "new": " if(swtopbhea==3.or.swtopbhea==4)then\n"
+        },
+        {
+          "old_start": 114,
+          "old_end": 115,
+          "new_start": 118,
+          "new_end": 129,
+          "old": "  r%heat_into(1)=heat_flux*dt;r%contact(1)=0d0\n",
+          "new": "  r%contact(1)=0d0\n  if(swtopbhea==3)then\n   r%heat_into(1)=heat_flux*dt\n  else\n   call afgen_2(temtoptab,2*ntemtoptab,t1900,surface_temperature,surface_cursor)\n   if(surface_cursor/=ipos_tetop.or..not.ieee_is_finite(surface_temperature).or.surface_temperature/=tetop) &\n    error stop 'Original top constraint temperature table/cursor differs'\n   original_first_temperature=tsoil(1)\n   constraint_temperature=surface_temperature-disnod(1)/heacon(1)*heat_flux\n   if(constraint_temperature/=original_first_temperature)error stop 'Original first-row constraint differs'\n  end if\n"
+        },
+        {
+          "old_start": 127,
+          "old_end": 128,
+          "new_start": 141,
+          "new_end": 151,
+          "old": " call trial_soil_energy08(r,result)\n",
+          "new": " if(swtopbhea==4)then\n  call trial_soil_energy08(r,result,top_node_temperature_c=constraint_temperature)\n  if(result%produced)then\n   if(.not.result%top_temperature_constrained.or.result%top_reaction_energy/=result%conductive_energy(1)) &\n    error stop 'Thermostat reaction identity differs'\n   r%heat_into(1)=result%top_reaction_energy\n  end if\n else\n  call trial_soil_energy08(r,result)\n end if\n"
+        },
+        {
+          "old_start": 136,
+          "old_end": 136,
+          "new_start": 159,
+          "new_end": 166,
+          "old": "",
+          "new": " if(swtopbhea==4)then\n  if(constraint_trace==0)open(newunit=constraint_trace,file='energy12-constraint.txt',status='new',action='write')\n  write(constraint_trace,'(a,10(1x,es26.17e3),2(1x,i0))')'ENERGY12_CONSTRAINT', &\n   t1900,dt,surface_temperature,heat_flux,disnod(1),heacon(1),constraint_temperature, &\n   original_first_temperature,tsoil(1),result%top_reaction_energy,ipos_qtop,ipos_tetop\n  flush(constraint_trace)\n end if\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "role": "Prospective implementation design; no producer implementation or qualification claim",
+  "baseline": "cb6928a858e0c40d606ea375a5511f6a0a417408",
+  "prospective_source": "4e0b419dba0b1e0ecaf8b308598fb4a911c562fe",
+  "new_module": "src/process/mod_surface_gas_energy63.f90",
+  "old_module_query": {
+    "path": "src/process/mod_profile_gas_soil_energy62.f90",
+    "planned_function": "observe_profile_gas62_stocks(context,state,energy(:),water(:),gas(:),status)",
+    "role": "Read-only actual caloric/phase stocks through existing stocks62, after actual full state validation. Never reconstruct stock from origin plus exterior ledger.",
+    "preservation": "Exactly one public declaration and one new procedure addition, with byte-exact inverse to complete admitted62 body/types/signatures. No old arithmetic or input/tolerance changes."
+  },
+  "context": "Own immutable parent parameters, initial surface and true62 context/state origins. Common water/ice/reference/rho/Cp and gas calorics explicitly validated. Geometry/materials/context/N immutable.",
+  "parameters": "Pure-water31 surface, profile_gas62 soil, fixed surface and interior conductances, atmospheric constants, retention and explicit seconds per generic time unit",
+  "forcing": "Separate surface rain/snow/sublimation/bare evaporation and atmosphere, prescribed soil water faces/sources and donor availability, heat/bottom conduction, and explicit local ventilation reservoir donor temperatures/availability",
+  "water_and_gas": "Use actual surface heated export or bare evaporation as soil top liquid face. Compute total water and volume fraction from explicit conservation/materials without clamping. Dry-gas volume follows declared rigid-pore local displacement, zero gas faces; input/output amounts and enthalpy are retained as genuine exterior packets, not heat inferred from a residual.",
+  "trial": "All E33 surface and62 child candidates remain private. Simultaneous fixed-point surface/contact/atmosphere coupling, actual caloric leaf requests and source counters retained. Only full local/interface/global energy and both water/gas mass acceptance permit candidate publication.",
+  "whole_balance": "Actual state-stock query plus actual E31 surface stock. Subtract shared top liquid and conduction from soil exterior exactly once; add actual atmosphere, rain/snow, vapor and retained gas exterior enthalpy. Fixed initial energy/water/gas origins and real128 exterior cumulatives.",
+  "native": {
+    "magic_hex": "5335534745303633",
+    "version": 1,
+    "words": "52+9*N",
+    "header_words": 27,
+    "contents": "N/context, three immutable real128 origins, three real128 exterior cumulatives, complete actual E33 surface state and complete actual62 child native",
+    "publication": "Validate every header/origin/context/child/surface/global stock in a private target before one state assignment; stale commit compares complete before image. Generation/time owned by actual child."
+  },
+  "fixed_budgets": {
+    "energy_J_m2": "1e-5",
+    "water_and_gas_kg_m2": "1e-12",
+    "temperature_C": "1e-10",
+    "physical_interface_J_m2": "1e-5/64",
+    "internal_interface_J_m2": "1e-5/1024",
+    "bare_scalar_J_m2": "1e-5/16384"
+  },
+  "compile_closure": [
+    "mod_linear_mixture_sensible_storage",
+    "mod_reference_linear_solver",
+    "mod_soil_energy08",
+    "mod_phase_energy13",
+    "mod_pure_water_phase31",
+    "mod_open_water_phase33",
+    "mod_atmosphere_phase_soil39",
+    "mod_soil_phase_inventory_binding56",
+    "mod_closed_soil_freezing57",
+    "mod_profile_gas_soil_energy62",
+    "mod_surface_gas_energy63",
+    "driver63"
+  ],
+  "dependency_roles": "E08/reference solver/linear mixture link-only through E39, no original model period selected. Existing phase/caloric/atmosphere bodies literal. No private water/crop access.",
+  "required_actual_controls": [
+    "Full native before/after for each genuine refusal, immediate direct retry without restoration",
+    "Actual late cell phase/heat/unknown-active donor failure after preceding successful roots",
+    "Strict outer and child iteration refusal; separate actual direct/retry records",
+    "Full own cold parent/child continuation; corrupt length/N/context/origins/generation/late theta/gas counter/surface frame and stale commit",
+    "Independent equal/opposite local energy cancellation, omitted gas stocks/ports and wrong actual donor counterexamples"
+  ],
+  "prospective_34_cell_cost_selection": "N1/N2/N4 feasibility passed. N34 uses original geometry and explicitly synthetic forcing to cover heterogeneous thin/deep cell and full parent composition. Dense high-precision reference has scalar brackets plus simultaneous roots; cost initially UNKNOWN, no duplicate execution or numerical relaxation selected. No Fortran or original model periods executed.",
+  "affected_invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "implemented": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}

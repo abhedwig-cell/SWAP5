@@ -1,0 +1,15 @@
+{
+  "status": "FIRST_NEW_CALLER_COMPILE_REJECTED_NO_LINK_OR_MODEL",
+  "actual_build_source": "0be890282ee260e139b0620797688666244d6f73",
+  "actual_module_compile_source": "2d5d1bf3d0a095b81352c4d0bba835fce5413dc5",
+  "reason": "Two new caller literals used invalid Fortran 1.e-5d0 notation. Corrected to 1.d-5, preserving the predeclared contact value 1e-5.",
+  "module_source_changed": false,
+  "control_matrix_changed": false,
+  "physics_or_limits_changed": false,
+  "actual_caller_compiler_invocations": 1,
+  "link_invocations": 0,
+  "model_executions": 0,
+  "qualified": false,
+  "raw_build_logs_retained_until_central_custody": true,
+  "excluded_pair_actual_selections": 0
+}

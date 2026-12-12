@@ -1,0 +1,90 @@
+{
+  "status": "SELECTED_BEFORE_EXECUTION_NEW_JOINT_SNOW_CROP_B_C_WITH_ORIGINAL_ROLES_UNCHANGED_LIMITS",
+  "actual_source_candidate": "e1d8274f5dacfc51a515f1569ed1b4514eb6b208",
+  "actual_parent_canonical": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623",
+  "actual_parent_admission": "14f4a0ab91e34e354c57b86932c3b9e3f6cba53a",
+  "actual_source_A_data": "83c8ed6922532dcca0b06b3f688e5c44d41d6d22",
+  "input_manifest_sha256": "f61d9b1e2a398999599c865ff229e9002d6101e200020c1a8c20687cb129d3f5",
+  "source_A_report_sha256": "255f951c7eb6f89a12a3432e43d00486c50d78a6be7986fae15ffc351f79bdcc",
+  "whole_production_app_SRC_tools_reference_equal_to_source_A": true,
+  "changed_contract": "First joint explicit mean7 + complete Snow previous accepted thermal cache + crop/root/harvest + prescribed groundwater and conservative CDE accepted state. No new equations or state schema; coupling is new and requires B/C.",
+  "A": {
+    "new_physical_model_runs_selected": false,
+    "source_only_four_original_parents_and_four_postimages_verified": true,
+    "scope": "Existing mean7 parameter law, original Snow, crop/thermal and CDE equations; inherited scope is conditional on exact actual generated/object/input/policy comparison. No blanket inherited PASS.",
+    "complete_Snow_parent_and_crop_reference_whole_inverses_verified": true
+  },
+  "B": {
+    "selected": true,
+    "hosts": [
+      "Windows"
+    ],
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "cases": [
+      "water-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "water-ordinary-groundwater1-numerical-wofost-snow-crop-event",
+      "conservative-cde-ordinary-groundwater1-numerical-simple-snow-crop-event",
+      "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-crop-event"
+    ],
+    "new_contexts": 8,
+    "new_primary_days": 32,
+    "own_cold_windows": 8,
+    "cold_from_day": 2,
+    "cold_to_day": 4,
+    "required_native_observation_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "warm_active_growth_day": 3,
+    "expected_seconds_per_context": "60-240; compile20-40, primary/cold20-160; independent native reader and controls measured separately; UNKNOWN new Snow/root cost.",
+    "expensive_total_reason": "Both distinct original crop mechanisms and water/CDE producers share Snow thermal state, root uptake, groundwater knot and harvest. Short joint four-day new windows discriminate this uncovered higher-order coupling; old warm66 and crop-free67 campaigns cannot establish it.",
+    "required": [
+      "unchanged daily and every prefix water/CDE guards1e-10",
+      "actual Snow accumulation then melt after cold boundary",
+      "actual warm growth/root uptake and applicable stress; simple WRT0 not treated as inactivity",
+      "native mean7 matrix bits and original temperature/CDE pointwise laws",
+      "complete previous accepted Snow thermal coefficients and hydraulic carry",
+      "complete crop/root state and explicitly corrected WOFOST root concentration law",
+      "exact own cold2to4 crossing next melt/harvest/groundwater knot",
+      "representative compiled footer, root/cache/crop-field and public early refusals",
+      "representative actual public discard/replay/accept/disk cold recovery"
+    ],
+    "acceptance_unchanged": true
+  },
+  "C": {
+    "selected": true,
+    "execution_precondition": "Run only after focused Windows B and independent interface evidence pass on the same relevant physical postimage.",
+    "hosts": [
+      "Ubuntu"
+    ],
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "same_four_new_cases": true,
+    "new_contexts": 8,
+    "new_primary_days": 32,
+    "own_cold_windows": 8,
+    "expected_seconds_per_context": "UNKNOWN portable host; comparable existing67 windows under300s; not a performance claim.",
+    "reason": "Representative new complete joint composition on second host/optimization with exact original artifact and actor identity; old periods not repeated.",
+    "Windows_B_receipt_sha256": "1cc857a1ad0926582512e5c8d3519fb907da3bc967fcb195767314e69c0498ce",
+    "Windows_B_independent_actual_Git_readback_pass": true,
+    "raw_inputs": {
+      "data": "62027cb4db5c79bf6b61bbd9dc48ac36887f4858",
+      "stem": "SWKMEAN68_ORIGINAL_WINDOWS_B_JOINT_SNOW_CROP_EVENT_NATIVE_CACHE_ROOT_PUBLIC_AND_SOURCE_ROLES_RAW_V2",
+      "sha256": "ba901525bc51d459f5911929e7a8530299b52a2714ebc3f299bbdce4a9e67f7a"
+    }
+  },
+  "compiler_executions_so_far": 0,
+  "model_executions_so_far": 0,
+  "old_qualified_periods_reexecuted": 0,
+  "new_physical_inventory": false,
+  "whole_heat_PDE_WOFOST_oxygen_or_universal_inner_rollback_claimed": false,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+  "canonical_admission": false
+}

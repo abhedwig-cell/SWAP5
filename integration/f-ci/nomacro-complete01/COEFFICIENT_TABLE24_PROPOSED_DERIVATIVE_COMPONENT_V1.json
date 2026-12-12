@@ -1,0 +1,25 @@
+{
+  "status": "PROPOSED_EXACT_COEFFICIENT_DERIVATIVE_COMPONENT_PASS_NOT_RUNTIME_ADMITTED",
+  "results": {
+    "O0": {
+      "rows": 48,
+      "unchanged_original_water_capacity_conductivity_neighbor_values": true,
+      "corrected_derivative_FD_pass": 48,
+      "max_abs_FD_error": "5.5261177E-12",
+      "stdout_sha256": "8c6fb0a9147a3ecb533f635cd02c622ed7d36e49a3d6443229d2928d808f34ea"
+    },
+    "O2": {
+      "rows": 48,
+      "unchanged_original_water_capacity_conductivity_neighbor_values": true,
+      "corrected_derivative_FD_pass": 48,
+      "max_abs_FD_error": "5.5261177E-12",
+      "stdout_sha256": "8c6fb0a9147a3ecb533f635cd02c622ed7d36e49a3d6443229d2928d808f34ea"
+    }
+  },
+  "whole_original_module_inverse": true,
+  "controlled_interface_values": true,
+  "historical_input_fixture": false,
+  "original_reader_executed": false,
+  "model_days": 0,
+  "canonical_admission": false
+}

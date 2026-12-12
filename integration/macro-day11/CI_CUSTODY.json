@@ -1,0 +1,29 @@
+{
+  "work_unit": "SWAP5-MACRO-DAY11",
+  "accepted_data": [
+    {
+      "ref": "refs/heads/codex/data-macro-day11-ci",
+      "commit": "bea87446d9e5e38ae947267e770107f7f32e879a",
+      "record": "CI_RECORD.json",
+      "archive": "CI_RAW.zip",
+      "sha256": "05b1570d99458f0fa533db2174ca327702759bb257e04a5b38bcefd1a1ee14a7",
+      "bytes": 13871902,
+      "all_manifest_members_verified": 28,
+      "all_original_artifact_members_verified": true
+    },
+    {
+      "ref": "refs/heads/codex/data-macro-day11-postimage",
+      "commit": "7d73ccbbf17afd63a9596bf19a28fb8cc5f38bac",
+      "record": "POSTIMAGE_CI_RECORD.json",
+      "archive": "POSTIMAGE_CI_RAW.zip",
+      "sha256": "d3f51791cc35aa573de176570fe4583c80c9fe6ae4d597a8a177055a68a8670e",
+      "bytes": 7061290,
+      "all_manifest_members_verified": 15,
+      "all_original_artifact_members_verified": true
+    }
+  ],
+  "all_actual_Git_and_original_artifact_bytes_read": true,
+  "selected_daily_native_images_exact_Windows_Ubuntu_O0_O2_C_S_M": true,
+  "original_firstday_input_role": "Windows-only full first-day proof imported unchanged; no Ubuntu first-day prefix replay or full-period promotion",
+  "first_CI_failure_role": "Isolated promised input blob read failed after compile and before native; both original40member ZIPs and logs retained as FAIL with native_executions0"
+}

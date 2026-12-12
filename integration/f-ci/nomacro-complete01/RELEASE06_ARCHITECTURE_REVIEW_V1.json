@@ -1,0 +1,79 @@
+{
+  "status": "SMALL_GENERAL_IO_ADAPTER_CHANGE_REVIEWED_NO_PHYSICAL_KERNEL_OR_STATE_SCHEMA_DELTA",
+  "canonical": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "candidate": "4c865b68cf64da26b1bcdd5675e9a0fe2aff07a3",
+  "app_src_delta": [
+    "app/hybrid_water/original_output.py"
+  ],
+  "exact_four_line_guard_only": true,
+  "invariants": [
+    {
+      "number": 1,
+      "name": "One computational kernel",
+      "finding": "New command delegates to existing run_water.py; no src change"
+    },
+    {
+      "number": 2,
+      "name": "I/O outside kernel",
+      "finding": "Only original_output.py consumer-domain guard changes; parsing stays outside src"
+    },
+    {
+      "number": 3,
+      "name": "Explicit data categories",
+      "finding": "No physical parameter/state/forcing schema change"
+    },
+    {
+      "number": 4,
+      "name": "One dynamic state owner",
+      "finding": "No new dynamic store, private field or codec"
+    },
+    {
+      "number": 5,
+      "name": "Worker scratch ownership",
+      "finding": "No new worker array or persistent scratch"
+    },
+    {
+      "number": 7,
+      "name": "Transactions",
+      "finding": "Existing CoupledDailyColumn prepare/discard/accept/recovery retained; live proof separately recorded"
+    },
+    {
+      "number": 9,
+      "name": "Time",
+      "finding": "No time/event algorithm change; original generic and registered policies explicitly distinguished"
+    },
+    {
+      "number": 13,
+      "name": "Hard water and constituent conservation",
+      "finding": "No tolerance change; independent original daily ledgers checked"
+    },
+    {
+      "number": 22,
+      "name": "HeadCalc interface",
+      "finding": "No new dependency on HeadCalc arrays; actual complete-repository legacy architecture is not requalified by this small adapter proof"
+    },
+    {
+      "number": 23,
+      "name": "Physics and solver policy",
+      "finding": "No physical selector silently disabled; generated donor/kernel optimization and provider optimization declared separately"
+    },
+    {
+      "number": 26,
+      "name": "Diagnostics",
+      "finding": "Original failures, runtime source identities and incomplete gates retained"
+    }
+  ],
+  "proofs": [
+    "RELEASE06_OUTPUT_SELECTOR_UNIT_V1.json",
+    "RELEASE06_OUTPUT_SELECTOR_PERSISTED_V1.json",
+    "RELEASE06_REGISTERED_SOURCE_PRESERVATION_V1.json",
+    "RELEASE06_GENERIC_HUPSEL_SOURCE_PRESERVATION_V1.json"
+  ],
+  "whole_legacy_architecture_rewritten": false,
+  "whole_repository_architecture_compliance_claimed": false,
+  "open_limits": [
+    "Original private donor globals remain migration compatibility debt",
+    "Universal inner-iteration rollback is not proved by outer public transaction tests",
+    "No every-selector or whole heat PDE equivalence claim"
+  ]
+}

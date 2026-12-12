@@ -1,0 +1,27 @@
+{
+  "status": "PROSPECTIVE_READONLY_CLASSIFICATION_REPAIR_AND_UNCHANGED_BUILD_REUSE",
+  "original_model_producer": "25d7e04b445b51d55cef83d3f208307432c5941d",
+  "case": "groundwater-reactive-cde-dates",
+  "original_BUILD_sha256": "4cdb643e076672a469c5b56658f569ce45cbbe90f263ab34eaddb2fe24cdde45",
+  "original_failure_role": "Compiled successfully; generic source classifier chose water for a real groundwater interval; zero physical trajectory days",
+  "actual_complete_HeadCalc_sha256": "a13d2e813001ff1d366cca902c8384a4347e00627a4996fb5ed5f7a612fde4f9",
+  "repair": "Keep the actual groundwater source class for bottom1 intervals; retain the exact whole-body hash check",
+  "readonly_development_result": "All five existing BUILD/source validations pass; actual BUILD bytes unchanged; no compiler/model execution",
+  "four_completed_positive_profiles_not_reexecuted": true,
+  "first_new_physical_days": 8,
+  "cold_windows": [
+    [
+      2,
+      4
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "compiler_executions_selected_for_recovery": 0,
+  "old_SOURCE_BUILD_or_native_fields_rewritten": false,
+  "header_days_is_requested_not_executed_count": true,
+  "previous_failed_case_actual_accepted_days": 0,
+  "canonical_admission": false
+}

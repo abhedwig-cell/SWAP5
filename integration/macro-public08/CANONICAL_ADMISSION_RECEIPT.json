@@ -1,0 +1,54 @@
+{
+  "work_unit": "SWAP5-MACRO-PUBLIC08",
+  "code_PR": 1874,
+  "canonically_admitted": true,
+  "actual_C": "25f5d011ce5155e1b1421374906b8a93a7fb1d64",
+  "actual_S": "facc8bd322ab6d62240256583ee308b63dd4e5e0",
+  "actual_M": "39a596ecf9906f6b3e40fd824ee373e127ffdf54",
+  "trees": {
+    "25f5d011ce5155e1b1421374906b8a93a7fb1d64": "7b28c029de17860251dfbd493e8981e1cc1c777a",
+    "facc8bd322ab6d62240256583ee308b63dd4e5e0": "7b28c029de17860251dfbd493e8981e1cc1c777a",
+    "39a596ecf9906f6b3e40fd824ee373e127ffdf54": "7b28c029de17860251dfbd493e8981e1cc1c777a"
+  },
+  "whole_C_S_M_trees_equal": true,
+  "scope": "One exact source-bound water projection with explicit declared v5 material and first dry interval; not a generic input family, later forcing trajectory or historical completion",
+  "actual_source_owners": {
+    "25f5d011ce5155e1b1421374906b8a93a7fb1d64": {
+      "status": "PUBLIC08_EXACT_PREDECESSOR_SOURCE_PASS",
+      "old_production_files_exact": 582,
+      "raw_members_verified": 339,
+      "source_or_HEAD_projected": false
+    },
+    "facc8bd322ab6d62240256583ee308b63dd4e5e0": {
+      "status": "PUBLIC08_EXACT_PREDECESSOR_SOURCE_PASS",
+      "old_production_files_exact": 582,
+      "raw_members_verified": 339,
+      "source_or_HEAD_projected": false
+    },
+    "39a596ecf9906f6b3e40fd824ee373e127ffdf54": {
+      "status": "PUBLIC08_EXACT_PREDECESSOR_SOURCE_PASS",
+      "old_production_files_exact": 582,
+      "raw_members_verified": 339,
+      "source_or_HEAD_projected": false
+    }
+  },
+  "CI_custody": "CI_CUSTODY.json",
+  "all_selected_PR_and_actual_M_CI_success": true,
+  "complete_native_images_independently_read": 114,
+  "all_Windows_Ubuntu_O0_O2_C_S_M_native_images_exact": true,
+  "actual_rejection_headcalc_calls": 1,
+  "actual_rejection_solver_rejections": 1,
+  "rollback_full_native_exact": true,
+  "retry_direct_full_native_exact": true,
+  "own_hot_cold_full_native_exact": true,
+  "retry_semantics": "Normal production runtime reconstructed from the entire retained compound owner; no same-solver-instance scratch reuse claim",
+  "independent_maximum_mass_residual_cm": 2.2496002456684483e-14,
+  "maximum_completed_native_seconds": 0.7101528000057442,
+  "native_limit_seconds": 20,
+  "physics_and_budget_owners_changed": false,
+  "predecessor_production_source_files_exact": 582,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "metadata_selection": "No numerical replay: four metadata-only files, actual production/compiler/test/owner/docs bodies literal; source/evidence owners run on actual metadata C/S/M, CI archives read from actual Git"
+}

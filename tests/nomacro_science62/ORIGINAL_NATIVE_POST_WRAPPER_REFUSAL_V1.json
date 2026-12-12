@@ -1,0 +1,21 @@
+{
+  "role": "Original native jobs remain failures; completed immutable component physics is reused",
+  "actual_original_scientific_actor": "f0f12d7eb4abd82b5513d3187f11a45aa16a562f",
+  "actual_original_run_id": 48672592430,
+  "actual_original_job_ids": [149602272275,149602272820,149602272833,149602272943],
+  "original_workflow_and_job_conclusions": "failure",
+  "original_exception": "TypeError: NoneType object is not subscriptable, portable.py for case in r['cases'] after run completed and persisted component/RESULT.json",
+  "cause": "Portable caller assumed the CLI runner returned its result; the runner persists the complete result and returns None. This post-execution wrapper error did not interrupt any of the24 real component processes.",
+  "actual_completed_component_processes_with_exit0": 24,
+  "actual_completed_accepted_profile_intervals": 36,
+  "actual_direct_retry_leaf_packets": 888,
+  "exact_original_HTTP_custody_data": "f91b6b7e62c1cfa5dc2ca6d1b96d9f19819ca934",
+  "correction": "Portable reads its actually persisted component/RESULT.json. No Fortran, driver, numerical runner, material, forcing or tolerance changes.",
+  "reuse_admission_requirement": "Freshly verify all original HTTP bytes, source/compile provenance, all physical/native/negative packets and the originally missed context check. Require four newly selected read-only qualification jobs to reach terminal success before native admission; retain their real actor/API/HTTP. Never call the failed original jobs successful and never infer physical PASS from completed subprocesses alone.",
+  "new_model_or_original_period_replays_selected": 0,
+  "native_four_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_heat_defect_established": false,
+  "excluded_pair_actual_selections": 0
+}

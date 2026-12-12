@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE74 material multistep energy
+on:
+  push:
+    branches: [codex/nomacro-science74-multistep-energy]
+    paths: [tests/nomacro_science74/SELECT_NATIVE74.json]
+permissions:
+  contents: read
+concurrency:
+  group: science74-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  multistep-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science74.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science73/
+            /tests/nomacro_science74/
+            /integration/nomacro-science74/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted source and native73 compiler custody
+        run: git fetch --no-tags --filter=blob:none origin 8ae31922bb0c7c8ac2b2e1b7fb23a186a3829934 84de1f0ade454773ad6039e1907b02e362da0a36
+      - name: Selected continuous hot and each independent process-cold continuation
+        run: python -B -m tests.nomacro_science74.build74 --optimization ${{ matrix.opt }} --native-original-cache --output "${{ runner.temp }}/science74"
+      - name: Independent local and cumulative exterior energy and rollback read
+        run: python -B -m tests.nomacro_science74.read74 --directory "${{ runner.temp }}/science74" --output "${{ runner.temp }}/science74/PRODUCER_INDEPENDENT_READ74.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE74-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science74
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

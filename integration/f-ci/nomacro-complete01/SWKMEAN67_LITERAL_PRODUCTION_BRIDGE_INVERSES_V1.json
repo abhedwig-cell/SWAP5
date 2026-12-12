@@ -1,0 +1,108 @@
+{
+  "status": "EXPLICIT_WHOLE_LITERAL_INVERSES_FOR_SEVEN_EXISTING_PRODUCTION_BRIDGES_NOT_A_MODEL_QUALIFICATION",
+  "actual_parent_canonical": "eb778d199e00657812c506381ec7f8a569863f6f",
+  "actual_reviewed_postimage": "20139cd3e2906f995355e55abccaefc60bf5d3e0",
+  "bridges": {
+    "app/hybrid_water/groundwater_history_native.py": {
+      "original_sha256": "dedc4ad1ab571984c3bed929879ccbdf8769a4676c43773584fa7cb97b72ad1c",
+      "reviewed_postimage_sha256": "581fed1c8bf8b426d2362e63666aae0200848c8bc5006ab29e0f545d59024626",
+      "literal_edits": [
+        {
+          "old": "",
+          "new": "    from mean7_snow67 import native_magic\n    snow_mean7=native_magic(project)\n    if snow_mean7 is not None:return snow_mean7\n"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_constituents61.py": {
+      "original_sha256": "bd7e482dafe8d36e29a18b0868318aeff1a3dbd05fa2648fd121db57c710c81a",
+      "reviewed_postimage_sha256": "aeaef32d4412838ebe0b0799d4a84cf4aa63ae698297947eb98957a3d29cb7fc",
+      "literal_edits": [
+        {
+          "old": "",
+          "new": " if thermal65 is not None and thermal65['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':domain['SWSNOW']={1}\n"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_table60.py": {
+      "original_sha256": "37363c1a8ae097a20cad29351f858b25c71e4657d8750ed2c877e6ea75c68520",
+      "reviewed_postimage_sha256": "a8aa50cb24e893ba802aa28330611cd70b97dfa623fde3a649fec787def38535",
+      "literal_edits": [
+        {
+          "old": "",
+          "new": "    if thermal65 is not None and thermal65['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':domain['SWSNOW']={1}\n"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_thermal_boundary65.py": {
+      "original_sha256": "dc17555df8511fef763328f2fac9758d8302efe38ee508c87e3ec774d7fcf0e2",
+      "reviewed_postimage_sha256": "a67c3aeea37ebdfb0432ea2578b18a22e420ea2ea3c248d4e183d3982d396ca2",
+      "literal_edits": [
+        {
+          "old": "",
+          "new": " from mean7_snow67 import selection as snow_selection\n snow=snow_selection(directory,s,original_output)\n if snow is not None:return snow\n"
+        },
+        {
+          "old": "",
+          "new": " if q['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':\n  from mean7_snow67 import macro_parent as snow_parent\n  return snow_parent(project)\n"
+        },
+        {
+          "old": "",
+          "new": " if q['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':\n  from mean7_snow67 import metadata as snow_metadata\n  return snow_metadata(project)\n"
+        }
+      ]
+    },
+    "app/hybrid_water/snow_water_groundwater.py": {
+      "original_sha256": "51e66654c35eb820f1f7217b5cdd32728ebcba6f456668035b4e5adc6f1106f5",
+      "reviewed_postimage_sha256": "161220f22c7b1494492964228819462e34e6ae4315c6bf4d6d170b2347fab84e",
+      "literal_edits": [
+        {
+          "old": "    return dict(groundwater_snow_water_output=True,thermal_output=True,thermal_calendar=True,\n",
+          "new": "    selected=dict(groundwater_snow_water_output=True,thermal_output=True,thermal_calendar=True,\n"
+        },
+        {
+          "old": "",
+          "new": "    if s.get('SWKMEAN')==7:\n        from mean7_snow67 import project_selection\n        if project_selection(project) is None:raise ValueError('Missing mean7 Snow67 owner')\n        selected['mean7_snow67']=True\n    return selected\n"
+        },
+        {
+          "old": "",
+          "new": "    if selected.get('mean7_snow67'):\n        from mean7_table60_native import MAGIC\n        return MAGIC\n"
+        }
+      ]
+    },
+    "app/hybrid_water/snow_water_groundwater_source_guard.py": {
+      "original_sha256": "bffdb578a383292fa46a3c7ab52fb17ecf0689e0feec30746ea6b74c1d74f25e",
+      "reviewed_postimage_sha256": "d033a909f7bd5cb35b7edebbf887c74e053092d5fb0469d4e66413048f145b35",
+      "literal_edits": [
+        {
+          "old": "    body=actual('macropore.f90').split('    subroutine hybrid_macro_checkpoint(',1)[1].split('    end subroutine hybrid_macro_checkpoint',1)[0]\n",
+          "new": "    checkpoint_source=actual('macropore.f90')\n    if selected.get('mean7_snow67'):\n        # Validate the complete fixed Snow parent before the original guard.\n        from mean7_table60_native import inverse_macro\n        checkpoint_source=inverse_macro(checkpoint_source,project)\n        selected={k:v for k,v in selected.items() if k!='mean7_snow67'}\n    body=checkpoint_source.split('    subroutine hybrid_macro_checkpoint(',1)[1].split('    end subroutine hybrid_macro_checkpoint',1)[0]\n"
+        }
+      ]
+    },
+    "app/hybrid_water/snow_water_groundwater_state.py": {
+      "original_sha256": "a8292876cf9bcb46a46342269f4b12a651738828078085b6312e7f748bf24613",
+      "reviewed_postimage_sha256": "b7d1dbffb493dde24593d337fc2049f2cae85d00e3c507438ecaec4c3763ddcb",
+      "literal_edits": [
+        {
+          "old": "",
+          "new": "    payload_end=len(raw)\n    if selected.get('mean7_snow67'):\n        from mean7_snow67 import project_selection\n        from mean7_table60_native import validate_candidate as validate_mean7,FOOTER\n        if project_selection(project) is None:raise ValueError('Foreign mean7 Snow67 root owner')\n        validate_mean7(raw,receipt,project)\n        payload_end-=FOOTER.size\n"
+        },
+        {
+          "old": "    if struct.unpack_from('<8i',raw,len(raw)-96)!=root_header or struct.unpack_from('<8i',raw,len(raw)-64)!=root_header:\n",
+          "new": "    if struct.unpack_from('<8i',raw,payload_end-96)!=root_header or struct.unpack_from('<8i',raw,payload_end-64)!=root_header:\n"
+        },
+        {
+          "old": "    rates=struct.unpack_from('<2d',raw,len(raw)-32)\n    if not all(map(math.isfinite,rates)) or rates!=struct.unpack_from('<2d',raw,len(raw)-16):\n",
+          "new": "    rates=struct.unpack_from('<2d',raw,payload_end-32)\n    if not all(map(math.isfinite,rates)) or rates!=struct.unpack_from('<2d',raw,payload_end-16):\n"
+        }
+      ]
+    }
+  },
+  "added": {
+    "app/hybrid_water/mean7_snow67.py": {
+      "sha256": "d2d6c7b881e1c98cda4daf43dbd527c6ea2955ce4dd38b81ba34b6acfb7efdf1",
+      "role": "Bounded selectors, existing Snow native parent pins and identity; no physical equation or dynamic inventory"
+    }
+  },
+  "source_equation_dynamic_state_and_flux_owners": "Unchanged original donor_sources, native mean7 modules, Snow thermal/hydraulic/CDE state providers, and all SRC/tools/reference trees"
+}

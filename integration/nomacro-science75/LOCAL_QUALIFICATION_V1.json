@@ -1,0 +1,492 @@
+{
+  "actual_producer": "06edb46822afe5ad895e70d553acd8a129b825d1",
+  "actual_independent_reader": "d46cf317ad1c850a5368e23fc817ae177761793c",
+  "local_custody": {
+    "data": "f1ddbb66e58bc59acb175aab21caea22cf42beee",
+    "ref": "refs/heads/codex/nomacro-science75-local-cold-reference-data",
+    "path": "integration/nomacro-science75/RAW/SCIENCE75_LOCAL_COLD_REFERENCE_PG62_WITH_ORIGINAL_FAILURES_V1.zip",
+    "bytes": 2142816,
+    "sha256": "490d219d645627b8fe2742d9e184f6763117e9ea8f00f02f872fce322e297b6e",
+    "logical_files": 605,
+    "new_bodies": 97,
+    "actual_producer": "06edb46822afe5ad895e70d553acd8a129b825d1",
+    "actual_independent_reader": "d46cf317ad1c850a5368e23fc817ae177761793c",
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "bounded_local_profile_qualification": true,
+    "whole_SWAP_energy_qualified": false
+  },
+  "O0": {
+    "status": "BOUNDED_COLD_REFERENCE_PG62_INDEPENDENT_LOCAL_READ_PASS",
+    "actual_reader": "d46cf317ad1c850a5368e23fc817ae177761793c",
+    "actual_producer": "06edb46822afe5ad895e70d553acd8a129b825d1",
+    "optimization": "O0",
+    "counts": {
+      "committed_intervals": 12,
+      "local_cells": 18,
+      "cold_native_image_pairs": 12,
+      "stale_refusals": 12,
+      "forged_refusals": 36,
+      "late_donor_refusals": 2,
+      "exact_direct_retry_images": 2
+    },
+    "maxima": {
+      "local_actual_water": 1.4799057157785847e-14,
+      "native_vs_inventory_local_water": 1.4562568397108094e-14,
+      "caloric_u0_rounding": 1.8589145692056714e-10,
+      "caloric_u1_rounding": 1.9230885140631913e-10,
+      "interior_donor_and_conduction_consistency": 7.664552150779991e-09,
+      "local_complete_energy": 1.601691908239701e-08,
+      "local_cumulative_complete_energy": 8.626720211172601e-09,
+      "local_water_phase_inventory": 1.644511806881374e-14,
+      "local_cumulative_water": 1.6000773796167437e-14,
+      "local_gas_phase_inventory": 2.6367606252434336e-18,
+      "local_cumulative_gas": 1.5265121896298594e-18,
+      "hydraulic_thermal_total_inventory": 3.3306690738754696e-15,
+      "fixed_ice_feedback_inventory": 7.216449660063518e-15,
+      "reference_head_original_retention_inventory": 6.907273627077423e-15,
+      "liquid_head_original_retention_inventory": 7.9694890836994e-15,
+      "independent_clapeyron_phase_liquid_inventory": 2.2010056297531065e-15,
+      "column_complete_interval_energy": 1.794013602710466e-08,
+      "column_cumulative_complete_energy": 1.7916811662818038e-08,
+      "actual_complete_exterior_energy": 8.907778015753881e-32,
+      "actual_native_face_product": 1.503499472598195e-23
+    },
+    "fixed_budgets": {
+      "energy_J_m2": 1e-05,
+      "water_gas_kg_m2": 1e-12,
+      "unchanged": true
+    },
+    "rows": [
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "accepted_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "accepted_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "accepted_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "accepted_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "accepted_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "accepted_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "accepted_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "accepted_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "accepted_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "accepted_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "accepted_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "accepted_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      }
+    ],
+    "bounded_manufactured_cold_profile_locally_qualified": true,
+    "temporal_convergence_qualified": false,
+    "actual_surface_atmosphere_cold_coupling_qualified": false,
+    "actual_original_frozen_material_transport_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "production_B1_heat_defect_established": false,
+    "excluded_pair_actual_selections": 0
+  },
+  "O2": {
+    "status": "BOUNDED_COLD_REFERENCE_PG62_INDEPENDENT_LOCAL_READ_PASS",
+    "actual_reader": "d46cf317ad1c850a5368e23fc817ae177761793c",
+    "actual_producer": "06edb46822afe5ad895e70d553acd8a129b825d1",
+    "optimization": "O2",
+    "counts": {
+      "committed_intervals": 12,
+      "local_cells": 18,
+      "cold_native_image_pairs": 12,
+      "stale_refusals": 12,
+      "forged_refusals": 36,
+      "late_donor_refusals": 2,
+      "exact_direct_retry_images": 2
+    },
+    "maxima": {
+      "local_actual_water": 1.4799057157785847e-14,
+      "native_vs_inventory_local_water": 1.4562568397108094e-14,
+      "caloric_u0_rounding": 1.8589145692056714e-10,
+      "caloric_u1_rounding": 1.9230885140631913e-10,
+      "interior_donor_and_conduction_consistency": 7.664552150779991e-09,
+      "local_complete_energy": 1.601691908239701e-08,
+      "local_cumulative_complete_energy": 8.626720211172601e-09,
+      "local_water_phase_inventory": 1.644511806881374e-14,
+      "local_cumulative_water": 1.6000773796167437e-14,
+      "local_gas_phase_inventory": 2.6367606252434336e-18,
+      "local_cumulative_gas": 1.5265121896298594e-18,
+      "hydraulic_thermal_total_inventory": 3.3306690738754696e-15,
+      "fixed_ice_feedback_inventory": 7.216449660063518e-15,
+      "reference_head_original_retention_inventory": 6.907273627077423e-15,
+      "liquid_head_original_retention_inventory": 7.9694890836994e-15,
+      "independent_clapeyron_phase_liquid_inventory": 2.2010056297531065e-15,
+      "column_complete_interval_energy": 1.794013602710466e-08,
+      "column_cumulative_complete_energy": 1.7916811662818038e-08,
+      "actual_complete_exterior_energy": 8.907778015753881e-32,
+      "actual_native_face_product": 1.503499472598195e-23
+    },
+    "fixed_budgets": {
+      "energy_J_m2": 1e-05,
+      "water_gas_kg_m2": 1e-12,
+      "unchanged": true
+    },
+    "rows": [
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "accepted_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "accepted_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "n": 1,
+        "mode": "hot",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "accepted_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "accepted_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "accepted_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "n": 1,
+        "mode": "cold",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "accepted_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "accepted_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "accepted_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "n": 2,
+        "mode": "hot",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "accepted_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 1,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "accepted_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 2,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "accepted_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "n": 2,
+        "mode": "cold",
+        "step": 3,
+        "source": "06edb46822afe5ad895e70d553acd8a129b825d1",
+        "before_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "accepted_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      }
+    ],
+    "bounded_manufactured_cold_profile_locally_qualified": true,
+    "temporal_convergence_qualified": false,
+    "actual_surface_atmosphere_cold_coupling_qualified": false,
+    "actual_original_frozen_material_transport_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "production_B1_heat_defect_established": false,
+    "excluded_pair_actual_selections": 0
+  },
+  "cross_optimization": {
+    "complete_images": 24,
+    "exact_cross_optimization": 24,
+    "rows": [
+      {
+        "path": "N1-cold1/step1-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "O2_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "path": "N1-cold1/step1-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "O2_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2"
+      },
+      {
+        "path": "N1-cold2/step2-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "O2_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "path": "N1-cold2/step2-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "O2_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "path": "N1-cold3/step3-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164",
+        "O2_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "path": "N1-cold3/step3-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "O2_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "path": "N1-hot/step1-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "O2_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "path": "N1-hot/step1-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2",
+        "O2_sha256": "f07ea54e1a5cfa6e342fa86eca0fb731d6e289fb883d685e4b81e64fa29167a2"
+      },
+      {
+        "path": "N1-hot/step2-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "O2_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "path": "N1-hot/step2-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603",
+        "O2_sha256": "4422be17344ac78d9251e560c9963f4820ea75eac367ba4da26d302bc409c603"
+      },
+      {
+        "path": "N1-hot/step3-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164",
+        "O2_sha256": "c39d0c4fa38b4fce3e1cb33769438758d3431112a28e5293d2678896da2b6164"
+      },
+      {
+        "path": "N1-hot/step3-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6",
+        "O2_sha256": "fce57c3f783e75d8188db21299670bf810377e1931b122143329f9e4581690e6"
+      },
+      {
+        "path": "N2-cold1/step1-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "O2_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "path": "N2-cold1/step1-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "O2_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5"
+      },
+      {
+        "path": "N2-cold2/step2-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "O2_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "path": "N2-cold2/step2-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "O2_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "path": "N2-cold3/step3-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520",
+        "O2_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      },
+      {
+        "path": "N2-cold3/step3-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "O2_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "path": "N2-hot/step1-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "O2_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "path": "N2-hot/step1-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5",
+        "O2_sha256": "5e8102919e7da38e3fd378ca59ea45012edf819ed245a8a6d79c7c2816ddbac5"
+      },
+      {
+        "path": "N2-hot/step2-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "O2_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      },
+      {
+        "path": "N2-hot/step2-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0",
+        "O2_sha256": "302c0e533ed8711bc556b09f8b6360e68e969e38d02928cfe6778ce2e8291ad0"
+      },
+      {
+        "path": "N2-hot/step3-accepted.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520",
+        "O2_sha256": "c383e097f044eb5d29f58c0c9f68be022ba703a1e41450261aeb9af53e21b520"
+      },
+      {
+        "path": "N2-hot/step3-before.bin",
+        "equal": true,
+        "different_words": [],
+        "O0_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e",
+        "O2_sha256": "72fe35b1d817b2dd6b22b010d93287dfd7c107fab4045c86fa1c9b10a485364e"
+      }
+    ],
+    "original_failed_negative_control_N1_actual_before_and_accepted_images_preserved": true,
+    "cross_optimization_equality_required": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "whole_SWAP_energy_qualified": false
+}

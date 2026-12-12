@@ -1,0 +1,97 @@
+name: Joint RC1 only missing O0 Andelst suffixes
+on:
+  push:
+    branches: [codex/release-consolidation01]
+    paths: ['.github/workflows/joint-rc1-censored-suffix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: joint-rc1-suffix-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  continue:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            artifact: 16298740813
+            sha256: 8e97c7aae380d4208aa64ef3c5b1065fc3b6c1bc3626c661974dce3b8669c8b4
+            accepted: 366
+          - os: ubuntu-26.04
+            artifact: 16299630937
+            sha256: 518fea9698dc8390228d146b322ffd3264c09b6787550d1efd1a8fa825e232a1
+            accepted: 376
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools/solute
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Restore exact original source, objects, executable and accepted capsule
+        shell: python
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          import os,json,hashlib,urllib.request,urllib.error,zipfile,io
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k):return None
+          url='https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/${{ matrix.artifact }}/zip'
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(req,timeout=60)as r:body=r.read()
+          except urllib.error.HTTPError as error:
+              assert error.code==302
+              with urllib.request.urlopen(error.headers['Location'],timeout=120)as r:body=r.read()
+          digest=hashlib.sha256(body).hexdigest();assert digest=='${{ matrix.sha256 }}'
+          with zipfile.ZipFile(io.BytesIO(body))as z:
+              assert z.testzip()is None
+              assert all((root/n).resolve().is_relative_to(root.resolve())for n in z.namelist())
+              z.extractall(root)
+          archive=root/'SWAP5-JOINT-RC1-SOURCE.zip';receipt=json.loads(archive.with_suffix('.json').read_text())
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==receipt['sha256']
+          source=root/'rc1-source';source.mkdir()
+          with zipfile.ZipFile(archive)as z:z.extractall(source)
+          meta=json.loads((root/'proof/macro-release06-O0/build006/native-build/BUILD.json').read_text())
+          compiler=Path(meta['compile'][0]['command']['argv'][0]);assert hashlib.sha256(compiler.read_bytes()).hexdigest()==meta['compiler_sha256']
+          for row in meta['compile']:
+              assert hashlib.sha256(Path(row['object']).read_bytes()).hexdigest()==row['object_sha256']
+          exe=root/'proof/macro-release06-O0/build006/native-build'/Path(meta['executable']).name
+          assert hashlib.sha256(exe.read_bytes()).hexdigest()==meta['executable_sha256']
+          if os.name!='nt':exe.chmod(0o755)
+          (root/'ORIGIN_CUSTODY.json').write_text(json.dumps(dict(original_run=48323298585,artifact=${{ matrix.artifact }},sha256=digest,accepted_days=${{ matrix.accepted }},original_physical_source=receipt['source_commit'],compiler_and_all_object_and_executable_bytes_verified=True,old_failed_roles_preserved=True),indent=2)+'\n')
+      - name: Continue only missing accepted-day suffix and original pending interface gates
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          subprocess.run([sys.executable,'-B','tools/solute/continue_joint_rc1.py','--physical-source',str(root/'rc1-source'),'--original-root',str(root/'proof'),'--output',str(root/'continued')],check=True)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc1-suffix-${{ matrix.os }}-O0
+          path: |
+            ${{ runner.temp }}/continued
+            ${{ runner.temp }}/ORIGIN_CUSTODY.json
+            ${{ runner.temp }}/proof/macro-release06-evidence/accepted-output-controls*
+            ${{ runner.temp }}/proof/macro-release06-O0/accepted-output-controls*
+          retention-days: 30

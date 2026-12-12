@@ -1,0 +1,40 @@
+name: Original general tillage calendar typed native and public controls
+on:
+  push:
+    branches: [codex/nomacro-active-tillage47-controls]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-active-tillage47-${{ matrix.optimization }}
+          run-id: 46937766461
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tillage47
+      - name: Genuine compiled reader, type transitions and early public refusals
+        run: python -B tests/nomacro_drainage/active_tillage47_portable_controls.py --optimization ${{ matrix.optimization }} --observed "$RUNNER_TEMP/tillage47" --output "$RUNNER_TEMP/tillage47-controls"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-active-tillage47-controls-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/tillage47-controls

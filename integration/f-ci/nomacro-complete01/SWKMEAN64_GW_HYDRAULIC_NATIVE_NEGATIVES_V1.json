@@ -1,0 +1,162 @@
+{
+  "status": "TWO_COMPOSED_GROUNDWATER_CONTEXTS_TEN_COHERENT_NATIVE_REFUSALS_FOUR_GENUINE_ZERO_DAY_CONTROLS_PASS",
+  "contexts": [
+    {
+      "name": "reactive-cde-ordinary-groundwater1",
+      "actual_model_producer": "09dd589937d6d937158abf89536519fdc535de9a",
+      "actual_BUILD_sha256": "66d3a980e4e79395d51f2dc37f432ec4ac1e63e259b9d26f225c7e8f1d8e336b",
+      "controls": [
+        {
+          "role": "genuine-before",
+          "READY": true,
+          "returncode": 100,
+          "coherent_envelope_sha256": "d5c3ad45f4f2fdc47c0b22b39df969e90609d492c4dcb69b346d74e59ed370c5",
+          "stdout_sha256": "528241dafe86c99208743897018c8f5c1f27d7122ea49d833e087c4288def6a9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "both-domain-copies",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "022d539c8f529aee2e8448b5a1dbd475bbfc1ce100d267f6eff628336df1e6ea",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "4474670c7cf9d0c3e88e4cbadf0910809d67e4cc19c68281162d4a6de7887a22",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "NaN-head",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "2045736c7b691a0cb6f9fa4f2e7eb46604e94260bd5a8a9fc0081843ebf51a62",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "b49dcbe9891abec7c74a4fc4b3900343df5e70cedc23093a59a7fe4ec403d8aa",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "NaN-theta",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "7e96776ae8d003b132d11bfe28b260e39f20275e3c60ea071c50f7083dda66a0",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "51b8c11543b770e661523a861f3c38b6b312a098b565206bfa6174fff6839939",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "negative-capacity",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "3ef2abe9bfe2fda7d81457843b8f821b258b7ec5f74122e5620f5d88ad063d1d",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "024e38f173be3818cfe7ca0b4a86d24dba18d21d440c4f442d6c0040af1ee475",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "finite-volume-mismatch",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "f3851816c818556f4e70439c41dcd41c6e482f8c8109e6957c5e1766ad9d65d3",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "81139f7b6478714046d51b6ec33ad4642286e5584e1abdc27777a4a1569e39fa",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "genuine-after",
+          "READY": true,
+          "returncode": 100,
+          "coherent_envelope_sha256": "5669007bcdba5a886c462d1e4a1e0bf0022729890a083c09867eb9b8e106bc7d",
+          "stdout_sha256": "528241dafe86c99208743897018c8f5c1f27d7122ea49d833e087c4288def6a9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        }
+      ]
+    },
+    {
+      "name": "age-log81-groundwater1",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_BUILD_sha256": "63862fdac6f2e127d998c34620100359f8fe1bc32d2b478e71ee8cc2848c8d4e",
+      "controls": [
+        {
+          "role": "genuine-before",
+          "READY": true,
+          "returncode": 100,
+          "coherent_envelope_sha256": "6b66b7bf293b75d9578444d687afed3617017dc91a164c5e4e1e2d9c1ee13bcc",
+          "stdout_sha256": "eec240f578dd4a4d199365fd693fcddb7a87a1bd1fc4d7addf53274554e68a3b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "both-domain-copies",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "84a8a8028bd95e4dd94f76422bbc80e1baca7fd4a1a02de6b8ad9e5d22a9d7fa",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "add2b075970459d418651888d72a84e860028decd8299df0d0a9f54178c9a5c1",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "NaN-head",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "9e1284350d43e4835697f1ec84101e338989a2bada16c3a421c920cd37c16e27",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "34d8d8860ec46b5d9b24c4ea386676d3a4e5c6d4e3256801da246ba17c81d73c",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "NaN-theta",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "a981c22ab5d802108026249af2737eb3c1b4d7de46634c60fcc15b0f22c5a326",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "34d8d8860ec46b5d9b24c4ea386676d3a4e5c6d4e3256801da246ba17c81d73c",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "negative-capacity",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "3505fdab97b96057becea8ac6fa8d953cbfc270ec4779388e5c8cf3fe2d9fb36",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "30b2d3b2171763507b917c508e5f4eae927e262e03bcd3ecb3b5b35bebca4af7",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "finite-volume-mismatch",
+          "READY": false,
+          "returncode": 1,
+          "coherent_envelope_sha256": "ab45abc45189c9c3c45f1dbdecaf7af9c16776fb568e69a074a76d1722e72db4",
+          "stdout_sha256": "b80d1c0e86617a6d34612c994002d468e47398e6d4c6c666d023f1959cb96b7e",
+          "stderr_sha256": "112c4294ca7dbb3b18aa0d2d63d0756de97e9ff2d957c48c5047b44310cb3282",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        },
+        {
+          "role": "genuine-after",
+          "READY": true,
+          "returncode": 100,
+          "coherent_envelope_sha256": "136edf8b8c770665ff612f32769067dc614b9e2a870161854bebf39ec37e1235",
+          "stdout_sha256": "eec240f578dd4a4d199365fd693fcddb7a87a1bd1fc4d7addf53274554e68a3b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "original_binding_receipt_unchanged": true,
+          "physical_model_days": 0
+        }
+      ]
+    }
+  ],
+  "model_days": 0,
+  "compiler_executions": 0,
+  "canonical_admission": false
+}

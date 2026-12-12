@@ -1,0 +1,71 @@
+{
+  "archive": "AQUIFER_STOCK_PRECISION40_UBUNTU_O0_ORIGINAL_V1.zip",
+  "bytes": 210709,
+  "sha256": "6edeb0977cbcc8f317fcba05d1c4c3f4c00b10ee16c08a3e6ed082e2e33ab125",
+  "parts": [
+    {
+      "file": "AQUIFER_STOCK_PRECISION40_UBUNTU_O0_ORIGINAL_V1.zip",
+      "bytes": 210709,
+      "sha256": "6edeb0977cbcc8f317fcba05d1c4c3f4c00b10ee16c08a3e6ed082e2e33ab125"
+    }
+  ],
+  "members": {
+    "actual-workflow.yml": {
+      "bytes": 2124,
+      "sha256": "27c7616c2812352a3aef9a564602e4e1267d4614282abc3b81a5640241527498"
+    },
+    "build/driver.f90": {
+      "bytes": 553,
+      "sha256": "468f50b1e9720368ea8a8aa08605fc14128f3c8f1866eeb3b28f7ea91b2e6314"
+    },
+    "actual-source.txt": {
+      "bytes": 41,
+      "sha256": "a9794a367ab539627d8607058d3bf3518af320dbfa2b0c42c239316d24d1ec73"
+    },
+    "build/fixture.bin": {
+      "bytes": 133120,
+      "sha256": "656f4ec1024a4909e9cf22e5f3c9dd6cc4c93ab27ee5e2431b0381c950594d3f"
+    },
+    "build/hybrid_aquifer_stock_precision_reference.mod": {
+      "bytes": 1702,
+      "sha256": "981fa9148d216b392b6e362d73e8dc5cf04927feb242d71da1c4de0b16225c5e"
+    },
+    "build/probe.exe": {
+      "bytes": 21400,
+      "sha256": "d065edf9373544f83b75d05435d1e08665ed8a35178ef1c4231eb5a3607ca166"
+    },
+    "build/reference.f90": {
+      "bytes": 1281,
+      "sha256": "60ed3579625c08a110075e3e7abb27b8d7da4135fe00c2a76e0258fd9fa686a7"
+    },
+    "observations/RESULT.json": {
+      "bytes": 39744,
+      "sha256": "80ca29df76b9a3db1964082894b863a1a4819c54fef950580f50fefc9f3799a1"
+    },
+    "observations/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/execute.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations/execute.stdout": {
+      "bytes": 12436,
+      "sha256": "7b437b57914273f394c83cbb2f74b57f07b9ddcb8019f36e7f0f25054deb85af"
+    },
+    "original-formation.zip": {
+      "bytes": 197936,
+      "sha256": "735f5a93948a561e00460f1fd6525bb1cb92548909c45ba487fe416a35aba2da"
+    }
+  },
+  "actual_source": "a3a45c9f1388a2be356841d516517e68350495dc",
+  "original_run": 46806491615,
+  "original_artifact": 15569031406,
+  "original_bytes_normalized": false,
+  "physical_model_executions": 0
+}

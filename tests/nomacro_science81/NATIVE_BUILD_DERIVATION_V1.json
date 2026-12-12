@@ -1,0 +1,69 @@
+{
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "original_path": "tests/nomacro_science80/native_build80.py",
+  "original_sha256": "28a10f9cc1b4b66a223029607a0869ad988fa4b0c1f434142b9bcba2a03ac84c",
+  "new_path": "tests/nomacro_science81/native_build81.py",
+  "new_sha256": "2fc8eabf1f6dc448651a58ca38461cfd70376131f2d15b4822a6e2bc94fc3438",
+  "replacements": [
+    {
+      "old": "Two new unit compiles using38 exact same-host native78 objects and original modules.",
+      "new": "Seven current units using32 exact same-host native78 objects and original modules.",
+      "count": 1
+    },
+    {
+      "old": "from tests.nomacro_science80.build80 import R,NEW,scope",
+      "new": "from tests.nomacro_science81.build_coupled81 import R,NEW,scope\nfrom tests.nomacro_science81.materialize_old_policy81 import main as materialize_policy,PIN as OLD_POLICY_PIN\nfrom tests.nomacro_science71.git_bytes import RetainedArchive",
+      "count": 1
+    },
+    {
+      "old": "closure(NEW[1])",
+      "new": "closure(NEW[-1])",
+      "count": 1
+    },
+    {
+      "old": "assert len(paths)==40",
+      "new": "assert len(paths)==39",
+      "count": 1
+    },
+    {
+      "old": "tests/nomacro_science80/SELECT_NATIVE80.json",
+      "new": "tests/nomacro_science81/SELECT_NATIVE81.json",
+      "count": 1
+    },
+    {
+      "old": "assert len(rows)==38",
+      "new": "assert len(rows)==32",
+      "count": 1
+    },
+    {
+      "old": "EXACT80_NATIVE_38_PHYSICAL_OBJECTS_NEW_CONTEXT_AND_FIXTURE_PLAN",
+      "new": "EXACT81_NATIVE_32_UNCHANGED_OBJECTS_AND_SEVEN_CURRENT_UNIT_PLAN",
+      "count": 1
+    },
+    {
+      "old": "new_compiles=2,reused_physical_objects=38",
+      "new": "new_compiles=7,reused_physical_objects=32",
+      "count": 1
+    },
+    {
+      "old": "exe=output/'ice_surface80.exe'",
+      "new": "exe=output/'coupled_surface81.exe'",
+      "count": 1
+    },
+    {
+      "old": " for scenario in ['frozen','mixed']:\n",
+      "new": " cache=output/'old-policy-input-cache';cache.mkdir();materialize_policy(cache)\n old_policy=RetainedArchive(OLD_POLICY_PIN);cache_manifest=json.loads((cache/'MATERIALIZATION.json').read_bytes())\n report['actual_old_policy_control_processes']=0;report['old_policy_input_custody']=dict(pin=OLD_POLICY_PIN,cache_manifest_sha256=H((cache/'MATERIALIZATION.json').read_bytes()),rows=[])\n for scenario in ['frozen','mixed']:\n  leaf=opt+'-'+scenario+'-before.bin';row=cache_manifest['files'][leaf];original=old_policy.read(row['original_member']);target=cache/leaf\n  assert target.read_bytes()==original and H(original)==row['sha256']\n  control=output/(scenario+'-old-policy-control');control.mkdir();report['actual_old_policy_control_processes']+=1\n  label=scenario+'_old_policy_control';run([exe,scenario,'reject-old',target],label,control)\n  assert (output/(label+'.stdout')).read_text().splitlines()[1].split()==['OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL','231','232','0']\n  report['old_policy_input_custody']['rows'].append(dict(scenario=scenario,**row))\n for scenario in ['frozen','mixed']:\n",
+      "count": 1
+    },
+    {
+      "old": "COMPILER_INPUT_CUSTODY80.json",
+      "new": "COMPILER_INPUT_CUSTODY81.json",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL80_PURE_ICE_SURFACE_COLD_REFERENCE_EXECUTED_INDEPENDENT_READ_PENDING",
+      "new": "FULL_COUPLED_COLD_LIQUID_SURFACE81_EXECUTED_INDEPENDENT_READ_PENDING",
+      "count": 1
+    }
+  ]
+}

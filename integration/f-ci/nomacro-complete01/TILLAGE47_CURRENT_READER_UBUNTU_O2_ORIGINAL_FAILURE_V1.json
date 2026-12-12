@@ -1,0 +1,43 @@
+{
+  "archive": "TILLAGE47_CURRENT_READER_UBUNTU_O2_ORIGINAL_FAILURE_V1.zip",
+  "bytes": 6071585,
+  "sha256": "1bba3f37e1415bc79891bb94257f4375305f664cdc276319563dd1ddd49d37be",
+  "parts": [
+    {
+      "file": "TILLAGE47_CURRENT_READER_UBUNTU_O2_ORIGINAL_FAILURE_V1.zip",
+      "bytes": 6071585,
+      "sha256": "1bba3f37e1415bc79891bb94257f4375305f664cdc276319563dd1ddd49d37be"
+    }
+  ],
+  "members": {
+    "actual-source.txt": {
+      "bytes": 41,
+      "sha256": "54e5c91c6180add828881b48ea953d55aaccc5dcdba0b87e7df42db56ef9988a",
+      "crc32": 1032460766
+    },
+    "current-readers/model1-redist2-calendar-depths3/build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    "current-readers/model1-redist2-calendar-depths3/build.stderr": {
+      "bytes": 1960,
+      "sha256": "9f272e9825d411500aa0a658032fa1a30f924811d298221581542e595c9bdb16",
+      "crc32": 2904889443
+    },
+    "source/actual-control-source.zip": {
+      "bytes": 6450471,
+      "sha256": "e81ae87bec70feac3df75ebca82eda9669fe6d874d8a4eb17c4ec821feaa7220",
+      "crc32": 1703044869
+    }
+  },
+  "actual_source": "f3038e6ee65335bacf5c041d617bc14ba790347c",
+  "actual_job_id": 143717301687,
+  "actual_run_id": 46952448385,
+  "actual_artifact_id": 15644537645,
+  "role": "GENUINE_PRE_BUILD_TOOLCHAIN_PROVIDER_BINDING_REFUSAL_NOT_A_MODEL_OR_PHYSICS_FAILURE",
+  "failed_phase": "user_prepare.validate before reader compilation",
+  "original_host_role_reclassified": false,
+  "original_PROVIDER_BUILD_or_native_rebound": false,
+  "planned_action": "Prepare a fresh source-only provider under the current actual toolchain, record both toolchains, and run selected corrected-reader controls without repeating warm periods"
+}

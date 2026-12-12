@@ -1,0 +1,12 @@
+{
+  "status": "ORIGINAL_O0_COMPONENT_PASS_O2_FIRST_WARM_CENSORED_NOT_A_PASS",
+  "actual_source": "cd34d911fa387a199e35c6fd88feb1f0aa0f918d",
+  "completed_O0_contexts": 6,
+  "completed_O0_native_refusals": 66,
+  "O2_first_warm_timeout_seconds": 60,
+  "actual_O2_same_binary_censor": "TILLAGE_COUPLED36_O2_SAME_BINARY_CENSOR_V1.json",
+  "original_raw_result_unchanged": true,
+  "scientific_criteria_changed": false,
+  "proposed_implementation_change": "Evaluate checksum in an explicit scalar statement before entering external WRITE; preserve exact native layout and checksum algorithm. Root-cause identification is pending actual new-source observations.",
+  "next": "Qualify affected O2 native writer and compare new native bytes with actual old O0 bytes; then finish both optimization qualifications. No physical model period is executed."
+}

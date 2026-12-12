@@ -1,0 +1,66 @@
+name: Nonmacro prescribed surface heat flux qualification
+on:
+  push:
+    branches: [codex/nomacro-energy10-science]
+    paths:
+      - '.github/workflows/nomacro-energy10.yml'
+      - 'app/soil_energy08/**'
+      - 'tests/nomacro_energy10/**'
+      - 'integration/nomacro-energy10/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy10-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  boundary:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+            /integration/nomacro-energy10/
+            /CMakeLists.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact admitted predecessor for source inverse
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 46fee4ca2205688a46838f12fc012929c2763104
+      - name: Exact source inverses and independent changed boundary
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy10" -ErrorAction Stop
+          python -B tests/nomacro_energy10/source.py --output "$env:RUNNER_TEMP/energy10/SOURCE_A.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy10/portable.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy10/qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy10-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy10
+          retention-days: 30

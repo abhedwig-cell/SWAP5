@@ -1,0 +1,45 @@
+{
+  "archive": "SWKMEAN62_UBUNTU_O2_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+  "bytes": 216172,
+  "sha256": "df452981041c790d83e10afd13d3551e299e0923a27f806f954b42aafa0c958a",
+  "parts": [
+    {
+      "file": "SWKMEAN62_UBUNTU_O2_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+      "bytes": 216172,
+      "sha256": "df452981041c790d83e10afd13d3551e299e0923a27f806f954b42aafa0c958a"
+    }
+  ],
+  "members": {
+    "SWKMEAN62_UBUNTU_O2_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 762,
+      "sha256": "bc119a44bf9c275d5b04a6c273bcb41d76c06b16bd26aa537abf678032c61af2"
+    },
+    "SWKMEAN62_UBUNTU_O2_JOB_145547657798_ORIGINAL_API_V1.json": {
+      "bytes": 1982,
+      "sha256": "db63cb9bcce1bc77f0f8b1e776f471d9d9ab70886ee72f2797922975f6ddbc7c"
+    },
+    "SWKMEAN62_UBUNTU_O2_JOB_145547657798_ORIGINAL_HTTP_V1.log": {
+      "bytes": 616767,
+      "sha256": "6aa2345b63c29ec7d817e63ea9644f094ea1d02344e812e1cf125e981262c5c0"
+    },
+    "SWKMEAN62_UBUNTU_O2_ORIGINAL_HTTP_CUSTODY_V1.json": {
+      "bytes": 1197959,
+      "sha256": "07efd4d0b5761e61d21821f636799d8fdd4e8714edc8236b8db755382506ac9d"
+    },
+    "actual-controllers/mean7-thermal62-original-ubuntu-custody-v1.py": {
+      "bytes": 5180,
+      "sha256": "51667b34f0b15348a887538b7d931f33c74365ed84650edda357703695e2f39f"
+    },
+    "actual-controllers/mean7-thermal62-retain-original-ubuntu-v1.py": {
+      "bytes": 4330,
+      "sha256": "f8f67c343793baf84234a6e94e7de5d1021b575933666ac15800281f697e12eb"
+    }
+  },
+  "roles": {
+    "actual_source": "d60ae2521ac5b2298e3ecaaa7541b1954bb7a69b",
+    "original_run": 47479760481,
+    "original_HTTP_bytes_not_normalized": true,
+    "original_artifact_separately_retained": true
+  },
+  "canonical_admission": false
+}

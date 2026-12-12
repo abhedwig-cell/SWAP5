@@ -1,0 +1,128 @@
+{
+  "code_admission": {
+    "status": "ACTUAL_FINITE_POND_ENERGY_NATIVE_AND_MANAGED_ROLLBACK_CANONICALLY_ADMITTED",
+    "PR": 1900,
+    "P": "4881f3a5eb56626963c5e108d02fd968b4c7e4df",
+    "C": "9d9799a0daeabb3d8506d2871bc4de98cfff59c8",
+    "S": "9001db5fe71998a69c80d10a33108d5e88c47c26",
+    "M": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+    "tree": "7358c5de3a96f1699c24f31637f0382448f658fd",
+    "admission_audit_data": "93a940970f933cf4fd01cb7d040ec0f449ce9f54",
+    "admission_custody": {
+      "schema": "SWAP5_ENERGY17_ADMISSION_CUSTODY_V1",
+      "sha256": "2c53a991c1b12249199ebf7c228479afe745b05ab330d17dd171313fa2179fd2",
+      "bytes": 349397,
+      "members": 41,
+      "status": "ACTUAL_C_GENUINE_S_CANONICAL_M_FULL_TREE_AND_PARENTS_PASS",
+      "P": "4881f3a5eb56626963c5e108d02fd968b4c7e4df",
+      "C": "9d9799a0daeabb3d8506d2871bc4de98cfff59c8",
+      "S": "9001db5fe71998a69c80d10a33108d5e88c47c26",
+      "M": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "tree": "7358c5de3a96f1699c24f31637f0382448f658fd",
+      "compiler_executions": 0,
+      "model_executions": 0
+    },
+    "current_source_owner": "tests/nomacro_energy17/verify.py",
+    "qualification_scope": "Explicit warm unvegetated well-mixed finite pond and soil; supplied initial pond temperature and contact law; original actual meteorology/water; bounded original closed-bottom6 storm/native route plus independent component and managed thermal/pond rollback controls. Not whole crop/snow/phase or general historical equivalence.",
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "excluded_pair_actual_selections": 0
+  },
+  "scientific_runs": [
+    {
+      "run": 47978673977,
+      "source": "d4ec67033fae4d890c4c84071e82d4e01208dd44",
+      "conclusion": "failure",
+      "successful_Windows_O0_O2": true,
+      "completed_Ubuntu_component_state_meteo_water_reused": true,
+      "Ubuntu_native_days_completed": 0
+    },
+    {
+      "run": 47983361763,
+      "source": "bac40f67f1f72abd9d478e37a68204c80b774694",
+      "conclusion": "success",
+      "Ubuntu_O0_O2_missing_native_cold_rollback_minimum_only": true
+    }
+  ],
+  "original_source_HTTPs": {
+    "PR": {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16135600918,
+      "actual_head": "9001db5fe71998a69c80d10a33108d5e88c47c26",
+      "sha256": "e2fb890ad4e10721c8d8105da5f022a076e828ace72bffdf7733bd0480d30931",
+      "bytes": 2673,
+      "member": "modular-feedback/nomacro-energy17.json",
+      "member_sha256": "67a920b084db579088a5161cec300af99850954d1030dd76a13131247a1b3208"
+    },
+    "CANONICAL": {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16136126051,
+      "actual_head": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "sha256": "219e353ff447e3d40064f859467453b5370a5032251c9c9acc2e98b4331e1cd6",
+      "bytes": 2674,
+      "member": "modular-feedback/nomacro-energy17.json",
+      "member_sha256": "bf75286a7c99f8ac4c42e2dbd0e18191e69d5cf3474842a96316315da04f131a"
+    }
+  },
+  "PR_workflow_selection": {
+    "selected_successes": 10,
+    "unselected_impact_cancelled": 23,
+    "unselected_is_not_numerical_PASS": true
+  },
+  "canonical_workflows": [
+    {
+      "id": 47987358493,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47987358390,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47987358353,
+      "name": "F-CI canonical qualification",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47987358368,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47987358507,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push"
+    },
+    {
+      "id": 47987358527,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "head_sha": "fa393e1b42699ae861aa3ca30719ede992eb3fef",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "push"
+    }
+  ],
+  "canonical_selection": {
+    "selected_successes": 5,
+    "PERF01": "NOT_SELECTED_IMPACT, same unchanged workflow as PR exclusion; actual canonical checkout cancelled before authority steps; original cancelled role preserved, no new performance PASS"
+  },
+  "metadata_promotion": "Only these four files; actual separate C/genuineS/M scope audit required; no new model runs",
+  "whole_SWAP_energy_qualified": false
+}

@@ -1,0 +1,43 @@
+{
+  "status": "ALL_FOUR_ORIGINAL_NATIVE_HTTP_PACKAGES_FRESH_INDEPENDENT_READ_PASS",
+  "actual_reader": "e0e3c267b1ffaf2f52275520041f1b7b9fa5114d",
+  "run": 48955601976,
+  "rows": [
+    {
+      "artifact": 16608843466,
+      "name": "SCIENCE81-ubuntu-latest-O2",
+      "original_zip_sha256": "4be66e831446e49849fc11435d5fb9d953161336da18b5a46870c435abe7458c",
+      "member_count": 154,
+      "fresh_independent_read_sha256": "9e3460c00006483c140c1f7096d0432076655fc40a2be13618351896f42bef05",
+      "parsed_fresh_result_exact_original_CI_report": true
+    },
+    {
+      "artifact": 16608624111,
+      "name": "SCIENCE81-ubuntu-latest-O0",
+      "original_zip_sha256": "4fccc7ea879afa2336e964155ef52077ed9d5e0508e3886e783c34db68871c71",
+      "member_count": 154,
+      "fresh_independent_read_sha256": "a04bdb7dc40fddaad6ea2ad86c5acb3bd0f66b4ae6d9429fa95ea99b8d9091c9",
+      "parsed_fresh_result_exact_original_CI_report": true
+    },
+    {
+      "artifact": 16608014333,
+      "name": "SCIENCE81-windows-latest-O2",
+      "original_zip_sha256": "86610103ebd586b4072f733a67124d859f17bb5812b222981344786877df8433",
+      "member_count": 154,
+      "fresh_independent_read_sha256": "8cff1eea8b5a9234bc4b3bc2c9468346603cf3e7badf36c72af987bd39b7a2c8",
+      "parsed_fresh_result_exact_original_CI_report": true
+    },
+    {
+      "artifact": 16607864584,
+      "name": "SCIENCE81-windows-latest-O0",
+      "original_zip_sha256": "4706c4a19a42bab6cf8ef636c6ce8644c526e60cf76e40a695475bc3a340d7f2",
+      "member_count": 154,
+      "fresh_independent_read_sha256": "a04bdb7dc40fddaad6ea2ad86c5acb3bd0f66b4ae6d9429fa95ea99b8d9091c9",
+      "parsed_fresh_result_exact_original_CI_report": true
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

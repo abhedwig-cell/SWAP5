@@ -1,0 +1,17 @@
+{
+  "actual_source": "54ddbae13c8f171306b179d652c3bf6836b78429",
+  "actors": [
+    "local-O0",
+    "local-O2"
+  ],
+  "original_failure": "KeyError local-OPT/object37.o",
+  "role": "REUSE_MATERIALIZATION_ORCHESTRATION_FAILURE_BEFORE_COMPILER_OR_MODEL",
+  "actual_compiles": 0,
+  "actual_links": 0,
+  "actual_model_processes": 0,
+  "correction": "Resolve original new0/new1 object names from exact original78 successful compile command; no physics or original evidence change",
+  "original_tool_chunks": [
+    "8a7f12",
+    "ebe8bb"
+  ]
+}

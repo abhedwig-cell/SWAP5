@@ -1,0 +1,33 @@
+{
+  "source": "cb6928a858e0c40d606ea375a5511f6a0a417408",
+  "path": "tests/nomacro_science61/physics.py",
+  "source_sha256": "ce2791bb5e26dbde400d21e4ab627437cedcf92c05d7875f524e5f409df43cf9",
+  "replacements": [
+    {
+      "before": "import mpmath as mp",
+      "after": "import mpmath as mp\nfrom tests.nomacro_science62.physics import stock as stock62,parts as parts62"
+    },
+    {
+      "before": " def partition(mass,t,j):\n  p=case['material'][j]\n  tr,ts,a,n,m=map(lambda k:d(p[k]),('theta_r','theta_s','alpha','n','m'))\n  se=(d(mass)/(d(p['rho'])*d(p['dz']))-tr)/(ts-tr);assert 0<se<1\n  psi0=d(float(-((se**(-1/m)-1)**(1/n))/a));ret=lambda psi:tr+(ts-tr)*(1+(-a*psi)**n)**(-m)\n  threshold=d(p['g'])*d(p['tm'])*psi0/d(p['latent'])\n  psi=psi0 if t>=threshold else psi0+d(p['latent'])/(d(p['g'])*(d(p['tm'])+threshold))*(t-threshold)\n  scale=d(p['rho'])*d(p['dz']);l=scale*ret(psi);return l,scale*(ret(psi0)-ret(psi)),scale*ret(psi0)\n def stock(mass,t,j):\n  p=case['material'][j]\n  l,i,_=partition(mass,t,j);return d(p['background_capacity'])*t+l*d(p['water_cp'])*t+i*(d(p['ice_cp'])*t-d(p['latent']))\n",
+      "after": " def partition(mass,t,j):\n  pp=case['material'][j];theta=d(mass)/(d(pp['rho'])*d(pp['dz']));l,i,total,gas,dl,threshold=parts62(pp,theta,t);return l,i,total\n def stock(mass,t,j):\n  pp=case['material'][j];theta=d(mass)/(d(pp['rho'])*d(pp['dz']));return stock62(pp,theta,t)[0]\n def gas_stock(mass,j):\n  pp=case['material'][j];return d(pp['rho_g'])*d(pp['dz'])*(d(pp['theta_s'])-d(mass)/(d(pp['rho'])*d(pp['dz'])))\n def gas_net(newmass,ts):\n  result=[]\n  for j in range(ncells):\n   delta=gas_stock(newmass[j],j)-gas_stock(mass[j],j);assert gas_stock(newmass[j],j)>=0\n   result.append(d(case['material'][j]['gas_cp'])*(max(delta,d(0))*d(contract['gas_model']['reservoir_temperature_C'])-max(-delta,d(0))*ts[j]))\n  return result\n"
+    },
+    {
+      "before": "global_ext=d(0);global_Mext=d(0);prior=",
+      "after": "global_ext=d(0);global_Mext=d(0);global_Gorigin=sum(gas_stock(mass[j],j)for j in range(ncells));global_Gext=d(0);prior="
+    },
+    {
+      "before": "   if bare:r0=atmosphere(used)-contact-d(f['evaporation'])*(hv(used)-cp*t1)",
+      "after": "   gnet=gas_net(newmass,ts);net=[net[j]+gnet[j]for j in range(ncells)]\n   if bare:r0=atmosphere(used)-contact-d(f['evaporation'])*(hv(used)-cp*t1)"
+    },
+    {
+      "before": "  global_ext+=exterior;global_Mext+=externalM;soil_cumulative=",
+      "after": "  exterior+=sum(gas_net(newmass,answer[1:]));gas_delta=[gas_stock(newmass[j],j)-gas_stock(mass[j],j)for j in range(ncells)];global_Gext+=sum(gas_delta)\n  gres=sum(gas_stock(newmass[j],j)for j in range(ncells))-global_Gorigin-global_Gext;assert abs(gres)<mp.mpf('1e-60')\n  global_ext+=exterior;global_Mext+=externalM;soil_cumulative="
+    },
+    {
+      "before": "rows.append(dict(step=step,time=time,regime=",
+      "after": "rows.append(dict(gas_exterior_energy_increment_J_m2=text(sum(gas_net(newmass,answer[1:]))),physical_global_gas_mass_residual_kg_m2=text(gres),gas_mass_kg_m2=[text(gas_stock(newmass[j],j))for j in range(ncells)],step=step,time=time,regime="
+    }
+  ],
+  "pure_phase_and_stock_helper": "tests.nomacro_science62.physics.parts/stock only; no Fortran or closed source/science owner execution",
+  "producer_implemented": false
+}

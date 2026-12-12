@@ -1,0 +1,243 @@
+{
+  "schema": "SWAP5_SCIENCE59_PROSPECTIVE_TWO_CELL_THERMAL_INTERFACE_AND_ATOMIC_STATE_V1",
+  "status": "PROSPECTIVE_NOT_IMPLEMENTED_NOT_QUALIFIED",
+  "source_parent": "aed586fbd6182cc82e348bd3ea22e7cb886d468b",
+  "role": "Manufactured rigid two-cell prescribed-liquid-flux thermal column with explicit known Fourier interface conductance. No original field coefficients inferred. Code58 is admitted; its separate pure metadata registration awaits external GitHub service recovery.",
+  "inherited_code58": {
+    "actual_M": "aed586fbd6182cc82e348bd3ea22e7cb886d468b",
+    "code_admission_custody": "bc089f34f015ac4e8463607a6647a68de8e6a443",
+    "native_scientific_actor": "cf16dc55ada061367bb24e0d2468f61e8f2f1b4d",
+    "native_read_custody": "4078d537bfd6e510b8120eeb79b8e77024b17b2b",
+    "pending_metadata_custody": "06848e4c8f638706e12b19f04b772d6848600f61",
+    "pending_metadata_NOT_admitted": true
+  },
+  "equations": {
+    "water_per_cell": "M1_j-M0_j = face_j-face_(j+1)+gross_in_j-gross_out_j",
+    "conduction": "Q12=G*(t1-t0)*seconds_per_time_unit*(T1_final-T2_final), computed once; opposite signs at the two cells",
+    "internal_liquid_heat": "Signed common water face multiplied by the final upwind donor liquid enthalpy, computed once in the complete E13 parent",
+    "global_energy": "Sum freshly queried physical end stocks - immutable initial stocks - cumulative true exterior heat = 0. Interior transport and conduction excluded from exterior accumulation."
+  },
+  "required_new_readonly_seams": [
+    {
+      "owner": "mod_open_soil_energy58",
+      "purpose": "Validated read-only arbitrary-endpoint physical partition/stock query; reuse private partition/stock bodies literally. No state seeding, import, evolution or rebase.",
+      "inverse": "Only new public declaration and query procedure; remove those exact additions to recover admitted58 module byte-for-byte; all existing types/signatures/numerical statements literal."
+    },
+    {
+      "owner": "mod_phase_energy13",
+      "purpose": "Read-only independently assembled true exterior energy in real128 from actual outer faces and gross source donors. Caloric arithmetic remains owned by E13. Never derive external heat from closing residuals or U1-U0.",
+      "inverse": "Only a new public declaration and query procedure; old public result/request layouts and full evaluator body literal. New exterior query must retain parent validation and refuse all unknown active donors."
+    }
+  ],
+  "composition": {
+    "reuse": "Actual opaque58 per-cell contexts/state/trials; use same SF57 physical law and E56 actual all-water receipts. No duplicate phase law or caloric formula in parent59.",
+    "accepted_state": "All old58 states plus one true exterior energy/mass cumulative ledger; all immutable initial origins locked. No partial public cell commit.",
+    "trial": "All cell trials are scratch from the same committed before-state. Shared donor/conductive interface convergence is explicit, parent complete E13/E56 and fixed-origin global budgets gate publication.",
+    "commit": "Commit both cell trials into a private state copy, then publish the whole parent only after all cells and global invariants pass.",
+    "numerical_policy": "Bounded coupled iteration with declared damping/iteration limit; interface heat residual subbudget and all original physical budgets fixed. Actual strict one-iteration refusal after genuine child production must be observed; no invalid-input surrogate.",
+    "native": "Versioned complete parent frame locks topology/contexts/origins and complete two-child native states. Cold continuation and malformed/cross-context imports must preserve full accepted before bytes."
+  },
+  "budgets": {
+    "local_mass_kg_m2": 1e-12,
+    "global_mass_kg_m2": 1e-12,
+    "local_energy_J_m2": 1e-05,
+    "global_energy_J_m2": 1e-05,
+    "interface_energy_subbudget_fraction": 0.015625,
+    "no_residual_repair": true,
+    "no_origin_reset": true
+  },
+  "selection": {
+    "local_first": [
+      "O0",
+      "O2"
+    ],
+    "native_after_independent_local": [
+      "Windows O0",
+      "Windows O2",
+      "Ubuntu O0",
+      "Ubuntu O2"
+    ],
+    "original_model_periods": 0,
+    "independent": "Separate high precision simultaneous physical roots plus independent complete E13 port reconstruction, actual shared-interface words, real late-cell refusals, atomic rollback/direct retry and own cold."
+  },
+  "material": {
+    "theta_r": 0.05,
+    "theta_s": 0.45,
+    "alpha": 2.0,
+    "n": 1.5,
+    "m": 0.3333333333333333,
+    "rho": 1000.0,
+    "dz": 0.1,
+    "tm": 273.15,
+    "g": 9.81,
+    "latent": 333580.0,
+    "water_cp": 4180.0,
+    "ice_cp": 2100.0,
+    "background_capacity": 10000.0,
+    "tmin": -20.0,
+    "tmax": 20.0
+  },
+  "geometry_cells": 2,
+  "manufactured_initial": {
+    "temperature_C": [
+      10.0,
+      -0.02
+    ],
+    "total_water_kg_m2": [
+      30.569360314609302,
+      30.569360314609302
+    ],
+    "time": 0.125
+  },
+  "time_unit_seconds": 1.0,
+  "known_interface_conductance_W_m2_K": 2.0,
+  "times": [
+    10.125,
+    20.125,
+    30.125,
+    40.125,
+    50.125
+  ],
+  "forcing": [
+    {
+      "face": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "source_in": [
+        0.25,
+        0.125
+      ],
+      "source_out": [
+        0.125,
+        0.125
+      ],
+      "top_T": 15.0,
+      "bottom_T": 0.0,
+      "source_T": [
+        0.0,
+        5.0
+      ],
+      "heat": [
+        -500000.0,
+        500000.0
+      ]
+    },
+    {
+      "face": [
+        -0.25,
+        -0.125,
+        0.25
+      ],
+      "source_in": [
+        0.125,
+        0.25
+      ],
+      "source_out": [
+        0.25,
+        0.125
+      ],
+      "top_T": 0.0,
+      "bottom_T": 0.0,
+      "source_T": [
+        5.0,
+        15.0
+      ],
+      "heat": [
+        -1500000.0,
+        2500000.0
+      ]
+    },
+    {
+      "face": [
+        0.25,
+        0.125,
+        -0.125
+      ],
+      "source_in": [
+        0.125,
+        0.125
+      ],
+      "source_out": [
+        0.125,
+        0.375
+      ],
+      "top_T": 0.0,
+      "bottom_T": 10.0,
+      "source_T": [
+        0.0,
+        10.0
+      ],
+      "heat": [
+        -1000000.0,
+        1500000.0
+      ]
+    },
+    {
+      "face": [
+        0.0,
+        -0.125,
+        0.125
+      ],
+      "source_in": [
+        0.125,
+        0.125
+      ],
+      "source_out": [
+        0.25,
+        0.125
+      ],
+      "top_T": 0.0,
+      "bottom_T": 0.0,
+      "source_T": [
+        15.0,
+        5.0
+      ],
+      "heat": [
+        750000.0,
+        -1500000.0
+      ]
+    },
+    {
+      "face": [
+        0.25,
+        0.125,
+        0.25
+      ],
+      "source_in": [
+        0.25,
+        0.25
+      ],
+      "source_out": [
+        0.25,
+        0.125
+      ],
+      "top_T": 5.0,
+      "bottom_T": 0.0,
+      "source_T": [
+        5.0,
+        0.0
+      ],
+      "heat": [
+        2250000.0,
+        -3000000.0
+      ]
+    }
+  ],
+  "model_scope_exclusions": [
+    "Pressure-driven frozen hydraulic feedback",
+    "Vapor and gas",
+    "Mobile ice",
+    "Solutes/reaction",
+    "Expansion/heave",
+    "General crop/pond or whole SWAP energy",
+    "Historical equivalence"
+  ],
+  "excluded_combination": "SWTILL=1 with SWBOTB=9",
+  "excluded_pair_actual_selections": 0,
+  "implemented": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

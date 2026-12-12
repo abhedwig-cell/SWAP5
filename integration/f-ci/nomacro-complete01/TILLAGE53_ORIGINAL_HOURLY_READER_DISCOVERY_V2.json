@@ -1,0 +1,17 @@
+{
+  "status": "SIX_ORIGINAL_HOURLY_TILLAGE_INITIALIZATIONS_O0_O2_THREE_TEMPERATURE_ROUTES_PASS",
+  "prior_discovery_data": "821f11fd14f0c866cb45cb990dedb138f36b75a1",
+  "prior_discovery_archive_sha256": "fee6c27910fe849bac7e12750bff2a21d5d0da4b8d754f81a1b4da9762fd19fb",
+  "new_accepted_initializations": 5,
+  "total_accepted_initializations": 6,
+  "total_original_density_observations": 210,
+  "preserved_input_failures": 16,
+  "original_dynamic_model_days": 0,
+  "compiler_executions": 0,
+  "excluded_tillage_bottom9_executed": false,
+  "current_hourly_tillage_implemented": false,
+  "canonical_admission": false,
+  "software_boundary": 6,
+  "synthetic_software_composition_not_authentic_historical_case": true,
+  "next_action": "Compose hourly original root-stress state ownership with active tillage, then changed-composition local O0/O2 canaries and portable qualification; do not run excluded tillage9."
+}

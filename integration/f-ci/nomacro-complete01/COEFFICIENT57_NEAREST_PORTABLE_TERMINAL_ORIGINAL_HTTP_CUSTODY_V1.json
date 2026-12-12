@@ -1,0 +1,36 @@
+{
+  "status": "ORIGINAL_NEAREST57_TERMINAL_OUTCOMES_OFFICIAL_APIS_AND_HTTP_LOGS_PRESERVED",
+  "actual_workflow_source": "bc99d0dd1cd59047479eeeb8ffa5f4492ed6b2ca",
+  "original_run": 47329560147,
+  "original_run_conclusion": "failure",
+  "jobs": [
+    {
+      "file": "COEFFICIENT57_NEAREST_PORTABLE_JOB_145029389315_ORIGINAL_HTTP_V1.log",
+      "job_id": 145029389315,
+      "run_id": 47329560147,
+      "actual_workflow_source": "bc99d0dd1cd59047479eeeb8ffa5f4492ed6b2ca",
+      "job_name": "qualify (O0)",
+      "conclusion": "failure",
+      "bytes": 611113,
+      "sha256": "b3e9f5a6c1794329364e848c862a3d0f341778abab1497f8a892ec04ecdc0876",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    },
+    {
+      "file": "COEFFICIENT57_NEAREST_PORTABLE_JOB_145029389719_ORIGINAL_HTTP_V1.log",
+      "job_id": 145029389719,
+      "run_id": 47329560147,
+      "actual_workflow_source": "bc99d0dd1cd59047479eeeb8ffa5f4492ed6b2ca",
+      "job_name": "qualify (O2)",
+      "conclusion": "failure",
+      "bytes": 609778,
+      "sha256": "2e1d8c9d7498d3b1df971693cbfaba26ea0feabb61d6902be78b9a69d56d8c07",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    }
+  ],
+  "success_and_censor_roles_not_reclassified": true,
+  "source_BUILD_and_original_log_bytes_rewritten": false
+}

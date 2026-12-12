@@ -1,0 +1,37 @@
+{
+  "status": "ALL_GENUINE_GIT_RETAINED_ORIGINAL_NATIVE_RECORDS_AND_PRIMARY_PHASE_JOINS_PASS_NO_MODEL_REPLAY",
+  "actual_reader_source": "efdd736932513a814319e52ab637da5963402a68",
+  "original_actual_build_and_execution_source": "78d9478f46443a7b656bb98f3f59611b39234230",
+  "data_commit": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+  "archive_sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+  "records": [
+    {
+      "original_path": "actual-water-hot-v2/accepted-column-1-day-1.zip",
+      "original_records": 18,
+      "all_original_record_markers_valid": true,
+      "phase_inventory_and_temperature_join_pass": true,
+      "original_macro_sha256": "714a36496c5aebe875bd9ebf397b0046d2b1ed4855160d7288c1cbbd9d35a51a",
+      "original_result_end_sha256": "298f309c0eab55662cc7ef8d9fc726317fabc10e044c54f1c7efe33e8bfd93fd"
+    },
+    {
+      "original_path": "actual-water-hot-v2/accepted-column-1-day-2.zip",
+      "original_records": 18,
+      "all_original_record_markers_valid": true,
+      "phase_inventory_and_temperature_join_pass": true,
+      "original_macro_sha256": "be0693a2449327ea12f70d1f292f31dc5583fe08a6d38b0ab5cb7a5dbb235b8d",
+      "original_result_end_sha256": "32be3ead36b4b2008d7878d724a80ccd3adf5f498ac6e416ae0e38c09782ca4f"
+    },
+    {
+      "original_path": "actual-water-cold-v2/accepted-column-1-day-2.zip",
+      "original_records": 18,
+      "all_original_record_markers_valid": true,
+      "phase_inventory_and_temperature_join_pass": true,
+      "original_macro_sha256": "be0693a2449327ea12f70d1f292f31dc5583fe08a6d38b0ab5cb7a5dbb235b8d",
+      "original_result_end_sha256": "32be3ead36b4b2008d7878d724a80ccd3adf5f498ac6e416ae0e38c09782ca4f"
+    }
+  ],
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

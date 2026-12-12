@@ -1,0 +1,89 @@
+{
+  "schema": "SCIENCE66_TRANSPORT_AND_WARM_TRANSACTION_PROSPECTIVE_V1",
+  "baseline": "2083ea288626197d2f3f615e3224aa5aa1ec5709",
+  "physical_source": "Literal admitted Reference water and surface/gas/soil63. New readonly observation adapter and generic warm own parent, no default B1 activation.",
+  "data_contract_module": "src/process/mod_water_energy_observation66.f90",
+  "observation_adapter": "src/adapter/mod_reference_water_energy_observer66.f90",
+  "parent": "src/process/mod_joint_water_energy66.f90",
+  "dependency_role": "Only adapter observes concrete Reference workspace arrays. Downstream thermal code consumes explicit actual interval/endpoints/Darcy/source/residual value data. Parent stages real Reference/thermal children, no second Richards implementation.",
+  "implementation_grid_range": [
+    1,
+    256
+  ],
+  "first_selected_grids": [
+    1,
+    2,
+    4,
+    34
+  ],
+  "N2_regression": "Use literal65 manufactured fixture to compare accepted physical/ledger values after only declared native context/header differences; retain old65 untouched.",
+  "N34_input": "Actual original day1 H/theta/T/geometry from INPUTS/original_warm_day1_seed.json, exact original DECDOU material bits and observed E52 solid/fluid capacities. This is an original-state-seeded verification with explicitly changed boundary, not the original trajectory.",
+  "preserve_original_seed_theta": true,
+  "pressure_policy": "Preserve actual H including12 positive cells; verify constitutive compatibility within fixed mass budget and keep actual input theta. No mass inversion, clamp or silent endpoint replacement.",
+  "physical_selection": {
+    "macropores": false,
+    "tillage": false,
+    "soil_freezing": false,
+    "roots": false,
+    "soil_sources": false,
+    "soil_sinks": false,
+    "solver": "actual typed Reference",
+    "top": "fixed flux from declared positive warm rain",
+    "bottom_mode": 2,
+    "bottom_flux": 0,
+    "original_bottom_mode": 6,
+    "constitutive": "default MvG; elastic/KSATEXM/power-tail/continuous-saturation extensions refused in this first selection",
+    "surface": "empty, retention0, no snow/sublimation/evaporation",
+    "thermal_conductance": "declared positive manufactured constants; no original B1 conductivity trajectory claim",
+    "dry_gas": "rigid constant-density displacement63, density1.2kg/m3 explicitly declared, cp matched to retained original volumetric capacity"
+  },
+  "water_policy": {
+    "conductivity_mode": 0,
+    "conductivity_mean": 1,
+    "consistent_K": false,
+    "Picard": false,
+    "warm_guess": false,
+    "requested_dt_day": 0.0001,
+    "actual_dt": "(time+requested_dt)-time shared by both children",
+    "N34_native_rate_tolerance_cm_day": "1e-11",
+    "other_selected_native_rate_tolerance_cm_day": "1e-10",
+    "head_tolerance_cm": "1e-13",
+    "N34_rate_budget_bound_kg_m2": "34*10*1e-4*1e-11 = 3.4e-13 below unchanged1e-12 column budget"
+  },
+  "fixed_budgets": {
+    "local_and_column_mass_kg_m2": "1e-12",
+    "full_energy_J_m2": "1e-5",
+    "caloric_coherence_J_m2": "1e-5/64"
+  },
+  "native_contract": {
+    "own_words": "80+11*N",
+    "N34_bytes": 3632,
+    "history": "Immutable context canonical origin; exact shared child exterior; no history repair on import",
+    "complete_attempt_after_refusals_per_selected_grid": 14,
+    "real_water_and_late_heat_refusal": true,
+    "own_cold_required": true,
+    "additional_generic_controls": [
+      "last-cell invalid theta",
+      "foreign native node count"
+    ]
+  },
+  "reuse": "Preserve all admitted65/default source and original scientific evidence. Reuse unchanged compiler/source-matched core objects from retained1c22072a155c2392d136eabf1902944df46742ee via a registered temporary cache; no original standalone HeadCalc ABI substitution.",
+  "execution_cost": {
+    "local_first": [
+      "O0",
+      "O2"
+    ],
+    "driver_interval_count": "six hot plus three own cold per selected grid, with focused refusal/retry controls",
+    "per_component_timeout_seconds": 30,
+    "broad_old_periods_selected": 0,
+    "unrelated_RossFast_campaigns_selected": 0
+  },
+  "implemented": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "N34_warm_sky_forcing": "Incoming longwave sigma*(10+273.15)^4 multiplied by actual interval seconds; shortwave10J/m2 per interval; fixed rain and other fields unchanged. Preserve original thermal refusal under inherited unscaled interval LW. No residual correction or old period replay.",
+  "N1_scope": "Original positive selection currently refused by actual transport mass guard; positive N1 coupling remains unqualified and distinct from successful N2/N4 producers."
+}

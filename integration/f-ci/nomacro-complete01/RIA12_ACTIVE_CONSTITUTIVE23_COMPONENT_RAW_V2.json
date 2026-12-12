@@ -1,0 +1,595 @@
+{
+  "status": "ACTUAL_COMMITTED_ACTIVE_RIA_COMPONENT_AND_NATIVE_PROVIDER_COMPILATION_RAW_SEALED_NOT_RUNTIME_ADMITTED",
+  "archive": "RIA12_ACTIVE_CONSTITUTIVE23_COMPONENT_RAW_V2.zip",
+  "bytes": 4703063,
+  "sha256": "66da6a6b92df4b5f9fd72018b1f2c7027ccac9b24990fe68f583bd93fd2d85ff",
+  "parts": [
+    {
+      "file": "RIA12_ACTIVE_CONSTITUTIVE23_COMPONENT_RAW_V2.zip",
+      "bytes": 4703063,
+      "sha256": "66da6a6b92df4b5f9fd72018b1f2c7027ccac9b24990fe68f583bd93fd2d85ff"
+    }
+  ],
+  "members": {
+    "actual-component/O0/MOD_MvG_functions.f90": {
+      "bytes": 38635,
+      "sha256": "e6b37197ca4c6e330eed226f4763aea06c74bcb58477556bd0f47d1f544302a0"
+    },
+    "actual-component/O0/MOD_MvG_functions.o": {
+      "bytes": 1924287,
+      "sha256": "16442a448d1e9919dbe5c93e5816b17678d092ce7f8e472bf8f1bcbb5b52786d"
+    },
+    "actual-component/O0/MOD_RIA.f90": {
+      "bytes": 91368,
+      "sha256": "efc79b6967c899ec8f2229327d42fa0abb82b6924cd77da9b00221d584fcb5b2"
+    },
+    "actual-component/O0/MOD_RIA.o": {
+      "bytes": 261620,
+      "sha256": "a50dbe71c08256df290732c25d3c4f8e1c38d4d2ebb345356f3af1842eb62799"
+    },
+    "actual-component/O0/RESULT.json": {
+      "bytes": 25082,
+      "sha256": "81fcc5dee708e0fd5cb61c6f7655ce22b6f2ddba66073cb19f57ca38d24fd663"
+    },
+    "actual-component/O0/active_component.F90": {
+      "bytes": 4779,
+      "sha256": "68b7f68f5ea762ed78ac95dc990f23e27b3af228d62f1154ce842c11300bb25f"
+    },
+    "actual-component/O0/active_component.exe": {
+      "bytes": 460759,
+      "sha256": "a80b8054c797952ca6087ce39b3dcc3d537cdac673f71945fe4294abe67f991f"
+    },
+    "actual-component/O0/active_component.o": {
+      "bytes": 26114,
+      "sha256": "4d1c1f17b998d80bf2aff9b00aa012b2dcca48fe5048cc2e63d3bdd2471f96ef"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/bisparameters.mod": {
+      "bytes": 575,
+      "sha256": "f886026735d6804e5fd9a79de4b02171438d07447f68aa1a6227485811d9b0a5"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/doubleprec.mod": {
+      "bytes": 320,
+      "sha256": "80b4b45960804f420724213cdfb5b96154b611a7b7d2b33c2ed0856c1b0cce7a"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/hybrid_ria12_active_native.mod": {
+      "bytes": 2507,
+      "sha256": "85ea5eed8eb0d0a8cc2628b8b1c95b5888b2b5a2f2da083986efa6ed534353e0"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/kvapor.mod": {
+      "bytes": 2167,
+      "sha256": "a0f81a1371bfa6aa30a89f19342f204fdb61ee4dbfe824a8d8aa0eeb5fa90d04"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/mod_ria.mod": {
+      "bytes": 1820,
+      "sha256": "87c703aa00a6993904a0e5c17e134f6fcf71b30a617312534b39a03c0dd17b30"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/mod_swap_base.mod": {
+      "bytes": 1718,
+      "sha256": "a15d51571e0f371bfe1924880a8c2a6dd32f4c3359a06433807f9df63b4e2805"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/numbers.mod": {
+      "bytes": 437,
+      "sha256": "346a097a9439914c5d5b320cd19104ea3bd993b8d535eb742174811e87a23392"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/parameterinformation.mod": {
+      "bytes": 461,
+      "sha256": "33e199170233deb20cbd91e0b7c6c578612ce1c552757af756e1ff04e7e4b6e2"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/shpvariables.mod": {
+      "bytes": 918,
+      "sha256": "74a9f9c1135f4c50037d69a0e3992f76cc2a914248155ab7948465524044d231"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/smallestvalues.mod": {
+      "bytes": 342,
+      "sha256": "a562d43016d26afd6c24a2a9e28799c102361c9c35a155d167b8cede92475079"
+    },
+    "actual-component/O0/actual-active-compiled-module-interfaces/types.mod": {
+      "bytes": 1534,
+      "sha256": "1e49435389af21ffc3ae7511baf46be0e9e10f48093b72b680a96846cc9f8591"
+    },
+    "actual-component/O0/actual-active-component.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/actual-active-component.stdout": {
+      "bytes": 4244725,
+      "sha256": "a3c52732be4f43595bae39304bb7153b9ea3add2c9dd0ce6fcf63e2cba687c85"
+    },
+    "actual-component/O0/actual-unchanged-original-reference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/actual-unchanged-original-reference.stdout": {
+      "bytes": 2465736,
+      "sha256": "105e05b4a42c70389d0493311a93c5fab98bd4ac3eb76200ced1f5dc5669f1f5"
+    },
+    "actual-component/O0/actual_input.swp": {
+      "bytes": 36650,
+      "sha256": "9b7626ed3d008fb72d9b8502a1c3a73dcf218109a5e2bf468ccbc5e30c8af37b"
+    },
+    "actual-component/O0/bisparameters.mod": {
+      "bytes": 583,
+      "sha256": "68aa5fe2ed3e8468e55e79b0a80693586a025d946fa60bcf6fba804eca62e7ad"
+    },
+    "actual-component/O0/compile-MOD_MvG_functions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-MOD_MvG_functions.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-MOD_RIA.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-MOD_RIA.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-active-driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-active-driver.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-original-module.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-original-module.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-reference-driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-reference-driver.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-ria12_active_native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-ria12_active_native.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-swap_base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-swap_base.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-swap_error.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/compile-swap_error.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/doubleprec.mod": {
+      "bytes": 328,
+      "sha256": "2552edad9a40e822054adbeea9e5f0cea340f5e74104dd30820cad556251441f"
+    },
+    "actual-component/O0/hybrid_ria12_active_native.mod": {
+      "bytes": 2507,
+      "sha256": "85ea5eed8eb0d0a8cc2628b8b1c95b5888b2b5a2f2da083986efa6ed534353e0"
+    },
+    "actual-component/O0/kvapor.mod": {
+      "bytes": 2174,
+      "sha256": "7c63584c8b87fa942554cf883ba3ec9e3afb189d9ef1cfeb160cb8da6f4fed94"
+    },
+    "actual-component/O0/link-active-component.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/link-active-component.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/link-original-reference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/link-original-reference.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O0/manifest.json": {
+      "bytes": 13291,
+      "sha256": "36792d9d0a70ff0f3f6ee5c4d310fb3c71e0c56b272a6f7873707cdd27127c98"
+    },
+    "actual-component/O0/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "actual-component/O0/mod_ria.mod": {
+      "bytes": 1737,
+      "sha256": "ccc60f1a5e47c87bfc0c4169b89a1efe1da59684736e9140cd88cb1208ca3c83"
+    },
+    "actual-component/O0/mod_swap_base.mod": {
+      "bytes": 1718,
+      "sha256": "a15d51571e0f371bfe1924880a8c2a6dd32f4c3359a06433807f9df63b4e2805"
+    },
+    "actual-component/O0/numbers.mod": {
+      "bytes": 445,
+      "sha256": "6d620520210b9ef7be51c77f82ffc2e0ecaa865ef0060e9603cae026aa79f0e1"
+    },
+    "actual-component/O0/original_MOD_RIA.f90": {
+      "bytes": 88663,
+      "sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3"
+    },
+    "actual-component/O0/original_MOD_RIA.o": {
+      "bytes": 249262,
+      "sha256": "265dc9b369957dd61b6c1eac6564d33a36cca4af04a224f208c3027eae5c0c56"
+    },
+    "actual-component/O0/original_component.exe": {
+      "bytes": 449894,
+      "sha256": "2eac6cbb1d8a9d86c9707eef1d70740e2c2b21b9bad5cd50442f5eadb13f62c5"
+    },
+    "actual-component/O0/original_swapoutput.f90": {
+      "bytes": 47660,
+      "sha256": "9fe6d939bd5213777a8a63a9b99ce154cd1aaa0e15b74895e41a33c2acac05ee"
+    },
+    "actual-component/O0/parameterinformation.mod": {
+      "bytes": 469,
+      "sha256": "52b2748e1314967d826b4e86887c9629f1dfeca7a1d075325c865f666ea2c7cc"
+    },
+    "actual-component/O0/reference_component.o": {
+      "bytes": 18664,
+      "sha256": "0266b9dcbd0f2b0a9e76f829f174a3a0785c954c8c79018a38fc8745ae4e4f74"
+    },
+    "actual-component/O0/ria12_active_component.py": {
+      "bytes": 8072,
+      "sha256": "9f6e5cbc99226ea2f2986747ad6ae64dfcc455c45d2e9b211605a415d4e80f1c"
+    },
+    "actual-component/O0/ria12_active_native.f90": {
+      "bytes": 6839,
+      "sha256": "7f7839326fbf22f3b0cf84080cf9629eff85d1ac5fccd4aaa8acda964ad2cce4"
+    },
+    "actual-component/O0/ria12_active_native.o": {
+      "bytes": 64510,
+      "sha256": "ccaa713b25c705fd1223e86c344c8b29ed0e985b7ccd9957904d96794c6237b4"
+    },
+    "actual-component/O0/shpvariables.mod": {
+      "bytes": 889,
+      "sha256": "de0a01b471abb3f5801793ee10cb063eeb5feea51b5d2af423321d241c37aa36"
+    },
+    "actual-component/O0/smallestvalues.mod": {
+      "bytes": 349,
+      "sha256": "1ea452a7639fe93e87461faf727834cc729411a26bdc775fd3b05f5726abaf33"
+    },
+    "actual-component/O0/source.py": {
+      "bytes": 1153,
+      "sha256": "45505c555b49d1ea53694af200825e2798fd0293ce5ea8a901b89fc4b05f96cf"
+    },
+    "actual-component/O0/swap_base.f90": {
+      "bytes": 22920,
+      "sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424"
+    },
+    "actual-component/O0/swap_base.o": {
+      "bytes": 73505,
+      "sha256": "61fa74183ed51a4a0db508f2b12dff2ea66091c0da96cabc69785856b7d8eb95"
+    },
+    "actual-component/O0/swap_error.f90": {
+      "bytes": 366,
+      "sha256": "2117a2a52f6a50fe28d95691887b69754b0436a0975cf49ca61dabcd0bc25b23"
+    },
+    "actual-component/O0/swap_error.o": {
+      "bytes": 2138,
+      "sha256": "33718c594edf367daf139257225a76294d0fff1f4d05f90fcd7c4bd47116bd64"
+    },
+    "actual-component/O0/types.mod": {
+      "bytes": 1540,
+      "sha256": "3184387abe6d0d7279423c99a591e3f5bf58f54b2580aed5495ea73dd4886f1a"
+    },
+    "actual-component/O2/MOD_MvG_functions.f90": {
+      "bytes": 38635,
+      "sha256": "e6b37197ca4c6e330eed226f4763aea06c74bcb58477556bd0f47d1f544302a0"
+    },
+    "actual-component/O2/MOD_MvG_functions.o": {
+      "bytes": 1837155,
+      "sha256": "0cbb4767f962555371c352c19185daf66b80754d6199b14c0357f8e9c7931406"
+    },
+    "actual-component/O2/MOD_RIA.f90": {
+      "bytes": 91368,
+      "sha256": "efc79b6967c899ec8f2229327d42fa0abb82b6924cd77da9b00221d584fcb5b2"
+    },
+    "actual-component/O2/MOD_RIA.o": {
+      "bytes": 141859,
+      "sha256": "8ce7ca3edf225f0b646eeb4657e2d202d0aec9b44883eaefe290ba6a524283ba"
+    },
+    "actual-component/O2/RESULT.json": {
+      "bytes": 25080,
+      "sha256": "2e1f2f53e56be8c62b0b6323f04e800a3d6e07401fea97c104afecb31361b405"
+    },
+    "actual-component/O2/active_component.F90": {
+      "bytes": 4779,
+      "sha256": "68b7f68f5ea762ed78ac95dc990f23e27b3af228d62f1154ce842c11300bb25f"
+    },
+    "actual-component/O2/active_component.exe": {
+      "bytes": 370910,
+      "sha256": "4108dcae44a8e2caecb3f92ae8a6f997d2a6e5040f7cbb56e24ca2bba1d078be"
+    },
+    "actual-component/O2/active_component.o": {
+      "bytes": 21849,
+      "sha256": "056a2f13218c662f896f6c6790b75b0fed65480e4984926ac80a476f7941d5c0"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/bisparameters.mod": {
+      "bytes": 575,
+      "sha256": "f886026735d6804e5fd9a79de4b02171438d07447f68aa1a6227485811d9b0a5"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/doubleprec.mod": {
+      "bytes": 320,
+      "sha256": "80b4b45960804f420724213cdfb5b96154b611a7b7d2b33c2ed0856c1b0cce7a"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/hybrid_ria12_active_native.mod": {
+      "bytes": 2507,
+      "sha256": "85ea5eed8eb0d0a8cc2628b8b1c95b5888b2b5a2f2da083986efa6ed534353e0"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/kvapor.mod": {
+      "bytes": 2167,
+      "sha256": "a0f81a1371bfa6aa30a89f19342f204fdb61ee4dbfe824a8d8aa0eeb5fa90d04"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/mod_ria.mod": {
+      "bytes": 1820,
+      "sha256": "87c703aa00a6993904a0e5c17e134f6fcf71b30a617312534b39a03c0dd17b30"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/mod_swap_base.mod": {
+      "bytes": 1718,
+      "sha256": "a15d51571e0f371bfe1924880a8c2a6dd32f4c3359a06433807f9df63b4e2805"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/numbers.mod": {
+      "bytes": 437,
+      "sha256": "346a097a9439914c5d5b320cd19104ea3bd993b8d535eb742174811e87a23392"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/parameterinformation.mod": {
+      "bytes": 461,
+      "sha256": "33e199170233deb20cbd91e0b7c6c578612ce1c552757af756e1ff04e7e4b6e2"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/shpvariables.mod": {
+      "bytes": 918,
+      "sha256": "74a9f9c1135f4c50037d69a0e3992f76cc2a914248155ab7948465524044d231"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/smallestvalues.mod": {
+      "bytes": 342,
+      "sha256": "a562d43016d26afd6c24a2a9e28799c102361c9c35a155d167b8cede92475079"
+    },
+    "actual-component/O2/actual-active-compiled-module-interfaces/types.mod": {
+      "bytes": 1534,
+      "sha256": "1e49435389af21ffc3ae7511baf46be0e9e10f48093b72b680a96846cc9f8591"
+    },
+    "actual-component/O2/actual-active-component.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/actual-active-component.stdout": {
+      "bytes": 4244725,
+      "sha256": "c5b64e03576128e18fe7bb80e278faa460487345b06c1cfab5ded2077cf71ad9"
+    },
+    "actual-component/O2/actual-unchanged-original-reference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/actual-unchanged-original-reference.stdout": {
+      "bytes": 2465736,
+      "sha256": "2677f05ab1ad24ae78f69989392cdc2267e91848318a9a86856ee5b5d2c13bdd"
+    },
+    "actual-component/O2/actual_input.swp": {
+      "bytes": 36650,
+      "sha256": "9b7626ed3d008fb72d9b8502a1c3a73dcf218109a5e2bf468ccbc5e30c8af37b"
+    },
+    "actual-component/O2/bisparameters.mod": {
+      "bytes": 583,
+      "sha256": "68aa5fe2ed3e8468e55e79b0a80693586a025d946fa60bcf6fba804eca62e7ad"
+    },
+    "actual-component/O2/compile-MOD_MvG_functions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-MOD_MvG_functions.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-MOD_RIA.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-MOD_RIA.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-active-driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-active-driver.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-original-module.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-original-module.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-reference-driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-reference-driver.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-ria12_active_native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-ria12_active_native.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-swap_base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-swap_base.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-swap_error.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/compile-swap_error.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/doubleprec.mod": {
+      "bytes": 328,
+      "sha256": "2552edad9a40e822054adbeea9e5f0cea340f5e74104dd30820cad556251441f"
+    },
+    "actual-component/O2/hybrid_ria12_active_native.mod": {
+      "bytes": 2507,
+      "sha256": "85ea5eed8eb0d0a8cc2628b8b1c95b5888b2b5a2f2da083986efa6ed534353e0"
+    },
+    "actual-component/O2/kvapor.mod": {
+      "bytes": 2174,
+      "sha256": "7c63584c8b87fa942554cf883ba3ec9e3afb189d9ef1cfeb160cb8da6f4fed94"
+    },
+    "actual-component/O2/link-active-component.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/link-active-component.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/link-original-reference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/link-original-reference.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual-component/O2/manifest.json": {
+      "bytes": 13291,
+      "sha256": "36792d9d0a70ff0f3f6ee5c4d310fb3c71e0c56b272a6f7873707cdd27127c98"
+    },
+    "actual-component/O2/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "actual-component/O2/mod_ria.mod": {
+      "bytes": 1737,
+      "sha256": "ccc60f1a5e47c87bfc0c4169b89a1efe1da59684736e9140cd88cb1208ca3c83"
+    },
+    "actual-component/O2/mod_swap_base.mod": {
+      "bytes": 1718,
+      "sha256": "a15d51571e0f371bfe1924880a8c2a6dd32f4c3359a06433807f9df63b4e2805"
+    },
+    "actual-component/O2/numbers.mod": {
+      "bytes": 445,
+      "sha256": "6d620520210b9ef7be51c77f82ffc2e0ecaa865ef0060e9603cae026aa79f0e1"
+    },
+    "actual-component/O2/original_MOD_RIA.f90": {
+      "bytes": 88663,
+      "sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3"
+    },
+    "actual-component/O2/original_MOD_RIA.o": {
+      "bytes": 134487,
+      "sha256": "61d304a00c8ae4b90af03334f1e3c90f4530b861d066a893340dade0aba77a7e"
+    },
+    "actual-component/O2/original_component.exe": {
+      "bytes": 361978,
+      "sha256": "49f7d0256435da6b67e07967defbcabcaeb6e4f0f77a169b6e697bf9ab60148d"
+    },
+    "actual-component/O2/original_swapoutput.f90": {
+      "bytes": 47660,
+      "sha256": "9fe6d939bd5213777a8a63a9b99ce154cd1aaa0e15b74895e41a33c2acac05ee"
+    },
+    "actual-component/O2/parameterinformation.mod": {
+      "bytes": 469,
+      "sha256": "52b2748e1314967d826b4e86887c9629f1dfeca7a1d075325c865f666ea2c7cc"
+    },
+    "actual-component/O2/reference_component.o": {
+      "bytes": 15381,
+      "sha256": "86ddc2efba6782428ebdba6156473af5b00b46aa7ed6df91e5ad97f4272d03cb"
+    },
+    "actual-component/O2/ria12_active_component.py": {
+      "bytes": 8072,
+      "sha256": "9f6e5cbc99226ea2f2986747ad6ae64dfcc455c45d2e9b211605a415d4e80f1c"
+    },
+    "actual-component/O2/ria12_active_native.f90": {
+      "bytes": 6839,
+      "sha256": "7f7839326fbf22f3b0cf84080cf9629eff85d1ac5fccd4aaa8acda964ad2cce4"
+    },
+    "actual-component/O2/ria12_active_native.o": {
+      "bytes": 28970,
+      "sha256": "3cee048f26bf6f0f94b44836103978fdacee1b681459d11a2b7103e4dde86a20"
+    },
+    "actual-component/O2/shpvariables.mod": {
+      "bytes": 889,
+      "sha256": "de0a01b471abb3f5801793ee10cb063eeb5feea51b5d2af423321d241c37aa36"
+    },
+    "actual-component/O2/smallestvalues.mod": {
+      "bytes": 349,
+      "sha256": "1ea452a7639fe93e87461faf727834cc729411a26bdc775fd3b05f5726abaf33"
+    },
+    "actual-component/O2/source.py": {
+      "bytes": 1153,
+      "sha256": "45505c555b49d1ea53694af200825e2798fd0293ce5ea8a901b89fc4b05f96cf"
+    },
+    "actual-component/O2/swap_base.f90": {
+      "bytes": 22920,
+      "sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424"
+    },
+    "actual-component/O2/swap_base.o": {
+      "bytes": 60120,
+      "sha256": "756889207dc0fa0d41bac4c4b7b0e0004ff8c9463e1bf38801c475ebd8096b3c"
+    },
+    "actual-component/O2/swap_error.f90": {
+      "bytes": 366,
+      "sha256": "2117a2a52f6a50fe28d95691887b69754b0436a0975cf49ca61dabcd0bc25b23"
+    },
+    "actual-component/O2/swap_error.o": {
+      "bytes": 2122,
+      "sha256": "2b0aa3c6bec7b47e0045751fbb60ab8eea5d064ef8c44ddbc976a9f92d231bc4"
+    },
+    "actual-component/O2/types.mod": {
+      "bytes": 1540,
+      "sha256": "3184387abe6d0d7279423c99a591e3f5bf58f54b2580aed5495ea73dd4886f1a"
+    }
+  },
+  "actual_scientific_producer": "792184fb11ef9be4df10fe10c02d63f756e7b7dc",
+  "original_function_rows_per_optimization": 7008,
+  "finite_difference_comparisons_per_optimization": 6816,
+  "maximum_component_relative_error": "8.187755032915802029650130979830274E-13",
+  "selected_original_function_and_derivative_rows_O0_O2_exact": true,
+  "whole_original_streams_normalized": false,
+  "actual_native_provider_compilations": 2,
+  "native_provider_execution_claimed": false,
+  "new_model_periods_executed": 0,
+  "new_model_days": 0,
+  "runtime_admission": false,
+  "canonical_admission": false
+}

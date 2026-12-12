@@ -1,0 +1,32 @@
+{
+  "status": "IMPLEMENTED_NOT_YET_COMPILED_OR_QUALIFIED",
+  "canonical_parent": "849ed71815766193839f91cfb3fc3fcda0cf46d2",
+  "physical_reference_sha256": "6b0a303eecf1581b7a8c5e9aa68e338949966f314a75bf7dcb796acecd1bda91",
+  "production_factory": "app/hybrid_water/original_tillage_coupled_checkpoint.py",
+  "state_type": "hybrid_tillage_coupled_state",
+  "owners": [
+    "selected pre-event or post-event private state",
+    "active BDENS",
+    "all active rows of ParamVG and CofGen including derived caches",
+    "theta h pond",
+    "active residual/saturated water aliases and per-layer saturation/conductivity aliases"
+  ],
+  "immutable_topology": [
+    "NumLay NumNod coefficient dimensions",
+    "layer botcom dz disnod zbotcp"
+  ],
+  "caller_owned": [
+    "immutable scientific input and its source identity",
+    "calendar and forcing point",
+    "execution counters output integral and trial host state"
+  ],
+  "binding_contract": "Caller supplies trusted64hex digest identifying the complete input/calendar/forcing context; no default binding or projected old HEAD.",
+  "restore_contract": "Validate all fields, current topology, binding, phase and inactive-payload canonicality; finish staging allocation; restore private workspace with existing failure-atomic helper; then copy fixed-size host slices without further fallible operations.",
+  "native_magic": "S5TCJ001",
+  "native_integrity": "Independent bitwise CRC64-ECMA of the entire typed payload, including original private nested stream; no integer overflow arithmetic; central evidence SHA256 remains authenticity authority.",
+  "private_native_formats": "Unchanged water-reference SW5TWI01/SW5TWP01; nested original codecs retain their exact EOF checks through scratch streams.",
+  "native_limits": "Header dimensions equal trusted current host dimensions before allocation; nested private bytes136..67108864; exact EOF required.",
+  "physical_equations_changed_by_state_factory": false,
+  "active_SWTILL_input_admitted": false,
+  "scientific_management_or_field_trajectory_qualified": false
+}

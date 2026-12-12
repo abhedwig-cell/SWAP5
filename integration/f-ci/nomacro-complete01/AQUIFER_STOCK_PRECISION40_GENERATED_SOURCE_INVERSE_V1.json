@@ -1,0 +1,32 @@
+{
+  "status": "WHOLE_GENERATED_ORIGINAL_V3_SOURCE_INVERSE_PRECISE_PROJECTION_ONLY_PASS",
+  "actual_source": "13059b8bb9579cec8bafc15db4948fb1ad723b8e",
+  "changed_generated": {
+    "hybrid_ria12_aquifer_terminal_water.f90": {
+      "before": "2d02c0247375bbd5aa738f5f91e4243bf67bfb1e14e33376ffef2c737326d9b7",
+      "after": "e6e13130148ddf7b6c90563cc407ebe1dafe25b926abf6d9248a86bb811d8e8d"
+    },
+    "macropore.f90": {
+      "before": "3fd5cdb2d567e9d9a72b0a07f649fd0bde36b1159ee120d418882e1510789d21",
+      "after": "c735f6050147d3ae18aa3ccd256de8bb0f87dc7173bab89c1ffc5716d73b8e90"
+    },
+    "swap.f90": {
+      "before": "c0ca2990ca6a260d224b85ff650671c2f32df14e5ab40e81b9f6531b69092be9",
+      "after": "0a752c5b8482a2f5ec0cc7d97800913c960d0b1d923682ebe740965100c8dbdf"
+    },
+    "swap_main.f90": {
+      "before": "14968cff5afa9185e2b7353e7f6764aad06f406bd900562243a4e5217cc5b131",
+      "after": "1a17ba9d4f32f648295d09056ee954d76395a8ccbd0b6f111b018750d5b4f606"
+    }
+  },
+  "extra_modules": [
+    "hybrid_aquifer_precise_stock_day.f90",
+    "hybrid_aquifer_stock_precision_reference.f90"
+  ],
+  "original_headcalc_timecontrol_and_numerical_criteria_literal": true,
+  "original_SDK_and_flags_literal": true,
+  "raw_generated_bytes_preserved": true,
+  "EOL_known_text_spelling_only_for_comparison": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

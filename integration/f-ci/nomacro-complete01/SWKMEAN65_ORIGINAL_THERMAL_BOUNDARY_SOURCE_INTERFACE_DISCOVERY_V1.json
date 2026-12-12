@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_ORIGINAL_THERMAL_BOUNDARY65_SOURCE_INTERFACES_BEFORE_ANY_PRODUCTION_CHANGE",
+  "actual_source": "ead6fda193e726399c66aa3f8da002454260f9f8",
+  "original_report_sha256": "f0615132dee54395088c32b8eecc847ce7e00f2e5311b1c171f0e08ac9cbc778",
+  "emitted": 62,
+  "refused": 18,
+  "refusal_counts": {
+    "Original output pilot currently excludes SWDRA": 16,
+    "Prescribed groundwater CDE trial receipt requires analytical daily no-frost/no-aquifer process history": 2
+  },
+  "actual_macro_parent_groups": {
+    "water:GW": [
+      {
+        "sha256": "29999b8f14a422a457dac38f8f5189926b4474ef75547bdd9781bb3da696ee07",
+        "codecs": [
+          "S5IOW001"
+        ]
+      },
+      {
+        "sha256": "b56ed9c4836dfd918d70b4ba4ed522e3406c8c989319f78728197300e953b4b3",
+        "codecs": [
+          "S5EGW001"
+        ]
+      }
+    ],
+    "water:other": [
+      {
+        "sha256": "29999b8f14a422a457dac38f8f5189926b4474ef75547bdd9781bb3da696ee07",
+        "codecs": [
+          "S5IOW001"
+        ]
+      }
+    ],
+    "conservative-cde:GW": [
+      {
+        "sha256": "a9812be3548678f4f45fae1dc33a235bae70b383ef295f60415c641e4443f4ec",
+        "codecs": [
+          "S5GWC001"
+        ]
+      }
+    ],
+    "conservative-cde:other": [
+      {
+        "sha256": "9bbdb80c73aba0ce9fe5c6965bf6aa56223b2cd96786c3cfc16b4c43058a1421",
+        "codecs": [
+          "S5IOC001"
+        ]
+      }
+    ],
+    "reactive-cde:GW": [
+      {
+        "sha256": "a9812be3548678f4f45fae1dc33a235bae70b383ef295f60415c641e4443f4ec",
+        "codecs": [
+          "S5GWC001"
+        ]
+      }
+    ],
+    "reactive-cde:other": [
+      {
+        "sha256": "9bbdb80c73aba0ce9fe5c6965bf6aa56223b2cd96786c3cfc16b4c43058a1421",
+        "codecs": [
+          "S5IOC001"
+        ]
+      }
+    ],
+    "age:GW": [
+      {
+        "sha256": "4f6c534f96b27f8ff1cddab1583c01ec9d25a1a78b0e491f1f3c15c40c240703",
+        "codecs": [
+          "S5GAO001"
+        ]
+      }
+    ],
+    "age:other": [
+      {
+        "sha256": "dcb599a8be46fc981299a05b91425250e907d09189b40665c0849ec352613984",
+        "codecs": [
+          "S5IOA001"
+        ]
+      }
+    ]
+  },
+  "important_new_interface": "Explicit numerical-heat water with prescribed groundwater uses existing S5EGW001 thirteen-integer hydraulic domain, not the plain S5IOW001 parent used by analytical heat.",
+  "missing_existing_domain": "Analytical AGE/GW baseline is refused before source emission; a bounded genuine original-source composition is required, not a relabelled accepted mean2 runtime.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "source_only_not_runtime_qualified": true,
+  "canonical_admission": false
+}

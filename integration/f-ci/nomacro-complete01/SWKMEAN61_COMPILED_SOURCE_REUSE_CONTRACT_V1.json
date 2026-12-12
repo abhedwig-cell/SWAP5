@@ -1,0 +1,27 @@
+{
+  "status": "SELECTED_LITERAL_PRIOR_BUILD_REUSE_ONLY_WITH_EXACT_CURRENT_COMPILED_SOURCE",
+  "purpose": "Complete missing B controls on already executed CDE contexts without repeating unchanged primary periods after AGE-only metadata additions",
+  "rule": "Never edit original BUILD, SOURCE, checkpoint or profile; accept only named original backend hashes, exact remaining input/domain/policy metadata, and exact currently generated native/module/chemical sources with original parent inverses",
+  "eligible_old_native_backend_sha256": [
+    "bfaf3b3e4d56ce5de126d85e0e6c9d85dbe53e3404b4a3b566de0ce544e29338",
+    "da45b8e5c5c0a2a0e7fe464b3d12ee6ff40e312093de60732bea40f5f15f4a14"
+  ],
+  "original_readonly_guard_source": "d295ce14f164c43e6723cfa62ebacd1b7d40f953",
+  "original_corrected_sorption_source": "f915afd902985f816615e939611673b4872cc233",
+  "original_AGE_numerical_source": "b096906b0ebb5e837af2d9c82f6b46138953428b",
+  "permitted_metadata_only_differences": [
+    "Known source-file hashes after additive scoped AGE policy",
+    "Absent old AGE-numeric metadata only when current project does not use AGE",
+    "Old read-only CDE backend without inactive inverse-policy key only for SWSP0"
+  ],
+  "required_refusals": [
+    "Original CDE pilot before native stock guard",
+    "Original sorptive CDE build before actual stock inverse correction",
+    "Unknown backend hash",
+    "Wrong project/input/table/time/water/soil/native domains",
+    "Any changed actual generated source or executable/object hash"
+  ],
+  "actual_reuse_qualification": "New B driver records current observer and literal old model/build producer separately; source proof binds actual current candidate",
+  "A_B_C_inheritance_not_automatic": true,
+  "canonical_admission": false
+}

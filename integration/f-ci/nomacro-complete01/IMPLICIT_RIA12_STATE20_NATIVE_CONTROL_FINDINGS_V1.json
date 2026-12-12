@@ -1,0 +1,10 @@
+{
+  "status": "OBSERVED_REAL_NATIVE_CONTROL_FAILURES_PRESERVED",
+  "first_observer": "implicit-ria12-state20-native-controls-v1.py",
+  "first_failure": "Own-positive selected checkpoint35 at unchanged original TEND; no HYBRID_READY, no model days. Move only observer checkpoint to15, no input/calendar change.",
+  "second_observer": "implicit-ria12-state20-native-controls-v2.py",
+  "second_failure": "water-snow0 passed own positive and20refusals; water-snow1 lacked new implicit RIA12 header because original_output_thermal retained old codec. Real missing composition; fixed in9ae37bed0a.",
+  "prior_v1_physical_result_role": "Genuine eight35day physical/existing-native cold passes; Snow-specific new immutable input binding not qualified.",
+  "model_days_in_controls": 0,
+  "failed_attempts_relabelled": false
+}

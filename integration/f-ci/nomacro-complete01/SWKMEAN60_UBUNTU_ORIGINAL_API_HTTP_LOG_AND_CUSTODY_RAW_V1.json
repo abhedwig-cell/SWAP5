@@ -1,0 +1,77 @@
+{
+  "archive": "SWKMEAN60_UBUNTU_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+  "bytes": 169008,
+  "sha256": "bcd793aeb6f0d6731e628706b8d289dfe3f9a36a4407c7ca98ca9cd7fbfde076",
+  "parts": [
+    {
+      "file": "SWKMEAN60_UBUNTU_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+      "bytes": 169008,
+      "sha256": "bcd793aeb6f0d6731e628706b8d289dfe3f9a36a4407c7ca98ca9cd7fbfde076"
+    }
+  ],
+  "members": {
+    "original-records/SWKMEAN60_UBUNTU_ORIGINAL_RUN_API_V1.json": {
+      "bytes": 12406,
+      "sha256": "75ce2db68c5bff1f5331d8e5e9e9d53d9c461411fa81474680d96141cfcb0d74"
+    },
+    "original-records/SWKMEAN60_UBUNTU_ORIGINAL_JOBS_API_V1.json": {
+      "bytes": 3972,
+      "sha256": "b1bc693effca49d540e2b4b3a51e158e64fd64f6d9de508569f5dd44601f1067"
+    },
+    "original-records/SWKMEAN60_UBUNTU_ORIGINAL_ARTIFACTS_API_V1.json": {
+      "bytes": 1485,
+      "sha256": "c3493f2ac9bd9f2cab6f76acfcf8a0ea73945c46cf647b59cd7dcc86169d8f86"
+    },
+    "original-records/SWKMEAN60_UBUNTU_ORIGINAL_JOB_LOG_CUSTODY_V1.json": {
+      "bytes": 1501,
+      "sha256": "349817a1c0c7bba8275cca4aad1dbb4f129d4c82626142631af146366b22d9dd"
+    },
+    "original-records/mean7-table60-original-portable-api-v1.py": {
+      "bytes": 1999,
+      "sha256": "03e62fe8c6756dbaabe50a04eb9562030be99ae5f7e0de4a8e057c020dec8080"
+    },
+    "original-records/mean7-table60-original-portable-job-logs-v1.py": {
+      "bytes": 2974,
+      "sha256": "39988aafd747bf140791e6da90b598e01ba49c4818b0474fc303ddb3e1b136d6"
+    },
+    "original-records/mean7-table60-original-portable-artifact-capture-v1.py": {
+      "bytes": 4629,
+      "sha256": "0c87f8f230982a7462edfa122d3a3022c0e79d73dc3a8f90ee99f6969687d925"
+    },
+    "original-records/mean7-table60-retain-original-Ubuntu-v1.py": {
+      "bytes": 4333,
+      "sha256": "81b06e28d3c6e5bda7e724ccdce16adb663bd2002e5ca5542d033dcdd464aae7"
+    },
+    "original-HTTP-job-logs/SWKMEAN60_UBUNTU_JOB_145383162447_ORIGINAL_HTTP_V1.log": {
+      "bytes": 612941,
+      "sha256": "b2870cf8a38e804b2164bb08676aad191d900aa96794c855813ad588dd1bba8d"
+    },
+    "original-HTTP-job-logs/SWKMEAN60_UBUNTU_JOB_145383162839_ORIGINAL_HTTP_V1.log": {
+      "bytes": 612497,
+      "sha256": "1faae43b6b2641de4a77879979949e1b8c7b6b6d9c445fcda33fc345a8b1f240"
+    }
+  },
+  "roles": {
+    "actual_source": "3527f555a1d97fd322fd46afc4a9238533102aa0",
+    "original_run": 47430772845,
+    "original_logs": 2,
+    "original_artifacts": {
+      "O0": {
+        "archive": "SWKMEAN60_UBUNTU_O0_ORIGINAL_ARTIFACT_V1",
+        "archive_sha256": "bb0237a868a3f98d6c85fb734da6dcc83a387b183cf928655aa699f4a54ec146",
+        "manifest_sha256": "485b615db4e76dc94eac83b4486aecc7a6fd7e0b5c231addbc57c3d0024d59c3",
+        "members": 3264,
+        "actual_producer": "3527f555a1d97fd322fd46afc4a9238533102aa0"
+      },
+      "O2": {
+        "archive": "SWKMEAN60_UBUNTU_O2_ORIGINAL_ARTIFACT_V1",
+        "archive_sha256": "f5212b0ee3be43b105fabb9b75e66d5104da96d1cbb7f161f0533c43916b4996",
+        "manifest_sha256": "4f68a9d89bc9044b22b8af2f914760b286168ddec7de022ae734d3f9966a67ca",
+        "members": 3264,
+        "actual_producer": "3527f555a1d97fd322fd46afc4a9238533102aa0"
+      }
+    },
+    "original_HTTP_bytes_and_actual_checkout_verified": true,
+    "canonical_admission": false
+  }
+}

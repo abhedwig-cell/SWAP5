@@ -1,0 +1,31 @@
+{
+  "status": "ORIGINAL_BOTH_WINDOWS_C_PRE_MODEL_SOURCE_PROFILE_MISMATCH_PRESERVED_NOT_PHYSICS_FAILURE",
+  "actual_original_source": "61e8155b846fe942cec935f33fa4b29a39786844",
+  "original_attempts": [
+    {
+      "optimization": "O0",
+      "actual_compilation_source": "61e8155b846fe942cec935f33fa4b29a39786844",
+      "actual_BUILD_sha256": "2946a7265451deed66a55c46fd9470aec1f01ee3382a1eba9b6fef2164eb5f0d",
+      "original_campaign_sha256": "3bd105a6bcfc0797caf5ca99b819bb232f3c26d65022e061dcc3af7f344f5908",
+      "original_feedback_sha256": "830732249c04cdf0e57ee74991f198125e5d5ec5a50a26b3d3a7d45f050b492e",
+      "original_source_guard_stderr_sha256": "6b54ce1576d288395747d9c84966b0e0470a8d74210a3f436bff6a6c509b30b9",
+      "model_days_executed": 0
+    },
+    {
+      "optimization": "O2",
+      "actual_compilation_source": "61e8155b846fe942cec935f33fa4b29a39786844",
+      "actual_BUILD_sha256": "b6a89793d96ed6567e2b6893e6746d2f63c3cbcdefd919bec648ba2a5b467983",
+      "original_campaign_sha256": "3b826efc27ca73c71a8504af0793d4ccf109a210d631a78bb3135ec108841431",
+      "original_feedback_sha256": "a8c147ea9d5100b3a00fe51020c73ffa44b1447f27318ee947ee07306c5de23a",
+      "original_source_guard_stderr_sha256": "6b54ce1576d288395747d9c84966b0e0470a8d74210a3f436bff6a6c509b30b9",
+      "model_days_executed": 0
+    }
+  ],
+  "cause": "Original source-only observer selected budget_retry=True unconditionally; the existing public water-only prescribed-groundwater1 route retains its original daily guard. Source/output swap/main/headcalc closures differed and exact equality correctly refused before any primary.",
+  "production_change": false,
+  "acceptance_limits_changed": false,
+  "original_failure_reports_not_rewritten": true,
+  "recovery": "Emit actual run_water public profile on all120 inputs without compiler/model, then require exact current source/object/module/library/selected-flag closure before primary. Original ten B periods remain unchanged and inherited.",
+  "new_qualified_primary_replays": 0,
+  "canonical_admission": false
+}

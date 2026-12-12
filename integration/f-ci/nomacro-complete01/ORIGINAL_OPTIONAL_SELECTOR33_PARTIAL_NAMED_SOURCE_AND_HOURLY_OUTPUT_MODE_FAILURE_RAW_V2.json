@@ -1,0 +1,821 @@
+{
+  "archive": "ORIGINAL_OPTIONAL_SELECTOR33_PARTIAL_NAMED_SOURCE_AND_HOURLY_OUTPUT_MODE_FAILURE_RAW_V2.zip",
+  "bytes": 2047171,
+  "sha256": "86223e9efd152fa6be63525b4b5d085a40f2567d8a2a06cbfe79088c614f2f86",
+  "parts": [
+    {
+      "file": "ORIGINAL_OPTIONAL_SELECTOR33_PARTIAL_NAMED_SOURCE_AND_HOURLY_OUTPUT_MODE_FAILURE_RAW_V2.zip",
+      "bytes": 2047171,
+      "sha256": "86223e9efd152fa6be63525b4b5d085a40f2567d8a2a06cbfe79088c614f2f86"
+    }
+  ],
+  "members": {
+    "salinity/explicit/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "39a5ce9d31e1afb877dc83605499f986bcb859ead152cbedbecb0bc0733d9375"
+    },
+    "salinity/omitted-pond/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "39a5ce9d31e1afb877dc83605499f986bcb859ead152cbedbecb0bc0733d9375"
+    },
+    "salinity/omitted-pond/input/235.met": {
+      "bytes": 95626,
+      "sha256": "c2f62d3b9018325b308e4a25b1350ee9e54ccbb1a278a65efdc70b575304867a"
+    },
+    "salinity/omitted-pond/input/fontane.crp": {
+      "bytes": 17296,
+      "sha256": "000eeca30866de5bb015ebd0fe7f931b8675908d0bb908683e36bf8eebe73754"
+    },
+    "salinity/omitted-pond/input/PREPARATION.json": {
+      "bytes": 1102,
+      "sha256": "65147ab4cde9975dc67ff1f1e704a01ead0c1f9eb6e33b7bff6ed9efb86931bd"
+    },
+    "salinity/omitted-pond/input/swap.dra": {
+      "bytes": 4565,
+      "sha256": "0795c30750c9ea08afee9dbd8f72e4c9f3eb81755fa3bebdee5a9f78fcb42768"
+    },
+    "salinity/omitted-pond/input/swap.ini": {
+      "bytes": 13226,
+      "sha256": "3f6539a9c6bfd1e9dfdbccc74418c9ed97e130445f7cd781e4d1e44353915b87"
+    },
+    "salinity/omitted-pond/input/swap.swp": {
+      "bytes": 40749,
+      "sha256": "7ea4898f01b6017c83bcbbe838476378f22d019d4c456ec5bc76e2c448421409"
+    },
+    "salinity/omitted-pond/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "salinity/omitted-pond/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "salinity/omitted-pond/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "salinity/omitted-pond/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "salinity/omitted-pond/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "salinity/omitted-pond/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "salinity/omitted-pond/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "salinity/omitted-pond/source/swap.f90": {
+      "bytes": 29041,
+      "sha256": "eca77cdc3997061060e2a9b1ed2d646d4fb9abfb2cc5501429f851d855b21a7f"
+    },
+    "salinity/omitted-pond/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "salinity/omitted-pond/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "salinity/omitted-pond/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "656becdbb62f8d4d6cfaf64bca2e11444fa1fc76baff8d25388e9930a74b9df1"
+    },
+    "salinity/omitted-pond/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "salinity/explicit/input/235.met": {
+      "bytes": 95626,
+      "sha256": "c2f62d3b9018325b308e4a25b1350ee9e54ccbb1a278a65efdc70b575304867a"
+    },
+    "salinity/explicit/input/fontane.crp": {
+      "bytes": 17296,
+      "sha256": "000eeca30866de5bb015ebd0fe7f931b8675908d0bb908683e36bf8eebe73754"
+    },
+    "salinity/explicit/input/PREPARATION.json": {
+      "bytes": 1102,
+      "sha256": "65147ab4cde9975dc67ff1f1e704a01ead0c1f9eb6e33b7bff6ed9efb86931bd"
+    },
+    "salinity/explicit/input/swap.dra": {
+      "bytes": 4565,
+      "sha256": "0795c30750c9ea08afee9dbd8f72e4c9f3eb81755fa3bebdee5a9f78fcb42768"
+    },
+    "salinity/explicit/input/swap.ini": {
+      "bytes": 13226,
+      "sha256": "3f6539a9c6bfd1e9dfdbccc74418c9ed97e130445f7cd781e4d1e44353915b87"
+    },
+    "salinity/explicit/input/swap.swp": {
+      "bytes": 40825,
+      "sha256": "9060e13639d15809eccd2e9a339092e63dc2fc21d8c74511be994a762b85039d"
+    },
+    "salinity/explicit/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "salinity/explicit/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "salinity/explicit/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "salinity/explicit/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "salinity/explicit/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "salinity/explicit/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "salinity/explicit/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "salinity/explicit/source/swap.f90": {
+      "bytes": 29041,
+      "sha256": "eca77cdc3997061060e2a9b1ed2d646d4fb9abfb2cc5501429f851d855b21a7f"
+    },
+    "salinity/explicit/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "salinity/explicit/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "salinity/explicit/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "656becdbb62f8d4d6cfaf64bca2e11444fa1fc76baff8d25388e9930a74b9df1"
+    },
+    "salinity/explicit/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "original-hourly/explicit/input/283-hourly.met": {
+      "bytes": 1721092,
+      "sha256": "e3660f2c4272c67c4b3653ec9821302181732018dcbbec91154e591264f3c253"
+    },
+    "original-hourly/explicit/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-hourly/explicit/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-hourly/explicit/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "5e7e81510c8660dc20d687e2ea93e5fb02c1394af3173b9bb83dac0a5cb5dd13"
+    },
+    "original-hourly/explicit/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "37249182c739266d978a2257dedf7982ac292881ad1e6750db2af7ff05e0924a"
+    },
+    "original-hourly/explicit/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-hourly/explicit/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "ab5ccd95c5220b168675ac28b340d7e5267e6b6101f91d8b4a13ea82f229256a"
+    },
+    "original-hourly/explicit/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-hourly/explicit/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-hourly/explicit/input/swap.swp": {
+      "bytes": 36205,
+      "sha256": "33af29cf22aea7091197bb06a9d8c40ea0a041823fba52fbe217d97dd205ceea"
+    },
+    "hupsel/controlled-explicit-zero/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "b83446c80e75b4699e96070078661b0d352e8749f347a4b0d747f452af6df8b5"
+    },
+    "hupsel/explicit/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "b83446c80e75b4699e96070078661b0d352e8749f347a4b0d747f452af6df8b5"
+    },
+    "hupsel/omitted-both/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "b83446c80e75b4699e96070078661b0d352e8749f347a4b0d747f452af6df8b5"
+    },
+    "hupsel/omitted-divide/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "b83446c80e75b4699e96070078661b0d352e8749f347a4b0d747f452af6df8b5"
+    },
+    "hupsel/omitted-pond/RESULT.json": {
+      "bytes": 13035,
+      "sha256": "b83446c80e75b4699e96070078661b0d352e8749f347a4b0d747f452af6df8b5"
+    },
+    "hupsel/omitted-pond/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "hupsel/omitted-pond/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "hupsel/omitted-pond/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "hupsel/omitted-pond/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "hupsel/omitted-pond/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "hupsel/omitted-pond/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "hupsel/omitted-pond/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "hupsel/omitted-pond/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "hupsel/omitted-pond/input/swap.swp": {
+      "bytes": 36122,
+      "sha256": "728611d2aa52937751976bdaf4584645babae6d29630ccad4e63d61a6af92d31"
+    },
+    "hupsel/omitted-pond/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "hupsel/omitted-pond/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "hupsel/omitted-pond/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "hupsel/omitted-pond/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "hupsel/omitted-pond/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "hupsel/omitted-pond/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "hupsel/omitted-pond/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "hupsel/omitted-pond/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "hupsel/omitted-pond/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "hupsel/omitted-pond/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "hupsel/omitted-pond/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "hupsel/omitted-pond/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "hupsel/omitted-divide/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "hupsel/omitted-divide/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "hupsel/omitted-divide/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "hupsel/omitted-divide/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "hupsel/omitted-divide/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "hupsel/omitted-divide/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "hupsel/omitted-divide/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "hupsel/omitted-divide/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "hupsel/omitted-divide/input/swap.swp": {
+      "bytes": 36132,
+      "sha256": "7ab2be7d2c74167a9c53591cc9eae2cfa46f4aa08702667095fda225f9acbebd"
+    },
+    "hupsel/omitted-divide/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "hupsel/omitted-divide/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "hupsel/omitted-divide/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "hupsel/omitted-divide/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "hupsel/omitted-divide/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "hupsel/omitted-divide/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "hupsel/omitted-divide/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "hupsel/omitted-divide/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "hupsel/omitted-divide/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "hupsel/omitted-divide/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "hupsel/omitted-divide/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "hupsel/omitted-divide/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "hupsel/omitted-both/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "hupsel/omitted-both/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "hupsel/omitted-both/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "hupsel/omitted-both/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "hupsel/omitted-both/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "hupsel/omitted-both/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "hupsel/omitted-both/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "hupsel/omitted-both/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "hupsel/omitted-both/input/swap.swp": {
+      "bytes": 36056,
+      "sha256": "75368c832914c36fb8b3980f56f0f4f9ca6cebbc8549360386a17525325e8d70"
+    },
+    "hupsel/omitted-both/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "hupsel/omitted-both/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "hupsel/omitted-both/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "hupsel/omitted-both/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "hupsel/omitted-both/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "hupsel/omitted-both/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "hupsel/omitted-both/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "hupsel/omitted-both/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "hupsel/omitted-both/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "hupsel/omitted-both/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "hupsel/omitted-both/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "hupsel/omitted-both/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "hupsel/explicit/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "hupsel/explicit/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "hupsel/explicit/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "hupsel/explicit/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "hupsel/explicit/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "hupsel/explicit/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "hupsel/explicit/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "hupsel/explicit/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "hupsel/explicit/input/swap.swp": {
+      "bytes": 36198,
+      "sha256": "a54d110efa0cf003b23537109a3aea83f17f941fa875a5de6aefd65291405b5b"
+    },
+    "hupsel/explicit/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "hupsel/explicit/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "hupsel/explicit/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "hupsel/explicit/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "hupsel/explicit/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "hupsel/explicit/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "hupsel/explicit/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "hupsel/explicit/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "hupsel/explicit/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "hupsel/explicit/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "hupsel/explicit/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "hupsel/explicit/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "hupsel/controlled-explicit-zero/input/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "hupsel/controlled-explicit-zero/input/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "hupsel/controlled-explicit-zero/input/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "hupsel/controlled-explicit-zero/input/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "hupsel/controlled-explicit-zero/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "hupsel/controlled-explicit-zero/input/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "hupsel/controlled-explicit-zero/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "hupsel/controlled-explicit-zero/input/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "hupsel/controlled-explicit-zero/input/swap.swp": {
+      "bytes": 36198,
+      "sha256": "f9cab62efbfec5fa531447100777f5ee3ac02ff4ac10a955e14a3a9c1c89604d"
+    },
+    "hupsel/controlled-explicit-zero/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "hupsel/controlled-explicit-zero/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "hupsel/controlled-explicit-zero/source/irrigation.f90": {
+      "bytes": 82984,
+      "sha256": "62b07bc97439845dd88e764eff979dc173faeed0492651a87e4a4c1255137c66"
+    },
+    "hupsel/controlled-explicit-zero/source/macropore.f90": {
+      "bytes": 90397,
+      "sha256": "aa4e1788a4882c119527d47f358e1d2b90b72780294d290eb3ab7388261f35af"
+    },
+    "hupsel/controlled-explicit-zero/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "hupsel/controlled-explicit-zero/source/mod_subsurface_solute_source.f90": {
+      "bytes": 3023,
+      "sha256": "0a5cf80aa06eecf23ad408292b710e56d616a2236acb8b26f14527f0f838fd0f"
+    },
+    "hupsel/controlled-explicit-zero/source/solute.f90": {
+      "bytes": 53859,
+      "sha256": "e6e85c2bebf7412985c973f7d690890361910ae54be615af6db90fd2513fc0fa"
+    },
+    "hupsel/controlled-explicit-zero/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "hupsel/controlled-explicit-zero/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "hupsel/controlled-explicit-zero/source/swap_csv_output.f90": {
+      "bytes": 128040,
+      "sha256": "80ec8fd2df2fdbd3c7af634aeec2f8f6e525afae84e1aee46566420a76a4fa1d"
+    },
+    "hupsel/controlled-explicit-zero/source/swap_main.f90": {
+      "bytes": 11632,
+      "sha256": "34b848057ef88bd3daada99ee9f9bb0ad11cc6b60f97596440b0ddb477fd4b7b"
+    },
+    "hupsel/controlled-explicit-zero/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "grass/explicit/RESULT.json": {
+      "bytes": 12924,
+      "sha256": "eee91b9f6bf46d95ab678d74aee176e0e475f400af13610d5ad5b60089878fc2"
+    },
+    "grass/omitted-pond/RESULT.json": {
+      "bytes": 12924,
+      "sha256": "eee91b9f6bf46d95ab678d74aee176e0e475f400af13610d5ad5b60089878fc2"
+    },
+    "grass/omitted-pond/input/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "grass/omitted-pond/input/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "grass/omitted-pond/input/grass.crp": {
+      "bytes": 17209,
+      "sha256": "d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616"
+    },
+    "grass/omitted-pond/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "grass/omitted-pond/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "grass/omitted-pond/input/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "533e4dabd926b7bcfa3207dc5bd6c7b66316aa3b0b10435935ede660af012ad4"
+    },
+    "grass/omitted-pond/input/swap.dra": {
+      "bytes": 3395,
+      "sha256": "a6dff5617468c646d20f412793e43e65d7943f360aa047911d291f770c0f1060"
+    },
+    "grass/omitted-pond/input/swap.swp": {
+      "bytes": 21040,
+      "sha256": "d407b5c66eeb6e8beb1369757ce769990c91d3dca13d6e6c027367463d162c3c"
+    },
+    "grass/omitted-pond/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "grass/omitted-pond/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "grass/omitted-pond/source/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "grass/omitted-pond/source/macropore.f90": {
+      "bytes": 90238,
+      "sha256": "e17f51a555f572afb61be1cab777f500fc1273eab25783db102ef888aa25f329"
+    },
+    "grass/omitted-pond/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "grass/omitted-pond/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "grass/omitted-pond/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "grass/omitted-pond/source/swap_csv_output.f90": {
+      "bytes": 127797,
+      "sha256": "56661a6f0825bf8d5d1383c24cf704f27f7df371dfde5043ac04710aa4ef6dc0"
+    },
+    "grass/omitted-pond/source/swap_main.f90": {
+      "bytes": 11540,
+      "sha256": "23fceacfcaa29316bbe12809871351ef7cc1f00cfc8b675701e684adda82850d"
+    },
+    "grass/omitted-pond/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "grass/omitted-pond/input/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "grass/omitted-pond/input/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    },
+    "grass/explicit/input/260.met": {
+      "bytes": 118952,
+      "sha256": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf"
+    },
+    "grass/explicit/input/control_plot.inp": {
+      "bytes": 1705,
+      "sha256": "f863e4ba420dee267e1d034e54d69e6d3419eb54263e067d2acee4acebbd8812"
+    },
+    "grass/explicit/input/grass.crp": {
+      "bytes": 17209,
+      "sha256": "d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616"
+    },
+    "grass/explicit/input/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "grass/explicit/input/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "grass/explicit/input/swap.bbc": {
+      "bytes": 4132,
+      "sha256": "533e4dabd926b7bcfa3207dc5bd6c7b66316aa3b0b10435935ede660af012ad4"
+    },
+    "grass/explicit/input/swap.dra": {
+      "bytes": 3395,
+      "sha256": "a6dff5617468c646d20f412793e43e65d7943f360aa047911d291f770c0f1060"
+    },
+    "grass/explicit/input/swap.swp": {
+      "bytes": 21116,
+      "sha256": "2f21cc9d269b435a9b20d1072bce6433b945946cd72ebebd5285c67acb2ab196"
+    },
+    "grass/explicit/source/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "grass/explicit/source/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "grass/explicit/source/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "grass/explicit/source/macropore.f90": {
+      "bytes": 90238,
+      "sha256": "e17f51a555f572afb61be1cab777f500fc1273eab25783db102ef888aa25f329"
+    },
+    "grass/explicit/source/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "grass/explicit/source/swap.f90": {
+      "bytes": 28968,
+      "sha256": "8b9f03a74823fc60511ee0c06ce27111f07e97c552318b78ab11ca7019749a71"
+    },
+    "grass/explicit/source/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "grass/explicit/source/swap_csv_output.f90": {
+      "bytes": 127797,
+      "sha256": "56661a6f0825bf8d5d1383c24cf704f27f7df371dfde5043ac04710aa4ef6dc0"
+    },
+    "grass/explicit/source/swap_main.f90": {
+      "bytes": 11540,
+      "sha256": "23fceacfcaa29316bbe12809871351ef7cc1f00cfc8b675701e684adda82850d"
+    },
+    "grass/explicit/source/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "grass/explicit/input/observed/HRVDM.csv": {
+      "bytes": 624,
+      "sha256": "834a7aa8ebdb773e70d3bac588743edc50e980a5013a46fa1de1aec902859a88"
+    },
+    "grass/explicit/input/observed/WDM.csv": {
+      "bytes": 610,
+      "sha256": "fe1e42be70e61a771e7dd60e75967a34af7d910fe22bd361f9dbb4f3495197a3"
+    }
+  },
+  "actual_source": "590a363a4504c36e58e9043eb895f552f1494e40",
+  "role": "PASSED_NAMED_SOURCE_EMISSIONS_AND_ORIGINAL_HOURLY_OUTPUT_MODE_DOMAIN_FAILURE_NO_COMPILER_OR_MODELS",
+  "actual_error": "ValueError: Original CDE output currently requires daily interval reset cadence",
+  "diagnosis": "Accepted hourly source30cfaf uses compatibility output as shown by original archived build command (no --original-output). Driver wrongly selected original-output pilot. All four source fixtures now explicitly retain their actual compatibility mode; physical input cards/equations unchanged.",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

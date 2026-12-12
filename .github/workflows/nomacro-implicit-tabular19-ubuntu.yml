@@ -1,0 +1,107 @@
+name: Original implicit tabular water CDE and native Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-implicit-tabular19]
+    paths: ['.github/workflows/nomacro-implicit-tabular19-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nomacro-implicit-tabular19-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/STATUS.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/**
+            /src/**
+            /tools/solute/**
+            /tools/vq/**
+            /tests/nomacro_mixtures/**
+            /tests/nomacro_scheduled_subsurface/**
+            /tests/nomacro_drainage/**
+            /tests/saltfarm_newton/**
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /docs/development/workstream-execution-protocol.md
+            /.github/workflows/**
+            /reference/swap-4.3.1/projects/**
+            /reference/swap-4.3.1/source-archives/**
+            /reference/swap-4.3.1/patches/**
+            /reference/swap-4.3.1/frost-corrections/**
+            /reference/swap-4.3.1/hydraulic-corrections/**
+            /integration/f-ci/nomacro-complete01/*.json
+      - name: Preserve real source selection and declared implicit input composition
+        env:
+          PYTHONPATH: app/hybrid_water
+        run: |
+          proof="$RUNNER_TEMP/proof"
+          mkdir -p "$proof" "$proof/current" "$proof/compiled"
+          git fetch --no-tags --depth=64 --filter=blob:none origin "$GITHUB_SHA"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection implicit_tabular19_portable > "$proof/actual-test-selection.json"
+          python3 -B tests/nomacro_drainage/implicit_tabular_inputs.py --output "$proof/inputs"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-implicit-tabular19-ubuntu.yml "$proof/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-implicit-tabular19-ubuntu.yml > "$proof/actual-workflow-git-blob.txt"
+          python3 -B -c 'import os,user_prepare; user_prepare.prepare(os.environ["RUNNER_TEMP"]+"/provider")'
+      - name: Original implicit water and monthly CDE full1096 with exact native cold state
+        run: |
+          proof="$RUNNER_TEMP/proof"
+          for case in soil-tables water-soil-tables; do
+            mkdir -p "$proof/compiled/$case"
+            python3 -B tests/nomacro_drainage/implicit_tabular_runtime.py --input "$proof/inputs/$case" --reference-work "$RUNNER_TEMP/provider" --build "$proof/compiled/$case/bundle" --output "$proof/current/$case" --optimization '${{ matrix.optimization }}'
+          done
+      - name: Independent Decimal80 daily and cumulative CDE and native source audit
+        run: |
+          python3 -B - <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          sys.path.insert(0,'tests/nomacro_drainage')
+          from implicit_tabular_science import observe
+          root=Path(os.environ['RUNNER_TEMP'])/'proof'
+          original=(Path(os.environ['RUNNER_TEMP'])/'provider/build/swap-selected/MOD_MvG_functions.f90').read_bytes()
+          observations=[]
+          for case in ['soil-tables','water-soil-tables']:
+              rows,report=observe(root/'current'/case,root/'compiled'/case/'bundle',root/'inputs'/case,original)
+              observations.append(report)
+          (root/'INDEPENDENT.json').write_text(json.dumps(dict(status='TWO_ORIGINAL_IMPLICIT_TABULAR_FULL_PERIODS_EIGHT_NATIVE_COLD_WINDOWS_INDEPENDENT_PASS',contexts=observations),indent=2)+'\n')
+          PY
+      - name: Actual compiled monthly CDE own positive and foreign table native refusals
+        run: |
+          python3 -B tests/nomacro_drainage/implicit_tabular_native_controls.py --profile "$RUNNER_TEMP/proof/current/soil-tables" --reference-work "$RUNNER_TEMP/provider" --output "$RUNNER_TEMP/proof/native-controls"
+      - name: Retain original provider bytes and all failures
+        if: always()
+        run: |
+          python3 -B - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP']);proof=root/'proof';proof.mkdir(exist_ok=True)
+          if (root/'provider/PREPARED.json').is_file():shutil.copyfile(root/'provider/PREPARED.json',proof/'provider-PREPARED.json')
+          if (root/'provider/build').is_dir():shutil.copytree(root/'provider/build',proof/'original-provider-build',dirs_exist_ok=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-implicit-tabular19-${{ matrix.optimization }}-${{ github.sha }}
+          path: ${{ runner.temp }}/proof
+          retention-days: 30

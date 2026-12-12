@@ -1,0 +1,52 @@
+{
+  "schema": "SWAP5_ENERGY15_CI_CUSTODY_V1",
+  "raw": "c61165b2e0f747bf649387a55d6e1c8b6e652543",
+  "admission": "18ade721af2e78d2e670908b22b6ff562c5f8ca0",
+  "admission_custody": {
+    "schema": "SWAP5_ENERGY15_ADMISSION_CUSTODY_V1",
+    "sha256": "b2146aa00586ec8af47a3ebe40ad642976e5c2907889a9b642e98cf47ed80b50",
+    "bytes": 374393,
+    "members": 34,
+    "status": "ACTUAL_C_GENUINE_S_CANONICAL_M_FULL_TREE_AND_PARENTS_PASS",
+    "P": "1b78bb7c3b65dd79a2c6ce3259ecc1a34ddb830a",
+    "C": "34ea583dce40a565e89917a5488b9c1090bf440e",
+    "S": "77d2f04a4e0c564dbf5a3e12289463b4b5ba9676",
+    "M": "5b354f9a82c518ccced4b43603478e67c921b9b8",
+    "tree": "714304744e2032f2523f594a459335c1ec60bb73",
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "actual_source_PR_run": 47952836825,
+  "actual_source_M_run": 47953586509,
+  "source_HTTPs": [
+    {
+      "status": "ORIGINAL_ACTUAL_SOURCE_HTTP_ARTIFACT_INDEPENDENTLY_READ_PASS",
+      "artifact_id": 16120146044,
+      "bytes": 4752,
+      "sha256": "e249307c1599aa9006acc0764040d3854fd49a8867efd6af15945ab8a794983e",
+      "actual_actor": "77d2f04a4e0c564dbf5a3e12289463b4b5ba9676",
+      "member": "modular-feedback/nomacro-energy15.json",
+      "member_sha256": "6391e5c71e01daa08a98777b129bd16d3457a1c411289edc84dc51419f14a8cb",
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "original_cancelled_scientific_lifecycle_retained": true
+    },
+    {
+      "status": "ORIGINAL_ACTUAL_SOURCE_HTTP_ARTIFACT_INDEPENDENTLY_READ_PASS",
+      "artifact_id": 16120660712,
+      "bytes": 4751,
+      "sha256": "c98f46c33d9cf04a8f0073ed17acb4fee44a37d9db2311cf312e190285761ca9",
+      "actual_actor": "5b354f9a82c518ccced4b43603478e67c921b9b8",
+      "member": "modular-feedback/nomacro-energy15.json",
+      "member_sha256": "aa1e5af089c95c1e687e531e93a754a2bde71cfb6d423700c90ae876d5255204",
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "original_cancelled_scientific_lifecycle_retained": true
+    }
+  ],
+  "scientific_workflow_conclusion": "cancelled",
+  "cancelled_Windows_O2_complete_original_observation_role_retained": true,
+  "unselected_workflows": "NOT_SELECTED_IMPACT; cancellation/skip is never numerical PASS",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

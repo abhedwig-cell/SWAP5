@@ -1,0 +1,10 @@
+{
+  "original_BUILD_sha256": "51de6fa534625e1d1b0e7c265b5e61ccea5e9e3f36be67f1e8c59fb52ed2bcfe",
+  "original_builder_log_sha256": "f240c4e0bb7d0257f2380000230ac6ddbc3c44e22677776c3dbd61fd3c871c6e",
+  "actual_model_returncode": 0,
+  "committed_intervals": 1,
+  "compiler_or_model_reruns": 0,
+  "role": "ORIGINAL_POSTPROCESS_ASSERTION_FAILURE_LEADING_FORTRAN_WHITESPACE_NO_MODEL_FAILURE",
+  "actual_producer": "1ffdc7f5716ba5db75b6c0871c72178b4910a022",
+  "original_log": "Traceback (most recent call last):\r\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science82\\build_pilot82.py\", line 66, in <module>\r\n    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.preflight_only)\r\n                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science82\\build_pilot82.py\", line 60, in main\r\n    lines=(output/'frozen_hot.stdout').read_text().splitlines();count=[s.split() for s in lines if s.startswith('ACTUAL_MELT_COUPLING')];assert len(count)==1;values=list(map(int,count[0][1:]));assert len(values)==3 and 1<=values[0]<=16 and values[0]==values[1]==values[2]\r\n                                                                                                                                                ^^^^^^^^^^^^^\r\nAssertionError\r\n"
+}

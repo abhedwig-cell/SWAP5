@@ -1,0 +1,119 @@
+{
+  "status": "ORIGINAL_O0_O2_SATURATED_TABULAR_JACOBIAN_INCONSISTENCY_REPRODUCED_NOT_CORRECTED_OR_ADMITTED",
+  "archive": "HISTORICAL_TABULAR_IMPLICIT_STATE19_ORIGINAL_COMPONENT_RAW_V1.zip",
+  "bytes": 1163200,
+  "sha256": "4de892d82da2ba1ef50bc0e91e89be58320deee36427b3eefff8e74c9f8e2cd3",
+  "parts": [
+    {
+      "file": "HISTORICAL_TABULAR_IMPLICIT_STATE19_ORIGINAL_COMPONENT_RAW_V1.zip",
+      "bytes": 1163200,
+      "sha256": "4de892d82da2ba1ef50bc0e91e89be58320deee36427b3eefff8e74c9f8e2cd3"
+    }
+  ],
+  "members": {
+    "actual-input/subsoil_sand_o2.csv": {
+      "bytes": 213,
+      "sha256": "2cedf42af0e77bf1969c502337bef7069f47f4f73417a7b8fdd0738a47707621"
+    },
+    "actual-input/topsoil_sand_b2.csv": {
+      "bytes": 210,
+      "sha256": "0697b7e3c85558df3b512906dc2b0f30512309b823bfcd41a61b5a2cc94d5df5"
+    },
+    "compiled/O0/RESULT.json": {
+      "bytes": 8331,
+      "sha256": "66612c26b6505dcb8fe8d22cd8b5a703376d73d14c556cd33eb98bd1d85c095a"
+    },
+    "compiled/O0/compile-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0/compile-original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0/derivative.exe": {
+      "bytes": 1905537,
+      "sha256": "50089f84f6ae6f77fb0f0ddb13365044365b2971da552a49eae6d12b4f796fbc"
+    },
+    "compiled/O0/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "compiled/O0/original_mvg.o": {
+      "bytes": 197619,
+      "sha256": "e2c72231489325bf1d85bc424fca4dcf9be180b66c32c590dd89fc0e6341e4f0"
+    },
+    "compiled/O2/RESULT.json": {
+      "bytes": 8332,
+      "sha256": "560f0295440f3b7d2b1128c927e6b3036c595326adcbe21ca3f0fe84df56b2f3"
+    },
+    "compiled/O2/compile-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O2/compile-original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O2/derivative.exe": {
+      "bytes": 1831405,
+      "sha256": "775cf34b11aabe6342ab8d2d1e15a1ca00afe449da5ceaf81711c340f0cb7bb7"
+    },
+    "compiled/O2/mod_mvg.mod": {
+      "bytes": 1352,
+      "sha256": "eba6a50d6a511f3a6833dcb4ae46c1306b60b5f2a0f294bd764ec6703d4141d1"
+    },
+    "compiled/O2/original_mvg.o": {
+      "bytes": 102809,
+      "sha256": "242d108f3186d807dc631722d947b5f3b491ee570eb48e17b64fee79999c1ad6"
+    },
+    "controller/HISTORICAL_TABULAR_IMPLICIT_STATE19_SOURCE_DEPENDENCY_V1.json": {
+      "bytes": 11948,
+      "sha256": "dc632ac70962144715ea6b2981bc0d657886560f6ab87d641d8a6ee6290d35de"
+    },
+    "controller/historical-tabular-implicit19-saturated-original-controller-v1.py": {
+      "bytes": 4360,
+      "sha256": "0bdf1d4ba1851a4d24cf5096b6c424c3004664877666557aecf5521cf35ed462"
+    },
+    "controller/historical-tabular-implicit19-saturated-original-driver-v1.f90": {
+      "bytes": 2750,
+      "sha256": "57f1616103940c8daa4663e77f6b421729e670bcc9a6355bfa39c6672ec6f1b8"
+    },
+    "controller/historical-tabular-implicit19-source-dependency-v1.py": {
+      "bytes": 3589,
+      "sha256": "00fc11daf898b4edaaafa9c9c57c129344612fe1ea4d4ea1bf73bf6f4ad2319b"
+    },
+    "original-source/MOD_MvG_functions.f90": {
+      "bytes": 38408,
+      "sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390"
+    }
+  },
+  "actual_source_observer": "d42676008e018e7d411e49d95bb89d2692ef3774",
+  "actual_external_controller_sha256": "0bdf1d4ba1851a4d24cf5096b6c424c3004664877666557aecf5521cf35ed462",
+  "actual_external_driver_sha256": "57f1616103940c8daa4663e77f6b421729e670bcc9a6355bfa39c6672ec6f1b8",
+  "original_SDK_archive_sha256": "0fb81e6854395c858153dd9efd33e34b5c48b79a7c9f1d964ecf909ab967271e",
+  "original_SDK_rebound_to_all_O0": false,
+  "records": [
+    {
+      "optimization": "O0",
+      "original_module_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "original_SDK_closure_lookup_objects": 40,
+      "actually_linked_unchanged_SDK_objects": 39,
+      "recompiled_original_MvG_object": "compiled/O0/original_mvg.o",
+      "six_original_saturated_api_inconsistencies": true
+    },
+    {
+      "optimization": "O2",
+      "original_module_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+      "original_SDK_closure_lookup_objects": 40,
+      "actually_linked_unchanged_SDK_objects": 39,
+      "recompiled_original_MvG_object": "compiled/O2/original_mvg.o",
+      "six_original_saturated_api_inconsistencies": true
+    }
+  ],
+  "source_controller_in_Git_at_execution": false,
+  "model_executions": 0,
+  "new_policy_implemented": false,
+  "whole_historical_completion": "PARTIAL",
+  "whole_scientific_equivalence": "NOT_QUALIFIED"
+}

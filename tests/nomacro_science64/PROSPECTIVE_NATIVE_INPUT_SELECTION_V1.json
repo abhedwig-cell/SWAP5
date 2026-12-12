@@ -1,0 +1,19 @@
+{
+  "role": "Declared actual-host checks of a changed pure Python input boundary; no numerical model or original period selected",
+  "systems": ["Windows", "Linux"],
+  "python": "3.13",
+  "original_unchanged_input_artifacts": 4,
+  "actual_original_boundary_inputs_per_host": 12,
+  "actual_refusal_controls_per_host": 120,
+  "physical_model_executions": 0,
+  "compiler_executions": 0,
+  "optimization_matrix": "NOT_SELECTED: this new boundary is pure Python; both optimizations of both original native input hosts are still read as distinct original data",
+  "reason": "New native pressure preserving pure input interface has only local Python execution so far. Check the actual changed interface on each supported OS; inherited original native physics remains immutable and is not replayed.",
+  "expected_input_validation_seconds_per_host": 30,
+  "source_and_Git_input_fetch": "Bounded retained60.6MB partset and ordinary sparse source checkout; no bulk extraction or downloaded executable execution",
+  "original_B1_and_defaults_unchanged": true,
+  "excluded_pair_actual_selections": 0,
+  "active_freezing_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

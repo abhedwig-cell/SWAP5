@@ -1,0 +1,54 @@
+name: NOMACRO SCIENCE71 actual surface full warm energy and process cold
+on:
+  push:
+    branches: [codex/nomacro-science71-surface-storage-energy]
+    paths: [tests/nomacro_science71/SELECT_NATIVE71.json]
+permissions:
+  contents: read
+concurrency:
+  group: science71-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  surface-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science71.yml
+            /app/hybrid_water/fortran_build.py
+            /app/hybrid_water/source_identity.py
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/nomacro_science71/
+            /integration/nomacro-science71/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Independent high precision reader dependency
+        run: python -m pip install mpmath==1.3.0
+      - name: Exact predecessor and actual local raw custody
+        run: git fetch --no-tags --filter=blob:none origin 392723bf2973d6a72c8fe9c3d1bf4e4621d4551e a8f70bf03bdf39a654faa5a3495ef3a3480686f2 433fa55af9a03cae9f4b369a444aff10b950144d
+      - name: Actual surface water energy, own rollback and separate-process cold
+        run: python -B tests/nomacro_science71/native_run.py --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science71"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE71-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science71
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

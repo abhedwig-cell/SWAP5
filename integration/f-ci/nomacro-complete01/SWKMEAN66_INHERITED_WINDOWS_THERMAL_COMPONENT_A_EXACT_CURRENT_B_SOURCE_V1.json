@@ -1,0 +1,66 @@
+{
+  "status": "TWELVE_HUNDRED_RETAINED_WINDOWS_O0_O2_ORIGINAL_THERMAL_COMPONENT_A_CASES_INDEPENDENTLY_READ_EXACT_FOUR_CURRENT_CDE_PRODUCTION_BLOCKS_NO_REPLAY",
+  "actual_observer": "0d5173bfd2e321c65b494deb880b6a65c1b2cb5d",
+  "original_admission_data": "44a2e914324fe3fdf5cc211ba38664fcde7accda",
+  "original_scientific_receipt_sha256": "7c11aef7290f7d25e2ce4b5f2b04a7f2c5ae2d5da21ab286f2e21a9a9ae0082a",
+  "inherited_component_cases": [
+    {
+      "optimization": "O0",
+      "status": "INDEPENDENT_GIT_SIX_HUNDRED_ORIGINAL_THERMAL_DECAY_BLOCK_CASES_PASS",
+      "actual_production_original_CDE_inverse_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "cases": 600,
+      "integrated_decay_roundoff_max_mg_cm2": "1.3376420839857979259801645706683138145101274587767252148045253510E-19",
+      "full_model_execution_claimed": false
+    },
+    {
+      "optimization": "O2",
+      "status": "INDEPENDENT_GIT_SIX_HUNDRED_ORIGINAL_THERMAL_DECAY_BLOCK_CASES_PASS",
+      "actual_production_original_CDE_inverse_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "cases": 600,
+      "integrated_decay_roundoff_max_mg_cm2": "1.3376420839857979259801645706683138145101274587767252148045253510E-19",
+      "full_model_execution_claimed": false
+    }
+  ],
+  "actual_new_production_comparisons": [
+    {
+      "name": "reactive-cde-log81-groundwater1-numerical-wofost",
+      "actual_model_producer": "5e07d85ce6582fe9a5b3fac3f06a5083f55192cc",
+      "actual_BUILD_sha256": "5b508349754a5be08d1d9080e271b5d389b39de3cac463c63e0be48eb4363a30",
+      "actual_compiled_solute_sha256": "52f7aaeb633045c8cd7d1cebc3c4f1d8baadce8d172216b75515f1d7ffc501aa",
+      "whole_original_CDE_inverse_LF_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "literal_original_thermal_decay_block_sha256": "62885b38bf1cb29fad4876c897058f847ec50a14ddced6efe01195cf7887eb03",
+      "owning_absolute_budget_unchanged": "1e-10 mg/cm2"
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6-numerical-wofost",
+      "actual_model_producer": "256ce678bd8043b1e0292151eb787b39307e21d9",
+      "actual_BUILD_sha256": "b3053c78b4e74edd7a1544afcf760581611384c602ec54be0bd99484e2e2f7bb",
+      "actual_compiled_solute_sha256": "52f7aaeb633045c8cd7d1cebc3c4f1d8baadce8d172216b75515f1d7ffc501aa",
+      "whole_original_CDE_inverse_LF_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "literal_original_thermal_decay_block_sha256": "62885b38bf1cb29fad4876c897058f847ec50a14ddced6efe01195cf7887eb03",
+      "owning_absolute_budget_unchanged": "1e-10 mg/cm2"
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-analytical-simple",
+      "actual_model_producer": "eda696b8191c747393c2e019470a5457bc0eb07e",
+      "actual_BUILD_sha256": "b2fa27c47faf93c617096831296a6e104d0c717d1f36f057e271ac4b73acce25",
+      "actual_compiled_solute_sha256": "f4b639475008ab0c75bd458628d3305814276406014413b786e4457a7f096c40",
+      "whole_original_CDE_inverse_LF_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "literal_original_thermal_decay_block_sha256": "62885b38bf1cb29fad4876c897058f847ec50a14ddced6efe01195cf7887eb03",
+      "owning_absolute_budget_unchanged": "1e-10 mg/cm2"
+    },
+    {
+      "name": "reactive-cde-log81-pressure5-numerical-wofost",
+      "actual_model_producer": "0d5173bfd2e321c65b494deb880b6a65c1b2cb5d",
+      "actual_BUILD_sha256": "e4ff0035561da36d5c4eab958874cc04dc93969a8fc365c97f7d2dea91231773",
+      "actual_compiled_solute_sha256": "52f7aaeb633045c8cd7d1cebc3c4f1d8baadce8d172216b75515f1d7ffc501aa",
+      "whole_original_CDE_inverse_LF_sha256": "1a769b34177db432e968909be7ef052b6516fcbf9e16fcc2e7ac39bce18696d4",
+      "literal_original_thermal_decay_block_sha256": "62885b38bf1cb29fad4876c897058f847ec50a14ddced6efe01195cf7887eb03",
+      "owning_absolute_budget_unchanged": "1e-10 mg/cm2"
+    }
+  ],
+  "new_component_executions": 0,
+  "new_compiler_executions": 0,
+  "model_days": 0,
+  "canonical_admission": false
+}

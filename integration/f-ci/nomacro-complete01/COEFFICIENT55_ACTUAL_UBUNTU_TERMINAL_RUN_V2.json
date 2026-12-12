@@ -1,0 +1,23 @@
+{
+  "actual_source": "adaef41405e3346837a8746f67fba91028fec4ce",
+  "actual_workflow": ".github/workflows/nomacro-external-coefficient55.yml",
+  "actual_run_id": 47262953951,
+  "url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/47262953951",
+  "status_observed": "completed",
+  "conclusion": "success",
+  "actual_retained_windows_data": "fff66881e4d121e385d4d440ed5791401b60804e",
+  "next_action": "Poll existing run47262953951; do not dispatch a replacement because observation times out. Preserve actual terminal original logs/artifacts and source before qualification.",
+  "actual_terminal_jobs": [
+    {
+      "id": 144806655383,
+      "name": "qualify (O0)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144806655665,
+      "name": "qualify (O2)",
+      "conclusion": "success"
+    }
+  ],
+  "original_terminal_API_and_HTTP_custody": "COEFFICIENT55_PORTABLE_TERMINAL_ORIGINAL_HTTP_CUSTODY_V1.json"
+}

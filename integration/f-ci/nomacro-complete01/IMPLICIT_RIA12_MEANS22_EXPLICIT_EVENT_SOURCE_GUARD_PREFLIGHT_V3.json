@@ -1,0 +1,28 @@
+{
+  "status": "TWO_ACTUAL_EVENT_BINARIES_COMPLETE_HEAD_PARENT_INVERSE_AND_ALL_BUNDLE_VALIDATORS_PASS_SIX_TERMINAL_POISONS_REFUSED",
+  "records": [
+    {
+      "optimization": "O0",
+      "actual_binary_producer": "17c487e2aed517cdea4c0056aefffb9eeab7b986",
+      "actual_BUILD_sha256": "ad8a265583c6c5d63777e400c7be82dad18df0ec443f9c635ffdb9a31c9f5458",
+      "original_headcalc_sha256": "076ca08ab2de3470e17a25af6c6833b5840ab073e8535d93e3ff7dcb3269453d",
+      "actual_event_headcalc_sha256": "83982778607066657e72d7e33c4766299615398ec464555cd418d77c83eec3c4",
+      "complete_parent_inverse_exact": true,
+      "all_unchanged_bundle_validators_pass": true,
+      "terminal_guard_poison_refusals": 3
+    },
+    {
+      "optimization": "O2",
+      "actual_binary_producer": "17c487e2aed517cdea4c0056aefffb9eeab7b986",
+      "actual_BUILD_sha256": "eb1aee9229725a23ec6e9d20625d7d2f6cb0ef8f13200dafba72d5cab4be98b1",
+      "original_headcalc_sha256": "076ca08ab2de3470e17a25af6c6833b5840ab073e8535d93e3ff7dcb3269453d",
+      "actual_event_headcalc_sha256": "83982778607066657e72d7e33c4766299615398ec464555cd418d77c83eec3c4",
+      "complete_parent_inverse_exact": true,
+      "all_unchanged_bundle_validators_pass": true,
+      "terminal_guard_poison_refusals": 3
+    }
+  ],
+  "observation_role": "Uncommitted source-validator preflight over actual old binaries; no producer or BUILD metadata rewritten",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

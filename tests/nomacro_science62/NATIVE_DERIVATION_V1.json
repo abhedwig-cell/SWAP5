@@ -1,0 +1,23 @@
+{
+  "role": "Actual local producer and inputs unchanged; only native compiler identity allowlist changes.",
+  "original_local_runner": "tests/nomacro_science62/run.py",
+  "original_local_runner_sha256": "0e1931111ac40082c83d5c972be7b3d95ead1527060352ff1248b2a72785b18d",
+  "replacements": [
+    {
+      "before": "assert H(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'",
+      "after": "assert H(compiler.read_bytes())in('863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e')",
+      "count": 1
+    }
+  ],
+  "expected_contexts_by_cells": {
+    "1": "fd6722e47eba1783795b89481487af2081e8ccad50b398eca7b958ae5a2adc81",
+    "2": "ce4553f9dc698c94aa7290f7140f7f005609cf3580950ea1cef32e5d47d4760e",
+    "34": "ab7eddd4d531a3d27236ad999723f1bdf77824227ddb9fb56faffe1951b746dc"
+  },
+  "mutable_metadata_exceptions": [
+    "integration/nomacro-science62/STATUS.json",
+    "integration/nomacro-science62/RECOVERY.json"
+  ],
+  "metadata_exception_reason": "Original snapshot bytes stay pinned to actual native actor; navigation records do not define physical arithmetic forcing or evidence acceptance.",
+  "whole_SWAP_energy_qualified": false
+}

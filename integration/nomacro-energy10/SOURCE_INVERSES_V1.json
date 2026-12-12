@@ -1,0 +1,123 @@
+{
+  "baseline": "46fee4ca2205688a46838f12fc012929c2763104",
+  "actual_registered_postimage": "34b8261731ebf21b8ed99089629ac6c7732818c2",
+  "scope": "Only explicit top3 table/heat/cache support and preflight; exact literal inverse retains every old top1/2 operation. No SRC, B1, generic kernel, reference or existing guard change.",
+  "files": {
+    "app/soil_energy08/original_project.py": {
+      "original_sha256": "ca2d5ec0424aff97a8b26cfa3c1b8e5ac2387489ca6548d78938cf40da6276bb",
+      "target_sha256": "3af3bea24510f3182de0b30482e4c8d1426cb659d761ab16a8f981d2bf173e82",
+      "edits": [
+        {
+          "old_start": 25,
+          "old_end": 26,
+          "new_start": 25,
+          "new_end": 26,
+          "old": "def preflight(case):\n",
+          "new": "def preflight(case,forcing=None):\n"
+        },
+        {
+          "old_start": 35,
+          "old_end": 35,
+          "new_start": 35,
+          "new_end": 42,
+          "old": "",
+          "new": " top=int(inputs.one(text,'SWTOPBHEA',r'[+-]?\\d+'))\n if top not in (1,2,3):raise ValueError('Energy bridge requires original temperature1/2 or prescribed heat-flux3 boundary; combined top4 needs a separate contract')\n if top==3 and forcing is not None:\n  lines=Path(forcing).read_text(encoding='utf8').splitlines()\n  try:mode=int(lines[1].split('!',1)[0].strip())\n  except (IndexError,ValueError):raise ValueError('Prescribed heat flux requires explicit boundary mode0') from None\n  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux requires explicit boundary mode0; reservoir override is incompatible')\n"
+        },
+        {
+          "old_start": 59,
+          "old_end": 60,
+          "new_start": 66,
+          "new_end": 67,
+          "old": " bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)\n",
+          "new": " bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case,forcing);output.mkdir(exist_ok=False)\n"
+        },
+        {
+          "old_start": 79,
+          "old_end": 79,
+          "new_start": 86,
+          "new_end": 87,
+          "old": "",
+          "new": "  preflight(a.project,a.forcing)\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_temperature.f90": {
+      "original_sha256": "7810c1d1a1d6870e1a13c8df25ca94e1b0c9e093f245a053c9be863e719becc3",
+      "target_sha256": "38d90076dec325fcbaa896632df383b1ae55c746962546a521add7c6f0ddf4a5",
+      "edits": [
+        {
+          "old_start": 7,
+          "old_end": 7,
+          "new_start": 7,
+          "new_end": 8,
+          "old": "",
+          "new": " use mod_soiltemperature,only:tgtoptab,ntgtoptab,ipos_qtop\n"
+        },
+        {
+          "old_start": 22,
+          "old_end": 22,
+          "new_start": 23,
+          "new_end": 24,
+          "old": "",
+          "new": " real(real64)::heat_flux\n"
+        },
+        {
+          "old_start": 24,
+          "old_end": 24,
+          "new_start": 26,
+          "new_end": 27,
+          "old": "",
+          "new": " integer,save::boundary_trace=0\n"
+        },
+        {
+          "old_start": 26,
+          "old_end": 26,
+          "new_start": 29,
+          "new_end": 30,
+          "old": "",
+          "new": " integer::heat_cursor\n"
+        },
+        {
+          "old_start": 56,
+          "old_end": 57,
+          "new_start": 60,
+          "new_end": 63,
+          "old": " if(task==2)old=tsoil(1:numnod)\n",
+          "new": " if(task==2)then\n  old=tsoil(1:numnod);heat_cursor=ipos_qtop\n end if\n"
+        },
+        {
+          "old_start": 58,
+          "old_end": 58,
+          "new_start": 64,
+          "new_end": 65,
+          "old": "",
+          "new": " if(swtopbhea==3.and.boundary_mode/=0)error stop 'Prescribed heat flux requires source boundary mode0'\n"
+        },
+        {
+          "old_start": 64,
+          "old_end": 65,
+          "new_start": 71,
+          "new_end": 72,
+          "old": " if((swtopbhea/=1.and.swtopbhea/=2).or.swbotbhea/=1) &\n",
+          "new": " if((swtopbhea<1.or.swtopbhea>3).or.swbotbhea/=1) &\n"
+        },
+        {
+          "old_start": 78,
+          "old_end": 78,
+          "new_start": 85,
+          "new_end": 92,
+          "old": "",
+          "new": " if(swtopbhea==3)then\n  call afgen_2(tgtoptab,2*ntgtoptab,t1900,heat_flux,heat_cursor)\n  if(heat_cursor/=ipos_qtop.or..not.ieee_is_finite(heat_flux))error stop 'Original heat-flux table cursor differs'\n  if(.not.ieee_is_finite(heacon(1)).or.heacon(1)<=0d0)error stop 'Heat-flux cache requires positive conductivity'\n  heat_flux=heat_flux*8.64d0\n  r%heat_into(1)=heat_flux*dt;r%contact(1)=0d0\n end if\n"
+        },
+        {
+          "old_start": 98,
+          "old_end": 99,
+          "new_start": 112,
+          "new_end": 122,
+          "old": " if(boundary_mode==1)tetop=r%contact_t(1)\n",
+          "new": " if(swtopbhea==3)then\n  tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)\n  if(.not.ieee_is_finite(tetop))error stop 'Nonfinite accepted heat-flux temperature cache'\n  if(boundary_trace==0)open(newunit=boundary_trace,file='energy10-boundary.txt',status='new',action='write')\n  write(boundary_trace,'(a,7(1x,es26.17e3),1x,i0)')'ENERGY10_BOUNDARY', &\n   t1900,dt,heat_flux,heacon(1),dz(1),tsoil(1),tetop,ipos_qtop\n  flush(boundary_trace)\n else if(boundary_mode==1)then\n  tetop=r%contact_t(1)\n end if\n"
+        }
+      ]
+    }
+  }
+}

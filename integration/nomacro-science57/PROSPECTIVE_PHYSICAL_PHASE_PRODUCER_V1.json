@@ -1,0 +1,116 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE57",
+  "status": "PROSPECTIVE_PHYSICAL_PHASE_PRODUCER_DESIGN_ONLY_NOT_IMPLEMENTED_OR_QUALIFIED",
+  "source_baseline": "c2174d7b5b9d2623d5897b0b206da2a3622bb1e0",
+  "parent_native_binding": "4db053a5ae5dbc61d986536d9e9e6534a0c86c96",
+  "reason": "Science56 qualifies matching caloric/hydraulic receipts but deliberately cannot manufacture physical soil ice. Next select a physically explicit closed rigid-soil thermal half-step, before any new physical code or execution. This is a new bounded opt-in physical model, never a claim that original B1 or RFCP supplies ice mass.",
+  "primary_reference": {
+    "authors": "Dall'Amico, Endrizzi, Gruber and Rigon",
+    "title": "A robust and energy-conserving model of freezing variably-saturated soil",
+    "year": 2011,
+    "doi": "10.5194/tc-5-469-2011",
+    "url": "https://tc.copernicus.org/articles/5/469/2011/tc-5-469-2011.html",
+    "equations": [
+      17,
+      20,
+      22,
+      23,
+      24
+    ],
+    "pages": [
+      472,
+      473
+    ],
+    "role": "Physical-model reference, not historical SWAP input or field calibration",
+    "summary": "Rigid volume and equal water/ice density avoid unmodelled expansion. Ice gauge pressure is atmospheric. Matric potential sets a depressed freezing threshold, and the water-retention curve determines liquid content below it. A closed thermal half-step holds total water constant while changing energy and phase partition."
+  },
+  "phase_contract": {
+    "units": "SI; temperature API in degree C with explicit absolute melting temperature parameter in kelvin; head and alpha in metre and inverse metre; all inventory and heat per m2",
+    "assumptions": [
+      "Fixed rigid cell geometry",
+      "Equal declared liquid and ice water-equivalent density, explicitly excluding physical ice expansion and heave",
+      "Atmospheric ice gauge pressure",
+      "No solutes, vapor, chemistry, root exchange or water transport in the selected closed half-step",
+      "Fixed dry-background sensible inventory; no unmeasured active gas mass exchange",
+      "Only explicitly known step-integrated external heat can change total energy",
+      "Material properties and reference enthalpies explicit, constant and owner-bound"
+    ],
+    "equations": {
+      "retention": "theta(psi)=theta_r+(theta_s-theta_r)*(1+(-alpha*psi)**n)**(-m), psi<=0",
+      "threshold_C": "Tstar_C=g*Tm_K*psi0/Lf",
+      "threshold_K": "Tstar_K=Tm_K+Tstar_C",
+      "potential": "psi=psi0 for T_C>=Tstar_C; psi=psi0+Lf/(g*Tstar_K)*(T_C-Tstar_C) below",
+      "total": "theta_total=theta(psi0)",
+      "liquid": "theta_liquid=theta(psi(T))",
+      "ice": "theta_ice=theta_total-theta_liquid",
+      "inventories": "m_liquid=rho*dz*theta_liquid; m_ice=rho*dz*theta_ice; total water is fixed"
+    },
+    "enthalpy_owner": "Unmodified mod_phase_energy13 is the sole caloric arithmetic owner, with liquid href0 and ice href=-Lf at the same reference. Static stock queries can call its unchanged evaluator with identical endpoint inventories and no ports; do not copy its energy equation into the producer.",
+    "numerical_policy": "Bracketed monotone root in temperature for fixed-origin energy target; fixed budgets unchanged. No smooth artificial phase zone, clipping, residual correction, artificial source, or resetting the energy origin is allowed. Refuse missing bracket, unknown heat or invalid material/domain.",
+    "transactional_state": "Ready flag, immutable context identity, generation, generic time, temperature and fixed-origin/cumulative exterior energy only. Reconstruct liquid/ice from immutable material and T; transient trial and caloric receipt, no I/O or solver internals in kernel. Refusal leaves accepted and prospective/public output bytes unchanged/no admissible receipt. Native/cold persists only continuation state.",
+    "coupling": "Supply an actual explicitly closed hydraulic producer receipt (same total water and known zero ports) to Science56; the actual phase producer supplies its independently computed phase inventories, transfer amounts and external heat. No original HeadCalc total-water convention is inferred from this manufactured closed profile."
+  },
+  "prospective_material": {
+    "role": "Manufactured verification parameters, not recovered field soil or historical calibration",
+    "theta_r": 0.05,
+    "theta_s": 0.45,
+    "alpha_per_m": 2.0,
+    "n": 1.5,
+    "m": 0.3333333333333333,
+    "psi0_m": -1.0,
+    "rho_liquid_and_ice_kg_m3": 1000.0,
+    "dz_m": 0.1,
+    "Tm_K": 273.15,
+    "g_m_s2": 9.81,
+    "Lf_J_kg": 333580.0,
+    "liquid_cp_J_kg_K": 4180.0,
+    "ice_cp_J_kg_K": 2100.0,
+    "fixed_background_capacity_J_m2_K": 10000.0,
+    "temperature_domain_C": [
+      -20.0,
+      20.0
+    ]
+  },
+  "prospective_acceptance": {
+    "local_first": [
+      "Warm no-ice limit",
+      "Just above and below depressed freezing threshold",
+      "Genuine partial soil freezing under measured external cooling",
+      "Reheating/thawing and return to same total energy",
+      "Independent 100-digit retention, phase masses and scalar energy root",
+      "All local E13 mass/energy, fixed-origin cumulative heat and Science56 full water/port bindings",
+      "Actual outside-domain/unknown-heat rejection followed by clean direct retry",
+      "Compact accepted-state own cold suffix exact"
+    ],
+    "limits": {
+      "mass_kg_m2": "1e-12",
+      "energy_J_m2": "1e-5"
+    },
+    "native_four": "Only after useful local O0/O2 tests pass; no original field/model period repeated"
+  },
+  "architecture_invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "original_B1_default_change_selected": false,
+  "soil_freezing_curve_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

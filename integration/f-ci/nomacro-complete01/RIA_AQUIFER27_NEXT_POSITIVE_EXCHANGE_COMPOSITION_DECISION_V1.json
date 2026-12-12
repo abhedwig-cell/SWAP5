@@ -1,0 +1,35 @@
+{
+  "status": "NEXT_BOUNDED_ORIGINAL_POSITIVE_EXCHANGE_COMPOSITION_IDENTIFIED_NOT_EXECUTED",
+  "prior_unit": "M27 active RIA and corrected aquifer native/input composition",
+  "inventory_file": "RIA_AQUIFER27_NEXT_ORIGINAL_POSITIVE_EXCHANGE_INPUT_INVENTORY_V1.json",
+  "original_retained_source": "306589fea3353cde0fe61d04d018d3bf93cef759",
+  "original_archive_sha256": "b5b26790ea2c20545bf4c772da45d43eaa1f9c84c833b2102f72a69e4fae6bb6",
+  "original_members": [
+    "aquifer-runtime-full/box-release-O0-full/original/swap.swp",
+    "aquifer-runtime-full/box-release-O2-full/original/swap.swp",
+    "aquifer-runtime-full/soil-transfer-O0-full/original/swap.swp",
+    "aquifer-runtime-full/soil-transfer-O2-full/original/swap.swp"
+  ],
+  "actual_original_grid_nodes": 34,
+  "actual_original_soil_layers": 2,
+  "actual_original_GWLI": "-75.0",
+  "actual_original_bottom": 6,
+  "actual_original_aquifer_values": {
+    "DAQUIF": "100.0",
+    "POROS": "0.35",
+    "KFSAT": "0.0",
+    "DECSAT": "0.0",
+    "CDRAINI": [
+      "0.0",
+      "1.0"
+    ]
+  },
+  "proposed_change": "Compose exact retained soil-transfer/box-release inputs with exact original accepted two-layer RIA parameter records; preserve original dates, geometry, aquifer values and all non-selector scientific input bytes. First prove original reader/program dispatch and execute one selected short discriminator before choosing affected full periods.",
+  "evidence_gap": "Current M27 selected22 original inputs have no nonzero soil-aquifer transfer in completed Windows O0; this must not be reported as active exchange trajectory coverage.",
+  "proposed_parameters_invented": false,
+  "field_soil_dataset_claim": false,
+  "coefficient_tables_or_mean7_fixtures_invented": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}
