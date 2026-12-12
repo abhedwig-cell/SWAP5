@@ -1,0 +1,24 @@
+{
+  "schema": "SCIENCE87_PROSPECTIVE_SOURCE_FRONTIER_V1",
+  "baseline": "713c17771070fbfe753d1f683942e3f79a8207d6",
+  "source_sha256": {
+    "src/adapter/mod_reference_root_energy_observer85.f90": "af40bb7ab95c2d0f05d8ec7a92cd19923021854a595ec1205c8a798aa1f6c597",
+    "src/adapter/mod_reference_water_energy_observer66.f90": "a05da107d8753b0a2c6e1871bb9e0a71f4b27efa0b21a94abff492c34231a56b",
+    "src/process/mod_surface_gas_energy63.f90": "1bbdf501b7a446ba95e26263216da6722f266ee8a50a0f3e89864c6b3cbbaaac",
+    "src/process/mod_surface_port_energy71.f90": "fc544b179ab1c9576685bc5042259b4295ba97eb388ec2e5fd4aba6c50286cf4",
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": "db0f4b50a673e3a552f1395270aa3aba9782e370d3a91fb883e2170163dc5ab2",
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "5ca5be1c811638fb47cfdb78534df616349248cf120c89d22f6a07c960fca011",
+    "tests/nomacro_science81/coupled_driver81.f90": "9b936d5219a84049fa16054f59f894923d4ce6f697011a3a0b0085c32524b8a8",
+    "tests/nomacro_science81/read_coupled81.py": "62b89c333f9b3aac4c5efc196639f76897fc0f453e054d73e72acb2c69365c03",
+    "tests/nomacro_science85/phase_root_persistent85.f90": "735cbc89636a9ff00ff8fc7ccfa16fbdf312915995a1c156c6c3dc47ec5857c7",
+    "tests/nomacro_science85/read_persistent85.py": "54faa2af270f3d81b85431c3da93a6723a45f2c830a943682cc051a5cbb0f12d"
+  },
+  "permitted_new_read_only_observer": "src/adapter/mod_reference_root_surface_energy_observer87.f90",
+  "prior_production_changes_selected": [],
+  "all_prior_closed_owners_remain_literal": true,
+  "selected_model_processes_so_far": 0,
+  "compiler_executions_so_far": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
