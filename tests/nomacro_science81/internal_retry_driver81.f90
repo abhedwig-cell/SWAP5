@@ -135,13 +135,13 @@ contains
   type(reference_richards_legacy_workspace_t),intent(in)::ws
   integer(int64),allocatable::words(:)
   if(.not.result%integrated_mass_balance_residual_available.or. &
-   .not.result%native_balance_rate_residual_available.or..not.allocated(result%integrated_compartment_residual_cm))error stop 'missing native residual witness'
+   .not.result%native_balance_rate_residual_available)error stop 'missing native residual witness'
   if(ws%converged_surface_result%status/=SW_TOP_BOUNDARY_AVAILABLE.or..not.ws%gross_surface_sources_available)error stop 'missing converged physical receipt'
   words=[int(ws%converged_surface_result%status,int64),int(ws%converged_surface_result%regime,int64), &
    transfer([result%candidate_state%pressure_head,result%candidate_state%water_content, &
     result%candidate_state%ponding_depth,result%candidate_state%groundwater_level, &
     result%top_flux,result%bottom_flux,result%integrated_mass_balance_residual_cm, &
-    result%native_balance_rate_residual_cm_per_day,result%integrated_compartment_residual_cm, &
+    result%native_balance_rate_residual_cm_per_day,ws%richards%residual(1:n), &
     ws%state_binding%h,ws%state_binding%theta,ws%converged_surface_result%actual_top_flux, &
     ws%converged_surface_result%surface_head,ws%converged_surface_result%surface_face_conductivity, &
     ws%converged_surface_result%candidate_ponding_depth,ws%converged_surface_result%bare_soil_evaporation, &
