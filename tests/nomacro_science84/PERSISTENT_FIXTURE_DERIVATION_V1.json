@@ -1,0 +1,40 @@
+{
+  "parent": "6150fd0ef42df41bb9265961fa103a5230ec3dc2",
+  "original_path": "tests/nomacro_science84/phase_mixed_driver84.f90",
+  "original_sha256": "f84fbf5be49a96fe2ff4c36b51b5495b3fadaa7f9e84c9f65b5cef8ff391436d",
+  "replacements": [
+    {
+      "old": " first=1;last=1\n if(trim(mode)/='hot')error stop 'unselected pilot process mode'",
+      "new": " first=1;last=2\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  if(first/=2)error stop 'unselected cold interval'\n  call export_frozen_phase84(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_frozen_phase84(c,before,s,status);if(status/=FP84_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif",
+      "count": 1
+    },
+    {
+      "old": "sw(3)=[400d0,400d0,400d0]",
+      "new": "sw(3)=[400d0,1d0,400d0]",
+      "count": 1
+    },
+    {
+      "old": "  f%snow=.001d0;f%snow_temperature=-2;f%snow_temperature_known=.true.;f%sublimation=.00001d0",
+      "new": "  if(step==1)then\n   f%snow=.001d0;f%snow_temperature=-2;f%snow_temperature_known=.true.;f%sublimation=.00001d0\n  else\n   f%snow=0;f%snow_temperature=0;f%snow_temperature_known=.false.;f%sublimation=0\n  endif\n  write(*,*)'SNOW_DONOR_KNOWN',merge(1,0,f%snow_temperature_known)\n  write(*,*)'VAPOR_DONOR_SELECTED',merge(1,0,f%sublimation>0)",
+      "count": 1
+    },
+    {
+      "old": "  if(o%surface%liquid_face<=0.or.o%surface%phase%liquid_export<=0)error stop 'actual melt delivery absent'",
+      "new": "  if(step==1.and.(o%surface%liquid_face<=0.or.o%surface%phase%liquid_export<=0))error stop 'actual melt delivery absent'",
+      "count": 1
+    },
+    {
+      "old": "  if(o%surface%phase%liquid_export<=0)error stop 'actual remaining melt export absent'\n  write(*,*)'ACTUAL_MIXED_PHASE_RETENTION_EXPORT',1",
+      "new": "  if(step==1)then\n   if(o%surface%phase%liquid_export<=0)error stop 'actual remaining melt export absent'\n   write(*,*)'ACTUAL_MIXED_PHASE_RETENTION_EXPORT',1\n  else\n   if(o%surface%phase%liquid_export/=0.or.o%surface%liquid_face/=0)error stop 'unexpected cooling export'\n   write(*,*)'ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT',1\n  endif",
+      "count": 1
+    },
+    {
+      "old": "   badwp=wp;badwp%max_iterations=1\n   call trial_frozen_phase84(c,s,dt,f,badwp,hp,badtrial)\n   call inspect_trial_frozen_phase84(badtrial,bado,refused)\n   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)\n   if(.not.bado%available)then\n    if(bado%status/=FP84_WATER.or.bado%water_status==SW_SOLVE_CONVERGED)error stop 'unexpected single Newton outcome'\n    call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'water refusal committed'\n   endif\n   call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'single Newton probe mutated state'\n   badhp=hp;badhp%max_iterations=1\n   call trial_frozen_phase84(c,s,dt,f,wp,badhp,badtrial)\n   call inspect_trial_frozen_phase84(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FP84_HEAT.or.bado%water_status/=SW_SOLVE_CONVERGED)error stop 'outer heat refusal absent'\n   call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'heat refusal committed'\n   call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'heat refusal mutated state'\n   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations\n   if(maxval(o%surface%active_soil%source_in(2,:))<=0)error stop 'no active incoming gas selected'\n   badf=f;badf%gas_source_known=.false.\n   call trial_frozen_phase84(c,s,dt,badf,wp,hp,badtrial)\n   call inspect_trial_frozen_phase84(badtrial,bado,refused)\n   if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=FP84_HEAT.or. &\n    bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n   call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'gas refusal committed'\n   call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n   call trial_frozen_phase84(c,s,dt,f,wp,hp,retry)\n   call inspect_trial_frozen_phase84(retry,ro,pristine);if(.not.ro%available)error stop 'direct retry refused'\n   call export_frozen_phase84(c,pristine,direct,status)\n   call export_frozen_phase84(c,candidate,accepted,status);if(any(direct/=accepted))error stop 'retry differs'\n   write(*,*)'ACTIVE_GAS_DONOR_REFUSAL_AND_DIRECT_RETRY',bado%status,bado%heat_status,bado%surface%soil_status",
+      "new": "   badwp=wp;badwp%max_iterations=1\n   call trial_frozen_phase84(c,s,dt,f,badwp,hp,badtrial)\n   call inspect_trial_frozen_phase84(badtrial,bado,refused)\n   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)\n   write(*,*)'ACTUAL_WATER_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls\n   if(bado%available.or.bado%status/=FP84_WATER.or.bado%water_status==SW_SOLVE_CONVERGED)error stop 'actual one Newton refusal absent'\n   call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'water refusal committed'\n   call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'single Newton probe mutated state'\n   badhp=hp;badhp%max_iterations=1\n   call trial_frozen_phase84(c,s,dt,f,wp,badhp,badtrial)\n   call inspect_trial_frozen_phase84(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FP84_HEAT.or.bado%water_status/=SW_SOLVE_CONVERGED)error stop 'outer heat refusal absent'\n   call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'heat refusal committed'\n   call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'heat refusal mutated state'\n   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations\n   write(*,*)'ACTUAL_HEAT_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls\n   if(maxval(o%surface%active_soil%source_in(2,:))>0)then\n    badf=f;badf%gas_source_known=.false.\n    call trial_frozen_phase84(c,s,dt,badf,wp,hp,badtrial)\n    call inspect_trial_frozen_phase84(badtrial,bado,refused)\n    if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=FP84_HEAT.or. &\n      bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n    call commit_frozen_phase84(c,s,badtrial,status);if(status==FP84_OK)error stop 'gas refusal committed'\n    call export_frozen_phase84(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n    write(*,*)'ACTUAL_ACTIVE_GAS_DONOR_REFUSAL',bado%status,bado%heat_status,bado%surface%soil_status\n    write(*,*)'ACTUAL_GAS_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls\n   else\n    write(*,*)'INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE',1\n   endif\n   call trial_frozen_phase84(c,s,dt,f,wp,hp,retry)\n   call inspect_trial_frozen_phase84(retry,ro,pristine);if(.not.ro%available)error stop 'direct retry refused'\n   call export_frozen_phase84(c,pristine,direct,status)\n   call export_frozen_phase84(c,candidate,accepted,status);if(any(direct/=accepted))error stop 'retry differs'\n   write(*,*)'ACTUAL_REFUSAL_DIRECT_RETRY_EXACT',1\n   write(*,*)'ACTUAL_RETRY_CALL_COUNTS',ro%water_calls,ro%heat_calls",
+      "count": 1
+    }
+  ],
+  "new_sha256": "841a62dc4b683976cc3e3a169bf44ce39abb18e1f5aaa72986b9d788f866d92b",
+  "actual_internal_probe_source": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70:tests/nomacro_science83/phase_exhaustion_persistent83.f90",
+  "module_physical_operators_changed": false
+}
