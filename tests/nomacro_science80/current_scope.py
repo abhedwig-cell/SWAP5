@@ -35,6 +35,9 @@ def validate(now,read):
  s=json.loads(read('integration/nomacro-science80/STATUS.json'))
  for key in FALSE_FLAGS:assert s[key] is False,key
  for key in TRUE_FLAGS:assert s[key] is True,key
+ prior=json.loads(git('show',BASE+':integration/nomacro-science79/CANONICAL_ADMISSION_RECEIPT.json'))['actual_code_admission']
+ for key in ['short76_ice_temporal_difference_still_unresolved','retained76_long_empirical_endpoint_trend_qualified','original_default_B1_heat_source_unchanged','original71_failed_Windows_O2_job_still_failure','original71_runtime_failure_cause','three_original_sanitizer_compiler_censors_still_censored','two_first73_process_censors_still_censored','original_Ubuntu72_pressure_one_ULP_is_same_actual_native_water_word','later_native74_energy_integral_low_words_explicitly_preserved','original75_first_compile_failure_preserved','original75_first_low_word_control_assertion_failure_preserved','original77_first_radiation_unit_failures_still_failure','original77_first_reader_sum_bound_assertion_still_failure','original78_O0_nonfinite_guard_SIGFPE_still_failure','original78_four_native_setup_ref_failures_still_failure']:
+  assert s[key]==prior[key],('changed prior admitted failure/censor/unresolved/runtime role',key)
  assert s['historical_scientific_equivalence']=='NOT_QUALIFIED' and s['SWTILL1_with_SWBOTB9_excluded'] and s['excluded_pair_actual_selections']==0 and s['root_task_active']
  assert s['previous79_short_unresolved_fields']==11 and s['previous79_long_unresolved_fields']==9
  return dict(four_exact_shared_dispatch_inverse_groups=True,all_prior_source_application_input_evidence_and_closed_owners_literal=True,one_new_opt_in_ice_surface_context_only=True,actual_qualified_fixture_reader_and_physical_source_map_immutable=True,new_paths=added,whole_SWAP_energy_qualified=False,old_closed_owners_executed=False,old_owner_HEAD_projected=False)

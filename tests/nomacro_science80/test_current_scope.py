@@ -25,6 +25,8 @@ def main():
  for key in ['whole_SWAP_energy_qualified','universal_private_rollback_qualified','runtime_robustness_qualified','production_B1_heat_defect_established','actual_dynamic_surface_mass_cold_coupling_qualified','actual_original_frozen_material_transport_qualified']:
   s=json.loads(current[status]);s[key]=True;reject(status,json.dumps(s).encode())
  s=json.loads(current[status]);s['short76_ice_temporal_difference_still_unresolved']=False;reject(status,json.dumps(s).encode())
+ for key,value in [('original71_runtime_failure_cause','FIXED'),('previous79_short_unresolved_fields',0),('previous79_long_unresolved_fields',0)]:
+  s=json.loads(current[status]);s[key]=value;reject(status,json.dumps(s).encode())
  # Coherently swap a newly added physical path out of the source map without
  # changing its count: no admitted map may silently stop guarding that unit.
  changed={**current};entries={**now};contract=json.loads(current[CONTRACT]);path='src/process/mod_frozen_ice_surface_energy80.f90'
@@ -33,5 +35,5 @@ def main():
  try:validate(entries,lambda p:changed[p])
  except (AssertionError,KeyError):count+=1
  else:raise AssertionError('Coherent source-map path exchange accepted')
- assert count==21;print(json.dumps(dict(source_coherent_unqualified_mutations_refused=count,compiler_executions=0,model_executions=0)))
+ assert count==24;print(json.dumps(dict(source_coherent_unqualified_mutations_refused=count,compiler_executions=0,model_executions=0)))
 if __name__=='__main__':main()
