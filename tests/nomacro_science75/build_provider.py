@@ -36,7 +36,7 @@ def main(output,opt):
  for j,p in enumerate(paths[2:],2):
   assert (R/p).read_bytes().replace(b'\r\n',b'\n')==source[p];obj=output/(str(j)+'.o');run([compiler,*flags,'-c',R/p,'-o',obj],'compile'+str(j),60);report['actual_compiles']+=1;objects.append(obj)
  exe=output/'provider75.exe';run([compiler,*flags,*objects,'-o',exe],'link',30);report['actual_links']=1;report['executable_sha256']=H(exe.read_bytes())
- run([exe],'component',30);report['actual_component_processes']=1
+ report['actual_component_processes']=1;save();run([exe],'component',30)
  (output/'COMPILER_INPUT_CUSTODY.json').write_text(json.dumps(dict(pin=PIN,exact_read_members=ar.read_rows),indent=2)+'\n')
  assert actual==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
  report['status']='FIXED_ICE_PROVIDER_COMPONENT_EXECUTED_INDEPENDENT_READ_PENDING';save();print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_component_processes','actual_Reference_model_steps']}))

@@ -3,7 +3,8 @@
 module mod_frozen_liquid_hydraulics75
  use iso_fortran_env,only:real64,real128
  use ieee_arithmetic,only:ieee_is_finite
- use mod_soil_water_solver_contract,only:constitutive_hydraulics_provider_t,CONSTITUTIVE_DEMAND_WATER_CONTENT
+ use mod_soil_water_solver_contract,only:constitutive_hydraulics_provider_t,CONSTITUTIVE_DEMAND_WATER_CONTENT, &
+  CONSTITUTIVE_DEMAND_CONDUCTIVITY,CONSTITUTIVE_DEMAND_DKDH
  use mod_b110_default_mvg_provider,only:b110_default_mvg_parameters_t,b110_default_mvg_provider_t, &
   bind_b110_default_mvg_provider,evaluate_b110_default_mvg_conductivity
  implicit none
@@ -82,10 +83,14 @@ contains
   if(iand(demand_mask,CONSTITUTIVE_DEMAND_WATER_CONTENT)/=0)then
    where(self%ice>0)water_content=water_content+self%ice
   endif
-  where(self%ice>0)
-   conductivity=conductivity*self%impedance
-   dconductivity_dhead=dconductivity_dhead*self%impedance
-  endwhere
+  ! Unrequested INTENT(OUT) arrays are deliberately undefined in the parent.
+  ! Never read or scale such slots when forwarding a partial demand.
+  if(iand(demand_mask,CONSTITUTIVE_DEMAND_CONDUCTIVITY)/=0)then
+   where(self%ice>0)conductivity=conductivity*self%impedance
+  endif
+  if(iand(demand_mask,CONSTITUTIVE_DEMAND_DKDH)/=0)then
+   where(self%ice>0)dconductivity_dhead=dconductivity_dhead*self%impedance
+  endif
  end subroutine
  subroutine increment75(self,pressure_head,previous_pressure_head,water_content,previous_water_content,increment)
   class(frozen_liquid75_provider_t),intent(in)::self

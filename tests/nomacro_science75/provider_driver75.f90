@@ -71,8 +71,15 @@ program provider_driver75
    if(iand(mask,CONSTITUTIVE_DEMAND_WATER_CONTENT)/=0)then
     if(any(ft/=zt+original_ice))error stop 'demand storage'
    endif
-   if(any(fc/=zc))error stop 'demand capacity'
-   if(any(fk/=zk*beta).or.any(fd/=zd*beta))error stop 'demand conductivity'
+   if(iand(mask,CONSTITUTIVE_DEMAND_CAPACITY)/=0)then
+    if(any(fc/=zc))error stop 'demand capacity'
+   endif
+   if(iand(mask,CONSTITUTIVE_DEMAND_CONDUCTIVITY)/=0)then
+    if(any(fk/=zk*beta))error stop 'demand conductivity'
+   endif
+   if(iand(mask,CONSTITUTIVE_DEMAND_DKDH)/=0)then
+    if(any(fd/=zd*beta))error stop 'demand slope'
+   endif
   enddo
   if(i<=3)then
    call invert_liquid_content75(p,.006d0,t,inverse,status);if(status/=FH75_OK)error stop 'inverse'
