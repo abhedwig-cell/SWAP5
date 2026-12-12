@@ -1,0 +1,30 @@
+{
+  "stage": "SEALED_CANDIDATE_PENDING_ACTUAL_CODE_ADMISSION",
+  "actual_current_base": "787544cc71ae84fafadbf683a64153c9a007454a",
+  "actual_qualified_native_source": "9be950c959350765cbe0ffa0735c28e5db983628",
+  "custody": {
+    "sign": {
+      "data": "c10dadf04eed54382eb326ac8b3eab108e5222fa",
+      "path": "integration/nomacro-science82/RAW/SCIENCE82_ORIGINAL_FIXED_FLUX_SIGN_PROTOCOL_REFUSAL_V1.zip",
+      "sha256": "e2fa39ca41b33d4b2148d133b6155fde917782dc6e38c44731ad04f688457ecb"
+    },
+    "pilot": {
+      "data": "0bee45813b90cae9847d62be6f93bca88ded826a",
+      "path": "integration/nomacro-science82/RAW/SCIENCE82_LOCAL_ONE_INTERVAL_MELT_DELIVERY_PILOT_V1.zip",
+      "sha256": "790320846a81834ef77ea7dc57af31327245a1046dee427975e9f775fb3a6044"
+    },
+    "local": {
+      "data": "c60b8a368ace6ac29ae30771aff4852b3ca9ff1f",
+      "path": "integration/nomacro-science82/RAW/SCIENCE82_LOCAL_PERSISTENT_MELT_DELIVERY_COMPLETE_ENERGY_AND_COLD_REFUSAL_RETRY_V1.zip",
+      "sha256": "dfbdb2f5f879760932596459a9839e7f3b91ec8e75957a9cb1f7276b08d2a442"
+    },
+    "native": {
+      "data": "bfcbdfd89919852091a8312595cd03976c8377a6",
+      "path": "integration/nomacro-science82/RAW/SCIENCE82_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_LOCAL_READ_V1.zip",
+      "sha256": "809b410d3e2ad7c5f85d0632799497c4a4ddf89e03dfa40a2be2c9caa7fd56b5"
+    }
+  },
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
