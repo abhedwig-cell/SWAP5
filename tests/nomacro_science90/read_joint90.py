@@ -98,7 +98,12 @@ def main(directory,output):
    if mode=='cold2':cold_cumulative=copy.deepcopy(hot_after[1])
    cumulative=hot_cumulative if mode=='hot' else cold_cumulative
    for step in steps:
-    row=records[step];index=sn*3+step-1;case=roots.case(index);oldrow=case['row'];before=(folder/f'step{step}-before.bin').read_bytes();after=(folder/f'step{step}-accepted.bin').read_bytes();a,c=joint_native(before),joint_native(after)
+    row=records[step];index=sn*3+step-1;case=roots.case(index)
+    # Root packets are the six HOT references; diagnostics must instead bind
+    # the actual matching original hot/cold process. Only hot step2 executes
+    # the six read-only observer-binding controls. Cold processes execute zero.
+    oldrow=parse(prior.read(context+'/'+scenario+'_'+mode+'.stdout').decode())[step]
+    before=(folder/f'step{step}-before.bin').read_bytes();after=(folder/f'step{step}-accepted.bin').read_bytes();a,c=joint_native(before),joint_native(after)
     assert a['soil']==(folder/f'step{step}-soil-before.bin').read_bytes()==case['before'] and c['soil']==(folder/f'step{step}-soil-accepted.bin').read_bytes()==case['after']
     for kind,image in [('before',a['soil']),('accepted',c['soil'])]:assert image==prior.read(context+'/'+folder.name+f'/step{step}-{kind}.bin');counts['exact_retained87_soil_images']+=1
     shared=(set(oldrow)&set(row))-{'STALE_AND_FORGED_REFUSALS'}
