@@ -43,7 +43,10 @@ def validate_images(images,layout):
  assert b['head']==[F(-100)]*2 and b['pond']==b['top_flux']==b['bottom_flux']==[F(0)]
  assert b['groundwater']==[F(-200)] and b['ice']==[F(.01),F(.02)] and b['dz']==[F(10)]*2
  assert b['dt']==[F(.001)] and b['omega']==[F(7)] and len(b['cofgen'])==84
- expected={0:.05,1:.45,2:1.,3:.02,4:.5,5:1.5,6:1/3,7:.02,9:1.,10:.999,11:.99,21:-1e6,22:1e-12}
+ # Literal85 fixture uses default-real `1e-12`, then assigns to real64.
+ # Preserve that actual binary32-to-binary64 promotion, not a new binary64 input.
+ promoted_cof23=struct.unpack('<f',struct.pack('<f',1e-12))[0]
+ expected={0:.05,1:.45,2:1.,3:.02,4:.5,5:1.5,6:1/3,7:.02,9:1.,10:.999,11:.99,21:-1e6,22:promoted_cof23}
  for j in range(2):
   for k,value in expected.items():assert b['cofgen'][42*j+k]==F(value),(j,k)
  assert f['candidate_head']==f['binding_head']==f['head_end']
