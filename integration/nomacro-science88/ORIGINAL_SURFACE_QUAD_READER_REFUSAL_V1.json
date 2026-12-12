@@ -1,0 +1,45 @@
+{
+  "schema": "SCIENCE88_ORIGINAL_UNROUNDED_RATIONAL_EQUALS_BINARY128_ASSERTION_REFUSAL_V1",
+  "role": "Original reader assertions remain failures. An exact-rational expression generally differs from its rounded binary128 result. Keep both residuals and enforce unchanged ML plus an independent conservative 16u forward arithmetic bound. No model replay, source equations, physical inputs or physical tolerance change.",
+  "unit_roundoff_bound": "binary128 u<=2^-112, 16u times absolute primitive term sum; conservative rounding bound separate from unchanged physical ML/16 and ML gates",
+  "observations": [
+    {
+      "optimization": "O0",
+      "actual_reader": "64b27334909074f1caf7b998d4c69ae780576570",
+      "observed_tool_chunk": "1087d8",
+      "exit_code": 1,
+      "exact_rational_surface_mass_kg_m2": 1.2339888310226959e-16,
+      "actual_binary128_surface_mass_kg_m2": 1.2339888310226959e-16,
+      "exact_minus_binary128": {
+        "numerator": 159,
+        "denominator": 42535295865117307932921825928971026432,
+        "value": 3.738072035614874e-36
+      },
+      "operation_rounding_bound_kg_m2": 6.169138797861195e-33,
+      "original_stderr": "Traceback (most recent call last):\r\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 162, in <module>\r\n    p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())\r\n                                                                                                                                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 151, in main\r\n    physical=validate_images(images,layout)\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 100, in validate_images\r\n    assert surface==q['surface_mass_residual'][0]\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n",
+      "original_stderr_sha256": "b392ba448b810b5c20a2ce1de9b509654ed0ee48edb8c791a2472e9380392a31",
+      "original_baseline_sha256": "20b59bd6eb33b614fd38d17f57a535fdc7600e1f8aa6e6dc4b8c632ac92dd57a",
+      "model_executions": 0
+    },
+    {
+      "optimization": "O2",
+      "actual_reader": "64b27334909074f1caf7b998d4c69ae780576570",
+      "observed_tool_chunk": "28a218",
+      "exit_code": 1,
+      "exact_rational_surface_mass_kg_m2": 1.2339888310226959e-16,
+      "actual_binary128_surface_mass_kg_m2": 1.2339888310226959e-16,
+      "exact_minus_binary128": {
+        "numerator": 159,
+        "denominator": 42535295865117307932921825928971026432,
+        "value": 3.738072035614874e-36
+      },
+      "operation_rounding_bound_kg_m2": 6.169138797861195e-33,
+      "original_stderr": "Traceback (most recent call last):\r\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\r\n  File \"<frozen runpy>\", line 88, in _run_code\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 162, in <module>\r\n    p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();main(a.directory.resolve(),a.output.resolve())\r\n                                                                                                                                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 151, in main\r\n    physical=validate_images(images,layout)\r\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science88\\read_workspace88.py\", line 100, in validate_images\r\n    assert surface==q['surface_mass_residual'][0]\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n",
+      "original_stderr_sha256": "b392ba448b810b5c20a2ce1de9b509654ed0ee48edb8c791a2472e9380392a31",
+      "original_baseline_sha256": "20b59bd6eb33b614fd38d17f57a535fdc7600e1f8aa6e6dc4b8c632ac92dd57a",
+      "model_executions": 0
+    }
+  ],
+  "whole_SWAP_energy_qualified": false,
+  "production_B1_heat_defect": false
+}
