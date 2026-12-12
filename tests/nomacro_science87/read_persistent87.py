@@ -33,25 +33,29 @@ def physical(theta,temp,reference,head):
   masses=[rho*dz*liquid,rho*dz*ice,D.from_float(1.2)*dz*(ts-th)]
   return dict(masses=list(map(F,masses)),liquid_from_actual_head=F(retention(dd(head)/100)),total_from_actual_reference=F(retention(dd(reference)/100)),frozen=t<threshold)
 def main(directory,output):
- actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source'];opt=b['optimization']
- assert b['status']=='LOCAL87_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_HOT_AND_CHAINED_COLD_EXECUTED_INDEPENDENT_READ_PENDING'
- assert opt in ['O0','O2'] and b['actual_compiles']==(1 if opt=='O0' else 2) and b['actual_links']==1 and b['actual_model_processes']==6 and b['committed_intervals']==10 and b['exact_own_hot_chained_cold_native_image_pairs']==8
+ actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source'];opt=b['optimization'];native_actor=b.get('native_actor',False)
+ assert b['status']==('NATIVE87_' if native_actor else 'LOCAL87_')+'PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_HOT_AND_CHAINED_COLD_EXECUTED_INDEPENDENT_READ_PENDING'
+ assert opt in ['O0','O2'] and b['actual_compiles']==(2 if native_actor or opt=='O2' else 1) and b['actual_links']==1 and b['actual_model_processes']==6 and b['committed_intervals']==10 and b['exact_own_hot_chained_cold_native_image_pairs']==8
  assert len(b['source_sha256'])==41 and len(b['reused_objects'])==39
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']=={p:H(v) for p,v in blobs(producer,b['source_sha256']).items()}
  assert H((directory/'root_point_persistent87.exe').read_bytes())==b['executable_sha256']
- ar=RetainedArchive(PIN);old=json.loads(ar.read('local-'+opt+'/BUILD.json'));assert b['retained_qualified_local85']==PIN and b['compiler_sha256']==old['compiler_sha256'] and b['adjacent_GNU_runtime_files']==old['adjacent_GNU_runtime_files'] and b['flags']==old['flags']
+ if native_actor:
+  from tests.nomacro_science86.native_cache import OriginalNative85Cache
+  ar=OriginalNative85Cache(opt,b['retained_native85_provider']['original_artifact']['id']);assert ar.descriptor==b['retained_native85_provider'] and b['retained_current_native85']==ar.pin
+ else:ar=RetainedArchive(PIN);assert b['retained_qualified_local85']==PIN
+ old=json.loads(ar.read(('' if native_actor else 'local-'+opt+'/')+'BUILD.json'));assert b['compiler_sha256']==old['compiler_sha256'] and b['adjacent_GNU_runtime_files']==old['adjacent_GNU_runtime_files'] and b['flags']==old['flags']
  for p,row in b['reused_objects'].items():
   name='object'+str(list(b['source_sha256']).index(p))+'.o'
   assert H((directory/name).read_bytes())==row['sha256']==H(ar.read(row['member']))
  for leaf,row in b['original_modules'].items():assert H((directory/leaf).read_bytes())==row['sha256']==H(ar.read(row['member']))
- pilot_pin=json.loads(git('show',actor+':integration/nomacro-science87/LOCAL_PILOT_CUSTODY_V1.json'));pilot=RetainedArchive(pilot_pin);assert b['retained_qualified_pilot87']==pilot_pin
- if opt=='O0':
+ pilot_pin=json.loads(git('show',actor+':integration/nomacro-science87/LOCAL_PILOT_CUSTODY_V1.json'));pilot=None if native_actor else RetainedArchive(pilot_pin);assert b['retained_qualified_pilot87']==pilot_pin
+ if not native_actor and opt=='O0':
   row=b['reused_qualified_pilot_observer'];assert row['source_sha256']==b['source_sha256']['src/adapter/mod_reference_root_surface_energy_observer87.f90']
   assert H((directory/'observer87.o').read_bytes())==row['sha256']==H(pilot.read(row['member']))
   assert H((directory/'mod_reference_root_surface_energy_observer87.mod').read_bytes())==row['module_sha256']==H(pilot.read(row['module_member']))
   assert b['exact_unchanged_pilot_before_and_accepted_images']==2
   for kind in ['before','accepted']:assert (directory/'frozen-hot'/('step1-'+kind+'.bin')).read_bytes()==pilot.read('pilot-O0/frozen-hot/step1-'+kind+'.bin')
- kinds=(['compile_fixture'] if opt=='O0' else ['compile_observer','compile_fixture'])+['link']+[s+'_'+m for s in ['frozen','mixed'] for m in ['hot','cold2','cold3']]
+ kinds=(['compile_fixture'] if not native_actor and opt=='O0' else ['compile_observer','compile_fixture'])+['link']+[s+'_'+m for s in ['frozen','mixed'] for m in ['hot','cold2','cold3']]
  assert [e['kind'] for e in b['events']]==kinds
  for event in b['events']:
   assert event['returncode']==0
@@ -222,7 +226,7 @@ def main(directory,output):
     rows.append(dict(scenario=scenario,mode=mode,step=step,before_sha256=H(before),accepted_sha256=H(after),actual_root_sink_kg_m2=list(map(float,root_mass)),actual_root_rates_cm_day=list(map(float,roots)),outgoing_root_liquid_enthalpy_J_m2=[float(root_mass[j]*h(0,t1[j])) for j in range(2)],old81_and85_same_actual_combined_request_refused=True,actual_interior_liquid_face_kg_m2=float(face[1]),actual_infiltration_mass_kg_m2=float(infil),actual_rain_mass_kg_m2=float(rain),actual_pond_vapor_mass_kg_m2=float(pond_evap),actual_runoff_mass_kg_m2=float(runoff),vapor_enthalpy_J_m2=float(vapor),liquid_top_advective_J_m2=float(flux[0]),atmosphere_heat_J_m2=float(atmosphere),skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)))
  expected=dict(committed_intervals=10,local_cells=20,cold_native_image_pairs=8,actual_one_Newton_water_refusals=2,actual_outer_heat_refusals=2,actual_active_gas_donor_refusals=counts['actual_active_gas_donor_refusals'],incoming_gas_probe_not_selected=counts['incoming_gas_probe_not_selected'],exact_direct_retry_images=2,stale_refusals=10,forged_refusals=30)
  assert counts==expected and counts['actual_active_gas_donor_refusals']>=1 and counts['actual_active_gas_donor_refusals']+counts['incoming_gas_probe_not_selected']==2
- result=dict(status='BOUNDED87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_HOT_CHAINED_COLD_AND_REFUSAL_RETRY_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=opt,counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_persistent_combined_root_point_complete_energy_qualified=True,same_actual_solve_observer_bindings_refused=12,additional_solver_or_heat_calls_for_observer_controls=0,all_original_energy_and_mass_limits_unchanged=True,original_default_B1_heat_source_unchanged=True,production_B1_heat_defect_established=False,unchanged_pilot_O0_images_preserved=opt=='O0',own_hot_chained_cold_native_images_exact=True,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',actual_original_frozen_material_transport_qualified=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,native_four_qualified=False,old_closed_owners_executed=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
+ result=dict(status='BOUNDED87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_HOT_CHAINED_COLD_AND_REFUSAL_RETRY_READ_PASS',actual_reader=actor,actual_producer=producer,optimization=opt,native_actor=native_actor,counts=counts,maxima={k:float(v) for k,v in maxima.items()},rows=rows,bounded_persistent_combined_root_point_complete_energy_qualified=True,same_actual_solve_observer_bindings_refused=12,additional_solver_or_heat_calls_for_observer_controls=0,all_original_energy_and_mass_limits_unchanged=True,original_default_B1_heat_source_unchanged=True,production_B1_heat_defect_established=False,unchanged_pilot_O0_images_preserved=not native_actor and opt=='O0',own_hot_chained_cold_native_images_exact=True,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',actual_original_frozen_material_transport_qualified=False,universal_private_rollback_qualified=False,runtime_robustness_qualified=False,native_four_qualified=False,old_closed_owners_executed=False,compiler_executions=0,model_executions=0,excluded_pair_actual_selections=0)
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
  output.write_text(json.dumps(result,indent=2)+'\n');print(result['status']);return result
 

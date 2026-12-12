@@ -8,7 +8,7 @@ PIN=dict(data='03f1f8853444ffe5a170a4db5f0645e1d66ae506',path='integration/nomac
 
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science87/','integration/nomacro-science87/')) or p==ADAPTER for p in delta)
+ delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science87/','integration/nomacro-science87/')) or p==ADAPTER or p=='.github/workflows/nomacro-science87.yml' for p in delta)
  for name,dest in [('OBSERVER_DERIVATION_V1.json',ADAPTER),('PILOT_FIXTURE_DERIVATION_V1.json',TARGET)]:
   d=json.loads(git('show',actor+':tests/nomacro_science87/'+name));assert d['parent']==BASE
   b=git('show',BASE+':'+d['original_path']).decode();assert H(b.encode())==d['original_sha256']
