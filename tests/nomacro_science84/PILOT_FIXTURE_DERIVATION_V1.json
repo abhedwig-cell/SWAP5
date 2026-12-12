@@ -1,0 +1,50 @@
+{
+  "parent": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "original_path": "tests/nomacro_science82/phase_delivery_driver82.f90",
+  "original_sha256": "50945838e95591cba2ee091ff39bd376370073f707f6573fd7e8926f17dd14c2",
+  "replacements": [
+    {
+      "old": "82",
+      "new": "84",
+      "count": 214
+    },
+    {
+      "old": "5335464D454C3832",
+      "new": "5335464D49583834",
+      "count": 1
+    },
+    {
+      "old": "! No new physical kernel, original/default modification, retained pond or rain.",
+      "new": "! Existing mixed phase retention only; no new kernel, original/default change, hydraulic pond or rain.",
+      "count": 1
+    },
+    {
+      "old": "melting_ice_surface84",
+      "new": "mixed_ice_surface84",
+      "count": 3
+    },
+    {
+      "old": "  if(s%water%liquid/=0.or.s%water%ice<=0.or.s%water%temperature>0)return",
+      "new": "  if(s%water%liquid<0.or.s%water%ice<=0.or.s%water%temperature>0)return\n  if(s%water%liquid>0.and.s%water%temperature/=0)return",
+      "count": 1
+    },
+    {
+      "old": "thermal_parameters%retention/=0",
+      "new": "thermal_parameters%retention/=1e-3_real64",
+      "count": 1
+    },
+    {
+      "old": "p%surface_conductance=2;p%retention=0;",
+      "new": "p%surface_conductance=2;p%retention=1e-3_real64;",
+      "count": 1
+    },
+    {
+      "old": "  if(o%surface%surface_temperature_used/=0)error stop 'melt donor is not coexistence zero'",
+      "new": "  if(o%surface%surface_temperature_used/=0)error stop 'melt donor is not coexistence zero'\n  if(o%surface%phase%candidate%water%liquid<=0.or.o%surface%phase%candidate%water%ice<=0.or. &\n    o%surface%phase%candidate%water%temperature/=0.or..not.o%surface%phase%candidate%temperature_available) &\n    error stop 'actual retained mixed phase absent'\n  if(o%surface%phase%liquid_export<=0)error stop 'actual remaining melt export absent'\n  write(*,*)'ACTUAL_MIXED_PHASE_RETENTION_EXPORT',1",
+      "count": 1
+    }
+  ],
+  "new_sha256": "f84fbf5be49a96fe2ff4c36b51b5495b3fadaa7f9e84c9f65b5cef8ff391436d",
+  "production_changes": [],
+  "role": "Only separate test carrier, existing retention ratio and admissible mixed-stock state; one pilot interval only."
+}
