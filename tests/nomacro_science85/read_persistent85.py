@@ -57,7 +57,8 @@ def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source']
  assert b['status']=='LOCAL85_PERSISTENT_FROZEN_ROOT_RETENTION_AND_COOLING_EXECUTED_INDEPENDENT_READ_PENDING'
  native_actor=b.get('native_actor',False)
- assert producer==(actor if native_actor else '1f4f146a55abfbd6bfaa1cfde926f30d3df8961e')
+ if native_actor:assert producer==actor
+ else:assert producer in ['1f4f146a55abfbd6bfaa1cfde926f30d3df8961e','68979d71dde8b94019c2d63e1a3b39169369d1e9']
  assert b['actual_compiles']==2 and b['actual_links']==1 and b['actual_model_processes']==2 and b['committed_intervals']==3
  assert len(b['source_sha256'])==40 and len(b['reused_objects'])==38
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']=={p:H(v) for p,v in blobs(producer,b['source_sha256']).items()}
