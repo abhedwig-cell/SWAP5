@@ -1,0 +1,119 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE79",
+  "baseline": "50c2693711e14488205f88f93e28627817008147",
+  "status": "PROSPECTIVE_NO_MODEL_EXECUTION",
+  "scope": "Temporal refinement only of unchanged admitted78 rigid unsaturated N2 actual frozen/mixed liquid evaporation, fixed-ice Reference split and literal SG63/PG62 energy. No SRC/app/reference/old owner change.",
+  "short": {
+    "macro_dt_day": 0.001,
+    "refinements": [
+      1,
+      2,
+      4
+    ],
+    "coarse_role": "Read original78 three hot macro endpoints and balances from actual raw data, no rerun of unchanged short r1.",
+    "heat_J_m2_per_cell_per_macro": [
+      500,
+      -200,
+      300
+    ]
+  },
+  "long": {
+    "macro_dt_day": 0.01,
+    "refinements": [
+      1,
+      2,
+      4
+    ],
+    "heat_J_m2_per_cell_per_macro": [
+      5000,
+      -2000,
+      3000
+    ],
+    "role": "Explicit separate manufactured longer exposure at unchanged heat/radiation/evaporation rates. New r1/r2/r4 required; never changes original short result."
+  },
+  "cases": [
+    "frozen",
+    "mixed"
+  ],
+  "evaporation_rate_cm_day_per_macro": [
+    0.1,
+    0.2,
+    0.05
+  ],
+  "shortwave_W_m2_per_macro": [
+    1,
+    2,
+    0.5
+  ],
+  "longwave_W_m2": 310,
+  "clock_contract": "Use explicit shared binary64 macro target endpoints; each subinterval dt=target-actual_current_clock, last substep target equals that shared macro target. No accumulation drift across refinements. Heat macro dose divided by r exactly for dyadic1/2/4. Radiation rates converted over actual endpoint clocks; read and bound any binary64 rounding differences in integrated doses separately.",
+  "energy_limit_J_m2": 1e-05,
+  "water_gas_limit_kg_m2": 1e-12,
+  "primitive_interface_limit_J_m2": 9.765625e-09,
+  "per_step_read": "Every new subinterval full actual water local mass, hydraulic/thermal representation, independent phase stock, local complete energy, actual face/skin/vapor/atmosphere/vent and fixed-origin local/global cumulative balances; exact native material/phase/head bindings and own cold images.",
+  "temporal_fields": [
+    "soil_temperature_C",
+    "liquid_pressure_head_cm",
+    "reference_total_water_head_cm",
+    "total_theta",
+    "ice_theta",
+    "skin_temperature_C"
+  ],
+  "prospective_resolution_policy": "Compare all actual same-time cell endpoints separately and report max norm per field per scenario. Conservative diagnostic floor at least32 binary64 ULPs and unchanged accepted EL/ML converted to that field: T uses EL/min declared positive solid capacity; theta and ice use ML/(rho*dz) and ice additionally EL/(latent*rho*dz); each head uses ML divided by rho*dz times actual positive MvG capacity at the endpoint. Require fine difference>8*floor before any resolved-trend claim. Ratios within[1.75,2.25] qualify only an empirical first-order endpoint trend for resolved fields. Below floor always NOT_RESOLVED even ratio near2; no absolute continuum certificate or whole science promotion.",
+  "rollback": "Unchanged78 genuine own Newton/heat/gas/malformed-input/stale/forged proof inherited as data only. New independent process-cold continuation at first macro boundary through second macro for each newly executed refinement/exposure; every complete before/accepted image exact.",
+  "compiler_plan": "39 unchanged same-host/compiler physical objects from actual original78 packages or retained local78 including module78; compile only new79 fixture. Retain all original results and source/recipe; registered compressed caches released after last consumer.",
+  "original78_code_M": "aee74d05a621bed247bbac449c876be89963c684",
+  "original78_metadata_M": "50c2693711e14488205f88f93e28627817008147",
+  "original78_code_custody": "a195342229f894adb389be3309ec8b80ce05d708",
+  "original78_local_data": "1014cd6fc3e05300c49b07b284ac9d17f988637c",
+  "original78_native_data": "0b790015072a0463c9e0cb5d3cb9cbcc38755bb5",
+  "original_failure_censor_native_difference_roles_preserved": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_heat_defect_established": false,
+  "production_default_heat_change_selected": false,
+  "actual_original_frozen_material_transport_qualified": false,
+  "runtime_robustness_qualified": false,
+  "universal_private_rollback_qualified": false,
+  "absolute_continuum_accuracy_certified": false,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original78_metadata_scope_custody": {
+    "data": "ba2648679a0cfa6a08b751990ce182834f46d66c",
+    "ref": "refs/heads/codex/nomacro-science78-metadata-scope-data",
+    "path": "integration/nomacro-science78/AUDIT/SCIENCE78_METADATA_SCOPE_V1.zip",
+    "bytes": 102415,
+    "sha256": "d078cb4da2b9144e6575e572e4af800df73f5b373c8177deea2cc8ec70d59213",
+    "logical_files": 43,
+    "actual_metadata_actors": {
+      "P": "aee74d05a621bed247bbac449c876be89963c684",
+      "C": "bfeac5997999adfdcd62175d5dca5a95cc72f025",
+      "actual_tree": "d7c93d69fb2d3a814404c894a87e9e20aa52b78a",
+      "branch": "codex/nomacro-science78-canonical-admission",
+      "changed_metadata_paths": [
+        "integration/nomacro-science78/CANONICAL_ADMISSION_RECEIPT.json",
+        "integration/nomacro-science78/CI_CUSTODY.json",
+        "integration/nomacro-science78/RECOVERY.md",
+        "integration/nomacro-science78/STATUS.json"
+      ],
+      "PR": 2035,
+      "S": "71016c60e727ff23ce7cb5c7f7624470c5da658a",
+      "genuine_S_retained_ref": "refs/heads/codex/nomacro-science78-metadata-genuine-s",
+      "M": "50c2693711e14488205f88f93e28627817008147"
+    },
+    "all_actual_Git_bytes_read_back": true,
+    "scientific_qualification_unchanged": true,
+    "whole_SWAP_energy_qualified": false
+  },
+  "original78_metadata_scope_retention_actor": "ea1058317250095bf00985afee5e428aa152a348",
+  "original78_metadata_automatic_context_cut_preserved_without_inferred_terminal_or_PASS": true,
+  "skin_resolution_floor_clarification": "Original persisted reader06f48eaf8bfc366468f00af9142627645aeaa30f used EL/(7*actual_macro_seconds) for algebraic empty skin, from declared surface2 and air5W/m2/K contacts; no skin heat capacity. Soil T uses EL/10000. Original classifications and unchanged physical budgets are preserved; no post-hoc floor change.",
+  "native_coarse_reference": "Use original78 HTTP payload of matching native host/optimization. All64 corresponding local/native78 complete images were also actually read and found exact, for this selected domain only.",
+  "original79_first_diagnostic_parser_refusals_preserved": true,
+  "clock_arithmetic_followup": "Original UbuntuO2 source4eac6a0825282b46a24664048d33b50ac81d0738 model run48932985153 completed all104 intervals, but original reader demanded separate rounding at two intermediate long-r4 step7 clocks. Exact integer arithmetic independently proves the observed values match single-rounding contraction allowed by recorded compiler policy. All120 macro endpoint clocks are exact. A new exact integer oracle accepts separate or single-rounding expressions at intermediate substeps only, keeps macro endpoints strict, exact dt/actual state clocks and every physical budget. Original failed job remains failure; qualify original immutable model bytes by new read-only actors, no recompilation/model rerun.",
+  "original_first_native_model_data": "301f699e5036949b9dded9f3b114fc88df805029",
+  "native_followup_compile_and_model_plan": "Four independent Windows/Ubuntu O0/O2 readers of exact original package bytes. Zero compiler and model executions; no change to SELECT_NATIVE79 or existing model workflow."
+}
