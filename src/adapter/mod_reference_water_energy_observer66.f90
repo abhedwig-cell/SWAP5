@@ -13,7 +13,9 @@ module mod_reference_water_energy_observer66
  use mod_b110_root_sink_provider,only:b110_root_sink_provider_t
  use mod_water_energy_observation66
  use mod_surface_water_observation71,only:surface_water71_t
- use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t
+ use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t, &
+  point_law_dynamic_top81_provider_t,inspect_point_law_dynamic_top81
+ use mod_b110_dynamic_top_boundary_provider,only:B110_DYN_TOP_ATMOSPHERIC_HEAD_CM
  use mod_soil_water_solver_contract,only:SW_TOP_BOUNDARY_AVAILABLE,SW_TOP_BOUNDARY_REGIME_FLUX,SW_TOP_BOUNDARY_REGIME_HEAD
  use mod_reference_richards_state_binding,only:FSI_TOP_MODE_DYNAMIC_PROVIDER
  implicit none
@@ -21,8 +23,18 @@ module mod_reference_water_energy_observer66
  real(real128),parameter::MASS_LIMIT=1e-12_real128
 
  public::observe_reference_water_energy66,observe_reference_water_energy70,observe_reference_water_energy71
- public::observe_reference_water_energy75
+ public::observe_reference_water_energy75,observe_reference_water_energy81
 contains
+ ! Strict opt-in frozen-liquid / dynamic-surface observation. No new solve.
+ subroutine observe_reference_water_energy81(q,r,w,packet,surface,status)
+  type(soil_water_solve_request_t),intent(in)::q
+  type(soil_water_solve_result_t),intent(in)::r
+  type(reference_richards_legacy_workspace_t),intent(in)::w
+  type(water_energy_packet66_t),intent(out)::packet
+  type(surface_water71_t),intent(out)::surface
+  integer,intent(out)::status
+  call observe_reference_water_energy70_core(q,r,w,packet,status,.false.,surface,.true.,.true.)
+ end subroutine
  ! Separate strict opt-in route. The old entries never accept the frozen type.
  subroutine observe_reference_water_energy75(q,r,w,packet,status)
   type(soil_water_solve_request_t),intent(in)::q
@@ -57,7 +69,7 @@ contains
   integer,intent(out)::status
   call observe_reference_water_energy70_core(q,r,w,packet,status,.true.,surface)
  end subroutine
- subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71,frozen75)
+ subroutine observe_reference_water_energy70_core(q,r,w,packet,status,allow_ports,surface71,frozen75,frozen_surface81)
   type(soil_water_solve_request_t),intent(in)::q
   type(soil_water_solve_result_t),intent(in)::r
   type(reference_richards_legacy_workspace_t),intent(in)::w
@@ -65,10 +77,10 @@ contains
   integer,intent(out)::status
   logical,intent(in)::allow_ports
   type(surface_water71_t),optional,intent(out)::surface71
-  logical,optional,intent(in)::frozen75
-  logical::cold75,bound75
+  logical,optional,intent(in)::frozen75,frozen_surface81
+  logical::cold75,bound75,cold_surface81,point_bound81,point_ok81
   type(b110_default_mvg_parameters_t)::binding75
-  real(real64)::dt75
+  real(real64)::dt75,atmospheric81,saturated81,expected_point81
   real(real64),allocatable::theta75(:),k75(:),cap75(:),dk75(:)
   type(surface_water71_t)::ps
   type(water_energy_packet66_t)::p
@@ -76,7 +88,11 @@ contains
   real(real128)::storage,transport
   packet=water_energy_packet66_t();status=WE66_ROUTE
   cold75=.false.;if(present(frozen75))cold75=frozen75
-  if(cold75.and.(allow_ports.or.present(surface71)))return
+  cold_surface81=.false.;if(present(frozen_surface81))cold_surface81=frozen_surface81
+  ! Default reproduces the closed75 guard exactly; only entry81 sets this flag.
+  if(cold75.and.allow_ports)return
+  if(cold75.and.present(surface71).and..not.cold_surface81)return
+  if(cold_surface81.and.(.not.cold75.or.allow_ports.or..not.present(surface71)))return
   if(present(surface71))surface71=surface_water71_t()
   if(r%status/=SW_SOLVE_CONVERGED.or..not.associated(q%parameters))return
   n=q%parameters%active_nodes
@@ -135,7 +151,15 @@ contains
   endif
   if(present(surface71))then
    select type(top=>q%evaluation%dynamic_top_boundary)
-   type is(b110_dynamic_top_boundary_solver_provider_t)
+   class is(b110_dynamic_top_boundary_solver_provider_t)
+    select type(kind81=>top)
+    type is(b110_dynamic_top_boundary_solver_provider_t)
+     if(cold_surface81)return
+    type is(point_law_dynamic_top81_provider_t)
+     if(.not.cold_surface81)return
+    class default
+     return
+    end select
     if(.not.associated(top%geometry,q%parameters).or..not.associated(top%hydraulics))return
     if(top%conductivity_mean_method/=1.or.top%implicit_conductivity.or.top%implicit_pond_evaporation)return
     if(top%matrix_source_area_partition.or.top%macropore_pond_donor_active)return
@@ -146,6 +170,43 @@ contains
     type is(b110_default_mvg_provider_t)
      if(.not.associated(top%hydraulics,hyd%parameters))return
     end select
+    if(cold_surface81)then
+     ! Fixed top conductivity is the actual frozen provider at the accepted
+     ! starting head. Never substitute unimpeded warm MvG conductivity.
+     if(top%hydraulics%active_nodes/=n)return
+     if(.not.allocated(top%hydraulics%cofgen))return
+     if(any(shape(top%hydraulics%cofgen)/=shape(binding75%cofgen)))return
+     if(any(.not.ieee_is_finite(top%hydraulics%cofgen)))return
+     if(any(top%hydraulics%cofgen/=binding75%cofgen))return
+     if(top%hydraulics%elastic_storage_active.or.top%hydraulics%ksatexm_extension_enabled.or. &
+        top%hydraulics%conductivity_power_tail_enabled.or.top%hydraulics%continuous_saturation_conductivity)return
+     if(.not.allocated(q%base_state%pressure_head))return
+     if(size(q%base_state%pressure_head)/=n)return
+     if(any(.not.ieee_is_finite(q%base_state%pressure_head)))return
+     allocate(theta75(n),k75(n),cap75(n),dk75(n))
+     call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)
+     if(any(.not.ieee_is_finite(k75)))return
+     if(top%fixed_top_node_conductivity/=k75(1))return
+     if(.not.allocated(q%base_state%water_content))return
+     if(size(q%base_state%water_content)/=n)return
+     if(any(.not.ieee_is_finite(q%base_state%water_content)))return
+     select type(point81=>top)
+     type is(point_law_dynamic_top81_provider_t)
+      call inspect_point_law_dynamic_top81(point81,point_bound81,atmospheric81,saturated81)
+      if(.not.point_bound81)return
+     class default
+      return
+     end select
+     call q%evaluation%constitutive%evaluate_point_conductivity(1,B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, &
+      q%base_state%water_content(1),expected_point81,point_ok81)
+     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return
+     if(expected_point81/=atmospheric81)return
+     call q%evaluation%constitutive%evaluate_point_conductivity(1,0d0,q%base_state%water_content(1), &
+      expected_point81,point_ok81)
+     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return
+     if(expected_point81/=saturated81)return
+     deallocate(theta75,k75,cap75,dk75)
+    endif
     if(.not.w%gross_surface_sources_available)return
     if(any(.not.ieee_is_finite([w%precipitation_rate_cm_day,w%irrigation_rate_cm_day,w%snowmelt_rate_cm_day,w%runon_rate_cm_day, &
        top%precipitation_rate,top%irrigation_rate,top%snowmelt_rate,top%runon_rate])))return

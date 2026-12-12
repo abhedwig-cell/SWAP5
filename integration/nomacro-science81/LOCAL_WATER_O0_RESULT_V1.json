@@ -1,0 +1,278 @@
+{
+  "status": "ACTUAL_FROZEN_DYNAMIC_REFERENCE_LOCAL_SOIL_POOL_AND_EXTERIOR_WATER_INDEPENDENTLY_READ",
+  "actual_producer": "f88e01d759d9af77f38c15c0eeee16902ea2ffd3",
+  "actual_reader": "1fde6c387597dbf74a216fddbea5e87dd419b660",
+  "positive_cases": 12,
+  "actual_metadata_refusals": 144,
+  "actual_native_headcalc_calls": 12,
+  "actual_model_processes": 4,
+  "actual_compiles": 3,
+  "actual_links": 2,
+  "optimization": "O0",
+  "rows": [
+    {
+      "nodes": 2,
+      "case": 1,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.001,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "11365/18446744073709551616",
+        "58283/18446744073709551616"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "139295/36893488147419103232",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 2,
+      "case": 2,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.1,
+      "actual_pond_end_cm": 0.06797153331567629,
+      "actual_infiltration_kg_m2": 0.32128466684323714,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-8501/36893488147419103232",
+        "-46795/36893488147419103232"
+      ],
+      "pool_residual_exact": "-664300096377205/81129638414606681695789005144064",
+      "whole_residual_exact": "-55265/36893488147419103232",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 2,
+      "case": 3,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.1,
+      "actual_pond_end_cm": 0.06796153637378001,
+      "actual_infiltration_kg_m2": 0.32128463626220005,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0001,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "11797/36893488147419103232",
+        "12779/36893488147419103232"
+      ],
+      "pool_residual_exact": "110317583728561754925/1329227995784915872903807060280344576",
+      "whole_residual_exact": "1011894157373742007085/1329227995784915872903807060280344576",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 2,
+      "case": 4,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.2,
+      "actual_pond_end_cm": 0.16176621922156953,
+      "actual_infiltration_kg_m2": 0.32157158856273504,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.16076621922156953,
+      "local_residual_exact": [
+        "82439/36893488147419103232",
+        "-160263/36893488147419103232"
+      ],
+      "pool_residual_exact": "-151851341886341745/649037107316853453566312041152512",
+      "whole_residual_exact": "-21625/9223372036854775808",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 2,
+      "case": 5,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.0,
+      "actual_bare_evaporation_kg_m2": 0.0001,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "35585/18446744073709551616",
+        "-354519/73786976294838206464"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "-3822269682645748399315/1329227995784915872903807060280344576",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 2,
+      "case": 6,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.0,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-89487/73786976294838206464",
+        "-115313/73786976294838206464"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "-25/9007199254740992",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 1,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.001,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-9587/73786976294838206464",
+        "-128645/36893488147419103232",
+        "-50875/73786976294838206464",
+        "-2257/9223372036854775808"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "-167905/36893488147419103232",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 2,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.1,
+      "actual_pond_end_cm": 0.0679715333059922,
+      "actual_infiltration_kg_m2": 0.32128466694007807,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-10671/36893488147419103232",
+        "-230163/73786976294838206464",
+        "101421/73786976294838206464",
+        "-21871/18446744073709551616"
+      ],
+      "pool_residual_exact": "11785881922901485/162259276829213363391578010288128",
+      "whole_residual_exact": "-116705/36893488147419103232",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 3,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.1,
+      "actual_pond_end_cm": 0.06796153636409592,
+      "actual_infiltration_kg_m2": 0.32128463635904086,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0001,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-2771/1152921504606846976",
+        "-65673/9223372036854775808",
+        "26545/18446744073709551616",
+        "-21871/18446744073709551616"
+      ],
+      "pool_residual_exact": "66635693768186192685/1329227995784915872903807060280344576",
+      "whole_residual_exact": "-12269761575697135156435/1329227995784915872903807060280344576",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 4,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.2,
+      "actual_pond_end_cm": 0.16176621921276582,
+      "actual_infiltration_kg_m2": 0.321571588659576,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.16076621921276582,
+      "local_residual_exact": [
+        "-125721/36893488147419103232",
+        "-5843/73786976294838206464",
+        "-143807/73786976294838206464",
+        "-22607/18446744073709551616"
+      ],
+      "pool_residual_exact": "-4365982250648525/162259276829213363391578010288128",
+      "whole_residual_exact": "-61945/9223372036854775808",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 5,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.0,
+      "actual_bare_evaporation_kg_m2": 0.0001,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "-124425/73786976294838206464",
+        "-179269/36893488147419103232",
+        "-16555/9223372036854775808",
+        "-797/9223372036854775808"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "-11200967312129569045715/1329227995784915872903807060280344576",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    },
+    {
+      "nodes": 4,
+      "case": 6,
+      "actual_native_headcalc_calls": 1,
+      "actual_pond_start_cm": 0.0,
+      "actual_pond_end_cm": 0.0,
+      "actual_infiltration_kg_m2": 0.0,
+      "actual_bare_evaporation_kg_m2": 0.0,
+      "actual_pond_evaporation_kg_m2": 0.0,
+      "actual_runoff_kg_m2": 0.0,
+      "local_residual_exact": [
+        "53979/73786976294838206464",
+        "-13799/73786976294838206464",
+        "-8185/18446744073709551616",
+        "-465/4611686018427387904"
+      ],
+      "pool_residual_exact": "0",
+      "whole_residual_exact": "0",
+      "equal_opposite_local_water_error_with_unchanged_column_actually_refused": true
+    }
+  ],
+  "maxima_kg_m2": {
+    "local_water": 7.120280927364053e-15,
+    "pool_water": 2.3396403714743146e-16,
+    "whole_water": 9.230742667627745e-15,
+    "Darcy_face_water": 2.6283646581222395e-20,
+    "constitutive_water": 1.1446735914117264e-14
+  },
+  "selected_native_request_result_fields_read_only_in_actual_driver": true,
+  "read_side_equal_opposite_local_error_counterexamples": 12,
+  "local_frozen_native_surface_water_observer_qualified": true,
+  "warm71_original_outputs_exact": true,
+  "warm71_original_custody": {
+    "data": "aec3288487b246f50326fd9a215cd31c35a5a7a0",
+    "ref": "refs/heads/codex/nomacro-science71-local-water-observer-data",
+    "path": "integration/nomacro-science71/RAW/SCIENCE71_LOCAL_DYNAMIC_SURFACE_WATER_O0_O2_V1.zip",
+    "bytes": 1849135,
+    "sha256": "457d947e1b442d90861e03e3b7d51439922bbeb797ea676cc822b415ec4c0d10",
+    "logical_files": 258,
+    "unique_bodies": 182,
+    "all_actual_Git_and_member_bytes_read_back": true,
+    "local_water_observer_O0_O2_qualified": true,
+    "actual_Richards_surface_composition_qualified": false,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "closed_old71_and75_guard_refusals": 24,
+  "conductivity_law_max_relative_diagnostic": 4.1500871835628514e-16,
+  "conductivity_acceptance_exact_actual75_provider": true,
+  "actual_Richards_surface_energy_composition_qualified": false,
+  "native_four_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "universal_private_rollback_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "reader_model_executions": 0,
+  "reader_compiler_executions": 0,
+  "excluded_pair_actual_selections": 0
+}

@@ -1,0 +1,105 @@
+{
+  "status": "COLD_RECEIVER_POSITIVE_LIQUID_SKIN_ON_RETAINED_FROZEN_WATER_INDEPENDENTLY_READ",
+  "actual_producer": "a5d23babfde5a8d8d0d94d9693b0fa8c2477720f",
+  "actual_reader": "305f9b0ab9b3119bfdfc9dc4a819e01dbf50be8c",
+  "positive_cases": 8,
+  "actual_refusals": 80,
+  "actual_scalar_evaluations": 376,
+  "runoff_omission_counterexamples": 2,
+  "vapor_omission_counterexamples": 2,
+  "rows": [
+    {
+      "nodes": 2,
+      "case": 1,
+      "temperature_C": 7.849760472459615,
+      "energy_residual_exact": "16514321258879726452550818902915475299893092765685281543777675267557756665349130375755049595926951034249441/12024538023802026126794140655561405580163494650410597738021329774244910208586795230534138871730015759523507077120000",
+      "mass_residual_exact": "0",
+      "actual_scalar_evaluations": 43,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 2,
+      "case": 2,
+      "temperature_C": 9.959364972103025,
+      "energy_residual_exact": "14692453697793072257430139632152579815232835986078779295382941288814077439982415813023582883623079121/2935678228467291534861850745986671284219603186135399838384113714415261281393260554329623747980960878789918720000",
+      "mass_residual_exact": "65/1152921504606846976",
+      "actual_scalar_evaluations": 49,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 2,
+      "case": 3,
+      "temperature_C": 9.901218064978396,
+      "energy_residual_exact": "6723095440869656357198432517565074576405767173087142755622505147794497625543351853041657766668096471361/751533626487626632924633790972587848760218415650662358626333110890306888036674701908383679483125984970219192320000",
+      "mass_residual_exact": "9069/73786976294838206464",
+      "actual_scalar_evaluations": 48,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 2,
+      "case": 4,
+      "temperature_C": 9.980446171702512,
+      "energy_residual_exact": "1430475693979967103377320765070053377057830418491773930990540866956082870237789453854303584439348431361/751533626487626632924633790972587848760218415650662358626333110890306888036674701908383679483125984970219192320000",
+      "mass_residual_exact": "-5/36028797018963968",
+      "actual_scalar_evaluations": 48,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 4,
+      "case": 1,
+      "temperature_C": 7.849760472459615,
+      "energy_residual_exact": "16514321258879726452550818902915475299893092765685281543777675267557756665349130375755049595926951034249441/12024538023802026126794140655561405580163494650410597738021329774244910208586795230534138871730015759523507077120000",
+      "mass_residual_exact": "0",
+      "actual_scalar_evaluations": 43,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 4,
+      "case": 2,
+      "temperature_C": 9.959364972103025,
+      "energy_residual_exact": "21476622038065788433306699378990689710847225298424673083966672596804091028795174137360242203635879121/2935678228467291534861850745986671284219603186135399838384113714415261281393260554329623747980960878789918720000",
+      "mass_residual_exact": "129/1152921504606846976",
+      "actual_scalar_evaluations": 49,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 4,
+      "case": 3,
+      "temperature_C": 9.901218064978396,
+      "energy_residual_exact": "4996488196274526443271590250973983994309040361489218297873596427821301825697880780195366316520461271361/751533626487626632924633790972587848760218415650662358626333110890306888036674701908383679483125984970219192320000",
+      "mass_residual_exact": "4973/73786976294838206464",
+      "actual_scalar_evaluations": 48,
+      "actual_phase_calls": 1
+    },
+    {
+      "nodes": 4,
+      "case": 4,
+      "temperature_C": 9.980446171702512,
+      "energy_residual_exact": "5781533955514904750324988685504539825573495214306382251814942083227294584667713383162894602128436431361/751533626487626632924633790972587848760218415650662358626333110890306888036674701908383679483125984970219192320000",
+      "mass_residual_exact": "0",
+      "actual_scalar_evaluations": 48,
+      "actual_phase_calls": 1
+    }
+  ],
+  "maxima": {
+    "surface_energy": 1.3733850919004437e-09,
+    "surface_mass": 1.3877787807814457e-16,
+    "contact_law": 4.0506019855789653e-10,
+    "heat_rounding": 1.3733856875628775e-09,
+    "atmosphere_roundtrip": 5.063698232332287e-31
+  },
+  "cold_receiver_scalar_component_locally_qualified": true,
+  "optimization": "O0",
+  "closed_warm_soil_guard_refusals": 8,
+  "warm71_original_outputs_exact": true,
+  "actual_new_water_model_executions": 0,
+  "selected_inputs_unchanged_and_temperature_heat_direct_retry_exact": true,
+  "full_thermal_surface_composition_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "universal_private_rollback_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "reader_model_executions": 0,
+  "reader_compiler_executions": 0,
+  "unchanged_water_model_executions": 0,
+  "excluded_pair_actual_selections": 0
+}
