@@ -7,6 +7,9 @@ from tests.nomacro_science71.git_bytes import H,git,blobs
 from tests.nomacro_science75.read_cold75 import parse,binary64,quads,quad
 from tests.nomacro_science77.build77 import scope,NEW
 EL=F(1,10**5);ML=F(1,10**12)
+def quad_ulp(words,at):
+ exponent=(words[at+1]>>48)&32767;assert exponent!=32767
+ return F(2)**((exponent if exponent else 1)-16383-112)
 def native(body):
  w=struct.unpack('<'+'Q'*(len(body)//8),body);n=2;m=10+67*n
  assert w[:4]==(0x5335464253303737,1,n,m) and len(w)==4+m+3*n+27+25+9*n
@@ -128,7 +131,7 @@ def main(directory,output):
     exterior=sum(nets)-contact+atmosphere;increments=qrow('GLOBAL_INCREMENT',3)
     limit('independent_full_exterior_energy',increments[0]-exterior,EL/64);assert increments[1]==0
     limit('independent_full_exterior_gas',increments[2]-sum(sin[2::3])+sum(sout[2::3]),ML/16)
-    assert actual_ext==[old_ext[p]+increments[p] for p in range(3)]
+    for p in range(3):limit('native_quad_integral_roundoff_channel_'+str(p),actual_ext[p]-old_ext[p]-increments[p],quad_ulp(as_,17+2*p))
     limit('column_complete_interval_energy',sum(energies1)-sum(energies0)-exterior,EL)
     limit('fixed_origin_global_complete_energy',sum(energies1)-origins[0]-actual_ext[0],EL)
     limit('fixed_origin_global_water',sum(m1[a]+m1[a+1] for a in [0,3])-origins[1]-actual_ext[1],ML)
