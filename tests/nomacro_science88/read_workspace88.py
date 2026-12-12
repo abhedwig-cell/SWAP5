@@ -31,7 +31,7 @@ def validate_images(images,layout):
  w=words(images['baseline.bin']);base=words(images['base-before.bin']);failed=words(images['failed-B.bin'])
  for raw,magic,size in [(w,layout['witness_magic'],88),(base,layout['base_magic'],136),(failed,layout['failure_magic'],44)]:
   assert raw[:4]==[int(magic,16),1,2,size-4] and len(raw)==size
- assert w[4:10]==[1,0,1,1,1,1] and w[10] in [1,2]
+ assert w[4:10]==[1,0,1,1,1,1] and w[10]==2
  assert failed[4:6]==[2,1] and failed[6]>=1 and failed[7:14]==[1,6601,0,0,0,0,1]
  f,at=fields(w,11,layout['witness_binary64_fields']);q={}
  for row in layout['witness_binary128_fields']:
