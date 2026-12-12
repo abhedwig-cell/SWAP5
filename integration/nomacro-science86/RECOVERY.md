@@ -1,3 +1,16 @@
+# Actual SCIENCE86 canonical code admission
+
+Code PR2050 is admitted atbd9f3f07b48bb0857fb73cee4497e0fd58866c2f. The eleven PR and four selected
+canonical workflows passed; actual C/genuineS/M reports and original source HTTP
+artifacts agree. Evidence: 54c7e4d3d9536a5132e5c9f40e0cb13b67f4cf90
+integration/nomacro-science86/AUDIT/SCIENCE86_CODE_ADMISSION_RAW_V1.zip
+SHA256 681f74415a61000bf3ee3a8acf06528827d8fdf7778439e5e7037c867adf0b6a.
+
+The following sealed-candidate recovery remains historical source navigation.
+The root task stays active; whole-SWAP scientific equivalence is NOT_QUALIFIED.
+
+---
+
 # SCIENCE86 active-root same-workspace reconstruction
 
 Canonical base d659357f8c16ac808d5a49ecceec5b419a5af674; actual native
