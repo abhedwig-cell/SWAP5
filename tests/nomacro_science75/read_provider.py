@@ -60,7 +60,7 @@ def main(directory,output):
    error=[abs(F(x)-F(y)) for x,y in zip(v['INVERSE_THETA'],v['LIQUID_THETA'])];assert max(error)<=F(1,10**16);inverse_max=float(max(error))
   else:assert 'INVERSE_HEAD' not in r and 'INVERSE_THETA' not in r
   rows.append(dict(case=case,all_zero_ice_parent_words_exact=True,constant_ice_stable_increment_words_exact=True,liquid_capacity_parent_words_exact=True,point_K_uses_liquid_law=True,inverse_forward_theta_max_error=inverse_max))
- assert len(outside)==2 and {r['case'] for r in outside}=={4,5}
+ assert len(outside)==3 and {r['case'] for r in outside}=={2,4,5}
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')
  result=dict(status='FIXED_ICE_PROVIDER_INDEPENDENT_COMPONENT_READ_PASS',actual_reader=actor,actual_producer=b['actual_source'],optimization=b['optimization'],cases=rows,
  beta_max_error_ULP=max(beta_errors),partial_demand_masks_observed=75,unavailable_bindings_refused=10,saturated_unidentified_pressure_inverse_refused=True,
