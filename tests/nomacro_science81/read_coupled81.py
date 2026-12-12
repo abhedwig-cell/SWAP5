@@ -36,8 +36,9 @@ def main(directory,output):
  actor=scope();b=json.loads((directory/'BUILD.json').read_bytes());producer=b['actual_source']
  assert b['status']=='FULL_COUPLED_COLD_LIQUID_SURFACE81_EXECUTED_INDEPENDENT_READ_PENDING'
  native_actor=b.get('native_actor',False)
- assert b['actual_compiles']==1 and b['actual_links']==1 and b['actual_model_processes']==4 and b['committed_intervals']==8 and b['actual_old_policy_control_processes']==2
- assert len(b['source_sha256'])==39 and len(b['reused_objects'])==32 and len(b['reused_successful_shared_compiles'])==2 and len(b['reused_qualified_point_shared_compiles'])==4
+ assert b['actual_compiles']==(7 if native_actor else 1) and b['actual_links']==1 and b['actual_model_processes']==4 and b['committed_intervals']==8 and b['actual_old_policy_control_processes']==2
+ assert len(b['source_sha256'])==39 and len(b['reused_objects'])==32
+ if not native_actor:assert len(b['reused_successful_shared_compiles'])==2 and len(b['reused_qualified_point_shared_compiles'])==4
  assert {p:H(v) for p,v in blobs(actor,b['source_sha256']).items()}==b['source_sha256']=={p:H(v) for p,v in blobs(producer,b['source_sha256']).items()}
  assert H((directory/'coupled_surface81.exe').read_bytes())==b['executable_sha256']
  for p,row in b['reused_objects'].items():
@@ -48,9 +49,19 @@ def main(directory,output):
   for stream in ['stdout','stderr']:
    body=(directory/(event['kind']+'.'+stream)).read_bytes();assert H(body)==event[stream+'_sha256']
    if stream=='stderr':assert not body
- point=RetainedArchive(b['qualified_point_water_pin']);first=RetainedArchive(b['first_compiler_refusal_pin'])
- for key,archive in [('reused_qualified_point_shared_compiles',point),('reused_successful_shared_compiles',first)]:
-  for row in b[key].values():assert H(archive.read(row['member']))==row['sha256']
+ if native_actor:
+  from tests.nomacro_science79.native_cache79 import OriginalNative78Cache
+  cache=OriginalNative78Cache(b['optimization'],b['retained_native78_provider']['original_artifact']);original=json.loads(cache.read('BUILD.json'))
+  assert cache.pin==b['retained_native78_provider'] and original['compiler_sha256']==b['compiler_sha256'] and original['flags']==b['flags'] and original['adjacent_GNU_runtime_files']==b['adjacent_GNU_runtime_files']
+  for row in b['reused_objects'].values():assert H(cache.read(row['member']))==row['sha256']
+  events=[e for e in b['events'] if e['kind'].startswith('compile')];assert len(events)==7
+  for j,event in enumerate(events):
+   assert event['kind']=='compile'+str(j) and '-c' in event['command']
+   assert event['command'][event['command'].index('-c')+1].replace('\\','/').endswith('/'+NEW[j])
+ else:
+  point=RetainedArchive(b['qualified_point_water_pin']);first=RetainedArchive(b['first_compiler_refusal_pin'])
+  for key,archive in [('reused_qualified_point_shared_compiles',point),('reused_successful_shared_compiles',first)]:
+   for row in b[key].values():assert H(archive.read(row['member']))==row['sha256']
  for scenario in ['frozen','mixed']:
   lines=(directory/(scenario+'_old_policy_control.stdout')).read_text().splitlines();assert len(lines)==2 and lines[1].split()==['OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL','231','232','0']
  maxima={};rows=[];counts=dict(committed_intervals=0,local_cells=0,cold_native_image_pairs=0,actual_one_Newton_water_refusals=0,actual_outer_heat_refusals=0,actual_active_gas_donor_refusals=0,incoming_gas_probe_not_selected=0,exact_direct_retry_images=0,stale_refusals=0,forged_refusals=0)

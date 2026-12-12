@@ -13,7 +13,7 @@ def transform(body,rows):
  return body
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science81/','integration/nomacro-science81/')) or p in NEW[:-1] for p in delta),delta
+ delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science81/','integration/nomacro-science81/')) or p in NEW[:-1] or p=='.github/workflows/nomacro-science81.yml' for p in delta),delta
  for f,dest in [('POINT_RAW_BOUNDARY_DERIVATION_V1.json',NEW[0]),('POINT_ADAPTER_DERIVATION_V1.json',NEW[1]),('POINT_SOURCE_CAPTURE_DERIVATION_V1.json',NEW[2]),('OBSERVER_DERIVATION_V1.json',NEW[3]),('SCALAR_DERIVATION_V1.json',NEW[4]),('SG_DERIVATION_V1.json',NEW[5])]:
   d=json.loads(git('show',actor+':tests/nomacro_science81/'+f));original=git('show',BASE+':'+d['original_path']).decode();assert H(original.encode())==d['original_sha256'];body=transform(original,d['replacements']);assert H(body.encode())==d['new_sha256']
   if f=='OBSERVER_DERIVATION_V1.json':
