@@ -8,7 +8,14 @@ NEW=['src/solver/mod_frozen_liquid_hydraulics75.f90',OBSERVER,'src/process/mod_f
 def scope():
  a=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
  delta=git('diff','--name-only',BASE,a).decode().splitlines()
- assert all(p.startswith(('tests/nomacro_science75/','integration/nomacro-science75/')) or p in NEW[:3] or p=='.github/workflows/nomacro-science75.yml' for p in delta),delta
+ contract='tests/nomacro_science75/CURRENT_SOURCE_CONTRACT_V1.json';shared={}
+ if (R/contract).is_file():shared=json.loads(git('show',a+':'+contract))['shared_inverse_insertions']
+ assert all(p.startswith(('tests/nomacro_science75/','integration/nomacro-science75/')) or p in NEW[:3] or p=='.github/workflows/nomacro-science75.yml' or p in shared for p in delta),delta
+ for path,insertions in shared.items():
+  body=git('show',a+':'+path)
+  for insertion in insertions:
+   text=insertion.encode();assert body.count(text)==1;body=body.replace(text,b'',1)
+  assert body==git('show',BASE+':'+path)
  d=json.loads(git('show',a+':tests/nomacro_science75/OBSERVER_ADDITIVE_DERIVATION_V1.json'))
  body=git('show',a+':'+OBSERVER).decode();assert H(body.encode())==d['new_sha256']
  for row in reversed(d['replacements']):
