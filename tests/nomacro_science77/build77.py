@@ -50,14 +50,17 @@ def main(output,opt,preflight):
  def run(command,label,cwd,timeout=90):
   start=time.monotonic();q=subprocess.run(list(map(str,command)),cwd=cwd,env=env,capture_output=True,timeout=timeout)
   (output/(label+'.stdout')).write_bytes(q.stdout);(output/(label+'.stderr')).write_bytes(q.stderr)
-  event=dict(kind=label,command=list(map(str,command)),returncode=q.returncode,seconds=time.monotonic()-start,stdout_sha256=H(q.stdout),stderr_sha256=H(q.stderr));report['events'].append(event);flush()
+  event=dict(kind=label,command=list(map(str,command)),returncode=q.returncode,seconds=time.monotonic()-start,stdout_sha256=H(q.stdout),stderr_sha256=H(q.stderr));report['events'].append(event)
+  report['committed_intervals']=sum(len(list(d.glob('step*-accepted.bin'))) for d in output.iterdir() if d.is_dir())
+  if q.returncode:report['status']='ACTUAL77_PRODUCER_FAILURE_PRESERVED_NOT_QUALIFIED'
+  flush()
   assert q.returncode==0,(label,q.returncode,q.stderr.decode(errors='replace')[-2500:])
  for j,p in enumerate(NEW):
   obj=output/('new'+str(j)+'.o');report['actual_compiles']+=1;flush();run([compiler,*flags,'-J'+str(output),'-I'+str(output),'-c',R/p,'-o',obj],'compile'+str(j),output);objects.append(obj)
  exe=output/'bare77.exe';report['actual_links']=1;flush();run([compiler,*flags,*objects,'-o',exe],'link',output);report['executable_sha256']=H(exe.read_bytes())
  for scenario in ['frozen','mixed']:
-  hot=output/(scenario+'-hot');hot.mkdir();report['actual_model_processes']+=1;flush();run([exe,scenario,'hot'],scenario+'_hot',hot);report['committed_intervals']+=3;flush()
-  cold=output/(scenario+'-cold2');cold.mkdir();report['actual_model_processes']+=1;flush();run([exe,scenario,'cold',hot/'step1-accepted.bin','2'],scenario+'_cold2',cold);report['committed_intervals']+=1;flush()
+  hot=output/(scenario+'-hot');hot.mkdir();report['actual_model_processes']+=1;flush();run([exe,scenario,'hot'],scenario+'_hot',hot)
+  cold=output/(scenario+'-cold2');cold.mkdir();report['actual_model_processes']+=1;flush();run([exe,scenario,'cold',hot/'step1-accepted.bin','2'],scenario+'_cold2',cold)
   for kind in ['before','accepted']:assert (cold/('step2-'+kind+'.bin')).read_bytes()==(hot/('step2-'+kind+'.bin')).read_bytes()
  report['status']='ACTUAL77_COLD_BARE_REFERENCE_SG63_EXECUTED_INDEPENDENT_READ_PENDING';flush();print(json.dumps({k:v for k,v in report.items() if k not in ['source_sha256','events','reused_objects','original_modules']}))
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain')

@@ -43,5 +43,10 @@
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
   "compiler_executions": 0,
-  "model_executions": 0
+  "model_executions": 0,
+  "radiation_forcing_units": "Fixture tables are declared W/m2; literal SG63 forcing fields are integrated J/m2. Convert each rate over actual binary64 end-minus-start duration in seconds before calling the unchanged operator. First mistaken unit fixtures remain failed in accepted raw custody.",
+  "new_local_cases": [
+    "frozen: literal75 N2 initial T[-.02,-.03]C",
+    "mixed: same material, total water and geometry; only second initial T changed explicitly to+.02C"
+  ]
 }

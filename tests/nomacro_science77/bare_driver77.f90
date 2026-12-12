@@ -27,6 +27,7 @@ program bare_driver77
  type(open_water33_state_t)::surface
  real(real64),allocatable::coeff(:,:),heads(:),refs(:),ice(:),t(:),theta(:),v(:),k(:),cap(:),dk(:)
  real(real128)::origins(3),exterior(3)
+ real(real128)::actual_seconds
  real(real64),parameter::dt=1e-3_real64,heats(3)=[500d0,-200d0,300d0],sw(3)=[1d0,2d0,.5d0]
  real(real64)::time
  integer(int64)::generation
@@ -90,7 +91,7 @@ program bare_driver77
  hp%max_iterations=128;hp%max_bare_iterations=128;hp%relaxation=.5d0
  hp%soil%max_iterations=128;hp%soil%relaxation=.5d0
  f%known=.true.;f%owner=p%owner;f%atmosphere_known=.true.
- f%longwave_down=310;f%air_temperature=0
+ f%longwave_down=0;f%air_temperature=0
  f%rain=0;f%snow=0;f%evaporation=0;f%sublimation=0
  f%bottom_conduction=0;f%bottom_conduction_known=.true.
  f%bottom_temperature=0;f%bottom_temperature_known=.false.
@@ -105,14 +106,19 @@ program bare_driver77
   call inspect_frozen_bare77(c,s,ready,generation,time,heads,refs,ice,t,theta,surface,origins,exterior)
   if(.not.ready.or.ice(1)<=0)error stop 'missing frozen top cell'
   write(*,*)'STEP',step,n,generation
-  write(*,*)'SCENARIO',trim(scenario)
+  write(*,'(a,1x,a)')'SCENARIO',trim(scenario)
   call bits('DT',[dt]);call bits('HEAD0',heads);call bits('REFERENCE0',refs);call bits('ICE0',ice)
   call bits('T0',t);call bits('THETA0',theta);call quads('GLOBAL_ORIGINS',origins);call quads('GLOBAL_EXTERIOR0',exterior)
-  f%soil_heat=heats(step);f%shortwave=sw(step)
+  actual_seconds=(real(time+dt,real128)-real(time,real128))*86400
+  f%soil_heat=heats(step);f%shortwave=real(real(sw(step),real128)*actual_seconds,real64)
+  f%longwave_down=real(310._real128*actual_seconds,real64)
+  call bits('ATMOSPHERE_RATES_W_M2',[sw(step),310d0])
+  call quads('ACTUAL_DURATION_SECONDS',[actual_seconds])
   call bits('ATMOSPHERE_FORCING',[f%shortwave,f%longwave_down,f%air_temperature])
   call trial_frozen_bare77(c,s,dt,f,wp,hp,trial)
   call inspect_trial_frozen_bare77(trial,o,candidate)
   write(*,*)'STATUS',o%status,o%water_status,o%packet_status,o%heat_status,o%heat_iterations,o%heat_evaluations
+  write(*,*)'PARENT_DIAGNOSTIC',o%surface%status,o%surface%soil_status,o%surface%iterations
   if(.not.o%available.or.o%status/=FB77_OK)error stop 'bare cold coupled trial'
   call export_frozen_bare77(c,s,after,status);if(any(after/=before))error stop 'trial mutated committed state'
   if(trim(mode)=='hot'.and.step==2)then
