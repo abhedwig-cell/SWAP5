@@ -1,0 +1,27 @@
+{
+  "original_path": "tests/nomacro_science89/read_leaf89.py",
+  "original_ref": "c013693f5d055cbe460d38e2ef746f29d327c0a4",
+  "original_function_sha256": "253722cb6327304d3dc3f2d80b966fb4d5f9b09c55d9d288dacc0b4904b7df72",
+  "new_function_sha256": "c67fbb03a395309d8a902d7db251d2defdbfa6b1acce8be8f5559c723622bade",
+  "new_path": "tests/nomacro_science92/energy_balance92.py",
+  "new_whole_sha256": "9305804820304188bc9a5f767e70260ea27bff8056ae065008b854e0318e1905",
+  "replacements": [
+    {
+      "old": "def soil_leaf_balance(",
+      "new": "def soil_leaf_balance92(",
+      "count": 1
+    },
+    {
+      "old": "assert heat==[F([500,-200,300][case['binding']['step']-1])]*2",
+      "new": "assert heat==[F([500,-200,300][case['binding']['period']-1])/case['binding']['refinement']]*2",
+      "count": 1
+    },
+    {
+      "old": "rates==[F([1.,2.,.5][case['binding']['step']-1]),F(310)]",
+      "new": "rates==[F([1.,2.,.5][case['binding']['period']-1]),F(310)]",
+      "count": 1
+    }
+  ],
+  "all_other_independent_stock_phase_cell_atmosphere_root_and_fixed_origin_equations_literal": true,
+  "old_fixture_entrypoints_executed": false
+}
