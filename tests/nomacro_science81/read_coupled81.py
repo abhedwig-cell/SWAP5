@@ -18,7 +18,7 @@ def native(body):
  sg=w[4+m+3*n:];assert sg[:3]==(0x5335534745303633,1,n)
  pg=sg[27:];assert pg[:3]==(0x5335504745303632,1,n)
  val=lambda j:F(struct.unpack('<d',struct.pack('<Q',pg[j]))[0])
- assert sg[24]==0 and sg[26] in [0,1]
+ assert sg[25]==0 and sg[23] in [0,1]
  assert binary64([f'{v:016x}' for v in image[-8:]])==list(map(F,[1.,0.,5.,1.,.1,.001,1.,1.]))
  return w,image,physical,sg,pg,val
 def physical(theta,temp,reference,head):
@@ -104,8 +104,8 @@ def main(directory,output):
     assert abs(pool-qrow('ACTUAL_SURFACE_MASS_RESIDUAL',1)[0])<F(1,10**28)
     limit('actual_surface_extensive_mass_balance',mskin1-mskin0-rain+infil+pond_evap+runoff,ML)
     skin=row('SKIN_T',1)[0];rain_t=row('RAIN_TEMPERATURE',1)[0];assert rain_t==10 and 0<skin<=20
-    skin_before=binary64([f'{v:016x}' for v in bs[23:26]]);skin_after=binary64([f'{v:016x}' for v in as_[23:26]])
-    assert skin_before[1]==skin_after[1]==0 and bs[26]==as_[26]==1 and skin_before[2]>0 and skin_after[2]==skin
+    skin_before=binary64([f'{v:016x}' for v in bs[24:27]]);skin_after=binary64([f'{v:016x}' for v in as_[24:27]])
+    assert skin_before[1]==skin_after[1]==0 and bs[23]==as_[23]==1 and skin_before[2]>0 and skin_after[2]==skin
     limit('actual_previous_surface_water_owner',skin_before[0]-mskin0,ML/16);assert skin_after[0]==mskin1
     skin_energy0=skin_before[0]*4180*skin_before[2];skin_energy1=skin_after[0]*4180*skin_after[2]
     # Independent Darcy law for the now complete fixed-ice point family.
