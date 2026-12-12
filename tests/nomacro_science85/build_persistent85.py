@@ -64,7 +64,7 @@ def main(output,opt,preflight):
  assert [s.split() for s in lines if s.lstrip().startswith('ACTUAL_MIXED_PHASE_RETENTION_EXPORT')]==[['ACTUAL_MIXED_PHASE_RETENTION_EXPORT','1']]
  assert [s.split() for s in lines if s.lstrip().startswith('ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT')]==[['ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT','1']]
  report.update(status='LOCAL85_PERSISTENT_FROZEN_ROOT_RETENTION_AND_COOLING_EXECUTED_INDEPENDENT_READ_PENDING',baseline_accepted_coupling_previews=counts,additional_refusal_retry_calls='Actual printed call counts; baseline counts exclude negative/retry calls.');flush()
- print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals','actual_coupling_previews']}))
+ print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals']}))
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only)
