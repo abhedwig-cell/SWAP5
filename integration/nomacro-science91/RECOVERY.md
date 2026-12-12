@@ -1,3 +1,23 @@
+# Actual SCIENCE91 canonical checkpoint-domain admission
+
+Code PR2060 is admitted at 539f48e31e6680b61f6873e222eb7dc78260faed. Eleven selected PR and four
+selected canonical workflows passed; actual C/genuineS/M reports and original
+Windows/Ubuntu source HTTP artifacts agree. Evidence: 41dda3f1cd951656d2e1158b338a5648e430997a
+integration/nomacro-science91/AUDIT/SCIENCE91_CODE_ADMISSION_RAW_V1.zip
+SHA256 4079bad6234df03bc370c57c847b9915a71608fa33cb4b66da660ae5d480c9f1.
+
+This one early guard aligns the existing minimum of two thermal cells. It does
+not establish a supported/default B1 numerical defect. The original one-cell
+component failures remain failures. All45 actual90 physical dependencies and
+all290 default compile inputs remain literal; the gate is outside both closures.
+The already admitted bounded90 energy/rollback proof is reused without executing
+a closed source/science owner. Whole-SWAP/historical equivalence is NOT_QUALIFIED.
+The root task remains active and SWTILL1/SWBOTB9 remains excluded.
+
+The following sealed-candidate recovery is historical source navigation.
+
+---
+
 # SCIENCE91 sealed-candidate recovery
 
 Current source admission is pending. The separate native branch source is
