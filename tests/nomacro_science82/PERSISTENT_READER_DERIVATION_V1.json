@@ -1,0 +1,59 @@
+{
+  "parent": "5e73902dc0a3c9b8570c949aa6fad6d11cd4d9eb",
+  "original_path": "tests/nomacro_science82/read_pilot82.py",
+  "replacements": [
+    {
+      "old": "from tests.nomacro_science82.build_pilot82 import scope,R",
+      "new": "from tests.nomacro_science82.build_persistent82 import scope,R"
+    },
+    {
+      "old": " assert b['status']=='BUILDING_PILOT82'\n assert producer=='1ffdc7f5716ba5db75b6c0871c72178b4910a022'\n refusal=json.loads((R/'integration/nomacro-science82/PILOT_V2_POSTPROCESS_REFUSAL_V1.json').read_bytes())\n assert H((directory/'BUILD.json').read_bytes())==refusal['original_BUILD_sha256']\n assert refusal['actual_model_returncode']==0 and refusal['committed_intervals']==1 and refusal['compiler_or_model_reruns']==0\n",
+      "new": " assert b['status']=='LOCAL82_PERSISTENT_MELT_FEEDBACK_EXECUTED_INDEPENDENT_READ_PENDING'\n"
+    },
+    {
+      "old": "b['actual_model_processes']==1 and b['committed_intervals']==1",
+      "new": "b['actual_model_processes']==2 and b['committed_intervals']==4"
+    },
+    {
+      "old": "assert set(hot)=={1}",
+      "new": "assert set(hot)=={1,2,3}"
+    },
+    {
+      "old": "for mode,steps in [('hot',[1])]:",
+      "new": "for mode,steps in [('hot',[1,2,3]),('cold2',[2])]:"
+    },
+    {
+      "old": "    assert r['ACTUAL_MELT_COUPLING']==['2','2','2']\n    trace=binary64(r['MELT_ITERATION_2'][1:]);assert len(trace)==4 and trace[0]<0\n    assert trace[3]==face[0]\n    limit('actual_fixed_flux_legacy_sign_conversion',face[0]+10*trace[1]*trace[0],ML/16)\n    limit('shared_melt_mass_error',quads(r['MELT_MASS_INTERFACE'])[0],ML/16)\n",
+      "new": "    coupled=list(map(int,r['ACTUAL_MELT_COUPLING']));assert len(coupled)==3 and 1<=coupled[0]<=16 and coupled[0]==coupled[1]==coupled[2]\n    actual_rate,actual_dt=row('MELT_FINAL_RATE_DURATION',2);assert actual_rate<0 and actual_dt==seconds/86400\n    limit('actual_fixed_flux_legacy_sign_conversion',face[0]+10*actual_dt*actual_rate,ML/16)\n    limit('shared_melt_mass_error',quads(r['MELT_MASS_INTERFACE'])[0],ML/16)\n"
+    },
+    {
+      "old": "assert skin==0 and skin0[2]<0",
+      "new": "assert skin==0 and skin0[2]<=0"
+    },
+    {
+      "old": "r['ACTUAL_ONE_NEWTON_OUTCOME']==['8013','2','0']",
+      "new": "r['ACTUAL_ONE_NEWTON_OUTCOME']==['8213','2','0']"
+    },
+    {
+      "old": "r['ACTUAL_OUTER_HEAT_REFUSAL']==['8014','6307','1']",
+      "new": "r['ACTUAL_OUTER_HEAT_REFUSAL']==['8214','6307','1']"
+    },
+    {
+      "old": "assert r['ACTIVE_GAS_DONOR_REFUSAL_AND_DIRECT_RETRY']==['8014','6305','6205'] and max(sin[2::3])>0\n     counts['actual_active_gas_donor_refusals']+=1;counts['exact_direct_retry_images']+=1",
+      "new": "assert r['INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE']==['1'] and max(sin[2::3])==0\n     assert r['ACTUAL_OUTER_HEAT_REFUSAL_DIRECT_RETRY_EXACT']==['1'];counts['exact_direct_retry_images']+=1"
+    },
+    {
+      "old": "dict(committed_intervals=1,local_cells=2,cold_native_image_pairs=0,actual_one_Newton_water_refusals=0,actual_outer_heat_refusals=0,actual_active_gas_donor_refusals=0,exact_direct_retry_images=0,stale_refusals=1,forged_refusals=3)",
+      "new": "dict(committed_intervals=4,local_cells=8,cold_native_image_pairs=2,actual_one_Newton_water_refusals=1,actual_outer_heat_refusals=1,actual_active_gas_donor_refusals=0,exact_direct_retry_images=1,stale_refusals=4,forged_refusals=12)"
+    },
+    {
+      "old": "BOUNDED82_ONE_INTERVAL_MELT_DELIVERY_INDEPENDENT_LOCAL_AND_GLOBAL_READ_PASS",
+      "new": "BOUNDED82_PERSISTENT_MELT_DELIVERY_INDEPENDENT_LOCAL_GLOBAL_COLD_AND_REFUSAL_RETRY_READ_PASS"
+    },
+    {
+      "old": "persistent_rollback_qualified=False",
+      "new": "bounded_own_accepted_state_refusal_retry_and_cold_qualified=True"
+    }
+  ],
+  "new_sha256": "9f7406f7b56cd0dd6e08f2c0a3654021693a487773e7199e94d0bcf0c6a6b66d"
+}

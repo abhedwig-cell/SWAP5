@@ -1,0 +1,47 @@
+{
+  "original_path": "tests/nomacro_science82/build_persistent82.py",
+  "original_sha256": "23b204caaf7091534b928fa1374d83d21e3755f61ebf6019681592676d5d23f7",
+  "replacements": [
+    {
+      "old": "import argparse,json,os,subprocess,sys,time",
+      "new": "import argparse,json,os,shutil,subprocess,sys,time"
+    },
+    {
+      "old": "R=Path(__file__).resolve().parents[2];BASE='787544cc71ae84fafadbf683a64153c9a007454a'\nTARGET='tests/nomacro_science82/phase_delivery_persistent82.f90'\nPIN=dict(data='c187cdced33ffc1e5c417e8a372d0f18424ca765',path='integration/nomacro-science81/RAW/SCIENCE81_COMPLETE_LOCAL_POINT_FAMILY_COLD_LIQUID_SKIN_ENERGY_AND_PRESERVATION_V1.zip',sha256='0e9a151fae816dbdf40a0b9b76a2a65147af793a0c56fa3ba44c2ee0ea4b0455')\nSHARED=['src/solver/mod_b110_dynamic_top_boundary_provider.f90','src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90','src/adapter/mod_reference_richards_legacy_binding.f90','src/adapter/mod_reference_water_energy_observer66.f90','src/process/mod_surface_port_energy71.f90','src/process/mod_surface_gas_energy63.f90']\n\ndef scope():\n actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')\n delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science82/','integration/nomacro-science82/')) or p=='.github/workflows/nomacro-science82.yml' for p in delta),delta\n d=json.loads(git('show',actor+':tests/nomacro_science82/PERSISTENT_FIXTURE_DERIVATION_V1.json'))\n body=git('show',d['parent']+':'+d['original_path']).decode();assert H(body.encode())==d['original_sha256']\n for row in d['replacements']:assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])\n assert H(body.encode())==d['new_sha256'] and body.encode()==git('show',actor+':'+TARGET)\n return actor\n\n",
+      "new": "from tests.nomacro_science82.build_persistent82 import R,TARGET,SHARED,scope\nfrom tests.nomacro_science82.native_cache82 import OriginalNative81Cache,PRODUCER\n\n"
+    },
+    {
+      "old": "SELECT_PERSISTENT_V1.json",
+      "new": "SELECT_NATIVE82.json"
+    },
+    {
+      "old": "ar=RetainedArchive(PIN);prefix='coupled-'+opt+'/';old=json.loads(ar.read(prefix+'BUILD.json'));oldpaths=list(old['source_sha256'])",
+      "new": "ar=OriginalNative81Cache(opt);prefix='';old=json.loads(ar.read('BUILD.json'));oldpaths=list(old['source_sha256'])"
+    },
+    {
+      "old": "assert old['actual_source']=='696d19ffcc5460c108d85a9402adacebff3ea989' and old['actual_compiles']==1 and old['actual_model_processes']==4",
+      "new": "assert old['actual_source']==PRODUCER and old['actual_compiles']==7 and old['actual_model_processes']==4"
+    },
+    {
+      "old": "j=SHARED.index(path);leaf='cached-point'+str(j)+'.o' if j<4 else 'cached-shared'+str(j-3)+'.o'",
+      "new": "leaf='new'+str(SHARED.index(path))+'.o'"
+    },
+    {
+      "old": "fc=Path('C:/msys64/ucrt64/bin/gfortran.exe')",
+      "new": "fc=Path(shutil.which('gfortran')).resolve()"
+    },
+    {
+      "old": "retained_current_local81=PIN",
+      "new": "retained_current_native81=ar.pin,native_actor=True"
+    },
+    {
+      "old": "assert output.is_dir() and not list(output.iterdir())",
+      "new": "assert not output.exists();output.mkdir()"
+    },
+    {
+      "old": " report.update(status='LOCAL82_PERSISTENT_MELT_FEEDBACK_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "new": " (output/'COMPILER_INPUT_CUSTODY82.json').write_text(json.dumps(dict(original81=dict(pin=ar.pin,exact_read_members=ar.read_rows)),indent=2)+'\\n')\n report.update(status='LOCAL82_PERSISTENT_MELT_FEEDBACK_EXECUTED_INDEPENDENT_READ_PENDING'"
+    }
+  ],
+  "new_sha256": "3fab56eeb6d72554db53fa73d3384e38f9253de4854e05c1198ee46f440b6b8b"
+}
