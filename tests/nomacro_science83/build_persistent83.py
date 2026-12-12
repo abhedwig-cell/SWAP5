@@ -9,7 +9,7 @@ SHARED=['src/solver/mod_b110_dynamic_top_boundary_provider.f90','src/adapter/mod
 
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
- delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science83/','integration/nomacro-science83/')) for p in delta),delta
+ delta=git('diff','--name-only',BASE,actor).decode().splitlines();assert all(p.startswith(('tests/nomacro_science83/','integration/nomacro-science83/')) or p=='.github/workflows/nomacro-science83.yml' for p in delta),delta
  d=json.loads(git('show',actor+':tests/nomacro_science83/PERSISTENT_FIXTURE_DERIVATION_V1.json'));assert d['parent']=='6ebce729bdc102377575af79a4be2db473cf263b'
  body=git('show',d['parent']+':'+d['original_path']).decode();assert H(body.encode())==d['original_sha256']
  for row in d['replacements']:assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])
