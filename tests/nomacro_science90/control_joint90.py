@@ -24,7 +24,7 @@ def reseal(w):w[-1]=reader.checksum(w[:-1]);return pack(w)
 def main(directory,output):
  actor=git('rev-parse','HEAD').decode().strip();original=reader.physical.inventory(directory)
  with contextlib.redirect_stdout(io.StringIO()):baseline=reader.main(directory,None)
- b=json.loads((directory/'BUILD.json').read_bytes());bindings=json.loads(git('show',reader.BASE+':tests/nomacro_science89/ROOT_PACKET_BINDINGS_V1.json'));roots=reader.RetainedRoots89('local-'+b['optimization'],bindings)
+ b=json.loads((directory/'BUILD.json').read_bytes());bindings=json.loads(git('show',reader.BASE+':tests/nomacro_science89/ROOT_PACKET_BINDINGS_V1.json'));roots=reader.RetainedRoots89(b.get('input_context','local-'+b['optimization']),bindings)
  folder=directory/'frozen-hot';row=reader.parse90((directory/'frozen_hot.stdout').read_bytes(),'hot')[1];case=roots.case(0);case['row']=row
  before=(folder/'step1-before.bin').read_bytes();after=(folder/'step1-accepted.bin').read_bytes();reqraw=(folder/'step1-leaf-request.bin').read_bytes();resraw=(folder/'step1-leaf-result.bin').read_bytes();req=reader.physical.request(reqraw);res=reader.physical.result(resraw);refused=[]
  def reject(label,fn):
