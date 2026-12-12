@@ -1,7 +1,34 @@
-# SCIENCE79 cold liquid evaporation temporal qualification
+# SCIENCE79 recovery and qualification boundary
 
-Baseline50c2693711e14488205f88f93e28627817008147. Local producer06f48eaf8bfc366468f00af9142627645aeaa30f, corrected independent readerfe051a5cc4e0f684c85084da97653f6ef4c62e12. Original104 new subintervals/optimization pass complete local/global/fixed-origin balances and52 own cold image pairs.208 complete local O0/O2 comparisons exact. Old short coarse is read as data, never re-executed. Every original byte is retained at1d94fa3f4d3d75efb8fb7bd441cdabab507565c1; custody supplies SHA and decoding locators.
+Read the four custody JSON pins. RetainedArchive verifies actual Git ZIP bodies,
+CAS members and external locators. Original whole HTTP ZIPs are retained once;
+original_HTTP_members identifies every nested original member and SHA256.
 
-Original first reader joined-character exposure-label refusals remain failures; parsing accepts exact original joined/separated Fortran forms without a model re-execution.25/36 short and27/36 long empirical max-norm endpoint fields per optimization resolve within preregistered first-order window. Others remain NOT_RESOLVED, including skin and some soil T; no all-field or absolute continuum claim. Original78 own inner refusal proof is reused as data with39 literal physical objects.
+Local: 208 new intervals, 104 own cold-image pairs; all208 O0/O2 full images exact.
+Original native: four build/model steps succeeded, but one original Ubuntu O2
+clock-reader job failed. That failure stays failure. Four later read-only CI
+jobs qualify exactly those unchanged models, with zero compilers/models rerun.
+First Windows read-only audit-wrapper failures remain failures as well.
 
-Next four native actors: one new fixture compile,39 original78 same-host/compiler objects,104 new subintervals each and own cold continuation. No SRC/app/reference/old owner changes. Whole energy/historical equivalence, original ice-dependent transport/general runtime/universal rollback remain NOT_QUALIFIED; no default B1 heat defect or repair. Root stays active and excluded tillage/bottom9 pair zero selections.
+New short/long subintervals retain every local and fixed-origin global energy,
+liquid/ice/gas and empty-skin evaporation balance at unchanged EL=1e-5 J/m2,
+ML=1e-12 kg/m2 and EL/1024 primitive limits.52 own cold-image pairs per actor
+remain exact. Earlier actual Newton/heat/gas rollback proof is read unchanged
+from SCIENCE78; no universal private rollback qualification is implied.
+
+At equal macro endpoints25/36 short and27/36 long field comparisons resolve
+empirical first-order trends. Eleven/nine stay NOT_RESOLVED; no absolute
+continuum certificate or all-field temporal qualification. Of1248 native full
+image comparisons1164 are exact;84 retain typed intermediate-clock and
+cumulative-integral differences. Physical endpoint fields match. Macro clocks
+are exact; intermediate targets accept only explicitly derived exact separate
+or single-rounded arithmetic values. No clock/physical tolerance was relaxed.
+Root CRLF and Linux LF raw report hashes remain distinct; parsed scientific
+values and LF-normalized balance bytes match and each temporal report names
+its own raw balance hash.
+
+All prior SRC/app/reference and default290 files remain literal. No original B1
+heat defect is established or repaired. Whole-SWAP energy/scientific equivalence,
+original frozen material transport and general runtime robustness remain
+NOT_QUALIFIED. Original71 Windows O2 runtime failure remains unresolved.
+SWTILL=1 with SWBOTB=9 remains excluded, actual selections0. Root task active.
