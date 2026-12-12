@@ -40,6 +40,7 @@ def main(directory,output):
  mutate('failed_B_gross_sources_leaked',['failed-B.bin'],4+failfields.index('gross_surface_available'),[1])
  mutate('failed_B_surface_packet_leaked',['failed-B.bin'],4+failfields.index('surface_ready'),[1])
  mutate('failed_B_gross_source_value_leaked',['failed-B.bin'],failed64['cleared_gross_rates'],[word64(.1)])
+ mutate('failed_B_point_binding_unready',['failed-B.bin'],4+failfields.index('point_ready'),[0])
  assert len(cases)==47 and len({k for k,v in cases})==47
 
  refused=[]
