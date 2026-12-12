@@ -49,5 +49,23 @@
   "reused_unchanged_objects_per_opt": 9,
   "actual_links_per_opt": 2,
   "actual_scalar_processes_per_opt": 2,
-  "new_water_model_executions": 0
+  "new_water_model_executions": 0,
+  "additional_domain_component": {
+    "fixture": "tests/nomacro_science81/scalar_domain_guard81.f90",
+    "positive": "exact inclusive material minimum -20 C",
+    "negative": [
+      "next representable value below material minimum",
+      "NaN",
+      "positive infinity",
+      "negative infinity",
+      "old warm entry at material minimum"
+    ],
+    "same_material_policy": true,
+    "exact_direct_retry": true,
+    "per_opt_compiles": 1,
+    "per_opt_links": 1,
+    "per_opt_component_processes": 1,
+    "water_model_executions": 0,
+    "full_soil_heat_model_executions": 0
+  }
 }
