@@ -1,5 +1,5 @@
 """Bounded before/after thermal checkpoint domain probe; no physical model steps."""
-import argparse,json,os,shutil,struct,subprocess,sys
+import argparse,gzip,json,os,shutil,struct,subprocess,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import H,git,RetainedArchive
@@ -18,8 +18,11 @@ def build(out,opt):
  def compile(name):
   q=subprocess.run([str(fc),*flags,'-c',name],cwd=out,capture_output=True);(out/(name+'.compile.stdout')).write_bytes(q.stdout);(out/(name+'.compile.stderr')).write_bytes(q.stderr);assert q.returncode==0,(name,q.stderr.decode(errors='replace'));report['actual_compiles']+=1
  for n in ['arrays_selected.f90','variables.f90','declarations.f90','baseline_gate91.f90','driver91.f90']:compile(n)
- baseline_mod=(out/'hybrid_output_thermal_domain.mod').read_bytes();compile('current_gate91.f90');assert (out/'hybrid_output_thermal_domain.mod').read_bytes()==baseline_mod,'Public checkpoint interface changed'
- report['fresh_baseline_current_public_mod_bytes_exact']=True;report['public_mod_sha256']=H(baseline_mod)
+ baseline_mod=(out/'hybrid_output_thermal_domain.mod').read_bytes();(out/'BASELINE_PUBLIC_INTERFACE.mod.gz').write_bytes(baseline_mod);compile('current_gate91.f90');current_mod=(out/'hybrid_output_thermal_domain.mod').read_bytes()
+ baseline_text=gzip.decompress(baseline_mod);current_text=gzip.decompress(current_mod)
+ assert baseline_text.splitlines()[0].endswith(b'created from baseline_gate91.f90') and current_text.splitlines()[0].endswith(b'created from current_gate91.f90')
+ assert baseline_text.count(b'baseline_gate91.f90')==1 and baseline_text.replace(b'baseline_gate91.f90',b'current_gate91.f90',1)==current_text,'Public checkpoint interface changed beyond actual source filename'
+ report['fresh_public_mod_interface_exact_after_only_actual_source_filename']=True;report['public_mod_raw_bytes_exact']=baseline_mod==current_mod;report['public_mod_sha256']={'baseline':H(baseline_mod),'current':H(current_mod)}
  exes={}
  for phase in ['baseline','current']:
   exe=out/(phase+('91.exe' if os.name=='nt' else '91'));cmd=[str(fc),*flags,'arrays_selected.o','variables.o','declarations.o','driver91.o',phase+'_gate91.o','-o',str(exe)]
