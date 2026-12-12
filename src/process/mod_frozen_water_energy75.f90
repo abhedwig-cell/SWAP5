@@ -68,8 +68,8 @@ contains
   type(frozen_liquid75_provider_t)::provider
   real(real64),allocatable::t(:),water(:),theta(:),liquid(:),k(:),cap(:),dk(:),check(:)
   real(real128),allocatable::cells(:,:),origins(:,:)
-  real(real128)::exterior(3)
-  real(real64)::time,l,i,total,threshold
+  real(real128)::exterior(3),threshold
+  real(real64)::time,l,i,total
   integer(int64)::generation
   integer::j,code
   logical::ready
