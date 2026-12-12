@@ -200,7 +200,7 @@ contains
          transfer([h,r,i],spread(0_int64,1,3*c%n))))return
   ok=.true.
  end function
- subroutine trial_frozen_surface81(c,s,dt,rain_rate,pond_rain_rate,thermal_forcing,water_policy,heat_policy,out)
+ subroutine trial_frozen_surface81(c,s,dt,rain_rate,pond_evaporation_rate,thermal_forcing,water_policy,heat_policy,out)
   type(frozen_surface81_context_t),target,intent(in)::c
   type(frozen_surface81_state_t),intent(in)::s
   real(real64),intent(in)::dt,rain_rate,pond_evaporation_rate

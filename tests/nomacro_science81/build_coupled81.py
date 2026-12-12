@@ -29,7 +29,14 @@ def main(output,opt,preflight):
  ar=RetainedArchive(PIN);prefix='local-'+opt+'/';old=json.loads(ar.read(prefix+'BUILD.json'));oldpaths=list(old['source_sha256']);reused=[p for p in paths if p not in NEW];assert len(reused)==35
  for p in reused:assert source[p]==old['source_sha256'][p]
  fc=Path('C:/msys64/ucrt64/bin/gfortran.exe');assert H(fc.read_bytes())==old['compiler_sha256'];runtime={n:H((fc.parent/n).read_bytes()) for n in old['adjacent_GNU_runtime_files']};assert runtime==old['adjacent_GNU_runtime_files']
- if preflight:print(json.dumps(dict(status='COUPLED81_LITERAL_35_OBJECTS_AND_FOUR_COMPILES_PREFLIGHT_PASS',actual_source=actor,new_compiles=4,reused_objects=35,links=1,selected_processes=4,compiler_executions=0,model_executions=0)));return
+ first=None
+ if selection.get('reuse_exact_first_successful_shared_compiles'):
+  firstpin=json.loads(git('show',actor+':integration/nomacro-science81/FIRST_COUPLED_COMPILER_REFUSAL_CUSTODY_V1.json'));first=RetainedArchive(firstpin);firstprefix='first-'+opt+'/'
+  partial=json.loads(first.read(firstprefix+'BUILD.json'))
+  assert partial['status']=='FAILED_OR_CENSORED_compile3' and [e['returncode'] for e in partial['events']]==[0,0,0,1]
+  assert partial['actual_links']==partial['actual_model_processes']==0 and partial['compiler_sha256']==old['compiler_sha256'] and partial['adjacent_GNU_runtime_files']==runtime and partial['flags']==old['flags']
+  assert all(source[p]==partial['source_sha256'][p] for p in NEW[:3])
+ if preflight:print(json.dumps(dict(status='COUPLED81_EXACT_SOURCE_AND_COMPILER_PRODUCTS_PREFLIGHT_PASS',actual_source=actor,new_compiles=1 if first else 4,reused_objects=35,reused_successful_shared_compiles=3 if first else 0,links=1,selected_processes=4,compiler_executions=0,model_executions=0)));return
  assert output.is_dir() and not list(output.iterdir())
  flags=old['flags'];report=dict(status='BUILDING_COUPLED81',actual_source=actor,optimization=opt,source_sha256=source,compiler_sha256=old['compiler_sha256'],adjacent_GNU_runtime_files=runtime,flags=flags,retained_local78_pin=PIN,reused_objects={},original_modules={},events=[],actual_compiles=0,actual_links=0,actual_model_processes=0,committed_intervals=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def flush():(output/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -39,6 +46,13 @@ def main(output,opt,preflight):
  for name in ar.manifest['files']:
   if name.startswith(prefix) and name.endswith(('.mod','.smod')):
    b=ar.read(name);target=output/Path(name).name;target.write_bytes(b);report['original_modules'][target.name]=dict(member=name,sha256=H(b))
+ if first:
+  report['reused_successful_shared_compiles']={};report['first_compiler_refusal_pin']=firstpin
+  for j,p in enumerate(NEW[:3]):
+   name=firstprefix+'new'+str(j)+'.o';b=first.read(name);target=output/('new'+str(j)+'.o');target.write_bytes(b)
+   report['reused_successful_shared_compiles'][p]=dict(member=name,sha256=H(b),actual_original_producer=partial['actual_source'],original_overall_build_role='COMPILER_FIXTURE_FAILURE_NOT_SCIENTIFIC_PASS')
+  for leaf in ['mod_reference_water_energy_observer66.mod','mod_surface_port_energy71.mod','mod_surface_gas_energy63.mod']:
+   name=firstprefix+leaf;b=first.read(name);(output/leaf).write_bytes(b);report.setdefault('reused_shared_module_files',{})[leaf]=dict(member=name,sha256=H(b))
  env={**os.environ,'PATH':str(fc.parent)+os.pathsep+os.environ.get('PATH',''),'OMP_NUM_THREADS':'1','OMP_DYNAMIC':'false'}
  def run(argv,label,cwd):
   flush();start=time.monotonic()
@@ -49,6 +63,7 @@ def main(output,opt,preflight):
   flush();assert event['returncode']==0,event
  for j,p in enumerate(NEW):
   assert (R/p).read_bytes().replace(b'\r\n',b'\n')==git('show',actor+':'+p)
+  if first and j<3:objects.append(output/('new'+str(j)+'.o'));continue
   obj=output/('new'+str(j)+'.o');report['actual_compiles']+=1;run([fc,*flags,'-J'+str(output),'-I'+str(output),'-c',R/p,'-o',obj],'compile'+str(j),output);objects.append(obj)
  exe=output/'coupled_surface81.exe';report['actual_links']=1;run([fc,*flags,*objects,'-o',exe],'link',output);report['executable_sha256']=H(exe.read_bytes())
  for scenario in ['frozen','mixed']:

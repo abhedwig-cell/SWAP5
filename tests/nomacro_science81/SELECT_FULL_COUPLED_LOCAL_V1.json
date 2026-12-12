@@ -41,7 +41,7 @@
     "src/process/mod_surface_port_energy71.f90": "fc544b179ab1c9576685bc5042259b4295ba97eb388ec2e5fd4aba6c50286cf4",
     "src/process/mod_surface_gas_energy63.f90": "1bbdf501b7a446ba95e26263216da6722f266ee8a50a0f3e89864c6b3cbbaaac",
     "src/legacy/b1_10_port/headcalc.f90": "dfcafb3c01c603f2d5c92e6e8d91a8b5de8fa5f84c9daa53f041058f29f61168",
-    "tests/nomacro_science81/coupled_driver81.f90": "27340fdcc143121da13baad8c842325f77270e1eb2d60559d97567331f855bc1"
+    "tests/nomacro_science81/coupled_driver81.f90": "d899a70a76abf55cf3ae80f5ea8d46733dff3b4612825e91dba7add92b71ad76"
   },
   "A_reused": [
     "literal Reference and dynamic top boundary",
@@ -75,5 +75,12 @@
   "hydraulic_thermal_inventory_limit_kg_m2": 6.25e-14,
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "reuse_exact_first_successful_shared_compiles": true,
+  "initial_compiler_invocations_per_opt": 4,
+  "initial_compiler_failure_role": "Original fixture dummy-argument naming error, no link/model",
+  "retry_actual_compiles_per_opt": 1,
+  "retry_reused_shared_compiles_per_opt": 3,
+  "retry_shared_source_compiler_runtime_flags_exact": true,
+  "first_failure_retained_data": "38815f20b637f4b46bdabed72913340df929e8d5"
 }

@@ -1,14 +1,14 @@
 {
   "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
   "new_path": "tests/nomacro_science81/coupled_driver81.f90",
-  "new_sha256": "27340fdcc143121da13baad8c842325f77270e1eb2d60559d97567331f855bc1",
+  "new_sha256": "d899a70a76abf55cf3ae80f5ea8d46733dff3b4612825e91dba7add92b71ad76",
   "join_separator": "\n",
   "parts": [
     {
       "part": "module",
       "original_path": "src/process/mod_frozen_bare_evaporation_energy78.f90",
       "original_sha256": "d465298f3f44e9b9be835b091704fbe8adbfd50befd76780d24010fd313354d3",
-      "new_part_sha256": "5402b53cc6c852f7328fa5f1d2fe53cffe518ff6e5d39439abda8af056cf16bb",
+      "new_part_sha256": "0259940f192570a8212d306a57e7361470a7d5ffb0d41268e00a90a0c42ebc72",
       "replacements": [
         {
           "old": "mod_frozen_bare_evaporation_energy78",
@@ -136,14 +136,14 @@
           "count": 1
         },
         {
-          "old": "subroutine trial_frozen_surface81(c,s,dt,evaporation_rate,thermal_forcing,water_policy,heat_policy,out)",
-          "new": "subroutine trial_frozen_surface81(c,s,dt,rain_rate,pond_evaporation_rate,thermal_forcing,water_policy,heat_policy,out)",
-          "count": 1
-        },
-        {
           "old": "evaporation_rate",
           "new": "rain_rate",
           "count": 5
+        },
+        {
+          "old": "subroutine trial_frozen_surface81(c,s,dt,rain_rate,thermal_forcing,water_policy,heat_policy,out)",
+          "new": "subroutine trial_frozen_surface81(c,s,dt,rain_rate,pond_evaporation_rate,thermal_forcing,water_policy,heat_policy,out)",
+          "count": 1
         },
         {
           "old": "real(real64),intent(in)::dt,rain_rate",
