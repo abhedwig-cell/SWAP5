@@ -1,11 +1,11 @@
 """Composed current finite-canopy callback/private/energy owner; pure readers."""
 import argparse,json,re,sys
 from pathlib import Path
-R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
+R=Path(__file__).resolve().parents[2];sys.path[:]=[str(R)]+[p for p in sys.path if Path(p or '.').resolve()!=Path(__file__).resolve().parent and Path(p or '.').resolve()!=R]
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science108.current_scope import check,tree,META,expected_custody
 from tests.nomacro_science108.evidence import previous107,selected
-SEAL='b45248c1c25bd606fc0508baaac59076aafb0da9'
+SEAL='PENDING'
 
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual current108 source before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
