@@ -58,8 +58,12 @@ No production source change is selected absent a demonstrated defect.
 
 After the original read-only four-context books pass, test the current public
 Energy16 route with its explicit energy-cell-stock-v1 water acceptance. Reuse
-the exact retained ENERGY16 bare-soil case and forcing without new physical
-parameters. This differs from the original observations in current public
+the retained ENERGY16 bare-soil case and forcing without new physical
+parameters. The exact original case first fails the strict-policy domain gate
+because SWDRA=1; preserve that preflight refusal with zero models/compilers.
+Explicitly select SWDRA=0 for a manufactured no-drainage composition; retain
+original and changed input hashes. Do not claim unchanged case equivalence.
+This differs from the original observations in current public
 runtime, stricter water acceptance, compiler context and later optional query
 interfaces. The old native binaries do not qualify those changes.
 
