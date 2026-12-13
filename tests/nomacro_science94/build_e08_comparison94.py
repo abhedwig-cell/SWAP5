@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest()
 def build(original,out,opt):
  head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain'],cwd=R);assert out.is_dir() and not any(out.iterdir())
  old=json.loads((original/'BUILD94.json').read_bytes());assert old['actual_source']=='d11cc1298e1dc827cdc09b6e2618dca89331186c' and old['actual_original_thermal_steps']==4
- sources=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','tests/nomacro_science94/compare_e08_closed94.f90'];units={s:(R/s).read_bytes() for s in sources}
+ sources=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','tests/nomacro_science94/compare_e08_closed94.f90'];units={s:subprocess.check_output(['git','show',head+':'+s],cwd=R) for s in sources}
  for src in sources[:3]:assert units[src]==subprocess.check_output(['git','show','20ceb67b57c3a37603d55e86490bfce40c3b9fd2:'+src],cwd=R)
  inputs=out/'actual-original-inputs';inputs.mkdir();bindings={}
  for name,row in old['raw_results'].items():
