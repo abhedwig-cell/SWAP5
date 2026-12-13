@@ -29,6 +29,13 @@
       "source": "d5bf024b525",
       "reason": "Prospective generated reader stock syntax error before any model or independent read; corrected in7c313f120d4",
       "scientific_PASS": false
+    },
+    {
+      "source": "05c219d01b3",
+      "output": "bare-O0-public-v1",
+      "reason": "Selected model/full-cold and independent energy already PASS; added preservation reader requested nonexistent E22-style native_magic field in E16 binding; original E16 complete energy_model dictionaries are exactly equal",
+      "fix": "Compare actual full original E16 energy_model contract; read existing outputs without replay",
+      "scientific_PASS": false
     }
   ]
 }
