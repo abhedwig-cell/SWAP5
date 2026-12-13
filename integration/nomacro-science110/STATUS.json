@@ -1,14 +1,14 @@
 {
   "work_unit": "NONMACRO_SCIENCE110",
   "baseline": "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
-  "stage": "SIX_LOCAL_PROFILES_RETAINED_NATIVE_ORCHESTRATION_IMPLEMENTED_NOT_YET_SELECTED",
+  "stage": "SIX_LOCAL_AND_SIX_WINDOWS_PRODUCER_PROFILES_PASS_UBUNTU_O0_PARTIAL_RETAINED_CONTINUATION_IMPLEMENTED",
   "implemented": true,
   "persisted": true,
   "tested": true,
   "qualified": false,
   "canonical_admitted": false,
   "recovery_point": "integration/nomacro-science110/CONTRACT.md",
-  "next_action": "Persist source and exact native selection; pure preflight then run original native Windows/Ubuntu and read original HTTP bytes through terminal status",
+  "next_action": "Select only exact Ubuntu continuation: restore executable metadata, inherit completed O0 Braden/Gash and private drivers, run missing bare public and O2; then independent original HTTP reads and actual C/S/M admission",
   "three_judgments": {
     "functional_release": "PRIOR_PRACTICAL_RELEASE06_DOMAINS_UNCHANGED",
     "bounded_science": "INHERITED108_109_UNCHANGED_NEW110_NOT_QUALIFIED",
@@ -68,5 +68,71 @@
   },
   "bare_allocated_table_private_restore_O0_O2": true,
   "native110_implemented": true,
-  "native110_tested": false
+  "native110_tested": false,
+  "windows_producer_six_profiles_pass": true,
+  "windows_original_custody": {
+    "data": "b4966347ab3b78c340290937ab85c6d8f4956258",
+    "ref": "refs/heads/codex/nomacro-science110-windows-original-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_WINDOWS_ORIGINAL_CUSTODY_V1.json",
+    "sha256": "467b48c600d82e468682474afde8dd657e0be6674188bd3b2c0b1bed18b4815e",
+    "bytes": 108144656,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "1a5de15b457da4413db63c4aa2618109587d45b1668127c4444ad193a9ea819f",
+        "blob": "db9465fb344615e57d89012f8a91b33004ad7f58"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part001",
+        "bytes": 33554432,
+        "sha256": "e8a6f61f354927a64b80b125ef89b47c8e6bf915ea31e97fe7bf5598075c0b84",
+        "blob": "f18575de97c41af3a389b2572707f6891c72c862"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part002",
+        "bytes": 33554432,
+        "sha256": "1315f5c8b60f4d066cceb08be392b14b297fc75f5a7127f0ad1ba39a0f0a27b9",
+        "blob": "917af15367e3e9348e8881b955f588624ee30b73"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part003",
+        "bytes": 7481360,
+        "sha256": "b69f46cda1cdd4d8b8ac8d1c1be63834f7fe3ef3a1bc5e9c8e446ef643373827",
+        "blob": "69e7c745a7594a57c050bffb03d8bd281cb39605"
+      }
+    ],
+    "all_actual_git_parts_and_ZIP_members_readback": true,
+    "original_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+    "original_HTTP_artifact": 16697938770,
+    "regular_members": 3803
+  },
+  "ubuntu_original_partial_custody": {
+    "data": "455b3f755c4034992195c39d614548c04e267304",
+    "ref": "refs/heads/codex/nomacro-science110-ubuntu-original-partial-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_CUSTODY_V1.json",
+    "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+    "bytes": 55250799,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "d6607fcdfec32135981fa12b6aa89b138415d513292350303863eda0912ebbab",
+        "blob": "bb8b051a4828f0857c52fa4e89f031f8bdca05c5"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part001",
+        "bytes": 21696367,
+        "sha256": "cc1b9ce3ffdf1b0e9d447202494eaef55e6d9e3f7dbccbbf3f890b4025f07a7b",
+        "blob": "bda12cb5e832364d4f9843c30ac96f0157a71b0b"
+      }
+    ],
+    "all_actual_git_parts_and_ZIP_members_readback": true,
+    "original_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+    "original_HTTP_artifact": 16698586742,
+    "regular_members": 2309
+  },
+  "native110_qualified": false,
+  "native110_continuation_implemented": true,
+  "native110_continuation_tested": false
 }

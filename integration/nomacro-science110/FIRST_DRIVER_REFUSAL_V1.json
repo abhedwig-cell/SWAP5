@@ -50,6 +50,21 @@
       "compiler_executions": 0,
       "model_executions": 0,
       "scientific_PASS": false
+    },
+    {
+      "source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "run": 49167699819,
+      "job": 151250972515,
+      "reason": "Ubuntu O0 Braden/Gash full-cold and all allocated private drivers passed; restored original104 parent day_kernel was byte-exact but ZIP default mode0644 caused PermissionError before bare public kernel launch; O2 not reached",
+      "fix": "Restore user-execute bit only on SHA-validated known cached ELF executables; reuse all completed O0 proof and binaries; continue only missing Ubuntu profiles; Windows6contexts retained without replay",
+      "scientific_PASS": false,
+      "original_windows_job_separate_success": 151250972228,
+      "original_partial_ubuntu_HTTP": 16698586742,
+      "original_full_windows_HTTP": 16697938770
+    },
+    {
+      "reason": "Original FETCH_NATIVE110 custody V1 copied overall run failure into artifact role; actual API and original NATIVE110 reports show Windows complete positive, Ubuntu partial failure; V1 retained and V2 host-role correction explicit",
+      "scientific_PASS": false
     }
   ]
 }

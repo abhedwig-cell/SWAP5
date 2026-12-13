@@ -72,3 +72,32 @@ Their nested original current-host provider-build/provider and O0/O2 parent
 bytes can avoid new original-provider/parent compiles if all bindings match.
 Do not relabel original BUILD producers. New orchestration/reader code is next;
 no remote SCIENCE110 job exists yet. Root remains ACTIVE.
+
+
+Actual native producer a501a6b4058ee86a3e93c0fef745bdf70bba7505, run49167699819:
+Windows151250972228 completes all6profiles. Original HTTP16697938770 is exact
+108144656bytes in four numbered Git parts on WINDOWS_ORIGINAL_CUSTODY_V1.json;
+3803regular members reread. Ubuntu151250972515 preserves positive O0 Braden/Gash
+public full/cold and bare allocated private driver, then kernel launch fails:
+original104 day_kernel restored from ZIP at0644. Exact partial HTTP16698586742
+55250799bytes in two Git parts on UBUNTU_PARTIAL_CUSTODY_V1.json,2309members.
+No physical/model bytes require change. New continuation restores only known
+SHA-validated ELF execute bits. Original failed report/bare launch folder remains
+unchanged, with missing public/O2 performed in new output. Passed model periods
+must not be replayed. New workflow selects Ubuntu only via its own selector;
+old SELECT_NATIVE110 is left literal so Windows is not triggered again.
+
+New continuation sources are persisted before selection. The original source
+app/src/reference trees must stay byte-identical to a501 across continuation.
+The current native source consumer may compose original a501 O0 proof with new
+remaining producer bytes; do not rewrite old BUILD source IDs or sealed owners.
+Need pure preflight, actual Ubuntu continuation and then independent original
+native HTTP cell/reference/energy reads, preservation/admission controls.
+
+Additional unchanged soil auditor tests/nomacro_energy08/audit.py already read
+7688 local selected Braden/Gash full/cold frames,15376referencecalls. Max soil
+T error1.991612410020245563e-14K, fixed1e-10; max cell2.115628038763219431e-13J/cm2.
+Clock, actual state joins, all reported ledgers and soil fixed-origin books pass.
+LOCAL110_CELL_REFERENCE_V1.json and source reader script currently in110audit;
+include them once centrally before releasing audit. Whole SWAP energy/global
+historical equivalence/default B1 promotion remain NQ/unselected. Root ACTIVE.
