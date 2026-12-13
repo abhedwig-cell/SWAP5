@@ -1,8 +1,9 @@
 {
   "work_unit": "SCIENCE110_CURRENT_WARM_NATIVE",
   "baseline": "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
-  "qualified_parent": "71238f35fba21c665c80f1778ca1d6d0a26a856d",
+  "qualified_parent": "6aefab25309b0e230c58eb99d5025d5648ea34a6",
   "fetch_refs": [
+    "6aefab25309b0e230c58eb99d5025d5648ea34a6",
     "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
     "71238f35fba21c665c80f1778ca1d6d0a26a856d",
     "7f1bb9523ab89102c452606b7982ed3c983c1599",
@@ -15,7 +16,7 @@
     "bbbedeb4dff088f30931bf3e71029712f0ed28b9"
   ],
   "source_sha256": {
-    ".github/workflows/nomacro-science110.yml": "247b4301ed9ab1c94bea5e1afa8dbb03e5b7718bca8dcef8ae23ab1b0aedb040",
+    ".github/workflows/nomacro-science110.yml": "a02df718d1ce217d9d9a4707493cadb4d2bdd87d7bcfa0a98e230f6c4f1892e7",
     "app/soil_energy08/original_surface16.f90": "8c6764b31f2cfdb94cc8eb9aa9139b13d773a6cdc0a373bc0758b6cd6132a8c2",
     "app/soil_energy08/packet.f90": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e",
     "app/soil_energy105/backend.py": "c19b151079b9d817688d996bcd481fcfe069c4068a627f7a1eaa3ebaaaa4563e",
@@ -30,7 +31,7 @@
     "app/soil_energy22/original_surface.f90": "63e0a33d1ab586ddbdbb90b5e168fe2814f698da74271fc3c98eb29f87e480db",
     "app/soil_energy22/render.py": "e074286182ad1fe44f5699aceab604f083a5d809c3e7b0b833fd272ab34ee722",
     "integration/nomacro-science110/CONTRACT.md": "eabf63c618c4a8cc1824dbecee9aa558b590ee4cacabd57331f0d85a3b4a4d27",
-    "integration/nomacro-science110/FIRST_DRIVER_REFUSAL_V1.json": "68ec9c66bbc6ebf64167f37c86993c2643107f06dfbd08cb21e3ba73a532283c",
+    "integration/nomacro-science110/FIRST_DRIVER_REFUSAL_V1.json": "5bdc96097627f7d194d53c8984fc774a1fcd25e5c03461fea70594e44750ef7b",
     "integration/nomacro-science110/LOCAL_BARE_CUSTODY_V1.json": "36d60b3d06f994addbe4e80318e93353f84b725bd2ec1e2c313fabfc212d19d5",
     "integration/nomacro-science110/LOCAL_BARE_V1.json": "064ab74686c9d449dc42f416b81e182e16644993f15a15b5dee404fca61bb072",
     "integration/nomacro-science110/LOCAL_BRADEN_CUSTODY_V1.json": "e3b31bb4ab4d23c1a5301984f76ddc2e14886d483a4e3867cafe64fcb57431a4",
@@ -65,7 +66,7 @@
     "tests/nomacro_science110/build.py": "60a744722e49e815b0b8906e208fbbb7d67c5dd1ff930ea9b6868bd24b2187bf",
     "tests/nomacro_science110/driver_source.py": "3bab23228e73be7401a521e31dcf53d5825e3a39251e3af18975792fade8addb",
     "tests/nomacro_science110/ledger.py": "480623a653b9b2806f42246140dc7e428ee2cd38f78e57bb46b0c9bf68d4253a",
-    "tests/nomacro_science110/native110.py": "06c91426d0b85172808df0bd49c28e02ffaed27c768c331f7353be496c68cc6a",
+    "tests/nomacro_science110/native110.py": "ce3ae8753c8f9cafb1186b73b8bf009672228a468baf315c198836c7c6af094b",
     "tests/nomacro_science110/native_reuse.py": "ae1e24bbb16e684dcfa12c1446da9bcb38b96f34caaed4d0f927e62ba0db46e8",
     "tests/nomacro_science110/rollback.py": "65b95ed47f8117fb1a7d0faa3660bde241cb730e425c2919117e47a49df7894a"
   },
@@ -111,5 +112,13 @@
   "expected_host_runtime_minutes": 10,
   "whole_SWAP_energy_qualified": false,
   "scientific_equivalence": "NOT_QUALIFIED",
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "original_native_attempts": [
+    {
+      "run": 49167391739,
+      "source": "156eff0ff886bf37d47e443af855a8c2de7c7f90",
+      "role": "ORIGINAL_SPARSE_CHECKOUT_PREFLIGHT_FAILURE_PRESERVED_NOT_QUALIFIED",
+      "actual_compiler_or_model_executions": 0
+    }
+  ]
 }
