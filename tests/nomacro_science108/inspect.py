@@ -77,3 +77,13 @@ def rollback(reader,prefix):
     else:raise AssertionError(('Nondiscriminating34-node active control',label,branch,control))
    books[label+'-'+branch]=dict(book=book,controls=roles)
  return dict(status='CURRENT_PUBLIC108_ACTUAL_BUNDLE_N34_FRESH_PRIVATE_RESTORE_AND_COMPLETE_PREFIX_ENERGY_PASS',contexts=books,complete_private_snapshot_bytes=320392,managed_refusal_private_changed_bytes=0,active_interpretation_refusals=refusals,actual_energy_prefixes=12,model_executions=0,compiler_executions=0)
+
+def witness(reader,prefix,completed):
+ q=json.loads(reader(prefix+'/WITNESS108.json'));prior=json.loads(reader(completed+'/ROLLBACK108.json'));assert q['status']=='CURRENT_PUBLIC108_N34_ORIGINAL_PRIVATE_GAP_WITNESS_WITH_LITERAL_PUBLIC_PRESERVATION_AND_EXACT_RETRY_PASS' and q['neutral_caller_compiles']==q['original_legacy_or_modern_compiles']==q['original_periods_reexecuted']==q['completed_nine_shape_drivers_reexecuted']==0 and q['actual_links']==1 and q['thermal_driver_processes']==3;assert q['reused_neutral_caller_producer']==prior['actual_source'] and H(reader(completed+'/private.o'))==q['reused_caller_sha256'];contexts={}
+ for label,role in q['contexts'].items():
+  base=prefix+'/'+label
+  for name in PUBLIC:
+   raw=reader(base+'/'+name);assert H(raw)==role['all_public_bytes_exact_to_literal_and_selected'][name] and raw==reader(completed+'/literal-original/'+label+'/'+name)==reader(completed+'/selected-private/'+label+'/'+name)
+  before=reader(base+'/PRIVATE_BEFORE.bin');after=reader(base+'/PRIVATE_AFTER_REFUSAL.bin');assert len(before)==len(after)==320392 and before!=after;changed=sum(a!=b for a,b in zip(before[104:],after[104:]));assert changed==role['actual_original_private_payload_changed_bytes']>0 and reader(base+'/PRIVATE_DIRECT.bin')==reader(base+'/PRIVATE_RETRY.bin');assert role['existing_selected_private_restore_proof']==prior['contexts'][label] and prior['contexts'][label]['managed_refusal_private_changed_bytes']==0
+  contexts[label]=dict(actual_original_private_payload_changed_bytes=changed,selected_private_payload_changed_bytes=0,original_and_selected_direct_retry_exact=True,all_public_bytes_exact_to_literal_control=True)
+ return dict(status='CURRENT_PUBLIC108_N34_FRESH_ORIGINAL_PRIVATE_GAP_AND_SELECTED_RESTORE_COUNTEREXAMPLE_READ_PASS',contexts=contexts,model_executions=0,compiler_executions=0,unchanged_completed_drivers_reexecuted=0)
