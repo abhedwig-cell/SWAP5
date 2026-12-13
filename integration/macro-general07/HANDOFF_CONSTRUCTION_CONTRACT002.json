@@ -1,8 +1,0 @@
-{
-  "role": "Minimal witness input-construction repair; not solver or process-law correction",
-  "diagnosis": "Both O0/O2 original attempts are ADMITTED but fail before HeadCalc: five request rejections, no solver execution, unchanged entire native origin. The test omitted mandatory explicit forcing vectors.",
-  "authority": "src/runtime/mod_fmr_serialized_reference_backend.f90 prepare_interval requires root_extraction_sink and subsurface_irrigation_source of n nodes, and drainage_flux_by_level for inactive response-drainage mode. Existing public adapter and original two-cell fixture populate these explicitly.",
-  "repair": "Supply the three exact zero arrays for this predeclared manufactured no-root/no-subsurface-irrigation/no-matrix-drain configuration. Missing data was refused, not converted to zero by production.",
-  "unchanged": ["Material and initial state", "10cm/daypulse and requested intervals", "Macro rapid drainage configuration", "Physical laws and all numerical/mass/time budgets"],
-  "original_refusal_roles_retained": true
-}
