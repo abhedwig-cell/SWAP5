@@ -16,5 +16,7 @@ def scope():
  assert set(current)-set(before)==set(s['source_sha256'])|{SELECT}
  for path,body in blobs(actor,sorted(s['source_sha256'])).items():assert H(body)==s['source_sha256'][path]
  a=RetainedArchive(s['local101_custody']);q=a.manifest['status'];assert q['local_qualified'] and q['physical_controls_refused']==216 and q['actual_model_processes']==12 and q['actual_compiles']==q['actual_links']==2 and q['real_missing_heat_refusals']==12 and q['whole_original_native_endpoint_bytes_exact']
+ for path in ['tests/nomacro_science101/read_heat101.py','tests/nomacro_science101/energy_math101.py']:assert git('show','HEAD:'+path)==git('show',q['actual_independent_reader_source']+':'+path),('Changed independent local energy contract',path)
+ assert git('show','HEAD:tests/nomacro_science101/original_heat_callback101.f90')==git('show',q['actual_model_source']+':tests/nomacro_science101/original_heat_callback101.f90')
  assert s['new_native_compiles_per_context']==s['new_native_links_per_context']==1 and s['new_native_model_processes_per_context']==6 and s['whole_SWAP_energy_qualified'] is False and s['excluded_pair_actual_selections']==0
  assert actor==git('rev-parse','HEAD').decode().strip() and not git('status','--porcelain');return actor,s
