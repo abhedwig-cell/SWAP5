@@ -1,34 +1,32 @@
-# Public energy acceptance recovery
+# Current public energy admission recovery
 
-Workstream: nonmacro migration, scientific energy qualification.
-Work unit: SCIENCE102, branch codex/nomacro-science102-public-energy-acceptance.
-Baseline: canonical5473e9a653f0f7c8e488c60721cc74c32f1d71a8.
-Owning contract: CONTRACT.md. Source implementation is prospective and needs
-real public-interface qualification before any admission or promotion.
+Workstream: nonmacro migration. Unit: SCIENCE102. Baseline: 5473e9a653f0f7c8e488c60721cc74c32f1d71a8.
+Qualified source and pure readers: 4067d64a482b8f358d6c873e12655e70e99a7441.
+Native source actors: be0cc748adf1e4e3e7f5fb61307c7f2afa8c0010 and
+6eee9152b1b3ee8855b206e071d58ce5fa462b78. Actual producer/compile actors
+remain recorded separately; no old owner is projected to this HEAD.
 
-Touched: app/soil_energy08/original_project.py, water_acceptance.py, README.md,
-own tests and integration files. No shared dispatch or production SRC change.
-No parallel CLI, physical gas model, persistent owner or native schema.
+See CONTRACT.md, QUALIFICATION.md and CURRENT_CUSTODY_V1.json. Public energy
+keeps explicit local gas displacement; the added policy is numerical only.
+Full declared sensible books, own complete native cold continuations and
+15250-word public callback rollback pass local/native contexts. Entire coupled
+water/private rollback, whole-crop/system energy and historical equivalence
+remain unqualified. Default B1/general release promotion is unselected.
+SWTILL1/SWBOTB9 has zero actual selections, including negative model cases.
 
-Next: exact retained original95 inputs and separate registered input cache;
-public preflight; persist complete selection and producer; focused actual
-public build then O0/O2 energy/native/rollback checks. Native Windows/Ubuntu
-qualification and composed source/admission reconciliation follow only after
-local gates. Do not execute the sealed science101 owner at this changed HEAD.
+First native run49097025675 remains failed; its completed Windows and Ubuntu
+O0 application proofs are reused. Corrected run49098464713 covers only missing
+Ubuntu work, with exact compiler/runtime/image/provider recovery. Original
+permission and readonly-adapter failures, all16 unequal native pairs,1248 unequal
+sequence frames and16 unpaired frames retain their original roles.
 
-Prior101 exact operational file custody is
-refs/heads/codex/storage-retained/nomacro-science101-operations-20261213,
-620983ccad7e6cd63ffce9077edc3f0ae383618e,
-storage/nomacro-science101/SCIENCE101_OPERATIONAL_AUDIT_20261213.zip,
-SHA256515a0dd39f89fb9c3bab9aaf9cf55458f8d8ff206c45b69f8fbb8c25b39e8704.
-FILE_INDEX.json retains all531 original file identities;522 point to verified
-existing accepted Git members,9 unique bodies are stored here. Every original
-body was read back from actual Git. The prior audit and12 HTTP cache copies
-were released and removed through shared cleanup. The two missing old worktree
-registrations remain blocked, with no forced removal. Root lifecycle remains
-active; current101 O0/O2 providers remain protected for exact-byte comparisons.
+One local public provider remains protected for the next affected crop/root
+to heat interface. Completed copies were matched to actual Git bodies before
+shared cleanup; two already missing old worktree registrations remain blocked,
+without forced removal. Root lifecycle stays active.
 
-Three judgments remain separate: practical release preserved; bounded prior
-science101 admitted at8fe82aa1fd4ddfadd2db6d0412ee1392b9867c8c; general
-historical/whole-SWAP/whole-crop equivalence NOT_QUALIFIED. The excluded tillage1
-and bottom9 pair has zero model selections.
+Next: qualify this new composed source owner and coherent controls, then actual
+PR/canonical code admission with genuine C/S/M, source HTTP custody and hard
+premerge guard observed exit0 in a separate prior tool call. Metadata follows
+as a distinct four-file source-only phase. After admission continue the next
+authorized dependency-selected scientific work; do not finish at a checkpoint.
