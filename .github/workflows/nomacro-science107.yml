@@ -29,6 +29,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/nomacro-science107.yml
+            /integration/nomacro-science107/CONTRACT.md
             /tests/
             !/tests/**/RAW/
             /app/
