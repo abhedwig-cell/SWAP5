@@ -1,0 +1,9 @@
+# Recovery and qualification scope
+
+The original prescribed +1 and -1 W/m² probes, actual callback source, exact original compiler products, full two-day runs, native day1→day2 cold continuations and two genuine refusal roles are retained under explicit source actors. These are manufactured tests with original physical soil coefficients. They do not establish historical field calibration or whole-SWAP/crop energy equivalence.
+
+SCIENCE100 zero-heat uniform and reverse profiles remain a separate qualified input domain. SCIENCE99 and all prior negative/censor/unequal roles remain unchanged. No old closed owner is evaluated at a new HEAD. The original SCIENCE101 shared-driver NameError stopped all four native jobs before compilation, linking or model execution; identity query processes did run and are preserved. The local preflight then detected the second missing free variable before any push. The corrected four native jobs are distinct successful executions. The original local reader clock failure is preserved; existing binary clock tolerance was restored without changing energy/mass/temperature limits or rerunning the local models.
+
+Within each context, complete native final result.end matches the own cold continuation exactly. The 2,320 unequal cross-context selected binary comparisons remain unresolved (NOT_ESTABLISHED) with their original bytes; do not infer universal bitwise equality. Both real water and missing-heat refusals leave the declared 352-word image untouched, and direct valid retry equals the unpublished valid candidate without global restoration. This does not qualify every private original variable.
+
+Canonical admission and any public/default B1 promotion are still pending. SWTILL=1 with SWBOTB=9 remains excluded, actual selections zero. The root migration task stays active.
