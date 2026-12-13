@@ -18,8 +18,10 @@ def observer():
   ('            count+=1;active+=E>0', '''            # Fixed-origin soil plus massless-skin/leaf/instantaneous-water book.
             # Interception has exactly zero stock under this declared law.
             cg=ex(c['gas_cp'])
-            stock0=sum((ex(c['dz'][i])*(ex(c['solid'][i])+cl*ex(c['water0'][i])+cg*(ex(c['porosity'][i])-ex(c['water0'][i])))*ex(c['temperature0'][i]) for i in range(n))
-            stock1=sum((ex(c['dz'][i])*(ex(c['solid'][i])+cl*ex(c['water1'][i])+cg*(ex(c['porosity'][i])-ex(c['water1'][i])))*temp[i] for i in range(n))
+            capacities0=[ex(c['solid'][i])+cl*ex(c['water0'][i])+cg*(ex(c['porosity'][i])-ex(c['water0'][i])) for i in range(n)]
+            capacities1=[ex(c['solid'][i])+cl*ex(c['water1'][i])+cg*(ex(c['porosity'][i])-ex(c['water1'][i])) for i in range(n)]
+            stock0=sum(ex(c['dz'][i])*capacities0[i]*ex(c['temperature0'][i]) for i in range(n))
+            stock1=sum(ex(c['dz'][i])*capacities1[i]*temp[i] for i in range(n))
             liquid0=sum(ex(c['dz'][i])*ex(c['water0'][i]) for i in range(n))
             liquid1=sum(ex(c['dz'][i])*ex(c['water1'][i]) for i in range(n))
             if initial_stock is None:initial_stock=stock0;initial_liquid=liquid0
