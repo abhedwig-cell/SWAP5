@@ -1,0 +1,12 @@
+{
+  "status": "ORIGINAL95_TTUTIL_TYPED_TABLE_INPUT_REFUSAL_PRESERVED",
+  "actual_execution_source": "8a58dff1d810a6ea376f1ce4170624a3b186f028",
+  "actual_build_source": "0559ec7d36e0541b0cefd75579d1c0b491eba1bb",
+  "original_error": " Data file   ./SWAP.SWP with 208 variables parsed by RDINDX\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n\n INPUT ERROR\n ===========\n Routine RDDATA, called by RDADOU, attempts to read                             \n an unspecified number of values from file ./SWAP.SWP                           \n into DOUBLE PRECISION array HTB                                                \n (with declared length      4) :                                                \n ERROR in RDDATA: On data file this variable is INTEGER     \n Fatal execution error in RDDATA\n",
+  "original_runtime_diagnostic": "At line 1 of file C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science95-original-full-O0-v1\\build\\ttutil-src\\TTUTIL\\rddata.for\nFortran runtime error: Recursive call to nonrecursive procedure 'rddata'\n\nError termination. Backtrace:\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\rpcrt4_hotpatch.dll: No such file or directory\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\advapi32_hotpatch.dll: No such file or directory\n#0  0xaa709b94\n#1  0xaa684471\n#2  0xaa621ac0\n#3  0xb65378c6\n#4  0xb6543189\n#5  0xb6530f19\n#6  0xb65422e4\n#7  0xb65369bb\n#8  0xb632b5e5\n#9  0xb643c99e\n#10  0xb64a1f34\n#11  0xb64e1163\n#12  0xb64e142e\n#13  0xb6311156\n#14  0x7a22dda6\n#15  0x7b61ee4b\n#16  0xffffffff\n",
+  "new_model_processes": 1,
+  "selected_endpoint_or_thermal_frames_produced": false,
+  "correction": "Emit real decimal tokens in HTB and TSOILTB as required by original typed TTUTIL; preserve numerical values, source and all runtime checks",
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

@@ -19,7 +19,7 @@ def prepare(cache,custody,output):
   for key,val in dict(TEND=c['end'],SWINCO=1,SWDRA=0,SWSNOW=0,SWTOPBHEA=3,SWBOTBHEA=1,SWRES=1).items():assignment(key,val)
   def table(key,rows):
    p=re.compile(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[ \t]*\r?\n.*?(?=^\* End of table)',re.S);m=p.search(raw);assert m and len(p.findall(raw))==1,key
-   newline=b'\r\n' if b'\r\n' in m[0] else b'\n';new=b'  '+key.encode()+b' ='+newline+newline.join(' '.join(map(str,row)).encode() for row in rows)+newline;change(m[0],new,key)
+   newline=b'\r\n' if b'\r\n' in m[0] else b'\n';new=b'  '+key.encode()+b' ='+newline+newline.join(' '.join(str(float(v)) for v in row).encode() for row in rows)+newline;change(m[0],new,key)
   table('HTB',[(0,-100),(-200,-100)]);table('TSOILTB',[(0,temperatures[0]),(-200,temperatures[1])])
   extra=b"\r\n* SCIENCE95 manufactured closed-column control, not historical/field calibration.\r\n TGSOILFILE = 'zero95'\r\n";assert not re.search(rb'(?mi)^\s*TGSOILFILE\s*=',raw);before_extra=raw;raw+=extra
   inverse=before_extra
