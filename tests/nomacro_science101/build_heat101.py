@@ -25,7 +25,7 @@ def build(out,opt):
  return execute(out,opt,actor,c,a95,fc,current,ctrl,retained,original,head,energy,providers)
 
 def execute(out,opt,actor,c,a95,fc,current,ctrl,retained,original,head,energy,providers,native_identity=None):
- runtime=current['runtime_sha256'];version=current['compiler_version']
+ runtime=current['runtime_sha256'];version=current['compiler_version'];lib=original/'build/ttutil-obj/libttutil.a'
  source=out/'original_heat_callback101.f90';source.write_bytes(git('show',actor+':tests/nomacro_science101/original_heat_callback101.f90'));events=[]
  b=dict(status='BEFORE101_CHANGED_CALLBACK_COMPILE',actual_source=actor,optimization=opt,compiler=str(fc),compiler_sha256=current['compiler_sha256'],compiler_version=version,current_runtime_sha256=runtime,qualified99_compiler_runtime_identity_exact=True,reuse_descriptor_controls_refused=ctrl,materialized_original_product_locators=retained,all_reused_products_exact_actual_Git_bytes=True,new_callback_sha256=H(source.read_bytes()),actual_compiles=0,actual_links=0,actual_model_processes=0,events=events,profiles=[],native_original_product_identity=native_identity,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def save():(out/'BUILD101.json').write_text(json.dumps(b,indent=2)+'\n')
