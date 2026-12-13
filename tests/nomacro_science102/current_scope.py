@@ -43,7 +43,7 @@ def insertions():
  '.github/workflows/fci96-fross12-postimage-preservation.yml':[
  'if [[ -f tests/nomacro_science102/verify.py ]]; then\n            python3 -B tests/nomacro_science102/unchanged_fross.py --output "$RUNNER_TEMP/science102-fross-source.json"\n          el'],
  '.github/workflows/joint-rc1-admission.yml':[
- '            /integration/nomacro-science102/*.json\n',
+ '            /integration/nomacro-science102/*.json\n            /reference/soil-energy08/oracle.py\n',
  "if Path('tests/nomacro_science102/verify.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science102/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science102/verify.py','--output',str(out/'RESULT.json')]]\n          el"],
  'tests/nomacro_drainage/frost_publication_scope.py':[
  "    if (Path(__file__).resolve().parents[2]/'tests/nomacro_science102/verify.py').exists():\n        import importlib.util\n        path=Path(__file__).resolve().parents[2]/'tests/nomacro_science102/verify.py'\n        spec=importlib.util.spec_from_file_location('science102_actual_current_scope',path)\n        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)\n        return owner.publication_dependencies_unchanged()\n"]}
