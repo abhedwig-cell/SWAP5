@@ -44,6 +44,11 @@ external private/physical restore between managed refusal and valid retry. Reuse
 the old compiled literal caller against selected objects as an ABI control.
 Only two neutral caller compiles/three links/nine short thermal drivers per opt
 are selected; no production component or unchanged3-node campaign is repeated.
+An additional shape-specific original-gap witness may reuse that already compiled
+private caller and B1 observation object with the literal public bridge: one link
+and three new short refusal drivers per opt. It must preserve every earlier
+literal public byte and directly measure any original34-node private change;
+the nine completed shape controls and original project periods are not replayed.
 
 Record actual compile/link/child-process costs and complete failures/censored roles.
 Only after local composition passes select the affected Windows/Ubuntu O0/O2 routes.
