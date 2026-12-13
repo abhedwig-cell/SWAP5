@@ -1,11 +1,12 @@
 """Pure current readers over exact source-bound public-energy archives."""
 import copy,hashlib,io,itertools,json,zipfile
 from functools import lru_cache
-from tests.nomacro_science71.git_bytes import H,git,RetainedArchive
+from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 from tests.nomacro_science102.application import physical,native
 from tests.nomacro_science102.run_probe import read as callback_read
 from app.soil_energy08.protocol import frames
 from app.soil_energy08.original_project import inputs
+from app.soil_energy08.water_acceptance import render
 
 @lru_cache(maxsize=24)
 def archive(data,path,sha):return RetainedArchive(dict(data=data,path=path,sha256=sha))
@@ -16,6 +17,22 @@ def member(a,name):
 def load(a,name):return json.loads(member(a,name))
 def raw_commit(raw,sha,tree):
  assert hashlib.sha1(b'commit '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha and raw.splitlines()[0]==('tree '+tree).encode()
+@lru_cache(maxsize=16)
+def source_bytes(actor,paths):return blobs(actor,paths)
+def build_binding(build,case):
+ meta=json.loads((build/'energy/BUILD.json').read_bytes());parent=(build/'parent/BUILD.json').read_bytes();assert meta['parent_BUILD']==json.loads(parent) and meta['parent_BUILD_sha256']==H(parent)
+ for name,sha in meta['parent_BUILD']['binding']['inputs'].items():assert H((case/name).read_bytes())==sha
+ before=(build/'parent/headcalc.f90').read_bytes();generated=(build/'energy/energy_water_headcalc.f90').read_bytes();assert render(before)==generated
+ n=meta['water_acceptance'];assert n['policy']=='energy-cell-stock-v1' and n['cell_and_column_Newton_limit_kg_m2']==1e-13 and n['physical_equations_changed'] is False and n['stock_or_port_adjustment'] is False
+ assert n['parent_headcalc_sha256']==H(before) and n['generated_headcalc_sha256']==H(generated) and n['object_sha256']==H((build/'energy/energy_water_headcalc.o').read_bytes())
+ expected={**meta['sources'],**meta['runtime_sources']};old=source_bytes(meta['actual_source'],tuple(sorted(expected)));current=source_bytes(git('rev-parse','HEAD').decode().strip(),tuple(sorted(expected)))
+ for path,sha in expected.items():
+  body=old[path];lf=body.replace(b'\r\n',b'\n');assert sha in {H(body),H(lf),H(lf.replace(b'\n',b'\r\n'))},('Unbound actual compile/runtime source',path)
+  assert current[path].replace(b'\r\n',b'\n')==lf,('Changed qualified actual physical dependency',path)
+ policy=old['app/soil_energy08/water_acceptance.py'].replace(b'\r\n',b'\n');assert n['source_sha256'] in {H(policy),H(policy.replace(b'\n',b'\r\n'))}
+ executable='energy08-donor.exe' if (meta['parent_BUILD']['identity']['target'].startswith('x86_64-w64')) else 'energy08-donor'
+ assert H((build/('energy/'+executable)).read_bytes())==meta['donor_sha256'] and meta['legacy_B1_sources_changed'] is False
+ return dict(actual_compile_source=meta['actual_source'],compiled_and_runtime_source_files=len(expected),all_current_physical_bodies_identical_after_explicit_line_ending_decode=True,generated_water_owner_full_parent_inverse_and_policy_exact=True,all_original_input_hashes_exact=True)
 
 class LogicalPath:
  def __init__(self,reader,path=''):self.reader,self.path=reader,path;self.buffer=None
@@ -69,18 +86,18 @@ def selected(pins):
  body=ub.read('O0/build/energy/day_kernel');assert body==ub.read('O0/probe-build/bundle/day_kernel')==corrected.read('CORRECTED_O0_DAY_KERNEL')
  local_reader=lambda n:member(local,n);definitions={}
  for opt in ['O0','O2']:
-  definitions['local-'+opt]=(LogicalPath(local_reader,'local-'+opt+'/application'),LogicalPath(local_reader,'local-'+opt+'/probe'),LogicalPath(local_reader,'input-cache-qualified/heat-reversal'),LogicalPath(local_reader,'local-'+opt+'/probe-build'),LogicalPath(local_reader,'audit/INDEPENDENT_CONTROLS_'+opt))
-  definitions['Windows-'+opt]=(LogicalPath(win.read,opt+'/application'),LogicalPath(win.read,opt+'/probe'),LogicalPath(win.read,'inputs/heat-reversal'),LogicalPath(win.read,opt+'/probe-build'),LogicalPath(win.read,opt+'/independent-controls'))
- definitions['Ubuntu-O0']=(LogicalPath(ub.read,'O0/application'),LogicalPath(corrected.read,'O0-probe'),LogicalPath(ub.read,'inputs/heat-reversal'),LogicalPath(ub.read,'O0/probe-build'),LogicalPath(corrected.read,'O0-independent-controls'))
- definitions['Ubuntu-O2']=(LogicalPath(corrected.read,'O2/application'),LogicalPath(corrected.read,'O2/probe'),LogicalPath(ub.read,'inputs/heat-reversal'),LogicalPath(corrected.read,'O2/probe-build'),LogicalPath(corrected.read,'O2/independent-controls'))
+  definitions['local-'+opt]=(LogicalPath(local_reader,'local-'+opt+'/application'),LogicalPath(local_reader,'local-'+opt+'/probe'),LogicalPath(local_reader,'input-cache-qualified/heat-reversal'),LogicalPath(local_reader,'local-'+opt+'/probe-build'),LogicalPath(local_reader,'audit/INDEPENDENT_CONTROLS_'+opt),LogicalPath(local_reader,'local-'+opt+'/build'))
+  definitions['Windows-'+opt]=(LogicalPath(win.read,opt+'/application'),LogicalPath(win.read,opt+'/probe'),LogicalPath(win.read,'inputs/heat-reversal'),LogicalPath(win.read,opt+'/probe-build'),LogicalPath(win.read,opt+'/independent-controls'),LogicalPath(win.read,opt+'/build'))
+ definitions['Ubuntu-O0']=(LogicalPath(ub.read,'O0/application'),LogicalPath(corrected.read,'O0-probe'),LogicalPath(ub.read,'inputs/heat-reversal'),LogicalPath(ub.read,'O0/probe-build'),LogicalPath(corrected.read,'O0-independent-controls'),LogicalPath(ub.read,'O0/build'))
+ definitions['Ubuntu-O2']=(LogicalPath(corrected.read,'O2/application'),LogicalPath(corrected.read,'O2/probe'),LogicalPath(ub.read,'inputs/heat-reversal'),LogicalPath(corrected.read,'O2/probe-build'),LogicalPath(corrected.read,'O2/independent-controls'),LogicalPath(corrected.read,'O2/build'))
  original=load(current,'independent-fresh/INDEPENDENT_NATIVE102_FULL_READ_V1.json');reports={};natives={};traces={};producer_controls=fresh_controls=0
- for context,(app,probe,case,pb,negative) in definitions.items():
+ for context,(app,probe,case,pb,negative,build) in definitions.items():
   s=inputs.switches((case/'swap.swp').read_text(encoding='cp1252'));assert all(s[k]==v for k,v in dict(SWTILL=0,SWMACRO=0,SWBOTB=6,SWDRA=0,SWFROST=0,SWSNOW=0,SWSOLU=0,SWHEA=1,SWCALT=2).items())
   full=physical(app/'full/original/energy08-trace.txt',case);combined=physical(app/'HOT_COLD_FIXED_ORIGINAL_TRACE.txt',case);state=callback_read(probe,app,case);before=original['contexts'][context]
   for actual,expected in [(full,before['full']),(combined,before['fixed_original_hot_cold_origin']),(state,before['real_callback'])]:assert normalize(actual)==normalize(expected)
   assert (pb/'E08_TEXT_before.bin').read_bytes()==(pb/'E08_TEXT_after.bin').read_bytes();producer_controls+=controls(negative,case)
   if not context.startswith('local-'):fresh_controls+=controls(LogicalPath(lambda n:member(current,n),'independent-fresh/'+context),case)
-  reports[context]=dict(full=normalize(full),same_original_hot_cold_origin=normalize(combined),real_callback=normalize(state));natives[context]=native(app/'full/accepted-column-1-day-2.zip');traces[context]=list(frames(app/'full/original/energy08-trace.txt'))
+  binding=build_binding(build,case);reports[context]=dict(full=normalize(full),same_original_hot_cold_origin=normalize(combined),real_callback=normalize(state),actual_build_and_source_binding=binding);natives[context]=native(app/'full/accepted-column-1-day-2.zip');traces[context]=list(frames(app/'full/original/energy08-trace.txt'))
  npairs=nexact=fpairs=fexact=unpaired=0
  for a,b in itertools.combinations(definitions,2):
   assert natives[a].keys()==natives[b].keys()
