@@ -1,3 +1,37 @@
+# Actual SCIENCE95/96 bounded actual-water energy admission
+
+Code PR2066 admitted at 7fad0f2a29708b50320c45db5af8d254c68bd919. Eleven selected PR and four
+selected canonical workflows passed; actual C/genuineS/M reports and original
+Windows/Ubuntu source HTTP artifacts agree. Evidence: abfa07613738c4adcc638727ca9a678a0c2763f4
+integration/nomacro-science96/AUDIT/SCIENCE96_CODE_ADMISSION_RAW_V1.zip
+SHA256 665cb5f5cf7a443be0922b9ef18e94794e48772bbde3c82826a0878122486235.
+
+Original B112 actual hydraulic/thermal runs satisfy their conduction equations
+but preserve244 local and488 native strict sensible inventory negatives and
+actual prescribed-boundary mass errors. All864 unequal native frame pairs
+remain retained with source-level cause NOT_ESTABLISHED; original input/output
+refusals and mistaken preexecution duration labels remain explicit.
+
+Unchanged E08 corrects declared first actual-water sensible inventory under
+fixed-pore compensating internal gas. Across six contexts18 positive requests
+close every cell and column and18 real later-water cases are correctly refused.
+All90 selected correction result pairs are exact. Maximum cell/column residuals
+are6.988713504539384e-14 and1.5612719283444582e-13 J/cm2 at unchanged1e-9;
+rational reference temperatures agree within5.01210678828326e-15 C.
+Native16 compiles/4 links/4 processes/24 trials are source/ABI bound.
+
+Actual94 admission and unchanged92 phase-energy/90 internal rollback proof
+are reused under literal dependencies. SRC/app/reference/default290 unchanged.
+This declared sensible model does not qualify historical airflow, mechanical
+work/dissipation/kinetic/gravitational energy, full original project correction,
+default B1 patch, persistent canopy/tissue heat, whole-crop/SWAP energy,
+universal byte equality or historical scientific equivalence. Root work remains
+active. SWTILL1/SWBOTB9 excluded with zero actual selections.
+
+The following sealed-candidate recovery is historical source navigation.
+
+---
+
 # Current bounded scientific checkpoint96
 
 Four original native jobs in run49063793178 at actual source
