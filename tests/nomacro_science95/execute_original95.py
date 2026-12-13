@@ -7,7 +7,7 @@ def run(bundle,cases,out):
  b=json.loads((bundle/'BUILD95.json').read_bytes());p=json.loads((cases/'PREPARED95.json').read_bytes());c=json.loads((R/'tests/nomacro_science95/PROSPECTIVE_ORIGINAL_WATER_HEAT95_V1.json').read_bytes());assert b['stage']=='FRESH_ORIGINAL95_FULL_BUILD_COMPLETE_NO_MODEL_EXECUTED' and b['actual_model_processes']==0
  assert b['observer_sha256']==H((R/'tests/nomacro_science95/original_heat_observer95.f90').read_bytes()) and b['original63_manifest_sha256']==c['source63_manifest_sha256']
  assert all(H((bundle/name).read_bytes())==sha for name,sha in b['compiled_objects'].items());exe=Path(b['observed_executable']);assert H(exe.read_bytes())==b['observed_executable_sha256']
- assert out.is_dir() and not any(out.iterdir());r=dict(status='BEFORE_ORIGINAL95_ONE_DAY_MODELS',actual_execution_source=head,actual_build_source=b['actual_source'],build_manifest_sha256=H((bundle/'BUILD95.json').read_bytes()),optimization=b['effective_optimization'],new_model_processes=0,new_original_project_days=0,old_original_periods_reexecuted=0,new_compiler_executions=0,cases={},events=[],whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
+ assert out.is_dir() and not any(out.iterdir());r=dict(status='BEFORE_ORIGINAL95_TWO_CALENDAR_DAY_MODELS',actual_execution_source=head,actual_build_source=b['actual_source'],build_manifest_sha256=H((bundle/'BUILD95.json').read_bytes()),optimization=b['effective_optimization'],new_model_processes=0,new_original_project_days=0,old_original_periods_reexecuted=0,new_compiler_executions=0,cases={},events=[],whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0)
  def persist():(out/'EXECUTION95.json').write_text(json.dumps(r,indent=2)+'\n')
  persist()
  for case in range(3):
@@ -28,7 +28,7 @@ def run(bundle,cases,out):
    assert mode==1 or not (target/'accepted-water-heat95.bin').exists()
    if mode==1:
     trace=(target/'accepted-water-heat95.bin').read_bytes();assert len(trace)==steps*(144+136*n)
-   endpoints.append(body);modes.append(dict(mode=mode,accepted_heat_calls=steps,nodes=n,selected_endpoint_sha256=H(body),seconds=event['seconds']));r['new_original_project_days']+=1;persist()
+   endpoints.append(body);modes.append(dict(mode=mode,accepted_heat_calls=steps,nodes=n,selected_endpoint_sha256=H(body),seconds=event['seconds']));r['new_original_project_days']+=c['original_project_period_days_per_process'];persist()
   exact=endpoints[0]==endpoints[1];r['cases'][case_key]=dict(modes=modes,selected_public_numerical_endpoint_trace_on_off_exact=exact,full_uninstrumented_or_private_state_equivalence_claimed=False)
   if not exact:r['status']='ORIGINAL95_OBSERVATION_SELECTED_ENDPOINT_DIFFERENCE_PRESERVED';persist();raise AssertionError(('Original95 selected endpoint differs on/off',case))
  assert r['new_model_processes']==6 and head==subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip() and not subprocess.check_output(['git','status','--porcelain'],cwd=R)

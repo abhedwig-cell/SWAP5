@@ -71,8 +71,8 @@ def controls(raw):
   except (AssertionError,struct.error) as e:refused.append(dict(name=name,reason=str(e),refused=True))
   else:raise AssertionError(('Accepted invalid95 physical control',name))
  assert len(refused)==8;return refused
-def read(results,output):
- execution=json.loads((results/'EXECUTION95.json').read_bytes());assert execution['status']=='ACTUAL_ORIGINAL95_CLI_INPUT_ACCEPTED_AND_SELECTED_ENDPOINT_TRACE_ON_OFF_EXACT_PENDING_INDEPENDENT_BALANCE_READ' and execution['new_model_processes']==6 and execution['new_original_project_days']==6
+def read(results,output,expected_report_days=6):
+ execution=json.loads((results/'EXECUTION95.json').read_bytes());assert execution['status']=='ACTUAL_ORIGINAL95_CLI_INPUT_ACCEPTED_AND_SELECTED_ENDPOINT_TRACE_ON_OFF_EXACT_PENDING_INDEPENDENT_BALANCE_READ' and execution['new_model_processes']==6 and execution['new_original_project_days']==expected_report_days
  reports=[];bodies=[]
  for case in range(3):
   off=results/('case'+str(case)+'-trace0');on=results/('case'+str(case)+'-trace1');assert (off/'selected-endpoint95.bin').read_bytes()==(on/'selected-endpoint95.bin').read_bytes();assert (on/'swap.ok').is_file() and (off/'swap.ok').is_file()
@@ -82,7 +82,7 @@ def read(results,output):
  for triple in zip(*decoded):
   for k in ['dz','distance','porosity','water0','water1','q','root','immobile','irrigation','head']:assert triple[0]['v'][k]==triple[1]['v'][k]==triple[2]['v'][k],('Different hydraulic control trajectory',k)
   assert triple[0]['scalar'][:5]==triple[1]['scalar'][:5]==triple[2]['scalar'][:5]
- ctrl=controls(bodies[0]);r=dict(status='INDEPENDENT95_EXACT_RATIONAL_ACTUAL_ORIGINAL_HYDRAULIC_THERMAL_DISCRIMINATOR_READ',actual_independent_reader_source=subprocess_head(),actual_model_execution_source=execution['actual_execution_source'],actual_model_build_source=execution['actual_build_source'],optimization=execution['optimization'],raw_sha256=[H(b) for b in bodies],cases=reports,physical_controls_refused=ctrl,count=len(ctrl),all_three_actual_hydraulic_trajectories_exact=True,all_three_selected_endpoint_on_off_exact=True,original_execution_report_calendar_days_field_preserved=6,actual_original_calendar_days_for_six_successful_processes=12,original_report_bytes_rewritten=False,original_model_periods_reexecuted=0,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+ ctrl=controls(bodies[0]);r=dict(status='INDEPENDENT95_EXACT_RATIONAL_ACTUAL_ORIGINAL_HYDRAULIC_THERMAL_DISCRIMINATOR_READ',actual_independent_reader_source=subprocess_head(),actual_model_execution_source=execution['actual_execution_source'],actual_model_build_source=execution['actual_build_source'],optimization=execution['optimization'],raw_sha256=[H(b) for b in bodies],cases=reports,physical_controls_refused=ctrl,count=len(ctrl),all_three_actual_hydraulic_trajectories_exact=True,all_three_selected_endpoint_on_off_exact=True,original_execution_report_calendar_days_field_preserved=expected_report_days,actual_original_calendar_days_for_six_successful_processes=12,original_report_bytes_rewritten=False,original_model_periods_reexecuted=0,compiler_executions=0,model_executions=0,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  output.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(dict(status=r['status'],optimization=r['optimization'],frames=sum(v['frames'] for v in reports),robust_negative_frames=sum(v['robust_heat_inventory_failure_frames'] for v in reports),controls_refused=len(ctrl),actual_successful_original_days=12,prefix_inventory_changes_J_cm2=[v['prefix_true_inventory_change_J_cm2'] for v in reports])));return r
 def subprocess_head():
  import subprocess
