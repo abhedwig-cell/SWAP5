@@ -1,0 +1,71 @@
+{
+  "status": "ORIGINAL_NATIVE110_HOST_ROLES_V2_ACTUAL_API_AND_REPORT_CORRECTION",
+  "run": 49167699819,
+  "actual_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+  "actual_conclusion": "failure",
+  "jobs": [
+    {
+      "id": 151250972228,
+      "name": "current-warm-native (windows-latest)",
+      "head_sha": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000388154",
+      "labels": [
+        "windows-latest"
+      ]
+    },
+    {
+      "id": 151250972515,
+      "name": "current-warm-native (ubuntu-latest)",
+      "head_sha": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "conclusion": "failure",
+      "runner_name": "GitHub Actions 1000388155",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "original_HTTPs": [
+    {
+      "artifact": 16698586742,
+      "name": "SCIENCE110-ubuntu-latest-O0-O2",
+      "bytes": 55250799,
+      "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+      "members": 2309,
+      "original_role": "UBUNTU_PARTIAL_O0_POSITIVE_AND_BARE_KERNEL_PERMISSION_REFUSAL_NOT_FULL_QUALIFIED",
+      "original_report_status": "NATIVE110_ORIGINAL_FAILURE_PRESERVED_NOT_QUALIFIED",
+      "completed_contexts": {
+        "O0": [
+          "Braden",
+          "Gash"
+        ]
+      }
+    },
+    {
+      "artifact": 16697938770,
+      "name": "SCIENCE110-windows-latest-O0-O2",
+      "bytes": 108144656,
+      "sha256": "467b48c600d82e468682474afde8dd657e0be6674188bd3b2c0b1bed18b4815e",
+      "members": 3803,
+      "original_role": "WINDOWS_COMPLETE_SIX_CONTEXT_PASS_PENDING_FRESH_READ",
+      "original_report_status": "NATIVE110_CURRENT_HOST_SIX_WARM_PUBLIC_DECLARED_ENERGY_ALLOCATED_PRIVATE_LITERAL_PRESERVATION_AND_OWN_COLD_PASS",
+      "completed_contexts": {
+        "O0": [
+          "Braden",
+          "Gash",
+          "bare"
+        ],
+        "O2": [
+          "Braden",
+          "Gash",
+          "bare"
+        ]
+      }
+    }
+  ],
+  "all_actual_original_API_and_member_bytes_read": true,
+  "scientific_qualification_from_job_status_alone": false,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "original_V1_parent_run_role_diagnostic": "V1 original_role copied overall run conclusion onto each artifact; preserve V1 raw and use each actual job conclusion plus original NATIVE110 report for host role; Windows is positive bounded proof, whole run remains failure"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "ORIGINAL_NATIVE110_ACTUAL_RUN_JOBS_ARTIFACT_CUSTODY_COMPLETE",
+  "run": 49167699819,
+  "actual_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+  "actual_conclusion": "failure",
+  "jobs": [
+    {
+      "id": 151250972228,
+      "name": "current-warm-native (windows-latest)",
+      "head_sha": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000388154",
+      "labels": [
+        "windows-latest"
+      ]
+    },
+    {
+      "id": 151250972515,
+      "name": "current-warm-native (ubuntu-latest)",
+      "head_sha": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "conclusion": "failure",
+      "runner_name": "GitHub Actions 1000388155",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "original_HTTPs": [
+    {
+      "artifact": 16698586742,
+      "name": "SCIENCE110-ubuntu-latest-O0-O2",
+      "bytes": 55250799,
+      "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+      "members": 2309,
+      "original_role": "failure"
+    },
+    {
+      "artifact": 16697938770,
+      "name": "SCIENCE110-windows-latest-O0-O2",
+      "bytes": 108144656,
+      "sha256": "467b48c600d82e468682474afde8dd657e0be6674188bd3b2c0b1bed18b4815e",
+      "members": 3803,
+      "original_role": "failure"
+    }
+  ],
+  "all_actual_original_API_and_member_bytes_read": true,
+  "scientific_qualification_from_job_status_alone": false,
+  "model_executions": 0,
+  "compiler_executions": 0
+}
