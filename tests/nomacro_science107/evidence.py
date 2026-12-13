@@ -37,3 +37,11 @@ def callback_context(reader,prefix,old_reader,read_prefix):
    assert json.loads(raw)==json.loads(original) and raw==original.replace(b'\r\n',b'\n'),('Changed actual book after explicit Windows text newline decode',name)
   else:assert raw==original,('Changed actual observer bytes',name)
  assert fresh['actual_energy_prefixes']==12 and fresh['control_refusals']==42 and not fresh['non_discriminating_controls'];return fresh
+
+def selected(pins):
+ from tests.nomacro_science107.fresh import main,LOCAL,SOURCE
+ a=RetainedArchive(pins['native107']);assert a.manifest['unchanged_local_custody']['data']==LOCAL['data'] and a.manifest['actual_native_source']==SOURCE
+ out=MemoryOutput();main(LogicalPath(a.read,'original-http'),out);fresh=json.loads(out.store['FRESH107.json']);expected=copy.deepcopy(a.manifest['qualification']);actor=git('rev-parse','HEAD').decode().strip();assert fresh.pop('actual_reader_source')==actor;producer=expected.pop('actual_reader_source');assert fresh==expected
+ assert fresh['total_actual_energy_prefixes']==72 and fresh['total_actual_control_refusals']==252 and fresh['native_original_members_read']==3274 and fresh['bounded_selected_callback_private_B1_rollback_qualified'] and not fresh['public_E24_runtime_build_or_period_qualified']
+ fresh.update(original_fresh_reader_source=producer,current_binding_rechecked_at=actor,current_immutable_actual_raw_bytes_reaudited=True,original_first_native_checkout_failures_and_CRLF_reader_refusal_preserved=True,old_closed_owners_executed=False)
+ return fresh
