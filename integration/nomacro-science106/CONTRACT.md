@@ -45,3 +45,13 @@ current E24 runtime, private E24 B1 rollback, tissue/biomass/chemical energy,
 phase-change/snow or whole SWAP/historical scientific equivalence. Scientific
 equivalence stays NOT_QUALIFIED. SWTILL1/SWBOTB9 has zero actual selections,
 including negative model cases. Root remains active after the batch.
+
+Control applicability clarification before promotion: the first complete read
+keeps its original NOT_QUALIFIED aggregate role because rain-unit interpretation
+does not discriminate in the four cold periods. Establish activity directly
+from original per-frame gross liquid ports, not from a failed control alone.
+Only if every original gross soil/intercepted rain volume and its incoming heat
+are exactly zero may rain-units be NOT_APPLICABLE_ZERO_ORIGINAL_GROSS_RAIN.
+That is not a PASS or a replacement forcing. All active-term controls still
+must actually refuse; preserve the first result and its unchanged positive
+energy/liquid books. No gate, physical datum or native period is changed.
