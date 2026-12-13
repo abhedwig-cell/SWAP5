@@ -48,3 +48,27 @@ in110 audit/input cache. Two selected private bare builds passed16compiles and
 no parent compile or old literal period replay. Next test small bare caller then
 selected bare full/cold and compare original104 physical traces/native files.
 Current new bare driver sources are persisted but not yet exercised.
+
+
+Bare O0/O2 small allocated-table real production callers now pass all three
+post-B1 refusals, complete private/old caller/direct-retry preservation. The
+selected two-day full/cold runs pass original104 independent cell/reference,
+skin, fixed-origin energy/liquid/gas books with unchanged limits. Largest system
+prefix4.55903445533525395152e-11J/cm2. Both physical traces and complete native
+result.end/macro.bin exactly match original104 per-opt full/cold bytes read from
+Git. No literal104 model period or parent compile repeated. First added reader
+looked for nonexistent E22-style native_magic after successful model/energy;
+that refusal is preserved; fixed reader re-used the existing O0 outputs.
+
+LOCAL_BARE_CUSTODY_V1.json preserves627aliases/161bodies (12.65MB); all actual
+Git member bytes read back. Local all6 route/opt combinations now pass bounded
+energy/private/own-cold checks. Native110 and canonical110 are still pending.
+Next reuse accepted native104 provider/parent only after exact compiler/current
+source/flags/input checks. Original native104 HTTPs16677307312Windows and
+16677855519Ubuntu are retained in data7f1bb9523ab89102c452606b7982ed3c983c1599,
+RAW/SCIENCE104_FOUR_NATIVE_FULL_SOIL_SURFACE_ENERGY_AND_FRESH_SIX_CONTEXT_READ_V1.zip,
+SHA6c15dd501347196d57bfc2fe0809f4159ac1a2190e187534a6fbf805d8acbbac.
+Their nested original current-host provider-build/provider and O0/O2 parent
+bytes can avoid new original-provider/parent compiles if all bindings match.
+Do not relabel original BUILD producers. New orchestration/reader code is next;
+no remote SCIENCE110 job exists yet. Root remains ACTIVE.
