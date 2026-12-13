@@ -53,3 +53,22 @@ under canopy, mechanical work, pressure dissipation and kinetic/gravitational
 stocks require their own contracts. No full crop/system energy claim follows.
 SWTILL=1 with SWBOTB=9 has zero actual selections, including negative models.
 No production source change is selected absent a demonstrated defect.
+
+## Separately selected current public composition
+
+After the original read-only four-context books pass, test the current public
+Energy16 route with its explicit energy-cell-stock-v1 water acceptance. Reuse
+the exact retained ENERGY16 bare-soil case and forcing without new physical
+parameters. This differs from the original observations in current public
+runtime, stricter water acceptance, compiler context and later optional query
+interfaces. The old native binaries do not qualify those changes.
+
+Reuse the protected, validated current local common-profile O2 original
+provider. Select one new O0 parent/thermal bundle first, then O2 only after
+preflight and O0 results; use the existing public builders. One two-day full
+observation plus its own day-1-to-day-2 native cold continuation per context
+tests the affected composition, not a broad historical campaign. Independently
+apply the full fixed-origin energy/liquid/gas books to all new frames. Preserve
+each refusal before considering a correction; never loosen physical limits.
+Reused old surface thermal-refusal proof and unchanged SCIENCE102 thermal
+callback proof remain separately scoped, not full-private water/crop rollback.
