@@ -101,3 +101,25 @@ Clock, actual state joins, all reported ledgers and soil fixed-origin books pass
 LOCAL110_CELL_REFERENCE_V1.json and source reader script currently in110audit;
 include them once centrally before releasing audit. Whole SWAP energy/global
 historical equivalence/default B1 promotion remain NQ/unselected. Root ACTIVE.
+
+
+Independent current consumer persisted4d307ecc0d4 and ran against exact selected
+Git views:18profiles,26734selected full/cold thermal prefixes,54private managed
+refusals,108invalid import controls. All original-table320208byte snapshots,
+old compiled caller public outputs, direct/retry and complete own native cold
+pass. Original source app trees are literally equal across all actual compiled
+producers, with no relabelling. Full original native ZIPs remain byte-exact in
+bounded parts; selected views are only a byte-exact read cache with member
+locators, not replacement/rewritten evidence or a new model run. Two oversized
+single-blob view attempts refused before Git mutation; ordered32MiBparts solve
+storage without loss or changed scientific limits. Native Windows and Ubuntu
+fresh readers pass, including original independent100digit cell/reference and
+clock/ledger checks. Source-level causes of strict native profile inequalities
+remain NOT_ESTABLISHED; no universal cross-host bitwise claim is made.
+
+QUALIFIED110_V1.json is the bounded qualification summary; CURRENT_CUSTODY_V1.json
+is the exact view/original/previous109 custody. The source consumer views/fresh/
+evidence modules are now persisted and tested, without running a closed owner
+or completed old model. Next current110 source/admission owner plus inverse-only
+four shared dispatch insertions, coherent controls, real seal and genuine C/S/M.
+No code or metadata admission110 has happened yet; root stays ACTIVE.
