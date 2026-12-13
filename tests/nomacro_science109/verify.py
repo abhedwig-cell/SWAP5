@@ -6,7 +6,7 @@ R=Path(__file__).resolve().parents[2];sys.path[:]=[str(R)]+[p for p in sys.path 
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science109.current_scope import check,tree,META,expected_custody
 from tests.nomacro_science109.evidence import previous108,selected
-SEAL='PENDING'
+SEAL='8f607a9247a6d63e88ea959e4c3a2c67662758ad'
 
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual current109 source before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
