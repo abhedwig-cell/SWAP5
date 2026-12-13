@@ -1,0 +1,120 @@
+{
+  "selected110": {
+    "data": "efaab0d552b745da745bf9180f333766231ed47c",
+    "ref": "refs/heads/codex/nomacro-science110-qualified-views-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_EXACT_SELECTED_VIEWS_CUSTODY_V1.json",
+    "sha256": "afaed73a23496b81c217c51abcd138a713f48c110e8998bf04fc5978071aa7ce",
+    "bytes": 62123231,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_EXACT_SELECTED_WARM_PRIVATE_ENERGY_NATIVE_AND_INDEPENDENT_REFERENCE_VIEWS_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "97854cfdb423297cb864616f71e25fd64af1d8f234c72590410f439e2e15a1b6",
+        "blob": "c00569bef7e8381d4ec3cb9f6db305eed33a6956"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_EXACT_SELECTED_WARM_PRIVATE_ENERGY_NATIVE_AND_INDEPENDENT_REFERENCE_VIEWS_V1.zip.part001",
+        "bytes": 28568799,
+        "sha256": "30a753979b9516c033de19b05f03e733bd89d2b31e7739676a26075095210930",
+        "blob": "536622e46764e3620243dd4a8669a7886fde0edd"
+      }
+    ],
+    "files": 3288,
+    "unique_bodies": 563,
+    "all_actual_git_selected_member_bytes_readback": true,
+    "actual_source": "0b8602b87deef07a6b8cb3d27bf0d61f97919286"
+  },
+  "unchanged_science109_metadata_admission": {
+    "data": "01aedda40a2498349b9d9fa94b869d5f4682632c",
+    "path": "integration/nomacro-science109/AUDIT/SCIENCE109_METADATA_SCOPE_V1.zip",
+    "sha256": "09cc67035b1ab0e71932452965927dcdf0bf25d4d0e68e22cfa5da2449d6173e",
+    "bytes": 684092
+  },
+  "Windows_original110": {
+    "data": "b4966347ab3b78c340290937ab85c6d8f4956258",
+    "ref": "refs/heads/codex/nomacro-science110-windows-original-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_WINDOWS_ORIGINAL_CUSTODY_V1.json",
+    "sha256": "467b48c600d82e468682474afde8dd657e0be6674188bd3b2c0b1bed18b4815e",
+    "bytes": 108144656,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "1a5de15b457da4413db63c4aa2618109587d45b1668127c4444ad193a9ea819f",
+        "blob": "db9465fb344615e57d89012f8a91b33004ad7f58"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part001",
+        "bytes": 33554432,
+        "sha256": "e8a6f61f354927a64b80b125ef89b47c8e6bf915ea31e97fe7bf5598075c0b84",
+        "blob": "f18575de97c41af3a389b2572707f6891c72c862"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part002",
+        "bytes": 33554432,
+        "sha256": "1315f5c8b60f4d066cceb08be392b14b297fc75f5a7127f0ad1ba39a0f0a27b9",
+        "blob": "917af15367e3e9348e8881b955f588624ee30b73"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_WINDOWS_ORIGINAL_HTTP_V1.zip.part003",
+        "bytes": 7481360,
+        "sha256": "b69f46cda1cdd4d8b8ac8d1c1be63834f7fe3ef3a1bc5e9c8e446ef643373827",
+        "blob": "69e7c745a7594a57c050bffb03d8bd281cb39605"
+      }
+    ],
+    "all_actual_git_parts_and_ZIP_members_readback": true,
+    "original_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+    "original_HTTP_artifact": 16697938770,
+    "regular_members": 3803
+  },
+  "Ubuntu_partial110": {
+    "data": "455b3f755c4034992195c39d614548c04e267304",
+    "ref": "refs/heads/codex/nomacro-science110-ubuntu-original-partial-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_CUSTODY_V1.json",
+    "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+    "bytes": 55250799,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "d6607fcdfec32135981fa12b6aa89b138415d513292350303863eda0912ebbab",
+        "blob": "bb8b051a4828f0857c52fa4e89f031f8bdca05c5"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part001",
+        "bytes": 21696367,
+        "sha256": "cc1b9ce3ffdf1b0e9d447202494eaef55e6d9e3f7dbccbbf3f890b4025f07a7b",
+        "blob": "bda12cb5e832364d4f9843c30ac96f0157a71b0b"
+      }
+    ],
+    "all_actual_git_parts_and_ZIP_members_readback": true,
+    "original_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+    "original_HTTP_artifact": 16698586742,
+    "regular_members": 2309
+  },
+  "Ubuntu_continuation110": {
+    "data": "6ab8837fb369f0b17e2f9f3632f30102c3acbc9f",
+    "ref": "refs/heads/codex/nomacro-science110-ubuntu-continuation-data",
+    "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_UBUNTU_CONTINUATION_CUSTODY_V1.json",
+    "sha256": "198e7d42c653f9a23b40b9038c82f824874ab059408a8edf19272769d38cc392",
+    "bytes": 51013077,
+    "parts": [
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_CONTINUATION_HTTP_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "da93cd07f7bb518f81e5b86d22d0973f7f4803cbb60aa7fbe7801b114fbeaae7",
+        "blob": "474c62d3df004c319d57f3f41179aa946ef8fe5f"
+      },
+      {
+        "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_CONTINUATION_HTTP_V1.zip.part001",
+        "bytes": 17458645,
+        "sha256": "4f4828a69aaabef98934dfdeec04483950e81a813ee5838918aea619df7b0866",
+        "blob": "62016fa033dcbf35eef3497cb34ac14e632cebae"
+      }
+    ],
+    "all_actual_git_parts_and_ZIP_members_readback": true,
+    "original_source": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+    "original_HTTP_artifact": 16700065530,
+    "regular_members": 1500
+  }
+}
