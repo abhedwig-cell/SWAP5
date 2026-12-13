@@ -178,7 +178,7 @@
       }
     }
   },
-  "physical_input_identity": "All original95 files literal except declared restart I/O and split dates. Only original declared uniform10C and reverse20-to5C profile cases newly selected. No invented material or forcing coefficients.",
+  "physical_input_identity": "Exact original95 manufactured probe input, using the same actual original physical coefficients. Nine non-SWP files byte-literal. SWP only declared restart I/O, split dates and host newline encoding; no new material or forcing coefficients and no historical field-calibration claim.",
   "routes": [
     "full May10-May11 inclusive two days",
     "hot May10 one day with actual original native writer",
@@ -220,5 +220,14 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "baseline": "8acaedad2ddcb977d4b7ed7cd05769e586700c14",
   "actual99_metadata_M": "8acaedad2ddcb977d4b7ed7cd05769e586700c14",
-  "actual99_code_and_metadata_admission_complete": true
+  "actual99_code_and_metadata_admission_complete": true,
+  "planned_native_new_compiles": 0,
+  "planned_native_new_links": 0,
+  "native_image_identity_required_before_reuse": [
+    "RUNNER_OS",
+    "RUNNER_ARCH",
+    "ImageOS",
+    "ImageVersion"
+  ],
+  "local_reuse_descriptor_negative_controls_per_context": 5
 }
