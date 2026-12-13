@@ -14,7 +14,7 @@ H=lambda body:hashlib.sha256(body).hexdigest()
 SOURCE_PATHS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','src/process/mod_bare_surface_energy15.f90','src/process/mod_pmdirect_swetr0_process.f90','src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90']
 
 def runtime_sources():
- return {str(p.relative_to(ROOT)).replace('\\','/'):H(p.read_bytes()) for p in [*sorted((ROOT/'app/hybrid_water').glob('*.py')),*sorted((ROOT/'app/soil_energy08').glob('*.py'))]}
+ return {str(p.relative_to(ROOT)).replace('\\','/'):H(p.read_bytes()) for p in [*sorted((ROOT/'app/hybrid_water').glob('*.py')),*sorted((ROOT/'app/soil_energy08').glob('*.py')),*sorted((ROOT/'app/soil_energy105').glob('*.py'))]}
 
 def identity(bundle,case,forcing,enabled=True,*,surface_energy=False):
  meta=json.loads((bundle/'BUILD.json').read_text());parent=meta['parent_BUILD']
@@ -33,6 +33,10 @@ def identity(bundle,case,forcing,enabled=True,*,surface_energy=False):
  if surface_energy:model='original-daily-bare-surface-energy16-v1'
  binding=dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':model,'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
  if 'water_acceptance' in meta:binding['build']['water_acceptance']=meta['water_acceptance']
+ if 'private_B1_rollback' in meta:
+  from app.soil_energy105.backend import validate
+  validate(bundle,meta['private_B1_rollback'])
+  binding['build']['private_B1_rollback']=meta['private_B1_rollback']
  return binding
 
 def preflight(case,forcing=None,*,surface_energy=False):
@@ -64,7 +68,7 @@ def preflight(case,forcing=None,*,surface_energy=False):
   if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0; reservoir override is incompatible')
  return selected
 
-def build(parent,provider,output,opt,case,*,water_acceptance=water_policy.ORIGINAL):
+def build(parent,provider,output,opt,case,*,water_acceptance=water_policy.ORIGINAL,private_b1_rollback=False):
  parent=parent.resolve();provider=provider.resolve();output=output.resolve();preflight(case);water_policy.require(case,water_acceptance);output.mkdir(exist_ok=False)
  meta=json.loads((parent/'BUILD.json').read_text());compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==meta['identity']['compiler_sha256'],'Frozen compiler-module compatibility differs'
  assert meta['identity']['donor_flags'][0]=='-'+opt and meta['identity']['kernel_flags'][0]=='-'+opt
@@ -73,9 +77,17 @@ def build(parent,provider,output,opt,case,*,water_acceptance=water_policy.ORIGIN
  for name,pin in meta['identity']['donor_objects'].items():assert H((provider/'swap-obj'/name).read_bytes())==pin
  for name,pin in meta['identity']['donor_generated'].items():assert H((parent/name).read_bytes())==pin
  flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];commands=[]
+ private=None
+ if private_b1_rollback:
+  from app.soil_energy105.backend import prepare
+  private=prepare(provider,output,compiler,commands)
  for path in SOURCE_PATHS:
-  cmd=[str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(ROOT/path)];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/(Path(path).stem+'.stdout')).write_bytes(process.stdout);(output/(Path(path).stem+'.stderr')).write_bytes(process.stderr);assert process.returncode==0,process.stderr
+  source=output/'selected_private_temperature.f90' if private is not None and path=='app/soil_energy08/original_temperature.f90' else ROOT/path
+  cmd=[str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(source),'-o',str(output/(Path(path).stem+'.o'))];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/(Path(path).stem+'.stdout')).write_bytes(process.stdout);(output/(Path(path).stem+'.stderr')).write_bytes(process.stderr);assert process.returncode==0,process.stderr
  objects=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o'))]
+ if private is not None:
+  if sum(p.name=='temperature.o' for p in objects)!=1:raise ValueError('Private B1 rollback requires exactly one original thermal owner')
+  objects=[output/'private_b1_temperature.o' if p.name=='temperature.o' else p for p in objects]
  numerical=None
  if water_acceptance==water_policy.STRICT:
   original=parent/'headcalc.f90'
@@ -93,6 +105,9 @@ def build(parent,provider,output,opt,case,*,water_acceptance=water_policy.ORIGIN
  model_name='soil-liquid-gas-energy08-top4-reaction-v1' if inputs.one((case/'swap.swp').read_text(encoding='cp1252'),'SWTOPBHEA',r'[+-]?\d+')=='4' else 'soil-liquid-gas-energy08-v1'
  identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=model_name,legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
  identity['runtime_sources']=runtime_sources()
+ if private is not None:
+  private['bridge_object_sha256']=H((output/'original_temperature.o').read_bytes())
+  identity.update(private_B1_rollback=private,legacy_B1_sources_changed=True,existing_legacy_objects_recompiled=True,original_archive_or_provider_modified=False)
  if numerical is not None:identity['water_acceptance']=numerical
  (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
 
@@ -117,11 +132,12 @@ def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=
  return dict(accepted_days=len(rows),start_day=restart_day,end_day=days,wall_seconds=time.monotonic()-start,binding=binding)
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--surface-energy',action='store_true');p.add_argument('--build-only',action='store_true');p.add_argument('--water-acceptance',choices=water_policy.POLICIES,default=water_policy.ORIGINAL,help='Build-time numerical policy; original remains default');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--surface-energy',action='store_true');p.add_argument('--build-only',action='store_true');p.add_argument('--private-b1-rollback',action='store_true',help='Build the explicit warm numeric B1 private-state transaction backend');p.add_argument('--water-acceptance',choices=water_policy.POLICIES,default=water_policy.ORIGINAL,help='Build-time numerical policy; original remains default');a=p.parse_args()
+ if a.private_b1_rollback and not a.build_only:p.error('--private-b1-rollback is a build-time selection bound into the bundle')
  if not a.build_only and a.water_acceptance!=water_policy.ORIGINAL:p.error('--water-acceptance is selected when building; execution uses the bound bundle policy')
  if a.build_only:
   preflight(a.project,a.forcing,surface_energy=a.surface_energy)
-  assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project,water_acceptance=a.water_acceptance)))
+  assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project,water_acceptance=a.water_acceptance,private_b1_rollback=a.private_b1_rollback)))
  else:
   assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day,surface_energy=a.surface_energy)))
 if __name__=='__main__':main()
