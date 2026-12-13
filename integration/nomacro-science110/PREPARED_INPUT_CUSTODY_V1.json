@@ -1,0 +1,657 @@
+{
+  "stage": "EXACT_ACCEPTED_OLD_WARM_INPUTS_MATERIALIZED_NO_NEW_PARAMETER_VALUES",
+  "profiles": {
+    "bare": {
+      "case_files": {
+        "283.met": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\283.met",
+          "bytes": 71875,
+          "sha256": "3fb3fd7121bb289dd5d560a82e6dd6cfe14f3477e0b38c86315d517999d5c879",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/283.met"
+          }
+        },
+        "control_plot.inp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\control_plot.inp",
+          "bytes": 1140,
+          "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/control_plot.inp"
+          }
+        },
+        "grass.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\grass.crp",
+          "bytes": 30659,
+          "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/grass.crp"
+          }
+        },
+        "maize.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\maize.crp",
+          "bytes": 24168,
+          "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/maize.crp"
+          }
+        },
+        "plot_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\plot_swap.cmd",
+          "bytes": 88,
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/plot_swap.cmd"
+          }
+        },
+        "potato.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\potato.crp",
+          "bytes": 30701,
+          "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/potato.crp"
+          }
+        },
+        "run_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\run_swap.cmd",
+          "bytes": 51,
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/run_swap.cmd"
+          }
+        },
+        "swap.dra": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\swap.dra",
+          "bytes": 11733,
+          "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/swap.dra"
+          }
+        },
+        "swap.swp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case\\swap.swp",
+          "bytes": 36978,
+          "sha256": "39dec93f54e0dd8dad41b853150fffdba04cd5366a454042b8c7bdd5ad1ab100",
+          "original": {
+            "pin": {
+              "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+              "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+              "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+              "bytes": 9688278,
+              "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+            },
+            "logical": "qualified-inputs/bare-surface/swap.swp"
+          }
+        }
+      },
+      "forcing": {
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\energy16.dat",
+        "bytes": 51,
+        "sha256": "ecc559891ef6daad98970ffce23cbf824fa35f507065689552e73da99a4bca81",
+        "original": {
+          "pin": {
+            "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+            "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+            "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+            "bytes": 9688278,
+            "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+          },
+          "logical": "qualified-inputs/energy16.dat"
+        }
+      },
+      "accepted_manufactured_role": "UNCHANGED_SCIENCE104_EXPLICIT_SWDRA0_PROFILE",
+      "selectors": {
+        "SWSCRE": 0,
+        "SWERROR": 0,
+        "SWMONTH": 1,
+        "SWRES": 0,
+        "SWODAT": 0,
+        "SWYRVAR": 0,
+        "SWHEADER": 0,
+        "SWBAL": 1,
+        "SWBLC": 1,
+        "SWSBA": 0,
+        "SWBMA": 0,
+        "SWCSV": 1,
+        "SWDISCRVERT": 0,
+        "SWEND": 0,
+        "SWENDTYPE": 1,
+        "SWENDFILTER": 0,
+        "SWETR": 0,
+        "SWDIVIDE": 1,
+        "SWMETDETAIL": 0,
+        "SWRAIN": 0,
+        "SWCROP": 0,
+        "SWIRFIX": 1,
+        "SWIRGFIL": 0,
+        "SWINCO": 2,
+        "SWPONDMX": 0,
+        "SWRUNON": 0,
+        "SWCFBS": 0,
+        "SWREDU": 1,
+        "SWSOPHY": 0,
+        "SWHYST": 0,
+        "SWMACRO": 0,
+        "SWSNOW": 0,
+        "SWFROST": 0,
+        "SWKMEAN": 2,
+        "SWKIMPL": 0,
+        "SWDRA": 0,
+        "SWBBCFILE": 0,
+        "SWBOTB": 6,
+        "SW2": 2,
+        "SWBOTB3RESVERT": 0,
+        "SWBOTB3IMPL": 0,
+        "SW3": 1,
+        "SW4": 1,
+        "SWQHBOT": 2,
+        "SWHEA": 1,
+        "SWCALT": 2,
+        "SWTOPBHEA": 1,
+        "SWBOTBHEA": 1,
+        "SWSOLU": 1,
+        "SWBOTBC": 0,
+        "SWSP": 0,
+        "SWDC": 0,
+        "SWBR": 0
+      },
+      "water_acceptance": "energy-cell-stock-v1",
+      "original_thermal_and_interception_selector_lines": [
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  SWINTER = 1                ! 0 = No interception calculated",
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  TSTART = 2002-01-01        ! Start date of simulation run [YYYY-MM-DD]",
+        "  TEND = 2004-12-31          ! End date of simulation run [YYYY-MM-DD]",
+        "  SWCALT = 2                 ! 1 = Analytical method",
+        "  TSOILTB =",
+        "  SWTOPBHEA = 1              ! 1 = Use air temperature of meteo input file as top boundary",
+        "  SWBOTBHEA = 1              ! 1 = No heat flux"
+      ]
+    },
+    "Braden": {
+      "case_files": {
+        "283.met": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\283.met",
+          "bytes": 70755,
+          "sha256": "25a6734a3eb2f43739730504c17427843ab96f7ef1b45f46d13a344bc255ff58",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/283.met"
+          }
+        },
+        "grass.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\grass.crp",
+          "bytes": 30659,
+          "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/grass.crp"
+          }
+        },
+        "control_plot.inp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\control_plot.inp",
+          "bytes": 1140,
+          "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/control_plot.inp"
+          }
+        },
+        "maize.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\maize.crp",
+          "bytes": 24166,
+          "sha256": "7ee4af8f76ac93ea470d16925000af5df403c258e4353e2ad5eb79c5433f43b8",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/maize.crp"
+          }
+        },
+        "plot_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\plot_swap.cmd",
+          "bytes": 88,
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/plot_swap.cmd"
+          }
+        },
+        "potato.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\potato.crp",
+          "bytes": 30701,
+          "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/potato.crp"
+          }
+        },
+        "swap.dra": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\swap.dra",
+          "bytes": 11733,
+          "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/swap.dra"
+          }
+        },
+        "run_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\run_swap.cmd",
+          "bytes": 51,
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/run_swap.cmd"
+          }
+        },
+        "swap.swp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\case\\swap.swp",
+          "bytes": 36198,
+          "sha256": "88835699833618d0f8735212359c234299ffb185448c19192f390fac516b92fe",
+          "original": {
+            "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+            "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+            "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+            "HTTP": "audit/16158808661.zip",
+            "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+            "member": "native/case/swap.swp"
+          }
+        }
+      },
+      "forcing": {
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\energy22.dat",
+        "bytes": 69,
+        "sha256": "d473822a335790be6bfed8c60ea7b0ea986ee3f4692e2ee728ee405f52bbea15",
+        "original": {
+          "data": "b154ec055d51863fed87be504a56875e7f4f5e82",
+          "archive": "integration/nomacro-energy22/RAW/ENERGY22_RAW_V1.zip",
+          "archive_sha256": "818c91025a91724ae472ca1c633f6ba11c317429c41664ab97b83ed1f69231b0",
+          "HTTP": "audit/16158808661.zip",
+          "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+          "member": "native/energy22.dat"
+        }
+      },
+      "original_role": {
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Braden\\ORIGINAL_INPUT_ROLES.json",
+        "bytes": 44735,
+        "sha256": "56e88a5d6789280940df0e7144df5925265188c6f73eebdad50c39c93e0c20eb",
+        "original": {
+          "HTTP": "audit/16158808661.zip",
+          "member": "native/INPUT_ROLES.json",
+          "HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0"
+        }
+      },
+      "original_BUILD_member": "native/energy/BUILD.json",
+      "original_BUILD_sha256": "ef401ce0fd713edfc4a4daa2419abdf392df128e11e7cf3419447eb278d0a683",
+      "original_binary_producer": "15243a18e8e653907068ecd36c6ac343b697fb23",
+      "original_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "original_optimization": "O2",
+      "selectors": {
+        "SWSCRE": 0,
+        "SWERROR": 0,
+        "SWMONTH": 1,
+        "SWRES": 0,
+        "SWODAT": 0,
+        "SWYRVAR": 0,
+        "SWHEADER": 0,
+        "SWBAL": 1,
+        "SWBLC": 1,
+        "SWSBA": 0,
+        "SWBMA": 0,
+        "SWCSV": 1,
+        "SWDISCRVERT": 0,
+        "SWEND": 0,
+        "SWENDTYPE": 1,
+        "SWENDFILTER": 0,
+        "SWETR": 0,
+        "SWDIVIDE": 1,
+        "SWMETDETAIL": 0,
+        "SWRAIN": 0,
+        "SWCROP": 1,
+        "SWIRFIX": 0,
+        "SWIRGFIL": 0,
+        "SWINCO": 2,
+        "SWPONDMX": 0,
+        "SWRUNON": 0,
+        "SWCFBS": 0,
+        "SWREDU": 1,
+        "SWSOPHY": 0,
+        "SWHYST": 0,
+        "SWMACRO": 0,
+        "SWSNOW": 0,
+        "SWFROST": 0,
+        "SWKMEAN": 2,
+        "SWKIMPL": 0,
+        "SWDRA": 1,
+        "SWBBCFILE": 0,
+        "SWBOTB": 6,
+        "SW2": 2,
+        "SWBOTB3RESVERT": 0,
+        "SWBOTB3IMPL": 0,
+        "SW3": 1,
+        "SW4": 1,
+        "SWQHBOT": 2,
+        "SWHEA": 1,
+        "SWCALT": 2,
+        "SWTOPBHEA": 1,
+        "SWBOTBHEA": 1,
+        "SWSOLU": 1,
+        "SWBOTBC": 0,
+        "SWSP": 0,
+        "SWDC": 0,
+        "SWBR": 0
+      },
+      "original_thermal_and_interception_selector_lines": [
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  SWINTER = 1                ! 0 = No interception calculated",
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  TSTART = 2002-05-01        ! Start date of simulation run [YYYY-MM-DD]",
+        "  TEND = 2002-05-04          ! End date of simulation run [YYYY-MM-DD]",
+        "  SWCALT = 2                 ! 1 = Analytical method",
+        "  TSOILTB =",
+        "  SWTOPBHEA = 1              ! 1 = Use air temperature of meteo input file as top boundary",
+        "  SWBOTBHEA = 1              ! 1 = No heat flux"
+      ]
+    },
+    "Gash": {
+      "case_files": {
+        "283.met": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\283.met",
+          "bytes": 70755,
+          "sha256": "25a6734a3eb2f43739730504c17427843ab96f7ef1b45f46d13a344bc255ff58",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/283.met"
+          }
+        },
+        "control_plot.inp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\control_plot.inp",
+          "bytes": 1140,
+          "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/control_plot.inp"
+          }
+        },
+        "grass.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\grass.crp",
+          "bytes": 30659,
+          "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/grass.crp"
+          }
+        },
+        "maize.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\maize.crp",
+          "bytes": 24166,
+          "sha256": "f06d0b2f8d55b2b07fa29cec84332c3ab5475ed03b516b659a03c917d4b44c92",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/maize.crp"
+          }
+        },
+        "plot_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\plot_swap.cmd",
+          "bytes": 88,
+          "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/plot_swap.cmd"
+          }
+        },
+        "potato.crp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\potato.crp",
+          "bytes": 30701,
+          "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/potato.crp"
+          }
+        },
+        "run_swap.cmd": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\run_swap.cmd",
+          "bytes": 51,
+          "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/run_swap.cmd"
+          }
+        },
+        "swap.dra": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\swap.dra",
+          "bytes": 11733,
+          "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/swap.dra"
+          }
+        },
+        "swap.swp": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\case\\swap.swp",
+          "bytes": 36198,
+          "sha256": "88835699833618d0f8735212359c234299ffb185448c19192f390fac516b92fe",
+          "original": {
+            "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+            "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+            "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+            "HTTP": "audit/16163028163.zip",
+            "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+            "member": "native/case/swap.swp"
+          }
+        }
+      },
+      "forcing": {
+        "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\Gash\\energy22.dat",
+        "bytes": 69,
+        "sha256": "d473822a335790be6bfed8c60ea7b0ea986ee3f4692e2ee728ee405f52bbea15",
+        "original": {
+          "data": "8384a9dd1bfde2f5d4af630ffda29749dda0e5a2",
+          "archive": "integration/nomacro-energy23/RAW/ENERGY23_RAW_V1.zip",
+          "archive_sha256": "e0bd2742ff7bffb5f7a463522d044702c81d63bf5380fdfaf0db669838430582",
+          "HTTP": "audit/16163028163.zip",
+          "HTTP_sha256": "589053c74cc7986b287fe9a17ffd728ef4c756146443881ac23a10e6ca351315",
+          "member": "native/energy22.dat"
+        }
+      },
+      "original_role": {
+        "role": "LATER_ORIGINAL_GASH_ENERGY23_ADMISSION",
+        "authority": "integration/nomacro-energy23/RECOVERY.md",
+        "physical_binary_producer": "15243a18e8e653907068ecd36c6ac343b697fb23",
+        "original_runtime_consumer": "cec9c66d859771f24ac7ba6f6a5c07952bad676e"
+      },
+      "original_BUILD_member": "native/producer/BUILD.json",
+      "original_BUILD_sha256": "ef401ce0fd713edfc4a4daa2419abdf392df128e11e7cf3419447eb278d0a683",
+      "original_binary_producer": "15243a18e8e653907068ecd36c6ac343b697fb23",
+      "original_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "original_optimization": "O2",
+      "selectors": {
+        "SWSCRE": 0,
+        "SWERROR": 0,
+        "SWMONTH": 1,
+        "SWRES": 0,
+        "SWODAT": 0,
+        "SWYRVAR": 0,
+        "SWHEADER": 0,
+        "SWBAL": 1,
+        "SWBLC": 1,
+        "SWSBA": 0,
+        "SWBMA": 0,
+        "SWCSV": 1,
+        "SWDISCRVERT": 0,
+        "SWEND": 0,
+        "SWENDTYPE": 1,
+        "SWENDFILTER": 0,
+        "SWETR": 0,
+        "SWDIVIDE": 1,
+        "SWMETDETAIL": 0,
+        "SWRAIN": 0,
+        "SWCROP": 1,
+        "SWIRFIX": 0,
+        "SWIRGFIL": 0,
+        "SWINCO": 2,
+        "SWPONDMX": 0,
+        "SWRUNON": 0,
+        "SWCFBS": 0,
+        "SWREDU": 1,
+        "SWSOPHY": 0,
+        "SWHYST": 0,
+        "SWMACRO": 0,
+        "SWSNOW": 0,
+        "SWFROST": 0,
+        "SWKMEAN": 2,
+        "SWKIMPL": 0,
+        "SWDRA": 1,
+        "SWBBCFILE": 0,
+        "SWBOTB": 6,
+        "SW2": 2,
+        "SWBOTB3RESVERT": 0,
+        "SWBOTB3IMPL": 0,
+        "SW3": 1,
+        "SW4": 1,
+        "SWQHBOT": 2,
+        "SWHEA": 1,
+        "SWCALT": 2,
+        "SWTOPBHEA": 1,
+        "SWBOTBHEA": 1,
+        "SWSOLU": 1,
+        "SWBOTBC": 0,
+        "SWSP": 0,
+        "SWDC": 0,
+        "SWBR": 0
+      },
+      "original_thermal_and_interception_selector_lines": [
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  SWINTER = 2                ! 0 = No interception calculated",
+        "  SWINTER = 3                ! 0 = No interception calculated",
+        "  TSTART = 2002-05-01        ! Start date of simulation run [YYYY-MM-DD]",
+        "  TEND = 2002-05-04          ! End date of simulation run [YYYY-MM-DD]",
+        "  SWCALT = 2                 ! 1 = Analytical method",
+        "  TSOILTB =",
+        "  SWTOPBHEA = 1              ! 1 = Use air temperature of meteo input file as top boundary",
+        "  SWBOTBHEA = 1              ! 1 = No heat flux"
+      ]
+    }
+  },
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "excluded_pair_actual_selections": 0,
+  "scientific_qualification": false
+}

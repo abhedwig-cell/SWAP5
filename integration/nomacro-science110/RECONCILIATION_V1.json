@@ -1,0 +1,215 @@
+{
+  "authority": {
+    "stage": "SOURCE_SCOPE_RECONCILIATION_NOT_YET_QUALIFIED",
+    "canonical": "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
+    "unchanged109_metadata": {
+      "data": "01aedda40a2498349b9d9fa94b869d5f4682632c",
+      "ref": "refs/heads/codex/nomacro-science109-metadata-admission-data",
+      "path": "integration/nomacro-science109/AUDIT/SCIENCE109_METADATA_SCOPE_V1.zip",
+      "bytes": 684092,
+      "sha256": "09cc67035b1ab0e71932452965927dcdf0bf25d4d0e68e22cfa5da2449d6173e",
+      "logical_files": 243,
+      "reused_prior_audit_members": 265,
+      "actual_metadata_M": "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
+      "actual_code_M": "9b59fdae8fa2cd5dc1994375ba371c4dd28445a2",
+      "hard_guard_observed_tool_chunk": "e310c0",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+    },
+    "bare_surface_existing_public_private_flag": true,
+    "bare_surface_current_private_runtime_composition_qualification": "NOT_ESTABLISHED",
+    "instantaneous_Braden_Gash_existing_bounded_physics_admissions": [
+      "integration/nomacro-energy22/STATUS.json",
+      "integration/nomacro-energy23/STATUS.json"
+    ],
+    "instantaneous_public_build_private_flag_present": false,
+    "instantaneous_original_temperature_provider_object_still_used": true,
+    "original_Gash_bounded_admission_later_than_E22_record_respected": true,
+    "allocated_initial_temperature_table_branch_coverage": "RECONCILE_REAL_INPUTS_BEFORE_SELECTING",
+    "next_action": "Read exact retained bare/Braden/Gash cases and current dependency/ABI identities; scope only affected private composition, inherit unchanged physics",
+    "production_default_B1_patch_selected": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "root_task_active": true,
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "bare": {
+    "custody": {
+      "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+      "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+      "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+      "bytes": 9688278,
+      "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+    },
+    "BUILD_member": "local-O0/build/energy/BUILD.json",
+    "original_build_source": "205dd5729d7881bc875dbfc807fcbb4e867ce818",
+    "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+    "changed_source_paths": [],
+    "BUILD_sha256": "5d7f87cdf94b30af383076d513623e8bf10e466f308e660faf36154b4ad7b604",
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "instantaneous": {
+    "stage": "ACTUAL_CURRENT_VERSUS_ADMITTED_E22_DEPENDENCY_RECONCILIATION_NO_REQUALIFICATION_BY_FILENAME",
+    "actual_current_source": "dd7c2283dc603f8f0fe4c389eee7660d19447c16",
+    "original_binary_source": "15243a18e8e653907068ecd36c6ac343b697fb23",
+    "original_HTTP": "audit/16158808661.zip",
+    "original_HTTP_sha256": "9fbc4a93c1fdd04af5d3543d79d18cf7d48496ca9f7162e7ae5c6cb6cfd3a5c0",
+    "original_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+    "actual_local_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+    "same_local_compiler": false,
+    "original_optimization": "O2",
+    "source_dependencies": {
+      "src/transaction/mod_transaction_reference.f90": {
+        "original_recorded_sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed",
+        "original_Git_sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed",
+        "current_Git_sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/solver/mod_soil_water_solver_contract.f90": {
+        "original_recorded_sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712",
+        "original_Git_sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712",
+        "current_Git_sha256": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/solver/mod_process_hydraulic_view.f90": {
+        "original_recorded_sha256": "3bcf3c334a897635e5e395eae46cd43a7921d0be173bb101c314891109564c35",
+        "original_Git_sha256": "3bcf3c334a897635e5e395eae46cd43a7921d0be173bb101c314891109564c35",
+        "current_Git_sha256": "3bcf3c334a897635e5e395eae46cd43a7921d0be173bb101c314891109564c35",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_soil_temperature_contract.f90": {
+        "original_recorded_sha256": "b3409482caf0487bdf9af738afcb098733d2c34d565f3bde18028b5d5e785405",
+        "original_Git_sha256": "b3409482caf0487bdf9af738afcb098733d2c34d565f3bde18028b5d5e785405",
+        "current_Git_sha256": "b3409482caf0487bdf9af738afcb098733d2c34d565f3bde18028b5d5e785405",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_restricted_soil_temperature.f90": {
+        "original_recorded_sha256": "fa2ae92c82fd7db30e3dc2938885df29edb5677ac580199f66257a003ac9422c",
+        "original_Git_sha256": "fa2ae92c82fd7db30e3dc2938885df29edb5677ac580199f66257a003ac9422c",
+        "current_Git_sha256": "fa2ae92c82fd7db30e3dc2938885df29edb5677ac580199f66257a003ac9422c",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_linear_mixture_sensible_storage.f90": {
+        "original_recorded_sha256": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
+        "original_Git_sha256": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
+        "current_Git_sha256": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/solver/mod_reference_linear_solver.f90": {
+        "original_recorded_sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+        "original_Git_sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+        "current_Git_sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_soil_energy08.f90": {
+        "original_recorded_sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+        "original_Git_sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+        "current_Git_sha256": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_bare_surface_energy15.f90": {
+        "original_recorded_sha256": "55f5798cc140a1d26f6e232eb33f58be87d4d92194796b0e71df047199cdcaf2",
+        "original_Git_sha256": "55f5798cc140a1d26f6e232eb33f58be87d4d92194796b0e71df047199cdcaf2",
+        "current_Git_sha256": "55f5798cc140a1d26f6e232eb33f58be87d4d92194796b0e71df047199cdcaf2",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_dry_canopy_energy19.f90": {
+        "original_recorded_sha256": "c7e43a385bfb53394286d5efb3b2c8a58415c6d94bbc208d7288be06c3c2dd5d",
+        "original_Git_sha256": "c7e43a385bfb53394286d5efb3b2c8a58415c6d94bbc208d7288be06c3c2dd5d",
+        "current_Git_sha256": "a9f6062b0fd67cb3c50c16fcafcdb60937bdb80ac45d9f0be17b38b425edf84a",
+        "literal": false,
+        "LF_body_equal": false
+      },
+      "src/process/mod_pmdirect_swetr0_process.f90": {
+        "original_recorded_sha256": "26ceae8155ab81d172dc2694ac2004993229e0b8253c91414dba9bd0ae0bd8da",
+        "original_Git_sha256": "26ceae8155ab81d172dc2694ac2004993229e0b8253c91414dba9bd0ae0bd8da",
+        "current_Git_sha256": "26ceae8155ab81d172dc2694ac2004993229e0b8253c91414dba9bd0ae0bd8da",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/process/mod_soil_canopy_energy20.f90": {
+        "original_recorded_sha256": "d0f2b30ac709a355b2d7a9b131f2f0fe1ea2ee9168fd90e685f44774e399e191",
+        "original_Git_sha256": "d0f2b30ac709a355b2d7a9b131f2f0fe1ea2ee9168fd90e685f44774e399e191",
+        "current_Git_sha256": "31a89ee9b496d306bed1c9e9b27f3f00eeb9048e15b56d068b6b8da287509898",
+        "literal": false,
+        "LF_body_equal": false
+      },
+      "src/process/mod_reference_et_demand_process.f90": {
+        "original_recorded_sha256": "bef99cae375fd6ad29f73958b2e8f3006f08c5dc66abd2763e429f76507afacd",
+        "original_Git_sha256": "bef99cae375fd6ad29f73958b2e8f3006f08c5dc66abd2763e429f76507afacd",
+        "current_Git_sha256": "bef99cae375fd6ad29f73958b2e8f3006f08c5dc66abd2763e429f76507afacd",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "app/soil_energy08/packet.f90": {
+        "original_recorded_sha256": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e",
+        "original_Git_sha256": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e",
+        "current_Git_sha256": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "src/solver/mod_energy17_water_acceptance.f90": {
+        "original_recorded_sha256": "e5aa7d161fdfc2e142764e993659ef46b3026a522b0343fb18ab0fec59ac007f",
+        "original_Git_sha256": "e5aa7d161fdfc2e142764e993659ef46b3026a522b0343fb18ab0fec59ac007f",
+        "current_Git_sha256": "e5aa7d161fdfc2e142764e993659ef46b3026a522b0343fb18ab0fec59ac007f",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "app/soil_energy08/original_surface16.f90": {
+        "original_recorded_sha256": "8c6764b31f2cfdb94cc8eb9aa9139b13d773a6cdc0a373bc0758b6cd6132a8c2",
+        "original_Git_sha256": "8c6764b31f2cfdb94cc8eb9aa9139b13d773a6cdc0a373bc0758b6cd6132a8c2",
+        "current_Git_sha256": "8c6764b31f2cfdb94cc8eb9aa9139b13d773a6cdc0a373bc0758b6cd6132a8c2",
+        "literal": true,
+        "LF_body_equal": true
+      },
+      "app/soil_energy22/original_surface.f90": {
+        "original_recorded_sha256": "63e0a33d1ab586ddbdbb90b5e168fe2814f698da74271fc3c98eb29f87e480db",
+        "original_Git_sha256": "63e0a33d1ab586ddbdbb90b5e168fe2814f698da74271fc3c98eb29f87e480db",
+        "current_Git_sha256": "63e0a33d1ab586ddbdbb90b5e168fe2814f698da74271fc3c98eb29f87e480db",
+        "literal": true,
+        "LF_body_equal": true
+      }
+    },
+    "generated": {
+      "energy22_temperature.f90": {
+        "original_member": "native/energy/energy22_temperature.f90",
+        "original_sha256": "970897b85c07459e95f83028eb863390a9be01c540068f23b08ba97e0fecda97",
+        "current_sha256": "970897b85c07459e95f83028eb863390a9be01c540068f23b08ba97e0fecda97",
+        "LF_body_equal": true
+      },
+      "MOD_meteo.f90": {
+        "original_member": "native/energy/MOD_meteo.f90",
+        "original_sha256": "b3fdcccecea0514a256a2d42c533d31b3b319ab5be0fdc8cedea807af6f198b1",
+        "current_sha256": "b3fdcccecea0514a256a2d42c533d31b3b319ab5be0fdc8cedea807af6f198b1",
+        "LF_body_equal": true
+      },
+      "macropore.f90": {
+        "original_member": "native/energy/macropore.f90",
+        "original_sha256": "3ae2aee9c08dac4388b0c44d045bc67559ab5da6de6b4ffa52c88acf04980243",
+        "current_sha256": "3ae2aee9c08dac4388b0c44d045bc67559ab5da6de6b4ffa52c88acf04980243",
+        "LF_body_equal": true
+      }
+    },
+    "changed_source_paths": [
+      "src/process/mod_dry_canopy_energy19.f90",
+      "src/process/mod_soil_canopy_energy20.f90"
+    ],
+    "changed_generated_units": [],
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED"
+  }
+}
