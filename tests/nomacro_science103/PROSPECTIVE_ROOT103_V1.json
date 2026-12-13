@@ -10,7 +10,7 @@
   "source_input_origin": "Exact retained science102 input-cache-qualified/heat-reversal files, including unchanged original95 grass.crp coefficients; exact per-file retained locators and explicit edits recorded by prepare.py",
   "manufactured_selection": {
     "SWCROP": 1,
-    "crop_schedule": "One dynamic grass row 2002-05-01 through 2002-10-15, CROPTYPE2",
+    "crop_schedule": "One dynamic grass row 2002-05-10 through 2002-10-15, CROPTYPE2, same start as the simulation",
     "grass_switch_edits": {
       "SWDROUGHT": 1,
       "SWOXYGEN": 0,
@@ -59,5 +59,5 @@
     "canonical_admitted": false,
     "whole_SWAP_energy_qualified": false
   },
-  "selection_revision": "Before any model/compiler: retain two original prepare refusals, restore original permitted growth timing and select existing crop-factor1 mode required for prescribed ETref."
+  "selection_revision": "Before any accepted model step: preserve original SWTSUM1 and crop-factor1; retain two prepare refusals and original crop-calendar initialization failure. Original source checks TSTART > CROPSTART+0.5 and SWINCO !=3; align CROPSTART to TSTART explicitly. Rebuild the input-bound parent/energy pair, no source-physics change."
 }
