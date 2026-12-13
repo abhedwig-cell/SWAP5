@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE100 original uniform reverse full energy and qualified whole program reuse
+on:
+  push:
+    branches: [codex/nomacro-science100-full-original-profiles]
+    paths: [tests/nomacro_science100/SELECT_NATIVE100.json]
+permissions:
+  contents: read
+concurrency:
+  group: science100-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-new-profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science100.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science95/read_actual95.py
+            /tests/nomacro_science96/read_actual96.py
+            /tests/nomacro_science96/make_requests96.py
+            /tests/nomacro_science98/read_callback98.py
+            /tests/nomacro_science99/read_full99.py
+            /tests/nomacro_science100/
+            /app/hybrid_water/experimental_project.py
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify qualified program image and execute only new original temperature profiles
+        run: python -B -m tests.nomacro_science100.native100 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science100"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE100-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science100
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error
