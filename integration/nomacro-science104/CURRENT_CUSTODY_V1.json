@@ -1,0 +1,41 @@
+{
+  "local104": {
+    "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+    "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+    "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+    "bytes": 9688278,
+    "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+  },
+  "original_energy16": {
+    "data": "3855c56fd53bc804511a314b3e849be69b36f145",
+    "path": "integration/nomacro-energy16/RAW/ENERGY16_RAW_V1.zip",
+    "sha256": "414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b",
+    "original_source": "f9a27900618b5a13aec250801f22122be256fc56"
+  },
+  "unchanged_science103_metadata_admission": {
+    "data": "aaccadc1f340fbeb8ba7cc7c6cf96008376f3698",
+    "ref": "refs/heads/codex/nomacro-science103-metadata-admission-data",
+    "path": "integration/nomacro-science103/AUDIT/SCIENCE103_METADATA_SCOPE_V1.zip",
+    "bytes": 553074,
+    "sha256": "913a4fb8f880602d200d49363f28a8d833a45b38f6e17c8c4c264a58565d78d3",
+    "actual_metadata_M": "bdff1dcb05c07c869a5801c271e8ae3a2645151e",
+    "actual_code_M": "c18e41821c69154976b0726ca382fa2e3164951d",
+    "old_closed_owners_run_at_current_HEAD": false
+  },
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "native104": {
+    "data": "7f1bb9523ab89102c452606b7982ed3c983c1599",
+    "ref": "refs/heads/codex/nomacro-science104-four-native-soil-surface-data",
+    "path": "integration/nomacro-science104/RAW/SCIENCE104_FOUR_NATIVE_FULL_SOIL_SURFACE_ENERGY_AND_FRESH_SIX_CONTEXT_READ_V1.zip",
+    "bytes": 26627345,
+    "sha256": "6c15dd501347196d57bfc2fe0809f4159ac1a2190e187534a6fbf805d8acbbac",
+    "logical_files": 54,
+    "reused_local_audit_members": 7,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true,
+    "native_four_qualified": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  }
+}
