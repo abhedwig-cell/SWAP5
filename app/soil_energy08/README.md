@@ -26,16 +26,19 @@ bridge from that parent and its exact native provider:
 The builder checks original inputs, source/object identity and native compiler
 compatibility. Never mix frozen modules from another compiler or host.
 
-The proposed `--water-acceptance energy-cell-stock-v1` build option adds a
+The `--water-acceptance energy-cell-stock-v1` build option adds a
 stricter cell and column Newton acceptance requirement inside the original
 water solver. It currently permits only the declared 34-cell, closed-bottom6,
 nonmacro/no-tillage/no-drainage/explicit-conductivity domain. It retains the
 local gas-reservoir energy model and changes no physical stock or port.
 The build and checkpoint identity record this numerical selection. Select it
 only at build time; a run uses its bundle's bound policy. `original` remains
-the default. Qualification and admission are tracked separately in
-`integration/nomacro-science102/STATUS.json`; this option is not a general B1
-or whole-crop energy promotion.
+the default. The named two-day manufactured prescribed-heat-reversal profile
+has local and native Windows/Ubuntu O0/O2 qualification. Other periods or field
+inputs do not inherit that application qualification. Canonical admission is
+tracked separately in `integration/nomacro-science102/STATUS.json`; this option
+is not a general B1 or whole-crop energy promotion. See that unit's
+`QUALIFICATION.md` for measured books, rollback scope and retained differences.
 
 Run with the new energy bundle:
 
