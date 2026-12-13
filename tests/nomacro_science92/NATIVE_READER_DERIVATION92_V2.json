@@ -1,0 +1,55 @@
+{
+  "original_ref": "13e816379601ad788b029e6312f8114ab7d48303",
+  "original_path": "tests/nomacro_science92/read_temporal92.py",
+  "original_sha256": "93ef82d2b99bf85e562ef8003575a582d297fd1b3b910998879f86efcacfb345",
+  "new_path": "tests/nomacro_science92/native_read92.py",
+  "new_sha256": "db947ffe96751e83db3a1c7ba8d08ac99870c14ab75bd33acda1ba91890cb200",
+  "replacements": [
+    {
+      "old": "from tests.nomacro_science92.source_scope92 import scope",
+      "new": "from tests.nomacro_science92.native_scope92 import scope",
+      "count": 1
+    },
+    {
+      "old": " original_glob_refusal=producer=='73ff208e49c516188e342520bf0c7c371f783765' and b['status']=='BUILDING_LOCAL92' and b['committed_intervals']==180\n if original_glob_refusal:\n  old=git('show',producer+':tests/nomacro_science92/build_temporal92.py');assert b\"report['committed_intervals']=len(list(output.glob('*/step*-accepted.bin')))\" in old and b\"assert report['actual_model_processes']==8 and report['committed_intervals']==90\" in old\n else:assert b['status']=='LOCAL92_DYADIC_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING' and b['committed_intervals']==90\n",
+      "new": " original_glob_refusal=False\n assert b['native_actor'] and b['all45_objects_fresh_current_compiler'] and not b['historical_compiler_product_ABI_reuse'] and b['reused_objects']=={}\n assert b['status']=='NATIVE92_FRESH45_DYADIC_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING' and b['committed_intervals']==186\n",
+      "count": 1
+    },
+    {
+      "old": "b['actual_compiles']==b['actual_links']==1 and b['actual_model_processes']==8",
+      "new": "b['actual_compiles']==45 and b['actual_links']==1 and b['actual_model_processes']==10",
+      "count": 1
+    },
+    {
+      "old": "['compile_driver','link']+[sc+",
+      "new": "['compile_'+str(j) for j in range(45)]+['link']+[sc+",
+      "count": 1
+    },
+    {
+      "old": "counts['committed_intervals']==90 and counts['local_cells']==180 and counts['exact_forward_clock_intervals']==90",
+      "new": "counts['committed_intervals']==186 and counts['local_cells']==372 and counts['exact_forward_clock_intervals']==186",
+      "count": 1
+    },
+    {
+      "old": "[(1,2),(2,4),(4,8)]",
+      "new": "[(1,2),(2,4),(4,8),(8,16)]",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED_LOCAL92_EVERY_CELL_FULL_FIXED_ORIGIN_ENERGY_AND_IDENTICAL_INTEGRATED_FORCING_READ_PASS_TEMPORAL_SELF_DIFFERENCES_MEASURED",
+      "new": "BOUNDED_NATIVE92_FRESH45_EVERY_CELL_FULL_FIXED_ORIGIN_ENERGY_READ_PASS_TEMPORAL_SELF_DIFFERENCES_MEASURED",
+      "count": 1
+    },
+    {
+      "old": " maxima={};rows=[];ends={};initials={};counts=",
+      "new": " assert b['flags']==sel['original_native90_flags']['contexts'][b['input_context']]['flags']\n assert set(b['compiled_objects'])==set(sel['source_sha256']) and b['compiler_identity_queries']\n for j,(path,row) in enumerate(b['compiled_objects'].items()):\n  assert row['file']=='object'+str(j)+'.o' and H((directory/row['file']).read_bytes())==row['sha256']\n  cmd=b['events'][j]['command'];assert cmd[-3].replace(chr(92),'/').endswith('/'+path) and cmd[-2]=='-o' and cmd[-1].replace(chr(92),'/').endswith('/'+row['file'])\n for name,sha in b['fresh_modules'].items():assert H((directory/name).read_bytes())==sha\n for query in b['compiler_identity_queries']:assert query['returncode']==0 and H(query['stdout'].encode())==query['stdout_sha256'] and H(query['stderr'].encode())==query['stderr_sha256']\n maxima={};rows=[];ends={};initials={};counts=",
+      "count": 1
+    },
+    {
+      "old": " r=dict(status=",
+      "new": " r=dict(native_actor=True,input_context=b['input_context'],actual_original_compiler_sha256=b['compiler_sha256'],all45_objects_fresh_current_compiler=True,historical_compiler_product_ABI_reuse=False,status=",
+      "count": 1
+    }
+  ],
+  "all_original_independent_physical_balance_calls_and_limits_literal": true
+}
