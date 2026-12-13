@@ -20,9 +20,9 @@ def audit(original,modern,case):
  for actual,expected in [(v[15:17],du),(v[17:19],[transfer[0]-transfer[1],transfer[1]-transfer[2]]),(v[19:21],local),(v[21:24],qw),(v[24:27],qg),(v[27:30],qc)]:assert max(abs(x-y) for x,y in zip(actual,expected))<=EL
  assert abs(total_storage-sum(du))<=EL and abs(native_residual-sum(local))<=EL
  return dict(case=case,temperature_C=list(map(float,t)),independent_matrix_temperature_C=list(map(float,oracle)),independent_cell_energy_residual_J_cm2=list(map(float,local)),independent_closed_column_inventory_change_J_cm2=float(sum(du)),exact_closed_column_inventory_change_J_cm2=str(sum(du)),actual_exterior_heat_J_cm2=float(total_exterior),liquid_interior_enthalpy_J_cm2=float(qw[1]),gas_interior_enthalpy_J_cm2=float(qg[1]),conductive_interior_enthalpy_J_cm2=float(qc[1]),energy_gate_J_cm2=float(EL),every_cell_and_column_balance_pass=True,all_internal_exchanges_cancel=True,original_conduction_result_not_rewritten=True)
-def read(folder,output):
+def read(folder,output,expected_producer='b9096bc66ea036b9ce4c178d8028e6b558a027a1',expected_original_producer='d11cc1298e1dc827cdc09b6e2618dca89331186c'):
  actor=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain'],cwd=R);b=json.loads((folder/'BUILD_E08_94.json').read_bytes())
- assert b['actual_source']=='b9096bc66ea036b9ce4c178d8028e6b558a027a1' and b['original_model_source']=='d11cc1298e1dc827cdc09b6e2618dca89331186c' and b['actual_compiles']==4 and b['actual_links']==b['actual_model_processes']==1 and b['actual_E08_trials']==4 and b['original_thermal_steps_reexecuted']==0
+ assert b['actual_source']==expected_producer and b['original_model_source']==expected_original_producer and b['actual_compiles']==4 and b['actual_links']==b['actual_model_processes']==1 and b['actual_E08_trials']==4 and b['original_thermal_steps_reexecuted']==0
  assert b['all_three_E08_physical_sources_literal_to_qualified92']
  for src,sha in b['source_sha256'].items():assert H((folder/Path(src).name).read_bytes())==sha
  assert set(b['raw_results'])==set(b['actual_original_inputs'])=={f'case{i}.bin' for i in range(4)};rows=[]

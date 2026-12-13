@@ -3,9 +3,9 @@ import argparse,hashlib,json,math,struct,subprocess
 from fractions import Fraction as F
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest();EL=F(1,10**9)
-def read(folder,output):
+def read(folder,output,expected_producer='d11cc1298e1dc827cdc09b6e2618dca89331186c'):
  actor=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip();assert not subprocess.check_output(['git','status','--porcelain'],cwd=R)
- b=json.loads((folder/'BUILD94.json').read_bytes());assert b['actual_source']=='d11cc1298e1dc827cdc09b6e2618dca89331186c' and b['actual_compiles']==9 and b['actual_links']==b['actual_model_processes']==1 and b['actual_original_thermal_steps']==4 and b['original_hydraulic_solves']==b['original_project_periods']==0
+ b=json.loads((folder/'BUILD94.json').read_bytes());assert b['actual_source']==expected_producer and b['actual_compiles']==9 and b['actual_links']==b['actual_model_processes']==1 and b['actual_original_thermal_steps']==4 and b['original_hydraulic_solves']==b['original_project_periods']==0
  assert b['original_temperature_and_tridag_whole_bytes_literal'] and b['original_afgen_2_body_literal'] and b['source_manifest_sha256']=='5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e'
  for name in ['temperature.f90','tridag.f90']:assert H((folder/name).read_bytes())==b['source_sha256'][name]==b['units'][name]['sha256']
  assert H((folder/'afgen_2_literal.f90').read_bytes())==b['units']['afgen_2_literal.f90']['sha256']
