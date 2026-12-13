@@ -1,8 +1,8 @@
 {
-  "status": "LOCAL_AND_FOUR_VERIFIED_NATIVE_ORIGINAL_PRESCRIBED_HEAT_FULL_SENSIBLE_ENERGY_NATIVE_CONTINUATION_AND_TWO_REAL_REFUSALS_PASS_CANONICAL_ADMISSION_PENDING",
+  "status": "BOUNDED_ORIGINAL_FULL_PROFILES_AND_PRESCRIBED_HEAT_CODE_CANONICAL_ADMITTED",
   "local_qualified": true,
   "native_four_qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "actual_model_source": "be0a63b77e9af7627a8bac069a978e339e34f579",
   "actual_independent_reader_source": "010f96c7763d654fa014345c7726663edd35e9c7",
   "actual_compiles": 2,
@@ -81,8 +81,8 @@
     "role": "ORIGINAL_SHARED_DRIVER_NAME_ERROR_NOT_NUMERICAL_FAILURE_NOT_PASS"
   },
   "corrected_native_driver_has_effective_undefined_global_preflight": true,
-  "stage": "QUALIFIED_ORIGINAL_FULL_PROFILES_AND_PRESCRIBED_HEAT_PENDING_CURRENT_COMPOSED_ADMISSION",
-  "candidate_admitted": false,
+  "stage": "CANONICAL_ADMITTED_BOUNDED_ORIGINAL_FULL_PROFILES_AND_PRESCRIBED_HEAT",
+  "candidate_admitted": true,
   "canonical_base": "8acaedad2ddcb977d4b7ed7cd05769e586700c14",
   "root_task_active": true,
   "whole_crop_energy_qualified": false,
@@ -93,7 +93,16 @@
   "SWTILL1_with_SWBOTB9_excluded": true,
   "three_judgments": {
     "functional_release": "PRACTICAL_RELEASE06_AND_PRIOR_ADMITTED_DOMAINS_PRESERVED",
-    "bounded_scientific_qualification": "ADDITIONAL_ORIGINAL_FULL_SENSIBLE_PROFILES_AND_EXPLICIT_PRESCRIBED_HEAT_WITH_SCOPED_ROLLBACK_QUALIFIED_ADMISSION_PENDING",
+    "bounded_scientific_qualification": "QUALIFIED_FOR_DECLARED_ORIGINAL_FULL_SENSIBLE_PROFILES_PRESCRIBED_HEAT_NATIVE_CONTINUATION_AND_SCOPED_ROLLBACK_AT_ACTUAL_CODE_M",
     "scientific_equivalence": "NOT_QUALIFIED"
-  }
+  },
+  "actual_qualified_code_M": "8fe82aa1fd4ddfadd2db6d0412ee1392b9867c8c",
+  "code_admission_custody": {
+    "data": "b1fbb77900741803213ecbcb69c32ec3746e03c8",
+    "ref": "refs/heads/codex/nomacro-science101-code-admission-data",
+    "path": "integration/nomacro-science101/AUDIT/SCIENCE101_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 1367006,
+    "sha256": "1793e8d8428d8a2fd01660be8102e19aba0549954fb36f0ee6f965a40b071a3c"
+  },
+  "metadata_change_scope": "FOUR_OWN_FILES_ONLY_NO_SCIENCE_OWNER_REEXECUTION"
 }
