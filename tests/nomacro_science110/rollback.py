@@ -24,7 +24,11 @@ def main(build,provider,out,table_case=None):
   cfg=out/'forcing.dat';cfg.write_text('ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1\n0\n15 12 10 8 7 9\n15 8\n0 80\n');env=dict(os.environ,SWAP5_ENERGY08='1',SWAP5_ENERGY22='1',SWAP5_ENERGY17='0',SWAP5_ENERGY16='0',SWAP5_ENERGY08_CONFIG=str(cfg),OMP_NUM_THREADS='1',OMP_DYNAMIC='false');labels=['refuse-root-scalar','refuse-leaf-range','refuse-interception-ownership']
   for name,main,route in [('literal-original','old','literal'),('selected-old-caller','old','selected'),('selected-private','private','selected')]:
    folder=out/name;folder.mkdir();bundle=build/route;objects=[bundle/(pathlib.Path(p).stem+'.o') for p in SOURCE_PATHS]+[bundle/'energy22_temperature.o',bundle/'MOD_meteo.o'];thermal=bundle/'private_b1_temperature.o' if route=='selected' else legacy/'temperature.o';exe=folder/('callback.exe' if os.name=='nt' else 'callback');execute([fc,*flags,'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature',out/(main+'.o'),thermal,*objects,*original,tt/'libttutil.a','-o',exe],folder,'link','actual_links')
-   for label in labels:d=folder/label;d.mkdir();execute([exe,'checked','1','1',label,'1',str(table_case/'swap.swp') if table_case else ''],d,'run','thermal_driver_processes',env)
+   for label in labels:
+    d=folder/label;d.mkdir()
+    if table_case:
+     raw=(table_case/'swap.swp').read_bytes();(d/'original.swp').write_bytes(raw);assert H((d/'original.swp').read_bytes())==H(raw)
+    execute([exe,'checked','1','1',label,'1','original.swp' if table_case else ''],d,'run','thermal_driver_processes',env)
   for label in labels:
    base=out/'literal-original'/label;checks={}
    for name in ['selected-old-caller','selected-private']:

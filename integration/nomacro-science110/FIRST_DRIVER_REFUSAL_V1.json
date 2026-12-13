@@ -5,5 +5,19 @@
   "reason": "E24 runtime environment selector remained in new instantaneous driver; E22 adapter rejected ENERGY22 config as unknown ENERGY08 config before warm callback",
   "fix": "Use SWAP5_ENERGY22=1, unchanged model equations and bounds",
   "scientific_PASS": false,
-  "original_failure_preserved": true
+  "original_failure_preserved": true,
+  "additional_original_harness_roles": [
+    {
+      "source": "367be27dd70",
+      "output": "Braden-O0-allocated-table-v1",
+      "reason": "original legacy reader short filename was truncated and error unit collided with reader buffer; before any warm trial",
+      "fix": "Exact original swap.swp copied per run with SHA identity under short original.swp; normal separate legacy unit ranges800 and100",
+      "scientific_PASS": false
+    },
+    {
+      "source": "367be27dd70",
+      "reason": "preflight dirty stat after LF/CRLF restoration; no process started; index normalization refreshed",
+      "scientific_PASS": false
+    }
+  ]
 }
