@@ -1,5 +1,5 @@
 """Explicit new seam selection; all admitted source bytes and old owners stay literal."""
-import json,os,subprocess
+import builtins,dis,json,os,subprocess,types
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import H,git,blobs,RetainedArchive
 R=Path(__file__).resolve().parents[2];BASE='8acaedad2ddcb977d4b7ed7cd05769e586700c14';SELECT='tests/nomacro_science101/SELECT_NATIVE101.json'
@@ -15,6 +15,13 @@ def scope():
  for path,entry in before.items():assert current.get(path)==entry,('Changed admitted source/input/evidence/closed owner',path)
  assert set(current)-set(before)==set(s['source_sha256'])|{SELECT}
  for path,body in blobs(actor,sorted(s['source_sha256'])).items():assert H(body)==s['source_sha256'][path]
+ from tests.nomacro_science101.build_heat101 import execute
+ def check_globals(code):
+  for op in dis.get_instructions(code):
+   if op.opname=='LOAD_GLOBAL':assert op.argval in execute.__globals__ or hasattr(builtins,op.argval),('Undefined shared build global before compiler/model',op.argval)
+  for child in code.co_consts:
+   if isinstance(child,types.CodeType):check_globals(child)
+ check_globals(execute.__code__)
  a=RetainedArchive(s['local101_custody']);q=a.manifest['status'];assert q['local_qualified'] and q['physical_controls_refused']==216 and q['actual_model_processes']==12 and q['actual_compiles']==q['actual_links']==2 and q['real_missing_heat_refusals']==12 and q['whole_original_native_endpoint_bytes_exact']
  for path in ['tests/nomacro_science101/read_heat101.py','tests/nomacro_science101/energy_math101.py']:assert git('show','HEAD:'+path)==git('show',q['actual_independent_reader_source']+':'+path),('Changed independent local energy contract',path)
  assert git('show','HEAD:tests/nomacro_science101/original_heat_callback101.f90')==git('show',q['actual_model_source']+':tests/nomacro_science101/original_heat_callback101.f90')
