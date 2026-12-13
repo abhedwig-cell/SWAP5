@@ -1,0 +1,36 @@
+{
+  "format": "EXACT_ORIGINAL_NATIVE110_HTTP_BYTE_PARTS_V1",
+  "actual_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+  "original_artifact": 16698586742,
+  "original_run": 49167699819,
+  "original_role": "UBUNTU_ORIGINAL_PERMISSION_LAUNCH_FAILURE_AFTER_O0_BRADEN_GASH_PASS; NOT_A_FULL_NATIVE_PASS",
+  "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+  "bytes": 55250799,
+  "parts": [
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part000",
+      "bytes": 33554432,
+      "sha256": "d6607fcdfec32135981fa12b6aa89b138415d513292350303863eda0912ebbab",
+      "blob": "bb8b051a4828f0857c52fa4e89f031f8bdca05c5"
+    },
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part001",
+      "bytes": 21696367,
+      "sha256": "cc1b9ce3ffdf1b0e9d447202494eaef55e6d9e3f7dbccbbf3f890b4025f07a7b",
+      "blob": "bda12cb5e832364d4f9843c30ac96f0157a71b0b"
+    }
+  ],
+  "join_recipe": "Concatenate numbered parts in listed order without decoding; verify whole SHA256 then original ZIP CRC and each regular member",
+  "member_index_path": "integration/nomacro-science110/AUDIT/ubuntu-partial/16698586742-MEMBERS.json",
+  "all_original_regular_members_read": true,
+  "passed_closed_blocks": [
+    "O0/Braden",
+    "O0/Gash",
+    "O0/bare/rollback"
+  ],
+  "pending": [
+    "O0/bare/public",
+    "O2"
+  ],
+  "physical_model_or_native_bytes_rewritten": false
+}

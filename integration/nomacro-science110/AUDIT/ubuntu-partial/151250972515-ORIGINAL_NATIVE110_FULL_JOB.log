@@ -1,0 +1,391 @@
+﻿2026-12-13T21:42:12.9144717Z Current runner version: '2.338.2'
+2026-12-13T21:42:12.9172339Z ##[group]Runner Image Provisioner
+2026-12-13T21:42:12.9173303Z Hosted Compute Agent
+2026-12-13T21:42:12.9173986Z Version: 20261111.635
+2026-12-13T21:42:12.9174658Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T21:42:12.9175530Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T21:42:12.9176249Z Worker ID: {7c54c3d3-d73e-44ed-a412-4e595bc39111}
+2026-12-13T21:42:12.9177032Z Region: northcentralus
+2026-12-13T21:42:12.9177719Z Cloud: Azure
+2026-12-13T21:42:12.9178643Z ##[endgroup]
+2026-12-13T21:42:12.9180188Z ##[group]Operating System
+2026-12-13T21:42:12.9180854Z Ubuntu
+2026-12-13T21:42:12.9181895Z 26.04.1
+2026-12-13T21:42:12.9182507Z LTS
+2026-12-13T21:42:12.9183080Z ##[endgroup]
+2026-12-13T21:42:12.9183715Z ##[group]Runner Image
+2026-12-13T21:42:12.9184338Z Image: ubuntu-26.04
+2026-12-13T21:42:12.9184924Z Version: 20261129.15.1
+2026-12-13T21:42:12.9186366Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-13T21:42:12.9188285Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-13T21:42:12.9189499Z ##[endgroup]
+2026-12-13T21:42:12.9190836Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T21:42:12.9193124Z Contents: read
+2026-12-13T21:42:12.9193742Z Metadata: read
+2026-12-13T21:42:12.9194493Z ##[endgroup]
+2026-12-13T21:42:12.9196641Z Secret source: Actions
+2026-12-13T21:42:12.9197736Z Cache mode: write
+2026-12-13T21:42:12.9199050Z Prepare workflow directory
+2026-12-13T21:42:12.9614525Z Prepare all required actions
+2026-12-13T21:42:12.9685176Z Getting action download info
+2026-12-13T21:42:13.3207714Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T21:42:13.4492260Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-13T21:42:13.5697716Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T21:42:13.8855292Z Complete job name: current-warm-native (ubuntu-latest)
+2026-12-13T21:42:13.9910601Z ##[group]Run actions/checkout@v4
+2026-12-13T21:42:13.9912434Z with:
+2026-12-13T21:42:13.9913660Z   filter: blob:none
+2026-12-13T21:42:13.9914987Z   fetch-depth: 5
+2026-12-13T21:42:13.9916365Z   sparse-checkout-cone-mode: false
+2026-12-13T21:42:13.9920752Z   sparse-checkout: /.github/workflows/nomacro-science110.yml
+/integration/nomacro-science110/*.md
+/integration/nomacro-science110/*.json
+/tests/
+/app/
+/src/
+/tools/solute/
+/tools/vq/*.py
+/reference/swap-4.3.1/
+/reference/soil-energy08/
+
+2026-12-13T21:42:13.9924787Z   repository: abhedwig-cell/SWAP5
+2026-12-13T21:42:13.9935028Z   token: ***
+2026-12-13T21:42:13.9935995Z   ssh-strict: true
+2026-12-13T21:42:13.9936923Z   ssh-user: git
+2026-12-13T21:42:13.9937864Z   persist-credentials: true
+2026-12-13T21:42:13.9939143Z   clean: true
+2026-12-13T21:42:13.9940028Z   fetch-tags: false
+2026-12-13T21:42:13.9940950Z   show-progress: true
+2026-12-13T21:42:13.9941939Z   lfs: false
+2026-12-13T21:42:13.9942807Z   submodules: false
+2026-12-13T21:42:13.9943807Z   set-safe-directory: true
+2026-12-13T21:42:13.9944885Z   allow-unsafe-pr-checkout: false
+2026-12-13T21:42:13.9946421Z env:
+2026-12-13T21:42:13.9947299Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-13T21:42:13.9948639Z   PYTHONUTF8: 1
+2026-12-13T21:42:13.9949655Z   OMP_NUM_THREADS: 1
+2026-12-13T21:42:13.9950615Z   OMP_DYNAMIC: false
+2026-12-13T21:42:13.9951529Z ##[endgroup]
+2026-12-13T21:42:14.4056683Z Syncing repository: abhedwig-cell/SWAP5
+2026-12-13T21:42:14.4061187Z ##[group]Getting Git version info
+2026-12-13T21:42:14.4063450Z Working directory is '/home/runner/work/SWAP5/SWAP5'
+2026-12-13T21:42:14.4066741Z [command]/usr/bin/git version
+2026-12-13T21:42:14.4068792Z git version 2.56.1
+2026-12-13T21:42:14.4090461Z ##[endgroup]
+2026-12-13T21:42:14.4106238Z Temporarily overriding HOME='/home/runner/work/_temp/631c567d-4d7c-494c-98a5-9d11aea45ebe' before making global git config changes
+2026-12-13T21:42:14.4111766Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T21:42:14.4115600Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-13T21:42:14.4173144Z Deleting the contents of '/home/runner/work/SWAP5/SWAP5'
+2026-12-13T21:42:14.4176984Z ##[group]Initializing the repository
+2026-12-13T21:42:14.4180601Z [command]/usr/bin/git init /home/runner/work/SWAP5/SWAP5
+2026-12-13T21:42:14.4258507Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T21:42:14.4261870Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T21:42:14.4264967Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T21:42:14.4267388Z hint: call:
+2026-12-13T21:42:14.4269094Z hint:
+2026-12-13T21:42:14.4270779Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T21:42:14.4272956Z hint:
+2026-12-13T21:42:14.4274946Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T21:42:14.4279273Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T21:42:14.4281603Z hint:
+2026-12-13T21:42:14.4282650Z hint: 	git branch -m <name>
+2026-12-13T21:42:14.4284809Z hint:
+2026-12-13T21:42:14.4286946Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T21:42:14.4290383Z Initialized empty Git repository in /home/runner/work/SWAP5/SWAP5/.git/
+2026-12-13T21:42:14.4296021Z [command]/usr/bin/git remote add origin https://github.com/abhedwig-cell/SWAP5
+2026-12-13T21:42:14.4329359Z ##[endgroup]
+2026-12-13T21:42:14.4331747Z ##[group]Disabling automatic garbage collection
+2026-12-13T21:42:14.4334020Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T21:42:14.4371997Z ##[endgroup]
+2026-12-13T21:42:14.4374214Z ##[group]Setting up auth
+2026-12-13T21:42:14.4378997Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T21:42:14.4436841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T21:42:14.4926193Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T21:42:14.4968585Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T21:42:14.5292541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T21:42:14.5331769Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T21:42:14.5632358Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T21:42:14.5678303Z ##[endgroup]
+2026-12-13T21:42:14.5680843Z ##[group]Fetching the repository
+2026-12-13T21:42:14.5692891Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=5 origin +a501a6b4058ee86a3e93c0fef745bdf70bba7505:refs/remotes/origin/codex/nomacro-science110-warm-private-profiles
+2026-12-13T21:42:14.9417447Z From https://github.com/abhedwig-cell/SWAP5
+2026-12-13T21:42:14.9419320Z  * [new ref]         a501a6b4058ee86a3e93c0fef745bdf70bba7505 -> origin/codex/nomacro-science110-warm-private-profiles
+2026-12-13T21:42:14.9424701Z ##[endgroup]
+2026-12-13T21:42:14.9425601Z ##[group]Determining the checkout info
+2026-12-13T21:42:14.9434895Z ##[endgroup]
+2026-12-13T21:42:14.9435528Z ##[group]Setting up sparse checkout
+2026-12-13T21:42:14.9436106Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-13T21:42:14.9482698Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-13T21:42:14.9518309Z .git/info/sparse-checkout
+2026-12-13T21:42:14.9527263Z ##[endgroup]
+2026-12-13T21:42:14.9529066Z ##[group]Checking out the ref
+2026-12-13T21:42:14.9533991Z [command]/usr/bin/git checkout --progress --force -B codex/nomacro-science110-warm-private-profiles refs/remotes/origin/codex/nomacro-science110-warm-private-profiles
+2026-12-13T21:42:18.3840262Z Updating files:   0% (1/8685)
+2026-12-13T21:42:18.3897676Z Updating files:   1% (87/8685)
+2026-12-13T21:42:18.3960708Z Updating files:   2% (174/8685)
+2026-12-13T21:42:18.4032960Z Updating files:   3% (261/8685)
+2026-12-13T21:42:18.4116706Z Updating files:   4% (348/8685)
+2026-12-13T21:42:18.4178136Z Updating files:   5% (435/8685)
+2026-12-13T21:42:18.4228357Z Updating files:   6% (522/8685)
+2026-12-13T21:42:18.4330890Z Updating files:   7% (608/8685)
+2026-12-13T21:42:18.4388763Z Updating files:   8% (695/8685)
+2026-12-13T21:42:18.4447046Z Updating files:   9% (782/8685)
+2026-12-13T21:42:18.4499113Z Updating files:  10% (869/8685)
+2026-12-13T21:42:18.4560981Z Updating files:  11% (956/8685)
+2026-12-13T21:42:18.4632370Z Updating files:  12% (1043/8685)
+2026-12-13T21:42:18.4698772Z Updating files:  13% (1130/8685)
+2026-12-13T21:42:18.4785925Z Updating files:  14% (1216/8685)
+2026-12-13T21:42:18.4860775Z Updating files:  15% (1303/8685)
+2026-12-13T21:42:18.4915937Z Updating files:  16% (1390/8685)
+2026-12-13T21:42:18.4998253Z Updating files:  17% (1477/8685)
+2026-12-13T21:42:18.5082334Z Updating files:  18% (1564/8685)
+2026-12-13T21:42:18.5142809Z Updating files:  19% (1651/8685)
+2026-12-13T21:42:18.5205507Z Updating files:  20% (1737/8685)
+2026-12-13T21:42:18.5271257Z Updating files:  21% (1824/8685)
+2026-12-13T21:42:18.5333349Z Updating files:  22% (1911/8685)
+2026-12-13T21:42:18.5395544Z Updating files:  23% (1998/8685)
+2026-12-13T21:42:18.5456539Z Updating files:  24% (2085/8685)
+2026-12-13T21:42:18.5521986Z Updating files:  25% (2172/8685)
+2026-12-13T21:42:18.5565715Z Updating files:  26% (2259/8685)
+2026-12-13T21:42:18.5629259Z Updating files:  27% (2345/8685)
+2026-12-13T21:42:18.5679044Z Updating files:  28% (2432/8685)
+2026-12-13T21:42:18.5741070Z Updating files:  29% (2519/8685)
+2026-12-13T21:42:18.5796139Z Updating files:  30% (2606/8685)
+2026-12-13T21:42:18.5844493Z Updating files:  31% (2693/8685)
+2026-12-13T21:42:18.5900198Z Updating files:  32% (2780/8685)
+2026-12-13T21:42:18.5943014Z Updating files:  33% (2867/8685)
+2026-12-13T21:42:18.6005192Z Updating files:  34% (2953/8685)
+2026-12-13T21:42:18.6056125Z Updating files:  35% (3040/8685)
+2026-12-13T21:42:18.6117843Z Updating files:  36% (3127/8685)
+2026-12-13T21:42:18.6169036Z Updating files:  37% (3214/8685)
+2026-12-13T21:42:18.6227370Z Updating files:  38% (3301/8685)
+2026-12-13T21:42:18.6278841Z Updating files:  39% (3388/8685)
+2026-12-13T21:42:18.6340648Z Updating files:  40% (3474/8685)
+2026-12-13T21:42:18.6402970Z Updating files:  41% (3561/8685)
+2026-12-13T21:42:18.6464983Z Updating files:  42% (3648/8685)
+2026-12-13T21:42:18.6514777Z Updating files:  43% (3735/8685)
+2026-12-13T21:42:18.6578412Z Updating files:  44% (3822/8685)
+2026-12-13T21:42:18.6633146Z Updating files:  45% (3909/8685)
+2026-12-13T21:42:18.6695621Z Updating files:  46% (3996/8685)
+2026-12-13T21:42:18.6757805Z Updating files:  47% (4082/8685)
+2026-12-13T21:42:18.6820457Z Updating files:  48% (4169/8685)
+2026-12-13T21:42:18.6881033Z Updating files:  49% (4256/8685)
+2026-12-13T21:42:18.6944090Z Updating files:  50% (4343/8685)
+2026-12-13T21:42:18.7002786Z Updating files:  51% (4430/8685)
+2026-12-13T21:42:18.7061622Z Updating files:  52% (4517/8685)
+2026-12-13T21:42:18.7119935Z Updating files:  53% (4604/8685)
+2026-12-13T21:42:18.7176180Z Updating files:  54% (4690/8685)
+2026-12-13T21:42:18.7234482Z Updating files:  55% (4777/8685)
+2026-12-13T21:42:18.7302257Z Updating files:  56% (4864/8685)
+2026-12-13T21:42:18.7355334Z Updating files:  57% (4951/8685)
+2026-12-13T21:42:18.7414882Z Updating files:  58% (5038/8685)
+2026-12-13T21:42:18.7483969Z Updating files:  59% (5125/8685)
+2026-12-13T21:42:18.7543286Z Updating files:  60% (5211/8685)
+2026-12-13T21:42:18.7602388Z Updating files:  61% (5298/8685)
+2026-12-13T21:42:18.7656442Z Updating files:  62% (5385/8685)
+2026-12-13T21:42:18.7718865Z Updating files:  63% (5472/8685)
+2026-12-13T21:42:18.7788523Z Updating files:  64% (5559/8685)
+2026-12-13T21:42:18.7849529Z Updating files:  65% (5646/8685)
+2026-12-13T21:42:18.7906077Z Updating files:  66% (5733/8685)
+2026-12-13T21:42:18.7957630Z Updating files:  67% (5819/8685)
+2026-12-13T21:42:18.8007580Z Updating files:  68% (5906/8685)
+2026-12-13T21:42:18.8059546Z Updating files:  69% (5993/8685)
+2026-12-13T21:42:18.8113906Z Updating files:  70% (6080/8685)
+2026-12-13T21:42:18.8167208Z Updating files:  71% (6167/8685)
+2026-12-13T21:42:18.8221312Z Updating files:  72% (6254/8685)
+2026-12-13T21:42:18.8275219Z Updating files:  73% (6341/8685)
+2026-12-13T21:42:18.8345630Z Updating files:  74% (6427/8685)
+2026-12-13T21:42:18.8412912Z Updating files:  75% (6514/8685)
+2026-12-13T21:42:18.8475543Z Updating files:  76% (6601/8685)
+2026-12-13T21:42:18.8544210Z Updating files:  77% (6688/8685)
+2026-12-13T21:42:18.8602303Z Updating files:  78% (6775/8685)
+2026-12-13T21:42:18.8656650Z Updating files:  79% (6862/8685)
+2026-12-13T21:42:18.8711643Z Updating files:  80% (6948/8685)
+2026-12-13T21:42:18.8761467Z Updating files:  81% (7035/8685)
+2026-12-13T21:42:18.8817913Z Updating files:  82% (7122/8685)
+2026-12-13T21:42:18.8870770Z Updating files:  83% (7209/8685)
+2026-12-13T21:42:18.8931179Z Updating files:  84% (7296/8685)
+2026-12-13T21:42:18.8991398Z Updating files:  85% (7383/8685)
+2026-12-13T21:42:18.9052671Z Updating files:  86% (7470/8685)
+2026-12-13T21:42:18.9105598Z Updating files:  87% (7556/8685)
+2026-12-13T21:42:18.9158559Z Updating files:  88% (7643/8685)
+2026-12-13T21:42:18.9212378Z Updating files:  89% (7730/8685)
+2026-12-13T21:42:18.9269694Z Updating files:  90% (7817/8685)
+2026-12-13T21:42:18.9337578Z Updating files:  91% (7904/8685)
+2026-12-13T21:42:18.9395299Z Updating files:  92% (7991/8685)
+2026-12-13T21:42:18.9461197Z Updating files:  93% (8078/8685)
+2026-12-13T21:42:18.9514753Z Updating files:  94% (8164/8685)
+2026-12-13T21:42:18.9567935Z Updating files:  95% (8251/8685)
+2026-12-13T21:42:18.9641431Z Updating files:  96% (8338/8685)
+2026-12-13T21:42:18.9706273Z Updating files:  97% (8425/8685)
+2026-12-13T21:42:18.9759250Z Updating files:  98% (8512/8685)
+2026-12-13T21:42:18.9815067Z Updating files:  99% (8599/8685)
+2026-12-13T21:42:18.9815721Z Updating files: 100% (8685/8685)
+2026-12-13T21:42:18.9816095Z Updating files: 100% (8685/8685), done.
+2026-12-13T21:42:19.0056386Z Switched to a new branch 'codex/nomacro-science110-warm-private-profiles'
+2026-12-13T21:42:19.0061816Z branch 'codex/nomacro-science110-warm-private-profiles' set up to track 'origin/codex/nomacro-science110-warm-private-profiles'.
+2026-12-13T21:42:19.0179633Z ##[endgroup]
+2026-12-13T21:42:19.0182835Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T21:42:19.0183342Z a501a6b4058ee86a3e93c0fef745bdf70bba7505
+2026-12-13T21:42:19.0482591Z ##[group]Run actions/setup-python@v5
+2026-12-13T21:42:19.0482906Z with:
+2026-12-13T21:42:19.0483135Z   python-version: 3.13
+2026-12-13T21:42:19.0483393Z   check-latest: false
+2026-12-13T21:42:19.0486061Z   token: ***
+2026-12-13T21:42:19.0486291Z   update-environment: true
+2026-12-13T21:42:19.0486553Z   allow-prereleases: false
+2026-12-13T21:42:19.0486792Z   freethreaded: false
+2026-12-13T21:42:19.0487014Z env:
+2026-12-13T21:42:19.0487230Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-13T21:42:19.0487484Z   PYTHONUTF8: 1
+2026-12-13T21:42:19.0487699Z   OMP_NUM_THREADS: 1
+2026-12-13T21:42:19.0487924Z   OMP_DYNAMIC: false
+2026-12-13T21:42:19.0488437Z ##[endgroup]
+2026-12-13T21:42:19.1895416Z ##[group]Installed versions
+2026-12-13T21:42:19.2849244Z (node:2417) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T21:42:19.2850393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T21:42:19.2851168Z Successfully set up CPython (3.13.18)
+2026-12-13T21:42:19.2851988Z ##[endgroup]
+2026-12-13T21:42:19.3094987Z ##[group]Run python -B -m tests.nomacro_science110.native110 --output "/home/runner/work/_temp/science110"
+2026-12-13T21:42:19.3096504Z [36;1mpython -B -m tests.nomacro_science110.native110 --output "/home/runner/work/_temp/science110"[0m
+2026-12-13T21:42:19.3327363Z shell: /usr/bin/bash -e {0}
+2026-12-13T21:42:19.3327828Z env:
+2026-12-13T21:42:19.3328375Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-13T21:42:19.3328805Z   PYTHONUTF8: 1
+2026-12-13T21:42:19.3329141Z   OMP_NUM_THREADS: 1
+2026-12-13T21:42:19.3329495Z   OMP_DYNAMIC: false
+2026-12-13T21:42:19.3329959Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:42:19.3330722Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-13T21:42:19.3331435Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:42:19.3332018Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:42:19.3332582Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:42:19.3333526Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-13T21:42:19.3334159Z ##[endgroup]
+2026-12-13T21:42:25.1598813Z From https://github.com/abhedwig-cell/SWAP5
+2026-12-13T21:42:25.1599677Z  * branch                6aefab25309b0e230c58eb99d5025d5648ea34a6 -> FETCH_HEAD
+2026-12-13T21:42:25.1600443Z  * branch                dd7c2283dc603f8f0fe4c389eee7660d19447c16 -> FETCH_HEAD
+2026-12-13T21:42:25.1601176Z  * branch                71238f35fba21c665c80f1778ca1d6d0a26a856d -> FETCH_HEAD
+2026-12-13T21:42:25.1601827Z  * branch                7f1bb9523ab89102c452606b7982ed3c983c1599 -> FETCH_HEAD
+2026-12-13T21:42:25.1602496Z  * branch                630405e46cb25e3f336b53375c2ab93ffaf43a81 -> FETCH_HEAD
+2026-12-13T21:42:25.1603124Z  * branch                517788b042c1bca43de01c9f838666afe2b4ea64 -> FETCH_HEAD
+2026-12-13T21:42:25.1603806Z  * branch                4881f3a5eb56626963c5e108d02fd968b4c7e4df -> FETCH_HEAD
+2026-12-13T21:42:25.1604482Z  * branch                8bbe16b51e120527b56809f884e9ebe76083215b -> FETCH_HEAD
+2026-12-13T21:42:25.1605162Z  * branch                3a0420f465d29ef5642459925303239aa8b5434c -> FETCH_HEAD
+2026-12-13T21:42:25.1605843Z  * branch                bea0a3188afb3197395a4c1ea59acb6819438c25 -> FETCH_HEAD
+2026-12-13T21:42:25.1606537Z  * branch                bbbedeb4dff088f30931bf3e71029712f0ed28b9 -> FETCH_HEAD
+2026-12-13T21:42:28.0548882Z From https://github.com/abhedwig-cell/SWAP5
+2026-12-13T21:42:28.0549553Z  * branch                3f3e5fc84a0ff6c46285146215299500bc6838e7 -> FETCH_HEAD
+2026-12-13T21:43:29.9503476Z Traceback (most recent call last):
+2026-12-13T21:43:29.9525481Z   File "<frozen runpy>", line 203, in _run_module_as_main
+2026-12-13T21:43:29.9526016Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-13T21:43:29.9526570Z   File "/home/runner/work/SWAP5/SWAP5/tests/nomacro_science110/native110.py", line 50, in <module>
+2026-12-13T21:43:29.9527727Z     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args();a.output.mkdir(exist_ok=True);main(a.output.resolve(),a.preflight_only)
+2026-12-13T21:43:29.9529712Z                                                                                                                                                                                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9530520Z   File "/home/runner/work/SWAP5/SWAP5/tests/nomacro_science110/native110.py", line 44, in main
+2026-12-13T21:43:29.9531440Z     public=bare/'public';public.mkdir();q=bare_application(bundle/'energy',case,forcing,public,literal_reader=reader,literal_prefix=opt+'/observation/',literal_custody=reuse['custody'])
+2026-12-13T21:43:29.9532324Z                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9533316Z   File "/home/runner/work/SWAP5/SWAP5/tests/nomacro_science110/bare_application.py", line 9, in main
+2026-12-13T21:43:29.9534206Z     if not read_only:selected_public(bundle,case,forcing,out)
+2026-12-13T21:43:29.9534577Z                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9535122Z   File "/home/runner/work/SWAP5/SWAP5/tests/nomacro_science104/current_application.py", line 22, in main
+2026-12-13T21:43:29.9535862Z     r['logical_model_calls']+=1;save();r['full']=public.run(bundle,case,forcing,out/'full',2,surface_energy=True);save()
+2026-12-13T21:43:29.9536445Z                                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9536993Z   File "/home/runner/work/SWAP5/SWAP5/app/soil_energy08/original_project.py", line 127, in run
+2026-12-13T21:43:29.9538205Z     runner=host.DailyHost(stack,donor,kernel,case,output,[host.ColumnStart('original',restart_day,origin,receipt)],runtime=True,checkpoint_enabled=True,binding=binding,model=project.model,project=project)
+2026-12-13T21:43:29.9539221Z   File "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/daily_host.py", line 1653, in __init__
+2026-12-13T21:43:29.9540203Z     self.host, self.host_log = start_process(stack, [kernel, model]+(["explicit-project"] if not project.macro else []), output, "kernel", **({'direct_identity':direct_identity} if direct_identity is not None else {}))
+2026-12-13T21:43:29.9541171Z                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9541880Z   File "/home/runner/work/SWAP5/SWAP5/app/hybrid_water/daily_host.py", line 1382, in start_process
+2026-12-13T21:43:29.9542394Z     process = stack.enter_context(subprocess.Popen(
+2026-12-13T21:43:29.9542718Z                                   ~~~~~~~~~~~~~~~~^
+2026-12-13T21:43:29.9543126Z         command, cwd=directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+2026-12-13T21:43:29.9543546Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9543938Z         stderr=stderr, text=True, encoding="cp1252", errors="replace",
+2026-12-13T21:43:29.9544310Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9544601Z     ))
+2026-12-13T21:43:29.9544800Z     ^
+2026-12-13T21:43:29.9545282Z   File "/home/runner/work/SWAP5/SWAP5/tests/nomacro_science104/current_application.py", line 16, in observed
+2026-12-13T21:43:29.9545874Z     p=old(*args,**kwargs);row.update(status='STARTED',pid=p.pid)
+2026-12-13T21:43:29.9546424Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py", line 1040, in __init__
+2026-12-13T21:43:29.9546948Z     self._execute_child(args, executable, preexec_fn, close_fds,
+2026-12-13T21:43:29.9547309Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9547625Z                         pass_fds, cwd, env,
+2026-12-13T21:43:29.9547916Z                         ^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9548464Z     ...<5 lines>...
+2026-12-13T21:43:29.9548702Z                         gid, gids, uid, umask,
+2026-12-13T21:43:29.9548990Z                         ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9549290Z                         start_new_session, process_group)
+2026-12-13T21:43:29.9549602Z                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T21:43:29.9550112Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/subprocess.py", line 1992, in _execute_child
+2026-12-13T21:43:29.9550691Z     raise child_exception_type(errno_num, err_msg, err_filename)
+2026-12-13T21:43:29.9551317Z PermissionError: [Errno 13] Permission denied: PosixPath('/home/runner/work/_temp/science110/O0/bare/build/energy/day_kernel')
+2026-12-13T21:43:29.9552081Z {"status": "BUILT_NO_MODEL_EXECUTED", "model": "HYBRID_NOMACRO_WATER", "kernel_optimization": "O0"}
+2026-12-13T21:43:29.9553310Z {"status": "PUBLIC102_BUILD_COMPLETE_NO_MODEL", "phase": "parent", "actual_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505", "actual_compiles": 18, "actual_links": 3, "actual_archives": 1, "other_processes": 8, "model_executions": 0}
+2026-12-13T21:43:29.9554841Z {"status": "CURRENT_PUBLIC110_LITERAL_AND_SELECTED_BUILDS_IDENTITY_AND_ARTIFACT_BINDING_PASS_NO_MODEL", "optimization": "O0", "actual_compiles": 51, "actual_links": 5, "actual_archives": 1, "model_executions": 0}
+2026-12-13T21:43:29.9556181Z {"status": "CURRENT_PUBLIC110_ACTUAL_BUNDLE_N3_PRIVATE_REFUSAL_RESTORE_OLD_CALLER_LITERAL_PRESERVATION_AND_DIRECT_RETRY_PASS", "optimization": "O0", "neutral_caller_compiles": 2, "actual_links": 3, "thermal_driver_processes": 9}
+2026-12-13T21:43:29.9557584Z {"status": "CURRENT_PUBLIC110_LITERAL_PRESERVATION_FULL_DECLARED_PREFIX_ENERGY_LIQUID_DIAGNOSTIC_AND_OWN_NATIVE_COLD_PASS", "optimization": "O0", "logical_model_calls": 4, "actual_model_child_processes": 8, "compiler_executions": 0}
+2026-12-13T21:43:29.9558828Z {"status": "BUILT_NO_MODEL_EXECUTED", "model": "HYBRID_NOMACRO_WATER", "kernel_optimization": "O0"}
+2026-12-13T21:43:29.9559870Z {"status": "PUBLIC102_BUILD_COMPLETE_NO_MODEL", "phase": "parent", "actual_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505", "actual_compiles": 18, "actual_links": 3, "actual_archives": 1, "other_processes": 8, "model_executions": 0}
+2026-12-13T21:43:29.9561215Z {"status": "CURRENT_PUBLIC110_LITERAL_AND_SELECTED_BUILDS_IDENTITY_AND_ARTIFACT_BINDING_PASS_NO_MODEL", "optimization": "O0", "actual_compiles": 51, "actual_links": 5, "actual_archives": 1, "model_executions": 0}
+2026-12-13T21:43:29.9562558Z {"status": "CURRENT_PUBLIC110_ACTUAL_BUNDLE_N3_PRIVATE_REFUSAL_RESTORE_OLD_CALLER_LITERAL_PRESERVATION_AND_DIRECT_RETRY_PASS", "optimization": "O0", "neutral_caller_compiles": 2, "actual_links": 3, "thermal_driver_processes": 9}
+2026-12-13T21:43:29.9563952Z {"status": "CURRENT_PUBLIC110_LITERAL_PRESERVATION_FULL_DECLARED_PREFIX_ENERGY_LIQUID_DIAGNOSTIC_AND_OWN_NATIVE_COLD_PASS", "optimization": "O0", "logical_model_calls": 4, "actual_model_child_processes": 8, "compiler_executions": 0}
+2026-12-13T21:43:29.9564888Z SELECTED_PUBLIC105_BUILD_IDENTITY_AND_ARTIFACT_BINDING_PASS_NO_MODEL
+2026-12-13T21:43:29.9565802Z {"status": "CURRENT_PUBLIC110_ACTUAL_BUNDLE_N3_PRIVATE_REFUSAL_RESTORE_OLD_CALLER_LITERAL_PRESERVATION_AND_DIRECT_RETRY_PASS", "optimization": "O0", "neutral_caller_compiles": 2, "actual_links": 3, "thermal_driver_processes": 9}
+2026-12-13T21:43:29.9835031Z ##[error]Process completed with exit code 1.
+2026-12-13T21:43:29.9921388Z ##[group]Run actions/upload-artifact@v4
+2026-12-13T21:43:29.9921696Z with:
+2026-12-13T21:43:29.9921932Z   name: SCIENCE110-ubuntu-latest-O0-O2
+2026-12-13T21:43:29.9922240Z   path: /home/runner/work/_temp/science110
+2026-12-13T21:43:29.9922546Z   include-hidden-files: true
+2026-12-13T21:43:29.9922804Z   compression-level: 9
+2026-12-13T21:43:29.9923042Z   if-no-files-found: error
+2026-12-13T21:43:29.9923287Z   overwrite: false
+2026-12-13T21:43:29.9923504Z env:
+2026-12-13T21:43:29.9923773Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-13T21:43:29.9924036Z   PYTHONUTF8: 1
+2026-12-13T21:43:29.9924278Z   OMP_NUM_THREADS: 1
+2026-12-13T21:43:29.9924504Z   OMP_DYNAMIC: false
+2026-12-13T21:43:29.9924791Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:43:29.9925236Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-13T21:43:29.9925665Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:43:29.9926094Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:43:29.9926487Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-13T21:43:29.9926875Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-13T21:43:29.9927206Z ##[endgroup]
+2026-12-13T21:43:30.1727381Z (node:3546) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T21:43:30.1728638Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T21:43:30.4570596Z With the provided path, there will be 2309 files uploaded
+2026-12-13T21:43:30.4575838Z Artifact name is valid!
+2026-12-13T21:43:30.4576522Z Root directory input is valid!
+2026-12-13T21:43:30.7482258Z Beginning upload of artifact content to blob storage
+2026-12-13T21:43:34.3624434Z (node:3546) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T21:43:34.7116754Z Uploaded bytes 8388608
+2026-12-13T21:43:37.2507395Z Uploaded bytes 16777216
+2026-12-13T21:43:40.6283207Z Uploaded bytes 25165824
+2026-12-13T21:43:43.6969664Z Uploaded bytes 33554432
+2026-12-13T21:43:46.2251285Z Uploaded bytes 41943040
+2026-12-13T21:43:49.6320915Z Uploaded bytes 50331648
+2026-12-13T21:43:52.1450475Z Uploaded bytes 55250799
+2026-12-13T21:43:52.1777466Z Finished uploading artifact content to blob storage!
+2026-12-13T21:43:52.1780960Z SHA256 digest of uploaded artifact zip is aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95
+2026-12-13T21:43:52.1783073Z Finalizing artifact upload
+2026-12-13T21:43:52.5493432Z Artifact SCIENCE110-ubuntu-latest-O0-O2.zip successfully finalized. Artifact ID 16698586742
+2026-12-13T21:43:52.5494579Z Artifact SCIENCE110-ubuntu-latest-O0-O2 has been successfully uploaded! Final size is 55250799 bytes. Artifact ID is 16698586742
+2026-12-13T21:43:52.5502266Z Artifact download URL: https://github.com/abhedwig-cell/SWAP5/actions/runs/49167699819/artifacts/16698586742
+2026-12-13T21:43:52.5854210Z Post job cleanup.
+2026-12-13T21:43:52.6788277Z [command]/usr/bin/git version
+2026-12-13T21:43:52.6834735Z git version 2.56.1
+2026-12-13T21:43:52.6875997Z Temporarily overriding HOME='/home/runner/work/_temp/d74ede8b-e3d2-4c27-aed2-24fac3ad4b32' before making global git config changes
+2026-12-13T21:43:52.6877288Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T21:43:52.6883069Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-13T21:43:52.6930824Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T21:43:52.6973737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T21:43:52.7370256Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T21:43:52.7416989Z http.https://github.com/.extraheader
+2026-12-13T21:43:52.7418781Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T21:43:52.7460086Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T21:43:52.7861618Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T21:43:52.7912603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T21:43:52.8451155Z Cleaning up orphan processes
+2026-12-13T21:43:52.8805751Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
