@@ -62,3 +62,12 @@ Those distinctions remain explicit. No physical B1 defect or fix is claimed
 before an actual witness. SWTILL=1 with SWBOTB=9 has zero actual and negative
 selections. All selected callbacks use no tillage/macropores and bottom6.
 Root work remains active after this batch.
+
+Implementation selection: the E08 energy builder accepts the explicit build-only
+`--private-b1-rollback` switch. Its default and the general water release stay
+unchanged. The selected bundle compiles the reversible B1 derivative using the
+original provider's GNU O2 recipe, and binds both generated sources and objects,
+the full inverse and the private transaction scope into its restart identity.
+Modern bridge O0/O2 is a separate axis from that unchanged legacy O2 recipe.
+No original provider object or archive is overwritten. This selection is not a
+qualification statement; actual callback, public build and native gates follow.
