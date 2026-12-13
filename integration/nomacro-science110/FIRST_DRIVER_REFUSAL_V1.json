@@ -1,0 +1,9 @@
+{
+  "status": "ORIGINAL110_FIRST_HARNESS_REFUSAL_PRESERVED_NOT_QUALIFIED",
+  "source": "c22f66ad7532a4507481acf779efd9340de6f3f3",
+  "original_output": "science110-other-warm-private-closure-v1/Braden-O0-rollback",
+  "reason": "E24 runtime environment selector remained in new instantaneous driver; E22 adapter rejected ENERGY22 config as unknown ENERGY08 config before warm callback",
+  "fix": "Use SWAP5_ENERGY22=1, unchanged model equations and bounds",
+  "scientific_PASS": false,
+  "original_failure_preserved": true
+}

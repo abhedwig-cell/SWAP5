@@ -1,4 +1,4 @@
-"""Identity-bound public composition of the unchanged105 B1/107 bridge."""
+"""Identity-bound public composition of the unchanged105 B1/current instantaneous bridge."""
 import json,pathlib,subprocess
 from app.soil_energy105 import private_source
 from app.soil_energy105.backend import LEGACY_FLAGS

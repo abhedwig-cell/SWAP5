@@ -14,7 +14,7 @@ def build(provider,out,opt,case,forcing):
  def observed(*args,**kwargs):
   argv=list(map(str,args[0] if args else kwargs['args']));name=pathlib.Path(argv[0]).stem.lower();key='actual_compiles' if name in ['gfortran','gcc'] and '-c' in argv else 'actual_links' if name in ['gfortran','gcc'] and '-o' in argv else 'actual_archives' if name=='ar' else 'other_processes'
   e=dict(argv=argv,cwd=str(kwargs.get('cwd',os.getcwd())),status='BEFORE_PROCESS');report['events'].append(e);report[key]+=1;save()
-  if name in ['energy24-donor','day_kernel','callback']:report['model_executions']+=1;save();raise AssertionError('Model invoked by build-only gate')
+  if name in ['energy22-donor','day_kernel','callback']:report['model_executions']+=1;save();raise AssertionError('Model invoked by build-only gate')
   q=previous(*args,**kwargs);e.update(status='PROCESS_STARTED',pid=q.pid);save();return q
  save();subprocess.Popen=observed
  try:
