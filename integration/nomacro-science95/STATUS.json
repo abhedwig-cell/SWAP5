@@ -1,5 +1,5 @@
 {
-  "stage": "LOCAL_ORIGINAL_ACCEPTED_WATER_THEN_HEAT_DISCRIMINATOR_TESTED_NATIVE_FOUR_PENDING",
+  "stage": "BOUNDED_ACTUAL_ORIGINAL_WATER_HEAT_DISCRIMINATOR_LOCAL_AND_FOUR_NATIVE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
   "baseline": "395c7003b7d6a875fad30f226f5a4a60f6e17f46",
   "actual_build_source": "0559ec7d36e0541b0cefd75579d1c0b491eba1bb",
   "actual_successful_model_execution_source": "1567eaab15b085f030f6e27f82532ea88de0e638",
@@ -24,7 +24,11 @@
   "maximum_prescribed_boundary_cell_mass_residual_kg_m2": 9.066569718119027e-10,
   "original_strict_prescribed_boundary_water_balance_qualified": false,
   "maximum_cell_conduction_residual_J_cm2": 5.560687921025406e-13,
-  "two_day_true_inventory_changes_J_cm2": [3.058537015583722e-8,11.772490902547366,-11.772490826085726],
+  "two_day_true_inventory_changes_J_cm2": [
+    3.058537015583722e-08,
+    11.772490902547366,
+    -11.772490826085726
+  ],
   "all_three_actual_hydraulic_trajectories_exact_per_optimization": true,
   "selected_numerical_endpoint_trace_on_off_exact": true,
   "full_uninstrumented_private_state_equivalence_claimed": false,
@@ -33,7 +37,7 @@
   "original_TTUTIL_input_and_full_project_completion_pass": true,
   "production_default_B1_heat_defect_established": false,
   "B1_patch_selected": false,
-  "native_four_qualified": false,
+  "native_four_qualified": true,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
   "whole_crop_energy_qualified": false,
@@ -46,5 +50,21 @@
   "root_task_active": true,
   "SWTILL1_with_SWBOTB9_excluded": true,
   "excluded_pair_actual_selections": 0,
-  "next_action": "Retain all local source/build/input/raw/failure bytes with original identities. Qualify this new actual-hydraulic discriminator on four native contexts without replaying old prescribed94, phase92 or rollback90 campaigns. Reuse unchanged E08 evidence and derive a conservative correction only with explicit stock/port and actual water-error treatment; do not infer missing external enthalpy or alter budgets."
+  "next_action": "Combine with source-bound96 conservative first-step correction and actual unsafe-water refusals; admit through a new composed current owner. Do not execute closed95 native owner at a later HEAD. Preserve strict water/inventory and duration failure roles.",
+  "actual_native_source": "3535c4308ddc5cb4e557b2067f6d2e0193dacfe5",
+  "native_counts": {
+    "actual_compiles": 868,
+    "actual_links": 8,
+    "actual_archive_calls": 4,
+    "actual_model_processes": 24,
+    "actual_original_calendar_days": 48,
+    "actual_heat_callbacks": 1368,
+    "detailed_frames_read": 684,
+    "robust_inventory_negative_frames": 456,
+    "original_strict_inventory_failure_frames": 488,
+    "physical_controls_refused": 32,
+    "independent_fresh_controls_refused": 32
+  },
+  "native_unequal_frame_pairs_preserved": 864,
+  "native_difference_source_level_cause": "NOT_ESTABLISHED"
 }
