@@ -11,6 +11,10 @@ Use the exact original finite-Rutter input/forcing bytes from source
 archive, nested member and SHA256 locator. No soil/crop/weather coefficient is
 invented. SWTILL defaults0, SWMACRO0, hydrological SWBOTB6; SWTILL1/SWBOTB9 is
 excluded, including negative model cases. Preserve any actual current refusal.
+The inherited9a carrier is explicitly manufactured verification: its controlled
+warm May weather, TSUMEMEOPT0 emergence endpoint and0..80 caloric range retain
+their original role. Read INPUT_ROLE_CUSTODY_V1.json and original INPUT_ROLES
+bytes; these are not measured-field or historical-equivalence observations.
 
 Compare a literal current E24 public build with a separately identified opt-in
 public bundle containing the exact accepted105 numeric B1 opaque byte API and
