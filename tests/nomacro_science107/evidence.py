@@ -30,5 +30,10 @@ class MemoryOutput:
 def callback_context(reader,prefix,old_reader,read_prefix):
  out=MemoryOutput();callback_read(LogicalPath(reader,prefix),out);fresh=json.loads(out.store['READ_CALLBACK107.json']);expected=copy.deepcopy(json.loads(old_reader(read_prefix+'/READ_CALLBACK107.json')))
  assert fresh.pop('actual_reader_source')==git('rev-parse','HEAD').decode().strip();expected.pop('actual_reader_source');assert fresh==expected
- for name,raw in out.store.items():assert raw==old_reader(read_prefix+'/'+name) if name!='READ_CALLBACK107.json' else True
+ for name,raw in out.store.items():
+  if name=='READ_CALLBACK107.json':continue
+  original=old_reader(read_prefix+'/'+name)
+  if name.endswith('.json'):
+   assert json.loads(raw)==json.loads(original) and raw==original.replace(b'\r\n',b'\n'),('Changed actual book after explicit Windows text newline decode',name)
+  else:assert raw==original,('Changed actual observer bytes',name)
  assert fresh['actual_energy_prefixes']==12 and fresh['control_refusals']==42 and not fresh['non_discriminating_controls'];return fresh
