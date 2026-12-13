@@ -1,3 +1,44 @@
+# Actual SCIENCE97/98 bounded original warm-callback admission
+
+Code PR2068 admitted at 35f0f8080a2848f063a1436b3b89057ce67dbf7e. Eleven selected PR and four
+selected canonical workflows passed; actual C/genuineS/M reports and original
+Windows/Ubuntu source HTTP artifacts agree. Evidence: 0f4215d3408b56afba299d4c1c8e87eca608bca2
+integration/nomacro-science98/AUDIT/SCIENCE98_CODE_ADMISSION_RAW_V1.zip
+SHA256 cd88ec2d0d13370272108da03b42f6cc838fa6c2c8ebab1f08ef0fe0da3acd94.
+
+Strict original97 Newton acceptance and unchanged E08 conservative98 warm
+publication close every cell and the fixed initial sensible inventory on60
+actual corrected callbacks across six contexts. Maximum cell/fixed-origin
+energy residuals2.1525266466963892e-13/1.9816270045388174e-12 J/cm2 remain
+below1e-9; local/fixed-origin mass2.4980018054066022e-14 kg/m2 remains below
+1e-12. Rational reference temperatures differ by at most1.665845072719123e-14 C.
+All435 selected binary comparisons and300 trace frames are exact for this fixture.
+Original/native products, full original HTTP and independent fresh reads retained.
+Native880 compiles and8 links are fresh current host; local old products are
+actual-Git/source/compiler/module verified, with no cross-host archival ABI reuse.
+
+Six genuine late mass refusals after prior acceptance preserve all352 declared
+public thermal/observed original-water words and exact complete direct retry,
+without physical-state restore or model restart.120 coupled physical controls
+include accumulated fixed-origin drift that passes every individual interval.
+The60 actual unpublished original midpoint-conduction inventory negatives remain,
+alongside separate97 twenty original negatives and16 controls. No separate native97
+baseline campaign is invented. All original95/96 failures,864 unequal95 frames
+and prior1374 unequal92 images retain their roles and unexplained causes.
+
+Actual96 admission and unchanged92 phase-energy/90 internal rollback proof reused
+under literal dependencies. SRC/app/reference/default290 unchanged. This is a
+declared ten-callback sensible prefix with fixed-pore compensating gas, not
+historical airflow calibration. Full configured CLI periods censored, completed
+calendar days0. Full original-project/default/public B1 promotion, every private
+original water/crop variable, mechanical/dissipation/kinetic/gravitational energy,
+whole-crop/SWAP energy and historical equivalence remain NOT_QUALIFIED.
+Root active; SWTILL1/SWBOTB9 excluded with zero actual selections.
+
+The following sealed-candidate recovery is historical source navigation.
+
+---
+
 # Current four-native SCIENCE98 coupled reference qualification
 
 Run49070010033 at genuine native source4206538249d78db3b801ae22702fc100ab48a324
