@@ -1,7 +1,7 @@
 {
   "schema": "SCIENCE101_EXPLICIT_FOUR_NATIVE_CHANGED_HEAT_SEAM_SELECTION_V1",
   "baseline": "8acaedad2ddcb977d4b7ed7cd05769e586700c14",
-  "qualified_parent": "90a6789641fbae7c157cc5ab65f7debd58dc92de",
+  "qualified_parent": "65602c36b61c1bc832cb40e4a31fe88e2fa68f3d",
   "source_sha256": {
     ".github/workflows/nomacro-science100.yml": "ff123c349d567d908da3a31bca2710e67a761495151e2d0d8e9caeb9f389100a",
     ".github/workflows/nomacro-science101.yml": "766d95e76c0579e683d5d4181d4139660b0c77f468d62fea633e1c6cf6582f65",
@@ -24,11 +24,11 @@
     "tests/nomacro_science100/run_profiles100.py": "3c989baf8f3a214855db08c2de312155a729850ad5aeaa676d7f627402edfcae",
     "tests/nomacro_science101/PROSPECTIVE_PRESCRIBED_HEAT101_V1.json": "8a560afc01b9fa3901456490081df85345a8714f7976c0e05e55971797944aee",
     "tests/nomacro_science101/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "tests/nomacro_science101/build_heat101.py": "589aad48b10783cdf615e22c0e19d54aa246d70c4ab42037650f42db87c5161d",
+    "tests/nomacro_science101/build_heat101.py": "2dc8b1437c690a89f593a1e4afbd18b6cbcf6c93c65a46bf12491a59c34b76a1",
     "tests/nomacro_science101/energy_math101.py": "464cb76292e242e9379d982f0b82b88d7524a8673b7061e60b7697317d779737",
     "tests/nomacro_science101/native101.py": "b37ab4f8514fe568a64867bd192b09feef1cc257a003582009032555e5a8baa3",
     "tests/nomacro_science101/native_provider101.py": "3bb00f67677b394ae8a2bd266089735aab9acb671a699924cc642f5a8a9d0b45",
-    "tests/nomacro_science101/native_scope101.py": "54d08422e45908ab86b3dc29ce1e742cec8d630e060f3d3d7d1c1652d0cb4259",
+    "tests/nomacro_science101/native_scope101.py": "c92a78652c8d37093ff0519b551d54cdcc0c5696ad00771a37b2596db89b18d5",
     "tests/nomacro_science101/original_heat_callback101.f90": "c9aef537c9b76e44f7940a5774b54466d4f54bda9155289b564276bb190d3b3b",
     "tests/nomacro_science101/read_heat101.py": "d06aa5563f49b406f768e2a5b5e5cad2ad11c4d18ea323a9f041b42c5123e440"
   },
@@ -105,5 +105,22 @@
   "reuse_descriptor_controls_per_context": 6,
   "original99_case1_zeroheat_periods_reexecuted": 0,
   "whole_SWAP_energy_qualified": false,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "original_failed_native_attempt": {
+    "source": "d8402c23920a432c62ea39d540537c2a673714ee",
+    "run": 49084772424,
+    "jobs": [
+      150987581590,
+      150987581848,
+      150987581858,
+      150987581879
+    ],
+    "role": "ORIGINAL_SHARED_DRIVER_NAME_ERROR_BEFORE_COMPILE_LINK_OR_MODEL",
+    "new_compiles": 0,
+    "new_links": 0,
+    "new_model_executions": 0,
+    "compiler_identity_queries_were_executed": true,
+    "original_HTTP_packages": 4,
+    "original_failure_logs_preserved": true
+  }
 }
