@@ -1,7 +1,0 @@
-# Full original conservative warm period and native continuation
-
-Local-only changed scope; no current-source/canonical promotion yet. The exact original95 physical input, strict97 Newton policy and unchanged E08 close every cell and the fixed initial sensible inventory over the full original May10-May11 period. A separate original native day1 writer/day2 reader preserves the same physical origin and all compared endpoint fields. Original normal STOP100, swap.ok, whole native restart bytes and all paired unpublished original candidates are retained.
-
-Energy limit1e-9 J/cm2 and mass1e-12 kg/m2 unchanged. Measured full-origin maxima6.699662734906951e-12 J/cm2 and1.4654943925052066e-13 kg/m2. Six real late water refusals preserve352 declared words and exact complete direct retry.76 physical controls include accumulation hidden by individually small interval residuals and forged cold stock/temperature. Full periods are no longer censored in this new unit; the old98 ten-callback evidence remains censored with its original role.
-
-This remains a declared sensible soil comparison with fixed-pore compensating gas, closed exterior ports and inactive crop/root/snow/frost/solute/drainage. Mechanical work, dissipation, kinetic/gravitational energy and full crop/SWAP/historical equivalence are outside its qualification. No production/default/public B1 patch. SWTILL1/SWBOTB9 excluded with zero actual selections. Root migration remains active.
