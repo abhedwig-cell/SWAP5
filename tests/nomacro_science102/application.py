@@ -28,7 +28,7 @@ def prescribed(case,t):
  raise AssertionError('Unknown prescribed heat interval')
 
 def physical(path,case):
- energy=audit(path);rows=list(frames(path));origin=rows[0][2];external=F(0);maxcell=maxprefix=F(0);heat_signs=set();maxheat=F(0)
+ energy=audit(path);rows=list(frames(path));origin=rows[0][2];external=F(0);maxcell=maxprefix=maxclosed=F(0);heat_signs=set();maxheat=F(0)
  for t,dt,c,r in rows:
   n=len(c['dz']);assert n==34 and c['water_cp']==4.18 and c['gas_cp']==.001212 and c['reference']==0
   assert not any(c[k] for k in ['phase_change_active','vapor_active','snow_active','macro_active','mechanical_active'])
@@ -43,10 +43,15 @@ def physical(path,case):
   external+=10*(F(c['water_face'][0])-F(c['water_face'][-1])+sum(map(F,c['water_in']))-sum(map(F,c['water_out'])))
   prefix=10*sum(F(dz)*(F(w)-F(w0)) for dz,w,w0 in zip(c['dz'],c['water1'],origin['water0']))-external
   assert abs(prefix)<=F(1,10**12),'Public fixed-original-origin water budget'
+  # Independent prescribed closed boundary: never treat reconstructed q(1)
+  # as a balancing external source for the known zero atmospheric/bottom flux.
+  closed=10*sum(F(dz)*(F(w)-F(w0)) for dz,w,w0 in zip(c['dz'],c['water1'],origin['water0']))
+  assert abs(closed)<=F(1,10**12),'Actual prescribed closed-boundary water budget'
+  maxclosed=max(maxclosed,abs(closed))
   wanted=prescribed(case,F(t))*F(dt)*F(216,25);difference=abs(F(c['heat_into'][0])-wanted)
   assert difference<=F(1,10**9),'Actual prescribed original heat/timing/sign/units differ'
   heat_signs.add((c['heat_into'][0]>0)-(c['heat_into'][0]<0));maxheat=max(maxheat,difference);maxcell=max(maxcell,max(map(abs,residual)));maxprefix=max(maxprefix,abs(prefix))
- return dict(status='PUBLIC_LOCAL_DISPLACEMENT_PHYSICAL_BOOKS_PASS',energy=energy,frames=len(rows),maximum_cell_mass_kg_m2=float(maxcell),maximum_fixed_original_origin_mass_kg_m2=float(maxprefix),maximum_prescribed_heat_difference_J_cm2=float(maxheat),actual_heat_signs=sorted(heat_signs),explicit_local_gas_reservoir=True,whole_SWAP_energy_qualified=False)
+ return dict(status='PUBLIC_LOCAL_DISPLACEMENT_PHYSICAL_BOOKS_PASS',energy=energy,frames=len(rows),maximum_cell_mass_kg_m2=float(maxcell),maximum_fixed_original_origin_mass_kg_m2=float(maxprefix),maximum_independent_prescribed_closed_boundary_mass_kg_m2=float(maxclosed),maximum_prescribed_heat_difference_J_cm2=float(maxheat),actual_heat_signs=sorted(heat_signs),explicit_local_gas_reservoir=True,HeadCalc_private_F_not_observed_by_this_reader=True,whole_SWAP_energy_qualified=False)
 
 def qualification(bundle,case,forcing,out):
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');assert out.is_dir() and not any(out.iterdir())
