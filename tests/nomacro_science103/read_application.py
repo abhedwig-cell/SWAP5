@@ -7,6 +7,7 @@ from tests.nomacro_science71.git_bytes import H,git
 from tests.nomacro_energy08.audit import audit
 from tests.nomacro_science102.application import prescribed
 from app.soil_energy08.protocol import frames
+from app.soil_energy08 import original_project as public
 SOURCE='3d2fd0416183a7597adb9dbe9d53a8c3e3b71e0b092b008f04c86deb36538251'
 def crop_native(raw):
  rows=[];pos=0
@@ -61,10 +62,10 @@ def physical(trace,case,daily):
  return dict(status='ROOT103_INDEPENDENT_CELL_FIXED_ORIGIN_PRESCRIBED_DEMAND_AND_ORIGINAL_DAILY_ROOT_EVAPORATION_PASS',energy=energy,frames=len(rows),actual_root_export_cm=float(root),actual_surface_export_cm=float(surface),maximum_cell_mass_kg_m2=float(maxcell),maximum_fixed_origin_mass_kg_m2=float(maxprefix),maximum_independent_prescribed_demand_mass_kg_m2=float(maxprescribed),original_daily_receipts=receipt,whole_crop_energy_qualified=False,whole_SWAP_energy_qualified=False)
 def read(output,case,build,dest):
  assert H((build/'parent/swapoutput.f90').read_bytes().replace(b'\r\n',b'\n'))==SOURCE
- full=output/'full';p=physical(full/'original/energy08-trace.txt',case,full/'daily.jsonl');native={}
+ original=json.loads((output/'FIRST103.json').read_bytes());assert public.identity(build/'energy',case,case.parent/'forcing.dat')==original['binding'];full=output/'full';assert H((full/'original/energy08-trace.txt').read_bytes())==original['independent_sensible_energy']['trace_sha256'];p=physical(full/'original/energy08-trace.txt',case,full/'daily.jsonl');native={}
  for day in [1,2]:
   with zipfile.ZipFile(full/('accepted-column-1-day-'+str(day)+'.zip')) as z:b=z.read('result.end')
   native[str(day)]=crop_native(b)
- r=dict(status='ROOT103_FIRST_APPLICATION_INDEPENDENT_PHYSICAL_AND_FULL_NATIVE_CROP_READ_PASS_COLD_PENDING',actual_reader_source=git('rev-parse','HEAD').decode().strip(),physical=p,native_crop=native,actual_positive_LAI_and_root_uptake=True,biomass_growth_qualification_claimed=False,whole_crop_energy_qualified=False,whole_SWAP_energy_qualified=False,model_executions=0,compiler_executions=0,excluded_pair_actual_selections=0);dest.write_text(json.dumps(r,indent=2)+'\n');print(r['status']);return r
+ r=dict(status='ROOT103_FIRST_APPLICATION_INDEPENDENT_PHYSICAL_AND_FULL_NATIVE_CROP_READ_PASS_COLD_PENDING',actual_reader_source=git('rev-parse','HEAD').decode().strip(),actual_application_execution_source=original['actual_execution_source'],actual_compile_source=original['actual_compile_source'],actual_original_input_forcing_and_build_binding_verified=True,physical=p,native_crop=native,actual_positive_LAI_and_root_uptake=True,biomass_growth_qualification_claimed=False,whole_crop_energy_qualified=False,whole_SWAP_energy_qualified=False,model_executions=0,compiler_executions=0,excluded_pair_actual_selections=0);dest.write_text(json.dumps(r,indent=2)+'\n');print(r['status']);return r
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--application',type=Path,required=True);p.add_argument('--case',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();read(a.application.resolve(),a.case.resolve(),a.build.resolve(),a.output.resolve())
