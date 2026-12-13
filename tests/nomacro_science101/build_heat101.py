@@ -22,8 +22,12 @@ def build(out,opt):
  for path in c['unchanged_sources']:
   body=git('show','HEAD:'+path);assert body==git('show','20ceb67b57c3a37603d55e86490bfce40c3b9fd2:'+path) and H(body)==b96['source_sha256'][path];name=Path(path).with_suffix('.o').name;energy.append(materialize(a96,'local-'+opt+'/'+name,providers/'E08'/name,b96['compiled_objects'][name]))
  for name,sha in b96['module_sha256'].items():materialize(a96,'local-'+opt+'/'+name,providers/'E08'/name,sha)
+ return execute(out,opt,actor,c,a95,fc,current,ctrl,retained,original,head,energy,providers)
+
+def execute(out,opt,actor,c,a95,fc,current,ctrl,retained,original,head,energy,providers,native_identity=None):
+ runtime=current['runtime_sha256']
  source=out/'original_heat_callback101.f90';source.write_bytes(git('show',actor+':tests/nomacro_science101/original_heat_callback101.f90'));events=[]
- b=dict(status='BEFORE101_CHANGED_CALLBACK_COMPILE',actual_source=actor,optimization=opt,compiler=str(fc),compiler_sha256=current['compiler_sha256'],compiler_version=version,current_runtime_DLL_sha256=runtime,qualified99_compiler_runtime_identity_exact=True,reuse_descriptor_controls_refused=ctrl,materialized_original_product_locators=retained,all_reused_products_exact_actual_Git_bytes=True,new_callback_sha256=H(source.read_bytes()),actual_compiles=0,actual_links=0,actual_model_processes=0,events=events,profiles=[],whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
+ b=dict(status='BEFORE101_CHANGED_CALLBACK_COMPILE',actual_source=actor,optimization=opt,compiler=str(fc),compiler_sha256=current['compiler_sha256'],compiler_version=version,current_runtime_sha256=runtime,qualified99_compiler_runtime_identity_exact=True,reuse_descriptor_controls_refused=ctrl,materialized_original_product_locators=retained,all_reused_products_exact_actual_Git_bytes=True,new_callback_sha256=H(source.read_bytes()),actual_compiles=0,actual_links=0,actual_model_processes=0,events=events,profiles=[],native_original_product_identity=native_identity,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
  def save():(out/'BUILD101.json').write_text(json.dumps(b,indent=2)+'\n')
  def command(cmd,cwd,timeout=60):
   label='command'+str(len(events));event=dict(argv=list(map(str,cmd)),cwd=str(cwd),status='BEFORE_PROCESS');events.append(event);save();start=time.monotonic()
@@ -54,5 +58,6 @@ def build(out,opt):
    case.update(status='NORMAL_ORIGINAL_CLI_COMPLETION_INDEPENDENT_BALANCE_READ_PENDING',accepted_callbacks=count,actual_E08_trials=trials,actual_E08_positive=positive,real_water_refusals=1,real_heat_refusals=1,completed_calendar_days=2 if route=='full-two-day' else 1,censored=False,result_files={p.name:dict(bytes=p.stat().st_size,sha256=H(p.read_bytes())) for p in target.iterdir()});save()
  for name,row in retained.items():assert H((out/name).read_bytes())==row['sha256']
  assert git('rev-parse','HEAD').decode().strip()==actor and not git('status','--porcelain');b.update(status='ORIGINAL101_PRESCRIBED_HEAT_FULL_AND_NATIVE_COLD_EXECUTED_INDEPENDENT_ENERGY_READ_PENDING',accepted_callbacks=sum(x['accepted_callbacks'] for p in b['profiles'] for x in p['cases']),actual_E08_trials=sum(x['actual_E08_trials'] for p in b['profiles'] for x in p['cases']),actual_E08_positive=sum(x['actual_E08_positive'] for p in b['profiles'] for x in p['cases']),real_water_refusals=6,real_heat_refusals=6,completed_calendar_days=8,normal_original_CLI_periods_completed=6,censored=False);save();print(json.dumps({k:b[k] for k in ['status','actual_source','optimization','actual_compiles','actual_links','actual_model_processes','accepted_callbacks','real_water_refusals','real_heat_refusals']}))
+ return b
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();build(a.output.resolve(),a.opt)
