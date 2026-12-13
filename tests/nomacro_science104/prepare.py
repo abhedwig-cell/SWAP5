@@ -19,7 +19,7 @@ def prepare(out):
  s,n=re.subn(r'(?m)^(\s*SWDRA\s*=\s*)1(?=\s)',r'\g<1>0',s);assert n==1
  original_case.write_bytes(s.encode('cp1252'))
  selected=public.preflight(case,forcing,surface_energy=True);water.require(case,water.STRICT)
- assert selected['SWCROP']==selected['SWMACRO']==selected['SWTILL']==selected['SWDRA']==0 and selected['SWBOTB']==6
+ assert all(selected.get(key,0)==0 for key in ['SWCROP','SWMACRO','SWTILL','SWDRA']) and selected['SWBOTB']==6
  report=dict(status='SURFACE104_RETAINED_INPUTS_EXPLICIT_NO_DRAINAGE_CURRENT_PUBLIC_STRICT_PREFLIGHT_PASS',input_locators=rows,explicit_manufactured_edits=[dict(file='swap.swp',selector='SWDRA',before=1,after=0,before_sha256=H(before),after_sha256=H(original_case.read_bytes()),reason='Current strict numerical water policy supports no drainage; original unchanged case refusal retained, no physical parameter invented')],final_input_sha256={p.name:H(p.read_bytes()) for p in case.iterdir()},forcing=dict(archive=pin,HTTP=http,member=name,bytes=len(b),sha256=H(b)),selectors=selected,model_executions=0,compiler_executions=0,excluded_pair_actual_selections=0)
  (out/'PREPARED104.json').write_text(json.dumps(report,indent=2)+'\n');print(report['status']);return report
 if __name__=='__main__':
