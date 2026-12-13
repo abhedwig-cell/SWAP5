@@ -12,15 +12,16 @@
     "SWCROP": 1,
     "crop_schedule": "One dynamic grass row 2002-05-01 through 2002-10-15, CROPTYPE2",
     "grass_switch_edits": {
-      "SWTSUM": 0,
       "SWDROUGHT": 1,
       "SWOXYGEN": 0,
       "SWSALINITY": 0,
-      "SWINTER": 0
+      "SWINTER": 0,
+      "SWCF": 1
     },
     "weather": "Preserve the previous declared manufactured radiation, air temperature, rainfall and other weather; prescribe ETref=1 mm/day on May9/10/11 to activate water demand explicitly",
     "heat": "Retain the science102 actual original-clock +1 to -1 W/m2 top heat interpolation and explicit local gas reservoir input",
-    "soil_and_crop_coefficients": "Retain exact archived values; no guessed scientific field coefficients or historical calibration claim"
+    "soil_and_crop_coefficients": "Retain exact archived values; no guessed scientific field coefficients or historical calibration claim",
+    "original_development_timing": "Keep exact original SWTSUM1; no immediate-growth override or foreign reference selector"
   },
   "A_literal_reuse": "Existing E08 operator, public builder, strict water acceptance, soil parameters, gas reservoir model, native publisher and actual science102 callback rollback proof; no sealed owners at a changed HEAD and no unaffected model replay",
   "B_affected_interfaces": [
@@ -29,7 +30,7 @@
     "Independent prescribed atmospheric/bottom water boundary plus measured root and evaporation export, never a reconstructed balancing external port"
   ],
   "C_selected_application": "One two-day original34-cell root-active public application, fixed-origin independent cell/column/sensible books, complete own day1-to-day2 native cold continuation and accepted-origin transaction discard/retry; local O0 before O2 and only missing affected native work after local gates",
-  "positive_selection_gate": "Require observed nonzero uptake, positive leaf area and actual crop/root activity from original outputs and request witnesses. An inactive or refused case cannot establish active-crop qualification; retain its original role before any revised prospective selection.",
+  "positive_selection_gate": "Require observed nonzero actual root water export and positive leaf area, with original output/request witnesses. This is active root-water-to-soil-energy qualification, not a claim of biomass growth or complete crop energy. An inactive/refused case remains unqualified.",
   "energy_limit_J_cm2": 1e-09,
   "water_limit_kg_m2": 1e-12,
   "temperature_limit_C": 1e-10,
@@ -57,5 +58,6 @@
     "native_four_qualified": false,
     "canonical_admitted": false,
     "whole_SWAP_energy_qualified": false
-  }
+  },
+  "selection_revision": "Before any model/compiler: retain two original prepare refusals, restore original permitted growth timing and select existing crop-factor1 mode required for prescribed ETref."
 }
