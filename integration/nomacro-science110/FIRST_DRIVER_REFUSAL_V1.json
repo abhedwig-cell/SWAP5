@@ -18,6 +18,17 @@
       "source": "367be27dd70",
       "reason": "preflight dirty stat after LF/CRLF restoration; no process started; index normalization refreshed",
       "scientific_PASS": false
+    },
+    {
+      "source": "66a17618779",
+      "output": "bare-O0-allocated-table-v1",
+      "reason": "Bare test report header used old paired-directory locator before compiler/model invocation; original literal BUILD is in retained cache",
+      "scientific_PASS": false
+    },
+    {
+      "source": "d5bf024b525",
+      "reason": "Prospective generated reader stock syntax error before any model or independent read; corrected in7c313f120d4",
+      "scientific_PASS": false
     }
   ]
 }
