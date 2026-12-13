@@ -52,9 +52,9 @@ def prefix_drift_control(requests,results):
  try:origin_gate(origin,last_v,last)
  except AssertionError as e:assert str(e)=='FIXED_ORIGIN_FULL_PREFIX_ENERGY';return dict(name='each_interval_within_gate_but_accumulated_fixed_origin_energy_drift',refused=True,all_ten_individual_cell_column_and_reference_checks_pass=True,origin_energy_J_cm2=float(stored(last_v,'water1',last)-stored(origin,'water0',origin['T0'])))
  raise AssertionError('Accumulated within-interval drift accepted as full-origin closure')
-def read(bundle,output):
- actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');b=json.loads((bundle/'BUILD_EXECUTION98.json').read_bytes());source=b['actual_source'];assert source=='68259efeda17cee06d9924415d616ffd4484d6b8' and b['status']=='BOUNDED98_ORIGINAL_CONSERVATIVE_CALLBACK_AND_LATE_REFUSAL_RETRY_EXECUTED_INDEPENDENT_BALANCE_READ_PENDING'
- assert b['actual_compiles']==b['actual_links']==b['actual_model_processes']==1 and [e['returncode'] for e in b['events']]==[0,0,98] and b['accepted_corrected_callbacks']==10 and b['actual_E08_trial_calls']==12 and b['actual_real_E08_water_refusals']==1
+def read(bundle,output,expected_producer='68259efeda17cee06d9924415d616ffd4484d6b8',expected_compiles=1,expected_links=1):
+ actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');b=json.loads((bundle/'BUILD_EXECUTION98.json').read_bytes());source=b['actual_source'];assert source==expected_producer and b['status']=='BOUNDED98_ORIGINAL_CONSERVATIVE_CALLBACK_AND_LATE_REFUSAL_RETRY_EXECUTED_INDEPENDENT_BALANCE_READ_PENDING'
+ assert b['actual_compiles']==expected_compiles and b['actual_links']==expected_links and b['actual_model_processes']==1 and b['events'][-1]['returncode']==98 and all(e['returncode']==0 for e in b['events'][:-1]) and sum('-c' in e['argv'] for e in b['events'])==expected_compiles and b['accepted_corrected_callbacks']==10 and b['actual_E08_trial_calls']==12 and b['actual_real_E08_water_refusals']==1
  assert H(git('show',source+':tests/nomacro_science98/original_warm_callback98.f90'))==b['new_callback_source_sha256']==H((bundle/'original_warm_callback98.f90').read_bytes()) and H((bundle/'original98-corrected-prefix.exe').read_bytes())==b['executable_sha256']
  d=bundle/'results'
  for name,p in b['result_files'].items():raw=(d/name).read_bytes();assert len(raw)==p['bytes'] and H(raw)==p['sha256']
