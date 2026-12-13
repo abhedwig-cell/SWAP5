@@ -6,6 +6,8 @@ is a separately identified model input; it is never guessed from old water data.
 from pathlib import Path
 import argparse,contextlib,copy,hashlib,json,os,shutil,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'app/hybrid_water'))
+sys.path.insert(0,str(ROOT))
+from app.soil_energy08 import water_acceptance as water_policy
 import daily_host as host
 import experimental_project as inputs
 H=lambda body:hashlib.sha256(body).hexdigest()
@@ -22,8 +24,16 @@ def identity(bundle,case,forcing,enabled=True,*,surface_energy=False):
  for name,key in [('energy08-donor','donor_sha256'),('day_kernel','kernel_sha256')]:assert H(host.executable(bundle,name).read_bytes())==meta[key]
  host.validate_restart_publisher(bundle,parent['identity']['restart_publisher'])
  model=meta['model']
+ if 'water_acceptance' in meta:
+  numerical=meta['water_acceptance']
+  assert numerical['policy']==water_policy.STRICT and numerical['source_sha256']==H(Path(water_policy.__file__).read_bytes()),'Energy numerical water policy changed'
+  assert numerical['parent_headcalc_sha256']==parent['identity']['donor_generated']['headcalc.f90'],'Energy numerical water parent changed'
+  assert numerical['generated_headcalc_sha256']==H((bundle/'energy_water_headcalc.f90').read_bytes()),'Energy numerical water source changed'
+  assert numerical['cell_and_column_Newton_limit_kg_m2']==1e-13 and numerical['physical_equations_changed'] is False and numerical['stock_or_port_adjustment'] is False,'Energy numerical water contract changed'
  if surface_energy:model='original-daily-bare-surface-energy16-v1'
- return dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':model,'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
+ binding=dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':model,'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})
+ if 'water_acceptance' in meta:binding['build']['water_acceptance']=meta['water_acceptance']
+ return binding
 
 def preflight(case,forcing=None,*,surface_energy=False):
  text=(case/'swap.swp').read_text(encoding='cp1252');selected=inputs.switches(text)
@@ -54,8 +64,8 @@ def preflight(case,forcing=None,*,surface_energy=False):
   if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0; reservoir override is incompatible')
  return selected
 
-def build(parent,provider,output,opt,case):
- parent=parent.resolve();provider=provider.resolve();output=output.resolve();preflight(case);output.mkdir(exist_ok=False)
+def build(parent,provider,output,opt,case,*,water_acceptance=water_policy.ORIGINAL):
+ parent=parent.resolve();provider=provider.resolve();output=output.resolve();preflight(case);water_policy.require(case,water_acceptance);output.mkdir(exist_ok=False)
  meta=json.loads((parent/'BUILD.json').read_text());compiler=Path(shutil.which('gfortran'));assert H(compiler.read_bytes())==meta['identity']['compiler_sha256'],'Frozen compiler-module compatibility differs'
  assert meta['identity']['donor_flags'][0]=='-'+opt and meta['identity']['kernel_flags'][0]=='-'+opt
  for name,pin in meta['binding']['inputs'].items():assert H((case/name).read_bytes())==pin
@@ -66,6 +76,15 @@ def build(parent,provider,output,opt,case):
  for path in SOURCE_PATHS:
   cmd=[str(compiler),*flags,'-I',str(output),'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(ROOT/path)];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/(Path(path).stem+'.stdout')).write_bytes(process.stdout);(output/(Path(path).stem+'.stderr')).write_bytes(process.stderr);assert process.returncode==0,process.stderr
  objects=[parent/p.name if (parent/p.name).exists() else p for p in sorted((provider/'swap-obj').glob('*.o'))]
+ numerical=None
+ if water_acceptance==water_policy.STRICT:
+  original=parent/'headcalc.f90'
+  if 'headcalc.f90' not in meta['identity']['donor_generated']:raise ValueError('Strict energy acceptance requires the identity-bound original parent HeadCalc source')
+  before=original.read_bytes();generated=water_policy.render(before);path=output/'energy_water_headcalc.f90';path.write_bytes(generated)
+  cmd=[str(compiler),*flags,'-I',str(parent),'-I',str(provider/'swap-obj'),'-I',str(provider/'ttutil-obj'),'-J',str(output),'-c',str(path)];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'energy_water_headcalc.stdout').write_bytes(process.stdout);(output/'energy_water_headcalc.stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
+  if sum(p.name=='headcalc.o' for p in objects)!=1:raise ValueError('Strict energy acceptance requires exactly one original water owner')
+  objects=[output/'energy_water_headcalc.o' if p.name=='headcalc.o' else p for p in objects]
+  numerical=water_policy.metadata(before,generated);numerical['object_sha256']=H((output/'energy_water_headcalc.o').read_bytes())
  extra=[p for p in parent.glob('*.o') if not (provider/'swap-obj'/p.name).exists()]
  donor=output/('energy08-donor.exe' if os.name=='nt' else 'energy08-donor');kernel=output/('day_kernel.exe' if os.name=='nt' else 'day_kernel')
  cmd=[str(compiler),'-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature','-o',str(donor),*[str(p) for p in objects+extra],*[str(output/(Path(p).stem+'.o')) for p in SOURCE_PATHS],str(provider/'ttutil-obj/libttutil.a')];commands.append(cmd);process=subprocess.run(cmd,cwd=output,capture_output=True,timeout=45);(output/'link.stderr').write_bytes(process.stderr);assert process.returncode==0,process.stderr
@@ -74,6 +93,7 @@ def build(parent,provider,output,opt,case):
  model_name='soil-liquid-gas-energy08-top4-reaction-v1' if inputs.one((case/'swap.swp').read_text(encoding='cp1252'),'SWTOPBHEA',r'[+-]?\d+')=='4' else 'soil-liquid-gas-energy08-v1'
  identity=dict(actual_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),model=model_name,legacy_B1_sources_changed=False,parent_BUILD_sha256=H((parent/'BUILD.json').read_bytes()),parent_BUILD=meta,compiler_sha256=H(compiler.read_bytes()),optimization=opt,sources={p:H((ROOT/p).read_bytes()) for p in SOURCE_PATHS},commands=commands,donor_sha256=H(donor.read_bytes()),kernel_sha256=H(kernel.read_bytes()),original_temperature_object_sha256=H((provider/'swap-obj/temperature.o').read_bytes()),existing_legacy_objects_recompiled=False)
  identity['runtime_sources']=runtime_sources()
+ if numerical is not None:identity['water_acceptance']=numerical
  (output/'BUILD.json').write_text(json.dumps(identity,indent=2)+'\n',encoding='utf8');return identity
 
 def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0,surface_energy=False):
@@ -97,10 +117,11 @@ def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=
  return dict(accepted_days=len(rows),start_day=restart_day,end_day=days,wall_seconds=time.monotonic()-start,binding=binding)
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--surface-energy',action='store_true');p.add_argument('--build-only',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--surface-energy',action='store_true');p.add_argument('--build-only',action='store_true');p.add_argument('--water-acceptance',choices=water_policy.POLICIES,default=water_policy.ORIGINAL,help='Build-time numerical policy; original remains default');a=p.parse_args()
+ if not a.build_only and a.water_acceptance!=water_policy.ORIGINAL:p.error('--water-acceptance is selected when building; execution uses the bound bundle policy')
  if a.build_only:
   preflight(a.project,a.forcing,surface_energy=a.surface_energy)
-  assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project)))
+  assert a.parent_bundle and a.provider_build;print(json.dumps(build(a.parent_bundle,a.provider_build,a.output,a.opt,a.project,water_acceptance=a.water_acceptance)))
  else:
   assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day,surface_energy=a.surface_energy)))
 if __name__=='__main__':main()
