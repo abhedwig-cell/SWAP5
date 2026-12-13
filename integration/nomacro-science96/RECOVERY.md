@@ -1,3 +1,30 @@
+# Current bounded scientific checkpoint96
+
+Four original native jobs in run49063793178 at actual source
+e43cc40c2ed08dcd47c372b926d35e34285aacb9 have terminal SUCCESS.
+Complete original HTTP packages and all188 members were actually read and
+retained in Git at63f5c0ebfab161b8c7132c16c14b1d9bb502b873;
+see NATIVE_CUSTODY_V1.json for the exact archive SHA256 and recovery locator.
+Fresh independent local reads rederive every one of36 original frame bindings
+per context and match every original native report field. All90 selected result
+pairs across six contexts are exact; no universal portable byte claim follows.
+Native16 compiles,4 links,4 processes,24 E08 calls give12 declared sensible
+corrections and12 real later-water refusals. Native producer32 and fresh-reader32
+physical corruption controls refuse invalid books, stocks, ports and promotions.
+Maximum cell/column residuals remain6.988713504539384e-14 and
+1.5612719283444582e-13 J/cm2 at the unchanged1e-9 gate. Rational reference
+temperature difference remains5.01210678828326e-15 C at1e-10.
+
+Next compose a new current owner for actual95 project negatives and bounded96
+correction/refusals, retaining actual94 admission, unchanged92 phase-energy and
+90 internal rollback proof. Do not execute sealed native/source owners at a new
+HEAD. Existing E08 physics, all prior default/application/source bytes and
+budgets remain unchanged. No full original project correction, default B1 patch,
+whole-crop energy, historical equivalence or final general-release claim.
+SWTILL1/SWBOTB9 has zero actual selections; root work remains active.
+
+## Historical local checkpoint (preserved context)
+
 # SCIENCE96 conservative sensible correction on actual95 water
 
 See STATUS.json and tests/nomacro_science96/

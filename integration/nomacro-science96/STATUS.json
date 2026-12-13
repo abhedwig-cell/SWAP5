@@ -1,5 +1,5 @@
 {
-  "stage": "LOCAL_ACTUAL_WATER_CONSERVATIVE_SENSIBLE_CORRECTION_TESTED_NATIVE_FOUR_PENDING",
+  "stage": "FOUR_NATIVE_ACTUAL_WATER_CONSERVATIVE_SENSIBLE_CORRECTION_QUALIFIED_COMPOSED_CURRENT_ADMISSION_PENDING",
   "baseline": "395c7003b7d6a875fad30f226f5a4a60f6e17f46",
   "actual_request_preparation_source": "e37b2845b1a9d441d3afde20b14f8ce1176b8d8f",
   "actual_E08_model_source": "8e823b0a258489b623c55bd7e8df3a2c1b880c0f",
@@ -18,7 +18,7 @@
   "maximum_independent_cell_energy_residual_J_cm2": 6.988713504539384e-14,
   "maximum_independent_column_energy_residual_J_cm2": 1.5612719283444582e-13,
   "maximum_rational_reference_temperature_difference_C": 5.01210678828326e-15,
-  "energy_limit_J_cm2": 1e-9,
+  "energy_limit_J_cm2": 1e-09,
   "water_limit_kg_m2": 1e-12,
   "all_three_E08_physical_sources_literal_to_qualified92": true,
   "physical_E08_numerics_changed": false,
@@ -30,7 +30,7 @@
   "later_original_water_steps_qualified": false,
   "full_original_project_energy_corrected": false,
   "production_default_B1_patch_selected": false,
-  "native_four_qualified": false,
+  "native_four_qualified": true,
   "canonical_admitted": false,
   "whole_SWAP_energy_qualified": false,
   "whole_crop_energy_qualified": false,
@@ -38,9 +38,25 @@
   "three_judgments": {
     "architecture": "New source-bound96 adapter and independent actual-source/rational physics reader only. Existing E08 kernel and prior source/state owners remain literal.",
     "functional_migration": "Practical RELEASE06 and prior admitted domains preserved; no automatic production/default B1 replacement or public-profile expansion.",
-    "scientific_equivalence": "NOT_QUALIFIED. Local bounded actual-water sensible correction passes unchanged every-cell/column and strict mass gates. Actual later water errors are correctly refused. Four native correction contexts and composed current admission pending; phase92 and internal rollback90 proof remain unchanged dependencies."
+    "scientific_equivalence": "NOT_QUALIFIED. Bounded actual-water sensible correction passes unchanged every-cell/column and strict mass gates in local O0/O2 and four fresh native contexts. Real later water errors are correctly refused. All90 selected six-context result pairs exact; universal bitwise equality not inferred. Composed current admission pending; phase92 and internal rollback90 proof remain unchanged dependencies."
   },
   "root_task_active": true,
   "SWTILL1_with_SWBOTB9_excluded": true,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "actual_native_model_source": "e43cc40c2ed08dcd47c372b926d35e34285aacb9",
+  "actual_native_run": 49063793178,
+  "native_counts": {
+    "actual_compiles": 16,
+    "actual_links": 4,
+    "actual_model_processes": 4,
+    "actual_E08_trial_calls": 24,
+    "positive_complete_sensible_corrections": 12,
+    "original_real_water_guard_refusals": 12,
+    "physical_controls_refused": 32,
+    "actual_source_bindings_rederived": 144,
+    "independent_fresh_controls_refused": 32
+  },
+  "six_context_result_pairs": 90,
+  "six_context_exact_result_pairs": 90,
+  "six_context_unequal_result_pairs": 0
 }
