@@ -21,11 +21,12 @@ def scope():
  return actor,s
 
 def main(out,preflight=False):
- assert out.is_dir() and not any(out.iterdir());actor,s=scope();report=dict(status='NATIVE110_CURRENT_SOURCE_PREFLIGHT_PASS_NO_COMPILERS_OR_MODELS',actual_source=actor,baseline=s['baseline'],contexts={},whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical110_admitted=False,excluded_pair_actual_selections=0)
+ assert out.is_dir() and not any(out.iterdir());actor=git('rev-parse','HEAD').decode().strip();report=dict(status='BEFORE_NATIVE110_SOURCE_PREFLIGHT',actual_source=actor,baseline='dd7c2283dc603f8f0fe4c389eee7660d19447c16',contexts={},whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',canonical110_admitted=False,excluded_pair_actual_selections=0)
  def save():(out/'NATIVE110.json').write_text(json.dumps(report,indent=2)+'\n')
  save()
- if preflight:print(report['status']);return
  try:
+  actor,s=scope();report.update(status='NATIVE110_CURRENT_SOURCE_PREFLIGHT_PASS_NO_COMPILERS_OR_MODELS',baseline=s['baseline']);save()
+  if preflight:print(report['status']);return
   inputs=out/'inputs';report['actual_original_input_custody']=native_reuse.inputs(inputs);save();reader,reuse=native_reuse.prepare(out/'accepted-native104-cache',inputs/'bare/case');report['actual_provider_parent_custody']=reuse;save();cache=out/'accepted-native104-cache';provider=cache/'provider'
   # Read actual accepted E20 producer before its current component/source guard.
   from app.soil_energy21.components import archive

@@ -36,6 +36,20 @@
       "reason": "Selected model/full-cold and independent energy already PASS; added preservation reader requested nonexistent E22-style native_magic field in E16 binding; original E16 complete energy_model dictionaries are exactly equal",
       "fix": "Compare actual full original E16 energy_model contract; read existing outputs without replay",
       "scientific_PASS": false
+    },
+    {
+      "source": "156eff0ff886bf37d47e443af855a8c2de7c7f90",
+      "run": 49167391739,
+      "jobs": [
+        151250003436,
+        151250003810
+      ],
+      "reason": "Sparse native checkout omitted own contract/status files required by full source preflight; both jobs failed before compiler/model; artifact upload had no initial preflight report",
+      "fix": "Checkout exact own small md/json contract files and write negative report before source preflight",
+      "full_original_logs_and_actual_REST_run_jobs_artifacts_retained": true,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "scientific_PASS": false
     }
   ]
 }
