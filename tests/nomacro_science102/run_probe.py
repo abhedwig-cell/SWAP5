@@ -31,9 +31,13 @@ def run(bundle,case,forcing,out,standard):
  original=subprocess.Popen
  def observed(*args,**kwargs):
   cmd=args[0] if args else kwargs['args'];cmd=list(map(str,cmd));name=pathlib.Path(cmd[0]).stem.lower();row=dict(argv=cmd,cwd=str(kwargs.get('cwd',pathlib.Path.cwd())),status='BEFORE_PROCESS');r['children'].append(row)
+  if name in ['energy08-donor','day_kernel']:r['attempted_model_child_processes']=r.get('attempted_model_child_processes',0)+1
+  save()
+  try:p=original(*args,**kwargs)
+  except Exception as e:row.update(status='LAUNCH_FAILURE_NO_PROCESS',exception=type(e).__name__);save();raise
   if name in ['energy08-donor','day_kernel']:r['actual_model_child_processes']+=1
   if name in ['gfortran','gcc','ar']:r['compiler_executions']+=1
-  save();p=original(*args,**kwargs);row.update(pid=p.pid,status='STARTED');save();return p
+  row.update(pid=p.pid,status='STARTED');save();return p
  save();subprocess.Popen=observed
  try:
   r['logical_public_model_calls']=1;save();public.run(bundle,case,forcing,out/'full',2)

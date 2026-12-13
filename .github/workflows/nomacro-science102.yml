@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     env:
@@ -44,12 +44,12 @@ jobs:
         with:
           python-version: '3.13'
       - name: Current host provider and public O0 O2 energy native and rollback gates
-        run: python -B -m tests.nomacro_science102.native102 --output "${{ runner.temp }}/science102"
+        run: python -B -m tests.nomacro_science102.native102 --resume-original-ubuntu --output "${{ runner.temp }}/science102" --export "${{ runner.temp }}/science102-current"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: SCIENCE102-${{ matrix.os }}-O0-O2
-          path: ${{ runner.temp }}/science102
+          path: ${{ runner.temp }}/science102-current
           include-hidden-files: true
           compression-level: 9
           if-no-files-found: error

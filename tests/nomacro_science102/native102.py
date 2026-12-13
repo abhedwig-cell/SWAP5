@@ -40,4 +40,9 @@ def main(output,preflight=False):
   assert scope()[0]==actor;result.update(status='NATIVE102_TWO_CURRENT_PUBLIC_OPTIMIZATION_CONTEXTS_PASS',all_original_bytes_retained_in_artifact=True,all_cold_and_direct_retry_own_context_exact=True,all_general_promotions_unselected=True);save();print(result['status'])
  except BaseException as e:result.update(status='NATIVE102_ORIGINAL_FAILURE_PRESERVED_NOT_QUALIFIED',exception=type(e).__name__,message=str(e));(output/'ORIGINAL_EXCEPTION.txt').write_text(traceback.format_exc());save();raise
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.preflight_only)
+ p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--preflight-only',action='store_true');p.add_argument('--resume-original-ubuntu',action='store_true');p.add_argument('--export',type=pathlib.Path);a=p.parse_args()
+ if a.resume_original_ubuntu:
+  if a.export is None or a.preflight_only:p.error('Ubuntu continuation requires --export and ordinary source preflight runs separately')
+  from tests.nomacro_science102.resume_ubuntu102 import main as resume
+  resume(a.output.resolve(),a.export.resolve())
+ else:main(a.output.resolve(),a.preflight_only)

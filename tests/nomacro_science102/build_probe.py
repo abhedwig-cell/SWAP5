@@ -13,7 +13,7 @@ def build(standard,out,opt):
  try:
   bundle=out/'bundle';bundle.mkdir()
   for p in standard.iterdir():
-   if p.is_file():shutil.copyfile(p,bundle/p.name)
+   if p.is_file():shutil.copy2(p,bundle/p.name)
   public=(R/'app/soil_energy08/original_temperature.f90').read_bytes();assert H(public)==meta['sources']['app/soil_energy08/original_temperature.f90']
   anchor=b'\n! Stable original entry.';assert public.count(anchor)==1;prefix,tail=public.split(anchor,1);assert prefix+anchor+tail==public;body=prefix if prefix.endswith(b'\n') else prefix+b'\n'
   module=out/'public_temperature_module102.f90';module.write_bytes(body)

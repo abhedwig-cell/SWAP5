@@ -9,6 +9,7 @@ def tree(ref):return {p.decode():v.decode() for row in git('ls-tree','-r','-z',r
 def scope():
  actor=git('rev-parse','HEAD').decode().strip();s=json.loads((R/SELECT).read_bytes());assert s['baseline']==BASE and not git('status','--porcelain') and not git('for-each-ref','--format=%(refname)','refs/replace')
  needed=[BASE,s['qualified_parent'],s['local102']['data'],s['original95']['data']]
+ if 'first_native' in s:needed.append(s['first_native']['data'])
  if os.environ.get('GITHUB_ACTIONS')=='true':
   absent=[x for x in needed if subprocess.run(['git','cat-file','-e',x+'^{commit}'],cwd=R,capture_output=True,env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}).returncode]
   if absent:subprocess.run(['git','fetch','--no-tags','--filter=blob:none','origin',*absent],cwd=R,check=True)

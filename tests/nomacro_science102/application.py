@@ -63,9 +63,13 @@ def qualification(bundle,case,forcing,out):
  original_popen=subprocess.Popen
  def observed_popen(*args,**kwargs):
   cmd=args[0] if args else kwargs['args'];cmd=list(map(str,cmd)) if not isinstance(cmd,str) else [cmd];name=pathlib.Path(cmd[0]).stem.lower();row=dict(argv=cmd,cwd=str(kwargs.get('cwd',pathlib.Path.cwd())),status='BEFORE_CHILD');r['child_processes'].append(row)
+  if name in ['energy08-donor','day_kernel']:r['attempted_model_child_processes']=r.get('attempted_model_child_processes',0)+1
+  save()
+  try:p=original_popen(*args,**kwargs)
+  except Exception as e:row.update(status='LAUNCH_FAILURE_NO_PROCESS',exception=type(e).__name__);save();raise
   if name in ['energy08-donor','day_kernel']:r['actual_model_child_processes']+=1
   if name in ['gfortran','gcc','ar']:r['compiler_executions']+=1
-  save();p=original_popen(*args,**kwargs);row.update(pid=p.pid,status='STARTED');save();return p
+  row.update(pid=p.pid,status='STARTED');save();return p
  def execute(folder,days,**kwargs):
   r['logical_public_model_calls']+=1;save();public.run(bundle,case,forcing,folder,days,**kwargs)
  save();subprocess.Popen=observed_popen
