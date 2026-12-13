@@ -38,7 +38,12 @@ C: targeted read controls omit or reverse vapor enthalpy, reverse radiation,
 omit gas-reservoir transport, change runoff units when nonzero, corrupt the
 initial stock and hide prefix drift. Controls must actually discriminate;
 inactive ports are explicitly unselected, never credited as rejected controls.
-Read controls edit copies of observations only, never production inputs.
+Read controls inject faults into a local arithmetic copy of observed ports or
+the initial stock anchor; original observations and production inputs remain
+immutable. The prefix control adds 5e-10 J/cm2 to each step's interpreted
+radiation: each local skin residual stays below its limit until the independent
+fixed-origin system book rejects the accumulating error. These are reader
+interpretation controls, not additional physical model executions.
 
 Source reuse has a bounded meaning: verify unchanged E08, actual original
 surface adapter and reference bytes; for E15 verify the exact bare entry and
