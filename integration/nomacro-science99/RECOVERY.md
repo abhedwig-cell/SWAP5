@@ -1,3 +1,17 @@
+# Actual SCIENCE99 complete original sensible fixture and native continuation admission
+
+Code PR2070 admitted at 812438de3eb5513a79926e4110c0d7f2fd02088d. Eleven selected PR and four selected canonical workflows passed; actual C/genuineS/M and original source HTTP agree. Evidence da3ad33d411c5f53dc326ee1d9fa7d398b98ad8a integration/nomacro-science99/AUDIT/SCIENCE99_CODE_ADMISSION_RAW_V1.zip SHA256 96d00f8df08e512524ab27560dec9ea1fd319b7e4d28790d9e6ceced4493efa6.
+
+Six contexts684 corrected callbacks complete eighteen normal original CLI periods,24 execution-days on the same two-day fixture. Every cell and the same fixed original sensible inventory close through actual native day1/day2 continuation. Maximum full-origin energy6.699662734906951e-12 J/cm2 and mass2.6645352591003757e-13 kg/m2 remain below1e-9 and1e-12. Original native cold initial thermal/water stock jumps zero and all own uninterrupted/cold endpoint fields exact. Eighteen real late mass refusals preserve352 declared words and exact complete direct retry,380 physical controls. Native880 compiles and8 links fresh host.
+
+Every684 paired original unpublished conduction inventory negative remains. Cross-host3870 binary pairs2726 exact/1144 unequal and3420 trace pairs2364 exact/1056 unequal remain typed raw evidence, cause NOT_ESTABLISHED. No universal cross-host bit equality claim. Original first native hash-gate failure, all original95/96 failures,864 unequal95 frames and1374 unequal92 images retain original roles. Old98 ten-callback proof stays censored with zero completed days; new99 does not rewrite it.
+
+Actual98 admission and unchanged92 phase-energy/90 internal rollback proof reused literally. SRC/app/reference/default290 unchanged. This is a declared closed soil sensible model with fixed-pore compensating gas. Whole original project/default/public B1 promotion, every private original water/crop variable, mechanical/dissipation/kinetic/gravitational energy and whole crop/SWAP/historical equivalence remain NOT_QUALIFIED. Root active; SWTILL1/SWBOTB9 excluded with zero actual selections.
+
+The following sealed-candidate recovery is historical source navigation.
+
+---
+
 # Full original conservative warm period and native continuation
 
 Local-only changed scope; no current-source/canonical promotion yet. The exact original95 physical input, strict97 Newton policy and unchanged E08 close every cell and the fixed initial sensible inventory over the full original May10-May11 period. A separate original native day1 writer/day2 reader preserves the same physical origin and all compared endpoint fields. Original normal STOP100, swap.ok, whole native restart bytes and all paired unpublished original candidates are retained.
