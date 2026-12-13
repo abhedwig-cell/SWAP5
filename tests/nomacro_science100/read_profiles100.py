@@ -16,6 +16,21 @@ def initial_profile(v,case):
  assert depth==200
 def uniform_temperature(values):assert max(abs(t-10) for t in values)<=TL,'ORIGINAL100_CLOSED_UNIFORM_TEMPERATURE_INVARIANT'
 
+def controls100(request,raw,negative_request,negative_raw,frame):
+ n,index,kind,v,ploc=packet(request);_,r,rloc=result(raw,n,index,kind);assert kind==0;mutations=[]
+ mutations.append(('truncated_output',request,raw[:-1]))
+ b=bytearray(raw);i,j=n//2,n//2+1;c1=capacity(v,'water1');delta=F(1,100);struct.pack_into('<d',b,rloc['T1']+i*8,float(r['T1'][i]+delta));struct.pack_into('<d',b,rloc['T1']+j*8,float(r['T1'][j]-delta*v['dz'][i]*c1[i]/(v['dz'][j]*c1[j])));_,rr,_=result(b,n,index,kind);assert abs(sum(v['dz'][k]*c1[k]*(rr['T1'][k]-r['T1'][k]) for k in range(n)))<=EL;mutations.append(('opposite_T_errors_column_inventory_preserved',request,b))
+ b=bytearray(request);struct.pack_into('<d',b,ploc['solid'],float(v['solid'][0]+F(1,100)));mutations.append(('foreign_original_material_stock',b,raw))
+ b=bytearray(request);fi=n//2;struct.pack_into('<d',b,ploc['water']+fi*8,float(-v['water'][fi]));struct.pack_into('<d',b,ploc['gas']+fi*8,float(v['water'][fi]));mutations.append(('flipped_internal_transport_column_mass_still_cancels',b,raw))
+ b=bytearray(request)
+ for k in range(n+1):struct.pack_into('<d',b,ploc['gas']+k*8,0.)
+ mutations.append(('omitted_compensating_gas',b,raw));b=bytearray(raw);struct.pack_into('<d',b,rloc['global']+8,.001);mutations.append(('fictitious_exterior_book',request,b));b=bytearray(raw);struct.pack_into('<d',b,rloc['T1'],float(r['T1'][0]+1));mutations.append(('foreign_accepted_temperature',request,b))
+ b=bytearray(negative_raw);struct.pack_into('<q',b,4*8,0);struct.pack_into('<q',b,5*8,1);mutations.append(('original_water_failure_promoted',negative_request,b));refused=[]
+ for name,p,rdata in mutations:
+  try:audit(bytes(p),bytes(rdata));bind(frame,bytes(p),bytes(rdata),index)
+  except (AssertionError,struct.error) as e:refused.append(dict(name=name,reason=str(e),refused=True))
+  else:raise AssertionError(('Accepted invalid96 physical or role control',name))
+ assert len(refused)==8;return refused
 def read_profile(bundle,output,expected_driver_source='b0ce091d622d0f7ff5d0538d99ee9122ef852e5d'):
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');b=json.loads((bundle/'BUILD_EXECUTION100.json').read_bytes());source=b['actual_execution_driver_source100'];assert source==expected_driver_source and b['status']=='ORIGINAL100_NEW_PROFILE_FULL_TWO_DAY_AND_NATIVE_SPLIT_CONTINUATION_NORMAL_COMPLETION_INDEPENDENT_ENERGY_READ_PENDING'
  proof=json.loads((bundle/'PROGRAM_PROVIDER100.json').read_bytes());c=contract();original95=RetainedArchive(c['original95']);case_id=b['original95_case'];assert case_id in [0,2] and str(case_id) in c['profiles']
@@ -57,7 +72,7 @@ def read_profile(bundle,output,expected_driver_source='b0ce091d622d0f7ff5d0538d9
   for name in valid:
    if name not in ['water','gas']:assert valid[name]==invalid[name]
   expected=list(valid['water']);expected[16]=F(float(expected[16])+1e-4);assert invalid['water']==expected and invalid['gas']==[-x for x in expected]
-  args=[(d/n).read_bytes() for n in ['late99_BEFORE.bin','late99_AFTER_BAD.bin','late99_AFTER_RETRY.bin','late99_VALID_CANDIDATE.bin','late99_RETRY_CANDIDATE.bin','e08-result99-004.bin']];state=images(*args,current[4],current[3]);ctrl=controls96(requests[0],outputs[0],bad_request,bad_result)
+  args=[(d/n).read_bytes() for n in ['late99_BEFORE.bin','late99_AFTER_BAD.bin','late99_AFTER_RETRY.bin','late99_VALID_CANDIDATE.bin','late99_RETRY_CANDIDATE.bin','e08-result99-004.bin']];state=images(*args,current[4],current[3]);ctrl=controls100(requests[0],outputs[0],bad_request,bad_result,current[0])
   corrupt=bytearray(args[1]);corrupt[0]^=1
   try:images(args[0],bytes(corrupt),*args[2:],current[4],current[3])
   except AssertionError:ctrl.append(dict(name='refused_trial_altered_one_declared_public_word',refused=True))
