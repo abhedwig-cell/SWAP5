@@ -9,9 +9,10 @@ from tests.nomacro_science99.read_full99 import read
 from tests.nomacro_science99.native_scope99 import scope
 def main(output,opt,preflight=False):
  actor,selection=scope()
- if preflight:print(json.dumps(dict(status='NATIVE99_FRESH_ORIGINAL_COUPLING_PREFLIGHT_PASS',actual_source=actor,compiler_executions=0,model_executions=0)));return
- assert not output.exists();output.mkdir(parents=True);model=output/'model';model.mkdir();original=RetainedArchive(selection['original95_custody']);source={Path(n).name:original.read(n) for n in original.manifest['files'] if n.startswith('source-cache/source/')};assert len(source)==63 and set(source)==set(b0.SWAP_ORDER)
- manifest=''.join(f'{H(v)}  {len(v):8d}  SWAP/{k}\n' for k,v in sorted(source.items())).encode();assert H(manifest)=='5bab54599c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e'
+ original=RetainedArchive(selection['original95_custody']);source={Path(n).name:original.read(n) for n in original.manifest['files'] if n.startswith('source-cache/source/')};assert len(source)==63 and set(source)==set(b0.SWAP_ORDER)
+ manifest=''.join(f'{H(v)}  {len(v):8d}  SWAP/{k}\n' for k,v in sorted(source.items())).encode();assert H(manifest)=='5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e'
+ if preflight:print(json.dumps(dict(status='NATIVE99_FRESH_ORIGINAL_FULL_SOURCE_INVENTORY_PREFLIGHT_PASS',actual_source=actor,compiler_executions=0,model_executions=0)));return
+ assert not output.exists();output.mkdir(parents=True);model=output/'model';model.mkdir()
  tt_names=[n for n in original.manifest['files'] if n.startswith('source-cache/input/') and n.endswith('/TTUTIL.ZIP')];assert len(tt_names)==1;tt=original.read(tt_names[0]);pros=json.loads(git('show','HEAD:tests/nomacro_science95/PROSPECTIVE_ORIGINAL_WATER_HEAT95_V1.json'));assert H(tt)==pros['TTUTIL_zip_sha256']
  selected_head=b0.select_dec_branches(source['headcalc.f90'].decode('cp1252')).encode('cp1252');generated=strict_source(selected_head);assert H(generated)==selection['generated_strict_headcalc_sha256'];changed=dict(source);changed['headcalc.f90']=generated;root=model/'source-input';folder=root/'tools/SWAP/source';folder.mkdir(parents=True);buf=io.BytesIO()
  with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
