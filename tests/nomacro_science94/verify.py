@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science94.current_scope import check,tree,META,FALSE_FLAGS,TRUE_FLAGS
 from tests.nomacro_science94.evidence import canonical92,diagnostic93,selected94,selected92,unchanged_energy90
-SEAL='ACTUAL_ANCHOR_REQUIRED'
+SEAL='e8852134b5d4202d50bffe813cd26f897b2bbd0d'
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual94 owner before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
  for p,entry in now.items():
