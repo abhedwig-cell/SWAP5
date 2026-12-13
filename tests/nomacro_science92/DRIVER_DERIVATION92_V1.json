@@ -1,0 +1,94 @@
+{
+  "original_path": "tests/nomacro_science90/persistent_joint_driver90.f90",
+  "original_sha256": "f1036454eb98911b21411cf9d2390a7fcc5b81faa447ea70ef134353dea03c4f",
+  "original_ref": "c013693f5d055cbe460d38e2ef746f29d327c0a4",
+  "new_path": "tests/nomacro_science92/temporal_joint_driver92.f90",
+  "new_sha256": "18d412dcf9577cf99ad5c2c0783a673b562dabe6cb5d59ed3825b01261dc6bd4",
+  "replacements": [
+    {
+      "old": "program coupled_surface_driver90",
+      "new": "program temporal_joint_energy_driver92",
+      "count": 1
+    },
+    {
+      "old": "real(real64),parameter::dt=1e-3_real64,heats(3)=",
+      "new": "real(real64)::dt\n real(real64),parameter::coarse_dt=2d0**(-10),heats(3)=",
+      "count": 1
+    },
+    {
+      "old": "integer::j,step,first,last,status,u,code,at,file_bytes",
+      "new": "integer::j,step,first,last,status,u,code,at,file_bytes,refinement,period",
+      "count": 1
+    },
+    {
+      "old": "call get_command_argument(1,scenario);call get_command_argument(2,mode);call get_command_argument(3,checkpoint)",
+      "new": "call get_command_argument(1,scenario);call get_command_argument(2,arg);read(arg,*)refinement\n if(.not.any(refinement==[1,2,4,8]))error stop 'unselected temporal refinement'\n dt=coarse_dt/refinement;mode='hot'",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=3 ! Prospectively contracted persistent continuation\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  call export_joint90(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_joint90(c,before,s,status);if(status/=FS87_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif\n",
+      "new": " first=1;last=3*refinement ! New dyadic temporal contract, no old trajectory replay\n",
+      "count": 1
+    },
+    {
+      "old": " do step=first,last\n",
+      "new": " do step=first,last\n  period=(step-1)/refinement+1\n",
+      "count": 1
+    },
+    {
+      "old": "  write(*,*)'STEP',step,n,generation",
+      "new": "  write(*,*)'STEP',step,n,generation\n  write(*,*)'REFINEMENT_AND_PERIOD',refinement,period",
+      "count": 1
+    },
+    {
+      "old": "call bits('RAIN_POND_EVAPORATION_RATES_CM_DAY',[rain(step),pond_evap(step)])",
+      "new": "call bits('RAIN_POND_EVAPORATION_RATES_CM_DAY',[rain(period),pond_evap(period)])",
+      "count": 1
+    },
+    {
+      "old": "f%soil_heat=heats(step);f%shortwave=real(real(sw(step),real128)*actual_seconds,real64)",
+      "new": "f%soil_heat=heats(period)/refinement;f%shortwave=real(real(sw(period),real128)*actual_seconds,real64)",
+      "count": 1
+    },
+    {
+      "old": "call bits('ATMOSPHERE_RATES_W_M2',[sw(step),310d0])",
+      "new": "call bits('ATMOSPHERE_RATES_W_M2',[sw(period),310d0])",
+      "count": 1
+    },
+    {
+      "old": "call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,trial,check_binding=trim(mode)=='hot'.and.step==2)",
+      "new": "call trial_joint90(c,s,dt,rain(period),pond_evap(period),f,wp,hp,trial,radiation=.1d0/refinement,air_contact=.01d0/refinement,air_temperature=15d0,check_binding=.false.)",
+      "count": 1
+    },
+    {
+      "old": "  if(trim(mode)=='hot'.and.step==1)then\n   trial_calls=trial_calls+1;write(*,*)'ACTUAL90_JOINT_TRIAL_START',trial_calls,'POST_SOIL_LEAF_REFUSAL'\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,badtrial,radiation=10d0)\n   call inspect_trial_joint90(badtrial,jbad,refused)\n   if(jbad%available.or.jbad%status/=J90_LEAF.or.jbad%leaf_status/=CL89_DOMAIN)error stop 'true late leaf refusal absent'\n   if(.not.jbad%soil_trial_succeeded.or..not.jbad%leaf_trial_attempted.or.jbad%soil_status/=FS87_OK)error stop 'soil did not succeed before leaf refusal'\n   if(jbad%leaf%produced.or.allocated(jbad%soil%native_root_rate))error stop 'partial joint candidate published'\n   call export_joint90(c,refused,damaged,status);if(status==J90_OK)error stop 'rejected candidate observable'\n   call commit_joint90(c,s,badtrial,status);if(status==J90_OK)error stop 'late leaf refusal committed soil'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'late leaf refusal mutated full joint state'\n   call save(trim(stem)//'-leaf-refusal-state.bin',after)\n   write(*,*)'ACTUAL90_POST_SOIL_LEAF_REFUSAL',jbad%status,jbad%soil_status,jbad%leaf_status,merge(1,0,jbad%soil_trial_succeeded),merge(1,0,jbad%leaf_trial_attempted),merge(1,0,jbad%available)\n   leaf_refusals=leaf_refusals+1\n   trial_calls=trial_calls+1;write(*,*)'ACTUAL90_JOINT_TRIAL_START',trial_calls,'DIRECT_RETRY'\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,retry)\n   call inspect_trial_joint90(retry,jretry,pristine);if(.not.jretry%available)error stop 'joint direct retry refused'\n   call export_joint90(c,pristine,direct,status);if(status/=J90_OK)error stop 'joint retry export'\n   call export_joint90(c,candidate,accepted,status);if(status/=J90_OK.or.any(direct/=accepted))error stop 'joint direct retry changed complete image'\n   call save(trim(stem)//'-direct-retry.bin',direct);exact_retries=exact_retries+1\n   write(*,*)'ACTUAL90_EXACT_DIRECT_RETRY_AFTER_LEAF_REFUSAL',1\n  endif\n",
+      "new": "  ! Unchanged90 refusal/retry/cold evidence is retained; no redundant controls here.\n",
+      "count": 1
+    },
+    {
+      "old": "  call commit_joint90(c,s,trial,status);if(status==FS87_OK)error stop 'stale commit accepted'\n  call export_joint90(c,s,after,status);if(any(after/=accepted))error stop 'stale changed state'\n  do j=1,4\n   damaged=accepted\n   if(j==1)at=5\n   if(j==2)at=5+18+67*n\n   if(j==3)at=size(damaged)\n   if(j<=3)then\n    damaged(at)=ieor(damaged(at),shiftl(1_int64,50))\n   else\n    ! Coherent checksum: generation>0 may not be relabelled as no leaf history.\n    damaged(4:13)=0;damaged(size(damaged))=reseal_words90(damaged(:size(damaged)-1))\n   endif\n   write(arg,'(i0)')j;call save(trim(stem)//'-forged'//trim(arg)//'-request.bin',damaged)\n   call import_joint90(c,damaged,s,status);if(status==FS87_OK)error stop 'forged frame accepted'\n   call export_joint90(c,s,after,status);if(any(after/=accepted))error stop 'bad import mutated state'\n  enddo\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,4",
+      "new": "call quads('GLOBAL_EXTERIOR1',exterior)",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL90_JOINT_TRIAL_START",
+      "new": "ACTUAL92_JOINT_TRIAL_START",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL90_PROCESS_COUNTS",
+      "new": "ACTUAL92_PROCESS_COUNTS",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED90_JOINT_TRANSACTION_NO_WHOLE_CROP_OR_SWAP_CLAIM",
+      "new": "BOUNDED92_TEMPORAL_JOINT_RESEARCH_NO_WHOLE_CROP_OR_SWAP_CLAIM",
+      "count": 1
+    }
+  ]
+}

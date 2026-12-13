@@ -1,0 +1,106 @@
+{
+  "schema": "SCIENCE92_ONE_ADDITIONAL_R16_PROFILE_NO_OLD_TRAJECTORY_REPLAY_V1",
+  "derivations": [
+    {
+      "original_ref": "fe089201a7e9efe736b15a888583c464a76abe34",
+      "original_path": "tests/nomacro_science92/temporal_joint_driver92.f90",
+      "original_sha256": "18d412dcf9577cf99ad5c2c0783a673b562dabe6cb5d59ed3825b01261dc6bd4",
+      "new_path": "tests/nomacro_science92/extension16_driver92.f90",
+      "new_sha256": "1d85506cd6544b679035b7a6ed562292074f5a610b18da27405f4a613ec5cd1f",
+      "replacements": [
+        {
+          "old": "refinement==[1,2,4,8]",
+          "new": "refinement==[16]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original_ref": "fe089201a7e9efe736b15a888583c464a76abe34",
+      "original_path": "tests/nomacro_science92/build_temporal92.py",
+      "original_sha256": "5412851ebec744b21e1c8682543c226945d5719e9ac69766dbc415c5bbd8b234",
+      "new_path": "tests/nomacro_science92/build_extension16_92.py",
+      "new_sha256": "782b93b98aa3c20a8129d28454d27bd053daa6f503739e0c89e30d5055cdc24d",
+      "replacements": [
+        {
+          "old": "from tests.nomacro_science92.source_scope92 import scope,DRIVER",
+          "new": "from tests.nomacro_science92.scope_extension16_92 import scope,DRIVER",
+          "count": 1
+        },
+        {
+          "old": "report['actual_model_processes']==8 and report['committed_intervals']==90",
+          "new": "report['actual_model_processes']==2 and report['committed_intervals']==96",
+          "count": 1
+        },
+        {
+          "old": "LOCAL92_DYADIC_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING",
+          "new": "LOCAL92_R16_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original_ref": "fe089201a7e9efe736b15a888583c464a76abe34",
+      "original_path": "tests/nomacro_science92/read_temporal92.py",
+      "original_sha256": "93ef82d2b99bf85e562ef8003575a582d297fd1b3b910998879f86efcacfb345",
+      "new_path": "tests/nomacro_science92/read_extension16_92.py",
+      "new_sha256": "b108b3b8097319f729b09fd8e2269dd19a554b31764abbb47a5664fd7cda02c3",
+      "replacements": [
+        {
+          "old": "from tests.nomacro_science92.source_scope92 import scope",
+          "new": "from tests.nomacro_science92.scope_extension16_92 import scope",
+          "count": 1
+        },
+        {
+          "old": " original_glob_refusal=producer=='73ff208e49c516188e342520bf0c7c371f783765' and b['status']=='BUILDING_LOCAL92' and b['committed_intervals']==180\n if original_glob_refusal:\n  old=git('show',producer+':tests/nomacro_science92/build_temporal92.py');assert b\"report['committed_intervals']=len(list(output.glob('*/step*-accepted.bin')))\" in old and b\"assert report['actual_model_processes']==8 and report['committed_intervals']==90\" in old\n else:assert b['status']=='LOCAL92_DYADIC_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING' and b['committed_intervals']==90\n",
+          "new": " original_glob_refusal=False\n assert b['status']=='LOCAL92_R16_TEMPORAL_JOINT_ENERGY_TRAJECTORIES_EXECUTED_INDEPENDENT_READ_PENDING' and b['committed_intervals']==96\n",
+          "count": 1
+        },
+        {
+          "old": "b['actual_model_processes']==8",
+          "new": "b['actual_model_processes']==2",
+          "count": 1
+        },
+        {
+          "old": "counts['committed_intervals']==90 and counts['local_cells']==180 and counts['exact_forward_clock_intervals']==90",
+          "new": "counts['committed_intervals']==96 and counts['local_cells']==192 and counts['exact_forward_clock_intervals']==96",
+          "count": 1
+        },
+        {
+          "old": " for scenario in sel['scenarios']:\n  for period in [1,2,3]:\n   keys=ends[scenario+'-r1'][period]\n   for key in keys:\n    errors=[]\n    for coarse,fine in [(1,2),(2,4),(4,8)]:\n     a,c=ends[scenario+'-r'+str(coarse)][period][key],ends[scenario+'-r'+str(fine)][period][key];errors.append(max(abs(x-y) for x,y in zip(a,c)))\n    ratios=[float(a/b) if b else None for a,b in zip(errors,errors[1:])];orders=[math.log2(x) if x and x>0 else None for x in ratios]\n    differences.append(dict(scenario=scenario,period=period,quantity=key,adjacent_grid_max_differences=list(map(float,errors)),difference_ratios=ratios,observed_self_difference_orders=orders,strictly_decreasing_nonzero_differences=all(a>b>0 for a,b in zip(errors,errors[1:]))))\n",
+          "new": " # Single new16 profile: compare against retained1/2/4/8 in a separate reader.\n",
+          "count": 1
+        },
+        {
+          "old": "BOUNDED_LOCAL92_EVERY_CELL_FULL_FIXED_ORIGIN_ENERGY_AND_IDENTICAL_INTEGRATED_FORCING_READ_PASS_TEMPORAL_SELF_DIFFERENCES_MEASURED",
+          "new": "BOUNDED_LOCAL92_R16_EVERY_CELL_FULL_FIXED_ORIGIN_ENERGY_READ_PASS_CROSS_GRID_COMPARISON_PENDING",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "original_ref": "fe089201a7e9efe736b15a888583c464a76abe34",
+      "original_path": "tests/nomacro_science92/control_temporal92.py",
+      "original_sha256": "52060ec05531a91888a08cb7fc558caa93a277745388c37bcf94e6be9af13d84",
+      "new_path": "tests/nomacro_science92/control_extension16_92.py",
+      "new_sha256": "11c76d421f480aa1f2c317e7989f6e2b191754a94e4161effc5f6ad7345d7e41",
+      "replacements": [
+        {
+          "old": "from tests.nomacro_science92 import read_temporal92 as physical",
+          "new": "from tests.nomacro_science92 import read_extension16_92 as physical",
+          "count": 1
+        },
+        {
+          "old": "frozen-r1",
+          "new": "frozen-r16",
+          "count": 7
+        },
+        {
+          "old": "frozen-r2",
+          "new": "frozen-r16",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}
