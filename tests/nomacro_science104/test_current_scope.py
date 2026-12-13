@@ -14,7 +14,7 @@ def controls(output=None):
   altered=dict(now);read=dict(bodies)
   for path,body in changes.items():read[path]=body;altered[path]=s.blob_entry(body)
   try:s.validate(altered,read.__getitem__)
-  except AssertionError:refused.append(name)
+  except (AssertionError,ValueError):refused.append(name)
   else:raise AssertionError(('Accepted corrupted composed104 source or scientific role',name))
  for p in cases:bad('literal-source:'+p,{p:bodies[p]+b'\n! changed\n'})
  for p in sorted(s.DISPATCH):

@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science104.current_scope import check,tree,META,expected_custody
 from tests.nomacro_science104.evidence import previous103,selected
-SEAL='dc326a6116cf57597500b4719943a8a63fbcaeb9'
+SEAL='PENDING'
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual current104 source before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
  for p,entry in now.items():
@@ -17,6 +17,7 @@ def sealed():
 def publication_dependencies_unchanged():check();sealed();return True
 def verify(output):
  scope=check();seal=sealed();pins=expected_custody();past=previous103(pins);science=selected(pins);actor=git('rev-parse','HEAD').decode().strip()
+ assert science.pop('current_binding_rechecked_at')==actor;science['current_binding_rechecked']=True
  assert science['native_four_qualified'] and len(science['contexts'])==6 and science['independent_read_controls']==42 and science['native_unequal_pairs']==16 and science['unequal_frame_pairs']==2560 and science['unpaired_frames']==0
  assert past['unchanged102_thermal_callback_words']==15250 and past['old_closed_owners_executed'] is False
  r=dict(status='CURRENT104_FULL_DECLARED_SOIL_BARE_SURFACE_FIXED_ORIGIN_ENERGY_NATIVE_COLD_AND_UNCHANGED_PRIOR_ROOT_CALLBACK_ADMISSION',actual_head=actor,actual_tree=git('rev-parse','HEAD^{tree}').decode().strip(),scope=scope,seal=seal,actual_retained_canonical103=past,current_selected104=science,functional_release='PRACTICAL_RELEASE06_AND_PRIOR_ADMITTED_DOMAINS_PRESERVED_ALL290_DEFAULT_INPUTS_LITERAL',local_residues='TRUE_CELL_SKIN_AND_FIXED_ORIGIN_SYSTEM_ENERGY_LIQUID_AND_DRY_GAS_BOOKS',full_energy='COMPLETE_DECLARED_WARM_SOIL_LIQUID_GAS_SOLID_SENSIBLE_AND_MASSLESS_BARE_SURFACE_WITH_ALL_EXTERNAL_RADIATION_AIR_LIQUID_VAPOR_RUNOFF_BOTTOM_AND_RESERVOIR_PORTS',internal_rollback='UNCHANGED_ACTUAL102_15250_PUBLIC_THERMAL_CALLBACK_AND_ORIGINAL_E16_REFUSAL_PROOFS_REUSED_ONLY_NO_FULL_PRIVATE_WATER_CROP_PROMOTION',canonical_admitted=False,bounded_full_declared_soil_surface_energy_profile_qualified=True,historical_scientific_equivalence='NOT_QUALIFIED',whole_SWAP_energy_qualified=False,whole_crop_energy_qualified=False,production_default_B1_patch_selected=False,general_release_ready=False,universal_private_rollback_qualified=False,whole_coupled_water_step_rollback_qualified=False,automatic_CLI_internal_retry_claimed=False,universal_cross_host_bitwise_qualified=False,all_prior_failure_censor_and_unresolved_roles_preserved=True,all_unequal_and_unpaired_observations_preserved=True,root_task_active=True,old_closed_owners_executed=False,old_owner_HEAD_projected=False,compiler_executions=0,model_executions=0,unchanged_completed_models_reexecuted=0,excluded_pair_actual_selections=0)
