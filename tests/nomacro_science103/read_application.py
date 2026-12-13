@@ -12,10 +12,10 @@ def crop_native(raw):
  rows=[];pos=0
  while pos<len(raw):
   assert pos+8<=len(raw);n=struct.unpack_from('<i',raw,pos)[0];assert n>=0 and pos+8+n<=len(raw) and struct.unpack_from('<i',raw,pos+4+n)[0]==n;rows.append(raw[pos+4:pos+4+n]);pos+=8+n
- fields={};cursor=0
+ fields={};indices={};cursor=0
  def read(name,kind='d',count=1):
   nonlocal cursor
-  fmt='<'+str(count)+kind;body=rows[cursor];assert len(body)==struct.calcsize(fmt),(name,cursor,len(body),fmt);value=struct.unpack(fmt,body);cursor+=1;assert all(math.isfinite(x) for x in value);fields[name]=value[0] if count==1 else list(value);return fields[name]
+  fmt='<'+str(count)+kind;body=rows[cursor];assert len(body)==struct.calcsize(fmt),(name,cursor,len(body),fmt);value=struct.unpack(fmt,body);indices[name]=cursor;cursor+=1;assert all(math.isfinite(x) for x in value);fields[name]=value[0] if count==1 else list(value);return fields[name]
  def integer(name,wanted=None):
   v=read(name,'i')
   if wanted is not None:assert v==wanted,(name,v,wanted)
@@ -34,7 +34,7 @@ def crop_native(raw):
  read('RDPOT');read('RD');integer('MXNODDRZ');n=integer('NODDRZ');assert 1<=n<=34;read('CUMDENS_TOP',count=n);integer('SWDROUGHT',1);integer('SWOXYGEN',0);integer('SWRDC',1)
  for name in ['WROOT_NODE_TOP','WROOT_NODE','LRV_NODE']:read(name,count=n)
  assert cursor==len(rows) and fields['LAI']>0 and fields['RD']>0 and fields['WRT']>=0
- return dict(sha256=H(raw),bytes=len(raw),records=len(rows),all_records_consumed=True,fields=fields,biomass_growth_not_inferred_from_positive_root_uptake=True)
+ return dict(sha256=H(raw),bytes=len(raw),records=len(rows),all_records_consumed=True,fields=fields,field_record_indices=indices,biomass_growth_not_inferred_from_positive_root_uptake=True)
 def physical(trace,case,daily):
  rows=list(frames(trace));assert rows;origin=rows[0][2];start=F(rows[0][0]);elapsed=F(0);external=F(0);root=F(0);surface=F(0);maxcell=maxprefix=maxprescribed=F(0);buckets={};heat_signs=set();energy=audit(trace)
  for t,dt,c,r in rows:
