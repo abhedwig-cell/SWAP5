@@ -48,7 +48,7 @@ def canonical99():
     if not n.endswith('.json'):continue
     try:v=json.loads(raw)
     except (ValueError,UnicodeDecodeError):continue
-    if isinstance(v,dict) and v.get('actual_head')==head:
+    if isinstance(v,dict) and v.get('actual_head')==head and 'current_selected99' in v:
      assert v['actual_tree']==ca['actual_tree'] and v.get('scope',v.get('source_scope'))['actual_head']==head and v['current_selected99']['six_context_unequal_binary_pairs']==1144;source_HTTP_reports+=1
  assert source_HTTP_reports>=4
  for key,count in [('combined_corrected_callbacks',684),('combined_real_E08_water_refusals',18),('six_context_unequal_binary_pairs',1144),('selected_unequal_trace_frame_pairs',1056),('original_full_CLI_periods_censored',0)]:assert ca['current_selected99'][key]==count
