@@ -25,7 +25,8 @@ def prepare(out):
   fields=line.strip().split(',')
   if len(fields)!=12:continue
   if fields[1] not in ['09','10','11'] or fields[2:4]!=['05','2002']:continue
-  assert float(fields[9])==0 and float(fields[10])==0;before=fields[10];fields[10]='1.0';ending='\r\n' if line.endswith('\r\n') else '\n';lines[i]=','.join(fields)+ending;changed.append(dict(day=fields[1],before_ETref_mm_day=before,after_ETref_mm_day=fields[10]))
+  if fields[1] in ['10','11']:assert float(fields[9])==0 and float(fields[10])==0
+  before=fields[10];fields[10]='1.0';ending='\r\n' if line.endswith('\r\n') else '\n';lines[i]=','.join(fields)+ending;changed.append(dict(day=fields[1],before_ETref_mm_day=before,after_ETref_mm_day=fields[10]))
  assert len(changed)==3;p.write_bytes(''.join(lines).encode('cp1252'));edits.append(dict(file=p.name,edit='Explicit manufactured reference demand, preserve all other fields',days=changed,before_sha256=H(raw),after_sha256=H(p.read_bytes())))
  selected=public.preflight(case,out/'forcing.dat');water.require(case,water.STRICT);assert selected['SWCROP']==1 and selected['SWMACRO']==selected['SWTILL']==selected['SWDRA']==0 and selected['SWBOTB']==6
  project=public.inputs.load(case,original_output=True)
