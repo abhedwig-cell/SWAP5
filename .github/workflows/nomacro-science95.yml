@@ -1,0 +1,52 @@
+name: NOMACRO SCIENCE95 actual original water-heat inventory discriminator
+on:
+  push:
+    branches: [codex/nomacro-science95-original-water-heat]
+    paths: [tests/nomacro_science95/SELECT_NATIVE95.json]
+permissions:
+  contents: read
+concurrency:
+  group: science95-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-original-water-heat:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science95.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science95/
+            /tools/vq/b0_source_runner.py
+            /tools/vq/reference_identity.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact baseline and accepted local source-input-raw capsule
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 395c7003b7d6a875fad30f226f5a4a60f6e17f46 2280586f59c59d03aa9c021cc74974d53853afa0
+      - name: Fresh native original compilation and actual accepted-water heat inventory
+        run: python -B -m tests.nomacro_science95.native95 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science95"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE95-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science95
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

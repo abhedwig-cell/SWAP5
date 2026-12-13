@@ -1,0 +1,26 @@
+{
+  "status": "ORIGINAL95_PUBLIC_OUTPUT_PREFLIGHT_REFUSAL_PRESERVED_BEFORE_MODEL_OR_COMPILER",
+  "actual_source": "aa175c530201c01a348f6a8eaf1fca17c1642ebd",
+  "original_case_preparations": {
+    "0": {
+      "status": "CURRENT_INPUT_PREFLIGHT_REFUSED_NOT_ORIGINAL_READER_RESULT",
+      "error_type": "ValueError",
+      "error": "Original pressure-profile initialization requires dense original daily output"
+    },
+    "1": {
+      "status": "CURRENT_INPUT_PREFLIGHT_REFUSED_NOT_ORIGINAL_READER_RESULT",
+      "error_type": "ValueError",
+      "error": "Original pressure-profile initialization requires dense original daily output"
+    },
+    "2": {
+      "status": "CURRENT_INPUT_PREFLIGHT_REFUSED_NOT_ORIGINAL_READER_RESULT",
+      "error_type": "ValueError",
+      "error": "Original pressure-profile initialization requires dense original daily output"
+    }
+  },
+  "original_TTUTIL_validation": "NOT_YET_EXECUTED",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "correction": "Select existing admitted dense original daily output SWRES=1; do not change production guards or physics",
+  "whole_SWAP_energy_qualified": false
+}
