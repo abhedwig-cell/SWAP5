@@ -1,7 +1,7 @@
 {
   "schema": "SWAP5_SELECT_NATIVE107_V1",
   "baseline": "feb75c0cb0f4f90f632d8a4b06ff78b47cffeff7",
-  "qualified_parent": "4149fe953d1a2017ecad4ded7492630629538813",
+  "qualified_parent": "bb419e8a30fa12e6c89ce37192d7d233ab64fbd0",
   "local_callback_source": "3aac8c50f4a",
   "local_reader_source": "31d127d793d",
   "local107": {
@@ -16,7 +16,7 @@
     "all_actual_Git_and_original_member_bytes_read_back": true
   },
   "source_sha256": {
-    ".github/workflows/nomacro-science107.yml": "aca8cbcd7e4647a34448d59668ebf493cdd72fccc47ddcc03a86f9d7371a8f0e",
+    ".github/workflows/nomacro-science107.yml": "b338725a67f658ddc2a9d215b5387fff1c903fa9ad515a9fe27db6112db26e31",
     "app/hybrid_water/user_prepare.py": "920139702a9d689aaeab523b2812b830c6e4a22a6027f78763d3acc15d5c7256",
     "app/soil_energy08/original_surface16.f90": "8c6764b31f2cfdb94cc8eb9aa9139b13d773a6cdc0a373bc0758b6cd6132a8c2",
     "app/soil_energy08/packet.f90": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e",
@@ -76,5 +76,17 @@
   "selection": "Affected real finite-canopy callback/private transaction only; current host provider and derived105 B1 once, modern O0/O2; no original period replay, no public default promotion",
   "whole_SWAP_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "first_native_checkout_failure": {
+    "source": "629ac13dbc146fd970b280d31806d76b1dad06e7",
+    "run": 49139535851,
+    "jobs": [
+      151160988046,
+      151160988385
+    ],
+    "role": "BOTH_ORIGINAL_JOBS_FAIL_BEFORE_COMPILATION_MISSING_CHECKOUT_CONTRACT",
+    "new_model_executions": 0,
+    "original_periods_reexecuted": 0,
+    "full_decoded_logs_retained": true
+  }
 }
