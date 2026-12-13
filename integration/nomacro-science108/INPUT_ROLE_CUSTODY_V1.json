@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_ORIGINAL9A_CONTROLLED_VERIFICATION_ROLE_AND_ALL_INPUT_HASHES_RETAINED",
+  "original_scientific_source": "9a801a7e0fcb687f9c561612b8551f6c002a53a1",
+  "original_role": "New explicit warm May simple-crop emergence then actual tiny/moderate wet interception control, not measured field/historical equivalence",
+  "original_declared_manufactured_changes": "TSTART May1/TEND May4; SWIRFIX0 disables unused January5 schedule; original SWGERM2 retained with explicit manufactured TSUMEMEOPT0 endpoint; only May1/2/3 meteorology controlled warm; May1 dry, May2 rainfall5mm/radiation1MJ then May3 dry/radiation18MJ; original Rutter law3 and existing SICCAPLAI coefficient retained; original calendar/soil and other numerical crop coefficients retained; caloric range0..80 explicitly manufactured",
+  "locators": {
+    "native/INPUT_ROLES.json": {
+      "data": "8539a2462579f317f682fd06612713daddde7133",
+      "archive": "integration/nomacro-energy24/RAW/ENERGY24_RAW_V1.zip",
+      "archive_sha256": "48826bc85fdd0a0e1d6596e52bf00756ad2e6eb135b491a831b6c77e1015abd4",
+      "member": "audit/16171213810.zip",
+      "HTTP_sha256": "c2292b47229a4ebda042ad268a58e47fb260e0b792a163a2e7c8d67746897055",
+      "nested_member": "native/INPUT_ROLES.json",
+      "bytes": 44755,
+      "sha256": "423abcae214fca3b1bc99a101d62293042ad05544582510308d71d306ad01a39",
+      "current_copy": "ORIGINAL9A_INPUT_ROLES.json"
+    },
+    "native/PREPARATION_INVERSE.json": {
+      "data": "8539a2462579f317f682fd06612713daddde7133",
+      "archive": "integration/nomacro-energy24/RAW/ENERGY24_RAW_V1.zip",
+      "archive_sha256": "48826bc85fdd0a0e1d6596e52bf00756ad2e6eb135b491a831b6c77e1015abd4",
+      "member": "audit/16171213810.zip",
+      "HTTP_sha256": "c2292b47229a4ebda042ad268a58e47fb260e0b792a163a2e7c8d67746897055",
+      "nested_member": "native/PREPARATION_INVERSE.json",
+      "bytes": 1559,
+      "sha256": "5ca8e2ac7448b02983fa2320400e5908fa34a6f962b2ac7a1132db571c0f5487",
+      "current_copy": "ORIGINAL9A_PREPARATION_INVERSE.json"
+    }
+  },
+  "all_actual_controlled_input_hashes_exact": {
+    "swap.swp": "88835699833618d0f8735212359c234299ffb185448c19192f390fac516b92fe",
+    "283.met": "239bf92b5fce39d16f9a56adea9a76b15a4f79953fd6d7e28bd127cc7d9f0be3",
+    "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+    "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+    "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+    "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+    "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+    "maize.crp": "22f71d40947972af2250ca113fa15e06d4570a1e09f4545007b8342f2b996ee5",
+    "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+  },
+  "forcing_sha256": "e5e7defe37fa585ee4707e8e9eddd63e91122404abda9df52954a1e5430909a4",
+  "new_values_invented_in108": false,
+  "field_measurement_or_historical_equivalence_claimed": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "model_executions": 0,
+  "compiler_executions": 0
+}
