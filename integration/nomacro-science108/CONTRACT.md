@@ -34,6 +34,17 @@ identity. A cold process initializes its own original B1 configuration before it
 new task2 snapshots. Publication/restart identities must bind the actual selected
 backend. No automatic CLI retry or universal water/crop private rollback is inferred.
 
+Also link a neutral34-node callback caller to the actual paired public bundle
+objects. Extend the unchanged107three-node caller only by the active node count
+and uniform node-center initialization. This is manufactured shape verification,
+not an original field period. One accepted warm callback precedes three actual
+late root/leaf/interception refusals. Compare literal and selected public outputs,
+complete dynamic fAir34/private payload preservation and direct/retry, with no
+external private/physical restore between managed refusal and valid retry. Reuse
+the old compiled literal caller against selected objects as an ABI control.
+Only two neutral caller compiles/three links/nine short thermal drivers per opt
+are selected; no production component or unchanged3-node campaign is repeated.
+
 Record actual compile/link/child-process costs and complete failures/censored roles.
 Only after local composition passes select the affected Windows/Ubuntu O0/O2 routes.
 Owning actual C/genuineS/M gates and independent source HTTPs remain required.
