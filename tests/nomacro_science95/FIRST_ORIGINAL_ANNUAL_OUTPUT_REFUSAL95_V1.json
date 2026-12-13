@@ -1,0 +1,11 @@
+{
+  "status": "ORIGINAL95_ANNUAL_BALANCE_OUTPUT_BOUNDS_FAILURE_PRESERVED",
+  "actual_execution_source": "c6d4bd94206d71dc5bfb983ad75e8e68e6c46590",
+  "original_error": "At line 176 of file C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science95-original-full-O0-v1\\build\\swap-selected\\swapoutput.f90\nFortran runtime error: Index '-1' of dimension 1 of array 'outdat' below lower bound of 1\n\nError termination. Backtrace:\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\rpcrt4_hotpatch.dll: No such file or directory\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\advapi32_hotpatch.dll: No such file or directory\n#0  0xcca39b94\n#1  0xcc9b4471\n#2  0xcc951ac0\n#3  0xb64ea116\n#4  0xb64eb11f\n#5  0xb64a2a97\n#6  0xb64e11cd\n#7  0xb64e142e\n#8  0xb6311156\n#9  0x7a22dda6\n#10  0x7b61ee4b\n#11  0xffffffff\n",
+  "new_model_processes": 1,
+  "selected_endpoint_observed_nodes": 34,
+  "selected_endpoint_observed_actual_heat_calls": 57,
+  "full_project_completion": false,
+  "correction": "Select original optional annual BAL/BLC reports off for a one-day diagnostic. Keep fcheck=all, all original source and independent raw water/heat balances. No annual-report or full-uninstrumented preservation claim.",
+  "whole_SWAP_energy_qualified": false
+}
