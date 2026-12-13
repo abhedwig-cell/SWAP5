@@ -1,3 +1,39 @@
+# Current four-native SCIENCE98 coupled reference qualification
+
+Run49070010033 at genuine native source4206538249d78db3b801ae22702fc100ab48a324
+has four terminal SUCCESS jobs. All4368 original HTTP regular members and all
+actual compiled object/module bytes were read and retained, then read back from
+actual Git in106582ec1e020f4290a104b36ebaaa8764753f82; see NATIVE_CUSTODY_V1.json.
+Fresh local in-memory ZIP reads execute no downloaded code and reproduce every
+original native report field. All435 selected binary comparisons and300 trace
+frame comparisons across six contexts are exact for this fixture only.
+
+Native880 compiles,8 links,4 actual original prefix processes,40 corrected
+callbacks and48 E08 calls (44 valid,4 genuine water refusals) are observed.
+Each context freshly compiles63 actual original B112 units (only strict97
+HeadCalc differs),153 actual TTUTIL units and4 callback/E08 units. One generic
+plain executable is linked but never executed and both real links are counted.
+No old archival/cross-host object or module ABI is inherited. Producer48 and
+independent fresh48 physical controls pass. Local24 add120 coupled controls;
+separate local97 strict-water controls16 remain their own proof.
+
+The strict97 water guard is qualified within this native98 composition. No
+separate native97 baseline campaign was executed; its own record remains local.
+There are60 actual corrected callbacks and six scoped late refusals/retries
+including local contexts. Full CLI periods remain censored; completed calendar
+days0. The private original water/crop state, full original project correction,
+whole-crop/SWAP energy and historical equivalence remain NOT_QUALIFIED. All old
+95 mass/heat failures,864 unequal frames and original96 later-water refusals
+retain their original roles. No default/public source change or general release.
+
+Next add a new composed current owner binding actual96 code/metadata admission,
+local97 water/negative proof, this coupled98 source/raw, unchanged92 phase-energy
+and90 internal rollback proof. Preserve all closed owner bodies and all actual
+prior failures. Do not execute sealed native/source owners at a changed HEAD.
+Root active; SWTILL1/SWBOTB9 excluded with zero actual selections.
+
+## Historical local checkpoint
+
 # Current local SCIENCE98 original conservative warm callback
 
 Actual producer68259efeda17cee06d9924415d616ffd4484d6b8 and independent
