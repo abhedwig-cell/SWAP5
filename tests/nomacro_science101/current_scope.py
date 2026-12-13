@@ -26,7 +26,7 @@ def insertions():return INSERTIONS
 def qualified_paths():
  paths=git('diff','--name-only','--diff-filter=A',BASE,QUALIFIED).decode().splitlines();return sorted(p for p in paths if p not in META|OWNER)
 @lru_cache(maxsize=1)
-def fixed_source():return {p:H(body) for p,body in blobs(QUALIFIED,qualified_paths()).items()}
+def fixed_source():return {**{p:H(body) for p,body in blobs(QUALIFIED,qualified_paths()).items()},**energy90_dependencies()}
 def energy90_dependencies():return json.loads(git('show',BASE+':tests/nomacro_science90/SELECT_LOCAL90_V1.json'))['source_sha256']
 
 def expected_status():
