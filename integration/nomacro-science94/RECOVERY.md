@@ -1,3 +1,35 @@
+# Actual SCIENCE94 bounded closed sensible-energy admission
+
+Code PR2064 is admitted at 63f7dceea21c3720fbdb7157446b7a1a9611dae3. Eleven selected PR and four
+selected canonical workflows passed; actual C/genuineS/M reports and original
+Windows/Ubuntu source HTTP artifacts agree. Evidence: 02075d1afe11e535589ab2ed10b38edea929e5ee
+integration/nomacro-science94/AUDIT/SCIENCE94_CODE_ADMISSION_RAW_V1.zip
+SHA256 3671b47b1e1b246e1784bad34d07cbeb01467f2634f1206f0fe6d79b41cf32f8.
+
+Literal original B1 conduction satisfies its equations in the four declared
+standalone cases. Under prescribed conservative internal water redistribution,
+nonuniform temperature gives closed sensible inventory residuals of approximately
+minus/plus24.63053418973 J/cm2. Twelve local/native negative cases retain that
+role. This prescribed component test does not establish a default B1 or original
+hydraulic/project defect. The unchanged E08 sensible model includes liquid/gas
+upwind enthalpy and closes all24 local/native cases at the original1e-9 J/cm2
+limit, independently per cell and column. The six-context120 raw pairs are exact;
+80 physical reader corruption controls are refused. Original four native jobs
+remain FAIL due to a wrapper None-return error after both numerical report files
+were published. Four separate readonly jobs succeed with zero compilers/models.
+
+The unchanged92 phase soil/skin/stateless-leaf complete-energy evidence and90
+internal rollback/direct-retry/own-cold proof are reused under literal dependencies.
+All1374 unequal92 image pairs, two derived log2 display differences, bounded93
+FMA explanation and all original failure roles remain explicit. No production
+SRC/application/reference/default-input or numerical B1 patch was made. Whole
+SWAP/crop energy and historical scientific equivalence remain NOT_QUALIFIED.
+Root task remains active; SWTILL1/SWBOTB9 remains excluded with zero selections.
+
+The following sealed-candidate recovery is historical source navigation.
+
+---
+
 # SCIENCE94 sealed historical candidate
 
 Original B1 conduction closes its declared equations but is not a complete closed
