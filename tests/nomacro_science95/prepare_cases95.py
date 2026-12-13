@@ -16,7 +16,7 @@ def prepare(cache,custody,output):
   def assignment(key,value):
    p=re.compile(rb'(?mi)^([ \t]*'+key.encode()+rb'[ \t]*=[ \t]*)([^!\r\n]*)');m=p.search(raw);assert m and len(p.findall(raw))==1,key
    change(m[0],m[1]+str(value).encode()+b' ',key)
-  for key,val in dict(TEND=c['end'],SWINCO=1,SWDRA=0,SWSNOW=0,SWTOPBHEA=3,SWBOTBHEA=1,SWRES=1,SWCSV=0).items():assignment(key,val)
+  for key,val in dict(TEND=c['end'],SWINCO=1,SWDRA=0,SWSNOW=0,SWTOPBHEA=3,SWBOTBHEA=1,SWRES=1,SWCSV=0,SWBAL=0,SWBLC=0).items():assignment(key,val)
   def table(key,rows):
    p=re.compile(rb'(?mi)^[ \t]*'+key.encode()+rb'[ \t]*=[ \t]*\r?\n.*?(?=^\* End of table)',re.S);m=p.search(raw);assert m and len(p.findall(raw))==1,key
    newline=b'\r\n' if b'\r\n' in m[0] else b'\n';new=b'  '+key.encode()+b' ='+newline+newline.join(' '.join(str(float(v)) for v in row).encode() for row in rows)+newline;change(m[0],new,key)
