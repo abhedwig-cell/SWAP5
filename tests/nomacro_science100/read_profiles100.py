@@ -5,7 +5,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import H,git,RetainedArchive
 from tests.nomacro_science95.read_actual95 import NAMES
-from tests.nomacro_science96.read_actual96 import packet,result,audit,controls as controls96,EL,ML,TL
+from tests.nomacro_science96.read_actual96 import packet,result,audit,capacity,EL,ML,TL
 from tests.nomacro_science98.read_callback98 import bind,images,stored,origin_gate,prefix_drift_control
 from tests.nomacro_science99.read_full99 import frames,legacy_check,native_records,restart
 from tests.nomacro_science100.common100 import contract,input_text,program_bytes
