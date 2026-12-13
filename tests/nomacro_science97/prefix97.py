@@ -42,9 +42,18 @@ def decode(raw):
  assert offset==len(raw) and len(rows)==10;return rows
 def audit(raw):
  rows=decode(raw);origin=rows[0][1];reports=[];previous=None;ML=F(1,10**12);EL=F(1,10**9)
+ depth=F(0)
+ for dz,temp,cap in zip(origin['dz'],origin['T0'],origin['capacity']):
+  assert abs(temp-(5+15*(depth+dz/2)/200))*dz*cap<=EL,'ORIGINAL_GRADIENT_INITIAL_PROFILE';depth+=dz
+ assert depth==200,'ORIGINAL_PROFILE_DEPTH'
  for header,v in rows:
   clock,dt,pond,qtop,qbot,tetop,tebot=map(F,header[-7:]);assert dt>0 and pond==qtop==qbot==0 and tetop==v['T1'][0]
   assert all(x==0 for x in v['root']+v['immobile']+v['irrigation']);n=len(v['dz']);faces=[F(0)]+v['q'][1:n]+[F(0)]
+  assert all(x>0 for x in v['dz']+v['distance']+v['capacity']+v['conductivity']),'POSITIVE_ORIGINAL_MATERIAL_GEOMETRY'
+  assert all(0<=w<=p<=1 for name in ['water0','water1'] for w,p in zip(v[name],v['porosity'])),'ORIGINAL_WATER_DOMAIN'
+  for k in ['dz','distance','porosity','quartz','clay','organic']:assert v[k]==origin[k],'ORIGINAL_CONSTANT_MATERIAL_GEOMETRY'
+  c0,c1=capacities(v,'water0'),capacities(v,'water1');temperature_bound=max(map(abs,v['T0']+v['T1']))
+  assert max(abs(v['capacity'][i]-(c0[i]+c1[i])/2)*v['dz'][i]*temperature_bound for i in range(n))<=EL,'ORIGINAL_MIDPOINT_CONSTITUTIVE_CAPACITY'
   mass=[10*(v['dz'][i]*(v['water1'][i]-v['water0'][i])-dt*(faces[i+1]-faces[i])) for i in range(n)]
   prefix=10*sum(dz*(b-a) for dz,a,b in zip(v['dz'],origin['water0'],v['water1']));assert max(map(abs,mass))<=ML,'STRICT_LOCAL_WATER';assert abs(prefix)<=ML,'STRICT_FIXED_ORIGIN_WATER'
   heat=[F(0)]+[dt*v['conductivity'][i]*(v['T1'][i-1]-v['T1'][i])/v['distance'][i] for i in range(1,n)]+[F(0)]
