@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science101.current_scope import check,tree,META
 from tests.nomacro_science101.evidence import canonical99,selected100,selected101
-SEAL='PENDING_ACTUAL_ANCHOR'
+SEAL='80f56e2482f68cc1a79c4de9547634ccf0b71ccc'
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual composed101 owner before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
  for p,entry in now.items():
