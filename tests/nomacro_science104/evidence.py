@@ -6,6 +6,31 @@ from tests.nomacro_science102.evidence import LogicalPath,build_binding
 from tests.nomacro_science104.ledger import audit
 from app.soil_energy08.protocol import frames
 NATIVE_SOURCE='c4f4a087a18bcd911dd623e16fe95d1e3138618d'
+def previous103(pins):
+ """Original accepted code/metadata reports and raw commits; no closed owners."""
+ import hashlib,copy
+ meta=RetainedArchive(pins['unchanged_science103_metadata_admission']);code=RetainedArchive(meta.manifest['code_admission_custody']);ca=code.manifest['actual_admission'];ma=meta.manifest['actual_metadata_actors']
+ assert ca['M']=='c18e41821c69154976b0726ca382fa2e3164951d' and ca['PR']==2076 and ca['hard_guard_observed_tool_chunk']=='f311ea' and ca['PR_selected_terminal_success']==11 and ca['canonical_selected_terminal_success']==4 and ca['canonical_admitted'] is True
+ assert ma['P']==ca['M'] and ma['M']=='bdff1dcb05c07c869a5801c271e8ae3a2645151e' and ma['PR']==2077 and ma['hard_guard_observed_tool_chunk']=='393aac' and ma['sealed_code_or_science_owner_executed'] is False
+ reports={};scopes={};normalized=[]
+ def commit(raw,sha,tree):assert hashlib.sha1(b'commit '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha and raw.splitlines()[0]==('tree '+tree).encode()
+ for actor in ['C','S','M']:
+  r=json.loads(code.read(actor+'103.json'));assert r['actual_head']==r['scope']['actual_head']==ca[actor] and r['actual_tree']==ca['actual_tree'];commit(code.read(actor+'_RAW_COMMIT103.bin'),ca[actor],ca['actual_tree'])
+  c=json.loads(code.read(actor+'_CONTROLS103.json'));assert c['count']==85 and c['model_executions']==c['compiler_executions']==0
+  report=copy.deepcopy(r);report.pop('actual_head');report['scope'].pop('actual_head');normalized.append(report);reports[actor]=r
+  s=json.loads(meta.read('METADATA_'+actor+'_SCOPE103_V1.json'));assert s['actual_metadata_head']==ma[actor] and s['code_M']==ca['M'] and s['all_other_source_application_input_evidence_and_closed_owners_literal'] and not s['sealed_code_or_science_owner_executed']
+  commit(meta.read('METADATA_'+actor+'_RAW_COMMIT103.bin'),ma[actor],ma['actual_tree']);assert json.loads(meta.read('METADATA_'+actor+'_CONTROLS103_V1.json'))['count']==10;scopes[actor]=s
+ assert normalized[0]==normalized[1]==normalized[2]
+ old=reports['M']['actual_retained_canonical102']['reused_bounded_public102'];assert old['full_declared_image_words']==15250 and old['real_water_refusals']==old['real_missing_heat_refusals']==6
+ selected=reports['M']['current_selected103']['retained_independent_qualification'];assert selected['native_four_qualified'] and selected['producer_control_observations']==36 and selected['independent_native_control_rechecks']==24 and selected['native_unequal_pairs']==16 and selected['unequal_frame_pairs']==2896 and selected['unpaired_frames']==400
+ assert ca['original_PR_HTTP_equals_genuine_S'] and ca['original_canonical_HTTP_equals_actual_M'] and ca['original103_code_main_preview_roles'] and ca['original_storage_path_attempt_preserved']
+ source_HTTP=[]
+ for phase,pin in code.manifest['source_HTTP_custody'].items():
+  raw=git('cat-file','blob',pin['data']+':'+pin['path']);assert len(raw)==pin['bytes'] and H(raw)==pin['sha256'];z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None
+  for info in z.infolist():
+   if not info.is_dir():z.read(info)
+  source_HTTP.append(dict(phase=phase,pin=pin,all_original_capsule_member_CRCs_read=True))
+ return dict(status='ACTUAL_CANONICAL103_CODE_AND_FOUR_FILE_METADATA_SIGNATURES_ORIGINAL_REPORTS_AND_ROLES_REUSED',code_admission=ca,metadata_admission=ma,original_source_reports=reports,original_metadata_scopes=scopes,original_source_HTTP_custody_read=source_HTTP,unchanged102_thermal_callback_words=15250,old_closed_owners_executed=False,old_owner_HEAD_projected=False,model_executions=0,compiler_executions=0,whole_SWAP_energy_qualified=False)
 def selected(pins):
  actor=git('rev-parse','HEAD').decode().strip();HEAD=NATIVE_SOURCE;native_data=RetainedArchive(pins['native104']);assert not git('status','--porcelain')
  cut=native_data.manifest['original_HTTP_cut'];assert cut['actual_source']==HEAD and cut['run']==49117024154 and cut['original_run_conclusion']=='success' and len(cut['jobs'])==2 and all(j['conclusion']=='success' for j in cut['jobs'])
