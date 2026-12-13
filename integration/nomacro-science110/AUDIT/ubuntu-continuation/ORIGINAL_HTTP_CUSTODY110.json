@@ -1,0 +1,32 @@
+{
+  "status": "ORIGINAL_NATIVE110_ACTUAL_RUN_JOBS_ARTIFACT_CUSTODY_COMPLETE",
+  "run": 49169797084,
+  "actual_source": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+  "actual_conclusion": "success",
+  "jobs": [
+    {
+      "id": 151257694964,
+      "name": "exact-ubuntu-continuation",
+      "head_sha": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+      "conclusion": "success",
+      "runner_name": "GitHub Actions 1000388156",
+      "labels": [
+        "ubuntu-latest"
+      ]
+    }
+  ],
+  "original_HTTPs": [
+    {
+      "artifact": 16700065530,
+      "name": "SCIENCE110-ubuntu-exact-continuation",
+      "bytes": 51013077,
+      "sha256": "198e7d42c653f9a23b40b9038c82f824874ab059408a8edf19272769d38cc392",
+      "members": 1500,
+      "original_role": "success"
+    }
+  ],
+  "all_actual_original_API_and_member_bytes_read": true,
+  "scientific_qualification_from_job_status_alone": false,
+  "model_executions": 0,
+  "compiler_executions": 0
+}

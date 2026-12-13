@@ -1,0 +1,36 @@
+{
+  "format": "EXACT_ORIGINAL_NATIVE110_HTTP_BYTE_PARTS_V1",
+  "actual_source": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+  "original_artifact": 16700065530,
+  "original_run": 49169797084,
+  "original_role": "UBUNTU_EXACT_CONTINUATION_PRODUCER_PASS_PENDING_FRESH_READ; ORIGINAL_O0_PASSED_BYTES_SEPARATELY_RETAINED",
+  "sha256": "198e7d42c653f9a23b40b9038c82f824874ab059408a8edf19272769d38cc392",
+  "bytes": 51013077,
+  "parts": [
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_CONTINUATION_HTTP_V1.zip.part000",
+      "bytes": 33554432,
+      "sha256": "da93cd07f7bb518f81e5b86d22d0973f7f4803cbb60aa7fbe7801b114fbeaae7",
+      "blob": "474c62d3df004c319d57f3f41179aa946ef8fe5f"
+    },
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_CONTINUATION_HTTP_V1.zip.part001",
+      "bytes": 17458645,
+      "sha256": "4f4828a69aaabef98934dfdeec04483950e81a813ee5838918aea619df7b0866",
+      "blob": "62016fa033dcbf35eef3497cb34ac14e632cebae"
+    }
+  ],
+  "join_recipe": "Concatenate numbered parts in listed order without decoding; verify whole SHA256 then original ZIP CRC and each regular member",
+  "member_index_path": "integration/nomacro-science110/AUDIT/ubuntu-continuation/16700065530-MEMBERS.json",
+  "all_original_regular_members_read": true,
+  "passed_closed_blocks": [
+    "O0/bare/public",
+    "O2/Braden",
+    "O2/Gash",
+    "O2/bare"
+  ],
+  "pending": [
+    "INDEPENDENT_FRESH_HTTP_READ_AND_ADMISSION"
+  ],
+  "physical_model_or_native_bytes_rewritten": false
+}
