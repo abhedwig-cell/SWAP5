@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R))
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science92.current_scope import check,tree,META
 from tests.nomacro_science92.evidence import canonical91,unchanged_energy90,selected92
-SEAL='UNSEALED'
+SEAL='19bbb7686dc113a758432eff616eb293b9b3a24a'
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual92 source before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
  for p,entry in now.items():
