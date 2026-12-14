@@ -1,0 +1,44 @@
+# SCIENCE116 recovery
+
+Actual canonical metadata is b2a39589643e581fee8af048113ffa59264d406a; actual
+scientific code115 authority is cce828c59a7094e789a376410058038febfb4d9e.
+Sole checkout remains C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01,
+branch codex/nomacro-science116-coupled-private-owner. Root task remains ACTIVE.
+
+Actual115 source PR2098 and metadata PR2099 are admitted: 364 source controls
+and ten pure metadata controls per C/genuineS/M, eleven selected PR and four
+canonical workflows terminalsuccess. Original selected Windows/Ubuntu HTTP
+reports equal their actual actors. Code data6961858ce183634fd5b3ada834519456d35e9f1f,
+metadata datadd4e835dda955a5fc56ff93c48510ec2c66e4a60 are retained and fully
+read back. CURRENT_CUSTODY_V1.json contains exact pins. The metadata output-pin
+header copied an obsolete label251af3; the unchanged archive manifest/real guard
+is7a98c8. The pin is explicitly corrected against that actual manifest, without
+changing any archive bytes, signature or qualification. Code hard guard3f2f8a.
+
+New116 previous115 reader passed at a268f28adc9, reading all315 code and227
+fresh metadata members plus exact C/genuineS/M commit/signature/control records.
+No old sealed owner was executed at a changed HEAD. Original114 frozen-material
+scope, original115 Gardner negative/censor roles and original113 bounded warm
+energy/private B1 qualification remain unchanged. No general/default/global
+promotion and no new original model period.
+
+Actual selected112 bridge was generated/read, SHA256
+89d0ec19c82f146f6c8d2e2a47d3fdc60e6fb2109e3ee1e88537668eb81682f8.
+It restores thermal public fields and opaque B1 private state on an existing
+managed refusal, then its stable original wrapper performs ERROR STOP.
+It offers no recoverable whole coupled in-process retry. This is a real
+interface boundary, not a demonstrated water/crop state leak. The initial pure
+reader matched the earlier disabled bypass call; corrected enabled-trial read
+passes at3e7bb00a1ee. Actual output/inverses/refusal notes are in the registered
+temp science116-coupled-private-owner-v1 under the existing root work directory.
+
+Next: inspect the actual outer worker/restart transaction and original private
+SAVE/module state reached by explicit112/E26 water/root/crop calls. Trace their
+mutation and commit/restore owners, distinguish diagnostic/scratch from physical
+state. Do not equate thermal recovery or worker restart with full in-process
+water/crop rollback. Then implement the smallest applicable recoverable step
+interface/state-owner correction only where a directed managed-refusal/direct-
+retry and omitted-restore test can discriminate it. Do not add a bare audit PR
+without advancing that interface/proof. Do not replay old periods or the
+inconsistent Gardner paired boundary. No new caloric or tissue parameters.
+SWTILL1/SWBOTB9 has no actual or negative selections.
