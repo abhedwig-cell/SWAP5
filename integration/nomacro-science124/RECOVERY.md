@@ -1,7 +1,8 @@
 # SCIENCE124 recovery
 
 Status: actual six-profile public-command and local caller error-path science
-qualified; canonical code admission pending. Ordinary RELEASE06 defaults stay
+qualified; canonical code admission completed in PR2116 at
+`bb7b3943d56b60273e2f53298b20b4fc1188b342`. Ordinary RELEASE06 defaults stay
 literal. Whole original frozen/crop/historical science remains NOT_QUALIFIED.
 
 Actual producers:
@@ -53,3 +54,24 @@ HTTP custody, independently observed hard premerge guard, canonical code
 postimage, then the narrow formal metadata receipt. No model period is selected
 by that admission phase. Never run old sealed source/science owners at a later
 metadata HEAD. SWTILL1/SWBOTB9 has zero actual or negative model selections.
+
+## Actual code admission
+
+PR2116 admits the exact C/S/M tree `dfbf09875b69197e4ff564ae5674447c40090299`. All545 source
+controls passed on each actual actor;11 selected PR and4 selected canonical
+workflows ended successfully. Six original source HTTP artifacts were read
+independently. The hard premerge guard returned exit0 in tool chunk f2932c.
+
+The full code-admission custody archive is retained at `refs/heads/codex/nomacro-science124-code-admission-data-v1`,
+commit `b351b4ca0b4f3436344effe59c7bfae8a0107511`, path `integration/nomacro-science124/AUDIT/SCIENCE124_CODE_ADMISSION_SOURCE_AND_ORIGINAL_HTTP_RAW_V1.zip`,
+blob `420e1d3689c352c3aa17b83ae4a2f075aa28e408`, SHA256 `e54fd340a57ba9b557f083f66b0d6c57a69cef61e54d84b6f5598675c90962ec`.
+Read its complete Git bytes, verify size/SHA256, then MANIFEST.json and each
+member locator. It preserves actual original C/S/M commits, full job logs,
+source controls and unselected negative roles. No signed download URI is needed.
+
+The four metadata postimages record admission only. All other code, input,
+evidence and closed owners remain literal to actual code M. Use the independent
+metadata scope reader at metadata C/S/M; do not execute sealed scientific owners
+there. Earlier pending/next-step wording in this sealed recovery remains
+historical and is superseded by this actual-admission section. No general
+release, frozen/crop or historical scientific equivalence is promoted.
