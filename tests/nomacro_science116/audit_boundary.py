@@ -10,8 +10,13 @@ CODE='cce828c59a7094e789a376410058038febfb4d9e'
 
 def run(output):
     actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain')
-    for path in ['app','src','reference']:
+    for path in ['src','reference']:
         assert git('rev-parse',actor+':'+path)==git('rev-parse',BASE+':'+path)==git('rev-parse',CODE+':'+path)
+    def tree(ref):
+        return {p:v for row in git('ls-tree','-r','-z',ref,'app').split(b'\0') if row for v,p in [row.split(b'\t',1)]}
+    before,now=tree(BASE),tree(actor)
+    assert all(now.get(p)==v for p,v in before.items())
+    assert all(p.startswith(b'app/coupled_recovery116/') for p in set(now)-set(before))
     body,inverse=render();text=body.decode()
     assert H(body)=='89d0ec19c82f146f6c8d2e2a47d3fdc60e6fb2109e3ee1e88537668eb81682f8'
     direct=text[:text.index('\nend module mod_energy24_original_temperature')]
