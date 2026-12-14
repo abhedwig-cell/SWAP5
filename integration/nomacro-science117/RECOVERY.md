@@ -40,3 +40,5 @@ verification, not original field parameters. Native publication for a full
 application, chemical/reaction energy, stem/root thermal fields and original ice
 inventory remain open. No default B1 patch, global energy or historical
 equivalence promotion. SWTILL1/SWBOTB9 excluded throughout.
+
+Native closure: original run49235882533 at648b5eda6da3a9819c6976378582f2818161f079 succeeded on Windows and Ubuntu O0/O2. All374 original HTTP members independently read. New native evidence and exact unchanged four19 inputs per host are bound in CURRENT_CUSTODY_V1.json. Four native profiles add40 accepted scenarios,104 refusals and512thermal prefixes. Local+native total768; this is declared manufactured sensible dry-tissue storage/ports/relaxation only. Composed admission remains pending. JSON integer-key representation in the first native custody script caused a final read-only equality refusal; original candidate v1 retained locally, corrected JSON-semantic comparison retained and pushed separately as v2, no physical rerun. No B1 default patch or whole-crop/frozen/historical promotion.
