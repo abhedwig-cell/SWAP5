@@ -16,6 +16,7 @@ class AbortableDayPipe116(NativeDayKernel):
         self.phase='IDLE'
         self.pending=None
         self.grid={}
+        self.allow_proposal=True
 
     def poll(self):return self.process.poll()
     def terminate(self):return self.process.terminate()
@@ -55,6 +56,7 @@ class AbortableDayPipe116(NativeDayKernel):
 
     def submit(self,values):
         if self.phase!='WAIT_PROPOSAL':raise ValueError('No owned proposal is outstanding')
+        if self.allow_proposal is not True:raise ValueError('This private trial image cannot publish a proposal')
         column,day,_,_=self.pending
         if (column not in self.grid or len(values)!=self.grid[column]+12 or
             type(values[0]) is not int or values[0]!=day or
