@@ -1,9 +1,0 @@
-{
-  "source": "c4465b1392c",
-  "role": "Independent material observer offset refusal, not model/normalizer failure",
-  "failure": "Observer assumed the constitutive provider retained only24coefficient rows; it retains42rows including derived coefficients",
-  "diagnosis": "The complete actual normalized macro payload at the codec-defined tail is byte-exact to the actual original native initial payload; zero differing words. Initial pressure head and moisture comparisons already passed.",
-  "repair": "Read the exact codec-counted final payload instead of assuming constitutive-provider internal array dimensions. Still require every macro continuation byte equal.",
-  "compiler_calls": 0,
-  "native_calls_before_refusal": 0
-}
