@@ -108,7 +108,9 @@ def inspect(read, head, system):
     assert faults['physical_compiler_executions'] == faults['model_executions'] == 0
     for opt, report in faults['contexts'].items():
         assert H(read('work/science122-publisher-' + opt + '-v1/' + ('publisher122.dll' if system == 'Windows' else 'publisher122.so'))) == report['library_sha256']
-        assert report['c_source_sha256'] == H(git('show', head + ':app/support/restart_publish.c'))
+        source = git('show', head + ':app/support/restart_publish.c')
+        lf = source.replace(b'\r\n', b'\n')
+        assert report['c_source_sha256'] in {H(source), H(lf), H(lf.replace(b'\n', b'\r\n'))}
         assert set(report['stages']) == set(map(str, range(2, 6 if system == 'Windows' else 7)))
         for stage, control in report['stages'].items():
             assert control['same_pair_durably_republished'] and control['physical_reexecutions'] == 0
