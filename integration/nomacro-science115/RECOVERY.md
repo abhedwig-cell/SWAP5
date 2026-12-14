@@ -1,3 +1,5 @@
+CURRENT RAW CUSTODY: all159logical files/101unique bodies have been retained and fully read back from actual Git data08b7047f74a751ecea6dd0132d7776f8e7764bf4, ref codex/nomacro-science115-original-causal-data-v1. Path integration/nomacro-science115/RAW/SCIENCE115_ORIGINAL_GARDNER_CAUSAL_DIAGNOSTICS_AND_UNQUALIFIED_NUMERIC_CANDIDATES_RAW_V1.zip; SHA25606a4acace361c64407460b64b21c4b518c949805c7f51c34fff70d83e4d43cba. All349original SDK members were also independently read from the retained original SDK archive and matched to current bytes. This is custody, not mass/science admission.
+
 # SCIENCE115 recovery
 
 Canonical remains155689b1e5048f1caaa51b1c627f0b097a8a320a; actual scientific
