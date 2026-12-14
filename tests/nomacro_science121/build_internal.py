@@ -42,7 +42,12 @@ def build(work,opt,*,omitted=False,native_prepared=False):
         assert source.count(anchor)==1
         source=source.replace(anchor,b'  private_status112=0 ! Explicit omitted-private-restore qualification control')
         inverse['omitted_restore_control']=True
-    assert original[:start]==source[:start]
+    expected_prefix=original[:start]
+    if omitted:
+        expected_prefix=expected_prefix.replace(anchor,b'  private_status112=0 ! Explicit omitted-private-restore qualification control')
+        inverse['omitted_restore_original_statement']=anchor.decode()
+        inverse['omitted_restore_replacement']='  private_status112=0 ! Explicit omitted-private-restore qualification control'
+    assert source==expected_prefix+replacement
     if (out/'energy26_temperature.f90').exists():assert (out/'energy26_temperature.f90').read_bytes()==source
     else:(out/'energy26_temperature.f90').write_bytes(source)
     provider=work/'science102-public-provider-v1/provider/build'
