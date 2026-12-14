@@ -1,0 +1,79 @@
+{
+  "baseline": "ae547e35da99f4f23a89f548e1b381ae525eadc8",
+  "case": "experimental-7f5770cf549fd3ad2574807eb329a651d212d9b4eb34bd273af9213a1254b7bc",
+  "own_production_paths": [
+    "app/joint_native122/native.py",
+    "app/joint_native122/host.py"
+  ],
+  "old_source_literal_sha256": {
+    "app/hybrid_water/daily_host.py": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9",
+    "app/coupled_recovery116/host.py": "69547035e725d093740769cdb4941911e27ebebef9787b6ccf4f9ba30f600071",
+    "app/coupled_recovery116/transport.py": "f2b96cc7ac86f0fd9f3ef1d245ec10fe39a63ad4fff2523757e5ffb973912fdc",
+    "app/soil_energy112/original_project.py": "e704ecb268d498cd5e51637b660c52e74ee4f672e56849ea025ef008722504d6",
+    "app/support/restart_publish.c": "f064226eac3aab1f16c6c1a1068a903d86eef6565ad26a29dee91b0018cf77ed"
+  },
+  "confirmed_finding": "Kernel water acceptance precedes reading complete native pair in original checkpoint publisher; new optional122 freezes fullpair before proposal and retains accepted pair across durable failure.",
+  "own_interface_scope": "Explicit optional runtime association; kernel generic interval and IO-independent API unchanged",
+  "new_Fortran_physical_compiles": 0,
+  "original_112_input_pin": {
+    "data": "1688d5eed12b2794a6b8f0663a9df221a588fc45",
+    "ref": "refs/heads/codex/nomacro-science112-local-data",
+    "manifest_path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.parts.json",
+    "bytes": 48210474,
+    "sha256": "edfc57892efae1f23ad64b6d19571491fa886acbe6fa5474c9fae45b0378e72a",
+    "parts": [
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "547600f6300e4de1165838c0812431653726540825a70aaf75fd53cec3dac40a",
+        "blob": "4d351b3efec15434d964702944a9d2b1928e909c"
+      },
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part001",
+        "bytes": 14656042,
+        "sha256": "1149a9123ec24841fe75da89e64544d81f17df618d16b7b30e00d67f66514480",
+        "blob": "8de57e505b8817a11460e528e26066a7464845b3"
+      }
+    ],
+    "logical_files": 1824,
+    "unique_new_bodies": 324,
+    "external_exact_unchanged_members": 1190,
+    "actual_retention_source": "fdccef3d4779ee2fa137bf03074dc202ef7e0473",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "original_116_kernel_pin": {
+    "data": "a8966520fcce01a39d5460703af0c29d5925aa4b",
+    "ref": "refs/heads/codex/nomacro-science116-kernel-protocol-data-v1",
+    "path": "integration/nomacro-science116/RAW/SCIENCE116_LOCAL_ACTUAL_ABORT_KERNEL_PROTOCOL_RAW_V1.zip",
+    "blob": "caf3bc0eae2980548469c95bb22fe50c24fd6b89",
+    "bytes": 475544,
+    "sha256": "4179e966261bb47c852b2ed07455d406b086f8a552e26531b6be260e5c5b926e",
+    "logical_files": 130,
+    "unique_bodies": 74,
+    "actual_retention_source": "6c383040234702e330755478e5874c0179553fa3",
+    "real_worker_replacement_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "root_task_active": true,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "original_roles_preserved": true,
+  "invariants_affected": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    13,
+    16,
+    23,
+    27,
+    28,
+    29,
+    30
+  ],
+  "shared_dispatch_changes": "NONE_BEFORE_NATIVE_QUALIFICATION",
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
