@@ -61,7 +61,10 @@ def run(work,raw,opt,omitted=False):
     a=(directory/(kind+'_BEFORE.bin')).read_bytes();b=(directory/(kind+'_REFUSED.bin')).read_bytes();equal=a==b;assert equal==(not omitted or kind!='B1');images[kind]=dict(before_bytes=len(a),after_bytes=len(b),before_sha256=H(a),after_sha256=H(b),byte_equal=equal)
    if not omitted:assert fields[6]=='T' and lines[1].split()[:2]==['DIRECT_RETRY121','0']
    else:assert fields[6]=='F'
-   q['actual_owned_images']=images;q['witness']=lines;save();runner.close()
+   q['actual_owned_images']=images;q['witness']=lines;save()
+   # An expected failed negative worker has no successful DAILY_CLOSE path.
+   # ExitStack reaps it; calling the accepted-host close protocol would fail.
+   if not omitted:runner.close()
  except Exception:
   q['status']='INTERNAL_ROLLBACK_APPLICATION_QUALIFICATION_FAILED';q['exception']=traceback.format_exc();save();raise
  finally:
