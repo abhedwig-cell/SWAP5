@@ -38,7 +38,13 @@ prefix residual is 6.3877835343705223485e-11 J/cm2; maximum local residual is
 1.0880930596380912735e-12 J/cm2. The suffix contains no completed export event;
 the unchanged previously admitted export-event proof is inherited, not repeated.
 
-These are local directed checks. Independent native Windows/Ubuntu execution,
-current composed source ownership and actual admission remain pending.
+The original Windows/Ubuntu run49222030163 at source03e2cd4777d12279ac2a3f98f5a6242e0541ca8c
+also passes O0/O2. Both original HTTP artifacts, all members and original input
+object/native bindings have been independently read. Together with local checks:
+six profiles, twelve genuine thermal refusals, six omitted-native controls,
+twelve accepted clean/retry suffix days and2778 thermal prefixes. Original
+default physics and accepted earlier periods remain literal. Native raw custody
+is4688fd3ea7ccbc92bf8183ff8838e77142d18ff2; exact pin is in CURRENT_CUSTODY_V1.json.
+Current composed source ownership and actual admission remain pending.
 Whole historical scientific equivalence and whole SWAP energy remain
 NOT_QUALIFIED; the practical release judgment is unchanged.
