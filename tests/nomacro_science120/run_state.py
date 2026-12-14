@@ -4,10 +4,17 @@ from pathlib import Path
 from tests.nomacro_science71.git_bytes import git,H,RetainedArchive
 from tests.nomacro_science120.cold_fixtures import fixtures
 R=Path(__file__).resolve().parents[2]
-def run(work,raw,opt):
+def run(work,raw,opt,native_hash=False):
  assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip();cache=work/'science120-retained-coupled-inputs-v2';prepared=json.loads((cache/'PREPARED120.json').read_bytes());build=work/('science120-state-'+opt+'-v1');assert build.is_dir() and not list(build.iterdir());root=raw/opt;root.mkdir();compiler=Path(shutil.which('gfortran')).resolve();assert H(compiler.read_bytes())==prepared['compiler']['sha256']
- pin=json.loads((R/'integration/nomacro-science120/CURRENT_CUSTODY_V1.json').read_bytes())['local_hash120'];ar=RetainedArchive(pin);generation=ar.manifest['reports'][opt];owner=work/('science120-hash-'+opt+'-v2');source='src/process/mod_joint_soil_tissue_state120.f90';assert git('show',actor+':'+source)==git('show',generation['actual_source']+':'+source)
- for n in ['mod_joint_soil_tissue_state120.o','mod_joint_soil_tissue_state120.mod']:assert (owner/n).read_bytes()==ar.read('products/'+opt+'/'+n)
+ owner=work/('science120-hash-'+opt+'-v2');source='src/process/mod_joint_soil_tissue_state120.f90'
+ if native_hash:
+  generation=json.loads((owner/'EXECUTION_HASH120.json').read_bytes());pin=dict(role='Actual same-host new120 hash gate in this original job',execution=str(owner/'EXECUTION_HASH120.json'),sha256=H((owner/'EXECUTION_HASH120.json').read_bytes()))
+  assert generation['actual_source']==actor and generation['matched_vectors']==37 and generation['compiler']==prepared['compiler']
+  for n,key in [('mod_joint_soil_tissue_state120.o','actual_owner_object_sha256'),('mod_joint_soil_tissue_state120.mod','actual_owner_module_sha256')]:assert H((owner/n).read_bytes())==generation[key]
+ else:
+  pin=json.loads((R/'integration/nomacro-science120/CURRENT_CUSTODY_V1.json').read_bytes())['local_hash120'];ar=RetainedArchive(pin);generation=ar.manifest['reports'][opt]
+  for n in ['mod_joint_soil_tissue_state120.o','mod_joint_soil_tissue_state120.mod']:assert (owner/n).read_bytes()==ar.read('products/'+opt+'/'+n)
+ assert git('show',actor+':'+source)==git('show',generation['actual_source']+':'+source)
  for n,row in prepared['materialized'].items():assert H((cache/n).read_bytes())==row['sha256']
  flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-march=x86-64','-mtune=generic'];q=dict(status='BEFORE_ACTUAL120_JOINT_STATE_CALLER_GATE',actual_source=actor,opt=opt,compiler=prepared['compiler'],flags=flags,actual_owner_generation_source=generation['actual_source'],actual_owner_generation_event=generation['events'][0],actual_owner_custody=pin,events=[],old_physics_compiles=0,new_joint_owner_compiles=0,neutral_state_caller_compiles=0,links=0,actual_state_caller_processes=0,original_periods_reexecuted=0)
  def save():(raw/('EXECUTION_'+opt+'120.json')).write_text(json.dumps(q,indent=2)+'\n')

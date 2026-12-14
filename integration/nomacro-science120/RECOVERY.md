@@ -37,3 +37,5 @@ recover only exact compatible old products, then qualify actual whole-state
 rollback and cold prefixes. Do not execute a sealed119 owner at metadata HEAD.
 No global crop/frozen/historical or whole legacy heap qualification is claimed.
 The root lifecycle and migration goal remain ACTIVE.
+
+Local joint-state gate: actual 24 accepted thermal prefixes, 48 directed cold refusals and 8 explicitly manufactured accepted codec controls across O0/O2. Warm/cold physical bodies are exact; actual omitted LIVE restoration is refused without publication. All raw states, requests, results, diagnostics, caller products and source/input locators were retained and independently read back from local_state120. No original application hydraulic/legacy heap bridge is claimed. Native host gates remain pending.
