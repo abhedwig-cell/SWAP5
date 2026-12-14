@@ -1,0 +1,27 @@
+{
+  "status": "DIFFERENT_WINDOWS_RUNTIME_CONTEXT_ESTABLISHED_NO_NEW_CONSUMER_OR_B1_PATCH_SELECTED",
+  "original112_workflow_source": "776ef25a32cd73ab85076f14642e3492b833bbd3",
+  "original122_workflow_source": "a160351c894264f1b389d8afb743e42dd12aa5c6",
+  "both_original_labels": "windows-latest",
+  "original122_actual_image_lines": [
+    "2026-12-14T15:32:30.1062202Z Version: 20261207.648",
+    "2026-12-14T15:32:30.1069560Z Image: windows-2025-vs2026",
+    "2026-12-14T15:32:30.1070130Z Version: 20261207.335.1"
+  ],
+  "first124_selected_label": "windows-2022",
+  "first124_actual_image_lines": [
+    "2026-12-14T17:16:19.3080752Z Version: 20261207.648",
+    "2026-12-14T17:16:19.3095499Z Image: windows-2022",
+    "2026-12-14T17:16:19.3096353Z Version: 20261207.389.1"
+  ],
+  "same_host_diagnostic_source": "8416f93eb27db408b68453b198d204fa4a0f468f",
+  "same_host_diagnostic_run": 49347305879,
+  "old112_direct122_new124_complete_native_pairwise_exact": true,
+  "all_three_current_Windows2022_archival_native_unequal": true,
+  "Windows2022_independent_max_prefix_energy_residual_J_cm2": "6.1912187039161252888660849820333198848148333624156198351026618492798101766300237609692658E-11",
+  "Windows2022_is_qualified_by_this_diagnostic": false,
+  "particular_changed_DLL_or_CPU_cause_established": false,
+  "archival_comparison_relaxed_or_rebound": false,
+  "production_app_SRC_or_equation_change_selected": false,
+  "next_selection": "Only Windows-latest, matching original112/122 host selection, with the original strict archive/native/energy gates; reuse completed Ubuntu1148prefixes unchanged."
+}

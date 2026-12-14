@@ -13,7 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-latest]
+        # Ubuntu4c741 already passed and its actual original HTTP is retained.
+        # Match the original112/122 Windows label; Windows2022 was a distinct,
+        # nonmatching runtime context, with its unequal result kept explicitly.
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:

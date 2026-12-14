@@ -30,7 +30,8 @@ def scope():
     assert all(now.get(p) == v for p, v in old.items()), "Changed admitted prior source/owner/evidence"
     assert all(p.startswith(("app/joint_native124/", "tests/nomacro_science124/",
                              "integration/nomacro-science124/", "integration/nomacro-release-current123/"))
-               or p == ".github/workflows/nomacro-science124.yml"
+               or p in (".github/workflows/nomacro-science124.yml",
+                        ".github/workflows/nomacro-science124-windows-diagnostic.yml")
                for p in git("diff", "--name-only", BASE, actor).decode().splitlines())
     for path, digest in selection["source_sha256"].items():
         body = git("show", actor + ":" + path)
