@@ -1,0 +1,16 @@
+"""Read actual113 code/metadata signatures without executing sealed owners."""
+import hashlib,json
+from tests.nomacro_science113.retained import ar,member
+
+def previous113(pin):
+ meta=ar(pin);code=ar(meta.manifest['code_admission_custody']);ca=code.manifest['actual_admission'];ma=meta.manifest['actual_metadata_actors']
+ assert ca['PR']==2096 and ca['M']==ma['P']=='273acbf7909b848cfd6c70ce94ea6a3488e0f792' and ma['PR']==2097 and ma['M']=='155689b1e5048f1caaa51b1c627f0b097a8a320a'
+ assert ca['hard_guard_observed_tool_chunk']=='98bd70' and ma['hard_guard_observed_tool_chunk']=='251af3' and ca['canonical_admitted'] is True and ca['PR_selected_terminal_success']==11 and ca['canonical_selected_terminal_success']==4
+ def commit(raw,sha,tree):assert hashlib.sha1(b'commit '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha and raw.splitlines()[0]==('tree '+tree).encode()
+ reports=[]
+ for actor in ['C','S','M']:
+  q=json.loads(code.read(actor+'113.json'));assert q['actual_head']==q['scope']['actual_head']==ca[actor] and q['actual_tree']==ca['actual_tree'];commit(code.read(actor+'_RAW_COMMIT113.bin'),ca[actor],ca['actual_tree']);assert json.loads(code.read(actor+'_CONTROLS113.json'))['count']==328;q.pop('actual_head');q['scope'].pop('actual_head');reports.append(q)
+  m=json.loads(member(meta,'METADATA_'+actor+'_SCOPE113_V1.json')[0]);assert m['actual_metadata_head']==ma[actor] and m['actual_metadata_tree']==ma['actual_tree'] and m['code_M']==ca['M'] and not m['sealed_code_or_science_owner_executed'];assert json.loads(member(meta,'METADATA_'+actor+'_CONTROLS113_V1.json')[0])['count']==10;commit(member(meta,'METADATA_'+actor+'_RAW_COMMIT113.bin')[0],ma[actor],ma['actual_tree'])
+ assert reports[0]==reports[1]==reports[2] and ca['original_PR_HTTP_equals_genuine_S'] and ca['original_canonical_HTTP_equals_actual_M'];q=reports[0];s=q['current_selected113'];assert len(s['contexts'])==6 and s['actual_private_managed_refusals']==24 and s['actual_invalid_private_import_refusals']==54 and s['actual_omitted_restore_reader_refusals']==6 and s['actual_private_bytes']==320456 and s['actual_allocated_TSOILTB_count']==8 and s['actual_dynamic_fAir_count']==34
+ assert q['new_allocated_N34_private_interface_qualified'] and q['current_explicit112_E26_runtime_qualified'] and not q['production_default_B1_patch_selected'] and not q['whole_SWAP_energy_qualified'] and q['historical_scientific_equivalence']=='NOT_QUALIFIED'
+ return dict(status='ACTUAL113_C_GENUINE_S_M_CODE_AND_PURE_METADATA_SIGNATURES_READ_NO_SEALED_OWNER_EXECUTION',code_admission={k:ca[k] for k in ['PR','P','C','S','M','actual_tree','hard_guard_observed_tool_chunk','PR_selected_terminal_success','canonical_selected_terminal_success']},metadata_admission=ma,source_controls_per_actor=328,metadata_controls_per_actor=10,original113_qualified_profiles=6,original113_private_managed_refusals=24,original113_invalid_private_import_refusals=54,original113_omitted_restore_reader_refusals=6,actual_retained_prior112=q['actual_retained_canonical112'],original_manufactured_failure_censor_NA_unequal_and_operator_roles_preserved=True,old_closed_owners_executed=False,old_owner_HEAD_projected=False,model_executions=0,compiler_executions=0,whole_SWAP_energy_qualified=False)
