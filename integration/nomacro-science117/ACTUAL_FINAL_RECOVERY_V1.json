@@ -1,0 +1,214 @@
+{
+  "schema": "SCIENCE117_FINAL_RECOVERY_V1",
+  "chat": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713",
+  "canonical_metadata": "4bec9bd860b6ff1eec545f1074345108856e5bf0",
+  "scientific_code_authority": "60fdc070bc6d5b2c6f1060fbaeeb3ede765539b3",
+  "actual_code": {
+    "PR": 2103,
+    "P": "6ec8a9091fb4a0b718ecce0881df985f10fc7eb9",
+    "C": "9a9624a1e7505c437bfb2df682f2b7fd8cec7df3",
+    "S": "c40f56a5206cde44cb7372cbfee6618953e994e4",
+    "actual_tree": "3344d690f33077fd8c17b0fe53e6310078a35541",
+    "branch": "codex/nomacro-science117-finite-tissue-energy",
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science117-pr2103-genuine-s",
+    "M": "60fdc070bc6d5b2c6f1060fbaeeb3ede765539b3",
+    "hard_guard_observed_tool_chunk": "040e70"
+  },
+  "actual_metadata": {
+    "PR": 2104,
+    "P": "60fdc070bc6d5b2c6f1060fbaeeb3ede765539b3",
+    "C": "d711b2ca71730432e4eed2d6752763cfc94995af",
+    "S": "3076ee7ff403be8c83ad2761d23938c31584ce79",
+    "actual_tree": "73c4720e0734352eb92c38032964ecff6bbe4961",
+    "branch": "codex/nomacro-science117-actual-admission",
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science117-metadata-pr2104-genuine-s",
+    "changed_metadata_paths": [
+      "integration/nomacro-science117/CANONICAL_ADMISSION_RECEIPT.json",
+      "integration/nomacro-science117/CI_CUSTODY.json",
+      "integration/nomacro-science117/RECOVERY.md",
+      "integration/nomacro-science117/STATUS.json"
+    ],
+    "M": "4bec9bd860b6ff1eec545f1074345108856e5bf0",
+    "hard_guard_observed_tool_chunk": "7e879f"
+  },
+  "pins": {
+    "local117": {
+      "data": "bca9420badbd5eaca1eeb076fef00ecd801d5db2",
+      "ref": "refs/heads/codex/nomacro-science117-local-data-v1",
+      "path": "integration/nomacro-science117/RAW/SCIENCE117_LOCAL_FINITE_TISSUE_STORAGE_MATERIAL_PORTS_AND_RELAXATION_RAW_V1.zip",
+      "blob": "d712b2fb1cc9b69f34803164d20793213bbdd096",
+      "bytes": 269380,
+      "sha256": "93061353f1466f686b280a0385982436bd70fd827a35bcfdcfab273e7680e83e",
+      "logical_files": 203,
+      "unique_bodies": 73,
+      "actual_retention_source": "2b2ff3ee4662f29258a506a24ff939f8fbb4a4b1",
+      "canonical_admitted": false,
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false,
+      "all_actual_Git_and_original_and_reused_input_member_bytes_read_back": true
+    },
+    "previous_actual116_recovery": {
+      "data": "5a52b7d959d3b7352b4b83be931174e776bed709",
+      "path": "integration/nomacro-science116/ACTUAL_FINAL_RECOVERY_V1.json",
+      "sha256": "d688765f43afe3b8fa7f27dd251614b835d365594e421d8510aee9b623daf95f",
+      "actual_thermal_prefixes": 2782
+    },
+    "native117": {
+      "data": "2c1180e39688bb254def0377e8867af8adc065e5",
+      "ref": "refs/heads/codex/nomacro-science117-native-data-v2",
+      "path": "integration/nomacro-science117/RAW/SCIENCE117_NATIVE_ORIGINAL_HTTP_FINITE_TISSUE_ENERGY_AND_REFINEMENT_RAW_V1.zip",
+      "blob": "63715cbcaa7f6bf2f295efbc24d137f6fcef0d2c",
+      "bytes": 570254,
+      "sha256": "17d988daedd6d8b538e68b4a7b634bb283a49b55a7521448005f858d9ab43ac9",
+      "logical_files": 32,
+      "unique_bodies": 32,
+      "actual_retention_source": "5c66905bb87983319fa294abe322e0e27c327dc2",
+      "canonical_admitted": false,
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false,
+      "all_actual_Git_original_HTTP_and_reused_input_member_bytes_read_back": true
+    },
+    "previous116_admissions": {
+      "code116": {
+        "data": "f38a5da6c6b281ee05108b3cf70b1a222d84147f",
+        "ref": "refs/heads/codex/nomacro-science116-code-admission-data",
+        "path": "integration/nomacro-science116/AUDIT/SCIENCE116_CODE_ADMISSION_RAW_V1.zip",
+        "bytes": 3502360,
+        "sha256": "c7c629de1234ab1fc872da6d1a30523686751be70748020ae2cd9c92bee2daf1",
+        "logical_files": 301,
+        "reused_prior_audit_members": 0,
+        "actual_code_M": "af9e26c471764050dc2dfdb4200c1d96ba327de4",
+        "actual_C": "224431b59b563a12e2abbab9ee2559e7e32c4441",
+        "actual_S": "69ee15771e615b5a062338facecd72006f70d30a",
+        "hard_guard_observed_tool_chunk": "3ff5df",
+        "whole_SWAP_energy_qualified": false,
+        "all_actual_Git_and_original_member_and_external_source_bytes_read_back": true
+      },
+      "metadata116": {
+        "data": "7b3101c2cfa2e25051f7b5892ce3ec372f617cec",
+        "ref": "refs/heads/codex/nomacro-science116-metadata-admission-data",
+        "path": "integration/nomacro-science116/AUDIT/SCIENCE116_METADATA_SCOPE_V1.zip",
+        "bytes": 1168221,
+        "sha256": "6b9fdf7decc258f847837196a4207948838791a33a441c8edebeadbcb664562e",
+        "logical_files": 238,
+        "reused_prior_audit_members": 248,
+        "actual_metadata_M": "fd319733eee4a06b5bb223316c9833a843e1b27e",
+        "actual_code_M": "af9e26c471764050dc2dfdb4200c1d96ba327de4",
+        "hard_guard_observed_tool_chunk": "9d43b4",
+        "whole_SWAP_energy_qualified": false,
+        "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+      },
+      "explicit_summary_erratum116": {
+        "data": "66799b68616f55640132afd28abcc4ff07e71553",
+        "ref": "refs/heads/codex/nomacro-science116-summary-erratum-data",
+        "path": "integration/nomacro-science116/AUDIT/SCIENCE116_EXPLICIT_SUMMARY_ERRATUM_ADMISSION_V1.zip",
+        "blob": "1896fc7037e75e7439e5bb431b631c45f3fb80bc",
+        "bytes": 1233886,
+        "sha256": "77efe2acf1b8f55b76813f3de76b3a3362797d41ffa9a1082a33db87745768d0",
+        "logical_files": 235,
+        "actual_metadata_M": "6ec8a9091fb4a0b718ecce0881df985f10fc7eb9",
+        "actual_code_M": "af9e26c471764050dc2dfdb4200c1d96ba327de4",
+        "hard_guard_observed_tool_chunk": "372686",
+        "actual_derived_thermal_prefixes": 2782,
+        "whole_SWAP_energy_qualified": false,
+        "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+      }
+    },
+    "code117": {
+      "data": "39d17b888510fc8048aa435c22619819b684a4b2",
+      "ref": "refs/heads/codex/nomacro-science117-code-admission-data",
+      "path": "integration/nomacro-science117/AUDIT/SCIENCE117_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 1227824,
+      "sha256": "f4c07d08c33a7ab2edbfc5023b5346f3b3f3e4d0047e8a4344e8b9907c114391",
+      "logical_files": 277,
+      "reused_prior_audit_members": 0,
+      "actual_code_M": "60fdc070bc6d5b2c6f1060fbaeeb3ede765539b3",
+      "actual_C": "9a9624a1e7505c437bfb2df682f2b7fd8cec7df3",
+      "actual_S": "c40f56a5206cde44cb7372cbfee6618953e994e4",
+      "hard_guard_observed_tool_chunk": "040e70",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_and_external_source_bytes_read_back": true
+    },
+    "metadata117": {
+      "data": "5caaf6faf26b3ba9824c45d3a5205c9b0f1a817d",
+      "ref": "refs/heads/codex/nomacro-science117-metadata-admission-data",
+      "path": "integration/nomacro-science117/AUDIT/SCIENCE117_METADATA_SCOPE_V1.zip",
+      "bytes": 990203,
+      "sha256": "06622d6c611322f367fd3162501e46c1091a5001b96931f5c5e95e3c83affc07",
+      "logical_files": 265,
+      "reused_prior_audit_members": 245,
+      "actual_metadata_M": "4bec9bd860b6ff1eec545f1074345108856e5bf0",
+      "actual_code_M": "60fdc070bc6d5b2c6f1060fbaeeb3ede765539b3",
+      "hard_guard_observed_tool_chunk": "7e879f",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+    },
+    "source_HTTP_PR117": {
+      "data": "61b1bd880021566e9762c4dc412a0eac053c9063",
+      "ref": "refs/heads/codex/nomacro-science117-pr-source-http-data",
+      "path": "integration/nomacro-science117/AUDIT/SCIENCE117_PR_SOURCE_HTTP_V1.zip",
+      "bytes": 159267,
+      "sha256": "4b07ac27479f39651043672a52165235c67e322f9bbdabe5501c32fd37fa8d71",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "PR",
+      "original_role_preserved": true
+    },
+    "source_HTTP_M117": {
+      "data": "c781c0fcef1c88388078d0ff7675482c2ff19b3f",
+      "ref": "refs/heads/codex/nomacro-science117-m-source-http-data",
+      "path": "integration/nomacro-science117/AUDIT/SCIENCE117_M_SOURCE_HTTP_V1.zip",
+      "bytes": 159420,
+      "sha256": "ccfe14e2556905357d33229c47bdba4e514496c6fae4c382a53ec6b64f3345b3",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "M",
+      "original_role_preserved": true
+    }
+  },
+  "all_six_current_primary_custody_Git_bytes_and_remote_refs_verified": [
+    "local117",
+    "native117",
+    "code117",
+    "metadata117",
+    "source_HTTP_PR117",
+    "source_HTTP_M117"
+  ],
+  "qualification": {
+    "profiles": 6,
+    "accepted_scenarios": 60,
+    "expected_refusals": 156,
+    "thermal_prefixes": 768,
+    "fixed_energy_gate_J_cm2": "1e-9",
+    "maximum_local_residual_J_cm2": "1.37868279345825786000907420972240512916355157854719770682550006313249468803405761719E-14",
+    "maximum_relaxation_prefix_J_cm2": "6.55031584528842358849942684173583984375E-15",
+    "new_optional_component": "src/process/mod_finite_canopy_tissue117.f90",
+    "caloric_inputs": "Explicit identified manufactured verification properties; no original field/calibration identity",
+    "new_default_B1_physical_correction_selected": false,
+    "all290_default_compile_inputs_literal": true,
+    "old_original_periods_reexecuted": 0
+  },
+  "prior116_summary_erratum_preserved": {
+    "actual_prefixes": 2782,
+    "original_sealed_wrong_count": 2778,
+    "original_code_authority": "af9e26c471764050dc2dfdb4200c1d96ba327de4"
+  },
+  "judgments": {
+    "practical_release": "UNCHANGED_PRESERVED",
+    "bounded_science": "ADMITTED117_DECLARED_FINITE_DRY_TISSUE_SENSIBLE_STOCK_MATERIAL_PORTS_AND_TRANSIENT_ENERGY_CORE",
+    "whole_crop_or_frost_or_historical_scientific_equivalence": "NOT_QUALIFIED"
+  },
+  "application_native_publication_of_new_component_qualified": false,
+  "same_legacy_worker_private_heap_restored": false,
+  "all_original_failure_censor_unequal_wrong_summary_and_operational_refusal_roles_preserved": true,
+  "next_obligation": "SCIENCE118 explicit private committed dry-tissue thermal state, stale-proposal refusal, no mutation on refusal/abort, exact cold state and mandatory same identified calorics; then actual coupled ownership. Use retained117 objects and original112 types without unchanged physics rebuild. Do not invent original crop/frozen calorics or infer RFCP as ice.",
+  "excluded_pair": "SWTILL1/SWBOTB9 excluded; zero actual selections",
+  "root_task_active": true,
+  "root_goal_complete": false,
+  "task_lifecycle_finished": false,
+  "cleanup": {
+    "checked_original_images": 238,
+    "deleted_selected_files": 234,
+    "newest_released_build_files_retained": 4,
+    "all_actual_Git_bytes_read_after_deletion": true,
+    "policy_report": "C:\\Users\\Veldh012\\.codex\\storage\\swap5\\reports\\20261214-094400-6ea6a43d.json",
+    "blocked_records": "Two previously absent old owned worktrees; no deletion attempted or force used",
+    "raw_input_or_evidence_lost": false
+  }
+}
