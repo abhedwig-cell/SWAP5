@@ -1,7 +1,7 @@
 {
   "work_unit": "SCIENCE113",
   "baseline": "a7b77d0226bf5212a91c66202d5d02c44e39394e",
-  "stage": "LOCAL_O0_ALLOCATED_N34_ORIGINAL_TABLE_PRIVATE_EXTENT_DIRECT_RETRY_EXPORT_OWNER_AND_PENDING_WITNESS_PASS_O2_PENDING",
+  "stage": "LOCAL_O0_O2_ORIGINAL_READER_ALLOCATED_N34_PRIVATE_EXTENT_DIRECT_RETRY_EXPORT_OWNER_AND_PENDING_WITNESS_PASS_INDEPENDENT_READ_PENDING",
   "implemented": true,
   "tested": true,
   "qualified": false,
@@ -14,7 +14,7 @@
   "universal_private_rollback_qualified": false,
   "excluded_pair_actual_selections": 0,
   "root_task_active": true,
-  "next_action": "Run O2 affected allocated-table callers over unchanged current112 objects; no public period or production component replay",
+  "next_action": "Independently read actual new local allocated raw, retain exact original bytes, then select only affected native caller/interface checks",
   "three_judgments": {
     "functional_release": "PRIOR_PRACTICAL_RELEASE06_DOMAINS_UNCHANGED",
     "bounded_science": "PROPOSED_NOT_QUALIFIED",
@@ -30,5 +30,14 @@
   "dynamic_fAir_count": 34,
   "local_O0_private_managed_refusals": 4,
   "local_O0_invalid_private_import_refusals": 9,
-  "local_O0_pending_omitted_restore_mutation_bytes": 740
+  "local_O0_pending_omitted_restore_mutation_bytes": 740,
+  "local_O2_pass": true,
+  "actual_O2_source": "da7f6b5b52401cb79a1d51b2cc079ee312f215f0",
+  "local_total_private_managed_refusals": 8,
+  "local_total_invalid_private_import_refusals": 18,
+  "local_total_neutral_caller_compiles": 4,
+  "local_total_links": 8,
+  "local_total_thermal_driver_processes": 26,
+  "production_component_compiles": 0,
+  "observer_bridge_compiles": 0
 }
