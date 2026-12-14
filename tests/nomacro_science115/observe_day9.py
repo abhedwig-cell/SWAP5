@@ -18,6 +18,10 @@ def source(raw):
       reject_count115=reject_count115+1
       write(*,'(a,3(1x,i0),2(1x,l1),10(1x,es25.16e3))')'CURRENT115_REJECT',reject_count115,numbit,NN,ftoph,fldtmin, &
        t1900,dt,budget_total,projected_water_residual(),hybrid_snow_soil_trial_residual(qbot),pondm1,pond,q0,qtop,maxval(abs(F(1:NN)))
+      if(NN+1/=numnod.or.swbotb/=9)error stop 'CURRENT115 unexpected paired boundary diagnostic domain'
+      write(*,'(a,9(1x,es25.16e3))')'CURRENT115_BOTTOM',t1900,dt,dt*sum(F(1:NN)), &
+       (theta(NN+1)-thetm1(NN+1))*dz(NN+1),-dt*kmean(NN+1)*hgrad(NN+1),dt*qbot, &
+       projected_water_residual(),theta(NN+1),h(NN+1)
       call flush(6)
       if(reject_count115>=12)error stop 'CURRENT115 bounded diagnostic rejection censor'
    endif
