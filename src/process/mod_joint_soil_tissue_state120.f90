@@ -99,7 +99,7 @@ contains
   hex='';n=size(bytes,kind=int64)
   if(n>1073741824_int64)return
   total=((n+72_int64)/64_int64)*64_int64;allocate(padded(int(total)),source=0_int8)
-  padded(1:int(n))=bytes;padded(int(n)+1)=-128_int8;bits=n*8_int64
+  padded(1:int(n))=bytes;padded(int(n)+1)=byte_value(128_int64);bits=n*8_int64
   do i=0,7
    padded(int(total)-i)=byte_value(shiftr(bits,8*i))
   enddo
