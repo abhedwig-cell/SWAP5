@@ -13,9 +13,10 @@ from tests.nomacro_science115.prepare import J
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def observe(work, build, raw):
+def observe(work, build, raw, resume_link=False):
     assert not git('status', '--porcelain')
-    assert not list(build.iterdir()) and not list(raw.iterdir())
+    if not resume_link:
+        assert not list(build.iterdir()) and not list(raw.iterdir())
     cache = work/'science115-retained-input-cache-v1'
     emitted = work/'science115-current-source-preflight-v1'
     pre = json.loads((ROOT/'integration/nomacro-science115/CURRENT_STRICT_SOURCE_PREFLIGHT_V1.json').read_bytes())['actual_production_source_emission']
@@ -31,6 +32,9 @@ def observe(work, build, raw):
     sources = {p.name: p.read_bytes() for p in emitted.glob('*.f90')}
     expected_extras = {'hybrid_step_budget.f90', 'snow_undrained_root_state.f90'}
     assert set(sources)-set(pre['generated']) == expected_extras
+    # This emitted helper is literally embedded into macropore by the real
+    # production emitter, not a second link unit.
+    assert sources['macropore.f90'].replace(b'\r\n',b'\n').count(sources['snow_undrained_root_state.f90'].replace(b'\r\n',b'\n')) == 1
     body, inverse = render(sources['headcalc.f90'], (J/'build/swap-selected/headcalc.f90').read_bytes())
     q = dict(status='BEFORE_CURRENT_STRICT_CANDIDATE_OBSERVATION',
              actual_source=git('rev-parse', 'HEAD').decode().strip(),
@@ -42,9 +46,24 @@ def observe(work, build, raw):
              old_reference_periods_reexecuted=0, excluded_pair_actual_selections=0,
              science_qualified=False, whole_SWAP_energy_qualified=False)
     sources['headcalc.f90'] = body
-    for name, data in sources.items():
-        (build/name).write_bytes(data)
-    (raw/'CURRENT_COMPLETE_INVERSE115.json').write_text(json.dumps(inverse,indent=2)+'\n')
+    if resume_link:
+        prior_bytes=(raw/'CURRENT_OBSERVATION115.json').read_bytes()
+        prior=json.loads(prior_bytes)
+        assert prior['status']=='CURRENT_STRICT_OBSERVATION_REFUSED_OR_FAILED_NOT_SCIENCE_PASS'
+        assert prior['affected_model_children']==0 and prior['commands'][-1]['kind']=='link_calls'
+        assert prior['commands'][-1]['returncode']==1
+        assert prior['complete_numerical_inverse']==inverse
+        assert prior['actual_emitted_input_sha256']==q['actual_emitted_input_sha256']
+        for name,data in sources.items():assert (build/name).read_bytes()==data
+        for name,sha in prior['actual_prelink_object_sha256'].items():assert H(Path(name).read_bytes())==sha
+        (raw/'ORIGINAL_LINK_REFUSAL115.json').write_bytes(prior_bytes)
+        prior['prior_operational_failures']=[dict(exception=prior.pop('exception'),report='ORIGINAL_LINK_REFUSAL115.json',sha256=H(prior_bytes),reason='Test harness linked a helper already literally embedded in macropore; zero model calls')]
+        prior['actual_resume_source']=q['actual_source'];prior['status']='BEFORE_CURRENT_STRICT_LINK_RESUME'
+        q=prior
+    else:
+        for name, data in sources.items():
+            (build/name).write_bytes(data)
+        (raw/'CURRENT_COMPLETE_INVERSE115.json').write_text(json.dumps(inverse,indent=2)+'\n')
     def save():
         (raw/'CURRENT_OBSERVATION115.json').write_text(json.dumps(q,indent=2)+'\n')
     compiler = Path('C:/msys64/ucrt64/bin/gfortran.exe')
@@ -68,12 +87,13 @@ def observe(work, build, raw):
     save()
     try:
         flags=pre['compile_command_prefix'][1:]
-        order=['hybrid_step_budget.f90','snow_undrained_root_state.f90',*pre['generated']]
-        for name in order:
-            rc,_,_=child([compiler,*flags,'-c',name],build,'compiler_calls',45)
-            assert rc==0, ('compile refused',name)
+        order=['hybrid_step_budget.f90',*pre['generated']]
+        if not resume_link:
+            for name in order:
+                rc,_,_=child([compiler,*flags,'-c',name],build,'compiler_calls',45)
+                assert rc==0, ('compile refused',name)
         original_objects=sorted((J/'build/swap-obj').glob('*.o'))
-        replacements={Path(n).with_suffix('.o').name for n in sources}
+        replacements={Path(n).with_suffix('.o').name for n in order}
         objects=[build/p.name if p.name in replacements else p for p in original_objects]
         extras=sorted(replacements-{p.name for p in original_objects})
         objects += [build/n for n in extras]
@@ -106,6 +126,6 @@ def observe(work, build, raw):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--raw',type=Path,required=True);a=p.parse_args()
-    q=observe(a.work,a.build,a.raw)
+    p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--build',type=Path,required=True);p.add_argument('--raw',type=Path,required=True);p.add_argument('--resume-link',action='store_true');a=p.parse_args()
+    q=observe(a.work,a.build,a.raw,a.resume_link)
     print(json.dumps({k:q[k] for k in ('status','compiler_calls','link_calls','affected_model_children','actual_model_returncode','day_return_count','normal_completion','predictor_events','nonfinite_rejections')}))
