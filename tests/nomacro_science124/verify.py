@@ -10,7 +10,7 @@ from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science124.current_scope import check, tree, META, expected_custody
 from tests.nomacro_science124.evidence import selected
 
-SEAL='04d2aceafdd59f5989151e28e6171eacd25998a8'
+SEAL='197c19bf18f261fc80383936001e8dfbc0abf970'
 
 
 def sealed():
