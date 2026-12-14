@@ -11,12 +11,18 @@ thermal-refusal/abort/replacement/direct-retry, omitted-native-restore controls
 and independent energy/native reads pass. Ten real worker children and six
 new control-kernel children ran; no original day1/full period was replayed.
 
-Next: recover exact host-native112 objects/checkpoints from the original
-Windows/Ubuntu HTTP artifacts. Qualify only the affected new control kernel,
-one rejected-only bridge and day2 suffix/refusal/recovery/omission per context.
-Do not replay old periods, recompile unchanged B1 physics, project sealed
-owners, or claim old-worker private-heap restoration. Then implement the new
-composed116 source owner and genuine current admission. Canonical remains
+Native continuation completed: original run49222030163 at03e2cd4777d12279ac2a3f98f5a6242e0541ca8c
+passes both Windows/Ubuntu O0/O2. Original artifacts16721298044/16721221632,
+all718 members and original retained112 inputs/objects were independently read.
+Data4688fd3ea7ccbc92bf8183ff8838e77142d18ff2 retains both full original ZIPs,
+raw REST metadata, complete job logs and independent read; all46 capsule members
+were read back. Total six profiles, twelve managed refusals, six omitted-native
+controls, twelve accepted suffix days and2778 thermal prefixes. No original
+day1/full period or unchanged B1/legacy compile was repeated.
+
+Next: implement the new composed116 source owner and genuine current admission.
+Do not replay old periods, recompile unchanged B1 physics, project sealed owners,
+or claim old-worker private-heap restoration. Canonical remains
 b2a39589643e581fee8af048113ffa59264d406a; no116 admission yet. Root ACTIVE.
 
 The following paragraphs are historical checkpoint notes, superseded by this
