@@ -1,0 +1,57 @@
+{
+  "status": "INDEPENDENT_ORIGINAL_NATIVE118_FOUR_PROFILES_PRIVATE_STATE_EXACT_COLD_AND_SENSIBLE_ENERGY_PASS",
+  "actual_reader_source": "294f2bd08ce67d040cf77a3a44f78baf695535e0",
+  "original_custody": {
+    "actual_source": "3222e20a558abd6953be086e598cb6db46a2db21",
+    "actual_run": 49255243244,
+    "actual_conclusion": "success",
+    "original_HTTPs": [
+      {
+        "artifact": 16736295691,
+        "name": "SCIENCE118-windows-latest-private-state-O0-O2",
+        "bytes": 392407,
+        "sha256": "5847551a7b9086b5ddf8d6476a2adcbf00ad3ed480ca894c3150e8d4b52f831d",
+        "members": 524
+      },
+      {
+        "artifact": 16736295651,
+        "name": "SCIENCE118-ubuntu-latest-private-state-O0-O2",
+        "bytes": 367765,
+        "sha256": "8ddcd2a19373ceb6c5b32dadfe44884c4c2b3a4f14a736e7a37719f8c8d8e5aa",
+        "members": 524
+      }
+    ],
+    "all_original_API_and_member_bytes_read": true
+  },
+  "positive_trials": 60,
+  "refused_trials": 44,
+  "accepted_commits": 56,
+  "refused_commits": 28,
+  "directed_cold_refusals": 60,
+  "directed_cold_accepted": 12,
+  "thermal_prefixes": 32,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "application_native_publication_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "actual_host_counts": {
+    "Windows": {
+      "positive_trials": 30,
+      "refused_trials": 22,
+      "accepted_commits": 28,
+      "refused_commits": 14,
+      "directed_cold_refusals": 30,
+      "directed_cold_accepted": 6,
+      "thermal_prefixes": 16
+    },
+    "Ubuntu": {
+      "positive_trials": 30,
+      "refused_trials": 22,
+      "accepted_commits": 28,
+      "refused_commits": 14,
+      "directed_cold_refusals": 30,
+      "directed_cold_accepted": 6,
+      "thermal_prefixes": 16
+    }
+  }
+}
