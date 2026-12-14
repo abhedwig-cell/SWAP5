@@ -25,7 +25,7 @@ def opaque(body):
  return dict(bytes=len(body),sha256=H(body),generation=h[1],nodes=h[3],source_member_sha256=B1_SOURCE,opaque_checksum_valid=True)
 
 def inspect(work,raw,negative,output,original_read=None,material_binding=None,resolve_checkpoint=Path):
- assert not git('status','--porcelain') and not output.exists();actor=git('rev-parse','HEAD').decode().strip()
+ assert not git('status','--porcelain') and (output is None or not output.exists());actor=git('rev-parse','HEAD').decode().strip()
  cache=work/'science121-retained-energy112-cache-v1';material=material_binding if material_binding is not None else json.loads((cache/'MATERIALIZATION116.json').read_bytes());archive=None if original_read else Archive(material['retained']);read_original=original_read or archive.read;local,_,_=local_reader();contexts={}
  for opt in ['O0','O2']:
   base=raw/('retry-'+opt);q=json.loads((base/'INTERNAL_APPLICATION121.json').read_bytes());assert q['status']=='ACTUAL_SAME_WORKER_B1_INTERNAL_ROLLBACK_DIRECT_RETRY_AND_FULL_NATIVE_EQUAL_RETAINED_ORIGINAL'
@@ -54,7 +54,8 @@ def inspect(work,raw,negative,output,original_read=None,material_binding=None,re
   for kind in ['THERMAL','WATER','CANOPY']:assert (nd/(kind+'_BEFORE.bin')).read_bytes()==(nd/(kind+'_REFUSED.bin')).read_bytes()
   contexts[opt]=dict(actual_same_worker_refusal_status=2006,direct_retry_status=0,actual_owned_rollback_images=images,full_native_equal_original=members,actual_original_thermal_frames_unchanged=len(actual),energy=energy,local=leaf,negative=dict(actual_B1_payload_changed=True,no_accepted_checkpoint=True,post_control_harness_close_failure_preserved=failed_close,before=opaque(before),after=opaque(after)))
  result=dict(status='INDEPENDENT_ACTUAL_SAME_WORKER_B1_ROLLBACK_RETRY_FULL_NATIVE_AND_COMPLETE_DECLARED_PREFIX_ENERGY_PASS',actual_reader_source=actor,contexts=contexts,thermal_prefixes=sum(v['actual_original_thermal_frames_unchanged'] for v in contexts.values()),actual_internal_thermal_refusals=2,actual_omitted_private_restore_controls=2,accepted_changed_suffix_days=2,original_full_periods_reexecuted=0,compiler_executions=0,model_executions=0,all_legacy_private_heap_qualified=False,whole_SWAP_energy_qualified=False,joint121_original_application_owner_selected=False,historical_scientific_equivalence='NOT_QUALIFIED',excluded_pair_actual_selections=0,root_task_active=True)
- output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='contexts'}));return result
+ if output is not None:output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='contexts'}))
+ return result
 
 if __name__=='__main__':
  p=argparse.ArgumentParser()

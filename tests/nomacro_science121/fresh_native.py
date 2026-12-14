@@ -20,7 +20,7 @@ class ImagePath(LogicalPath):
   try:self.read_bytes();return True
   except (KeyError,FileNotFoundError):return False
 
-def inspect(read,head,host,output):
+def inspect(read,head,host,output=None):
  q=json.loads(read('NATIVE121.json'));assert q['actual_source']==head and q['host']==host and q['status']=='NATIVE121_ACTUAL_FORWARD_CLOCK_WHOLE_STATE_COLD_AND_ORIGINAL_B1_INTERNAL_RETRY_FULL_ENERGY_PASS'
  assert q['component_thermal_prefixes']==24 and q['actual_original_workers']==4 and q['accepted_changed_suffix_days']==2 and q['new_optional_owner_compiles']==4 and q['neutral_component_caller_compiles']==q['observer_bridge_compiles']==4 and q['links']==8
  assert q['old_physics_compiles']==q['original_full_periods_reexecuted']==q['excluded_pair_actual_selections']==0 and not q['whole_SWAP_energy_qualified'] and not q['joint121_original_application_owner_selected'] and not q['all_legacy_private_heap_qualified']
