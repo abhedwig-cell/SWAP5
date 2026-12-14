@@ -1,3 +1,5 @@
+CURRENT CHECKPOINT: all six allocated-state profiles qualified and read from actual central Git. Code admission is pending. The operational audit is retained at data476ed221b2969656ef6ba5e459e244a35d7627c1, SHA25611366368f109c284194b4c7078799f0bee0ca82c08fc147774ffcf4131b0deb3. Completed physical copies described in the final paragraph have been removed through policy; earlier stage-specific physical instructions below are historical. Reuse accepted Git members. Whole SWAP energy and historical scientific equivalence remain NOT_QUALIFIED. SWTILL1/SWBOTB9 remains excluded.
+
 SCIENCE113 starts from actual canonical a7b77d0226bf5212a91c66202d5d02c44e39394e.
 Read CONTRACT.md and STATUS.json. The current scientific code authority remains
 SCIENCE112 d12f68c1efdcb3ddfefcf444ebc65560da24ae75, not a projected metadata HEAD.
