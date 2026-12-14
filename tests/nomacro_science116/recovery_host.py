@@ -1,5 +1,5 @@
 """Actual thermal refusal, same-kernel abort, verified cold worker replacement."""
-import argparse,contextlib,json,traceback,zipfile
+import argparse,contextlib,json,traceback,zipfile,os
 from pathlib import Path
 from app.soil_energy112.original_project import identity,host
 from app.coupled_recovery116.host import CoupledRecoveryHost116,AcceptedOrigin116
@@ -17,7 +17,7 @@ def run(work,raw,opt):
     image=observer/'rejected-thermal-observer116.exe'
     assert build['status']=='REJECTED_ONLY_OBSERVER_BRIDGE_COMPILE_AND_LITERAL_LINK_PASS'
     assert H(image.read_bytes())==build['executable_sha256']
-    kernel=work/f'science116-abort-kernel-{opt}-v1/day-abort116.exe'
+    kernel=work/f'science116-abort-kernel-{opt}-v1'/('day-abort116.exe' if os.name=='nt' else 'day-abort116')
     clean=json.loads((raw/f'CLEAN_{opt}116.json').read_bytes())
     q=dict(status='BEFORE_REAL_THERMAL_REFUSAL_AND_WORKER_REPLACEMENT',actual_source=actor,opt=opt,
       observer_build=build,original_day1_replayed=False,old_full_period_replayed=False,

@@ -1,5 +1,5 @@
 """One affected warm+CDE suffix, starting at an accepted retained day1."""
-import argparse,contextlib,json,subprocess,traceback
+import argparse,contextlib,json,subprocess,traceback,os
 from pathlib import Path
 from app.soil_energy112.original_project import identity,host
 from app.coupled_recovery116.host import CoupledRecoveryHost116,AcceptedOrigin116
@@ -15,7 +15,7 @@ def run(work,raw,opt):
     binding,project=identity(bundle,case,forcing)
     assert project.solute and not project.age and not project.macro
     protocol=json.loads((work/'science116-protocol-raw-v1/PROTOCOL116.json').read_bytes())
-    record=protocol['observations'][opt];kernel=work/('science116-abort-kernel-'+opt+'-v1/day-abort116.exe')
+    record=protocol['observations'][opt];kernel=work/('science116-abort-kernel-'+opt+'-v1')/('day-abort116.exe' if os.name=='nt' else 'day-abort116')
     q=dict(status='BEFORE_REAL_CLEAN_WARM_CDE_NEW_CONTROL_SUFFIX',actual_source=actor,opt=opt,
       accepted_day1_sha256=H((cache/opt/'accepted-day1.zip').read_bytes()),original_binding=binding,
       actual_kernel_sha256=H(kernel.read_bytes()),actual_donor_sha256=H(host.executable(bundle,'energy26-donor').read_bytes()),

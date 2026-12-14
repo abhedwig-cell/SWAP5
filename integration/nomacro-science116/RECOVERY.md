@@ -1,4 +1,30 @@
-LATEST RAW CUSTODY: bound transport/new source and all original warm-input locators are retained at83bb37de5b605770b682e8ac57b4f1490d3af796, refs/heads/codex/nomacro-science116-transport-local-data-v1, integration/nomacro-science116/RAW/SCIENCE116_LOCAL_BOUND_TRANSPORT_AND_LITERAL_WARM_INPUT_RAW_V1.zip, SHA2560a43157dfc23d2a652a9f9a13f17ff559efc4b219909c1c56dc92aaf63a8cfad; all45 logical members were fully read back. Earlier actual14-unit O0/O2 kernel products/18 protocol children remain in dataa8966520fcce01a39d5460703af0c29d5925aa4b, all130 members read back. Both are storage custody, not canonical or real coupled-worker qualification. All290 default application compile inputs were independently compared to canonicalb2a and remain literal; no old sealed owner executed. Current O0/O2 kernels, protocol raw, W116 audit and exact old112 input cache remain active named dependencies for the actual host/CDE/thermal refusal-recovery test. No resource was finished or released this turn.
+# Current checkpoint: actual local coupled recovery verified
+
+Actual local raw is retained at adbc0c84c5931effbdb07f09d47a286e12affd47,
+refs/heads/codex/nomacro-science116-real-coupled-local-data-v1. Exact pin is in
+CURRENT_CUSTODY_V1.json; ZIP SHA256 is
+53e356ed39b7df8f3727303db6388f97b214a2bac35f1f712f955db5c0c72c2d.
+All346 logical members were read back from actual Git bodies and compared to
+the physical originals. LOCAL_COUPLED_RESULT_V1.json and
+COUPLED_ENERGY_CONTRACT.md give the bounded result. Both actual O0/O2 clean,
+thermal-refusal/abort/replacement/direct-retry, omitted-native-restore controls
+and independent energy/native reads pass. Ten real worker children and six
+new control-kernel children ran; no original day1/full period was replayed.
+
+Next: recover exact host-native112 objects/checkpoints from the original
+Windows/Ubuntu HTTP artifacts. Qualify only the affected new control kernel,
+one rejected-only bridge and day2 suffix/refusal/recovery/omission per context.
+Do not replay old periods, recompile unchanged B1 physics, project sealed
+owners, or claim old-worker private-heap restoration. Then implement the new
+composed116 source owner and genuine current admission. Canonical remains
+b2a39589643e581fee8af048113ffa59264d406a; no116 admission yet. Root ACTIVE.
+
+The following paragraphs are historical checkpoint notes, superseded by this
+current checkpoint where they describe pending local implementation/tests.
+
+Earlier raw custody: bound transport and original warm-input locators are at
+83bb37de5b605770b682e8ac57b4f1490d3af796; actual original kernel protocol raw is
+a8966520fcce01a39d5460703af0c29d5925aa4b. Their identities/roles are unchanged.
 
 CURRENT CONTROLLER FOUNDATION: app/coupled_recovery116/transport.py implements the existing host transport interface through an explicit owned pipe object, without changing global dispatch or original host files. The actual O0/O2 binaries were exercised by source-bound transport_check.py at4ddcb3c6bd3: same actual kernel PID, exact committed IEEE words after abort, direct retry, and22 foreign/type/shape/phase client commands refused. A prior unbound two-child engineering smoke is retained separately and is not the qualification actor. No real donor replacement has run. The old18 kernel cases are centrally retained as a8966520fcce01a39d5460703af0c29d5925aa4b; all130 logical members and actual product bytes were read back, ZIP SHA2564179e966261bb47c852b2ed07455d406b086f8a552e26531b6be260e5c5b926e. Active O0/O2 builds and raw logs remain named dependencies for host integration.
 

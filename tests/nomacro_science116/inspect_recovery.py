@@ -10,11 +10,13 @@ from app.soil_energy08.protocol import frames
 
 R=Path(__file__).resolve().parents[2]
 
-def inspect(work,raw):
+def inspect(work,raw,*,original_read=None,original_pin=None):
     assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
     cache=work/'science116-retained-energy112-cache-v1'
     pin=json.loads((R/'integration/nomacro-science112/CURRENT_CUSTODY_V1.json').read_bytes())['local112']
-    archive=Archive(pin);local,source,inverse=local_reader()
+    if original_read is None:original_read=Archive(pin).read
+    else:pin=original_pin
+    local,source,inverse=local_reader()
     q=dict(status='BEFORE_INDEPENDENT_REAL_COUPLED_RECOVERY_READ',actual_reader_source=actor,
            original_retained=pin,contexts={},model_executions=0,compiler_executions=0,
            whole_SWAP_energy_qualified=False,same_legacy_worker_private_heap_restored=False,
@@ -24,7 +26,7 @@ def inspect(work,raw):
         assert retry['status']=='REAL_WARM_CDE_THERMAL_REFUSAL_SAME_KERNEL_ABORT_NATIVE_WORKER_REPLACEMENT_AND_DIRECT_RETRY_PASS'
         initial=cache/opt/'accepted-day1.zip';final=Path(retry['accepted_checkpoint'])
         assert H(final.read_bytes())==retry['accepted_checkpoint_sha256']
-        with zipfile.ZipFile(io.BytesIO(archive.read(f'local/{opt}/public/application/selected/full/accepted-column-1-day-2.zip'))) as old,zipfile.ZipFile(final) as current:
+        with zipfile.ZipFile(io.BytesIO(original_read(f'local/{opt}/public/application/selected/full/accepted-column-1-day-2.zip'))) as old,zipfile.ZipFile(final) as current:
             native={}
             for name in ['result.end','macro.bin']:
                 a=current.read(name);assert a==old.read(name);native[name]=dict(bytes=len(a),sha256=H(a),equal_original112=True)
@@ -52,7 +54,7 @@ def inspect(work,raw):
         energy=prefix_audit(retry_dir,initial,final)
         leaf=local(retry_dir,initial_temperature=native_state(initial)[1])
         assert energy==prefix_audit(clean_dir,initial,Path(clean['accepted_checkpoint']))
-        original_frames=list(frames(LogicalPath(archive.read,f'local/{opt}/public/application/selected/full/original/energy08-trace.txt')))
+        original_frames=list(frames(LogicalPath(original_read,f'local/{opt}/public/application/selected/full/original/energy08-trace.txt')))
         actual=list(frames(retry_dir/'energy08-trace.txt'))
         assert actual and actual==[f for f in original_frames if actual[0][0]<=f[0]<=actual[-1][0]]
         q['contexts'][opt]=dict(native=native,physical_trace_sha256=physical,energy=energy,local=leaf,

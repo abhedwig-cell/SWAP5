@@ -1,5 +1,5 @@
 """Rejected-only root-owner fault; one bridge compile, literal retained link."""
-import argparse,json,os,subprocess
+import argparse,json,os,subprocess,shutil
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import git,H
 from tests.nomacro_science112.custody import Archive
@@ -7,7 +7,7 @@ from app.soil_energy24.render_original import transform
 
 R=Path(__file__).resolve().parents[2]
 
-def build(work,opt):
+def build(work,opt,*,native_prepared=False):
     assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
     cache=work/'science116-retained-energy112-cache-v1';selected=cache/opt/'selected'
     out=work/f'science116-rejected-thermal-observer-{opt}-v1'
@@ -16,10 +16,14 @@ def build(work,opt):
     material=json.loads((cache/'MATERIALIZATION116.json').read_bytes())
     for n,r in material['materialized'].items():assert H((cache/n).read_bytes())==r['sha256']
     pin=json.loads((R/'integration/nomacro-science112/CURRENT_CUSTODY_V1.json').read_bytes())['local112']
-    archive=Archive(pin);parent=cache/opt/'parent';parent.mkdir(exist_ok=True)
+    archive=None if native_prepared else Archive(pin);parent=cache/opt/'parent';parent.mkdir(exist_ok=True)
     recovered={}
     prefix='input-cache/'+opt+'/parent/'
-    for logical in archive.manifest['files']:
+    if native_prepared:
+        for n,r in material['materialized'].items():
+            if n.startswith(opt+'/parent/'):recovered[n[len(opt+'/parent/'):]]=r
+        pin=material['retained']
+    for logical in ([] if native_prepared else archive.manifest['files']):
         if logical.startswith(prefix):
             name=logical[len(prefix):];target=parent/name
             body=archive.read(logical);target.parent.mkdir(parents=True,exist_ok=True)
@@ -76,7 +80,8 @@ def build(work,opt):
         if value.endswith('energy26_temperature.f90'):compile[i]=str(out/'energy26_temperature.f90')
         elif p.name=='selected':compile[i]=str(out if compile[i-1]=='-J' else selected)
         elif p.name=='parent':compile[i]=str(parent)
-    compiler=Path(compile[0]);assert H(compiler.read_bytes())==meta['compiler_sha256']
+    compiler=Path(shutil.which('gfortran')).resolve() if native_prepared else Path(compile[0])
+    compile[0]=link[0]=str(compiler);assert H(compiler.read_bytes())==meta['compiler_sha256']
     q=dict(status='BEFORE_REJECTED_ONLY_OBSERVER_BUILD',actual_source=actor,opt=opt,retained=pin,
            original_bridge_sha256=H(original),complete_inverse=inverse,dependencies=dependencies,
            recovered_parent=recovered,commands=[compile,link],compiler_sha256=H(compiler.read_bytes()),

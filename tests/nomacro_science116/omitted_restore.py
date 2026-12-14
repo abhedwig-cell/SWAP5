@@ -1,5 +1,5 @@
 """Discriminating negative control: omit native restore in a fresh worker."""
-import argparse,contextlib,json,traceback
+import argparse,contextlib,json,traceback,os
 from pathlib import Path
 from app.soil_energy112.original_project import identity,host
 from app.coupled_recovery116.host import CoupledRecoveryHost116,AcceptedOrigin116
@@ -21,7 +21,7 @@ def run(work,raw,opt):
     forcing=cache/'application/energy26.dat';case=cache/'application/case'
     binding,project=identity(bundle,case,forcing)
     protocol=json.loads((work/'science116-protocol-raw-v1/PROTOCOL116.json').read_bytes())
-    kernel=work/f'science116-abort-kernel-{opt}-v1/day-abort116.exe'
+    kernel=work/f'science116-abort-kernel-{opt}-v1'/('day-abort116.exe' if os.name=='nt' else 'day-abort116')
     observer=work/f'science116-rejected-thermal-observer-{opt}-v1/rejected-thermal-observer116.exe'
     q=dict(status='BEFORE_ACTUAL_OMITTED_NATIVE_RESTORE_CONTROL',actual_source=actor,opt=opt,
            original_day1_replayed=False,excluded_pair_actual_selections=0,whole_SWAP_energy_qualified=False)
