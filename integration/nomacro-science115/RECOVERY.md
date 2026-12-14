@@ -1,0 +1,57 @@
+# SCIENCE115 recovery
+
+Canonical remains155689b1e5048f1caaa51b1c627f0b097a8a320a; actual scientific
+code113 authority is273acbf7909b848cfd6c70ce94ea6a3488e0f792.
+Current branch is codex/nomacro-science115-gardner-snow-cause in the sole
+checkout C:/Users/Veldh012/swap5-nomacro-scheduled-chemical01. Adjacent114 is a
+source/energy-envelope finding, not an admitted new phase model. All production
+app/SRC/reference/default inputs remain literal to canonical. No macro changes.
+
+The previously unknown original Gardner/Snow invalid operation is now localized:
+actual original mixed SDK, exact compiler16.2.0 and exact original negative input.
+After315finite TRIDAG entries, the316th has positive Inf in diagonal/RHS and
+water/capacity at nodes1..13. All33 final trial heads reconstruct bit-exactly
+from the315th original Thomas solve and existing tenth backtrack. First trial
+head143432.8360118545cm; actual alpha0.021645 gives exponent3104.60373547659.
+Independent100digit arithmetic proves original water/capacity exceed binary64.
+Static original executable stack is bound to TRIDAG/HeadCalc/SoilWater and the
+observed post-task1 dynamic main. No thermal B1 defect is established.
+
+Two explicit TEST-ONLY numerical prototypes preserve original laws/limits.
+Finite rejection alone completes36days with4304finite matrices but four original
+DTMIN convergence warnings. Original inverse-retention residual predictor plus
+finite rejection completes with2643finite matrices, one predictor event and no
+convergence warning. The first315/314 matrices respectively stay byte-identical
+to the original trajectory. BOTH still report a rounded original pond balance
+deviation-0.50cm. Neither is water-conservation/public/native/canonical qualified.
+The untouched original model3 control retained from Git closes its rounded pond
+book. No output or physical residual is adjusted to pass.
+
+Next concrete work: current generic input preflight already accepts the exact
+original case (CURRENT_PUBLIC_INPUT_PREFLIGHT115_V1 in the operational audit).
+Generate the current strict original-output build closure in a fresh registered
+build using the existing J provider and original input cache. Inspect actual
+generated HeadCalc/pond/all-node paired9 budget and its complete source inverses.
+Compose a NEW explicit numerical policy; never overwrite a protected provider,
+execute an old sealed owner at new HEAD, or bypass a source/strict mass guard.
+Test actual pond/all-node mass, complete discrete convergence, rejection/reset,
+direct retry and own cold on the affected current route before selecting native
+Windows/Ubuntu or any default/general promotion. Do not replay old reference
+or model3-control periods. Do not raise DTMIN/MAXIT/MAXBACKTR/time budgets.
+
+Physical live dependencies under the real root task01a1e8b4-228b-75f1-8ac4-b07ca1e15713:
+J_windows_provider is newly protected and all349registered bytes verified;
+science115-retained-input-cache-v1 holds twelve exact Git-recovered input/output
+files and their full locators. The actual first-main and matrix-observer O0
+builds supply recorded objects for directed probes. All four raw directories
+are explicitly protected unique evidence until accepted central custody. New
+builds/raw/caches live in the registered SWAP5-work task root, outside OneDrive.
+Follow storage policy; root lifecycle remains ACTIVE. SWTILL1/SWBOTB9 has no
+actual or negative selections. The original input omits SWTILL; exact original
+swap_base source initializes it0 and reads it only when present.
+
+Preserve the three source-only preparation/reader refusals and optional static
+symbol-parser refusals from the audit. They started no physical model. Original
+mixed SDK is not relabelled as four independent host/optimization builds.
+Prototype output is not scientific PASS. Whole SWAP/crop energy and historical
+scientific equivalence remain NOT_QUALIFIED.
