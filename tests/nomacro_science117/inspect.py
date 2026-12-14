@@ -48,12 +48,21 @@ def read_profile(raw,opt,fixture_sha):
             if number==16:expected=['z'*64]*3
             assert ids==expected
             assert len(before)==392+17*(logical_bits//8)+(32 if number==29 else 48)
+            flags=list(struct.unpack('<17'+{8:'b',16:'h',32:'i',64:'q'}[logical_bits],before[392:392+17*(logical_bits//8)]))
+            known=[1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0]
+            if number in (10,26):known[3]=0
+            for case,index,value in [(24,1,0),(25,2,0),(27,4,1),(28,5,1),(33,0,0),(34,11,0)]:
+                if number==case:known[index]=value
+            assert flags==known
+            trailing=before[392+17*(logical_bits//8):]
+            expected_values=actual[21:25] if number==29 else actual[19:25]
+            assert trailing==struct.pack('<'+str(len(expected_values))+'d',*expected_values)
             if not produced:
                 assert all(float(x)==0 for x in output);cases.append(dict(case=number,status=status,produced=False,raw_request_sha256=H(before)));continue
         else:
             assert number==len(prefixes)+1 and len(h)==2
             assert float(values[5])==last
-        physical=book(values,output[0]);assert all(abs(x)<=D('1e-9') for x in physical[13:17])
+        physical=book(values,output[0]);assert all(x==0 for x in physical[13:16]) and abs(physical[-1])<=D('1e-9')
         assert all(abs(D.from_float(float(a))-b)<=D('1e-9') for a,b in zip(output,physical))
         maximum=max(maximum,abs(physical[-1]))
         if h[0]=='CASE117':
