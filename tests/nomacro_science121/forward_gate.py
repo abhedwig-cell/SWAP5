@@ -67,7 +67,7 @@ def run(work, raw, opt):
     build = work/('science121-forward-'+opt+'-v1')
     assert build.is_dir() and not list(build.iterdir())
     root = raw/opt
-    root.mkdir()
+    root.mkdir(parents=True)
     compiler = Path(shutil.which('gfortran')).resolve()
     assert H(compiler.read_bytes()) == prepared['compiler']['sha256']
     for name, row in prepared['materialized'].items():
