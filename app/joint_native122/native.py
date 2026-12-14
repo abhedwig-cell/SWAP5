@@ -132,11 +132,13 @@ class PublicationBarrier122:
         self.accepted = None
         self.receipt_json = None
         self.last_durable = None
+        self._replacement_may_exist = False
 
     def prepare(self, pair):
         if self.phase != 'IDLE' or not isinstance(pair, NativePair122):
             raise ValueError('A pending publication blocks another physical proposal')
         self.prepared = pair
+        self._replacement_may_exist = False
         self.phase = 'PREPARED'
 
     def abort(self):
@@ -173,9 +175,20 @@ class PublicationBarrier122:
         p = self.accepted
         receipt = json.loads(self.receipt_json)
         target = Path(output) / f'accepted-column-{p.column}-day-{p.day}.zip'
-        if target.exists():
-            raise FileExistsError(target)
         manifest = dict(schema=SCHEMA, binding=json.loads(p.binding_json), receipt=receipt, files=p.file_hashes)
+        def verify_target():
+            with zipfile.ZipFile(target) as package:
+                if sorted(package.namelist()) != sorted((*FILES, 'checkpoint.json')):
+                    raise OSError('Published package has unexpected members')
+                if any(package.read(n) != b for n, b in zip(FILES, p.bodies)) or json.loads(package.read('checkpoint.json')) != manifest:
+                    raise OSError('Published package differs from accepted immutable pair')
+        if target.exists():
+            if not self._replacement_may_exist:
+                raise FileExistsError(target)
+            # POSIX directory-sync failure is after replacement. Exact bytes
+            # alone do not prove durability: verify them, then republish the
+            # SAME accepted image through the real durable publisher again.
+            verify_target()
         pending = target.with_suffix('.pending')
         created = False
         try:
@@ -189,14 +202,12 @@ class PublicationBarrier122:
                     package.writestr('checkpoint.json', canonical(manifest))
             encode = (lambda path: str(path).encode('utf-8')) if os.name == 'nt' else os.fsencode
             stage = publisher(encode(pending), encode(target))
+            if stage == 0 or stage == 6:
+                self._replacement_may_exist = True
             if stage:
                 raise OSError(f'Accepted native publication failed at stage {stage}: {target}')
             # Read actual durable bytes, not just the publisher's return code.
-            with zipfile.ZipFile(target) as package:
-                if sorted(package.namelist()) != sorted((*FILES, 'checkpoint.json')):
-                    raise OSError('Published package has unexpected members')
-                if any(package.read(n) != b for n, b in zip(FILES, p.bodies)) or json.loads(package.read('checkpoint.json')) != manifest:
-                    raise OSError('Published package differs from accepted immutable pair')
+            verify_target()
         finally:
             if created:
                 pending.unlink(missing_ok=True)
