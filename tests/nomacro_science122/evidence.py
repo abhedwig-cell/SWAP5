@@ -157,6 +157,12 @@ def selected(pins):
     assert total == 9108 and maximum <= D('1e-9')
     assert all(v['fixed_prefix_and_local_gate_J_cm2'] == '1e-9' and v['precision_digits'] == 100
                and not v['reported_residual_used_as_closing_term'] for v in profiles.values())
+    # Current reader provenance belongs to the enclosing actual-head report.
+    # Keep every original producer/source identity in these immutable proofs;
+    # avoid duplicating a changing reader HEAD inside scientific observations.
+    physical = copy.deepcopy(physical)
+    for system, proof in physical.items():
+        proof['application' if system == 'local' else 'actual_application'].pop('actual_reader_source')
     return dict(status='SIX_PROFILE_ORIGINAL_NATIVE_PUBLICATION_ABORT_RETRY_COLD_AND_COMPLETE_DECLARED_WARM_ENERGY_PASS',
         previous121=previous, physical_proofs=physical, total_profiles=6,
         actual_original_thermal_prefixes=total, actual_preparation_aborts=6,

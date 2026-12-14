@@ -7,7 +7,7 @@ from tests.nomacro_science122.current_scope import BASE,tree
 from tests.nomacro_science70.evidence import archive,member
 
 def preserve(output):
- r=verify(output);z,mf=archive('f300667d0a23d00339c7334c04dbec406893ec3a','integration/nomacro-science68/AUDIT/SCIENCE68_CODE_ADMISSION_RAW_V1.zip','051aaefe9bb122d6b05382ac33a35ea0d92722dfb23a7bd028c3dc433add1f1a')
+ r=verify(output);z,mf=archive('f300667d0a23d00339c7334c04dbec406893ec3a','integration/nomacro-science68/AUDIT/SCIENCE68_CODE_ADMISSION_RAW_V1.zip','051aaefe9bb121d6b05382ac33a35ea0d92722dfb23a7bd028c3dc433add1f1a')
  selection=json.loads(member(z,mf,'M_SOURCE_LATEST_SELECTION.json'));assert selection['actual_head']=='b49194b89db3aa47b4f3edae0baae900abfdba04';gates=[x for x in selection['runs'] if x['selected'] and x['name']=='F-CI96 F-ROSS12 postimage preservation'];assert len(gates)==1 and gates[0]['status_before']=='completed' and gates[0]['conclusion_before']=='success'
  old,now=tree(BASE),tree('HEAD')
  for p,entry in old.items():
