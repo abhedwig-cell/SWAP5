@@ -1,0 +1,56 @@
+name: NOMACRO SCIENCE113 allocated finite-canopy private rollback
+on:
+  push:
+    branches: [codex/nomacro-science113-allocated-export-private]
+    paths: [tests/nomacro_science113/SELECT_NATIVE113.json]
+permissions:
+  contents: read
+concurrency:
+  group: science113-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  allocated-private-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science113.yml
+            /integration/nomacro-science113/*.md
+            /integration/nomacro-science113/*.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Affected allocated-table callers O0 O2 over exact qualified112 objects
+        run: python -B -m tests.nomacro_science113.native113 --output "${{ runner.temp }}/science113"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE113-${{ matrix.os }}-allocated-O0-O2
+          path: |
+            ${{ runner.temp }}/science113
+            !${{ runner.temp }}/science113/input-cache/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error
