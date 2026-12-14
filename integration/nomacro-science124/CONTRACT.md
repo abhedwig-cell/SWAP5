@@ -62,3 +62,35 @@ Keep the four separate practical/historical/scientific judgments, original
 failures and source identities. Actual C/S/M source preservation, original HTTP
 custody, premerge guard and canonical postimage proof are required before new
 admission. Do not project sealed owners to a different HEAD.
+
+## Selected caller error-path closure
+
+The normal new command is now independently verified locally and on the original
+Windows-latest/Ubuntu host classes:3,544 thermal prefixes and twelve complete
+original native endpoint matches. Windows2022 is a separate, unequal runtime
+observation, not a passed archival comparison. The original host selection and
+the pre-model sparse-source failure are preserved with their actual roles.
+
+The new caller itself contains recovery and accepted-publication retry loops.
+Unchanged122 backend fault proof alone does not test those new caller branches.
+Select one local O0/O2 day1-to2 suffix for each of three test-only controls:
+native-clock preparation refusal followed by verified fresh-worker recovery;
+one owned publication collision followed by same-pair I/O recovery; and a
+persistent owned collision exhausting the bounded retries. Expected cost is
+two to four minutes including independent reads; no full period or new physics
+compile is selected. This is a new caller-control question, not a repeat of the
+unchanged121/122 backend fault campaign.
+
+Inject controls only through a test subclass of the real122 runtime, called by
+the literal public124 `run` body. Alter only tentative worker-native bytes or
+an explicitly owned collision fixture. Use real worker/kernel/dispositions and
+the actual durable publisher. No physical mock, copied solver, changed input,
+flag, gate or excluded case is allowed.
+
+Persistent I/O failure must remain physically accepted but not durable, with
+unchanged kernel snapshots across retries and no successful endpoint claim.
+An explicitly labelled evidence capsule may preserve the in-memory accepted
+pair for independent energy/native reading; it must never be labelled a
+successful public publication. Read accepted durable/frozen pairs against the
+original teacher and apply the unchanged independent local/fixed-origin energy
+gates. Preserve the first refused worker's trace separately from accepted proof.
