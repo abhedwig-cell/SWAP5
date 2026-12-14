@@ -1,7 +1,7 @@
 {
   "work_unit": "SCIENCE112",
   "baseline": "1da6c7aa5702ef5db1931b9540a028dfb9dd4f12",
-  "stage": "CURRENT_LOCAL_O0_FULL_COLD_NATIVE_DECLARED_ENERGY_AND_LITERAL_PRESERVATION_PASS_PRIVATE_CALLBACK_PENDING",
+  "stage": "CURRENT_LOCAL_O0_PUBLIC_ENERGY_NATIVE_AND_N34_PRIVATE_EXPORT_OWNER_ROLLBACK_PASS_O2_BUILD_PASS",
   "implemented": true,
   "tested": false,
   "qualified": false,
@@ -21,7 +21,7 @@
   "public_model": "original-daily-simple-crop-finite-rutter-liquid-export-private-B1-energy112-v1",
   "compiler_executions": 11,
   "model_executions": 0,
-  "next_action": "Actual public-object N34 post-B1/private/export-owner/old-caller and pending-harvest tests; then O2",
+  "next_action": "Execute current O2 full/cold energy/native and actual public-object private/old-caller/pending tests; preserve and read all local raw before affected native selection",
   "public_build_O0_preflight_pass": true,
   "link_executions": 2,
   "actual_local_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
@@ -29,5 +29,11 @@
   "public_O0_eight_routes_energy_native_pass": true,
   "actual_O0_model_source": "f4ab07bba3cb1fd82619c73f99314fc810848250",
   "actual_O0_selected_thermal_prefixes": 4100,
-  "actual_O0_selected_export_prefixes": 6
+  "actual_O0_selected_export_prefixes": 6,
+  "private_O0_callback_pass": true,
+  "private_O0_post_B1_pending_witness_pass": true,
+  "actual_O0_private_driver_source": "05fe7d329005e7e4ce16a9cf70153170a177ad5c",
+  "actual_O0_private_refusal_contexts": 3,
+  "pending_no_restore_private_changed_bytes": 740,
+  "public_build_O2_preflight_pass": true
 }
