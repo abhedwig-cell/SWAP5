@@ -32,6 +32,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /.github/workflows/nomacro-science124.yml
+            /.github/workflows/nomacro-science124-windows-diagnostic.yml
             /integration/nomacro-science124/
             /integration/nomacro-release-current123/
             /integration/nomacro-science116/CURRENT_CUSTODY_V1.json
