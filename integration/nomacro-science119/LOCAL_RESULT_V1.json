@@ -1,0 +1,35 @@
+{
+  "profiles": 2,
+  "positive_controls": 20,
+  "refusal_controls": 28,
+  "late_refusals_after_actual_soil": 18,
+  "exact_input_and_tissue_no_mutation_controls": 48,
+  "full_direct_retry_controls": 48,
+  "maximum_absolute_local_or_full_residual_J_cm2": "1.898104481943815910307075662E-14",
+  "fixed_energy_gate_J_cm2": "1e-9",
+  "unchanged_physics_compiles": 0,
+  "original_periods_reexecuted": 0,
+  "whole_SWAP_energy_qualified": false,
+  "joint_native_publication_qualified": false,
+  "canonical_admitted": false,
+  "status": "LOCAL_ACTUAL_COUPLED119_PASS_NATIVE_AND_ADMISSION_PENDING",
+  "actual_producers": {
+    "O0": "bdc351d30554a4d71ceb0f0554f0cf1818e210b0",
+    "O2": "bdc351d30554a4d71ceb0f0554f0cf1818e210b0"
+  },
+  "local_custody": {
+    "data": "7fd8ff597fddf243d90edfd7cd306a2fa4fcb9a3",
+    "ref": "refs/heads/codex/nomacro-science119-local-data-v1",
+    "path": "integration/nomacro-science119/RAW/SCIENCE119_LOCAL_ACTUAL_COUPLED_SOIL_SKIN_TISSUE_AND_FULL_EXTERNAL_ENERGY_RAW_V1.zip",
+    "blob": "e00183fe9767bf78b0afc07e21a9cdef6a083cd1",
+    "bytes": 1938208,
+    "sha256": "b299b0f4276b40bd35d8ae09fa4e6ca22d3ec61998691474bb9758634779ca2c",
+    "logical_files": 40,
+    "maximum_absolute_local_or_full_residual_J_cm2": "1.898104481943815910307075662E-14",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "manufactured_caloric_identity": "8b145bbc97f0ab362b5358c7b7c04a25e448416a73a6d884778a2a4cbfb8563d",
+  "material_properties_role": "Explicit manufactured verification properties; no original field claim",
+  "root_task_active": true
+}
