@@ -1,3 +1,5 @@
+CURRENT AUTHORITY: SCIENCE115 source-finding code admission PR2098 M=cce828c59a7094e789a376410058038febfb4d9e. Original114 phase-envelope and115 original-overflow/current-negative-boundary findings are admitted with literal actual113 warm energy/private rollback preservation. All11 selected PR/four canonical workflows succeeded; all364 coherent controls pass per C/genuineS/M. Hard guard observed separately in tool chunk 3f2f8a. Exact code custody 6961858ce183634fd5b3ada834519456d35e9f1f:integration/nomacro-science115/AUDIT/SCIENCE115_CODE_ADMISSION_RAW_V1.zip; SHA256 8b2e5661b67f3cb0b83c5706b768621b4018bcda275c50b541aa9342922a4aec. No new physical model, production B1 correction or global/historical scientific promotion. Never execute the sealed code owner at metadata HEAD. Root ACTIVE. SWTILL1/SWBOTB9 excluded.
+
 # SCIENCE115 source finding and preservation
 
 Baseline is canonical155689b1e5048f1caaa51b1c627f0b097a8a320a; actual scientific
