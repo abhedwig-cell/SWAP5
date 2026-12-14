@@ -1,0 +1,37 @@
+{
+  "unchanged_science115_code_admission": {
+    "data": "6961858ce183634fd5b3ada834519456d35e9f1f",
+    "ref": "refs/heads/codex/nomacro-science115-code-admission-data",
+    "path": "integration/nomacro-science115/AUDIT/SCIENCE115_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 1109841,
+    "sha256": "8b2e5661b67f3cb0b83c5706b768621b4018bcda275c50b541aa9342922a4aec",
+    "logical_files": 315,
+    "reused_prior_audit_members": 0,
+    "actual_code_M": "cce828c59a7094e789a376410058038febfb4d9e",
+    "actual_C": "0432bd072dd9801900b7cc780b4ad665832fa337",
+    "actual_S": "5824fc2f49ff2d2c981e09cf90c905db8c2d8136",
+    "hard_guard_observed_tool_chunk": "3f2f8a",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_and_external_source_bytes_read_back": true
+  },
+  "unchanged_science115_metadata_admission": {
+    "data": "dd4e835dda955a5fc56ff93c48510ec2c66e4a60",
+    "ref": "refs/heads/codex/nomacro-science115-metadata-admission-data",
+    "path": "integration/nomacro-science115/AUDIT/SCIENCE115_METADATA_SCOPE_V1.zip",
+    "bytes": 556219,
+    "sha256": "0195de87d5ef75181427f32eb28391dcd703e1592543c722035ece7f0b841d59",
+    "logical_files": 227,
+    "reused_prior_audit_members": 268,
+    "actual_metadata_M": "b2a39589643e581fee8af048113ffa59264d406a",
+    "actual_code_M": "cce828c59a7094e789a376410058038febfb4d9e",
+    "hard_guard_observed_tool_chunk": "7a98c8",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true,
+    "custody_pin_header_erratum": {
+      "original_output_only_legacy_label": "251af3",
+      "actual_manifest_and_observed_guard": "7a98c8",
+      "original_output_pin_sha256": "9fb8e75e319abb1e2f514a1a91fe8d7b906e6133a82418ecfc8816b572418189",
+      "reason": "Retainer output header carried an old copied label. Original archive manifest actors and actual guard receipt already contain7a98c8. Archive bytes/hash and all source signatures remain unchanged."
+    }
+  }
+}
