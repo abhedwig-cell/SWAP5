@@ -5,9 +5,9 @@ from tests.nomacro_science71.git_bytes import git,H
 from tests.nomacro_science118.cold_fixtures import fixtures
 R=Path(__file__).resolve().parents[2]
 
-def run(work,raw,opt):
+def run(work,raw,opt,build_name=None):
     assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
-    cache=work/'science118-retained-tissue117-inputs-v1';out=work/f'science118-state-{opt}-v1'
+    cache=work/'science118-retained-tissue117-inputs-v1';out=work/(build_name or f'science118-state-{opt}-v1')
     assert out.is_dir() and not list(out.iterdir());base=raw/opt;base.mkdir()
     prepared=json.loads((cache/'PREPARED118.json').read_bytes());fc=Path(prepared['compiler']['path'])
     assert H(fc.read_bytes())==prepared['compiler']['sha256']
@@ -21,7 +21,7 @@ def run(work,raw,opt):
               [str(fc),*flags,str(out/'mod_finite_tissue_state118.o'),str(out/'driver.o'),*[str(p) for p in objects],'-o',str(exe)]]
     q=dict(status='BEFORE_ACTUAL_NEW_STATE118_BUILD_AND_DIRECTED_CALLERS',actual_source=actor,opt=opt,compiler=prepared['compiler'],
            source_sha256={n:H((R/n).read_bytes()) for n in source},fixture_sha256=H((R/'tests/nomacro_science118/STATE_FIXTURE.json').read_bytes().replace(b'\r\n',b'\n')),
-           retained_input_binding=prepared,unchanged_inputs_sha256=dependencies,events=[],cold_fixtures=[],original_physics_compiles=0,
+           actual_registered_build_name=out.name,retained_input_binding=prepared,unchanged_inputs_sha256=dependencies,events=[],cold_fixtures=[],original_physics_compiles=0,
            original_model_periods_reexecuted=0,application_native_publication_qualified=False,whole_SWAP_energy_qualified=False,excluded_pair_actual_selections=0)
     def save():(raw/('EXECUTION_'+opt+'118.json')).write_text(json.dumps(q,indent=2)+'\n')
     def child(label,argv,cwd,timeout):
@@ -51,4 +51,4 @@ def run(work,raw,opt):
     assert q['actual_physical_caller_processes']==21 and q['actual_directed_cold_inputs']==18;save();print(json.dumps({k:q[k] for k in ['status','opt','actual_physical_caller_processes','actual_directed_cold_inputs']}));return q
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--raw',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.work,a.raw,a.opt)
+    p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--raw',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--build-name');a=p.parse_args();run(a.work,a.raw,a.opt,a.build_name)
