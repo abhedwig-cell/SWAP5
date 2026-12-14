@@ -1,8 +1,9 @@
 {
   "baseline": "da3c0dded0ac0d1be62be2b113cdb6706c2f3a36",
-  "qualified_parent": "579fee5ace38c39362b421d89b10926f3d9dfc04",
+  "qualified_parent": "5b6fa08d2a3d0d7e8aac361982e7e3d874623afd",
   "source_sha256": {
-    ".github/workflows/nomacro-science124.yml": "33095b1d9481b1f1a6a3f77c51e4332b620e7d88e1557952bafd1392dcc1cdec",
+    ".github/workflows/nomacro-science124-windows-diagnostic.yml": "c615f78af6289f375c729c1f059804b5c076b78ca0b6b529a68347ca6285985f",
+    ".github/workflows/nomacro-science124.yml": "610aed1c996f1259235dc0a099ca4c5a1bc7f456511a31532c5c8cda064c0f97",
     "app/joint_native124/original_project.py": "5ebce36dea86bca12db11737a50243181cdb81e01860317338581ad178eaa025",
     "integration/nomacro-release-current123/ASSESSMENT.md": "20985fac7cc746bef74f51fcab8add43a29f8e4baa7f64fa6449cb3957a30d5e",
     "integration/nomacro-release-current123/CONTRACT.md": "9f409088913509a4626d86cee33c7ca7be9db2b6fcea6a644ca5b630fc9c2f53",
@@ -14,12 +15,17 @@
     "integration/nomacro-release-current123/read_preservation.py": "5f8aa55c0173fb94978372db30dd2de780abc9766e0b8c597bf3068baf90cf41",
     "integration/nomacro-science124/CONTRACT.md": "9ce9fd2ecceb59a634d41f9c6c88ccfa73a39b039114fc6f03114eb20a0959ae",
     "integration/nomacro-science124/LOCAL_QUALIFICATION_V1.json": "47e0f105dc94462bc6473d91eed44ad0d0f375df954b5f6af154ce486bc1cf67",
-    "integration/nomacro-science124/STATUS.json": "e5efa85ffbdd1dbe55e52fa61ef586ee6fb86da751dac75f090ee978fe1ac388",
+    "integration/nomacro-science124/NATIVE_UBUNTU_QUALIFICATION_V1.json": "57c0ad689a59e931bf1a4165d452ec0c1cf2d85eb9f1f0ab4777ccf16eb8a9b9",
+    "integration/nomacro-science124/RUNTIME_CONTEXT_FINDING_V1.json": "13a0f574993bd81cfe26ba5a834c242bcd55a98ac71de071db76f23358804657",
+    "integration/nomacro-science124/STATUS.json": "93194f9bc03af08a4956e489924a506ff7abb84dba4931a1d8d92919b9c930f2",
+    "integration/nomacro-science124/WINDOWS_NATIVE_BYTE_FINDING_V1.json": "826aa21d4209818517c6569b039eec378555cf72d81932ce0d1111b49f4e7b0d",
+    "tests/nomacro_science124/SELECT_WINDOWS_DIAGNOSTIC124.json": "18cf4de5a3d3b2dbe46d0811cc05c4b9b86c34f8363a376257917a329c559466",
     "tests/nomacro_science124/fresh_native.py": "0249532c682c71bc8be358253edc4c0d6d891c5b5dba821a301a04831ad47caf",
     "tests/nomacro_science124/independent.py": "6ab0c3fc93b2218c6da006cf4133488c1a03a8527672e41ee5e77373ccdd3769",
-    "tests/nomacro_science124/native124.py": "f8a474413b24ffe7398577aae481e4b39201480c42ed32a4c63fa7efaf401379",
+    "tests/nomacro_science124/native124.py": "dd46eab0ae81ac35ab56409338e26b5aaab6cdc8c6e00e9d2f26d9e0e244c8f6",
     "tests/nomacro_science124/preflight.py": "b75b2f0726f2f06e989e15dae7be0d8b868bce9e68a3addc4a94cd0e549d1cc0",
-    "tests/nomacro_science124/public_driver.py": "fe8090115988376c41ef5d5dc6c41c62c99f9b95706a7d9c779a0540eba20221"
+    "tests/nomacro_science124/public_driver.py": "fe8090115988376c41ef5d5dc6c41c62c99f9b95706a7d9c779a0540eba20221",
+    "tests/nomacro_science124/windows_diagnostic.py": "67ff56bdd2c04fa078154a0c2ead4274ca52fc173d41de2f028665770a8a00dc"
   },
   "fetch_refs": [
     "da3c0dded0ac0d1be62be2b113cdb6706c2f3a36",
@@ -27,7 +33,9 @@
     "9845948760a6f44f1b3a7a934d0ab2f33c42e4ac",
     "4688fd3ea7ccbc92bf8183ff8838e77142d18ff2"
   ],
-  "selected_question": "Actual explicit public command day1-to2 and own new-command cold day2-to3, exact original native and100digit complete declared energy; no unchanged physics compilation or completed old period replay",
+  "selected_question": "Windows-latest only, exactly the original112/122 label, unchanged public caller and original archival native equality plus own cold and100digit energy. Original Ubuntu4c741 proof is not reexecuted. Windows2022 first unequal and same-host diagnostic roles remain unchanged.",
+  "selected_host": "windows-latest",
+  "reused_Ubuntu_actual_source": "4c741c19c22811234cda458d97a55b394ae7713a",
   "unchanged_121_122_fault_campaigns_selected": false,
   "whole_SWAP_energy_qualified": false,
   "excluded_pair_actual_or_negative_model_selections": 0
