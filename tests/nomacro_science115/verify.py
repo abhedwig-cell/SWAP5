@@ -7,7 +7,7 @@ from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science115.current_scope import check,tree,META,expected_custody
 from tests.nomacro_science114.audit import run as phase_finding
 from tests.nomacro_science115.evidence import selected
-SEAL='PENDING'
+SEAL='71c1eddaf6cf929342e5a205c5dce23daf6d9a3f'
 
 def sealed():
  assert re.fullmatch('[0-9a-f]{40}',SEAL),'Seal actual current115 source before admission';before,now=tree(SEAL),tree('HEAD');assert set(before)-META==set(now)-META
