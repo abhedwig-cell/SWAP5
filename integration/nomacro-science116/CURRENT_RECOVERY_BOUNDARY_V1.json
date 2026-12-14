@@ -1,0 +1,213 @@
+{
+  "status": "ACTUAL_CURRENT112_LOCAL_THERMAL_RECOVERY_AND_FATAL_WORKER_ENTRY_BOUNDARY_LOCATED",
+  "actual_reader_source": "3e7bb00a1ee51e7ecb30a17b8ede510bcfbdedb7",
+  "baseline": "b2a39589643e581fee8af048113ffa59264d406a",
+  "scientific_code_authority": "cce828c59a7094e789a376410058038febfb4d9e",
+  "actual_generated_adapter_sha256": "89d0ec19c82f146f6c8d2e2a47d3fdc60e6fb2109e3ee1e88537668eb81682f8",
+  "actual_adapter_lines": 338,
+  "actual_complete_bridge_inverse": {
+    "base": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+    "original_sha256": "9d8a9c4c43ffd803ffb246c6e7f10c5402d27a647d01ae4085cbd1c8f901da46",
+    "generated_sha256": "bbdbe271a4d826d3f57e8a1c168a8e599d8b2cb8a77844407cbbbb769ea23f61",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": " use iso_c_binding,only:c_int\n",
+        "new": " use iso_c_binding,only:c_int\n use iso_c_binding,only:c_int8_t\n use mod_soiltemperature,only:get_b1_private105,put_b1_private105\n",
+        "count": 1
+      },
+      {
+        "old": " integer(c_int),intent(out)::trial_status\n",
+        "new": " integer(c_int),intent(out)::trial_status\n integer(c_int8_t),allocatable,target::private_before112(:)\n integer::private_status112\n",
+        "count": 1
+      },
+      {
+        "old": " thermal_trial:block\n",
+        "new": " if(task==2)then\n  call get_b1_private105(private_before112,private_status112)\n  if(private_status112/=0)then\n   trial_status=E14_CACHE;return\n  endif\n endif\n thermal_trial:block\n",
+        "count": 1
+      },
+      {
+        "old": "  ipos_qtop=saved_qtop;ipos_tetop=saved_tetop_pos;ipos_tebot=saved_tebot_pos\n",
+        "new": "  ipos_qtop=saved_qtop;ipos_tetop=saved_tetop_pos;ipos_tebot=saved_tebot_pos\n  call put_b1_private105(private_before112,private_status112)\n  if(private_status112/=0)error stop 'Selected liquid-export B1 private rollback failed closed'\n",
+        "count": 1
+      }
+    ],
+    "role": "Selected numeric B1 opaque capture and existing managed-refusal restore only; E26 heat/export owner, water policy, physics and original native schema literal",
+    "parent_adapter": {
+      "base": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
+      "original_sha256": "6e252d420a68322453bcf72646a28f9c09856cbfe0cbd79ddde9d17f31ba08b3",
+      "generated_sha256": "b58f38ce49239b9a50c08d49edad83e66acf620672234f7a7b4926ea58d46d52",
+      "complete_inverse": true,
+      "changes": [
+        {
+          "old": "ENERGY24_FINITE_RUTTER_WATER_SIMPLE_CROP_V1",
+          "new": "ENERGY26_FINITE_RUTTER_LIQUID_EXPORT_SIMPLE_CROP_V1",
+          "count": 1
+        },
+        {
+          "old": "Missing Energy24 initial interception-water temperature",
+          "new": "Missing Energy26 initial interception-water temperature",
+          "count": 1
+        },
+        {
+          "old": "Invalid Energy24 initial or restored water temperature",
+          "new": "Invalid Energy26 initial or restored water temperature",
+          "count": 1
+        }
+      ],
+      "role": "New explicit seven-row model header; original E24 B1/thermal trial, save/restore and acceptance bodies remain literal. Event policy is configured before integral3 by the delivery witness, not after pending heat starts.",
+      "parent_adapter": {
+        "base": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+        "original_sha256": "970897b85c07459e95f83028eb863390a9be01c540068f23b08ba97e0fecda97",
+        "generated_sha256": "6e252d420a68322453bcf72646a28f9c09856cbfe0cbd79ddde9d17f31ba08b3",
+        "complete_inverse": true,
+        "changes": [
+          {
+            "old": "energy22",
+            "new": "energy24",
+            "count": 9
+          },
+          {
+            "old": "ENERGY22",
+            "new": "ENERGY24",
+            "count": 4
+          },
+          {
+            "old": "surface22",
+            "new": "surface24",
+            "count": 6
+          },
+          {
+            "old": "E22_",
+            "new": "E24_",
+            "count": 1
+          },
+          {
+            "old": "  configure_surface24,write_surface24",
+            "new": "  configure_surface24,write_surface24,accept_surface24\n use mod_canopy_state24,only:configure_state24",
+            "count": 1
+          },
+          {
+            "old": "leaf_caloric_range(2)",
+            "new": "leaf_caloric_range(2),initial_canopy_temperature",
+            "count": 1
+          },
+          {
+            "old": "ENERGY24_INSTANTANEOUS_WET_SIMPLE_CROP_V1",
+            "new": "ENERGY24_FINITE_RUTTER_WATER_SIMPLE_CROP_V1",
+            "count": 1
+          },
+          {
+            "old": "   call configure_surface24(leaf_caloric_range)\n   close(unit)",
+            "new": "   call configure_surface24(leaf_caloric_range)\n   read(unit,*,iostat=ios)initial_canopy_temperature\n   if(ios/=0)error stop 'Missing Energy24 initial interception-water temperature'\n   call configure_state24(leaf_caloric_range,initial_canopy_temperature,ios)\n   if(ios/=0)error stop 'Invalid Energy24 initial or restored water temperature'\n   close(unit)",
+            "count": 1
+          },
+          {
+            "old": " if(swbotbhea==1)tebot=tsoil(numnod)\n end block thermal_trial",
+            "new": " if(swbotbhea==1)tebot=tsoil(numnod)\n if(surface_enabled)then\n  call accept_surface24(t1900,dt,surface_result,status)\n  if(status/=0)then\n   trial_status=status;exit thermal_trial\n  endif\n endif\n end block thermal_trial",
+            "count": 1
+          }
+        ],
+        "role": "Original B1 call and thermal save/restore remain literal; commit finite water heat only after all thermal acceptance checks",
+        "parent_adapter": {
+          "original_source": "4881f3a5eb56626963c5e108d02fd968b4c7e4df",
+          "original_sha256": "bb50b6cb78feac3b491f4d7ca7996b7470f2b4e35d451a7e99fb1e38e1e0f913",
+          "generated_sha256": "970897b85c07459e95f83028eb863390a9be01c540068f23b08ba97e0fecda97",
+          "complete_inverse": true,
+          "changes": [
+            {
+              "old": "mod_energy14_original_temperature",
+              "new": "mod_energy22_original_temperature",
+              "count": 3
+            },
+            {
+              "old": "energy14_try_temperature",
+              "new": "energy22_try_temperature",
+              "count": 4
+            },
+            {
+              "old": " use mod_original_surface16,only:trial_original_surface16,E16_DOMAIN",
+              "new": " use mod_original_surface22,only:trial_original_surface16=>trial_original_surface22,E16_DOMAIN=>E22_DOMAIN, &\n  configure_surface22,write_surface22",
+              "count": 1
+            },
+            {
+              "old": " use mod_bare_surface_energy15,only:bare_surface15_forcing_t,bare_surface15_result_t",
+              "new": " use mod_bare_surface_energy15,only:bare_surface15_forcing_t\n use mod_soil_canopy_energy20,only:bare_surface15_result_t=>soil_canopy20_result_t",
+              "count": 1
+            },
+            {
+              "old": " real(real64)::surface_atmosphere(3),surface_contact",
+              "new": " real(real64)::surface_atmosphere(3),surface_contact,leaf_caloric_range(2)",
+              "count": 1
+            },
+            {
+              "old": "'SWAP5_ENERGY16'",
+              "new": "'SWAP5_ENERGY22'",
+              "count": 1
+            },
+            {
+              "old": "'ENERGY16_BARE_SURFACE_V1'",
+              "new": "'ENERGY22_INSTANTANEOUS_WET_SIMPLE_CROP_V1'",
+              "count": 1
+            },
+            {
+              "old": "   read(unit,*,iostat=ios)reservoir_t;close(unit)",
+              "new": "   read(unit,*,iostat=ios)reservoir_t\n   if(ios/=0)error stop 'Missing Energy22 reservoir data'\n   read(unit,*,iostat=ios)leaf_caloric_range\n   if(ios/=0)error stop 'Missing Energy22 explicit caloric range'\n   call configure_surface22(leaf_caloric_range)\n   close(unit)",
+              "count": 1
+            },
+            {
+              "old": "surface_result%surface_temperature",
+              "new": "surface_result%skin_temperature",
+              "count": 4
+            },
+            {
+              "old": "  write(surface_trace,'(a,20(1x,es26.17e3))')'ENERGY16_SURFACE',t1900,dt,surface_atmosphere, &\n   surface_forcing%radiation,surface_forcing%air_contact,surface_forcing%soil_contact, &\n   surface_forcing%rain,surface_forcing%rain_temperature,surface_forcing%evaporation,surface_forcing%runoff, &\n   surface_result%skin_temperature,surface_result%air_energy,surface_result%rain_energy, &\n   surface_result%vapor_energy,surface_result%runoff_energy,surface_result%surface_mass_residual, &\n   surface_result%surface_energy_residual,surface_result%combined_energy_residual\n  flush(surface_trace)",
+              "new": "  call write_surface22(surface_trace,t1900,dt,surface_forcing,surface_result)",
+              "count": 1
+            },
+            {
+              "old": "file='energy16-surface.txt'",
+              "new": "file='energy22-surface.txt'",
+              "count": 1
+            },
+            {
+              "old": "'ENERGY16_REJECTED_SURFACE '",
+              "new": "'ENERGY22_REJECTED_SURFACE '",
+              "count": 1
+            },
+            {
+              "old": "   ! Refused worker diagnostics are not an accepted trace or a balancing flux.",
+              "new": "   open(newunit=unit,file='energy22-rejected-request.txt',status='unknown',position='append',action='write')\n   write(unit,'(a,i0)')'ENERGY22_REFUSAL',status\n   call write_energy08_request(unit,r);close(unit)\n   ! Refused worker diagnostics are not an accepted trace or a balancing flux.",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "physical_native_layout_unchanged": true,
+      "original_B1_and_thermal_numeric_statements_literal": true
+    },
+    "parent_adapter_sha256": "b58f38ce49239b9a50c08d49edad83e66acf620672234f7a7b4926ea58d46d52",
+    "original_E26_default_modified": false,
+    "original_archive_or_provider_modified": false,
+    "physical_equations_parameters_or_acceptance_limits_changed": false,
+    "private_capture_before_original_numeric_trial": true,
+    "private_restore_only_on_existing_managed_refusal": true,
+    "foreign_or_failed_restore_fails_closed": true
+  },
+  "thermal_private_capture_precedes_original_numeric_trial": true,
+  "existing_managed_refusal_restores_thermal_public_and_B1_private_state": true,
+  "failed_private_restore_fails_closed": true,
+  "stable_original_entry_on_refusal": "ERROR_STOP_AFTER_LOCAL_THERMAL_RESTORE",
+  "actual_entry_does_not_offer_recoverable_full_coupled_in_process_retry": true,
+  "water_and_crop_private_state_complete_capture_proven": false,
+  "full_coupled_state_leak_established": false,
+  "next_obligation": "Trace the real worker transaction and original water/crop private owners. A recoverable coupled-step interface and complete applicable state ownership must precede an actual same-process full-step retry probe. Do not equate thermal restoration or worker restart with full in-process water/crop rollback.",
+  "no_new_B1_physical_correction_justified": true,
+  "whole_coupled_private_rollback_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}
