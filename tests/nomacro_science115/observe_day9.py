@@ -49,12 +49,13 @@ def observe(work,build,raw):
       parent_report_sha256=H((pr/'CURRENT_OBSERVATION115.json').read_bytes()),observer_inverse=inverse,commands=[],
       production_default_selected=False,scientific_qualification=False,excluded_pair_actual_selections=0)
     if resume:
-        prior=json.loads((raw/'DAY9_OBSERVATION115.json').read_bytes())
-        assert prior['observer_inverse']==inverse and len(prior['commands'])==1
-        assert prior['commands'][0]['returncode']==1
-        prior['actual_resume_source']=q['actual_source']
-        prior['operational_compile_refusal']='Original SDK module include preceded current generated modules; no link/model started. Current modules must precede original SDK.'
-        q=prior
+        resumed=json.loads((raw/'DAY9_OBSERVATION115.json').read_bytes())
+        assert resumed['observer_inverse']==inverse and len(resumed['commands'])==1
+        assert resumed['commands'][0]['returncode']==1
+        resumed['actual_resume_source']=q['actual_source']
+        resumed['operational_compile_refusal']='Original SDK module include preceded current generated modules; no link/model started. Current modules must precede original SDK.'
+        resumed['operational_resume_refusal']='A diagnostic-report local variable shadowed the parent report before any resumed child; corrected without numerical changes.'
+        q=resumed
     def save():(raw/'DAY9_OBSERVATION115.json').write_text(json.dumps(q,indent=2)+'\n')
     def command(argv,cwd,timeout,stdin=None):
         row=dict(argv=list(map(str,argv)),status='BEFORE_CHILD');q['commands'].append(row);save();start=time.perf_counter()
