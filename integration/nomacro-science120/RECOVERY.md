@@ -1,3 +1,5 @@
+CURRENT120: the new source is persisted but unqualified. First O0 build ate94aa15160f4655d8962f679b9d3300adaf11e18 refused a four-argument call to the existing three-argument119 interface. No link, hash caller, physical case or original period executed. Original build bytes/source are retained infdf3d3ed92ce17354b6a260d38a2198e10668540:integration/nomacro-science120/RAW/SCIENCE120_ORIGINAL_COMPILE_ONLY_INTERFACE_REFUSAL_V1.zip. Only that call and explicit result-status retrieval are corrected; the complete source inverse is verified. Next fresh registered O0/O2 builds and37 actual independent digest vectors, then real joint-state/ABA/cold gates. Old119 and all old physics remain literal. Root ACTIVE.
+
 SCIENCE120 starts from actual canonical3bd225563925c95ad80ef0e86e035c858992cb8e.
 Read CONTRACT_V1.md before implementation. No120 compilation, model execution
 or qualification has run. Actual119 energy/source authority is67d5ced74953198b852bac69f1e5f3df7d5ba532;

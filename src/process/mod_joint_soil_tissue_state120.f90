@@ -400,7 +400,8 @@ contains
    .not.same64(request%tissue%water%temperature0,state%canopy_temperature))return
   call encode_joint120(state,body,status)
   if(status/=0)return
-  call trial_soil_tissue119(request,state%tissue,result,status)
+  call trial_soil_tissue119(request,state%tissue,result)
+  status=result%status
   if(status/=0.or..not.result%produced)return
   next=state
   ! Consume the partial118 proposal only in a private whole-state copy. The
