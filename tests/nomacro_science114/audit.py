@@ -8,7 +8,7 @@ BASE='155689b1e5048f1caaa51b1c627f0b097a8a320a'
 ARCHIVE='reference/swap-4.3.1/source-archives/SWAP.ZIP'
 ARCHIVE_SHA='1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151'
 MEMBERS={'SWAP/temperature.f90':'92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338','SWAP/frozencond.f90':'edd16b08ff238ee41d264d1c4870726f1232fb1143c1340f2dc21f94a3b909cf'}
-PATHS=['app/soil_energy08/original_temperature.f90','src/process/mod_closed_soil_freezing57.f90','src/process/mod_soil_phase_inventory_binding56.f90']
+PATHS=['app/soil_energy08/original_temperature.f90','src/process/mod_closed_soil_freezing57.f90','src/process/mod_soil_phase_inventory_binding56.f90','src/process/mod_soil_canopy_energy20.f90','src/process/mod_phase_energy13.f90']
 
 def statements(raw):
  return '\n'.join(re.sub(r'\s+','',line.split('!',1)[0].lower()) for line in raw.decode('utf-8-sig').splitlines() if line.split('!',1)[0].strip())
@@ -27,7 +27,11 @@ def findings(original,current):
  assert 'any(rfcp(1:numnod)/=1d0)' in warm and 'trial_status=e14_domain;exitthermal_trial' in warm
  assert 'if(p%psi0>0.or.p%psi0<' in phase and 'q%href=[0d0,-c%p%latent]' in phase
  assert 'sp56_all_water_phases=1' in binding and 'h%water_convention/=sp56_all_water_phases' in binding
- return dict(original_B1_thermal_capacity='DECLARED_SOLID_WATER_AND_DRY_AIR_SENSIBLE_CAPACITY_WITH_AVERAGED_ORIGINAL_THETA',original_FrozenCond_role='TEMPERATURE_DEPENDENT_HYDRAULIC_REDUCTION_AND_FROST_DEPTH_DIAGNOSTIC',RFCP_is_independently_owned_ice_inventory=False,original_inspected_numeric_B1_explicit_latent_term=False,original_full_archive_absence_of_any_phase_process_claimed=False,current_explicit_warm_bridge_refuses_active_RFCP=True,separate57_model_has_explicit_latent_reference_and_refuses_positive_initial_pressure=True,separate56_binding_requires_all_water_phase_inventory=True,original_frozen_material_full_energy='NOT_QUALIFIED_REQUIRES_INDEPENDENT_PHASE_INVENTORY_CALORICS_AND_MATCHED_PORTS',new_B1_numeric_defect_established=False,new_B1_physical_correction_justified=False,manufactured_explicit_phase_proofs_are_not_original_B1_equivalence=True)
+ canopy=statements(current[PATHS[3]]);caloric=statements(current[PATHS[4]])
+ assert 'if(.not.domain_declared.or.r%other_canopy_heat_or_storage_active.or.r%skin%bare_massless_domain_declared)return' in canopy
+ assert 'whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.' in canopy
+ assert 'if(.not.r%properties_available)return' in caloric and 'if(.not.all(r%inventory_known)' in caloric
+ return dict(original_B1_thermal_capacity='DECLARED_SOLID_WATER_AND_DRY_AIR_SENSIBLE_CAPACITY_WITH_AVERAGED_ORIGINAL_THETA',original_FrozenCond_role='TEMPERATURE_DEPENDENT_HYDRAULIC_REDUCTION_AND_FROST_DEPTH_DIAGNOSTIC',RFCP_is_independently_owned_ice_inventory=False,original_inspected_numeric_B1_explicit_latent_term=False,original_full_archive_absence_of_any_phase_process_claimed=False,current_explicit_warm_bridge_refuses_active_RFCP=True,separate57_model_has_explicit_latent_reference_and_refuses_positive_initial_pressure=True,separate56_binding_requires_all_water_phase_inventory=True,finite_canopy_contract_refuses_other_heat_or_storage=True,generic_caloric_reader_requires_actual_known_properties_and_inventories=True,original_frozen_material_full_energy='NOT_QUALIFIED_REQUIRES_INDEPENDENT_PHASE_INVENTORY_CALORICS_AND_MATCHED_PORTS',new_B1_numeric_defect_established=False,new_B1_physical_correction_justified=False,manufactured_explicit_phase_proofs_are_not_original_B1_equivalence=True)
 
 def run(output):
  actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');raw=git('cat-file','blob',BASE+':'+ARCHIVE);assert H(raw)==ARCHIVE_SHA;z=zipfile.ZipFile(io.BytesIO(raw));assert z.testzip() is None;original={p:z.read(p) for p in MEMBERS}
