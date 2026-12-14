@@ -1,0 +1,282 @@
+{
+  "schema": "SCIENCE121_MANUFACTURED_ABSOLUTE_NON_DYADIC_PREFIX_V1",
+  "role": "Fresh optional121 component test, explicitly manufactured material/stock/ports; actual original absolute clock/duration. Copied controls are newly executed against121, not old sealed source/science owner.",
+  "original_application_models": 0,
+  "whole_SWAP_energy_qualified": false,
+  "files": {
+    "tests/nomacro_science121/state_driver.f90": {
+      "original_source": "tests/nomacro_science120/state_driver.f90",
+      "original_sha256": "a9aafb225936726da86f47e29e77a4a04928fd2f797a2e5a50949f82b1ff1be9",
+      "new_sha256": "ee4faf639e76948feff88047d5957bf7eb937e59901caf510442c819c02fb671",
+      "complete_inverse": true,
+      "changes": [
+        {
+          "old": "mod_joint_soil_tissue_state120",
+          "new": "mod_joint_soil_tissue_state121",
+          "count": 1
+        },
+        {
+          "old": "joint_parameters120_t",
+          "new": "joint_parameters121_t",
+          "count": 3
+        },
+        {
+          "old": "joint_state120_t",
+          "new": "joint_state121_t",
+          "count": 8
+        },
+        {
+          "old": "joint_candidate120_t",
+          "new": "joint_candidate121_t",
+          "count": 5
+        },
+        {
+          "old": "joint_view120_t",
+          "new": "joint_view121_t",
+          "count": 5
+        },
+        {
+          "old": "declare_parameters120",
+          "new": "declare_parameters121",
+          "count": 3
+        },
+        {
+          "old": "initialize_joint120",
+          "new": "initialize_joint121",
+          "count": 6
+        },
+        {
+          "old": "encode_parameters120",
+          "new": "encode_parameters121",
+          "count": 3
+        },
+        {
+          "old": "parameters_key120",
+          "new": "parameters_key121",
+          "count": 2
+        },
+        {
+          "old": "encode_joint120",
+          "new": "encode_joint121",
+          "count": 22
+        },
+        {
+          "old": "view_joint120",
+          "new": "view_joint121",
+          "count": 16
+        },
+        {
+          "old": "restore_joint120",
+          "new": "restore_joint121",
+          "count": 4
+        },
+        {
+          "old": "trial_joint120",
+          "new": "trial_joint121",
+          "count": 7
+        },
+        {
+          "old": "commit_joint120",
+          "new": "commit_joint121",
+          "count": 10
+        },
+        {
+          "old": "discard_joint120",
+          "new": "discard_joint121",
+          "count": 1
+        },
+        {
+          "old": "sha256120",
+          "new": "sha256121",
+          "count": 8
+        },
+        {
+          "old": "JT120",
+          "new": "JT121",
+          "count": 24
+        },
+        {
+          "old": "actual_joint120",
+          "new": "actual_joint121",
+          "count": 1
+        },
+        {
+          "old": "PARAMETER120",
+          "new": "PARAMETER121",
+          "count": 1
+        },
+        {
+          "old": "CONTROL120",
+          "new": "CONTROL121",
+          "count": 8
+        },
+        {
+          "old": "RESTORE120",
+          "new": "RESTORE121",
+          "count": 1
+        },
+        {
+          "old": "DECODE120",
+          "new": "DECODE121",
+          "count": 1
+        },
+        {
+          "old": "EXHAUSTED120",
+          "new": "EXHAUSTED121",
+          "count": 1
+        },
+        {
+          "old": "OMITTED120",
+          "new": "OMITTED121",
+          "count": 1
+        },
+        {
+          "old": "JOINT120",
+          "new": "JOINT121",
+          "count": 1
+        },
+        {
+          "old": "TIME120",
+          "new": "TIME121",
+          "count": 1
+        },
+        {
+          "old": "STATE120",
+          "new": "STATE121",
+          "count": 1
+        },
+        {
+          "old": "ID_CLOCK",
+          "new": "CLOCK121",
+          "count": 9
+        },
+        {
+          "old": " include 'fixture_identity.inc'",
+          "new": " include 'fixture_identity.inc'\n character(64),parameter::CLOCK121='9785950225d8693ba732393a78057ecedd11cf7ef762b07d6652c806d4fd5112'",
+          "count": 1
+        },
+        {
+          "old": "material,.5d0,10d0,0d0,initial_tissue",
+          "new": "material,.5d0,10d0,29222d0,initial_tissue",
+          "count": 1
+        },
+        {
+          "old": "  r%time0=real(index-1,real64)/128d0;r%time1=real(index,real64)/128d0\n  r%coupled%duration_days=r%time1-r%time0;scale=r%coupled%duration_days/.01d0",
+          "new": "  r%time0=v%tissue%clock;r%time1=r%time0+.04d0\n  r%coupled%duration_days=.04d0;scale=r%coupled%duration_days/.01d0",
+          "count": 1
+        }
+      ]
+    },
+    "tests/nomacro_science121/cold_fixtures.py": {
+      "original_source": "tests/nomacro_science120/cold_fixtures.py",
+      "original_sha256": "a71abbc453c7008e7b806a036e157cf77da8431d77fbb8fe7ae0e8c67c30bc51",
+      "new_sha256": "5a905f800fa69d1562a69a979e46be99f9605076fb4a1aa555ab5f9949e566d9",
+      "complete_inverse": true,
+      "changes": [
+        {
+          "old": "b'S5JT1201'",
+          "new": "b'S5JT1211'",
+          "count": 1
+        }
+      ]
+    },
+    "tests/nomacro_science121/inspect_state.py": {
+      "original_source": "tests/nomacro_science120/inspect.py",
+      "original_sha256": "a6ebf571d9921be1d06fbc2db39129fe8c4650b5b70f06b9e8791c8161dd11c8",
+      "new_sha256": "2cfafe95007ea3ad3ed2a972f127187c069de1c3767fd30af34d334122bcd4af",
+      "complete_inverse": true,
+      "changes": [
+        {
+          "old": "S5JT1201",
+          "new": "S5JT1211",
+          "count": 1
+        },
+        {
+          "old": "S5PC1201",
+          "new": "S5PC1211",
+          "count": 1
+        },
+        {
+          "old": "PARAMETER120",
+          "new": "PARAMETER121",
+          "count": 1
+        },
+        {
+          "old": "CONTROL120",
+          "new": "CONTROL121",
+          "count": 1
+        },
+        {
+          "old": "RESTORE120",
+          "new": "RESTORE121",
+          "count": 4
+        },
+        {
+          "old": "JOINT120",
+          "new": "JOINT121",
+          "count": 1
+        },
+        {
+          "old": "TIME120",
+          "new": "TIME121",
+          "count": 1
+        },
+        {
+          "old": "STATE120",
+          "new": "STATE121",
+          "count": 1
+        },
+        {
+          "old": "OMITTED120",
+          "new": "OMITTED121",
+          "count": 1
+        },
+        {
+          "old": "DECODE120",
+          "new": "DECODE121",
+          "count": 1
+        },
+        {
+          "old": "EXHAUSTED120",
+          "new": "EXHAUSTED121",
+          "count": 1
+        },
+        {
+          "old": "COLD_FIXTURES120",
+          "new": "COLD_FIXTURES121",
+          "count": 1
+        },
+        {
+          "old": "assert bits_equal(t0,(k-1)/128) and bits_equal(t1,k/128)",
+          "new": "assert bits_equal(t0,clock(k-1)) and bits_equal(t1,t0+.04)",
+          "count": 1
+        },
+        {
+          "old": "assert bits_equal(actual['forcing'][0],t1-t0)",
+          "new": "assert bits_equal(actual['forcing'][0],.04) and not bits_equal(actual['forcing'][0],t1-t0)",
+          "count": 1
+        },
+        {
+          "old": "fixture=json.loads(git('show','HEAD:tests/nomacro_science120/STATE_FIXTURE120_V1.json'));warm=",
+          "new": "fixture=json.loads(git('show','HEAD:tests/nomacro_science120/STATE_FIXTURE120_V1.json'));fixture['identities']['clock']='9785950225d8693ba732393a78057ecedd11cf7ef762b07d6652c806d4fd5112';warm=",
+          "count": 1
+        },
+        {
+          "old": "def bits_equal(a,b):",
+          "new": "def clock(k):\n value=29222.0\n for _ in range(k):value+=.04\n return value\n\ndef bits_equal(a,b):",
+          "count": 1
+        },
+        {
+          "old": "INDEPENDENT_ACTUAL120",
+          "new": "INDEPENDENT_ACTUAL121",
+          "count": 1
+        },
+        {
+          "old": "INDEPENDENT_LOCAL120",
+          "new": "INDEPENDENT_LOCAL121",
+          "count": 1
+        }
+      ]
+    }
+  }
+}
