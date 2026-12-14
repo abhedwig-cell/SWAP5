@@ -1,0 +1,56 @@
+name: NOMACRO SCIENCE117 finite dry tissue and material energy
+on:
+  push:
+    branches: [codex/nomacro-science117-finite-tissue-energy]
+    paths: [tests/nomacro_science117/SELECT_NATIVE117.json]
+permissions:
+  contents: read
+concurrency:
+  group: science117-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  finite-tissue-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science117.yml
+            /integration/nomacro-science117/*.md
+            /integration/nomacro-science117/*.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: New finite-tissue storage material ports and transient first law O0 O2
+        run: python -B -m tests.nomacro_science117.native117 --output "${{ runner.temp }}/science117"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE117-${{ matrix.os }}-finite-tissue-O0-O2
+          path: |
+            ${{ runner.temp }}/science117
+            !${{ runner.temp }}/science117/work/science117-retained-canopy-types-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

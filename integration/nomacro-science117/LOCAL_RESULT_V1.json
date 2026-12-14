@@ -1,0 +1,122 @@
+{
+  "main": {
+    "O0": {
+      "status": "INDEPENDENT_FINITE_TISSUE117_PHYSICAL_STOCK_PORT_PREFIX_AND_REFUSAL_READ_PASS",
+      "positive_scenarios": 10,
+      "refused_scenarios": 26,
+      "thermal_prefixes": 16,
+      "source_bound_direct_retry_comparisons": 36,
+      "maximum_absolute_local_residual_J_cm2": "1.37868279345825786000907420972240512916355157854719770682550006313249468803405761719E-14",
+      "fixed_energy_gate_J_cm2": "1e-9",
+      "exact_old_zero_material_limit": true,
+      "material_omission_controls": {
+        "omit-dry-storage-change": "1.00000000000000000000000000000000000000000000000000",
+        "omit-complete-material-export": "10.00000000000000000000000000000000000000000000000000",
+        "omit-original-dry-stock": "-10.00000000000000000000000000000000000000000000000000",
+        "use-massless-water-temperature-for-finite-tissue": "20.00000000000000000000000000000000000000000000000000"
+      },
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false
+    },
+    "O2": {
+      "status": "INDEPENDENT_FINITE_TISSUE117_PHYSICAL_STOCK_PORT_PREFIX_AND_REFUSAL_READ_PASS",
+      "positive_scenarios": 10,
+      "refused_scenarios": 26,
+      "thermal_prefixes": 16,
+      "source_bound_direct_retry_comparisons": 36,
+      "maximum_absolute_local_residual_J_cm2": "1.37868279345825786000907420972240512916355157854719770682550006313249468803405761719E-14",
+      "fixed_energy_gate_J_cm2": "1e-9",
+      "exact_old_zero_material_limit": true,
+      "material_omission_controls": {
+        "omit-dry-storage-change": "1.00000000000000000000000000000000000000000000000000",
+        "omit-complete-material-export": "10.00000000000000000000000000000000000000000000000000",
+        "omit-original-dry-stock": "-10.00000000000000000000000000000000000000000000000000",
+        "use-massless-water-temperature-for-finite-tissue": "20.00000000000000000000000000000000000000000000000000"
+      },
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false
+    }
+  },
+  "relaxation": {
+    "O0": {
+      "status": "INDEPENDENT_FINITE_TISSUE_RELAXATION_DISCRETE_ROOTS_ENERGY_PREFIXES_AND_REFINEMENT_PASS",
+      "endpoints": {
+        "16": {
+          "actual_temperature": 16.209146680820634,
+          "exact_discrete_temperature": "16.20914668082063874508529901902685815436062557406068603610865413685024562840723289565556244710171196",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.11205890746494263859685072015483149964467189280732165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "4.59963738744079629832846340877718568603610865413685024562840723289565556244710171196E-15",
+          "derived_accumulated_half_ulp_bound": "1.509903313490212894976139068603515625E-14"
+        },
+        "32": {
+          "actual_temperature": 16.26446138509938,
+          "exact_discrete_temperature": "16.26446138509938301754873405683773628353476513155865045271416124445981251795124183499861837086476497",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.05674420318619612041228885568190583665028712718232165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "2.35391626061413425079464316356905865045271416124445981251795124183499861837086476497E-15",
+          "derived_accumulated_half_ulp_bound": "3.108624468950438313186168670654296875E-14"
+        },
+        "64": {
+          "actual_temperature": 16.292650670990273,
+          "exact_discrete_temperature": "16.29265067099027045879364341216102046912795591757198912826726133835124440506400841081801085034765901",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.02855491729530358563178362596292266327992579905732165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "2.73961933526026144819313400697305301087173273866164875559493599158918198914965234099E-15",
+          "derived_accumulated_half_ulp_bound": "6.128431095930864103138446807861328125E-14"
+        }
+      },
+      "thermal_prefixes": 112,
+      "maximum_absolute_local_residual_J_cm2": "1.7763568394002504646778106689453125E-15",
+      "maximum_absolute_prefix_residual_J_cm2": "6.55031584528842358849942684173583984375E-15",
+      "literal_massless_equilibrium_controls": {
+        "16": 20.0,
+        "32": 20.0,
+        "64": 20.0
+      },
+      "fixed_energy_gate_J_cm2": "1e-9",
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false,
+      "model_executions": 0,
+      "compiler_executions": 0
+    },
+    "O2": {
+      "status": "INDEPENDENT_FINITE_TISSUE_RELAXATION_DISCRETE_ROOTS_ENERGY_PREFIXES_AND_REFINEMENT_PASS",
+      "endpoints": {
+        "16": {
+          "actual_temperature": 16.209146680820634,
+          "exact_discrete_temperature": "16.20914668082063874508529901902685815436062557406068603610865413685024562840723289565556244710171196",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.11205890746494263859685072015483149964467189280732165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "4.59963738744079629832846340877718568603610865413685024562840723289565556244710171196E-15",
+          "derived_accumulated_half_ulp_bound": "1.509903313490212894976139068603515625E-14"
+        },
+        "32": {
+          "actual_temperature": 16.26446138509938,
+          "exact_discrete_temperature": "16.26446138509938301754873405683773628353476513155865045271416124445981251795124183499861837086476497",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.05674420318619612041228885568190583665028712718232165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "2.35391626061413425079464316356905865045271416124445981251795124183499861837086476497E-15",
+          "derived_accumulated_half_ulp_bound": "3.108624468950438313186168670654296875E-14"
+        },
+        "64": {
+          "actual_temperature": 16.292650670990273,
+          "exact_discrete_temperature": "16.29265067099027045879364341216102046912795591757198912826726133835124440506400841081801085034765901",
+          "continuous_temperature": "16.32120558828557678404476229838539132554188868968232165492163198302538504255100196642852725654080356",
+          "continuous_error": "0.02855491729530358563178362596292266327992579905732165492163198302538504255100196642852725654080356",
+          "actual_discrete_roundoff": "2.73961933526026144819313400697305301087173273866164875559493599158918198914965234099E-15",
+          "derived_accumulated_half_ulp_bound": "6.128431095930864103138446807861328125E-14"
+        }
+      },
+      "thermal_prefixes": 112,
+      "maximum_absolute_local_residual_J_cm2": "1.7763568394002504646778106689453125E-15",
+      "maximum_absolute_prefix_residual_J_cm2": "6.55031584528842358849942684173583984375E-15",
+      "literal_massless_equilibrium_controls": {
+        "16": 20.0,
+        "32": 20.0,
+        "64": 20.0
+      },
+      "fixed_energy_gate_J_cm2": "1e-9",
+      "whole_crop_or_frost_or_historical_equivalence_qualified": false,
+      "model_executions": 0,
+      "compiler_executions": 0
+    }
+  }
+}
