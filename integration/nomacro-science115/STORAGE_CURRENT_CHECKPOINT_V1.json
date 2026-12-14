@@ -1,0 +1,26 @@
+{
+  "source_custody": "CURRENT_STRICT_CUSTODY_V1.json",
+  "removed": [
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-residual-seed-HeadCalcO2-v4",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-current-strict-seed-O2-v5",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-current-day9-observer-O2-v6",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-current-strict-candidate-raw-v5",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-current-day9-observer-raw-v6",
+    "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science115-current-bottom-observer-raw-v7"
+  ],
+  "blocked": [
+    {
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "free_before": 172378976256,
+  "free_after": 172351184896,
+  "root_task_active": true,
+  "retained_newest_released_O2": "science115-current-bottom-observer-O2-v7",
+  "physical_raw_recovery": "Use exact Git capsule logical current-strict/raw, day9/raw and bottom/raw plus products. Do not rely on removed physical v4/v5/v6/raw paths."
+}
