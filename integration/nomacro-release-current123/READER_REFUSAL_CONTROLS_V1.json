@@ -1,0 +1,48 @@
+{
+  "status": "DEPENDENCY_AND_ORIGINAL_BYTE_CORRUPTIONS_REFUSED",
+  "controls": [
+    {
+      "control": "macro arm selects imported modules",
+      "refused": true,
+      "reason": "exact four guarded macro arms absent/duplicated"
+    },
+    {
+      "control": "duplicate macro arm",
+      "refused": true,
+      "reason": "exact four guarded macro arms absent/duplicated"
+    },
+    {
+      "control": "unaccounted nonmacro body change",
+      "refused": true,
+      "reason": "nonmacro wrapper body changed"
+    },
+    {
+      "control": "thermal node guard tightened beyond accepted inverse",
+      "refused": true,
+      "reason": "new codec domain changed"
+    },
+    {
+      "control": "unaccounted thermal codec body change",
+      "refused": true,
+      "reason": "thermal codec changed outside the node guard"
+    },
+    {
+      "control": "different daily kernel list",
+      "refused": true,
+      "reason": "actual daily builder twelve-source list ambiguous"
+    },
+    {
+      "control": "changed actually selected kernel source",
+      "refused": true,
+      "reason": "daily kernel changed: src/solver/mod_soil_water_accepted_step_direction_contract.f90"
+    },
+    {
+      "control": "same-sized altered original HTTP artifact",
+      "refused": true,
+      "reason": "whole original HTTP ZIP identity"
+    }
+  ],
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "excluded_pair_actual_or_negative_model_selections": 0
+}
