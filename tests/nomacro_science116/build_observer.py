@@ -11,7 +11,7 @@ def build(work,opt):
     assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
     cache=work/'science116-retained-energy112-cache-v1';selected=cache/opt/'selected'
     out=work/f'science116-rejected-thermal-observer-{opt}-v1'
-    assert out.is_dir() and not list(out.iterdir())
+    assert out.is_dir() and {p.name for p in out.iterdir()}<={'energy26_temperature.f90'}
     meta=json.loads((selected/'BUILD.json').read_bytes())
     material=json.loads((cache/'MATERIALIZATION116.json').read_bytes())
     for n,r in material['materialized'].items():assert H((cache/n).read_bytes())==r['sha256']
@@ -47,7 +47,8 @@ def build(work,opt):
     source,inverse=transform(original,[
       (" use iso_c_binding,only:c_int\n use mod_energy24_original_temperature,only:energy24_try_temperature,E14_OK\n implicit none\n integer(c_int),intent(in)::task", " use iso_c_binding,only:c_int,c_double\n use MOD_re_global,only:qrosum\n use mod_energy24_original_temperature,only:energy24_try_temperature,E14_OK\n implicit none\n integer(c_int),intent(in)::task",1),
       (old,new,1)],'Rejected-only original113 root scalar ownership fault in actual coupled worker; all original thermal/B1 statements literal')
-    (out/'energy26_temperature.f90').write_bytes(source)
+    if (out/'energy26_temperature.f90').exists():assert (out/'energy26_temperature.f90').read_bytes()==source
+    else:(out/'energy26_temperature.f90').write_bytes(source)
     provider=work/'science102-public-provider-v1/provider/build'
     identity=meta['parent_BUILD']['identity'];dependencies={}
     def mapped(value):
@@ -63,7 +64,7 @@ def build(work,opt):
             if p.parent==selected:expected=material['materialized'][p.relative_to(cache).as_posix()]['sha256']
             elif p.parent==parent:expected=recovered[p.name]['sha256']
             elif p.suffix=='.a':expected=identity['ttutil_library']
-            else:expected=identity['donor_objects'][p.name]
+            else:expected={n.lower():s for n,s in identity['donor_objects'].items()}[p.name.lower()]
             assert sha==expected,(p,sha,expected)
             dependencies[str(p)]=sha
             link[i]=str(out/'energy26_temperature.o') if p.name=='energy26_temperature.o' else str(p)
