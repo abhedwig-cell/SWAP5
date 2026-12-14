@@ -1,0 +1,247 @@
+{
+  "status": "NATIVE112_BOTH_HOSTS_ORIGINAL_PROVIDER_SOURCE_COMPILER_INPUT_REUSE_SURVEY_PASS",
+  "actual_reader_source": "abf28542b4d6e20f278fbc4cc6f55de3f1f97161",
+  "contexts": {
+    "Ubuntu": {
+      "host": "Ubuntu",
+      "pins": {
+        "native108_index": {
+          "data": "a9db056ff1727d79b7126c07880a475d30b23496",
+          "ref": "refs/heads/codex/nomacro-science108-native-public-energy-data",
+          "path": "integration/nomacro-science108/RAW/SCIENCE108_NATIVE_PUBLIC_ENERGY_PRIVATE_RESTORE_AND_INDEPENDENT_SIX_PROFILE_AUDIT_V1.zip",
+          "bytes": 100520,
+          "sha256": "b4e1a25b39817b247afceb6e1fd9a3d11d56cad5dc714ceb38e400bcb5f2747d",
+          "logical_files": 885,
+          "unique_bodies": 17,
+          "external_members": 868,
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_external_member_bytes_read_back": true
+        },
+        "native108_host": {
+          "data": "0bc1ead403a12a9a2f8334ef068f1be87dc74765",
+          "ref": "refs/heads/codex/nomacro-science108-ubuntu-original-http-data",
+          "path": "integration/nomacro-science108/RAW/SCIENCE108_UBUNTU_ORIGINAL_HTTP_V1.zip",
+          "bytes": 42358886,
+          "sha256": "813ef3b71f8a8992d8c54ab2c0b313d47c943c59633d16ddacb28722719268d1",
+          "original_artifact_id": 16689638676,
+          "original_HTTP_sha256": "c1419dcc1830f90098f236b9c776f06964f728a985cbe9180cc4f0a49d8cc6b7",
+          "logical_files": 4,
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_original_member_bytes_read_back": true
+        },
+        "original_E26": {
+          "O0": {
+            "original_E26_artifact": "16193362740",
+            "original_E26_HTTP_sha256": "b841410f40ed7c56a5fad437b3d8d5ffea7ad80777acf19e80e5e1093ce09ed2",
+            "original_E26_producer": "86344ab8a8e706c87ad7eb15050e04e08f62baae"
+          },
+          "O2": {
+            "original_E26_artifact": "16192359869",
+            "original_E26_HTTP_sha256": "c952448fc7150c61c512078c8fefa8a33fd8e3b5c28c280843d1aa5cacb50d45",
+            "original_E26_producer": "86344ab8a8e706c87ad7eb15050e04e08f62baae"
+          }
+        }
+      },
+      "contexts": {
+        "O0": {
+          "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "optimization": "O0",
+          "current_native108_build_source": "294f7c65b6ef715adb150a1ea446574736018347",
+          "source_dependencies_checked": 273,
+          "old_E26_provider_object_differences": [
+            "functions.o",
+            "swap_base.o",
+            "MOD_runon.o",
+            "macroporeoutput.o",
+            "fixed.o",
+            "tillage.o",
+            "oxygenstress.o",
+            "MOD_RIA.o",
+            "drainage.o",
+            "temperature.o",
+            "timecontrol.o",
+            "MOD_meteo.o",
+            "surfacewater.o",
+            "sptabulated.o",
+            "wofostnut.o",
+            "boundbottom.o",
+            "management_soil.o",
+            "RWU_micro.o",
+            "MOD_Kavg_Szym.o",
+            "readswap.o",
+            "MOD_out_PEARL_ANIMO.o",
+            "calcgwl.o",
+            "rootextraction.o"
+          ],
+          "ttutil_library_equal": false,
+          "all_original_literal_periods_inheritable_without_current_execution": false,
+          "decision": "Select affected current paired E26 full/cold/private routes; retain original E26 periods and books under original identity without rerun or relabelling",
+          "old_compiled_caller_sha256": "f2ae7d18df98b1bf6f39ec594045db67881e38d299ca587115829c3556472fbb"
+        },
+        "O2": {
+          "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+          "optimization": "O2",
+          "current_native108_build_source": "294f7c65b6ef715adb150a1ea446574736018347",
+          "source_dependencies_checked": 273,
+          "old_E26_provider_object_differences": [
+            "functions.o",
+            "swap_base.o",
+            "MOD_runon.o",
+            "macroporeoutput.o",
+            "fixed.o",
+            "tillage.o",
+            "oxygenstress.o",
+            "MOD_RIA.o",
+            "drainage.o",
+            "temperature.o",
+            "timecontrol.o",
+            "MOD_meteo.o",
+            "surfacewater.o",
+            "sptabulated.o",
+            "wofostnut.o",
+            "boundbottom.o",
+            "management_soil.o",
+            "RWU_micro.o",
+            "MOD_Kavg_Szym.o",
+            "readswap.o",
+            "MOD_out_PEARL_ANIMO.o",
+            "calcgwl.o",
+            "rootextraction.o"
+          ],
+          "ttutil_library_equal": false,
+          "all_original_literal_periods_inheritable_without_current_execution": false,
+          "decision": "Select affected current paired E26 full/cold/private routes; retain original E26 periods and books under original identity without rerun or relabelling",
+          "old_compiled_caller_sha256": "265a90709e642fa91dec238c75fd7603a90f99d7e0c5ad9a31c757fb358e20b9"
+        }
+      },
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "excluded_pair_actual_selections": 0,
+      "status": "NATIVE112_ORIGINAL_PROVIDER_SOURCE_COMPILER_INPUT_AND_REUSE_SURVEY_PASS_NO_EXECUTION"
+    },
+    "Windows": {
+      "host": "Windows",
+      "pins": {
+        "native108_index": {
+          "data": "a9db056ff1727d79b7126c07880a475d30b23496",
+          "ref": "refs/heads/codex/nomacro-science108-native-public-energy-data",
+          "path": "integration/nomacro-science108/RAW/SCIENCE108_NATIVE_PUBLIC_ENERGY_PRIVATE_RESTORE_AND_INDEPENDENT_SIX_PROFILE_AUDIT_V1.zip",
+          "bytes": 100520,
+          "sha256": "b4e1a25b39817b247afceb6e1fd9a3d11d56cad5dc714ceb38e400bcb5f2747d",
+          "logical_files": 885,
+          "unique_bodies": 17,
+          "external_members": 868,
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_external_member_bytes_read_back": true
+        },
+        "native108_host": {
+          "data": "d6192d9716c3d31d3945f754abbeb454f123415a",
+          "ref": "refs/heads/codex/nomacro-science108-windows-original-http-data",
+          "path": "integration/nomacro-science108/RAW/SCIENCE108_WINDOWS_ORIGINAL_HTTP_V1.zip",
+          "bytes": 43476515,
+          "sha256": "a6be2019abf9604281bc9c36bd409414379b3d3fac7b2c96d4b8051f9985655b",
+          "original_artifact_id": 16690730579,
+          "original_HTTP_sha256": "3559e79709bee0f7d02cb5791fdc502fb60158356bfc2e45a726c3b770127bb7",
+          "logical_files": 4,
+          "whole_SWAP_energy_qualified": false,
+          "all_actual_Git_and_original_member_bytes_read_back": true
+        },
+        "original_E26": {
+          "O0": {
+            "original_E26_artifact": "16194501302",
+            "original_E26_HTTP_sha256": "923d25bafdbb5d011d317924884747bb7aa9e9299c638cd228feb2baef86c10b",
+            "original_E26_producer": "86344ab8a8e706c87ad7eb15050e04e08f62baae"
+          },
+          "O2": {
+            "original_E26_artifact": "16193976900",
+            "original_E26_HTTP_sha256": "9b260621ee53bada75bdb4f63a39c32b86c9c2a4bfea466c9a6cc5abeb17c390",
+            "original_E26_producer": "86344ab8a8e706c87ad7eb15050e04e08f62baae"
+          }
+        }
+      },
+      "contexts": {
+        "O0": {
+          "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+          "compiler": "GNU Fortran (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+          "optimization": "O0",
+          "current_native108_build_source": "294f7c65b6ef715adb150a1ea446574736018347",
+          "source_dependencies_checked": 273,
+          "old_E26_provider_object_differences": [
+            "functions.o",
+            "swap_base.o",
+            "MOD_runon.o",
+            "macroporeoutput.o",
+            "fixed.o",
+            "tillage.o",
+            "oxygenstress.o",
+            "drainage.o",
+            "MOD_RIA.o",
+            "temperature.o",
+            "timecontrol.o",
+            "MOD_meteo.o",
+            "surfacewater.o",
+            "sptabulated.o",
+            "wofostnut.o",
+            "boundbottom.o",
+            "management_soil.o",
+            "RWU_micro.o",
+            "MOD_Kavg_Szym.o",
+            "readswap.o",
+            "calcgwl.o",
+            "MOD_out_PEARL_ANIMO.o",
+            "rootextraction.o"
+          ],
+          "ttutil_library_equal": false,
+          "all_original_literal_periods_inheritable_without_current_execution": false,
+          "decision": "Select affected current paired E26 full/cold/private routes; retain original E26 periods and books under original identity without rerun or relabelling",
+          "old_compiled_caller_sha256": "1fbc7b16100a17b03d381900824521bb005e44cc1e30b4f735c9958e3f313f32"
+        },
+        "O2": {
+          "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+          "compiler": "GNU Fortran (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0",
+          "optimization": "O2",
+          "current_native108_build_source": "294f7c65b6ef715adb150a1ea446574736018347",
+          "source_dependencies_checked": 273,
+          "old_E26_provider_object_differences": [
+            "functions.o",
+            "swap_base.o",
+            "MOD_runon.o",
+            "macroporeoutput.o",
+            "fixed.o",
+            "tillage.o",
+            "oxygenstress.o",
+            "drainage.o",
+            "MOD_RIA.o",
+            "temperature.o",
+            "timecontrol.o",
+            "MOD_meteo.o",
+            "surfacewater.o",
+            "sptabulated.o",
+            "wofostnut.o",
+            "boundbottom.o",
+            "management_soil.o",
+            "RWU_micro.o",
+            "MOD_Kavg_Szym.o",
+            "readswap.o",
+            "calcgwl.o",
+            "MOD_out_PEARL_ANIMO.o",
+            "rootextraction.o"
+          ],
+          "ttutil_library_equal": false,
+          "all_original_literal_periods_inheritable_without_current_execution": false,
+          "decision": "Select affected current paired E26 full/cold/private routes; retain original E26 periods and books under original identity without rerun or relabelling",
+          "old_compiled_caller_sha256": "39682f99e8950b780cdda95e1f800272399a4bda8e66403aaf09b39229558837"
+        }
+      },
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "excluded_pair_actual_selections": 0,
+      "status": "NATIVE112_ORIGINAL_PROVIDER_SOURCE_COMPILER_INPUT_AND_REUSE_SURVEY_PASS_NO_EXECUTION"
+    }
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}
