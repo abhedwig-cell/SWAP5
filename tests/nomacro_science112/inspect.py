@@ -1,7 +1,7 @@
 """Independent actual-byte public/private readers; no models or compilers."""
-import json,pathlib,struct,zipfile
+import io,json,pathlib,struct,zipfile
 from tests.nomacro_science71.git_bytes import H,blobs
-from tests.nomacro_science102.evidence import LogicalPath
+from tests.nomacro_science102.evidence import LogicalPath as OriginalLogicalPath
 from tests.nomacro_science107.callback import PUBLIC
 from tests.nomacro_science112.application import cold_exact
 from tests.nomacro_science112.driver_source import render as caller
@@ -15,6 +15,13 @@ from tests.nomacro_energy26.reference import local_reader,native_state,read_even
 from tests.nomacro_science111.ledger import audit as prefix_audit
 
 def same(a,b):return json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True)
+
+class LogicalPath(OriginalLogicalPath):
+ def __truediv__(self,name):return LogicalPath(self.reader,(self.path+'/'+str(name)).strip('/'))
+ def open(self,mode='r',encoding=None,**kwargs):
+  assert mode in ['r','rb','rt'], 'Scientific archive is read-only'
+  raw=self.read_bytes()
+  return io.BytesIO(raw) if 'b' in mode else io.StringIO(raw.decode(encoding or 'utf8').replace('\r\n','\n').replace('\r','\n'))
 
 def binding(reader,build,cache,opt):
  reports={};source26=blobs('HEAD',['app/soil_energy26/original_project.py'])['app/soil_energy26/original_project.py'];assert H(source26)==selected.SOURCE26_SHA
