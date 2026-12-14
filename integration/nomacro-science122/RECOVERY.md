@@ -1,3 +1,36 @@
+# SCIENCE122 actual admission recovery
+
+Actual code authority: b63858535d51bca5eb540041900ed8cc0bacb16d, PR2114.
+Read CANONICAL_ADMISSION_RECEIPT.json, CI_CUSTODY.json and STATUS.json.
+Code C/genuine S/M source and science reports are exact after only their two
+actual-head fields; all514 coherent controls each refuse. Eleven selected PR
+and four selected canonical workflows succeeded. Original selected Windows/
+Ubuntu HTTP reports and complete FCI96 checkout/success logs were read.
+
+The optional original warm/CDE runtime owns complete native bytes before water
+submission and across accepted-but-unpublished I/O failure; cold continuation
+and9108 actual thermal prefixes across six profiles are qualified. The original
+E112 heat worker and116 water kernel remain exact, with no physical recompiles.
+All290 default compiler inputs and prior practical RELEASE06 domains are literal.
+This is bounded optional application/runtime admission, not a new default public
+release or whole-crop/frozen/historical equivalence. Prior121 internal B1 refusal/
+retry and all original negative/censor/unequal/operator roles remain unchanged.
+
+Do not execute the sealed122 code/science owner at this metadata HEAD. Its
+scientific authority remains the actual code M above. Metadata proof is exactly
+four files with all other source/input/evidence/old owners literal. The original
+Ubuntu profile refusal, exact Windows C checkout-image reader refusal and first
+source-owner hash/provenance diagnostics stay retained. They are never PASS.
+
+Use central Git evidence and its accepted hashes/source identities, not assumed
+historical local-copy availability. The unused121 compiler cache was released
+through policy after all44 actual retained Git images were checked before/after.
+Keep the root migration lifecycle ACTIVE; SWTILL1/SWBOTB9 remains excluded even
+for negative selection. Next audit remaining original caloric/event domains and
+public route adoption without inventing original material parameters.
+
+PRESERVED CODE-M CHECKPOINT BELOW (physical availability is historical):
+
 # SCIENCE122 recovery
 
 Read `STATUS.json`, `CONTRACT_V1.md`, `CURRENT_CUSTODY_V1.json` and the complete
