@@ -6,7 +6,7 @@ from tests.nomacro_science71.git_bytes import git,H
 
 def source(raw):
     nl=b'\r\n' if b'\r\n' in raw else b'\n'
-    additions=[('   implicit none\n','   integer,save::entry_count115=0,reject_count115=0\n'),
+    additions=[('   real(8)::hybrid_snow_trial_guard\n','   integer,save::entry_count115=0,reject_count115=0\n'),
       ('!  reset some variables at the start of a new day\n', '''   if(t1900>=37264d0)then
       entry_count115=entry_count115+1
       write(*,'(a,i0,8(1x,es25.16e3))')'CURRENT115_ENTRY ',entry_count115,t1900,dt,pondm1,pond,q0,qtop,epd,reva
