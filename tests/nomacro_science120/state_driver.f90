@@ -89,6 +89,14 @@ program actual_joint120
    endif
    call write_body('STATE_DECODE_AFTER.bin',after)
    write(*,'(a,2(1x,a),2(1x,i0))')'DECODE120',sha256120(before),sha256120(after),before_view%runtime_epoch,view%runtime_epoch
+   if(status==0.and.view%tissue%generation==huge(0_int64))then
+    call make_request(state,5,request)
+    call trial_joint120(parameters,state,request,candidate,result,ios)
+    if(ios/=JT120_EXHAUSTED.or.result%produced.or.result%soil_trial_produced)error stop 'GENERATION_OVERFLOW'
+    call encode_joint120(state,body,ios)
+    if(ios/=0.or.any(body/=after))error stop 'EXHAUSTION_MUTATED_STATE'
+    write(*,*)'EXHAUSTED120',JT120_EXHAUSTED
+   endif
    stop
   endif
   if(status/=0)error stop 'COLD_RESTORE'
@@ -110,6 +118,7 @@ program actual_joint120
   call partial_refusal(result,before)
   write(*,*)'JOINT120',k,result%status,result%produced,result%soil_trial_produced,result%tissue_trial_attempted, &
    result%soil_status,result%tissue_status
+  write(*,'(a,2(1x,es26.17e3))')'TIME120',request%time0,request%time1
   call emit(request,result)
   call commit_joint120(state,candidate,status)
   if(status/=0)error stop 'JOINT_COMMIT'
