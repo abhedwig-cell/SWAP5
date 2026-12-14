@@ -25,7 +25,9 @@ def prepare(cache,out):
    locator=refs[prefix+name];assert locator['git_source']==M and locator['archive_sha256']==old.record['sha256'];body=old.get(locator['member']);assert len(body)==locator['bytes'] and H(body)==locator['sha256']==sha;p=case/name;assert p.resolve().is_relative_to(case.resolve());p.parent.mkdir(parents=True,exist_ok=True);put(p,body);bindings['case/'+name]=dict(bytes=len(body),sha256=H(body),git_source=M,archive='CLOSED_GARDNER_STATE12_REPAIRED_LOCAL_AND_POSTIMAGES_RAW_V1',archive_sha256=old.record['sha256'],member=locator['member'])
   for name in ['swap_csv_output.o','swap_csv_output.f90']:
    logical='builds/closure17-reference-accepted-O0-v1/'+name;body=a.get(logical);put(cache/name,body);bindings[name]=dict(bytes=len(body),sha256=H(body),git_source=BASE,archive='CLOSED_REFERENCE_STATE17_ORIGINAL_CSV_AND_FULL_CAUSAL_RAW_V1',archive_sha256=a.record['sha256'],member=logical)
-  put(cache/'ORIGINAL_STATE17_FULL_RECEIPT.json',(json.dumps(selected,indent=2)+'\n').encode())
+  receipt=cache/'ORIGINAL_STATE17_FULL_RECEIPT.json'
+  if receipt.exists():assert json.loads(receipt.read_bytes())==selected
+  else:receipt.write_text(json.dumps(selected,indent=2)+'\n')
  import re
  text=(case/'swap.swp').read_text(encoding='cp1252')
  base=(J/'build/swap-selected/swap_base.f90').read_text(encoding='cp1252').lower();assert re.search(r'integer,\s*save\s*::\s*swtill\s*=\s*0',base) and "if (rdinqr('swtill')) call rdsinr('swtill', 0, 1, swtill)" in base
