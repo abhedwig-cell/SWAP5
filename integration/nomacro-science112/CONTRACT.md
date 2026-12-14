@@ -52,3 +52,5 @@ byte, automatic CLI retry, cold-process heap identity, whole SWAP/crop/tissue/
 chemical energy, global historical equivalence or default/general promotion.
 SWTILL1/SWBOTB9 has no actual selections, including negative model cases.
 Root work remains active after the batch.
+
+Independent control preparation uses the original native heat read, which advances the export epoch by its existing contract. Preserve those actual epochs. Demand full204-byte export-owner equality before/after each managed refusal; compare full private B1/direct-retry and physical results within the same process, without claiming identical export epochs across distinct independent preparation branches. The actual old compiled caller has only its original44-byte inventory view; the new caller separately observes all204 export-owner bytes. No scientific bound or accepted state rule is relaxed.
