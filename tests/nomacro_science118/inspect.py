@@ -38,7 +38,8 @@ def request(body,logical_bits,shown,name):
     return values,identities
 
 def caller(read,base,label):
-    folder=base+'/'+label;lines=iter(read(base+'/'+label+'.stdout').decode().splitlines())
+    folder=base+'/'+label;loglabel=label if label in ['warm','cold','omitted'] else 'restore-'+label
+    lines=iter(read(base+'/'+loglabel+'.stdout').decode().splitlines())
     header=next(lines).split();assert header[0]=='FORMAT118' and int(header[1])==64 and int(header[3])==136
     logical_bits=int(header[2]);trials={};commits={};restores=[];initializes=[];done=False;maximum=D(0)
     success_commit={'ACCEPTED':'DIRECT_RETRY','OTHER_ROOT':'OTHER_ROOT','CONTINUED':'CONTINUATION','EXPORTED':'COMPLETE_EXPORT','MATERIAL_IN':'MATERIAL_IN','COLD_CONTINUED':'COLD_CONTINUATION'}
