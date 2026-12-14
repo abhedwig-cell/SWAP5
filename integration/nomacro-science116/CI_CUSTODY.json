@@ -22371,5 +22371,43 @@
   "whole_SWAP_energy_qualified": false,
   "whole_crop_energy_qualified": false,
   "historical_scientific_equivalence": "NOT_QUALIFIED",
-  "root_task_active": true
+  "root_task_active": true,
+  "summary_count_erratum": {
+    "kind": "EXPLICIT_SUMMARY_COUNT_AND_ALL_PROFILE_MAXIMUM_ERRATUM",
+    "original_sealed_summary_count": 2778,
+    "actual_derived_thermal_prefixes": 2782,
+    "actual_thermal_prefixes_by_profile": {
+      "local/O0": 463,
+      "local/O2": 463,
+      "Ubuntu/O0": 465,
+      "Ubuntu/O2": 465,
+      "Windows/O0": 463,
+      "Windows/O2": 463
+    },
+    "maximum_all_profile_prefix_residual_J_cm2": "6.8131362927601042425235818330666803919144015894071764899546624567852309756338182745285162E-11",
+    "maximum_all_profile_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+    "fixed_gate_J_cm2": "1e-9",
+    "cause": "The summary assumed463 thermal steps in every profile. Original independently read Ubuntu records have465 each. Individual original energy calculations and physical gates were correct; their bytes are unchanged.",
+    "original_physical_proofs_and_sealed_wrong_summary_preserved": true,
+    "original_code_authority": "af9e26c471764050dc2dfdb4200c1d96ba327de4",
+    "original_metadata_M": "fd319733eee4a06b5bb223316c9833a843e1b27e",
+    "original_metadata_custody": {
+      "data": "7b3101c2cfa2e25051f7b5892ce3ec372f617cec",
+      "ref": "refs/heads/codex/nomacro-science116-metadata-admission-data",
+      "path": "integration/nomacro-science116/AUDIT/SCIENCE116_METADATA_SCOPE_V1.zip",
+      "bytes": 1168221,
+      "sha256": "6b9fdf7decc258f847837196a4207948838791a33a441c8edebeadbcb664562e",
+      "logical_files": 238,
+      "reused_prior_audit_members": 248,
+      "actual_metadata_M": "fd319733eee4a06b5bb223316c9833a843e1b27e",
+      "actual_code_M": "af9e26c471764050dc2dfdb4200c1d96ba327de4",
+      "hard_guard_observed_tool_chunk": "9d43b4",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+    },
+    "source_or_model_or_tolerance_changed": false,
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "current_read_qualification_summary_original_sealed_count_is_superseded_by_erratum": true
 }
