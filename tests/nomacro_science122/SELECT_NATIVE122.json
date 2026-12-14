@@ -1,13 +1,14 @@
 {
   "baseline": "ae547e35da99f4f23a89f548e1b381ae525eadc8",
-  "qualified_parent": "e0a793b8a56f3eae582a2c9c40e8c3202349847d",
+  "qualified_parent": "5920222b3f7c870c1a3796bf5dbaa125f022a3cc",
   "source_sha256": {
-    ".github/workflows/nomacro-science122.yml": "c65fb5ba04e2a1629738a93d5c3d3eb80cd6c28b4e3facb613893d9d1fbac6b9",
-    "app/joint_native122/host.py": "a7d17988d81c00507e4a917c005453681b75e99be5a6e191957dc67e5b570670",
+    ".github/workflows/nomacro-science122.yml": "5da6ce513325e2049bb129d94f312843caf2ed7631eb8bbccbcf5c5dd027ff18",
+    "app/joint_native122/host.py": "ca60a3e0ed6c6ca0b6d2fa199280fd199491f30259f8bd1c36424d4fac7182d9",
     "app/joint_native122/native.py": "78a8fba45be1af61366b1985122c8eefee6156021de5392403c5b76d10cb07e0",
     "integration/nomacro-science122/COMPLETE_SOURCE_INVERSES_V1.json": "48fbf99e4812e074a8f0f3f3c13214ad44e41c966341946ea2939018aeccf9af",
-    "integration/nomacro-science122/CONTRACT_V1.md": "51934fc4949fcde8f134781a46334b253035757ce22148edaa40cff6153e4de4",
+    "integration/nomacro-science122/CONTRACT_V1.md": "c79b7ece39d89f4c625992c2dac5d8328222da327b8ff66dc536aee73afaead1",
     "integration/nomacro-science122/CURRENT_CUSTODY_V1.json": "08d18a442f927a51f654c9eafcf78e1d5675392132281023d9de8ac67ea060a0",
+    "integration/nomacro-science122/HOST_PROFILE_EXTENSION_INVERSE_V1.json": "9f067e5128b6689c9443e1f13559b090cc816ad891b5dcbf77764f53bfe35be1",
     "integration/nomacro-science122/INITIAL_OWNERSHIP_AUDIT_V1.json": "80ff99f8af607006ee7f21babaf3f04a57da70b7a34af2744f41b201bfb2aa0a",
     "integration/nomacro-science122/RECOVERY.md": "723c0bf8350b7e02fc5dfc982a9662306eb7c80b0e001d5203d9efde372137d1",
     "integration/nomacro-science122/STATUS.json": "6782a7935fc36b71371df4eeafe32ded48ec6501c987062e60571f0cf47dfbfe",
@@ -38,6 +39,7 @@
     "4bec9bd860b6ff1eec545f1074345108856e5bf0",
     "517788b042c1bca43de01c9f838666afe2b4ea64",
     "567e27cbff4ccebee66f10df60ecd4e63bfcd937",
+    "5920222b3f7c870c1a3796bf5dbaa125f022a3cc",
     "5b400edb6bf0a95b3730e503edc466c7de8972b5",
     "60d55fe131cccbe00dae88420731ad87441f9ff9",
     "636d5be0531c82216ad218e9825256fef4095cf8",
@@ -59,6 +61,7 @@
     "8c5c8a235aff3d5dc1cb8f8c44de0af36728f514",
     "8ff358bf286f638b56541dbfa4efdfac81dc28fa",
     "9845948760a6f44f1b3a7a934d0ab2f33c42e4ac",
+    "a160351c894264f1b389d8afb743e42dd12aa5c6",
     "a30a638b49c09b4b0f4c42a3719aac2854bde57a",
     "a7b77d0226bf5212a91c66202d5d02c44e39394e",
     "a9db056ff1727d79b7126c07880a475d30b23496",
@@ -103,5 +106,26 @@
     "old sealed source/science owners at a new HEAD"
   ],
   "whole_SWAP_energy_qualified": false,
-  "excluded_pair_actual_selections": 0
+  "excluded_pair_actual_selections": 0,
+  "native_selected_hosts": [
+    "Ubuntu"
+  ],
+  "unchanged_native_Windows_reused": {
+    "actual_source": "a160351c894264f1b389d8afb743e42dd12aa5c6",
+    "actual_run": 49322959665,
+    "actual_job": 151770997112,
+    "artifact": 16773812401,
+    "bytes": 15711697,
+    "sha256": "56915a840edc5ad1f0bb8b8df40bf7baee225b4d59ec09398279399fd0b81899",
+    "complete_production_guard_extension_inverse": "integration/nomacro-science122/HOST_PROFILE_EXTENSION_INVERSE_V1.json"
+  },
+  "original_Ubuntu_profile_refusal_preserved": {
+    "actual_source": "a160351c894264f1b389d8afb743e42dd12aa5c6",
+    "run": 49322959665,
+    "job": 151770997799,
+    "artifact": 16772012576,
+    "bytes": 204674,
+    "sha256": "642da280d4d2c23cd5fc2cebd5a47c90104f3129490b9371ed6a80ea4d5dfe42",
+    "role": "Actual profile identity refusal before worker or model; not PASS"
+  }
 }
