@@ -9,7 +9,7 @@ sys.path[:] = [str(R)] + [p for p in sys.path if Path(p or '.').resolve() != Pat
 from tests.nomacro_science71.git_bytes import git
 from tests.nomacro_science122.current_scope import check, tree, META, expected_custody
 from tests.nomacro_science122.evidence import selected
-SEAL='PENDING'
+SEAL='ec7fbe83436cd51a281d552d9d9ef36ea5d7b624'
 
 
 def sealed():
