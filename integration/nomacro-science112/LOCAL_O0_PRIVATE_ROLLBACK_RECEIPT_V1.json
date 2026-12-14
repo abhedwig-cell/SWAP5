@@ -1,0 +1,101 @@
+{
+  "status": "CURRENT_PUBLIC112_N34_OPAQUE_PRIVATE_COMPLETE_EXPORT_OWNER_MANAGED_REFUSAL_OLD_CALLER_AND_DIRECT_RETRY_PASS",
+  "actual_source": "05fe7d329005e7e4ce16a9cf70153170a177ad5c",
+  "optimization": "O0",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "neutral_caller_compiles": 2,
+  "observer_bridge_compiles": 1,
+  "actual_links": 5,
+  "thermal_driver_processes": 16,
+  "production_component_compiles": 0,
+  "original_periods_reexecuted": 0,
+  "excluded_pair_actual_selections": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "pending_contexts": {
+    "literal-extended": {
+      "status": "ACTUAL_POST_B1_PENDING_HARVEST_REFUSAL_WITH_WITNESS_AND_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": null,
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    },
+    "selected-extended": {
+      "status": "ACTUAL_POST_B1_PENDING_HARVEST_REFUSAL_WITH_WITNESS_AND_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": null,
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    },
+    "selected-private": {
+      "status": "ACTUAL_POST_B1_PENDING_HARVEST_REFUSAL_WITH_WITNESS_AND_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": {
+        "bytes": 320392,
+        "changed_bytes": 0
+      },
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    }
+  },
+  "cross_process_private_heap_equality_claimed": false,
+  "actual_old_compiled_caller": {
+    "custody": {
+      "data": "bea806db3b517daeef68397c82de02fe0b659528",
+      "ref": "refs/heads/codex/nomacro-science108-local-public-canopy-data",
+      "path": "integration/nomacro-science108/RAW/SCIENCE108_LOCAL_PUBLIC_FINITE_CANOPY_FULL_COLD_ENERGY_AND_N34_PRIVATE_GAP_RESTORE_V1.zip",
+      "bytes": 26816618,
+      "sha256": "b21bd2f51fd394ca7257a5ed2af2d91820a0692380eef7667e9b98d4b5398134",
+      "logical_files": 1416,
+      "unique_bodies": 278,
+      "external_unchanged_members": 451,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+    },
+    "logical": "audit/rollback-O0-v1/old.o",
+    "sha256": "d32f91a88913f00b51a864b28d5335ede54b1b7b48ba6e1d9374dfb55d62bffd",
+    "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+    "original_actual_source": "54c25a52b7afafc4ee74f236101675daa18f5e51",
+    "original_driver_sha256": "a3331b3c76ce6883005f7bdad98854904c4ff269429e3cd87139db168a02ca20",
+    "actual_old_object_reused_without_recompilation": true
+  },
+  "pending_no_restore_observer": {
+    "role": "TEST_ONLY_ACTUAL_POST_B1_PENDING_PRIVATE_GAP_WITNESS_NOT_PRODUCTION_PASS",
+    "actual_private_changed_bytes": 740,
+    "complete_private_bytes": 320392,
+    "export_owner_and_physical_globals_unchanged": true,
+    "source_inverse": {
+      "base": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+      "original_sha256": "89d0ec19c82f146f6c8d2e2a47d3fdc60e6fb2109e3ee1e88537668eb81682f8",
+      "generated_sha256": "82a66d59bd31a2aeeea8a39b17ed3a711df9d7ed3764542479a39884ef6338c1",
+      "complete_inverse": true,
+      "changes": [
+        {
+          "old": "  call put_b1_private105(private_before112,private_status112)",
+          "new": "  ! Test-only witness omits the private restore; every physical and public rollback statement literal.",
+          "count": 1
+        }
+      ],
+      "role": "Test-only actual pending-refusal private-mutation witness; no production artifact or equation changed"
+    },
+    "numerical_effect_on_later_solution_not_inferred": true,
+    "production_bundle_or_original_provider_modified": false
+  },
+  "qualified_scope": "Manufactured34-node initialized shape, accepted warm prefix, three genuine post-B1 refusals, exact complete private/export-owner refusal state and physical/direct-retry preservation; additional actual post-B1 pending-event controls with omitted-restore mutation witness, no field-period or universal private-water/crop claim",
+  "private_post_B1_refusal_contexts": 3
+}
