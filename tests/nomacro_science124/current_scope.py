@@ -88,6 +88,8 @@ def retained_commits():
     # data refs from the preceding owner. Old qualification is inherited by its
     # exact canonical receipt/signature and unchanged prior dependency surface.
     return sorted({BASE, QUALIFIED, "f300667d0a23d00339c7334c04dbec406893ec3a",
+                   "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+                   "820f3192bf5712bc3cfd5863357d44f4910d2daf",
                    "1688d5eed12b2794a6b8f0663a9df221a588fc45",
                    "2a79818fb1241f8a902d020fca3ae282d8c9838c",
                    "9845948760a6f44f1b3a7a934d0ab2f33c42e4ac",
