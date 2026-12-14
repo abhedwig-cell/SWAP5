@@ -44,6 +44,6 @@ def render():
  (" call heat_file('INITIAL_CANOPY_HEAT.bin',.false.)", " call configure_export_model26([0d0,80d0],18d0,EXPORT26_LIQUID,status)\n if(status/=0)error stop 'Explicit liquid export configuration refused'\n call heat_file('INITIAL_CANOPY_HEAT.bin',.false.)\n if(trim(label)=='refuse-pending-export')then\n  call pending_export_control()\n  stop\n endif",1),
  ('  write(unit)a,b,t,inflow,vapor,seq;close(unit)','  write(unit)a,b,t,inflow,vapor,seq\n  call snapshot_export26(unit);close(unit)',1),
  ('contains\n','contains\n'+PENDING,1)]
- out,inverse=transform(body,pairs,'Original accepted N34 warm/post-B1 caller plus actual E26 phase configuration, observational204-byte export owner and separate pre-B1 pending-event refusal; no external restore between managed post-B1 refusal and valid retry')
- inverse.update(parent_fixture=parent,manufactured_shape_nodes=34,not_an_original_field_period=True,complete_semantic_export_owner_observation_bytes=204,pending_control_is_not_a_post_B1_rollback_PASS=True,pending_control_no_fabricated_harvest_reset=True,cross_process_private_heap_equality_claimed=False)
+ out,inverse=transform(body,pairs,'Original accepted N34 warm/post-B1 caller plus actual E26 phase configuration, observational204-byte export owner and actual post-B1 pending-event refusal; no external restore between managed post-B1 refusal and valid retry')
+ inverse.update(parent_fixture=parent,manufactured_shape_nodes=34,not_an_original_field_period=True,complete_semantic_export_owner_observation_bytes=204,pending_control_has_original_B1_before_surface_validation=True,pending_control_no_fabricated_harvest_reset=True,cross_process_private_heap_equality_claimed=False)
  return out,inverse
