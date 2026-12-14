@@ -1,6 +1,6 @@
 # SCIENCE122: original native-state preparation and publication barrier
 
-Status: **Proposed**, not canonically admitted or scientifically qualified.
+Status: **Implemented and qualified within the bounded six-profile warm native/publication domain**. Canonical admission is pending. Broader scientific equivalence remains NOT_QUALIFIED.
 Workstream: RT/TX with VQ preservation. Baseline:
 `ae547e35da99f4f23a89f548e1b381ae525eadc8` on `integration/f-ci-canonical`.
 Previous authority: SCIENCE121 actual final recovery at
