@@ -62,9 +62,11 @@ def read_profile(raw,opt,fixture_sha):
         else:
             assert number==len(prefixes)+1 and len(h)==2
             assert float(values[5])==last
-        physical=book(values,output[0]);assert all(x==0 for x in physical[13:16]) and abs(physical[-1])<=D('1e-9')
-        assert all(abs(D.from_float(float(a))-b)<=D('1e-9') for a,b in zip(output,physical))
-        maximum=max(maximum,abs(physical[-1]))
+        physical=book(values,output[0]);assert all(x==0 for x in physical[13:16]) and physical[-1].copy_abs()<=D('1e-9')
+        with localcontext() as ctx:
+            ctx.prec=100
+            assert all((D.from_float(float(a))-b).copy_abs()<=D('1e-9') for a,b in zip(output,physical))
+        maximum=max(maximum,physical[-1].copy_abs())
         if h[0]=='CASE117':
             if number in exact_temperature:assert float(output[0])==exact_temperature[number]
             cases.append(dict(case=number,status=0,produced=True,temperature=float(output[0]),
@@ -73,7 +75,7 @@ def read_profile(raw,opt,fixture_sha):
             with localcontext() as ctx:
                 ctx.prec=100
                 net+=D.from_float(float(values[7]));final=D.from_float(float(output[9]));cumulative=final-initial-net
-            assert abs(cumulative)<=D('1e-9') and float(output[0])==10.+number/32
+            assert cumulative.copy_abs()<=D('1e-9') and float(output[0])==10.+number/32
             last=float(output[0]);prefixes.append(dict(prefix=number,temperature=last,independent_cumulative_residual_J_cm2=str(cumulative)))
     assert len(cases)==36 and len(prefixes)==16 and last==10.5
     # Discriminating controls use the actual computed temperatures and independent ports.
@@ -85,8 +87,8 @@ def read_profile(raw,opt,fixture_sha):
     for name,n,kw in [('omit-dry-storage-change',1,dict(omit_dry_change=True)),
                       ('omit-complete-material-export',5,dict(omit_material_out=True)),
                       ('omit-original-dry-stock',3,dict(omit_initial_dry=True))]:
-        x,y=samples[n];res=book(x,y[0],**kw)[-1];assert abs(res)>D('1e-9');omission[name]=str(res)
-    x,y=samples[8];wrong=book(x,10.)[-1];assert abs(wrong)>D('1e-9') and float(y[0])!=10.
+        x,y=samples[n];res=book(x,y[0],**kw)[-1];assert res.copy_abs()>D('1e-9');omission[name]=str(res)
+    x,y=samples[8];wrong=book(x,10.)[-1];assert wrong.copy_abs()>D('1e-9') and float(y[0])!=10.
     omission['use-massless-water-temperature-for-finite-tissue']=str(wrong)
     return dict(status='INDEPENDENT_FINITE_TISSUE117_PHYSICAL_STOCK_PORT_PREFIX_AND_REFUSAL_READ_PASS',
        cases=cases,prefixes=prefixes,positive_scenarios=sum(x['produced'] for x in cases),refused_scenarios=sum(not x['produced'] for x in cases),

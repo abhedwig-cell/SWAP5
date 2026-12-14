@@ -52,3 +52,10 @@ general historical equivalence require their own applicable integration contract
 These are not qualified by the standalone component. Manufactured caloric cases
 are explicitly verification data, never original field or calibration evidence.
 No general release or global energy promotion follows from this work.
+
+For specified integrated atmosphere contact H*dt the finite-temperature equation
+is the backward-Euler first-law step. A separate affected caller must verify
+transient relaxation, exact per-step rounded roots and energy prefixes on16/32/64
+subintervals against the independent discrete formula and continuous exponential
+limit. Unchanged finite-water19/24 objects and the already built117 physical
+object are reused; only the additional neutral caller is compiled.
