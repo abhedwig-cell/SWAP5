@@ -5,6 +5,33 @@ Scientific code authority remains SCIENCE120
 `6444c0b8b384a1c456f4114c509284f28c6ed2a8` until a new qualified admission.
 This document records the next work unit, not an implemented or qualified route.
 
+Local progress: the optional121 clock composition preserves the original
+physical duration and checks the exact forward endpoint `t1 == t0 + dt`.
+The original119 subtraction refusal, its unchanged dyadic proof and the
+explicitly changed-duration counterfactual retain their original roles.
+Manufactured121 whole-state prefixes, cold restore, ABA and refusal controls
+have local O0/O2 evidence. These component controls are not an original field
+case or an application publication qualification.
+
+The actual E112 original application also now has local O0/O2 evidence of a
+late thermal refusal followed by an internal retry in the same worker. Actual
+opaque numeric-B1 bytes, managed thermal fields, observed water fields and the
+canopy owner snapshot are equal before/after refusal. The full accepted native
+pair and all 926 thermal frames equal retained original112 output. The existing
+100-digit reader checks each local and fixed-origin complete declared sensible
+energy prefix at the unchanged 1e-9 J/cm2 gate. Deliberately omitting private-B1
+restore changes its actual payload and produces no accepted checkpoint.
+The first O0 negative harness also attempted an invalid accepted-host close
+after the expected worker failure; its original exception is retained and the
+independent reader distinguishes that harness outcome from the physical
+omission evidence. The harness close path has been corrected for later jobs.
+
+This E112 evidence uses its original heat owner and complete active-CDE native
+state. It does not select optional121 as the original application's heat owner,
+does not claim restoration of every original legacy heap, and does not complete
+the proposed new whole-state application/native composition. Windows/Ubuntu
+qualification and composed source admission are still pending.
+
 The primary nonmacro release application is `run_original_project.py` through
 `daily_host.py`, `main.f90` and the original donor worker. The separate FMR
 `project_window` route must not be substituted for that application. Its source
