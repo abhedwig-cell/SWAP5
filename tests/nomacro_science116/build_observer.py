@@ -80,6 +80,7 @@ def build(work,opt,*,native_prepared=False):
         if value.endswith('energy26_temperature.f90'):compile[i]=str(out/'energy26_temperature.f90')
         elif p.name=='selected':compile[i]=str(out if compile[i-1]=='-J' else selected)
         elif p.name=='parent':compile[i]=str(parent)
+        elif p.name in ('swap-obj','ttutil-obj'):compile[i]=str(provider/p.name)
     compiler=Path(shutil.which('gfortran')).resolve() if native_prepared else Path(compile[0])
     compile[0]=link[0]=str(compiler);assert H(compiler.read_bytes())==meta['compiler_sha256']
     q=dict(status='BEFORE_REJECTED_ONLY_OBSERVER_BUILD',actual_source=actor,opt=opt,retained=pin,
