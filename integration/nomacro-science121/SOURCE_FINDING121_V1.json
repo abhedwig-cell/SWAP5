@@ -1,0 +1,352 @@
+{
+  "schema": "SCIENCE121_LOCAL_CLOCK_AND_ACTUAL_B1_INTERNAL_RETRY_SOURCE_FINDING_V1",
+  "baseline": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+  "actual_canonical_branch": "integration/f-ci-canonical",
+  "actual_remote_canonical_rechecked": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+  "custody": {
+    "previous_actual120_recovery": {
+      "data": "c55d4b4d2178f3a9c6beeaa7f5e3df127f4aa363",
+      "ref": "refs/heads/codex/nomacro-science120-final-recovery-data-v1",
+      "path": "integration/nomacro-science120/ACTUAL_FINAL_RECOVERY_V1.json",
+      "blob": "23ee40d2c4d773bba4bb33a29778d752eeda5152",
+      "bytes": 13843,
+      "sha256": "3d2fb69d5570a4bcc04e7a0f5129b7296d0427978101cf042c36fa2dee86038f",
+      "actual_code_M": "6444c0b8b384a1c456f4114c509284f28c6ed2a8",
+      "actual_metadata_M": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+      "storage_audit": {
+        "path": "integration/nomacro-science120/STORAGE/FINISHED_LOCAL_COPIES_AUDIT_V1.zip",
+        "blob": "2a8fcb8c851077d6b9f3756e3025af9e310f0b16",
+        "bytes": 41804,
+        "sha256": "9a26d51a72e57765018e52cf8199140944f0030c3d28c5a0a02c10b8dd57151a",
+        "location": "Same retained commit as this record",
+        "role": "STORAGE_ONLY_NO_SCIENTIFIC_PROMOTION"
+      },
+      "root_task_active": true,
+      "root_goal_complete": false
+    },
+    "original_clock_refusal121": {
+      "data": "cd0f3132c536f37d04ff8f5c9de2dff9aa5b6d18",
+      "ref": "refs/heads/codex/nomacro-science121-original-clock-data-v1",
+      "path": "integration/nomacro-science121/RAW/SCIENCE121_ORIGINAL_ABSOLUTE_CLOCK_DT_CONTRACT_REFUSAL_V1.zip",
+      "blob": "e13159adc0bf67c15d2e011d4adc8011f6a5add9",
+      "bytes": 387500,
+      "sha256": "26dfa0af9c3a26de207e0283eaba7befdb282a85592f1ca89b0e5c84394a7c6d",
+      "logical_files": 28,
+      "original_application_models": 0,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_and_independent_clock_bytes_read_back": true
+    },
+    "forward_clock121": {
+      "data": "d9d2d6a7999f0c76c9876118483451fc353cbcd0",
+      "ref": "refs/heads/codex/nomacro-science121-forward-clock-data-v1",
+      "path": "integration/nomacro-science121/RAW/SCIENCE121_OPTIONAL_EXACT_FORWARD_CLOCK_COMPONENT_PROOF_V1.zip",
+      "blob": "376bd89827162e55d545146557b5886c3cb1fa0e",
+      "bytes": 582050,
+      "sha256": "8ce7ce472a06104822213e24e00f6310b0328f752e206b3759ad83e62e84bbec",
+      "logical_files": 78,
+      "all_Git_member_bytes_and_independent_energy_read_back": true,
+      "original_application_models": 0,
+      "whole_SWAP_energy_qualified": false
+    },
+    "local_state121": {
+      "data": "44d55bc9095bb0b4e20eb02a3a30cc7d77648912",
+      "ref": "refs/heads/codex/nomacro-science121-local-state-data-v1",
+      "path": "integration/nomacro-science121/RAW/SCIENCE121_LOCAL_ACTUAL_JOINT_STATE_COLD_ATOMIC_REFUSAL_AND_PREFIX_ENERGY_V1.zip",
+      "blob": "a18f9284f7dc237ca916521673d29fa53cb2e74c",
+      "bytes": 655337,
+      "sha256": "45cf42c249ddbd92a6551af2f6339ffcaf475a6ad11fae4494ac8b11bef5a09f",
+      "logical_files": 415,
+      "thermal_prefixes": 24,
+      "directed_cold_refusals": 48,
+      "directed_cold_accepted": 8,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_bytes_and_independent_physical_read_back": true
+    },
+    "internal_application121": {
+      "data": "5b400edb6bf0a95b3730e503edc466c7de8972b5",
+      "ref": "refs/heads/codex/nomacro-science121-internal-application-data-v1",
+      "path": "integration/nomacro-science121/RAW/SCIENCE121_LOCAL_ACTUAL_SAME_WORKER_B1_INTERNAL_ROLLBACK_RETRY_NATIVE_AND_PREFIX_ENERGY_V1.zip",
+      "blob": "7b5b4106dcde598affb2b8fbf0639cf4b693c88c",
+      "bytes": 8329483,
+      "sha256": "e8f8e8cde92f8c1c8990e19799432eebedf568df2b9097260f7c44bdf3024f37",
+      "logical_files": 229,
+      "thermal_prefixes": 926,
+      "actual_internal_thermal_refusals": 2,
+      "actual_omitted_private_restore_controls": 2,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_bytes_read_back": true,
+      "all_scientific_input_images_identical_to_independent_physical_reread": true
+    },
+    "native121": {
+      "data": "f29dc25de6fbecb66b7649d9a8abfd0dd40173b5",
+      "ref": "refs/heads/codex/nomacro-science121-native-data-v1",
+      "path": "integration/nomacro-science121/RAW/SCIENCE121_NATIVE_ORIGINAL_HTTP_JOINT_STATE_COLD_ATOMIC_REFUSAL_AND_FULL_PREFIX_ENERGY_V1.zip",
+      "blob": "9e9c4cd75fc4cfd1faf5904d0f38c2f587dd0a24",
+      "bytes": 23686013,
+      "sha256": "d8a710164825ac37ae26ec74cf7920bc4ce1afb799bc1ef192c3deafd2f8a55a",
+      "logical_files": 44,
+      "component_thermal_prefixes": 48,
+      "application_thermal_prefixes": 1856,
+      "actual_internal_thermal_refusals": 4,
+      "actual_omitted_private_restore_controls": 4,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    }
+  },
+  "local_actual_original_worker": {
+    "status": "INDEPENDENT_ACTUAL_SAME_WORKER_B1_ROLLBACK_RETRY_FULL_NATIVE_AND_COMPLETE_DECLARED_PREFIX_ENERGY_PASS",
+    "actual_reader_source": "39a9c4265acd3be34826f8e4c50fa71934de50ea",
+    "contexts": {
+      "O0": {
+        "actual_same_worker_refusal_status": 2006,
+        "direct_retry_status": 0,
+        "actual_owned_rollback_images": {
+          "B1": {
+            "bytes": 320392,
+            "sha256": "931fbffb316cb6c216bf5714e77d46db9033d6fa20655bfa3ecc1ac52958266f",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          },
+          "THERMAL": {
+            "bytes": 844,
+            "sha256": "0b6eecff2ed1e243834aebd19a2abd8b80d02d3ea929f9df62f5eb8e5488984b"
+          },
+          "WATER": {
+            "bytes": 1392,
+            "sha256": "49029cc7f1e060a177b184dd44d19a0202419ab6d1ccab7a138d66ccf68d4328"
+          },
+          "CANOPY": {
+            "bytes": 204,
+            "sha256": "4177e8ee12eaf8670fdcec40ac3f450ebd846cd3eb98449dc2ae04634872e082"
+          }
+        },
+        "full_native_equal_original": {
+          "result.end": {
+            "bytes": 1340,
+            "sha256": "6def9637cf14088ed929cdecfdf9b3a944ca540125ad743c27eb7aa0dfe5e3f4"
+          },
+          "macro.bin": {
+            "bytes": 1466360,
+            "sha256": "55baf71e990ac5e15faf8aaea71634682dcdcb788ce14246a33f1f06867a5598"
+          }
+        },
+        "actual_original_thermal_frames_unchanged": 463,
+        "energy": {
+          "prefix111": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 463,
+            "thermal_prefixes": 463,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          },
+          "completed_liquid_export_events": 0,
+          "independent_external_liquid_export_J_cm2": "0",
+          "initial_and_final_native_water_heat_checked": true,
+          "frames": 463,
+          "initial_complete_sensible_heat_J_cm2": "6493.180227993721775142662867367966526268082522160804384852137405597452623329383654435712364762126930",
+          "final_complete_sensible_heat_J_cm2": "6484.963097908529757424112009137507103680572558753021129498864518746521600916313266186458203738015609",
+          "endpoint_heat_change_J_cm2": "-8.217130085192017718550858230459422587509963407783255353272886850931022413070388249254161024111321",
+          "summed_actual_external_heat_J_cm2": "-8.217130085173000980457207967021253555084315361214880411357039685696519545512533546209802620568112027",
+          "period_energy_residual_J_cm2": "-1.9016738093650263438169032425648046568374941915847165234502867557854703044358403543208973E-11",
+          "fixed_period_gate_J_cm2": "1e-9",
+          "maximum_accepted_interface_heat_jump_J_cm2": "0",
+          "all_material_and_geometry_coefficients_constant": true,
+          "precision_digits": 100,
+          "reported_residual_used_as_closing_term": false
+        },
+        "local": {
+          "stored_canopy_frames": 463,
+          "filling_canopy_frames": 9,
+          "draining_canopy_frames": 0,
+          "initial_canopy_temperature": 18.0,
+          "final_canopy_temperature": 13.391731865983811,
+          "actual_positive_root_frames": 463,
+          "actual_wet_frames": 463,
+          "actual_below_original_small_frames": 0,
+          "actual_at_or_above_original_small_frames": 463,
+          "maximum_absolute_residuals": {
+            "soil": "1.08626361240597606227959636286842966109102080445323087479875337867123163320271080887269994339661000E-12",
+            "skin": "5.70058624970314001842628664627341976495617394413304183219985937938677154236693596828959E-14",
+            "leaf": "4.149963440672598639547600050841218222243646139835123633867219022615606532286826668621E-16",
+            "whole": "1.088093059638091273461312022752849171387196815137558011808545774680850873152162502574791387E-12",
+            "root_mass": "1.27054942088145050860248375101946294307708740234375E-20"
+          },
+          "precision_digits": 100,
+          "whole_external_inventory_reassembled": true
+        },
+        "negative": {
+          "actual_B1_payload_changed": true,
+          "no_accepted_checkpoint": true,
+          "post_control_harness_close_failure_preserved": true,
+          "before": {
+            "bytes": 320392,
+            "sha256": "666115c3db7b969d0aef16fe1e05015dfb6ec42d84dab53a876aa1a5c4ddc35d",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          },
+          "after": {
+            "bytes": 320392,
+            "sha256": "91305c465ea66cab2c701ab2fdce6c57c3deb8af5e5d2107ed2289005ef97eea",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          }
+        }
+      },
+      "O2": {
+        "actual_same_worker_refusal_status": 2006,
+        "direct_retry_status": 0,
+        "actual_owned_rollback_images": {
+          "B1": {
+            "bytes": 320392,
+            "sha256": "b86147742728891655a42bce49c4ab4ca3798ed444d953dabd0b7d59ad7c7a2b",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          },
+          "THERMAL": {
+            "bytes": 844,
+            "sha256": "0b6eecff2ed1e243834aebd19a2abd8b80d02d3ea929f9df62f5eb8e5488984b"
+          },
+          "WATER": {
+            "bytes": 1392,
+            "sha256": "49029cc7f1e060a177b184dd44d19a0202419ab6d1ccab7a138d66ccf68d4328"
+          },
+          "CANOPY": {
+            "bytes": 204,
+            "sha256": "4177e8ee12eaf8670fdcec40ac3f450ebd846cd3eb98449dc2ae04634872e082"
+          }
+        },
+        "full_native_equal_original": {
+          "result.end": {
+            "bytes": 1340,
+            "sha256": "6def9637cf14088ed929cdecfdf9b3a944ca540125ad743c27eb7aa0dfe5e3f4"
+          },
+          "macro.bin": {
+            "bytes": 1466360,
+            "sha256": "55baf71e990ac5e15faf8aaea71634682dcdcb788ce14246a33f1f06867a5598"
+          }
+        },
+        "actual_original_thermal_frames_unchanged": 463,
+        "energy": {
+          "prefix111": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 463,
+            "thermal_prefixes": 463,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          },
+          "completed_liquid_export_events": 0,
+          "independent_external_liquid_export_J_cm2": "0",
+          "initial_and_final_native_water_heat_checked": true,
+          "frames": 463,
+          "initial_complete_sensible_heat_J_cm2": "6493.180227993721775142662867367966526268082522160804384852137405597452623329383654435712364762126930",
+          "final_complete_sensible_heat_J_cm2": "6484.963097908529757424112009137507103680572558753021129498864518746521600916313266186458203738015609",
+          "endpoint_heat_change_J_cm2": "-8.217130085192017718550858230459422587509963407783255353272886850931022413070388249254161024111321",
+          "summed_actual_external_heat_J_cm2": "-8.217130085173000980457207967021253555084315361214880411357039685696519545512533546209802620568112027",
+          "period_energy_residual_J_cm2": "-1.9016738093650263438169032425648046568374941915847165234502867557854703044358403543208973E-11",
+          "fixed_period_gate_J_cm2": "1e-9",
+          "maximum_accepted_interface_heat_jump_J_cm2": "0",
+          "all_material_and_geometry_coefficients_constant": true,
+          "precision_digits": 100,
+          "reported_residual_used_as_closing_term": false
+        },
+        "local": {
+          "stored_canopy_frames": 463,
+          "filling_canopy_frames": 9,
+          "draining_canopy_frames": 0,
+          "initial_canopy_temperature": 18.0,
+          "final_canopy_temperature": 13.391731865983811,
+          "actual_positive_root_frames": 463,
+          "actual_wet_frames": 463,
+          "actual_below_original_small_frames": 0,
+          "actual_at_or_above_original_small_frames": 463,
+          "maximum_absolute_residuals": {
+            "soil": "1.08626361240597606227959636286842966109102080445323087479875337867123163320271080887269994339661000E-12",
+            "skin": "5.70058624970314001842628664627341976495617394413304183219985937938677154236693596828959E-14",
+            "leaf": "4.149963440672598639547600050841218222243646139835123633867219022615606532286826668621E-16",
+            "whole": "1.088093059638091273461312022752849171387196815137558011808545774680850873152162502574791387E-12",
+            "root_mass": "1.27054942088145050860248375101946294307708740234375E-20"
+          },
+          "precision_digits": 100,
+          "whole_external_inventory_reassembled": true
+        },
+        "negative": {
+          "actual_B1_payload_changed": true,
+          "no_accepted_checkpoint": true,
+          "post_control_harness_close_failure_preserved": false,
+          "before": {
+            "bytes": 320392,
+            "sha256": "21814d2bd9d83169bf603702a6ec06f7025a6dae59626e2948ce129744d62c19",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          },
+          "after": {
+            "bytes": 320392,
+            "sha256": "91305c465ea66cab2c701ab2fdce6c57c3deb8af5e5d2107ed2289005ef97eea",
+            "generation": 1,
+            "nodes": 34,
+            "source_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+            "opaque_checksum_valid": true
+          }
+        }
+      }
+    },
+    "thermal_prefixes": 926,
+    "actual_internal_thermal_refusals": 2,
+    "actual_omitted_private_restore_controls": 2,
+    "accepted_changed_suffix_days": 2,
+    "original_full_periods_reexecuted": 0,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "all_legacy_private_heap_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "joint121_original_application_owner_selected": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "excluded_pair_actual_selections": 0,
+    "root_task_active": true
+  },
+  "component_state_thermal_prefixes": 24,
+  "component_state_directed_cold_refusals": 48,
+  "component_state_manufactured_codec_acceptances": 8,
+  "new_forward_clock_exact_refusals": 2,
+  "original_subtraction_refusals_preserved": 2,
+  "original_dt_replaced_by_subtraction": false,
+  "default_B1_or_any_existing_compile_input_modified": false,
+  "joint121_original_application_owner_selected": false,
+  "all_legacy_private_heap_qualified": false,
+  "native_four_profile_qualification": "ORIGINAL_HTTP_AND_ACTUAL_NATIVE_BYTES_INDEPENDENTLY_READ_PASS",
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true,
+  "excluded_pair_actual_selections": 0,
+  "native_actual_source": "a6d2d7f2458178578c4a43a6831478bda690163a",
+  "native_actual_run": 49302788499,
+  "six_profile_counts": {
+    "component_state_thermal_prefixes": 72,
+    "component_directed_cold_refusals": 144,
+    "component_manufactured_codec_acceptances": 24,
+    "actual_original_application_thermal_prefixes": 2782,
+    "actual_same_worker_refusals": 6,
+    "actual_same_worker_direct_retries": 6,
+    "actual_omitted_private_restore_controls": 6,
+    "actual_full_native_pairs_equal_original": 6
+  }
+}

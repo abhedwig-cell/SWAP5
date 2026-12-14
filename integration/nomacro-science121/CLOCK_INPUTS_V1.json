@@ -1,0 +1,85 @@
+{
+  "schema": "SCIENCE121_ORIGINAL_ABSOLUTE_CLOCK_INTERFACE_PROBE_V1",
+  "role": "Manufactured two-cell material/stock fixture; actual retained original clock and duration; not an original field case",
+  "original_clock_witness": {
+    "status": "ACTUAL_RETAINED_ORIGINAL_DONOR_MATRIX_FACE_OBSERVATION_AND_EMITTER_BYTES_READ",
+    "retained_source": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+    "path": "research/hybrid-water01/thermal-carriers-windows-20261111.tar.xz",
+    "bytes": 62288564,
+    "sha256": "2e0c3fbc5efd12c20242004bbe1a7298659b2bf1cd69df417465535b555a8d68",
+    "members": [
+      {
+        "member": "phase-0/grass-O0/window-2-to-4/original/original-thermal-carriers.txt",
+        "bytes": 2302248,
+        "sha256": "5f9b3a92ce38c546c46edd6cec1f16966c58cf8a4cf2e6066ecf8a3de25973c5",
+        "actual_first_step": [
+          "CARRIER_STEP",
+          "29222.000000000000",
+          "4.0000000000000001E-002",
+          "113",
+          "0"
+        ],
+        "actual_first_node": [
+          "CARRIER_NODE",
+          "1",
+          "1.0000000000000000",
+          "1.0000000000000000",
+          "0.33431999411966901",
+          "0.34047504512609644",
+          "0.0000000000000000",
+          "-0.45116775167980999",
+          "-0.29714590485465958",
+          "1.4557166446450308E-004",
+          "0.0000000000000000",
+          "-0.0000000000000000",
+          "0.0000000000000000",
+          "0.0000000000000000",
+          "0.50569022183292778",
+          "-2.4391788191976622"
+        ]
+      },
+      {
+        "member": "phase-0/grass-O0/temperature.f90",
+        "bytes": 34988,
+        "sha256": "da4fb66573d7e03d9fdabc4dffcc0719e897e1488422bca13496e8881cefa3bf",
+        "role": "Original physical temperature statements with identified read-only observation blocks"
+      }
+    ],
+    "new_source_or_model_executions": 0,
+    "original_qualification_role_preserved": true
+  },
+  "clock": 29222.0,
+  "original_physical_duration": 0.04,
+  "rounded_endpoint": 29222.04,
+  "subtracted_counterfactual_duration": 0.040000000000873115,
+  "clock_identity": "9785950225d8693ba732393a78057ecedd11cf7ef762b07d6652c806d4fd5112",
+  "manufactured_fixture_source": "bdc267913758c9cc1c7feca72119239d2581752a",
+  "manufactured_fixture_path": "tests/nomacro_science120/STATE_FIXTURE120_V1.json",
+  "request_builder_exact_copy": {
+    "source": "bdc267913758c9cc1c7feca72119239d2581752a",
+    "path": "tests/nomacro_science120/state_driver.f90",
+    "substring": "make_request",
+    "sha256": "0b3f5972b1a7f3b61efba4af6cee9286909f3f3a1e937911b35b9e9d8b37dd06"
+  },
+  "cases": [
+    {
+      "index": 1,
+      "role": "Exact dyadic duration control",
+      "expected_status": 0
+    },
+    {
+      "index": 2,
+      "role": "Actual original forward clock map and unchanged physical duration; current119 exact subtraction contract refusal",
+      "expected_status": 11901
+    },
+    {
+      "index": 3,
+      "role": "Subtracted-duration counterfactual only; changes original physical duration and is not an application workaround",
+      "expected_status": 0
+    }
+  ],
+  "accepted_application_periods": 0,
+  "original_periods_reexecuted": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
