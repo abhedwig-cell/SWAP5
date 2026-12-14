@@ -10,7 +10,7 @@ from app.soil_energy112.backend import validate
 from app.soil_energy24.render_original import transform
 from app.soil_energy112.bridge_source import render as selected_bridge
 
-def main(build,provider,out):
+def main(build,provider,out,native_cache=None):
  assert out.is_dir() and not any(out.iterdir());actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');a=json.loads((build/'literal/BUILD.json').read_bytes());b=json.loads((build/'selected/BUILD.json').read_bytes());assert a['sources']==b['sources'] and a['compiler_sha256']==b['compiler_sha256'];validate(build/'selected',b['private_B1_rollback']);fc=pathlib.Path(shutil.which('gfortran')).resolve();assert H(fc.read_bytes())==b['compiler_sha256'];opt=b['optimization'];flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all'];legacy=provider/'swap-obj';tt=provider/'ttutil-obj'
  r=dict(status='BEFORE_CURRENT_PUBLIC112_N34_PRIVATE_AND_COMPLETE_EXPORT_OWNER_ROLLBACK',actual_source=actor,actual_public_bundle_sources={k:v['actual_source'] for k,v in [('literal',a),('selected',b)]},actual_public_BUILD_sha256={k:H((build/k/'BUILD.json').read_bytes()) for k in ['literal','selected']},optimization=opt,compiler_sha256=H(fc.read_bytes()),neutral_caller_compiles=0,observer_bridge_compiles=0,actual_links=0,thermal_driver_processes=0,production_component_compiles=0,original_periods_reexecuted=0,excluded_pair_actual_selections=0,whole_SWAP_energy_qualified=False,historical_scientific_equivalence='NOT_QUALIFIED',events=[],contexts={},pending_contexts={},cross_process_private_heap_equality_claimed=False)
  def save():(out/'ROLLBACK112.json').write_text(json.dumps(r,indent=2)+'\n')
@@ -21,8 +21,12 @@ def main(build,provider,out):
   if q.returncode:raise RuntimeError(label+': '+q.stdout.decode(errors='replace')[-1000:]+'\n'+q.stderr.decode(errors='replace')[-2400:])
  save()
  try:
-  pin=json.loads((R/'integration/nomacro-science108/CURRENT_CUSTODY_V1.json').read_bytes())['local108'];old=RetainedArchive(pin);prefix='audit/rollback-'+opt+'-v1/';original_report=json.loads(old.read(prefix+'ROLLBACK108.json'));assert original_report['compiler_sha256']==b['compiler_sha256'] and original_report['optimization']==opt
-  original_body=old.read(prefix+'driver.f90');assert original_body==old_driver()[0];old_object=old.read(prefix+'old.o');(out/'original108-old.o').write_bytes(old_object);r['actual_old_compiled_caller']=dict(custody=pin,logical=prefix+'old.o',sha256=H(old_object),compiler_sha256=original_report['compiler_sha256'],original_actual_source=original_report['actual_source'],original_driver_sha256=H(original_body),actual_old_object_reused_without_recompilation=True);save()
+  if native_cache is None:
+   pin=json.loads((R/'integration/nomacro-science108/CURRENT_CUSTODY_V1.json').read_bytes())['local108'];old=RetainedArchive(pin);prefix='audit/rollback-'+opt+'-v1/';read=lambda name:old.read(prefix+name);logical=prefix+'old.o'
+  else:
+   prepared=json.loads((native_cache/'PREPARED112.json').read_bytes());host=prepared['native_survey'];pin=host['pins']['native108_host'];read=lambda name:(native_cache/'oldcallers'/opt/name).read_bytes();logical=opt+'/rollback/old.o';assert H(read('old.o'))==host['contexts'][opt]['old_compiled_caller_sha256']
+  original_report=json.loads(read('ROLLBACK108.json'));assert original_report['compiler_sha256']==b['compiler_sha256'] and original_report['optimization']==opt
+  original_body=read('driver.f90');assert original_body==old_driver()[0];old_object=read('old.o');(out/'original108-old.o').write_bytes(old_object);r['actual_old_compiled_caller']=dict(custody=pin,logical=logical,sha256=H(old_object),compiler_sha256=original_report['compiler_sha256'],original_actual_source=original_report['actual_source'],original_driver_sha256=H(original_body),actual_old_object_reused_without_recompilation=True);save()
   body,inverse=render();caller=out/'driver112.f90';caller.write_bytes(body);r['driver_inverse']=inverse;save()
   for name,defs,route in [('extended',[],'literal'),('private',['-DPRIVATE105'],'selected')]:execute([fc,*flags,'-cpp',*defs,'-I',build/route,'-I',legacy,'-I',tt,'-J',out,'-c',caller,'-o',out/(name+'.o')],out,'caller-'+name,'neutral_caller_compiles')
   original=sorted(legacy.glob('*.o'));nm=fc.with_name('nm.exe' if os.name=='nt' else 'nm');q=subprocess.run([nm,'-A','--defined-only',*map(str,original)],capture_output=True,check=True,timeout=30);(out/'PROVIDER_SYMBOLS112.txt').write_bytes(q.stdout);mains={line.rsplit(':',1)[0] for line in q.stdout.decode(errors='replace').splitlines() if re.search(r'\s[Tt]\s+main$',line)};assert len(mains)==1;original=[p for p in original if str(p) not in mains and p.name not in ['temperature.o','meteo.o','MOD_meteo.o']]

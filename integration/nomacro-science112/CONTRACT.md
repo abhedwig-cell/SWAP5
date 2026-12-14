@@ -24,7 +24,7 @@ change the selected E26 numerical policy or call this a physical B1 correction.
 Current E26 Fortran dependencies are literal to the original accepted producer.
 Inherited science is valid only where actual source/compiler/flags/ABI/input
 identity matches. In particular current local compiler16.2 is not original
-native GNU12.2: record that mismatch and select only the affected current local
+native GNU15.2: record that mismatch and select only the affected current local
 composition tests. Reuse actual current108 local literal parents/components
 only after checking their complete compiler, generated-source and object binding.
 
@@ -56,3 +56,5 @@ Root work remains active after the batch.
 Independent control preparation uses the original native heat read, which advances the export epoch by its existing contract. Preserve those actual epochs. Demand full204-byte export-owner equality before/after each managed refusal; compare full private B1/direct-retry and physical results within the same process, without claiming identical export epochs across distinct independent preparation branches. The actual old compiled caller has only its original44-byte inventory view; the new caller separately observes all204 export-owner bytes. No scientific bound or accepted state rule is relaxed.
 
 Source inspection before any pending-driver execution shows the original B1 call at the start of thermal_trial, before surface/owner validation. Therefore the pending-harvest refusal is an additional actual post-B1 path. Require a test-only omitted-private-restore bridge witness with actual private-byte mutation, while production private/export/public refusal state stays unchanged. The earlier source-only provisional pre-B1 classification is retained as a development correction, not an observed model role. No original/production artifact or physical equation changes for this observer.
+
+Native reuse survey (actual original Git bytes, no execution) finds the original E26 and current108 host compilers match15.2 on Windows/Ubuntu, but23 donor object hashes and the ttutil library differ on every host/optimization. Literal24 physical source maps match; this does not establish full compiled-route identity. Reuse exact current108 providers/parents/components and old compiled callers after full source/compiler/object checks. Execute only the affected current E26 literal/selected paired calendars and private probes; do not relabel or rerun original old-producer periods. The earlier prospective12.2 compiler label was a source-only clerical error, corrected using actual original BUILD identities. Local16.2 remains distinct. No scientific result changes.

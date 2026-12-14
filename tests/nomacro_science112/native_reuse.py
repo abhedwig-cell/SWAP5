@@ -2,7 +2,7 @@
 import io,json,os,pathlib,shutil,zipfile
 from tests.nomacro_science71.git_bytes import RetainedArchive,H,blobs,git
 from tests.nomacro_science111.original import original
-from app.soil_energy26.original_project import preflight
+from app.soil_energy26.original_project import preflight,inputs
 
 HOSTS={'Ubuntu':('16689638676',{'O0':'16193362740','O2':'16192359869'}),'Windows':('16690730579',{'O0':'16194501302','O2':'16193976900'})}
 R=pathlib.Path(__file__).resolve().parents[2]
@@ -28,7 +28,7 @@ def survey(host):
   for n,sha in parent['binding']['inputs'].items():assert H(z.read('inputs/case/'+n))==sha
   for calendar in ['application','later-harvest']:
    def read(name):return e.read(calendar+'/case/'+name)
-   switches=__import__('app.soil_energy08.original_project',fromlist=['inputs']).inputs.switches(read('swap.swp').decode('cp1252'));assert switches['SWMACRO']==0 and switches['SWBOTB']==6 and switches.get('SWTILL',0)==0
+   switches=inputs.switches(read('swap.swp').decode('cp1252'));assert switches['SWMACRO']==0 and switches['SWBOTB']==6 and switches.get('SWTILL',0)==0
   caller=json.loads(z.read(opt+'/rollback/ROLLBACK108.json'));assert caller['compiler_sha256']==a['compiler_sha256'] and caller['optimization']==opt
   q['contexts'][opt]=dict(compiler_sha256=a['compiler_sha256'],compiler=prior['compiler'],optimization=opt,current_native108_build_source=a['actual_source'],source_dependencies_checked=len(expected),old_E26_provider_object_differences=differences,ttutil_library_equal=prior['ttutil_library']==orig['ttutil_library'],all_original_literal_periods_inheritable_without_current_execution=not differences and prior['ttutil_library']==orig['ttutil_library'],decision='Select affected current paired E26 full/cold/private routes; retain original E26 periods and books under original identity without rerun or relabelling',old_compiled_caller_sha256=H(z.read(opt+'/rollback/old.o')))
  q['status']='NATIVE112_ORIGINAL_PROVIDER_SOURCE_COMPILER_INPUT_AND_REUSE_SURVEY_PASS_NO_EXECUTION';return q
