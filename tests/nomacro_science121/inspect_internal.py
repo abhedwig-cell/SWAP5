@@ -24,9 +24,9 @@ def opaque(body):
  assert value==h[12]
  return dict(bytes=len(body),sha256=H(body),generation=h[1],nodes=h[3],source_member_sha256=B1_SOURCE,opaque_checksum_valid=True)
 
-def inspect(work,raw,negative,output,original_read=None):
+def inspect(work,raw,negative,output,original_read=None,material_binding=None,resolve_checkpoint=Path):
  assert not git('status','--porcelain') and not output.exists();actor=git('rev-parse','HEAD').decode().strip()
- cache=work/'science121-retained-energy112-cache-v1';material=json.loads((cache/'MATERIALIZATION116.json').read_bytes());archive=None if original_read else Archive(material['retained']);read_original=original_read or archive.read;local,_,_=local_reader();contexts={}
+ cache=work/'science121-retained-energy112-cache-v1';material=material_binding if material_binding is not None else json.loads((cache/'MATERIALIZATION116.json').read_bytes());archive=None if original_read else Archive(material['retained']);read_original=original_read or archive.read;local,_,_=local_reader();contexts={}
  for opt in ['O0','O2']:
   base=raw/('retry-'+opt);q=json.loads((base/'INTERNAL_APPLICATION121.json').read_bytes());assert q['status']=='ACTUAL_SAME_WORKER_B1_INTERNAL_ROLLBACK_DIRECT_RETRY_AND_FULL_NATIVE_EQUAL_RETAINED_ORIGINAL'
   assert q['worker_pid_unchanged'] and not q['original_legacy_worker_replaced'] and q['real_worker_children']==1 and q['accepted_suffix_days']==1
@@ -38,7 +38,7 @@ def inspect(work,raw,negative,output,original_read=None):
    images[kind]=opaque(a) if kind=='B1' else dict(bytes=len(a),sha256=H(a))
    assert q['actual_owned_images'][kind]['before_sha256']==q['actual_owned_images'][kind]['after_sha256']==H(a)
   assert images['THERMAL']['bytes']==(3*34+2)*8+12
-  checkpoint=Path(q['accepted_checkpoint']);teacher=read_original(q['teacher']['logical']);assert len(teacher)==q['teacher']['bytes'] and H(teacher)==q['teacher']['sha256']
+  checkpoint=resolve_checkpoint(q['accepted_checkpoint']);teacher=read_original(q['teacher']['logical']);assert len(teacher)==q['teacher']['bytes'] and H(teacher)==q['teacher']['sha256']
   members={}
   with zipfile.ZipFile(checkpoint) as a,zipfile.ZipFile(io.BytesIO(teacher)) as b:
    for name in ['result.end','macro.bin']:
