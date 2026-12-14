@@ -74,7 +74,7 @@ def run(work, raw, opt, mode):
     try:
         with contextlib.ExitStack() as stack:
             runner = NativeFaultControl122(stack, host.executable(bundle, 'energy26-donor'),
-                kernels / f'products/{opt}/day-abort116.exe', case, root / 'application',
+                kernels / f'products/{opt}' / ('day-abort116.exe' if os.name == 'nt' else 'day-abort116'), case, root / 'application',
                 project, binding, [AcceptedOrigin116(origin, 1, binding)], record, forcing)
             runner.control_mode = mode
             runner.control_used = False

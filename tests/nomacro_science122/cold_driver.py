@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import time
 import traceback
@@ -49,7 +50,7 @@ def run(work, raw, original_read=None):
         try:
             with contextlib.ExitStack() as stack:
                 runner = JointNativeHost122(stack, host.executable(cache / opt / 'selected', 'energy26-donor'),
-                    kernels / f'products/{opt}/day-abort116.exe', cache / 'application/case', root,
+                    kernels / f'products/{opt}' / ('day-abort116.exe' if os.name == 'nt' else 'day-abort116'), cache / 'application/case', root,
                     project, binding, [AcceptedOrigin116(origin, 2, binding)], protocol['observations'][opt],
                     cache / 'application/energy26.dat')
                 before = runner.host.snapshot(1)
