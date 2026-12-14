@@ -3,11 +3,12 @@ import argparse,io,json,subprocess,zipfile
 from pathlib import Path
 from tests.nomacro_science71.git_bytes import git,H,RetainedArchive
 from tests.nomacro_science117.fresh_native import inspect
+from tests.nomacro_science112.inspect import same
 R=Path(__file__).resolve().parents[2]
 
 def retain(http,output):
     assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
-    ref='refs/heads/codex/nomacro-science117-native-data-v1';assert not git('for-each-ref','--format=%(refname)',ref)
+    ref='refs/heads/codex/nomacro-science117-native-data-v2';assert not git('for-each-ref','--format=%(refname)',ref)
     independent=json.loads((http/'INDEPENDENT_NATIVE117.json').read_bytes())
     assert independent['status']=='INDEPENDENT_ORIGINAL_NATIVE117_FOUR_PROFILES_FINITE_TISSUE_ENERGY_AND_REFINEMENT_PASS'
     assert independent['actual_positive_scenarios']==40 and independent['actual_refused_scenarios']==104 and independent['actual_thermal_prefixes']==512
@@ -43,7 +44,7 @@ def retain(http,output):
     for row in independent['original_custody']['original_HTTPs']:
         b=a.read('original-http/'+str(row['artifact'])+'.zip');assert H(b)==row['sha256'];z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None
         host='Windows' if 'windows' in row['name'] else 'Ubuntu'
-        assert inspect(z.read,independent['original_custody']['actual_source'],host)==independent['hosts'][host]
+        assert same(inspect(z.read,independent['original_custody']['actual_source'],host),independent['hosts'][host])
     pin['all_actual_Git_original_HTTP_and_reused_input_member_bytes_read_back']=True
     output.write_text(json.dumps(pin,indent=2)+'\n');g('push','origin',ref+':'+ref);print(json.dumps(pin));return pin
 
