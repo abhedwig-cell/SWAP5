@@ -42,6 +42,13 @@ def inspect(work,raw):
         assert retry['recovery_receipt']['kernel_before']==retry['recovery_receipt']['kernel_after']==clean['before']
         assert retry['retry_receipt']==clean['receipt'] and retry['kernel_pid']==retry['recovery_receipt']['kernel_pid']
         assert retry['rejected_worker_pid']!=retry['recovery_receipt']['replacement_worker_pid']
+        omitted=json.loads((raw/f'OMITTED_RESTORE_{opt}116.json').read_bytes())
+        assert omitted['status']=='ACTUAL_OMITTED_NATIVE_RESTORE_REJECTED_BEFORE_COMMIT_KERNEL_UNCHANGED'
+        assert omitted['kernel_before']==omitted['kernel_after']==clean['before']
+        assert omitted['accepted_suffix_days']==0 and omitted['accepted_origin_sha256']==H(initial.read_bytes())
+        assert H(Path(omitted['omission']['held']).read_bytes())==omitted['omission']['sha256']
+        assert not Path(omitted['omission']['original']).exists()
+        assert 'subsequent_step_refused' in omitted
         energy=prefix_audit(retry_dir,initial,final)
         leaf=local(retry_dir,initial_temperature=native_state(initial)[1])
         assert energy==prefix_audit(clean_dir,initial,Path(clean['accepted_checkpoint']))
@@ -49,7 +56,8 @@ def inspect(work,raw):
         actual=list(frames(retry_dir/'energy08-trace.txt'))
         assert actual and actual==[f for f in original_frames if actual[0][0]<=f[0]<=actual[-1][0]]
         q['contexts'][opt]=dict(native=native,physical_trace_sha256=physical,energy=energy,local=leaf,
-                               thermal_refusal=2006,same_kernel=True,fresh_worker=True,unchanged_original112_thermal_frames=len(actual))
+                               thermal_refusal=2006,same_kernel=True,fresh_worker=True,unchanged_original112_thermal_frames=len(actual),
+                               omitted_native_restore_refused_before_commit=True)
     q.update(status='INDEPENDENT_REAL_WARM_CDE_ABORT_RECOVERY_ENERGY_NATIVE_AND_ORIGINAL112_BYTE_PRESERVATION_PASS')
     (raw/'INDEPENDENT_RECOVERY116.json').write_text(json.dumps(q,indent=2)+'\n')
     print(json.dumps(dict(status=q['status'],profiles=list(q['contexts']),model_executions=0)))
