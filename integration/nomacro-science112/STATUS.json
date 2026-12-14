@@ -1,8 +1,8 @@
 {
   "work_unit": "SCIENCE112",
   "baseline": "1da6c7aa5702ef5db1931b9540a028dfb9dd4f12",
-  "stage": "PROSPECTIVE_EXPLICIT_E26_PRIVATE_B1_COMPOSITION_CONTRACT_PERSISTED",
-  "implemented": false,
+  "stage": "EXPLICIT_E26_PRIVATE_B1_COMPOSITION_IMPLEMENTED_SOURCE_TRANSFORMS_CHECKED_NO_COMPILER_OR_MODEL_YET",
+  "implemented": true,
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
@@ -16,5 +16,10 @@
     "functional_release": "PRIOR_PRACTICAL_RELEASE06_DOMAINS_UNCHANGED",
     "bounded_science": "PROPOSED_NOT_QUALIFIED",
     "scientific_equivalence": "NOT_QUALIFIED"
-  }
+  },
+  "source_transform_preflight_tested": true,
+  "public_model": "original-daily-simple-crop-finite-rutter-liquid-export-private-B1-energy112-v1",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "next_action": "Recover and validate exact matching local108 literal objects and original E26 inputs, then allocate O0 build and test actual selected composition"
 }
