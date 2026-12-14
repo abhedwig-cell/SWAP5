@@ -37,7 +37,9 @@ def source(raw):
 
 
 def observe(work,build,raw):
-    assert not git('status','--porcelain') and not list(build.iterdir()) and not list(raw.iterdir())
+    assert not git('status','--porcelain')
+    resume=(raw/'DAY9_OBSERVATION115.json').exists()
+    if not resume:assert not list(build.iterdir()) and not list(raw.iterdir())
     parent=work/'science115-current-strict-seed-O2-v5';pr=work/'science115-current-strict-candidate-raw-v5'
     prior=json.loads((pr/'CURRENT_OBSERVATION115.json').read_bytes())
     assert prior['commands'][-1]['censored'] and prior['day_return_count']==8
@@ -46,6 +48,13 @@ def observe(work,build,raw):
     q=dict(status='BEFORE_NEUTRAL_CURRENT_DAY9_OBSERVATION',actual_source=git('rev-parse','HEAD').decode().strip(),
       parent_report_sha256=H((pr/'CURRENT_OBSERVATION115.json').read_bytes()),observer_inverse=inverse,commands=[],
       production_default_selected=False,scientific_qualification=False,excluded_pair_actual_selections=0)
+    if resume:
+        prior=json.loads((raw/'DAY9_OBSERVATION115.json').read_bytes())
+        assert prior['observer_inverse']==inverse and len(prior['commands'])==1
+        assert prior['commands'][0]['returncode']==1
+        prior['actual_resume_source']=q['actual_source']
+        prior['operational_compile_refusal']='Original SDK module include preceded current generated modules; no link/model started. Current modules must precede original SDK.'
+        q=prior
     def save():(raw/'DAY9_OBSERVATION115.json').write_text(json.dumps(q,indent=2)+'\n')
     def command(argv,cwd,timeout,stdin=None):
         row=dict(argv=list(map(str,argv)),status='BEFORE_CHILD');q['commands'].append(row);save();start=time.perf_counter()
@@ -59,7 +68,7 @@ def observe(work,build,raw):
         row.update(status='CHILD_CENSORED' if censored else 'CHILD_RETURNED',returncode=rc,censored=censored,seconds=time.perf_counter()-start);save();return rc,out,err
     flags=prior['parent_source_preflight']['compile_command_prefix'];compiler=Path('C:/msys64/ucrt64/bin/gfortran.exe')
     q['compiler_sha256']=H(compiler.read_bytes());save()
-    rc,_,_=command([compiler,*flags[1:],'-I',parent,'-c','headcalc.f90'],build,45);assert rc==0
+    rc,_,_=command([compiler,'-I',parent,*flags[1:],'-c','headcalc.f90'],build,45);assert rc==0
     objects=[build/'headcalc.o' if Path(n).name=='headcalc.o' else Path(n) for n in prior['actual_prelink_object_sha256']]
     q['actual_prelink_object_sha256']={str(p):H(p.read_bytes()) for p in objects};save()
     lib=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider/build/ttutil-obj/libttutil.a');assert H(lib.read_bytes())==prior['ttutil_sha256']
