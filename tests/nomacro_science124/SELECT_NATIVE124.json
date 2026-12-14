@@ -1,9 +1,9 @@
 {
   "baseline": "da3c0dded0ac0d1be62be2b113cdb6706c2f3a36",
-  "qualified_parent": "5b6fa08d2a3d0d7e8aac361982e7e3d874623afd",
+  "qualified_parent": "1d8b712e3097117039acd31eb5acc3ae92dab39e",
   "source_sha256": {
     ".github/workflows/nomacro-science124-windows-diagnostic.yml": "c615f78af6289f375c729c1f059804b5c076b78ca0b6b529a68347ca6285985f",
-    ".github/workflows/nomacro-science124.yml": "610aed1c996f1259235dc0a099ca4c5a1bc7f456511a31532c5c8cda064c0f97",
+    ".github/workflows/nomacro-science124.yml": "6e8eaf467fe0eb77241517636b53d608146345737026623fbab4c986bca603ee",
     "app/joint_native124/original_project.py": "5ebce36dea86bca12db11737a50243181cdb81e01860317338581ad178eaa025",
     "integration/nomacro-release-current123/ASSESSMENT.md": "20985fac7cc746bef74f51fcab8add43a29f8e4baa7f64fa6449cb3957a30d5e",
     "integration/nomacro-release-current123/CONTRACT.md": "9f409088913509a4626d86cee33c7ca7be9db2b6fcea6a644ca5b630fc9c2f53",
@@ -19,6 +19,7 @@
     "integration/nomacro-science124/RUNTIME_CONTEXT_FINDING_V1.json": "13a0f574993bd81cfe26ba5a834c242bcd55a98ac71de071db76f23358804657",
     "integration/nomacro-science124/STATUS.json": "93194f9bc03af08a4956e489924a506ff7abb84dba4931a1d8d92919b9c930f2",
     "integration/nomacro-science124/WINDOWS_NATIVE_BYTE_FINDING_V1.json": "826aa21d4209818517c6569b039eec378555cf72d81932ce0d1111b49f4e7b0d",
+    "integration/nomacro-science124/WINDOWS_SOURCE_PREFLIGHT_REFUSAL_V1.json": "f4149ca2f3128a3a52671f9e3a72d3c2bb3b1cf8f0b550928cbf44e52f12aa16",
     "tests/nomacro_science124/SELECT_WINDOWS_DIAGNOSTIC124.json": "18cf4de5a3d3b2dbe46d0811cc05c4b9b86c34f8363a376257917a329c559466",
     "tests/nomacro_science124/fresh_native.py": "0249532c682c71bc8be358253edc4c0d6d891c5b5dba821a301a04831ad47caf",
     "tests/nomacro_science124/independent.py": "6ab0c3fc93b2218c6da006cf4133488c1a03a8527672e41ee5e77373ccdd3769",
@@ -38,5 +39,7 @@
   "reused_Ubuntu_actual_source": "4c741c19c22811234cda458d97a55b394ae7713a",
   "unchanged_121_122_fault_campaigns_selected": false,
   "whole_SWAP_energy_qualified": false,
-  "excluded_pair_actual_or_negative_model_selections": 0
+  "excluded_pair_actual_or_negative_model_selections": 0,
+  "source_sparse_preflight_correction_only": true,
+  "previous_pre_model_refusal": "afdcb7c3952b8d462e1299c98cc5b90137b9399d"
 }
