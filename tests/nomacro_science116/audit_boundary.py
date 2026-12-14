@@ -16,7 +16,9 @@ def run(output):
     assert H(body)=='89d0ec19c82f146f6c8d2e2a47d3fdc60e6fb2109e3ee1e88537668eb81682f8'
     direct=text[:text.index('\nend module mod_energy24_original_temperature')]
     stable=text[text.index('subroutine energy08_temperature(task)bind(C,'):]
-    assert direct.index('call get_b1_private105')<direct.index('thermal_trial:block')<direct.index('call original_temperature(task)')
+    trial=direct.index('thermal_trial:block')
+    assert direct.index('call get_b1_private105')<trial<direct.index('call original_temperature(task)',trial)
+    assert 'if(.not.enabled)then\n  call original_temperature(task);return\n end if' in direct
     assert direct.index('if(trial_status/=E14_OK)then')<direct.index('call put_b1_private105')
     assert 'if(private_status112/=0)error stop' in direct
     assert stable.index('call energy24_try_temperature(task,status)')<stable.index("error stop 'Energy08 physical step refused; thermal state restored and accepted checkpoints remain authoritative'")
