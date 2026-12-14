@@ -27,9 +27,10 @@ def run(work,raw,opt,omitted=False):
  if teacher_path.exists():assert teacher_path.read_bytes()==teacher
  else:teacher_path.write_bytes(teacher)
  teacher_origin=cache/opt/'day2-teacher-origin'
- if not teacher_origin.exists():teacher_receipt=host.verify_checkpoint(teacher_path,2,original_binding,teacher_origin)
+ if not teacher_origin.exists():host.verify_checkpoint(teacher_path,2,original_binding,teacher_origin)
  else:
-  with zipfile.ZipFile(teacher_path) as z:teacher_receipt=json.loads(z.read('receipt.json'))
+  with zipfile.ZipFile(teacher_path) as z:
+   for name in ['result.end','macro.bin']:assert (teacher_origin/name).read_bytes()==z.read(name)
  binding=copy.deepcopy(original_binding);binding['build']['actual_energy_donor_sha256']=H(exe.read_bytes());binding['build']['internal_rollback_qualification121']=dict(actual_source=actor,observer_sha256=meta['executable_sha256'],original_binding=original_binding,omitted_private_restore=omitted,role='Qualification observer with actual original heat owner and a single late root fault; no default release change')
  q=dict(status='BEFORE_ACTUAL_SAME_WORKER_INTERNAL_ROLLBACK_CONTROL',actual_source=actor,opt=opt,mode=mode,build=meta,retained=pin,teacher=dict(logical=logical,bytes=len(teacher),sha256=H(teacher)),original_binding=original_binding,control_binding=binding,original_day1_replayed=False,old_full_period_replayed=False,excluded_pair_actual_selections=0,whole_SWAP_energy_qualified=False,all_legacy_private_heap_qualified=False,root_task_active=True)
  def save():(root/'INTERNAL_APPLICATION121.json').write_text(json.dumps(q,indent=2)+'\n')
