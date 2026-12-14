@@ -10,3 +10,5 @@ this HEAD. SCIENCE113 has no compiler/model executions yet. Keep protected curre
 local112 O0/O2 build roots and current102 provider; materialize archived inputs and
 recipes only in registered temporary caches. New unique raw directory is protected
 and deliberately not registered disposable. Do not finish the root lifecycle.
+
+Local allocated113 O0/O2 pass: actual O0 producer32ad035c5fb7badf62c660dfaed5cd4682a4af30 and O2producerda7f6b5b52401cb79a1d51b2cc079ee312f215f0. Independent readera0448efdb16331d8f287e456efbe45d8a577fcb3 confirms eight private managed refusals,18invalid imports including actual wrong allocated extent, full204-byte owner and private/direct-retry preservation. Actual snapshot320456bytes, N34/fAir34/TSOILTB8, original64table bytes exact. Original112 omitted-restore object changes740private bytes in each opt and is rejected by complete independent reader substitution. Only four neutral caller compiles/eight links/26thermal children; zero production/observer compiles or public periods. Unique new raw remains protected/unregistered until actual central custody. No native113 selected yet; no old owner executes here.
