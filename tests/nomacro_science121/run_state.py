@@ -6,15 +6,21 @@ from tests.nomacro_science121.cold_fixtures import fixtures
 from tests.nomacro_science121.inspect_state import read_profile
 R=Path(__file__).resolve().parents[2]
 
-def run(work,raw,opt):
+def run(work,raw,opt,native_owner=False):
  assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
  cache=work/'science121-clock-core-cache-v1';prepared=json.loads((cache/'PREPARED121.json').read_bytes())
  owner=work/('science121-forward-'+opt+'-v1');build=work/('science121-state-'+opt+'-v1');assert build.is_dir() and not list(build.iterdir())
  root=raw/opt;root.mkdir(parents=True);compiler=Path(shutil.which('gfortran')).resolve();assert H(compiler.read_bytes())==prepared['compiler']['sha256']
- pin=json.loads((R/'integration/nomacro-science121/CURRENT_CUSTODY_V1.json').read_bytes())['forward_clock121'];archive=RetainedArchive(pin);report=json.loads(archive.read('raw/'+opt+'/EXECUTION121.json'))
+ if native_owner:
+  record=work/'science121-forward-clock-raw-v1'/opt/'EXECUTION121.json';report=json.loads(record.read_bytes());assert report['actual_source']==actor and report['compiler']==prepared['compiler'];pin=dict(role='Actual same-host optional121 owners in this original job',execution=str(record),sha256=H(record.read_bytes()))
+ else:
+  pin=json.loads((R/'integration/nomacro-science121/CURRENT_CUSTODY_V1.json').read_bytes())['forward_clock121'];archive=RetainedArchive(pin);report=json.loads(archive.read('raw/'+opt+'/EXECUTION121.json'))
  for name in ['mod_soil_tissue_clock121','mod_joint_soil_tissue_state121']:
   assert git('show',actor+':src/process/'+name+'.f90')==git('show',report['actual_source']+':src/process/'+name+'.f90')
-  for ext in ['.o','.mod']:assert (owner/(name+ext)).read_bytes()==archive.read('products/'+opt+'/'+name+ext)
+  for ext in ['.o','.mod']:
+   body=(owner/(name+ext)).read_bytes()
+   if native_owner:assert H(body)==report['actual_owner_product_sha256'][name+ext]
+   else:assert body==archive.read('products/'+opt+'/'+name+ext)
  for name,row in prepared['materialized'].items():assert H((cache/name).read_bytes())==row['sha256']
  for path in prepared['unchanged_component_paths']:assert git('show',actor+':'+path)==git('show',prepared['unchanged_component_source']+':'+path)
  flags=['-'+opt,'-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-march=x86-64','-mtune=generic']

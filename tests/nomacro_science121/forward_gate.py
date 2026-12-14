@@ -114,6 +114,9 @@ def run(work, raw, opt):
         obj = build/(Path(path).stem+'.o')
         invoke([compiler, *flags, *include, '-c', R/path, '-o', obj], Path(path).stem, build)
         new_objects.append(obj)
+    q['actual_owner_product_sha256'] = {
+        Path(path).stem+ext: H((build/(Path(path).stem+ext)).read_bytes())
+        for path in paths[:2] for ext in ('.o', '.mod')}
     caller = build/'forward121.f90'
     caller.write_bytes(git('show', actor+':'+paths[2])+b'\n'+git('show', actor+':'+paths[3]))
     obj = build/'forward121.o'

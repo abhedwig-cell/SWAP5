@@ -6,7 +6,7 @@ from tests.nomacro_science112.custody import Archive
 from app.soil_energy112.original_project import identity,host
 R=Path(__file__).resolve().parents[2]
 
-def run(work,raw,opt,omitted=False):
+def run(work,raw,opt,omitted=False,original_read=None):
  assert not git('status','--porcelain');actor=git('rev-parse','HEAD').decode().strip()
  cache=work/'science121-retained-energy112-cache-v1';bundle=cache/opt/'selected';case=cache/'application/case';forcing=cache/'application/energy26.dat'
  material=json.loads((cache/'MATERIALIZATION116.json').read_bytes())
@@ -14,7 +14,7 @@ def run(work,raw,opt,omitted=False):
  original_binding,project=identity(bundle,case,forcing);assert project.solute and not project.age and not project.macro
  mode='omitted' if omitted else 'retry';build=work/('science121-internal-'+mode+'-'+opt+'-v1');meta=json.loads((build/'OBSERVER_BUILD121.json').read_bytes());exe=build/'internal-thermal121.exe'
  assert meta['status']=='INTERNAL_ROLLBACK_OBSERVER_BRIDGE_COMPILE_AND_LITERAL_LINK_PASS' and meta['omitted_private_restore']==omitted and H(exe.read_bytes())==meta['executable_sha256']
- publisher=bundle/'restart_publish.dll'
+ publisher=bundle/('restart_publish.dll' if os.name=='nt' else 'restart_publish.so')
  assert H(publisher.read_bytes())==original_binding['build']['restart_publisher']['library_sha256']
  target=build/publisher.name
  if target.exists():assert target.read_bytes()==publisher.read_bytes()
@@ -22,7 +22,7 @@ def run(work,raw,opt,omitted=False):
  root=raw/(mode+'-'+opt);root.mkdir(parents=True,exist_ok=False)
  # Actual retained day1 is reused; its binding and original scientific role stay intact.
  origin=root/'original-day1';receipt=host.verify_checkpoint(cache/opt/'accepted-day1.zip',1,original_binding,origin)
- pin=material['retained'];archive=Archive(pin);logical='local/'+opt+'/public/application/selected/full/accepted-column-1-day-2.zip';teacher=archive.read(logical)
+ pin=material['retained'];archive=None if original_read else Archive(pin);logical='local/'+opt+'/public/application/selected/full/accepted-column-1-day-2.zip';teacher=(original_read or archive.read)(logical)
  teacher_path=cache/opt/'accepted-day2-teacher.zip'
  if teacher_path.exists():assert teacher_path.read_bytes()==teacher
  else:teacher_path.write_bytes(teacher)
