@@ -1,7 +1,9 @@
 {
-  "status": "FINISHED_124_AUDIT_RELEASED_EXACT_GIT_READ_BACK",
+  "status": "FINISHED125_AUDIT_RELEASED_AFTER_EXACT_GIT_CUSTODY",
+  "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science125-full-energy-frontier-audit-v1",
   "physical_directory_absent": true,
-  "actual_post_delete_Git_file_reads": 492,
+  "fresh_post_cleanup_Git_file_reads": 13,
+  "retained_data": "a6bc9cf1dd6984bc563e42df4b03f94c2005bb88",
   "cleanup_exit_code": 3,
   "blocked": [
     {
@@ -19,7 +21,7 @@
       "reason": "Resource is absent; no deletion attempted"
     }
   ],
-  "net_free_change": -41730048,
-  "free_after": 149155561472,
+  "net_free_change": -13033472,
+  "free_after": 174037938176,
   "root_task_finished": false
 }

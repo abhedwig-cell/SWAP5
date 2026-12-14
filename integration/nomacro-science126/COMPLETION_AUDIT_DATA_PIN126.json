@@ -1,0 +1,109 @@
+{
+  "data": "a6bc9cf1dd6984bc563e42df4b03f94c2005bb88",
+  "ref": "refs/heads/codex/nomacro-science126-completion-audit-data-v1",
+  "files": {
+    "completion_audit126.py": {
+      "path": "integration/nomacro-science126/completion_audit126.py",
+      "blob": "1a43e0152e57110844e9d741eaf21400daa542a1",
+      "bytes": 11945,
+      "sha256": "f84aced2317f20f263b546e686de7e35de09043473e55f42d36fabb3f2c95ba0"
+    },
+    "GOAL_COMPLETION_AUDIT126_V1.json": {
+      "path": "integration/nomacro-science126/GOAL_COMPLETION_AUDIT126_V1.json",
+      "blob": "093ae38d4b2736cc316fe2a73d8247c65bdabd2a",
+      "bytes": 314518,
+      "sha256": "b1924e878dc0e845111a41e5b96426a0661f9b14c359d9e22dc8d8d4cc9ff6e0"
+    },
+    "retain_completion_audit126.py": {
+      "path": "integration/nomacro-science126/retain_completion_audit126.py",
+      "blob": "bf5abcf7d061000c094887f00b0c541869cbc469",
+      "bytes": 2999,
+      "sha256": "e0d5a9c5ccb1ad56964efda057c8879a9cae61ff832a06c97b53322ae3fd9152"
+    },
+    "prior125/ACTUAL_FINAL_RECOVERY125_V1.json": {
+      "path": "integration/nomacro-science126/prior125/ACTUAL_FINAL_RECOVERY125_V1.json",
+      "blob": "9ccd6fe32660c3ee466da267a672f190754c69b9",
+      "bytes": 4753,
+      "sha256": "864e3dde6c2b73e0df0ff2f992d2cea7f80cddf71899bf971eec1f40e43be83b"
+    },
+    "prior125/AUDIT124_CLEANUP_APPLIED125.json": {
+      "path": "integration/nomacro-science126/prior125/AUDIT124_CLEANUP_APPLIED125.json",
+      "blob": "59bcb6cf67df48fc6ef94ff230267493f47d234e",
+      "bytes": 93856,
+      "sha256": "f654d9f79c353be16cc229cf27a30f6a3e60f443bbc5790a6157d2bb1f4e3900"
+    },
+    "prior125/AUDIT124_CLEANUP_PREVIEW125.json": {
+      "path": "integration/nomacro-science126/prior125/AUDIT124_CLEANUP_PREVIEW125.json",
+      "blob": "d85da63b64fbbad5da31c78803c121d5a6ed4d1e",
+      "bytes": 93813,
+      "sha256": "2097233f1f244805a07d910a7751006f410998c065f80502c0086ebfae9d26e0"
+    },
+    "prior125/AUDIT124_CLEANUP_RELEASE125.json": {
+      "path": "integration/nomacro-science126/prior125/AUDIT124_CLEANUP_RELEASE125.json",
+      "blob": "9b8880c43f912ae415671c71d0331d543f16b4c8",
+      "bytes": 194,
+      "sha256": "76853017d41599e52fb0dece009e60e819c4806f26baa4eaf1b2933543be741b"
+    },
+    "prior125/cleanup_completed_audit124.py": {
+      "path": "integration/nomacro-science126/prior125/cleanup_completed_audit124.py",
+      "blob": "be7032720248c606020b09e601488dcd7644efac",
+      "bytes": 3035,
+      "sha256": "1d17d700662fa20d6138a26588e9fa75cd633c2729ef5b57dad19572474dca5d"
+    },
+    "prior125/COMPLETED_AUDIT124_POST_DELETE125.json": {
+      "path": "integration/nomacro-science126/prior125/COMPLETED_AUDIT124_POST_DELETE125.json",
+      "blob": "5e5bb3524ebad1c4926f2c3b23aee7ed470e336e",
+      "bytes": 811,
+      "sha256": "e72d7d5daa1d521c1d26fa2dff235636964299882a52d9db9004281944fe8c26"
+    },
+    "prior125/COMPLETED_AUDIT124_PRE_DELETE125.json": {
+      "path": "integration/nomacro-science126/prior125/COMPLETED_AUDIT124_PRE_DELETE125.json",
+      "blob": "4c252ce3337c7de539e5d2dd18fc74b5c44a6330",
+      "bytes": 571948,
+      "sha256": "eac413e470c01661060853a8bb7023a1c56db4c7d8a7e904cbd7d24db9092692"
+    },
+    "prior125/current_frontier125.py": {
+      "path": "integration/nomacro-science126/prior125/current_frontier125.py",
+      "blob": "98257ff2a0b2237f918c3f62093413be7bacd087",
+      "bytes": 5714,
+      "sha256": "96204c0af04fad14860b291798d2e0becb37e8d5afcdebfb3f1af287a725c4f8"
+    },
+    "prior125/CURRENT_FULL_ENERGY_FRONTIER125_V1.json": {
+      "path": "integration/nomacro-science126/prior125/CURRENT_FULL_ENERGY_FRONTIER125_V1.json",
+      "blob": "b2f1516c3b4c39dc776b04a62d16488ea5a56373",
+      "bytes": 12005,
+      "sha256": "ec44ff3340d8df63fe65b68a053759846a8e429390054d42d5cb71b69bec75a1"
+    },
+    "prior125/FRONTIER_DATA_PIN125.json": {
+      "path": "integration/nomacro-science126/prior125/FRONTIER_DATA_PIN125.json",
+      "blob": "44ff677a1b287ae2bba96448402b5d22293470d7",
+      "bytes": 1604,
+      "sha256": "f8740fcecffebc600ef7113df643c78215d4ba7b5dad6a6fd75466dc70ad17ed"
+    },
+    "prior125/retain_frontier125.py": {
+      "path": "integration/nomacro-science126/prior125/retain_frontier125.py",
+      "blob": "f61ae23bb79cf8fd7a31de412c6a8b15576641cb",
+      "bytes": 2526,
+      "sha256": "66d25bbabfd208a7a7665610d8c81c1bec1a08ffbabf3d1819b8b7525f1128b8"
+    },
+    "prior125/retain_storage125.py": {
+      "path": "integration/nomacro-science126/prior125/retain_storage125.py",
+      "blob": "26dafb28100564ea8149cf2a66c9636fb49003ff",
+      "bytes": 3627,
+      "sha256": "da901e6ea70612b7359b9b8a8e29f187c4f65fc257ef1a53eb41a100810361c4"
+    },
+    "prior125/STORAGE_RECOVERY_DATA_PIN125.json": {
+      "path": "integration/nomacro-science126/prior125/STORAGE_RECOVERY_DATA_PIN125.json",
+      "blob": "c9f8b2804f0f8eea3c27e196dd635162f0b6c06a",
+      "bytes": 3985,
+      "sha256": "031317112f904a8405da06ee6b0014bdb1494e71495f009e2c9b993d6521aab2"
+    },
+    "MANIFEST.json": {
+      "path": "integration/nomacro-science126/MANIFEST.json",
+      "blob": "97b3c71564c0fd1099644a188dfb4e915b4d04d6",
+      "bytes": 3044,
+      "sha256": "99db201ccec48bddc9569d5e477970dc3c3136964b2db16f3b9f2ac8b8787edf"
+    }
+  },
+  "all_actual_Git_bytes_read_back": true
+}
