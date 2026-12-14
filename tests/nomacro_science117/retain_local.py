@@ -15,7 +15,11 @@ def retain(work,raw,output):
     def add(n,b,p=None):
         assert n not in files;sha=H(b);files[n]=dict(member='bodies/'+sha,bytes=len(b),sha256=sha);bodies.setdefault(sha,b)
         if p:physical[n]=p
-    for prefix,folder in [('raw',raw),*[(kind+'/'+opt,work/f'science117-{label}-{opt}-v1') for opt in ['O0','O2'] for kind,label in [('main-products','finite-tissue'),('relaxation-products','relaxation')]]:
+    folders=[('raw',raw)]
+    for opt in ['O0','O2']:
+        folders.extend([('main-products/'+opt,work/f'science117-finite-tissue-{opt}-v1'),
+                        ('relaxation-products/'+opt,work/f'science117-relaxation-{opt}-v1')])
+    for prefix,folder in folders:
         for p in sorted(folder.rglob('*')):
             if p.is_file():add(prefix+'/'+p.relative_to(folder).as_posix(),p.read_bytes(),p)
     cache=work/'science117-retained-canopy-types-v1';prepared=json.loads((cache/'PREPARED117.json').read_bytes());old=Archive(prepared['retained'])
