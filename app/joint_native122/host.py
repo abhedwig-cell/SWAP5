@@ -14,7 +14,10 @@ from app.soil_energy24.render_original import transform
 from app.joint_native122.native import PublicationBarrier122, prepare_native122, canonical, OWNER
 
 H = lambda body: hashlib.sha256(body).hexdigest()
-CASE = 'experimental-7f5770cf549fd3ad2574807eb329a651d212d9b4eb34bd273af9213a1254b7bc'
+CASES = frozenset([
+    'experimental-7f5770cf549fd3ad2574807eb329a651d212d9b4eb34bd273af9213a1254b7bc',
+    'experimental-859e573ae32d17f61a9599f6a3054a0b396454f5b0c54a38f759a72feb4d87d5',
+])
 
 
 def _function(path, cls, name):
@@ -61,7 +64,7 @@ class JointNativeHost122(CoupledRecoveryHost116):
                  origins, kernel_record, forcing, *, max_recoveries=1):
         # A deliberately bounded original profile; unsupported physical options
         # are rejected before launching workers or selecting excluded options.
-        if project is None or project.case != CASE or project.macro or project.age or not project.solute or project.water_tolerance != 1e-10:
+        if project is None or project.case not in CASES or project.macro or project.age or not project.solute or project.water_tolerance != 1e-10:
             raise ValueError('Unsupported original native122 profile')
         step, recovery, inverses = source_composition122()
         super().__init__(stack, donor, kernel, case, output, project, base_binding,

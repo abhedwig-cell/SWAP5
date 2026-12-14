@@ -86,6 +86,26 @@ Relevant invariants: 2,3,4,5,7,9,13,16,23,27,28,29,30. No exception is proposed.
 No shared CI/admission dispatch mutation until explicit current-owner contract
 and actual source/preservation evidence exist. All previous owners stay sealed.
 
+## Host identity extension and evidence reuse
+
+The original Windows case identity is
+`experimental-7f5770cf549fd3ad2574807eb329a651d212d9b4eb34bd273af9213a1254b7bc`.
+Original Ubuntu112 has its separately retained identity
+`experimental-859e573ae32d17f61a9599f6a3054a0b396454f5b0c54a38f759a72feb4d87d5`.
+Both come from actual original checkpoint bindings; their input hashes are
+preserved separately. No cross-host byte equivalence is inferred. The first
+Ubuntu122 run refused the unlisted profile before any worker/model launch.
+Its original failure artifact remains evidence, not PASS.
+
+Windows122 run49322959665 passed on actual source
+`a160351c894264f1b389d8afb743e42dd12aa5c6`. The production extension consists
+solely of accepting the separately identified Ubuntu profile. A complete source
+inverse must establish that sole guard change and identical remaining production
+files. Windows input binding and guard outcome remain exact. Reuse its actual
+proof with its actual original source; never project the sealed owner onto the
+new HEAD. Select only Ubuntu for the new native execution. Local Windows proof
+has the same unchanged-domain preservation relationship.
+
 ## Limits
 
 `SWTILL=1` with `SWBOTB=9` is excluded, even as a negative selection. Initial
