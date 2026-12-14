@@ -43,6 +43,7 @@ jobs:
             /integration/nomacro-coverage01/*.json
             /integration/f-ci/hupsel51-water-balance/WINDOWS.json
             /integration/nomacro-science100/*.json
+            /integration/nomacro-science118/*.json
             /integration/nomacro-science117/*.json
             /integration/nomacro-science116/*.json
             /integration/nomacro-science115/*.json
@@ -105,7 +106,9 @@ jobs:
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'rc1-admission';out.mkdir()
           commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
-          if Path('tests/nomacro_science117/verify.py').is_file():
+          if Path('tests/nomacro_science118/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science118/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science118/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science117/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science117/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science117/verify.py','--output',str(out/'RESULT.json')]]
           elif Path('tests/nomacro_science116/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science116/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science116/verify.py','--output',str(out/'RESULT.json')]]
