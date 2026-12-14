@@ -1,0 +1,11 @@
+{
+  "stage": "PROSPECTIVE_NUMERICAL_INITIAL_GUESS_CANDIDATE_NOT_SCIENTIFIC_PASS",
+  "actual_first_candidate": "Finite rejection alone removes every nonfinite matrix/output and completes36days, but preserves four original DTMIN nonconvergence warnings and about0.50cm reported lost water. It remains NOT_QUALIFIED; normal exit is not PASS.",
+  "source_cause": "Original watcon applies a lower floor at1.0000001*wcr while original moiscap keeps the exponential derivative. At the actual dry floor the matrix is ill conditioned; first actual Newton correction is-2846798269.7213316cm. Existing ten backtracks still overflow. Do not repair this by saturation clipping or derivative/physics changes.",
+  "selection": "First Newton iteration only, explicit nonmacro/nonhysteretic Gardner cells exactly at the original water-content floor and with actual wetting residual larger than the original compartment criterion",
+  "predictor": "theta_predict=theta-dt*F/(FrArMtrx*dz), derived from the actual original cell mass residual. Convert this uncommitted water predictor to an initial head with original prhead; re-evaluate original watcon, gradients and vector_F. No clipping to saturation and no assumed new parameter.",
+  "acceptance": "All original Newton iterations, complete discrete convergence criteria, water balance, rejection/reset and unchanged step/iteration limits remain mandatory. A predictor is not an accepted state. Any remaining warnings, mass defect or censor disqualifies the candidate.",
+  "scope": "Same single affected original36day Gardner/Snow water input, new explicit numerical predictor/rejection candidate,30second child timeout. Original finite controls/failed reference periods are not replayed. No production default, current public route or whole energy promotion.",
+  "excluded_SWTILL1_SWBOTB9_actual_or_negative_selections": 0,
+  "root_task_active": true
+}
