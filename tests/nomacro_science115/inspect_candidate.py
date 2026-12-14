@@ -8,7 +8,10 @@ from tests.nomacro_science115.seed_source import render as seeded
 from original_output_files import records
 
 def run(rawdir,original_matrix,cache,out):
- actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');q=json.loads((rawdir/'CANDIDATE115.json').read_bytes());assert q['original_normal_completion_observed'] and not q['actual_SIGFPE_observed'] and not q['commands'][-1]['censored'] and q['commands'][-1]['returncode']==100;assert q['affected_HeadCalc_compiles']==q['actual_links']==q['candidate_model_children']==1;source=(rawdir/'ACTUAL_CANDIDATE_HEADCALC115.f90').read_bytes();sdk=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider');expected,inverse=(seeded if q['residual_predictor_selected'] else finite)((sdk/'build/swap-selected/headcalc.f90').read_bytes());assert source==expected and q['complete_numerical_inverse']==inverse
+ actor=git('rev-parse','HEAD').decode().strip();assert not git('status','--porcelain');q=json.loads((rawdir/'CANDIDATE115.json').read_bytes());assert q['original_normal_completion_observed'] and not q['actual_SIGFPE_observed'] and not q['commands'][-1]['censored'] and q['commands'][-1]['returncode']==100;assert q['affected_HeadCalc_compiles']==q['actual_links']==q['candidate_model_children']==1
+ if 'residual_predictor_selected' not in q:
+  assert q['actual_source']=='0326dc5fc182616f2a8d15f5361eefbfea3fa959' and 'seed_edits' not in q['complete_numerical_inverse'];q={**q,'residual_predictor_selected':False}
+ source=(rawdir/'ACTUAL_CANDIDATE_HEADCALC115.f90').read_bytes();sdk=Path('C:/Users/Veldh012/swap5-coverage-evidence/J_windows_provider');expected,inverse=(seeded if q['residual_predictor_selected'] else finite)((sdk/'build/swap-selected/headcalc.f90').read_bytes());assert source==expected and q['complete_numerical_inverse']==inverse
  m=json.loads((cache/'MATERIALIZATION115.json').read_bytes());case=rawdir/'original-case'
  for name,row in m['retained_materialized'].items():
   if name.startswith('case/'):assert H((case/name[5:]).read_bytes())==row['sha256']
