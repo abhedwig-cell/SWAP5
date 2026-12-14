@@ -1,7 +1,0 @@
-{
-  "baseline_source": "4eb3e769dc6",
-  "path": "tests/nomacro_science69/run_boundary.py",
-  "before": "        exe=target/'joint66.exe';assert H(exe.read_bytes())==report['executable_sha256']",
-  "after": "        exe=output/'zero/joint66.exe';assert H(exe.read_bytes())==report['executable_sha256']",
-  "reason": "Execute the original compiled binary rather than a byte-only copy lacking Unix execute mode; retained case copies remain exact hash witnesses. No chmod, permission bypass, physics or assertion change."
-}
