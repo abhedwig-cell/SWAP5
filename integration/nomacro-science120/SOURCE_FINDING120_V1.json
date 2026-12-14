@@ -1,0 +1,25 @@
+{
+  "status": "ORIGINAL120_BUILD_ONLY_INTERFACE_REFUSAL_RETAINED_CORRECTION_PENDING_FRESH_GATES",
+  "original_custody": {
+    "data": "fdf3d3ed92ce17354b6a260d38a2198e10668540",
+    "ref": "refs/heads/codex/nomacro-science120-original-build-refusal-data-v1",
+    "path": "integration/nomacro-science120/RAW/SCIENCE120_ORIGINAL_COMPILE_ONLY_INTERFACE_REFUSAL_V1.zip",
+    "blob": "6a3aabf859346364606e2a1cbd0374fcec5f3256",
+    "bytes": 1542296,
+    "sha256": "e4761c8a6b83ff8fc1cda8b27b95f3325d48fd0f652398138fba3a34896d7c5e",
+    "actual_failed_source": "e94aa15160f4655d8962f679b9d3300adaf11e18",
+    "new120_state_qualified": false,
+    "all_original_and_actual_Git_bytes_read_back": true
+  },
+  "actual_failed_source": "e94aa15160f4655d8962f679b9d3300adaf11e18",
+  "original_error": "More actual than formal arguments: the actual119 interface has three arguments and returns status in result",
+  "only_source_delta": "Call the existing three-argument interface and read its actual result status",
+  "complete_source_inverse_verified": true,
+  "old119_physical_source_changed": false,
+  "original_actual_compiler_processes": 1,
+  "actual_links": 0,
+  "actual_model_or_hash_vector_processes": 0,
+  "new120_state_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
