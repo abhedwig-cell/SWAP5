@@ -1,0 +1,48 @@
+name: NOMACRO SCIENCE124 Windows actual native causal comparison
+on:
+  push:
+    branches: [codex/nomacro-science124-public-energy-route]
+    paths: [tests/nomacro_science124/SELECT_WINDOWS_DIAGNOSTIC124.json]
+permissions:
+  contents: read
+jobs:
+  affected-Windows-O0:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science124-windows-diagnostic.yml
+            /integration/nomacro-science116/CURRENT_CUSTODY_V1.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Three source-identical affected original suffixes, no tolerance changes
+        run: python -B -m tests.nomacro_science124.windows_diagnostic --output "${{ runner.temp }}/science124-diagnostic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE124-Windows-O0-causal-comparison-not-scientific-qualification
+          path: |
+            ${{ runner.temp }}/science124-diagnostic
+            !${{ runner.temp }}/science124-diagnostic/work/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error
