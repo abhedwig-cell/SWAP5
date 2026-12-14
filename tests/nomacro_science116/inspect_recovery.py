@@ -5,6 +5,7 @@ from tests.nomacro_science71.git_bytes import git,H
 from tests.nomacro_energy26.reference import local_reader,native_state
 from tests.nomacro_science111.ledger import audit as prefix_audit
 from tests.nomacro_science112.custody import Archive
+from tests.nomacro_science112.inspect import LogicalPath
 from app.soil_energy08.protocol import frames
 
 R=Path(__file__).resolve().parents[2]
@@ -44,7 +45,7 @@ def inspect(work,raw):
         energy=prefix_audit(retry_dir,initial,final)
         leaf=local(retry_dir,initial_temperature=native_state(initial)[1])
         assert energy==prefix_audit(clean_dir,initial,Path(clean['accepted_checkpoint']))
-        original_frames=list(frames(io.StringIO(archive.read(f'local/{opt}/public/application/selected/full/original/energy08-trace.txt').decode()))))
+        original_frames=list(frames(LogicalPath(archive.read,f'local/{opt}/public/application/selected/full/original/energy08-trace.txt')))
         actual=list(frames(retry_dir/'energy08-trace.txt'))
         assert actual and actual==[f for f in original_frames if actual[0][0]<=f[0]<=actual[-1][0]]
         q['contexts'][opt]=dict(native=native,physical_trace_sha256=physical,energy=energy,local=leaf,
