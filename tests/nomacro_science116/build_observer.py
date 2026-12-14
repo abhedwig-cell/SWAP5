@@ -64,6 +64,7 @@ def build(work,opt):
             if p.parent==selected:expected=material['materialized'][p.relative_to(cache).as_posix()]['sha256']
             elif p.parent==parent:expected=recovered[p.name]['sha256']
             elif p.suffix=='.a':expected=identity['ttutil_library']
+            elif p.name=='MOD_cropdevelopment.o':expected=meta['original_crop_object_sha256']
             else:expected={n.lower():s for n,s in identity['donor_objects'].items()}[p.name.lower()]
             assert sha==expected,(p,sha,expected)
             dependencies[str(p)]=sha
