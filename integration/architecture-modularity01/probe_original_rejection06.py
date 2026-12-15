@@ -22,6 +22,7 @@ def main():
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--candidate-headcalc',action='store_true')
+    p.add_argument('--mode',choices=('refusal','retry','direct'),default='refusal')
     a=p.parse_args();base=a.bundle.resolve();out=a.output.resolve();out.mkdir(exist_ok=True)
     provider=a.cache.resolve()/'provider';meta=json.loads((base/'BUILD.json').read_text());identity=meta['identity']
     record=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),
@@ -58,10 +59,12 @@ def main():
     anchor='  private\n';assert source.count(anchor)==1
     source=source.replace(anchor,anchor+'  logical, save :: diagnostic_first=.true., diagnostic_refuse=.false.\n')
     anchor='    real(real64) :: target, published_total\n';assert source.count(anchor)==1
-    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n')
+    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n    character(16) :: diagnostic_mode\n')
     anchor='    call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &'
     assert source.count(anchor)==1
-    before='''    if (diagnostic_first) then
+    before='''    call get_environment_variable('ARCH06_MODE',diagnostic_mode)
+    if (trim(diagnostic_mode)=='direct') diagnostic_first=.false.
+    if (diagnostic_first) then
        diagnostic_first=.false.;diagnostic_refuse=.true.
        block
          use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
@@ -82,7 +85,15 @@ def main():
        write(*,*) 'ARCH06_HEAD_DELTA',maxval(abs(diagnostic_origin(:numnod)-diagnostic_after(:numnod)))
        if (.not.fldecdt) error stop 'Diagnostic did not execute a real refusal'
        if(any(diagnostic_origin/=diagnostic_after))error stop 'Rejected original trial changed physical state before caller recovery'
-       stop 'ACTUAL_ORIGINAL_TRIAL_REFUSAL_PRESERVES_OBSERVED_PHYSICAL_WORDS'
+       if (trim(diagnostic_mode)=='retry') then
+          diagnostic_refuse=.false.
+          call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &
+               receipt_polish_iterations=1,require_top_linearization=.true.,accepted_physical_receipt=accepted)
+          if(fldecdt)error stop 'Immediate valid retry refused'
+          print *, 'ARCH06_IMMEDIATE_VALID_RETRY_ACCEPTED'
+       else
+          stop 'ACTUAL_ORIGINAL_TRIAL_REFUSAL_PRESERVES_OBSERVED_PHYSICAL_WORDS'
+       end if
     end if
 '''
     source=source.replace(anchor,after+anchor)
@@ -117,10 +128,13 @@ def main():
     assert q.returncode==0,q.stderr.decode(errors='replace')[-3000:]
     case=out/'case';shutil.copytree(a.cache/'independent-water',case)
     host.project_case(case,project)
-    q=run([exe,'./swap.swp'],'actual_rejection',cwd=case,stdin=b'1 -1\n0 -1\n')
+    os.environ['ARCH06_MODE']=a.mode
+    q=run([exe,'./swap.swp'],'actual_rejection',cwd=case,stdin=('1 '+str(project.start_clock+1)+'\n0 -1\n').encode())
     record['executable_sha256']=H(exe)
     record['status']='ACTUAL_REJECTION_FAILURE_RETAINED' if q.returncode else 'ACTUAL_OBSERVED_PHYSICAL_WORDS_PRESERVED'
+    record['mode']=a.mode
+    record['native_files']={name:H(case/name) for name in host.CHECKPOINT_FILES if (case/name).exists()}
     assert H(base/'BUILD.json')==record['base_BUILD_sha256'];save()
-    print(record['status']);print(q.stdout.decode(errors='replace')[-1800:]);print(q.stderr.decode(errors='replace')[-1200:])
+    print(record['status']);print('\n'.join(x for x in q.stdout.decode(errors='replace').splitlines() if 'ARCH06_' in x));print(q.stderr.decode(errors='replace')[-800:])
 
 if __name__=='__main__':main()
