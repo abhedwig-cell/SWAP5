@@ -45,6 +45,14 @@ mixed below--20/above-20 profile, original-PG62 comparison, malformed/NaN bounds
 repeat invariance, unchanged warm E08 routing, and stale prepared-mode refusal.
 The V3 bare-ground temperature search uses the separately declared surface-pool
 bounds; it does not silently change the pool domain or any caloric admission gate.
+The actual V3 eight-day forest control passes the former Jan7 refusal. O0/O2
+and a native six-day prefix plus fresh two-day suffix agree in all four native
+end files and every joined physical interval/profile word. Minimum observed soil
+cell T is -16.51969 C, ground skin -20.64710 C, canopy -21.22005 C: the actual
+failure concerned the thermal boundary/donor domain, not an observed below--20 C
+soil cell. Separate native mixed-profile tests exercise that colder cell case.
+The longer V3 trial reaches Jan20 13:00 before refusing the historical saturation
+and dew topology; no full 1035-day completion follows from these bounded controls.
 
 The seasonal composition is `mod_b2_seasonal_coupled_interval`; actual standalone
 application entry point is `app/b2_native/seasonal_main.f90`. It uses real
