@@ -58,20 +58,25 @@ def main():
                 if worker.poll() is None: worker.kill()
         timer = threading.Timer(20, stop)
         host.start_process = start; tick = time.monotonic(); timer.start()
+        event = dict(label=label)
         try:
             actual = host.run(exe, host.executable(base, 'day_kernel'), cache / 'independent-water',
                 target, 5, runtime=True, publish_day=5, checkpoint_binding=binding,
                 project=project, model=project.model, **kwargs)
-            result['events'].append(dict(label=label, actual=actual, seconds=time.monotonic()-tick,
-                                         native_20_second_cap_reached=expired.is_set()))
-            save()
+            event['actual'] = actual
             assert actual['first_refusal'] is None and not expired.is_set()
             return target
+        except Exception as error:
+            event['error'] = repr(error)
+            raise
         finally:
             timer.cancel(); host.start_process = previous
             for worker in workers:
                 if worker.poll() is None: worker.kill()
                 worker.wait(timeout=5)
+            event.update(seconds=time.monotonic()-tick, native_20_second_cap_reached=expired.is_set())
+            result['events'].append(event)
+            save()
 
     def rows(path):
         raw = [json.loads(line, parse_float=Decimal) for line in (path / 'daily.jsonl').read_text().splitlines()]
