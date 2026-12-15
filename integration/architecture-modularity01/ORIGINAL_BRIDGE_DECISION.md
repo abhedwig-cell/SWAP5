@@ -1,0 +1,26 @@
+# Next structural experiment: actual original-provider module boundary
+
+The first typed isolation slice is admitted by PR2118 at1900d971539 with the
+qualified candidate tree09f30d6c221017461f8081983298ec1769fc801f.
+The public original donor still calls its original HeadCalc directly. Wrapping a
+whole coupled day as a soil-water trial would misrepresent the existing substep
+contract and is rejected as a design. Do not introduce that second abstraction.
+
+Select the existing B110 typed Task2 service and real ported HeadCalc. First
+compile their actual production closure against the retained original provider's
+own module images, with no synthetic legacy globals. A successful compile alone
+qualifies neither ABI reuse nor model science. Only then consider a bounded
+original SoilWater call-site adapter. The original process owners, accepted-state
+capsule and independent mass gates stay authoritative. Changed algorithmic or
+polishing behaviour requires an actual discriminating native test and explicit
+qualification; never relabel the old provider's evidence.
+
+This is an experimental interface boundary, not a production or release change.
+Affected invariants:3,5,7,13,20,22,23,30. The current public 35-day
+hydraulic/drainage/tillage O0/O2 tests pass with their original routes and remain
+independent controls. Original HeadCalc private SAVE inventory has four words:
+DKDH(macp), FLWARN, IWARN and NSTEP. NSTEP participates only in the legacy macro
+retry-rate history; DKDH is an implicit-conductivity workspace. Neither complete
+original private-state preservation nor physical irrelevance is inferred from
+these names alone. Their control flow and all other original SAVE owners remain
+to be verified before an unification claim.
