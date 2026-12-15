@@ -80,6 +80,12 @@ module mod_soil_water_solver_contract
      real(real64) :: head_abs_tolerance = 0.0_real64
      real(real64) :: head_rel_tolerance = 0.0_real64
      real(real64) :: ponding_tolerance = 0.0_real64
+     ! Optional physical-receipt stopping policy; independent of physical laws
+     ! and the canonical transaction publication ledger. Default is absent/off.
+     logical :: require_physical_trial_receipt = .false.
+     logical :: require_physical_top_linearization = .false.
+     real(real64) :: physical_trial_receipt_tolerance_cm = 0.0_real64
+     integer :: physical_trial_receipt_polish_iterations = 0
   end type soil_water_numerical_config_t
 
   type, public :: soil_water_top_boundary_result_t
@@ -103,6 +109,24 @@ module mod_soil_water_solver_contract
      logical :: runoff_resolved = .false.
      character(len=48) :: route = 'not-run'
   end type soil_water_top_boundary_result_t
+
+  type, public :: physical_trial_receipt_t
+     logical :: available = .false.
+     real(real64) :: integrated_residual_cm = 0.0_real64
+     ! Optional partial physical top Jacobian at held conductivity, matching
+     ! the existing legacy top-row contribution. Constitutive terms remain
+     ! with their existing owner; this is not a full sensitivity certificate.
+     logical :: top_flux_fixed_conductivity_derivative_available = .false.
+     real(real64) :: d_top_flux_d_head_fixed_conductivity = 0.0_real64
+  end type physical_trial_receipt_t
+
+  ! Read-only, borrowed for this solve. The concrete owner supplies immutable
+  ! material/origin/forcing and accepted interval totals; never publish a trial
+  ! into ambient globals merely to obtain its physical receipt.
+  type, abstract, public :: physical_trial_receipt_provider_t
+   contains
+     procedure(physical_trial_receipt_evaluate_ifc), deferred :: evaluate
+  end type physical_trial_receipt_provider_t
 
   integer, parameter, public :: CONSTITUTIVE_DEMAND_WATER_CONTENT = 1
   integer, parameter, public :: CONSTITUTIVE_DEMAND_CONDUCTIVITY = 2
@@ -168,6 +192,7 @@ module mod_soil_water_solver_contract
      class(top_boundary_provider_t), pointer :: top_boundary => null()
      class(dynamic_top_boundary_provider_t), pointer :: dynamic_top_boundary => null()
      class(macropore_exchange_provider_t), pointer :: macropore => null()
+     class(physical_trial_receipt_provider_t), pointer :: physical_trial_receipt => null()
   end type hydraulic_evaluation_context_t
 
   type, public :: soil_water_solve_request_t
@@ -211,6 +236,9 @@ module mod_soil_water_solver_contract
   type, public :: soil_water_solve_result_t
      integer :: status = SW_SOLVE_NOT_RUN
      logical :: retry_advised = .false.
+     ! Distinct from the equation residual and canonical complete-day ledger.
+     ! Only a converged, same-candidate physical observation may be exported.
+     type(physical_trial_receipt_t) :: physical_trial_receipt
      type(soil_water_physical_state_t) :: candidate_state
      real(real64) :: top_flux = 0.0_real64
      real(real64) :: bottom_flux = 0.0_real64
@@ -263,9 +291,26 @@ module mod_soil_water_solver_contract
   end type soil_water_solver_t
 
   public :: validate_soil_water_request
+  public :: physical_trial_receipt_policy_valid
   public :: evaluate_resistive_bottom_boundary
 
   abstract interface
+     subroutine physical_trial_receipt_evaluate_ifc(self, candidate, top, bottom_flux, step_days, &
+          source_rate, sink_rate, root_sink_rate, receipt)
+       import :: physical_trial_receipt_provider_t, physical_trial_receipt_t, &
+            soil_water_physical_state_t, soil_water_top_boundary_result_t, real64
+       class(physical_trial_receipt_provider_t), intent(in) :: self
+       type(soil_water_physical_state_t), intent(in) :: candidate
+       ! Resolved top mass rates are cm/day; runoff_depth is integrated cm.
+       ! carries_surface_mass_terms=false means evaporation terms unavailable.
+       type(soil_water_top_boundary_result_t), intent(in) :: top
+       real(real64), intent(in) :: bottom_flux, step_days
+       ! Actual rates used by this candidate equation, cm/day per cell.
+       ! A source owner may already include root uptake in sink_rate; the
+       ! separate root contribution is then zero, never counted twice.
+       real(real64), intent(in) :: source_rate(:), sink_rate(:), root_sink_rate(:)
+       type(physical_trial_receipt_t), intent(out) :: receipt
+     end subroutine physical_trial_receipt_evaluate_ifc
      subroutine constitutive_evaluate_ifc(self, pressure_head, water_content, conductivity, capacity, dconductivity_dhead)
        import :: constitutive_hydraulics_provider_t, real64
        class(constitutive_hydraulics_provider_t), intent(in) :: self
@@ -503,6 +548,7 @@ contains
     if (.not. ieee_is_finite(request%step_duration)) return
     if (request%step_duration <= 0.0_real64) return
     if (.not. associated(request%evaluation%constitutive)) return
+    if (.not. physical_trial_receipt_policy_valid(request%evaluation, request%numerical)) return
     if (request%boundary%bottom_mode /= 3) then
        if (.not. ieee_is_finite(request%boundary%bottom_external_resistance_days)) return
        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
@@ -510,6 +556,24 @@ contains
     end if
     ok = .true.
   end subroutine validate_soil_water_request
+
+  logical function physical_trial_receipt_policy_valid(evaluation, numerical) result(ok)
+    type(hydraulic_evaluation_context_t), intent(in) :: evaluation
+    type(soil_water_numerical_config_t), intent(in) :: numerical
+
+    ok = .false.
+    if (.not. ieee_is_finite(numerical%physical_trial_receipt_tolerance_cm)) return
+    if (.not. associated(evaluation%physical_trial_receipt)) then
+       if (numerical%require_physical_trial_receipt .or. numerical%require_physical_top_linearization) return
+       if (numerical%physical_trial_receipt_polish_iterations /= 0) return
+       if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
+    else
+       if (numerical%physical_trial_receipt_tolerance_cm <= 0.0_real64) return
+       if (numerical%physical_trial_receipt_polish_iterations < 0) return
+       if (numerical%physical_trial_receipt_polish_iterations >= numerical%max_iterations) return
+    end if
+    ok = .true.
+  end function physical_trial_receipt_policy_valid
 
   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
     class(soil_water_solver_t), intent(inout) :: self

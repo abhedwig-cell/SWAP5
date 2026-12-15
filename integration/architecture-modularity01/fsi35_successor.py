@@ -25,5 +25,5 @@ def verified_successor(prior):
         result[path] = (owner.qualified_ref(path), {
             'git_blob': git('rev-parse', 'HEAD:' + path).decode().strip(),
             'LF_sha256': hashlib.sha256(body).hexdigest()})
-    assert len(owner.PRODUCTION.intersection(result)) == 4
+    assert len(owner.PRODUCTION.intersection(result)) == 5
     return result

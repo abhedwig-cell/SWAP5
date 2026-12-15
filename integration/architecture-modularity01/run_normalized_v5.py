@@ -20,7 +20,11 @@ def main():
     p.add_argument('--opt', choices=('O0', 'O2'), required=True)
     p.add_argument('--mode', choices=('normalized', 'andelst'), default='normalized')
     p.add_argument('--reuse-record', type=Path)
+    p.add_argument('--segmented-andelst', action='store_true')
+    p.add_argument('--cold-endpoint', type=int, default=481)
     a = p.parse_args()
+    assert not a.segmented_andelst or a.mode == 'andelst'
+    assert a.cold_endpoint == 481 or (a.segmented_andelst and a.opt == 'O0' and a.cold_endpoint == 34)
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     record = {'status': 'RUNNING', 'events': [], 'optimization': a.opt,
@@ -54,6 +58,23 @@ def main():
         call('build', ['--input', a.input, '--build-only', '--kernel-opt', a.opt, '--output', out / 'bundle', *reuse])
         if a.mode == 'andelst':
             assert json.loads((out / 'bundle/APPLICATION.json').read_text())['project']['complete_days'] == 481
+        if a.segmented_andelst:
+            record.update(status='BUILD_COMPLETE_EXPLICIT_SEGMENTED_CONTROLLER_SELECTED',
+                          planned_cold_endpoint=a.cold_endpoint,
+                          full_O0_outer_cold_reuse_requires_later_complete_dependency_proof=a.cold_endpoint!=481)
+            save()
+            cmd=[sys.executable,'-B',str(R/'integration/architecture-modularity01/finish_andelst_segments.py'),
+                 '--actor',str(out),'--output',str(out/'controller-segments'),'--cold-endpoint',str(a.cold_endpoint)]
+            tick=time.monotonic()
+            with (out/'segments.stdout').open('wb') as stdout,(out/'segments.stderr').open('wb') as stderr:
+                q=subprocess.run(cmd,cwd=R,stdout=stdout,stderr=stderr,timeout=7200,
+                    env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+            record['events'].append(dict(label='selected-segmented-controller',argv=cmd,returncode=q.returncode,seconds=time.monotonic()-tick))
+            assert q.returncode==0
+            result=json.loads((out/'controller-segments/CONTROLLER_RECOVERY.json').read_text())
+            record.update(status=result['status'],selected_controller_complete=True,
+                          full_fresh_outer_cold_PASS_claim=a.cold_endpoint==481)
+            return
         call('direct', ['--build-bundle', out / 'bundle', '--output', out / 'direct'])
         prefix = ['--intervals', 1] if a.mode == 'normalized' else ['--days', 2]
         call('prefix', ['--build-bundle', out / 'bundle', *prefix, '--output', out / 'prefix'])

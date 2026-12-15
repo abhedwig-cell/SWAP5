@@ -1,12 +1,34 @@
 # Resume authority, 15 December 2026
 
 Current task: ARCHITECTURE-AND-CLOSURE02 / issue2105.
-Canonical pinned at d56aaaaf513f9dc060477ff4697043370e2e30f0;128 successors to
-original4bec9bd. Working branch:codex/architecture-closure02.
+Initial canonical d56aaaaf513f9dc060477ff4697043370e2e30f0 reconciled128 successors
+to original4bec9bd. PR2118 admits the first isolation slice at current canonical
+1900d9715397ee43e52e03de58cf443b2d998f39. Working branch:codex/architecture-closure02.
 Read STATUS.json, DECISION.md, ACTUAL_CALLGRAPH.md and STATE_OWNERSHIP.csv first.
 Real O0/O2 typed/global-isolation, supported off/on/off and native disk probes
 have now executed; raw failures remain distinct. Current canonical admission
 and complete functional closure are not granted by these local observations.
+
+PR2119 is the pending second slice: one shared eleven-argument HeadCalc declaration
+and safe absent-optional guards, final production source93da0adf16ab. Its final
+O0/O2 component and native/cold/refusal proofs pass (COMPLETE_INTERFACE_*_RAW.json).
+The original-provider typed bridge no longer crashes but fails the unchanged
+day-one mass gate; ORIGINAL_BRIDGE_DECISION.md and ORIGINAL_TYPED_*_RAW.json retain
+all actual roles. Public hydraulic/drainage/tillage composition passes35 days at
+O0/O2, manufactured software scope only. INTERACTION_DEPENDENCIES.json reports
+each functional end criterion explicitly; complete public donor/private-state and
+generic seasonal macro closure remain open. ORIGINAL_PRIVATE_DECLARATIONS.json
+is only a source-bound lexical inventory, never private-state rollback proof.
+
+The affected481-day current Andelst regressions are continuing through normal
+public own native checkpoints in at most16-day controller segments. Original
+outer900-second interruptions remain ACTUAL_FAILURE_RETAINED. The native20-second
+deadline and all physical gates stay unchanged. No completed481-day claim until
+the actual CONTROLLER_RECOVERY.json records full direct/independent-cold equality.
+All live actors/builds remain registered under the current chat task. Check actual
+process/session status before resuming; never launch a duplicate active actor.
+Selected PR2119 workflows and the prior canonical metadata retry are queued as
+of15December10:09UTC; a queued/skipped/cancelled role is not a PASS.
 
 The bounded RC1 was owner-approved and published on11December with the frozen
 tag swap5-water-profiles-2026.12.11 at63ca899. Its original candidate/admission

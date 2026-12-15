@@ -1,0 +1,24 @@
+{
+  "archive": "CANDIDATE_RECEIPT_FOLLOWUP_RAW.zip",
+  "bytes": 2953404,
+  "sha256": "995d9e83dafa38f238f245f6656d68feeed080831ea29edcd8020ef0b07e9eb2",
+  "all_member_CRC_and_SHA256_readbacks": true,
+  "source_view_records": 25,
+  "raw_model_scientific_roles": {
+    "candidate-native2\\TRIAL.json": "ACTUAL_EXPERIMENT_FAILURE_RETAINED",
+    "candidate-native3\\TRIAL.json": "EXPERIMENT_NATIVE_COMPLETED",
+    "candidate-pond\\TRIAL.json": "ACTUAL_EXPERIMENT_FAILURE_RETAINED",
+    "candidate-pond2\\TRIAL.json": "EXPERIMENT_NATIVE_COMPLETED",
+    "candidate-strict\\TRIAL.json": "EXPERIMENT_NATIVE_COMPLETED",
+    "untouched-control\\TRIAL.json": "ACTUAL_NATIVE_REFUSAL_RETAINED"
+  },
+  "original_provider_dependency": "PUBLIC_COMPOSITION_O0_RAW.json immutable_provider_recovery; exact retained original source/module/object provider",
+  "old_source_or_failed_native_actors_relabelled": false,
+  "central_base": {
+    "retained_ref": "7b4c854392aca274a0bc33a7b6784f3aa2e877f2",
+    "path": "integration/architecture-modularity01/CANDIDATE_RECEIPT_DIAGNOSTIC_RAW.zip",
+    "sha256": "33cd156e1e00cc9fe454e7184e138bd6fe53b0ec61cd1f0167f3e338a2113f6f",
+    "git_blob": "7b92ddb359c54ef0b0d1ebfa39bb83a251ea49fa"
+  },
+  "unchanged_members_stored_only_in_base": 151
+}

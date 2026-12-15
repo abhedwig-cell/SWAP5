@@ -461,12 +461,19 @@ contains
 
        if (sensitivity_capture) call release_reference_tridag_factorization_capture(ws%richards)
 
+       if (associated(request%evaluation%physical_trial_receipt)) then
+          if (.not. ws%richards%converged_physical_trial_receipt%available) then
+             ws%state_binding%fldecdt = .true.
+             ws%legacy_worker%control%request_dt_reduction = .true.
+          end if
+       end if
        if (ws%state_binding%fldecdt .or. ws%legacy_worker%control%request_dt_reduction) then
           result%status = SW_SOLVE_RETRY_ADVISED
           result%retry_advised = .true.
           result%diagnostics%route = 'legacy-reference-retry'
        else
           result%status = SW_SOLVE_CONVERGED
+          result%physical_trial_receipt = ws%richards%converged_physical_trial_receipt
           ws%converged_surface_result = final_top
           if (final_top%status == SW_TOP_BOUNDARY_AVAILABLE .and. associated(request%evaluation%dynamic_top_boundary)) then
              select type (top => request%evaluation%dynamic_top_boundary)

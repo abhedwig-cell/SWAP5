@@ -27,7 +27,8 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
         soil_water_top_boundary_result_t, SW_TOP_BOUNDARY_AVAILABLE, &
         SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD, &
         CONSTITUTIVE_DEMAND_WATER_CONTENT, CONSTITUTIVE_DEMAND_CAPACITY, evaluate_resistive_bottom_boundary, &
-        macropore_storage_coupling_provider_t
+        macropore_storage_coupling_provider_t, soil_water_physical_state_t, physical_trial_receipt_t, &
+        physical_trial_receipt_policy_valid, SW_TOP_BOUNDARY_UNAVAILABLE
    use MOD_arrays,         only: mabbc
    use MOD_params,         only: nihil
    use MOD_grid,           only: legacy_numnod => numnod, legacy_z => z, legacy_dz => dz, legacy_disnod => disnod
@@ -73,6 +74,13 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    type(reference_richards_state_binding_t), pointer :: state
    type(hydraulic_evaluation_context_t), intent(in), optional :: evaluation_context
    type(soil_water_top_boundary_result_t) :: provider_dynamic_top_result
+   type(hydraulic_evaluation_context_t) :: receipt_context
+   type(soil_water_numerical_config_t) :: receipt_numerical
+   type(soil_water_physical_state_t) :: receipt_candidate
+   type(physical_trial_receipt_t) :: candidate_receipt
+   real(8), allocatable :: receipt_root_rate(:)
+   logical :: receipt_active, receipt_refused
+   integer :: receipt_polish_remaining
    ! Optional diagnostic of the final converged HeadCalc evaluation only.
    ! This is not yet an admitted transaction receipt.
    type(soil_water_top_boundary_result_t), intent(out), optional :: accepted_top_result
@@ -298,6 +306,19 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       fsi_ws => local_fsi_workspace
    end if
    call prepare_reference_workspace_for_solve(fsi_ws, numnod)
+   fsi_ws%converged_physical_trial_receipt = physical_trial_receipt_t()
+   receipt_context = hydraulic_evaluation_context_t()
+   receipt_numerical = soil_water_numerical_config_t()
+   candidate_receipt = physical_trial_receipt_t()
+   receipt_refused = .false.
+   if (present(evaluation_context)) receipt_context = evaluation_context
+   if (present(numerical_config)) receipt_numerical = numerical_config
+   if (.not. physical_trial_receipt_policy_valid(receipt_context, receipt_numerical)) then
+      call refuse_physical_trial_receipt()
+      return
+   end if
+   receipt_active = associated(receipt_context%physical_trial_receipt)
+   receipt_polish_remaining = receipt_numerical%physical_trial_receipt_polish_iterations
    ! Inactive optional physics must not allocate or initialize node arrays.
    ! Active providers retain their original call-local zeroed workspace.
    if (provider_macropore_active) then
@@ -346,6 +367,15 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    if (swbotb == 1) then
       state%fllowgwl = .FALSE.
       if (state%gwlinp >= grid_z(1)-1.0d-4) then
+
+         ! This legacy analytical shortcut has no qualified same-candidate
+         ! receipt/linearization observation. An explicitly requested receipt
+         ! must not silently disappear, nor publish an unobserved candidate.
+         ! Absence preserves the existing analytical route unchanged.
+         if (receipt_active) then
+            call refuse_physical_trial_receipt()
+            return
+         end if
 
          state%q0 = (nraidt+nird+melt)*(1.0d0-macropore_surface_fraction()) + runon - reva - epd
          call pondrunoff_state_bridge()
@@ -584,6 +614,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !     incorporate Jacobian information in coefficient matrix elements
       ctx%diagnostics%jacobian_builds = ctx%diagnostics%jacobian_builds + 1
       call jacobian_F()
+      if (receipt_refused) return
       if(typed_bottom_invalid)then
          state%fldecdt=.true.
          ctx%control%request_dt_reduction=.true.
@@ -821,6 +852,16 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !     save sump voor next iteration
       sumold = sump
 
+      ! This opt-in observation sees the final physical candidate, before any
+      ! successful-step macro history/counters or accepted publication changes.
+      if (.not. flnonconv .and. receipt_active) then
+         call resolve_final_bottom_candidate()
+         if (.not. physical_trial_receipt_converged()) then
+            if (receipt_refused) return
+            flnonconv = .true.
+         end if
+      end if
+
       if (.NOT.flnonconv) then      ! convergence has been reached
          if (provider_constitutive_active .and. provider_tuple_from_candidate) then
             ctx%diagnostics%constitutive_candidate_terminal_evaluations = &
@@ -842,27 +883,9 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
             end if
          end if
 
-!        special case swbotb = 1
-         if (swbotb == 1 .AND. (.NOT.state%fllowgwl)) then
-!           derive vertical flux profile in order to find state%qbot as a lower boundary condition for the saturated part of the soil system
-            fsi_ws%vertical_flux(1) = state%qtop
-            do i = NN+1, numnod
-               if(provider_constitutive_active)then
-                  state%theta(i)=groundwater_saturated_theta(i)
-               else
-                  state%theta(i) = cofgen(2,i)
-               end if
-            end do
-            do i = 1, numnod
-              fsi_ws%vertical_flux(i+1) = fsi_ws%vertical_flux(i) + grid_dz(i)*matrix_fraction(i)*(state%theta(i)-state%thetm1(i)) / dt + fsi_ws%sink(i) - fsi_ws%source(i) + root_sink_term(i)
-            end do
-            state%qbot = fsi_ws%vertical_flux(numnod+1)
-!           state%h in saturated zone
-            do i = NN+1, numnod
-               state%h(i) = state%h(i-1) + grid_disnod(i)*(fsi_ws%vertical_flux(i)/state%kmean(i) + 1.0d0)
-            end do
-         end if
-   
+!        The opt-in receipt already finalized this same physical candidate.
+         if (.not. receipt_active) call resolve_final_bottom_candidate()
+
 !        calculate new groundwater level
          !call calcgwl () replaced to call soilwater(3)
 
@@ -871,6 +894,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          state%itnumb(min(100,state%numbit),2) = state%itnumb(min(100,state%numbit),2) + iBackTr 
 
          ctx%control%last_numbit = state%numbit
+         if (receipt_active) fsi_ws%converged_physical_trial_receipt = candidate_receipt
          ! Publish a diagnostic only on a genuinely converged HeadCalc path.
          ! Reject an intermediate or inconsistent dynamic boundary evaluation.
          if (present(accepted_top_result) .and. provider_dynamic_top_active) then
@@ -987,6 +1011,114 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    end if
 
 contains
+
+subroutine resolve_final_bottom_candidate()
+!        special case swbotb = 1
+         if (swbotb == 1 .AND. (.NOT.state%fllowgwl)) then
+!           derive vertical flux profile in order to find state%qbot as a lower boundary condition for the saturated part of the soil system
+            fsi_ws%vertical_flux(1) = state%qtop
+            do i = NN+1, numnod
+               if(provider_constitutive_active)then
+                  state%theta(i)=groundwater_saturated_theta(i)
+               else
+                  state%theta(i) = cofgen(2,i)
+               end if
+            end do
+            do i = 1, numnod
+              fsi_ws%vertical_flux(i+1) = fsi_ws%vertical_flux(i) + grid_dz(i)*matrix_fraction(i)*(state%theta(i)-state%thetm1(i)) / dt + fsi_ws%sink(i) - fsi_ws%source(i) + root_sink_term(i)
+            end do
+            state%qbot = fsi_ws%vertical_flux(numnod+1)
+!           state%h in saturated zone
+            do i = NN+1, numnod
+               state%h(i) = state%h(i-1) + grid_disnod(i)*(fsi_ws%vertical_flux(i)/state%kmean(i) + 1.0d0)
+            end do
+         end if
+   
+end subroutine resolve_final_bottom_candidate
+
+subroutine refuse_physical_trial_receipt()
+   ! Numerical refusal only: never publish the candidate physical state.
+   receipt_refused = .true.
+   state%fldecdt = .true.
+   ctx%control%request_dt_reduction = .true.
+   if (legacy_state_binding) fldecdt = .true.
+end subroutine refuse_physical_trial_receipt
+
+subroutine evaluate_physical_trial_observation()
+   type(soil_water_top_boundary_result_t) :: observed_top
+   logical :: top_matches
+   integer :: node
+
+   candidate_receipt = physical_trial_receipt_t()
+   if (.not. allocated(receipt_candidate%pressure_head)) then
+      allocate(receipt_candidate%pressure_head(numnod), receipt_candidate%water_content(numnod))
+      allocate(receipt_root_rate(numnod))
+   end if
+   receipt_candidate%active_nodes = numnod
+   receipt_candidate%pressure_head = state%h(1:numnod)
+   receipt_candidate%water_content = state%theta(1:numnod)
+   receipt_candidate%ponding_depth = state%pond
+   ! As in the existing solve-result contract, groundwater_level is backend
+   ! continuation metadata, not a separately recomputed head-derived diagnostic.
+   receipt_candidate%groundwater_level = state%gwl
+   observed_top = soil_water_top_boundary_result_t()
+   observed_top%status = SW_TOP_BOUNDARY_AVAILABLE
+   observed_top%actual_top_flux = state%qtop
+   observed_top%surface_head = state%hsurf
+   observed_top%candidate_ponding_depth = state%pond
+   observed_top%runoff_depth = state%runots
+   observed_top%surface_face_conductivity = state%kmean(1)
+   observed_top%runoff_potential = state%flrunoff
+   observed_top%regime = SW_TOP_BOUNDARY_REGIME_FLUX
+   if (state%ftoph) observed_top%regime = SW_TOP_BOUNDARY_REGIME_HEAD
+   if (provider_dynamic_top_active) then
+      observed_top = provider_dynamic_top_result
+      top_matches = .false.
+      if (ieee_is_finite(observed_top%candidate_ponding_depth) .and. &
+          ieee_is_finite(observed_top%actual_top_flux) .and. ieee_is_finite(observed_top%runoff_depth)) then
+         top_matches = abs(observed_top%candidate_ponding_depth-state%pond) <= &
+              128d0*epsilon(1d0)*max(1d0,abs(state%pond)) .and. &
+              abs(observed_top%actual_top_flux-state%qtop) <= &
+              128d0*epsilon(1d0)*max(1d0,abs(state%qtop)) .and. &
+              abs(observed_top%runoff_depth-state%runots) <= &
+              128d0*epsilon(1d0)*max(1d0,abs(state%runots))
+      end if
+      if (.not. top_matches) then
+         observed_top%status = SW_TOP_BOUNDARY_UNAVAILABLE
+         observed_top%carries_surface_mass_terms = .false.
+      end if
+   else if (legacy_state_binding) then
+      observed_top%bare_soil_evaporation = reva
+      observed_top%ponded_water_evaporation = epd
+      observed_top%carries_surface_mass_terms = .true.
+      observed_top%runoff_resolved = .true.
+   end if
+   do node = 1, numnod
+      receipt_root_rate(node) = root_sink_term(node)
+   end do
+   call receipt_context%physical_trial_receipt%evaluate(receipt_candidate, observed_top, state%qbot, dt, &
+        fsi_ws%source(1:numnod),fsi_ws%sink(1:numnod),receipt_root_rate,candidate_receipt)
+end subroutine evaluate_physical_trial_observation
+
+logical function physical_trial_receipt_converged() result(converged)
+   converged = .false.
+   call evaluate_physical_trial_observation()
+   if (.not. candidate_receipt%available) then
+      call refuse_physical_trial_receipt()
+      return
+   end if
+   if (.not. ieee_is_finite(candidate_receipt%integrated_residual_cm)) then
+      call refuse_physical_trial_receipt()
+      return
+   end if
+   if (abs(candidate_receipt%integrated_residual_cm) > receipt_numerical%physical_trial_receipt_tolerance_cm) return
+   if (receipt_polish_remaining > 0) then
+      receipt_polish_remaining = receipt_polish_remaining - 1
+      return
+   end if
+   converged = .true.
+end function physical_trial_receipt_converged
+
 
 subroutine check_candidate_convergence()
 !     initialize flags
@@ -1671,7 +1803,22 @@ subroutine jacobian_F()
                  (1.0d0-provider_dynamic_top_result%surface_head_dpressure_head_top)
          end if
       else
+         if (receipt_numerical%require_physical_top_linearization) then
+            call evaluate_physical_trial_observation()
+            if (.not. candidate_receipt%available .or. &
+                .not. candidate_receipt%top_flux_fixed_conductivity_derivative_available) then
+               call refuse_physical_trial_receipt()
+               return
+            end if
+            if (.not. ieee_is_finite(candidate_receipt%integrated_residual_cm) .or. &
+                .not. ieee_is_finite(candidate_receipt%d_top_flux_d_head_fixed_conductivity)) then
+               call refuse_physical_trial_receipt()
+               return
+            end if
+            fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + candidate_receipt%d_top_flux_d_head_fixed_conductivity
+         else
          fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + state%kmean(1)/grid_disnod(1)
+         end if
       end if
    end if
 

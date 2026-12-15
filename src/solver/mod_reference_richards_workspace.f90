@@ -1,7 +1,8 @@
 module mod_reference_richards_workspace
   use, intrinsic :: ieee_arithmetic, only: ieee_quiet_nan, ieee_value
   use, intrinsic :: iso_fortran_env, only: int64, real64
-  use mod_soil_water_solver_contract, only: soil_water_solver_workspace_base_t, soil_water_solver_diagnostics_t
+  use mod_soil_water_solver_contract, only: soil_water_solver_workspace_base_t, soil_water_solver_diagnostics_t, &
+       physical_trial_receipt_t
   implicit none
   private
 
@@ -9,6 +10,8 @@ module mod_reference_richards_workspace
      integer :: active_nodes = 0
      integer(int64) :: generation = 0_int64
      logical :: poisoned = .false.
+     ! Trial-only observation; reset for every solve, never a native store.
+     type(physical_trial_receipt_t) :: converged_physical_trial_receipt
      logical :: tridag_factorization_capture_active = .false.
      real(real64), allocatable :: dfdh_lower(:)
      real(real64), allocatable :: dfdh_main(:)
@@ -127,6 +130,8 @@ contains
   subroutine reset_reference_workspace(workspace)
     type(reference_richards_workspace_t), intent(inout) :: workspace
 
+    workspace%converged_physical_trial_receipt = physical_trial_receipt_t()
+
     if (workspace%active_nodes <= 0) return
     if (.not. allocated(workspace%residual)) return
     workspace%profile_full_reset_calls = workspace%profile_full_reset_calls + 1
@@ -199,6 +204,10 @@ contains
     if (workspace%active_nodes <= 0) return
     if (.not. allocated(workspace%residual)) return
     qnan = ieee_value(0.0_real64, ieee_quiet_nan)
+    workspace%converged_physical_trial_receipt%available = .true.
+    workspace%converged_physical_trial_receipt%integrated_residual_cm = qnan
+    workspace%converged_physical_trial_receipt%top_flux_fixed_conductivity_derivative_available = .true.
+    workspace%converged_physical_trial_receipt%d_top_flux_d_head_fixed_conductivity = qnan
     workspace%dfdh_lower = qnan
     workspace%dfdh_main = qnan
     workspace%dfdh_upper = qnan
@@ -239,6 +248,8 @@ contains
 
   subroutine release_reference_workspace(workspace)
     type(reference_richards_workspace_t), intent(inout) :: workspace
+
+    workspace%converged_physical_trial_receipt = physical_trial_receipt_t()
 
     if (allocated(workspace%dfdh_lower)) deallocate(workspace%dfdh_lower)
     if (allocated(workspace%dfdh_main)) deallocate(workspace%dfdh_main)

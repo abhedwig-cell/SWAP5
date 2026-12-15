@@ -1,0 +1,113 @@
+"""Cancel only unselected automatic PR campaigns at one exact owned head."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import urllib.request
+import urllib.error
+
+P = Path(__file__).resolve().parent
+R = P.parents[1]
+SELECTED = {'ARCH-MOD01 explicit hydraulic isolation', 'F-CI canonical qualification',
+            'F-CI58P F-SI35 postimage reconciliation and preservation',
+            'F-CI96 F-ROSS12 postimage preservation', 'Joint RC1 admission'}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--head', required=True)
+    p.add_argument('--name', required=True)
+    p.add_argument('--aggregate-pr', type=int)
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119))
+    p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
+    p.add_argument('--inherit-qualified-tree',action='store_true')
+    a = p.parse_args()
+    assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
+    assert a.name.replace('_', '').isalnum()
+    cred = subprocess.check_output(['git', 'credential', 'fill'], cwd=R,
+        input=b'protocol=https\nhost=github.com\n\n').decode()
+    cred = dict(x.split('=', 1) for x in cred.splitlines() if '=' in x)
+    headers = {'Authorization': 'Bearer ' + cred['password'], 'Accept': 'application/vnd.github+json',
+               'X-GitHub-Api-Version': '2022-11-28'}
+
+    def request(path, method='GET'):
+        req = urllib.request.Request('https://api.github.com/repos/abhedwig-cell/SWAP5/' + path,
+            headers=headers, method=method, data=b'' if method == 'POST' else None)
+        with urllib.request.urlopen(req, timeout=30) as reply:
+            raw = reply.read()
+            return reply.status, json.loads(raw) if raw else None
+
+    branch = 'codex/architecture-closure02'
+    ownership = None
+    if a.owned_pr is not None:
+        _, ownership = request('pulls/'+str(a.owned_pr))
+        expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
+                    2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6'}[a.owned_pr]
+        assert ownership['merged'] and ownership['merge_commit_sha']==a.head
+        assert ownership['base']['ref']=='integration/f-ci-canonical'
+        assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
+        branch='integration/f-ci-canonical'
+    if a.aggregate_pr is not None:
+        # This is the automatic cascade of this task's admitted PR2118, never
+        # a license to cancel another chat/head or advance aggregate PR58.
+        assert a.aggregate_pr == 58
+        assert a.head == '1900d9715397ee43e52e03de58cf443b2d998f39' or ownership is not None
+        branch = 'integration/f-ci-canonical'
+    if a.event=='push':
+        assert ownership is not None and a.aggregate_pr is None
+    inherited = set()
+    if a.inherit_qualified_tree:
+        assert a.owned_pr==2119 and ownership is not None
+        def git_tree(ref):
+            return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
+        assert git_tree(a.head)==git_tree(ownership['head']['sha'])
+        proof=json.loads((P/'CI03_QUALIFIED_RECEIPT.json').read_text())
+        assert proof['head']==ownership['head']['sha']
+        for rid in (49535654917,49535654994):
+            assert next(x for x in proof['runs'] if x['id']==rid)['conclusion']=='success'
+        inherited={'ARCH-MOD01 explicit hydraulic isolation','F-CI58P F-SI35 postimage reconciliation and preservation'}
+    query = 'actions/runs?head_sha=' + a.head + '&event='+a.event+'&per_page=100'
+    _, data = request(query)
+    assert data['total_count'] <= 500
+    runs = list(data['workflow_runs'])
+    for page in range(2, (data['total_count'] + 99)//100 + 1):
+        _, later = request(query + '&page=' + str(page))
+        runs.extend(later['workflow_runs'])
+    assert len({x['id'] for x in runs}) == data['total_count']
+    result = {'head': a.head, 'event': a.event, 'branch': branch,
+              'aggregate_pr': a.aggregate_pr,
+              'owned_merged_pr':a.owned_pr,
+              'inherited_identical_tree_native_workflows':sorted(inherited),
+              'inherited_native_fresh_PASS_claim':False,
+              'selected_workflow_names': sorted(SELECTED), 'runs': []}
+    path = P / (a.name + '.json')
+    for run in runs:
+        assert run['head_sha'] == a.head and run['event'] == a.event
+        assert run['head_branch'] == branch
+        if a.aggregate_pr is not None:
+            assert [x['number'] for x in run['pull_requests']] == [a.aggregate_pr]
+            assert run['pull_requests'][0]['head']['sha'] == a.head
+            assert run['pull_requests'][0]['base']['ref'] == 'main'
+        selected = (run['name'] in SELECTED or 'RC1' in run['name']) and run['name'] not in inherited
+        entry = {'id': run['id'], 'name': run['name'], 'status': run['status'],
+                 'conclusion': run['conclusion'], 'selected': selected, 'run_attempt': run['run_attempt']}
+        result['runs'].append(entry)
+        if not selected and run['status'] != 'completed':
+            _, jobs = request('actions/runs/' + str(run['id']) + '/jobs?per_page=100')
+            entry['actual_jobs_before_cancellation'] = jobs
+            entry['original_run_before_cancellation'] = run
+            path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+            try:
+                status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
+                entry['cancellation_response'] = status
+            except urllib.error.HTTPError as error:
+                if error.code != 409:
+                    raise
+                entry['cancellation_response'] = 409
+        path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'runs_seen': len(result['runs']), 'selected': [x for x in result['runs'] if x['selected']],
+                      'unselected_counts_are_not_zero_execution_claims': True}))
+
+
+if __name__ == '__main__':
+    main()

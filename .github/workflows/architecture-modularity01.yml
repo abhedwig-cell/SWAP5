@@ -93,6 +93,12 @@ jobs:
           python -c "import json,os;from pathlib import Path;r=json.loads((Path(os.environ['RUNNER_TEMP'])/'arch-build/REPORT.json').read_text());assert r['status']=='ALL_PASS',r['drivers']"
       - name: Existing native cold continuation and actual refusals
         run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"
+      - name: Real required receipt, refusal retry and analytical shortcut nonpublication
+        run: |
+          python -B integration/architecture-modularity01/run_linked_probe.py --build "$RUNNER_TEMP/arch-build" --driver integration/architecture-modularity01/physical_receipt_probe.f90 --name physical_receipt
+          python -B integration/architecture-modularity01/run_linked_probe.py --build "$RUNNER_TEMP/arch-build" --driver integration/architecture-modularity01/receipt_shortcut_probe.f90 --name receipt_shortcut
+          python -B integration/architecture-modularity01/run_linked_probe.py --build "$RUNNER_TEMP/arch-build" --driver integration/architecture-modularity01/receipt_top_tangent_probe.f90 --name receipt_top_tangent --legacy-head-fixture
+          python -c "import json,os;from pathlib import Path;p=Path(os.environ['RUNNER_TEMP'])/'arch-build';rows=[json.loads((p/('ADDITIONAL_'+n+'.json')).read_text()) for n in ('physical_receipt','receipt_shortcut','receipt_top_tangent')];assert all(r['link']['returncode']==0 and r['run']['returncode']==0 for r in rows),rows"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
