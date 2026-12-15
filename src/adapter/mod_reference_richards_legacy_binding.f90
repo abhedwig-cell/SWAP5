@@ -60,6 +60,9 @@ module mod_reference_richards_legacy_binding
 
   public :: build_legacy_reference_request
   public :: clear_reference_trial_guess
+  ! The two adapter-boundary callers share this exact external ABI. Duplicated
+  ! declarations previously omitted the optional accepted surface result.
+  public :: headcalc
 
   interface
      subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_context, boundary_conditions, &
@@ -70,7 +73,7 @@ module mod_reference_richards_legacy_binding
        use mod_soil_water_solver_contract, only: hydraulic_evaluation_context_t, soil_water_boundary_conditions_t, &
             soil_water_numerical_config_t, soil_water_physical_config_t, soil_water_parameter_set_t, &
             soil_water_top_boundary_result_t
-       type(a23bu_worker_context_t), intent(inout), optional :: worker
+       type(a23bu_worker_context_t), target, intent(inout), optional :: worker
        type(reference_richards_workspace_t), target, intent(inout), optional :: fsi_workspace
        type(a23bu_solver_history_t), target, intent(inout), optional :: history
        type(reference_richards_state_binding_t), target, intent(inout), optional :: state_binding

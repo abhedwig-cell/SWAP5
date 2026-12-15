@@ -23,6 +23,8 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--artifacts-run', type=int)
+    p.add_argument('--event', choices=('pull_request', 'push'), default='pull_request')
+    p.add_argument('--branch', default='codex/architecture-closure02')
     a = p.parse_args()
     out = R / 'integration/architecture-modularity01'
     credential = subprocess.check_output(['git', 'credential', 'fill'],
@@ -41,16 +43,16 @@ def main():
             # Signed archive location: intentionally no authenticated headers.
             return urllib.request.urlopen(error.headers['Location'], timeout=90).read()
 
-    receipt = {'head': a.head, 'runs': [], 'artifacts': [],
+    receipt = {'head': a.head, 'event': a.event, 'branch': a.branch, 'runs': [], 'artifacts': [],
                'partial_cancelled_and_failed_roles_preserved': True,
                'unselected_model_execution_counts': 'UNKNOWN; original logs retained, no zero claim'}
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
-        raw = get('/actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100')
+        raw = get('/actions/runs?head_sha=' + a.head + '&event=' + a.event + '&per_page=100')
         archive.writestr('runs.json', raw)
         runs = json.loads(raw)['workflow_runs']
         for run in runs:
-            assert run['head_sha'] == a.head and run['head_branch'] == 'codex/architecture-closure02'
+            assert run['head_sha'] == a.head and run['head_branch'] == a.branch and run['event'] == a.event
             rid = run['id']
             item = {key: run[key] for key in ('id', 'name', 'status', 'conclusion', 'html_url')}
             jobs_raw = get('/actions/runs/' + str(rid) + '/jobs?per_page=100')

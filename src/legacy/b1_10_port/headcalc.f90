@@ -1172,21 +1172,29 @@ integer function macropore_iteration_last_node() result(last_node)
 end function macropore_iteration_last_node
 
 logical function macropore_iteration_policy_active()
+   macropore_iteration_policy_active = .false.
    if (swmacro == 1) then
       macropore_iteration_policy_active = .true.
-   else
-      macropore_iteration_policy_active = provider_macropore_active .and. present(physical_config) .and. &
-           allocated(physical_config%matrix_area_fraction)
-      if(provider_macropore_active) macropore_iteration_policy_active = &
-           macropore_iteration_policy_active .and. evaluation_context%macropore%permits_source_freezing()
+      return
    end if
+   ! Fortran does not require short-circuit evaluation of logical operands.
+   ! Legacy callers omit these optional typed-provider arguments entirely.
+   if (.not. provider_macropore_active) return
+   if (.not. present(physical_config)) return
+   if (.not. allocated(physical_config%matrix_area_fraction)) return
+   if (.not. present(evaluation_context)) return
+   if (.not. associated(evaluation_context%macropore)) return
+   macropore_iteration_policy_active = evaluation_context%macropore%permits_source_freezing()
 end function macropore_iteration_policy_active
 
 logical function matrix_area_scaling_active()
    if (legacy_state_binding) then
       matrix_area_scaling_active = swmacro == 1
    else
-      matrix_area_scaling_active = present(physical_config) .and. allocated(physical_config%matrix_area_fraction)
+      matrix_area_scaling_active = .false.
+      if (present(physical_config)) then
+         matrix_area_scaling_active = allocated(physical_config%matrix_area_fraction)
+      end if
    end if
 end function matrix_area_scaling_active
 
@@ -1194,10 +1202,11 @@ real(8) function matrix_fraction(node)
    integer, intent(in) :: node
    if (legacy_state_binding .or. swmacro == 1) then
       matrix_fraction = legacy_frarmtrx(node)
-   else if (present(physical_config) .and. allocated(physical_config%matrix_area_fraction)) then
-      matrix_fraction = physical_config%matrix_area_fraction(node)
    else
       matrix_fraction = 1.0d0
+      if (present(physical_config)) then
+         if (allocated(physical_config%matrix_area_fraction)) matrix_fraction = physical_config%matrix_area_fraction(node)
+      end if
    end if
 end function matrix_fraction
 

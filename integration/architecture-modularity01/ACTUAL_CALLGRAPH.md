@@ -65,5 +65,28 @@ word in the original production executable. Closed hydrostatic off/on/off is the
 supported worker discriminator; the original free-drainage off refusal is retained
 because its default full/half identity route is not a general evolving error metric.
 The original D7 node/surface ledger assertion fails on both old and new request
-contracts. Hydraulic+drainage+tillage triple, full public-route unification and
-functional closure remain separate required work. These are not new PASS claims.
+contracts; the independently derived successor oracle is recorded separately.
+The fresh public hydraulic/drainage/tillage composition now passes 35 days at
+O0/O2 with all seven dated management events, independent water accounting and
+complete own cold-restart endpoint equality. This manufactured software scope
+does not establish an authentic field qualification.
+
+## Actual original-provider bridge experiment (post-PR2118, not admitted)
+
+An experimental single SoilWater call-site adapter invokes the existing typed
+Task2 service against the real retained original provider module/object images.
+The duplicate ten-argument external declaration disagreed with the eleven-argument
+HeadCalc routine. Task2 now imports its existing reference-binding declaration,
+including the worker TARGET characteristic. This declaration correction alone
+did not remove the observed crash. A same-source debug replay located the crash
+in HeadCalc's absent optional physical_config dereference. Three policy helpers
+now check presence before accessing its components. A paired old-body control
+SIGSEGVs while the corrected actual legacy-argument driver passes at O0/O2.
+
+The actual original-provider bridge then reaches its unchanged canonical mass
+gate and is refused on day one: 8.466951747e-7 cm versus 1e-10 cm, zero days
+accepted. The original generated donor has a source-bound strict physical-trial
+receipt/polishing hook absent from the raw ported compatibility route. A generic
+access/acceptance interface to that receipt is still required. See
+ORIGINAL_BRIDGE_DECISION.md and ORIGINAL_TYPED_FIXED_RAW.json; neither the
+original public donor nor its immutable release build identity was replaced.

@@ -9,14 +9,21 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
+INTERFACE_IMPLEMENTATION = '93da0adf16ab87c3e6cdb66e4c0c3cfd01be58d8'
+SHARED_INTERFACE_PATHS = {
+    'src/legacy/b1_10_port/headcalc.f90',
+    'src/adapter/mod_reference_richards_legacy_binding.f90',
+    'src/adapter/mod_b110_production_soil_water_task2.f90',
+}
 PREFIX = 'integration/architecture-modularity01/'
 PRODUCTION = {
+    'src/adapter/mod_b110_production_soil_water_task2.f90',
     'src/solver/mod_soil_water_solver_contract.f90',
     'src/adapter/mod_reference_richards_legacy_binding.f90',
     'src/legacy/b1_10_port/headcalc.f90',
     'src/runtime/mod_fmr_serialized_reference_backend.f90',
 }
-DISPATCH = {'.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
+DISPATCH = {'.github/workflows/fci58p-fsi35-postimage-reconciliation.yml', '.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
             '.github/workflows/fci96-fross12-postimage-preservation.yml',
             'tests/nomacro_drainage/frost_publication_scope.py',
             'tests/fci/verify_fsi35_macro_gated_successor.py'}
@@ -54,6 +61,10 @@ HOOKS = {
 }
 
 def inverse_hooks(body, path):
+    if path == '.github/workflows/fci58p-fsi35-postimage-reconciliation.yml':
+        assert body.count(b'            # ARCH-MOD03-BEGIN\n            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n            # ARCH-MOD03-END\n') == 1
+        assert body.count(b'        run: |\n          # ARCH-MOD03-BEGIN\n          if [[ -f integration/architecture-modularity01/fsi35_replay.py ]]; then\n            python3 -B integration/architecture-modularity01/fsi35_replay.py --output "$RUNNER_TEMP/architecture-fsi35"\n            exit 0\n          fi\n          # ARCH-MOD03-END\n          bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n') == 1
+        return body.replace(b'            # ARCH-MOD03-BEGIN\n            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n            # ARCH-MOD03-END\n', b'', 1).replace(b'        run: |\n          # ARCH-MOD03-BEGIN\n          if [[ -f integration/architecture-modularity01/fsi35_replay.py ]]; then\n            python3 -B integration/architecture-modularity01/fsi35_replay.py --output "$RUNNER_TEMP/architecture-fsi35"\n            exit 0\n          fi\n          # ARCH-MOD03-END\n          bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n', b'        run: bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n', 1)
     for block in HOOKS[path]:
         encoded = block.encode()
         assert body.count(encoded) == 1, ('Incomplete/changed/duplicated hook', path)
@@ -61,9 +72,44 @@ def inverse_hooks(body, path):
     return body
 
 
+def qualified_ref(path):
+    return INTERFACE_IMPLEMENTATION if path in SHARED_INTERFACE_PATHS else IMPLEMENTATION
+
+
+def headcalc_arguments(body):
+    match = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\((.*?)\)', body, re.S)
+    assert match, 'Missing HeadCalc interface header'
+    return [word.strip().lower() for word in match[1].replace(b'&', b'').replace(b'\n', b'').split(b',')]
+
+
+def headcalc_characteristics(body):
+    start = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', body)
+    assert start
+    end = re.search(rb'(?mi)^\s*end\s+subroutine\s+headcalc', body[start.end():])
+    assert end
+    body = body[start.start():start.end() + end.start()]
+    names = headcalc_arguments(body)
+    result = {}
+    for match in re.finditer(rb'(?mi)^[ \t]*(type\([^\n]+?\)|real\(\d+\))([^\n]*?)::([^\n!]+)', body):
+        dtype, attributes, declared = match.groups()
+        for word in declared.split(b','):
+            name = word.strip().lower()
+            if name not in names:
+                continue
+            item = (re.sub(rb'\s+', b'', dtype).lower(),
+                    tuple(sorted(re.sub(rb'\s+', b'', attributes).lower().strip(b',').split(b','))))
+            assert name not in result, ('Ambiguous HeadCalc dummy declaration', name)
+            result[name] = item
+    assert set(result) == set(names), 'Unparsed/missing HeadCalc dummy characteristic'
+    return result
+
+
 def validate(now, read):
     before = tree(BASE)
     qualified = tree(IMPLEMENTATION)
+    successor = tree(INTERFACE_IMPLEMENTATION)
+    for path in SHARED_INTERFACE_PATHS:
+        qualified[path] = successor[path]
     for path, old in before.items():
         if path in PRODUCTION:
             assert now.get(path) == qualified[path], ('Changed qualified interface implementation', path)
@@ -83,6 +129,13 @@ def validate(now, read):
             continue
         assert re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:py|json|f90|md|csv|zip)', name), ('Uncontracted archive/name', path)
         assert now[path].startswith('100644 blob '), ('Non-file entry', path)
+    actual_args = headcalc_arguments(read('src/legacy/b1_10_port/headcalc.f90'))
+    bound_args = headcalc_arguments(read('src/adapter/mod_reference_richards_legacy_binding.f90'))
+    assert actual_args == bound_args, 'HeadCalc external ABI drift'
+    assert headcalc_characteristics(read('src/legacy/b1_10_port/headcalc.f90')) == headcalc_characteristics(read('src/adapter/mod_reference_richards_legacy_binding.f90')), 'HeadCalc dummy characteristic drift'
+    task2 = read('src/adapter/mod_b110_production_soil_water_task2.f90')
+    assert not re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', task2), 'Duplicate HeadCalc interface'
+    assert b'reference_richards_legacy_workspace_t, headcalc' in task2
     status = json.loads(read(PREFIX + 'STATUS.json'))
     assert status['no_new_release_or_tag'] is True
     assert status['canonical_base'] == BASE
@@ -90,6 +143,8 @@ def validate(now, read):
     return {'status': 'BOUNDED_TYPED_REQUEST_ISOLATION_SOURCE_BOUND', 'baseline': BASE,
             'qualified_implementation': git('rev-parse', IMPLEMENTATION).decode().strip(),
             'production_changes': sorted(PRODUCTION),
+            'shared_complete_HeadCalc_ABI': True,
+            'shared_interface_implementation': git('rev-parse', INTERFACE_IMPLEMENTATION).decode().strip(),
             'all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal': True,
             'old_closed_owner_executed_or_HEAD_projected': False,
             'all_registered_dispatch_groups_complete_inverse': True,

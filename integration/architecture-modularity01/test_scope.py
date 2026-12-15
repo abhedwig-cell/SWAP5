@@ -58,6 +58,14 @@ class Scope(unittest.TestCase):
         self.assertTrue(select_native.requires_native([select_native.WORKFLOW], workflow,
                         b'  native:\n    changed native recipe\n'))
 
+    def test_dummy_target_characteristic_is_part_of_interface(self):
+        actual = self.read('src/legacy/b1_10_port/headcalc.f90')
+        bound = self.read('src/adapter/mod_reference_richards_legacy_binding.f90')
+        self.assertEqual(s.headcalc_characteristics(actual), s.headcalc_characteristics(bound))
+        old = bound.replace(b'type(a23bu_worker_context_t), target, intent(inout), optional :: worker',
+                            b'type(a23bu_worker_context_t), intent(inout), optional :: worker', 1)
+        self.assertNotEqual(s.headcalc_characteristics(actual), s.headcalc_characteristics(old))
+
 
 if __name__ == '__main__':
     unittest.main()
