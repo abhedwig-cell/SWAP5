@@ -23,6 +23,9 @@ contains
     receipt%available=.true.
     receipt%integrated_residual_cm=sum((candidate%water_content-0.30_real64)*dz) &
        -step_days*(bottom_flux-top%actual_top_flux+sum(source_rate)-sum(sink_rate)-sum(root_sink_rate))
+    if(self%mode==3)print '(a,6es24.16)','VALID_TOP_OBSERVATION=',receipt%integrated_residual_cm, &
+        candidate%pressure_head(1),candidate%pressure_head(size(candidate%pressure_head)), &
+        bottom_flux,top%actual_top_flux,top%surface_face_conductivity
     if(self%mode==1)return
     receipt%top_flux_fixed_conductivity_derivative_available=.true.
     receipt%d_top_flux_d_head_fixed_conductivity=top%surface_face_conductivity/disnod(1)
@@ -62,6 +65,8 @@ program receipt_top_tangent_probe
      call a23bu_reset_attempt_control(worker)
      worker%diagnostics%linear_solves=0
      call headcalc(worker=worker,fsi_workspace=workspace,evaluation_context=evaluation,numerical_config=numerical)
+     print '(a,i0,a,l1,a,l1,a,i0)','TOP_ATTEMPT=',mode,'|GLOBAL_RETRY=',fldecdt, &
+        '|WORKER_RETRY=',worker%control%request_dt_reduction,'|LINEAR_SOLVES=',worker%diagnostics%linear_solves
      if(observations<=before)error stop 'No actual legacy head observation'
      if(mode<3)then
         if(.not.fldecdt.or..not.worker%control%request_dt_reduction)error stop 'Missing/nonfinite required tangent admitted'
