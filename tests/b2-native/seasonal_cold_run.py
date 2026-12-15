@@ -6,7 +6,9 @@ def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(baseline, output, stop):
  reference=json.loads((baseline/'NATIVE_RUN.json').read_text())
  if sha(reference['argv'][0])!=reference['exe_sha256']: raise ValueError('Executable changed')
+ if sha(reference['source_archive'])!=reference['source_archive_sha256']: raise ValueError('Frozen source archive changed')
  output.mkdir(); argv=list(reference['argv'])
+ inputs={argv[i]:sha(argv[i]) for i in (1,2,8)}
  while len(argv)<14: argv.append('-' if len(argv)==13 else 'prepared')
  receipts={}
  for name in ('prefix','suffix'):
@@ -16,11 +18,13 @@ def run(baseline, output, stop):
    p=output/'prefix';args[5]=str(p/'final.b2state');args[9]=str(p/'final.winter');args[10]=str(p/'final.canopy')
   started=time.perf_counter()
   with (dest/'native_stdout.txt').open('w') as stdout,(dest/'native_stderr.txt').open('w') as stderr:
-   status=subprocess.run(args,stdout=stdout,stderr=stderr,timeout=300).returncode
+   try: status=subprocess.run(args,stdout=stdout,stderr=stderr,timeout=300).returncode
+   except subprocess.TimeoutExpired: status=124
   receipts[name]=dict(argv=args,returncode=status,native_s=time.perf_counter()-started,exe_sha256=sha(args[0]),
-   source_sha256=reference['source_sha256'],source_archive=reference['source_archive'],source_archive_sha256=reference['source_archive_sha256'])
+   source_sha256=reference['source_sha256'],source_archive=reference['source_archive'],source_archive_sha256=reference['source_archive_sha256'],input_sha256=inputs)
   (dest/'NATIVE_RUN.json').write_text(json.dumps(receipts[name],indent=2))
   if status: raise RuntimeError('Native cold '+name+' failed')
+  if any(sha(p)!=digest for p,digest in inputs.items()):raise ValueError('Native original inputs changed')
   expected='PREFIX_COMPLETE_EXPERIMENTAL_NOT_QUALIFIED' if name=='prefix' else 'COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
   if (dest/'run_status.txt').read_text().strip()!=expected: raise ValueError('Unexpected completion status')
   spec=importlib.util.spec_from_file_location('audit',ROOT/'tests/b2-native/seasonal_audit.py')
