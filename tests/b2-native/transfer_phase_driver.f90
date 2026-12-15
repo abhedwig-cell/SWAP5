@@ -127,4 +127,25 @@ program transfer_phase_driver
  call trial_b2_shared_surface(r,again)
  if(again%produced)error stop 'subzero liquid canopy inventory admitted'
  print '(a)','B2_NATIVE_EMPTY_COLD_CANOPY_PROBE=PASS'
+ ! Exact PW31 plateau temperatures are constraints, not free Newton DOFs.
+ r%storage_mm=.8d0;r%canopy_phase_precip_mm=0;r%canopy_ice=.true.
+ r%canopy_temperature_c=0;r%ground_temperature_c=.254d0;r%ground_ice=.false.
+ r%air_c=1;r%air_q=.003d0;r%lw_down=300
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced)then
+  print *, 'PLATEAU_FAILED',y%solver_reason,y%solver_last_x,y%solver_last_residual
+  error stop 'fixed canopy plateau surface'
+ endif
+ if(y%temperature(1)/=r%canopy_temperature_c.or.y%temperature(3)/=r%ground_temperature_c)then
+  print *, 'PLATEAU_DRIFT',y%temperature,r%canopy_temperature_c,r%ground_temperature_c
+  error stop 'prescribed phase temperatures drifted'
+ endif
+ print '(a)','B2_NATIVE_EXACT_PRESCRIBED_PLATEAU=PASS'
+ r%canopy_temperature_c=-12.330666820603771d0;r%ground_temperature_c=-12.286063118393361d0
+ r%ground_ice=.true.;r%air_c=-13;r%air_q=.0005d0;r%lw_down=200
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced)error stop 'cold fixed-coordinate surface'
+ if(y%temperature(1)/=r%canopy_temperature_c.or.y%temperature(3)/=r%ground_temperature_c) &
+  error stop 'cold prescribed phase temperatures drifted'
+ print '(a)','B2_NATIVE_EXACT_COLD_PRESCRIBED=PASS'
 end program

@@ -4,21 +4,25 @@ from pathlib import Path
 from native_build_snapshot import snapshot_sources
 ROOT=Path(__file__).resolve().parents[2]
 
-def run(out,opt):
+def run(out,opt,driver='pg62_prepared_driver'):
  out.mkdir(parents=True,exist_ok=True)
  spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
  deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
- closure,_=deps.strict_closure(ROOT,['tests/b2-native/pg62_prepared_driver.f90'])
+ closure,_=deps.strict_closure(ROOT,['tests/b2-native/'+driver+'.f90'])
  names=[p.relative_to(ROOT).as_posix() for p in closure]
  expected={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in names}
  identity=hashlib.sha256(json.dumps(expected,sort_keys=True).encode()).hexdigest()
- image=out/'images'/identity;image.mkdir(parents=True,exist_ok=True)
- files,hashes=snapshot_sources(ROOT,image,names,'pg62_prepared')
+ # Short content-addressed paths keep the native Windows toolchain below its
+ # path limit even for the full oxygen/surface dependency closure.
+ image=out/'i'/identity[:16];image.mkdir(parents=True,exist_ok=True)
+ manifest=image/'s_source_manifest.json'
+ if manifest.exists():assert json.loads(manifest.read_text())==expected,'Source-image prefix collision'
+ files,hashes=snapshot_sources(ROOT,image,names,'s')
  assert hashes==expected,'Source changed while freezing compile closure'
  exe=image/'pg62_prepared.exe'
  command=['gfortran','-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all',
   '-ffpe-trap=invalid,zero,overflow',*files,'-o',str(exe)]
- report=dict(qualification='EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION',opt=opt,command=command,
+ report=dict(qualification='EXPERIMENTAL_NOT_SEASONAL_QUALIFICATION',opt=opt,driver=driver,command=command,
   source_sha256=hashes,source_image_sha256=identity,status='BUILDING')
  def persist():
   raw=json.dumps(report,indent=2)+'\n'

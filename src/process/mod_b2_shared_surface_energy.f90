@@ -66,6 +66,10 @@ module mod_b2_shared_surface_energy
   real(real64)::canopy_nonadvective_w_m2=0,canopy_unclosed_w_m2=0
   real(real64)::canopy_potential_vapor_mm=0,canopy_overflow_mm=0
   logical::ground_phase_active=.false.,canopy_phase_active=.false.
+  ! Output-only failed-Newton diagnosis, never an accepted physical result.
+  integer::solver_reason=0,solver_iterations=0
+  real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0
+  real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
  public::trial_b2_shared_surface
 contains
@@ -371,9 +375,12 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- subroutine trial_b2_shared_surface(r,y)
+ subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
+  ! Same physical equations with the former all-coordinate FD Newton route.
+  ! Retained solely as an explicit numerical control, never a phase owner.
+  logical,optional,intent(in)::reference_prescribed_newton
   type(b2_surface_result_t)::base,plus,minus,candidate
   type(root_water_uptake_request_t)::probe
   type(root_water_uptake_flux_result_t)::probe_flux
@@ -383,7 +390,7 @@ contains
   type(b2_root_environment_t)::root_environment
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot
-  logical::bare
+  logical::bare,fixed(5),use_reference
   y=b2_surface_result_t()
   if(.not.r%experimental_enabled)return
   y%status=B2_ENERGY_DOMAIN
@@ -473,10 +480,16 @@ contains
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
   if(r%ground_phase_active)x(3)=r%ground_temperature_c
   if(r%canopy_phase_active)x(1)=r%canopy_temperature_c
+  use_reference=.false.
+  if(present(reference_prescribed_newton))use_reference=reference_prescribed_newton
+  fixed=.false.
+  if(.not.use_reference)then
+   fixed(1)=r%canopy_phase_active;fixed(3)=r%ground_phase_active
+  endif
   do it=1,60
    call evaluate(r,x,base,root_environment)
    if(base%status/=B2_ENERGY_OK)then
-    y=base;return
+    y=base;call failed(1);return
    endif
    norm=maxval(abs(base%residual))
    if(norm<1d-5)then
@@ -496,10 +509,18 @@ contains
     y=base;y%iterations=it;y%produced=.true.;return
    endif
    do j=1,5
+    ! A prescribed phase temperature is not a degree of freedom. Its exact
+    ! constraint row fixes delta(j)=0; the other rows need no derivative in
+    ! that direction. This also avoids sampling another saturation branch
+    ! across a prescribed 0 C plateau merely to construct a Jacobian column.
+    if(fixed(j))then
+     a(:,j)=0;a(j,j)=1;cycle
+    endif
     xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4
+    call project_fixed(xp);call project_fixed(xm)
     call evaluate(r,xp,plus,root_environment);call evaluate(r,xm,minus,root_environment)
     if(plus%status/=0.or.minus%status/=0)then
-     y%status=B2_ENERGY_SOLVE;return
+     y%status=B2_ENERGY_SOLVE;call failed(2);return
     endif
     a(:,j)=(plus%residual-minus%residual)/2d-4
    enddo
@@ -508,7 +529,7 @@ contains
     m=k-1+maxloc(abs(a(k:5,k)),dim=1);tmp=a(k,:);a(k,:)=a(m,:);a(m,:)=tmp
     pivot=a(k,k)
     if(abs(pivot)<1d-12)then
-     y%status=B2_ENERGY_SOLVE;return
+     y%status=B2_ENERGY_SOLVE;call failed(3);return
     endif
     a(k,k:6)=a(k,k:6)/pivot
     do j=k+1,5
@@ -518,9 +539,11 @@ contains
    do k=5,1,-1
     delta(k)=a(k,6)-sum(a(k,k+1:5)*delta(k+1:5))
    enddo
+   where(fixed)delta=0
    scale=1
    do back=1,20
     xp=x+scale*delta
+    call project_fixed(xp)
     if(minval(xp(1:4))>-50.and.maxval(xp(1:4))<65.and.xp(5)>0.and.xp(5)<50)then
      call evaluate(r,xp,candidate,root_environment)
      if(candidate%status==0)then
@@ -529,9 +552,26 @@ contains
     endif
     scale=scale/2
    enddo
-   if(back>20)exit
+   if(back>20)then
+    y=b2_surface_result_t();y%status=B2_ENERGY_SOLVE;call failed(4);return
+   endif
    x=xp
   enddo
   y=b2_surface_result_t();y%status=B2_ENERGY_SOLVE
+  call failed(5)
+ contains
+  subroutine project_fixed(value)
+   real(real64),intent(inout)::value(5)
+   if(fixed(1))value(1)=r%canopy_temperature_c
+   if(fixed(3))value(3)=r%ground_temperature_c
+  end subroutine
+  subroutine failed(reason)
+   integer,intent(in)::reason
+   y%solver_reason=reason;y%solver_iterations=it
+   y%solver_last_x=x;y%solver_last_residual=base%residual
+   if(reason==4)then
+    y%solver_last_step=delta;y%solver_last_candidate=xp
+   endif
+  end subroutine
  end subroutine
 end module
