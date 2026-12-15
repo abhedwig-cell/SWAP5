@@ -467,6 +467,7 @@ contains
           result%diagnostics%route = 'legacy-reference-retry'
        else
           result%status = SW_SOLVE_CONVERGED
+          result%physical_trial_receipt = ws%richards%converged_physical_trial_receipt
           ws%converged_surface_result = final_top
           if (final_top%status == SW_TOP_BOUNDARY_AVAILABLE .and. associated(request%evaluation%dynamic_top_boundary)) then
              select type (top => request%evaluation%dynamic_top_boundary)
