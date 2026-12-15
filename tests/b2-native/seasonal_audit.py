@@ -44,7 +44,8 @@ def audit(run,phase,detailed=True):
   ledger=csv.DictReader(lf)
   node_check={'reference_vapor_mm','condensate_air_mm'}<=set(ledger.fieldnames)
   condensate_check={'condensate_air_liquid_mm','condensate_air_ice_mm','condensate_air_mm'}<=set(ledger.fieldnames)
-  for key,enabled in [('atmospheric_node_water_residual_mm',node_check),('condensate_phase_water_residual_mm',condensate_check)]:
+  dry_condensate_check={'dry_condensate_liquid_mm','dry_condensate_ice_mm','dry_condensation_mm'}<=set(ledger.fieldnames)
+  for key,enabled in [('atmospheric_node_water_residual_mm',node_check),('condensate_phase_water_residual_mm',condensate_check),('dry_condensate_phase_water_residual_mm',dry_condensate_check)]:
    if enabled:maximum[key]=0.;cumulative[key]=0.
   for r in ledger:
    n=lambda k:float(r[k])
@@ -62,14 +63,22 @@ def audit(run,phase,detailed=True):
    receipt=dict(end_seconds=end,water_residual_mm=wr,enthalpy_residual_J_m2=er,root_residual_mm=root,reported_storage_difference_J_m2=en-energy-n('whole_storage_J_m2'))
    if node_check:receipt['atmospheric_node_water_residual_mm']=n('wet_vapor_mm')+n('soil_vapor_mm')+n('transpiration_mm')-n('reference_vapor_mm')-n('condensate_air_mm')
    if condensate_check:receipt['condensate_phase_water_residual_mm']=n('condensate_air_liquid_mm')+n('condensate_air_ice_mm')-n('condensate_air_mm')
+   if dry_condensate_check:receipt['dry_condensate_phase_water_residual_mm']=n('dry_condensate_liquid_mm')+n('dry_condensate_ice_mm')-n('dry_condensation_mm')
+   for key in ('condensate_air_mm','condensate_air_liquid_mm','condensate_air_ice_mm','dry_condensation_mm','dry_condensate_liquid_mm','dry_condensate_ice_mm','canopy_evaporation_mm','canopy_condensation_mm'):
+    if key in r and n(key)<0:raise ValueError('Negative native gross phase amount: '+key)
    count+=1
    if detailed:receipts.append(receipt)
    for k in maximum:
     cumulative[k]+=receipt[k]
     if abs(receipt[k])>=maximum[k]:maximum[k]=abs(receipt[k]);worst[k]=receipt
    if abs(wr)>1e-7 or abs(root)>1e-8 or abs(er)>max(.02,n('seconds')*energy_w):raise ValueError('Independent physical budget failed: '+str(receipt))
-   for key in ('atmospheric_node_water_residual_mm','condensate_phase_water_residual_mm'):
-    if key in receipt and abs(receipt[key])>1e-8:raise ValueError('Independent atmospheric water partition failed: '+str(receipt))
+   # Native row5 is lv*(sum land vapor - reference vapor - condensate),
+   # with its unchanged1e-5 W/m2 raw flux gate. Convert that exact gate
+   # to interval water units; a fixed mm gate would incorrectly tighten
+   # long steps and loosen short steps. Material partitions remain separate.
+   for key in ('atmospheric_node_water_residual_mm','condensate_phase_water_residual_mm','dry_condensate_phase_water_residual_mm'):
+    limit=n('seconds')*1e-5/2.45e6+1e-12 if key=='atmospheric_node_water_residual_mm' else 1e-8
+    if key in receipt and abs(receipt[key])>limit:raise ValueError('Independent atmospheric water partition failed: '+str(receipt))
    previous=end;water=wn;energy=en
   if next(groups,None) is not None:raise ValueError('Unconsumed actual endpoint profiles')
  complete=(run/'run_status.txt').read_text().strip()=='COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
