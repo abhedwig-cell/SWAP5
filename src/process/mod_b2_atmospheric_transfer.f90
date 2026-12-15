@@ -245,7 +245,13 @@ contains
    endif
    if(abs(hi-lo)<1d-13*max(1d0/scale,abs(mid)))exit
   enddo
-  if(.not.ok)then
+  ! Bracket exhaustion or floating-point cancellation is not a solved MO
+  ! equation. Both numerical routes must meet the SAME existing residual
+  ! tolerance, even when the last constitutive resistance evaluation succeeds.
+  if(.not.ok.or..not.ieee_is_finite(fmid))then
+   y=b2_transfer_result_t();y%status=B2_TRANSFER_SOLVE;return
+  endif
+  if(abs(fmid)>tolerance)then
    y=b2_transfer_result_t();y%status=B2_TRANSFER_SOLVE;return
   endif
   y=candidate;y%iterations=j;y%stability_residual=fmid
