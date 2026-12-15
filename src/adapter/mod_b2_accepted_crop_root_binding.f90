@@ -5,13 +5,42 @@ module mod_b2_accepted_crop_root_binding
  use mod_fmr_wofost_crop_transaction,only:fmr_wofost_crop_transaction_state_t
  use mod_wofost_crop_owner_state,only:wofost_crop_owner_state_t,WOFOST_CROP_OWNER_OK
  use mod_crop_adaptive_root_profile_owner,only:adaptive_root_profile_state_t,ADAPTIVE_ROOT_PROFILE_OK
+ use mod_crop_root_depth_rate_owner,only:crop_root_depth_rate_state_t
  use mod_crop_root_biomass_distribution,only:crop_root_biomass_distribution_t,derive_crop_root_biomass_distribution, &
   ROOT_BIOMASS_DISTRIBUTION_OK
  use mod_b2_vegetation_root_composition,only:b2_vegetation_root_configuration_t,B2_ROOT_OK,B2_ROOT_INVALID
  implicit none
  private
- public::bind_b2_accepted_adaptive_crop_roots
+ public::bind_b2_accepted_adaptive_crop_roots,bind_b2_current_adaptive_crop_roots
 contains
+ subroutine bind_b2_current_adaptive_crop_roots(committed,template,dz_cm,specific_root_length,configuration,status)
+  type(fmr_wofost_crop_transaction_state_t),intent(in)::committed
+  type(b2_vegetation_root_configuration_t),intent(in)::template
+  real(real64),intent(in)::dz_cm(:),specific_root_length
+  type(b2_vegetation_root_configuration_t),intent(out)::configuration
+  integer,intent(out)::status
+  type(crop_root_depth_rate_state_t)::depth
+  type(wofost_crop_owner_state_t)::owner
+  integer::i,k
+  real(real64)::bottom
+  logical::available
+  configuration=b2_vegetation_root_configuration_t();status=B2_ROOT_INVALID
+  if(.not.committed%ready())return
+  call committed%snapshot_owner(owner,available);if(.not.available)return
+  k=0
+  if(owner%crop_is_emerged())then
+   call committed%snapshot_root_depth(depth,available);if(.not.available)return
+   bottom=0
+   do i=1,size(dz_cm)
+    bottom=bottom-dz_cm(i)
+    if(bottom+depth%actual_root_depth_cm<1d-8)then
+     k=i;exit
+    endif
+   enddo
+   if(k==0)return
+  endif
+  call bind_b2_accepted_adaptive_crop_roots(committed,template,dz_cm,k,specific_root_length,configuration,status)
+ end subroutine
  subroutine bind_b2_accepted_adaptive_crop_roots(committed,template,dz_cm,rooted_nodes,specific_root_length,configuration,status)
   type(fmr_wofost_crop_transaction_state_t),intent(in)::committed
   type(b2_vegetation_root_configuration_t),intent(in)::template

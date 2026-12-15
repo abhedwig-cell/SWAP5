@@ -15,6 +15,9 @@ program crop_daily_bridge_contract
  use mod_fmr_wofost_crop_transaction
  use mod_wofost_one_day_structural_evolution
  use mod_crop_solar_geometry
+ use mod_b2_crop_day_preparation
+ use mod_wofost_oxygen_respiration
+ use mod_wofost_grass_development,only:grass_management_continuation_t
  implicit none
  type(wofost_rate_parameter_bundle_t)::rates
  type(fmr_wofost_crop_transaction_parameters_t)::crop_parameters
@@ -33,10 +36,12 @@ program crop_daily_bridge_contract
  type(canonical_numerical_config_t)::config
  type(wofost_one_day_forcing_t)::weather,bad
  type(crop_solar_geometry_t)::solar
+ type(wofost_oxygen_respiration_t)::respiration
+ type(grass_management_continuation_t)::management
  class(transaction_state_t),allocatable::scalar
  character(1024)::path
  integer::s,day,half,ks
- real(real64)::t0,t1,old_mass
+ real(real64)::t0,t1,old_mass,pgass
  logical::ok,available
  call get_command_argument(1,path);call read_b2_wofost_rate_packet(trim(path),rates,s)
  if(s/=0)error stop 1
@@ -49,7 +54,7 @@ program crop_daily_bridge_contract
  p%flux_rate=0d0;call executor%bind_model(model)
  config%transaction%temporal_tolerance=1d0;config%transaction%mass_tolerance=1d-12
  config%transaction%max_retries=0;config%max_committed_substeps=8
- do day=1,30
+ do day=1,60
   call physical%capture_checkpoint(checkpoint,ok);if(.not.ok)error stop 5
   call bridge%open_day(checkpoint,real(day,real64),s);if(s/=0)error stop 6
   ! Two real F-KT commits per source day; uncommitted pair is refused first.
@@ -84,6 +89,10 @@ program crop_daily_bridge_contract
   weather%sinld=solar%sine_offset;weather%cosld=solar%sine_amplitude
   weather%diffuse_perpendicular_radiation=solar%diffuse_perpendicular
   weather%daily_sine_solar_elevation_integral=solar%effective_solar_height
+  call bridge%snapshot_crop(crop,available);if(.not.available)error stop 24
+  call prepare_b2_crop_day_respiration(crop,rates,weather,real(day-1,real64),.0004d0,0d0,respiration,pgass,s)
+  if(s/=0.or.pgass<0.or.respiration%root_q10/=2d0)error stop 25
+  if(b2_source_atmospheric_oxygen(15d0)/=672d0/(8.314472d0*288d0))error stop 26
   if(day==1)then
    call bridge%snapshot_crop(before_crop,available);if(.not.available)error stop 13
    bad=weather;bad%global_radiation=-1
@@ -105,5 +114,10 @@ program crop_daily_bridge_contract
   print '(a,i3,3es24.15)','CROP_DAY ',day,owner%development_stage,owner%biomass%root_biomass,owner%biomass%living_leaf_biomass()
  enddo
  if(owner%biomass%root_biomass==old_mass)error stop 23
- print '(a)','B2_CROP_DAILY_BRIDGE_CONTROLLED_30D=PASS'
+ call crop%snapshot_grass_management(management,available)
+ ! Source max-age shortcut applies only AFTER the first cut (cut_index>1).
+ ! This low-biomass controlled winter case stays below first-cut threshold.
+ if(.not.available.or.management%cut_index/=1)error stop 27
+ print *, 'SOURCE_MOWING_CUT_INDEX ',management%cut_index
+ print '(a)','B2_CROP_DAILY_BRIDGE_CONTROLLED_60D=PASS'
 end program

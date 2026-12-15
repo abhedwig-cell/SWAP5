@@ -17,6 +17,8 @@ program vegetation_contract
  use mod_wofost_rate_table
  use mod_b2_accepted_crop_root_binding
  use mod_b2_grass_owner_packet
+ use mod_b2_micro_root_packet
+ use mod_b110_default_mvg_provider
  implicit none
  type(b2_vegetation_root_configuration_t)::c
  type(process_hydraulic_view_t)::h
@@ -34,6 +36,11 @@ program vegetation_contract
  type(crop_root_depth_rate_parameters_t)::depth
  type(adaptive_root_profile_configuration_t)::profile
  type(b2_vegetation_root_configuration_t)::bound
+ type(b110_default_mvg_parameters_t)::hydraulics
+ type(b2_vegetation_root_configuration_t)::from_packet
+ type(b2_vegetation_root_configuration_t)::macro
+ type(b2_vegetation_root_diagnostics_t)::root_diagnostic
+ real(real64)::cofgen(24,2)
  ! Actual Helsinki grass microscopic scalar parameters; hydraulic tables and
  ! root state here are deliberately manufactured, not an observed grass run.
  c%drought_switch=3;c%rooted_nodes=2
@@ -129,6 +136,34 @@ program vegetation_contract
    if(s/=B2_ROOT_OK)error stop 22
    print '(a)','ACTUAL_HELSINKI_GRASS_OWNER_CONSTRUCTION=PASS'
   endif
+  if(command_argument_count()>2)then
+   cofgen=0
+   do i=1,2
+    cofgen(1,i)=.05d0;cofgen(2,i)=.45d0;cofgen(3,i)=10d0;cofgen(4,i)=.01d0
+    cofgen(5,i)=.5d0;cofgen(6,i)=1.5d0;cofgen(7,i)=1d0-1d0/1.5d0
+    cofgen(8,i)=cofgen(4,i);cofgen(10,i)=cofgen(3,i);cofgen(11,i)=.999d0
+    cofgen(12,i)=.99d0*cofgen(3,i);cofgen(22,i)=-1d6;cofgen(23,i)=1d-12
+   enddo
+   call initialize_b110_default_mvg_parameters(hydraulics,cofgen)
+   call get_command_argument(3,packet)
+   call read_b2_micro_root_packet(trim(packet),hydraulics,[10d0,10d0],0,from_packet,s)
+   if(s/=0)error stop 23
+   if(from_packet%micro%root_radius_cm/=.0075d0.or.from_packet%micro%half_leaf_pressure_cm/=16000d0)error stop 24
+   if(from_packet%oxygen_crop%microbial_shape_m/=.9d0)error stop 25
+   print '(a)','ACTUAL_HELSINKI_GRASS_MICRO_PARAMETER_PACKET=PASS'
+  endif
  endif
+ macro%drought_switch=1;macro%rooted_nodes=2;macro%frost_switch=1
+ macro%feddes%active_nodes=2;macro%feddes%hlim3h=-200;macro%feddes%hlim3l=-800;macro%feddes%hlim4=-8000
+ macro%feddes%adcrh=.5d0;macro%feddes%adcrl=.1d0
+ macro%feddes_request%rooted_nodes=2;macro%feddes_request%cumulative_root_fraction=[0d0,.5d0,1d0]
+ t=[-1d0,1d0]
+ call evaluate_b2_vegetation_roots(macro,h,t,.3d0,f,s,diagnostics=root_diagnostic)
+ if(s/=B2_ROOT_OK.or.f%root_extraction_sink(1)/=0d0.or.f%root_extraction_sink(2)<=0)error stop 26
+ if(root_diagnostic%frost_loss<=0)error stop 27
+ macro%drought_switch=0;macro%rooted_nodes=0
+ call evaluate_b2_vegetation_roots(macro,h,t,0d0,f,s)
+ if(s/=B2_ROOT_OK.or.any(f%root_extraction_sink/=0d0))error stop 28
+ print '(a)','B2_VEGETATION_MACRO_FROST_AND_BARE=PASS'
  print '(a)','B2_VEGETATION_COMPOSITION=PASS'
 end program

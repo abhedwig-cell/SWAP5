@@ -14,6 +14,7 @@ module mod_b2_vegetation_root_composition
  use mod_bartholomeus_parameter_contract,only:BartholomeusImmutableDataset,BartholomeusCropParameters
  use mod_bartholomeus_factor_provider,only:evaluate_bartholomeus_factors_from_state
  use mod_bartholomeus_waterfilm_provider,only:BARTHOLOMEUS_WATERFILM_REFERENCE
+ use mod_root_frost_stress,only:root_frost_config_t,compose_legacy_zero_root_frost,ROOT_FROST_OK
  implicit none
  private
  integer,parameter,public::B2_ROOT_OK=0,B2_ROOT_INVALID=1,B2_ROOT_UNSUPPORTED=2,B2_ROOT_PHYSICS=3
@@ -37,7 +38,7 @@ module mod_b2_vegetation_root_composition
  end type
  type,public::b2_vegetation_root_diagnostics_t
   real(real64),allocatable::potential_root_sink(:),root_sink_reduction(:),oxygen_factor(:)
-  real(real64)::drought_loss=0d0,oxygen_loss=0d0,drought_factor=0d0
+  real(real64)::drought_loss=0d0,oxygen_loss=0d0,frost_loss=0d0,drought_factor=0d0
   logical::source_clipped_reduction=.false.
  end type
  public::evaluate_b2_vegetation_roots
@@ -54,10 +55,13 @@ contains
   type(root_water_uptake_diagnostics_t)::diagnostic
   type(micro_de_willigen_result_t)::result
   type(bartholomeus_runtime_view_t)::oxygen_view
+  type(root_frost_config_t)::frost
+  type(root_water_uptake_flux_result_t)::frozen_flux
+  real(real64),allocatable::frost_factors(:)
   real(real64),allocatable::stress(:),factors(:)
   integer::n,k
   integer::attribution_status
-  real(real64)::drought_loss,oxygen_loss,salt_loss,drought_factor
+  real(real64)::drought_loss,oxygen_loss,salt_loss,drought_factor,frost_loss
   logical::ok
   flux=root_water_uptake_flux_result_t();status=B2_ROOT_INVALID
   if(present(diagnostics))diagnostics=b2_vegetation_root_diagnostics_t()
@@ -71,8 +75,22 @@ contains
   if(any(.not.ieee_is_finite(soil_temperature_c)).or.any(soil_temperature_c<=-273))return
   if(.not.ieee_is_finite(potential_cm_day).or.potential_cm_day<0)return
   status=B2_ROOT_UNSUPPORTED
+  ! Explicit source bare-soil/no-crop route. No Feddes parameters, artificial
+  ! biomass, zero-LAI leaf network or microscopic roots are constructed.
+  if(config%drought_switch==0)then
+   if(k/=0.or.config%oxygen_switch/=0.or.potential_cm_day>=1d-10)return
+   flux%root_extraction_sink=spread(0d0,1,n);flux%actual_uptake_total=0
+   if(present(oxygen_factors))oxygen_factors=spread(1d0,1,n)
+   if(present(diagnostics))then
+    diagnostics%potential_root_sink=spread(0d0,1,n);diagnostics%root_sink_reduction=spread(0d0,1,n)
+    diagnostics%oxygen_factor=spread(1d0,1,n);diagnostics%drought_factor=config%previous_drought_factor
+   endif
+   status=B2_ROOT_OK;return
+  endif
   if(config%salinity_switch/=0.or.config%hydraulic_lift_switch/=0.or.config%maximum_drought_switch/=0)return
-  if(config%frost_switch/=0)return
+  if(config%frost_switch/=0.and.config%frost_switch/=1)return
+  ! The retained original MICRO route explicitly errors for SWFROST=1.
+  if(config%drought_switch==3.and.config%frost_switch/=0)return
   if(config%combined_stress_switch/=1)return
   if(config%drought_switch/=1.and.config%drought_switch/=3)return
   if(config%oxygen_switch<0.or.config%oxygen_switch>2)return
@@ -143,6 +161,16 @@ contains
     diagnostics%source_clipped_reduction=.true.
    endif
   end select
+  if(config%drought_switch==1.and.config%frost_switch==1)then
+   frost%active=.true.;frost%rooted_nodes=k
+   call compose_legacy_zero_root_frost(frost,soil_temperature_c,flux,frozen_flux,frost_factors,frost_loss,attribution_status)
+   if(attribution_status/=ROOT_FROST_OK)return
+   flux=frozen_flux
+   if(present(diagnostics))then
+    diagnostics%frost_loss=frost_loss
+    diagnostics%root_sink_reduction=max(0d0,diagnostics%potential_root_sink-flux%root_extraction_sink)
+   endif
+  endif
   if(present(diagnostics))diagnostics%oxygen_factor=stress
   if(present(oxygen_factors))oxygen_factors=stress
   status=B2_ROOT_OK

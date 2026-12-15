@@ -5,6 +5,7 @@ its physical assertions. Adds publication and corruption controls afterward.
 """
 import argparse,hashlib,json,subprocess,sys
 from pathlib import Path
+from native_build_snapshot import snapshot_sources
 ROOT=Path(__file__).resolve().parents[2]
 def run(out,opt):
  out.mkdir(exist_ok=True,parents=True)
@@ -50,14 +51,15 @@ def run(out,opt):
  targets=['tests/fsi/fsi04_real_headcalc_stubs.f90','src/adapter/mod_reference_richards_legacy_binding.f90','src/legacy/b1_10_port/headcalc.f90',str(driver)]
  closure=subprocess.check_output([sys.executable,'-B',str(ROOT/'tests/support/augment_bartholomeus_backend_sources.py'),'--all',*targets],cwd=ROOT,text=True).splitlines()
  exe=out/'kernel_coupled.exe'
- command=['gfortran','-'+opt,'-ffree-line-length-none','-fopenmp','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(ROOT/p) for p in closure],'-o',str(exe)]
+ compile_files,source_hashes=snapshot_sources(ROOT,out,closure,'kernel')
+ command=['gfortran','-'+opt,'-ffree-line-length-none','-fopenmp','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*compile_files,'-o',str(exe)]
  compiled=subprocess.run(command,cwd=out,capture_output=True,text=True)
  if compiled.returncode:raise RuntimeError(compiled.stderr)
  native=subprocess.run([str(exe),'60'],cwd=out,capture_output=True,text=True)
  (out/'kernel_coupled_stdout.txt').write_text(native.stdout+native.stderr)
  if native.returncode:raise RuntimeError(native.stdout+native.stderr)
  assert 'B2_REAL_COUPLED_FKT_PUBLICATION=PASS' in native.stdout
- receipt=dict(scope='ACTUAL native coupled solve on manufactured four-cell caloric fixture; reference-floor F-KT publication, no temporal accuracy certificate',opt=opt,stdout=native.stdout,source_sha256={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in closure})
+ receipt=dict(scope='ACTUAL native coupled solve on manufactured four-cell caloric fixture; reference-floor F-KT publication, no temporal accuracy certificate',opt=opt,stdout=native.stdout,source_sha256=source_hashes)
  (out/'kernel_coupled_receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps({k:v for k,v in receipt.items() if k!='source_sha256'},indent=2))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();run(a.output.resolve(),a.opt)

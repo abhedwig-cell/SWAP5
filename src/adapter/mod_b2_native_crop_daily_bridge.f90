@@ -9,6 +9,8 @@ module mod_b2_native_crop_daily_bridge
  use mod_fmr_wofost_accepted_window_lineage
  use mod_fmr_wofost_crop_transaction
  use mod_wofost_one_day_structural_evolution,only:wofost_one_day_forcing_t
+ use mod_crop_lifecycle_daily_composition,only:crop_daily_lifecycle_candidate_t
+ use mod_crop_germination_preflight,only:crop_germination_candidate_t
  implicit none
  private
  type,public::b2_native_crop_daily_bridge_t
@@ -96,11 +98,16 @@ contains
   if(status/=FMR_WOFOST_LINEAGE_OK)return
   self%window=pending;status=0
  end subroutine
- subroutine finish_bridge_day(self,weather,status,kernel_status)
+ subroutine finish_bridge_day(self,weather,status,kernel_status,lifecycle_plan,lifecycle_germination, &
+  lifecycle_expected_revision,active_expected_revision,emergence_dry_weight)
   class(b2_native_crop_daily_bridge_t),intent(inout)::self
   type(wofost_one_day_forcing_t),intent(in)::weather
   integer,intent(out)::status
   integer,optional,intent(out)::kernel_status
+  type(crop_daily_lifecycle_candidate_t),optional,intent(in)::lifecycle_plan
+  type(crop_germination_candidate_t),optional,intent(in)::lifecycle_germination
+  integer(int64),optional,intent(in)::lifecycle_expected_revision,active_expected_revision
+  real(real64),optional,intent(in)::emergence_dry_weight
   type(fmr_wofost_crop_event_forcing_t)::forcing
   type(fmr_wofost_crop_transaction_model_t),target::model
   type(kernel_executor_t)::executor
@@ -117,7 +124,8 @@ contains
   status=1;if(present(kernel_status))kernel_status=-1
   if(.not.self%initialized.or..not.self%day_open)return
   if(.not.self%window%complete().or..not.self%window%event_due())return
-  call prepare_fmr_wofost_crop_event_forcing(self%window,weather,forcing,code)
+  call prepare_fmr_wofost_crop_event_forcing(self%window,weather,forcing,code,lifecycle_plan, &
+   lifecycle_germination,lifecycle_expected_revision,active_expected_revision,emergence_dry_weight)
   if(code/=FMR_WOF38_OK)then
    if(present(kernel_status))kernel_status=code
    return

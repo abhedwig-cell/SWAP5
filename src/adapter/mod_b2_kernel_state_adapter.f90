@@ -11,6 +11,7 @@ module mod_b2_kernel_state_adapter
  use mod_b2_coupled_interval,only:b2_interval_result_t,B2_INTERVAL_OK
  use mod_b2_shared_surface_energy,only:b2_surface_request_t,B2_LIQUID_CP
  use mod_linear_mixture_sensible_storage,only:linear_mixture_sensible_storage_parameters_t
+ use mod_crop_b111_pressure_head_average,only:compute_b111_pressure_head_average,CROP_HAVG_OK
  implicit none
  private
  type,extends(transaction_state_t)::b2_kernel_physical_t
@@ -41,6 +42,7 @@ module mod_b2_kernel_state_adapter
   procedure::storage_accounting_status=>storage_status
  end type
  public::initialize_b2_kernel_state,commit_b2_kernel_candidate,snapshot_b2_kernel_state
+ public::sample_b2_kernel_germination_head
 contains
  subroutine clone_physical(self,copy)
   class(b2_kernel_physical_t),intent(in)::self
@@ -60,12 +62,17 @@ contains
   integer,intent(out)::status
   class(transaction_state_t),allocatable::physical
   logical::ok
-  integer::n
+  integer::n,i
   status=1
   if(.not.validate_b2_interval_state(initial))return
   n=initial%water%active_nodes
   if(size(dz_cm)/=n.or.size(material)/=n.or.any(.not.ieee_is_finite(dz_cm)).or.any(dz_cm<=0))return
   if(.not.ieee_is_finite(initial_day))return
+  do i=1,n
+   if(.not.material(i)%ready())return
+   if(material(i)%reference_temperature_c/=0d0)return
+   if(initial%water%water_content(i)>material(i)%theta_sat)return
+  enddo
   allocate(b2_kernel_physical_t::physical)
   select type(physical)
   type is(b2_kernel_physical_t)
@@ -86,6 +93,24 @@ contains
   select type(physical)
   type is(b2_kernel_physical_t)
    state=physical%value;available=.true.
+  end select
+ end subroutine
+ subroutine sample_b2_kernel_germination_head(committed,depth_cm,head,status)
+  type(kernel_committed_state_t),intent(in)::committed
+  real(real64),intent(in)::depth_cm
+  real(real64),intent(out)::head
+  integer,intent(out)::status
+  class(transaction_state_t),allocatable::physical
+  logical::available
+  integer::code
+  head=0;status=1
+  if(.not.committed%ready().or..not.committed%time_is_bound())return
+  call committed%snapshot(physical,available);if(.not.available)return
+  select type(physical)
+  type is(b2_kernel_physical_t)
+   call compute_b111_pressure_head_average(depth_cm,physical%dz_cm,physical%value%water%pressure_head,head,code)
+   if(code/=CROP_HAVG_OK)return
+   status=0
   end select
  end subroutine
  subroutine commit_b2_kernel_candidate(committed,staged,result,atmosphere,before,status)
@@ -178,6 +203,12 @@ contains
     if(size(r%heat%temperature)/=n.or.size(r%surface%root_sink_cm_day)/=n)return
     if(any(next%water%pressure_head/=r%water%candidate_state%pressure_head))return
     if(any(next%water%water_content/=r%water%candidate_state%water_content))return
+    block
+     integer::i
+     do i=1,n
+      if(next%water%water_content(i)>state%material(i)%theta_sat)return
+     enddo
+    end block
     if(any(next%soil_temperature_c/=r%heat%temperature))return
     if(next%canopy_storage_mm/=r%surface%storage_end_mm)return
     if(next%canopy_temperature_c/=r%surface%canopy_water_temperature1_c)return
