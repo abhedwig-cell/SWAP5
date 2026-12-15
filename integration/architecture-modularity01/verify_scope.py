@@ -23,7 +23,7 @@ PRODUCTION = {
     'src/legacy/b1_10_port/headcalc.f90',
     'src/runtime/mod_fmr_serialized_reference_backend.f90',
 }
-DISPATCH = {'.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
+DISPATCH = {'.github/workflows/fci58p-fsi35-postimage-reconciliation.yml', '.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
             '.github/workflows/fci96-fross12-postimage-preservation.yml',
             'tests/nomacro_drainage/frost_publication_scope.py',
             'tests/fci/verify_fsi35_macro_gated_successor.py'}
@@ -61,6 +61,10 @@ HOOKS = {
 }
 
 def inverse_hooks(body, path):
+    if path == '.github/workflows/fci58p-fsi35-postimage-reconciliation.yml':
+        assert body.count(b'            # ARCH-MOD03-BEGIN\n            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n            # ARCH-MOD03-END\n') == 1
+        assert body.count(b'        run: |\n          # ARCH-MOD03-BEGIN\n          if [[ -f integration/architecture-modularity01/fsi35_replay.py ]]; then\n            python3 -B integration/architecture-modularity01/fsi35_replay.py --output "$RUNNER_TEMP/architecture-fsi35"\n            exit 0\n          fi\n          # ARCH-MOD03-END\n          bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n') == 1
+        return body.replace(b'            # ARCH-MOD03-BEGIN\n            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n            # ARCH-MOD03-END\n', b'', 1).replace(b'        run: |\n          # ARCH-MOD03-BEGIN\n          if [[ -f integration/architecture-modularity01/fsi35_replay.py ]]; then\n            python3 -B integration/architecture-modularity01/fsi35_replay.py --output "$RUNNER_TEMP/architecture-fsi35"\n            exit 0\n          fi\n          # ARCH-MOD03-END\n          bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n', b'        run: bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh\n', 1)
     for block in HOOKS[path]:
         encoded = block.encode()
         assert body.count(encoded) == 1, ('Incomplete/changed/duplicated hook', path)
