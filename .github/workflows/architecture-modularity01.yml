@@ -1,0 +1,68 @@
+name: ARCH-MOD01 explicit hydraulic isolation
+on:
+  pull_request:
+    paths:
+      - 'src/solver/mod_soil_water_solver_contract.f90'
+      - 'src/adapter/mod_reference_richards_legacy_binding.f90'
+      - 'src/legacy/b1_10_port/headcalc.f90'
+      - 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+      - 'integration/architecture-modularity01/**'
+      - '.github/workflows/architecture-modularity01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-mod01-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /src/
+            /tests/
+            /tools/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /integration/architecture-modularity01/*.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compiler and pinned source authorities
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          gfortran --version
+          git fetch --filter=blob:none --depth=1 origin d56aaaaf513f9dc060477ff4697043370e2e30f0
+      - name: Exact source and negative controls
+        run: |
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/arch-source.json"
+      - name: Real direct, macro, private rollback and same-worker composition
+        run: |
+          python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported --output "$RUNNER_TEMP/arch-build"
+          python -c "import json,os;from pathlib import Path;r=json.loads((Path(os.environ['RUNNER_TEMP'])/'arch-build/REPORT.json').read_text());assert r['status']=='ALL_PASS',r['drivers']"
+      - name: Existing native cold continuation and actual refusals
+        run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod01-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/arch-build
+            ${{ runner.temp }}/arch-source.json
+          retention-days: 30

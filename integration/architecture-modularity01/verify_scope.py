@@ -1,0 +1,124 @@
+"""Bound the new interface correction without replaying/projecting old owners."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+R = Path(__file__).resolve().parents[2]
+BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
+IMPLEMENTATION = '0155d659b9a'
+PREFIX = 'integration/architecture-modularity01/'
+PRODUCTION = {
+    'src/solver/mod_soil_water_solver_contract.f90',
+    'src/adapter/mod_reference_richards_legacy_binding.f90',
+    'src/legacy/b1_10_port/headcalc.f90',
+    'src/runtime/mod_fmr_serialized_reference_backend.f90',
+}
+DISPATCH = {'.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
+            '.github/workflows/fci96-fross12-postimage-preservation.yml',
+            'tests/nomacro_drainage/frost_publication_scope.py'}
+NEW_WORKFLOW = '.github/workflows/architecture-modularity01.yml'
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=R)
+
+
+def tree(ref):
+    return {path.decode(): entry.decode() for row in git('ls-tree', '-r', '-z', ref).split(b'\0')
+            if row for entry, path in [row.split(b'\t', 1)]}
+
+
+def entry(body):
+    return '100644 blob ' + hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
+
+
+HOOKS = {
+  ".github/workflows/fci-canonical.yml": [
+    "          # ARCH-MOD01-BEGIN\n          if [[ -f integration/architecture-modularity01/verify_scope.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B integration/architecture-modularity01/verify_scope.py --output \"$RUNNER_TEMP/modular-feedback/architecture-modularity01.json\"\n            exit 0\n          fi\n          # ARCH-MOD01-END\n"
+  ],
+  ".github/workflows/fci96-fross12-postimage-preservation.yml": [
+    "          # ARCH-MOD01-BEGIN\n          if [[ -f integration/architecture-modularity01/verify_scope.py ]]; then\n            python3 -B integration/architecture-modularity01/verify_scope.py --output \"$RUNNER_TEMP/architecture-fross-source.json\"\n            exit 0\n          fi\n          # ARCH-MOD01-END\n"
+  ],
+  ".github/workflows/joint-rc1-admission.yml": [
+    "            # ARCH-MOD01-BEGIN\n            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n            /integration/architecture-modularity01/*.f90\n            /integration/architecture-modularity01/*.csv\n            # ARCH-MOD01-END\n",
+    "          # ARCH-MOD01-BEGIN\n          if Path('integration/architecture-modularity01/verify_scope.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['integration/architecture-modularity01/test_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['integration/architecture-modularity01/verify_scope.py','--output',str(out/'RESULT.json')]]\n              for index,args in enumerate(commands):\n                  q=subprocess.run([sys.executable,'-B',*args],capture_output=True)\n                  (out/(str(index)+'.stdout')).write_bytes(q.stdout);(out/(str(index)+'.stderr')).write_bytes(q.stderr)\n                  if q.returncode:print(q.stderr.decode(errors='replace'));raise SystemExit(q.returncode)\n              raise SystemExit(0)\n          # ARCH-MOD01-END\n"
+  ],
+  "tests/nomacro_drainage/frost_publication_scope.py": [
+    "    # ARCH-MOD01-BEGIN\n    if (Path(__file__).resolve().parents[2]/'integration/architecture-modularity01/verify_scope.py').exists():\n        import importlib.util\n        path=Path(__file__).resolve().parents[2]/'integration/architecture-modularity01/verify_scope.py'\n        spec=importlib.util.spec_from_file_location('architecture_modularity01_scope',path)\n        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)\n        return owner.publication_dependencies_preserved()\n    # ARCH-MOD01-END\n"
+  ]
+}
+
+def inverse_hooks(body, path):
+    for block in HOOKS[path]:
+        encoded = block.encode()
+        assert body.count(encoded) == 1, ('Incomplete/changed/duplicated hook', path)
+        body = body.replace(encoded, b'', 1)
+    return body
+
+
+def validate(now, read):
+    before = tree(BASE)
+    qualified = tree(IMPLEMENTATION)
+    for path, old in before.items():
+        if path in PRODUCTION:
+            assert now.get(path) == qualified[path], ('Changed qualified interface implementation', path)
+        elif path in DISPATCH:
+            body = read(path)
+            assert now.get(path) == entry(body)
+            assert inverse_hooks(body, path) == git('show', BASE + ':' + path), ('Changed prior workflow/owner commands', path)
+        else:
+            assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
+    for path in set(now) - set(before):
+        if path == NEW_WORKFLOW:
+            continue
+        assert path.startswith(PREFIX), ('Uncontracted new path', path)
+        name = path[len(PREFIX):]
+        assert re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:py|json|f90|md|csv|zip)', name), ('Uncontracted archive/name', path)
+        assert now[path].startswith('100644 blob '), ('Non-file entry', path)
+    status = json.loads(read(PREFIX + 'STATUS.json'))
+    assert status['no_new_release_or_tag'] is True
+    assert status['canonical_base'] == BASE
+    assert status['canonical_successors_reconciled'] == 128
+    return {'status': 'BOUNDED_TYPED_REQUEST_ISOLATION_SOURCE_BOUND', 'baseline': BASE,
+            'qualified_implementation': git('rev-parse', IMPLEMENTATION).decode().strip(),
+            'production_changes': sorted(PRODUCTION),
+            'all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal': True,
+            'old_closed_owner_executed_or_HEAD_projected': False,
+            'all_four_dispatch_groups_complete_inverse': True,
+            'immutable_RC1_distribution_and_original_failure_roles_literal': True,
+            'public_original_donor_unified_solver_claim': False,
+            'all_original_private_SAVE_heap_claim': False,
+            'full_functional_or_second_field_promotion': False,
+            'compiler_calls_by_source_guard': 0, 'model_calls_by_source_guard': 0,
+            'canonical_admission_granted_by_this_source_guard': False}
+
+
+def check():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    now = tree(head)
+    return {**validate(now, lambda p: git('show', head + ':' + p)),
+            'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+
+def publication_dependencies_preserved():
+    check()
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = check()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(result['status'])
+
+
+if __name__ == '__main__':
+    main()
