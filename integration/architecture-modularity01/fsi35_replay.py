@@ -30,11 +30,13 @@ def main():
         b'BUILD="${RUNNER_TEMP:-/tmp}/fci93-historical-identities-${GITHUB_RUN_ID:-local}-$$"':
             b'BUILD="${SWAP5_FSI35_OUTPUT}/native"',
         b'rm -rf "$BUILD"; mkdir -p "$BUILD"': b'mkdir -p "$BUILD"',
+        b'BUILD=$(mktemp -d /tmp/swap5-fci93-fixed-k.XXXXXX)': b'BUILD="${SWAP5_FSI35_OUTPUT}/native-matrix"\nmkdir -p "$BUILD"',
         b'trap \'rm -rf "$BUILD"\' EXIT': b'# Raw native outputs retained for scientific custody.',
     }
     for before, after in replacements.items():
-        assert body.count(before) == 1, before
-        body = body.replace(before, after, 1)
+        expected = 2 if before.startswith(b'trap ') else 1
+        assert body.count(before) == expected, (before, body.count(before))
+        body = body.replace(before, after)
     header = b'#!/usr/bin/env bash\nset -euo pipefail\nROOT="$PWD"\nBASE=d8414c1ba11bee9f061622fd2495f631a57d2383\nfail(){ echo "FCI93_FAIL $*" >&2; exit 93; }\n'
     script = out / 'immutable-native-replay.sh'
     script.write_bytes(header + body)
