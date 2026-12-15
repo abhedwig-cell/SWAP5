@@ -70,6 +70,10 @@ program b2_native
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
+  ! Corrected MO flux-to-scale conversion is a different experimental physical
+  ! route. An old ustar**2 RSL checkpoint must not silently enter ustar**3.
+  if(trim(transfer_mode)=='rsl')configuration_words= &
+   'B2-PHYSICAL-ROUTES-V3-MO-FLUX-U3:'//trim(capacity_mode)//':'//trim(transfer_mode)
   configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
  endif
  ! NEW_OUTPUT is an existing caller-created directory. This new file prevents overwrite.
