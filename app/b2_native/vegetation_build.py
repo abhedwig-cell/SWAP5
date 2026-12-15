@@ -1,8 +1,9 @@
 """Freeze production-only source bytes before building the vegetation column."""
-import argparse,hashlib,importlib.util,json,shutil,subprocess,time
+import argparse,hashlib,importlib.util,json,re,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-def build(out,opt,source_build=None):
+def build(out,opt,source_build=None,overrides=None):
+ overrides=overrides or {}
  out=out.resolve();out.mkdir(exist_ok=True,parents=True)
  if out==ROOT or ROOT in out.parents:raise ValueError('Use allocated external build resource')
  spec=importlib.util.spec_from_file_location('b2_build',ROOT/'app/b2_native/build.py')
@@ -19,8 +20,14 @@ def build(out,opt,source_build=None):
   key=path.relative_to(source_build/'vegetation_app_sources' if source_build else ROOT).as_posix();raw=path.read_bytes()
   if prior and hashlib.sha256(raw).hexdigest()!=prior['source_sha256'][key]:raise ValueError('Frozen source donor byte mismatch: '+key)
   if prior and key=='src/adapter/mod_b2_vegetation_image_identity.f90':raw=raw.replace(prior['image_identity'].encode(),b'0'*64)
+  if key in overrides:
+   changed=overrides[key].read_bytes()
+   uses=lambda data:set(re.findall(rb'^\s*use\b[^!\r\n]*',data.lower(),re.MULTILINE))
+   if uses(raw)!=uses(changed):raise ValueError('Override changes dependency graph: '+key)
+   raw=changed
   target=out/'vegetation_app_sources'/key;target.parent.mkdir(exist_ok=True,parents=True);target.write_bytes(raw)
   hashes[key]=hashlib.sha256(raw).hexdigest();frozen.append(str(target))
+ if set(overrides)-set(hashes):raise ValueError('Override key outside frozen closure')
  compiler=shutil.which('gfortran');exe=out/'vegetation_column.exe'
  flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fopenmp','-fcheck=all','-ffpe-trap=invalid,zero,overflow','-I'+str(out),'-J'+str(out)]
  compiler_sha=hashlib.sha256(Path(compiler).read_bytes()).hexdigest()
@@ -44,7 +51,7 @@ def build(out,opt,source_build=None):
  selected=[str(out/'vegetation_app_sources'/key) for key in hashes if key in dirty]
  compile_command=[compiler,*flags,'-c',*selected]
  command=[compiler,'-fopenmp',*[str(out/(Path(key).stem+'.o')) for key in hashes],'-o',str(exe)]
- receipt=dict(status='BUILDING',qualification='EXPERIMENTAL_NOT_QUALIFIED',opt=opt,source_commit=prior['source_commit'] if prior else subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),frozen_source_donor=str(source_build) if source_build else None,source_sha256=hashes,imports=imports,command=command,compile_command=compile_command,compiler_sha256=compiler_sha,image_identity=image,recompiled_sources=len(selected))
+ receipt=dict(status='BUILDING',qualification='EXPERIMENTAL_NOT_QUALIFIED',opt=opt,source_commit=prior['source_commit'] if prior else subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),frozen_source_donor=str(source_build) if source_build else None,source_overrides={k:dict(path=str(v.resolve()),sha256=hashlib.sha256(v.read_bytes()).hexdigest()) for k,v in overrides.items()},source_sha256=hashes,imports=imports,command=command,compile_command=compile_command,compiler_sha256=compiler_sha,image_identity=image,recompiled_sources=len(selected))
  path=out/'BUILD_VEGETATION.json';path.write_text(json.dumps(receipt,indent=2))
  start=time.perf_counter()
  a=subprocess.run(compile_command,cwd=out,capture_output=True,text=True,timeout=360) if selected else subprocess.CompletedProcess(compile_command,0,'','')
@@ -57,4 +64,4 @@ def build(out,opt,source_build=None):
  print(json.dumps({k:v for k,v in receipt.items() if k not in ('source_sha256','imports','command','compile_command','stdout','stderr')},indent=2))
  return receipt
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--source-build',type=Path);a=p.parse_args();build(a.output,a.opt,a.source_build)
+ p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--source-build',type=Path);p.add_argument('--override-source',action='append',default=[],metavar='SOURCE_KEY=FILE');a=p.parse_args();overrides={k:Path(v) for k,v in (x.split('=',1) for x in a.override_source)};build(a.output,a.opt,a.source_build,overrides)

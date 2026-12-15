@@ -23,9 +23,33 @@ module mod_root_micro_de_willigen_process
     real(real64) :: leaf_pressure_cm=0.0_real64, reduction_factor=0.0_real64
     integer :: status=MICRO_DW_INVALID
   end type
-  public :: evaluate_micro_de_willigen,attribute_micro_root_stress_losses
+  public :: evaluate_micro_de_willigen,attribute_micro_root_stress_losses,micro_dw_campbell_reduction
 
 contains
+
+  pure real(real64) function micro_dw_campbell_reduction(potential,hrel,exponent) result(reduced)
+    ! Same source Campbell closure potential/(1+hrel**exponent). Preserve its
+    ! ordinary arithmetic exactly. A huge finite bracket pressure can overflow
+    ! the intermediate positive power although the final ratio is finite.
+    ! Past the machine-safe power range use the identical reciprocal form.
+    ! Preconditions are the owning native solver's finite potential/hrel and
+    ! positive exponent; no head, oxygen, uptake or asymptotic floor is added.
+    real(real64),intent(in)::potential,hrel,exponent
+    real(real64)::inverse_power
+    if(hrel<0.0_real64)then
+      reduced=potential;return
+    endif
+    if(hrel>1.0_real64.and.exponent>1.0_real64)then
+      ! The factor2 reserves addition/rounding headroom in the ORIGINAL
+      ! denominator. It selects a representation, never a physical threshold.
+      if(log(hrel)>=(log(huge(1.0_real64))-log(2.0_real64))/exponent)then
+        inverse_power=(1.0_real64/hrel)**exponent
+        reduced=(potential*inverse_power)/(1.0_real64+inverse_power)
+        return
+      endif
+    endif
+    reduced=potential/(1.0_real64+hrel**exponent)
+  end function
 
   ! Literal B1.11 RootExtraction_MICRO/p_func attribution, without frost.
   ! These diagnostics allocate the one accepted uptake deficit, not a second
@@ -327,7 +351,7 @@ contains
         if(hrel<0.0_real64) then
           reduced=potential_transpiration
         else
-          reduced=potential_transpiration/(1.0_real64+hrel**parameters%campbell_exponent)
+          reduced=micro_dw_campbell_reduction(potential_transpiration,hrel,parameters%campbell_exponent)
         end if
       else
         if(hrel<1.0_real64) then
