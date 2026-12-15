@@ -24,7 +24,8 @@ def main():
     a = p.parse_args()
     actor, base, cache, out = [x.resolve() for x in (a.actor, a.base_build, a.cache, a.output)]
     record = json.loads((actor / 'TRIAL.json').read_text())
-    assert record['isolated_candidate_receipt_diagnostic'] and record['status'] == 'EXPERIMENT_NATIVE_COMPLETED'
+    assert (record['isolated_candidate_receipt_diagnostic'] or record.get('generic_production_receipt_adapter', False))
+    assert record['status'] == 'EXPERIMENT_NATIVE_COMPLETED'
     assert record['native']['committed_days'] == 2
     origin = actor / 'native/accepted-column-1-day-2.zip'
     with zipfile.ZipFile(origin) as z:
@@ -33,6 +34,7 @@ def main():
     assert H(exe) == record['executable_sha256']
     out.mkdir(parents=True, exist_ok=False)
     result = dict(status='RUNNING', experimental_public_admission=False, events=[],
+                  generic_production_receipt_adapter=record.get('generic_production_receipt_adapter', False),
                   original_actor_receipt_sha256=H(actor / 'TRIAL.json'), executable_sha256=H(exe),
                   source_actor=binding['build']['experimental_original_typed_trial']['source_head'])
     sys.path.insert(0, str(R / 'app/hybrid_water'))
