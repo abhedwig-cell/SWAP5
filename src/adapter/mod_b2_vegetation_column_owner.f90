@@ -349,7 +349,10 @@ contains
    call owner%derive_actual_leaf_area_index(self%ssa,self%spa,lai,code);if(code/=WOFOST_CROP_OWNER_OK)return
    call self%height%evaluate(owner%current_development_stage(),height_cm,code);if(code/=WOFOST_RATE_TABLE_OK)return
    atmosphere%lai=lai
-   ! Exact original cover formula. CFTB/cropET factor is not used by B2.
+   ! B2 physical green-cover closure reuses the original SWCF=2 Beer law
+   ! with source extinction coefficients and accepted native LAI. Original
+   ! SWCF=1 CFTB is an ET/crop coefficient (potentially >1), not a green-area
+   ! fraction; that legacy ET branch is not replayed as physical B2 cover.
    atmosphere%cover=1d0-exp(-self%kdir*self%kdif*lai)
    atmosphere%canopy_capacity_mm=self%cap_lai_mm*lai
    atmosphere%stomatal=0
