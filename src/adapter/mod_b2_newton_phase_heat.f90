@@ -105,7 +105,7 @@ contains
      ! curve even when both samples contain ice. On measured stagnation,
      ! resolve the scale of the previous accepted numerical displacement.
      ! No melting/onset law or temperature is reconstructed here.
-     if(use_adaptive.and.it>=2.and.norm>.5_real128*previous_norm)then
+     if(use_adaptive.and.it>=2.and.norm>.25_real128*previous_norm.and.abs(accepted_step(col))<epsilon/16)then
       epsilon=min(epsilon,max(1d-12,4*abs(accepted_step(col))))
      endif
      tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
