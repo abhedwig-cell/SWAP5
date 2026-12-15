@@ -24,3 +24,14 @@ retry-rate history; DKDH is an implicit-conductivity workspace. Neither complete
 original private-state preservation nor physical irrelevance is inferred from
 these names alone. Their control flow and all other original SAVE owners remain
 to be verified before an unification claim.
+
+
+The first real call-site bridge compiled/linked but crashed with SIGSEGV before
+the first accepted day (native-trial2,2952ed). Source reconstruction identifies
+ten arguments in Task2's duplicate HeadCalc declaration, while the actual routine
+and reference binding have eleven, including optional accepted_top_result. An
+omitted optional dummy still requires a correctly represented absent argument.
+Remove the duplicate and import the already complete interface from its existing
+reference-binding owner. This changes neither equations nor thresholds. The
+following paired native run will discriminate whether it caused the crash.
+The original failed executable, logs, source and link object hashes are retained.

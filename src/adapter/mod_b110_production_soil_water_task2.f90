@@ -15,7 +15,7 @@ module mod_b110_production_soil_water_task2
   use mod_reference_richards_accepted_step_directional_service, only: solve_with_accepted_step_direction
   use mod_reference_richards_state_binding, only: FSI_TOP_MODE_DYNAMIC_PROVIDER
   use mod_reference_richards_legacy_binding, only: reference_richards_legacy_solver_t, &
-       reference_richards_legacy_workspace_t
+       reference_richards_legacy_workspace_t, headcalc
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
        initialize_b110_default_mvg_parameters, bind_b110_default_mvg_provider, &
        evaluate_b110_default_mvg_conductivity
@@ -61,27 +61,6 @@ module mod_b110_production_soil_water_task2
   public :: try_b110_production_task2
   public :: run_b110_production_task2
   public :: m1_b111_legacy_application_profile_active
-
-  interface
-    subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_context, boundary_conditions, &
-                        numerical_config, physical_config, explicit_step_duration, parameter_set)
-      use mod_a23bu_worker_execution_context, only: a23bu_worker_context_t, a23bu_solver_history_t
-      use mod_reference_richards_workspace, only: reference_richards_workspace_t
-      use mod_reference_richards_state_binding, only: reference_richards_state_binding_t
-      use mod_soil_water_solver_contract, only: hydraulic_evaluation_context_t, soil_water_boundary_conditions_t, &
-           soil_water_numerical_config_t, soil_water_physical_config_t, soil_water_parameter_set_t
-      type(a23bu_worker_context_t), intent(inout), optional :: worker
-      type(reference_richards_workspace_t), target, intent(inout), optional :: fsi_workspace
-      type(a23bu_solver_history_t), target, intent(inout), optional :: history
-      type(reference_richards_state_binding_t), target, intent(inout), optional :: state_binding
-      type(hydraulic_evaluation_context_t), intent(in), optional :: evaluation_context
-      type(soil_water_boundary_conditions_t), intent(in), optional :: boundary_conditions
-      type(soil_water_numerical_config_t), intent(in), optional :: numerical_config
-      type(soil_water_physical_config_t), intent(in), optional :: physical_config
-      real(8), intent(in), optional :: explicit_step_duration
-      type(soil_water_parameter_set_t), target, intent(in), optional :: parameter_set
-    end subroutine headcalc
-  end interface
 
 contains
 

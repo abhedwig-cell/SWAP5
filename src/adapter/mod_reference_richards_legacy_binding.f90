@@ -60,6 +60,9 @@ module mod_reference_richards_legacy_binding
 
   public :: build_legacy_reference_request
   public :: clear_reference_trial_guess
+  ! The two adapter-boundary callers share this exact external ABI. Duplicated
+  ! declarations previously omitted the optional accepted surface result.
+  public :: headcalc
 
   interface
      subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_context, boundary_conditions, &
