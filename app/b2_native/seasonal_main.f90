@@ -58,7 +58,7 @@ program b2_seasonal_native
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit,metrics
  integer(int64)::before
- logical::ok,restarting,phase_v2
+ logical::ok,restarting,phase_v2,phase_v3
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode
  character(32)::prepared_mode
@@ -217,7 +217,8 @@ program b2_seasonal_native
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- phase_v2=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'
+ phase_v3=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
+ phase_v2=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'.or.phase_v3
  if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
  read(unit,'(a)')arg
  if(trim(arg)/=identity)error stop 'phase packet identity mismatch'
@@ -234,6 +235,14 @@ program b2_seasonal_native
   if(ios/=0)error stop 'PhaseV2 ground/beta parameters missing'
   if(.not.all(ieee_is_finite([atmosphere%transfer_parameters%ground_air_layer_reference_m, &
    atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper])))error stop 'nonfinite PhaseV2 ground/beta parameters'
+ endif
+ if(phase_v3)then
+  season%extended_soil_phase_domain=.true.
+  read(unit,*,iostat=ios)season%soil_phase_tmin_c,season%soil_phase_tmax_c
+  if(ios/=0)error stop 'PhaseV3 soil temperature domain missing'
+  if(.not.all(ieee_is_finite([season%soil_phase_tmin_c,season%soil_phase_tmax_c])))error stop 'nonfinite PhaseV3 soil domain'
+  if(season%soil_phase_tmin_c< -50.or.season%soil_phase_tmin_c>=0.or. &
+   season%soil_phase_tmax_c<=0.or.season%soil_phase_tmax_c>65)error stop 'PhaseV3 soil domain outside native research bounds'
  endif
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
@@ -255,10 +264,17 @@ program b2_seasonal_native
    atmosphere%transfer_parameters%ground_air_layer_reference_m,atmosphere%transfer_parameters%beta_lower, &
    atmosphere%transfer_parameters%beta_upper],[0_int8])))
  endif
+ if(phase_v3)then
+  configuration_words='B2_SOIL_PHASE_DOMAIN_V1'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64([1_int8, &
+   transfer([season%soil_phase_tmin_c,season%soil_phase_tmax_c],[0_int8])]))
+ endif
  open(newunit=parameter_unit,file=trim(out)//'/transfer_model.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(magic)
  if(phase_v2)write(parameter_unit,*)atmosphere%transfer_parameters%ground_air_layer_reference_m, &
   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
+ if(phase_v3)write(parameter_unit,*)season%soil_phase_tmin_c,season%soil_phase_tmax_c
  close(parameter_unit)
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
@@ -281,7 +297,12 @@ program b2_seasonal_native
  else
   heat%water0=state%water%water_content;heat%water1=heat%water0;heat%temperature0=state%soil_temperature_c
   seed_heat=heat;seed_heat%conductance=0;seed_heat%contact=0;seed_heat%heat_into=0
-  call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed)
+  if(season%extended_soil_phase_domain)then
+   call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed, &
+    soil_phase_domain_c=[season%soil_phase_tmin_c,season%soil_phase_tmax_c])
+  else
+   call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed)
+  endif
   if(.not.seed%produced)error stop 'initial native soil phase partition rejected'
   winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
   call invert_b2_liquid_content(hp,1d0,winter%liquid_theta,state%water%pressure_head,status)

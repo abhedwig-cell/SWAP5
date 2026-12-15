@@ -19,6 +19,7 @@ module mod_profile_gas_soil_energy62
  end type
  type,public::profile_gas62_parameters_t
   logical::known=.false.
+  logical::extended_phase_domain=.false.
   character(128)::owner=''
   type(profile_gas62_material_t),allocatable::material(:)
  end type
@@ -118,7 +119,7 @@ contains
    real(reshape(f%face,[2*(c%n+1)]),real128),real(reshape(f%source_in,[2*c%n]),real128), &
    real(reshape(f%source_out,[2*c%n]),real128),real(reshape(f%source_t,[2*c%n]),real128), &
    real(f%conductance,real128),real(f%heat,real128), &
-   real(merge(1,0,[c%ready,c%p%known,c%initial%known,s%ready,f%known,f%conductance_known]),real128), &
+   real(merge(1,0,[c%ready,c%p%known,c%initial%known,s%ready,f%known,f%conductance_known,c%p%extended_phase_domain]),real128), &
    real(merge(1,0,reshape(f%boundary_known,[4])),real128), &
    real(merge(1,0,f%boundary_heat_known),real128),real(merge(1,0,f%boundary_contact_known),real128), &
    real(merge(1,0,reshape(f%source_known,[2*c%n])),real128),real(merge(1,0,f%heat_known),real128)]
@@ -359,7 +360,12 @@ contains
    p%psi0=real(psi,real64)
   endif
   initial%known=.true.;initial%owner='EXPLICIT_REFERENCE_AND_VOLUME_FRACTION62';initial%temperature=0;initial%time=0
-  call create_soil_freezing57(p,initial,c%identity,reference,k);if(k/=SF57_OK)return
+  if(c%p%extended_phase_domain)then
+   call create_extended_soil_freezing57(p,initial,c%identity,reference,k)
+  else
+   call create_soil_freezing57(p,initial,c%identity,reference,k)
+  endif
+  if(k/=SF57_OK)return
   gas=real(real(c%p%material(j)%gas_density,real128)*real(p%dz,real128)* &
    (real(p%theta_s,real128)-real(theta,real128)),real64)
   if(.not.ieee_is_finite(gas).or.gas<0)return
@@ -457,7 +463,12 @@ contains
     common%gas_density,common%gas_cp]))return
    check%psi0=-1;reference_initial%known=.true.;reference_initial%owner=initial%owner
    reference_initial%time=initial%time;reference_initial%temperature=initial%temperature(j)
-   call create_soil_freezing57(check,reference_initial,identity,reference,k);if(k/=SF57_OK)return
+   if(p%extended_phase_domain)then
+    call create_extended_soil_freezing57(check,reference_initial,identity,reference,k)
+   else
+    call create_soil_freezing57(check,reference_initial,identity,reference,k)
+   endif
+   if(k/=SF57_OK)return
   enddo
   v%p=p;v%initial=initial;v%identity=identity;v%n=n;allocate(v%origin(3,n))
   call stocks62(v,initial%temperature,initial%theta,v%origin(1,:),v%origin(2,:),v%origin(3,:),k)

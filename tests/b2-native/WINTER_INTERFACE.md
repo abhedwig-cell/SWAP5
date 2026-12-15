@@ -26,6 +26,26 @@ so all three native components stage before acceptance. The `bare-vegetation`
 probe checks actual Richards/heat coupling, empty canopy staging and discarded
 repeat under the existing budget profile. No artificial canopy reservoir is used.
 
+Phase protocol V3 adds exactly one final row after V2: `soil_phase_tmin_c
+soil_phase_tmax_c`. It selects the explicit extended native SF57 factory through
+PG62's immutable `extended_phase_domain` flag. The original factory still
+refuses bounds outside -20..20 C. The additive factory permits declared bounds
+inside -50..65 C; the first actual V3 campaign declares -50..50 C, matching its
+existing surface-pool limits. The selected rigid freezing law, constant material
+properties, partition routine and original SF57/PG62 trial bodies are unchanged.
+This is an explicitly bounded research extension, not field validation of those
+material assumptions. Both the mode and limits join restart configuration, and
+the prepared PG62 signature includes the mode even when numerical bounds agree.
+
+The actual V2 Helsinki continuation reached 2024-01-07 02:00 with ground below
+-20 C and correctly refused the old native thermal domain. No accepted state
+was clipped or reconstructed. `winter_extended_driver` preserves that default
+refusal, verifies identical original-range native partition words, exercises a
+mixed below--20/above-20 profile, original-PG62 comparison, malformed/NaN bounds,
+repeat invariance, unchanged warm E08 routing, and stale prepared-mode refusal.
+The V3 bare-ground temperature search uses the separately declared surface-pool
+bounds; it does not silently change the pool domain or any caloric admission gate.
+
 The seasonal composition is `mod_b2_seasonal_coupled_interval`; actual standalone
 application entry point is `app/b2_native/seasonal_main.f90`. It uses real
 HeadCalc through explicit providers and the native link ABI, without test stubs.

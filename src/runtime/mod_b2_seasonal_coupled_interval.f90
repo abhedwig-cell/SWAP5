@@ -37,6 +37,8 @@ module mod_b2_seasonal_coupled_interval
   real(real64)::conductivity_relative=1d-9
  end type
  type,public::b2_seasonal_parameters_t
+  logical::extended_soil_phase_domain=.false.
+  real(real64)::soil_phase_tmin_c=-20,soil_phase_tmax_c=20
   type(b2_phase_pool_parameters_t)::pool
   type(b2_seasonal_numerics_t)::numerical
   real(real64)::ice_impedance=0,snow_albedo=0,pond_albedo=0,emissivity=0
@@ -126,6 +128,11 @@ contains
   integer::n,it,st,i
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready
   result=b2_seasonal_result_t()
+  if(parameters%extended_soil_phase_domain)then
+   if(.not.all(ieee_is_finite([parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c])))return
+   if(parameters%soil_phase_tmin_c< -50.or.parameters%soil_phase_tmin_c>=0.or. &
+      parameters%soil_phase_tmax_c<=0.or.parameters%soil_phase_tmax_c>65)return
+  endif
   if(.not.associated(request%parameters))return
   n=request%parameters%active_nodes;dt=request%step_duration;seconds=atmosphere%seconds
   if(.not.validate_b2_winter_state(winter_base))return
@@ -391,7 +398,12 @@ contains
    soil_r=seconds/(hr%contact(1)*1d4)
    hr%contact(1)=seconds/(1d4*(soil_r+available%resistance_m2_k_w))
    call cpu_time(clock_start)
-   call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat)
+   if(parameters%extended_soil_phase_domain)then
+    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
+     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c])
+   else
+    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat)
+   endif
    call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
    if(present(diagnostics_unit))then
     if(it<=3.or.mod(it,10)==0)then
@@ -403,6 +415,7 @@ contains
     result%status=4;result%heat=heat;result%water=water
     if(present(diagnostics_unit))then
      write(diagnostics_unit,*)'SEASONAL_FAILED_THETA',maxval(hr%water1-hp%cofgen(2,:)),maxloc(hr%water1-hp%cofgen(2,:))
+     write(diagnostics_unit,*)'SEASONAL_HEAT_NATIVE_STATUS',heat%frozen%solver_native_status
      if(allocated(heat%frozen%cell_status))write(diagnostics_unit,*)'SEASONAL_CELL_STATUS',heat%frozen%cell_status
      write(diagnostics_unit,*)'SEASONAL_HEAT_RESIDUAL_HISTORY',heat%frozen%solver_history
      if(allocated(heat%frozen%solver_temperature))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_T',heat%frozen%solver_temperature
@@ -578,7 +591,16 @@ contains
     oldbare_t=bare_t;oldbare_r=bare_residual
     ! A bracket for trial temperatures only. An out-of-range physical root
     ! cannot pass the unchanged independent whole-enthalpy acceptance budget.
-    bare_t=max(-19.99d0,min(49.99d0,nextbare_t))
+    if(parameters%extended_soil_phase_domain)then
+     if(.not.ieee_is_finite(nextbare_t))return
+     if(bare_t<parameters%pool%phase%tmin.or.bare_t>parameters%pool%phase%tmax)return
+     do while(nextbare_t<parameters%pool%phase%tmin.or.nextbare_t>parameters%pool%phase%tmax)
+      nextbare_t=(bare_t+nextbare_t)/2
+     enddo
+     bare_t=nextbare_t
+    else
+     bare_t=max(-19.99d0,min(49.99d0,nextbare_t))
+    endif
    endif
    evg=surface%soil_mm;ew=surface%canopy_potential_vapor_mm
    canopy_probe_c=surface%temperature(2)

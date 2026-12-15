@@ -15,6 +15,7 @@ module mod_b2_winter_heat
  integer,parameter,public::B2_WH_OK=0,B2_WH_INPUT=1,B2_WH_PHASE=2,B2_WH_SOLVE=3
  type,public::b2_winter_heat_result_t
   integer::status=B2_WH_INPUT,native_status=0,iterations=0
+  integer::solver_native_status=0
   integer,allocatable::cell_status(:),root_calls(:)
   logical::produced=.false.
   real(real64),allocatable::temperature_c(:),liquid_theta(:),ice_theta(:)
@@ -35,9 +36,16 @@ module mod_b2_winter_heat
  end type
  public::trial_b2_winter_heat,probe_b2_ground_heat
 contains
+ pure logical function valid_soil_phase_domain(domain)result(ok)
+  real(real64),intent(in)::domain(:)
+  ok=.false.
+  if(size(domain)/=2)return
+  if(.not.all(ieee_is_finite(domain)))return
+  ok=domain(1)>=-50.and.domain(1)<0.and.domain(2)>0.and.domain(2)<=65
+ end function
  ! Imposed actual surface T; full nonlinear thermal trial, never affine ice heat.
  ! Positive warm candidates use E08 without imposing SF57's bounded winter range.
- subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out,prepared_enabled)
+ subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out,prepared_enabled,soil_phase_domain_c)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::request
@@ -45,9 +53,13 @@ contains
   character(*),intent(in)::identity
   type(b2_ground_heat_probe_t),intent(out)::out
   logical,intent(in),optional::prepared_enabled
+  real(real64),intent(in),optional::soil_phase_domain_c(:)
   type(soil_energy08_request_t)::r
   integer::n
   out=b2_ground_heat_probe_t()
+  if(present(soil_phase_domain_c))then
+   if(.not.valid_soil_phase_domain(soil_phase_domain_c))return
+  endif
   if(.not.ieee_is_finite(skin_c).or..not.ieee_is_finite(seconds).or.seconds<=0)return
   if(.not.allocated(request%temperature0).or..not.allocated(request%water1))return
   n=size(request%temperature0)
@@ -76,7 +88,8 @@ contains
     endif
    endif
   endif
-  call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen,prepared_enabled=prepared_enabled)
+  call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen,prepared_enabled=prepared_enabled, &
+   soil_phase_domain_c=soil_phase_domain_c)
   out%status=out%frozen%status
   if(.not.out%frozen%produced)return
   out%temperature_c=out%frozen%temperature_c;out%liquid_theta=out%frozen%liquid_theta;out%ice_theta=out%frozen%ice_theta
@@ -85,7 +98,7 @@ contains
   out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
   out%status=B2_WH_OK;out%produced=.true.
  end subroutine
- subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled)
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled,soil_phase_domain_c)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::r
@@ -94,6 +107,7 @@ contains
   type(b2_winter_heat_result_t),intent(out)::out
   logical,intent(in),optional::reference_iteration
   logical,intent(in),optional::prepared_enabled
+  real(real64),intent(in),optional::soil_phase_domain_c(:)
   type(b2_newton_heat_result_t)::newton
   type(profile_gas62_parameters_t)::p
   type(profile_gas62_initial_t)::initial
@@ -131,6 +145,10 @@ contains
   ! An unrelated liquid-head inverse is neither needed nor a valid admission
   ! test for arbitrary accepted total-water inventories.
   p%known=.true.;p%owner='B2_ACTUAL_TOTAL_WATER_AND_NATIVE_PHASE62'
+  if(present(soil_phase_domain_c))then
+   if(.not.valid_soil_phase_domain(soil_phase_domain_c))return
+   p%extended_phase_domain=.true.
+  endif
   allocate(p%material(n))
   do i=1,n
    if(.not.r%material(i)%ready())return
@@ -145,6 +163,9 @@ contains
     s%tm=273.15d0;s%g=9.81d0;s%latent=333580;s%water_cp=4180;s%ice_cp=2100
     s%background_capacity=r%material(i)%solid_heat_capacity_j_cm3_k*r%dz(i)*1d4
     s%tmin=-20;s%tmax=20
+    if(present(soil_phase_domain_c))then
+     s%tmin=soil_phase_domain_c(1);s%tmax=soil_phase_domain_c(2)
+    endif
     m%gas_density=1.2d0;m%gas_cp=r%material(i)%gas_heat_capacity_j_cm3_k*1d6/1.2d0
     m%saturated_reference_known=.true.;m%saturated_reference=0
    end associate
@@ -175,6 +196,7 @@ contains
   if(.not.use_old)then
    call trial_b2_newton_phase_heat(context,prior,f,r%temperature0,p%material(1)%soil%tmin,p%material(1)%soil%tmax,newton,prepared_enabled)
    out%iterations=newton%iterations;out%native_status=newton%native_status
+   out%solver_native_status=newton%native_status
    if(.not.newton%produced)then
     out%solver_history=newton%residual_history
     if(allocated(newton%last_temperature))out%solver_temperature=newton%last_temperature
