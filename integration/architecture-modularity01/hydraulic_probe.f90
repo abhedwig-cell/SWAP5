@@ -9,6 +9,18 @@ program arch_mod01_hydraulic
  use mod_b110_source_sink_provider,only:b110_source_sink_provider_t,bind_b110_source_sink_provider
  use mod_fixed_flux_top_boundary_provider,only:fixed_flux_top_boundary_provider_t
  use mod_rfm_matrix_source_provider,only:rfm_matrix_source_provider_t,bind_rfm_matrix_source_provider
+ use MOD_swap_base,only:g0_swmacro => swmacro,g0_i_instance => i_instance
+ use MOD_arrays,only:g1_macp => macp,g1_mabbc => mabbc
+ use MOD_params,only:g2_nihil => nihil
+ use MOD_grid,only:g3_numnod => numnod,g3_z => z,g3_dz => dz,g3_disnod => disnod
+ use variables,only:g4_fldaystart => fldaystart,g4_swbotb => swbotb,g4_runon => runon,g4_epd => epd,g4_reva => reva,g4_pondm1 => pondm1,g4_dt => dt,g4_runots => runots,g4_t1900 => t1900,g4_thetm1 => thetm1,g4_qrot => qrot,g4_swkimpl => swkimpl,g4_swkmean => swkmean,g4_hplate => hplate,g4_swbotb3impl => swbotb3impl,g4_swbotb3resvert => swbotb3resvert,g4_deepgw => deepgw,g4_rimlay => rimlay,g4_sw4 => sw4,g4_qbotab => qbotab,g4_fldtmin => fldtmin,g4_maxit => maxit,g4_maxbacktr => maxbacktr,g4_critdevh2cp => critdevh2cp,g4_critdevh1cp => critdevh1cp,g4_critdevponddt => critdevponddt,g4_dtmin => dtmin,g4_nodgwl => nodgwl,g4_gwlm1 => gwlm1,g4_hm1 => hm1,g4_CritDevBalCp => CritDevBalCp,g4_CritDevBalTot => CritDevBalTot,g4_h => h,g4_theta => theta,g4_kmean => kmean,g4_gwlinp => gwlinp,g4_pond => pond,g4_dtold => dtold,g4_qtop => qtop,g4_qbot => qbot,g4_hbot => hbot,g4_itnumb => itnumb,g4_fllowgwl => fllowgwl,g4_k => k,g4_dimoca => dimoca,g4_numbit => numbit,g4_fldecdt => fldecdt,g4_gwl => gwl
+ use MOD_top,only:g6_q0 => q0,g6_flrunoff => flrunoff,g6_ftoph => ftoph,g6_hsurf => hsurf
+ use MOD_meteo,only:g7_nraidt => nraidt
+ use MOD_snow,only:g10_melt => melt
+ use MOD_frost,only:g11_rfcp => rfcp
+ use MOD_drain,only:g12_nrlevs => nrlevs,g12_qdra => qdra
+ use MOD_irrigation,only:g13_qssdi => qssdi,g13_nird => nird
+ use MOD_swap_mp,only:g14_armpss => armpss,g14_frarmtrx => frarmtrx,g14_qexcmpmtx => qexcmpmtx,g14_dfdhmp => dfdhmp,g14_ictopmp => ictopmp,g14_qmplatss => qmplatss,g14_idecmprat => idecmprat,g14_fldecmprat => fldecmprat,g14_fldecMPmbf => fldecMPmbf
  implicit none
  real(real64),parameter::dt=1e-3_real64,tol=1e-10_real64
  type(soil_water_parameter_set_t),target::params
@@ -27,6 +39,7 @@ program arch_mod01_hydraulic
  type(soil_water_solve_request_t)::bad
  type(soil_water_solve_result_t)::rejected,retry
  character(len=32)::mode
+ integer(kind=1),allocatable::private_before(:),private_after(:)
  integer::i,node
  logical::ok
  allocate(params%z(numnod),params%dz(numnod),params%node_distance(numnod),cofgen(24,numnod))
@@ -53,6 +66,7 @@ program arch_mod01_hydraulic
  q%numerical%compartment_balance_tolerance=tol;q%numerical%total_balance_tolerance=tol;q%numerical%head_abs_tolerance=tol
  q%numerical%head_rel_tolerance=tol;q%numerical%ponding_tolerance=tol;q%evaluation%constitutive=>hyd;q%evaluation%top_boundary=>top;q%step_duration=dt
  q0=q;q0%evaluation%source_sink=>base;q1=q;q1%evaluation%source_sink=>rfm;q2=q;q2%evaluation%source_sink=>rfm
+ private_before=private_snapshot()
  call get_command_argument(1,mode)
  if(trim(mode)=='invalid-duration')then
   bad=q1;bad%step_duration=ieee_value(0.0_real64,ieee_quiet_nan)
@@ -82,6 +96,17 @@ program arch_mod01_hydraulic
  if(any(transfer(retry%candidate_state%pressure_head,[0_int64],numnod)/=transfer(r2%candidate_state%pressure_head,[0_int64],numnod)))error stop 'retry private head leak'
  if(any(transfer(retry%candidate_state%water_content,[0_int64],numnod)/=transfer(r2%candidate_state%water_content,[0_int64],numnod)))error stop 'retry private theta leak'
  if(abs(retry%integrated_mass_balance_residual_cm)>tol)error stop 'retry mass'
+ private_after=private_snapshot()
+ if(size(private_before)/=size(private_after))error stop 'private state shape'
+ if(any(private_before/=private_after))error stop 'legacy private global state leaked'
  print '(a)','ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS'
  print '(a,es24.16)','INTEGRATED_MASS_CM=',retry%integrated_mass_balance_residual_cm
+contains
+ function private_snapshot() result(bytes)
+  integer(kind=1),allocatable::bytes(:)
+  integer::unit,extent
+  open(newunit=unit,status='scratch',access='stream',form='unformatted')
+  write(unit) g0_swmacro,g0_i_instance,g1_macp,g1_mabbc,g2_nihil,g3_numnod,g3_z,g3_dz,g3_disnod,g4_fldaystart,g4_swbotb,g4_runon,g4_epd,g4_reva,g4_pondm1,g4_dt,g4_runots,g4_t1900,g4_thetm1,g4_qrot,g4_swkimpl,g4_swkmean,g4_hplate,g4_swbotb3impl,g4_swbotb3resvert,g4_deepgw,g4_rimlay,g4_sw4,g4_qbotab,g4_fldtmin,g4_maxit,g4_maxbacktr,g4_critdevh2cp,g4_critdevh1cp,g4_critdevponddt,g4_dtmin,g4_nodgwl,g4_gwlm1,g4_hm1,g4_CritDevBalCp,g4_CritDevBalTot,g4_h,g4_theta,g4_kmean,g4_gwlinp,g4_pond,g4_dtold,g4_qtop,g4_qbot,g4_hbot,g4_itnumb,g4_fllowgwl,g4_k,g4_dimoca,g4_numbit,g4_fldecdt,g4_gwl,g6_q0,g6_flrunoff,g6_ftoph,g6_hsurf,g7_nraidt,g10_melt,g11_rfcp,g12_nrlevs,g12_qdra,g13_qssdi,g13_nird,g14_armpss,g14_frarmtrx,g14_qexcmpmtx,g14_dfdhmp,g14_ictopmp,g14_qmplatss,g14_idecmprat,g14_fldecmprat,g14_fldecMPmbf
+  inquire(unit,size=extent);allocate(bytes(extent));rewind(unit);read(unit)bytes;close(unit)
+ end function
 end program

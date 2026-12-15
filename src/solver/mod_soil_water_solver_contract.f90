@@ -479,17 +479,28 @@ contains
     if (size(request%parameters%z) /= n) return
     if (size(request%parameters%dz) /= n) return
     if (size(request%parameters%node_distance) /= n) return
+    ! Shared entry contract: reject non-finite physical input before any
+    ! backend comparison, constitutive evaluation or trial-workspace mutation.
+    ! These are representation checks, not additional physical tolerances.
+    if (any(.not. ieee_is_finite(request%parameters%z))) return
+    if (any(.not. ieee_is_finite(request%parameters%dz))) return
+    if (any(.not. ieee_is_finite(request%parameters%node_distance))) return
     if (request%base_state%active_nodes /= n) return
     if (.not. allocated(request%base_state%pressure_head)) return
     if (.not. allocated(request%base_state%water_content)) return
     if (size(request%base_state%pressure_head) /= n) return
     if (size(request%base_state%water_content) /= n) return
+    if (any(.not. ieee_is_finite(request%base_state%pressure_head))) return
+    if (any(.not. ieee_is_finite(request%base_state%water_content))) return
+    if (.not. ieee_is_finite(request%base_state%ponding_depth)) return
+    if (.not. ieee_is_finite(request%base_state%groundwater_level)) return
     if (allocated(request%physical%matrix_area_fraction)) then
       if (size(request%physical%matrix_area_fraction) /= n) return
       if (any(.not. ieee_is_finite(request%physical%matrix_area_fraction))) return
       if (any(request%physical%matrix_area_fraction <= 0.0_real64) .or. &
           any(request%physical%matrix_area_fraction > 1.0_real64)) return
     end if
+    if (.not. ieee_is_finite(request%step_duration)) return
     if (request%step_duration <= 0.0_real64) return
     if (.not. associated(request%evaluation%constitutive)) return
     if (request%boundary%bottom_mode /= 3) then
