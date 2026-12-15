@@ -83,20 +83,15 @@ program state_coupled_driver
  atmosphere%storage_mm=.1d0;atmosphere%rain_mm=.01d0
  atmosphere%ra=40;atmosphere%rb=25;atmosphere%rf=150;atmosphere%stomatal=100
  atmosphere%boesten_parameters%cofred=.54d0
+ atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
+ atmosphere%rain_temperature_c=20;atmosphere%canopy_water_temperature0_c=15
  atmosphere%root_parameters=rp;atmosphere%root_request=rq
  call setup_heat(4,seconds,heat_base)
  heat_base%dz=p%dz
  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
- call prepare_b2_soil_heat_response(heat_base,seconds,response)
- print *, 'PRE_HEAT',response%ready,response%status,response%native_status
- call build_process_hydraulic_view(r%base_state,atmosphere%hydraulic,ok)
- atmosphere%heat_conductance=response%conductance_w_m2_k;atmosphere%heat_intercept_c=response%intercept_c
- atmosphere%hydraulic_capacity_mm=1d0
- call trial_b2_shared_surface(atmosphere,pre_surface)
- print *, 'PRE_SURFACE',pre_surface%produced,pre_surface%status,pre_surface%residual
  accepted%water=r%base_state;accepted%soil_temperature_c=heat_base%temperature0
  accepted%identity=repeat('a',64);accepted%canopy_storage_mm=atmosphere%storage_mm
- accepted%canopy_temperature_c=20;accepted%boesten=atmosphere%boesten_state
+ accepted%canopy_temperature_c=15;accepted%boesten=atmosphere%boesten_state
  if(trim(mode)=='continuous')then
   call advance()
   call write_b2_restart(trim(directory)//'/checkpoint.b2state',accepted,status)
@@ -116,14 +111,18 @@ contains
   r%base_state=accepted%water;heat_base%water0=accepted%water%water_content
   heat_base%water1=heat_base%water0;heat_base%temperature0=accepted%soil_temperature_c
   atmosphere%storage_mm=accepted%canopy_storage_mm;atmosphere%boesten_state=accepted%boesten
+  atmosphere%canopy_water_temperature0_c=accepted%canopy_temperature_c
   call trial_b2_coupled_interval(solver,workspace,r,atmosphere,heat_base,capacity,result)
   if(.not.result%produced)then
    print *, 'FAILED',result%status
    stop 43
   endif
   if(b2_state_fingerprint(accepted)/=before)stop 44
+  if(.not.result%whole_caloric_available)stop 47
+  if(abs(result%whole_caloric_residual_j_m2)>max(.01d0,seconds*1d-4))stop 48
+  print *, 'WHOLE_CALORIC_J_M2',result%whole_caloric_residual_j_m2
   call stage_b2_interval_candidate(accepted,result%water%candidate_state,result%heat%temperature, &
-   result%surface%storage_end_mm,result%surface%temperature(1),result%surface%boesten_candidate,seconds, &
+   result%surface%storage_end_mm,result%surface%canopy_water_temperature1_c,result%surface%boesten_candidate,seconds, &
    result%produced,candidate,status)
   if(status/=0)stop 45
   call accept_b2_interval_candidate(accepted,candidate,accepted%accepted_steps,status)

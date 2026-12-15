@@ -11,6 +11,8 @@ program state_driver
  integer(int64)::stamp
  character(512)::path,mode
  call get_command_argument(1,path);call get_command_argument(2,mode)
+ if(b2_crc64([49_int8,50_int8,51_int8,52_int8,53_int8,54_int8,55_int8,56_int8,57_int8]) &
+  /=int(z'2B9C7EE4E2780C8A',int64))stop 9
  base%identity=repeat('a',64);base%water%active_nodes=2
  base%water%pressure_head=[-500d0,-900d0];base%water%water_content=[.2d0,.3d0]
  base%water%groundwater_level=-1000d0;base%soil_temperature_c=[15d0,14d0]

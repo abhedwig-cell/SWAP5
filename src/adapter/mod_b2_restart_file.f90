@@ -31,6 +31,7 @@ contains
   if(ios==0)then
    inquire(unit=unit,pos=nbytes)
    nbytes=nbytes-1;allocate(bytes(nbytes))
+   flush(unit)
    read(unit,pos=1,iostat=ios)bytes
    if(ios==0)then
     crc=b2_crc64(bytes)

@@ -22,17 +22,53 @@ contains
  function b2_crc64(bytes)result(crc)
   integer(int8),intent(in)::bytes(:)
   integer(int64)::crc
-  integer::i,j
+  integer::i
   crc=0
   do i=1,size(bytes)
-   crc=ieor(crc,shiftl(iand(int(bytes(i),int64),255_int64),56))
-   do j=1,8
-    if(btest(crc,63))then
-     crc=ieor(shiftl(crc,1),int(z'42F0E1EBA9EA3693',int64))
-    else
-     crc=shiftl(crc,1)
-    endif
-   enddo
+   crc=ieor(crc,iand(int(bytes(i),int64),255_int64))
+   ! Eight explicitly unrolled reflected CRC64/ECMA bit operations. The local
+   ! Windows gfortran O2 nested-loop image emitted a nonterminating self-jump;
+   ! retain this bounded form and the independent known-vector native control.
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
+   if(btest(crc,0))then
+    crc=ieor(shiftr(crc,1),int(z'C96C5795D7870F42',int64))
+   else
+    crc=shiftr(crc,1)
+   endif
   enddo
  end function
  function b2_state_fingerprint(s)result(stamp)
