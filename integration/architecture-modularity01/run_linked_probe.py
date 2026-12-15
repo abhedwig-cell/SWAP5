@@ -22,6 +22,7 @@ def main():
     p.add_argument('--name', default='macro_switch')
     p.add_argument('--context-update', action='store_true')
     p.add_argument('--args', nargs='*', default=[])
+    p.add_argument('--update-directory', default='geometry-guard')
     a = p.parse_args()
     out = a.build.resolve()
     report = json.loads((out / 'REPORT.json').read_text())
@@ -31,13 +32,14 @@ def main():
     assert H(report['compiler']) == report['compiler_sha256']
     changed = {p for p, digest in report['source_sha256'].items() if H(R / p) != digest}
     if a.context_update:
-        update = json.loads((out / 'context-guard/RESULT.json').read_text())
-        assert changed == {update['changed_source']}
-        assert H(R / update['changed_source']) == update['changed_sha256']
-        replacement = out / 'context-guard/binding.o'
-        assert H(replacement) == update['replacement_object_sha256']
-        assert (out / 'context-guard/mod_reference_richards_legacy_binding.mod').read_bytes() == (out / 'mod_reference_richards_legacy_binding.mod').read_bytes()
-        objects = [replacement if p.name.endswith('-mod_reference_richards_legacy_binding.o') else p for p in objects]
+        update = json.loads((out / a.update_directory / 'RESULT.json').read_text())
+        assert changed == set(update['source_changes'])
+        for path, meta in update['source_changes'].items():
+            assert H(R / path) == meta['sha256']
+            replacement = Path(meta['object'])
+            assert H(replacement) == meta['object_sha256']
+            objects = [replacement if p.name.endswith('-' + Path(path).stem + '.o') else p for p in objects]
+        assert (out / a.update_directory / 'mod_reference_richards_legacy_binding.mod').read_bytes() == (out / 'mod_reference_richards_legacy_binding.mod').read_bytes()
     else:
         assert not changed
     exe = out / (a.name + ('.exe' if os.name == 'nt' else ''))

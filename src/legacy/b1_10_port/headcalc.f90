@@ -775,7 +775,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       if (dt < 0.01d0 .AND. macropore_iteration_policy_active() .AND. .NOT.flnonconv3) then
          flok = .TRUE.
          if (dt > 10.d0*dtmin) then
-            do i = 1, nodgwl
+            do i = 1, macropore_iteration_last_node()
                if (state%h(i) > 0.0d0 .AND. fsi_ws%nonconverged_balance(i) .AND. fsi_ws%nonconverged_head(i)) flok = .FALSE.
             end do
          else
@@ -1160,6 +1160,16 @@ logical function macropore_exchange_retry_available()
       macropore_exchange_retry_available = IDecMpRat < 3
    end if
 end function macropore_exchange_retry_available
+
+integer function macropore_iteration_last_node() result(last_node)
+   ! Explicit request arrays own their extent. The separately initialized
+   ! legacy groundwater index can exceed a reused typed worker's node count.
+   if (legacy_state_binding) then
+      last_node = nodgwl
+   else
+      last_node = numnod
+   end if
+end function macropore_iteration_last_node
 
 logical function macropore_iteration_policy_active()
    if (swmacro == 1) then

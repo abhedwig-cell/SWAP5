@@ -8,7 +8,7 @@ import subprocess
 import time
 
 R = Path(__file__).resolve().parents[2]
-CHANGED = 'src/adapter/mod_reference_richards_legacy_binding.f90'
+CHANGED = {'src/adapter/mod_reference_richards_legacy_binding.f90', 'src/legacy/b1_10_port/headcalc.f90'}
 
 
 def H(p):
@@ -18,16 +18,17 @@ def H(p):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--name', default='geometry-guard')
     a = p.parse_args()
     old = a.build.resolve()
     base = json.loads((old / 'REPORT.json').read_text())
-    assert {path for path, digest in base['source_sha256'].items() if H(R / path) != digest} == {CHANGED}
+    assert {path for path, digest in base['source_sha256'].items() if H(R / path) != digest} == CHANGED
     assert H(base['compiler']) == base['compiler_sha256']
     assert subprocess.check_output([base['compiler'], '--version'], text=True) == base['compiler_version']
     assert '-flto' not in base['flags']
     objects = [old / name for name in base['object_sha256']]
     assert all(H(p) == base['object_sha256'][p.name] for p in objects)
-    out = old / 'context-guard'
+    out = old / a.name
     out.mkdir(exist_ok=False)
     flags = [x for x in base['flags'] if not x.startswith(('-J', '-I'))] + ['-I' + str(old), '-J' + str(out)]
     events = []
@@ -39,14 +40,20 @@ def main():
              'stdout': q.stdout.decode(errors='replace'), 'stderr': q.stderr.decode(errors='replace')}
         events.append(e)
         return e
-    updated = out / 'binding.o'
-    compile_result = command([base['compiler'], *flags, '-c', R / CHANGED, '-o', updated], 30)
-    assert compile_result['returncode'] == 0, compile_result['stderr']
+    replacements = {}
+    for path in sorted(CHANGED):
+        updated = out / (Path(path).stem + '.o')
+        e = command([base['compiler'], *flags, '-c', R / path, '-o', updated], 30)
+        assert e['returncode'] == 0, e['stderr']
+        replacements[path] = updated
     new_mod = out / 'mod_reference_richards_legacy_binding.mod'
     old_mod = old / new_mod.name
     assert new_mod.read_bytes() == old_mod.read_bytes(), 'Changed module interface: full dependent rebuild required'
-    linked_objects = [updated if p.name.endswith('-mod_reference_richards_legacy_binding.o') else p for p in objects]
-    assert sum(p == updated for p in linked_objects) == 1
+    linked_objects = []
+    for obj in objects:
+        found = [replacement for path, replacement in replacements.items() if obj.name.endswith('-' + Path(path).stem + '.o')]
+        linked_objects.append(found[0] if found else obj)
+    assert sum(p in replacements.values() for p in linked_objects) == len(CHANGED)
     drivers = {
         'hydraulic': 'integration/architecture-modularity01/hydraulic_probe.f90',
         'private_poison': 'integration/architecture-modularity01/private_poison_probe.f90',
@@ -70,11 +77,11 @@ def main():
             print(name, mode, run['returncode'], run['stdout'][-180:], flush=True)
     report = {'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R, text=True).strip(),
               'parent_build_report_sha256': H(old / 'REPORT.json'), 'optimization': base['optimization'],
-              'compiler_sha256': H(base['compiler']), 'changed_source': CHANGED, 'changed_sha256': H(R / CHANGED),
+              'compiler_sha256': H(base['compiler']), 'source_changes': {path: {'sha256': H(R / path), 'object': str(obj), 'object_sha256': H(obj)} for path, obj in replacements.items()},
               'module_interface_byte_exact': True, 'module_interface_sha256': H(new_mod),
               'source_dependencies_rechecked': base['source_sha256'],
-              'object_dependencies_rechecked': base['object_sha256'], 'replacement_object_sha256': H(updated),
-              'unchanged_module_compiles_avoided': len(objects) - 1,
+              'object_dependencies_rechecked': base['object_sha256'],
+              'unchanged_module_compiles_avoided': len(objects) - len(CHANGED),
               'avoided_wall_seconds': 'UNKNOWN; no speculative counterfactual timing claim',
               'events': events, 'runs': runs, 'result': 'ALL_PASS' if all(r['returncode'] == 0 for r in runs) else 'FAILED'}
     (out / 'RESULT.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
