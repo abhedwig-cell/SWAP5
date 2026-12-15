@@ -27,6 +27,10 @@ def main():
         if report.get('contract_control', {}).get('path') == path:
             ref = report['contract_control']['retained_ref']
         requests.append(('compiled-source/' + path, ref, path, digest))
+    for file in sorted(build.glob('*/ABSENCE_CONTROL.json')):
+        control = json.loads(file.read_text())
+        requests.append(('negative-control-source/' + control['baseline_path'],
+                         control['baseline_ref'], control['baseline_path'], control['source_sha256']))
     for file in sorted(build.glob('ADDITIONAL_*.json')):
         d = json.loads(file.read_text())
         path = d.get('driver')
