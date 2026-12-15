@@ -422,8 +422,8 @@ contains
    y%component_le_w_m2=[(vapor_h(x(1))-liquid_h(x(1)))*f*ew, &
     (vapor_h(x(2))-liquid_h(x(2)))*ed,(vapor_h(x(3))-liquid_h(x(3)))*es]
    if(r%dew_model==1)then
-    y%component_le_w_m2(2)=y%component_le_w_m2(2)+(vapor_h(x(4))-hc)*ec
-    y%le=y%le+(vapor_h(x(4))-hc)*ec
+    y%component_le_w_m2(2)=y%component_le_w_m2(2)+(vapor_h(x(2))-hc)*ec
+    y%le=y%le+(vapor_h(x(2))-hc)*ec
    endif
    y%energy_residual=y%rn-ha-va-y%g-fl+rootheat+rc+rsrain-over-uc-c_air*air_hc
    y%caloric_mode=.true.;y%canopy_water_storage_change_j_m2=uc*r%seconds

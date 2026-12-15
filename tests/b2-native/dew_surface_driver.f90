@@ -1,5 +1,5 @@
 program dew_surface_driver
- use iso_fortran_env,only:real64
+ use iso_fortran_env,only:real64,int64
  use mod_b2_shared_surface_energy
  use mod_b2_saturation_vapor
  use mod_b2_surface_phase_pool
@@ -54,6 +54,7 @@ program dew_surface_driver
   dry_material=-y%dry_condensation_mm/r%seconds*y%dry_condensate_specific_j_kg
   if(abs(y%component_rn_w_m2(2)-y%component_h_w_m2(2)+y%root_liquid_w_m2- &
    y%vapor_surface_w_m2(2)+dry_material)>1d-5)error stop 'independent dry phase material'
+  call dump_le_control(y,i,r%seconds)
  enddo
  ! Locate a dry-condensation onset in this SAME focused native fixture;
  ! compare both sides without a dew threshold, clipping or material floor.
@@ -92,14 +93,46 @@ program dew_surface_driver
  if(abs(land-y%reference_vapor_mm-y%condensate_air_mm)>1d-9)error stop 'combined exterior water'
  if(abs(sum(y%vapor_surface_w_m2)+y%surface_sensible_w_m2-y%h-y%vapor_air_w_m2- &
   y%condensate_air_w_m2)>1d-5)error stop 'combined node material enthalpy'
+ call dump_le_control(y,5,r%seconds)
  ! Exactly zero dry area requires no dry-condensate material coordinate,
  ! regardless of a hypothetical negative dry-surface vapor gradient.
  r%storage_mm=1;r%rain_mm=.1d0;r%air_q=.0043d0
  call trial_b2_shared_surface(r,y)
  if(.not.y%produced.or.y%mean_wet_fraction/=1.or.y%dry_condensation_mm/=0.or. &
   y%dry_condensation_branch/=1)error stop 'exact fullwet inactive dry branch'
+ if(y%dry_potential_vapor_mm>=0)error stop 'fullwet fixture rawdrygradient must be negative'
+ call dump_le_control(y,6,r%seconds)
  deallocate(r%air_phase_parameters)
  call trial_b2_shared_surface(r,y)
  if(y%produced.or.y%status/=B2_ENERGY_INPUT)error stop 'missing native caloric properties'
  print '(a)','B2_NATIVE_CONTINUOUS_DRY_DEW=PASS'  
+contains
+ subroutine dump_le_control(y,id,seconds)
+  type(b2_surface_result_t),intent(in)::y
+  integer,intent(in)::id
+  real(real64),intent(in)::seconds
+  real(real64),allocatable::v(:)
+  v=[y%temperature,y%node_q,y%residual,y%rn,y%h,y%g,y%energy_residual, &
+   y%component_h_w_m2,y%component_rn_w_m2,y%interception_mm,y%dew_mm,y%soil_mm,y%transpiration_mm, &
+   y%potential_transpiration_mm,y%net_rain_mm,y%storage_end_mm,y%mean_wet_fraction,y%canopy_water_residual_mm, &
+   y%canopy_water_storage_change_j_m2,y%canopy_water_temperature1_c,y%vapor_surface_w_m2,y%vapor_air_w_m2, &
+   y%root_liquid_w_m2,y%rain_canopy_w_m2,y%rain_soil_w_m2,y%overflow_liquid_w_m2,y%top_liquid_w_m2, &
+   y%surface_sensible_w_m2,y%atmospheric_vapor_mm,y%reference_vapor_mm,y%condensate_air_mm,y%condensate_air_w_m2, &
+   y%condensate_air_liquid_mm,y%condensate_air_ice_mm,y%condensate_air_specific_j_kg,y%root_sink_cm_day, &
+   y%boesten_candidate%spev,y%boesten_candidate%saev,y%ground_nonadvective_w_m2,y%ground_unclosed_w_m2, &
+   y%ground_potential_vapor_mm,y%canopy_nonadvective_w_m2,y%canopy_unclosed_w_m2, &
+   y%canopy_potential_vapor_mm,y%canopy_overflow_mm,y%dry_potential_vapor_mm,y%dry_condensation_mm, &
+   y%dry_condensate_liquid_mm,y%dry_condensate_ice_mm,y%dry_condensate_specific_j_kg, &
+   real(y%iterations,real64),real(y%dry_condensation_branch,real64),real(y%air_condensation_branch,real64), &
+   y%transfer%ra,y%transfer%rb,y%transfer%rf,y%transfer%ustar,y%transfer%inv_obukhov_m,y%transfer%beta, &
+   y%transfer%schmidt,y%transfer%displacement_m,y%transfer%stability_residual]
+  if(y%air_condensate%produced)v=[v,y%air_condensate%liquid_mm,y%air_condensate%ice_mm, &
+   y%air_condensate%temperature_c,y%air_condensate%export_j_m2,y%air_condensate%vapor_in_j_m2, &
+   reshape(y%air_condensate%phase%caloric%m0,[3]),reshape(y%air_condensate%phase%caloric%m1,[3]), &
+   reshape(y%air_condensate%phase%caloric%source_in,[3]),reshape(y%air_condensate%phase%caloric%source_out,[3]), &
+   y%air_condensate%phase%caloric%heat]
+  write(*,'(a,i0,*(1x,z16.16))')'LE_CONTROL_PHYSICAL ',id,transfer(v,[0_int64])
+  write(*,'(a,i0,*(1x,es26.17))')'LE_CONTROL_DIAGNOSTIC ',id,seconds,y%dry_condensation_mm, &
+   y%temperature(2),y%temperature(4),y%le,y%component_le_w_m2
+ end subroutine
 end program

@@ -220,3 +220,24 @@ materialization and absence of an atmospheric stock. The ground test uses a
 prescribed boundary with its actual native phase demand and explicitly measured
 remaining substrate heat; it does not duplicate a soil heat equation or claim
 Richards/PG62 regional qualification. Source/forcing replay remains required.
+
+## Local phase-conversion LE observer correction
+
+Dry-leaf LE uses `Ec*(h_v(Tdry)-h_c(Tdry))`, matching the local-temperature
+wet/soil phase-conversion definition. Actual incoming vapor in the physical
+energy equations continues to use `h_v(Tnode)`. The difference is vapor
+sensible cooling, already present in the material-enthalpy graph, rather than
+additional latent heat. This changes only dry and total LE diagnostics, not
+water, state, temperatures, native phase quantities or physical residuals.
+
+`dew_le_control_run.py` compares the original donor-inclusive observer from
+Git afb575430aa with this explicit two-expression diagnostic postimage. All
+other production source bytes and the focused fixture are shared. Its native
+IEEE64 payload covers solved temperatures/q, raw residuals, radiation/H/G,
+water/stock/Boesten/root results, vapor/rain/root-liquid/material enthalpy,
+actual condensate phases/export/native caloric inventory and transfer results.
+Six cold/mixed/warm/no-condensation/combined/fullwet cases are word-identical
+in every recorded physical field. Only total/dry LE changes by
+`Ec*1819*(Tdry-Tnode)`; wet/soil LE remains exact. Both O0/O2 controls pass.
+The original frozen actual cc771cbe results retain their original observer;
+they are not silently relabeled or corrected in Python.
