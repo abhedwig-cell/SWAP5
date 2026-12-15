@@ -35,6 +35,8 @@ module mod_b2_vegetation_root_composition
   real(real64)::atmospheric_oxygen_kg_m3=0.0_real64
   integer::waterfilm_mode=BARTHOLOMEUS_WATERFILM_REFERENCE
   real(real64)::previous_drought_factor=0d0
+  ! Numerical root-pressure search only; native flux certificate/laws unchanged.
+  logical::precise_micro_pressure_search=.false.
  end type
  ! Prepared factors belong to ONE immutable trial hydraulic/root/temperature
  ! environment. Private dependencies prevent callers forging/staling factors.
@@ -257,7 +259,8 @@ contains
       .not.allocated(config%root_length_density_cm_cm3))return
    if(size(config%tables)/=n.or.size(config%dz_cm)/=n.or.size(config%root_length_density_cm_cm3)/=n)return
    call evaluate_micro_de_willigen(config%micro,hydraulic%pressure_head,config%dz_cm, &
-    config%root_length_density_cm_cm3,stress,k,potential_cm_day,config%tables,result)
+    config%root_length_density_cm_cm3,stress,k,potential_cm_day,config%tables,result, &
+    precise_pressure_search=config%precise_micro_pressure_search)
    status=B2_ROOT_PHYSICS
    if(result%status/=MICRO_DW_OK)return
    flux%root_extraction_sink=result%root_extraction_sink

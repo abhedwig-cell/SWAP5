@@ -21,7 +21,7 @@ program b2_vegetation_column
  use mod_b2_restart_file
  use mod_soil_energy08
  use mod_linear_mixture_sensible_storage
- use mod_restricted_soil_temperature,only:initialize_soil_temperature_from_texture,evaluate_soil_temperature_material
+ use mod_restricted_soil_temperature,only:initialize_soil_temperature_from_texture,evaluate_soil_temperature_material,evaluate_soil_phase_material
  use mod_soil_temperature_contract,only:soil_temperature_parameters_t,SOIL_TEMP_OK
  use mod_wofost_rate_table
  use mod_crop_root_profile_static
@@ -80,9 +80,9 @@ program b2_vegetation_column
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
  integer(int64)::before
- logical::ok,restarting
+ logical::ok,restarting,phase_v2,phase_v3
  character(2048)::case_path,forcing_path,out,restart_path,arg
- character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode
+ character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -112,6 +112,12 @@ program b2_vegetation_column
  if(len_trim(root_environment_mode)==0)root_environment_mode='prepared'
  if(trim(root_environment_mode)/='prepared'.and.trim(root_environment_mode)/='recompute')error stop 'root environment must be prepared or recompute'
  atmosphere%prepare_root_environment=trim(root_environment_mode)=='prepared'
+ call get_command_argument(14,thermal_mode)
+ if(len_trim(thermal_mode)==0)thermal_mode='phase'
+ if(trim(thermal_mode)/='phase'.and.trim(thermal_mode)/='total-water')error stop 'thermal mode must be phase or total-water'
+ call get_command_argument(15,micro_pressure_mode)
+ if(len_trim(micro_pressure_mode)==0)micro_pressure_mode='source'
+ if(trim(micro_pressure_mode)/='source'.and.trim(micro_pressure_mode)/='precise')error stop 'micro pressure mode must be source or precise'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -129,6 +135,8 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(numerical_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/root_environment_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(root_environment_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/micro_pressure_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(micro_pressure_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
@@ -224,13 +232,14 @@ program b2_vegetation_column
  state%identity=identity;state%water%active_nodes=n;state%water%pressure_head=h0;state%water%water_content=theta0
  state%water%groundwater_level=-10000;state%soil_temperature_c=t0
  state%canopy_storage_mm=s0;state%canopy_temperature_c=tc0;state%boesten%spev=spev;state%boesten%saev=saev
+ if(phase_v3)then
+  configuration_words='B2-VEGETATION-SOIL-PHASE-DOMAIN-V3:ENABLED'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%soil_phase_tmin_c, &
+   season%soil_phase_tmax_c],[0_int8])))
+ endif
  state%configuration_fingerprint=configuration_fingerprint
  if(.not.validate_b2_interval_state(state))error stop 'initial accepted state invalid'
- if(restarting)then
-  call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
-  if(status/=0)error stop 'restart identity or format rejected'
-  if(state%water%active_nodes/=n)error stop 'restart geometry differs'
- endif
  atmosphere%experimental_enabled=.true.;atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
  atmosphere%boesten_parameters%cofred=cofred
  call get_command_argument(8,phase_path);call get_command_argument(9,vegetation_path);call get_command_argument(10,weather_path)
@@ -245,12 +254,15 @@ program b2_vegetation_column
  if(len_trim(arg)>0.and.trim(arg)/='-')then
   read(arg,*,iostat=ios)stop_after_seconds
   if(ios/=0.or..not.ieee_is_finite(stop_after_seconds))error stop 'invalid explicit checkpoint bound'
-  if(stop_after_seconds<=state%time_seconds)error stop 'checkpoint bound must follow accepted state'
+
  endif
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- if(trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
+ phase_v3=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
+ phase_v2=phase_v3.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'
+ if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
+ atmosphere%transfer_parameters%bonan_ground_and_beta=phase_v2
  read(unit,'(a)')arg
  if(trim(arg)/=identity)error stop 'phase packet identity mismatch'
  read(unit,*)winter%surface%water%liquid,winter%surface%water%ice,winter%surface%water%temperature,winter%surface%snow_ice
@@ -259,9 +271,62 @@ program b2_vegetation_column
  read(unit,*)season%pool%phase%ice_cp,season%pool%phase%tmin,season%pool%phase%tmax,season%pool%retention,season%pool%pond_capacity
  read(unit,*)season%pool%snow_density,season%pool%ice_density,season%pool%water_density,season%pool%snow_k,season%pool%ice_k,season%pool%water_k
  read(unit,*)season%ice_impedance,season%snow_albedo,season%pond_albedo,season%emissivity
+ if(phase_v2)then
+  read(unit,*,iostat=ios)atmosphere%transfer_parameters%ground_air_layer_reference_m, &
+   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
+  if(ios/=0)error stop 'explicit Bonan ground/beta parameters unavailable'
+ endif
+ if(phase_v3)then
+  read(unit,*,iostat=ios)season%soil_phase_tmin_c,season%soil_phase_tmax_c
+  if(ios/=0)error stop 'explicit soil phase domain unavailable'
+  if(.not.all(ieee_is_finite([season%soil_phase_tmin_c,season%soil_phase_tmax_c])))error stop 'nonfinite soil phase domain'
+  if(season%soil_phase_tmin_c< -50.or.season%soil_phase_tmin_c>=0.or. &
+   season%soil_phase_tmax_c<=0.or.season%soil_phase_tmax_c>65)error stop 'unsupported explicit soil phase domain'
+  season%extended_soil_phase_domain=.true.
+ endif
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
  close(unit);season%pool%phase%available=.true.;season%pool%phase%owner='EXPLICIT_SEASONAL_CASE_PACKET'
+ ! Physical material and transfer hypotheses are part of restart identity.
+ configuration_words='B2-VEGETATION-PHASE-K-V1:'//trim(thermal_mode)//':'//trim(numerical_mode)//':'//trim(capacity_mode)//':'//trim(transfer_mode)
+ configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
+ configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%pool%phase%ice_cp, &
+  season%pool%phase%tmin,season%pool%phase%tmax,season%pool%retention,season%pool%pond_capacity, &
+  season%pool%snow_density,season%pool%ice_density,season%pool%water_density,season%pool%snow_k, &
+  season%pool%ice_k,season%pool%water_k,season%ice_impedance,season%snow_albedo,season%pond_albedo, &
+  season%emissivity,season%ice_pore_shape],[0_int8])))
+ if(phase_v2)then
+  configuration_words='B2-TRANSFER-BONAN-GROUND-BETA-V2'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([ &
+   atmosphere%transfer_parameters%ground_air_layer_reference_m,atmosphere%transfer_parameters%beta_lower, &
+   atmosphere%transfer_parameters%beta_upper],[0_int8])))
+ endif
+ if(phase_v3)then
+  configuration_words='B2-VEGETATION-SOIL-PHASE-DOMAIN-V3:ENABLED'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%soil_phase_tmin_c, &
+   season%soil_phase_tmax_c],[0_int8])))
+ endif
+ state%configuration_fingerprint=configuration_fingerprint
+ if(restarting)then
+  call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
+  if(status/=0)error stop 'restart identity or physical phase/material/transfer/numerical configuration rejected'
+  if(state%water%active_nodes/=n)error stop 'restart geometry differs'
+ endif
+ if(stop_after_seconds>0.and.stop_after_seconds<=state%time_seconds)error stop 'checkpoint bound must follow accepted state'
+ open(newunit=parameter_unit,file=trim(out)//'/thermal_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(thermal_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/transfer_model.txt',status='new',action='write')
+ if(phase_v2)then
+  write(parameter_unit,'(a)')'BONAN_GROUND_BOUNDED_BETA_V2_EXPERIMENTAL'
+  write(parameter_unit,'(*(g0,:,","))')atmosphere%transfer_parameters%ground_air_layer_reference_m, &
+   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
+ else
+  write(parameter_unit,'(a)')'CORRECTED_U3_REFERENCE_V1'
+ endif
+ close(parameter_unit)
+
  winter%identity=identity
  if(restarting)then
   call read_b2_winter_restart(trim(winter_restart),identity,winter,status)
@@ -277,7 +342,12 @@ program b2_vegetation_column
  else
   heat%water0=state%water%water_content;heat%water1=heat%water0;heat%temperature0=state%soil_temperature_c
   seed_heat=heat;seed_heat%conductance=0;seed_heat%contact=0;seed_heat%heat_into=0
-  call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed)
+  if(season%extended_soil_phase_domain)then
+   call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed, &
+    soil_phase_domain_c=[season%soil_phase_tmin_c,season%soil_phase_tmax_c])
+  else
+   call trial_b2_winter_heat(geometry,hp,seed_heat,1d0,identity,seed)
+  endif
   if(.not.seed%produced)error stop 'initial native soil phase partition rejected'
   winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
   call invert_b2_liquid_content(hp,1d0,winter%liquid_theta,state%water%pressure_head,status)
@@ -319,14 +389,14 @@ program b2_vegetation_column
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_VEGETATION_FORCING_V1')error stop 'vegetation forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction,pressure_Pa,air_q_kg_kg,air_density_kg_m3,rain_T_C,canopy_capacity_mm'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction,pressure_Pa,air_q_kg_kg,air_density_kg_m3,rain_T_C,canopy_capacity_mm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
  write(profiles,'(a)')'time_seconds,node,H_liquid_cm,theta_total,theta_liquid,theta_ice,T_C,root_sink_cm_day'
  call write_profile(.true.)
  open(newunit=parameter_unit,file=trim(out)//'/parameters.csv',status='new',action='write')
- write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_cp_J_cm3_K,liquid_cp_J_cm3_K,gas_cp_J_cm3_K'
+ write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_cp_J_cm3_K,liquid_cp_J_cm3_K,gas_cp_J_cm3_K,ice_cp_J_cm3_K,ice_lambda_W_m_K,ice_pore_shape'
  do i=1,n
-  write(parameter_unit,'(*(g0,:,","))')i,geometry%dz(i),sat(i),heat%material(i)%solid_heat_capacity_j_cm3_k,cw,cg
+  write(parameter_unit,'(*(g0,:,","))')i,geometry%dz(i),sat(i),heat%material(i)%solid_heat_capacity_j_cm3_k,cw,cg,season%pool%phase%ice_cp/1000,season%pool%ice_k,season%ice_pore_shape
  enddo
  close(parameter_unit);expected_start=-1
  do record=1,nforcing
@@ -347,6 +417,8 @@ program b2_vegetation_column
    crop_weather(day_index)%grass_soil_temperature_c=state%soil_temperature_c(1)
    call vegetation%prepare_day(physical_kernel,crop_weather(day_index),atmosphere,status)
    if(status/=0)error stop 'native source crop day preparation rejected'
+   if(allocated(atmosphere%root_configuration)) &
+    atmosphere%root_configuration%precise_micro_pressure_search=trim(micro_pressure_mode)=='precise'
    call emit_completed_crop_day()
    prepared_day=day_index
   endif
@@ -373,7 +445,12 @@ program b2_vegetation_column
     old_time=state%time_seconds;request%base_state=state%water;request%step_duration=seconds/86400
     call bind_b110_default_mvg_provider(hyd,hp,request%step_duration)
     heat%water0=state%water%water_content;heat%water1=heat%water0;heat%temperature0=state%soil_temperature_c
-    call evaluate_soil_temperature_material(thermal,heat%water0,capacity_heat,conductivity,status)
+    if(trim(thermal_mode)=='phase')then
+     call evaluate_soil_phase_material(thermal,heat%water0,winter%ice_theta,season%pool%ice_k,season%ice_pore_shape, &
+      season%pool%phase%ice_cp,capacity_heat,conductivity,status)
+    else
+     call evaluate_soil_temperature_material(thermal,heat%water0,capacity_heat,conductivity,status)
+    endif
     if(status/=0)error stop 'native thermal material'
     do i=1,n-1
      heat%conductance(i)=2/(geometry%dz(i)/conductivity(i)+geometry%dz(i+1)/conductivity(i+1))*seconds/86400
@@ -382,7 +459,11 @@ program b2_vegetation_column
     atmosphere%seconds=seconds;atmosphere%rain_mm=rain*seconds/duration_s;step_snow=snow*seconds/duration_s
     atmosphere%storage_mm=state%canopy_storage_mm;atmosphere%canopy_water_temperature0_c=state%canopy_temperature_c
     atmosphere%boesten_state=state%boesten
-    call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6)
+    if(trim(thermal_mode)=='phase')then
+     call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6,thermal)
+    else
+     call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6)
+    endif
     if(b2_state_fingerprint(state)/=before.or.b2_winter_fingerprint(winter)/=winter_before.or.b2_winter_fingerprint(canopy_checkpoint)/=canopy_before)error stop 'trial mutated accepted state'
     if(result%produced)exit
     retries=retries+1
@@ -429,7 +510,16 @@ program b2_vegetation_column
     result%surface%potential_transpiration_mm,result%surface%le,actual_g_w_m2,result%surface%component_rn_w_m2, &
     result%surface%component_h_w_m2,result%surface%component_le_w_m2,height,lai,cover,blh,wind,zref, &
     result%surface%temperature(2),result%surface%temperature(3),result%surface%mean_wet_fraction, &
-    pressure,q,atmosphere%air_density,rain_t,atmosphere%canopy_capacity_mm
+    pressure,q,atmosphere%air_density,rain_t,atmosphere%canopy_capacity_mm, &
+    winter%surface%snow_ice,canopy0%snow_ice,result%ground%swe, &
+    result%ground%resistance_m2_k_w,result%surface%mean_wet_fraction,result%surface%solver_attempt, &
+    result%surface%transfer%beta_unbounded,result%surface%transfer%beta,result%surface%transfer%ustar, &
+    result%surface%transfer%inv_obukhov_m,result%surface%transfer%schmidt,result%surface%transfer%ground_layer_height_m, &
+    result%surface%transfer%ground_layer_wind_m_s,result%surface%transfer%ground_log_resistance, &
+    result%surface%transfer%ground_canopy_resistance,merge(1,0,result%surface%transfer%beta_was_bounded), &
+    merge(1,0,result%surface%transfer%sparse_beta_extension),merge(1,0,result%surface%transfer%outside_hf_range), &
+    merge(1,0,result%surface%transfer%extended_stable),merge(1,0,result%surface%transfer%bonan_ground_layer_active), &
+    merge(1,0,result%surface%transfer%reference_within_blh),result%surface%transfer%stability_residual
    call write_profile(.false.)
    if(abs(state%time_seconds/86400d0-real(nint(state%time_seconds/86400d0),real64))<1d-10)then
     call vegetation%finish_active_day(status)
