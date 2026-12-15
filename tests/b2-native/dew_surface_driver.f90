@@ -1,6 +1,7 @@
 program dew_surface_driver
  use iso_fortran_env,only:real64
  use mod_b2_shared_surface_energy
+ use mod_b2_saturation_vapor
  use mod_b2_surface_phase_pool
  implicit none
  type(b2_surface_request_t)::r
@@ -8,7 +9,7 @@ program dew_surface_driver
  type(b2_phase_pool_parameters_t)::p
  real(real64)::dry_material,exterior,land,lo,hi,mid
  real(real64)::near_temperature(4),near_fraction
- integer::i
+ integer::i,st
  p%phase%available=.true.;p%phase%owner='focused native dry dew'
  p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=50
  p%retention=.05d0;p%pond_capacity=100;p%snow_density=200;p%ice_density=917;p%water_density=1000
@@ -76,6 +77,21 @@ program dew_surface_driver
  if(.not.y%produced.or.y%dry_condensation_mm<=0)error stop 'onset condensing branch'
  if(maxval(abs(y%temperature-near_temperature))>1d-3)error stop 'onset temperature jump'
  if(abs(y%mean_wet_fraction-near_fraction)>1d-5)error stop 'onset area jump'
+ ! Both native phase-active coordinates in one graph: dry condensation and
+ ! airborne export remain distinct mass/material boundaries.
+ r%air_condensate_export=.true.;r%lw_down=280
+ call b2_saturation_specific_humidity(2,r%air_c,r%pressure_pa,.false.,r%air_q,st)
+ if(st/=0)error stop 'native saturated reference'
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced)then
+  print *, 'COMBINED_FAIL',y%status,y%solver_reason,y%solver_last_temperature,y%solver_last_residual
+  error stop 'combined native condensate graph'
+ endif
+ if(min(y%dry_condensation_mm,y%condensate_air_mm)<=0)error stop 'combined physical active branches'
+ land=y%interception_mm+y%soil_mm+y%transpiration_mm-y%dew_mm
+ if(abs(land-y%reference_vapor_mm-y%condensate_air_mm)>1d-9)error stop 'combined exterior water'
+ if(abs(sum(y%vapor_surface_w_m2)+y%surface_sensible_w_m2-y%h-y%vapor_air_w_m2- &
+  y%condensate_air_w_m2)>1d-5)error stop 'combined node material enthalpy'
  deallocate(r%air_phase_parameters)
  call trial_b2_shared_surface(r,y)
  if(y%produced.or.y%status/=B2_ENERGY_INPUT)error stop 'missing native caloric properties'
