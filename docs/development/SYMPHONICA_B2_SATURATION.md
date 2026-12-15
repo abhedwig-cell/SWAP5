@@ -241,3 +241,12 @@ in every recorded physical field. Only total/dry LE changes by
 `Ec*1819*(Tdry-Tnode)`; wet/soil LE remains exact. Both O0/O2 controls pass.
 The original frozen actual cc771cbe results retain their original observer;
 they are not silently relabeled or corrected in Python.
+
+The signed-store capacity constraint is inactive when its analytic end store is
+strictly below capacity: a constant autonomous linear ODE is monotone and cannot
+have overflowed earlier then ended underfilled. The new signed helper therefore
+returns overflow exactly0 in that branch. It does not reinterpret subtraction
+roundoff as exported ice/liquid material. This is an exact active constraint,
+not a water-mass floor; the historical helper remains unchanged. A native
+counterexample returning8.67e-19mm false overflow is retained as a focused
+negative control and passes the corrected executable regression at O0/O2.

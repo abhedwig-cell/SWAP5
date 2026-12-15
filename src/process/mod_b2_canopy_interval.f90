@@ -139,5 +139,9 @@ contains
   result%evaporation_mm=result%mean_wet_fraction*max(0d0,wet_demand)
   result%dew_mm=-result%mean_wet_fraction*min(0d0,wet_demand)-(1-result%mean_wet_fraction)*dry_demand
   result%overflow_mm=max(0d0,s0+rain+result%dew_mm-result%evaporation_mm-result%storage_end_mm)
+  ! With constant rates the autonomous linear ODE is monotone. An end
+  ! strictly below capacity cannot have hit capacity and overflowed earlier.
+  ! Budget-subtraction roundoff is NOT an exported material stream.
+  if(result%storage_end_mm<capacity)result%overflow_mm=0
  end subroutine
 end module

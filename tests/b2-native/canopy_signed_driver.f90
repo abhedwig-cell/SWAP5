@@ -46,5 +46,9 @@ program canopy_signed_driver
  if(a%status/=0.or.a%storage_end_mm/=1.or.a%mean_wet_fraction<=.99d0)error stop 'large exponential overflow'
  call trial_b2_canopy_signed_interval(0d0,0d0,-1d9,0d0,1d0,a)
  if(a%status/=0.or.a%storage_end_mm/=0.or.a%dew_mm/=0)error stop 'empty wet-only no invented water'
- print '(a)','B2_NATIVE_SIGNED_CANOPY_ODE=PASS'  
+ call trial_b2_canopy_signed_interval(.0045802163131677546d0,0d0,-1.49587564274245d-6, &
+  -1d-8,.21d0,a)
+ if(a%status/=0.or.a%storage_end_mm>=.21d0.or.a%overflow_mm/=0) &
+  error stop 'inactive capacity produced roundoff overflow'
+ print '(a)','B2_NATIVE_SIGNED_CANOPY_ODE=PASS'   
 end program
