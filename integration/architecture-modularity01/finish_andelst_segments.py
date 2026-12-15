@@ -29,6 +29,7 @@ def main():
     p.add_argument('--actor', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--chunk-days', type=int, default=16)
+    p.add_argument('--cold-endpoint',type=int,choices=(34,481),default=481)
     a = p.parse_args()
     actor, out = a.actor.resolve(), a.output.resolve()
     original = json.loads((actor / 'V5_REGRESSION.json').read_text())
@@ -67,14 +68,14 @@ def main():
         print(label, endpoint, 'PASS', flush=True)
         return target / 'latest-accepted.zip'
 
-    def finish(label, origin):
+    def finish(label, origin, stop=481):
         rec, _ = read_checkpoint(origin)
         assert 0 < rec['day'] <= 481
         day = rec['day']
         for index in range(1, 33):
-            if day == 481:
+            if day == stop:
                 return origin
-            endpoint = min(481, day + a.chunk_days)
+            endpoint = min(stop, day + a.chunk_days)
             origin = call(label + '-' + str(index).zfill(3), endpoint, origin)
             new, _ = read_checkpoint(origin)
             assert new['day'] == endpoint > day
@@ -95,15 +96,17 @@ def main():
         cold = actor / 'cold/latest-accepted.zip'
         if not cold.exists():
             cold = prefix
-        cold = finish('cold', cold)
+        cold = finish('cold', cold,a.cold_endpoint)
         direct_record, direct_native = read_checkpoint(direct)
         cold_record, cold_native = read_checkpoint(cold)
-        assert direct_native == cold_native
-        assert direct_record['rows'] == cold_record['rows']
+        assert direct_record['rows'][:a.cold_endpoint] == cold_record['rows']
+        if a.cold_endpoint==481:
+            assert direct_native == cold_native
         assert len(direct_record['rows']) == 481
-        result.update(status='FULL_PERIOD_AND_OWN_COLD_COMPLETED_WITH_EXPLICIT_CONTROLLER_SEGMENTS',
+        result.update(status='FULL_PERIOD_AND_OWN_COLD_COMPLETED_WITH_EXPLICIT_CONTROLLER_SEGMENTS' if a.cold_endpoint==481 else 'FULL_DIRECT_AND_OWN_COLD_PREFIX_PASS_PENDING_EXPLICIT_REUSE',
             direct_endpoint=str(direct), cold_endpoint=str(cold),
-            complete_native_byte_exact=True, complete_physical_history_exact=True,
+            complete_native_byte_exact=a.cold_endpoint==481, complete_physical_history_exact=a.cold_endpoint==481,
+            cold_actual_days=a.cold_endpoint, cold_prefix_physical_history_exact=True,
             actual_days=481, new_field_or_historical_equivalence_claim=False)
     except Exception as error:
         result.update(status='ACTUAL_RECOVERY_FAILURE_RETAINED', error=repr(error), traceback=traceback.format_exc())

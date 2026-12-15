@@ -9,12 +9,16 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
-INTERFACE_IMPLEMENTATION = '93da0adf16ab87c3e6cdb66e4c0c3cfd01be58d8'
+INTERFACE_IMPLEMENTATION = '1a5e331ad95a9fd2d9bd5925719dc0805852c2e0'
 SHARED_INTERFACE_PATHS = {
     'src/legacy/b1_10_port/headcalc.f90',
     'src/adapter/mod_reference_richards_legacy_binding.f90',
     'src/adapter/mod_b110_production_soil_water_task2.f90',
+    'src/solver/mod_soil_water_solver_contract.f90',
+    'src/solver/mod_reference_richards_workspace.f90',
 }
+NEW_APPLICATION = {'app/hybrid_water/original_trial_receipt.f90',
+                   'app/hybrid_water/original_trial_receipt_build.py'}
 PREFIX = 'integration/architecture-modularity01/'
 PRODUCTION = {
     'src/adapter/mod_b110_production_soil_water_task2.f90',
@@ -22,6 +26,7 @@ PRODUCTION = {
     'src/adapter/mod_reference_richards_legacy_binding.f90',
     'src/legacy/b1_10_port/headcalc.f90',
     'src/runtime/mod_fmr_serialized_reference_backend.f90',
+    'src/solver/mod_reference_richards_workspace.f90',
 }
 DISPATCH = {'.github/workflows/fci58p-fsi35-postimage-reconciliation.yml', '.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
             '.github/workflows/fci96-fross12-postimage-preservation.yml',
@@ -120,6 +125,9 @@ def validate(now, read):
         else:
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
+        if path in NEW_APPLICATION:
+            assert now[path] == successor[path], ('Changed optional original receipt adapter', path)
+            continue
         if path == NEW_WORKFLOW:
             continue
         assert path.startswith(PREFIX), ('Uncontracted new path', path)
@@ -150,6 +158,8 @@ def validate(now, read):
             'all_registered_dispatch_groups_complete_inverse': True,
             'immutable_RC1_distribution_and_original_failure_roles_literal': True,
             'public_original_donor_unified_solver_claim': False,
+            'optional_original_candidate_receipt_source_bound': sorted(NEW_APPLICATION),
+            'new_generic_receipt_full_default_application_qualification_claim': False,
             'all_original_private_SAVE_heap_claim': False,
             'full_functional_or_second_field_promotion': False,
             'compiler_calls_by_source_guard': 0, 'model_calls_by_source_guard': 0,

@@ -35,6 +35,16 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_changed_optional_original_adapter(self):
+        self.now['app/hybrid_water/original_trial_receipt.f90'] = s.entry(b'changed acceptance')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_changed_candidate_kernel_derivation(self):
+        self.now['app/hybrid_water/original_trial_receipt_build.py'] = s.entry(b'changed physical owner')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
     def test_archive_byte_view_policy_changed(self):
         self.now[s.PREFIX + '.gitattributes'] = s.entry(b'*.zip text\n')
         with self.assertRaises(AssertionError):
