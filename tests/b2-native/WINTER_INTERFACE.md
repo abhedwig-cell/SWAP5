@@ -2,6 +2,24 @@
 
 These are component contracts, not regional qualification. Production dispatch is unchanged.
 
+Phase protocol V1 remains the corrected inverse-Obukhov `u_star**3` reference.
+`SWAP5_B2_SEASONAL_PHASE_V2` retains its existing five parameter rows and adds
+one final numeric row: `ground_air_layer_reference_m beta_lower beta_upper`.
+It explicitly enables the native additive Bonan ground-log/beta model. The
+model flag and all three parameters join the accepted-state CRC configuration;
+V1 files are not silently reinterpreted. The standalone app records the protocol
+and parameters in `transfer_model.txt`. Accepted interval output includes actual
+snow-origin ice, SWE, ground thermal resistance and native RSL decomposition,
+range flags and mathematical closure residual, without Python reconstruction.
+
+Canonical canopy snow-origin storage is formed as a fraction of canonical ice.
+This preserves all-snow inventory exactly and prevents a snow tracer exceeding
+its physical ice by one rounding unit. Actual dt450 failure evidence retains
+ice `0.0014940207335678692` and tracer `0.0014940207335678694` mm before the fix.
+`winter_snow_tracer_driver` exercises the actual preceding state and a bounded
+range of native vapor demands; native E13 still admits every thermal trial.
+Neither total phase water nor an admission budget is clipped or relaxed.
+
 The seasonal composition is `mod_b2_seasonal_coupled_interval`; actual standalone
 application entry point is `app/b2_native/seasonal_main.f90`. It uses real
 HeadCalc through explicit providers and the native link ABI, without test stubs.

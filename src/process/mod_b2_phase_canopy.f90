@@ -23,7 +23,7 @@ contains
   type(b2_phase_canopy_result_t),intent(out)::out
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_forcing_t)::f
-  real(real64)::m,ratio,overflow,ice_fraction,retained
+  real(real64)::m,overflow,ice_fraction,retained,snow_fraction
   out=b2_phase_canopy_result_t()
   call trial_b2_canopy_interval(base%water%liquid+base%water%ice,rain+snow,demand,capacity,out%allocation)
   if(out%allocation%status/=B2_CANOPY_OK)return
@@ -44,6 +44,8 @@ contains
   ice_fraction=0
   m=out%phase%candidate%water%liquid+out%phase%candidate%water%ice
   if(m>0)ice_fraction=out%phase%candidate%water%ice/m
+  snow_fraction=0
+  if(out%phase%candidate%water%ice>0)snow_fraction=out%phase%candidate%snow_ice/out%phase%candidate%water%ice
   ! The native analytic helper owns TOTAL retained water. Preserve that exact
   ! representation, including a full capacity, rather than subtracting rounded
   ! phase overflow and accidentally producing capacity+one ULP next interval.
@@ -51,10 +53,11 @@ contains
   retained=out%allocation%storage_end_mm
   out%ice_throughfall=overflow*ice_fraction
   out%liquid_throughfall=overflow-out%ice_throughfall
-  ratio=0;if(m>0)ratio=retained/m
   out%phase%candidate%water%ice=retained*ice_fraction
   out%phase%candidate%water%liquid=retained-out%phase%candidate%water%ice
-  out%phase%candidate%snow_ice=out%phase%candidate%snow_ice*ratio
+  ! Normalize the origin tracer within canonical ICE, not total retained mass.
+  ! All-snow ice stays exactly all snow; no rounded tracer can exceed its ice.
+  out%phase%candidate%snow_ice=out%phase%candidate%water%ice*snow_fraction
   out%phase%caloric%m1(1,1)=out%phase%candidate%water%liquid
   out%phase%caloric%m1(3,1)=out%phase%candidate%water%ice
   out%phase%caloric%source_out(1,1)=out%phase%caloric%source_out(1,1)+out%liquid_throughfall

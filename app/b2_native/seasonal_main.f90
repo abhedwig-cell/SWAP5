@@ -58,7 +58,7 @@ program b2_seasonal_native
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit,metrics
  integer(int64)::before
- logical::ok,restarting
+ logical::ok,restarting,phase_v2
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode
  character(32)::prepared_mode
@@ -217,7 +217,8 @@ program b2_seasonal_native
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- if(trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
+ phase_v2=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'
+ if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
  read(unit,'(a)')arg
  if(trim(arg)/=identity)error stop 'phase packet identity mismatch'
  read(unit,*)winter%surface%water%liquid,winter%surface%water%ice,winter%surface%water%temperature,winter%surface%snow_ice
@@ -226,6 +227,14 @@ program b2_seasonal_native
  read(unit,*)season%pool%phase%ice_cp,season%pool%phase%tmin,season%pool%phase%tmax,season%pool%retention,season%pool%pond_capacity
  read(unit,*)season%pool%snow_density,season%pool%ice_density,season%pool%water_density,season%pool%snow_k,season%pool%ice_k,season%pool%water_k
  read(unit,*)season%ice_impedance,season%snow_albedo,season%pond_albedo,season%emissivity
+ if(phase_v2)then
+  atmosphere%transfer_parameters%bonan_ground_and_beta=.true.
+  read(unit,*,iostat=ios)atmosphere%transfer_parameters%ground_air_layer_reference_m, &
+   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
+  if(ios/=0)error stop 'PhaseV2 ground/beta parameters missing'
+  if(.not.all(ieee_is_finite([atmosphere%transfer_parameters%ground_air_layer_reference_m, &
+   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper])))error stop 'nonfinite PhaseV2 ground/beta parameters'
+ endif
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
  close(unit);season%pool%phase%available=.true.;season%pool%phase%owner='EXPLICIT_SEASONAL_CASE_PACKET'
@@ -239,6 +248,18 @@ program b2_seasonal_native
   season%pool%snow_density,season%pool%ice_density,season%pool%water_density,season%pool%snow_k, &
   season%pool%ice_k,season%pool%water_k,season%ice_impedance,season%snow_albedo,season%pond_albedo, &
   season%emissivity,season%ice_pore_shape],[0_int8])))
+ if(phase_v2)then
+  configuration_words='B2_BONAN_GROUND_BETA_V1'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([ &
+   atmosphere%transfer_parameters%ground_air_layer_reference_m,atmosphere%transfer_parameters%beta_lower, &
+   atmosphere%transfer_parameters%beta_upper],[0_int8])))
+ endif
+ open(newunit=parameter_unit,file=trim(out)//'/transfer_model.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(magic)
+ if(phase_v2)write(parameter_unit,*)atmosphere%transfer_parameters%ground_air_layer_reference_m, &
+  atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
+ close(parameter_unit)
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
   call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
@@ -284,7 +305,7 @@ program b2_seasonal_native
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_SEASONAL_FORCING_V1')error stop 'seasonal forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,K_relative_error,water_iterations,water_linear_solves,boesten_SPEV_cm,boesten_SAEV_cm'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,K_relative_error,water_iterations,water_linear_solves,boesten_SPEV_cm,boesten_SAEV_cm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1'
  open(newunit=metrics,file=trim(out)//'/solver_metrics.csv',status='new',action='write')
  write(metrics,'(a)')'start_seconds,seconds,surface_cpu_s,water_cpu_s,heat_cpu_s'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
@@ -357,7 +378,12 @@ program b2_seasonal_native
    if(status/=0)error stop 'shared seasonal stage'
    stageheat%produced=.true.;stageheat%liquid_theta=result%heat%liquid_theta;stageheat%ice_theta=result%heat%ice_theta
    call stage_b2_winter_candidate(canopy_checkpoint,stageheat,result%canopy%phase,seconds,next_canopy,status)
-   if(status/=0)error stop 'canopy seasonal stage'
+   if(status/=0)then
+    write(*,*)'CANOPY_STAGE_FAILURE',status,result%canopy%phase%candidate%water,result%canopy%phase%candidate%snow_ice, &
+     minval(stageheat%liquid_theta),minval(stageheat%ice_theta),maxval(stageheat%liquid_theta+stageheat%ice_theta)
+    call checkpoint('last_accepted')
+    error stop 'canopy seasonal stage'
+   endif
    ! All three candidates validated before any accepted component is changed.
    call accept_b2_interval_candidate(state,candidate,state%accepted_steps,status)
    if(status/=0)error stop 'shared seasonal accept'
@@ -378,7 +404,17 @@ program b2_seasonal_native
     result%gas_external_j_m2,result%bottom_conduction_j_m2,result%bottom_liquid_j_m2, &
     result%rain_enthalpy_j_m2,result%snow_enthalpy_j_m2,result%runoff_enthalpy_j_m2, &
     result%conductivity_relative_error, &
-    result%water_iterations,result%water_linear_solves,state%boesten%spev,state%boesten%saev
+    result%water_iterations,result%water_linear_solves,state%boesten%spev,state%boesten%saev, &
+    winter%surface%snow_ice,canopy0%snow_ice,result%ground%swe,result%ground%resistance_m2_k_w, &
+    result%surface%mean_wet_fraction,result%surface%solver_attempt, &
+    result%surface%transfer%beta_unbounded,result%surface%transfer%beta,result%surface%transfer%ustar, &
+    result%surface%transfer%inv_obukhov_m,result%surface%transfer%schmidt, &
+    result%surface%transfer%ground_layer_height_m,result%surface%transfer%ground_layer_wind_m_s, &
+    result%surface%transfer%ground_log_resistance,result%surface%transfer%ground_canopy_resistance, &
+    merge(1,0,result%surface%transfer%beta_was_bounded),merge(1,0,result%surface%transfer%sparse_beta_extension), &
+    merge(1,0,result%surface%transfer%outside_hf_range),merge(1,0,result%surface%transfer%extended_stable), &
+    merge(1,0,result%surface%transfer%bonan_ground_layer_active),merge(1,0,result%surface%transfer%reference_within_blh), &
+    result%surface%transfer%stability_residual
    write(metrics,'(*(g0,:,","))')old_time,seconds,result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
    call write_profile(.false.)
    if(checkpoint_stop>0.and.state%time_seconds>=checkpoint_stop)then
