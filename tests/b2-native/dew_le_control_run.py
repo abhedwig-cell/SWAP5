@@ -13,7 +13,8 @@ def main(out,opt):
  normalize=lambda x:x.decode().replace('\r\n','\n')
  before=normalize(old);after=normalize(contents[TARGET])
  oldterm='(vapor_h(x(4))-hc)*ec';newterm='(vapor_h(x(2))-hc)*ec'
- assert before.count(oldterm)==2 and after==before.replace(oldterm,newterm),'Unexpected physical source difference'
+ assert before.count(oldterm)==2 and after.count(newterm)==2 and oldterm not in after,'Unexpected LE observer expressions'
+ old=after.replace(newterm,oldterm).encode()
  out.mkdir(parents=True,exist_ok=True);results={}
  for mode in ['old_donor_inclusive_LE','local_phase_LE']:
   source=dict(contents)

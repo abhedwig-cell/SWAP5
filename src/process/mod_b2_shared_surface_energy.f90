@@ -86,7 +86,7 @@ module mod_b2_shared_surface_energy
   real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0,solver_last_temperature(4)=0
   real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
- public::trial_b2_shared_surface
+ public::trial_b2_shared_surface,trace_b2_saturated_air_reduction
 contains
  pure elemental real(real64) function liquid_h(t) result(h)
   real(real64),intent(in)::t
@@ -914,6 +914,172 @@ contains
     enddo
     y%solver_attempt=3
    endif
+  end subroutine
+ end subroutine
+ ! Read-only native reduction of a phase-prescribed actual request. No
+ ! approximate transport/root/energy equation and no accepted-state mutation.
+ subroutine trace_b2_saturated_air_reduction(r,unit,reference_temperature)
+  type(b2_surface_request_t),intent(in)::r
+  integer,intent(in)::unit
+  real(real64),intent(in)::reference_temperature(4)
+  type(b2_surface_result_t)::root
+  integer::branch
+  if(.not.r%air_condensate_export.or.r%saturation_model/=B2_SAT_PW31)return
+  if(.not.r%ground_phase_active)return
+  if(.not.r%canopy_phase_active.and.r%lai/=0)return
+  do branch=1,2
+   if(branch==2.and.(r%dew_model/=1.or.r%lai==0))exit
+   call reduced_saturated_air_trial(r,branch,reference_temperature,root,unit)
+   write(unit,*)'SATURATED_NODE_REDUCTION_RESULT',branch,root%produced,root%status,root%solver_reason, &
+    root%temperature,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
+   if(root%produced)return
+  enddo
+ end subroutine
+ subroutine reduced_saturated_air_trial(r,dry_branch,reference_temperature,root,unit)
+  type(b2_surface_request_t),intent(in)::r
+  integer,intent(in)::dry_branch
+  real(real64),intent(in)::reference_temperature(4)
+  type(b2_surface_result_t),intent(out)::root
+  integer,intent(in)::unit
+  type(b2_surface_request_t)::view
+  type(b2_root_environment_t)::environment
+  type(b2_surface_result_t)::point,previous,middle
+  real(real64),parameter::offsets(15)=[-1d0,-.1d0,-.01d0,-.005d0,-.001d0,0d0, &
+   .001d0,.003d0,.005d0,.01d0,.05d0,.1d0,.5d0,1d0,2d0]
+  real(real64)::nodes(32),coordinate(5),previous_coordinate(5),mid_coordinate(5)
+  real(real64)::lower_t,upper_t,hc,hv,chi,t,lo,hi,mid,swap
+  integer::count,i,j,k,st
+  logical::ok,previous_ok
+  root=b2_surface_result_t();root%status=B2_ENERGY_SOLVE
+  if(.not.allocated(r%air_phase_parameters))return
+  ! Recompute the SAME actual root law for each diagnostic candidate. There
+  ! is no prepared-factor cache shared with the caller or another request.
+  view=r;view%prepare_root_environment=.false.
+  lower_t=max(r%air_phase_parameters%phase%tmin,nearest(-50d0,1d0))
+  upper_t=min(r%air_phase_parameters%phase%tmax,nearest(65d0,-1d0), &
+   nearest(B2_MK_LIQUID_MAX_K,-1d0)-273.15d0)
+  if(lower_t>=upper_t)return
+  count=0
+  call add_temperature(lower_t);call add_temperature(upper_t)
+  call add_temperature(reference_temperature(4))
+  call add_temperature(r%ground_temperature_c)
+  if(r%canopy_phase_active)call add_temperature(r%canopy_temperature_c)
+  do i=1,size(offsets)
+   call add_temperature(r%air_c+offsets(i))
+  enddo
+  if(lower_t<=0.and.upper_t>=0)then
+   do i=0,4
+    call observe_b2_condensate_enthalpy(r%air_phase_parameters,0d0,real(i,real64)/4,hc,hv,st)
+    if(st==0)call add_coordinate(hc/B2_LIQUID_CP)
+   enddo
+  endif
+  do i=2,count
+   swap=nodes(i);j=i-1
+   do while(j>=1)
+    if(nodes(j)<=swap)exit
+    nodes(j+1)=nodes(j);j=j-1
+   enddo
+   nodes(j+1)=swap
+  enddo
+  previous_ok=.false.
+  do i=1,count
+   call node_trial(nodes(i),point,coordinate,ok)
+   if(ok)then
+    write(unit,*)'SATURATED_NODE_POINT',dry_branch,nodes(i),point%temperature(4),point%temperature(2), &
+     point%residual(2),point%residual(4),point%dry_potential_vapor_mm,point%condensate_air_mm, &
+     point%transfer%ra,point%transfer%rb,point%transfer%rf,point%transfer%inv_obukhov_m,point%transfer%beta
+    if(previous_ok)then
+     if((previous%residual(4)<=0.and.point%residual(4)>=0).or. &
+      (previous%residual(4)>=0.and.point%residual(4)<=0))then
+      lo=previous_coordinate(4);hi=coordinate(4)
+      write(unit,*)'SATURATED_NODE_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
+      do k=1,56
+       mid=(lo+hi)/2
+       call node_trial(mid,middle,mid_coordinate,ok)
+       if(.not.ok)exit
+       if(abs(middle%residual(4))<1d-7.or.mid==lo.or.mid==hi)exit
+       if((previous%residual(4)<=0.and.middle%residual(4)<=0).or. &
+        (previous%residual(4)>=0.and.middle%residual(4)>=0))then
+        lo=mid;previous=middle
+       else
+        hi=mid
+       endif
+      enddo
+      if(ok)then
+       ! Only the original full native trial/certificates can admit a root.
+       call trial_b2_shared_surface(r,root,initial_guess=mid_coordinate, &
+        dry_condensation_branch=dry_branch,air_condensation_branch=2)
+       write(unit,*)'SATURATED_NODE_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
+        root%solver_reason,root%temperature,root%node_q,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
+       if(root%produced)return
+      endif
+     endif
+    endif
+    previous=point;previous_coordinate=coordinate;previous_ok=.true.
+   else
+    write(unit,*)'SATURATED_NODE_POINT_REFUSED',dry_branch,nodes(i)
+    previous_ok=.false.
+   endif
+  enddo
+ contains
+  subroutine add_coordinate(value)
+   real(real64),intent(in)::value
+   if(count>0)then
+    if(any(nodes(:count)==value))return
+   endif
+   count=count+1;nodes(count)=value
+  end subroutine
+  subroutine add_temperature(value)
+   real(real64),intent(in)::value
+   if(value<lower_t.or.value>upper_t)return
+   chi=merge(1d0,0d0,value<0)
+   call observe_b2_condensate_enthalpy(r%air_phase_parameters,value,chi,hc,hv,st)
+   if(st==0)call add_coordinate(hc/B2_LIQUID_CP)
+  end subroutine
+  subroutine node_trial(node_coordinate,y,x,valid)
+   real(real64),intent(in)::node_coordinate
+   type(b2_surface_result_t),intent(out)::y
+   real(real64),intent(out)::x(5)
+   logical,intent(out)::valid
+   type(b2_surface_result_t)::left,right
+   real(real64)::a,b,m,temperature,ice,h,unused
+   integer::iteration,status
+   valid=.false.;y=b2_surface_result_t();x=0
+   call decode_b2_condensate_coordinate(r%air_phase_parameters,node_coordinate,temperature,ice,h,status)
+   if(status/=0)return
+   x=[r%canopy_temperature_c,temperature,r%ground_temperature_c,node_coordinate,1000*node_qsat(r,temperature)]
+   if(r%lai==0)then
+    x(1)=temperature;x(2)=temperature
+    call evaluate(view,x,y,environment,0,dry_branch,2)
+    valid=y%status==B2_ENERGY_OK;return
+   endif
+   a=lower_t;b=upper_t
+   if(dry_branch==2)then
+    call observe_b2_condensate_enthalpy(r%air_phase_parameters,a,1d0,h,unused,status)
+    if(status/=0)return
+    a=h/B2_LIQUID_CP
+    call observe_b2_condensate_enthalpy(r%air_phase_parameters,b,0d0,h,unused,status)
+    if(status/=0)return
+    b=h/B2_LIQUID_CP
+   endif
+   x(2)=a;call evaluate(view,x,left,environment,0,dry_branch,2)
+   x(2)=b;call evaluate(view,x,right,environment,0,dry_branch,2)
+   if(left%status/=B2_ENERGY_OK.or.right%status/=B2_ENERGY_OK)return
+   if((left%residual(2)>0.and.right%residual(2)>0).or. &
+    (left%residual(2)<0.and.right%residual(2)<0))return
+   do iteration=1,60
+    m=(a+b)/2;x(2)=m
+    call evaluate(view,x,y,environment,0,dry_branch,2)
+    if(y%status/=B2_ENERGY_OK)return
+    if(abs(y%residual(2))<1d-9.or.m==a.or.m==b)exit
+    if((left%residual(2)<=0.and.y%residual(2)<=0).or. &
+     (left%residual(2)>=0.and.y%residual(2)>=0))then
+     a=m;left=y
+    else
+     b=m
+    endif
+   enddo
+   valid=abs(y%residual(2))<1d-5
   end subroutine
  end subroutine
 end module

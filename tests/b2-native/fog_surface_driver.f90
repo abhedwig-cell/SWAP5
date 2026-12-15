@@ -12,7 +12,10 @@ program fog_surface_driver
  type(b2_phase_pool_forcing_t)::ground_forcing
  type(b2_phase_pool_result_t)::ground1
  real(real64)::q0,qa,qg,ea,es,c,hc,hv,hva,lo,hi,mid,res,external,land,hg,initial,final,g_loss
- integer::st,i,j
+ integer::st,i,j,trace_unit,ios,branch,certificate_status
+ logical::certified,found
+ character(1024)::line
+ character(64)::label
  p%phase%available=.true.;p%phase%owner='focused native stationary air graph'
  p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=50
  p%retention=.05d0;p%pond_capacity=100;p%snow_density=200;p%ice_density=917;p%water_density=1000
@@ -85,7 +88,20 @@ program fog_surface_driver
   external=r%seconds*(y%rn-y%h-y%vapor_air_w_m2-y%condensate_air_w_m2-g_loss)
   if(abs(final-initial-external)>.001d0)error stop 'independent whole ground/air exterior caloric ledger'
   if(abs(ground1%candidate%water%liquid+ground1%candidate%water%ice-10+ &
-   y%reference_vapor_mm+y%condensate_air_mm)>1d-10)error stop 'independent whole water ledger' 
+   y%reference_vapor_mm+y%condensate_air_mm)>1d-10)error stop 'independent whole water ledger'
+  open(newunit=trace_unit,status='scratch',action='readwrite')
+  call trace_b2_saturated_air_reduction(r,trace_unit,y%temperature)
+  rewind(trace_unit);found=.false.
+  do
+   read(trace_unit,'(a)',iostat=ios)line
+   if(ios/=0)exit
+   if(index(line,'SATURATED_NODE_REDUCTION_RESULT')>0)then
+    read(line,*)label,branch,certified,certificate_status
+    if(certified.and.certificate_status==0)found=.true.
+   endif
+  enddo
+  close(trace_unit)
+  if(.not.found)error stop 'native reduced graph failed known full root'
   if(i==1.and.y%condensate_air_ice_mm/=0)error stop 'warm fog ice'
   if(i==2.and.y%condensate_air_liquid_mm/=0)error stop 'cold fog liquid'
   if(i==3)then
@@ -107,5 +123,5 @@ program fog_surface_driver
  control=r;deallocate(control%air_phase_parameters)
  call trial_b2_shared_surface(control,y)
  if(y%produced)error stop 'unbound native phase owner'
- print '(a)','B2_NATIVE_CLOSED_AIR_CONDENSATE_GRAPH=PASS' 
+ print '(a)','B2_NATIVE_CLOSED_AIR_CONDENSATE_GRAPH=PASS'
 end program

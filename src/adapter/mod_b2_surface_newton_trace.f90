@@ -27,6 +27,10 @@ contains
   call trial_b2_shared_surface(r,replay,diagnostics_unit=unit)
   write(unit,*)'SURFACE_TRACE_RESULT',replay%produced,replay%status,replay%solver_reason,replay%solver_iterations
   if(replay%produced)return
+  if(r%air_condensate_export.and.r%ground_phase_active.and.(r%canopy_phase_active.or.r%lai==0))then
+   call trace_b2_saturated_air_reduction(r,unit,replay%solver_last_temperature)
+   return
+  endif
   ! Isolate both smooth canopy topologies. A converged continuation is NOT
   ! an accepted result: only a root whose wet-demand sign matches its branch
   ! is also a root of the historical discontinuous physical graph.

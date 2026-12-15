@@ -50,5 +50,5 @@ program canopy_signed_driver
   -1d-8,.21d0,a)
  if(a%status/=0.or.a%storage_end_mm>=.21d0.or.a%overflow_mm/=0) &
   error stop 'inactive capacity produced roundoff overflow'
- print '(a)','B2_NATIVE_SIGNED_CANOPY_ODE=PASS'   
+ print '(a)','B2_NATIVE_SIGNED_CANOPY_ODE=PASS'
 end program

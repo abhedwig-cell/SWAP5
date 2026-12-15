@@ -230,9 +230,11 @@ sensible cooling, already present in the material-enthalpy graph, rather than
 additional latent heat. This changes only dry and total LE diagnostics, not
 water, state, temperatures, native phase quantities or physical residuals.
 
-`dew_le_control_run.py` compares the original donor-inclusive observer from
-Git afb575430aa with this explicit two-expression diagnostic postimage. All
-other production source bytes and the focused fixture are shared. Its native
+`dew_le_control_run.py` compares the original donor-inclusive observer definition from
+Git afb575430aa with the local-temperature observer. Both executable variants
+use the SAME current physical source; only those two observer expressions are
+reversed for the diagnostic control. All other production source bytes and the
+focused fixture are shared. Its native
 IEEE64 payload covers solved temperatures/q, raw residuals, radiation/H/G,
 water/stock/Boesten/root results, vapor/rain/root-liquid/material enthalpy,
 actual condensate phases/export/native caloric inventory and transfer results.
@@ -250,3 +252,23 @@ roundoff as exported ice/liquid material. This is an exact active constraint,
 not a water-mass floor; the historical helper remains unchanged. A native
 counterexample returning8.67e-19mm false overflow is retained as a focused
 negative control and passes the corrected executable regression at O0/O2.
+
+## Read-only saturated-node reduction diagnosis
+
+`trace_b2_saturated_air_reduction` currently diagnoses failed prescribed-phase
+requests without changing the production Newton path. Ground and wet canopy
+are prescribed (or canopy is structurally bare); at fixed native air specific
+enthalpy it solves the original native dry-energy row, then inspects native
+node R4, actual dry-vapor sign, C sign and actual atmospheric transfer. No
+surrogate resistance, uptake or heat equation is evaluated. A bounded material
+coordinate grid covers the declared phase domain, near-reference temperatures
+and genuine0C liquid/ice fractions. Bracketed scalar candidates are admitted
+only by the original full native trial and actual PW31/E13 certificate. Trace
+results never commit water/thermal/crop state. Root factors are recomputed by
+the same native law rather than sharing a mutable caller cache.
+
+This diagnostic distinguishes a Newton merit barrier from a missing admissible
+physical root. A sign change or convergence of a counterfactual branch alone
+is not an acceptance certificate. Known warm/cold/mixed focused roots are
+recovered and certified at O0/O2; actual blocked-request replay is still needed
+before the reduction becomes a production numerical fallback.
