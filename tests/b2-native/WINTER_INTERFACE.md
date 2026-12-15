@@ -57,6 +57,33 @@ The runner freezes compiled source bytes into a content-addressed ZIP/directory
 before compilation. Executables are unique per source/compiler image, with raw
 stdout/stderr and native-failure/timeout receipts preserved.
 
+Optional seasonal thermal-material binding updates native ice-aware conductivity
+from the actual candidate total/liquid/ice inventories. Its harmonic face and
+top-contact conductances join the outer fixed point; the phase configuration,
+ice conductivity and inclusion shape join the cold-restart fingerprint. Actual
+Helsinki Jan1 one-hour control passed with maximum independently reconstructed
+enthalpy residual 0.001531 J/m2 and conductivity relative error below 3e-11.
+This does not qualify the full winter trajectory: the retained 24-hour control
+currently reaches seven hours and then refuses a shared-surface Newton trial.
+
+An exhausted pool has exactly zero inventory, without artificial heat capacity.
+Its actual exported vapor enthalpy determines the endpoint temperature and E13
+still admits the complete ledger. Vapor availability is measured before the
+trial export. At empty subzero stores an ice saturation flag describes incipient
+frost nucleation, never an existing ice mass; any actual deposit is partitioned
+by PW31. This assumes immediate heterogeneous freezing rather than metastable
+supercooled dew. Canopy retained water uses the existing analytic allocation's
+canonical end storage, split by native PW31 phase fraction; full E13 checks the
+result. This prevents a one-ulp capacity excess from invalidating the next step.
+
+The standalone app emits actual imported ground/canopy phase stocks in
+`initial_phase_state.csv`, including native cold starts. CPU timings are in
+`solver_metrics.csv`; physical ledgers exclude nondeterministic clock values.
+Standalone argument 12 `prepared|unprepared` controls only request-local PG62
+reference-context reuse. Both execute the same Newton steps and native residuals;
+the focused freeze/thaw control requires identical states and E13 storage words.
+It does not alter physical configuration or checkpoint identity.
+
 `mod_b2_winter_heat::probe_b2_ground_heat(geometry, hydraulic, request, seconds,
 identity, skin_c, result)` receives the same actual integrated water/gas/root
 receipts used by E08. It imposes the actual surface contact temperature and the

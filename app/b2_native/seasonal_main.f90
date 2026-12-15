@@ -20,7 +20,7 @@ program b2_seasonal_native
  use mod_b2_restart_file
  use mod_soil_energy08
  use mod_linear_mixture_sensible_storage
- use mod_restricted_soil_temperature,only:initialize_soil_temperature_from_texture,evaluate_soil_temperature_material
+ use mod_restricted_soil_temperature,only:initialize_soil_temperature_from_texture,evaluate_soil_temperature_material,evaluate_soil_phase_material
  use mod_soil_temperature_contract,only:soil_temperature_parameters_t,SOIL_TEMP_OK
  use mod_wofost_rate_table
  use mod_crop_root_profile_static
@@ -55,11 +55,12 @@ program b2_seasonal_native
  real(real64)::maxstep,seconds,end_s,expected_start,delta,s0,tc0,spev,saev,solid,old_time
  real(real64)::component_le(3),root_gas_j_m2
  real(real64),parameter::cg=.001212d0,cw=4.18d0
- integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
+ integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit,metrics
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode
+ character(32)::prepared_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf
@@ -85,6 +86,10 @@ program b2_seasonal_native
  if(trim(numerical_mode)/='strict'.and.trim(numerical_mode)/='budget')error stop 'seasonal numerical profile must be strict or budget'
  call bind_b2_seasonal_numerics(trim(numerical_mode),season%numerical,status)
  if(status/=0)error stop 'seasonal numerical profile rejected'
+ call get_command_argument(12,prepared_mode)
+ if(len_trim(prepared_mode)==0)prepared_mode='prepared'
+ if(trim(prepared_mode)/='prepared'.and.trim(prepared_mode)/='unprepared')error stop 'PG62 preparation must be prepared or unprepared'
+ season%numerical%prepared_heat=trim(prepared_mode)=='prepared'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -199,11 +204,6 @@ program b2_seasonal_native
  state%canopy_storage_mm=s0;state%canopy_temperature_c=tc0;state%boesten%spev=spev;state%boesten%saev=saev
  state%configuration_fingerprint=configuration_fingerprint
  if(.not.validate_b2_interval_state(state))error stop 'initial accepted state invalid'
- if(restarting)then
-  call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
-  if(status/=0)error stop 'restart identity or format rejected'
-  if(state%water%active_nodes/=n)error stop 'restart geometry differs'
- endif
  atmosphere%experimental_enabled=.true.;atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
  atmosphere%boesten_parameters%cofred=cofred
  call get_command_argument(8,phase_path);call get_command_argument(9,winter_restart);call get_command_argument(10,canopy_restart)
@@ -222,6 +222,21 @@ program b2_seasonal_native
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
  close(unit);season%pool%phase%available=.true.;season%pool%phase%owner='EXPLICIT_SEASONAL_CASE_PACKET'
+ ! This physical route differs from the earlier total-water warm-conductivity
+ ! prototype. Bind all explicit phase properties and numerical mode to restart.
+ configuration_words='B2-SEASONAL-PHASE-K-V1:'//trim(numerical_mode)//':'//trim(capacity_mode)//':'//trim(transfer_mode)
+ configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
+ configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%pool%phase%ice_cp, &
+  season%pool%phase%tmin,season%pool%phase%tmax,season%pool%retention,season%pool%pond_capacity, &
+  season%pool%snow_density,season%pool%ice_density,season%pool%water_density,season%pool%snow_k, &
+  season%pool%ice_k,season%pool%water_k,season%ice_impedance,season%snow_albedo,season%pond_albedo, &
+  season%emissivity,season%ice_pore_shape],[0_int8])))
+ state%configuration_fingerprint=configuration_fingerprint
+ if(restarting)then
+  call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
+  if(status/=0)error stop 'restart identity or phase/material/numerical configuration rejected'
+  if(state%water%active_nodes/=n)error stop 'restart geometry differs'
+ endif
  winter%identity=identity
  if(restarting)then
   call read_b2_winter_restart(trim(winter_restart),identity,winter,status)
@@ -247,19 +262,31 @@ program b2_seasonal_native
  endif
  if(canopy0%water%liquid+canopy0%water%ice/=state%canopy_storage_mm)error stop 'canopy initial mass mismatch'
  if(canopy0%water%temperature/=state%canopy_temperature_c)error stop 'canopy initial temperature mismatch'
+ call evaluate_soil_phase_material(thermal,state%water%water_content,winter%ice_theta,season%pool%ice_k, &
+  season%ice_pore_shape,season%pool%phase%ice_cp,capacity_heat,conductivity,status)
+ if(status/=0)error stop 'initial native phase material rejected'
+ open(newunit=parameter_unit,file=trim(out)//'/initial_phase_state.csv',status='new',action='write')
+ write(parameter_unit,'(a)')'time_seconds,ground_liquid_mm,ground_ice_mm,ground_T_C,ground_snow_ice_mm,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,canopy_snow_ice_mm'
+ write(parameter_unit,'(*(g0,:,","))')state%time_seconds,winter%surface%water%liquid,winter%surface%water%ice, &
+  winter%surface%water%temperature,winter%surface%snow_ice,canopy0%water%liquid,canopy0%water%ice, &
+  canopy0%water%temperature,canopy0%snow_ice
+ close(parameter_unit)
  open(newunit=forcing_unit,file=trim(forcing_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'forcing unavailable'
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_SEASONAL_FORCING_V1')error stop 'seasonal forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,K_relative_error,water_iterations,water_linear_solves,boesten_SPEV_cm,boesten_SAEV_cm'
+ open(newunit=metrics,file=trim(out)//'/solver_metrics.csv',status='new',action='write')
+ write(metrics,'(a)')'start_seconds,seconds,surface_cpu_s,water_cpu_s,heat_cpu_s'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
- write(profiles,'(a)')'time_seconds,node,H_liquid_cm,theta_total,theta_liquid,theta_ice,T_C,root_sink_cm_day'
+ write(profiles,'(a)')'time_seconds,node,H_liquid_cm,theta_total,theta_liquid,theta_ice,T_C,root_sink_cm_day,K_J_cm_K_day'
  call write_profile(.true.)
  open(newunit=parameter_unit,file=trim(out)//'/parameters.csv',status='new',action='write')
- write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_cp_J_cm3_K,liquid_cp_J_cm3_K,gas_cp_J_cm3_K'
+ write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_cp_J_cm3_K,liquid_cp_J_cm3_K,gas_cp_J_cm3_K,ice_cp_J_cm3_K,ice_lambda_W_m_K,ice_pore_shape'
  do i=1,n
-  write(parameter_unit,'(*(g0,:,","))')i,geometry%dz(i),sat(i),heat%material(i)%solid_heat_capacity_j_cm3_k,cw,cg
+  write(parameter_unit,'(*(g0,:,","))')i,geometry%dz(i),sat(i),heat%material(i)%solid_heat_capacity_j_cm3_k,cw,cg, &
+   season%pool%phase%ice_cp/1000,season%pool%ice_k,season%ice_pore_shape
  enddo
  close(parameter_unit);expected_start=-1
  do record=1,nforcing
@@ -291,7 +318,8 @@ program b2_seasonal_native
     old_time=state%time_seconds;request%base_state=state%water;request%step_duration=seconds/86400
     call bind_b110_default_mvg_provider(hyd,hp,request%step_duration)
     heat%water0=state%water%water_content;heat%water1=heat%water0;heat%temperature0=state%soil_temperature_c
-    call evaluate_soil_temperature_material(thermal,heat%water0,capacity_heat,conductivity,status)
+    call evaluate_soil_phase_material(thermal,heat%water0,winter%ice_theta,season%pool%ice_k,season%ice_pore_shape, &
+     season%pool%phase%ice_cp,capacity_heat,conductivity,status)
     if(status/=0)error stop 'native thermal material'
     do i=1,n-1
      heat%conductance(i)=2/(geometry%dz(i)/conductivity(i)+geometry%dz(i+1)/conductivity(i+1))*seconds/86400
@@ -300,7 +328,7 @@ program b2_seasonal_native
     atmosphere%seconds=seconds;atmosphere%rain_mm=rain*seconds/duration_s;step_snow=snow*seconds/duration_s
     atmosphere%storage_mm=state%canopy_storage_mm;atmosphere%canopy_water_temperature0_c=state%canopy_temperature_c
     atmosphere%boesten_state=state%boesten
-    call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6)
+    call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6,thermal)
     if(b2_state_fingerprint(state)/=before.or.b2_winter_fingerprint(winter)/=winter_before.or.b2_winter_fingerprint(canopy_checkpoint)/=canopy_before)error stop 'trial mutated accepted state'
     if(result%produced)exit
     retries=retries+1
@@ -335,13 +363,16 @@ program b2_seasonal_native
     result%surface%transfer%ra,result%surface%transfer%rb,result%surface%transfer%rf, &
     result%surface%temperature(4),result%surface%node_q,air,result%phase_temperature_error, &
     result%gas_external_j_m2,result%bottom_conduction_j_m2,result%bottom_liquid_j_m2, &
-    result%rain_enthalpy_j_m2,result%snow_enthalpy_j_m2,result%runoff_enthalpy_j_m2
+    result%rain_enthalpy_j_m2,result%snow_enthalpy_j_m2,result%runoff_enthalpy_j_m2, &
+    result%conductivity_relative_error, &
+    result%water_iterations,result%water_linear_solves,state%boesten%spev,state%boesten%saev
+   write(metrics,'(*(g0,:,","))')old_time,seconds,result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
    call write_profile(.false.)
   enddo
  enddo
  read(forcing_unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'unexpected seasonal forcing rows'
- close(forcing_unit);close(ledger);close(profiles)
+ close(forcing_unit);close(ledger);close(profiles);close(metrics)
  call checkpoint('final')
  open(newunit=statunit,file=trim(out)//'/run_status.txt',status='replace',action='write')
  write(statunit,'(a)')'COMPLETE_EXPERIMENTAL_NOT_QUALIFIED';close(statunit)
@@ -358,13 +389,17 @@ contains
  end subroutine
  subroutine write_profile(initial)
   logical,intent(in)::initial
-  real(real64)::actual_root
+  real(real64)::actual_root,actual_k
   integer::node
   do node=1,n
    actual_root=0
    if(.not.initial)actual_root=result%surface%root_sink_cm_day(node)
+   actual_k=conductivity(node)
+   if(.not.initial)then
+    if(allocated(result%soil_conductivity_j_cm_k_day))actual_k=result%soil_conductivity_j_cm_k_day(node)
+   endif
    write(profiles,'(*(g0,:,","))')state%time_seconds,node,state%water%pressure_head(node),state%water%water_content(node), &
-    winter%liquid_theta(node),winter%ice_theta(node),state%soil_temperature_c(node),actual_root
+    winter%liquid_theta(node),winter%ice_theta(node),state%soil_temperature_c(node),actual_root,actual_k
   enddo
  end subroutine
 end program

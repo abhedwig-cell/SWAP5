@@ -20,15 +20,18 @@ module mod_b2_newton_phase_heat
  end type
  public::trial_b2_newton_phase_heat
 contains
- subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out)
+ subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled)
   type(profile_gas62_context_t),intent(in)::context
   type(profile_gas62_state_t),intent(in)::prior
   type(profile_gas62_forcing_t),intent(in)::forcing
   real(real64),intent(in)::guess0(:),tmin,tmax
   type(b2_newton_heat_result_t),intent(out)::out
+  logical,intent(in),optional::prepared_enabled
   type(phase_energy13_request_t)::q,localq,candidate_q
   type(phase_energy13_result_t)::ledger,localledger,candidate_ledger
   type(soil_phase_binding56_result_t)::binding,candidate_binding
+  type(profile_gas62_prepared_t),allocatable::prepared
+  logical::use_prepared
   real(real128),allocatable::r(:),candidate_r(:)
   real(real128)::rp,rm,norm,candidate_norm
   real(real64)::t(size(guess0)),tp(size(guess0)),tm(size(guess0)),candidate(size(guess0)), &
@@ -39,10 +42,22 @@ contains
   if(n<2.or.n>PG62_MAX_CELLS)return
   if(any(.not.ieee_is_finite(guess0)).or..not.all(ieee_is_finite([tmin,tmax])))return
   if(tmin>=tmax.or.any(guess0<tmin).or.any(guess0>tmax))return
+  use_prepared=.true.
+  if(present(prepared_enabled))use_prepared=prepared_enabled
+  if(use_prepared)then
+   allocate(prepared)
+   call prepare_profile_gas62_temperature_trial(context,prior,forcing,prepared,k)
+   out%native_status=k
+   if(k/=PG62_OK)then
+    out%status=B2_NH_NATIVE;return
+   endif
+  endif
+  ! An unallocated actual to an OPTIONAL nonallocatable dummy is absent.
+  ! Thus this control uses the same Newton steps with native uncached PG62.
   t=guess0
   do it=0,24
    out%iterations=it
-   call evaluate_profile_gas62_temperature_trial(context,prior,forcing,t,q,ledger,binding,r,k)
+   call evaluate_profile_gas62_temperature_trial(context,prior,forcing,t,q,ledger,binding,r,k,prepared=prepared)
    out%evaluations=out%evaluations+1;out%native_status=k
    out%status=B2_NH_NATIVE;if(k/=PG62_OK)return
    norm=maxval(abs(r))
@@ -67,10 +82,10 @@ contains
      epsilon=1d-4*max(1d0,abs(t(col)))
      tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
      if(tp(col)<=tm(col))return
-     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tp,localq,localledger,rp,k)
+     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tp,localq,localledger,rp,k,prepared=prepared)
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
-     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tm,localq,localledger,rm,k)
+     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tm,localq,localledger,rm,k,prepared=prepared)
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
      value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
@@ -87,7 +102,7 @@ contains
     candidate=t+alpha*step
     if(all(candidate>=tmin).and.all(candidate<=tmax))then
      call evaluate_profile_gas62_temperature_trial(context,prior,forcing,candidate,candidate_q, &
-      candidate_ledger,candidate_binding,candidate_r,k)
+      candidate_ledger,candidate_binding,candidate_r,k,prepared=prepared)
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k==PG62_OK)then
       candidate_norm=maxval(abs(candidate_r))

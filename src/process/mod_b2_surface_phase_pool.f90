@@ -27,6 +27,7 @@ module mod_b2_surface_phase_pool
  type,public::b2_phase_pool_result_t
   integer::status=B2_POOL_INPUT,native_status=0
   logical::produced=.false.
+  logical::empty_endpoint=.false.
   type(b2_phase_pool_state_t)::candidate
   type(phase_energy13_request_t)::caloric
   type(phase_energy13_result_t)::ledger
@@ -43,10 +44,13 @@ contains
   type(phase_energy13_request_t)::r
   type(pure_water31_state_t)::reference
   type(pure_water31_result_t)::native
-  real(real128)::target,mass,energy,left,right,middle,zeroice,zeroliquid,hv,hl,hi,value,el,er
+  real(real128)::target,mass,energy,left,right,middle,zeroice,zeroliquid,hv,hl,hi,value,el,er,total
   real(real64)::t,ev,dep,lin,lout,v_ice,v_liq,delta,retained,ice_before,snow_before,melt
   integer::i,st
   o=b2_phase_pool_result_t()
+  if(.not.p%phase%available.or.len_trim(p%phase%owner)==0)return
+  if(.not.all(ieee_is_finite([p%phase%ice_cp,p%phase%tmin,p%phase%tmax])))return
+  if(p%phase%ice_cp<=0.or.p%phase%tmin>=0.or.p%phase%tmax<=0)return
   if(any(.not.ieee_is_finite([p%retention,p%pond_capacity,p%snow_density,p%ice_density,p%water_density, &
    p%snow_k,p%ice_k,p%water_k,s%water%liquid,s%water%ice,s%water%temperature,s%snow_ice, &
    f%rain,f%snow,f%rain_c,f%snow_c,f%infiltration,f%exfiltration,f%soil_donor_c, &
@@ -63,9 +67,13 @@ contains
   if(min(s%water%temperature,f%rain_c,f%snow_c,f%soil_donor_c,f%vapor_donor_c)<p%phase%tmin)return
   if(max(s%water%temperature,f%rain_c,f%snow_c,f%soil_donor_c,f%vapor_donor_c)>p%phase%tmax)return
   ev=max(0d0,f%vapor_export);dep=max(0d0,-f%vapor_export);lin=f%rain+f%exfiltration
-  mass=real(s%water%liquid,real128)+s%water%ice+lin+f%snow+dep-ev
+  total=real(s%water%liquid,real128)+s%water%ice+lin+f%snow+dep
+  mass=total-ev
+  ! Canonical zero at an exhaust event, within floating representation only.
+  ! This is an eight-ULP normalization, not a physical water/Cp floor.
+  if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
   o%status=B2_POOL_SUPPLY
-  if(mass<=0)return ! Regime transition must be resolved by caller, never discard heat.
+  if(mass<0)return
   target=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &
    real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%heat_j_m2,real128)+ &
    real(f%rain,real128)*h(1,f%rain_c)+real(f%snow,real128)*h(3,f%snow_c)+ &
@@ -73,6 +81,7 @@ contains
   zeroice=mass*h(3,0d0)+real(ev,real128)*h(2,0d0)
   zeroliquid=mass*h(1,0d0)+real(ev,real128)*h(2,0d0)
   t=0
+  if(mass==0.and.ev==0)t=s%water%temperature
   if(target<zeroice.or.target>zeroliquid)then
    left=p%phase%tmin;right=p%phase%tmax
    if(target<zeroice)right=0
@@ -87,10 +96,19 @@ contains
    t=real(left+(right-left)*(target-el)/(er-el),real64)
   endif
   hv=h(2,t);energy=target-real(ev,real128)*hv
-  reference=pure_water31_state_t(real(mass,real64),0d0,0d0)
-  call trial_pure_water31(p%phase,reference,real(energy,real64),.true.,native)
-  o%native_status=native%status;o%status=B2_POOL_ENERGY
-  if(.not.native%candidate_available)return
+  o%status=B2_POOL_ENERGY
+  if(mass>0)then
+   reference=pure_water31_state_t(real(mass,real64),0d0,0d0)
+   call trial_pure_water31(p%phase,reference,real(energy,real64),.true.,native)
+   o%native_status=native%status
+   if(.not.native%candidate_available)return
+  else
+   ! Empty final volume has no invented equilibrium inventory or heat capacity.
+   ! Its actual exported vapour enthalpy still determines the boundary T above;
+   ! native E13 below is the complete zero-inventory endpoint authority.
+   native%candidate=pure_water31_state_t(0d0,0d0,t);native%candidate_available=.true.
+   o%empty_endpoint=.true.
+  endif
   o%candidate%water=native%candidate;t=native%candidate%temperature
   v_ice=0
   if(t<=0)v_ice=min(ev,s%water%ice+f%snow+dep)

@@ -23,7 +23,7 @@ contains
   type(b2_phase_canopy_result_t),intent(out)::out
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_forcing_t)::f
-  real(real64)::m,ratio,overflow
+  real(real64)::m,ratio,overflow,ice_fraction,retained
   out=b2_phase_canopy_result_t()
   call trial_b2_canopy_interval(base%water%liquid+base%water%ice,rain+snow,demand,capacity,out%allocation)
   if(out%allocation%status/=B2_CANOPY_OK)return
@@ -41,12 +41,20 @@ contains
   out%status=out%phase%status
   if(.not.out%phase%produced)return
   overflow=out%allocation%overflow_mm
-  ratio=0;if(m>0)ratio=overflow/m
-  out%liquid_throughfall=out%phase%candidate%water%liquid*ratio
-  out%ice_throughfall=out%phase%candidate%water%ice*ratio
-  out%phase%candidate%water%liquid=out%phase%candidate%water%liquid-out%liquid_throughfall
-  out%phase%candidate%water%ice=out%phase%candidate%water%ice-out%ice_throughfall
-  out%phase%candidate%snow_ice=out%phase%candidate%snow_ice*(1-ratio)
+  ice_fraction=0
+  m=out%phase%candidate%water%liquid+out%phase%candidate%water%ice
+  if(m>0)ice_fraction=out%phase%candidate%water%ice/m
+  ! The native analytic helper owns TOTAL retained water. Preserve that exact
+  ! representation, including a full capacity, rather than subtracting rounded
+  ! phase overflow and accidentally producing capacity+one ULP next interval.
+  ! Native PW31 supplies the equilibrium phase fraction; E13 checks the result.
+  retained=out%allocation%storage_end_mm
+  out%ice_throughfall=overflow*ice_fraction
+  out%liquid_throughfall=overflow-out%ice_throughfall
+  ratio=0;if(m>0)ratio=retained/m
+  out%phase%candidate%water%ice=retained*ice_fraction
+  out%phase%candidate%water%liquid=retained-out%phase%candidate%water%ice
+  out%phase%candidate%snow_ice=out%phase%candidate%snow_ice*ratio
   out%phase%caloric%m1(1,1)=out%phase%candidate%water%liquid
   out%phase%caloric%m1(3,1)=out%phase%candidate%water%ice
   out%phase%caloric%source_out(1,1)=out%phase%caloric%source_out(1,1)+out%liquid_throughfall

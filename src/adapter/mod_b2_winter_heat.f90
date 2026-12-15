@@ -34,13 +34,14 @@ module mod_b2_winter_heat
 contains
  ! Imposed actual surface T; full nonlinear thermal trial, never affine ice heat.
  ! Positive warm candidates use E08 without imposing SF57's bounded winter range.
- subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out)
+ subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out,prepared_enabled)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::request
   real(real64),intent(in)::seconds,skin_c
   character(*),intent(in)::identity
   type(b2_ground_heat_probe_t),intent(out)::out
+  logical,intent(in),optional::prepared_enabled
   type(soil_energy08_request_t)::r
   integer::n
   out=b2_ground_heat_probe_t()
@@ -72,7 +73,7 @@ contains
     endif
    endif
   endif
-  call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen)
+  call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen,prepared_enabled=prepared_enabled)
   out%status=out%frozen%status
   if(.not.out%frozen%produced)return
   out%temperature_c=out%frozen%temperature_c;out%liquid_theta=out%frozen%liquid_theta;out%ice_theta=out%frozen%ice_theta
@@ -81,7 +82,7 @@ contains
   out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
   out%status=B2_WH_OK;out%produced=.true.
  end subroutine
- subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration)
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::r
@@ -89,6 +90,7 @@ contains
   character(*),intent(in)::identity
   type(b2_winter_heat_result_t),intent(out)::out
   logical,intent(in),optional::reference_iteration
+  logical,intent(in),optional::prepared_enabled
   type(b2_newton_heat_result_t)::newton
   type(profile_gas62_parameters_t)::p
   type(profile_gas62_initial_t)::initial
@@ -168,7 +170,7 @@ contains
   use_old=.false.
   if(present(reference_iteration))use_old=reference_iteration
   if(.not.use_old)then
-   call trial_b2_newton_phase_heat(context,prior,f,r%temperature0,p%material(1)%soil%tmin,p%material(1)%soil%tmax,newton)
+   call trial_b2_newton_phase_heat(context,prior,f,r%temperature0,p%material(1)%soil%tmin,p%material(1)%soil%tmax,newton,prepared_enabled)
    out%iterations=newton%iterations;out%native_status=newton%native_status
    if(.not.newton%produced)then
     out%native_status=9000+newton%status;return

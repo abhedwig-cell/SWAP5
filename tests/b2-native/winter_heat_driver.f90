@@ -49,6 +49,10 @@ program winter_heat_driver
  if(maxval(a%ice_theta)<=0.or.minval(a%temperature_c)>=0)stop 12
  if(maxval(abs(a%liquid_theta+a%ice_theta-r%water1))>1d-12)stop 13
  if(abs(sum(a%ledger%u1-a%ledger%u0)+1d5)>1d-5)stop 14
+ call trial_b2_winter_heat(g,hp,r,900d0,repeat('a',64),b,prepared_enabled=.false.)
+ if(.not.b%produced)stop 31
+ if(any(a%temperature_c/=b%temperature_c).or.any(a%ice_theta/=b%ice_theta))stop 32
+ if(any(a%ledger%u1/=b%ledger%u1).or.any(a%ledger%u0/=b%ledger%u0))stop 33
  call trial_b2_winter_heat(g,hp,r,900d0,repeat('a',64),reference,.true.)
  if(.not.reference%produced)stop 28
  if(maxval(abs(reference%temperature_c-a%temperature_c))>1d-10)stop 29

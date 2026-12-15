@@ -19,7 +19,7 @@ contains
   real(real64),intent(in),optional::ice_fraction
   type(phase_energy13_request_t)::r
   type(phase_energy13_result_t)::ledger
-  real(real128)::incoming,mass,ev,dep
+  real(real128)::incoming,mass,ev,dep,total
   integer::status
   integer::phase
   available=.false.;lower=0;upper=0
@@ -27,8 +27,10 @@ contains
   call evaluate_phase_energy13(r,ledger)
   if(.not.ledger%admissible)return
   ev=max(0d0,f%vapor_export);dep=max(0d0,-f%vapor_export)
-  mass=real(s%water%liquid,real128)+s%water%ice+f%rain+f%snow+f%exfiltration+dep-ev
-  if(mass<=0)return
+  total=real(s%water%liquid,real128)+s%water%ice+f%rain+f%snow+f%exfiltration+dep
+  mass=total-ev
+  if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
+  if(mass<0)return
   incoming=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &
    real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%rain,real128)*h(1,f%rain_c)+ &
    real(f%snow,real128)*h(3,f%snow_c)+real(f%exfiltration,real128)*h(1,f%soil_donor_c)+dep*h(2,f%vapor_donor_c)
