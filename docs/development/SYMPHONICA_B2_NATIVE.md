@@ -130,3 +130,34 @@ closes water to 4.51e-17 cm but differs from endpoint Feddes extraction by
 
 The task remains active and resumable. No accepted production option, release
 tag or qualification authority is advanced by this checkpoint.
+
+## Successor warm caloric contract (implementation in progress)
+
+The successor is an explicit opt-in, preserving the previous massless latent-only
+experiment as a control. It uses the native E08 reference 0 C and liquid specific
+heat4180 J/kg/K, with the original native canopy calorics L0=2501000 J/kg and
+vapor specific heat1819 J/kg/K: hl=4180T, hv=2501000+1819T. Phase-change latent
+heat is hv(T)-hl(T). Vapor enthalpy uses surface donor temperature on evaporation
+and air-node donor temperature on condensation. Atmospheric inflow uses forcing
+temperature; outflow uses node temperature. Latent and full vapor enthalpy are
+distinct diagnostics and never both charged to one ledger.
+
+Wet canopy aggregate radiation and sensible exchange are weighted by analytical
+mean wet fraction. Intercepted rain enters at declared rain temperature, overflow
+leaves at wet surface temperature, and liquid stock change is
+4180(S1*Twet-S0*Twater0), updated once. Dry canopy receives actual root-water
+enthalpy from the native candidate soil profile. The soil skin receives uncovered
+rain and canopy overflow; it passes signed actual native top liquid enthalpy into
+E08 and vapor enthalpy to the shared node. Its conductive G stays separately
+owned. Net infiltration's donor temperature is skin temperature, not ambient air;
+native outflow retains the actual soil donor. The native affine heat adapter now
+returns both conductive and liquid-transfer responses without copying its solver.
+
+The air node conserves both vapor mass and sensible-plus-vapor enthalpy. The
+independent whole inventory is soil sensible change plus canopy-water sensible
+change. External terms are net radiation, atmospheric sensible/vapor exchange,
+gross rain enthalpy, native bottom conduction/liquid exchange and native poregas
+exchange. Soil-top and actual root-water enthalpy cancel internally. The existing
+poregas replacement assumption exchanges directly with ambient air; that external
+heat is explicit and is not hidden in canopy H or G. This is a declared warm
+liquid model; it does not license phase change or frozen-water calorics.

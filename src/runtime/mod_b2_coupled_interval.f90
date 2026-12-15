@@ -25,6 +25,9 @@ module mod_b2_coupled_interval
   type(soil_energy08_result_t)::heat
   real(real64)::water_residual_mm=0,root_endpoint_mismatch_mm=0,heat_interface_residual_w_m2=0
   real(real64)::full_water_residual_mm=0
+  logical::whole_caloric_available=.false.
+  real(real64)::whole_caloric_residual_j_m2=0,whole_storage_change_j_m2=0,whole_external_j_m2=0
+  real(real64)::root_enthalpy_mismatch_w_m2=0,top_liquid_mismatch_w_m2=0
  end type
  public::trial_b2_coupled_interval
 contains
@@ -49,7 +52,8 @@ contains
   type(b2_soil_heat_response_t)::response
   real(real64),allocatable,target::sink(:)
   real(real64),allocatable::upward(:),source_probe(:),sink_probe(:)
-  real(real64)::dt,seconds,gflux,flux_error,heat_error,root_error,water_error
+  real(real64)::dt,seconds,gflux,flux_error,heat_error,root_error,water_error,liquid_flux,donor_error,liquid_error
+  real(real64)::root_actual_w,gas_external_j,external_j,storage_j,whole_residual
   logical::ok
   integer::n,it,i
   result=b2_interval_result_t()
@@ -85,6 +89,15 @@ contains
   ! Existing energy observers own a different prescribed-demand receipt route.
   if(associated(request%evaluation%physical_trial_receipt))return
   if(atmosphere%frost.or.atmosphere%snow.or.atmosphere%ponding)return
+  if(atmosphere%caloric_mode)then
+   if(.not.atmosphere%caloric_inputs_available.or..not.allocated(heat_base%material))return
+   if(size(heat_base%material)/=n)return
+   do i=1,n
+    ! Native water calorics must share the exact surface enthalpy reference.
+    if(heat_base%material(i)%reference_temperature_c/=0d0)return
+    if(heat_base%material(i)%liquid_heat_capacity_j_cm3_k/=B2_LIQUID_CP/1000d0)return
+   enddo
+  endif
   ! Only the incumbent immutable zero source provider has been inspected here.
   ! Unknown head-dependent sources cannot be inferred as internal water faces.
   if(.not.associated(request%evaluation%source_sink))return
@@ -102,13 +115,16 @@ contains
   wr%evaluation%top_boundary=>top;nullify(wr%evaluation%dynamic_top_boundary)
   wr%evaluation%root_sink=>roots
   guess=request%base_state;ar=atmosphere;hr=heat_base
+  if(ar%caloric_mode)ar%root_donor_c=heat_base%temperature0
   ! Initial thermal guess is supplied as a fully accounted native request.
-  call prepare_b2_soil_heat_response(hr,seconds,response)
+  call prepare_b2_soil_heat_response(hr,seconds,response,ar%caloric_mode)
   if(.not.response%ready)then
    result%status=B2_INTERVAL_ENERGY;return
   endif
   do it=1,40
    ar%heat_conductance=response%conductance_w_m2_k;ar%heat_intercept_c=response%intercept_c
+   ar%top_liquid_slope_w_m2_k=response%top_liquid_slope_w_m2_k
+   ar%top_liquid_intercept_w_m2=response%top_liquid_intercept_w_m2
    call capacity%evaluate(guess,cap)
    if(cap%status/=SURFACE_EVAP_CAPACITY_AVAILABLE)then
     result%status=B2_INTERVAL_DOMAIN;return
@@ -151,7 +167,7 @@ contains
    hr%water_boundary_t=[atmosphere%air_c,heat_base%water_boundary_t(2)]
    hr%gas_boundary_t=[atmosphere%air_c,heat_base%gas_boundary_t(2)]
    hr%water_boundary_available=.true.;hr%gas_boundary_available=.true.
-   call prepare_b2_soil_heat_response(hr,seconds,response)
+   call prepare_b2_soil_heat_response(hr,seconds,response,ar%caloric_mode)
    if(.not.response%ready)then
     result%status=B2_INTERVAL_ENERGY;return
    endif
@@ -163,21 +179,54 @@ contains
    endpoint_request%hydraulic_capacity_mm=max(0d0,cap%evaporation_capacity)*dt*10
    endpoint_request%heat_conductance=response%conductance_w_m2_k
    endpoint_request%heat_intercept_c=response%intercept_c
+   endpoint_request%top_liquid_slope_w_m2_k=response%top_liquid_slope_w_m2_k
+   endpoint_request%top_liquid_intercept_w_m2=response%top_liquid_intercept_w_m2
+   ! Native profile at current skin supplies all actual root donor temperatures.
+   call trial_b2_soil_heat_response(response,surface%temperature(3),heat,gflux,liquid_flux)
+   if(.not.heat%produced)then
+    result%status=B2_INTERVAL_ENERGY;return
+   endif
+   if(ar%caloric_mode)endpoint_request%root_donor_c=heat%temperature
    call trial_b2_shared_surface(endpoint_request,endpoint)
    if(.not.endpoint%produced)then
     result%status=B2_INTERVAL_ENERGY;return
    endif
    root_error=maxval(abs(endpoint%root_sink_cm_day-sink))*dt*10
    flux_error=max(abs(endpoint%soil_mm-surface%soil_mm),abs(endpoint%net_rain_mm-surface%net_rain_mm),root_error)
-   call trial_b2_soil_heat_response(response,surface%temperature(3),heat,gflux)
-   if(.not.heat%produced)then
-    result%status=B2_INTERVAL_ENERGY;return
-   endif
    heat_error=abs(gflux-surface%g)
-   if(flux_error<1d-8.and.heat_error<1d-4)then
+   donor_error=0;liquid_error=0;whole_residual=0;external_j=0;storage_j=0
+   if(ar%caloric_mode)then
+    root_actual_w=sum(sink*B2_LIQUID_CP*heat%temperature)/8640d0
+    donor_error=abs(root_actual_w-surface%root_liquid_w_m2)
+    liquid_error=abs(liquid_flux-surface%top_liquid_w_m2)
+    ! Independent full exterior inventory. Neither native residual is summed.
+    gas_external_j=(heat%gas_energy(1)-heat%gas_energy(n+1))*1d4
+    do i=1,n
+     gas_external_j=gas_external_j+1d4*hr%material(i)%gas_heat_capacity_j_cm3_k* &
+      (hr%gas_in(i)*hr%gas_source_t(i)-hr%gas_out(i)*heat%temperature(i))
+    enddo
+    external_j=(surface%rn-surface%h-surface%vapor_air_w_m2)*seconds &
+     +atmosphere%rain_mm*B2_LIQUID_CP*atmosphere%rain_temperature_c &
+     -1d4*(heat%conductive_energy(n+1)+heat%water_energy(n+1))+gas_external_j
+    storage_j=surface%canopy_water_storage_change_j_m2
+    do i=1,n
+     storage_j=storage_j+1d4*hr%dz(i)*( &
+      (hr%material(i)%solid_heat_capacity_j_cm3_k+hr%material(i)%liquid_heat_capacity_j_cm3_k*hr%water1(i) &
+       +hr%material(i)%gas_heat_capacity_j_cm3_k*(hr%material(i)%theta_sat-hr%water1(i)))*heat%temperature(i) &
+      -(hr%material(i)%solid_heat_capacity_j_cm3_k+hr%material(i)%liquid_heat_capacity_j_cm3_k*hr%water0(i) &
+       +hr%material(i)%gas_heat_capacity_j_cm3_k*(hr%material(i)%theta_sat-hr%water0(i)))*hr%temperature0(i))
+    enddo
+    whole_residual=storage_j-external_j
+   endif
+   if(flux_error<1d-8.and.heat_error<1d-4.and.donor_error<1d-5.and.liquid_error<1d-5 &
+      .and.abs(whole_residual)<max(.01d0,seconds*1d-4))then
     result%surface=surface;result%water=water;result%heat=heat
     result%iterations=it;result%water_residual_mm=water_error
     result%root_endpoint_mismatch_mm=root_error;result%heat_interface_residual_w_m2=heat_error
+    result%whole_caloric_available=ar%caloric_mode
+    result%whole_caloric_residual_j_m2=whole_residual
+    result%whole_storage_change_j_m2=storage_j;result%whole_external_j_m2=external_j
+    result%root_enthalpy_mismatch_w_m2=donor_error;result%top_liquid_mismatch_w_m2=liquid_error
     result%full_water_residual_mm=10*sum((water%candidate_state%water_content-request%base_state%water_content)* &
      request%parameters%dz)+surface%storage_end_mm-atmosphere%storage_mm-atmosphere%rain_mm &
      +surface%interception_mm-surface%dew_mm+surface%soil_mm+surface%transpiration_mm-water%bottom_flux*dt*10
@@ -187,6 +236,7 @@ contains
     result%status=B2_INTERVAL_OK;result%produced=.true.;return
    endif
    guess=water%candidate_state
+   if(ar%caloric_mode)ar%root_donor_c=heat%temperature
   enddo
   result%status=B2_INTERVAL_COUPLING
  end subroutine

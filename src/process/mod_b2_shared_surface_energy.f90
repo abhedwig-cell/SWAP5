@@ -10,12 +10,17 @@ module mod_b2_shared_surface_energy
  private
  integer,parameter,public::B2_ENERGY_OK=0,B2_ENERGY_INPUT=1,B2_ENERGY_DOMAIN=2,B2_ENERGY_SOLVE=3
  real(real64),parameter::sigma=5.670374419d-8,cp=1005d0,lv=2.45d6
+ real(real64),parameter,public::B2_LIQUID_CP=4180d0,B2_VAPOR_CP=1819d0,B2_LATENT_REF=2501000d0
  type,public::b2_surface_request_t
   real(real64)::seconds=0,air_c=0,pressure_pa=101325,air_q=0,air_density=1.2d0
   real(real64)::sw_down=0,lw_down=0,cover=0,lai=0,canopy_capacity_mm=0,storage_mm=0,rain_mm=0
   real(real64)::ra=0,rb=0,rf=0,stomatal=0
   ! G = conductance*(Tskin - intercept); eliminate the native heat system first.
   real(real64)::heat_conductance=0,heat_intercept_c=0,hydraulic_capacity_mm=0
+  logical::caloric_mode=.false.,caloric_inputs_available=.false.
+  real(real64)::canopy_water_temperature0_c=0,rain_temperature_c=0
+  real(real64)::top_liquid_slope_w_m2_k=0,top_liquid_intercept_w_m2=0
+  real(real64),allocatable::root_donor_c(:)
   type(boesten_evaporation_parameters_t)::boesten_parameters
   type(boesten_evaporation_state_t)::boesten_state
   type(root_water_uptake_parameters_t)::root_parameters
@@ -30,11 +35,32 @@ module mod_b2_shared_surface_energy
   real(real64)::rn=0,h=0,le=0,g=0,energy_residual=0
   real(real64)::interception_mm=0,dew_mm=0,soil_mm=0,transpiration_mm=0,potential_transpiration_mm=0
   real(real64)::net_rain_mm=0,storage_end_mm=0,mean_wet_fraction=0,canopy_water_residual_mm=0
+  logical::caloric_mode=.false.
+  real(real64)::canopy_water_storage_change_j_m2=0,canopy_water_temperature1_c=0
+  real(real64)::vapor_surface_w_m2(3)=0,vapor_air_w_m2=0,root_liquid_w_m2=0
+  real(real64)::rain_canopy_w_m2=0,rain_soil_w_m2=0,overflow_liquid_w_m2=0,top_liquid_w_m2=0
+  real(real64)::surface_sensible_w_m2=0,atmospheric_vapor_mm=0
   real(real64),allocatable::root_sink_cm_day(:)
   type(boesten_evaporation_state_t)::boesten_candidate
  end type
  public::trial_b2_shared_surface
 contains
+ pure elemental real(real64) function liquid_h(t) result(h)
+  real(real64),intent(in)::t
+  h=B2_LIQUID_CP*t
+ end function
+ pure elemental real(real64) function vapor_h(t) result(h)
+  real(real64),intent(in)::t
+  h=B2_LATENT_REF+B2_VAPOR_CP*t
+ end function
+ pure real(real64) function vapor_transfer(e,ts,tn) result(v)
+  real(real64),intent(in)::e,ts,tn
+  if(e>=0)then
+   v=e*vapor_h(ts)
+  else
+   v=e*vapor_h(tn)
+  endif
+ end function
  real(real64) function qsat(t,p) result(q)
   real(real64),intent(in)::t,p
   real(real64)::e
@@ -80,7 +106,8 @@ contains
  contains
   real(real64) function balance(v)result(bal)
    real(real64),intent(in)::v
-   real(real64)::t3(3),rw,rd,rs,rn,resist
+   real(real64)::t3(3),rw,rd,rs,rn,resist,root_temperature
+   integer::j
    t3=x(1:3)
    if(soil)then
     t3(3)=v;resist=r%rf
@@ -93,6 +120,26 @@ contains
        -r%heat_conductance*(v-r%heat_intercept_c)
    else
     bal=rd-r%air_density*cp*(v-x(4))/r%rb-lv*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist
+   endif
+   if(r%caloric_mode)then
+    ! Counterfactual potential only: saturated transfer with local liquid donor.
+    ! This flux is never added to the actual component energy ledger.
+    if(soil)then
+     bal=rs-r%air_density*cp*(v-x(4))/r%rf &
+       -(vapor_h(v)-liquid_h(v))*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist &
+       -r%heat_conductance*(v-r%heat_intercept_c)
+    else
+     root_temperature=r%air_c
+     if(r%root_request%rooted_nodes>0)then
+      root_temperature=0
+      do j=1,r%root_request%rooted_nodes
+       root_temperature=root_temperature+(r%root_request%cumulative_root_fraction(j+1)- &
+        r%root_request%cumulative_root_fraction(j))*r%root_donor_c(j)
+      enddo
+     endif
+     bal=rd-r%air_density*cp*(v-x(4))/r%rb &
+       -(vapor_h(v)-liquid_h(root_temperature))*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist
+    endif
    endif
   end function
  end subroutine
@@ -107,6 +154,7 @@ contains
   type(root_water_uptake_flux_result_t)::root
   type(root_water_uptake_diagnostics_t)::diag
   real(real64)::ew,ed,es,hw,hd,hs,rw,rd,rs,f,tswet,tdwet,ep,soilpot,ha,ea,dryle
+  real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg
   logical::ok
   y=b2_surface_result_t();y%status=B2_ENERGY_DOMAIN
   ew=r%air_density*(qsat(x(1),r%pressure_pa)-x(5)/1000)/r%rb
@@ -155,6 +203,37 @@ contains
   y%interception_mm=can%evaporation_mm;y%dew_mm=can%dew_mm;y%storage_end_mm=can%storage_end_mm
   y%soil_mm=es*r%seconds;y%boesten_candidate=br%candidate_state
   y%canopy_water_residual_mm=r%storage_mm+r%cover*r%rain_mm+can%dew_mm-can%evaporation_mm-can%overflow_mm-can%storage_end_mm
+  y%canopy_water_temperature1_c=x(1)
+  if(r%caloric_mode)then
+   vw=vapor_transfer(f*ew,x(1),x(4));vd=vapor_transfer(ed,x(2),x(4));vs=vapor_transfer(es,x(3),x(4))
+   va=vapor_transfer(ea,x(4),r%air_c)
+   rootheat=sum(root%root_extraction_sink*liquid_h(r%root_donor_c))/8640d0
+   rc=r%cover*r%rain_mm*liquid_h(r%rain_temperature_c)/r%seconds
+   over=can%overflow_mm*liquid_h(x(1))/r%seconds
+   rsrain=(1-r%cover)*r%rain_mm*liquid_h(r%rain_temperature_c)/r%seconds+over
+   uc=B2_LIQUID_CP*(can%storage_end_mm*x(1)-r%storage_mm*r%canopy_water_temperature0_c)/r%seconds
+   fl=r%top_liquid_slope_w_m2_k*x(3)+r%top_liquid_intercept_w_m2
+   wetagg=f*(rw-hw)+rc-over-vw-uc
+   dryagg=(1-f)*(rd-hd)+rootheat-vd
+   soilagg=rs-hs-y%g+rsrain-fl-vs
+   if(f>1d-8.or.r%storage_mm>0.or.r%rain_mm>0)then
+    y%residual(1)=wetagg/max(f,1d-4)
+   else
+    y%residual(1)=rw-hw-vapor_transfer(ew,x(1),x(4))+ew*liquid_h(x(1))
+   endif
+   if(1-f>1d-8)y%residual(2)=dryagg/(1-f)
+   y%residual(3)=soilagg
+   y%residual(4)=f*hw+(1-f)*hd+hs+vw+vd+vs-ha-va
+   y%residual(5)=lv*(f*ew+ed+es-ea)
+   y%h=ha
+   y%le=(vapor_h(x(1))-liquid_h(x(1)))*f*ew+(vapor_h(x(2))-liquid_h(x(2)))*ed &
+    +(vapor_h(x(3))-liquid_h(x(3)))*es
+   y%energy_residual=y%rn-ha-va-y%g-fl+rootheat+rc+rsrain-over-uc
+   y%caloric_mode=.true.;y%canopy_water_storage_change_j_m2=uc*r%seconds
+   y%vapor_surface_w_m2=[vw,vd,vs];y%vapor_air_w_m2=va;y%root_liquid_w_m2=rootheat
+   y%rain_canopy_w_m2=rc;y%rain_soil_w_m2=rsrain;y%overflow_liquid_w_m2=over;y%top_liquid_w_m2=fl
+   y%surface_sensible_w_m2=f*hw+(1-f)*hd+hs;y%atmospheric_vapor_mm=ea*r%seconds
+  endif
   y%status=B2_ENERGY_OK
  end subroutine
  subroutine trial_b2_shared_surface(r,y)
@@ -178,6 +257,14 @@ contains
   if(r%air_c<0.or.r%air_c>50.or.r%air_density<=0.or.r%sw_down<0.or.r%lw_down<0)return
   if(r%cover<=0.or.r%cover>=1.or.r%lai<=0.or.min(r%ra,r%rb,r%rf)<=0.or.r%stomatal<0)return
   if(r%heat_conductance<0.or.r%hydraulic_capacity_mm<0)return
+  if(r%caloric_mode)then
+   if(.not.r%caloric_inputs_available.or..not.allocated(r%root_donor_c))return
+   if(size(r%root_donor_c)/=r%root_parameters%active_nodes)return
+   if(any(.not.ieee_is_finite(r%root_donor_c)).or.any(r%root_donor_c<0))return
+   if(.not.all(ieee_is_finite([r%canopy_water_temperature0_c,r%rain_temperature_c, &
+    r%top_liquid_slope_w_m2_k,r%top_liquid_intercept_w_m2])))return
+   if(min(r%canopy_water_temperature0_c,r%rain_temperature_c)<0)return
+  endif
   if(.not.allocated(r%hydraulic%pressure_head).or..not.allocated(r%hydraulic%water_content))return
   if(any(.not.ieee_is_finite(r%hydraulic%pressure_head)).or.any(.not.ieee_is_finite(r%hydraulic%water_content)))return
   ! Validate the root CDF even if a completely wet canopy has zero dry demand.
