@@ -18,6 +18,8 @@ module mod_b2_shared_surface_energy
   real(real64)::sw_down=0,lw_down=0,cover=0,lai=0,canopy_capacity_mm=0,storage_mm=0,rain_mm=0
   real(real64)::ra=0,rb=0,rf=0,stomatal=0
   logical::dynamic_transfer=.false.
+  ! Numerical execution option only: default retains the original root API.
+  logical::prepare_root_environment=.false.
   type(b2_transfer_parameters_t)::transfer_parameters
   ! Explicit ground pool owns water/ice enthalpy, infiltration and runoff.
   ! In this mode row3 prescribes its trial temperature, not a fictitious heat
@@ -185,8 +187,9 @@ contains
    endif
   end function
  end subroutine
- subroutine evaluate(r,x,y)
+ subroutine evaluate(r,x,y,root_environment)
   type(b2_surface_request_t),intent(in)::r
+  type(b2_root_environment_t),intent(in)::root_environment
   real(real64),intent(in)::x(5)
   type(b2_surface_result_t),intent(out)::y
   type(b2_canopy_interval_result_t)::can
@@ -226,8 +229,13 @@ contains
    ep=max(0d0,r%air_density*(qsat(tdwet,r%pressure_pa)-x(5)/1000)/(rb+r%stomatal))
    rr%potential_transpiration=(1-f)*ep*8640d0
    if(allocated(r%root_configuration))then
-    call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
-     rr%potential_transpiration,root,root_status,diagnostics=y%root_diagnostics)
+    if(r%prepare_root_environment)then
+     call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+      rr%potential_transpiration,root,root_status,diagnostics=y%root_diagnostics,environment=root_environment)
+    else
+     call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+      rr%potential_transpiration,root,root_status,diagnostics=y%root_diagnostics)
+    endif
     if(root_status/=B2_ROOT_OK)return
    else
     call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,rr,root,diag)
@@ -370,6 +378,9 @@ contains
   type(root_water_uptake_request_t)::probe
   type(root_water_uptake_flux_result_t)::probe_flux
   type(root_water_uptake_diagnostics_t)::probe_diagnostic
+  ! Trial-local immutable environment only. Oxygen does not depend on leaf
+  ! potential demand, but actual native uptake does and is evaluated afresh.
+  type(b2_root_environment_t)::root_environment
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot
   logical::bare
@@ -444,8 +455,15 @@ contains
        abs(r%root_configuration%root_cumulative_fraction(nroot+1)-1)>1d-12)return
     if(any(r%root_configuration%root_cumulative_fraction(2:)< &
        r%root_configuration%root_cumulative_fraction(:nroot)))return
-    call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
-     probe%potential_transpiration,probe_flux,root_status)
+    if(r%prepare_root_environment)then
+     call prepare_b2_root_environment(r%root_configuration,r%hydraulic,r%root_donor_c,root_environment,root_status)
+     if(root_status/=B2_ROOT_OK)return
+     call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+      probe%potential_transpiration,probe_flux,root_status,environment=root_environment)
+    else
+     call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+      probe%potential_transpiration,probe_flux,root_status)
+    endif
     if(root_status/=B2_ROOT_OK)return
    else
     call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,probe,probe_flux,probe_diagnostic)
@@ -456,7 +474,7 @@ contains
   if(r%ground_phase_active)x(3)=r%ground_temperature_c
   if(r%canopy_phase_active)x(1)=r%canopy_temperature_c
   do it=1,60
-   call evaluate(r,x,base)
+   call evaluate(r,x,base,root_environment)
    if(base%status/=B2_ENERGY_OK)then
     y=base;return
    endif
@@ -479,7 +497,7 @@ contains
    endif
    do j=1,5
     xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4
-    call evaluate(r,xp,plus);call evaluate(r,xm,minus)
+    call evaluate(r,xp,plus,root_environment);call evaluate(r,xm,minus,root_environment)
     if(plus%status/=0.or.minus%status/=0)then
      y%status=B2_ENERGY_SOLVE;return
     endif
@@ -504,7 +522,7 @@ contains
    do back=1,20
     xp=x+scale*delta
     if(minval(xp(1:4))>-50.and.maxval(xp(1:4))<65.and.xp(5)>0.and.xp(5)<50)then
-     call evaluate(r,xp,candidate)
+     call evaluate(r,xp,candidate,root_environment)
      if(candidate%status==0)then
       if(maxval(abs(candidate%residual))<norm)exit
      endif

@@ -60,6 +60,10 @@ program transfer_driver
  r%root_donor_c=[17d0,17d0]
  call trial_b2_shared_surface(r,composed);call energy_valid(composed)
  if(any(control%temperature/=composed%temperature))error stop 'native Feddes composition changed control'
+ r%prepare_root_environment=.true.
+ call trial_b2_shared_surface(r,retry);call energy_valid(retry)
+ if(any(retry%temperature/=composed%temperature).or.any(retry%root_sink_cm_day/=composed%root_sink_cm_day)) &
+  error stop 'request-local prepared root path changed reference'
  r%dynamic_transfer=.true.;r%transfer_parameters%height_m=10
  r%transfer_parameters%reference_height_m=31;r%transfer_parameters%source_height_m=7.896666666666667d0
  r%transfer_parameters%wind_m_s=2.2d0;r%transfer_parameters%lai=3;r%transfer_parameters%leaf_width_m=.05d0
