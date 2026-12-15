@@ -8,7 +8,7 @@ module mod_b2_phase_trial_bounds
  private
  public::bound_b2_phase_trial_heat
 contains
- subroutine bound_b2_phase_trial_heat(p,s,f,lower,upper,available,temperature,heat_at_temperature,ice_fraction)
+ subroutine bound_b2_phase_trial_heat(p,s,f,lower,upper,available,temperature,heat_at_temperature,ice_fraction,supply_deficit)
   type(b2_phase_pool_parameters_t),intent(in)::p
   type(b2_phase_pool_state_t),intent(in)::s
   type(b2_phase_pool_forcing_t),intent(in)::f
@@ -17,12 +17,14 @@ contains
   real(real64),intent(in),optional::temperature
   real(real64),intent(out),optional::heat_at_temperature
   real(real64),intent(in),optional::ice_fraction
+  logical,intent(out),optional::supply_deficit
   type(phase_energy13_request_t)::r
   type(phase_energy13_result_t)::ledger
   real(real128)::incoming,mass,ev,dep,total
   integer::status
   integer::phase
   available=.false.;lower=0;upper=0
+  if(present(supply_deficit))supply_deficit=.false.
   call initialize_b2_pool_caloric(r,p)
   call evaluate_phase_energy13(r,ledger)
   if(.not.ledger%admissible)return
@@ -32,7 +34,10 @@ contains
   if(f%material_ice_in>0)total=total+f%material_ice_in
   mass=total-ev
   if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
-  if(mass<0)return
+  if(mass<0)then
+   if(present(supply_deficit))supply_deficit=.true.
+   return
+  endif
   incoming=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &
    real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%rain,real128)*h(1,f%rain_c)+ &
    real(f%snow,real128)*h(3,f%snow_c)+real(f%exfiltration,real128)*h(1,f%soil_donor_c)+dep*h(2,f%vapor_donor_c)

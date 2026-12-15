@@ -142,6 +142,22 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
  endif
  if(trim(arg)=='continuous-fog')atmosphere%air_q=.004d0
+ if(trim(arg)=='supply-recovery')then
+  winter%surface=b2_phase_pool_state_t();winter%surface%water%liquid=1d-10
+  winter%surface%water%temperature=15
+  canopy0=b2_phase_pool_state_t();canopy0%water%liquid=1;canopy0%water%temperature=15
+  heat_base%temperature0=15;snowfall=0
+  atmosphere%air_c=20;atmosphere%air_q=.004d0;atmosphere%sw_down=400;atmosphere%lw_down=350
+  atmosphere%rain_mm=.0005d0;atmosphere%rain_temperature_c=15
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  season%numerical%recover_ground_supply=.false.
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again,6)
+  print *,'SUPPLY_REFERENCE',again%produced,again%status
+  if(again%produced.or.again%status/=7)error stop 'supply reference did not reject'
+  season%numerical%recover_ground_supply=.true.
+ endif
  call get_command_argument(3,cache_arg)
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
@@ -152,6 +168,27 @@ program seasonal_probe
  print *, 'PHASE_STREAMS',result%surface%dry_condensation_mm,result%surface%condensate_air_mm
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='supply-recovery'.and.result%ground_supply_retries<=0)error stop 'supply recovery not exercised'
+ if(trim(arg)=='supply-recovery')then
+  if(any(result%heat%ice_theta/=0).or.result%ground%candidate%water%ice/=0.or. &
+   result%canopy%phase%candidate%water%ice/=0)error stop 'warm supply fixture phase changed'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid-1d-10+result%canopy%phase%candidate%water%liquid-1 &
+   -atmosphere%rain_mm+result%ground%runoff+result%surface%soil_mm+ &
+   result%surface%interception_mm-result%surface%dew_mm+result%surface%transpiration_mm-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent supply water budget'
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*15d0))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature-1d-10*15+ &
+   result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature-15)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+atmosphere%rain_mm*4180*15- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+result%gas_external_j_m2- &
+   result%ground%runoff*result%ground%liquid_specific_j_kg
+  if(abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent supply caloric budget'
+  print *,'INDEPENDENT_SUPPLY_RECOVERY',mass,stock-external,result%ground_supply_retries
+ endif
  if(trim(arg)=='continuous-fog')then
   if(result%surface%dry_condensation_mm<=0.or.result%surface%condensate_air_mm<=0)error stop 'nondegenerate native phase streams missing'
  endif

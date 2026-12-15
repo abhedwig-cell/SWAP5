@@ -31,6 +31,7 @@ module mod_b2_seasonal_coupled_interval
  private
  type,public::b2_seasonal_numerics_t
   logical::prepared_heat=.true.,cache_heat_origin=.false.
+  logical::recover_ground_supply=.true.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -46,7 +47,7 @@ module mod_b2_seasonal_coupled_interval
  end type
  type,public::b2_seasonal_result_t
   logical::produced=.false.,warm_dispatched=.false.
-  integer::status=1,iterations=0
+  integer::status=1,iterations=0,ground_supply_retries=0
   type(soil_water_solve_result_t)::water
   type(soil_water_physical_state_t)::accepted_water
   type(b2_surface_result_t)::surface
@@ -127,7 +128,7 @@ contains
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
   integer::n,it,st,i
-  logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready
+  logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   result=b2_seasonal_result_t()
   call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
@@ -542,11 +543,31 @@ contains
    gf%vapor_export=surface%soil_mm;gf%vapor_donor_c=surface%temperature(4)
    if(.not.bare_ground)then
     if(pool_temperature_mode)then
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,ground_t,qg)
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,ground_t,qg,supply_deficit=supply_deficit)
     else
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction)
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction,supply_deficit)
     endif
     if(.not.bounds)then
+     if(supply_deficit.and.parameters%numerical%recover_ground_supply)then
+      ! This surface trial used lagged canopy throughfall, whose CURRENT
+      ! native allocation is smaller. Discard the whole iterate. Re-seed
+      ! only lagged numerical fluxes so the next native canopy trial has no
+      ! overflow and the next ground demand uses a conservative true source.
+      ! No accepted flux, material receipt or committed inventory is clipped.
+      result%ground_supply_retries=result%ground_supply_retries+1
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_GROUND_SUPPLY_RETRY',it,gf%vapor_export, &
+       winter_base%surface%water%liquid,winter_base%surface%water%ice,gf%rain,gf%snow, &
+       gf%material_liquid_in,gf%material_ice_in,gf%exfiltration
+      ew=0
+      if(ar%canopy_capacity_mm>0)ew=ar%storage_mm+ar%canopy_phase_precip_mm+ar%canopy_capacity_mm
+      evg=0;dry_demand=0;dry_liquid=0;dry_ice=0;gf%exfiltration=0
+      qg=0;qc=0;ground_secant_ready=.false.;pool_secant_ready=.false.
+      canopy_coordinate%secant_ready=.false.
+      canopy_probe_c=surface%temperature(2);dry_c=canopy_probe_c;node_donor_c=surface%temperature(4)
+      if(present(thermal_material))conductivity_guess=conductivity_next
+      guess=water%candidate_state;ar%root_donor_c=heat%temperature_c;soil_t=heat%temperature_c(1)
+      cycle
+     endif
      if(present(diagnostics_unit))then
       write(diagnostics_unit,*)'SEASONAL_GROUND_BOUND_FAILURE',it,ground_t,pool_temperature,pool_fraction,pool_temperature_mode
       write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
