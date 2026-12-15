@@ -206,6 +206,10 @@ def main():
                         help='Preserve original formats, CSV groups, precision and calendar; requires --experimental-project')
     parser.add_argument('--experimental-project', type=Path,
                         help='Explicit experimental original project directory; no production/science claim')
+    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1',),
+                        help='Explicit shared Task2 interface for the bounded original-project receipt profile')
+    parser.add_argument('--reuse-record',type=Path,
+                        help='Verified typed module build record; requires an explicit typed interface build')
     parser.add_argument('--experimental-solute-step-policy',choices=host_module.SOLUTE_STEP_POLICIES,
                         help='Explicit experimental chemical execution policy; no automatic fallback')
     parser.add_argument('--experimental-soil-table-policy',choices=host_module.SOIL_TABLE_POLICIES,
@@ -240,7 +244,7 @@ def main():
     if args.prepare_sources:
         if (not args.no_macro_release or args.reference_work is None or args.model is not None
             or args.build_only or any(v is not None for v in (args.output,args.prepare_archive,args.build_bundle,
-                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt))):
+                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt,args.experimental_hydraulic_interface,args.reuse_record))):
             parser.error('--prepare-sources requires only --no-macro-release and a new --reference-work')
         try:
             prepared=user_prepare.prepare(args.reference_work)
@@ -251,6 +255,10 @@ def main():
     if args.model is None:
         parser.error('--model is required for a build or run')
     experimental = args.experimental_project is not None
+    if args.experimental_hydraulic_interface is not None and not (experimental and args.original_output):
+        parser.error('--experimental-hydraulic-interface requires an explicit original-output project')
+    if args.reuse_record is not None and (args.experimental_hydraulic_interface is None or args.build_bundle is not None):
+        parser.error('--reuse-record requires a new explicit typed interface build')
     if args.original_output and not experimental:parser.error('--original-output requires --experimental-project')
     if args.age_irrigation_source and not experimental:parser.error('--age-irrigation-source requires --experimental-project')
     if args.age_direct_soil_source and not experimental:parser.error('--age-direct-soil-source requires --experimental-project')
@@ -356,6 +364,9 @@ def main():
         try:
             bundle=args.build_bundle.resolve()
             meta,case=validate_bundle(bundle,args.reference_work.resolve(),project)
+            if (args.experimental_hydraulic_interface is not None and
+                    meta['identity'].get('original_typed_interface',{}).get('interface')!=args.experimental_hydraulic_interface):
+                raise ValueError('Requested hydraulic interface differs from the verified build')
             inputs,build_id=meta['inputs'],meta['identity']
             user_prepare.validate_build(args.reference_work,build_id,validated_toolchain=prepared_provider['toolchain'])
             binding=checkpoint_identity(inputs,build_id,project=project,**profile)
@@ -378,7 +389,8 @@ def main():
         args.donor_opt=args.donor_opt or 'O2'
         output.mkdir(parents=True)
         donor,kernel,case,inputs,build_id=build(args.reference_work.resolve(),output,**profile,
-            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt)
+            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt,
+            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)
         binding=checkpoint_identity(inputs,build_id,project=project,**profile)
     origin=None;receipt=None
     if args.restart is not None:
