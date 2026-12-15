@@ -388,6 +388,11 @@ program b2_vegetation_column
     retries=retries+1
     if(seconds/2<5)then
      write(*,*)'INCOMPLETE',label,state%time_seconds,result%status,seconds
+     write(*,*)'INCOMPLETE_SURFACE_NUMERICS',result%surface%solver_reason,result%surface%solver_iterations
+     write(*,*)'INCOMPLETE_SURFACE_LAST_X',result%surface%solver_last_x
+     write(*,*)'INCOMPLETE_SURFACE_LAST_RESIDUAL',result%surface%solver_last_residual
+     write(*,*)'INCOMPLETE_SURFACE_LAST_STEP',result%surface%solver_last_step
+     write(*,*)'INCOMPLETE_SURFACE_LAST_CANDIDATE',result%surface%solver_last_candidate
      call checkpoint('last_accepted');error stop 'seasonal bounded retry exhausted'
     endif
     seconds=seconds/2
