@@ -28,3 +28,28 @@ active macro seasons are not silently admitted. Concurrent PR2122 adds separate
 experimental B2 heat/root/canopy modules; its files are owned by that workstream
 and are not modified here. Reconcile canonical again before either admission.
 No release or tag is part of this work.
+
+## Actual decision after the first native boundary batch
+
+PR2123 is now admitted at canonical cd5544b51e4b03c7ac0023f90d066f8d79c259e2.
+Bottom2 original BBC needed SW2 and its forcing fields; complete-v1 records the
+original schema and constant manufactured outward 0.01 cm/day. Only BBC changes.
+Both original-reference and typed O0/O2 complete35 and their own cold continuation;
+eight physical groups compare exactly and all33 cold receipts/native files match.
+The old actor human label "SWBOTB scalar only" is incomplete for complete-v1
+bottom2. The recorded input hashes/paths and exact BBC in COMPLETE_INPUTS govern.
+
+Bottom7 original reference completes35/cold on both opts, but typed runs reach
+the unchanged20-second cap without one accepted day. An instrumented copy proves
+repeated Newton failure at bottom cell113, at time29220.013497942386 and minimum
+dt1e-6; the repeated residual maximum is0.84293150330938715. It is the original
+legacy physical callback route, not a substituted constitutive provider.
+A diagnostic-only dhconduc bottom tangent experiment does NOT resolve it and
+is not applied to production. Keep the failed actors and diagnostic source/logs.
+No constitutive-parameter mismatch or complete root cause is established.
+
+Restrict the final builder guard to2/6;7 remains refused before compilation.
+Rebuild final typed2 O0/O2 through the same ordinary builder and repeat35/cold.
+No SRC, solver policy, tolerance, retry count, physical formula or default route
+changes in this work unit. General legacy free-drainage numerical qualification
+is a remaining functional blocker, separately from the admitted regional flux.

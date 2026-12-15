@@ -21,7 +21,7 @@ def main():
     from experimental_project import load
     from compiler_reuse07 import build
     project=load(case,original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
-    record={'status':'RUNNING','source_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),'route':a.route,'bottom':a.bottom,'opt':a.opt,'events':[],'no_new_physical_formula':True,'new_authentic_field_claim':False,'original_input_change':'SWBOTB scalar only'}
+    record={'status':'RUNNING','source_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),'route':a.route,'bottom':a.bottom,'opt':a.opt,'events':[],'no_new_physical_formula':True,'new_authentic_field_claim':False,'original_input_change':'BBC only: bottom2 complete-v1 adds original SW2=1 constant sinusoid parameters; bottom7 changes SWBOTB only; exact hashes in BOUNDARY07_COMPLETE_INPUTS.json'}
     def save():(out/'BOUNDARY07.json').write_text(json.dumps(record,indent=2)+'\n')
     save()
     try:
