@@ -18,6 +18,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build', type=Path, required=True)
     p.add_argument('--name', required=True)
+    p.add_argument('--base-archive', type=Path)
     a = p.parse_args()
     build = a.build.resolve()
     report = json.loads((build / 'REPORT.json').read_text())
@@ -67,13 +68,33 @@ def main():
         bodies[key] = (line[0], body)
     output = R / 'integration/architecture-modularity01' / (a.name + '.zip')
     manifest = {'build': str(build), 'source_head': report['source_head'], 'members': {}, 'source_views': []}
+    base = None
+    base_members = {}
+    if a.base_archive:
+        base_path = a.base_archive.resolve()
+        relative = base_path.relative_to(R).as_posix()
+        ref = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip()
+        retained = subprocess.check_output(['git', 'show', ref + ':' + relative], cwd=R)
+        assert retained == base_path.read_bytes(), 'Base archive must actually be retained in Git'
+        base = zipfile.ZipFile(io.BytesIO(retained))
+        base_manifest = json.loads(base.read('MANIFEST.json'))
+        assert not base_manifest.get('inherited_members'), 'Use a complete central base archive'
+        base_members = base_manifest['members']
+        manifest['central_base'] = {'retained_ref': ref, 'path': relative, 'sha256': H(retained),
+            'git_blob': subprocess.check_output(['git', 'rev-parse', ref + ':' + relative], cwd=R).decode().strip()}
+        manifest['inherited_members'] = {}
+        manifest['recovery'] = 'Read unchanged members from exact central_base Git ZIP blob, overlay this ZIP, verify every logical member hash. Never infer a new executable/native context from relocation.'
     with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as z:
         def add(name, body):
             if name in manifest['members']:
                 assert manifest['members'][name]['sha256'] == H(body)
                 return
             manifest['members'][name] = {'sha256': H(body), 'bytes': len(body)}
-            z.writestr(name, body)
+            if base_members.get(name) == manifest['members'][name]:
+                assert base.read(name) == body
+                manifest['inherited_members'][name] = name
+            else:
+                z.writestr(name, body)
         for file in sorted(build.rglob('*')):
             if file.is_file():
                 add('build/' + file.relative_to(build).as_posix(), file.read_bytes())

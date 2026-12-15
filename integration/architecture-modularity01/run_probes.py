@@ -39,6 +39,7 @@ def main():
     p.add_argument('--drivers', nargs='+', choices=list(DRIVERS), default=['hydraulic'])
     p.add_argument('--contract-source', type=Path)
     p.add_argument('--contract-ref')
+    p.add_argument('--reuse-record', type=Path)
     args = p.parse_args()
     out = args.output.resolve()
     assert ROOT != out and ROOT not in out.parents
@@ -120,15 +121,67 @@ def main():
     shared = [path for path in ordered if path not in driver_paths]
     report['source_sha256'] = {p.relative_to(ROOT).as_posix(): sha(compiled_path(p)) for p in ordered}
     report['shared_source_count'] = len(shared)
+    reused_objects = {}
+    changed_modules = set()
+    report['reused_shared_compile_count'] = 0
+    if args.reuse_record:
+        assert not args.contract_source and not args.contract_ref, 'Contract controls require their own compilation'
+        assert not (out / 'REPORT.json').exists(), 'Do not overwrite an existing actor'
+        prior = json.loads(args.reuse_record.read_text())
+        assert prior['status'] == 'ALL_PASS' and not prior.get('contract_control')
+        assert prior['compiler_sha256'] == report['compiler_sha256']
+        assert prior['compiler_version'] == report['compiler_version']
+        plain = lambda values: [v for v in values if not v.startswith(('-J', '-I'))]
+        assert plain(prior['flags']) == plain(flags) and '-flto' not in flags
+        prior_root = args.reuse_record.resolve().parent
+        assert prior_root != out and prior_root not in out.parents and out not in prior_root.parents
+        for event in prior['events']:
+            if event['label'].startswith('verified-reuse:'):
+                previous_source = ROOT / event['source']
+                previous_object = Path(event['object']).resolve()
+            elif event['label'].startswith('compile:'):
+                previous_source = Path(event['argv'][event['argv'].index('-c') + 1]).resolve()
+                previous_object = Path(event['argv'][event['argv'].index('-o') + 1]).resolve()
+            else:
+                continue
+            assert previous_object.parent == prior_root
+            assert sha(previous_object) == prior['object_sha256'][previous_object.name]
+            reused_objects[previous_source] = (previous_object, prior['source_sha256'][previous_source.relative_to(ROOT).as_posix()])
+        images = {p.name: sha(p) for p in prior_root.glob('*.mod')}
+        for name, digest in images.items():
+            shutil.copyfile(prior_root / name, out / name)
+            assert sha(out / name) == digest
+        report['reuse'] = {'original_report_path': str(args.reuse_record.resolve()),
+            'original_report_sha256': sha(args.reuse_record), 'original_source_head': prior['source_head'],
+            'original_module_images_before_update': images,
+            'authority': 'Same declared contract/native qualification scope; exact compiler/options/source/object checks, all affected consumers rebuilt, all selected native gates rerun. Import graph alone is not science admission.'}
     persist()
     for i, path in enumerate(shared):
         obj = out / (str(i).zfill(3) + '-' + path.stem + '.o')
+        body = path.read_bytes().decode('utf-8', errors='replace')
+        if args.reuse_record:
+            assert not re.search(r'^\s*(?:#|include\b|submodule\b)', body, re.I | re.M), 'Unbound preprocessor/include/submodule dependency'
+        dependencies = set(name.lower() for name in USE.findall(body)) - INTRINSIC
+        old = reused_objects.get(path.resolve())
+        if old is not None and old[1] == sha(path) and not dependencies.intersection(changed_modules):
+            copied_at = time.monotonic()
+            shutil.copyfile(old[0], obj)
+            assert sha(obj) == sha(old[0])
+            report['reused_shared_compile_count'] += 1
+            report['events'].append({'label': 'verified-reuse:' + path.name,
+                'source': path.relative_to(ROOT).as_posix(), 'source_sha256': sha(path),
+                'original_object': str(old[0]), 'object': str(obj), 'object_sha256': sha(obj),
+                'compiler_calls': 0, 'seconds': time.monotonic() - copied_at, 'returncode': 0})
+            objects.append(obj)
+            persist()
+            continue
         limit = 180 if path.name in ('mod_fmr_serialized_reference_backend.f90', 'mod_fmr_production_application_bootstrap.f90') else 30
         event = command([fc, *flags, '-c', compiled_path(path), '-o', obj], 'compile:' + path.name, limit)
         if event['returncode'] != 0:
             report['status'] = 'BUILD_FAILED'; persist()
             raise RuntimeError('Compile failed: ' + str(path) + '\n' + event['stderr'][-2400:])
         objects.append(obj)
+        changed_modules.update(name.lower() for name in MODULE.findall(body))
     report['object_sha256'] = {p.name: sha(p) for p in objects}
     for driver in args.drivers:
         exe = out / (driver + ('.exe' if os.name == 'nt' else ''))

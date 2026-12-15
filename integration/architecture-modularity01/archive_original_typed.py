@@ -1,0 +1,62 @@
+"""Preserve every actual original-provider bridge actor, including failed ones."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import zipfile
+
+R = Path(__file__).resolve().parents[2]
+H = lambda body: hashlib.sha256(body).hexdigest()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--name', required=True)
+    a = p.parse_args()
+    build = a.build.resolve()
+    output = R / 'integration/architecture-modularity01' / (a.name + '.zip')
+    assert not output.exists()
+    manifest = {'build': str(build), 'members': {}, 'source_views': [],
+                'scientific_admission_or_original_donor_unification_claim': False}
+    with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED) as z:
+        def add(name, body):
+            if name in manifest['members']:
+                assert manifest['members'][name] == H(body)
+                return
+            manifest['members'][name] = H(body)
+            z.writestr(name, body)
+
+        for path in sorted(build.rglob('*')):
+            if path.is_file():
+                add('raw/' + path.relative_to(build).as_posix(), path.read_bytes())
+        for record_path in sorted(build.rglob('ORIGINAL_TYPED_CLOSURE.json')):
+            record = json.loads(record_path.read_text())
+            actor = record['source_head']
+            for row in record['events']:
+                raw = subprocess.check_output(['git', 'show', actor + ':' + row['source']], cwd=R)
+                view, body = next((view, body) for view, body in [('raw_git', raw), ('LF_to_CRLF', raw.replace(b'\n', b'\r\n'))]
+                                  if H(body) == row['source_sha256'])
+                member = 'exact-compiled-source/' + actor + '/' + row['source']
+                add(member, body)
+                manifest['source_views'].append(dict(member=member, retained_ref=actor, path=row['source'],
+                    sha256=H(body), recipe=view,
+                    git_blob=subprocess.check_output(['git', 'rev-parse', actor + ':' + row['source']], cwd=R).decode().strip()))
+        z.writestr('MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
+    with zipfile.ZipFile(output) as z:
+        assert z.testzip() is None
+        assert all(H(z.read(name)) == digest for name, digest in manifest['members'].items())
+    summary = {'archive': output.name, 'bytes': output.stat().st_size, 'sha256': H(output.read_bytes()),
+               'all_member_CRC_and_SHA256_readbacks': True,
+               'source_view_records': len(manifest['source_views']),
+               'raw_model_scientific_roles': {str(p.relative_to(build)): json.loads(p.read_text())['status']
+                   for p in build.rglob('TRIAL.json')},
+               'original_provider_dependency': 'PUBLIC_COMPOSITION_O0_RAW.json immutable_provider_recovery; exact retained original source/module/object provider',
+               'old_source_or_failed_native_actors_relabelled': False}
+    output.with_suffix('.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    print(output.name, summary['bytes'], summary['sha256'], flush=True)
+
+
+if __name__ == '__main__':
+    main()

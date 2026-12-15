@@ -9,7 +9,7 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
-INTERFACE_IMPLEMENTATION = '0f1a2d34f43'
+INTERFACE_IMPLEMENTATION = '93da0adf16ab87c3e6cdb66e4c0c3cfd01be58d8'
 SHARED_INTERFACE_PATHS = {
     'src/legacy/b1_10_port/headcalc.f90',
     'src/adapter/mod_reference_richards_legacy_binding.f90',
@@ -78,6 +78,28 @@ def headcalc_arguments(body):
     return [word.strip().lower() for word in match[1].replace(b'&', b'').replace(b'\n', b'').split(b',')]
 
 
+def headcalc_characteristics(body):
+    start = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', body)
+    assert start
+    end = re.search(rb'(?mi)^\s*end\s+subroutine\s+headcalc', body[start.end():])
+    assert end
+    body = body[start.start():start.end() + end.start()]
+    names = headcalc_arguments(body)
+    result = {}
+    for match in re.finditer(rb'(?mi)^[ \t]*(type\([^\n]+?\)|real\(\d+\))([^\n]*?)::([^\n!]+)', body):
+        dtype, attributes, declared = match.groups()
+        for word in declared.split(b','):
+            name = word.strip().lower()
+            if name not in names:
+                continue
+            item = (re.sub(rb'\s+', b'', dtype).lower(),
+                    tuple(sorted(re.sub(rb'\s+', b'', attributes).lower().strip(b',').split(b','))))
+            assert name not in result, ('Ambiguous HeadCalc dummy declaration', name)
+            result[name] = item
+    assert set(result) == set(names), 'Unparsed/missing HeadCalc dummy characteristic'
+    return result
+
+
 def validate(now, read):
     before = tree(BASE)
     qualified = tree(IMPLEMENTATION)
@@ -106,6 +128,7 @@ def validate(now, read):
     actual_args = headcalc_arguments(read('src/legacy/b1_10_port/headcalc.f90'))
     bound_args = headcalc_arguments(read('src/adapter/mod_reference_richards_legacy_binding.f90'))
     assert actual_args == bound_args, 'HeadCalc external ABI drift'
+    assert headcalc_characteristics(read('src/legacy/b1_10_port/headcalc.f90')) == headcalc_characteristics(read('src/adapter/mod_reference_richards_legacy_binding.f90')), 'HeadCalc dummy characteristic drift'
     task2 = read('src/adapter/mod_b110_production_soil_water_task2.f90')
     assert not re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', task2), 'Duplicate HeadCalc interface'
     assert b'reference_richards_legacy_workspace_t, headcalc' in task2
