@@ -10,6 +10,7 @@ program pg62_prepared_driver
  type(profile_gas62_state_t)::s,changed_s
  type(profile_gas62_forcing_t)::f,g
  type(profile_gas62_prepared_t)::prepared,empty
+ type(profile_gas62_prepared_prior_t)::prior,absent_prior
  type(phase_energy13_request_t)::q,qp,qcell,qpcell
  type(phase_energy13_result_t)::l,lp,lc,lpc
  type(soil_phase_binding56_result_t)::b,bp
@@ -32,6 +33,7 @@ program pg62_prepared_driver
  initial%theta=[.3d0,.32d0];initial%water=100*initial%theta
  call create_profile_gas62(p,initial,identity,c,k);call good(k)
  call seed_profile_gas62(c,s,k);call good(k)
+ call prepare_profile_gas62_prior(c,s,prior,k);call good(k)
  f%known=.true.;f%conductance_known=.true.;f%owner='ACTUAL_FORCING';f%context=identity;f%generation=1
  f%t1=60;f%water0=initial%water;f%water1=f%water0;f%theta0=initial%theta;f%theta1=f%theta0
  allocate(f%face(2,3),f%source_in(2,2),f%source_out(2,2),f%source_t(2,2),f%source_known(2,2))
@@ -50,6 +52,23 @@ program pg62_prepared_driver
   f%heat=l%u1-l%u0
   call prepare_profile_gas62_temperature_trial(c,s,f,prepared,k);call good(k)
   call parity()
+  ! Reuse only the immutable native SF0/m0; all changed forcing and SF1 remain
+  ! freshly evaluated. Exact native caloric, binding and residual parity.
+  call prepare_profile_gas62_temperature_trial(c,s,f,prepared,k,prior=prior);call good(k)
+  call parity()
+  g=f
+  f%theta1(1)=f%theta1(1)+1d-7;f%water1(1)=100*f%theta1(1)
+  f%source_in(1,1)=f%water1(1)-f%water0(1)
+  call prepare_profile_gas62_temperature_trial(c,s,f,prepared,k,prior=prior);call good(k)
+  call evaluate_profile_gas62_temperature_trial(c,s,f,t,q,l,b,r,k)
+  call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,qp,lp,bp,rp,kp)
+  ! Native PG62's closed pore-gas fixture cannot admit changed gas inventory.
+  ! Rebuilding SF1 must preserve that native caloric refusal, not reuse SF0.
+  if(k/=PG62_CALORIC.or.kp/=k.or.any(q%m1/=qp%m1).or.any(q%m0/=qp%m0)) &
+   error stop 'changed theta1 native refusal parity'
+  f=g
+  call prepare_profile_gas62_temperature_trial(c,s,f,prepared,k,prior=prior);call good(k)
+  call parity()
   if(.not.l%admissible.or..not.b%admissible)error stop 'native balanced candidate missing binding'
   do j=1,2
    call evaluate_profile_gas62_cell_trial(c,s,f,j,t,qcell,lc,rc,k);call good(k)
@@ -67,6 +86,15 @@ program pg62_prepared_driver
   if(k==PG62_OK)error stop 'invalid request prepared'
   call evaluate_profile_gas62_temperature_trial(c,s,f,t,qp,lp,bp,rp,k,prepared=empty)
   call refused(k)
+  call prepare_profile_gas62_temperature_trial(c,s,f,empty,k,prior=absent_prior)
+  if(k==PG62_OK)error stop 'unprepared prior accepted'
+  call evaluate_prepared_profile_gas62_temperature_trial(empty,t,qp,lp,bp,rp,k)
+  call refused(k)
+  ! A prior cache does not make forcing theta0/water0 mutable.
+  g=f;g%theta0(1)=g%theta0(1)+1d-7
+  call prior_rejected(c,s,g,prior)
+  g=f;g%water0(1)=g%water0(1)+1d-5
+  call prior_rejected(c,s,g,prior)
   g=f;g%theta1(1)=g%theta1(1)+1d-7;call stale_force()
   g=f;g%theta1(1)=g%theta1(1)+1d-7;g%water1(1)=g%water1(1)+1d-5
   g%source_in(1,1)=1d-5;call stale_force()
@@ -78,17 +106,20 @@ program pg62_prepared_driver
   p%material(1)%soil%alpha=2.1d0
   call create_profile_gas62(p,initial,identity,changed,k);call good(k)
   call seed_profile_gas62(changed,changed_s,k);call good(k)
+  call prior_rejected(changed,changed_s,f,prior)
   call evaluate_profile_gas62_temperature_trial(changed,changed_s,f,t,qp,lp,bp,rp,k,prepared=prepared)
   call refused(k);p%material(1)%soil%alpha=2
   previous=initial%temperature;initial%temperature(1)=initial%temperature(1)+.1d0
   call create_profile_gas62(p,initial,identity,changed,k);call good(k)
   call seed_profile_gas62(changed,changed_s,k);call good(k)
+  call prior_rejected(changed,changed_s,f,prior)
   call evaluate_profile_gas62_temperature_trial(changed,changed_s,f,t,qp,lp,bp,rp,k,prepared=prepared)
   call refused(k);initial%temperature=previous
   initial%theta(1)=initial%theta(1)+1d-7;initial%water=100*initial%theta
   call create_profile_gas62(p,initial,identity,changed,k);call good(k)
   call seed_profile_gas62(changed,changed_s,k);call good(k)
   g=f;g%theta0=initial%theta;g%theta1=initial%theta;g%water0=initial%water;g%water1=initial%water
+  call prior_rejected(changed,changed_s,g,prior)
   call evaluate_profile_gas62_temperature_trial(changed,changed_s,g,t,qp,lp,bp,rp,k,prepared=prepared)
   call refused(k)
   call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,qp,lp,bp,rp,k);call good(k)
@@ -97,8 +128,14 @@ program pg62_prepared_driver
   call create_profile_gas62(p,initial,repeat('b',64),changed,k);call good(k)
   call seed_profile_gas62(changed,changed_s,k);call good(k)
   g=f;g%context=repeat('b',64)
+  call prior_rejected(changed,changed_s,g,prior)
   call evaluate_profile_gas62_temperature_trial(changed,changed_s,g,t,qp,lp,bp,rp,k,prepared=prepared)
   call refused(k)
+  p%extended_phase_domain=.true.
+  call create_profile_gas62(p,initial,identity,changed,k);call good(k)
+  call seed_profile_gas62(changed,changed_s,k);call good(k)
+  call prior_rejected(changed,changed_s,f,prior)
+  p%extended_phase_domain=.false.
   call parity() ! Rejected trials cannot mutate a valid preparation.
  enddo
  do mode=1,2
@@ -121,6 +158,16 @@ contains
   if(status/=PG62_OK)then
    print *,status;error stop 'native PG62 status'
   endif
+ end subroutine
+ subroutine prior_rejected(cx,sx,fx,px)
+  type(profile_gas62_context_t),intent(in)::cx
+  type(profile_gas62_state_t),intent(in)::sx
+  type(profile_gas62_forcing_t),intent(in)::fx
+  type(profile_gas62_prepared_prior_t),intent(in)::px
+  call prepare_profile_gas62_temperature_trial(cx,sx,fx,empty,k,prior=px)
+  if(k==PG62_OK)error stop 'stale prior prepared'
+  call evaluate_prepared_profile_gas62_temperature_trial(empty,t,qp,lp,bp,rp,k)
+  call refused(k)
  end subroutine
  subroutine refused(status)
   integer,intent(in)::status
