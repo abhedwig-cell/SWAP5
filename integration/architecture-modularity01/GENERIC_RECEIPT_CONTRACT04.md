@@ -92,3 +92,15 @@ drain/root terms rather than an unrelated or stale ambient total. A source owner
 that already folds roots into its aggregate sink reports zero separate root rate;
 never count it twice. This is a candidate-equation view, not a certificate for all
 macro compartment stores or complete canopy/day accounting.
+
+
+The actual O0/O2 required-receipt shortcut discriminator at ccc6ef2ff51 finds
+SHORTCUT_REFUSAL=F, GLOBAL_RETRY=F, CALLBACKS=0: the fully saturated legacy
+analytical shortcut returns without the selected observation. Preserve both
+actual failures. That old path has no qualified complete same-candidate observation
+and is outside the original candidate-kernel adapter domain. Refuse a selected
+receipt there before any candidate publication; do not classify the historical
+physical configuration itself as invalid. The absent-receipt analytical path
+stays literal. Both abstract backend bindings additionally refuse to export a
+converged selected solve without its actual available final physical receipt.
+This changes the new opt-in acceptance contract, not any original physical law.

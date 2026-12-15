@@ -461,6 +461,12 @@ contains
 
        if (sensitivity_capture) call release_reference_tridag_factorization_capture(ws%richards)
 
+       if (associated(request%evaluation%physical_trial_receipt)) then
+          if (.not. ws%richards%converged_physical_trial_receipt%available) then
+             ws%state_binding%fldecdt = .true.
+             ws%legacy_worker%control%request_dt_reduction = .true.
+          end if
+       end if
        if (ws%state_binding%fldecdt .or. ws%legacy_worker%control%request_dt_reduction) then
           result%status = SW_SOLVE_RETRY_ADVISED
           result%retry_advised = .true.

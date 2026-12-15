@@ -599,6 +599,13 @@ contains
         call headcalc(ws%worker, history=ws%worker%history)
       end if
 
+      if (associated(request%evaluation%physical_trial_receipt)) then
+        if (.not. ws%receipt_workspace%converged_physical_trial_receipt%available) then
+          fldecdt = .true.
+          ws%worker%control%request_dt_reduction = .true.
+        end if
+      end if
+
       result%candidate_state%active_nodes = n
       allocate(result%candidate_state%pressure_head(n), result%candidate_state%water_content(n))
       result%candidate_state%pressure_head = h(1:n)

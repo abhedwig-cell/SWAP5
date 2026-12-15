@@ -368,6 +368,15 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       state%fllowgwl = .FALSE.
       if (state%gwlinp >= grid_z(1)-1.0d-4) then
 
+         ! This legacy analytical shortcut has no qualified same-candidate
+         ! receipt/linearization observation. An explicitly requested receipt
+         ! must not silently disappear, nor publish an unobserved candidate.
+         ! Absence preserves the existing analytical route unchanged.
+         if (receipt_active) then
+            call refuse_physical_trial_receipt()
+            return
+         end if
+
          state%q0 = (nraidt+nird+melt)*(1.0d0-macropore_surface_fraction()) + runon - reva - epd
          call pondrunoff_state_bridge()
          q1 = - state%q0 + (state%pond - state%pondm1)/dt + state%runots/dt

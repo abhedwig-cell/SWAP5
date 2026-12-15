@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
+    p.add_argument('--aggregate-pr', type=int)
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -33,19 +34,41 @@ def main():
             raw = reply.read()
             return reply.status, json.loads(raw) if raw else None
 
-    _, data = request('actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100')
-    assert data['total_count'] <= 100
-    result = {'head': a.head, 'event': 'pull_request', 'branch': 'codex/architecture-closure02',
+    branch = 'codex/architecture-closure02'
+    if a.aggregate_pr is not None:
+        # This is the automatic cascade of this task's admitted PR2118, never
+        # a license to cancel another chat/head or advance aggregate PR58.
+        assert a.aggregate_pr == 58
+        assert a.head == '1900d9715397ee43e52e03de58cf443b2d998f39'
+        branch = 'integration/f-ci-canonical'
+    query = 'actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100'
+    _, data = request(query)
+    assert data['total_count'] <= 500
+    runs = list(data['workflow_runs'])
+    for page in range(2, (data['total_count'] + 99)//100 + 1):
+        _, later = request(query + '&page=' + str(page))
+        runs.extend(later['workflow_runs'])
+    assert len({x['id'] for x in runs}) == data['total_count']
+    result = {'head': a.head, 'event': 'pull_request', 'branch': branch,
+              'aggregate_pr': a.aggregate_pr,
               'selected_workflow_names': sorted(SELECTED), 'runs': []}
     path = P / (a.name + '.json')
-    for run in data['workflow_runs']:
+    for run in runs:
         assert run['head_sha'] == a.head and run['event'] == 'pull_request'
-        assert run['head_branch'] == 'codex/architecture-closure02'
+        assert run['head_branch'] == branch
+        if a.aggregate_pr is not None:
+            assert [x['number'] for x in run['pull_requests']] == [a.aggregate_pr]
+            assert run['pull_requests'][0]['head']['sha'] == a.head
+            assert run['pull_requests'][0]['base']['ref'] == 'main'
         selected = run['name'] in SELECTED or 'RC1' in run['name']
         entry = {'id': run['id'], 'name': run['name'], 'status': run['status'],
                  'conclusion': run['conclusion'], 'selected': selected, 'run_attempt': run['run_attempt']}
         result['runs'].append(entry)
         if not selected and run['status'] != 'completed':
+            _, jobs = request('actions/runs/' + str(run['id']) + '/jobs?per_page=100')
+            entry['actual_jobs_before_cancellation'] = jobs
+            entry['original_run_before_cancellation'] = run
+            path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
             try:
                 status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
                 entry['cancellation_response'] = status
