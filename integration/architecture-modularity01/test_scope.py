@@ -15,6 +15,23 @@ class Scope(unittest.TestCase):
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 
+    def test_reference_tree_mapping_is_not_shared(self):
+        left, right = s.tree(self.head), s.tree(self.head)
+        path = 'src/legacy/b1_10_port/headcalc.f90'
+        original = right[path]
+        left[path] = s.entry(b'actual negative-control mutation')
+        self.assertEqual(right[path], original)
+        self.assertEqual(s.tree(self.head)[path], original)
+
+    def test_live_git_queries_are_not_cached(self):
+        from unittest.mock import patch
+        for args in [('status','--porcelain'), ('rev-parse','HEAD'),
+                     ('for-each-ref','--format=%(refname)','refs/replace')]:
+            with patch.object(s.subprocess, 'check_output', side_effect=[b'first', b'second']) as read:
+                self.assertEqual(s.git(*args), b'first')
+                self.assertEqual(s.git(*args), b'second')
+                self.assertEqual(read.call_count, 2)
+
     def test_unqualified_physical_change(self):
         self.now['src/legacy/b1_10_port/headcalc.f90'] = s.entry(b'changed physics')
         with self.assertRaises(AssertionError):

@@ -1,5 +1,6 @@
 """Bound the new interface correction without replaying/projecting old owners."""
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -40,10 +41,21 @@ NEW_WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 
 
 def git(*args):
+    # Only immutable full-SHA tree/blob reads are reusable in this process.
+    # HEAD, status, replace refs and every other live query remain fresh.
+    if (args[0] == 'show' and re.fullmatch(r'[0-9a-f]{40}:.+', args[1])) or (
+            args[:3] == ('ls-tree', '-r', '-z') and re.fullmatch(r'[0-9a-f]{40}', args[3])):
+        return immutable_read(*args)
     return subprocess.check_output(['git', *args], cwd=R)
 
 
-def tree(ref):
+@lru_cache(maxsize=256)
+def immutable_read(*args):
+    return subprocess.check_output(['git', *args], cwd=R)
+
+
+@lru_cache(maxsize=32)
+def require_commit(ref):
     # Dispatch checkouts can be shallower than the architecture ancestry.
     # Resolve only the exact pinned commit, never a moving branch/tag or a
     # shortened object name whose meaning depends on local object inventory.
@@ -52,6 +64,12 @@ def tree(ref):
                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if present.returncode:
         subprocess.run(['git','fetch','--filter=blob:none','--depth=1','origin',ref],cwd=R,check=True)
+
+
+def tree(ref):
+    require_commit(ref)
+    # New mutable mapping on every call: negative controls never mutate a
+    # cached reference tree or one another's candidate mapping.
     return {path.decode(): entry.decode() for row in git('ls-tree', '-r', '-z', ref).split(b'\0')
             if row for entry, path in [row.split(b'\t', 1)]}
 

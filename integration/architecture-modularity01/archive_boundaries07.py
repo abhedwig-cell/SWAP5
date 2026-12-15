@@ -1,5 +1,6 @@
 """Preserve successful and failed boundary actors, inputs and diagnostic copies."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -60,6 +61,10 @@ def main():
             actors[root.name] = {'path': str(root), 'actual_actor_statuses': records}
             for f in sorted(root.rglob('*')):
                 if f.is_file():
+                    # Superseded, incomplete reproducible ZIPs have no unique
+                    # model evidence; retain their operational hash receipt.
+                    if 'partial-archive' in f.parts and f.suffix == '.zip':
+                        continue
                     add(root.name + '/' + f.relative_to(root).as_posix(), f.read_bytes())
         # Preserve source bytes of the actual typed closure, public builder,
         # adapter and kernel; old source actors remain immutable Git ancestors.
@@ -73,8 +78,15 @@ def main():
                     paths.update(x[0] for x in j['identity']['kernel_sources'])
         paths.update(x.relative_to(R).as_posix() for x in (R/'app/hybrid_water').glob('*') if x.is_file())
         paths.add('tools/solute/run_water.py')
-        for path in sorted(paths):
-            raw = subprocess.check_output(['git', 'show', head + ':' + path], cwd=R)
+        ordered = sorted(paths)
+        payload = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=R,
+                                         input=('\n'.join(head+':'+x for x in ordered)+'\n').encode())
+        stream = io.BytesIO(payload)
+        for path in ordered:
+            header = stream.readline().decode().strip().split()
+            assert header[1] == 'blob', (path, header)
+            raw = stream.read(int(header[2]))
+            assert stream.read(1) == b'\n'
             add('current-source-git/' + path, raw)
             local = (R/path).read_bytes()
             assert local in (raw, raw.replace(b'\n', b'\r\n')), path
