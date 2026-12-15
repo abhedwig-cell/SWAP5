@@ -1,0 +1,62 @@
+"""Cancel only unselected automatic PR campaigns at one exact owned head."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import urllib.request
+import urllib.error
+
+P = Path(__file__).resolve().parent
+R = P.parents[1]
+SELECTED = {'ARCH-MOD01 explicit hydraulic isolation', 'F-CI canonical qualification',
+            'F-CI58P F-SI35 postimage reconciliation and preservation',
+            'F-CI96 F-ROSS12 postimage preservation', 'Joint RC1 admission'}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--head', required=True)
+    p.add_argument('--name', required=True)
+    a = p.parse_args()
+    assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
+    assert a.name.replace('_', '').isalnum()
+    cred = subprocess.check_output(['git', 'credential', 'fill'], cwd=R,
+        input=b'protocol=https\nhost=github.com\n\n').decode()
+    cred = dict(x.split('=', 1) for x in cred.splitlines() if '=' in x)
+    headers = {'Authorization': 'Bearer ' + cred['password'], 'Accept': 'application/vnd.github+json',
+               'X-GitHub-Api-Version': '2022-11-28'}
+
+    def request(path, method='GET'):
+        req = urllib.request.Request('https://api.github.com/repos/abhedwig-cell/SWAP5/' + path,
+            headers=headers, method=method, data=b'' if method == 'POST' else None)
+        with urllib.request.urlopen(req, timeout=30) as reply:
+            raw = reply.read()
+            return reply.status, json.loads(raw) if raw else None
+
+    _, data = request('actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100')
+    assert data['total_count'] <= 100
+    result = {'head': a.head, 'event': 'pull_request', 'branch': 'codex/architecture-closure02',
+              'selected_workflow_names': sorted(SELECTED), 'runs': []}
+    path = P / (a.name + '.json')
+    for run in data['workflow_runs']:
+        assert run['head_sha'] == a.head and run['event'] == 'pull_request'
+        assert run['head_branch'] == 'codex/architecture-closure02'
+        selected = run['name'] in SELECTED or 'RC1' in run['name']
+        entry = {'id': run['id'], 'name': run['name'], 'status': run['status'],
+                 'conclusion': run['conclusion'], 'selected': selected, 'run_attempt': run['run_attempt']}
+        result['runs'].append(entry)
+        if not selected and run['status'] != 'completed':
+            try:
+                status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
+                entry['cancellation_response'] = status
+            except urllib.error.HTTPError as error:
+                if error.code != 409:
+                    raise
+                entry['cancellation_response'] = 409
+        path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'runs_seen': len(result['runs']), 'selected': [x for x in result['runs'] if x['selected']],
+                      'unselected_counts_are_not_zero_execution_claims': True}))
+
+
+if __name__ == '__main__':
+    main()
