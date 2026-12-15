@@ -36,7 +36,7 @@ program receipt_top_tangent_probe
   use mod_reference_richards_legacy_binding,only:headcalc
   use mod_reference_richards_workspace,only:reference_richards_workspace_t, &
        poison_reference_workspace,release_reference_workspace
-  use mod_a23bu_worker_execution_context,only:a23bu_worker_context_t
+  use mod_a23bu_worker_execution_context,only:a23bu_worker_context_t,a23bu_reset_attempt_control
   use variables,only:swbotb,h,hm1,theta,thetm1,hbot,qtop,qbot,fldecdt
   implicit none
   type(top_receipt_t),target::provider
@@ -57,6 +57,9 @@ program receipt_top_tangent_probe
      swbotb=5;h=-100d0;hm1=h;theta=0.30d0;thetm1=theta;hbot=-100d0
      qtop=-1d0;qbot=-1d0;fldecdt=.false.
      provider%mode=mode;before=observations
+     ! Raw HeadCalc's caller owns this existing attempt-control boundary.
+     ! The public typed solve already performs it; do the same in this driver.
+     call a23bu_reset_attempt_control(worker)
      worker%diagnostics%linear_solves=0
      call headcalc(worker=worker,fsi_workspace=workspace,evaluation_context=evaluation,numerical_config=numerical)
      if(observations<=before)error stop 'No actual legacy head observation'
