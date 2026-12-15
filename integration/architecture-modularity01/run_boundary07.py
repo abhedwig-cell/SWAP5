@@ -14,7 +14,7 @@ R=Path(__file__).resolve().parents[2]
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--cases',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=('O0','O2'),required=True);p.add_argument('--bottom',type=int,choices=(2,7),required=True);p.add_argument('--route',choices=('reference','typed'),required=True);p.add_argument('--typed-reuse-record',type=Path);p.add_argument('--interface',choices=('typed-original-candidate-v1','typed-original-continuous-mvg-v1'),default='typed-original-candidate-v1');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--cases',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--opt',choices=('O0','O2'),required=True);p.add_argument('--bottom',type=int,choices=(2,6,7),required=True);p.add_argument('--route',choices=('reference','typed'),required=True);p.add_argument('--typed-reuse-record',type=Path);p.add_argument('--interface',choices=('typed-original-candidate-v1','typed-original-continuous-mvg-v1'),default='typed-original-candidate-v1');a=p.parse_args()
     out=a.output.resolve();out.mkdir(exist_ok=True);work=a.cache.parent;case=a.cases/('bottom'+str(a.bottom));reference=a.cache/'provider'
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
