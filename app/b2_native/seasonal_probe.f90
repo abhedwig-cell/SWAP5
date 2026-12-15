@@ -45,7 +45,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg
+ character(40)::arg,cache_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -142,6 +142,8 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
  endif
  if(trim(arg)=='continuous-fog')atmosphere%air_q=.004d0
+ call get_command_argument(3,cache_arg)
+ if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)

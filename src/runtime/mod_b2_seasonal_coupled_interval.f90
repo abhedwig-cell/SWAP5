@@ -30,7 +30,7 @@ module mod_b2_seasonal_coupled_interval
  implicit none
  private
  type,public::b2_seasonal_numerics_t
-  logical::prepared_heat=.true.
+  logical::prepared_heat=.true.,cache_heat_origin=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -114,6 +114,7 @@ contains
   type(b2_phase_canopy_result_t)::canopy
   type(b2_phase_coordinate_t)::canopy_coordinate
   type(b2_ground_heat_probe_t)::heat
+  type(b2_winter_heat_origin_t)::heat_origin
   type(b2_winter_heat_result_t)::stageheat
   type(soil_energy08_request_t)::hr
   real(real64),allocatable,target::sink(:)
@@ -128,6 +129,7 @@ contains
   integer::n,it,st,i
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready
   result=b2_seasonal_result_t()
+  call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
   if(atmosphere%dew_model==1.or.atmosphere%air_condensate_export)bound_atmosphere%air_phase_parameters=parameters%pool
   if(parameters%extended_soil_phase_domain)then
@@ -441,11 +443,21 @@ contains
    soil_r=seconds/(hr%contact(1)*1d4)
    hr%contact(1)=seconds/(1d4*(soil_r+available%resistance_m2_k_w))
    call cpu_time(clock_start)
+   if(parameters%numerical%cache_heat_origin)then
+    if(parameters%extended_soil_phase_domain)then
+     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
+      parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],origin_cache=heat_origin)
+    else
+     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
+      parameters%numerical%prepared_heat,origin_cache=heat_origin)
+    endif
+   else
    if(parameters%extended_soil_phase_domain)then
     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
      [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c])
    else
     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat)
+   endif
    endif
    call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
    if(present(diagnostics_unit))then

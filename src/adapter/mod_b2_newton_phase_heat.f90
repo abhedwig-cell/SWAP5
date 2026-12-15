@@ -22,7 +22,7 @@ module mod_b2_newton_phase_heat
  end type
  public::trial_b2_newton_phase_heat
 contains
- subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled,branch_aware)
+ subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled,branch_aware,prepared_prior)
   type(profile_gas62_context_t),intent(in)::context
   type(profile_gas62_state_t),intent(in)::prior
   type(profile_gas62_forcing_t),intent(in)::forcing
@@ -30,6 +30,7 @@ contains
   type(b2_newton_heat_result_t),intent(out)::out
   logical,intent(in),optional::prepared_enabled
   logical,intent(in),optional::branch_aware
+  type(profile_gas62_prepared_prior_t),intent(in),optional::prepared_prior
   type(phase_energy13_request_t)::q,localq,candidate_q
   type(phase_energy13_result_t)::ledger,localledger,candidate_ledger
   type(soil_phase_binding56_result_t)::binding,candidate_binding
@@ -52,7 +53,11 @@ contains
   if(present(branch_aware))use_branch=branch_aware
   if(use_prepared)then
    allocate(prepared)
-   call prepare_profile_gas62_temperature_trial(context,prior,forcing,prepared,k)
+   if(present(prepared_prior))then
+    call prepare_profile_gas62_temperature_trial(context,prior,forcing,prepared,k,prior=prepared_prior)
+   else
+    call prepare_profile_gas62_temperature_trial(context,prior,forcing,prepared,k)
+   endif
    out%native_status=k
    if(k/=PG62_OK)then
     out%status=B2_NH_NATIVE;return

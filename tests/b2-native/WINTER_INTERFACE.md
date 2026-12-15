@@ -258,3 +258,6 @@ The seasonal PW31 compositor explicitly binds the additive native
 `instantaneous_overflow` Point81 profile. See [the hard-cap contract](INSTANTANEOUS_POOL_OVERFLOW.md)
 for units, Jacobian, unchanged default paths and native runoff/enthalpy proofs.
 The standalone restart fingerprint and output mode bind this physical route.
+
+
+The optional [native heat origin cache](WINTER_HEAT_ORIGIN.md) reuses only immutable within-interval PG62 context/prior/SF0 data. It changes no physical inventory or solver tolerance.
