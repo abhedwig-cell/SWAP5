@@ -25,7 +25,8 @@ unchanged to sparse vegetation.
 
 The request supplies the bulk node height. For the retained Lhomme source-plane
 choice it is `(2/3+.123)*h`. `ra` includes **both** source-node→canopy-top and
-canopy-top→reference resistance; `rf` integrates ground scalar roughness→node.
+canopy-top→reference resistance. Reference `rf` integrates ground scalar
+roughness→node; the separate opt-in ground-layer variant is specified below.
 Thus `ra` stays positive when the reference is exactly at canopy top. This is a
 declared single-source reduction, not a resolved within-canopy air-temperature
 profile or a litter/leaf/wood heat-storage model. Leaf boundary resistance uses
@@ -39,7 +40,7 @@ bulk Richardson number. This combination is a scientific extension of the
 moderate-stability HF evaluation, not an observational validation of every
 stable forest state. Results expose reference zeta, beta, stability residual,
 and `outside_hf_range` for zeta outside [-2,1] or beta outside [.2,.5]. These
-ranges are diagnostics, not tuned success thresholds. Extreme nonfinite
+ranges are diagnostics in the reference mode, not tuned success thresholds. Extreme nonfinite
 exponential profiles fail explicitly rather than being clipped to a finite flux.
 
 Each shared-surface Newton evaluation solves inverse Obukhov length consistently
@@ -50,6 +51,63 @@ does not convert it a second time or change the common caloric donor convention.
 Atmospheric and surface mass/energy equations and the conditional-demand
 calculations use the same newly computed resistances. No counterfactual demand
 is counted as an extra physical flux.
+
+The dimensional conversion is explicit: the kinematic virtual-temperature flux
+is `Fv=(Tv_node-Tv_ref)/ra`, and `theta_v_star=-Fv/u_star`. Consequently
+`inverse_L=-k*g*Fv/(Tv_ref*u_star**3)`, consistent with the paper's A29–A30.
+The earlier `u_star**2*ra` implementation was dimensionally incorrect and its
+outputs are historical negative controls, not evidence for the corrected law.
+Both numerical providers now require the original inverse-L residual tolerance;
+a successful constitutive evaluation after an unconverged iteration is refused.
+
+## Explicit opt-in ground-layer and bounded-beta model
+
+**Current experimental implementation; no regional admission.**
+`bonan_ground_and_beta=.false.` retains the corrected-u3 reference. Setting it
+true selects the following separate physical model, with the old model still
+available for comparison. No ET or meteorological parameter was fitted.
+
+The caller supplies `ground_air_layer_reference_m`, `beta_lower=.2` and
+`beta_upper=.5`. The source contract fixes those beta bounds; other values are
+refused under this model flag. The declared model air-layer reference is 0.25 m
+for forest (the center of the paper's 0.5 m grid) and 0.05 m for grass, annual
+crops, shrub and wetland (the 0.1 m grid). These are model geometry choices,
+not extra observed/reanalysis levels. The actual matching height is
+`z1=min(ground_air_layer_reference_m,source_height_m)`; an active canopy with
+`z1<=ground_z0m_m` is refused without raising the canopy or source height.
+
+Ground resistance is the **series sum** of the neutral near-ground log layer
+in [Bonan et al. (2018), Eq.27](https://gmd.copernicus.org/articles/11/1467/2018/gmd-11-1467-2018.pdf#page=7),
+`log(z1/z0m)*log(z1/z0h)/(k**2*u(z1))`, and the within-canopy Eq.26 integral
+from `z1` to the actual source node. The latter no longer starts at `z0h` in
+this mode, avoiding double counting. Native Eq.21 supplies `u(z1)`.
+Ground roughness remains explicit (0.01/0.001 m in the current cases).
+
+The model applies the published Sect.5/A24 beta range. For very sparse canopies,
+the actual lower bound is `min(beta_lower,beta_neutral)` to preserve neutral
+continuity. **That sparse lower extension is experimental**, not literal
+published field validation. The existing finite-height sparse matching
+generalization and Beljaars–Holtslag stable gradients remain as described above.
+The paper's 0.1 m/s wind floor and 500 s/m resistance limit are **not adopted**;
+the unmodified native wind and finite resistances are used. Thus this variant is
+not asserted to reproduce every pragmatic limit of the published CLM-ml model.
+BLH/reference height, phase calorics and vapor donor conventions are unchanged.
+
+Native results expose `ground_layer_height_m`, `ground_layer_wind_m_s`,
+`ground_log_resistance`, `ground_canopy_resistance`, `beta_unbounded`,
+`beta_was_bounded` and `sparse_beta_extension`. Bare surfaces retain their
+separate original MOS geometry and accept unused layer-reference zero.
+Application Phase-V2 inputs carry the three explicit parameters and bind the
+model flag and values into the physical state configuration; Phase-V1 remains
+the corrected-u3 reference. Snow/pond enthalpy continues to be owned by PW31;
+this option does not invent a snow-height or observed-canopy profile correction.
+
+`python tests/b2-native/bonan_ground_run.py <registered-output> --opt O0|O2`
+freezes a content-addressed native compile closure. The contract checks Eq.27,
+an independent Simpson integral of Eq.25, the series sum and source-height
+endpoint, both beta limits, sparse neutral continuity, unchanged bare MOS,
+short-geometry refusal and the deliberate absence of wind/resistance floors.
+These are executable model/interface checks, not observation agreement.
 
 Exactly bare requests use zero LAI/cover/height/capacity/storage. Leaf energy
 equations become inactive-node constraints; no fake minimum vegetation is added.

@@ -5,7 +5,9 @@
 ! This is an explicit single-source reduction of a multilayer closure. Sparse
 ! displacement follows A32; the RSL matching coefficients below match the actual
 ! sparse mixing length continuously at h (rather than assuming h-d=beta**2 Lc).
-! No wind floor, stability clipping, BLH clipping or imposed minimum LAI is used.
+! Default u3 reference has no beta limiter. The explicit Bonan variant adds
+! published beta bounds and the Eq27 ground log layer; no wind/resistance/BLH
+! floor, minimum LAI, fitted parameter or reference-height lowering is used.
 module mod_b2_atmospheric_transfer
  use iso_fortran_env,only:real64
  use ieee_arithmetic,only:ieee_is_finite
@@ -15,18 +17,23 @@ module mod_b2_atmospheric_transfer
  real(real64),parameter::vk=.4d0,gravity=9.80665d0,virtual_coefficient=.609133d0
  type,public::b2_transfer_parameters_t
   logical::canopy_active=.true.
+  logical::bonan_ground_and_beta=.false.
   real(real64)::height_m=0,reference_height_m=0,source_height_m=0,wind_m_s=0
   real(real64)::lai=0,stem_area_index=0,leaf_width_m=0,leaf_drag=.25d0,beta_neutral_max=.35d0
   real(real64)::ground_z0m_m=.01d0,ground_z0h_m=.001d0,blh_m=0
+  real(real64)::ground_air_layer_reference_m=0,beta_lower=.2d0,beta_upper=.5d0
  end type
  type,public::b2_transfer_result_t
   integer::status=B2_TRANSFER_INPUT,iterations=0
   logical::produced=.false.,extended_stable=.false.
   logical::outside_hf_range=.false.,reference_within_blh=.false.
+  logical::bonan_ground_layer_active=.false.,beta_was_bounded=.false.,sparse_beta_extension=.false.
   real(real64)::ra=0,rb=0,rf=0,ustar=0,inv_obukhov_m=0,beta=0,displacement_m=0,schmidt=0
   real(real64)::source_height_m=0,reference_height_m=0,stability_residual=0
   real(real64)::above_scalar_resistance=0,inside_scalar_resistance=0,canopy_top_wind_m_s=0
   real(real64)::reference_zeta=0,blh_m=0
+  real(real64)::beta_unbounded=0,ground_layer_height_m=0,ground_layer_wind_m_s=0
+  real(real64)::ground_log_resistance=0,ground_canopy_resistance=0
  end type
  public::trial_b2_atmospheric_transfer,trial_b2_atmospheric_transfer_reference
 contains
@@ -75,7 +82,7 @@ contains
   type(b2_transfer_result_t),intent(out)::y
   logical,intent(out)::ok
   logical,intent(in)::reference
-  real(real64)::lc,bn,c_beta,lo,hi,b,hd,lm,length,sc,c1m,c1c,im,ic,eta,utop,alpha,den,zeta,pm,dp,fb,next_b,aquad
+  real(real64)::lc,bn,c_beta,lo,hi,b,hd,lm,length,sc,c1m,c1c,im,ic,eta,utop,alpha,den,zeta,pm,dp,fb,next_b,aquad,z1,u1
   integer::j
   y=b2_transfer_result_t();ok=.false.;y%inv_obukhov_m=inv_l
   y%reference_height_m=p%reference_height_m
@@ -131,6 +138,14 @@ contains
     enddo
     if(j>48)return
    endif
+   y%beta_unbounded=b
+   if(p%bonan_ground_and_beta)then
+    ! Bonan2018 Sect5/A24 range. min(lower,betaN) preserves the sparse
+    ! neutral limit; this lower extension is EXPERIMENTAL, not field-validated.
+    b=max(min(p%beta_lower,bn),min(p%beta_upper,b))
+    y%beta_was_bounded=b/=y%beta_unbounded
+    y%sparse_beta_extension=bn<p%beta_lower
+   endif
    lm=2*b**3*lc;length=lm/b
    hd=b**2*lc*(1-exp(-p%leaf_drag*(p%lai+p%stem_area_index)/b**2))
    sc=(1-bn/p%beta_neutral_max)+bn/p%beta_neutral_max*(.5d0+.3d0*tanh(2*lc*inv_l))
@@ -146,7 +161,21 @@ contains
    y%above_scalar_resistance=ic/(vk*y%ustar)
    y%inside_scalar_resistance=sc/(b*y%ustar)*(exp((p%height_m-p%source_height_m)/length)-1)
    y%ra=y%above_scalar_resistance+y%inside_scalar_resistance
-   y%rf=sc/(b*y%ustar)*(exp(eta)-exp((p%height_m-p%source_height_m)/length))
+   if(p%bonan_ground_and_beta)then
+    ! Eq27 neutral ground log layer, followed by Eq26 z1 -> actual source.
+    ! z1 is a caller-declared MODEL air-layer height, not invented forcing.
+    z1=min(p%ground_air_layer_reference_m,p%source_height_m)
+    if(z1<=p%ground_z0m_m)return
+    u1=utop*exp((z1-p%height_m)/length)
+    if(.not.ieee_is_finite(u1).or.u1<=0)return
+    y%ground_log_resistance=log(z1/p%ground_z0m_m)*log(z1/p%ground_z0h_m)/(vk**2*u1)
+    y%ground_canopy_resistance=sc/(b*y%ustar)*(exp((p%height_m-z1)/length)- &
+     exp((p%height_m-p%source_height_m)/length))
+    y%rf=y%ground_log_resistance+y%ground_canopy_resistance
+    y%bonan_ground_layer_active=.true.;y%ground_layer_height_m=z1;y%ground_layer_wind_m_s=u1
+   else
+    y%rf=sc/(b*y%ustar)*(exp(eta)-exp((p%height_m-p%source_height_m)/length))
+   endif
    alpha=p%height_m/length
    den=1-exp(-alpha/2)
    if(alpha<1d-7)den=alpha/2*(1-alpha/4+alpha**2/24)
@@ -188,14 +217,20 @@ contains
   y=b2_transfer_result_t()
   if(.not.all(ieee_is_finite([p%height_m,p%reference_height_m,p%source_height_m,p%wind_m_s,p%lai, &
    p%stem_area_index,p%leaf_width_m,p%leaf_drag,p%beta_neutral_max,p%ground_z0m_m,p%ground_z0h_m, &
-   p%blh_m,theta_ref_c,theta_node_c,qref,qnode])))return
+   p%blh_m,p%ground_air_layer_reference_m,p%beta_lower,p%beta_upper,theta_ref_c,theta_node_c,qref,qnode])))return
   if(p%wind_m_s<=0.or.p%ground_z0h_m<=0.or.p%ground_z0m_m<=p%ground_z0h_m)return
   if(theta_ref_c<=-273.or.theta_node_c<=-273.or.min(qref,qnode)<0.or.max(qref,qnode)>.1d0)return
+  if(p%bonan_ground_and_beta)then
+   if(p%beta_lower/=.2d0.or.p%beta_upper/=.5d0)return
+  endif
   if(p%canopy_active)then
    if(p%height_m<=p%ground_z0h_m.or.p%reference_height_m<p%height_m)return
    if(p%source_height_m<=p%ground_z0h_m.or.p%source_height_m>=p%height_m)return
    if(p%lai<=0.or.p%stem_area_index<0.or.p%leaf_width_m<=0.or.p%leaf_drag<=0)return
    if(p%beta_neutral_max<=0.or.p%beta_neutral_max>=1)return
+   if(p%bonan_ground_and_beta)then
+    if(min(p%ground_air_layer_reference_m,p%source_height_m)<=p%ground_z0m_m)return
+   endif
   else
    if(p%height_m/=0.or.p%lai/=0.or.p%stem_area_index/=0)return
    if(p%reference_height_m<=p%ground_z0m_m)return
