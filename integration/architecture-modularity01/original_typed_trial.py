@@ -58,7 +58,7 @@ def main():
     try:
         original = (provider / 'swap-selected/soilwater.f90').read_bytes()
         text = original.decode('cp1252').replace('\r\n', '\n')
-        assert text.count('module MOD_SoilWater\n') == 1
+        assert len(re.findall(r'(?mi)^module MOD_SoilWater[ \t]*$', text)) == 1
         calls = list(re.finditer(r'(?mi)^([ \t]*)call[ \t]+headcalc[ \t]*(?:\(\))?[ \t]*$', text))
         assert len(calls) == 1
         text = re.sub(r'(?mi)^([ \t]*)call[ \t]+headcalc[ \t]*(?:\(\))?[ \t]*$',
