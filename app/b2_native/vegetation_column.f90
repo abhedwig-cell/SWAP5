@@ -78,9 +78,9 @@ program b2_vegetation_column
  real(real64)::maxstep,seconds,end_s,expected_start,delta,s0,tc0,spev,saev,solid,old_time
  real(real64)::component_le(3),root_gas_j_m2
  real(real64),parameter::cg=.001212d0,cw=4.18d0
- integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
+ integer::air_export_flag,n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
  integer(int64)::before
- logical::ok,restarting,phase_v2,phase_v3
+ logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode
  character(160)::configuration_words
@@ -253,7 +253,8 @@ program b2_vegetation_column
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- phase_v3=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
+ phase_v4=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V4'
+ phase_v3=phase_v4.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
  phase_v2=phase_v3.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'
  if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
  atmosphere%transfer_parameters%bonan_ground_and_beta=phase_v2
@@ -277,6 +278,15 @@ program b2_vegetation_column
   if(season%soil_phase_tmin_c< -50.or.season%soil_phase_tmin_c>=0.or. &
    season%soil_phase_tmax_c<=0.or.season%soil_phase_tmax_c>65)error stop 'unsupported explicit soil phase domain'
   season%extended_soil_phase_domain=.true.
+ endif
+ if(phase_v4)then
+  read(unit,*,iostat=ios)atmosphere%saturation_model,air_export_flag,atmosphere%dew_model
+  if(ios/=0)error stop 'explicit saturation/export/dew parameters unavailable'
+  if(atmosphere%saturation_model<0.or.atmosphere%saturation_model>2.or. &
+   air_export_flag<0.or.air_export_flag>1.or.atmosphere%dew_model<0.or.atmosphere%dew_model>1) &
+   error stop 'unsupported saturation/export/dew enum'
+  if(air_export_flag==1.and.atmosphere%saturation_model/=2)error stop 'air condensate export requires equilibrium saturation'
+  atmosphere%air_condensate_export=air_export_flag==1
  endif
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
@@ -302,6 +312,12 @@ program b2_vegetation_column
   configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%soil_phase_tmin_c, &
    season%soil_phase_tmax_c],[0_int8])))
  endif
+ if(phase_v4)then
+  configuration_words='B2-VEGETATION-SATURATION-EXPORT-DEW-V4'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([atmosphere%saturation_model, &
+   air_export_flag,atmosphere%dew_model],[0_int8])))
+ endif
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
   call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
@@ -311,6 +327,9 @@ program b2_vegetation_column
  if(stop_after_seconds>0.and.stop_after_seconds<=state%time_seconds)error stop 'checkpoint bound must follow accepted state'
  open(newunit=parameter_unit,file=trim(out)//'/thermal_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(thermal_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/saturation_dew_mode.txt',status='new',action='write')
+ write(parameter_unit,'(*(g0,:,","))')atmosphere%saturation_model,merge(1,0,atmosphere%air_condensate_export),atmosphere%dew_model
+ close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/transfer_model.txt',status='new',action='write')
  if(phase_v2)then
   write(parameter_unit,'(a)')'BONAN_GROUND_BOUNDED_BETA_V2_EXPERIMENTAL'
@@ -464,6 +483,7 @@ program b2_vegetation_column
     if(seconds/2<5)then
      write(*,*)'INCOMPLETE',label,state%time_seconds,result%status,seconds
      write(*,*)'INCOMPLETE_SURFACE_NUMERICS',result%surface%solver_reason,result%surface%solver_iterations
+     write(*,*)'INCOMPLETE_SURFACE_ONE_SIDED_COLUMNS',result%surface%solver_one_sided_columns
      write(*,*)'INCOMPLETE_SURFACE_LAST_X',result%surface%solver_last_x
      write(*,*)'INCOMPLETE_SURFACE_LAST_RESIDUAL',result%surface%solver_last_residual
      write(*,*)'INCOMPLETE_SURFACE_LAST_STEP',result%surface%solver_last_step

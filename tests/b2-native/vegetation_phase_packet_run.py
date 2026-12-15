@@ -7,7 +7,7 @@ def run(build, population, out):
  b=json.loads((build/'BUILD_VEGETATION.json').read_text()); exe=Path(b['executable'])
  assert hashlib.sha256(exe.read_bytes()).hexdigest()==b['executable_sha256']
  c=next(c for c in json.loads(population.read_text())['cells'] if c['cell_id']=='lemvig_4204_3695')
- p=c['native_input_paths']; original=Path(p['phase.in']).read_text(); assert original.splitlines()[0]=='SWAP5_B2_SEASONAL_PHASE_V3'
+ p=c['native_input_paths']; original=Path(p['phase.in']).read_text(); assert original.splitlines()[0] in ('SWAP5_B2_SEASONAL_PHASE_V3','SWAP5_B2_SEASONAL_PHASE_V4')
  results={}
  def trial(name, phase, restart='-', success=False, stop=3600):
   target=out/name; target.mkdir(); packet=target/'phase.in'; packet.write_text(phase)
@@ -19,13 +19,22 @@ def run(build, population, out):
   return target
  accepted=trial('actual-source-prefix',original,success=True)
  assert 'CHECKPOINTED_PREFIX' in (accepted/'run_status.txt').read_text()
- rows=original.splitlines()
+ rows=original.splitlines(); bounds_index=-2 if rows[0].endswith('_V4') else -1
+ def with_bounds(bounds):
+  modified=rows.copy();modified[bounds_index]=bounds;return '\n'.join(modified)+'\n'
  for name,bounds in [('invalid-cold','-51 50'),('invalid-order','0 50'),('nonfinite','NaN 50')]:
-  trial(name,'\n'.join(rows[:-1]+[bounds])+'\n')
+  trial(name,with_bounds(bounds))
  trial('extra-word',original+'unexpected\n')
  # Both domains are valid, but the changed physical domain cannot consume this checkpoint.
- changed='\n'.join(rows[:-1]+['-49 50'])+'\n'
+ changed=with_bounds('-49 50')
  trial('changed-domain-restart',changed,accepted/'final.b2state',stop=7200)
+ if rows[0].endswith('_V4'):
+  def with_modes(modes):return '\n'.join(rows[:-1]+[modes])+'\n'
+  for name,modes in [('invalid-saturation','3 0 0'),('invalid-export','0 2 0'),('invalid-dew','0 0 2'),('export-requires-equilibrium','0 1 0')]:
+   trial(name,with_modes(modes))
+  trial('missing-mode-row','\n'.join(rows[:-1])+'\n')
+  mode=int(rows[-1].split()[0]);changed_mode=f'{(mode+1)%3} 0 0'
+  trial('changed-mode-restart',with_modes(changed_mode),accepted/'final.b2state',stop=7200)
  results['qualification']='EXPERIMENTAL_NOT_QUALIFIED'
  results['scope']='Actual first-hour native integration plus malformed/stale-domain refusal; not complete regional trajectory'
  (out/'phase_packet_receipt.json').write_text(json.dumps(results,indent=2)+'\n')
