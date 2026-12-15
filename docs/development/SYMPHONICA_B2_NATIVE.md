@@ -48,8 +48,8 @@ coupling checks. No incumbent HeadCalc scheduling is changed.
   node temperatures, sensible flux and radiation. Resistances are explicit inputs.
 - `mod_b2_coupled_interval`: experimental composition behind the existing abstract
   soil-water solver contract; native heat, actual roots and canopy/soil water are
-  trialled together. This new composition needs its own targeted execution proof;
-  source presence is not that proof.
+  trialled together. Actual 900-second HeadCalc/E08 composition passes the named
+  Windows O0/O2 tests below; no public seasonal producer is implied.
 
 ## Deliberate limits and admission
 
@@ -93,3 +93,40 @@ enthalpy/condensation contract, seasonal forcing/geometry adapters, the guarded
 public application route, unsupported winter/surface regimes, restart serialization,
 regional comparison and independent field evaluation. Keep this status until
 those acceptance decisions exist.
+
+## Measured native gate
+
+The compiled postimage is `6d31bdafd592744898e391cd526732a74e969e95`.
+Full commands, raw executable stdout and verified hashes for all six contracts
+at both optimizations are retained in
+[Windows receipts](b2-native-evidence/windows-native-receipts.json).
+The 900-second manufactured four-compartment integration converges in 19 outer
+iterations. Independently reconstructed full water residual is 3.83e-16 mm;
+native soil caloric inventory minus actual external transfers is -3.11e-15 J/cm2;
+the massless surface energy residual is -7.86e-6 W/m2. Endpoint Feddes mismatch
+is 7.83e-10 mm, conductive heat-interface mismatch 8.64e-11 W/m2. Actual EIC,
+soil evaporation and transpiration are .0137181/.0176306/.0257338 mm. O0/O2
+native output is identical on this Windows host. Repeated trials after seven
+domain/input refusals reproduce the original candidate heads exactly.
+
+These are verification fixtures, not a measured site or a timestep/spatial
+convergence study. The small residuals are accounting results; they do not imply
+scientific accuracy at that precision. The separate HeadCalc negative control
+closes water to 4.51e-17 cm but differs from endpoint Feddes extraction by
+.002972045236 cm/day, confirming why the outer coupling is necessary.
+
+| Acceptance dimension | Decision at this checkpoint |
+| --- | --- |
+| Native shared surface + actual Richards/root/heat interval | TESTED, bounded warm fixture |
+| Exact canopy mean and signed dew storage law | TESTED numerical controls; dew law not field qualified |
+| Physical retry nonmutation | TESTED exact repeat after refusals |
+| Atmospheric and native soil balances | TESTED separately; complete transported-enthalpy system OPEN |
+| Native cold restart and full public application | NOT IMPLEMENTED for this B2 composition |
+| Spatial/time convergence and regional performance | NOT QUALIFIED for this composition |
+| Snow/frost/ponding/macropore regimes | REFUSED; existing production routes preserved |
+| 669-day five-region B2, B0/B1/B2 evaluation | NOT EXECUTED; producer domain incomplete |
+| Independent observation/vegetation/GPP validation | NOT EXECUTED |
+| Scientific qualification and canonical admission | WITHHELD |
+
+The task remains active and resumable. No accepted production option, release
+tag or qualification authority is advanced by this checkpoint.
