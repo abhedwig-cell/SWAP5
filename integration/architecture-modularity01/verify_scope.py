@@ -1,5 +1,6 @@
 """Bound the new interface correction without replaying/projecting old owners."""
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9afc81500f3dfbd2bafbe328cf33843'
 INTERFACE_IMPLEMENTATION = '337b171b192b7683398f4065acad4b5d1cccefc4'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
+PUBLIC_NEW_IMPLEMENTATION = '84c40b58b09e18ca74e44687cd926eedbd85cd98'
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -39,10 +41,21 @@ NEW_WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 
 
 def git(*args):
+    # Only immutable full-SHA tree/blob reads are reusable in this process.
+    # HEAD, status, replace refs and every other live query remain fresh.
+    if (args[0] == 'show' and re.fullmatch(r'[0-9a-f]{40}:.+', args[1])) or (
+            args[:3] == ('ls-tree', '-r', '-z') and re.fullmatch(r'[0-9a-f]{40}', args[3])):
+        return immutable_read(*args)
     return subprocess.check_output(['git', *args], cwd=R)
 
 
-def tree(ref):
+@lru_cache(maxsize=256)
+def immutable_read(*args):
+    return subprocess.check_output(['git', *args], cwd=R)
+
+
+@lru_cache(maxsize=32)
+def require_commit(ref):
     # Dispatch checkouts can be shallower than the architecture ancestry.
     # Resolve only the exact pinned commit, never a moving branch/tag or a
     # shortened object name whose meaning depends on local object inventory.
@@ -51,6 +64,12 @@ def tree(ref):
                              stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if present.returncode:
         subprocess.run(['git','fetch','--filter=blob:none','--depth=1','origin',ref],cwd=R,check=True)
+
+
+def tree(ref):
+    require_commit(ref)
+    # New mutable mapping on every call: negative controls never mutate a
+    # cached reference tree or one another's candidate mapping.
     return {path.decode(): entry.decode() for row in git('ls-tree', '-r', '-z', ref).split(b'\0')
             if row for entry, path in [row.split(b'\t', 1)]}
 
@@ -125,6 +144,7 @@ def validate(now, read):
     qualified = tree(IMPLEMENTATION)
     successor = tree(INTERFACE_IMPLEMENTATION)
     public = tree(PUBLIC_BUILD_IMPLEMENTATION)
+    public_new = tree(PUBLIC_NEW_IMPLEMENTATION)
     inverse = json.loads(read(PREFIX+'PUBLIC_BUILD_INVERSE05.json'))
     assert inverse['base']==BASE and inverse['implementation']==PUBLIC_BUILD_IMPLEMENTATION
     assert set(inverse['files'])==PUBLIC_BUILD_PATHS
@@ -153,7 +173,7 @@ def validate(now, read):
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
         if path in PUBLIC_NEW_PATHS:
-            assert now[path]==public[path],('Changed normal typed build algorithm',path)
+            assert now[path]==public_new[path],('Changed normal typed build algorithm',path)
             continue
         if path in NEW_APPLICATION:
             assert now[path] == successor[path], ('Changed optional original receipt adapter', path)

@@ -33,7 +33,7 @@ def require_project(project, interface, budget_retry):
         raise ValueError('Typed original interface requires the existing strict linear-pond numerical policy')
     config = inspect(project.input_directory)
     selected = config['selectors']
-    if (config['boundary']['SWBOTB'] != 6 or any(selected[k] != 0 for k in
+    if (config['boundary']['SWBOTB'] not in (2,6) or any(selected[k] != 0 for k in
             ('SWMACRO','SWKIMPL','SWSOPHY','SWSNOW','SWHYST')) or selected['SWHEA'] not in (0,1)):
         raise ValueError('Typed original interface outside the initial qualified physical owner boundary')
     text = (Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')

@@ -18,10 +18,10 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
-    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121))
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06'),default='codex/architecture-closure02')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07'),default='codex/architecture-closure02')
     p.add_argument('--owned-open-pr',type=int)
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
@@ -41,9 +41,9 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        if branch=='codex/architecture-private-owner06':
+        if branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07'):
             assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
-            subprocess.run(['git','merge-base','--is-ancestor','b29085df7edbdee01d220478856029b28379fbe5',a.head],cwd=R,check=True)
+            subprocess.run(['git','merge-base','--is-ancestor',('cd5544b51e4b03c7ac0023f90d066f8d79c259e2' if branch=='codex/architecture-public-boundaries07' else 'b29085df7edbdee01d220478856029b28379fbe5'),a.head],cwd=R,check=True)
         else:
             assert branch=={2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05'}[a.owned_open_pr]
         assert a.event=='pull_request'
@@ -53,12 +53,13 @@ def main():
         assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
-        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05'}[a.owned_pr]
+        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06'}[a.owned_pr]
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6',
                     2120:'60d3463644d612c13c8ef1b36803722af3658593',
-                    2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea'}[a.owned_pr]
+                    2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea',
+                    2123:'8ea879ac00336aa86c0a974bfa110f652af7e56d'}[a.owned_pr]
         assert ownership['merged'] and ownership['merge_commit_sha']==a.head
         assert ownership['base']['ref']=='integration/f-ci-canonical'
         assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
@@ -73,11 +74,22 @@ def main():
         assert ownership is not None and a.aggregate_pr is None
     inherited = set()
     if a.inherit_qualified_tree:
-        assert a.owned_pr in (2119,2120,2121) and ownership is not None
+        assert a.owned_pr in (2119,2120,2121,2123) and ownership is not None
         def git_tree(ref):
             return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
         assert git_tree(a.head)==git_tree(ownership['head']['sha'])
-        if a.owned_pr==2121:
+        if a.owned_pr==2123:
+            recovered=json.loads((P/'CI06_RECOVERY_QUALIFIED_RECEIPT.json').read_text())
+            assert recovered['head']==ownership['head']['sha']
+            for rid in (49568115458,49568115469,49568115476):
+                assert next(x for x in recovered['runs'] if x['id']==rid)['conclusion']=='success'
+            changed=subprocess.check_output(['git','diff','--name-only','867ed55bfacb5f29f8fe7719a492003e9d7148cc',ownership['head']['sha']],cwd=R).decode().splitlines()
+            assert not any(x.startswith(('src/','app/','tests/','.github/')) for x in changed)
+            gates=json.loads((P/'CI06_NATIVE_GATE_RECEIPT.json').read_text())
+            assert gates['actual_head']=='867ed55bfacb5f29f8fe7719a492003e9d7148cc'
+            assert all(x['actual_returncode']==0 for x in gates['actual_floor_and_rollback_gates'].values())
+            receipt_name='CI06_QUALIFIED_RECEIPT.json'
+        elif a.owned_pr==2121:
             public=json.loads((P/'CI05_QUALIFIED_RECEIPT.json').read_text())
             assert public['head']==ownership['head']['sha']
             for rid in (49553363039,49553363293):
@@ -91,8 +103,8 @@ def main():
         else:
             receipt_name='CI04_QUALIFIED_RECEIPT.json' if a.owned_pr==2120 else 'CI03_QUALIFIED_RECEIPT.json'
         proof=json.loads((P/receipt_name).read_text())
-        assert proof['head']==('60d3463644d612c13c8ef1b36803722af3658593' if a.owned_pr==2121 else ownership['head']['sha'])
-        for rid in ((49539601442,49539601392) if a.owned_pr in (2120,2121) else (49535654917,49535654994)):
+        assert proof['head']==('867ed55bfacb5f29f8fe7719a492003e9d7148cc' if a.owned_pr==2123 else '60d3463644d612c13c8ef1b36803722af3658593' if a.owned_pr==2121 else ownership['head']['sha'])
+        for rid in ((49566269357,49566268877) if a.owned_pr==2123 else (49539601442,49539601392) if a.owned_pr in (2120,2121) else (49535654917,49535654994)):
             assert next(x for x in proof['runs'] if x['id']==rid)['conclusion']=='success'
         inherited={'ARCH-MOD01 explicit hydraulic isolation','F-CI58P F-SI35 postimage reconciliation and preservation'}
     query = 'actions/runs?head_sha=' + a.head + '&event='+a.event+'&per_page=100'
@@ -130,9 +142,15 @@ def main():
                 status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
                 entry['cancellation_response'] = status
             except urllib.error.HTTPError as error:
-                if error.code != 409:
+                if error.code not in (409,502,503,504):
                     raise
-                entry['cancellation_response'] = 409
+                entry['cancellation_response'] = error.code
+                if error.code != 409:
+                    # Preserve the unconfirmed upstream failure and continue
+                    # selecting this exact owned head's remaining campaigns.
+                    # A later bounded pass reconciles the actual terminal role.
+                    entry['cancellation_confirmed'] = False
+                    entry['upstream_error_body'] = error.read().decode(errors='replace')
         path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'runs_seen': len(result['runs']), 'selected': [x for x in result['runs'] if x['selected']],
                       'unselected_counts_are_not_zero_execution_claims': True}))
