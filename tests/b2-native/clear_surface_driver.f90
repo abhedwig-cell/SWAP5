@@ -73,5 +73,23 @@ program clear_surface_driver
  call trial_b2_shared_surface(r,root)
  if(.not.root%produced.or.any(root%temperature/=y%temperature).or.root%node_q/=y%node_q) &
   error stop 'clear safeguard repeated pure trial'
+ ! Actual Lemvig bare Jan11 boundary: raw Newton is small but violates the
+ ! original clear saturation gate; the competing fog candidate has C<0.
+ r%seconds=7.03125d0;r%air_c=.52367712005212752d0;r%air_q=.0037689567543566227d0
+ r%pressure_pa=103283.09375d0;r%air_density=1.3117248645032757d0;r%lw_down=245.29246527777778d0
+ r%lai=0;r%cover=0;r%storage_mm=0;r%canopy_capacity_mm=0;r%stomatal=0
+ r%canopy_phase_active=.false.;r%ground_bare_soil=.false.;r%ground_albedo=.65d0
+ r%ground_temperature_c=-3.0197830284610787d0;r%ground_vapor_capacity_mm=1.9674956702674136d0
+ r%transfer_parameters%canopy_active=.false.;r%transfer_parameters%lai=0
+ r%transfer_parameters%height_m=0;r%transfer_parameters%source_height_m=0;r%transfer_parameters%leaf_width_m=0
+ r%transfer_parameters%reference_height_m=29.469923694064757d0
+ r%transfer_parameters%wind_m_s=.24032127049641333d0;r%transfer_parameters%blh_m=68.6904296875d0
+ r%transfer_parameters%ground_air_layer_reference_m=0
+ call trial_b2_shared_surface(r,y,reduced_search_enabled=.false.)
+ if(y%produced)error stop 'bare fixture needs original regime refusal'
+ call trial_b2_shared_surface(r,y)
+ print *, 'BARE_REGIME_RESULT',y%produced,y%status,y%solver_attempt,y%solver_reason,y%temperature,y%node_q,y%condensate_air_mm,y%residual
+ if(.not.y%produced.or.y%solver_attempt<=1.or.y%condensate_air_mm/=0)error stop 'bare clear regime safeguard'
+ if(maxval(abs(y%residual))>=1d-5)error stop 'bare clear original raw gates'
  print '(a)','B2_NATIVE_CLEAR_AIR_REDUCTION=PASS'
 end program

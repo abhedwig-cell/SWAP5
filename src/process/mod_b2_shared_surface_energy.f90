@@ -709,6 +709,10 @@ contains
     if(air_branch/=2.and.x(5)/1000>node_qsat(r,base%temperature(4))+1d-8)then
      y=base;y%status=B2_ENERGY_DOMAIN;y%solver_reason=8;y%solver_iterations=it
      y%solver_last_x=x;y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature
+     ! A raw-small but supersaturated clear candidate is not an admitted root.
+     ! Search the same clear graph before enumerating the fog regime. The
+     ! original saturation check remains authoritative for every candidate.
+     if(air_branch==1.and.allow_reduced)call failed(8)
      return
     endif
     if(air_branch==2)then

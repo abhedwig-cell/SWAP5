@@ -296,3 +296,32 @@ All curve/bracket/certificate records carry explicit field names and units;
 raw dry potential is distinct from airborne condensate and its material energy.
 Actual native source replay, not this isolated fixture, establishes trajectory
 progress. Outside-HF flags remain explicit even when mathematical gates pass.
+
+## Clear-air numerical admission safeguards
+
+Actual original Bratislava grass Jan9 and absent-canopy maize Jan18 requests
+have certified roots of the clear-air graph even when the ordinary Newton route
+fails and the saturated-air candidate has negative condensate. A bounded native
+reduction first closes dry-leaf energy and vapor mass at fixed decoded node
+temperature, then brackets the actual node-energy residual. The final candidate
+is evaluated by the original full native trial and all original domain, dry
+phase, saturation, condensate-sign and raw residual gates. This is a numerical
+root-search path; it adds no fog capture, humidity clip, mass floor or physical
+parameter. A missing bracket does not establish rootlessness.
+
+The safeguard applies only to explicit closed-air branches with prescribed
+ground and canopy temperatures (or exactly absent canopy), after ordinary
+numerical failure. The original reduced-search-disabled route remains available.
+A raw-small clear candidate that still fails the original saturation guard must
+also enter numerical safeguards before switching to the fog regime. The actual
+Lemvig bare Jan11 boundary demonstrates this case: the competing saturated
+candidate has negative condensate; a native frozen-Jacobian retry certifies a
+clear C=0 root under all existing gates. Condensate is never clamped to zero.
+Focused O0/O2 controls preserve the original refusal with safeguards disabled and
+admit the unchanged native graph with safeguards enabled; see
+[clear-air regime receipts](b2-native-evidence/clear-air-regime-routing.json).
+
+These very strongly stable solutions can lie outside empirical transfer ranges.
+A converged, conservative mathematical root is not observational validation or
+physical qualification of the extreme transport regime. Actual complete coupled
+trajectories and independent whole-budget audits remain separate requirements.
