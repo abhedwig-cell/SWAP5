@@ -36,14 +36,121 @@ module mod_b2_vegetation_root_composition
   integer::waterfilm_mode=BARTHOLOMEUS_WATERFILM_REFERENCE
   real(real64)::previous_drought_factor=0d0
  end type
+ ! Prepared factors belong to ONE immutable trial hydraulic/root/temperature
+ ! environment. Private dependencies prevent callers forging/staling factors.
+ type,public::b2_root_environment_t
+  private
+  logical::ready=.false.
+  integer::n=0,k=0,oxygen_switch=0,waterfilm_mode=0,initial_branch=0
+  real(real64)::air_oxygen=0,crop(9)=0
+  real(real64),allocatable::head(:),theta(:),temperature(:),soil(:,:),root_mass(:),root_surface_mass(:)
+  real(real64),allocatable::dz(:),root_density(:)
+  real(real64),allocatable::factors(:)
+ end type
  type,public::b2_vegetation_root_diagnostics_t
   real(real64),allocatable::potential_root_sink(:),root_sink_reduction(:),oxygen_factor(:)
   real(real64)::drought_loss=0d0,oxygen_loss=0d0,frost_loss=0d0,drought_factor=0d0
   logical::source_clipped_reduction=.false.
  end type
- public::evaluate_b2_vegetation_roots
+ public::evaluate_b2_vegetation_roots,prepare_b2_root_environment
 contains
- subroutine evaluate_b2_vegetation_roots(config,hydraulic,soil_temperature_c,potential_cm_day,flux,status,oxygen_factors,diagnostics)
+ pure function crop_signature(c)result(v)
+  type(BartholomeusCropParameters),intent(in)::c
+  real(real64)::v(9)
+  v=[c%c_mroot,c%f_senes,c%q10_root,c%specific_resp_humus,c%q10_microbial, &
+   c%microbial_shape_m,c%root_shape_m,c%root_radius_m,c%max_resp_factor]
+ end function
+ pure function soil_signature(c,i)result(v)
+  type(BartholomeusImmutableDataset),intent(in)::c
+  integer,intent(in)::i
+  real(real64)::v(13)
+  associate(p=>c%soil(i))
+   v=[p%saturated_water_content,p%percent_org_mat,p%percent_sand,p%soil_density,p%depth_m, &
+    p%waterfilm_capac_term,p%waterfilm_n_minus_1,p%waterfilm_m_plus_1,p%waterfilm_alpha_per_pa, &
+    p%waterfilm_gen_n,p%diffusivity%term1,p%diffusivity%exponent,p%diffusivity%gfp100]
+  end associate
+ end function
+ logical function environment_matches(e,c,h,t)result(ok)
+  type(b2_root_environment_t),intent(in)::e
+  type(b2_vegetation_root_configuration_t),intent(in)::c
+  type(process_hydraulic_view_t),intent(in)::h
+  real(real64),intent(in)::t(:)
+  integer::i
+  ok=.false.
+  if(.not.e%ready)return
+  if(h%active_nodes/=e%n.or.c%rooted_nodes/=e%k.or.c%oxygen_switch/=e%oxygen_switch)return
+  if(.not.allocated(h%pressure_head).or..not.allocated(h%water_content))return
+  if(size(h%pressure_head)/=e%n.or.size(h%water_content)/=e%n.or.size(t)/=e%n)return
+  if(any(h%pressure_head/=e%head).or.any(h%water_content/=e%theta).or.any(t/=e%temperature))return
+  if(c%oxygen_switch==2)then
+   if(c%waterfilm_mode/=e%waterfilm_mode.or.c%atmospheric_oxygen_kg_m3/=e%air_oxygen)return
+   if(any(crop_signature(c%oxygen_crop)/=e%crop))return
+   if(.not.allocated(c%oxygen_soil%soil).or..not.allocated(c%w_root_kg_m).or..not.allocated(c%w_root_z0_kg_m3))return
+   if(size(c%oxygen_soil%soil)/=size(e%soil,2))return
+   if(size(c%w_root_kg_m)/=size(e%root_mass).or.size(c%w_root_z0_kg_m3)/=size(e%root_surface_mass))return
+   if(any(c%w_root_kg_m/=e%root_mass).or.any(c%w_root_z0_kg_m3/=e%root_surface_mass))return
+   if(c%oxygen_soil%initial_hysteresis_branch/=e%initial_branch)return
+   do i=1,size(e%soil,2)
+    if(any(soil_signature(c%oxygen_soil,i)/=e%soil(:,i)))return
+   enddo
+   if(allocated(c%dz_cm).neqv.allocated(e%dz))return
+   if(allocated(c%root_length_density_cm_cm3).neqv.allocated(e%root_density))return
+   if(allocated(e%dz))then
+    if(size(c%dz_cm)/=size(e%dz))return
+    if(any(c%dz_cm/=e%dz))return
+   endif
+   if(allocated(e%root_density))then
+    if(size(c%root_length_density_cm_cm3)/=size(e%root_density))return
+    if(any(c%root_length_density_cm_cm3/=e%root_density))return
+   endif
+  endif
+  ok=.true.
+ end function
+ subroutine prepare_b2_root_environment(config,hydraulic,soil_temperature_c,environment,status)
+  type(b2_vegetation_root_configuration_t),intent(in)::config
+  type(process_hydraulic_view_t),intent(in)::hydraulic
+  real(real64),intent(in)::soil_temperature_c(:)
+  type(b2_root_environment_t),intent(out)::environment
+  integer,intent(out)::status
+  type(bartholomeus_runtime_view_t)::oxygen_view
+  real(real64),allocatable::factors(:)
+  integer::n,k,i
+  logical::ok
+  status=B2_ROOT_INVALID;n=hydraulic%active_nodes;k=config%rooted_nodes
+  if(n<=0.or.k<0.or.k>n.or.size(soil_temperature_c)/=n)return
+  if(.not.allocated(hydraulic%pressure_head).or..not.allocated(hydraulic%water_content))return
+  if(size(hydraulic%pressure_head)/=n.or.size(hydraulic%water_content)/=n)return
+  if(any(.not.ieee_is_finite(hydraulic%pressure_head)).or.any(.not.ieee_is_finite(hydraulic%water_content)))return
+  if(any(.not.ieee_is_finite(soil_temperature_c)).or.any(soil_temperature_c<=-273))return
+  if(any(hydraulic%water_content<0).or.any(hydraulic%water_content>1))return
+  if(config%oxygen_switch<0.or.config%oxygen_switch>2)return
+  environment%n=n;environment%k=k;environment%oxygen_switch=config%oxygen_switch
+  environment%head=hydraulic%pressure_head;environment%theta=hydraulic%water_content
+  environment%temperature=soil_temperature_c;environment%factors=spread(1d0,1,n)
+  if(config%oxygen_switch==2)then
+   if(.not.allocated(config%w_root_kg_m).or..not.allocated(config%w_root_z0_kg_m3))return
+   if(size(config%w_root_kg_m)/=k.or.size(config%w_root_z0_kg_m3)/=k)return
+   if(.not.allocated(config%oxygen_soil%soil))return
+   oxygen_view%rooted_nodes=k;oxygen_view%pressure_head_cm=hydraulic%pressure_head(:k)
+   oxygen_view%water_content=hydraulic%water_content(:k)
+   oxygen_view%soil_temperature_k=soil_temperature_c(:k)+273.0_real64
+   call evaluate_bartholomeus_factors_from_state(oxygen_view,config%oxygen_soil,config%oxygen_crop, &
+    config%w_root_kg_m,config%w_root_z0_kg_m3,config%atmospheric_oxygen_kg_m3,config%waterfilm_mode,factors,ok)
+   status=B2_ROOT_PHYSICS;if(.not.ok)return
+   environment%factors(:k)=factors;environment%waterfilm_mode=config%waterfilm_mode
+   environment%air_oxygen=config%atmospheric_oxygen_kg_m3;environment%crop=crop_signature(config%oxygen_crop)
+   environment%initial_branch=config%oxygen_soil%initial_hysteresis_branch
+   allocate(environment%soil(13,size(config%oxygen_soil%soil)))
+   do i=1,size(config%oxygen_soil%soil)
+    environment%soil(:,i)=soil_signature(config%oxygen_soil,i)
+   enddo
+   environment%root_mass=config%w_root_kg_m;environment%root_surface_mass=config%w_root_z0_kg_m3
+   if(allocated(config%dz_cm))environment%dz=config%dz_cm
+   if(allocated(config%root_length_density_cm_cm3))environment%root_density=config%root_length_density_cm_cm3
+  endif
+  environment%ready=.true.;status=B2_ROOT_OK
+ end subroutine
+ subroutine evaluate_b2_vegetation_roots(config,hydraulic,soil_temperature_c,potential_cm_day,flux,status,oxygen_factors,diagnostics,environment)
   type(b2_vegetation_root_configuration_t),intent(in)::config
   type(process_hydraulic_view_t),intent(in)::hydraulic
   real(real64),intent(in)::soil_temperature_c(:),potential_cm_day
@@ -51,6 +158,7 @@ contains
   integer,intent(out)::status
   real(real64),allocatable,optional,intent(out)::oxygen_factors(:)
   type(b2_vegetation_root_diagnostics_t),optional,intent(out)::diagnostics
+  type(b2_root_environment_t),optional,intent(in)::environment
   type(root_water_uptake_request_t)::request
   type(root_water_uptake_diagnostics_t)::diagnostic
   type(micro_de_willigen_result_t)::result
@@ -98,7 +206,11 @@ contains
   ! Pinned original RootExtraction_MICRO calls do_RWU_micro with alpwet;
   ! a post-hoc multiplication of the resulting sink changes the physics.
   allocate(stress(n));stress=1
-  if(config%oxygen_switch==2)then
+  if(present(environment))then
+   status=B2_ROOT_INVALID
+   if(.not.environment_matches(environment,config,hydraulic,soil_temperature_c))return
+   stress=environment%factors
+  else if(config%oxygen_switch==2)then
    status=B2_ROOT_INVALID
    if(.not.allocated(config%w_root_kg_m).or..not.allocated(config%w_root_z0_kg_m3))return
    if(size(config%w_root_kg_m)/=k.or.size(config%w_root_z0_kg_m3)/=k)return

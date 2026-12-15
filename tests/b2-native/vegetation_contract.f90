@@ -20,7 +20,11 @@ program vegetation_contract
  use mod_b2_micro_root_packet
  use mod_b110_default_mvg_provider
  implicit none
- type(b2_vegetation_root_configuration_t)::c
+ type(b2_vegetation_root_configuration_t)::c,c_saved
+ type(b2_root_environment_t)::environment,unprepared
+ type(b2_vegetation_root_diagnostics_t)::d_reference,d_prepared
+ real(real64)::potentials(3)=[0d0,.01d0,.3d0]
+ integer::trial
  type(process_hydraulic_view_t)::h
  type(root_water_uptake_flux_result_t)::f,f2
  type(micro_de_willigen_result_t)::expected
@@ -95,6 +99,44 @@ program vegetation_contract
  if(expected%status/=MICRO_DW_OK)error stop 7
  if(any(f%root_extraction_sink/=expected%root_extraction_sink))error stop 8
  print *, 'OXYGEN_FACTORS ',factors,' UPTAKE ',f%actual_uptake_total
+ ! Cache only the native environment-dependent oxygen law. Uptake remains a
+ ! fresh potential-dependent native call; exact stale dependencies are refused.
+ h%water_content=.3d0
+ call prepare_b2_root_environment(c,h,t,environment,s)
+ if(s/=B2_ROOT_OK)error stop 60
+ do trial=1,size(potentials)
+  call evaluate_b2_vegetation_roots(c,h,t,potentials(trial),f,s,diagnostics=d_reference)
+  if(s/=B2_ROOT_OK)error stop 61
+  call evaluate_b2_vegetation_roots(c,h,t,potentials(trial),f2,s,diagnostics=d_prepared,environment=environment)
+  if(s/=B2_ROOT_OK.or.any(f%root_extraction_sink/=f2%root_extraction_sink))error stop 62
+  if(any(d_reference%oxygen_factor/=d_prepared%oxygen_factor))error stop 63
+  if(d_reference%drought_loss/=d_prepared%drought_loss.or.d_reference%oxygen_loss/=d_prepared%oxygen_loss)error stop 64
+ enddo
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f2,s,environment=unprepared)
+ if(s/=B2_ROOT_INVALID.or.allocated(f2%root_extraction_sink))error stop 65
+ h%pressure_head(1)=-101
+ call stale_environment_refused()
+ h%pressure_head(1)=-100;h%water_content(1)=.31d0
+ call stale_environment_refused()
+ h%water_content=.3d0;t(1)=16
+ call stale_environment_refused()
+ t=15;c_saved=c;c%w_root_z0_kg_m3(1)=2
+ call stale_environment_refused()
+ c=c_saved;c%oxygen_crop%max_resp_factor=.9d0
+ call stale_environment_refused()
+ c=c_saved;c%oxygen_soil%soil(1)%diffusivity%term1=.02d0
+ call stale_environment_refused()
+ c=c_saved;c%atmospheric_oxygen_kg_m3=.27d0
+ call stale_environment_refused()
+ c=c_saved;c%waterfilm_mode=-77
+ call stale_environment_refused()
+ c=c_saved;c%root_length_density_cm_cm3(1)=.6d0
+ call stale_environment_refused()
+ c=c_saved;c%dz_cm(1)=11
+ call stale_environment_refused()
+ c=c_saved;h%water_content=.4d0
+ print '(a)','B2_PREPARED_ROOT_ENVIRONMENT_PARITY_AND_STALE_REFUSAL=PASS'
+
  c%frost_switch=1
  call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
  if(s/=B2_ROOT_UNSUPPORTED.or.allocated(f%root_extraction_sink))error stop 9
@@ -166,4 +208,9 @@ program vegetation_contract
  if(s/=B2_ROOT_OK.or.any(f%root_extraction_sink/=0d0))error stop 28
  print '(a)','B2_VEGETATION_MACRO_FROST_AND_BARE=PASS'
  print '(a)','B2_VEGETATION_COMPOSITION=PASS'
+contains
+ subroutine stale_environment_refused()
+  call evaluate_b2_vegetation_roots(c,h,t,.3d0,f2,s,environment=environment)
+  if(s/=B2_ROOT_INVALID.or.allocated(f2%root_extraction_sink))error stop 66
+ end subroutine
 end program
