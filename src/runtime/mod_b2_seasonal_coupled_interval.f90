@@ -331,6 +331,11 @@ contains
     call trial_b2_surface_phase_pool(p,winter_base%surface,gf,available)
    endif
    if(.not.available%produced)then
+    if(present(diagnostics_unit))then
+     write(diagnostics_unit,*)'SEASONAL_GROUND_POOL_FAILURE',it,available%status,available%native_status,qg
+     write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
+      gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
+    endif
     result%status=7;result%ground=available;return
    endif
    ground_t=available%candidate%water%temperature;canopy_t=canopy%phase%candidate%water%temperature
@@ -522,6 +527,13 @@ contains
      call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction)
     endif
     if(.not.bounds)then
+     if(present(diagnostics_unit))then
+      write(diagnostics_unit,*)'SEASONAL_GROUND_BOUND_FAILURE',it,ground_t,pool_temperature,pool_fraction,pool_temperature_mode
+      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
+       gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
+      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_DONORS',gf%rain_c,gf%snow_c,gf%material_liquid_c,gf%material_ice_c, &
+       gf%soil_donor_c,gf%vapor_donor_c
+     endif
      result%status=7;return
     endif
     gf%heat_j_m2=qg
