@@ -125,16 +125,21 @@ program seasonal_probe
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
   if(status/=0)error stop 'native budget binding'
  endif
- if(trim(arg)=='continuous')then
+ if(trim(arg)=='continuous'.or.trim(arg)=='continuous-fog')then
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
  endif
+ if(trim(arg)=='continuous-fog')atmosphere%air_q=.004d0
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
  result%heat%status,result%ground%status,result%canopy%status,result%surface%status
+ print *, 'PHASE_STREAMS',result%surface%dry_condensation_mm,result%surface%condensate_air_mm
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='continuous-fog')then
+  if(result%surface%dry_condensation_mm<=0.or.result%surface%condensate_air_mm<=0)error stop 'nondegenerate native phase streams missing'
+ endif
  ! Every returned component must stage, including absent canopy's empty E13.
  canopy_base_state=winter;canopy_base_state%surface=canopy0
  seed%produced=result%heat%produced;seed%liquid_theta=result%heat%liquid_theta;seed%ice_theta=result%heat%ice_theta
