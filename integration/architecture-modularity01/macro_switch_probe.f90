@@ -144,6 +144,7 @@ program arch_mod01_macro_switch
   call fmr_capture_checkpoint(off_origin,off_checkpoint,ok);call require(ok,'off checkpoint')
   call backend%run_trial(off_column,off_template,off_parameters,off_origin,forcing,config,0.0_real64,dt, &
        off_checkpoint,off_result_first,off_candidate,off_diagnostics)
+  write(*,'(*(g0))')'OFF_INITIAL|STATUS=',off_result_first%status,'|ADMISSION=',off_diagnostics%admission_rejections,'|ATTEMPTS=',off_diagnostics%attempts,'|HEAD=',off_diagnostics%headcalc_calls,'|MASS=',off_result_first%mass%residual
   call require(off_result_first%completed,'first actual off trial')
   call off_candidate%snapshot(snapshot,available);call require(available,'off candidate snapshot')
   select type(t=>snapshot)
