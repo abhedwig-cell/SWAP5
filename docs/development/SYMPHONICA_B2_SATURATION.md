@@ -255,8 +255,10 @@ negative control and passes the corrected executable regression at O0/O2.
 
 ## Read-only saturated-node reduction diagnosis
 
-`trace_b2_saturated_air_reduction` currently diagnoses failed prescribed-phase
-requests without changing the production Newton path. Ground and wet canopy
+`trace_b2_saturated_air_reduction` diagnoses failed prescribed-phase
+requests. The actual Jan20 replay established native certified roots beyond a
+Newton merit barrier, so the same bounded reduction is now also a numerical
+safeguard for this reduced physical system. Ground and wet canopy
 are prescribed (or canopy is structurally bare); at fixed native air specific
 enthalpy it solves the original native dry-energy row, then inspects native
 node R4, actual dry-vapor sign, C sign and actual atmospheric transfer. No
@@ -270,5 +272,27 @@ the same native law rather than sharing a mutable caller cache.
 This diagnostic distinguishes a Newton merit barrier from a missing admissible
 physical root. A sign change or convergence of a counterfactual branch alone
 is not an acceptance certificate. Known warm/cold/mixed focused roots are
-recovered and certified at O0/O2; actual blocked-request replay is still needed
-before the reduction becomes a production numerical fallback.
+recovered and certified at O0/O2; the actual blocked Helsinki Jan20 request also has a certified native root
+for every attempted interval. The original diagnostic trajectory remains
+INCOMPLETE; only a new production replay can establish an advanced trajectory.
+
+The production safeguard runs after unsuccessful Newton/frozen-transfer
+conditioning for active-fog requests with prescribed ground and wet-canopy
+phase temperatures (or structurally bare canopy). It uses the unchanged
+native dry/node energy callbacks and bounded material-coordinate search, then
+calls the original complete native trial with recursive safeguard disabled.
+Only full residual, active-sign, saturation and PW31/E13 gates can produce a
+result. `solver_attempt=4` identifies this numerical path; disabling
+`reduced_search_enabled` retains the explicit same-law negative control.
+No physical equation, tolerance or parameter changes. Decoded phase
+coordinates respect the existing physical temperature search bounds.
+
+The focused `reduced_surface_run.py` fixture retains actual Jan20 atmospheric
+boundary values and isolates an inactive native root cell. It is not a
+reconstruction of the actual52-cell soil state. O0/O2 demonstrate the native
+merit-barrier control refusal and certified reduced solution with unchanged
+exterior mass/enthalpy, repeated-trial purity and actual transfer diagnostics.
+All curve/bracket/certificate records carry explicit field names and units;
+raw dry potential is distinct from airborne condensate and its material energy.
+Actual native source replay, not this isolated fixture, establishes trajectory
+progress. Outside-HF flags remain explicit even when mathematical gates pass.

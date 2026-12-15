@@ -95,7 +95,7 @@ program fog_surface_driver
   do
    read(trace_unit,'(a)',iostat=ios)line
    if(ios/=0)exit
-   if(index(line,'SATURATED_NODE_REDUCTION_RESULT')>0)then
+   if(index(line,'SATURATED_NODE_REDUCTION_RESULT ')>0)then
     read(line,*)label,branch,certified,certificate_status
     if(certified.and.certificate_status==0)found=.true.
    endif

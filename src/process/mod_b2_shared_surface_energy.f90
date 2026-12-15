@@ -460,14 +460,14 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
   ! Retained solely as an explicit numerical control, never a phase owner.
   logical,optional,intent(in)::reference_prescribed_newton
   integer,optional,intent(in)::diagnostics_unit
-  logical,optional,intent(in)::frozen_transfer_jacobian
+  logical,optional,intent(in)::frozen_transfer_jacobian,reduced_search_enabled
   real(real64),optional,intent(in)::initial_guess(5)
   integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch
   type(b2_surface_result_t)::base,plus,minus,candidate,retry
@@ -481,9 +481,11 @@ contains
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
-  logical::candidate_range
+  logical::candidate_range,allow_reduced
   logical::bare,fixed(5),use_reference,use_frozen,in_hull,plus_same,minus_same,base_dew
   y=b2_surface_result_t()
+  allow_reduced=.true.
+  if(present(reduced_search_enabled))allow_reduced=reduced_search_enabled
   if(.not.r%experimental_enabled)return
   if(r%saturation_model<B2_SAT_LEGACY.or.r%saturation_model>B2_SAT_PW31)return
   air_branch=0
@@ -491,7 +493,7 @@ contains
   if(r%air_condensate_export)then
    if(r%saturation_model/=B2_SAT_PW31.or..not.r%caloric_mode.or..not.allocated(r%air_phase_parameters))return
    if(air_branch==0)then
-    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,air_condensation_branch=1,initial_guess=initial_guess)
+    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,air_condensation_branch=1,initial_guess=initial_guess,reduced_search_enabled=allow_reduced)
     if(retry%produced)then
      y=retry;return
     endif
@@ -508,7 +510,7 @@ contains
     endif
     if(branch_status/=0)return
     branch_seed(4)=branch_hc/B2_LIQUID_CP
-    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,air_condensation_branch=2)
+    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,air_condensation_branch=2,reduced_search_enabled=allow_reduced)
     return
    endif
   elseif(air_branch/=0)then
@@ -524,7 +526,7 @@ contains
   if(r%dew_model==1.and.r%lai>0)then
    if(.not.r%caloric_mode.or..not.r%canopy_phase_active.or..not.allocated(r%air_phase_parameters))return
    if(dry_branch==0)then
-    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,dry_condensation_branch=1,air_condensation_branch=air_branch,initial_guess=initial_guess)
+    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,dry_condensation_branch=1,air_condensation_branch=air_branch,initial_guess=initial_guess,reduced_search_enabled=allow_reduced)
     if(retry%produced)then
      y=retry;return
     endif
@@ -536,7 +538,7 @@ contains
     call observe_b2_condensate_enthalpy(r%air_phase_parameters,branch_seed(2),branch_chi,branch_hc,branch_hv,branch_status)
     if(branch_status/=0)return
     branch_seed(2)=branch_hc/B2_LIQUID_CP
-    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,dry_condensation_branch=2,air_condensation_branch=air_branch)
+    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,dry_condensation_branch=2,air_condensation_branch=air_branch,reduced_search_enabled=allow_reduced)
     return
    endif
   endif
@@ -656,6 +658,14 @@ contains
   call project_fixed(x)
   do it=1,60
    call evaluate(r,x,base,root_environment,topology,dry_branch,air_branch)
+   if(base%status==B2_ENERGY_OK)then
+    if(r%dew_model==1.and.dry_branch==2)then
+     if(base%temperature(2)<=-50.or.base%temperature(2)>=65)base%status=B2_ENERGY_DOMAIN
+    endif
+    if(air_branch==2)then
+     if(base%temperature(4)<=-50.or.base%temperature(4)>=65)base%status=B2_ENERGY_DOMAIN
+    endif
+   endif
    if(base%status/=B2_ENERGY_OK)then
     y=base;call failed(1);return
    endif
@@ -826,6 +836,14 @@ contains
     enddo
     if(candidate_range.and.xp(5)>0.and.xp(5)<50)then
      call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch)
+     if(candidate%status==B2_ENERGY_OK)then
+      if(r%dew_model==1.and.dry_branch==2)then
+       if(candidate%temperature(2)<=-50.or.candidate%temperature(2)>=65)candidate%status=B2_ENERGY_DOMAIN
+      endif
+      if(air_branch==2)then
+       if(candidate%temperature(4)<=-50.or.candidate%temperature(4)>=65)candidate%status=B2_ENERGY_DOMAIN
+      endif
+     endif
      if(present(diagnostics_unit))then
       if(back<=2.or.back==20)write(diagnostics_unit,*)'SURFACE_NEWTON_LINE_RESIDUAL',it,back, &
        candidate%status,candidate%residual
@@ -858,7 +876,7 @@ contains
     value(5)=1000*node_qsat(r,t)
    endif
   end subroutine
-  subroutine failed(reason)
+  recursive subroutine failed(reason)
    integer,intent(in)::reason
    real(real64)::bounds(2),seed(5),fraction
    integer::side,seed_index
@@ -872,9 +890,19 @@ contains
    if(topology/=0)return
    if(r%dynamic_transfer.and..not.use_frozen.and..not.use_reference.and.reason/=1)then
     call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit, &
-     frozen_transfer_jacobian=.true.,initial_guess=initial_guess,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)
+     frozen_transfer_jacobian=.true.,initial_guess=initial_guess,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch,reduced_search_enabled=.false.)
     y=retry
-    if(y%produced.or.present(initial_guess))return
+    if(y%produced)return
+   endif
+   if(allow_reduced.and.air_branch==2.and..not.use_reference.and..not.use_frozen.and.reason/=1.and. &
+    r%ground_phase_active.and.(r%canopy_phase_active.or.r%lai==0))then
+    call reduced_saturated_air_trial(r,dry_branch,y%solver_last_temperature,retry,diagnostics_unit)
+    if(retry%produced)then
+     y=retry;y%solver_attempt=4;return
+    endif
+   endif
+   if(r%dynamic_transfer.and..not.use_frozen.and..not.use_reference.and.reason/=1)then
+    if(present(initial_guess))return
     ! A line-search cannot cross a merit barrier by making smaller steps.
     ! Restart only from bounded numerical guesses between actual atmospheric
     ! and prescribed donor temperatures. These are NOT material states. Every
@@ -906,7 +934,7 @@ contains
        if(branch_status/=0)cycle
        seed(2)=branch_hc/B2_LIQUID_CP
       endif
-      call trial_b2_shared_surface(r,retry,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)
+      call trial_b2_shared_surface(r,retry,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch,reduced_search_enabled=.false.)
       if(retry%produced)then
        y=retry;y%solver_attempt=3;return
       endif
@@ -927,6 +955,9 @@ contains
   if(.not.r%air_condensate_export.or.r%saturation_model/=B2_SAT_PW31)return
   if(.not.r%ground_phase_active)return
   if(.not.r%canopy_phase_active.and.r%lai/=0)return
+  write(unit,'(a)')'SATURATED_NODE_REDUCTION_RESULT_FIELDS dry_branch produced status reason Twet_C Tdry_C '// &
+   'Tskin_C Tnode_C raw_dry_potential_mm air_condensate_mm '// &
+   'row1_C row2_W_m2_or_inactive_C row3_C row4_W_m2 row5_latent_scaled_W_m2'
   do branch=1,2
    if(branch==2.and.(r%dew_model/=1.or.r%lai==0))exit
    call reduced_saturated_air_trial(r,branch,reference_temperature,root,unit)
@@ -940,7 +971,7 @@ contains
   integer,intent(in)::dry_branch
   real(real64),intent(in)::reference_temperature(4)
   type(b2_surface_result_t),intent(out)::root
-  integer,intent(in)::unit
+  integer,optional,intent(in)::unit
   type(b2_surface_request_t)::view
   type(b2_root_environment_t)::environment
   type(b2_surface_result_t)::point,previous,middle
@@ -981,18 +1012,28 @@ contains
    enddo
    nodes(j+1)=swap
   enddo
+  if(present(unit))then
+   write(unit,'(a)')'SATURATED_NODE_POINT_FIELDS dry_branch node_hc_over_4180_Keq Tnode_C Tdry_C '// &
+    'dry_row_W_m2_or_inactive_C node_row_W_m2 raw_dry_potential_mm air_condensate_mm '// &
+    'ra_s_m rb_s_m rf_s_m inverse_Obukhov_1_m beta'
+   write(unit,'(a)')'SATURATED_NODE_BRACKET_FIELDS dry_branch lower_hc_over_4180_Keq upper_hc_over_4180_Keq '// &
+    'lower_node_row_W_m2 upper_node_row_W_m2'
+   write(unit,'(a)')'SATURATED_NODE_CERTIFIED_ROOT_FIELDS dry_branch produced status reason Twet_C Tdry_C '// &
+    'Tskin_C Tnode_C qnode_kg_kg raw_dry_potential_mm air_condensate_mm '// &
+    'row1_C row2_W_m2_or_inactive_C row3_C row4_W_m2 row5_latent_scaled_W_m2'
+  endif
   previous_ok=.false.
   do i=1,count
    call node_trial(nodes(i),point,coordinate,ok)
    if(ok)then
-    write(unit,*)'SATURATED_NODE_POINT',dry_branch,nodes(i),point%temperature(4),point%temperature(2), &
+    if(present(unit))write(unit,*)'SATURATED_NODE_POINT',dry_branch,nodes(i),point%temperature(4),point%temperature(2), &
      point%residual(2),point%residual(4),point%dry_potential_vapor_mm,point%condensate_air_mm, &
      point%transfer%ra,point%transfer%rb,point%transfer%rf,point%transfer%inv_obukhov_m,point%transfer%beta
     if(previous_ok)then
      if((previous%residual(4)<=0.and.point%residual(4)>=0).or. &
       (previous%residual(4)>=0.and.point%residual(4)<=0))then
       lo=previous_coordinate(4);hi=coordinate(4)
-      write(unit,*)'SATURATED_NODE_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
+      if(present(unit))write(unit,*)'SATURATED_NODE_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
       do k=1,56
        mid=(lo+hi)/2
        call node_trial(mid,middle,mid_coordinate,ok)
@@ -1008,8 +1049,8 @@ contains
       if(ok)then
        ! Only the original full native trial/certificates can admit a root.
        call trial_b2_shared_surface(r,root,initial_guess=mid_coordinate, &
-        dry_condensation_branch=dry_branch,air_condensation_branch=2)
-       write(unit,*)'SATURATED_NODE_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
+        dry_condensation_branch=dry_branch,air_condensation_branch=2,reduced_search_enabled=.false.)
+       if(present(unit))write(unit,*)'SATURATED_NODE_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
         root%solver_reason,root%temperature,root%node_q,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
        if(root%produced)return
       endif
@@ -1017,7 +1058,7 @@ contains
     endif
     previous=point;previous_coordinate=coordinate;previous_ok=.true.
    else
-    write(unit,*)'SATURATED_NODE_POINT_REFUSED',dry_branch,nodes(i)
+    if(present(unit))write(unit,*)'SATURATED_NODE_POINT_REFUSED',dry_branch,nodes(i)
     previous_ok=.false.
    endif
   enddo
