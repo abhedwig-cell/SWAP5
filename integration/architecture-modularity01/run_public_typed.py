@@ -44,7 +44,7 @@ def main():
         assert q.returncode==0,(label,q.returncode)
     save()
     try:
-        bundle=out/'bundle';tick=time.monotonic()
+        bundle=out/'bundle';bundle.mkdir();tick=time.monotonic()
         donor,kernel,actual_case,inputs,identity=host.build(reference,bundle,budget_retry=True,
             runtime_checkpoint=True,kernel_opt=a.opt,donor_opt=a.opt,project=project,hydraulic_interface=INTERFACE)
         binding=host.checkpoint_identity(inputs,identity,project=project,budget_retry=True,
