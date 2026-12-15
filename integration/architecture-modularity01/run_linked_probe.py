@@ -49,7 +49,7 @@ def main():
     spec = importlib.util.spec_from_file_location('arch_deps', R / 'tests/support/augment_bartholomeus_backend_sources.py')
     deps = importlib.util.module_from_spec(spec); spec.loader.exec_module(deps)
     ordered, _ = deps.strict_closure(R, [a.driver], ['tests/fsi/fsi04_real_headcalc_stubs.f90',
-        'tests/fmr/mod_fmr04_fixed_top_provider.f90', 'tests/fpm/mod_fpm08d7_optional_state_compat.f90'])
+        'tests/fmr/mod_fmr04_fixed_top_provider.f90', 'tests/fpm/mod_fpm08d7_optional_state_compat.f90', a.driver])
     known = set(report['source_sha256'])
     extra = [path for path in ordered if path != source and path.relative_to(R).as_posix() not in known]
     def command(argv, limit):
