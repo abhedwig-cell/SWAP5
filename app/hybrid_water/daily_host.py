@@ -1052,7 +1052,7 @@ end module plant_interface""")
     typed_original=None;typed_objects=[]
     if hydraulic_interface is not None:
         from original_typed_build import prepare_application as prepare_typed_original
-        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record)
+        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record,interface=hydraulic_interface)
         if not source_only:common=[*common,'-I'+str(output/'typed-soil-water')]
     if source_only:
         # Actual production emitters, stopped before the first compiler call.

@@ -108,7 +108,7 @@ contains
     end if
     handled = .false.
     if (.not. present(constitutive_provider)) &
-call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+         call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     if (.not. handled) call run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
   end subroutine execute_b110_production_task2
 
