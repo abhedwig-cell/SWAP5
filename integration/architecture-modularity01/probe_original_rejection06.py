@@ -1,0 +1,106 @@
+"""Observe an actual original-provider Task2 refusal before caller recovery.
+
+Diagnostic adapter only; no old BUILD identity is rebound and no physics or
+receipt tolerance is relaxed. All inherited objects are hash verified.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+R=Path(__file__).resolve().parents[2]
+H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--bundle',type=Path,required=True)
+    p.add_argument('--cache',type=Path,required=True)
+    p.add_argument('--output',type=Path,required=True)
+    a=p.parse_args();base=a.bundle.resolve();out=a.output.resolve();out.mkdir(exist_ok=True)
+    provider=a.cache.resolve()/'provider';meta=json.loads((base/'BUILD.json').read_text());identity=meta['identity']
+    record=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),
+        status='PREPARING_ACTUAL_REFUSAL_DIAGNOSTIC',base_BUILD_sha256=H(base/'BUILD.json'),
+        original_BUILD_rebound=False,qualification_or_admission=False,events=[])
+    def save():(out/'REJECTION06.json').write_text(json.dumps(record,indent=2)+'\n')
+    def run(argv,label,cwd=out,stdin=None):
+        tick=time.monotonic();q=subprocess.run(list(map(str,argv)),cwd=cwd,input=stdin,capture_output=True,timeout=60)
+        (out/(label+'.stdout')).write_bytes(q.stdout);(out/(label+'.stderr')).write_bytes(q.stderr)
+        row=dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,seconds=time.monotonic()-tick,
+                 stdout_sha256=H(out/(label+'.stdout')),stderr_sha256=H(out/(label+'.stderr')))
+        record['events'].append(row);save();return q
+    sys.path.insert(0,str(R/'app/hybrid_water'))
+    import daily_host as host
+    from experimental_project import load
+    from daily_coupling import validate_bundle
+    project=load(a.cache/'independent-water',original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',
+        tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
+    validate_bundle(base,provider,project)
+    save()
+    source=(R/'app/hybrid_water/original_trial_receipt.f90').read_text()
+    anchor='  private\n';assert source.count(anchor)==1
+    source=source.replace(anchor,anchor+'  logical, save :: diagnostic_first=.true., diagnostic_refuse=.false.\n')
+    anchor='    real(real64) :: target, published_total\n';assert source.count(anchor)==1
+    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n')
+    anchor='    call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &'
+    assert source.count(anchor)==1
+    before='''    if (diagnostic_first) then
+       diagnostic_first=.false.;diagnostic_refuse=.true.
+       block
+         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
+         diagnostic_origin=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon]
+       end block
+    end if
+'''
+    source=source.replace(anchor,before+anchor)
+    anchor='    if (.not. fldecdt) then\n';assert source.count(anchor)==1
+    after='''    if (diagnostic_refuse) then
+       block
+         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
+         diagnostic_after=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon]
+       end block
+       write(*,*) 'ARCH06_REAL_REFUSAL',fldecdt
+       write(*,*) 'ARCH06_CHANGED_DEFINED_PHYSICAL_WORDS',count(diagnostic_origin/=diagnostic_after)
+       write(*,*) 'ARCH06_MAX_PHYSICAL_DELTA',maxval(abs(diagnostic_origin-diagnostic_after))
+       write(*,*) 'ARCH06_HEAD_DELTA',maxval(abs(diagnostic_origin(:numnod)-diagnostic_after(:numnod)))
+       if (.not.fldecdt) error stop 'Diagnostic did not execute a real refusal'
+       if(any(diagnostic_origin/=diagnostic_after))error stop 'Rejected original trial changed physical state before caller recovery'
+       stop 'ACTUAL_ORIGINAL_TRIAL_REFUSAL_PRESERVES_OBSERVED_PHYSICAL_WORDS'
+    end if
+'''
+    source=source.replace(anchor,after+anchor)
+    anchor='    receipt%available = ieee_is_finite(receipt%integrated_residual_cm)\n';assert source.count(anchor)==1
+    source=source.replace(anchor,anchor+'    if (diagnostic_refuse) receipt%available=.false.\n')
+    src=out/'original_trial_receipt.f90';src.write_text(source)
+    record['diagnostic_source_sha256']=H(src)
+    fc=shutil.which('gfortran');assert H(fc)==identity['compiler_sha256']
+    flags=identity['donor_flags'];includes=['-I'+str(out),'-I'+str(base),'-I'+str(base/'typed-soil-water'),'-I'+str(provider/'build/swap-obj'),'-I'+str(provider/'build/ttutil-obj')]
+    q=run([fc,*flags,*includes,'-J'+str(out),'-c',src,'-o',out/'original_trial_receipt.o'],'compile_diagnostic')
+    assert q.returncode==0,q.stderr.decode(errors='replace')[-2000:]
+    for name,digest in identity['donor_objects'].items():assert H(provider/'build/swap-obj'/name)==digest
+    for name,digest in identity['donor_generated'].items():assert H(base/name)==digest
+    typed=identity['original_typed_interface']
+    for name,digest in typed['native_artifacts'].items():assert H(base/name)==digest
+    generated={p.name:p for p in base.glob('*.o')}
+    generated['original_trial_receipt.o']=out/'original_trial_receipt.o'
+    native=[Path(row['object']) for row in json.loads((base/'typed-soil-water/ORIGINAL_TYPED_CLOSURE.json').read_text())['events']]
+    original=[p for p in sorted((provider/'build/swap-obj').glob('*.o')) if p.name not in generated and p.name!='headcalc.o']
+    objects=[*original,*generated.values(),*native]
+    assert len(set(map(str,objects)))==len(objects)
+    record['actual_objects']={str(p):H(p) for p in objects};save()
+    rsp=out/'link.rsp';rsp.write_text('\n'.join('"'+str(p).replace('\\','/')+'"' for p in [*objects,provider/'build/ttutil-obj/libttutil.a']))
+    exe=out/'rejection06.exe';q=run([fc,'-fopenmp','-o',exe,'@'+str(rsp)],'link_diagnostic')
+    assert q.returncode==0,q.stderr.decode(errors='replace')[-3000:]
+    case=out/'case';shutil.copytree(a.cache/'independent-water',case)
+    host.project_case(case,project)
+    q=run([exe,'./swap.swp'],'actual_rejection',cwd=case,stdin=b'1 -1\n0 -1\n')
+    record['executable_sha256']=H(exe)
+    record['status']='ACTUAL_REJECTION_FAILURE_RETAINED' if q.returncode else 'ACTUAL_OBSERVED_PHYSICAL_WORDS_PRESERVED'
+    assert H(base/'BUILD.json')==record['base_BUILD_sha256'];save()
+    print(record['status']);print(q.stdout.decode(errors='replace')[-1800:]);print(q.stderr.decode(errors='replace')[-1200:])
+
+if __name__=='__main__':main()
