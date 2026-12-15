@@ -139,8 +139,8 @@
     },
     {
       "criterion": 10,
-      "state": "PRESERVATION_QUALIFIED_THROUGH_PR2120",
-      "reason": "PR2118/2119/2120 admitted with fresh selected CI. Actual final1a5e O0/O2 full481 Andelst physical/native release equality; O2 full cold, O0 actual cold34 plus explicit reuse. Immutable A sources and donor emission/flags preserved; fresh original35 composition. Public05 remains pending CI/admission; no new full registeredA period claim."
+      "state": "PRESERVATION_QUALIFIED_THROUGH_PR2121",
+      "reason": "PR2118/2119/2120/2121 admitted with fresh selected CI. Actual final1a5e O0/O2 full481 Andelst physical/native release equality; O2 full cold, O0 actual cold34 plus explicit reuse. Immutable A sources and donor emission/flags preserved; fresh original35 composition. Public05 exact4cd source/canonical/Win+Ubuntu RC1 CI passed and admitted atb29085d; no new full registeredA period claim."
     }
   ],
   "no_new_release_or_tag": true,
@@ -159,7 +159,7 @@
     },
     "counterfactual_wall_seconds_saved": "UNKNOWN",
     "core_native187_selection": "NOT_SELECTED only after exact core dependency proof from actual60d CI; no fresh native PASS claim",
-    "public_application_gates": "Actual O0/O2 builder and CLI35/cold; default source/flag equality; bundle/source refusals; fresh PR source/owner CI pending",
+    "public_application_gates": "Actual O0/O2 builder and explicit CLI35/cold; default source/flag equality; bundle/source refusals; exact-head source/canonical/RC1 CI passed; PR2121 admitted",
     "macro04_unique_bytes": 101038997,
     "macro04_duplicate_payload_bytes_not_stored": 255377041,
     "tolerances_weakened": false
