@@ -67,7 +67,10 @@ def main():
         persist()
         return event
     providers = {}
-    for path in sorted((ROOT / 'src').rglob('*.f90')) + [ROOT / STUB, ROOT / 'tests/fmr/mod_fmr04_fixed_top_provider.f90']:
+    # Existing D7 owner runners explicitly use this constant-name compatibility
+    # module. It aliases the current owner; it supplies no physical algorithm.
+    for path in sorted((ROOT / 'src').rglob('*.f90')) + [ROOT / STUB, ROOT / 'tests/fmr/mod_fmr04_fixed_top_provider.f90',
+            ROOT / 'tests/fpm/mod_fpm08d7_optional_state_compat.f90']:
         for name in MODULE.findall(path.read_bytes().decode('utf-8', errors='replace')):
             key = name.lower()
             if key in providers and providers[key] != path:
