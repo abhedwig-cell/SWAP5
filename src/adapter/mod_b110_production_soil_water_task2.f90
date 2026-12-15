@@ -7,7 +7,7 @@ module mod_b110_production_soil_water_task2
        soil_water_solve_result_t, soil_water_top_boundary_result_t, soil_water_solver_t, &
        soil_water_solver_workspace_base_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED, SW_SOLVE_FAILED, &
        SW_TOP_BOUNDARY_AVAILABLE, SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD, &
-       physical_trial_receipt_provider_t, physical_trial_receipt_policy_valid, physical_trial_receipt_t, soil_water_constitutive_provider_t
+       physical_trial_receipt_provider_t, physical_trial_receipt_policy_valid, physical_trial_receipt_t, constitutive_hydraulics_provider_t
   use mod_reference_richards_workspace, only: reference_richards_workspace_t
   use mod_soil_water_accepted_step_direction_contract, only: &
        soil_water_accepted_step_direction_request_t, soil_water_accepted_step_direction_result_t, &
@@ -74,7 +74,7 @@ contains
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
-    class(soil_water_constitutive_provider_t), target, intent(in), optional :: constitutive_provider
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
     logical, intent(in), optional :: consistent_conductivity
 
     if (present(worker)) then
@@ -91,7 +91,7 @@ contains
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
-    class(soil_water_constitutive_provider_t), target, intent(in), optional :: constitutive_provider
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
     logical, intent(in), optional :: consistent_conductivity
     logical :: handled
 
@@ -414,7 +414,7 @@ contains
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
-    class(soil_water_constitutive_provider_t), target, intent(in), optional :: constitutive_provider
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
     logical, intent(in), optional :: consistent_conductivity
     type(soil_water_parameter_set_t), target :: parameters
     type(soil_water_solve_request_t) :: request
