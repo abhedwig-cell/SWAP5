@@ -586,10 +586,20 @@ contains
   pgass_text='';gass_text=''
   if(daily_rates%prepared_pgass_available)write(pgass_text,'(es24.16)')daily_rates%prepared_pgass_kg_ch2o_ha_day
   if(daily_rates%actual_gass_available)write(gass_text,'(es24.16)')daily_rates%actual_gass_kg_ch2o_ha_day
+  if(allocated(crop_owner%biomass))then
   write(crop_log,'(*(g0,:,","))')nint(completed_crop_day),1,crop_owner%current_development_stage(),crop_owner%biomass%root_biomass, &
    crop_owner%biomass%living_leaf_biomass(),crop_owner%biomass%stem_biomass,crop_owner%biomass%storage_biomass, &
    merge(1,0,daily_rates%prepared_pgass_available),merge(1,0,daily_rates%actual_gass_available), &
    merge(1,0,daily_rates%physiology_disabled),trim(pgass_text),trim(gass_text),daily_stats
+  else
+   ! An accepted annual germination owner has a native DVS/lifecycle but no
+   ! biomass until emergence. Keep missing biomass explicit in this output
+   ! receipt; constructing TDWI here would incorrectly alter the crop state.
+   if(crop_owner%crop_emerged)error stop 'native emerged crop biomass unavailable'
+   write(crop_log,'(*(g0,:,","))')nint(completed_crop_day),0,crop_owner%current_development_stage(),'','','','', &
+    merge(1,0,daily_rates%prepared_pgass_available),merge(1,0,daily_rates%actual_gass_available), &
+    merge(1,0,daily_rates%physiology_disabled),trim(pgass_text),trim(gass_text),daily_stats
+  endif
   last_logged_day=completed_crop_day;flush(crop_log)
  end subroutine
  subroutine load_daily_weather()
