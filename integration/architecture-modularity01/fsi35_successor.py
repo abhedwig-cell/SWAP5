@@ -17,11 +17,13 @@ def verified_successor(prior):
     exec(compile(git('show', 'HEAD:' + path), owner.__file__, 'exec'), owner.__dict__)
     owner.check()
     result = {}
-    for path in prior['source_inventory']:
+    for path, old in prior['source_inventory'].items():
+        if git('rev-parse', 'HEAD:' + path).decode().strip() == old['git_blob']:
+            continue
+        assert path in prior['registered_successors'], ('Unregistered closure member', path)
         body = git('show', 'HEAD:' + path)
         result[path] = (owner.IMPLEMENTATION, {
             'git_blob': git('rev-parse', 'HEAD:' + path).decode().strip(),
             'LF_sha256': hashlib.sha256(body).hexdigest()})
-    assert len(result) == 29
     assert len(owner.PRODUCTION.intersection(result)) == 3
     return result
