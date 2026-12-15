@@ -1,0 +1,34 @@
+{
+  "status": "ACTUAL_ORIGINAL_O0_O2_REJECTION_IMMEDIATE_RETRY_NATIVE_EXACT",
+  "baseline_failure": "Both original O0/O2 change177 observed physical words, head delta11.080381348007357cm before caller recovery",
+  "first_fix_failure": "HeadCalc restoration passes but Task2 retained prior refusal; immediate valid retry refused. Retained O0 retry/REJECTION06.json",
+  "second_fix": "Existing attempt-control reset and FLDECDT cleared at Task2 entry; separate minimum-step policy retained",
+  "actual_complete_native": {
+    "O0": {
+      "actual_rejection_changed_words": 0,
+      "immediate_retry_accepted": true,
+      "complete_two_native_files_byte_exact_to_independent_direct": true,
+      "native": {
+        "result.end": "f2ac858d75e3bd1cf7f07dca5557fbe82838db9700259cffbb744af614054546",
+        "macro.bin": "d304c2db444b01739fa73e71c11e01e9e823801d41869bab1b95faad2fe269ae"
+      },
+      "retry_record_sha256": "56ce1e66e58c525525aa61df27e8a21f933f69c44d07144398c4ece23781e59e",
+      "direct_record_sha256": "bda3322e555b5d340b55d220260b3a6bac2a86c98b79d02d1571e7b0e5cbeda0",
+      "original_normal_exit100_retained": true
+    },
+    "O2": {
+      "actual_rejection_changed_words": 0,
+      "immediate_retry_accepted": true,
+      "complete_two_native_files_byte_exact_to_independent_direct": true,
+      "native": {
+        "result.end": "f2ac858d75e3bd1cf7f07dca5557fbe82838db9700259cffbb744af614054546",
+        "macro.bin": "d304c2db444b01739fa73e71c11e01e9e823801d41869bab1b95faad2fe269ae"
+      },
+      "retry_record_sha256": "7723dad4ff4f3b57a0c47965d7c675f35fff358fa3cae5cc3846e585c3122f6e",
+      "direct_record_sha256": "77a0b157132c6c0151763d02618afb94d3ec5a4fdf71ea9ccaf7707b6b658529",
+      "original_normal_exit100_retained": true
+    }
+  },
+  "scope": "One actual original-provider day, common-interface fixed-K water/tillage; not complete original SAVE/heap coverage or new full seasonal qualification",
+  "compiler": "GNU16.2 actual original modules; fixture substitute false"
+}

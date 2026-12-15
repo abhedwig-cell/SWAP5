@@ -61,8 +61,9 @@ def main():
     source=(R/'app/hybrid_water/original_trial_receipt.f90').read_text()
     anchor='  private\n';assert source.count(anchor)==1
     source=source.replace(anchor,anchor+'  logical, save :: diagnostic_first=.true., diagnostic_refuse=.false.\n')
+    source=source.replace('only: real64\n','only: real64,int8\n',1)
     anchor='    real(real64) :: target, published_total\n';assert source.count(anchor)==1
-    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n    character(16) :: diagnostic_mode\n')
+    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n    integer(int8),allocatable :: private_origin(:),private_after(:)\n    integer :: private_unit\n    character(16) :: diagnostic_mode\n')
     anchor='    call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &'
     assert source.count(anchor)==1
     before='''    call get_environment_variable('ARCH06_MODE',diagnostic_mode)
@@ -73,6 +74,9 @@ def main():
          use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
          diagnostic_origin=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon]
        end block
+       call observe_private_capsules(private_origin)
+       open(newunit=private_unit,file='private-origin.bin',access='stream',form='unformatted',status='new')
+       write(private_unit)private_origin;close(private_unit)
     end if
 '''
     source=source.replace(anchor,before+anchor)
@@ -86,6 +90,13 @@ def main():
        write(*,*) 'ARCH06_CHANGED_DEFINED_PHYSICAL_WORDS',count(diagnostic_origin/=diagnostic_after)
        write(*,*) 'ARCH06_MAX_PHYSICAL_DELTA',maxval(abs(diagnostic_origin-diagnostic_after))
        write(*,*) 'ARCH06_HEAD_DELTA',maxval(abs(diagnostic_origin(:numnod)-diagnostic_after(:numnod)))
+       call observe_private_capsules(private_after)
+       open(newunit=private_unit,file='private-after.bin',access='stream',form='unformatted',status='new')
+       write(private_unit)private_after;close(private_unit)
+       write(*,*) 'ARCH06_PRIVATE_CAPSULE_BYTES',size(private_origin),size(private_after)
+       if(size(private_origin)/=size(private_after))error stop 'Rejected trial resized private capsule'
+       if(any(private_origin/=private_after))error stop 'Rejected trial changed original private capsule'
+       print *, 'ARCH06_EXISTING_PRIVATE_CAPSULE_BYTES_EXACT'
        if (.not.fldecdt) error stop 'Diagnostic did not execute a real refusal'
        if(any(diagnostic_origin/=diagnostic_after))error stop 'Rejected original trial changed physical state before caller recovery'
        if (trim(diagnostic_mode)=='retry') then
@@ -102,6 +113,23 @@ def main():
     source=source.replace(anchor,after+anchor)
     anchor='    receipt%available = ieee_is_finite(receipt%integrated_residual_cm)\n';assert source.count(anchor)==1
     source=source.replace(anchor,anchor+'    if (diagnostic_refuse) receipt%available=.false.\n')
+    anchor='end module original_trial_receipt';assert source.count(anchor)==1
+    helper='''subroutine observe_private_capsules(bytes)
+    use MOD_irrigation,only:hybrid_irrigation_checkpoint
+    use MOD_wofost,only:hybrid_wofost_checkpoint
+    use MOD_integral,only:hybrid_output_calendar_checkpoint
+    use hybrid_tillage_process_state,only:tillage_checkpoint
+    integer(int8),allocatable,intent(out)::bytes(:)
+    integer::u,n
+    open(newunit=u,status='scratch',access='stream',form='unformatted')
+    call hybrid_irrigation_checkpoint(u,.false.)
+    call hybrid_wofost_checkpoint(u,.false.)
+    call hybrid_output_calendar_checkpoint(u,.false.)
+    call tillage_checkpoint(u,.false.)
+    inquire(unit=u,size=n);allocate(bytes(n));read(u,pos=1)bytes;close(u)
+  end subroutine observe_private_capsules
+'''
+    source=source.replace(anchor,helper+anchor)
     src=out/'original_trial_receipt.f90';src.write_text(source)
     record['diagnostic_source_sha256']=H(src)
     fc=shutil.which('gfortran');assert H(fc)==identity['compiler_sha256']
