@@ -44,3 +44,27 @@ v5 O0/O2 and the existing owner gates preserve default absence. Select further
 full periods only for a concrete uncovered physical risk; a type dependency graph
 alone is insufficient to inherit PASS. Full original private-state/public donor
 closure and seasonal macro functionality remain open until actually qualified.
+
+## Optional same-state physical top sensitivity
+
+The initial implementation10cfad122f2 executes18 actual receipt observations at
+each optimization, including real unavailable/nonfinite/false-balance refusal,
+immediate exact retry and optional-absence reset. Default macro/runtime, native
+cold/refusal and surface drivers also pass. This remains local core qualification.
+
+The original application's strict target additionally needs its existing linear
+pond tangent, as the retained20-second negative/five-day positive pair shows.
+Let the same read-only physical observation optionally carry the derivative of
+actual top flux with respect to the top-node head. It is an optional physical
+sensitivity, not a second solver or numerical model. Its original owner uses the
+actual candidate top-face conductivity plus immutable grid/runoff parameters and
+the existing linear_pond_top_jacobian function. HeadCalc must expose that actual
+conductivity/regime/runoff observation, rather than a stale ambient coefficient.
+
+A separate explicit numerical require flag selects this derivative in the
+legacy/no-dynamic-top Jacobian branch. Missing/nonfinite required sensitivity
+refuses before a linear solve. The existing typed dynamic-top derivative remains
+its own owner and is not overridden. When this flag is off, the old derivative
+branch stays literal. Evaluate the physical observer before that Jacobian only
+when this sensitivity is required; apply its mass/padding gate only at provisional
+convergence, and export only a successful final receipt. No new physical formula.
