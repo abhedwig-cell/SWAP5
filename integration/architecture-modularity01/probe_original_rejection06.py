@@ -22,6 +22,7 @@ def main():
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--candidate-headcalc',action='store_true')
+    p.add_argument('--retained-baseline',action='store_true')
     p.add_argument('--mode',choices=('refusal','retry','direct'),default='refusal')
     a=p.parse_args();base=a.bundle.resolve();out=a.output.resolve();out.mkdir(exist_ok=True)
     provider=a.cache.resolve()/'provider';meta=json.loads((base/'BUILD.json').read_text());identity=meta['identity']
@@ -41,7 +42,8 @@ def main():
     from daily_coupling import validate_bundle
     project=load(a.cache/'independent-water',original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',
         tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
-    if not a.candidate_headcalc:
+    assert not (a.candidate_headcalc and a.retained_baseline)
+    if not (a.candidate_headcalc or a.retained_baseline):
         validate_bundle(base,provider,project)
     else:
         # Explicit changed-source experiment, never an old public BUILD reuse.
@@ -54,6 +56,7 @@ def main():
             old=subprocess.check_output(['git','show','1a5e331ad95a9fd2d9bd5925719dc0805852c2e0:'+path],cwd=R)
             assert digest in (hashlib.sha256(old).hexdigest(),hashlib.sha256(old.replace(b'\n',b'\r\n')).hexdigest())
         record['changed_source_experiment_not_old_public_validation']=True
+        record['retained_old_native_baseline']=a.retained_baseline
     save()
     source=(R/'app/hybrid_water/original_trial_receipt.f90').read_text()
     anchor='  private\n';assert source.count(anchor)==1
@@ -134,9 +137,14 @@ def main():
     os.environ['ARCH06_MODE']=a.mode
     q=run([exe,'./swap.swp'],'actual_rejection',cwd=case,stdin=('1 '+str(project.start_clock+1)+'\n0 -1\n').encode())
     record['executable_sha256']=H(exe)
-    record['status']='ACTUAL_REJECTION_FAILURE_RETAINED' if q.returncode else 'ACTUAL_OBSERVED_PHYSICAL_WORDS_PRESERVED'
     record['mode']=a.mode
     record['native_files']={name:H(case/name) for name in host.CHECKPOINT_FILES if (case/name).exists()}
+    completed=(q.returncode==100 and 'Swap normal completion!' in q.stdout.decode(errors='replace')
+               and len(record['native_files'])==len(host.CHECKPOINT_FILES)
+               and 'HYBRID_DAY_RETURN 1' in q.stdout.decode(errors='replace'))
+    record['normal_original_exit100_with_complete_native']=completed
+    record['status']=('ACTUAL_COMPLETE_NATIVE_'+a.mode.upper() if completed else
+        'ACTUAL_REJECTION_FAILURE_RETAINED' if q.returncode else 'ACTUAL_OBSERVED_PHYSICAL_WORDS_PRESERVED')
     assert H(base/'BUILD.json')==record['base_BUILD_sha256'];save()
     print(record['status']);print('\n'.join(x for x in q.stdout.decode(errors='replace').splitlines() if 'ARCH06_' in x));print(q.stderr.decode(errors='replace')[-800:])
 
