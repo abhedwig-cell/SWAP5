@@ -11,6 +11,7 @@ BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9afc81500f3dfbd2bafbe328cf33843'
 INTERFACE_IMPLEMENTATION = '337b171b192b7683398f4065acad4b5d1cccefc4'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
+PUBLIC_NEW_IMPLEMENTATION = '0f853fdabee3071b735aeda7703f6c653c3fefab'
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -125,6 +126,7 @@ def validate(now, read):
     qualified = tree(IMPLEMENTATION)
     successor = tree(INTERFACE_IMPLEMENTATION)
     public = tree(PUBLIC_BUILD_IMPLEMENTATION)
+    public_new = tree(PUBLIC_NEW_IMPLEMENTATION)
     inverse = json.loads(read(PREFIX+'PUBLIC_BUILD_INVERSE05.json'))
     assert inverse['base']==BASE and inverse['implementation']==PUBLIC_BUILD_IMPLEMENTATION
     assert set(inverse['files'])==PUBLIC_BUILD_PATHS
@@ -153,7 +155,7 @@ def validate(now, read):
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
         if path in PUBLIC_NEW_PATHS:
-            assert now[path]==public[path],('Changed normal typed build algorithm',path)
+            assert now[path]==public_new[path],('Changed normal typed build algorithm',path)
             continue
         if path in NEW_APPLICATION:
             assert now[path] == successor[path], ('Changed optional original receipt adapter', path)

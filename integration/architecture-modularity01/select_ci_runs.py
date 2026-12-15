@@ -130,9 +130,15 @@ def main():
                 status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
                 entry['cancellation_response'] = status
             except urllib.error.HTTPError as error:
-                if error.code != 409:
+                if error.code not in (409,502,503,504):
                     raise
-                entry['cancellation_response'] = 409
+                entry['cancellation_response'] = error.code
+                if error.code != 409:
+                    # Preserve the unconfirmed upstream failure and continue
+                    # selecting this exact owned head's remaining campaigns.
+                    # A later bounded pass reconciles the actual terminal role.
+                    entry['cancellation_confirmed'] = False
+                    entry['upstream_error_body'] = error.read().decode(errors='replace')
         path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'runs_seen': len(result['runs']), 'selected': [x for x in result['runs'] if x['selected']],
                       'unselected_counts_are_not_zero_execution_claims': True}))
