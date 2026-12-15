@@ -52,6 +52,8 @@ def main():
     try:
         reuse = ['--reuse-record', a.reuse_record] if a.reuse_record else []
         call('build', ['--input', a.input, '--build-only', '--kernel-opt', a.opt, '--output', out / 'bundle', *reuse])
+        if a.mode == 'andelst':
+            assert json.loads((out / 'bundle/APPLICATION.json').read_text())['project']['complete_days'] == 481
         call('direct', ['--build-bundle', out / 'bundle', '--output', out / 'direct'])
         prefix = ['--intervals', 1] if a.mode == 'normalized' else ['--days', 2]
         call('prefix', ['--build-bundle', out / 'bundle', *prefix, '--output', out / 'prefix'])
