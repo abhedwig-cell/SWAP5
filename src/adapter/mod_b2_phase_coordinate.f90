@@ -31,7 +31,7 @@ contains
   logical,intent(out)::available
   real(real64)::lo,hi
   heat=0
-  if(s%water%liquid+s%water%ice+f%rain+f%snow+f%exfiltration==0.and.f%vapor_export==0)then
+  if(s%water%liquid+s%water%ice+f%rain+f%snow+f%exfiltration+f%material_liquid_in+f%material_ice_in==0.and.f%vapor_export==0)then
    available=.true.;return ! Empty, dry boundary carries no fictitious reservoir.
   endif
   if(c%temperature_mode)then
@@ -50,7 +50,7 @@ contains
   real(real64)::lo,hi,qplus,capacity,den,epsilon,next_t,dq,dr,qice,qliquid,next_fraction
   available=.false.
   if(.not.all(ieee_is_finite([heat,residual,exchange_j_k])).or.exchange_j_k<0)return
-  if(s%water%liquid+s%water%ice+f%rain+f%snow+f%exfiltration==0.and.f%vapor_export==0)then
+  if(s%water%liquid+s%water%ice+f%rain+f%snow+f%exfiltration+f%material_liquid_in+f%material_ice_in==0.and.f%vapor_export==0)then
    available=.true.;return
   endif
   den=exchange_j_k

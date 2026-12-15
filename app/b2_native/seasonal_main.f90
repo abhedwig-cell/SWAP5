@@ -58,7 +58,8 @@ program b2_seasonal_native
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit,metrics
  integer(int64)::before
- logical::ok,restarting,phase_v2,phase_v3
+ integer::fog_flag
+ logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode
  character(32)::prepared_mode
@@ -217,7 +218,8 @@ program b2_seasonal_native
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- phase_v3=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
+ phase_v4=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V4'
+ phase_v3=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'.or.phase_v4
  phase_v2=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'.or.phase_v3
  if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
  read(unit,'(a)')arg
@@ -243,6 +245,14 @@ program b2_seasonal_native
   if(.not.all(ieee_is_finite([season%soil_phase_tmin_c,season%soil_phase_tmax_c])))error stop 'nonfinite PhaseV3 soil domain'
   if(season%soil_phase_tmin_c< -50.or.season%soil_phase_tmin_c>=0.or. &
    season%soil_phase_tmax_c<=0.or.season%soil_phase_tmax_c>65)error stop 'PhaseV3 soil domain outside native research bounds'
+ endif
+ if(phase_v4)then
+  read(unit,*,iostat=ios)atmosphere%saturation_model,fog_flag,atmosphere%dew_model
+  if(ios/=0)error stop 'PhaseV4 saturation/fog/dew modes missing'
+  if(atmosphere%saturation_model<0.or.atmosphere%saturation_model>2.or. &
+   fog_flag<0.or.fog_flag>1.or.atmosphere%dew_model<0.or.atmosphere%dew_model>1)error stop 'PhaseV4 modes invalid'
+  atmosphere%air_condensate_export=fog_flag==1
+  if(atmosphere%air_condensate_export.and.atmosphere%saturation_model/=2)error stop 'PhaseV4 fog requires equilibrium saturation'
  endif
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
@@ -270,11 +280,18 @@ program b2_seasonal_native
   configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64([1_int8, &
    transfer([season%soil_phase_tmin_c,season%soil_phase_tmax_c],[0_int8])]))
  endif
+ if(phase_v4)then
+  configuration_words='B2_SATURATION_FOG_CONTINUOUS_DEW_V1'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([atmosphere%saturation_model, &
+   merge(1,0,atmosphere%air_condensate_export),atmosphere%dew_model],[0_int8])))
+ endif
  open(newunit=parameter_unit,file=trim(out)//'/transfer_model.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(magic)
  if(phase_v2)write(parameter_unit,*)atmosphere%transfer_parameters%ground_air_layer_reference_m, &
   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
  if(phase_v3)write(parameter_unit,*)season%soil_phase_tmin_c,season%soil_phase_tmax_c
+ if(phase_v4)write(parameter_unit,*)atmosphere%saturation_model,merge(1,0,atmosphere%air_condensate_export),atmosphere%dew_model
  close(parameter_unit)
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
@@ -326,7 +343,7 @@ program b2_seasonal_native
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_SEASONAL_FORCING_V1')error stop 'seasonal forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,K_relative_error,water_iterations,water_linear_solves,boesten_SPEV_cm,boesten_SAEV_cm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,K_relative_error,water_iterations,water_linear_solves,boesten_SPEV_cm,boesten_SAEV_cm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1,reference_vapor_mm,condensate_air_mm,condensate_air_W_m2,condensate_air_liquid_mm,condensate_air_ice_mm,condensate_air_specific_J_kg,dry_condensation_mm,dry_condensate_liquid_mm,dry_condensate_ice_mm,dry_condensate_specific_J_kg,canopy_evaporation_mm,canopy_condensation_mm'
  open(newunit=metrics,file=trim(out)//'/solver_metrics.csv',status='new',action='write')
  write(metrics,'(a)')'start_seconds,seconds,surface_cpu_s,water_cpu_s,heat_cpu_s'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
@@ -435,7 +452,11 @@ program b2_seasonal_native
     merge(1,0,result%surface%transfer%beta_was_bounded),merge(1,0,result%surface%transfer%sparse_beta_extension), &
     merge(1,0,result%surface%transfer%outside_hf_range),merge(1,0,result%surface%transfer%extended_stable), &
     merge(1,0,result%surface%transfer%bonan_ground_layer_active),merge(1,0,result%surface%transfer%reference_within_blh), &
-    result%surface%transfer%stability_residual
+    result%surface%transfer%stability_residual, &
+    result%surface%reference_vapor_mm,result%surface%condensate_air_mm,result%surface%condensate_air_w_m2, &
+    result%surface%condensate_air_liquid_mm,result%surface%condensate_air_ice_mm,result%surface%condensate_air_specific_j_kg, &
+    result%surface%dry_condensation_mm,result%surface%dry_condensate_liquid_mm,result%surface%dry_condensate_ice_mm, &
+    result%surface%dry_condensate_specific_j_kg,result%surface%interception_mm,result%surface%dew_mm
    write(metrics,'(*(g0,:,","))')old_time,seconds,result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
    call write_profile(.false.)
    if(checkpoint_stop>0.and.state%time_seconds>=checkpoint_stop)then

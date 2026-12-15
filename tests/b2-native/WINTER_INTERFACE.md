@@ -210,3 +210,35 @@ Use `--driver tests/b2-native/winter_pool_driver.f90` for rain/snow/sublimation,
 retention, supply refusal, pond/runoff, and actual enthalpy tests. Build outputs
 must be allocated through the shared storage policy. The runner corrects a
 module-discovery regex word boundary in memory; no production source is mocked.
+
+
+PhaseV4 explicitly appends three integers after the V3 soil-domain pair:
+`saturation_model air_condensate_export dew_model`. Existing V1/V2/V3 packets
+retain their original models. V4 mode values and all phase properties join the
+native restart configuration fingerprint; old checkpoints are not repaired.
+
+Continuous dew (`dew_model=1`) uses the existing signed analytic canopy ODE.
+Its dry-area demand is the negative part of the actual native dry-gradient
+receipt. Actual dry condensate liquid and ice enter the canopy PW31 owner as
+`material_liquid_in` and `material_ice_in` with their physical donor temperature
+(`material_liquid_c`, `material_ice_c`). These are condensed material streams,
+not an additional vapor input. Their enthalpy is native E13 liquid/ice enthalpy;
+dry latent energy has already closed in the shared dry-leaf equation. Wet
+canopy exchange alone enters the pool vapor stream. Generic condensed ice has
+no snow-origin identity. Canopy ice overflow preserves its actual snow fraction;
+other ice throughfall enters the ground as generic material ice. No invented
+film, mass floor, or heat capacity is introduced.
+
+The seasonal compositor binds the atmospheric phase properties from the exact
+caller-owned pool parameters. Airborne condensate is exported outside the land
+column, not deposited in either pool. Whole exterior energy subtracts native
+`condensate_air_w_m2 * seconds` exactly once; `vapor_air_w_m2` remains vapor only.
+Land water loss equals reference vapor plus airborne condensate. The ledger
+reports both gross canopy evaporation and total condensation (including dry
+condensation); their difference is the existing signed `wet_vapor_mm`.
+
+`winter_canopy_material_driver.f90` checks actual warm/cold/mixed condensed
+material through native PW31/E13, the signed analytic retained stock, absence
+of false snow origin, mismatched material refusal, and exact discarded retry.
+`seasonal_probe 60 continuous` checks the complete actual Full Richards,
+PG62, ground/canopy phase, shared-surface graph and strict whole budgets.

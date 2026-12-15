@@ -28,12 +28,16 @@ contains
   if(.not.ledger%admissible)return
   ev=max(0d0,f%vapor_export);dep=max(0d0,-f%vapor_export)
   total=real(s%water%liquid,real128)+s%water%ice+f%rain+f%snow+f%exfiltration+dep
+  if(f%material_liquid_in>0)total=total+f%material_liquid_in
+  if(f%material_ice_in>0)total=total+f%material_ice_in
   mass=total-ev
   if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
   if(mass<0)return
   incoming=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &
    real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%rain,real128)*h(1,f%rain_c)+ &
    real(f%snow,real128)*h(3,f%snow_c)+real(f%exfiltration,real128)*h(1,f%soil_donor_c)+dep*h(2,f%vapor_donor_c)
+  if(f%material_liquid_in>0)incoming=incoming+real(f%material_liquid_in,real128)*h(1,f%material_liquid_c)
+  if(f%material_ice_in>0)incoming=incoming+real(f%material_ice_in,real128)*h(3,f%material_ice_c)
   lower=real(mass*h(3,p%phase%tmin)+ev*h(2,p%phase%tmin)-incoming,real64)
   upper=real(mass*h(1,p%phase%tmax)+ev*h(2,p%phase%tmax)-incoming,real64)
   available=ieee_is_finite(lower).and.ieee_is_finite(upper).and.lower<=upper

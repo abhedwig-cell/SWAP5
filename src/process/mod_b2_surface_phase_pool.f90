@@ -21,6 +21,8 @@ module mod_b2_surface_phase_pool
  end type
  type,public::b2_phase_pool_forcing_t
   real(real64)::rain=0,snow=0,rain_c=0,snow_c=0
+  ! Already condensed material; ice input has no snow-origin identity.
+  real(real64)::material_liquid_in=0,material_ice_in=0,material_liquid_c=0,material_ice_c=0
   real(real64)::infiltration=0,exfiltration=0,soil_donor_c=0
   real(real64)::vapor_export=0,vapor_donor_c=0,heat_j_m2=0
  end type
@@ -54,10 +56,11 @@ contains
   if(any(.not.ieee_is_finite([p%retention,p%pond_capacity,p%snow_density,p%ice_density,p%water_density, &
    p%snow_k,p%ice_k,p%water_k,s%water%liquid,s%water%ice,s%water%temperature,s%snow_ice, &
    f%rain,f%snow,f%rain_c,f%snow_c,f%infiltration,f%exfiltration,f%soil_donor_c, &
-   f%vapor_export,f%vapor_donor_c,f%heat_j_m2])))return
+   f%vapor_export,f%vapor_donor_c,f%heat_j_m2,f%material_liquid_in,f%material_ice_in, &
+   f%material_liquid_c,f%material_ice_c])))return
   if(p%retention<0.or.p%pond_capacity<0.or.min(p%snow_density,p%ice_density,p%water_density, &
    p%snow_k,p%ice_k,p%water_k)<=0)return
-  if(min(s%water%liquid,s%water%ice,s%snow_ice,f%rain,f%snow,f%infiltration,f%exfiltration)<0)return
+  if(min(s%water%liquid,s%water%ice,s%snow_ice,f%rain,f%snow,f%infiltration,f%exfiltration,f%material_liquid_in,f%material_ice_in)<0)return
   if(s%snow_ice>s%water%ice)return
   if(s%water%temperature<0.and.s%water%liquid/=0)return
   if(s%water%temperature>0.and.s%water%ice/=0)return
@@ -66,8 +69,12 @@ contains
   if(.not.o%ledger%admissible)return
   if(min(s%water%temperature,f%rain_c,f%snow_c,f%soil_donor_c,f%vapor_donor_c)<p%phase%tmin)return
   if(max(s%water%temperature,f%rain_c,f%snow_c,f%soil_donor_c,f%vapor_donor_c)>p%phase%tmax)return
+  if(f%material_liquid_in>0.and.(f%material_liquid_c<p%phase%tmin.or.f%material_liquid_c>p%phase%tmax))return
+  if(f%material_ice_in>0.and.(f%material_ice_c<p%phase%tmin.or.f%material_ice_c>p%phase%tmax))return
   ev=max(0d0,f%vapor_export);dep=max(0d0,-f%vapor_export);lin=f%rain+f%exfiltration
+  if(f%material_liquid_in>0)lin=lin+f%material_liquid_in
   total=real(s%water%liquid,real128)+s%water%ice+lin+f%snow+dep
+  if(f%material_ice_in>0)total=total+f%material_ice_in
   mass=total-ev
   ! Canonical zero at an exhaust event, within floating representation only.
   ! This is an eight-ULP normalization, not a physical water/Cp floor.
@@ -78,6 +85,8 @@ contains
    real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%heat_j_m2,real128)+ &
    real(f%rain,real128)*h(1,f%rain_c)+real(f%snow,real128)*h(3,f%snow_c)+ &
    real(f%exfiltration,real128)*h(1,f%soil_donor_c)+real(dep,real128)*h(2,f%vapor_donor_c)
+  if(f%material_liquid_in>0)target=target+real(f%material_liquid_in,real128)*h(1,f%material_liquid_c)
+  if(f%material_ice_in>0)target=target+real(f%material_ice_in,real128)*h(3,f%material_ice_c)
   zeroice=mass*h(3,0d0)+real(ev,real128)*h(2,0d0)
   zeroliquid=mass*h(1,0d0)+real(ev,real128)*h(2,0d0)
   t=0
@@ -111,9 +120,9 @@ contains
   endif
   o%candidate%water=native%candidate;t=native%candidate%temperature
   v_ice=0
-  if(t<=0)v_ice=min(ev,s%water%ice+f%snow+dep)
+  if(t<=0)v_ice=min(ev,s%water%ice+f%snow+f%material_ice_in+dep)
   v_liq=ev-v_ice;o%ice_vapor_export=v_ice
-  ice_before=s%water%ice+f%snow+merge(dep,0d0,t<=0)-v_ice
+  ice_before=s%water%ice+f%snow+f%material_ice_in+merge(dep,0d0,t<=0)-v_ice
   delta=o%candidate%water%ice-ice_before
   snow_before=max(0d0,s%snow_ice+f%snow+merge(dep,0d0,t<=0.and.s%snow_ice+f%snow>0)-v_ice)
   melt=max(0d0,-delta)
@@ -137,7 +146,13 @@ contains
   r%m1(:,1)=[o%candidate%water%liquid,0d0,o%candidate%water%ice]
   r%source_in(:,1)=[lin,dep,f%snow];r%source_out(:,1)=[lout,ev,0d0]
   if(lin>0)r%source_t(1,1)=(f%rain*f%rain_c+f%exfiltration*f%soil_donor_c)/lin
+  if(f%material_liquid_in>0)r%source_t(1,1)= &
+   (f%rain*f%rain_c+f%exfiltration*f%soil_donor_c+f%material_liquid_in*f%material_liquid_c)/lin
   r%source_t(2,1)=f%vapor_donor_c;r%source_t(3,1)=f%snow_c
+  if(f%material_ice_in>0)then
+   r%source_in(3,1)=f%snow+f%material_ice_in
+   r%source_t(3,1)=(f%snow*f%snow_c+f%material_ice_in*f%material_ice_c)/r%source_in(3,1)
+  endif
   r%transfer(3,2,1)=v_ice;r%transfer(1,2,1)=v_liq
   if(t<=0)then
    r%transfer(2,3,1)=dep
