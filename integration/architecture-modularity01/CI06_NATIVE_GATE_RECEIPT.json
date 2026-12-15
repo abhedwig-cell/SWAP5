@@ -1,0 +1,23 @@
+{
+  "actual_head": "867ed55bfacb5f29f8fe7719a492003e9d7148cc",
+  "actual_workflow": 49566269357,
+  "actual_floor_and_rollback_gates": {
+    "O0": {
+      "archive": "CI06_QUALIFIED_O0_RAW.zip",
+      "sha256": "5baaa95c1610e8210e99da266d62ba17679ee13c7c18be0e2fb579b1dee08467",
+      "member": "arch-build/ADDITIONAL_legacy_receipt_rollback06.json",
+      "member_sha256": "fe311863b73674a32a8ccb8623a3eea345201a15288299206ab0429734cdb082",
+      "actual_returncode": 0,
+      "actual_stdout": " ARCH_MOD06_MINIMUM_STEP_REQUIRED_RECEIPT_REFUSAL_WITHOUT_PUBLICATION=PASS\n ARCH_MOD06_LEGACY_PHYSICAL_REFUSAL_HISTORY_AND_IMMEDIATE_RETRY_EXACT=PASS         248          18\n"
+    },
+    "O2": {
+      "archive": "CI06_QUALIFIED_O2_RAW.zip",
+      "sha256": "c7e38ce2d3cf87b71d1cb1d4210129d225b308c6bb0288f422649cc013b0f768",
+      "member": "arch-build/ADDITIONAL_legacy_receipt_rollback06.json",
+      "member_sha256": "e85e9b99b0a846cebe7630c159093ce511611d4b958958f5a3461b0ebd4f18aa",
+      "actual_returncode": 0,
+      "actual_stdout": " ARCH_MOD06_MINIMUM_STEP_REQUIRED_RECEIPT_REFUSAL_WITHOUT_PUBLICATION=PASS\n ARCH_MOD06_LEGACY_PHYSICAL_REFUSAL_HISTORY_AND_IMMEDIATE_RETRY_EXACT=PASS         248          18\n"
+    }
+  },
+  "role": "Fresh actual Linux O0/O2 native execution; not inferred from source-only or Windows proofs"
+}

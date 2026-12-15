@@ -8,8 +8,8 @@ import subprocess
 
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
-IMPLEMENTATION = '0155d659b9a'
-INTERFACE_IMPLEMENTATION = '1a5e331ad95a9fd2d9bd5925719dc0805852c2e0'
+IMPLEMENTATION = '0155d659b9afc81500f3dfbd2bafbe328cf33843'
+INTERFACE_IMPLEMENTATION = '337b171b192b7683398f4065acad4b5d1cccefc4'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
@@ -43,6 +43,14 @@ def git(*args):
 
 
 def tree(ref):
+    # Dispatch checkouts can be shallower than the architecture ancestry.
+    # Resolve only the exact pinned commit, never a moving branch/tag or a
+    # shortened object name whose meaning depends on local object inventory.
+    assert re.fullmatch(r'[0-9a-f]{40}', ref), ('Unresolved source authority', ref)
+    present = subprocess.run(['git','cat-file','-e',ref+'^{commit}'],cwd=R,
+                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    if present.returncode:
+        subprocess.run(['git','fetch','--filter=blob:none','--depth=1','origin',ref],cwd=R,check=True)
     return {path.decode(): entry.decode() for row in git('ls-tree', '-r', '-z', ref).split(b'\0')
             if row for entry, path in [row.split(b'\t', 1)]}
 

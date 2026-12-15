@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 R = Path(__file__).resolve().parents[2]
-QUALIFIED = '60d3463644d612c13c8ef1b36803722af3658593'
+QUALIFIED = '867ed55bfacb5f29f8fe7719a492003e9d7148cc'
 WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 RECIPE = { 'integration/architecture-modularity01/' + name for name in
            ('run_probes.py', 'run_linked_probe.py', 'run_native_checks.py') }
@@ -37,9 +37,9 @@ def main():
 
     # The source guard runs immediately before selection and refuses unrelated
     # additions, altered prior workflows and all unqualified production changes.
-    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI04_QUALIFIED_RECEIPT.json'))
+    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI06_QUALIFIED_RECEIPT.json'))
     assert receipt['head'] == QUALIFIED
-    assert next(row for row in receipt['runs'] if row['id']==49539601442)['conclusion']=='success'
+    assert next(row for row in receipt['runs'] if row['id']==49566269357)['conclusion']=='success'
     native = [row for row in receipt['artifacts'] if row['path'].endswith(('O0_RAW.zip', 'O2_RAW.zip'))]
     assert len(native) == 2
     for row in native:

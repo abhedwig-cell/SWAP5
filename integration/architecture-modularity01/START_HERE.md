@@ -1,10 +1,31 @@
+# Current active unit: ARCH-MOD06, 15 December 2026
+
+Canonical remains b29085df7edbdee01d220478856029b28379fbe5 (PR2121).
+Branch codex/architecture-private-owner06, same registered checkout and task.
+Read PRIVATE_OWNER_STATUS06.json and PRIVATE_OWNER_CONTRACT06.md first.
+Two real original-provider defects are reproduced and corrected: a rejected
+legacy receipt leaked177 physical words (head delta11.08038cm), and sticky
+attempt-control refused the immediately valid retry. Actual O0/O2 correction
+preserves1529476 existing private capsule bytes and complete native retry/direct
+files exactly. New public35/cold and macro v5 direct/owncold pass O0/O2.
+Current production source337b171b192b7683398f4065acad4b5d1cccefc4.
+Minimum-step zero-correction division and unverified receipt continuation are
+also corrected. Actual floor discriminator passes O0/O2; prior SIGFPE and rejected
+warning-format hypothesis remain explicit historical roles.
+Exact-head owner/native CI and controlled06 admission are pending. No new release
+or tag. Full functional closure remains partial as separately recorded below.
+
+The preceding05 admission and historical research recovery remain below.
+
+---
+
 # Resume authority, 15 December 2026
 
 Current task: ARCHITECTURE-AND-CLOSURE02 / issue2105. Current canonical is
-908ef870d072b71e170c5a3d2280f6465887b71c (PR2120). PR2118,2119,2120 are merged;
-CANONICAL_ADMISSION02/03/04 and CI03/04_QUALIFIED_RECEIPT retain exact identities.
+b29085df7edbdee01d220478856029b28379fbe5 (PR2121). PR2118,2119,2120,2121 are merged;
+CANONICAL_ADMISSION02/03/04/05 and CI03/04/05_QUALIFIED_RECEIPT retain exact identities.
 Initial d56aaa reconciled128 successors to original4bec9bd. One owned checkout:
-codex/architecture-public-interface05, linked to the shared external Git store.
+codex/architecture-public-interface05-evidence, linked to the shared external Git store.
 
 Read PUBLIC_INTERFACE_STATUS05.json, INTERACTION_DEPENDENCIES.json,
 PUBLIC_INTERFACE_CONTRACT05.md, ACTUAL_CALLGRAPH.md and STATE_OWNERSHIP.csv.
@@ -23,7 +44,10 @@ NORMAL_PUBLIC_*_RAW.json/zip preserve native/generated/source bytes and original
 setup failures. Default donor emission and compiler flags remain literal at both
 optimizations; this is source preservation, not a fresh full registeredA run.
 Thirteen source/negative controls pass; four actual source/profile bundle
-mutations refuse. PR05 admission is pending; no claim of canonical admission.
+mutations refuse. PR2121 admitted exact4cd3fca after source/canonical and RC1
+Windows/Ubuntu CI passed; full qualified tree and exact parents verified.
+Post-admission receipts/assessment live on this evidence branch; candidate
+branch remains frozen. PUBLIC_INTERFACE_USE05.md gives ordinary CLI examples.
 
 The affected final1a5e Andelst regressions are complete: O0/O2 all481 direct days
 and full native endpoint bytes match frozen63ca899. O2 own cold2to481 and O0

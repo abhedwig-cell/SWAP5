@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_ORIGINAL_O0_O2_REJECTION_IMMEDIATE_RETRY_NATIVE_EXACT",
+  "baseline_failure": "Both original O0/O2 change177 observed physical words, head delta11.080381348007357cm before caller recovery",
+  "first_fix_failure": "HeadCalc restoration passes but Task2 retained prior refusal; immediate valid retry refused. Retained O0 retry/REJECTION06.json",
+  "second_fix": "Existing attempt-control reset and FLDECDT cleared at Task2 entry; separate minimum-step policy retained",
+  "actual_complete_native": {
+    "O0": {
+      "actual_rejection_changed_words": 0,
+      "immediate_retry_accepted": true,
+      "complete_two_native_files_byte_exact_to_independent_direct": true,
+      "native": {
+        "result.end": "f2ac858d75e3bd1cf7f07dca5557fbe82838db9700259cffbb744af614054546",
+        "macro.bin": "d304c2db444b01739fa73e71c11e01e9e823801d41869bab1b95faad2fe269ae"
+      },
+      "retry_record_sha256": "56ce1e66e58c525525aa61df27e8a21f933f69c44d07144398c4ece23781e59e",
+      "direct_record_sha256": "bda3322e555b5d340b55d220260b3a6bac2a86c98b79d02d1571e7b0e5cbeda0",
+      "original_normal_exit100_retained": true,
+      "existing_private_capsule_bytes": 1529476,
+      "private_capsule_sha256": "baed343af05bbb56e64e255ccf95d340fea0da0a555241ae30876b77bbe8dddd",
+      "private_capsules": "irrigation saved locals/module state, WOFOST private potential/actual rates, integral output calendar, tillage coupled native owner; existing serializers literally called as read-only byte witnesses",
+      "private_retry_record_sha256": "1df0730862b2ba3665523578e27ce553cd26f52c9c0fc51f4f2ac8a5f0c0be2a",
+      "final_source_retry_direct_and_private_exact": true,
+      "actual_floor_refusal_and248_word_rollback_gate": "PASS"
+    },
+    "O2": {
+      "actual_rejection_changed_words": 0,
+      "immediate_retry_accepted": true,
+      "complete_two_native_files_byte_exact_to_independent_direct": true,
+      "native": {
+        "result.end": "f2ac858d75e3bd1cf7f07dca5557fbe82838db9700259cffbb744af614054546",
+        "macro.bin": "d304c2db444b01739fa73e71c11e01e9e823801d41869bab1b95faad2fe269ae"
+      },
+      "retry_record_sha256": "7723dad4ff4f3b57a0c47965d7c675f35fff358fa3cae5cc3846e585c3122f6e",
+      "direct_record_sha256": "77a0b157132c6c0151763d02618afb94d3ec5a4fdf71ea9ccaf7707b6b658529",
+      "original_normal_exit100_retained": true,
+      "existing_private_capsule_bytes": 1529476,
+      "private_capsule_sha256": "baed343af05bbb56e64e255ccf95d340fea0da0a555241ae30876b77bbe8dddd",
+      "private_capsules": "irrigation saved locals/module state, WOFOST private potential/actual rates, integral output calendar, tillage coupled native owner; existing serializers literally called as read-only byte witnesses",
+      "private_retry_record_sha256": "cafe4e95ce8ed7041a9a365e2704165c15858857caef92f3be155aaceb5618f1",
+      "final_source_retry_direct_and_private_exact": true,
+      "actual_floor_refusal_and248_word_rollback_gate": "PASS"
+    }
+  },
+  "scope": "One actual original-provider day, common-interface fixed-K water/tillage; not complete original SAVE/heap coverage or new full seasonal qualification",
+  "compiler": "GNU16.2 actual original modules; fixture substitute false",
+  "source_bound_defined_surface_origins": "Original initialize.f90 lines245,246,252 initialize EPD/REVA/RUNON to0; SoilWater1 initializes H/theta/K/Kmean/dimoca. No new undefined-tail reads in production fix.",
+  "source_bound_private_top_scratch": "MOD_top hatm/theatm/katm initialized once; h0max and k1max are recomputed by boundtop2, not accepted native state. Q0/hsurf/flags restored by existing physical binding. No claim all private heap bits restored.",
+  "new_public35_cold": "O0/O2 normal builder and ordinary CLI direct35/prefix2/cold35 pass; all8 physical groups exact to original control, all33 cold receipts and complete native endpoint exact",
+  "final_production_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
+  "actual_floor_failure": "Original damping denominator0.0 printed immediately before unchanged division; SIGFPE retained. Separate minimum-step physical receipt escape is now explicitly refused.",
+  "floor_initial_hypothesis_rejected": "INITIAL_ROLE.json records a provisional TTUTIL-warning hypothesis. Disabling warning formatting did not prevent SIGFPE. The subsequent original-arithmetic print proved denominator0 immediately before division. That actual causal finding supersedes the provisional label; original failure logs remain retained."
+}
