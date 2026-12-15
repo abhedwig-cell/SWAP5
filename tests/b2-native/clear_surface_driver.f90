@@ -1,0 +1,52 @@
+! Focused unchanged-law clear-air diagnostic reduction, not a regional replay.
+program clear_surface_driver
+ use iso_fortran_env,only:real64,output_unit
+ use mod_b2_shared_surface_energy
+ use mod_b2_surface_phase_pool
+ implicit none
+ type(b2_surface_request_t)::r
+ type(b2_surface_result_t)::y,root
+ type(b2_phase_pool_parameters_t)::p
+ real(real64)::land
+ p%phase%available=.true.;p%phase%owner='focused native dry dew'
+ p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=50
+ p%retention=.05d0;p%pond_capacity=100;p%snow_density=200;p%ice_density=917;p%water_density=1000
+ p%snow_k=.25d0;p%ice_k=2.2d0;p%water_k=.6d0
+ r%air_phase_parameters=p;r%dew_model=1;r%saturation_model=2
+ r%experimental_enabled=.true.;r%caloric_mode=.true.;r%caloric_inputs_available=.true.
+ r%ground_phase_active=.true.;r%ground_ice=.true.;r%ground_vapor_capacity_mm=10
+ r%ground_temperature_c=-1;r%canopy_phase_active=.true.;r%canopy_ice=.true.;r%canopy_temperature_c=0
+ r%seconds=60;r%air_c=4;r%air_q=.0043d0;r%sw_down=0;r%lw_down=300
+ r%lai=3;r%cover=.8d0;r%canopy_capacity_mm=1;r%storage_mm=.08d0;r%stomatal=100
+ r%ra=100;r%rb=60;r%rf=100
+ r%hydraulic%active_nodes=1;r%hydraulic%pressure_head=[-9000d0];r%hydraulic%water_content=[.3d0]
+ r%root_donor_c=[-2d0]
+ r%root_parameters%active_nodes=1;r%root_parameters%hlim3h=-200;r%root_parameters%hlim3l=-800
+ r%root_parameters%hlim4=-8000;r%root_parameters%adcrh=.5d0;r%root_parameters%adcrl=.1d0
+ r%root_request%rooted_nodes=1;r%root_request%cumulative_root_fraction=[0d0,1d0]
+ allocate(r%root_configuration)
+ r%root_configuration%drought_switch=1;r%root_configuration%rooted_nodes=1
+ r%root_configuration%feddes=r%root_parameters;r%root_configuration%feddes_request=r%root_request
+ r%root_configuration%root_cumulative_fraction=r%root_request%cumulative_root_fraction
+ r%prepare_root_environment=.true.
+
+ r%lw_down=320;r%air_condensate_export=.true.
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced.or.y%condensate_air_mm/=0)error stop 'clear native fixture'
+ call trace_b2_clear_air_reduction(r,output_unit,y%temperature,root)
+ if(.not.root%produced.or.root%condensate_air_mm/=0)error stop 'clear diagnostic missing certified root'
+ if(maxval(abs(root%residual))>=1d-5)error stop 'original raw certificate'
+ land=root%interception_mm+root%soil_mm+root%transpiration_mm-root%dew_mm
+ if(abs(land-root%reference_vapor_mm)>1d-9)error stop 'clear exterior water'
+ if(abs(sum(root%vapor_surface_w_m2)+root%surface_sensible_w_m2-root%h-root%vapor_air_w_m2)>1d-5) &
+  error stop 'clear independent node enthalpy'
+ r%lai=0;r%cover=0;r%storage_mm=0;r%canopy_capacity_mm=0;r%stomatal=0
+ r%canopy_phase_active=.false.;r%canopy_water_temperature0_c=-.07d0;r%air_q=.002d0
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced.or.y%condensate_air_mm/=0)error stop 'bare clear native fixture'
+ call trace_b2_clear_air_reduction(r,output_unit,y%temperature,root)
+ if(.not.root%produced.or.root%condensate_air_mm/=0)error stop 'bare clear certified root'
+ if(maxval(abs(root%residual))>=1d-5.or.root%transpiration_mm/=0.or.root%interception_mm/=0) &
+  error stop 'bare original native gates'
+ print '(a)','B2_NATIVE_CLEAR_AIR_REDUCTION=PASS'
+end program

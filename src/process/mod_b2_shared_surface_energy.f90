@@ -86,7 +86,7 @@ module mod_b2_shared_surface_energy
   real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0,solver_last_temperature(4)=0
   real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
- public::trial_b2_shared_surface,trace_b2_saturated_air_reduction
+ public::trial_b2_shared_surface,trace_b2_saturated_air_reduction,trace_b2_clear_air_reduction
 contains
  pure elemental real(real64) function liquid_h(t) result(h)
   real(real64),intent(in)::t
@@ -968,26 +968,55 @@ contains
    if(root%produced)return
   enddo
  end subroutine
- subroutine reduced_saturated_air_trial(r,dry_branch,reference_temperature,root,unit)
+ subroutine trace_b2_clear_air_reduction(r,unit,reference_temperature,result)
+  type(b2_surface_request_t),intent(in)::r
+  integer,intent(in)::unit
+  real(real64),intent(in)::reference_temperature(4)
+  type(b2_surface_result_t),optional,intent(out)::result
+  type(b2_surface_result_t)::root
+  integer::branch
+  root=b2_surface_result_t()
+  do branch=1,2
+   if(branch==2.and.(r%dew_model/=1.or.r%lai==0))exit
+   call reduced_saturated_air_trial(r,branch,reference_temperature,root,unit,clear_air=.true.)
+   write(unit,*)'CLEAR_NODE_REDUCTION_RESULT',branch,root%produced,root%status,root%solver_reason, &
+    root%temperature,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
+   if(root%produced)exit
+  enddo
+  if(present(result))result=root
+ end subroutine
+ subroutine reduced_saturated_air_trial(r,dry_branch,reference_temperature,root,unit,clear_air)
   type(b2_surface_request_t),intent(in)::r
   integer,intent(in)::dry_branch
   real(real64),intent(in)::reference_temperature(4)
   type(b2_surface_result_t),intent(out)::root
   integer,optional,intent(in)::unit
+  logical,optional,intent(in)::clear_air
   type(b2_surface_request_t)::view
   type(b2_root_environment_t)::environment
   type(b2_surface_result_t)::point,previous,middle
   real(real64),parameter::offsets(15)=[-1d0,-.1d0,-.01d0,-.005d0,-.001d0,0d0, &
    .001d0,.003d0,.005d0,.01d0,.05d0,.1d0,.5d0,1d0,2d0]
   real(real64)::nodes(32),coordinate(5),previous_coordinate(5),mid_coordinate(5)
-  real(real64)::lower_t,upper_t,hc,hv,chi,t,lo,hi,mid,swap
-  integer::count,i,j,k,st
-  logical::ok,previous_ok
+  real(real64)::lower_t,upper_t,hc,hv,chi,t,lo,hi,mid,swap,previous_node
+  integer::count,i,j,k,st,air_mode
+  logical::ok,previous_ok,is_clear
+  character(20)::label
   root=b2_surface_result_t();root%status=B2_ENERGY_SOLVE
+  is_clear=.false.;if(present(clear_air))is_clear=clear_air
+  air_mode=2;label='SATURATED_NODE'
+  if(is_clear)then
+   air_mode=1;label='CLEAR_NODE'
+  endif
   if(.not.allocated(r%air_phase_parameters))return
   ! Recompute the SAME actual root law for each diagnostic candidate. There
   ! is no prepared-factor cache shared with the caller or another request.
   view=r;view%prepare_root_environment=.false.
+  if(is_clear.and.r%lai>0.and.r%prepare_root_environment.and.allocated(r%root_configuration))then
+   call prepare_b2_root_environment(r%root_configuration,r%hydraulic,r%root_donor_c,environment,st)
+   if(st/=B2_ROOT_OK)return
+   view%prepare_root_environment=.true.
+  endif
   lower_t=max(r%air_phase_parameters%phase%tmin,nearest(-50d0,1d0))
   upper_t=min(r%air_phase_parameters%phase%tmax,nearest(65d0,-1d0), &
    nearest(B2_MK_LIQUID_MAX_K,-1d0)-273.15d0)
@@ -1015,27 +1044,31 @@ contains
    nodes(j+1)=swap
   enddo
   if(present(unit))then
-   write(unit,'(a)')'SATURATED_NODE_POINT_FIELDS dry_branch node_hc_over_4180_Keq Tnode_C Tdry_C '// &
+   write(unit,'(a)')trim(label)//'_POINT_FIELDS dry_branch node_hc_over_4180_Keq Tnode_C Tdry_C '// &
     'dry_row_W_m2_or_inactive_C node_row_W_m2 raw_dry_potential_mm air_condensate_mm '// &
     'ra_s_m rb_s_m rf_s_m inverse_Obukhov_1_m beta'
-   write(unit,'(a)')'SATURATED_NODE_BRACKET_FIELDS dry_branch lower_hc_over_4180_Keq upper_hc_over_4180_Keq '// &
+   write(unit,'(a)')trim(label)//'_BRACKET_FIELDS dry_branch lower_hc_over_4180_Keq upper_hc_over_4180_Keq '// &
     'lower_node_row_W_m2 upper_node_row_W_m2'
-   write(unit,'(a)')'SATURATED_NODE_CERTIFIED_ROOT_FIELDS dry_branch produced status reason Twet_C Tdry_C '// &
+   write(unit,'(a)')trim(label)//'_CERTIFIED_ROOT_FIELDS dry_branch produced status reason Twet_C Tdry_C '// &
     'Tskin_C Tnode_C qnode_kg_kg raw_dry_potential_mm air_condensate_mm '// &
     'row1_C row2_W_m2_or_inactive_C row3_C row4_W_m2 row5_latent_scaled_W_m2'
+   if(is_clear)write(unit,'(a)')'CLEAR_NODE_HUMIDITY_FIELDS dry_branch Tnode_C qnode_kg_kg '// &
+    'dry_row_W_m2_or_inactive_C humidity_latent_scaled_W_m2'
   endif
   previous_ok=.false.
   do i=1,count
    call node_trial(nodes(i),point,coordinate,ok)
    if(ok)then
-    if(present(unit))write(unit,*)'SATURATED_NODE_POINT',dry_branch,nodes(i),point%temperature(4),point%temperature(2), &
+    if(present(unit))write(unit,*)trim(label)//'_POINT',dry_branch,nodes(i),point%temperature(4),point%temperature(2), &
      point%residual(2),point%residual(4),point%dry_potential_vapor_mm,point%condensate_air_mm, &
      point%transfer%ra,point%transfer%rb,point%transfer%rf,point%transfer%inv_obukhov_m,point%transfer%beta
+    if(is_clear.and.present(unit))write(unit,*)'CLEAR_NODE_HUMIDITY',dry_branch,point%temperature(4), &
+     point%node_q,point%residual(2),point%residual(5)
     if(previous_ok)then
      if((previous%residual(4)<=0.and.point%residual(4)>=0).or. &
       (previous%residual(4)>=0.and.point%residual(4)<=0))then
-      lo=previous_coordinate(4);hi=coordinate(4)
-      if(present(unit))write(unit,*)'SATURATED_NODE_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
+      lo=previous_node;hi=nodes(i)
+      if(present(unit))write(unit,*)trim(label)//'_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
       do k=1,56
        mid=(lo+hi)/2
        call node_trial(mid,middle,mid_coordinate,ok)
@@ -1051,16 +1084,16 @@ contains
       if(ok)then
        ! Only the original full native trial/certificates can admit a root.
        call trial_b2_shared_surface(r,root,initial_guess=mid_coordinate, &
-        dry_condensation_branch=dry_branch,air_condensation_branch=2,reduced_search_enabled=.false.)
-       if(present(unit))write(unit,*)'SATURATED_NODE_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
+        dry_condensation_branch=dry_branch,air_condensation_branch=air_mode,reduced_search_enabled=.false.)
+       if(present(unit))write(unit,*)trim(label)//'_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
         root%solver_reason,root%temperature,root%node_q,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
        if(root%produced)return
       endif
      endif
     endif
-    previous=point;previous_coordinate=coordinate;previous_ok=.true.
+    previous=point;previous_coordinate=coordinate;previous_ok=.true.;previous_node=nodes(i)
    else
-    if(present(unit))write(unit,*)'SATURATED_NODE_POINT_REFUSED',dry_branch,nodes(i)
+    if(present(unit))write(unit,*)trim(label)//'_POINT_REFUSED',dry_branch,nodes(i)
     previous_ok=.false.
    endif
   enddo
@@ -1084,6 +1117,66 @@ contains
    type(b2_surface_result_t),intent(out)::y
    real(real64),intent(out)::x(5)
    logical,intent(out)::valid
+   type(b2_surface_result_t)::last,middle
+   real(real64)::qgrid(20),qref,qs,ql,qh,qm,lastq,temporary,lastx(5),mid_x(5)
+   integer::nq,iq,jq,iteration,status
+   logical::exists,last_ok
+   if(.not.is_clear)then
+    call dry_trial(node_coordinate,0d0,y,x,valid);return
+   endif
+   valid=.false.;y=b2_surface_result_t();x=0
+   call decode_b2_condensate_coordinate(r%air_phase_parameters,node_coordinate,qs,chi,hc,status)
+   if(status/=0)return
+   qs=1000*node_qsat(r,qs);qref=1000*r%air_q
+   nq=12
+   qgrid(:nq)=[0d0,.1d0*qref,.5d0*qref,.9d0*qref,qref,1.1d0*qref,2*qref, &
+    .5d0*qs,.9d0*qs,qs,1.1d0*qs,50d0]
+   do iq=2,nq
+    temporary=qgrid(iq);jq=iq-1
+    do while(jq>=1)
+     if(qgrid(jq)<=temporary)exit
+     qgrid(jq+1)=qgrid(jq);jq=jq-1
+    enddo
+    qgrid(jq+1)=temporary
+   enddo
+   last_ok=.false.
+   do iq=1,nq
+    if(qgrid(iq)<0.or.qgrid(iq)>50)cycle
+    call dry_trial(node_coordinate,qgrid(iq),middle,mid_x,exists)
+    if(.not.exists)then
+     last_ok=.false.;cycle
+    endif
+    if(last_ok)then
+     if((last%residual(5)<=0.and.middle%residual(5)>=0).or. &
+      (last%residual(5)>=0.and.middle%residual(5)<=0))then
+      ql=lastq;qh=qgrid(iq)
+      do iteration=1,56
+       qm=(ql+qh)/2
+       call dry_trial(node_coordinate,qm,y,x,exists)
+       if(.not.exists)exit
+       if(abs(y%residual(5))<1d-9.or.qm==ql.or.qm==qh)exit
+       if((last%residual(5)<=0.and.y%residual(5)<=0).or. &
+        (last%residual(5)>=0.and.y%residual(5)>=0))then
+        ql=qm;last=y
+       else
+        qh=qm
+       endif
+      enddo
+      if(exists)then
+       valid=maxval(abs(y%residual([2,5])))<1d-5
+       if(valid)return
+      endif
+     endif
+    endif
+    last=middle;lastx=mid_x;lastq=qgrid(iq);last_ok=.true.
+   enddo
+  end subroutine
+  subroutine dry_trial(node_coordinate,qnode,y,x,valid)
+   real(real64),intent(in)::node_coordinate
+   real(real64),intent(in)::qnode
+   type(b2_surface_result_t),intent(out)::y
+   real(real64),intent(out)::x(5)
+   logical,intent(out)::valid
    type(b2_surface_result_t)::left,right
    real(real64)::a,b,m,temperature,ice,h,unused
    integer::iteration,status
@@ -1091,9 +1184,12 @@ contains
    call decode_b2_condensate_coordinate(r%air_phase_parameters,node_coordinate,temperature,ice,h,status)
    if(status/=0)return
    x=[r%canopy_temperature_c,temperature,r%ground_temperature_c,node_coordinate,1000*node_qsat(r,temperature)]
+   if(is_clear)then
+    x(4)=temperature;x(5)=qnode
+   endif
    if(r%lai==0)then
     x(1)=temperature;x(2)=temperature
-    call evaluate(view,x,y,environment,0,dry_branch,2)
+    call evaluate(view,x,y,environment,0,dry_branch,air_mode)
     valid=y%status==B2_ENERGY_OK;return
    endif
    a=lower_t;b=upper_t
@@ -1105,14 +1201,14 @@ contains
     if(status/=0)return
     b=h/B2_LIQUID_CP
    endif
-   x(2)=a;call evaluate(view,x,left,environment,0,dry_branch,2)
-   x(2)=b;call evaluate(view,x,right,environment,0,dry_branch,2)
+   x(2)=a;call evaluate(view,x,left,environment,0,dry_branch,air_mode)
+   x(2)=b;call evaluate(view,x,right,environment,0,dry_branch,air_mode)
    if(left%status/=B2_ENERGY_OK.or.right%status/=B2_ENERGY_OK)return
    if((left%residual(2)>0.and.right%residual(2)>0).or. &
     (left%residual(2)<0.and.right%residual(2)<0))return
    do iteration=1,60
     m=(a+b)/2;x(2)=m
-    call evaluate(view,x,y,environment,0,dry_branch,2)
+    call evaluate(view,x,y,environment,0,dry_branch,air_mode)
     if(y%status/=B2_ENERGY_OK)return
     if(abs(y%residual(2))<1d-9.or.m==a.or.m==b)exit
     if((left%residual(2)<=0.and.y%residual(2)<=0).or. &

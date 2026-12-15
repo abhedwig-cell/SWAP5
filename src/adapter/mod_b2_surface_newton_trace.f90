@@ -29,6 +29,7 @@ contains
   if(replay%produced)return
   if(r%air_condensate_export.and.r%ground_phase_active.and.(r%canopy_phase_active.or.r%lai==0))then
    call trace_b2_saturated_air_reduction(r,unit,replay%solver_last_temperature)
+   call trace_b2_clear_air_reduction(r,unit,replay%solver_last_temperature)
    return
   endif
   ! Isolate both smooth canopy topologies. A converged continuation is NOT
