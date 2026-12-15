@@ -27,6 +27,16 @@ contains
   call trial_b2_shared_surface(r,replay,diagnostics_unit=unit)
   write(unit,*)'SURFACE_TRACE_RESULT',replay%produced,replay%status,replay%solver_reason,replay%solver_iterations
   if(replay%produced)return
+  ! Isolate both smooth canopy topologies. A converged continuation is NOT
+  ! an accepted result: only a root whose wet-demand sign matches its branch
+  ! is also a root of the historical discontinuous physical graph.
+  seed=replay%solver_last_x
+  do side=1,2
+   call trial_b2_shared_surface(r,replay,initial_guess=seed,diagnostics_unit=unit, &
+    diagnostic_canopy_topology=side)
+   write(unit,*)'SURFACE_TOPOLOGY_RESULT',side,replay%solver_reason,replay%solver_last_x, &
+    replay%canopy_potential_vapor_mm,maxval(abs(replay%solver_last_residual))
+  enddo
   ! Read-only numerical multistart over actual prescribed donor temperatures.
   ! Each seed must solve the unchanged full native equations and all gates.
   bounds=r%air_c

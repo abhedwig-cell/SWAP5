@@ -12,7 +12,7 @@ module mod_b2_canopy_interval
   real(real64)::mean_wet_fraction=0d0,storage_end_mm=0d0
   real(real64)::evaporation_mm=0d0,dew_mm=0d0,overflow_mm=0d0
  end type
- public::trial_b2_canopy_interval
+ public::trial_b2_canopy_interval,trial_b2_canopy_signed_interval
 contains
  pure subroutine moments(x,phi,psi)
   real(real64),intent(in)::x
@@ -76,5 +76,64 @@ contains
    result%overflow_mm=max(0d0,s0+rain-result%evaporation_mm-endstore)
   endif
   result%status=B2_CANOPY_OK
+ end subroutine
+! Signed wet demand and dry-area deposition use one exact bounded linear ODE.
+ ! dry_demand <=0; positive wet demand retains the original native quadrature.
+ pure subroutine trial_b2_canopy_signed_interval(s0,rain,wet_demand,dry_demand,capacity,result)
+  real(real64),intent(in)::s0,rain,wet_demand,dry_demand,capacity
+  type(b2_canopy_interval_result_t),intent(out)::result
+  real(real64)::a,b,d,u,initial_rate,cap_rate,store,meanstore,z,p,q,logratio
+  result=b2_canopy_interval_result_t()
+  if(any(.not.ieee_is_finite([s0,rain,wet_demand,dry_demand,capacity])))return
+  if(capacity<=0.or.s0<0.or.s0>capacity.or.rain<0.or.dry_demand>0)return
+  a=rain-dry_demand;b=wet_demand-dry_demand
+  if(.not.ieee_is_finite(a).or..not.ieee_is_finite(b))return
+  if(b>=0)then
+   call trial_b2_canopy_interval(s0,a,b,capacity,result)
+   if(result%status/=B2_CANOPY_OK)return
+  else
+   d=-b/capacity
+   if(.not.ieee_is_finite(d))return
+   initial_rate=a+d*s0;cap_rate=a-b
+   if(.not.ieee_is_finite(initial_rate).or..not.ieee_is_finite(cap_rate))return
+   if(initial_rate==0)then
+    store=s0;meanstore=s0
+   else
+    ! Analytic first hit; log(rate_at_capacity/rate_at_start)/d avoids
+    ! evaluating an exponentially growing unconstrained store past capacity.
+    if(s0==capacity)then
+     u=0
+    else
+     logratio=log(cap_rate)-log(initial_rate)
+     u=logratio/d
+    endif
+    if(u<=1)then
+     store=capacity
+     if(d<1d-4)then
+      call moments(-d*u,p,q)
+      meanstore=u*(s0*p+a*u*q)+(1-u)*capacity
+     else
+      meanstore=((capacity-s0)-a*u)/d+(1-u)*capacity
+     endif
+    else
+     if(d<1d-4)then
+      call moments(-d,p,q)
+      store=s0*exp(d)+a*p;meanstore=s0*p+a*q
+     else
+      ! u>1 guarantees this endpoint lies below the finite capacity.
+      z=log(initial_rate)+d-log(d)
+      if(z>log(huge(z)))return
+      store=exp(z)-a/d
+      meanstore=(store-s0-a)/d
+     endif
+    endif
+   endif
+   result%mean_wet_fraction=max(0d0,min(1d0,meanstore/capacity))
+   result%storage_end_mm=max(0d0,min(capacity,store))
+   result%status=B2_CANOPY_OK
+  endif
+  result%evaporation_mm=result%mean_wet_fraction*max(0d0,wet_demand)
+  result%dew_mm=-result%mean_wet_fraction*min(0d0,wet_demand)-(1-result%mean_wet_fraction)*dry_demand
+  result%overflow_mm=max(0d0,s0+rain+result%dew_mm-result%evaporation_mm-result%storage_end_mm)
  end subroutine
 end module
