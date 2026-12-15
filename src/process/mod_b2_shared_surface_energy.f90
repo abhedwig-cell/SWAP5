@@ -4,7 +4,7 @@ module mod_b2_shared_surface_energy
  use ieee_arithmetic,only:ieee_is_finite
  use mod_b2_canopy_interval
  use mod_b2_surface_phase_pool,only:b2_phase_pool_parameters_t
- use mod_b2_air_condensate_export,only:decode_b2_condensate_coordinate,observe_b2_condensate_enthalpy
+ use mod_b2_air_condensate_export
  use mod_b2_saturation_vapor
  use mod_restricted_surface_evaporation
  use mod_root_water_uptake_process
@@ -63,6 +63,10 @@ module mod_b2_shared_surface_energy
   real(real64)::vapor_surface_w_m2(3)=0,vapor_air_w_m2=0,root_liquid_w_m2=0
   real(real64)::rain_canopy_w_m2=0,rain_soil_w_m2=0,overflow_liquid_w_m2=0,top_liquid_w_m2=0
   real(real64)::surface_sensible_w_m2=0,atmospheric_vapor_mm=0
+  real(real64)::reference_vapor_mm=0,condensate_air_mm=0,condensate_air_w_m2=0
+  real(real64)::condensate_air_liquid_mm=0,condensate_air_ice_mm=0,condensate_air_specific_j_kg=0
+  integer::air_condensation_branch=0,air_phase_class=0
+  type(b2_air_condensate_result_t)::air_condensate
   real(real64),allocatable::root_sink_cm_day(:)
   type(b2_vegetation_root_diagnostics_t)::root_diagnostics
   type(boesten_evaporation_state_t)::boesten_candidate
@@ -79,7 +83,7 @@ module mod_b2_shared_surface_energy
   integer::solver_reason=0,solver_iterations=0
   integer::solver_attempt=1
   integer::solver_one_sided_columns=0
-  real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0
+  real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0,solver_last_temperature(4)=0
   real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
  public::trial_b2_shared_surface
@@ -211,11 +215,11 @@ contains
    endif
   end function
  end subroutine
- subroutine evaluate(r,coordinate,y,root_environment,topology,dry_branch)
+ subroutine evaluate(r,coordinate,y,root_environment,topology,dry_branch,air_branch)
   type(b2_surface_request_t),intent(in)::r
   type(b2_root_environment_t),intent(in)::root_environment
   real(real64),intent(in)::coordinate(5)
-  real(real64)::x(5),ec0,ec,hc,chi,hv_unused,dry_gradient
+  real(real64)::x(5),ec0,ec,hc,chi,hv_unused,dry_gradient,air_hc,air_chi,c_air
   type(b2_surface_result_t),intent(out)::y
   type(b2_canopy_interval_result_t)::can
   type(boesten_evaporation_forcing_t)::bf
@@ -223,14 +227,20 @@ contains
   type(root_water_uptake_request_t)::rr
   type(root_water_uptake_flux_result_t)::root
   type(root_water_uptake_diagnostics_t)::diag
-  integer,intent(in)::topology,dry_branch
+  integer,intent(in)::topology,dry_branch,air_branch
   real(real64)::ra,rb,rf,ew,ed,es,hw,hd,hs,rw,rd,rs,f,tswet,tdwet,ep,soilpot,ha,ea,dryle
   real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg,canopy_precip,latent_correction
   logical::ok,bare
   integer::root_status,saturation_status,j
   real(real64)::saturation_check
   y=b2_surface_result_t();y%status=B2_ENERGY_DOMAIN
-  x=coordinate;ec0=0;ec=0;hc=0;chi=0;dry_gradient=0
+  x=coordinate;ec0=0;ec=0;hc=0;chi=0;dry_gradient=0;air_hc=0;air_chi=0;c_air=0
+  if(air_branch==2)then
+   call decode_b2_condensate_coordinate(r%air_phase_parameters,coordinate(4),x(4),air_chi,air_hc,root_status)
+   if(root_status/=0)return
+   x(5)=1000*node_qsat(r,x(4))
+   if(x(5)<0)return
+  endif
   if(r%dew_model==1.and.dry_branch==2)then
    call decode_b2_condensate_coordinate(r%air_phase_parameters,coordinate(2),x(2),chi,hc,root_status)
    if(root_status/=0)return
@@ -353,6 +363,13 @@ contains
   y%component_rn_w_m2=[f*rw,(1-f)*rd,rs]
   ha=r%air_density*cp*(x(4)-r%air_c)/ra
   ea=r%air_density*(x(5)/1000-r%air_q)/ra
+  if(air_branch==2)c_air=f*ew+ed+ec+es-ea
+  y%reference_vapor_mm=ea*r%seconds;y%air_condensation_branch=air_branch
+  if(air_chi==1)y%air_phase_class=1
+  if(air_chi>0.and.air_chi<1)y%air_phase_class=2
+  y%condensate_air_mm=c_air*r%seconds;y%condensate_air_w_m2=c_air*air_hc
+  y%condensate_air_liquid_mm=y%condensate_air_mm*(1-air_chi)
+  y%condensate_air_ice_mm=y%condensate_air_mm*air_chi;y%condensate_air_specific_j_kg=air_hc
   y%h=f*hw+(1-f)*hd+hs;y%le=lv*(f*ew+ed+es)
   y%component_le_w_m2=lv*[f*ew,ed,es]
   y%g=r%heat_conductance*(x(3)-r%heat_intercept_c)
@@ -397,8 +414,8 @@ contains
    endif
    if(1-f>1d-8)y%residual(2)=dryagg/(1-f)
    y%residual(3)=soilagg
-   y%residual(4)=f*hw+(1-f)*hd+hs+vw+vd+vs-ha-va
-   y%residual(5)=lv*(f*ew+ed+ec+es-ea)
+   y%residual(4)=f*hw+(1-f)*hd+hs+vw+vd+vs-ha-va-c_air*air_hc
+   y%residual(5)=lv*(f*ew+ed+ec+es-ea-c_air)
    y%h=ha
    y%le=(vapor_h(x(1))-liquid_h(x(1)))*f*ew+(vapor_h(x(2))-liquid_h(x(2)))*ed &
     +(vapor_h(x(3))-liquid_h(x(3)))*es
@@ -408,7 +425,7 @@ contains
     y%component_le_w_m2(2)=y%component_le_w_m2(2)+(vapor_h(x(4))-hc)*ec
     y%le=y%le+(vapor_h(x(4))-hc)*ec
    endif
-   y%energy_residual=y%rn-ha-va-y%g-fl+rootheat+rc+rsrain-over-uc
+   y%energy_residual=y%rn-ha-va-y%g-fl+rootheat+rc+rsrain-over-uc-c_air*air_hc
    y%caloric_mode=.true.;y%canopy_water_storage_change_j_m2=uc*r%seconds
    y%vapor_surface_w_m2=[vw,vd,vs];y%vapor_air_w_m2=va;y%root_liquid_w_m2=rootheat
    y%rain_canopy_w_m2=rc;y%rain_soil_w_m2=rsrain;y%overflow_liquid_w_m2=over;y%top_liquid_w_m2=fl
@@ -443,7 +460,7 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
@@ -452,7 +469,7 @@ contains
   integer,optional,intent(in)::diagnostics_unit
   logical,optional,intent(in)::frozen_transfer_jacobian
   real(real64),optional,intent(in)::initial_guess(5)
-  integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch
+  integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch
   type(b2_surface_result_t)::base,plus,minus,candidate,retry
   type(b2_surface_request_t)::linearized_request
   type(root_water_uptake_request_t)::probe
@@ -462,23 +479,52 @@ contains
   ! potential demand, but actual native uptake does and is evaluated afresh.
   type(b2_root_environment_t)::root_environment
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
-  integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status
+  integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
   logical::candidate_range
   logical::bare,fixed(5),use_reference,use_frozen,in_hull,plus_same,minus_same,base_dew
   y=b2_surface_result_t()
   if(.not.r%experimental_enabled)return
   if(r%saturation_model<B2_SAT_LEGACY.or.r%saturation_model>B2_SAT_PW31)return
+  air_branch=0
+  if(present(air_condensation_branch))air_branch=air_condensation_branch
+  if(r%air_condensate_export)then
+   if(r%saturation_model/=B2_SAT_PW31.or..not.r%caloric_mode.or..not.allocated(r%air_phase_parameters))return
+   if(air_branch==0)then
+    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,air_condensation_branch=1,initial_guess=initial_guess)
+    if(retry%produced)then
+     y=retry;return
+    endif
+    branch_seed=retry%solver_last_x
+    if(retry%solver_iterations>0)then
+     branch_seed(2)=retry%solver_last_temperature(2)
+     branch_chi=merge(1d0,0d0,retry%solver_last_temperature(4)<0)
+     call observe_b2_condensate_enthalpy(r%air_phase_parameters,retry%solver_last_temperature(4), &
+      branch_chi,branch_hc,branch_hv,branch_status)
+    else
+     branch_seed=r%air_c;branch_seed(5)=1000*r%air_q
+     branch_chi=merge(1d0,0d0,r%air_c<0)
+     call observe_b2_condensate_enthalpy(r%air_phase_parameters,r%air_c,branch_chi,branch_hc,branch_hv,branch_status)
+    endif
+    if(branch_status/=0)return
+    branch_seed(4)=branch_hc/B2_LIQUID_CP
+    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,air_condensation_branch=2)
+    return
+   endif
+  elseif(air_branch/=0)then
+   return
+  endif
+  if(air_branch<0.or.air_branch>2)return
   if(r%dew_model<0.or.r%dew_model>1)return
   if(present(diagnostic_canopy_topology))then
-   if(r%dew_model==1.and.diagnostic_canopy_topology/=0)return
+   if((r%dew_model==1.or.r%air_condensate_export).and.diagnostic_canopy_topology/=0)return
   endif
   dry_branch=0
   if(present(dry_condensation_branch))dry_branch=dry_condensation_branch
   if(r%dew_model==1.and.r%lai>0)then
    if(.not.r%caloric_mode.or..not.r%canopy_phase_active.or..not.allocated(r%air_phase_parameters))return
    if(dry_branch==0)then
-    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,dry_condensation_branch=1)
+    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit,dry_condensation_branch=1,air_condensation_branch=air_branch,initial_guess=initial_guess)
     if(retry%produced)then
      y=retry;return
     endif
@@ -490,11 +536,11 @@ contains
     call observe_b2_condensate_enthalpy(r%air_phase_parameters,branch_seed(2),branch_chi,branch_hc,branch_hv,branch_status)
     if(branch_status/=0)return
     branch_seed(2)=branch_hc/B2_LIQUID_CP
-    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,dry_condensation_branch=2)
+    call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,dry_condensation_branch=2,air_condensation_branch=air_branch)
     return
    endif
   endif
-  if(r%air_condensate_export)return ! Explicit refusal until the export owner is bound.
+
   y%status=B2_ENERGY_DOMAIN
   if((r%frost.or.r%snow.or.r%ponding).and..not.r%ground_phase_active)return
   y%status=B2_ENERGY_INPUT
@@ -582,10 +628,12 @@ contains
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
   if(present(initial_guess))then
    if(any(.not.ieee_is_finite(initial_guess)))return
-   candidate_range=minval(initial_guess(:4))>-50.and.maxval(initial_guess(:4))<65
-   if(r%dew_model==1.and.dry_branch==2) &
-    candidate_range=min(initial_guess(1),initial_guess(3),initial_guess(4))>-50.and. &
-     max(initial_guess(1),initial_guess(3),initial_guess(4))<65
+   candidate_range=.true.
+   do j=1,4
+    if(j==2.and.r%dew_model==1.and.dry_branch==2)cycle
+    if(j==4.and.air_branch==2)cycle
+    if(initial_guess(j)<=-50.or.initial_guess(j)>=65)candidate_range=.false.
+   enddo
    if(.not.candidate_range.or.initial_guess(5)<=0.or.initial_guess(5)>=50)return
    x=initial_guess
   endif
@@ -604,13 +652,16 @@ contains
   if(.not.use_reference)then
    fixed(1)=r%canopy_phase_active;fixed(3)=r%ground_phase_active
   endif
+  if(air_branch==2)fixed(5)=.true.
+  call project_fixed(x)
   do it=1,60
-   call evaluate(r,x,base,root_environment,topology,dry_branch)
+   call evaluate(r,x,base,root_environment,topology,dry_branch,air_branch)
    if(base%status/=B2_ENERGY_OK)then
     y=base;call failed(1);return
    endif
    norm=maxval(abs(base%residual))
    if(present(diagnostics_unit))then
+    write(diagnostics_unit,*)'SURFACE_NEWTON_AIR_COORDINATE',air_branch,base%temperature(4),base%condensate_air_mm
     write(diagnostics_unit,*)'SURFACE_NEWTON_DRY_COORDINATE',dry_branch,base%temperature(2),base%dry_condensate_specific_j_kg
     write(diagnostics_unit,*)'SURFACE_NEWTON_X',it,x
     write(diagnostics_unit,*)'SURFACE_NEWTON_RESIDUAL',it,base%residual
@@ -622,7 +673,7 @@ contains
      if((dry_branch==1.and.base%dry_potential_vapor_mm<0).or. &
       (dry_branch==2.and.base%dry_potential_vapor_mm>=0))then
       y=base;y%status=B2_ENERGY_SOLVE;y%solver_reason=7;y%solver_last_x=x
-      y%solver_last_residual=base%residual;y%solver_iterations=it
+      y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature;y%solver_iterations=it
       return
      endif
     endif
@@ -643,8 +694,31 @@ contains
      y%status=B2_ENERGY_DOMAIN;return
     endif
     ! No fog/supersaturated-air reservoir is represented in this closure.
-    if(x(5)/1000>node_qsat(r,x(4))+1d-8)then
-     y%status=B2_ENERGY_DOMAIN;return
+    if(air_branch/=2.and.x(5)/1000>node_qsat(r,base%temperature(4))+1d-8)then
+     y=base;y%status=B2_ENERGY_DOMAIN;y%solver_reason=8;y%solver_iterations=it
+     y%solver_last_x=x;y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature
+     return
+    endif
+    if(air_branch==2)then
+     if(base%condensate_air_mm<=0)then
+      y=base;y%status=B2_ENERGY_SOLVE;y%solver_reason=9;y%solver_iterations=it
+      y%solver_last_x=x;y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature
+      return
+     endif
+     call trial_b2_air_condensate_export(r%air_phase_parameters,base%condensate_air_mm,base%temperature(4), &
+      base%condensate_air_mm*(base%condensate_air_specific_j_kg-vapor_h(base%temperature(4))),base%air_condensate)
+     if(.not.base%air_condensate%produced)then
+      y=base;y%status=B2_ENERGY_DOMAIN;call failed(10);return
+     endif
+     branch_hc=base%condensate_air_w_m2-base%air_condensate%export_j_m2/r%seconds
+     base%residual(4)=base%residual(4)+branch_hc;base%energy_residual=base%energy_residual+branch_hc
+     base%condensate_air_w_m2=base%air_condensate%export_j_m2/r%seconds
+     base%condensate_air_liquid_mm=base%air_condensate%liquid_mm
+     base%condensate_air_ice_mm=base%air_condensate%ice_mm
+     base%condensate_air_specific_j_kg=base%air_condensate%export_j_m2/base%condensate_air_mm
+     if(maxval(abs(base%residual))>=1d-5)then
+      y=base;y%status=B2_ENERGY_SOLVE;call failed(11);return
+     endif
     endif
     y=base;y%iterations=it;y%produced=.true.;y%solver_one_sided_columns=one_sided
     if(use_frozen)y%solver_attempt=2
@@ -669,10 +743,10 @@ contains
     xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4
     call project_fixed(xp);call project_fixed(xm)
     if(use_frozen)then
-     call evaluate(linearized_request,xp,plus,root_environment,topology,dry_branch)
-     call evaluate(linearized_request,xm,minus,root_environment,topology,dry_branch)
+     call evaluate(linearized_request,xp,plus,root_environment,topology,dry_branch,air_branch)
+     call evaluate(linearized_request,xm,minus,root_environment,topology,dry_branch,air_branch)
     else
-     call evaluate(r,xp,plus,root_environment,topology,dry_branch);call evaluate(r,xm,minus,root_environment,topology,dry_branch)
+     call evaluate(r,xp,plus,root_environment,topology,dry_branch,air_branch);call evaluate(r,xm,minus,root_environment,topology,dry_branch,air_branch)
     endif
     base_dew=base%dew_mm>0
     plus_same=.false.;minus_same=.false.
@@ -685,6 +759,10 @@ contains
      plus_same=.false.;minus_same=.false.
      if(plus%status==0)plus_same=plus%dry_phase_class==base%dry_phase_class
      if(minus%status==0)minus_same=minus%dry_phase_class==base%dry_phase_class
+    endif
+    if(air_branch==2.and..not.use_reference)then
+     if(plus%status==0)plus_same=plus_same.and.plus%air_phase_class==base%air_phase_class
+     if(minus%status==0)minus_same=minus_same.and.minus%air_phase_class==base%air_phase_class
     endif
     if(.not.plus_same.and..not.minus_same)then
      y%status=B2_ENERGY_SOLVE;call failed(2);return
@@ -740,11 +818,14 @@ contains
     if(present(diagnostics_unit))then
      if(back<=2.or.back==20)write(diagnostics_unit,*)'SURFACE_NEWTON_LINE_X',it,back,in_hull,xp
     endif
-    candidate_range=minval(xp(1:4))>-50.and.maxval(xp(1:4))<65
-    if(r%dew_model==1.and.dry_branch==2) &
-     candidate_range=min(xp(1),xp(3),xp(4))>-50.and.max(xp(1),xp(3),xp(4))<65
+    candidate_range=.true.
+    do j=1,4
+     if(j==2.and.r%dew_model==1.and.dry_branch==2)cycle
+     if(j==4.and.air_branch==2)cycle
+     if(xp(j)<=-50.or.xp(j)>=65)candidate_range=.false.
+    enddo
     if(candidate_range.and.xp(5)>0.and.xp(5)<50)then
-     call evaluate(r,xp,candidate,root_environment,topology,dry_branch)
+     call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch)
      if(present(diagnostics_unit))then
       if(back<=2.or.back==20)write(diagnostics_unit,*)'SURFACE_NEWTON_LINE_RESIDUAL',it,back, &
        candidate%status,candidate%residual
@@ -767,8 +848,15 @@ contains
  contains
   subroutine project_fixed(value)
    real(real64),intent(inout)::value(5)
+   real(real64)::t,chi,hc
+   integer::st
    if(fixed(1))value(1)=r%canopy_temperature_c
    if(fixed(3))value(3)=r%ground_temperature_c
+   if(air_branch==2)then
+    call decode_b2_condensate_coordinate(r%air_phase_parameters,value(4),t,chi,hc,st)
+    if(st/=0)return
+    value(5)=1000*node_qsat(r,t)
+   endif
   end subroutine
   subroutine failed(reason)
    integer,intent(in)::reason
@@ -777,14 +865,14 @@ contains
    y%solver_reason=reason;y%solver_iterations=it
    y%solver_one_sided_columns=one_sided
    if(use_frozen)y%solver_attempt=2
-   y%solver_last_x=x;y%solver_last_residual=base%residual
+   y%solver_last_x=x;y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature
    if(reason==4)then
     y%solver_last_step=delta;y%solver_last_candidate=xp
    endif
    if(topology/=0)return
    if(r%dynamic_transfer.and..not.use_frozen.and..not.use_reference.and.reason/=1)then
     call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit, &
-     frozen_transfer_jacobian=.true.,initial_guess=initial_guess,dry_condensation_branch=dry_branch)
+     frozen_transfer_jacobian=.true.,initial_guess=initial_guess,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)
     y=retry
     if(y%produced.or.present(initial_guess))return
     ! A line-search cannot cross a merit barrier by making smaller steps.
@@ -806,13 +894,19 @@ contains
       seed=r%air_c;seed(5)=r%air_q*1000
       seed(2)=r%air_c+fraction*(bounds(side)-r%air_c);seed(4)=seed(2)
       if(present(diagnostics_unit))write(diagnostics_unit,*)'SURFACE_NUMERICAL_SEED',side,seed_index,seed
+      if(air_branch==2)then
+       branch_chi=merge(1d0,0d0,seed(4)<0)
+       call observe_b2_condensate_enthalpy(r%air_phase_parameters,seed(4),branch_chi,branch_hc,branch_hv,branch_status)
+       if(branch_status/=0)cycle
+       seed(4)=branch_hc/B2_LIQUID_CP
+      endif
       if(r%dew_model==1.and.dry_branch==2)then
        branch_chi=merge(1d0,0d0,seed(2)<0)
        call observe_b2_condensate_enthalpy(r%air_phase_parameters,seed(2),branch_chi,branch_hc,branch_hv,branch_status)
        if(branch_status/=0)cycle
        seed(2)=branch_hc/B2_LIQUID_CP
       endif
-      call trial_b2_shared_surface(r,retry,initial_guess=seed,dry_condensation_branch=dry_branch)
+      call trial_b2_shared_surface(r,retry,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)
       if(retry%produced)then
        y=retry;y%solver_attempt=3;return
       endif

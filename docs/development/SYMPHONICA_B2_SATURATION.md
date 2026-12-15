@@ -2,8 +2,8 @@
 
 This opt-in native research interface does not qualify regional or seasonal ET.
 Historical callers retain `saturation_model=0`, `dew_model=0` and
-`air_condensate_export=.false.`. No atmospheric condensate owner is implemented
-in this stage: export=true is explicitly refused. Continuous physical dew (`dew_model=1`) now requires explicit native canopy
+`air_condensate_export=.false.`. Atmospheric condensate export is an explicit opt-in stationary research
+closure described below; it requires mode2 and actual native pool calorics. Continuous physical dew (`dew_model=1`) now requires explicit native canopy
 phase ownership, caloric mode and allocated `air_phase_parameters` copied from
 the actual seasonal pool. Its surface component is implemented below; complete
 seasonal integration must also route the returned native condensate material
@@ -82,8 +82,7 @@ These are numerical/component contracts, not observations or full-season proof.
 ## Additive native phase-export component
 
 `mod_b2_air_condensate_export` is a standalone native component; its existence
-DOES NOT activate atmospheric export in the shared graph. The surface still
-refuses air_condensate_export=true in this stage. The component calls the
+does not by itself establish seasonal atmospheric export qualification. The standalone component calls the
 actual PW31 phase pool with initially zero mass, incoming vapor C at its actual
 donor temperature and supplied nonadvective heat Q. It then exports all actual
 native liquid and ice at the resulting equilibrium temperature, sets final
@@ -100,7 +99,7 @@ Its warm/cold/mixed focused tests independently check exported mass and
 `C*h_v(donor)+Q=C_liquid*h_liquid(T)+C_ice*h_ice(T)`, with no end stock.
 Run `python tests/b2-native/condensate_run.py OUTPUT --opt O0` and O2.
 
-A future stationary air-node coupling must independently satisfy
+The opt-in stationary air-node coupling independently satisfies
 `sum(E_land)-E_reference-C=0` and
 `sum(H_land)+sum(E_land*h_v(donor))-H_reference-E_reference*h_v(donor)-C*h_c(T)=0`,
 plus saturation complementarity. Land-source ET, reference vapor and exported
@@ -153,3 +152,71 @@ enthalpy and water closure, repeated trials, required caloric properties and
 continuous temperature/area across a vanishing dry-condensation onset. These
 focused component tests do not establish seasonal closure without its phase
 composition, nor observation agreement.
+
+## Stationary air saturation/export graph (`air_condensate_export=true`)
+
+This explicit physical variant requires saturation_model2, caloric mode and
+allocated actual native `air_phase_parameters`. Its zero-condensate clear-air
+branch retains the original equations/arithmetic and original humidity gate.
+Only after that branch refuses is an active condensate branch solved. Signed
+land vapor streams retain each actual donor enthalpy, including incoming
+reference vapor at reference temperature. The equations are
+
+```
+C = sum(E_land) - E_reference
+q_node = qs(T_node, native_equilibrium_phase)
+sum(H_land) + sum(E_land*h_v(donor))
+  - H_reference - E_reference*h_v(donor) - C*h_c(T_node) = 0
+C > 0 on the active export branch
+```
+
+The active graph eliminates q as an independent degree of freedom by evaluating
+it at the selected saturation law for every candidate/FD point. The associated
+identity row/column fixes the redundant numerical increment; the air coordinate
+FD includes the full saturation dependence. Tnode is decoded from native PW31
+specific condensate enthalpy/4180, including its genuine0C mixed-phase interval.
+All atmospheric transfer, radiation, sensible/vapor donors and output
+`temperature(4)` use actual decoded Celsius. `solver_last_x(4)` is this material
+coordinate on the active branch and is explicitly labeled in trace output.
+Native phase signatures select one-sided FD columns at exact phase kinks.
+
+No numerical candidate is a physical result. A converged active root requires
+positive C, unchanged raw residual gates and actual native PW31/E13 export
+materialization. Native exported liquid/ice and enthalpy replace provisional
+material diagnostics and the physical residual is checked again. Condensate
+latent heat is already implicit in the moist-enthalpy equation; no extra latent
+term is added. There is no posthoc humidity clip, relaxation of the existing
+clear-air humidity gate, deposition velocity, ground/canopy fog capture,
+retained fog mass, minimum water mass or artificial heat capacity.
+
+The physical hypothesis is instantaneous local phase equilibration with
+immediate condensate transport outside the land column. It differs from
+parcel saturation adjustment: a zero-air-volume stationary node requires this
+explicit exported mass and material enthalpy. The
+[Taylor2024 primary treatment](https://www.yorku.ca/pat/AdjustJan2024.pdf)
+provides thermodynamic context for mass/thermal saturation adjustment, not
+validation of this stationary export/transport hypothesis. Future fog
+microphysical/transport observations must assess that hypothesis; current
+component conservation is not observational validation.
+
+Outputs keep distinct boundaries:
+
+- `reference_vapor_mm`: signed Ea*dt; `vapor_air_w_m2` remains vapor enthalpy ONLY.
+- `condensate_air_mm`: exported C*dt; actual `condensate_air_liquid_mm` and
+  `condensate_air_ice_mm` partition it.
+- `condensate_air_w_m2`: actual native exported material enthalpy/dt;
+  `condensate_air_specific_j_kg` is its actual mixture enthalpy.
+- Land-source ET remains wet evaporation + root transpiration + soil vapor
+  minus actual wet/dry dew. Its signed loss equals reference vapor + exported
+  condensate, rather than reference vapor alone. Land component LE remains
+  land phase conversion, not an observed reference latent flux.
+
+The native whole-column exterior is H_reference + vapor_air + condensate_air;
+condensate must be subtracted once in the global caloric ledger. No condensate
+is injected into a land pool. `fog_surface_run.py` verifies warm/cold/genuine
+mixed0C active graph, exact zero-C old-branch physical output, independent
+node and whole ground/air exterior mass/enthalpy, actual native ground PW31
+materialization and absence of an atmospheric stock. The ground test uses a
+prescribed boundary with its actual native phase demand and explicitly measured
+remaining substrate heat; it does not duplicate a soil heat equation or claim
+Richards/PG62 regional qualification. Source/forcing replay remains required.
