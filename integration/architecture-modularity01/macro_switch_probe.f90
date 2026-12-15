@@ -136,6 +136,7 @@ program arch_mod01_macro_switch
 
   ! First macro-off run: same worker, genuine base-state owner, same forcing.
   off_parameters=parameters;off_parameters%macropore_active=.false.
+  deallocate(off_parameters%macropore) ! Inactive option has no immutable macro carrier either.
   off_physical=physical;deallocate(off_physical%macropore)
   off_template=template;off_template%optional_state_layout_id=FMR_OPTIONAL_STATE_LAYOUT_BASE
   off_column=column
