@@ -7,7 +7,7 @@ module mod_b110_production_soil_water_task2
        soil_water_solve_result_t, soil_water_top_boundary_result_t, soil_water_solver_t, &
        soil_water_solver_workspace_base_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED, SW_SOLVE_FAILED, &
        SW_TOP_BOUNDARY_AVAILABLE, SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD, &
-       physical_trial_receipt_provider_t, physical_trial_receipt_policy_valid, physical_trial_receipt_t
+       physical_trial_receipt_provider_t, physical_trial_receipt_policy_valid, physical_trial_receipt_t, constitutive_hydraulics_provider_t
   use mod_reference_richards_workspace, only: reference_richards_workspace_t
   use mod_soil_water_accepted_step_direction_contract, only: &
        soil_water_accepted_step_direction_request_t, soil_water_accepted_step_direction_result_t, &
@@ -67,28 +67,32 @@ module mod_b110_production_soil_water_task2
 
 contains
 
-  subroutine run_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+  subroutine run_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
     type(a23bu_worker_context_t), target, intent(inout), optional :: worker
     class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
     real(real64), intent(in), optional :: receipt_tolerance_cm
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
+    logical, intent(in), optional :: consistent_conductivity
 
     if (present(worker)) then
-      call execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+      call execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
     else
-      call execute_b110_production_task2(standalone_worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+      call execute_b110_production_task2(standalone_worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
     end if
   end subroutine run_b110_production_task2
 
-  subroutine execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+  subroutine execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
     type(a23bu_worker_context_t), target, intent(inout) :: worker
     class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
     real(real64), intent(in), optional :: receipt_tolerance_cm
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
+    logical, intent(in), optional :: consistent_conductivity
     logical :: handled
 
     ! A second task-2 invocation without an intervening SoilWater(3) can only
@@ -99,8 +103,13 @@ contains
     ! this independent retry. Keep the separately owned minimum-step policy.
     call a23bu_reset_attempt_control(worker)
     fldecdt = .false.
-    call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
-    if (.not. handled) call run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+    if (present(consistent_conductivity)) then
+      if (.not. present(constitutive_provider)) error stop 'Task2 consistent conductivity omitted its physical provider'
+    end if
+    handled = .false.
+    if (.not. present(constitutive_provider)) &
+         call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+    if (.not. handled) call run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
   end subroutine execute_b110_production_task2
 
   subroutine try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
@@ -398,13 +407,15 @@ contains
   end function m1_b111_legacy_application_profile_active
 
 
-  subroutine run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+  subroutine run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt, constitutive_provider, consistent_conductivity)
     type(a23bu_worker_context_t), target, intent(inout) :: worker
     class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
     real(real64), intent(in), optional :: receipt_tolerance_cm
     integer, intent(in), optional :: receipt_polish_iterations
     logical, intent(in), optional :: require_top_linearization
     type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
+    class(constitutive_hydraulics_provider_t), target, intent(in), optional :: constitutive_provider
+    logical, intent(in), optional :: consistent_conductivity
     type(soil_water_parameter_set_t), target :: parameters
     type(soil_water_solve_request_t) :: request
     type(soil_water_solve_result_t) :: result
@@ -453,6 +464,13 @@ contains
     request%numerical%head_rel_tolerance = critdevh1cp
     request%numerical%ponding_tolerance = critdevponddt
     call bind_optional_physical_receipt(request, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization)
+    if (present(constitutive_provider)) then
+      if (.not. present(receipt_provider)) error stop 'Task2 legacy provider requires a physical trial receipt'
+      if (swmacro /= 0 .or. swfrost /= 0) error stop 'Task2 supplied legacy constitutive owner requires nonmacro unfrozen scope'
+      request%evaluation%constitutive => constitutive_provider
+    end if
+    if (present(consistent_conductivity)) request%numerical%consistent_provider_conductivity = consistent_conductivity
+
 
     direction_request = soil_water_accepted_step_direction_request_t()
     direction_result = soil_water_accepted_step_direction_result_t()

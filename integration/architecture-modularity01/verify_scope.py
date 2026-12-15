@@ -10,9 +10,10 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9afc81500f3dfbd2bafbe328cf33843'
-INTERFACE_IMPLEMENTATION = '337b171b192b7683398f4065acad4b5d1cccefc4'
+INTERFACE_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
-PUBLIC_NEW_IMPLEMENTATION = '84c40b58b09e18ca74e44687cd926eedbd85cd98'
+PUBLIC_NEW_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
+PUBLIC09_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -145,12 +146,27 @@ def validate(now, read):
     successor = tree(INTERFACE_IMPLEMENTATION)
     public = tree(PUBLIC_BUILD_IMPLEMENTATION)
     public_new = tree(PUBLIC_NEW_IMPLEMENTATION)
+    public09 = tree(PUBLIC09_IMPLEMENTATION)
+    successor09 = json.loads(read(PREFIX+'PUBLIC_BUILD_INVERSE09.json'))
+    assert successor09['base']==PUBLIC_BUILD_IMPLEMENTATION and successor09['implementation']==PUBLIC09_IMPLEMENTATION
+    assert set(successor09['files'])=={'app/hybrid_water/daily_host.py','tools/solute/run_water.py'}
     inverse = json.loads(read(PREFIX+'PUBLIC_BUILD_INVERSE05.json'))
     assert inverse['base']==BASE and inverse['implementation']==PUBLIC_BUILD_IMPLEMENTATION
     assert set(inverse['files'])==PUBLIC_BUILD_PATHS
     for path,proof in inverse['files'].items():
         body=read(path)
-        assert now.get(path)==public[path]==entry(body),('Changed actual normal builder implementation',path)
+        if path in successor09['files']:
+            stage=successor09['files'][path]
+            assert now.get(path)==public09[path]==entry(body),('Changed current public dispatch',path)
+            assert hashlib.sha256(body).hexdigest()==stage['new_sha256']
+            lines=body.decode().splitlines(keepends=True)
+            for edit in reversed(stage['inverse_splices']):
+                assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+                lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+            body=''.join(lines).encode()
+            assert entry(body)==public[path] and hashlib.sha256(body).hexdigest()==stage['old_sha256']
+        else:
+            assert now.get(path)==public[path]==entry(body),('Changed actual normal builder implementation',path)
         assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
         restored=body.decode().splitlines(keepends=True)
         for edit in reversed(proof['inverse_splices']):

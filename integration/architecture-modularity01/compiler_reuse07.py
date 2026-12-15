@@ -66,7 +66,10 @@ def build(reference,out,opt,project,baseline,receipt,*,interface=None,typed_reus
         kernel_modules.update(x.lower() for x in MODULE.findall((R/path).read_text()))
     typed_modules={}
     for path,digest in identity.get('original_typed_interface',{}).get('typed_source_files',{}).items():
-        assert H(R/path)==digest
+        # Changed typed owners have no old module witness. Their real new
+        # objects/modules are built by the ordinary closure/reuse contract;
+        # donor units importing them must compile with those actual modules.
+        if H(R/path)!=digest:continue
         for module in MODULE.findall((R/path).read_text()):typed_modules[module.lower()]=baseline/'typed-soil-water'/(module.lower()+'.mod')
     record={'retained_ref':retained_ref,'baseline_BUILD_sha256':H(baseline/'BUILD.json'),'baseline_raw_receipt':rel,
         'baseline':str(baseline),'new_bundle':str(out),'source_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),

@@ -19,10 +19,11 @@ USE = re.compile(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?([a-z]\w*)
 INTRINSICS = {'iso_fortran_env', 'iso_c_binding', 'ieee_arithmetic', 'ieee_exceptions', 'ieee_features', 'omp_lib'}
 H = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 INTERFACE = 'typed-original-candidate-v1'
+CONTINUOUS_INTERFACE = 'typed-original-continuous-mvg-v1'
 
 
 def require_project(project, interface, budget_retry):
-    if interface != INTERFACE:
+    if interface not in (INTERFACE,CONTINUOUS_INTERFACE):
         raise ValueError('Unknown explicit original hydraulic interface')
     if (project.macro or project.solute or project.age or not project.original_output
             or not project.input_directory or not budget_retry):
@@ -33,7 +34,10 @@ def require_project(project, interface, budget_retry):
         raise ValueError('Typed original interface requires the existing strict linear-pond numerical policy')
     config = inspect(project.input_directory)
     selected = config['selectors']
-    if (config['boundary']['SWBOTB'] not in (2,6) or any(selected[k] != 0 for k in
+    allowed_bottoms = (7,) if interface == CONTINUOUS_INTERFACE else (2,6)
+    if interface == CONTINUOUS_INTERFACE and selected['SWFROST'] != 0:
+        raise ValueError('Continuous original interface requires unfrozen hydraulics')
+    if (config['boundary']['SWBOTB'] not in allowed_bottoms or any(selected[k] != 0 for k in
             ('SWMACRO','SWKIMPL','SWSOPHY','SWSNOW','SWHYST')) or selected['SWHEA'] not in (0,1)):
         raise ValueError('Typed original interface outside the initial qualified physical owner boundary')
     text = (Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
@@ -53,7 +57,7 @@ def source_inventory():
          R/'app/hybrid_water/original_trial_receipt_build.py',R/'app/hybrid_water/hybrid_step_budget.f90']}
 
 
-def prepare_application(reference, output, common, opt, patched, source_only=False, reuse_record=None):
+def prepare_application(reference, output, common, opt, patched, source_only=False, reuse_record=None, *, interface=INTERFACE):
     """Connect the existing normal donor build to its actual shared Task2 objects."""
     reference, output = Path(reference),Path(output)
     from original_trial_receipt_build import render_candidate_kernel
@@ -62,6 +66,12 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
                                        else R/'app/hybrid_water/hybrid_step_budget.f90',kernel)
     adapter=output/'original_trial_receipt.f90'
     adapter.write_bytes((R/'app/hybrid_water/original_trial_receipt.f90').read_bytes())
+    if interface == CONTINUOUS_INTERFACE:
+        body=adapter.read_text()
+        marker='logical, parameter :: continuous_constitutive = .false.'
+        assert body.count(marker)==1
+        adapter.write_text(body.replace(marker,'logical, parameter :: continuous_constitutive = .true.',1))
+
     # One existing state owner, separate compilation unit. Compiling the whole
     # swap program here would require process modules compiled later; keeping
     # its module there as well would define the accepted window state twice.
@@ -89,12 +99,15 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     # Identity describes the literal production bytes, not a discarded donor
     # injection. The actual object comes from build_task2's source-bound closure.
     (output/'headcalc.f90').write_bytes((R/'src/legacy/b1_10_port/headcalc.f90').read_bytes())
-    result=dict(interface=INTERFACE,sources=source_inventory(),
+    result=dict(interface=interface,sources=source_inventory(),
         generated_sources={p.name:H(p) for p in (kernel,adapter,window_source)},
         original_soilwater_sha256=hashlib.sha256(original).hexdigest(),
         compiled_soilwater_sha256=H(soil),physical_kernel_derivation=derivation,
         HeadCalc_source_injected=False,qualified_or_admitted_by_builder=False)
     result['existing_original_heat_owner_changed_or_new_heat_admission']=False
+    result['constitutive_policy']='existing-continuous-MvG' if interface==CONTINUOUS_INTERFACE else 'original-legacy-physical-owner'
+    result['conductivity_iteration']='consistent-provider' if interface==CONTINUOUS_INTERFACE else 'existing-original-policy'
+    result['legacy_discontinuous_or_frozen_K_trajectory_equivalence_claim']=False
     if source_only:
         return result,[]
     closure=output/'typed-soil-water'

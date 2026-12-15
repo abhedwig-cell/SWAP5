@@ -20,9 +20,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--cache',type=Path,required=True)
+    p.add_argument('--case',type=Path)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--candidate-headcalc',action='store_true')
     p.add_argument('--retained-baseline',action='store_true')
+    p.add_argument('--fault',choices=('missing','nonfinite','newton'),default='missing')
     p.add_argument('--mode',choices=('refusal','retry','direct'),default='refusal')
     a=p.parse_args();base=a.bundle.resolve();out=a.output.resolve();out.mkdir(exist_ok=True)
     provider=a.cache.resolve()/'provider';meta=json.loads((base/'BUILD.json').read_text());identity=meta['identity']
@@ -40,7 +42,7 @@ def main():
     import daily_host as host
     from experimental_project import load
     from daily_coupling import validate_bundle
-    project=load(a.cache/'independent-water',original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',
+    project=load(a.case or a.cache/'independent-water',original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',
         tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
     assert not (a.candidate_headcalc and a.retained_baseline)
     if not (a.candidate_headcalc or a.retained_baseline):
@@ -58,33 +60,43 @@ def main():
         record['changed_source_experiment_not_old_public_validation']=True
         record['retained_old_native_baseline']=a.retained_baseline
     save()
-    source=(R/'app/hybrid_water/original_trial_receipt.f90').read_text()
+    source=(base/'original_trial_receipt.f90').read_text()
+    record['actual_base_adapter_sha256']=H(base/'original_trial_receipt.f90')
     anchor='  private\n';assert source.count(anchor)==1
-    source=source.replace(anchor,anchor+'  logical, save :: diagnostic_first=.true., diagnostic_refuse=.false.\n')
+    source=source.replace(anchor,anchor+'  logical, save :: diagnostic_first=.true., diagnostic_refuse=.false.\n  character(16),save :: diagnostic_fault="missing"\n')
+    source=source.replace('only: ieee_is_finite','only: ieee_is_finite,ieee_value,ieee_quiet_nan',1)
     source=source.replace('only: real64\n','only: real64,int8\n',1)
     anchor='    real(real64) :: target, published_total\n';assert source.count(anchor)==1
-    source=source.replace(anchor,anchor+'    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n    integer(int8),allocatable :: private_origin(:),private_after(:)\n    integer :: private_unit\n    character(16) :: diagnostic_mode\n')
-    anchor='    call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &'
+    source=source.replace(anchor,anchor+'    integer :: saved_maxit09,saved_backtracking09\n    real(real64),allocatable :: diagnostic_origin(:),diagnostic_after(:)\n    integer(int8),allocatable :: private_origin(:),private_after(:)\n    integer :: private_unit\n    character(16) :: diagnostic_mode\n')
+    anchor='    if (continuous_constitutive) then\n'
     assert source.count(anchor)==1
     before='''    call get_environment_variable('ARCH06_MODE',diagnostic_mode)
+    call get_environment_variable('ARCH09_FAULT',diagnostic_fault)
     if (trim(diagnostic_mode)=='direct') diagnostic_first=.false.
     if (diagnostic_first) then
        diagnostic_first=.false.;diagnostic_refuse=.true.
        block
-         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
-         diagnostic_origin=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon]
+         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon,k,kmean,itnumb
+         diagnostic_origin=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon,k(1:numnod),kmean(1:numnod+1),real(reshape(itnumb,[size(itnumb)]),real64)]
        end block
        call observe_private_capsules(private_origin)
        open(newunit=private_unit,file='private-origin.bin',access='stream',form='unformatted',status='new')
        write(private_unit)private_origin;close(private_unit)
+       block
+          use variables,only:maxit,maxbacktr
+          saved_maxit09=maxit;saved_backtracking09=maxbacktr
+          if(trim(diagnostic_fault)=='newton')then
+             maxit=2;maxbacktr=1
+          endif
+       end block
     end if
 '''
     source=source.replace(anchor,before+anchor)
     anchor='    if (.not. fldecdt) then\n';assert source.count(anchor)==1
     after='''    if (diagnostic_refuse) then
        block
-         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon
-         diagnostic_after=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon]
+         use variables,only:h,theta,pond,gwl,qtop,qbot,runots,epd,reva,runon,k,kmean,itnumb
+         diagnostic_after=[h(1:numnod),theta(1:numnod),pond,gwl,qtop,qbot,runots,epd,reva,runon,k(1:numnod),kmean(1:numnod+1),real(reshape(itnumb,[size(itnumb)]),real64)]
        end block
        write(*,*) 'ARCH06_REAL_REFUSAL',fldecdt
        write(*,*) 'ARCH06_CHANGED_DEFINED_PHYSICAL_WORDS',count(diagnostic_origin/=diagnostic_after)
@@ -99,10 +111,21 @@ def main():
        print *, 'ARCH06_EXISTING_PRIVATE_CAPSULE_BYTES_EXACT'
        if (.not.fldecdt) error stop 'Diagnostic did not execute a real refusal'
        if(any(diagnostic_origin/=diagnostic_after))error stop 'Rejected original trial changed physical state before caller recovery'
+       block
+          use variables,only:maxit,maxbacktr
+          maxit=saved_maxit09;maxbacktr=saved_backtracking09
+       end block
+       write(*,*)'ARCH09_REFUSAL_CAUSE',trim(diagnostic_fault)
        if (trim(diagnostic_mode)=='retry') then
           diagnostic_refuse=.false.
+          if (continuous_constitutive) then
+             call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &
+                  receipt_polish_iterations=1,require_top_linearization=.true.,accepted_physical_receipt=accepted, &
+                  constitutive_provider=hydraulic_provider,consistent_conductivity=.true.)
+          else
           call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &
                receipt_polish_iterations=1,require_top_linearization=.true.,accepted_physical_receipt=accepted)
+          end if
           if(fldecdt)error stop 'Immediate valid retry refused'
           print *, 'ARCH06_IMMEDIATE_VALID_RETRY_ACCEPTED'
        else
@@ -112,7 +135,7 @@ def main():
 '''
     source=source.replace(anchor,after+anchor)
     anchor='    receipt%available = ieee_is_finite(receipt%integrated_residual_cm)\n';assert source.count(anchor)==1
-    source=source.replace(anchor,anchor+'    if (diagnostic_refuse) receipt%available=.false.\n')
+    source=source.replace(anchor,anchor+'    if (diagnostic_refuse.and.trim(diagnostic_fault)=="missing")receipt%available=.false.\n    if (diagnostic_refuse.and.trim(diagnostic_fault)=="nonfinite")then\n       receipt%available=.true.;receipt%integrated_residual_cm=ieee_value(0d0,ieee_quiet_nan)\n    endif\n')
     anchor='end module original_trial_receipt';assert source.count(anchor)==1
     helper='''subroutine observe_private_capsules(bytes)
     use MOD_irrigation,only:hybrid_irrigation_checkpoint
@@ -160,9 +183,11 @@ def main():
     rsp=out/'link.rsp';rsp.write_text('\n'.join('"'+str(p).replace('\\','/')+'"' for p in [*objects,provider/'build/ttutil-obj/libttutil.a']))
     exe=out/'rejection06.exe';q=run([fc,'-fopenmp','-o',exe,'@'+str(rsp)],'link_diagnostic')
     assert q.returncode==0,q.stderr.decode(errors='replace')[-3000:]
-    case=out/'case';shutil.copytree(a.cache/'independent-water',case)
+    case=out/'case';shutil.copytree(a.case or a.cache/'independent-water',case)
     host.project_case(case,project)
     os.environ['ARCH06_MODE']=a.mode
+    os.environ['ARCH09_FAULT']=a.fault
+    record['fault']=a.fault
     q=run([exe,'./swap.swp'],'actual_rejection',cwd=case,stdin=('1 '+str(project.start_clock+1)+'\n0 -1\n').encode())
     record['executable_sha256']=H(exe)
     record['mode']=a.mode

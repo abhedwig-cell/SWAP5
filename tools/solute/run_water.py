@@ -206,7 +206,7 @@ def main():
                         help='Preserve original formats, CSV groups, precision and calendar; requires --experimental-project')
     parser.add_argument('--experimental-project', type=Path,
                         help='Explicit experimental original project directory; no production/science claim')
-    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1',),
+    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1','typed-original-continuous-mvg-v1'),
                         help='Explicit shared Task2 interface for the bounded original-project receipt profile')
     parser.add_argument('--reuse-record',type=Path,
                         help='Verified typed module build record; requires an explicit typed interface build')

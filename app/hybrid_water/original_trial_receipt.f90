@@ -10,7 +10,10 @@ module original_trial_receipt
   use original_trial_receipt_kernel, only: candidate_nonmacro_water_residual, nonmacro_receipt_supported
   use hybrid_step_budget, only: projected_water_residual, linear_pond_top_jacobian
   use hybrid_day_window, only: budget_enabled, budget_total, budget_start, budget_step
-  use MOD_grid, only: numnod, dz, disnod
+  use MOD_grid, only: numnod, dz, disnod, layer
+  use MOD_MvG, only: cofgen, iHWCKmodel, fl_use_tables, sw_use_elas
+  use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
+       initialize_b110_default_mvg_parameters, bind_b110_default_mvg_provider
   use MOD_swap_base, only: swmacro, swsnow
   use MOD_meteo, only: nraidt
   use MOD_irrigation, only: nird
@@ -18,6 +21,7 @@ module original_trial_receipt
   use variables, only: thetm1, pondm1, dt, swbotb, swkimpl, rsro, rsroexp, pondmx, t1900, fldecdt, runon
   implicit none
   private
+  logical, parameter :: continuous_constitutive = .false.
   public :: run_original_task2_with_receipt
 
   type, extends(physical_trial_receipt_provider_t) :: original_receipt_provider_t
@@ -32,6 +36,8 @@ contains
   subroutine run_original_task2_with_receipt()
     type(original_receipt_provider_t) :: provider
     type(physical_trial_receipt_t) :: accepted
+    type(b110_default_mvg_parameters_t), target :: hydraulic_parameters
+    type(b110_default_mvg_provider_t), target :: hydraulic_provider
     real(real64) :: target, published_total
 
     if (.not. budget_enabled) then
@@ -59,8 +65,20 @@ contains
     provider%pond_threshold = pondmx
     provider%runoff_resistance = rsro
     target = min(1.0e-10_real64*(t1900-budget_start+dt),1.0e-12_real64)
+    if (continuous_constitutive) then
+       if (fl_use_tables .or. sw_use_elas /= 0 .or. any(iHWCKmodel(layer(1:numnod)) /= 1)) &
+            error stop 'Continuous original interface requires default analytic MvG without user elasticity'
+       call initialize_b110_default_mvg_parameters(hydraulic_parameters,cofgen(:,1:numnod), &
+            enable_ksatexm_extension=any(cofgen(10,1:numnod)>cofgen(3,1:numnod)))
+       hydraulic_parameters%continuous_saturation_conductivity = .true.
+       call bind_b110_default_mvg_provider(hydraulic_provider,hydraulic_parameters,dt)
+       call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &
+            receipt_polish_iterations=1,require_top_linearization=.true.,accepted_physical_receipt=accepted, &
+            constitutive_provider=hydraulic_provider,consistent_conductivity=.true.)
+    else
     call run_b110_production_task2(receipt_provider=provider,receipt_tolerance_cm=target, &
          receipt_polish_iterations=1,require_top_linearization=.true.,accepted_physical_receipt=accepted)
+    end if
     if (.not. fldecdt) then
        if (.not. accepted%available) error stop 'Original typed receipt: successful step omitted receipt'
        ! The original owner books the now-published successful legacy substep.
