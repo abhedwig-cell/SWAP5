@@ -70,7 +70,9 @@ def main():
         assert text.count(needle)==1
         replacement='    ftoph = .true.\n    hsurf = -100.0d0\n    qtop = -1.0d0'
         fixture_dir=out/('fixture-'+a.name);fixture_dir.mkdir(exist_ok=False)
-        generated=fixture_dir/'head_top_stubs.f90';generated.write_text(text.replace(needle,replacement,1))
+        # gfortran records this basename in every .mod image. Preserve it so
+        # exact module equality remains the dependent-object reuse condition.
+        generated=fixture_dir/Path(path).name;generated.write_text(text.replace(needle,replacement,1))
         obj=fixture_dir/'head_top_stubs.o'
         flags=[f for f in report['flags'] if not f.startswith('-J')]+['-J'+str(fixture_dir)]
         event=command([report['compiler'],*flags,'-c',str(generated),'-o',str(obj)],30)
