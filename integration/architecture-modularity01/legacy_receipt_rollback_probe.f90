@@ -70,6 +70,9 @@ program legacy_receipt_rollback
  if(any(snapshot()/=retry_state))error stop 'Immediate retry differs from independent direct solve'
  call initial()
  origin=snapshot();fldtmin=.true.;bad_balance=.true.
+ ! The fixture does not own TTUTIL calendar formatting. Suppress only the
+ ! historical warning formatter to isolate the actual minimum-step escape.
+ worker%history%flwarn=.false.
  call a23bu_reset_attempt_control(worker)
  call headcalc(worker=worker,fsi_workspace=workspace,history=worker%history, &
   evaluation_context=evaluation,numerical_config=numerical)

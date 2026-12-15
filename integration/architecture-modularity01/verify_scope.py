@@ -9,7 +9,7 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
-INTERFACE_IMPLEMENTATION = 'd2d38b875a0502f04aa345ec3860b5cc75f59c28'
+INTERFACE_IMPLEMENTATION = '1a43fcfae866439ba5b4f42ecda51d37736d15d9'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
