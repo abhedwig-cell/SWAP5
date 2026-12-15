@@ -1,3 +1,21 @@
+# Current active unit: ARCH-MOD06, 15 December 2026
+
+Canonical remains b29085df7edbdee01d220478856029b28379fbe5 (PR2121).
+Branch codex/architecture-private-owner06, same registered checkout and task.
+Read PRIVATE_OWNER_STATUS06.json and PRIVATE_OWNER_CONTRACT06.md first.
+Two real original-provider defects are reproduced and corrected: a rejected
+legacy receipt leaked177 physical words (head delta11.08038cm), and sticky
+attempt-control refused the immediately valid retry. Actual O0/O2 correction
+preserves1529476 existing private capsule bytes and complete native retry/direct
+files exactly. New public35/cold and macro v5 direct/owncold pass O0/O2.
+Current production source d2d38b875a0502f04aa345ec3860b5cc75f59c28.
+Exact-head owner/native CI and controlled06 admission are pending. No new release
+or tag. Full functional closure remains partial as separately recorded below.
+
+The preceding05 admission and historical research recovery remain below.
+
+---
+
 # Resume authority, 15 December 2026
 
 Current task: ARCHITECTURE-AND-CLOSURE02 / issue2105. Current canonical is
