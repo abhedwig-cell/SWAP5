@@ -1,0 +1,98 @@
+! Caller-owned numerical method for the EXACT PG62 native caloric residual.
+! Native SF57/E13/E56 remain physical authorities. No phase formula is copied.
+module mod_b2_newton_phase_heat
+ use iso_fortran_env,only:real64,real128
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_profile_gas_soil_energy62
+ use mod_phase_energy13
+ use mod_soil_phase_inventory_binding56
+ use mod_reference_linear_solver,only:reference_tridag
+ implicit none
+ private
+ integer,parameter,public::B2_NH_OK=0,B2_NH_INPUT=1,B2_NH_NATIVE=2,B2_NH_LINEAR=3,B2_NH_LINE=4,B2_NH_LIMIT=5
+ type,public::b2_newton_heat_result_t
+  logical::produced=.false.
+  integer::status=B2_NH_INPUT,native_status=0,iterations=0,evaluations=0
+  type(phase_energy13_request_t)::caloric
+  type(phase_energy13_result_t)::ledger
+  type(soil_phase_binding56_result_t)::binding
+  real(real128),allocatable::residual(:)
+ end type
+ public::trial_b2_newton_phase_heat
+contains
+ subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out)
+  type(profile_gas62_context_t),intent(in)::context
+  type(profile_gas62_state_t),intent(in)::prior
+  type(profile_gas62_forcing_t),intent(in)::forcing
+  real(real64),intent(in)::guess0(:),tmin,tmax
+  type(b2_newton_heat_result_t),intent(out)::out
+  type(phase_energy13_request_t)::q,localq,candidate_q
+  type(phase_energy13_result_t)::ledger,localledger,candidate_ledger
+  type(soil_phase_binding56_result_t)::binding,candidate_binding
+  real(real128),allocatable::r(:),candidate_r(:)
+  real(real128)::rp,rm,norm,candidate_norm
+  real(real64)::t(size(guess0)),tp(size(guess0)),tm(size(guess0)),candidate(size(guess0)), &
+   lower(size(guess0)),diag(size(guess0)),upper(size(guess0)),rhs(size(guess0)),step(size(guess0)),gamma(size(guess0))
+  real(real64)::epsilon,alpha,value
+  integer::n,it,j,col,k,back,linear_status
+  out=b2_newton_heat_result_t();n=size(guess0)
+  if(n<2.or.n>PG62_MAX_CELLS)return
+  if(any(.not.ieee_is_finite(guess0)).or..not.all(ieee_is_finite([tmin,tmax])))return
+  if(tmin>=tmax.or.any(guess0<tmin).or.any(guess0>tmax))return
+  t=guess0
+  do it=0,24
+   out%iterations=it
+   call evaluate_profile_gas62_temperature_trial(context,prior,forcing,t,q,ledger,binding,r,k)
+   out%evaluations=out%evaluations+1;out%native_status=k
+   out%status=B2_NH_NATIVE;if(k/=PG62_OK)return
+   norm=maxval(abs(r))
+   ! Same native leaf residual target as PG62 (/1024) and independent E13/E56.
+   if(norm<=real(PE_ENERGY_LIMIT,real128)/1024.and.ledger%admissible.and.binding%admissible)then
+    out%caloric=q;out%ledger=ledger;out%binding=binding;out%residual=r
+    out%status=B2_NH_OK;out%produced=.true.;return
+   endif
+   if(it==24)exit
+   lower=0;diag=0;upper=0
+   do j=1,n
+    do col=max(1,j-1),min(n,j+1)
+     epsilon=1d-4*max(1d0,abs(t(col)))
+     tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
+     if(tp(col)<=tm(col))return
+     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tp,localq,localledger,rp,k)
+     out%evaluations=out%evaluations+1;out%native_status=k
+     if(k/=PG62_OK)return
+     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tm,localq,localledger,rm,k)
+     out%evaluations=out%evaluations+1;out%native_status=k
+     if(k/=PG62_OK)return
+     value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
+     if(.not.ieee_is_finite(value))return
+     if(col==j-1)lower(j)=value
+     if(col==j)diag(j)=value
+     if(col==j+1)upper(j)=value
+    enddo
+   enddo
+   rhs=-real(r,real64)
+   call reference_tridag(n,lower,diag,upper,rhs,step,gamma,linear_status)
+   out%status=B2_NH_LINEAR
+   if(linear_status/=0.or.any(.not.ieee_is_finite(step)))return
+   alpha=1
+   out%status=B2_NH_LINE
+   do back=0,32
+    candidate=t+alpha*step
+    if(all(candidate>=tmin).and.all(candidate<=tmax))then
+     call evaluate_profile_gas62_temperature_trial(context,prior,forcing,candidate,candidate_q, &
+      candidate_ledger,candidate_binding,candidate_r,k)
+     out%evaluations=out%evaluations+1;out%native_status=k
+     if(k==PG62_OK)then
+      candidate_norm=maxval(abs(candidate_r))
+      if(candidate_norm<norm*(1-1d-4*alpha).or.candidate_norm<=real(PE_ENERGY_LIMIT,real128)/1024)exit
+     endif
+    endif
+    alpha=alpha/2
+   enddo
+   if(back>32)return
+   t=candidate
+  enddo
+  out%status=B2_NH_LIMIT
+ end subroutine
+end module

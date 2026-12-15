@@ -11,7 +11,7 @@ program winter_heat_driver
  type(soil_water_parameter_set_t)::g
  type(b110_default_mvg_parameters_t)::hp
  type(soil_energy08_request_t)::r
- type(b2_winter_heat_result_t)::a,b,c
+ type(b2_winter_heat_result_t)::a,b,c,reference
  type(b2_ground_heat_probe_t)::probe
  type(b2_winter_state_t)::base,staged,loaded
  type(b2_phase_pool_parameters_t)::poolp
@@ -49,6 +49,10 @@ program winter_heat_driver
  if(maxval(a%ice_theta)<=0.or.minval(a%temperature_c)>=0)stop 12
  if(maxval(abs(a%liquid_theta+a%ice_theta-r%water1))>1d-12)stop 13
  if(abs(sum(a%ledger%u1-a%ledger%u0)+1d5)>1d-5)stop 14
+ call trial_b2_winter_heat(g,hp,r,900d0,repeat('a',64),reference,.true.)
+ if(.not.reference%produced)stop 28
+ if(maxval(abs(reference%temperature_c-a%temperature_c))>1d-10)stop 29
+ if(maxval(abs(reference%ice_theta-a%ice_theta))>1d-12)stop 30
  poolp%phase%available=.true.;poolp%phase%owner='actual-soil-and-surface-winter-state'
  poolp%phase%ice_cp=2100;poolp%phase%tmin=-50;poolp%phase%tmax=50
  poolp%retention=.05d0;poolp%pond_capacity=2

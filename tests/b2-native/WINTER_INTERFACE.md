@@ -2,6 +2,40 @@
 
 These are component contracts, not regional qualification. Production dispatch is unchanged.
 
+The seasonal composition is `mod_b2_seasonal_coupled_interval`; actual standalone
+application entry point is `app/b2_native/seasonal_main.f90`. It uses real
+HeadCalc through explicit providers and the native link ABI, without test stubs.
+All three accepted components (main, soil phase/ground, canopy phase) are staged
+before acceptance and persisted as CRC-checked native cold-restart files.
+
+The additive frozen pore provider preserves the incumbent FW75 unsaturated API.
+It caps LIQUID storage at `theta_s - accepted_ice` inside the constitutive law
+and Jacobian. At and above that cryogenic cap head, total storage is theta_s,
+capacity and dK/dh are zero, and K is native cap-head K times native impedance.
+Accepted saturated head is decomposed into cryogenic cap plus nonnegative
+pressure excess; after heat changes ice, that pressure excess is retained on
+the new cap. No candidate mass is clipped after a water solve. PG62 independently
+rejects inconsistent water/phase inventories. Native liquid-head inversion uses
+an explicit theta roundoff bound (1e-14 or eight spacings); SI phase masses are
+retained for E13, and theta liquid is the actual hydraulic total minus native
+ice theta to preserve the hydraulic total in the stored representation.
+
+PG62 now additionally exposes read-only temperature and local-cell trial
+evaluators. Its original iterative solver body is unchanged. The new Newton
+adapter finite-differences those same native caloric residuals, solves the
+tridiagonal system with the existing reference linear solver, and line-searches
+within the native temperature domain. Native E13 and E56 must admit the final
+candidate, with the original PG62 leaf residual target PE_ENERGY_LIMIT/1024.
+
+The additive `evaluate_soil_phase_material` in the native DeVries owner shares
+the same cached solid coefficients and dry/wet blend. Explicit ice conductivity,
+pore shape and sensible Cp replace liquid pore contributions; rigid SF57 uses
+water-equivalent ice volume and no expansion. Exact zero ice delegates the
+incumbent material route. The pre-edit and post-edit warm baselines match all
+104 recorded IEEE64 words across four textures and dry/blend/wet boundaries.
+The source water pore shape .14 is the tested phase inclusion geometry; other
+shapes remain explicit material assumptions. No apparent latent Cp is added.
+
 `mod_b2_winter_heat::probe_b2_ground_heat(geometry, hydraulic, request, seconds,
 identity, skin_c, result)` receives the same actual integrated water/gas/root
 receipts used by E08. It imposes the actual surface contact temperature and the

@@ -5,16 +5,17 @@ module mod_b2_winter_heat
  use ieee_arithmetic,only:ieee_is_finite
  use mod_soil_water_solver_contract,only:soil_water_parameter_set_t
  use mod_b110_default_mvg_provider,only:b110_default_mvg_parameters_t
- use mod_frozen_liquid_hydraulics75,only:invert_liquid_content75,FH75_OK
  use mod_soil_energy08,only:soil_energy08_request_t,soil_energy08_result_t,trial_soil_energy08
  use mod_profile_gas_soil_energy62
  use mod_soil_phase_inventory_binding56
  use mod_phase_energy13
+ use mod_b2_newton_phase_heat
  implicit none
  private
  integer,parameter,public::B2_WH_OK=0,B2_WH_INPUT=1,B2_WH_PHASE=2,B2_WH_SOLVE=3
  type,public::b2_winter_heat_result_t
   integer::status=B2_WH_INPUT,native_status=0,iterations=0
+  integer,allocatable::cell_status(:),root_calls(:)
   logical::produced=.false.
   real(real64),allocatable::temperature_c(:),liquid_theta(:),ice_theta(:)
   type(phase_energy13_request_t)::caloric
@@ -58,7 +59,7 @@ contains
   endif
   ! E08 is accepted only if its actual candidate and initial T are strictly warm.
   ! Thus no ice inventory is suppressed; the cold path remains PG62/SF57.
-  if(all(r%temperature0>0).and.skin_c>=0)then
+  if(all(r%temperature0>0))then
    r%phase_change_active=.false.;r%snow_active=.false.
    call trial_soil_energy08(r,out%warm)
    if(out%warm%produced)then
@@ -80,13 +81,15 @@ contains
   out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
   out%status=B2_WH_OK;out%produced=.true.
  end subroutine
- subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out)
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::r
   real(real64),intent(in)::seconds
   character(*),intent(in)::identity
   type(b2_winter_heat_result_t),intent(out)::out
+  logical,intent(in),optional::reference_iteration
+  type(b2_newton_heat_result_t)::newton
   type(profile_gas62_parameters_t)::p
   type(profile_gas62_initial_t)::initial
   type(profile_gas62_context_t)::context
@@ -97,11 +100,11 @@ contains
   type(soil_phase_binding56_result_t)::binding
   type(phase_energy13_request_t),allocatable::leaves(:)
   type(phase_energy13_result_t),allocatable::ledgers(:)
-  real(real64),allocatable::reference_head(:),used(:),cu(:),cf(:)
+  real(real64),allocatable::used(:),cu(:),cf(:)
   integer,allocatable::cell_status(:),root_calls(:)
   real(real128)::interface_error,residuals(3),external
   integer::n,i,status,attempts,evaluations
-  logical::available
+  logical::available,use_old
   out=b2_winter_heat_result_t();n=geometry%active_nodes
   if(n<2.or.n>PG62_MAX_CELLS.or.hydraulic%active_nodes/=n)return
   if(.not.ieee_is_finite(seconds).or.seconds<=0)return
@@ -119,9 +122,9 @@ contains
   if(.not.allocated(r%water_source_available).or..not.allocated(r%gas_source_available))return
   if(any([size(r%water_in),size(r%water_out),size(r%gas_in),size(r%gas_out),size(r%water_source_t), &
    size(r%gas_source_t),size(r%water_source_available),size(r%gas_source_available)]/=n))return
-  allocate(reference_head(n))
-  call invert_liquid_content75(hydraulic,1d0,r%water0,reference_head,status)
-  out%native_status=status;if(status/=FH75_OK)return
+  ! PG62 owns inversion of actual TOTAL theta to its unfrozen reference.
+  ! An unrelated liquid-head inverse is neither needed nor a valid admission
+  ! test for arbitrary accepted total-water inventories.
   p%known=.true.;p%owner='B2_ACTUAL_TOTAL_WATER_AND_NATIVE_PHASE62'
   allocate(p%material(n))
   do i=1,n
@@ -162,16 +165,34 @@ contains
   f%boundary_heat=r%heat_into*1d4;f%boundary_heat_known=r%heat_available
   f%boundary_contact=r%contact*1d4;f%boundary_contact_t=r%contact_t;f%boundary_contact_known=r%contact_available
   out%status=B2_WH_SOLVE
-  policy%max_iterations=96;policy%relaxation=.7d0
+  use_old=.false.
+  if(present(reference_iteration))use_old=reference_iteration
+  if(.not.use_old)then
+   call trial_b2_newton_phase_heat(context,prior,f,r%temperature0,p%material(1)%soil%tmin,p%material(1)%soil%tmax,newton)
+   out%iterations=newton%iterations;out%native_status=newton%native_status
+   if(.not.newton%produced)then
+    out%native_status=9000+newton%status;return
+   endif
+   out%caloric=newton%caloric;out%ledger=newton%ledger
+   out%temperature_c=out%caloric%t1
+   out%ice_theta=out%caloric%m1(2,:)/(10*r%dz)
+   ! Preserve the actual hydraulic total exactly across SI mass -> theta
+   ! representation. Independent E13 masses/ledger remain untouched.
+   out%liquid_theta=r%water1-out%ice_theta
+   out%energy_residual=sum(newton%residual);out%water_residual=out%ledger%water_column;out%gas_residual=out%ledger%dry_gas_column
+   out%status=B2_WH_OK;out%produced=.true.;return
+  endif
+  policy%max_iterations=96;policy%relaxation=1d0
   call trial_profile_gas62(context,prior,f,policy,trial)
   call inspect_trial_profile_gas62(trial,status,available,out%iterations,attempts,evaluations,cell_status,root_calls, &
    interface_error,residuals,external,used,cu,cf,candidate,out%caloric,binding,leaves,ledgers)
+  out%cell_status=cell_status;out%root_calls=root_calls
   out%native_status=status;if(.not.available.or.status/=PG62_OK)return
   call evaluate_phase_energy13(out%caloric,out%ledger)
   if(.not.out%ledger%admissible)return
   out%temperature_c=out%caloric%t1
-  out%liquid_theta=out%caloric%m1(1,:)/(10*r%dz)
   out%ice_theta=out%caloric%m1(2,:)/(10*r%dz)
+  out%liquid_theta=r%water1-out%ice_theta
   out%energy_residual=residuals(1);out%water_residual=residuals(2);out%gas_residual=residuals(3)
   out%produced=.true.;out%status=B2_WH_OK
  end subroutine

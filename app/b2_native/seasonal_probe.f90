@@ -1,0 +1,175 @@
+program seasonal_probe
+ use iso_fortran_env,only:real64,int64
+ use ieee_arithmetic,only:ieee_value,ieee_quiet_nan
+ use mod_soil_water_solver_contract
+ use mod_b110_default_mvg_provider
+ use mod_b110_source_sink_provider
+ use mod_b2_trial_root_sink_provider
+ use mod_b2_soil_heat_response
+ use mod_process_hydraulic_view,only:build_process_hydraulic_view
+ use mod_b2_seasonal_coupled_interval
+ use mod_b2_surface_phase_pool
+ use mod_b2_winter_state
+ use mod_b2_winter_heat
+ use mod_b2_coupled_interval
+ use mod_b2_shared_surface_energy
+ use mod_b110_surface_evaporation_capacity_provider
+ use mod_soil_energy08
+ use mod_linear_mixture_sensible_storage
+ use mod_root_water_uptake_process
+ use mod_b110_dynamic_top_boundary_solver_adapter
+ use mod_reference_richards_state_binding,only:FSI_TOP_MODE_DYNAMIC_PROVIDER
+ use mod_reference_richards_legacy_binding
+ implicit none
+ type(soil_water_parameter_set_t),target::p
+ type(b110_default_mvg_parameters_t),target::hp
+ type(b110_default_mvg_provider_t),target::hyd
+ type(b110_source_sink_provider_t),target::source
+ type(b2_trial_root_sink_provider_t),target::root
+ type(b110_dynamic_top_boundary_solver_provider_t),target::top
+ type(reference_richards_legacy_solver_t)::solver
+ type(reference_richards_legacy_workspace_t)::workspace
+ type(soil_water_solve_request_t)::r,saved_request
+ type(soil_water_solve_result_t)::v
+ type(root_water_uptake_parameters_t)::rp
+ type(root_water_uptake_request_t)::rq
+ type(b2_surface_request_t)::atmosphere
+ type(soil_energy08_request_t)::heat_base
+ type(b2_seasonal_result_t)::result,again
+ type(b2_seasonal_parameters_t)::season
+ type(b2_winter_state_t)::winter
+ type(b2_phase_pool_state_t)::canopy0
+ type(soil_energy08_request_t)::seed_request
+ type(b2_winter_heat_result_t)::seed
+ type(b110_surface_evaporation_capacity_provider_t)::capacity
+ type(b2_soil_heat_response_t)::response
+ type(b2_surface_result_t)::pre_surface
+ logical::ok
+ character(40)::arg
+ real(real64)::stock,external,c0,c1
+ real(real64)::seconds
+ real(real64)::snowfall
+ integer::i
+ real(real64)::cof(24,4),kk(4),cc(4),dd(4),step,endpoint(4),mass,delta
+ real(real64),target::drain(1,4),irrigation(4),zero(4)
+ integer::status
+ call configure_parameters(p,cof)
+ call initialize_b110_default_mvg_parameters(hp,cof)
+ seconds=60d0
+ call get_command_argument(1,arg)
+ if(len_trim(arg)>0)read(arg,*)seconds
+ step=seconds/86400d0
+ call bind_b110_default_mvg_provider(hyd,hp,step)
+ drain=0d0;irrigation=0d0;zero=0d0
+ call bind_b110_source_sink_provider(source,drain,irrigation,zero)
+ rp%active_nodes=4;rp%hlim3h=-200d0;rp%hlim3l=-800d0;rp%hlim4=-8000d0
+ rp%adcrh=.5d0;rp%adcrl=.1d0
+ rq%rooted_nodes=4;rq%potential_transpiration=.5d0;rq%cumulative_root_fraction=[0d0,.25d0,.5d0,.75d0,1d0]
+ call bind_b2_trial_root_sink_provider(root,rp,rq,status)
+ if(status/=0)error stop 'root bind'
+ r%parameters=>p;r%base_state%active_nodes=4
+ r%base_state%pressure_head=[-4100d0,-4100d0,-4100d0,-4100d0]
+ allocate(r%base_state%water_content(4))
+ call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+ r%base_state%groundwater_level=-10000d0
+ r%boundary%top_mode=FSI_TOP_MODE_DYNAMIC_PROVIDER;r%boundary%bottom_mode=7
+ r%numerical%max_iterations=100;r%numerical%max_backtracking=20
+ r%numerical%conductivity_mean_method=1;r%numerical%min_step_duration=1d-10
+ r%numerical%compartment_balance_tolerance=1d-10;r%numerical%total_balance_tolerance=1d-10
+ r%numerical%head_abs_tolerance=1d-7;r%numerical%head_rel_tolerance=1d-7;r%numerical%ponding_tolerance=1d-10
+ call bind_b110_dynamic_top_boundary_solver_provider(top,p,hp,1,0d0,step,0d0,0d0,0d0,0d0,0d0,0d0,0d0,1d0,1d0,implicit_conductivity=.true.)
+ r%step_duration=step
+ r%evaluation%constitutive=>hyd;r%evaluation%source_sink=>source;r%evaluation%root_sink=>root;r%evaluation%dynamic_top_boundary=>top
+ call bind_b110_surface_evaporation_capacity_provider(capacity,p,hp,1,.false.,.false.,ok)
+ if(.not.ok)error stop 'capacity bind'
+ atmosphere%experimental_enabled=.true.;atmosphere%seconds=seconds
+ atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=400;atmosphere%lw_down=350
+ atmosphere%cover=.8d0;atmosphere%lai=3;atmosphere%canopy_capacity_mm=1
+ atmosphere%storage_mm=.1d0;atmosphere%rain_mm=.01d0
+ atmosphere%ra=40;atmosphere%rb=25;atmosphere%rf=150;atmosphere%stomatal=100
+ atmosphere%boesten_parameters%cofred=.54d0
+ atmosphere%root_parameters=rp;atmosphere%root_request=rq
+ call setup_heat(4,seconds,heat_base)
+ heat_base%dz=p%dz
+ heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
+ heat_base%temperature0=5;heat_base%contact(2)=0
+ atmosphere%air_c=-5;atmosphere%air_q=.0015d0;atmosphere%sw_down=30;atmosphere%lw_down=250
+ atmosphere%rain_mm=0;atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
+ atmosphere%rain_temperature_c=-5;atmosphere%canopy_water_temperature0_c=-2
+ season%pool%phase%available=.true.;season%pool%phase%owner='native-seasonal-contract'
+ season%pool%phase%ice_cp=2100;season%pool%phase%tmin=-50;season%pool%phase%tmax=50
+ season%pool%retention=.05d0;season%pool%pond_capacity=2
+ season%pool%snow_density=200;season%pool%ice_density=917;season%pool%water_density=1000
+ season%pool%snow_k=.2d0;season%pool%ice_k=2.2d0;season%pool%water_k=.6d0
+ season%ice_impedance=2;season%snow_albedo=.65d0;season%pond_albedo=.15d0;season%emissivity=.98d0
+ winter%identity=repeat('a',64);winter%liquid_theta=r%base_state%water_content
+ allocate(winter%ice_theta(4));winter%ice_theta=0
+ winter%surface%water%ice=20;winter%surface%water%temperature=-2;winter%surface%snow_ice=20
+ canopy0%water%ice=.1d0;canopy0%water%temperature=-2;canopy0%snow_ice=.1d0
+ snowfall=.2d0
+ call get_command_argument(2,arg)
+ if(trim(arg)=='bare')then
+  r%base_state%pressure_head=-75
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
+  heat_base%temperature0=[-15.9843878067553d0,-14.794830036176d0,-13.6052722655966d0,-12.4157144950172d0]
+  seed_request=heat_base;seed_request%conductance=0;seed_request%contact=0;seed_request%heat_into=0
+  call trial_b2_winter_heat(p,hp,seed_request,seconds,winter%identity,seed)
+  if(.not.seed%produced)error stop 'native frozen initial partition'
+  winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
+ endif
+ call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+  snowfall,-5d0,result)
+ print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
+ result%heat%status,result%ground%status,result%canopy%status,result%surface%status
+ print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
+ if(.not.result%produced)error stop 'native seasonal coupling'
+ call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+  snowfall,-5d0,again)
+ if(.not.again%produced)error stop 'discarded seasonal retry'
+ if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
+ if(result%ground%candidate%water%ice/=again%ground%candidate%water%ice)error stop 'seasonal repeat snow'
+ print *, 'B2_NATIVE_SEASONAL_FULL_RICHARDS=PASS',result%heat%temperature_c, &
+ result%ground%candidate%water%temperature,result%canopy%phase%candidate%water%temperature
+contains
+ subroutine configure_parameters(parameters, cofgen)
+    type(soil_water_parameter_set_t), target, intent(out) :: parameters
+    real(real64), intent(out) :: cofgen(24,4)
+    integer :: i
+
+    parameters%parameter_set_id = 380038_int64
+    parameters%active_nodes = 4
+    allocate(parameters%z(4), parameters%dz(4), parameters%node_distance(4))
+    parameters%z = [-5d0,-15d0,-25d0,-35d0]
+    parameters%dz = 10d0
+    parameters%node_distance = [5d0,10d0,10d0,10d0]
+    cofgen = 0.0_real64
+    do i = 1, 4
+      cofgen(1,i)=0.032_real64; cofgen(2,i)=0.423_real64; cofgen(3,i)=4.75_real64
+      cofgen(4,i)=0.0135_real64; cofgen(5,i)=0.365_real64; cofgen(6,i)=1.455_real64
+      cofgen(7,i)=1.0_real64-1.0_real64/cofgen(6,i); cofgen(8,i)=cofgen(4,i)
+      cofgen(9,i)=0.0_real64; cofgen(10,i)=cofgen(3,i); cofgen(11,i)=0.999_real64
+      cofgen(12,i)=0.99_real64*cofgen(3,i); cofgen(22,i)=-1.0e6_real64; cofgen(23,i)=1.0e-12_real64
+    end do
+ end subroutine configure_parameters
+ subroutine setup_heat(n,seconds,r)
+  integer,intent(in)::n
+  real(real64),intent(in)::seconds
+  type(soil_energy08_request_t),intent(out)::r
+  integer::i,status
+  r=soil_energy08_request_t()
+  allocate(r%material(n),r%dz(n),r%water0(n),r%water1(n),r%temperature0(n),r%conductance(n-1))
+  allocate(r%water_face(n+1),r%gas_face(n+1),r%water_in(n),r%water_out(n),r%gas_in(n),r%gas_out(n))
+  allocate(r%water_source_t(n),r%gas_source_t(n),r%water_source_available(n),r%gas_source_available(n))
+  do i=1,n
+   call initialize_linear_mixture_sensible_storage_parameters(.423d0,1.2d0,4.18d0,.0012d0,0d0,r%material(i),status)
+   if(status/=0)stop 10
+  enddo
+  r%dz=1;r%water0=.2d0;r%water1=r%water0;r%temperature0=15
+  r%conductance=.000075d0*seconds
+  r%contact=.00015d0*seconds;r%contact_t=15;r%contact_available=.true.;r%heat_available=.true.
+  r%water_face=0;r%gas_face=0;r%water_in=0;r%water_out=0;r%gas_in=0;r%gas_out=0
+  r%water_source_t=0;r%gas_source_t=0;r%water_source_available=.false.;r%gas_source_available=.false.
+ end subroutine
+end program
