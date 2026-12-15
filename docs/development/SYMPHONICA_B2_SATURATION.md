@@ -3,9 +3,11 @@
 This opt-in native research interface does not qualify regional or seasonal ET.
 Historical callers retain `saturation_model=0`, `dew_model=0` and
 `air_condensate_export=.false.`. No atmospheric condensate owner is implemented
-in this stage: export=true is explicitly refused. Continuous physical dew
-composition (`dew_model=1`) is also explicitly refused pending phase-owner
-material and enthalpy integration. It is not silently mapped to historical dew.
+in this stage: export=true is explicitly refused. Continuous physical dew (`dew_model=1`) now requires explicit native canopy
+phase ownership, caloric mode and allocated `air_phase_parameters` copied from
+the actual seasonal pool. Its surface component is implemented below; complete
+seasonal integration must also route the returned native condensate material
+through PW31. No full-season qualification follows from the component tests.
 
 ## Saturation families
 
@@ -62,8 +64,8 @@ wet signed demand Ew and 0<=S<=C. The nonnegative-coefficient branch reuses the
 original exact interval owner. The negative branch integrates the exponential
 and its capacity-hit time analytically, without stepping past a finite capacity.
 It supplies exact mean area and separate evaporation/deposition budgets.
-It is not yet a physical surface dew route: dry-leaf condensation phase and
-material enthalpy must be routed through native PW31 before activation.
+The explicit physical surface route below supplies native phase material
+streams; callers must preserve these streams in their PW31 canopy composition.
 
 ## Focused executable verification
 
@@ -105,3 +107,49 @@ plus saturation complementarity. Land-source ET, reference vapor and exported
 condensate are distinct boundaries. Surface phase-conversion LE must not be
 relabeled as observed atmospheric latent heat. This stationary export
 interpretation is a research assumption, not validated fog deposition.
+
+## Continuous dry-leaf condensation (`dew_model=1`)
+
+The native storage owner retains its continuous exact mean wet fraction f.
+Wet signed vapor is f*Ew; separate dry-area condensation is
+`Ec=(1-f)*min(0,rho*(qs(Tdry)-qnode)/rb)` without stomatal resistance.
+Native nonnegative root transpiration remains independent. Water closure uses
+`f*Ew+Eroot+Ec+Esoil=Ereference`. Negative wet demand no longer changes
+thermal area discontinuously to1. The source contracts explicitly require a
+canopy phase owner; no empty-store film or minimum mass is introduced.
+
+Dry-leaf energy closes as
+`(1-f)*(Rd-Hd)+Hroot-Vroot-Ec*h_v(Tnode)+Ec*h_c(Tdry)=0`.
+The actual dry condensate liquid/ice material, at actual Tdry, transfers into
+the common canopy pool with enthalpy `-Ec*h_c(Tdry)`. It is not added as vapor
+again. The node sees the incoming signed vapor at its actual node donor
+enthalpy; root vapor uses actual dry-leaf donor temperature. Component latent
+heat diagnostics include this actual phase conversion without changing the
+external material-enthalpy graph.
+
+Two numerical active branches retain a fixed coordinate meaning throughout
+each Newton/Jacobian/line-search solve: the noncondensing branch uses Tdry;
+the condensing branch uses h_c/4180 as a specific material-property coordinate.
+The latter calls actual native PW31 unit-mass equilibrium inversion, including
+its mixed liquid/ice interval at exactly0C. The unit mass defines a material
+coordinate, not a physical leaf stock or heat capacity. All radiation, sensible
+heat, vapor laws and reported temperatures use decoded actual Tdry. Native
+phase fractions select one-sided FD columns at exact phase kinks. A result is
+produced only when its actual dry-vapor sign agrees with its active branch and
+all original raw residual/domain gates pass. Bounds operate on actual physical
+temperatures; the ice enthalpy coordinate itself can be below-80.
+
+Result fields expose unweighted `dry_potential_vapor_mm`, nonnegative
+`dry_condensation_mm`, actual `dry_condensate_liquid_mm`,
+`dry_condensate_ice_mm` and `dry_condensate_specific_j_kg`.
+`solver_last_x(2)` is a numerical enthalpy coordinate only for the condensing
+branch; `temperature(2)` always remains actual Celsius. Trace output labels
+this distinction. The native signed interval also exposes `wet_vapor_mm` and
+`dry_condensation_mm` separately for the phase-canopy caller.
+
+`dew_surface_run.py` tests the actual shared graph for cold ice, native mixed0C,
+warm liquid and no-condensation branches, independent dry-material/node
+enthalpy and water closure, repeated trials, required caloric properties and
+continuous temperature/area across a vanishing dry-condensation onset. These
+focused component tests do not establish seasonal closure without its phase
+composition, nor observation agreement.
