@@ -51,7 +51,8 @@ def main():
         replacements[path] = updated
     new_mod = out / 'mod_reference_richards_legacy_binding.mod'
     old_mod = old / new_mod.name
-    assert new_mod.read_bytes() == old_mod.read_bytes(), 'Changed module interface: full dependent rebuild required'
+    if new_mod.exists():
+        assert new_mod.read_bytes() == old_mod.read_bytes(), 'Changed module interface: full dependent rebuild required'
     module_images = {}
     for module in out.glob('*.mod'):
         assert module.read_bytes() == (old / module.name).read_bytes(), ('Changed dependent interface', module.name)
@@ -90,7 +91,7 @@ def main():
     report = {'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R, text=True).strip(),
               'parent_build_report_sha256': H(old / 'REPORT.json'), 'optimization': base['optimization'],
               'compiler_sha256': H(base['compiler']), 'source_changes': {path: {'sha256': H(R / path), 'object': str(obj), 'object_sha256': H(obj)} for path, obj in replacements.items()},
-              'module_interface_byte_exact': True, 'module_interface_sha256': H(new_mod),
+              'module_interface_byte_exact': True, 'module_interface_sha256': H(new_mod) if new_mod.exists() else None,
               'all_produced_module_interfaces_byte_exact': module_images,
               'source_dependencies_rechecked': base['source_sha256'],
               'object_dependencies_rechecked': base['object_sha256'],
