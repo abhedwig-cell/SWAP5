@@ -20,6 +20,7 @@ def main():
     p.add_argument('--aggregate-pr', type=int)
     p.add_argument('--owned-pr',type=int,choices=(2118,2119))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
+    p.add_argument('--inherit-qualified-tree',action='store_true')
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -54,6 +55,17 @@ def main():
         branch = 'integration/f-ci-canonical'
     if a.event=='push':
         assert ownership is not None and a.aggregate_pr is None
+    inherited = set()
+    if a.inherit_qualified_tree:
+        assert a.owned_pr==2119 and ownership is not None
+        def git_tree(ref):
+            return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
+        assert git_tree(a.head)==git_tree(ownership['head']['sha'])
+        proof=json.loads((P/'CI03_QUALIFIED_RECEIPT.json').read_text())
+        assert proof['head']==ownership['head']['sha']
+        for rid in (49535654917,49535654994):
+            assert next(x for x in proof['runs'] if x['id']==rid)['conclusion']=='success'
+        inherited={'ARCH-MOD01 explicit hydraulic isolation','F-CI58P F-SI35 postimage reconciliation and preservation'}
     query = 'actions/runs?head_sha=' + a.head + '&event='+a.event+'&per_page=100'
     _, data = request(query)
     assert data['total_count'] <= 500
@@ -65,6 +77,8 @@ def main():
     result = {'head': a.head, 'event': a.event, 'branch': branch,
               'aggregate_pr': a.aggregate_pr,
               'owned_merged_pr':a.owned_pr,
+              'inherited_identical_tree_native_workflows':sorted(inherited),
+              'inherited_native_fresh_PASS_claim':False,
               'selected_workflow_names': sorted(SELECTED), 'runs': []}
     path = P / (a.name + '.json')
     for run in runs:
@@ -74,7 +88,7 @@ def main():
             assert [x['number'] for x in run['pull_requests']] == [a.aggregate_pr]
             assert run['pull_requests'][0]['head']['sha'] == a.head
             assert run['pull_requests'][0]['base']['ref'] == 'main'
-        selected = run['name'] in SELECTED or 'RC1' in run['name']
+        selected = (run['name'] in SELECTED or 'RC1' in run['name']) and run['name'] not in inherited
         entry = {'id': run['id'], 'name': run['name'], 'status': run['status'],
                  'conclusion': run['conclusion'], 'selected': selected, 'run_attempt': run['run_attempt']}
         result['runs'].append(entry)
