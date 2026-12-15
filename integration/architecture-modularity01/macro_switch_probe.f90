@@ -167,7 +167,7 @@ program arch_mod01_macro_switch
   deallocate(snapshot)
   call fmr_export_committed_restart([off_column],[off_template],off_accepted,parameters%parameter_set_id,off_bundle,ok,commit_status)
   call require(ok.and.commit_status==FMR_RESTART_OK,'off actual restart export')
-  call fmr_restore_committed_restart(off_bundle,[off_column],[off_template],parameters%parameter_set_id,off_restored,ok,commit_status)
+  call fmr_restore_committed_restart(off_bundle,parameters%parameter_set_id,[off_column],[off_template],off_restored,ok,commit_status)
   call require(ok.and.commit_status==FMR_RESTART_OK,'off actual restart restore')
   call fmr_export_committed_restart([off_column],[off_template],off_restored,parameters%parameter_set_id,restored_bundle,ok,commit_status)
   call require(ok.and.commit_status==FMR_RESTART_OK,'off actual restart re-export')
