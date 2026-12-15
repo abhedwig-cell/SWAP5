@@ -6,7 +6,7 @@ program fog_surface_driver
  use mod_b2_saturation_vapor
  implicit none
  type(b2_surface_request_t)::r,control
- type(b2_surface_result_t)::y,old
+ type(b2_surface_result_t)::y,old,seeded
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::ground0
  type(b2_phase_pool_forcing_t)::ground_forcing
@@ -61,6 +61,22 @@ program fog_surface_driver
   print *, 'FOG_RESULT',i,y%produced,y%status,y%solver_reason,y%temperature,y%node_q, &
    y%condensate_air_mm,y%condensate_air_liquid_mm,y%condensate_air_ice_mm,y%residual
   if(.not.y%produced)error stop 'native closed atmospheric condensate graph'
+  call trial_b2_shared_surface_from_previous(r,y,seeded)
+  if(.not.seeded%produced.or..not.seeded%previous_seed_accepted)error stop 'native fog previous coordinate'
+  if(maxval(abs(seeded%residual))>=1d-5.or.seeded%condensate_air_mm<=0)error stop 'seeded fog original gates'
+  if(maxval(abs(seeded%temperature-y%temperature))>1d-5)error stop 'seeded fog different root'
+  if(i==3.and.(seeded%temperature(4)/=0.or.min(seeded%condensate_air_liquid_mm,seeded%condensate_air_ice_mm)<=0)) &
+   error stop 'native mixed air enthalpy coordinate lost'
+  if(any(seeded%air_condensate%phase%caloric%m1/=0))error stop 'seed created atmospheric inventory'
+  if(i==1)then
+   control=r;control%air_q=.001d0
+   call trial_b2_shared_surface(control,old)
+   if(.not.old%produced.or.old%condensate_air_mm/=0)error stop 'clear transition fixture'
+   call trial_b2_shared_surface_from_previous(control,y,seeded)
+   if(.not.seeded%produced.or.seeded%previous_seed_accepted.or.seeded%condensate_air_mm/=0) &
+    error stop 'wrong previous fog branch admitted'
+   if(any(old%temperature/=seeded%temperature).or.old%node_q/=seeded%node_q)error stop 'fog fallback changed reference'
+  endif
   if(y%condensate_air_mm<=0)error stop 'active export mass'
   if(maxval(abs(y%residual))>=1d-5)error stop 'original raw gate'
   call b2_saturation_specific_humidity(2,y%temperature(4),r%pressure_pa,y%temperature(4)<0,q0,st)

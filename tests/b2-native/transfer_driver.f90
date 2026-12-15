@@ -58,6 +58,9 @@ program transfer_driver
  r%root_request%rooted_nodes=2;r%root_request%cumulative_root_fraction=[0d0,.4d0,1d0]
  r%hydraulic%active_nodes=2;r%hydraulic%pressure_head=[-500d0,-500d0];r%hydraulic%water_content=[.3d0,.3d0]
  call trial_b2_shared_surface(r,control);call energy_valid(control)
+ call trial_b2_shared_surface_from_previous(r,control,retry);call energy_valid(retry)
+ if(.not.retry%previous_seed_accepted.or.any(retry%temperature/=control%temperature).or. &
+  retry%node_q/=control%node_q)error stop 'historical warm surface seed coordinates'
  allocate(r%root_configuration)
  r%root_configuration%drought_switch=1;r%root_configuration%rooted_nodes=2
  r%root_configuration%feddes=r%root_parameters;r%root_configuration%feddes_request=r%root_request

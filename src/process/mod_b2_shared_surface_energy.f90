@@ -54,6 +54,8 @@ module mod_b2_shared_surface_energy
  type,public::b2_surface_result_t
   integer::status=B2_ENERGY_INPUT,iterations=0
   integer::reduced_probe_evaluations=0
+  logical::previous_seed_attempted=.false.,previous_seed_accepted=.false.
+  integer::previous_seed_fallback_reason=0
   logical::produced=.false.
   real(real64)::temperature(4)=0,node_q=0,residual(5)=0
   real(real64)::rn=0,h=0,le=0,g=0,energy_residual=0
@@ -95,6 +97,7 @@ module mod_b2_shared_surface_energy
   logical::reference=.false.
  end type
  public::trial_b2_shared_surface,trace_b2_saturated_air_reduction,trace_b2_clear_air_reduction
+ public::trial_b2_shared_surface_from_previous
 contains
  ! Illinois weighted secant with strict native sign brackets. Only interpolation
  ! weights are modified; true endpoint residuals and admission gates are not.
@@ -139,6 +142,58 @@ contains
     b%wlo=b%flo
    endif
    b%last=2
+  endif
+ end subroutine
+ ! A previous PRODUCED trial supplies numerical coordinates only. No material
+ ! inventory, root flux, transfer coefficient or accepted state is reused.
+ ! The caller owns/reset this hint within one immutable seasonal interval.
+ subroutine trial_b2_shared_surface_from_previous(r,previous_success,y)
+  type(b2_surface_request_t),intent(in)::r
+  type(b2_surface_result_t),intent(in)::previous_success
+  type(b2_surface_result_t),intent(out)::y
+  real(real64)::seed(5)
+  integer::dry_branch,air_branch,reason
+  logical::usable
+  usable=previous_success%produced.and.previous_success%status==B2_ENERGY_OK
+  usable=usable.and.all(ieee_is_finite(previous_success%temperature)).and.ieee_is_finite(previous_success%node_q)
+  dry_branch=0;air_branch=0
+  if(usable)then
+   seed(:4)=previous_success%temperature;seed(5)=1000*previous_success%node_q
+   if(r%lai==0)seed(:2)=previous_success%temperature(4)
+   if(r%canopy_phase_active)seed(1)=r%canopy_temperature_c
+   if(r%ground_phase_active)seed(3)=r%ground_temperature_c
+   if(r%dew_model==1.and.r%lai>0)then
+    dry_branch=previous_success%dry_condensation_branch
+    if(dry_branch/=1.and.dry_branch/=2)usable=.false.
+    if(dry_branch==2)then
+     if(.not.allocated(r%air_phase_parameters))usable=.false.
+     ! Keep the actual native mixed-phase enthalpy atT=0, not a phase guess
+     ! inferred from its temperature. The existing trial owns all decoding.
+     seed(2)=previous_success%dry_condensate_specific_j_kg/B2_LIQUID_CP
+    endif
+   endif
+   if(r%air_condensate_export)then
+    air_branch=1
+    if(previous_success%condensate_air_mm>0)then
+     air_branch=2
+     if(.not.allocated(r%air_phase_parameters))usable=.false.
+     seed(4)=previous_success%condensate_air_specific_j_kg/B2_LIQUID_CP
+    endif
+   endif
+   usable=usable.and.all(ieee_is_finite(seed))
+  endif
+  if(usable)then
+   call trial_b2_shared_surface(r,y,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)
+   if(y%produced)then
+    y%previous_seed_attempted=.true.;y%previous_seed_accepted=.true.;return
+   endif
+   reason=y%solver_reason
+   ! An inadmissible branch/guess never becomes an accepted result. Re-enter
+   ! the original complete branch enumeration and every original certificate.
+   call trial_b2_shared_surface(r,y)
+   y%previous_seed_attempted=.true.;y%previous_seed_fallback_reason=reason
+  else
+   call trial_b2_shared_surface(r,y)
   endif
  end subroutine
  pure elemental real(real64) function liquid_h(t) result(h)

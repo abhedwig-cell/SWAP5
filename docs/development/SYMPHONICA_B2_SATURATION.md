@@ -347,3 +347,33 @@ kg/kg, maximum vapor enthalpy flux difference9.50e-10W/m2 and dry-condensate
 amount difference1.39e-12mm. See [native comparison receipts](b2-native-evidence/clear-air-interpolation.json).
 Full original profile/crop same-executable controls and campaign timing remain
 separate evidence; this focused result alone does not establish population cost.
+
+### Previous successful outer-trial numerical seed
+
+`trial_b2_shared_surface_from_previous(r,previous_success,y)` is an additive owner
+wrapper. It uses only a previously PRODUCED result to pack a numerical guess:
+ordinary physical temperatures for inactive-condensation coordinates, native
+`hc/4180` for active dry-condensate and fog coordinates, and1000*qnode for the
+humidity coordinate. The native specific condensed-material enthalpy preserves
+mixed0C phase fractions; temperature alone never chooses the mixed fraction.
+Current prescribed wet/ground temperatures are projected exactly. Every trial
+reevaluates the current root law, fluxes, water quadrature and material calorics.
+No previous stock, root sink, resistance or accepted state is copied into r.
+
+If packing is unavailable/nonfinite or the seeded branch fails any original
+sign/domain/solver/residual certificate, the wrapper runs the original complete
+unseeded branch enumeration. The output-only previous_seed_attempted,
+previous_seed_accepted and previous_seed_fallback_reason fields identify this
+numerical path. The default existing API is unchanged. The caller must keep the
+hint local to one interval, start its first outer trial unseeded, and reset on a
+new interval/retry; no global or cross-interval cache exists here.
+
+Focused O0/O2 tests cover cold, mixed and warm dry condensation, no-condensation,
+legacy warm coordinates, cold/warm/mixed fog, changed prescribed temperature,
+new actual root demand, wrong dry/fog branch fallback, nonfinite/unproduced
+previous hints and an invalid current request. Original raw and independent node
+material-enthalpy gates remain mandatory. Reusing the same current dry trial
+preserves temperatures exactly in these fixtures. See [native seed receipts](b2-native-evidence/previous-surface-seed.json).
+Actual same-source timing/branch/trajectory comparisons are required before a
+caller selects this numerical route by default; this contract does not claim
+seasonal speed or population equivalence.
