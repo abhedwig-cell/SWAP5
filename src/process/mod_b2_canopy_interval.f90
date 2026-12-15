@@ -11,6 +11,7 @@ module mod_b2_canopy_interval
   integer::status=B2_CANOPY_INPUT
   real(real64)::mean_wet_fraction=0d0,storage_end_mm=0d0
   real(real64)::evaporation_mm=0d0,dew_mm=0d0,overflow_mm=0d0
+  real(real64)::wet_vapor_mm=0d0,dry_condensation_mm=0d0
  end type
  public::trial_b2_canopy_interval,trial_b2_canopy_signed_interval
 contains
@@ -75,6 +76,7 @@ contains
    result%evaporation_mm=result%mean_wet_fraction*demand
    result%overflow_mm=max(0d0,s0+rain-result%evaporation_mm-endstore)
   endif
+  result%wet_vapor_mm=result%evaporation_mm-result%dew_mm
   result%status=B2_CANOPY_OK
  end subroutine
 ! Signed wet demand and dry-area deposition use one exact bounded linear ODE.
@@ -132,6 +134,8 @@ contains
    result%storage_end_mm=max(0d0,min(capacity,store))
    result%status=B2_CANOPY_OK
   endif
+  result%wet_vapor_mm=result%mean_wet_fraction*wet_demand
+  result%dry_condensation_mm=-(1-result%mean_wet_fraction)*dry_demand
   result%evaporation_mm=result%mean_wet_fraction*max(0d0,wet_demand)
   result%dew_mm=-result%mean_wet_fraction*min(0d0,wet_demand)-(1-result%mean_wet_fraction)*dry_demand
   result%overflow_mm=max(0d0,s0+rain+result%dew_mm-result%evaporation_mm-result%storage_end_mm)

@@ -76,3 +76,32 @@ arithmetic, domains and actual shared-surface vapor/material enthalpy closure.
 Signed-store tests check exact exponential, empty-store deposition, native
 nonnegative identity, mass and semigroup quadrature across fill/overflow/drying.
 These are numerical/component contracts, not observations or full-season proof.
+
+## Additive native phase-export component
+
+`mod_b2_air_condensate_export` is a standalone native component; its existence
+DOES NOT activate atmospheric export in the shared graph. The surface still
+refuses air_condensate_export=true in this stage. The component calls the
+actual PW31 phase pool with initially zero mass, incoming vapor C at its actual
+donor temperature and supplied nonadvective heat Q. It then exports all actual
+native liquid and ice at the resulting equilibrium temperature, sets final
+inventories to zero and re-evaluates the native E13 ledger. Warm runoff already
+emitted by the pool is counted once. No capacity epsilon, residence time,
+heat-capacity floor, ice-as-liquid routing or ground deposition is introduced.
+
+`trial_b2_air_condensate_export(p,C,donorC,Q,out)` returns actual liquid/ice
+amounts, temperature, external material enthalpy and the original native
+caloric request/ledger. C is kg/m2 (numerically mm), Q J/m2. The helper
+`observe_b2_condensate_enthalpy` uses native E13, including the PW31 mixed
+phase enthalpy at0C. Negative C and nonzero Q with zero C are refused.
+Its warm/cold/mixed focused tests independently check exported mass and
+`C*h_v(donor)+Q=C_liquid*h_liquid(T)+C_ice*h_ice(T)`, with no end stock.
+Run `python tests/b2-native/condensate_run.py OUTPUT --opt O0` and O2.
+
+A future stationary air-node coupling must independently satisfy
+`sum(E_land)-E_reference-C=0` and
+`sum(H_land)+sum(E_land*h_v(donor))-H_reference-E_reference*h_v(donor)-C*h_c(T)=0`,
+plus saturation complementarity. Land-source ET, reference vapor and exported
+condensate are distinct boundaries. Surface phase-conversion LE must not be
+relabeled as observed atmospheric latent heat. This stationary export
+interpretation is a research assumption, not validated fog deposition.
