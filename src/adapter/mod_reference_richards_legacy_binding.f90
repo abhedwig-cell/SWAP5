@@ -581,7 +581,10 @@ contains
        route = 'picard-conductivity-composition-deferred'
        return
     end if
-    if (fldtmin) then
+    ! Only a request deliberately using the legacy top context can depend on
+    ! its ambient legacy minimum-step flag. Explicit/provider requests own
+    ! their numerical policy and must remain usable on a reused worker.
+    if (request%boundary%top_mode == FSI_TOP_MODE_LEGACY_CONTEXT .and. fldtmin) then
        route = 'legacy-min-dt-deferred'
        return
     end if
