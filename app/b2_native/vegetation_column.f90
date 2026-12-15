@@ -450,6 +450,8 @@ program b2_vegetation_column
   atmosphere%transfer_parameters%leaf_width_m=width;atmosphere%transfer_parameters%blh_m=blh
   ! Stomatal conductance comes from the source-native crop day view.
   do while(state%time_seconds<end_s-1d-7)
+   call vegetation%bind_interval_root_history(atmosphere,status)
+   if(status/=0)error stop 'native accepted root history binding rejected'
    seconds=min(maxstep,end_s-state%time_seconds)
    if(stop_after_seconds>0)seconds=min(seconds,stop_after_seconds-state%time_seconds)
    retries=0

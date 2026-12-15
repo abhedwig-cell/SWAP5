@@ -55,6 +55,7 @@ module mod_b2_vegetation_column_owner
  contains
   procedure::initialize=>initialize_owner
   procedure::prepare_day=>prepare_owner_day
+  procedure::bind_interval_root_history=>bind_owner_interval_root_history
   procedure::admit_interval=>admit_owner_interval
   procedure::finish_active_day=>finish_owner_active_day
   procedure::snapshot_crop=>snapshot_owner_crop
@@ -286,11 +287,9 @@ contains
   type(kernel_checkpoint_t)::checkpoint
   real(real64)::day,hgerm,height_cm,lai
   integer::index,code
-  logical::available,active,starts_today,resuming
+  logical::available,active,starts_today,resuming,inactive_resume
   status=1;if(.not.self%initialized)return
   call physical%current_time(day,available);if(.not.available)return
-  resuming=self%pending.and.day>=self%day.and.day<self%day+1d0-1d-10
-  if(.not.resuming.and.abs(day-real(nint(day),real64))>1d-8)return
   if(self%kind==2)then
    call self%prescribed%evaluate(floor(day)+self%epoch_day,self%dz,atmosphere,status)
    return
@@ -302,14 +301,26 @@ contains
    atmosphere%transfer_parameters%height_m=0;atmosphere%transfer_parameters%source_height_m=0
    atmosphere%transfer_parameters%lai=0;status=0;return
   endif
+  ! Static source calendars have no daily crop window to reopen; they may
+  ! refresh at any actual accepted checkpoint time (including midday).
+  ! An inactive microscopic calendar likewise has no pending crop window.
+  ! Keep its retained integer day while source-calendar selection confirms
+  ! inactivity; active crops still require their serialized accepted window.
+  resuming=self%pending.and.day>=self%day.and.day<self%day+1d0-1d-10
+  inactive_resume=.not.self%pending.and..not.self%active_day.and. &
+   day>self%day+1d-10.and.day<self%day+1d0-1d-10
+  if(.not.resuming.and..not.inactive_resume.and.abs(day-real(nint(day),real64))>1d-8)return
   if(.not.resuming)then
   if(self%pending)then
    call finish_pending_annual(self,physical,weather,code);if(code/=0)return
   endif
   call self%calendar%select_at(day+self%epoch_day,index,active,starts_today,code)
   if(code/=CROP_CAL_OK.and.code/=CROP_CAL_OUTSIDE)return
-  self%active_day=active;self%day=day;self%weather=weather
-  self%day_stats=0
+  if(inactive_resume.and.active)return
+  self%active_day=active;self%day=real(floor(day),real64)
+  if(.not.inactive_resume)then
+   self%weather=weather;self%day_stats=0
+  endif
   if(.not.active)then
    configuration=b2_vegetation_root_configuration_t();configuration%drought_switch=0
    atmosphere%root_configuration=configuration;atmosphere%lai=0;atmosphere%cover=0
@@ -366,6 +377,19 @@ contains
   endif
   self%rooted_nodes=configuration%rooted_nodes
   atmosphere%root_configuration=configuration;atmosphere%transfer_parameters%lai=atmosphere%lai
+  status=0
+ end subroutine
+ subroutine bind_owner_interval_root_history(self,atmosphere,status)
+  class(b2_vegetation_column_owner_t),intent(in)::self
+  type(b2_surface_request_t),intent(inout)::atmosphere
+  integer,intent(out)::status
+  status=1;if(.not.self%initialized)return
+  status=0
+  if((self%kind/=1.and.self%kind/=3).or..not.self%active_day)return
+  status=1;if(.not.self%pending.or..not.allocated(atmosphere%root_configuration))return
+  ! Carry is published only by admit_interval after the physical/crop guards.
+  ! Bind once before a new immutable trial, never from a rejected candidate.
+  atmosphere%root_configuration%previous_drought_factor=self%previous_drought
   status=0
  end subroutine
  subroutine admit_owner_interval(self,before,after,surface,seconds,status)

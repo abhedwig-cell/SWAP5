@@ -1,11 +1,49 @@
 """Freeze production-only source bytes before building the vegetation column."""
-import argparse,hashlib,importlib.util,json,re,shutil,subprocess,time
+import argparse,hashlib,importlib.util,json,re,shutil,subprocess,time,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+def preserve_prior_image(out):
+ """Keep exact prior runtime bytes BEFORE any frozen source/executable overwrite.
+ This local safeguard is not central scientific custody; archive references must
+ still be accepted before storage-policy release of the containing resource.
+ """
+ receipt_path=out/'BUILD_VEGETATION.json'
+ if not receipt_path.exists():
+  if (out/'vegetation_app_sources').exists() or (out/'vegetation_column.exe').exists():
+   raise ValueError('Unknown prior image; preserve as-is and use a fresh allocated build resource')
+  return
+ old=json.loads(receipt_path.read_text())
+ if old.get('status')!='BUILT':
+  raise ValueError('Incomplete prior image; preserve as-is and use a fresh allocated build resource')
+ exe=out/'vegetation_column.exe'
+ if hashlib.sha256(exe.read_bytes()).hexdigest()!=old['executable_sha256']:
+  raise ValueError('Prior runtime changed; refuse to overwrite incomplete custody')
+ files={'BUILD_VEGETATION.json':receipt_path,'vegetation_column.exe':exe}
+ for key,digest in old['source_sha256'].items():
+  source=out/'vegetation_app_sources'/key
+  if hashlib.sha256(source.read_bytes()).hexdigest()!=digest:
+   raise ValueError('Prior compiled source changed; refuse overwrite: '+key)
+  files['vegetation_app_sources/'+key.replace('\\','/')]=source
+ folder=out/'prior_images';folder.mkdir(exist_ok=True)
+ archive=folder/(old['executable_sha256']+'-'+hashlib.sha256(receipt_path.read_bytes()).hexdigest()[:16]+'.zip')
+ members={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()}
+ if not archive.exists():
+  temporary=archive.with_suffix('.partial')
+  with zipfile.ZipFile(temporary,'x',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+   for name,path in files.items():z.write(path,name)
+  temporary.replace(archive)
+ with zipfile.ZipFile(archive) as z:
+  for name,digest in members.items():
+   if hashlib.sha256(z.read(name)).hexdigest()!=digest:raise ValueError('Prior image readback failed: '+name)
+ archive.with_suffix('.json').write_text(json.dumps(dict(scope='Original prior runtime preserved before rebuild; retain until central custody',archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),all_members_readback_verified=True,members=members),indent=2)+'\n')
+
 def build(out,opt,source_build=None,overrides=None):
  overrides=overrides or {}
- out=out.resolve();out.mkdir(exist_ok=True,parents=True)
+ out=out.resolve()
  if out==ROOT or ROOT in out.parents:raise ValueError('Use allocated external build resource')
+ if source_build and source_build.resolve()==out:raise ValueError('Frozen source donor must differ from output')
+ out.mkdir(exist_ok=True,parents=True)
+ preserve_prior_image(out)
  spec=importlib.util.spec_from_file_location('b2_build',ROOT/'app/b2_native/build.py')
  base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
  prior=None
@@ -60,6 +98,7 @@ def build(out,opt,source_build=None,overrides=None):
  if a.returncode==0:receipt.update(executable_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),executable=str(exe))
  if a.returncode==0:cachefile.write_text(json.dumps(dict(flags=flags,compiler_sha256=compiler_sha,hashes=hashes),indent=2))
  path.write_text(json.dumps(receipt,indent=2))
+ if a.returncode==0:preserve_prior_image(out)
  if a.returncode:raise RuntimeError(a.stderr)
  print(json.dumps({k:v for k,v in receipt.items() if k not in ('source_sha256','imports','command','compile_command','stdout','stderr')},indent=2))
  return receipt
