@@ -124,7 +124,7 @@ contains
    vapor_air,rain_h,snow_h,runoff_h,initial_mass,final_mass,water_error,bare_t,bare_residual,cap_mm, &
    qlo,qhi,oldqc,oldrc,rc,can_step,dq,dr,nextqc,oldqg,oldrg,rg,nextqg,oldbare_t,oldbare_r,nextbare_t,effective_rf,canopy_probe_c, &
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
-   phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,dry_demand,dry_liquid,dry_ice,dry_c
+   phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
   integer::n,it,st,i
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready
   result=b2_seasonal_result_t()
@@ -387,6 +387,14 @@ contains
     1,0d0,dt,(free_liquid+max(0d0,-cap_mm))/(10*dt),0d0,0d0,0d0,max(0d0,cap_mm)/(10*dt),0d0, &
     parameters%pool%pond_capacity/10,0d0,1d0,k(1),st)
    if(st/=POINT81_OK)return
+   if(present(diagnostics_unit))then
+    call inspect_point_law_dynamic_top81(top,ok,top_atmospheric_k,top_saturated_k)
+    write(diagnostics_unit,*)'SEASONAL_TOP_CONTEXT',it,ok,top%step_duration,top%previous_ponding_depth, &
+     top%precipitation_rate,top%potential_bare_soil_evaporation,top%potential_pond_evaporation, &
+     top%ponding_max,top%runoff_resistance,top%runoff_exponent,top%fixed_top_node_conductivity, &
+     top_atmospheric_k,top_saturated_k
+    flush(diagnostics_unit)
+   endif
    call cpu_time(clock_start)
    call solver%solve(wr,workspace,water)
    call cpu_time(clock_end);result%water_cpu_s=result%water_cpu_s+clock_end-clock_start

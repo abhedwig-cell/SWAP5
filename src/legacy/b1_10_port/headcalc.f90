@@ -1473,8 +1473,14 @@ subroutine boundtop_state_bridge(task)
       end if
       call evaluation_context%dynamic_top_boundary%evaluate(state%h(1), state%theta(1), state%pond, &
            evaluated_boundary_conditions, provider_dynamic_top_result)
-      if (provider_dynamic_top_result%status /= SW_TOP_BOUNDARY_AVAILABLE) &
-           error stop 'HeadCalc: dynamic top-boundary provider unavailable'
+      if (provider_dynamic_top_result%status /= SW_TOP_BOUNDARY_AVAILABLE) then
+         ! Failure-only observation of the original rejected callback; no
+         ! replacement flux or altered admission/retry policy is introduced.
+         write(*,*) 'HEADCALC_DYNAMIC_TOP_REJECTED',provider_dynamic_top_result%status, &
+              trim(provider_dynamic_top_result%route)
+         write(*,*) 'HEADCALC_DYNAMIC_TOP_TRIAL',state%h(1),state%theta(1),state%pond
+         error stop 'HeadCalc: dynamic top-boundary provider unavailable'
+      end if
       if (associated(evaluation_context%macropore)) then
          candidate_pond_derivative=0d0
          if(provider_dynamic_top_result%regime==SW_TOP_BOUNDARY_REGIME_HEAD)then
