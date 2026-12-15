@@ -41,7 +41,12 @@ def audit(run,phase,detailed=True):
   first,group=next(groups);previous=first;water,energy=inventory(list(group),g0,c0)
   if initial is None and first!=0:raise ValueError('Restart audit requires actual initial_phase_state.csv; original phase packet is not the restart state')
   if initial is not None and float(initial[0]['time_seconds'])!=first:raise ValueError('Actual initial phase/profile clocks differ')
-  for r in csv.DictReader(lf):
+  ledger=csv.DictReader(lf)
+  node_check={'reference_vapor_mm','condensate_air_mm'}<=set(ledger.fieldnames)
+  condensate_check={'condensate_air_liquid_mm','condensate_air_ice_mm','condensate_air_mm'}<=set(ledger.fieldnames)
+  for key,enabled in [('atmospheric_node_water_residual_mm',node_check),('condensate_phase_water_residual_mm',condensate_check)]:
+   if enabled:maximum[key]=0.;cumulative[key]=0.
+  for r in ledger:
    n=lambda k:float(r[k])
    if not all(math.isfinite(float(v)) for k,v in r.items() if k!='timestamp'):raise ValueError('Nonfinite native ledger')
    if n('start_seconds')!=previous or n('seconds')<=0:raise ValueError('Chronology gap')
@@ -49,17 +54,22 @@ def audit(run,phase,detailed=True):
    profile_time,profile=next(groups);profile=list(profile)
    if profile_time!=end:raise ValueError('Actual accepted endpoint profile clock differs')
    wn,en=inventory(profile,g,c)
-   exterior=(n('Rn_W_m2')-n('H_W_m2')-n('vapor_air_W_m2'))*n('seconds')+n('rain_enthalpy_J_m2')+n('snow_enthalpy_J_m2')-n('bottom_conduction_J_m2')-n('bottom_liquid_J_m2')+n('gas_external_J_m2')-n('runoff_enthalpy_J_m2')
+   condensate_energy=n('condensate_air_W_m2') if 'condensate_air_W_m2' in r else 0.
+   exterior=(n('Rn_W_m2')-n('H_W_m2')-n('vapor_air_W_m2')-condensate_energy)*n('seconds')+n('rain_enthalpy_J_m2')+n('snow_enthalpy_J_m2')-n('bottom_conduction_J_m2')-n('bottom_liquid_J_m2')+n('gas_external_J_m2')-n('runoff_enthalpy_J_m2')
    wr=wn-water-n('rain_mm')-n('snow_mm')+n('wet_vapor_mm')+n('soil_vapor_mm')+n('transpiration_mm')+n('runoff_mm')-n('bottom_flux_cm_day')*n('seconds')/8640
    er=en-energy-exterior
    root=sum(float(p['root_sink_cm_day']) for p in profile)*n('seconds')/8640-n('transpiration_mm')
    receipt=dict(end_seconds=end,water_residual_mm=wr,enthalpy_residual_J_m2=er,root_residual_mm=root,reported_storage_difference_J_m2=en-energy-n('whole_storage_J_m2'))
+   if node_check:receipt['atmospheric_node_water_residual_mm']=n('wet_vapor_mm')+n('soil_vapor_mm')+n('transpiration_mm')-n('reference_vapor_mm')-n('condensate_air_mm')
+   if condensate_check:receipt['condensate_phase_water_residual_mm']=n('condensate_air_liquid_mm')+n('condensate_air_ice_mm')-n('condensate_air_mm')
    count+=1
    if detailed:receipts.append(receipt)
    for k in maximum:
     cumulative[k]+=receipt[k]
     if abs(receipt[k])>=maximum[k]:maximum[k]=abs(receipt[k]);worst[k]=receipt
    if abs(wr)>1e-7 or abs(root)>1e-8 or abs(er)>max(.02,n('seconds')*energy_w):raise ValueError('Independent physical budget failed: '+str(receipt))
+   for key in ('atmospheric_node_water_residual_mm','condensate_phase_water_residual_mm'):
+    if key in receipt and abs(receipt[key])>1e-8:raise ValueError('Independent atmospheric water partition failed: '+str(receipt))
    previous=end;water=wn;energy=en
   if next(groups,None) is not None:raise ValueError('Unconsumed actual endpoint profiles')
  complete=(run/'run_status.txt').read_text().strip()=='COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
