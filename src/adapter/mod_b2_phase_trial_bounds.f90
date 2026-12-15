@@ -8,16 +8,20 @@ module mod_b2_phase_trial_bounds
  private
  public::bound_b2_phase_trial_heat
 contains
- subroutine bound_b2_phase_trial_heat(p,s,f,lower,upper,available)
+ subroutine bound_b2_phase_trial_heat(p,s,f,lower,upper,available,temperature,heat_at_temperature,ice_fraction)
   type(b2_phase_pool_parameters_t),intent(in)::p
   type(b2_phase_pool_state_t),intent(in)::s
   type(b2_phase_pool_forcing_t),intent(in)::f
   real(real64),intent(out)::lower,upper
   logical,intent(out)::available
+  real(real64),intent(in),optional::temperature
+  real(real64),intent(out),optional::heat_at_temperature
+  real(real64),intent(in),optional::ice_fraction
   type(phase_energy13_request_t)::r
   type(phase_energy13_result_t)::ledger
   real(real128)::incoming,mass,ev,dep
   integer::status
+  integer::phase
   available=.false.;lower=0;upper=0
   call initialize_b2_pool_caloric(r,p)
   call evaluate_phase_energy13(r,ledger)
@@ -31,6 +35,26 @@ contains
   lower=real(mass*h(3,p%phase%tmin)+ev*h(2,p%phase%tmin)-incoming,real64)
   upper=real(mass*h(1,p%phase%tmax)+ev*h(2,p%phase%tmax)-incoming,real64)
   available=ieee_is_finite(lower).and.ieee_is_finite(upper).and.lower<=upper
+  if(present(temperature).and.present(heat_at_temperature))then
+   available=available.and.ieee_is_finite(temperature)
+   if(.not.available)return
+   if(temperature<p%phase%tmin.or.temperature>p%phase%tmax)then
+    available=.false.;return
+   endif
+   phase=1
+   if(temperature<0)phase=3
+   heat_at_temperature=real(mass*h(phase,temperature)+ev*h(2,temperature)-incoming,real64)
+   if(present(ice_fraction))then
+    if(temperature/=0.or..not.ieee_is_finite(ice_fraction))then
+     available=.false.;return
+    endif
+    if(ice_fraction<0.or.ice_fraction>1)then
+     available=.false.;return
+    endif
+    heat_at_temperature=real(mass*((1-real(ice_fraction,real128))*h(1,0d0)+ &
+     real(ice_fraction,real128)*h(3,0d0))+ev*h(2,0d0)-incoming,real64)
+   endif
+  endif
  contains
   real(real128) function h(phase,t)result(value)
    integer,intent(in)::phase

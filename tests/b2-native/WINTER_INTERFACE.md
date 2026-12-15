@@ -36,6 +36,27 @@ incumbent material route. The pre-edit and post-edit warm baselines match all
 The source water pore shape .14 is the tested phase inclusion geometry; other
 shapes remain explicit material assumptions. No apparent latent Cp is added.
 
+Pure-phase surface trials use temperature as outer coordinate. A mixed pool at
+0 C uses ice mass fraction. Native E13 materializes required heat from the
+**current** vapor amount, shared air-node donor T and actual liquid receipts,
+avoiding a previous vapor mass's large reference enthalpy. PW31 remains the
+equilibrium owner. Liquid rain/throughfall is massless ground throughflow until
+the native B110 boundary produces a pond or ice. No numerical film/Cp floor is used.
+
+`bind_b2_seasonal_numerics` supplies explicit `strict` and `budget` profiles.
+Strict retains the prototype outer 1e-4 J target, 1e-9 C donor consistency,
+1e-9 mm vapor-interface target, and whole max(0.02 J,1e-4 W/m2*seconds).
+Budget uses outer 1e-4 W/m2*seconds, donor 1e-5 C, vapor-interface 1e-8 mm,
+and independent whole max(0.02 J,1e-3 W/m2*seconds). Water remains 1e-7 mm,
+root endpoint 1e-8 mm. Incumbent PG62/E08/PW31/E13 gates are unchanged. This
+numerical composition budget is below the 0.01 W/m2 daily product budget and
+fits no ET parameter. Main argument 11 selects the profile and joins the restart
+configuration fingerprint; default remains strict.
+
+The runner freezes compiled source bytes into a content-addressed ZIP/directory
+before compilation. Executables are unique per source/compiler image, with raw
+stdout/stderr and native-failure/timeout receipts preserved.
+
 `mod_b2_winter_heat::probe_b2_ground_heat(geometry, hydraulic, request, seconds,
 identity, skin_c, result)` receives the same actual integrated water/gas/root
 receipts used by E08. It imposes the actual surface contact temperature and the

@@ -5,6 +5,8 @@ def rows(path):
  with path.open(newline='') as f:return list(csv.DictReader(f))
 def audit(run,phase):
  params=rows(run/'parameters.csv');profile=rows(run/'profiles.csv');ledger=rows(run/'intervals.csv')
+ numerical_mode=(run/'numerical_mode.txt').read_text().strip() if (run/'numerical_mode.txt').exists() else 'strict'
+ energy_w={'strict':1e-4,'budget':1e-3}[numerical_mode]
  bytime={}
  for r in profile:bytime.setdefault(float(r['time_seconds']),[]).append(r)
  lines=phase.read_text().splitlines();g0=list(map(float,lines[2].split()));c0=list(map(float,lines[3].split()))
@@ -31,7 +33,7 @@ def audit(run,phase):
   er=en-energy-exterior
   root=sum(float(p['root_sink_cm_day']) for p in bytime[end])*n('seconds')/8640-n('transpiration_mm')
   receipts.append(dict(end_seconds=end,water_residual_mm=wr,enthalpy_residual_J_m2=er,root_residual_mm=root,reported_storage_difference_J_m2=en-energy-n('whole_storage_J_m2')))
-  if abs(wr)>1e-7 or abs(root)>1e-8 or abs(er)>max(.02,n('seconds')*1e-4):raise ValueError('Independent physical budget failed: '+str(receipts[-1]))
+  if abs(wr)>1e-7 or abs(root)>1e-8 or abs(er)>max(.02,n('seconds')*energy_w):raise ValueError('Independent physical budget failed: '+str(receipts[-1]))
   previous=end;water=wn;energy=en
  complete=(run/'run_status.txt').read_text().strip()=='COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
  result=dict(status='PASS_EXPERIMENTAL_NOT_QUALIFIED' if complete else 'INCOMPLETE',intervals=receipts,input_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [phase,run/'profiles.csv',run/'intervals.csv',run/'parameters.csv']})

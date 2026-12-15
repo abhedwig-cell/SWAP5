@@ -34,7 +34,7 @@ contains
   real(real64)::t(size(guess0)),tp(size(guess0)),tm(size(guess0)),candidate(size(guess0)), &
    lower(size(guess0)),diag(size(guess0)),upper(size(guess0)),rhs(size(guess0)),step(size(guess0)),gamma(size(guess0))
   real(real64)::epsilon,alpha,value
-  integer::n,it,j,col,k,back,linear_status
+  integer::n,it,j,col,k,back,linear_status,phase_index
   out=b2_newton_heat_result_t();n=size(guess0)
   if(n<2.or.n>PG62_MAX_CELLS)return
   if(any(.not.ieee_is_finite(guess0)).or..not.all(ieee_is_finite([tmin,tmax])))return
@@ -54,7 +54,16 @@ contains
    if(it==24)exit
    lower=0;diag=0;upper=0
    do j=1,n
-    do col=max(1,j-1),min(n,j+1)
+    ! Neighbour temperatures enter ONLY the native linear conduction and
+    ! incoming E13 advective h=href+cp*T. Differentiate those actual receipts
+    ! exactly; only the nonlinear own-cell SF57 storage needs local FD.
+    if(j>1)lower(j)=-forcing%conductance(j-1)
+    if(j<n)upper(j)=-forcing%conductance(j)
+    do phase_index=1,size(q%phase)
+     if(j>1)lower(j)=lower(j)-max(q%face(phase_index,j),0d0)*q%cp(phase_index)
+     if(j<n)upper(j)=upper(j)+min(q%face(phase_index,j+1),0d0)*q%cp(phase_index)
+    enddo
+    col=j
      epsilon=1d-4*max(1d0,abs(t(col)))
      tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
      if(tp(col)<=tm(col))return
@@ -66,10 +75,7 @@ contains
      if(k/=PG62_OK)return
      value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
      if(.not.ieee_is_finite(value))return
-     if(col==j-1)lower(j)=value
-     if(col==j)diag(j)=value
-     if(col==j+1)upper(j)=value
-    enddo
+     diag(j)=value
    enddo
    rhs=-real(r,real64)
    call reference_tridag(n,lower,diag,upper,rhs,step,gamma,linear_status)

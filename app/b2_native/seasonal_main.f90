@@ -59,7 +59,7 @@ program b2_seasonal_native
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
- character(32)::capacity_mode,transfer_mode
+ character(32)::capacity_mode,transfer_mode,numerical_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf
@@ -80,15 +80,26 @@ program b2_seasonal_native
  call get_command_argument(7,transfer_mode)
  if(len_trim(transfer_mode)==0)transfer_mode='rsl'
  if(trim(transfer_mode)/='rsl')error stop 'seasonal route requires native rsl transfer'
+ call get_command_argument(11,numerical_mode)
+ if(len_trim(numerical_mode)==0)numerical_mode='strict'
+ if(trim(numerical_mode)/='strict'.and.trim(numerical_mode)/='budget')error stop 'seasonal numerical profile must be strict or budget'
+ call bind_b2_seasonal_numerics(trim(numerical_mode),season%numerical,status)
+ if(status/=0)error stop 'seasonal numerical profile rejected'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
+  configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
+ endif
+ if(trim(numerical_mode)=='budget')then
+  configuration_words='B2-SEASONAL-NUMERICS-V1:budget:'//trim(capacity_mode)//':'//trim(transfer_mode)
   configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
  endif
  ! NEW_OUTPUT is an existing caller-created directory. This new file prevents overwrite.
  open(newunit=statunit,file=trim(out)//'/run_status.txt',status='new',action='write',iostat=ios)
  if(ios/=0)error stop 'NEW_OUTPUT must exist and contain no prior run_status.txt'
  write(statunit,'(a)')'INCOMPLETE_EXPERIMENTAL_NOT_QUALIFIED';close(statunit)
+ open(newunit=parameter_unit,file=trim(out)//'/numerical_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(numerical_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
