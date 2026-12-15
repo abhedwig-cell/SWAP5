@@ -9,8 +9,15 @@ import subprocess
 R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
+INTERFACE_IMPLEMENTATION = '0f1a2d34f43'
+SHARED_INTERFACE_PATHS = {
+    'src/legacy/b1_10_port/headcalc.f90',
+    'src/adapter/mod_reference_richards_legacy_binding.f90',
+    'src/adapter/mod_b110_production_soil_water_task2.f90',
+}
 PREFIX = 'integration/architecture-modularity01/'
 PRODUCTION = {
+    'src/adapter/mod_b110_production_soil_water_task2.f90',
     'src/solver/mod_soil_water_solver_contract.f90',
     'src/adapter/mod_reference_richards_legacy_binding.f90',
     'src/legacy/b1_10_port/headcalc.f90',
@@ -61,9 +68,22 @@ def inverse_hooks(body, path):
     return body
 
 
+def qualified_ref(path):
+    return INTERFACE_IMPLEMENTATION if path in SHARED_INTERFACE_PATHS else IMPLEMENTATION
+
+
+def headcalc_arguments(body):
+    match = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\((.*?)\)', body, re.S)
+    assert match, 'Missing HeadCalc interface header'
+    return [word.strip().lower() for word in match[1].replace(b'&', b'').replace(b'\n', b'').split(b',')]
+
+
 def validate(now, read):
     before = tree(BASE)
     qualified = tree(IMPLEMENTATION)
+    successor = tree(INTERFACE_IMPLEMENTATION)
+    for path in SHARED_INTERFACE_PATHS:
+        qualified[path] = successor[path]
     for path, old in before.items():
         if path in PRODUCTION:
             assert now.get(path) == qualified[path], ('Changed qualified interface implementation', path)
@@ -83,6 +103,12 @@ def validate(now, read):
             continue
         assert re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:py|json|f90|md|csv|zip)', name), ('Uncontracted archive/name', path)
         assert now[path].startswith('100644 blob '), ('Non-file entry', path)
+    actual_args = headcalc_arguments(read('src/legacy/b1_10_port/headcalc.f90'))
+    bound_args = headcalc_arguments(read('src/adapter/mod_reference_richards_legacy_binding.f90'))
+    assert actual_args == bound_args, 'HeadCalc external ABI drift'
+    task2 = read('src/adapter/mod_b110_production_soil_water_task2.f90')
+    assert not re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', task2), 'Duplicate HeadCalc interface'
+    assert b'reference_richards_legacy_workspace_t, headcalc' in task2
     status = json.loads(read(PREFIX + 'STATUS.json'))
     assert status['no_new_release_or_tag'] is True
     assert status['canonical_base'] == BASE
@@ -90,6 +116,8 @@ def validate(now, read):
     return {'status': 'BOUNDED_TYPED_REQUEST_ISOLATION_SOURCE_BOUND', 'baseline': BASE,
             'qualified_implementation': git('rev-parse', IMPLEMENTATION).decode().strip(),
             'production_changes': sorted(PRODUCTION),
+            'shared_complete_HeadCalc_ABI': True,
+            'shared_interface_implementation': git('rev-parse', INTERFACE_IMPLEMENTATION).decode().strip(),
             'all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal': True,
             'old_closed_owner_executed_or_HEAD_projected': False,
             'all_registered_dispatch_groups_complete_inverse': True,

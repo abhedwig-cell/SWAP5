@@ -47,3 +47,18 @@ optional typed configuration. Replace these logical dereference guards by
 nested/early-return guards in all three nearby area-policy helpers. This changes
 neither a physical option nor an acceptance tolerance. Retain the insufficient
 interface-only replay as its own actual failure, not a repaired execution.
+
+
+The absent-optional correction removes the SIGSEGV in the actual original
+call-site bridge. The independent public kernel then refuses day1 with residual
+8.466951747e-7cm, above its unchanged1e-10cm gate. Zero days are accepted; the
+original production control continues to pass35days at O0/O2. The old generated
+HeadCalc had a source-bound strict physical-receipt polishing hook which is not
+part of the raw ported legacy compatibility route. Do not solve this by bypassing
+the gate, rebinding the old build identity, or claiming the bridge is qualified.
+The next integration problem is the generic numerical interface to that actual
+physical trial receipt; it is separate from the corrected optional-argument fault.
+A small steady legacy memory/ABI probe now explicitly omits typed optionals and
+runs the real HeadCalc. Its analytical fixture does not establish original-donor
+physical equivalence. Actual original-provider failed/repaired/refused actors
+remain separate in the retained raw experiment records.

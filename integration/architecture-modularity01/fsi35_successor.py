@@ -22,8 +22,8 @@ def verified_successor(prior):
             continue
         assert path in prior['registered_successors'], ('Unregistered closure member', path)
         body = git('show', 'HEAD:' + path)
-        result[path] = (owner.IMPLEMENTATION, {
+        result[path] = (owner.qualified_ref(path), {
             'git_blob': git('rev-parse', 'HEAD:' + path).decode().strip(),
             'LF_sha256': hashlib.sha256(body).hexdigest()})
-    assert len(owner.PRODUCTION.intersection(result)) == 3
+    assert len(owner.PRODUCTION.intersection(result)) == 4
     return result

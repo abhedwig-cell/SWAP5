@@ -89,7 +89,7 @@ jobs:
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/arch-source.json"
       - name: Real direct, macro, private rollback and same-worker composition
         run: |
-          python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported surface_composition --output "$RUNNER_TEMP/arch-build"
+          python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported surface_composition legacy_optional --output "$RUNNER_TEMP/arch-build"
           python -c "import json,os;from pathlib import Path;r=json.loads((Path(os.environ['RUNNER_TEMP'])/'arch-build/REPORT.json').read_text());assert r['status']=='ALL_PASS',r['drivers']"
       - name: Existing native cold continuation and actual refusals
         run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"

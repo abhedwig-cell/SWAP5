@@ -13,6 +13,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 STUB = 'tests/fsi/fsi04_real_headcalc_stubs.f90'
 DRIVERS = {
+    'legacy_optional': 'integration/architecture-modularity01/legacy_optional_probe.f90',
     'hydraulic': 'integration/architecture-modularity01/hydraulic_probe.f90',
     'macro': 'tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90',
     'restart': 'tests/fpm/test_fpm08d7_restart_lifecycle.f90',
