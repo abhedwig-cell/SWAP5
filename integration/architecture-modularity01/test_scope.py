@@ -1,6 +1,7 @@
 """Source-bound positive and actual negative controls for the new scope."""
 import unittest
 import verify_scope as s
+import select_native
 
 
 class Scope(unittest.TestCase):
@@ -45,6 +46,17 @@ class Scope(unittest.TestCase):
         self.now[path] = s.entry(body)
         with self.assertRaises(AssertionError):
             s.validate(self.now, lambda p: body if p == path else self.read(p))
+
+    def test_native_selection_retains_scientific_work(self):
+        workflow = b'  native:\n    unchanged recipe\n'
+        self.assertFalse(select_native.requires_native(
+            ['integration/architecture-modularity01/STATUS.json'], workflow, workflow))
+        for path in ('src/legacy/b1_10_port/headcalc.f90',
+                     'integration/architecture-modularity01/run_native_checks.py',
+                     'integration/architecture-modularity01/hydraulic_probe.f90'):
+            self.assertTrue(select_native.requires_native([path], workflow, workflow))
+        self.assertTrue(select_native.requires_native([select_native.WORKFLOW], workflow,
+                        b'  native:\n    changed native recipe\n'))
 
 
 if __name__ == '__main__':

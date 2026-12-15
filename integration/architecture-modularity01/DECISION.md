@@ -38,3 +38,24 @@ This does not qualify every private SAVE word of the separately compiled origina
 RC1 donor, general thermal/process combinations, or a second authentic macro field.
 Further source/admission and broader architecture criteria remain open until
 actual required gates have completed. No new release or tag is authorized.
+
+
+The adapter had a second ambient FLDTMIN admission gate; explicit top modes now
+ignore it while actual legacy-context mode preserves it. A real two-cell macro
+cold driver then exposed a fourth cause: global NODGWL indexed the independently
+sized explicit request. Typed calls now use their own active N; actual legacy
+calls still use NODGWL. No physical equation or tolerance changed.
+
+Windows GNU16.2 O0/O2 and fresh Ubuntu26.04 GNU15.2 O0/O2 execute the accepted
+slice. Original raw failures, causal controls, exact compiled source views and
+native bytes are retained. The corrected surface successor uses independently
+prescribed stationary background flux and integrated supply to the source-defined
+storage target; the old failing D7 oracle remains literal. This is a new
+hydraulics/drainage/surface composition, not the requested tillage composition.
+
+The first FCI58 run failed before any native execution: the SCIENCE68 source
+registration requires the old HeadCalc blob. The new exact source owner registers
+only the three changed members of the original 29-file FSI35 closure after the
+whole bounded postimage guard. All original FSI35 compile flags, transitive
+closure checks, immutable native bodies and model assertions remain unchanged.
+The original failed run is retained in CI_AA_LOGS.zip, never relabelled.

@@ -39,21 +39,9 @@ jobs:
           git fetch --filter=blob:none --depth=1 origin d56aaaaf513f9dc060477ff4697043370e2e30f0
           python -B integration/architecture-modularity01/test_scope.py
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/arch-source.json"
-      - name: Select native work from actual changed execution inputs
+      - name: Select native work from retained execution inputs
         id: impact
-        env:
-          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
-        shell: python
-        run: |
-          import os,subprocess,json
-          before=os.environ.get('BEFORE','')
-          if before:
-              changed=subprocess.check_output(['git','diff','--name-only',before,'HEAD']).decode().splitlines()
-              selected=any(p.startswith(('src/','app/','tests/')) or p.endswith('.f90') or p in ['integration/architecture-modularity01/'+n for n in ('run_probes.py','run_linked_probe.py','run_native_checks.py')] or p=='.github/workflows/architecture-modularity01.yml' for p in changed)
-          else:
-              changed=['UNKNOWN_before'];selected=True
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('native_required='+str(selected).lower()+'\n')
-          print(json.dumps(dict(before=before,changed=changed,native_required=selected,not_selected_role='NOT_SELECTED_IMPACT, never a new native PASS')))
+        run: python -B integration/architecture-modularity01/select_native.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

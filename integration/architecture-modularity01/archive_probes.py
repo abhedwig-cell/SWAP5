@@ -35,12 +35,21 @@ def main():
                     'integration/architecture-modularity01/macro_switch_supported.f90' if 'supported' in file.name else
                     'integration/architecture-modularity01/macro_switch_probe.f90')
         requests.append(('additional-source/' + file.stem + '/' + Path(path).name, d['source_head'], path, d['driver_source_sha256']))
-    later = build / 'context-guard/RESULT.json'
-    if later.exists():
+    for later in sorted(build.glob('*/RESULT.json')):
         d = json.loads(later.read_text())
-        requests.append(('updated-source/' + d['changed_source'], d['source_head'], d['changed_source'], d['changed_sha256']))
-        for driver in d['runs']:
-            requests.append(('updated-source/' + driver['driver_path'], d['source_head'], driver['driver_path'], driver['driver_sha256']))
+        if 'source_head' not in d:
+            continue
+        changes = d.get('source_changes')
+        if changes is None and 'changed_source' in d:
+            changes = {d['changed_source']: {'sha256': d['changed_sha256']}}
+        for path, meta in (changes or {}).items():
+            requests.append(('updated-source/' + later.parent.name + '/' + path, d['source_head'], path, meta['sha256']))
+        for driver in d.get('runs', []):
+            requests.append(('updated-source/' + later.parent.name + '/' + driver['driver_path'], d['source_head'], driver['driver_path'], driver['driver_sha256']))
+    for file in sorted(build.glob('ADDITIONAL_*.json')):
+        d = json.loads(file.read_text())
+        for source in d.get('additional_compiles', []):
+            requests.append(('additional-module-source/' + file.stem + '/' + source['path'], d['source_head'], source['path'], source['source_sha256']))
     # One cat-file process retrieves all exact raw Git bodies; no source cache
     # or bulk archive extraction is materialized in a unique evidence directory.
     keys = list(dict.fromkeys(ref + ':' + path for _, ref, path, _ in requests))

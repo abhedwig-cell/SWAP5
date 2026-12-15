@@ -18,7 +18,8 @@ PRODUCTION = {
 }
 DISPATCH = {'.github/workflows/fci-canonical.yml', '.github/workflows/joint-rc1-admission.yml',
             '.github/workflows/fci96-fross12-postimage-preservation.yml',
-            'tests/nomacro_drainage/frost_publication_scope.py'}
+            'tests/nomacro_drainage/frost_publication_scope.py',
+            'tests/fci/verify_fsi35_macro_gated_successor.py'}
 NEW_WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 
 
@@ -36,6 +37,7 @@ def entry(body):
 
 
 HOOKS = {
+  "tests/fci/verify_fsi35_macro_gated_successor.py": [" # ARCH-MOD01-BEGIN\n owner_path='integration/architecture-modularity01/fsi35_successor.py'\n probe=subprocess.run(['git','cat-file','-e','HEAD:'+owner_path],cwd=ROOT,capture_output=True)\n if probe.returncode==0:\n  import types\n  owner=types.ModuleType('architecture_fsi35_successor');owner.__file__=str(ROOT/owner_path)\n  code=subprocess.check_output(['git','show','HEAD:'+owner_path],cwd=ROOT)\n  exec(compile(code,owner.__file__,'exec'),owner.__dict__)\n  return owner.verified_successor(prior)\n # ARCH-MOD01-END\n"],
   ".github/workflows/fci-canonical.yml": [
     "          # ARCH-MOD01-BEGIN\n          if [[ -f integration/architecture-modularity01/verify_scope.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B integration/architecture-modularity01/verify_scope.py --output \"$RUNNER_TEMP/modular-feedback/architecture-modularity01.json\"\n            exit 0\n          fi\n          # ARCH-MOD01-END\n"
   ],
@@ -90,7 +92,7 @@ def validate(now, read):
             'production_changes': sorted(PRODUCTION),
             'all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal': True,
             'old_closed_owner_executed_or_HEAD_projected': False,
-            'all_four_dispatch_groups_complete_inverse': True,
+            'all_registered_dispatch_groups_complete_inverse': True,
             'immutable_RC1_distribution_and_original_failure_roles_literal': True,
             'public_original_donor_unified_solver_claim': False,
             'all_original_private_SAVE_heap_claim': False,

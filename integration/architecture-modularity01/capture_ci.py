@@ -1,0 +1,98 @@
+"""Preserve original GitHub response bytes and terminal roles without credential redirects."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import urllib.error
+import urllib.request
+import zipfile
+
+R = Path(__file__).resolve().parents[2]
+API = 'https://api.github.com/repos/abhedwig-cell/SWAP5'
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--head', required=True)
+    p.add_argument('--name', required=True)
+    p.add_argument('--artifacts-run', type=int)
+    a = p.parse_args()
+    out = R / 'integration/architecture-modularity01'
+    credential = subprocess.check_output(['git', 'credential', 'fill'],
+        input=b'protocol=https\nhost=github.com\n\n', cwd=R).decode()
+    fields = dict(line.split('=', 1) for line in credential.splitlines() if '=' in line)
+    headers = {'Authorization': 'Bearer ' + fields['password'],
+               'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+
+    def get(path):
+        request = urllib.request.Request(API + path, headers=headers)
+        try:
+            return urllib.request.build_opener(NoRedirect).open(request, timeout=90).read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (301, 302, 303, 307, 308):
+                raise
+            # Signed archive location: intentionally no authenticated headers.
+            return urllib.request.urlopen(error.headers['Location'], timeout=90).read()
+
+    receipt = {'head': a.head, 'runs': [], 'artifacts': [],
+               'partial_cancelled_and_failed_roles_preserved': True,
+               'unselected_model_execution_counts': 'UNKNOWN; original logs retained, no zero claim'}
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
+        raw = get('/actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100')
+        archive.writestr('runs.json', raw)
+        runs = json.loads(raw)['workflow_runs']
+        for run in runs:
+            assert run['head_sha'] == a.head and run['head_branch'] == 'codex/architecture-closure02'
+            rid = run['id']
+            item = {key: run[key] for key in ('id', 'name', 'status', 'conclusion', 'html_url')}
+            jobs_raw = get('/actions/runs/' + str(rid) + '/jobs?per_page=100')
+            archive.writestr(str(rid) + '/jobs.json', jobs_raw)
+            item['jobs'] = [{k: job.get(k) for k in ('id', 'name', 'status', 'conclusion', 'started_at', 'completed_at')}
+                            for job in json.loads(jobs_raw)['jobs']]
+            try:
+                logs = get('/actions/runs/' + str(rid) + '/logs')
+                with zipfile.ZipFile(io.BytesIO(logs)) as original:
+                    assert original.testzip() is None
+                archive.writestr(str(rid) + '/original-logs.zip', logs)
+                item['original_logs_sha256'] = hashlib.sha256(logs).hexdigest()
+            except urllib.error.HTTPError as error:
+                item['logs_unavailable_http'] = error.code
+            receipt['runs'].append(item)
+            print(rid, run['conclusion'], flush=True)
+    archive_path = out / (a.name + '_LOGS.zip')
+    archive_path.write_bytes(buffer.getvalue())
+    receipt['logs_archive'] = {'path': archive_path.name, 'bytes': archive_path.stat().st_size,
+                              'sha256': hashlib.sha256(archive_path.read_bytes()).hexdigest()}
+    if a.artifacts_run:
+        raw = get('/actions/runs/' + str(a.artifacts_run) + '/artifacts?per_page=100')
+        receipt['artifacts_api_response'] = json.loads(raw)
+        for artifact in json.loads(raw)['artifacts']:
+            body = get('/actions/artifacts/' + str(artifact['id']) + '/zip')
+            digest = hashlib.sha256(body).hexdigest()
+            assert artifact['digest'] == 'sha256:' + digest
+            name = a.name + '_' + artifact['name'].replace('arch-mod01-', '') + '_RAW.zip'
+            target = out / name
+            assert not target.exists(), target
+            target.write_bytes(body)
+            with zipfile.ZipFile(target) as z:
+                assert z.testzip() is None
+                reports = {}
+                for member in z.namelist():
+                    if member.endswith(('REPORT.json', 'NATIVE_CHECKS.json', 'arch-source.json')):
+                        reports[member] = json.loads(z.read(member))
+            receipt['artifacts'].append({'path': name, 'sha256': digest, 'bytes': len(body),
+                                         'reports': reports})
+    (out / (a.name + '_RECEIPT.json')).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    print('PRESERVED', archive_path.name, len(runs), flush=True)
+
+
+if __name__ == '__main__':
+    main()
