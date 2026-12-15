@@ -9,7 +9,7 @@ program arch_mod01_macro_switch_supported
        FMR_BACKEND_SERIALIZED_REFERENCE, FMR_NUMERICAL_CONTINUATION_NONE, FMR_OPTIONAL_STATE_LAYOUT_MACROPORE, FMR_OPTIONAL_STATE_LAYOUT_BASE
   use mod_fmr_checkpoint_orchestrator, only: fmr_capture_checkpoint
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_parameters_t, fmr_b110_physical_forcing_t, &
-       fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state
+       fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state, fmr_serialized_physical_observation_t
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config
   use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry
@@ -48,6 +48,7 @@ program arch_mod01_macro_switch_supported
   integer,allocatable :: potential_bottom(:)
   real(real64) :: heads(numnod),water(numnod),cond(numnod),cap(numnod),dkdh(numnod)
   real(real64) :: macro_before, macro_after
+  type(fmr_serialized_physical_observation_t)::off_observation
   type(fmr_b110_physical_parameters_t)::off_parameters
   type(fmr_b110_physical_state_t)::off_physical
   type(fmr_template_t)::off_template
@@ -152,6 +153,8 @@ program arch_mod01_macro_switch_supported
   call fmr_capture_checkpoint(off_origin,off_checkpoint,ok);call require(ok,'off checkpoint')
   call backend%run_trial(off_column,off_template,off_parameters,off_origin,forcing,config,0.0_real64,dt, &
        off_checkpoint,off_result_first,off_candidate,off_diagnostics)
+  off_observation=backend%observation()
+  write(*,'(*(g0))')'OFF_ROUTE=',trim(off_observation%solver_diagnostics%route),'|SOLVER_STATUS=',off_observation%solver_status
   write(*,'(*(g0))')'OFF_INITIAL|STATUS=',off_result_first%status,'|ADMISSION=',off_diagnostics%admission_rejections,'|ATTEMPTS=',off_diagnostics%attempts,'|HEAD=',off_diagnostics%headcalc_calls,'|MASS=',off_result_first%mass%residual,'|SOLVER_REJ=',off_diagnostics%solver_rejections,'|TEMP_REJ=',off_diagnostics%temporal_rejections,'|MASS_REJ=',off_diagnostics%mass_rejections,'|TEMP_MAX=',off_diagnostics%max_temporal_indicator,'|MASS_MAX=',off_diagnostics%max_abs_step_mass_residual
   call require(off_result_first%completed,'first actual off trial')
   call off_candidate%snapshot(snapshot,available);call require(available,'off candidate snapshot')
