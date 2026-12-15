@@ -10,6 +10,9 @@ R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
 INTERFACE_IMPLEMENTATION = '1a5e331ad95a9fd2d9bd5925719dc0805852c2e0'
+PUBLIC_BUILD_IMPLEMENTATION = '64c5793f3f3def79ffeda2ad9a84b064ae82b9b5'
+PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py'}
+PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
     'src/legacy/b1_10_port/headcalc.f90',
     'src/adapter/mod_reference_richards_legacy_binding.f90',
@@ -113,10 +116,26 @@ def validate(now, read):
     before = tree(BASE)
     qualified = tree(IMPLEMENTATION)
     successor = tree(INTERFACE_IMPLEMENTATION)
+    public = tree(PUBLIC_BUILD_IMPLEMENTATION)
+    inverse = json.loads(read(PREFIX+'PUBLIC_BUILD_INVERSE05.json'))
+    assert inverse['base']==BASE and inverse['implementation']==PUBLIC_BUILD_IMPLEMENTATION
+    assert set(inverse['files'])==PUBLIC_BUILD_PATHS
+    for path,proof in inverse['files'].items():
+        body=read(path)
+        assert now.get(path)==public[path]==entry(body),('Changed actual normal builder implementation',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        restored=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(restored[edit['new_start']:edit['new_end']])==edit['new']
+            restored[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        previous=git('show',BASE+':'+path)
+        assert ''.join(restored).encode()==previous and hashlib.sha256(previous).hexdigest()==proof['old_sha256']
     for path in SHARED_INTERFACE_PATHS:
         qualified[path] = successor[path]
     for path, old in before.items():
-        if path in PRODUCTION:
+        if path in PUBLIC_BUILD_PATHS:
+            continue
+        elif path in PRODUCTION:
             assert now.get(path) == qualified[path], ('Changed qualified interface implementation', path)
         elif path in DISPATCH:
             body = read(path)
@@ -125,6 +144,9 @@ def validate(now, read):
         else:
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
+        if path in PUBLIC_NEW_PATHS:
+            assert now[path]==public[path],('Changed normal typed build algorithm',path)
+            continue
         if path in NEW_APPLICATION:
             assert now[path] == successor[path], ('Changed optional original receipt adapter', path)
             continue
@@ -160,6 +182,9 @@ def validate(now, read):
             'public_original_donor_unified_solver_claim': False,
             'optional_original_candidate_receipt_source_bound': sorted(NEW_APPLICATION),
             'new_generic_receipt_full_default_application_qualification_claim': False,
+            'normal_optional_original_typed_builder_source_bound':sorted(PUBLIC_BUILD_PATHS|PUBLIC_NEW_PATHS),
+            'all_prior_builder_bytes_recovered_by_exact_inverse':True,
+            'normal_public_source_implementation':PUBLIC_BUILD_IMPLEMENTATION,
             'all_original_private_SAVE_heap_claim': False,
             'full_functional_or_second_field_promotion': False,
             'compiler_calls_by_source_guard': 0, 'model_calls_by_source_guard': 0,
