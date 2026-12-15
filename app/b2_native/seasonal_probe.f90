@@ -45,7 +45,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg
+ character(40)::arg,cache_arg,heat_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -142,6 +142,15 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
  endif
  if(trim(arg)=='continuous-fog')atmosphere%air_q=.004d0
+ if(trim(arg)=='frozen-column')then
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.;atmosphere%air_q=.004d0
+  heat_base%temperature0=-2
+  seed_request=heat_base;seed_request%conductance=0;seed_request%contact=0;seed_request%heat_into=0
+  call trial_b2_winter_heat(p,hp,seed_request,seconds,winter%identity,seed)
+  if(.not.seed%produced)error stop 'native frozen control initial partition'
+  winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
+  if(maxval(winter%ice_theta)<=0)error stop 'frozen control lacks native ice'
+ endif
  if(trim(arg)=='supply-recovery')then
   winter%surface=b2_phase_pool_state_t();winter%surface%water%liquid=1d-10
   winter%surface%water%temperature=15
@@ -162,12 +171,15 @@ program seasonal_probe
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  call get_command_argument(4,cache_arg)
  if(trim(cache_arg)=='previous-surface')season%numerical%seed_surface_outer=.true.
+ call get_command_argument(5,heat_arg)
+ if(trim(heat_arg)=='previous-heat')season%numerical%seed_heat_outer=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
  result%heat%status,result%ground%status,result%canopy%status,result%surface%status
  print *, 'PHASE_STREAMS',result%surface%dry_condensation_mm,result%surface%condensate_air_mm
+ if(season%numerical%seed_heat_outer)print *,'HEAT_PREVIOUS_SEED',result%heat_seed_attempts,result%heat_seed_accepted
  if(season%numerical%seed_surface_outer)then
   print *,'SURFACE_PREVIOUS_SEED',result%surface_seed_attempts,result%surface_seed_accepted
   if(result%surface_seed_attempts==0.or.result%surface_seed_accepted==0)error stop 'surface hint unused'
@@ -195,18 +207,20 @@ program seasonal_probe
   if(abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent supply caloric budget'
   print *,'INDEPENDENT_SUPPLY_RECOVERY',mass,stock-external,result%ground_supply_retries
  endif
- if(trim(arg)=='continuous-fog')then
+ if(trim(arg)=='continuous-fog'.or.trim(arg)=='frozen-column')then
   if(result%surface%dry_condensation_mm<=0.or.result%surface%condensate_air_mm<=0)error stop 'nondegenerate native phase streams missing'
-  if(any(result%heat%ice_theta/=0))error stop 'warm soil control changed phase'
   mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
    result%ground%candidate%water%liquid+result%ground%candidate%water%ice-20+ &
    result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice-.1d0- &
    atmosphere%rain_mm-snowfall+result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
    result%surface%transpiration_mm+result%ground%runoff-result%water%bottom_flux*step*10
   if(abs(mass)>1d-7)error stop 'independent cold pool water budget'
-  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
-   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
-   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*5d0))+ &
+  stock=1d4*sum(p%dz*(1.2d0*(result%heat%temperature_c-heat_base%temperature0)+ &
+   4.18d0*(result%heat%liquid_theta*result%heat%temperature_c-winter%liquid_theta*heat_base%temperature0)+ &
+   result%heat%ice_theta*(-333.58d0+2.1d0*result%heat%temperature_c)- &
+   winter%ice_theta*(-333.58d0+2.1d0*heat_base%temperature0)+ &
+   .0012d0*((.423d0-result%water%candidate_state%water_content)*result%heat%temperature_c- &
+   (.423d0-r%base_state%water_content)*heat_base%temperature0)))+ &
    4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature+ &
    result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature)+ &
    result%ground%candidate%water%ice*(-333580+2100*result%ground%candidate%water%temperature)+ &
@@ -218,8 +232,11 @@ program seasonal_probe
   if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent cold pool caloric budget'
   print *,'INDEPENDENT_COLD_POOL',mass,stock-external
  endif
- if(trim(cache_arg)=='reference-surface'.or.trim(cache_arg)=='previous-surface')then
+ if(trim(cache_arg)=='reference-surface'.or.trim(cache_arg)=='previous-surface'.or. &
+  trim(heat_arg)=='reference-heat'.or.trim(heat_arg)=='previous-heat')then
   print *,'SURFACE_NUMERICAL_METRICS',result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
+  print *,'HEAT_NEWTON_WORK',result%heat_newton_iterations
+  print *,'SOIL_PHASE_COMPARE',result%heat%liquid_theta,result%heat%ice_theta
   print *,'SURFACE_PHYSICAL_COMPARE',result%heat%temperature_c,result%ground%candidate%water%liquid, &
    result%ground%candidate%water%ice,result%ground%candidate%water%temperature, &
    result%canopy%phase%candidate%water%liquid,result%canopy%phase%candidate%water%ice, &

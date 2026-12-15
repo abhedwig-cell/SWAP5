@@ -33,6 +33,7 @@ module mod_b2_seasonal_coupled_interval
   logical::prepared_heat=.true.,cache_heat_origin=.false.
   logical::recover_ground_supply=.true.
   logical::seed_surface_outer=.false.
+  logical::seed_heat_outer=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -64,6 +65,8 @@ module mod_b2_seasonal_coupled_interval
   real(real64)::surface_cpu_s=0,water_cpu_s=0,heat_cpu_s=0
   integer::water_iterations=0,water_linear_solves=0
   integer::surface_seed_attempts=0,surface_seed_accepted=0
+  integer::heat_seed_attempts=0,heat_seed_accepted=0
+  integer::heat_newton_iterations=0
   real(real64)::conductivity_relative_error=0
   real(real64),allocatable::soil_conductivity_j_cm_k_day(:)
  end type
@@ -123,6 +126,7 @@ contains
   real(real64),allocatable,target::sink(:)
   real(real64),allocatable::heads(:),k(:),c(:),dk(:),theta(:),up(:),source(:),extra(:),cap_heads(:)
   real(real64),allocatable::thermal_capacity(:),conductivity_guess(:),conductivity_next(:)
+  real(real64),allocatable::previous_heat_temperature(:)
   real(real64)::dt,seconds,qg,qc,newqg,newqc,evg,ew,soil_t,ground_t,canopy_t,old_root,error, &
    liquid_rain,solid_rain,liquid_t,solid_t,free_liquid,soil_r,stock,external,gas,bottom_c,bottom_l, &
    vapor_air,rain_h,snow_h,runoff_h,initial_mass,final_mass,water_error,bare_t,bare_residual,cap_mm, &
@@ -133,6 +137,7 @@ contains
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   result=b2_seasonal_result_t()
   previous_surface=b2_surface_result_t()
+  if(allocated(previous_heat_temperature))deallocate(previous_heat_temperature)
   call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
   if(atmosphere%dew_model==1.or.atmosphere%air_condensate_export)bound_atmosphere%air_phase_parameters=parameters%pool
@@ -457,20 +462,26 @@ contains
    if(parameters%numerical%cache_heat_origin)then
     if(parameters%extended_soil_phase_domain)then
      call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
-      parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],origin_cache=heat_origin)
+      parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c], &
+      origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
     else
      call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
-      parameters%numerical%prepared_heat,origin_cache=heat_origin)
+      parameters%numerical%prepared_heat,origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
     endif
    else
    if(parameters%extended_soil_phase_domain)then
     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
-     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c])
+     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],initial_temperature_c=previous_heat_temperature)
    else
-    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat)
+    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
+     initial_temperature_c=previous_heat_temperature)
    endif
    endif
    call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
+   if(heat%frozen%initial_temperature_attempted)result%heat_seed_attempts=result%heat_seed_attempts+1
+   if(heat%frozen%initial_temperature_accepted)result%heat_seed_accepted=result%heat_seed_accepted+1
+   result%heat_newton_iterations=result%heat_newton_iterations+heat%frozen%iterations
+   if(parameters%numerical%seed_heat_outer.and.heat%produced)previous_heat_temperature=heat%temperature_c
    if(present(diagnostics_unit))then
     if(it<=3.or.mod(it,10)==0)then
      write(diagnostics_unit,*)'SEASONAL_HEAT',it,heat%produced,heat%frozen%native_status,heat%frozen%iterations
