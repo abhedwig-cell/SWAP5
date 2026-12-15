@@ -19,5 +19,26 @@
   "independent_review_approval_claim": false,
   "scope": "Selected original legacy physical/accepted solver history rollback; real private capsule witness; immediate retry; zero-damping and required-receipt minimum-step refusal",
   "complete_original_private_state_or_full_functional_closure_claim": false,
-  "release_or_tag_created": false
+  "release_or_tag_created": false,
+  "postmerge_selected_workflows": {
+    "push_canonical": 49571959757,
+    "aggregate_canonical": 49572025325,
+    "aggregate_FROSS": 49572031441,
+    "aggregate_RC1": 49572024224
+  },
+  "postmerge_selected_state": "All selected terminal SUCCESS; original raw custody complete, ZIP CRC and SHA-256 verified",
+  "postmerge_raw_custody": {
+    "PUSH": {
+      "receipt": "CI_M5_PUSH_RECEIPT.json",
+      "zip": "CI_M5_PUSH_LOGS.zip",
+      "sha256": "dfc3a08600690233df59a3693f932d3b40d57ac2f647234e2df2bad5a3869089",
+      "crc_readback": "PASS"
+    },
+    "AGGREGATE": {
+      "receipt": "CI_M5_AGGREGATE_RECEIPT.json",
+      "zip": "CI_M5_AGGREGATE_LOGS.zip",
+      "sha256": "cbc0973931b7b5048c9403e9a53340965cfa06906f836afb6f38c312d19fca47",
+      "crc_readback": "PASS"
+    }
+  }
 }

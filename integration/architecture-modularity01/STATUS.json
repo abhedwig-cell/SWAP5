@@ -5,7 +5,7 @@
   "original_arch_base": "4bec9bd860b6ff1eec545f1074345108856e5bf0",
   "architecture_contract_ref": "134afb7de04804f325638d123d5b328c12017c8a",
   "canonical_successors_reconciled": 128,
-  "implementation": "ARCH_MOD01_03_04_05_ADMITTED; ARCH_MOD06_REAL_ORIGINAL_ROLLBACK_RETRY_FIX_LOCAL_GATES_PASS_CI_PENDING",
+  "implementation": "ARCH_MOD01_03_04_05_06_ADMITTED; ARCH_MOD07_BOTTOM2_LOCAL_QUALIFIED_BOTTOM7_REFUSED",
   "tested": true,
   "qualified": false,
   "canonical_admitted": true,
@@ -36,7 +36,7 @@
     ],
     "scientific_limits": "Fixture legacy-module bridge is explicit; real production HeadCalc and providers execute. It does not expose or qualify every SAVE word of the separately compiled immutable original RC1 provider."
   },
-  "next": "Complete exact-head native/source/FSI35 and RC1 gates for06, then controlled admission; continue remaining process ownership and functional criteria",
+  "next": "Controlled canonical admission07; full relevant private state/crop/heat ownership and active macro season remain incomplete",
   "no_new_release_or_tag": true,
   "persisted": true,
   "positive_scopes": [
@@ -74,8 +74,8 @@
     "CI_M_RECEIPT.json"
   ],
   "canonical_M": "1900d9715397ee43e52e03de58cf443b2d998f39",
-  "canonical_admission_scope": "01 input/global isolation;03 single11arg ABI and optional presence;04 generic physical trial receipt/tangent/shortcut acceptance;05 normal public original typed opt-in35/cold water route",
-  "current_reconciled_canonical": "b29085df7edbdee01d220478856029b28379fbe5",
+  "canonical_admission_scope": "01 input/global isolation;03 single11arg ABI and optional presence;04 generic physical trial receipt/tangent/shortcut acceptance;05 normal public original typed opt-in35/cold water route;06 selected original physical/private capsule rollback and immediate retry, valid receipt at minimum step",
+  "current_reconciled_canonical": "cd5544b51e4b03c7ac0023f90d066f8d79c259e2",
   "shared_interface_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
   "source_guard_tests": {
     "actual_tests": 13,
@@ -126,5 +126,5 @@
     "CI05_NATIVE_REUSE.json"
   ],
   "historical_field_notice": "canonical_M and canonical_metadata_retry retain historical01 snapshot; use current_reconciled_canonical and current_gate_receipts for present authority",
-  "current_work_unit": "PRIVATE_OWNER_STATUS06.json"
+  "current_work_unit": "PUBLIC_BOUNDARIES_STATUS07.json"
 }

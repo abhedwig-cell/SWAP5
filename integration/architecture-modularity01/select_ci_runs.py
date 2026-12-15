@@ -21,7 +21,7 @@ def main():
     p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06'),default='codex/architecture-closure02')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07'),default='codex/architecture-closure02')
     p.add_argument('--owned-open-pr',type=int)
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
@@ -41,9 +41,9 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        if branch=='codex/architecture-private-owner06':
+        if branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07'):
             assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
-            subprocess.run(['git','merge-base','--is-ancestor','b29085df7edbdee01d220478856029b28379fbe5',a.head],cwd=R,check=True)
+            subprocess.run(['git','merge-base','--is-ancestor',('cd5544b51e4b03c7ac0023f90d066f8d79c259e2' if branch=='codex/architecture-public-boundaries07' else 'b29085df7edbdee01d220478856029b28379fbe5'),a.head],cwd=R,check=True)
         else:
             assert branch=={2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05'}[a.owned_open_pr]
         assert a.event=='pull_request'

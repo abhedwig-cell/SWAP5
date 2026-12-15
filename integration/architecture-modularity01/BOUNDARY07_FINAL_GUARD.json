@@ -1,0 +1,16 @@
+{
+  "actual_source": "5341cac6ce36b9cd90a2fbfc59e2733960150c2b",
+  "actual_calls": {
+    "2": {
+      "result": "ACCEPTED_INPUT_ONLY"
+    },
+    "6": {
+      "result": "ACCEPTED_INPUT_ONLY"
+    },
+    "7": {
+      "result": "REFUSED_BEFORE_COMPILE",
+      "reason": "Typed original interface outside the initial qualified physical owner boundary"
+    }
+  },
+  "physical_qualification_by_guard": false
+}
