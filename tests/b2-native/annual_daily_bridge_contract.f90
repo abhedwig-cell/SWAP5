@@ -47,7 +47,7 @@ program annual_daily_bridge_contract
  call get_command_argument(1,path);call read_b2_wofost_rate_packet(trim(path),rates,s)
  if(s/=0)error stop 1
  call get_command_argument(2,path)
- call read_b2_annual_owner_packet(trim(path),rates,spread(10d0,1,10),81_int64,parameters,initial,lifecycle,s)
+ call read_b2_annual_owner_packet(trim(path),rates,spread(10d0,1,10),81_int64,parameters,initial,lifecycle,s,18d0,-200d0)
  if(s/=0)error stop 2
  call bridge%initialize(initial,parameters,801_int64,0d0,s);if(s/=0)error stop 3
  allocate(fwof34_state_t::scalar)
@@ -84,7 +84,8 @@ program annual_daily_bridge_contract
    call bridge%finish_day(weather,s,ks,active_expected_revision=revision)
   else if(emerge)then
    call bridge%finish_day(weather,s,ks,active_expected_revision=revision,emergence_dry_weight=lifecycle%emergence_dry_weight)
-   if(first_emergence==0)first_emergence=day
+   ! Event at end of root-free window is the next morning's source emergence.
+   if(first_emergence==0)first_emergence=day+1
   else
    call bridge%finish_day(weather,s,ks,lifecycle_plan=plan,lifecycle_germination=germination,lifecycle_expected_revision=revision)
   endif

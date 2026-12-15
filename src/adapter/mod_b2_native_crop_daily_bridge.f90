@@ -8,9 +8,10 @@ module mod_b2_native_crop_daily_bridge
  use mod_canonical_contracts,only:canonical_numerical_config_t
  use mod_fmr_wofost_accepted_window_lineage
  use mod_fmr_wofost_crop_transaction
- use mod_wofost_one_day_structural_evolution,only:wofost_one_day_forcing_t
+ use mod_wofost_one_day_structural_evolution,only:wofost_one_day_forcing_t,wofost_one_day_rate_packet_t
  use mod_crop_lifecycle_daily_composition,only:crop_daily_lifecycle_candidate_t
  use mod_crop_germination_preflight,only:crop_germination_candidate_t
+ use mod_wofost_crop_native_codec,only:weather_native_crop_view
  implicit none
  private
  type,public::b2_native_crop_daily_bridge_t
@@ -20,14 +21,103 @@ module mod_b2_native_crop_daily_bridge
   type(fmr_wofost_accepted_window_t)::window
   real(real64)::day_start=0d0,day_end=0d0
   logical::initialized=.false.,day_open=.false.
+  type(wofost_one_day_rate_packet_t)::last_rates
+  logical::last_rates_available=.false.
  contains
   procedure::initialize=>initialize_bridge
   procedure::open_day=>open_bridge_day
   procedure::admit_physical_interval=>admit_bridge_interval
   procedure::finish_day=>finish_bridge_day
   procedure::snapshot_crop=>snapshot_bridge_crop
+  procedure::snapshot_daily_rates=>snapshot_bridge_daily_rates
+  procedure::write_stream=>write_bridge_stream
+  procedure::read_stream=>read_bridge_stream
  end type
 contains
+ subroutine write_bridge_stream(self,u,status)
+  class(b2_native_crop_daily_bridge_t),intent(in)::self
+  integer,intent(in)::u
+  integer,intent(out)::status
+  type(fmr_wofost_crop_transaction_state_t)::crop
+  type(fmr_wofost_crop_transaction_persistence_t)::v
+  type(fmr_wofost_window_persistence_t)::w
+  real(real64)::time
+  integer::io,n
+  logical::available
+  status=1
+  if(.not.self%initialized)return
+  call self%snapshot_crop(crop,available);if(.not.available)return
+  call export_fmr_wofost_crop_transaction_persistence(crop,v,available,io)
+  if(.not.available.or.io/=0)return
+  call export_wofost_window_persistence(self%window,w,io);if(io/=0)return
+  call self%crop%current_time(time,available);if(.not.available)return
+  write(u,iostat=io)self%crop%current_lineage_id(),self%crop%current_revision(),time, &
+   self%day_start,self%day_end,merge(1,0,self%day_open)
+  if(io/=0)return
+  call weather_native_crop_view(u,.false.,v,io,source_clipped_schema=.true.,grass_schema=.true.);if(io/=0)return
+  write(u,iostat=io)merge(1,0,w%initialized),merge(1,0,w%deepest_root_oxygen_factor_available), &
+   merge(1,0,w%rootzone_drought_uptake_factor_available),merge(1,0,w%root_layer_reduction_clipped), &
+   merge(1,0,w%event_delivered),w%lineage_id,w%start_revision,w%next_revision,w%accepted_intervals, &
+   w%t0,w%t1,w%covered_t,w%actual_root_uptake_integral,w%potential_transpiration_integral, &
+   w%deepest_root_oxygen_factor_integral,w%rootzone_drought_uptake_factor_integral
+  if(io/=0)return
+  n=0;if(allocated(w%potential_root_sink_integral))n=size(w%potential_root_sink_integral)
+  write(u,iostat=io)n;if(io/=0)return
+  if(n>0)write(u,iostat=io)w%potential_root_sink_integral,w%root_sink_reduction_integral
+  if(io/=0)return
+  status=0
+ end subroutine
+ subroutine read_bridge_stream(self,u,parameters,status)
+  class(b2_native_crop_daily_bridge_t),intent(out)::self
+  integer,intent(in)::u
+  type(fmr_wofost_crop_transaction_parameters_t),intent(in)::parameters
+  integer,intent(out)::status
+  type(fmr_wofost_crop_transaction_state_t)::crop
+  type(fmr_wofost_crop_transaction_persistence_t)::v
+  type(fmr_wofost_window_persistence_t)::w
+  class(transaction_state_t),allocatable::physical
+  integer(int64)::lineage,revision
+  real(real64)::time
+  integer::io,n,flags(5),opened
+  logical::available
+  status=1
+  if(.not.parameters%ready())return
+  read(u,iostat=io)lineage,revision,time,self%day_start,self%day_end,opened
+  if(io/=0.or.opened<0.or.opened>1)return
+  status=2
+  call weather_native_crop_view(u,.true.,v,io,source_clipped_schema=.true.,grass_schema=.true.);if(io/=0)return
+  status=3
+  call reconstruct_fmr_wofost_crop_transaction_from_persistence(v,crop,available,io)
+  if(io/=0.or..not.available)return
+  status=4
+  read(u,iostat=io)flags,w%lineage_id,w%start_revision,w%next_revision,w%accepted_intervals, &
+   w%t0,w%t1,w%covered_t,w%actual_root_uptake_integral,w%potential_transpiration_integral, &
+   w%deepest_root_oxygen_factor_integral,w%rootzone_drought_uptake_factor_integral
+  if(io/=0.or.any(flags<0).or.any(flags>1))return
+  w%initialized=flags(1)==1;w%deepest_root_oxygen_factor_available=flags(2)==1
+  w%rootzone_drought_uptake_factor_available=flags(3)==1;w%root_layer_reduction_clipped=flags(4)==1
+  w%event_delivered=flags(5)==1
+  read(u,iostat=io)n;if(io/=0.or.n<0.or.n>100000)return
+  if(n>0)then
+   allocate(w%potential_root_sink_integral(n),w%root_sink_reduction_integral(n))
+   read(u,iostat=io)w%potential_root_sink_integral,w%root_sink_reduction_integral;if(io/=0)return
+  endif
+  status=5
+  call reconstruct_wofost_window_persistence(w,self%window,io);if(io/=0)return
+  status=6
+  call crop%clone(physical)
+  ! Restored opaque metadata comes ONLY from the surrounding CRC/identity-
+  ! checked native checkpoint, never from CSV or caller-supplied crop totals.
+  call kernel_reconstruct_committed_state_trusted(self%crop,lineage,revision,physical,time,.true.,available,io)
+  if(io/=0.or..not.available)return
+  self%parameters=parameters;self%initialized=.true.;self%day_open=opened==1
+  status=7
+  if(self%day_open)then
+   if(.not.w%initialized.or.w%event_delivered.or.time/=self%day_start)return
+   if(w%t0/=self%day_start.or.w%t1/=self%day_end)return
+  endif
+  status=0
+ end subroutine
  subroutine initialize_bridge(self,initial_crop,parameters,crop_lineage_id,start_day,status)
   class(b2_native_crop_daily_bridge_t),intent(out)::self
   type(fmr_wofost_crop_transaction_state_t),intent(in)::initial_crop
@@ -146,7 +236,15 @@ contains
   if(code/=FMR_WOFOST_LINEAGE_OK)return
   ! Atomic publication only after both native owners succeed.
   self%crop=crop_pending;self%window=window_pending;self%day_open=.false.
+  call model%last_rate_packet(self%last_rates,self%last_rates_available)
   status=0
+ end subroutine
+ subroutine snapshot_bridge_daily_rates(self,rates,available)
+  class(b2_native_crop_daily_bridge_t),intent(in)::self
+  type(wofost_one_day_rate_packet_t),intent(out)::rates
+  logical,intent(out)::available
+  rates=wofost_one_day_rate_packet_t();available=self%last_rates_available
+  if(available)rates=self%last_rates
  end subroutine
  subroutine prepare_token(window,token,ok,status)
   use mod_wofost_one_day_structural_evolution,only:wofost_accepted_window_aggregates_t

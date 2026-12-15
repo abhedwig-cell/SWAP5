@@ -21,7 +21,7 @@ module mod_b2_annual_owner_packet
  end type
  public::read_b2_annual_owner_packet,propose_b2_annual_lifecycle
 contains
- subroutine read_b2_annual_owner_packet(path,rates,dz_cm,crop_identity,parameters,state,lifecycle,status)
+ subroutine read_b2_annual_owner_packet(path,rates,dz_cm,crop_identity,parameters,state,lifecycle,status,first_air_temperature,first_average_head)
   character(*),intent(in)::path
   type(wofost_rate_parameter_bundle_t),intent(in)::rates
   real(real64),intent(in)::dz_cm(:)
@@ -30,11 +30,13 @@ contains
   type(fmr_wofost_crop_transaction_state_t),intent(out)::state
   type(b2_annual_lifecycle_configuration_t),intent(out)::lifecycle
   integer,intent(out)::status
+  real(real64),optional,intent(in)::first_air_temperature,first_average_head
   type(wofost_crop_owner_state_t)::owner
   type(wofost_one_day_update_parameters_t)::updates
   type(crop_root_depth_rate_parameters_t)::depth
   type(adaptive_root_profile_configuration_t)::profile
   type(crop_lifecycle_continuation_t)::continuation
+  type(crop_germination_candidate_t)::first_germination
   type(wofost_rate_scalar_parameters_t)::scalars
   real(real64)::v(25)
   integer::u,io,i,n,count,code
@@ -85,6 +87,15 @@ contains
    root_depth_parameters=depth,root_profile_configuration=profile)
   if(code/=FMR_WOF38_OK)goto 900
   call initialize_b111_crop_lifecycle(crop_identity,0,0,2,continuation,code);if(code/=CROP_CONT_OK)goto 900
+  if(present(first_air_temperature).neqv.present(first_average_head))goto 900
+  if(present(first_air_temperature))then
+   ! Operational source task2 immediately executes task3 on its first morning.
+   call propose_crop_germination(2,0d0,v(19),v(20),v(21),first_air_temperature,first_average_head, &
+    v(22),v(23),v(25),first_germination,code)
+   if(code/=CROP_GERM_OK)goto 900
+   continuation%germinated=first_germination%complete
+   continuation%germination_temperature_sum=first_germination%next_temperature_sum
+  endif
   ! Native inactive owner: source germination must precede actual emergence.
   call initialize_fmr_wofost_crop_transaction_state(owner,state,code,enable_potential_shadow=.true., &
    root_depth_parameters=depth,root_profile_configuration=profile,lifecycle_initial=continuation)

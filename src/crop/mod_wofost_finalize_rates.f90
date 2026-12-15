@@ -260,6 +260,9 @@ contains
     rates%youngest_specific_leaf_area = slat
     rates%lai_exponential_growth_rate = glaiex
     rates%relative_transpiration_used = reltr
+    rates%prepared_pgass_available=.true.;rates%actual_gass_available=.true.
+    rates%prepared_pgass_kg_ch2o_ha_day=prepared%actual_pgass
+    rates%actual_gass_kg_ch2o_ha_day=gass
 
     if (.not. valid_rate_packet(rates)) then
       rates = wofost_one_day_rate_packet_t()

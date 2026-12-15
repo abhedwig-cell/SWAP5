@@ -38,6 +38,7 @@ program crop_daily_bridge_contract
  type(crop_solar_geometry_t)::solar
  type(wofost_oxygen_respiration_t)::respiration
  type(grass_management_continuation_t)::management
+ type(wofost_one_day_rate_packet_t)::daily_receipt
  class(transaction_state_t),allocatable::scalar
  character(1024)::path
  integer::s,day,half,ks
@@ -106,6 +107,16 @@ program crop_daily_bridge_contract
   if(s/=0)then
    print *, 'CROP_DAY_FAIL',day,s,ks
    error stop 19
+  endif
+  call bridge%snapshot_daily_rates(daily_receipt,available)
+  if(.not.available.or..not.daily_receipt%prepared_pgass_available)error stop 28
+  if(day==1)then
+   if(.not.daily_receipt%physiology_disabled.or.daily_receipt%actual_gass_available)error stop 29
+  endif
+  if(day==30)then
+   if(.not.daily_receipt%actual_gass_available.or.daily_receipt%physiology_disabled)error stop 30
+   if(daily_receipt%actual_gass_kg_ch2o_ha_day/=daily_receipt%prepared_pgass_kg_ch2o_ha_day* &
+    daily_receipt%relative_transpiration_used)error stop 31
   endif
   call bridge%finish_day(weather,s,ks);if(s==0)error stop 20
   call bridge%snapshot_crop(crop,available);if(.not.available)error stop 21
