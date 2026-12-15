@@ -17,6 +17,7 @@ DRIVERS = {
     'macro': 'tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90',
     'restart': 'tests/fpm/test_fpm08d7_restart_lifecycle.f90',
     'composition': 'tests/fpm/test_fpm08d7_transactional_runtime.f90',
+    'surface_composition': 'integration/architecture-modularity01/surface_composition_probe.f90',
     'macro_switch': 'integration/architecture-modularity01/macro_switch_probe.f90',
     'macro_switch_supported': 'integration/architecture-modularity01/macro_switch_supported.f90',
     'private_poison': 'integration/architecture-modularity01/private_poison_probe.f90',

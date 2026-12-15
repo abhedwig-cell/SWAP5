@@ -15,7 +15,54 @@ concurrency:
   group: arch-mod01-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 jobs:
+  source-and-impact:
+    runs-on: ubuntu-26.04
+    outputs:
+      native_required: ${{ steps.impact.outputs.native_required }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current source and negative controls
+        run: |
+          git fetch --filter=blob:none --depth=1 origin d56aaaaf513f9dc060477ff4697043370e2e30f0
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/arch-source.json"
+      - name: Select native work from actual changed execution inputs
+        id: impact
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        shell: python
+        run: |
+          import os,subprocess,json
+          before=os.environ.get('BEFORE','')
+          if before:
+              changed=subprocess.check_output(['git','diff','--name-only',before,'HEAD']).decode().splitlines()
+              selected=any(p.startswith(('src/','app/','tests/')) or p.endswith('.f90') or p in ['integration/architecture-modularity01/'+n for n in ('run_probes.py','run_linked_probe.py','run_native_checks.py')] or p=='.github/workflows/architecture-modularity01.yml' for p in changed)
+          else:
+              changed=['UNKNOWN_before'];selected=True
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('native_required='+str(selected).lower()+'\n')
+          print(json.dumps(dict(before=before,changed=changed,native_required=selected,not_selected_role='NOT_SELECTED_IMPACT, never a new native PASS')))
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod01-source
+          path: ${{ runner.temp }}/arch-source.json
+          retention-days: 30
   native:
+    needs: source-and-impact
+    if: needs.source-and-impact.outputs.native_required == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     strategy:
@@ -54,7 +101,7 @@ jobs:
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/arch-source.json"
       - name: Real direct, macro, private rollback and same-worker composition
         run: |
-          python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported --output "$RUNNER_TEMP/arch-build"
+          python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported surface_composition --output "$RUNNER_TEMP/arch-build"
           python -c "import json,os;from pathlib import Path;r=json.loads((Path(os.environ['RUNNER_TEMP'])/'arch-build/REPORT.json').read_text());assert r['status']=='ALL_PASS',r['drivers']"
       - name: Existing native cold continuation and actual refusals
         run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"
