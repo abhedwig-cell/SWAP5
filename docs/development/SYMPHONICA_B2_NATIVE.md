@@ -5,6 +5,24 @@ Baseline: integration/f-ci-canonical `b29085df7edbdee01d220478856029b28379fbe5`.
 This is the SYMPHONICA surface-energy experiment, not a renaming or promotion of
 the repository's separately qualified B0/B1/B2 migration reference chain.
 
+## Route history and current work
+
+This document records the first warm, prescribed-resistance composition. Its
+"Deliberate limits" below describe that original route, which remains available;
+they do not describe all subsequent opt-in B2 modules. Current atmospheric and
+phase interfaces are specified in [SYMPHONICA_B2_TRANSFER.md](SYMPHONICA_B2_TRANSFER.md),
+the seasonal [contract](../../integration/symphonica-b2-seasonal/CONTRACT.md), and
+the native [winter interface](../../tests/b2-native/WINTER_INTERFACE.md).
+
+The newer route has native shared material calorics, dynamic RSL/stability
+exchange, phase canopy and snow/pond pools, E08/PG62 heat, bounded frozen pore
+hydraulics and exact native restart state. Actual five-area representative
+forest controls completed18h; full seasonal application is still being tested.
+Focused caloric Newton trials reuse the native PG62 residual and SF57/E13/SP56
+validation, while retaining the original solver for comparison. Their numerical
+agreement is not regional scientific qualification. Native vegetation/calendar
+application and the full669day comparison remain work in progress.
+
 ## Interface decision and scope
 
 The opt-in modules do not change public run_water dispatch or incumbent provider
