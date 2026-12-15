@@ -1070,7 +1070,7 @@ end module plant_interface""")
                     implicit_tabular_witness_selected='implicit_tabular_output_domain' in patched,
                     compiler_executions=0,model_executions=0)
     for name in patched:
-        if typed_original is not None and name in ('headcalc','swap'):continue
+        if typed_original is not None and name in ('headcalc','hybrid_day_window'):continue
         subprocess.run([*common, "-c", name + ".f90"], cwd=output, check=True)
     donor = executable(output, "day_donor")
     replacements = {name + ".o": output / (name + ".o") for name in patched}

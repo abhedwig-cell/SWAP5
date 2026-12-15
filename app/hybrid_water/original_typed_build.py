@@ -62,6 +62,17 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
                                        else R/'app/hybrid_water/hybrid_step_budget.f90',kernel)
     adapter=output/'original_trial_receipt.f90'
     adapter.write_bytes((R/'app/hybrid_water/original_trial_receipt.f90').read_bytes())
+    # One existing state owner, separate compilation unit. Compiling the whole
+    # swap program here would require process modules compiled later; keeping
+    # its module there as well would define the accepted window state twice.
+    swap=output/'swap.f90';swap_text=swap.read_text(encoding='cp1252')
+    window=re.match(r'(?ms)^module hybrid_day_window\b.*?^end module hybrid_day_window[^\n]*\n',swap_text)
+    assert window is not None
+    window_source=output/'hybrid_day_window.f90'
+    window_source.write_text(window.group(),encoding='cp1252')
+    swap.write_text(swap_text[window.end():],encoding='cp1252')
+    assert not re.search(r'(?mi)^module hybrid_day_window\b',swap.read_text(encoding='cp1252'))
+    patched.insert(0,'hybrid_day_window')
     soil=output/'soilwater.f90'
     original=soil.read_bytes() if 'soilwater' in patched else (reference/'build/swap-selected/soilwater.f90').read_bytes()
     text=original.decode('cp1252').replace('\r\n','\n')
@@ -79,7 +90,7 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     # injection. The actual object comes from build_task2's source-bound closure.
     (output/'headcalc.f90').write_bytes((R/'src/legacy/b1_10_port/headcalc.f90').read_bytes())
     result=dict(interface=INTERFACE,sources=source_inventory(),
-        generated_sources={p.name:H(p) for p in (kernel,adapter)},
+        generated_sources={p.name:H(p) for p in (kernel,adapter,window_source)},
         original_soilwater_sha256=hashlib.sha256(original).hexdigest(),
         compiled_soilwater_sha256=H(soil),physical_kernel_derivation=derivation,
         HeadCalc_source_injected=False,qualified_or_admitted_by_builder=False)
@@ -90,9 +101,7 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     compiled=build_task2(reference,closure,opt,reuse_record)
     actual_objects=[Path(row['object']) for row in compiled['events']]
     head=[p for p in actual_objects if p.name.endswith('-headcalc.o')];assert len(head)==1
-    # The existing normal build emits this module at the start of swap.f90.
-    # The new adapter imports it before the later patched-source compile loop.
-    subprocess.run([*common,'-c','swap.f90'],cwd=output,check=True)
+    subprocess.run([*common,'-c',str(window_source)],cwd=output,check=True)
     for source in (kernel,adapter):
         subprocess.run([*common,'-I'+str(closure),'-c',str(source)],cwd=output,check=True)
     result['typed_source_files']={row['source']:row['source_sha256'] for row in compiled['events']}
@@ -100,8 +109,8 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     result['typed_flags']=compiled['flags']
     result['typed_closure_report_sha256']=H(closure/'ORIGINAL_TYPED_CLOSURE.json')
     result['native_artifacts']={p.relative_to(output).as_posix():H(p) for p in
-        [*actual_objects,*closure.glob('*.mod'),output/'original_trial_receipt_kernel.o',output/'original_trial_receipt.o']}
-    return result,[*actual_objects,output/'original_trial_receipt_kernel.o',output/'original_trial_receipt.o']
+        [*actual_objects,*closure.glob('*.mod'),output/'original_trial_receipt_kernel.o',output/'original_trial_receipt.o',output/'hybrid_day_window.o']}
+    return result,[*actual_objects,output/'original_trial_receipt_kernel.o',output/'original_trial_receipt.o',output/'hybrid_day_window.o']
 
 
 def validate_application(bundle, reference, project, metadata):
