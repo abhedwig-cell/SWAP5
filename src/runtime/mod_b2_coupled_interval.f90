@@ -2,9 +2,11 @@
 ! All nonlinear trials start from the SAME committed soil, canopy and Boesten state.
 module mod_b2_coupled_interval
  use iso_fortran_env,only:real64
+ use ieee_arithmetic,only:ieee_is_finite
  use mod_soil_water_solver_contract
  use mod_reference_richards_state_binding,only:FSI_TOP_MODE_EXPLICIT_FLUX
  use mod_b110_root_sink_provider
+ use mod_b110_source_sink_provider,only:b110_source_sink_provider_t
  use mod_fixed_flux_top_boundary_provider
  use mod_surface_evaporation_capacity_contract
  use mod_process_hydraulic_view,only:build_process_hydraulic_view
@@ -46,26 +48,55 @@ contains
   type(soil_energy08_result_t)::heat
   type(b2_soil_heat_response_t)::response
   real(real64),allocatable,target::sink(:)
-  real(real64),allocatable::upward(:),previous_theta(:)
+  real(real64),allocatable::upward(:),source_probe(:),sink_probe(:)
   real(real64)::dt,seconds,gflux,flux_error,heat_error,root_error,water_error
   logical::ok
   integer::n,it,i
   result=b2_interval_result_t()
   if(.not.associated(request%parameters))return
   n=request%parameters%active_nodes;dt=request%step_duration;seconds=atmosphere%seconds
+  if(.not.all(ieee_is_finite([dt,seconds,request%base_state%ponding_depth])))return
   if(n<1.or.dt<=0.or.seconds<=0)return
   if(abs(seconds-dt*86400d0)>1d-7)return
   if(request%base_state%active_nodes/=n)return
+  if(atmosphere%root_parameters%active_nodes/=n)return
+  if(.not.allocated(request%base_state%pressure_head).or..not.allocated(request%base_state%water_content))return
+  if(.not.allocated(request%parameters%dz))return
+  if(size(request%base_state%pressure_head)/=n.or.size(request%base_state%water_content)/=n)return
+  if(size(request%parameters%dz)/=n)return
+  if(any(.not.ieee_is_finite(request%base_state%pressure_head)).or. &
+   any(.not.ieee_is_finite(request%base_state%water_content)).or.any(.not.ieee_is_finite(request%parameters%dz)))return
+  if(any(request%parameters%dz<=0))return
   if(.not.allocated(heat_base%water0).or..not.allocated(heat_base%water1))return
   if(size(heat_base%water0)/=n.or.size(heat_base%water1)/=n)return
+  if(.not.allocated(heat_base%dz))return
+  if(size(heat_base%dz)/=n)return
+  if(any(abs(heat_base%dz-request%parameters%dz)>1d-12))return
   if(any(abs(heat_base%water0-request%base_state%water_content)>1d-12))return
   result%status=B2_INTERVAL_DOMAIN
   if(request%physical%macropore_active.or.request%physical%prescribed_groundwater_active)return
+  if(associated(request%evaluation%macropore))return
+  if(allocated(request%physical%matrix_area_fraction))then
+   if(size(request%physical%matrix_area_fraction)/=n)return
+   if(any(.not.ieee_is_finite(request%physical%matrix_area_fraction)))return
+   if(any(request%physical%matrix_area_fraction/=1d0))return
+  endif
   if(request%base_state%ponding_depth>1d-10)return
   ! Existing energy observers own a different prescribed-demand receipt route.
   if(associated(request%evaluation%physical_trial_receipt))return
   if(atmosphere%frost.or.atmosphere%snow.or.atmosphere%ponding)return
-  allocate(sink(n),upward(n+1),previous_theta(n))
+  ! Only the incumbent immutable zero source provider has been inspected here.
+  ! Unknown head-dependent sources cannot be inferred as internal water faces.
+  if(.not.associated(request%evaluation%source_sink))return
+  allocate(source_probe(n),sink_probe(n))
+  select type(s=>request%evaluation%source_sink)
+  type is(b110_source_sink_provider_t)
+   call s%evaluate(request%base_state%pressure_head,request%base_state%water_content,source_probe,sink_probe)
+   if(any(source_probe/=0d0).or.any(sink_probe/=0d0))return
+  class default
+   return
+  end select
+  allocate(sink(n),upward(n+1))
   wr=request;wr%numerical%reuse_trial_head=.false.
   wr%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX
   wr%evaluation%top_boundary=>top;nullify(wr%evaluation%dynamic_top_boundary)
@@ -126,6 +157,7 @@ contains
    endif
    endpoint_request=ar
    call build_process_hydraulic_view(water%candidate_state,endpoint_request%hydraulic,ok)
+   if(.not.ok)return
    call capacity%evaluate(water%candidate_state,cap)
    if(cap%status/=SURFACE_EVAP_CAPACITY_AVAILABLE)return
    endpoint_request%hydraulic_capacity_mm=max(0d0,cap%evaporation_capacity)*dt*10
@@ -154,7 +186,6 @@ contains
     endif
     result%status=B2_INTERVAL_OK;result%produced=.true.;return
    endif
-   previous_theta=guess%water_content
    guess=water%candidate_state
   enddo
   result%status=B2_INTERVAL_COUPLING

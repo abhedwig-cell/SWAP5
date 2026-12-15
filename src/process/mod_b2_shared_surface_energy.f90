@@ -161,6 +161,9 @@ contains
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   type(b2_surface_result_t)::base,plus,minus,candidate
+  type(root_water_uptake_request_t)::probe
+  type(root_water_uptake_flux_result_t)::probe_flux
+  type(root_water_uptake_diagnostics_t)::probe_diagnostic
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back
   y=b2_surface_result_t()
@@ -175,6 +178,12 @@ contains
   if(r%air_c<0.or.r%air_c>50.or.r%air_density<=0.or.r%sw_down<0.or.r%lw_down<0)return
   if(r%cover<=0.or.r%cover>=1.or.r%lai<=0.or.min(r%ra,r%rb,r%rf)<=0.or.r%stomatal<0)return
   if(r%heat_conductance<0.or.r%hydraulic_capacity_mm<0)return
+  if(.not.allocated(r%hydraulic%pressure_head).or..not.allocated(r%hydraulic%water_content))return
+  if(any(.not.ieee_is_finite(r%hydraulic%pressure_head)).or.any(.not.ieee_is_finite(r%hydraulic%water_content)))return
+  ! Validate the root CDF even if a completely wet canopy has zero dry demand.
+  probe=r%root_request;probe%potential_transpiration=1d-6
+  call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,probe,probe_flux,probe_diagnostic)
+  if(probe_diagnostic%status/=ROOT_UPTAKE_OK)return
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
   do it=1,60
    call evaluate(r,x,base)
@@ -183,6 +192,13 @@ contains
    endif
    norm=maxval(abs(base%residual))
    if(norm<1d-5)then
+    if(minval(x(1:4))<0)then
+     y%status=B2_ENERGY_DOMAIN;return
+    endif
+    ! No fog/supersaturated-air reservoir is represented in this closure.
+    if(x(5)/1000>qsat(x(4),r%pressure_pa)+1d-8)then
+     y%status=B2_ENERGY_DOMAIN;return
+    endif
     y=base;y%iterations=it;y%produced=.true.;return
    endif
    do j=1,5
