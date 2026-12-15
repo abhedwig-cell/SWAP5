@@ -21,6 +21,8 @@ def main():
     p.add_argument('--owned-pr',type=int,choices=(2118,2119))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04'),default='codex/architecture-closure02')
+    p.add_argument('--owned-open-pr',type=int,choices=(2120,))
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -37,9 +39,16 @@ def main():
             raw = reply.read()
             return reply.status, json.loads(raw) if raw else None
 
-    branch = 'codex/architecture-closure02'
+    branch = a.branch
+    if a.owned_open_pr is not None:
+        assert branch=='codex/architecture-candidate-receipt04' and a.event=='pull_request'
+        assert a.owned_pr is None and a.aggregate_pr is None
+        _, opened=request('pulls/'+str(a.owned_open_pr))
+        assert opened['state']=='open' and opened['head']['ref']==branch and opened['head']['sha']==a.head
+        assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
+        assert a.branch=='codex/architecture-closure02'
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6'}[a.owned_pr]
