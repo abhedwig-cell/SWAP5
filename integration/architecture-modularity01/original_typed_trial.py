@@ -28,6 +28,7 @@ def main():
     p.add_argument('--cache', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--days', type=int, default=5)
+    p.add_argument('--static-image-debug', action='store_true')
     a = p.parse_args()
     base, closure, cache, out = [x.resolve() for x in (a.base_build, a.closure, a.cache, a.output)]
     assert 0 < a.days <= 35
@@ -95,7 +96,8 @@ def main():
         assert H(library) == identity['ttutil_library']
         exe = out / ('day_donor.exe' if os.name == 'nt' else 'day_donor')
         rsp = out / 'link.rsp'
-        rsp.write_text('\n'.join('"' + str(v).replace('\\', '/') + '"' for v in [*flags, '-fopenmp', *objects, library, '-o', exe]))
+        debug_link = ['-g', '-Wl,--disable-dynamicbase'] if a.static_image_debug else []
+        rsp.write_text('\n'.join('"' + str(v).replace('\\', '/') + '"' for v in [*flags, '-fopenmp', *debug_link, *objects, library, '-o', exe]))
         command([fc, '@' + str(rsp)], 'link_real_original_typed_donor')
         result['executable_sha256'] = H(exe)
         sys.path.insert(0, str(R / 'app/hybrid_water'))

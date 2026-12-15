@@ -35,3 +35,15 @@ Remove the duplicate and import the already complete interface from its existing
 reference-binding owner. This changes neither equations nor thresholds. The
 following paired native run will discriminate whether it caused the crash.
 The original failed executable, logs, source and link object hashes are retained.
+
+
+The shared-interface replay still SIGSEGVs: it is not sufficient to explain the
+observed crash. A same-source two-object debug replay preserves the Task2 module
+image byte-for-byte; fixed-image address decoding locates the actual failure at
+HeadCalc macropore_iteration_policy_active, line1179. Its logical expression
+combines PRESENT(physical_config) with ALLOCATED(physical_config%...). Fortran
+does not guarantee short circuit evaluation. The real legacy caller omits that
+optional typed configuration. Replace these logical dereference guards by
+nested/early-return guards in all three nearby area-policy helpers. This changes
+neither a physical option nor an acceptance tolerance. Retain the insufficient
+interface-only replay as its own actual failure, not a repaired execution.
