@@ -242,3 +242,13 @@ material through native PW31/E13, the signed analytic retained stock, absence
 of false snow origin, mismatched material refusal, and exact discarded retry.
 `seasonal_probe 60 continuous` checks the complete actual Full Richards,
 PG62, ground/canopy phase, shared-surface graph and strict whole budgets.
+
+
+The continuous signed canopy ODE has a monotone storage trajectory under its
+constant interval rates. An underfilled endpoint therefore has exactly zero
+overflow. Its native owner now enforces this analytic active constraint rather
+than interpreting a floating balance subtraction of one ULP as a physical ice
+film. `winter_canopy_overflow_driver.f90` preserves the negative counterexample
+and exercises 100 native signed intervals after the correction. The historical
+canopy helper remains unchanged. This is an exact ODE constraint, not a water
+threshold; actual full-capacity overflow remains native analytic throughfall.
