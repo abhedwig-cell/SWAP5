@@ -14,11 +14,12 @@ module arch_mod04_receipt_fixture
    procedure::evaluate=>evaluate_receipt
  end type
 contains
- subroutine evaluate_receipt(self,candidate,top,bottom_flux,step_days,receipt)
+ subroutine evaluate_receipt(self,candidate,top,bottom_flux,step_days,source_rate,sink_rate,root_sink_rate,receipt)
    class(receipt_fixture_t),intent(in)::self
    type(soil_water_physical_state_t),intent(in)::candidate
    type(soil_water_top_boundary_result_t),intent(in)::top
    real(real64),intent(in)::bottom_flux,step_days
+   real(real64),intent(in)::source_rate(:),sink_rate(:),root_sink_rate(:)
    type(physical_trial_receipt_t),intent(out)::receipt
    observations=observations+1
    last_head=candidate%pressure_head;last_water=candidate%water_content
@@ -32,7 +33,7 @@ contains
    endif
    ! Independent finite-volume ledger for this explicit no-ET/no-pond fixture.
    receipt%integrated_residual_cm=sum((candidate%water_content-self%base_water)*self%width) &
-        -step_days*(bottom_flux-top%actual_top_flux+self%source_sum)
+        -step_days*(bottom_flux-top%actual_top_flux+sum(source_rate)-sum(sink_rate)-sum(root_sink_rate))
  end subroutine
 end module
 

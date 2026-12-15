@@ -83,6 +83,7 @@ module mod_soil_water_solver_contract
      ! Optional physical-receipt stopping policy; independent of physical laws
      ! and the canonical transaction publication ledger. Default is absent/off.
      logical :: require_physical_trial_receipt = .false.
+     logical :: require_physical_top_linearization = .false.
      real(real64) :: physical_trial_receipt_tolerance_cm = 0.0_real64
      integer :: physical_trial_receipt_polish_iterations = 0
   end type soil_water_numerical_config_t
@@ -112,6 +113,11 @@ module mod_soil_water_solver_contract
   type, public :: physical_trial_receipt_t
      logical :: available = .false.
      real(real64) :: integrated_residual_cm = 0.0_real64
+     ! Optional partial physical top Jacobian at held conductivity, matching
+     ! the existing legacy top-row contribution. Constitutive terms remain
+     ! with their existing owner; this is not a full sensitivity certificate.
+     logical :: top_flux_fixed_conductivity_derivative_available = .false.
+     real(real64) :: d_top_flux_d_head_fixed_conductivity = 0.0_real64
   end type physical_trial_receipt_t
 
   ! Read-only, borrowed for this solve. The concrete owner supplies immutable
@@ -289,7 +295,8 @@ module mod_soil_water_solver_contract
   public :: evaluate_resistive_bottom_boundary
 
   abstract interface
-     subroutine physical_trial_receipt_evaluate_ifc(self, candidate, top, bottom_flux, step_days, receipt)
+     subroutine physical_trial_receipt_evaluate_ifc(self, candidate, top, bottom_flux, step_days, &
+          source_rate, sink_rate, root_sink_rate, receipt)
        import :: physical_trial_receipt_provider_t, physical_trial_receipt_t, &
             soil_water_physical_state_t, soil_water_top_boundary_result_t, real64
        class(physical_trial_receipt_provider_t), intent(in) :: self
@@ -298,6 +305,10 @@ module mod_soil_water_solver_contract
        ! carries_surface_mass_terms=false means evaporation terms unavailable.
        type(soil_water_top_boundary_result_t), intent(in) :: top
        real(real64), intent(in) :: bottom_flux, step_days
+       ! Actual rates used by this candidate equation, cm/day per cell.
+       ! A source owner may already include root uptake in sink_rate; the
+       ! separate root contribution is then zero, never counted twice.
+       real(real64), intent(in) :: source_rate(:), sink_rate(:), root_sink_rate(:)
        type(physical_trial_receipt_t), intent(out) :: receipt
      end subroutine physical_trial_receipt_evaluate_ifc
      subroutine constitutive_evaluate_ifc(self, pressure_head, water_content, conductivity, capacity, dconductivity_dhead)
@@ -553,7 +564,7 @@ contains
     ok = .false.
     if (.not. ieee_is_finite(numerical%physical_trial_receipt_tolerance_cm)) return
     if (.not. associated(evaluation%physical_trial_receipt)) then
-       if (numerical%require_physical_trial_receipt) return
+       if (numerical%require_physical_trial_receipt .or. numerical%require_physical_top_linearization) return
        if (numerical%physical_trial_receipt_polish_iterations /= 0) return
        if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
     else

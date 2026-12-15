@@ -78,6 +78,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    type(soil_water_numerical_config_t) :: receipt_numerical
    type(soil_water_physical_state_t) :: receipt_candidate
    type(physical_trial_receipt_t) :: candidate_receipt
+   real(8), allocatable :: receipt_root_rate(:)
    logical :: receipt_active, receipt_refused
    integer :: receipt_polish_remaining
    ! Optional diagnostic of the final converged HeadCalc evaluation only.
@@ -604,6 +605,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !     incorporate Jacobian information in coefficient matrix elements
       ctx%diagnostics%jacobian_builds = ctx%diagnostics%jacobian_builds + 1
       call jacobian_F()
+      if (receipt_refused) return
       if(typed_bottom_invalid)then
          state%fldecdt=.true.
          ctx%control%request_dt_reduction=.true.
@@ -1033,14 +1035,15 @@ subroutine refuse_physical_trial_receipt()
    if (legacy_state_binding) fldecdt = .true.
 end subroutine refuse_physical_trial_receipt
 
-logical function physical_trial_receipt_converged() result(converged)
+subroutine evaluate_physical_trial_observation()
    type(soil_water_top_boundary_result_t) :: observed_top
    logical :: top_matches
+   integer :: node
 
-   converged = .false.
    candidate_receipt = physical_trial_receipt_t()
    if (.not. allocated(receipt_candidate%pressure_head)) then
       allocate(receipt_candidate%pressure_head(numnod), receipt_candidate%water_content(numnod))
+      allocate(receipt_root_rate(numnod))
    end if
    receipt_candidate%active_nodes = numnod
    receipt_candidate%pressure_head = state%h(1:numnod)
@@ -1055,6 +1058,10 @@ logical function physical_trial_receipt_converged() result(converged)
    observed_top%surface_head = state%hsurf
    observed_top%candidate_ponding_depth = state%pond
    observed_top%runoff_depth = state%runots
+   observed_top%surface_face_conductivity = state%kmean(1)
+   observed_top%runoff_potential = state%flrunoff
+   observed_top%regime = SW_TOP_BOUNDARY_REGIME_FLUX
+   if (state%ftoph) observed_top%regime = SW_TOP_BOUNDARY_REGIME_HEAD
    if (provider_dynamic_top_active) then
       observed_top = provider_dynamic_top_result
       top_matches = .false.
@@ -1077,8 +1084,16 @@ logical function physical_trial_receipt_converged() result(converged)
       observed_top%carries_surface_mass_terms = .true.
       observed_top%runoff_resolved = .true.
    end if
+   do node = 1, numnod
+      receipt_root_rate(node) = root_sink_term(node)
+   end do
    call receipt_context%physical_trial_receipt%evaluate(receipt_candidate, observed_top, state%qbot, dt, &
-        candidate_receipt)
+        fsi_ws%source(1:numnod),fsi_ws%sink(1:numnod),receipt_root_rate,candidate_receipt)
+end subroutine evaluate_physical_trial_observation
+
+logical function physical_trial_receipt_converged() result(converged)
+   converged = .false.
+   call evaluate_physical_trial_observation()
    if (.not. candidate_receipt%available) then
       call refuse_physical_trial_receipt()
       return
@@ -1779,7 +1794,22 @@ subroutine jacobian_F()
                  (1.0d0-provider_dynamic_top_result%surface_head_dpressure_head_top)
          end if
       else
+         if (receipt_numerical%require_physical_top_linearization) then
+            call evaluate_physical_trial_observation()
+            if (.not. candidate_receipt%available .or. &
+                .not. candidate_receipt%top_flux_fixed_conductivity_derivative_available) then
+               call refuse_physical_trial_receipt()
+               return
+            end if
+            if (.not. ieee_is_finite(candidate_receipt%integrated_residual_cm) .or. &
+                .not. ieee_is_finite(candidate_receipt%d_top_flux_d_head_fixed_conductivity)) then
+               call refuse_physical_trial_receipt()
+               return
+            end if
+            fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + candidate_receipt%d_top_flux_d_head_fixed_conductivity
+         else
          fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + state%kmean(1)/grid_disnod(1)
+         end if
       end if
    end if
 

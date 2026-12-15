@@ -21,6 +21,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--provider', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--opt', choices=('O0','O2'), default='O0')
     a = p.parse_args()
     sys.path.insert(0, str(R / 'app/hybrid_water'))
     import user_prepare
@@ -61,10 +62,11 @@ def main():
 
     visit(R / 'src/adapter/mod_b110_production_soil_water_task2.f90')
     visit(R / 'src/legacy/b1_10_port/headcalc.f90')
-    flags = ['-O0', '-std=f2008', '-ffree-line-length-none', '-ffp-contract=off',
+    flags = ['-' + a.opt, '-std=f2008', '-ffree-line-length-none', '-ffp-contract=off',
              '-fcheck=all', '-fbacktrace', '-ffpe-trap=invalid,zero,overflow', '-fopenmp',
              '-J' + str(out), '-I' + str(out), *['-I' + str(d) for d in module_dirs]]
     record = {'status': 'COMPILING', 'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip(),
+        'optimization': a.opt,
         'compiler_sha256': H(fc), 'compiler_version': subprocess.check_output([fc, '--version']).decode(),
         'flags': flags, 'original_provider_prepared_sha256': H(provider / 'PREPARED.json'),
         'original_provider_status': prepared['status'], 'external_module_bindings': bindings,

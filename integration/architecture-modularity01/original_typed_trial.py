@@ -16,6 +16,7 @@ import sys
 import threading
 import time
 import traceback
+import zipfile
 
 R = Path(__file__).resolve().parents[2]
 H = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -31,8 +32,10 @@ def main():
     p.add_argument('--static-image-debug', action='store_true')
     p.add_argument('--candidate-receipt-diagnostic', action='store_true')
     p.add_argument('--candidate-pond-jacobian-diagnostic', action='store_true')
+    p.add_argument('--generic-original-receipt', action='store_true')
     a = p.parse_args()
     assert not a.candidate_pond_jacobian_diagnostic or a.candidate_receipt_diagnostic
+    assert not (a.generic_original_receipt and a.candidate_receipt_diagnostic)
     base, closure, cache, out = [x.resolve() for x in (a.base_build, a.closure, a.cache, a.output)]
     assert 0 < a.days <= 35
     out.mkdir(parents=True, exist_ok=False)
@@ -48,6 +51,8 @@ def main():
               'typed_closure_sha256': H(closure / 'ORIGINAL_TYPED_CLOSURE.json'), 'events': []}
     result['isolated_candidate_receipt_diagnostic'] = a.candidate_receipt_diagnostic
     result['isolated_existing_pond_jacobian_diagnostic'] = a.candidate_pond_jacobian_diagnostic
+    result['generic_production_receipt_adapter'] = a.generic_original_receipt
+    result['HeadCalc_source_injected_by_this_actor'] = a.candidate_receipt_diagnostic
 
     def save():
         (out / 'TRIAL.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -67,9 +72,11 @@ def main():
         assert len(re.findall(r'(?mi)^module MOD_SoilWater[ \t]*$', text)) == 1
         calls = list(re.finditer(r'(?mi)^([ \t]*)call[ \t]+headcalc[ \t]*(?:\(\))?[ \t]*$', text))
         assert len(calls) == 1
+        entry = 'run_original_task2_with_receipt' if a.generic_original_receipt else 'run_b110_production_task2'
+        owner = 'original_trial_receipt' if a.generic_original_receipt else 'mod_b110_production_soil_water_task2'
         text = re.sub(r'(?mi)^([ \t]*)call[ \t]+headcalc[ \t]*(?:\(\))?[ \t]*$',
-                      r'\1call run_b110_production_task2()', text)
-        text = text.replace('module MOD_SoilWater\n', 'module MOD_SoilWater\n  use mod_b110_production_soil_water_task2, only: run_b110_production_task2\n', 1)
+                      r'\1call ' + entry + '()', text)
+        text = text.replace('module MOD_SoilWater\n', 'module MOD_SoilWater\n  use ' + owner + ', only: ' + entry + '\n', 1)
         source = out / 'soilwater.f90'
         source.write_text(text, encoding='cp1252', newline='\n')
         result['source_edits'] = ['Import existing typed Task2 service', 'Replace the single original HeadCalc call by that service']
@@ -78,8 +85,37 @@ def main():
         flags = identity['donor_flags']
         fc = shutil.which('gfortran')
         includes = ['-I' + str(out), '-I' + str(closure), '-I' + str(provider / 'swap-obj'), '-I' + str(provider / 'ttutil-obj')]
+        generic_objects = []
+        if a.generic_original_receipt:
+            sys.path.insert(0, str(R / 'app/hybrid_water'))
+            from original_trial_receipt_build import render_candidate_kernel
+            budget_source = R / 'app/hybrid_water/hybrid_step_budget.f90'
+            assert H(budget_source) == identity['budget_source'], 'Changed original physical owner needs separate qualification'
+            opt = source_record['optimization']
+            custody_name = 'PUBLIC_COMPOSITION_' + opt + '_RAW'
+            custody = json.loads(subprocess.check_output(['git', 'show',
+                'HEAD:integration/architecture-modularity01/' + custody_name + '.json'], cwd=R))
+            custody_archive = R / 'integration/architecture-modularity01' / (custody_name + '.zip')
+            assert H(custody_archive) == custody['sha256']
+            with zipfile.ZipFile(custody_archive) as z:
+                for name in ('hybrid_step_budget.o', 'hybrid_step_budget.mod'):
+                    assert (base / name).read_bytes() == z.read('raw/build/' + name)
+            result['reused_original_physical_owner_objects'] = {'retained_archive': custody_archive.name,
+                'archive_sha256': custody['sha256'], 'object_sha256': H(base / 'hybrid_step_budget.o'),
+                'module_sha256': H(base / 'hybrid_step_budget.mod')}
+            kernel = out / 'original_trial_receipt_kernel.f90'
+            result['candidate_kernel_derivation'] = render_candidate_kernel(budget_source, kernel)
+            command([fc, *flags, *includes, '-I' + str(base), '-J' + str(out), '-c', kernel,
+                     '-o', out / 'original_trial_receipt_kernel.o'], 'compile_source_derived_candidate_kernel')
+            adapter = R / 'app/hybrid_water/original_trial_receipt.f90'
+            command([fc, *flags, *includes, '-I' + str(base), '-J' + str(out), '-c', adapter,
+                     '-o', out / 'original_trial_receipt.o'], 'compile_generic_original_receipt_adapter')
+            generic_objects = [out / 'original_trial_receipt_kernel.o', out / 'original_trial_receipt.o', base / 'hybrid_step_budget.o']
+            result['additional_repository_sources'] = {str(path.relative_to(R)): H(path) for path in
+                (adapter, budget_source, R / 'app/hybrid_water/original_trial_receipt_build.py')}
+            save()
         command([fc, *flags, *includes, '-J' + str(out), '-c', source, '-o', out / 'soilwater.o'], 'compile_original_call_site')
-        objects = []
+        objects = list(generic_objects)
         for name, digest in identity['donor_objects'].items():
             obj = provider / 'swap-obj' / name
             assert H(obj) == digest

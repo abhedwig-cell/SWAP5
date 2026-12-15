@@ -6,7 +6,9 @@ module mod_b110_production_soil_water_task2
   use mod_soil_water_solver_contract, only: soil_water_parameter_set_t, soil_water_solve_request_t, &
        soil_water_solve_result_t, soil_water_top_boundary_result_t, soil_water_solver_t, &
        soil_water_solver_workspace_base_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED, SW_SOLVE_FAILED, &
-       SW_TOP_BOUNDARY_AVAILABLE, SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD
+       SW_TOP_BOUNDARY_AVAILABLE, SW_TOP_BOUNDARY_REGIME_FLUX, SW_TOP_BOUNDARY_REGIME_HEAD, &
+       physical_trial_receipt_provider_t, physical_trial_receipt_policy_valid, physical_trial_receipt_t
+  use mod_reference_richards_workspace, only: reference_richards_workspace_t
   use mod_soil_water_accepted_step_direction_contract, only: &
        soil_water_accepted_step_direction_request_t, soil_water_accepted_step_direction_result_t, &
        SW_STEP_DIRECTION_UNAVAILABLE
@@ -48,6 +50,7 @@ module mod_b110_production_soil_water_task2
   ! profile merely by existing; the F-SI33 profile remains authoritative.
   type, extends(soil_water_solver_workspace_base_t) :: b110_legacy_compat_workspace_t
     type(a23bu_worker_context_t), pointer :: worker => null()
+    type(reference_richards_workspace_t) :: receipt_workspace
   end type b110_legacy_compat_workspace_t
 
   type, extends(soil_water_solver_t) :: b110_legacy_compat_solver_t
@@ -64,31 +67,46 @@ module mod_b110_production_soil_water_task2
 
 contains
 
-  subroutine run_b110_production_task2(worker)
+  subroutine run_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     type(a23bu_worker_context_t), target, intent(inout), optional :: worker
+    class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
+    real(real64), intent(in), optional :: receipt_tolerance_cm
+    integer, intent(in), optional :: receipt_polish_iterations
+    logical, intent(in), optional :: require_top_linearization
+    type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
 
     if (present(worker)) then
-      call execute_b110_production_task2(worker)
+      call execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     else
-      call execute_b110_production_task2(standalone_worker)
+      call execute_b110_production_task2(standalone_worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     end if
   end subroutine run_b110_production_task2
 
-  subroutine execute_b110_production_task2(worker)
+  subroutine execute_b110_production_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     type(a23bu_worker_context_t), target, intent(inout) :: worker
+    class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
+    real(real64), intent(in), optional :: receipt_tolerance_cm
+    integer, intent(in), optional :: receipt_polish_iterations
+    logical, intent(in), optional :: require_top_linearization
+    type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
     logical :: handled
 
     ! A second task-2 invocation without an intervening SoilWater(3) can only
     ! be a retry of the previous physical substep. Drop that unaccepted
     ! directional candidate before solving the replacement step.
     call a23bu_discard_unaccepted_trajectory_step(worker)
-    call try_b110_production_task2(worker, handled)
-    if (.not. handled) call run_b110_legacy_compatibility_task2(worker)
+    call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
+    if (.not. handled) call run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
   end subroutine execute_b110_production_task2
 
-  subroutine try_b110_production_task2(worker, handled)
+  subroutine try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     type(a23bu_worker_context_t), intent(inout) :: worker
     logical, intent(out) :: handled
+    class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
+    real(real64), intent(in), optional :: receipt_tolerance_cm
+    integer, intent(in), optional :: receipt_polish_iterations
+    logical, intent(in), optional :: require_top_linearization
+    type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
     type(soil_water_parameter_set_t), target :: parameters
     type(b110_default_mvg_parameters_t), target :: hydraulic_parameters
     type(b110_default_mvg_provider_t), target :: constitutive
@@ -168,6 +186,7 @@ contains
            pondmx, rsro, rsroexp, fixed_top_node_conductivity=initial_top_conductivity)
     end if
 
+    if (present(accepted_physical_receipt)) accepted_physical_receipt = physical_trial_receipt_t()
     request = soil_water_solve_request_t()
     request%parameters => parameters
     request%base_state%active_nodes = n
@@ -202,6 +221,7 @@ contains
     request%numerical%head_abs_tolerance = critdevh2cp
     request%numerical%head_rel_tolerance = critdevh1cp
     request%numerical%ponding_tolerance = critdevponddt
+    call bind_optional_physical_receipt(request, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization)
     request%evaluation%constitutive => constitutive
     request%evaluation%source_sink => source_sink
     if (root_provider_active) request%evaluation%root_sink => root_sink
@@ -244,6 +264,7 @@ contains
 
     select case (result%status)
     case (SW_SOLVE_CONVERGED)
+      if (present(accepted_physical_receipt)) accepted_physical_receipt = result%physical_trial_receipt
       if (trajectory_step_built) then
         call stage_trajectory_step_result(worker%trajectory_direction, direction_token, direction_result, trajectory_stage_ok)
         ! A malformed optional derivative fails closed in trajectory scratch;
@@ -373,8 +394,13 @@ contains
   end function m1_b111_legacy_application_profile_active
 
 
-  subroutine run_b110_legacy_compatibility_task2(worker)
+  subroutine run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     type(a23bu_worker_context_t), target, intent(inout) :: worker
+    class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
+    real(real64), intent(in), optional :: receipt_tolerance_cm
+    integer, intent(in), optional :: receipt_polish_iterations
+    logical, intent(in), optional :: require_top_linearization
+    type(physical_trial_receipt_t), intent(out), optional :: accepted_physical_receipt
     type(soil_water_parameter_set_t), target :: parameters
     type(soil_water_solve_request_t) :: request
     type(soil_water_solve_result_t) :: result
@@ -397,6 +423,7 @@ contains
     parameters%dz = dz(1:n)
     parameters%node_distance = disnod(1:n)
 
+    if (present(accepted_physical_receipt)) accepted_physical_receipt = physical_trial_receipt_t()
     request = soil_water_solve_request_t()
     request%parameters => parameters
     request%base_state%active_nodes = n
@@ -421,6 +448,7 @@ contains
     request%numerical%head_abs_tolerance = critdevh2cp
     request%numerical%head_rel_tolerance = critdevh1cp
     request%numerical%ponding_tolerance = critdevponddt
+    call bind_optional_physical_receipt(request, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization)
 
     direction_request = soil_water_accepted_step_direction_request_t()
     direction_result = soil_water_accepted_step_direction_result_t()
@@ -442,6 +470,7 @@ contains
 
     select case (result%status)
     case (SW_SOLVE_CONVERGED)
+      if (present(accepted_physical_receipt)) accepted_physical_receipt = result%physical_trial_receipt
       if (trajectory_step_built) then
         direction_result = soil_water_accepted_step_direction_result_t()
         direction_result%status = SW_STEP_DIRECTION_UNAVAILABLE
@@ -467,6 +496,30 @@ contains
       error stop 'F-SI35: invalid legacy compatibility solver status'
     end select
   end subroutine run_b110_legacy_compatibility_task2
+
+
+  subroutine bind_optional_physical_receipt(request, receipt_provider, receipt_tolerance_cm, &
+       receipt_polish_iterations, require_top_linearization)
+    type(soil_water_solve_request_t), intent(inout) :: request
+    class(physical_trial_receipt_provider_t), target, intent(in), optional :: receipt_provider
+    real(real64), intent(in), optional :: receipt_tolerance_cm
+    integer, intent(in), optional :: receipt_polish_iterations
+    logical, intent(in), optional :: require_top_linearization
+
+    if (.not. present(receipt_provider)) then
+      if (present(receipt_tolerance_cm) .or. present(receipt_polish_iterations) .or. &
+          present(require_top_linearization)) error stop 'Task2 receipt policy omitted its provider'
+      return
+    end if
+    if (.not. present(receipt_tolerance_cm)) error stop 'Task2 receipt provider omitted its numerical target'
+    request%evaluation%physical_trial_receipt => receipt_provider
+    request%numerical%require_physical_trial_receipt = .true.
+    request%numerical%physical_trial_receipt_tolerance_cm = receipt_tolerance_cm
+    if (present(receipt_polish_iterations)) &
+         request%numerical%physical_trial_receipt_polish_iterations = receipt_polish_iterations
+    if (present(require_top_linearization)) &
+         request%numerical%require_physical_top_linearization = require_top_linearization
+  end subroutine bind_optional_physical_receipt
 
   subroutine invoke_soil_water_solver(solver, request, workspace, result)
     class(soil_water_solver_t), intent(inout) :: solver
@@ -535,7 +588,16 @@ contains
       ! the Full Richards binding itself. It is an adapter-boundary call, never
       ! a process/runtime API. Physics and global continuation behavior are
       ! intentionally identical to the pre-F-SI35 fallback.
-      call headcalc(ws%worker, history=ws%worker%history)
+      if (.not. physical_trial_receipt_policy_valid(request%evaluation, request%numerical)) then
+        result%status = SW_SOLVE_FAILED
+        return
+      end if
+      if (associated(request%evaluation%physical_trial_receipt)) then
+        call headcalc(ws%worker, fsi_workspace=ws%receipt_workspace, history=ws%worker%history, &
+             evaluation_context=request%evaluation, numerical_config=request%numerical)
+      else
+        call headcalc(ws%worker, history=ws%worker%history)
+      end if
 
       result%candidate_state%active_nodes = n
       allocate(result%candidate_state%pressure_head(n), result%candidate_state%water_content(n))
@@ -558,6 +620,7 @@ contains
         result%retry_advised = .true.
       else
         result%status = SW_SOLVE_CONVERGED
+        result%physical_trial_receipt = ws%receipt_workspace%converged_physical_trial_receipt
       end if
 
     class default
