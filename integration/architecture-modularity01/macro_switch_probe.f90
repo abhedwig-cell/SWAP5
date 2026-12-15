@@ -145,7 +145,7 @@ program arch_mod01_macro_switch
   call fmr_capture_checkpoint(off_origin,off_checkpoint,ok);call require(ok,'off checkpoint')
   call backend%run_trial(off_column,off_template,off_parameters,off_origin,forcing,config,0.0_real64,dt, &
        off_checkpoint,off_result_first,off_candidate,off_diagnostics)
-  write(*,'(*(g0))')'OFF_INITIAL|STATUS=',off_result_first%status,'|ADMISSION=',off_diagnostics%admission_rejections,'|ATTEMPTS=',off_diagnostics%attempts,'|HEAD=',off_diagnostics%headcalc_calls,'|MASS=',off_result_first%mass%residual
+  write(*,'(*(g0))')'OFF_INITIAL|STATUS=',off_result_first%status,'|ADMISSION=',off_diagnostics%admission_rejections,'|ATTEMPTS=',off_diagnostics%attempts,'|HEAD=',off_diagnostics%headcalc_calls,'|MASS=',off_result_first%mass%residual,'|SOLVER_REJ=',off_diagnostics%solver_rejections,'|TEMP_REJ=',off_diagnostics%temporal_rejections,'|MASS_REJ=',off_diagnostics%mass_rejections,'|TEMP_MAX=',off_diagnostics%max_temporal_indicator,'|MASS_MAX=',off_diagnostics%max_abs_step_mass_residual
   call require(off_result_first%completed,'first actual off trial')
   call off_candidate%snapshot(snapshot,available);call require(available,'off candidate snapshot')
   select type(t=>snapshot)
