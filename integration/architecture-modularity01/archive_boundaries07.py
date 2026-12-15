@@ -15,12 +15,14 @@ def main():
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--work', type=Path, required=True)
+    p.add_argument('--name', default='BOUNDARY07_RAW')
+    p.add_argument('--actor', action='append', type=Path)
     a = p.parse_args()
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip()
-    manifest = P / 'BOUNDARY07_RAW.json'
+    assert a.name.replace('_','').isalnum()
+    manifest = P / (a.name+'.json')
     assert not manifest.exists(), 'Never overwrite retained evidence'
-    roots = sorted(a.work.glob('arch-mod07-bottom*-*-O*'))
-    roots += [a.work/'arch-mod07-boundary-inputs', a.work/'arch-mod07-bottom7-causal']
+    roots = a.actor or (sorted(a.work.glob('arch-mod07-bottom*-*-O*')) + [a.work/'arch-mod07-boundary-inputs', a.work/'arch-mod07-bottom7-causal'])
     members, objects, parts, actors = {}, {}, {}, {}
     writer = None
     unique_bytes = duplicate_bytes = 0
@@ -42,7 +44,7 @@ def main():
             return
         if writer is None or writer.fp.tell() >= 7*1024*1024:
             close()
-            target = P / ('BOUNDARY07_RAW_' + str(len(parts)+1).zfill(3) + '.zip')
+            target = P / (a.name+'_' + str(len(parts)+1).zfill(3) + '.zip')
             assert not target.exists()
             writer = zipfile.ZipFile(target, 'x', zipfile.ZIP_DEFLATED)
         member = 'objects/' + digest
@@ -76,6 +78,13 @@ def main():
                 j = json.loads(f.read_text())
                 if 'identity' in j:
                     paths.update(x[0] for x in j['identity']['kernel_sources'])
+        for root in roots:
+            for f in root.rglob('REPORT.json'):
+                j=json.loads(f.read_text())
+                if 'source_sha256' in j:paths.update(j['source_sha256'])
+            for f in root.glob('ADDITIONAL_*.json'):
+                j=json.loads(f.read_text())
+                if 'driver' in j:paths.add(j['driver'])
         paths.update(x.relative_to(R).as_posix() for x in (R/'app/hybrid_water').glob('*') if x.is_file())
         paths.add('tools/solute/run_water.py')
         ordered = sorted(paths)
