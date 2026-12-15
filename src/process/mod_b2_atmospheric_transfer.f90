@@ -28,7 +28,7 @@ module mod_b2_atmospheric_transfer
   real(real64)::above_scalar_resistance=0,inside_scalar_resistance=0,canopy_top_wind_m_s=0
   real(real64)::reference_zeta=0,blh_m=0
  end type
- public::trial_b2_atmospheric_transfer
+ public::trial_b2_atmospheric_transfer,trial_b2_atmospheric_transfer_reference
 contains
  pure real(real64) function phi(zeta,scalar)result(value)
   real(real64),intent(in)::zeta
@@ -69,12 +69,13 @@ contains
    enddo
   enddo
  end function
- subroutine at_stability(p,inv_l,y,ok)
+ subroutine at_stability(p,inv_l,y,ok,reference)
   type(b2_transfer_parameters_t),intent(in)::p
   real(real64),intent(in)::inv_l
   type(b2_transfer_result_t),intent(out)::y
   logical,intent(out)::ok
-  real(real64)::lc,bn,c_beta,lo,hi,b,hd,lm,length,sc,c1m,c1c,im,ic,eta,utop,alpha,den
+  logical,intent(in)::reference
+  real(real64)::lc,bn,c_beta,lo,hi,b,hd,lm,length,sc,c1m,c1c,im,ic,eta,utop,alpha,den,zeta,pm,dp,fb,next_b,aquad
   integer::j
   y=b2_transfer_result_t();ok=.false.;y%inv_obukhov_m=inv_l
   y%reference_height_m=p%reference_height_m
@@ -97,15 +98,40 @@ contains
     enddo
     if(j>40)return
    endif
-   do j=1,48
+   if(reference)then
+    do j=1,48
+     b=(lo+hi)/2
+     if(b*phi(b**2*lc*inv_l,.false.)>bn)then
+      hi=b
+     else
+      lo=b
+     endif
+    enddo
     b=(lo+hi)/2
-    if(b*phi(b**2*lc*inv_l,.false.)>bn)then
-     hi=b
-    else
-     lo=b
-    endif
-   enddo
-   b=(lo+hi)/2;lm=2*b**3*lc;length=lm/b
+   elseif(inv_l<=0)then
+    ! Exact quadratic in b**2 obtained from the SAME unstable phi_m law.
+    aquad=16*bn**4*lc*inv_l
+    b=sqrt((sqrt(aquad*aquad+4*bn**4)-aquad)/2)
+   else
+    ! Safeguarded Newton for b*phi_m(b**2*Lc/L)=bn; unchanged bracket/law.
+    b=bn/(1+5*lc*inv_l*bn*bn)**(1d0/3)
+    do j=1,48
+     zeta=b*b*lc*inv_l;pm=phi(zeta,.false.);fb=b*pm-bn
+     if(abs(fb)<2d-15*bn)exit
+     if(fb>0)then
+      hi=b
+     else
+      lo=b
+     endif
+     dp=1
+     if(zeta<2000)dp=dp+2d0/3*(6-2.8d0*zeta+.1225d0*zeta*zeta)*exp(-.35d0*zeta)
+     next_b=b-fb/(pm+2*zeta*dp)
+     if(next_b<=lo.or.next_b>=hi)next_b=(lo+hi)/2
+     b=next_b
+    enddo
+    if(j>48)return
+   endif
+   lm=2*b**3*lc;length=lm/b
    hd=b**2*lc*(1-exp(-p%leaf_drag*(p%lai+p%stem_area_index)/b**2))
    sc=(1-bn/p%beta_neutral_max)+bn/p%beta_neutral_max*(.5d0+.3d0*tanh(2*lc*inv_l))
    c1m=(1-vk*hd/(lm*phi(hd*inv_l,.false.)))*exp(.5d0*hd/length)
@@ -138,13 +164,26 @@ contains
  end subroutine
  subroutine trial_b2_atmospheric_transfer(p,theta_ref_c,qref,theta_node_c,qnode,y)
   type(b2_transfer_parameters_t),intent(in)::p
+  real(real64),intent(in)::theta_ref_c,qref,theta_node_c,qnode
+  type(b2_transfer_result_t),intent(out)::y
+  call solve_transfer(p,theta_ref_c,qref,theta_node_c,qnode,y,.false.)
+ end subroutine
+ subroutine trial_b2_atmospheric_transfer_reference(p,theta_ref_c,qref,theta_node_c,qnode,y)
+  type(b2_transfer_parameters_t),intent(in)::p
+  real(real64),intent(in)::theta_ref_c,qref,theta_node_c,qnode
+  type(b2_transfer_result_t),intent(out)::y
+  call solve_transfer(p,theta_ref_c,qref,theta_node_c,qnode,y,.true.)
+ end subroutine
+ subroutine solve_transfer(p,theta_ref_c,qref,theta_node_c,qnode,y,reference)
+  type(b2_transfer_parameters_t),intent(in)::p
   ! Both theta temperatures MUST use the same pressure datum. Humidity is kg/kg.
   ! Actual temperatures for material enthalpy remain the caller's separate donors.
   real(real64),intent(in)::theta_ref_c,qref,theta_node_c,qnode
   type(b2_transfer_result_t),intent(out)::y
+  logical,intent(in)::reference
   type(b2_transfer_result_t)::candidate
-  real(real64)::tvref,delta,factor,lo,hi,mid,fmid,fhi,scale
-  integer::j
+  real(real64)::tvref,delta,factor,lo,hi,mid,fmid,fhi,flo,scale,tolerance
+  integer::j,side
   logical::ok
   y=b2_transfer_result_t()
   if(.not.all(ieee_is_finite([p%height_m,p%reference_height_m,p%source_height_m,p%wind_m_s,p%lai, &
@@ -164,14 +203,15 @@ contains
   tvref=(theta_ref_c+273.15d0)*(1+virtual_coefficient*qref)
   delta=(theta_node_c+273.15d0)*(1+virtual_coefficient*qnode)-tvref
   factor=-vk*gravity*delta/tvref
-  call at_stability(p,0d0,y,ok)
+  call at_stability(p,0d0,y,ok,reference)
   if(.not.ok)then
    y%status=B2_TRANSFER_SOLVE;return
   endif
   if(abs(delta)<1d-12)return
   scale=max(p%reference_height_m,1d0);lo=0;hi=sign(.01d0/scale,factor)
+  flo=-factor/(y%ustar**2*y%ra)
   do j=1,64
-   call at_stability(p,hi,candidate,ok)
+   call at_stability(p,hi,candidate,ok,reference)
    if(.not.ok)exit
    fhi=hi-factor/(candidate%ustar**2*candidate%ra)
    if(fhi*hi>=0)exit
@@ -180,15 +220,28 @@ contains
   if(.not.ok.or.j>64)then
    y=b2_transfer_result_t();y%status=B2_TRANSFER_SOLVE;return
   endif
+  side=0
   do j=1,64
    mid=(lo+hi)/2
-   call at_stability(p,mid,candidate,ok)
+   if(.not.reference.and.fhi/=flo)then
+    ! Illinois bracketed secant retains the original physical root and sign
+    ! bracket. Opposite endpoint weighting prevents near-endpoint stagnation.
+    mid=(lo*fhi-hi*flo)/(fhi-flo)
+    if(mid<=min(lo,hi).or.mid>=max(lo,hi))mid=(lo+hi)/2
+   endif
+   call at_stability(p,mid,candidate,ok,reference)
    if(.not.ok)exit
    fmid=mid-factor/(candidate%ustar**2*candidate%ra)
+   tolerance=1d-13*max(1d0/scale,abs(mid))
+   if(.not.reference.and.abs(fmid)<=tolerance)exit
    if(fmid*hi>0)then
-    hi=mid
+    hi=mid;fhi=fmid
+    if(side==1.and..not.reference)flo=flo/2
+    side=1
    else
-    lo=mid
+    lo=mid;flo=fmid
+    if(side==-1.and..not.reference)fhi=fhi/2
+    side=-1
    endif
    if(abs(hi-lo)<1d-13*max(1d0/scale,abs(mid)))exit
   enddo
