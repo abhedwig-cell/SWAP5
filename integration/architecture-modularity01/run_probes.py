@@ -17,6 +17,7 @@ DRIVERS = {
     'macro': 'tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90',
     'restart': 'tests/fpm/test_fpm08d7_restart_lifecycle.f90',
     'composition': 'tests/fpm/test_fpm08d7_transactional_runtime.f90',
+    'macro_switch': 'integration/architecture-modularity01/macro_switch_probe.f90',
 }
 MODULE = re.compile(r'^\s*module\s+(?!procedure\b|function\b|subroutine\b)([a-z]\w*)', re.I | re.M)
 USE = re.compile(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?([a-z]\w*)', re.I | re.M)
@@ -32,6 +33,8 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--opt', choices=['O0', 'O2'], required=True)
     p.add_argument('--drivers', nargs='+', choices=list(DRIVERS), default=['hydraulic'])
+    p.add_argument('--contract-source', type=Path)
+    p.add_argument('--contract-ref')
     args = p.parse_args()
     out = args.output.resolve()
     assert ROOT != out and ROOT not in out.parents
@@ -48,6 +51,17 @@ def main():
               'flags': flags, 'optimization': args.opt, 'events': [], 'drivers': [],
               'fixture_scope': 'Explicit legacy module/link bridge, real production HeadCalc and typed providers. Not full immutable original donor SAVE observability.',
               'status': 'RUNNING'}
+    contract_path = 'src/solver/mod_soil_water_solver_contract.f90'
+    if args.contract_source or args.contract_ref:
+        assert args.contract_source and args.contract_ref
+        retained = subprocess.check_output(['git', 'show', args.contract_ref + ':' + contract_path], cwd=ROOT)
+        assert args.contract_source.read_bytes() == retained
+        report['contract_control'] = {'retained_ref': args.contract_ref, 'path': contract_path,
+            'materialized_path': str(args.contract_source), 'git_blob': subprocess.check_output(
+                ['git', 'rev-parse', args.contract_ref + ':' + contract_path], cwd=ROOT, text=True).strip(),
+            'sha256': sha(args.contract_source), 'role': 'Actual old-contract causal control, not a relabelled original execution'}
+    def compiled_path(path):
+        return args.contract_source if args.contract_source and path == ROOT / contract_path else path
     def persist():
         (out / 'REPORT.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     def command(argv, label, timeout=60):
@@ -100,13 +114,13 @@ def main():
     objects = []
     driver_paths = {ROOT / DRIVERS[d] for d in args.drivers}
     shared = [path for path in ordered if path not in driver_paths]
-    report['source_sha256'] = {p.relative_to(ROOT).as_posix(): sha(p) for p in ordered}
+    report['source_sha256'] = {p.relative_to(ROOT).as_posix(): sha(compiled_path(p)) for p in ordered}
     report['shared_source_count'] = len(shared)
     persist()
     for i, path in enumerate(shared):
         obj = out / (str(i).zfill(3) + '-' + path.stem + '.o')
         limit = 180 if path.name in ('mod_fmr_serialized_reference_backend.f90', 'mod_fmr_production_application_bootstrap.f90') else 30
-        event = command([fc, *flags, '-c', path, '-o', obj], 'compile:' + path.name, limit)
+        event = command([fc, *flags, '-c', compiled_path(path), '-o', obj], 'compile:' + path.name, limit)
         if event['returncode'] != 0:
             report['status'] = 'BUILD_FAILED'; persist()
             raise RuntimeError('Compile failed: ' + str(path) + '\n' + event['stderr'][-2400:])
@@ -127,7 +141,7 @@ def main():
                                       'returncode': event['returncode'], 'censored': event['censored'],
                                       'stdout': event['stdout'], 'stderr': event['stderr'], 'seconds': event['seconds']})
             print(driver, mode, event['returncode'], event['stdout'][:240], flush=True)
-    if any(sha(ROOT / path) != digest for path, digest in report['source_sha256'].items()):
+    if any(sha(compiled_path(ROOT / path)) != digest for path, digest in report['source_sha256'].items()):
         raise RuntimeError('Source changed during experiment')
     report['status'] = 'ALL_PASS' if all(d['returncode'] == 0 for d in report['drivers']) else 'ACTUAL_FAILURES_RETAINED'
     persist()
