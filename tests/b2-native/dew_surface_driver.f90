@@ -92,6 +92,12 @@ program dew_surface_driver
  if(abs(land-y%reference_vapor_mm-y%condensate_air_mm)>1d-9)error stop 'combined exterior water'
  if(abs(sum(y%vapor_surface_w_m2)+y%surface_sensible_w_m2-y%h-y%vapor_air_w_m2- &
   y%condensate_air_w_m2)>1d-5)error stop 'combined node material enthalpy'
+ ! Exactly zero dry area requires no dry-condensate material coordinate,
+ ! regardless of a hypothetical negative dry-surface vapor gradient.
+ r%storage_mm=1;r%rain_mm=.1d0;r%air_q=.0043d0
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced.or.y%mean_wet_fraction/=1.or.y%dry_condensation_mm/=0.or. &
+  y%dry_condensation_branch/=1)error stop 'exact fullwet inactive dry branch'
  deallocate(r%air_phase_parameters)
  call trial_b2_shared_surface(r,y)
  if(y%produced.or.y%status/=B2_ENERGY_INPUT)error stop 'missing native caloric properties'

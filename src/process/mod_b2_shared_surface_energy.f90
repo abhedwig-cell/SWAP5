@@ -670,8 +670,8 @@ contains
    endif
    if(norm<1d-5)then
     if(r%dew_model==1.and.r%lai>0)then
-     if((dry_branch==1.and.base%dry_potential_vapor_mm<0).or. &
-      (dry_branch==2.and.base%dry_potential_vapor_mm>=0))then
+     if((dry_branch==1.and.base%dry_potential_vapor_mm<0.and.base%mean_wet_fraction<1).or. &
+      (dry_branch==2.and.(base%dry_potential_vapor_mm>=0.or.base%mean_wet_fraction==1)))then
       y=base;y%status=B2_ENERGY_SOLVE;y%solver_reason=7;y%solver_last_x=x
       y%solver_last_residual=base%residual;y%solver_last_temperature=base%temperature;y%solver_iterations=it
       return
