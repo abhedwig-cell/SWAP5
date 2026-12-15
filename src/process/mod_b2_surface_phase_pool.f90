@@ -36,8 +36,23 @@ module mod_b2_surface_phase_pool
   real(real64)::runoff=0,infiltration=0,pond_liquid=0,swe=0,resistance_m2_k_w=0
   real(real64)::liquid_specific_j_kg=0,vapor_specific_j_kg=0,ice_vapor_export=0
  end type
- public::trial_b2_surface_phase_pool,initialize_b2_pool_caloric
+ public::trial_b2_surface_phase_pool,initialize_b2_pool_caloric,remaining_b2_pool_mass
 contains
+ pure real(real128) function remaining_b2_pool_mass(total,vapor_out)result(mass)
+  real(real128),intent(in)::total
+  real(real64),intent(in)::vapor_out
+  real(real64)::represented
+  real(real128)::ulp
+  mass=total-real(vapor_out,real128)
+  ! SPACING clamps its result at TINY: it is not the distance between
+  ! adjacent IEEE values near underflow. Never erase genuine subnormal
+  ! inventory. Only normalize an actual normal-range exhaust cancellation.
+  if(vapor_out>0.and.total>=real(tiny(1d0),real128).and.total<real(huge(1d0),real128))then
+   represented=real(total,real64)
+   ulp=real(nearest(represented,1d0),real128)-real(represented,real128)
+   if(abs(mass)<=8*ulp)mass=0
+  endif
+ end function
  subroutine trial_b2_surface_phase_pool(p,s,f,o)
   type(b2_phase_pool_parameters_t),intent(in)::p
   type(b2_phase_pool_state_t),intent(in)::s
@@ -75,10 +90,9 @@ contains
   if(f%material_liquid_in>0)lin=lin+f%material_liquid_in
   total=real(s%water%liquid,real128)+s%water%ice+lin+f%snow+dep
   if(f%material_ice_in>0)total=total+f%material_ice_in
-  mass=total-ev
+  mass=remaining_b2_pool_mass(total,ev)
   ! Canonical zero at an exhaust event, within floating representation only.
   ! This is an eight-ULP normalization, not a physical water/Cp floor.
-  if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
   o%status=B2_POOL_SUPPLY
   if(mass<0)return
   target=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &

@@ -32,8 +32,7 @@ contains
   total=real(s%water%liquid,real128)+s%water%ice+f%rain+f%snow+f%exfiltration+dep
   if(f%material_liquid_in>0)total=total+f%material_liquid_in
   if(f%material_ice_in>0)total=total+f%material_ice_in
-  mass=total-ev
-  if(abs(mass)<=8*real(spacing(real(total,real64)),real128))mass=0
+  mass=remaining_b2_pool_mass(total,real(ev,real64))
   if(mass<0)then
    if(present(supply_deficit))supply_deficit=.true.
    return
