@@ -62,3 +62,15 @@ A small steady legacy memory/ABI probe now explicitly omits typed optionals and
 runs the real HeadCalc. Its analytical fixture does not establish original-donor
 physical equivalence. Actual original-provider failed/repaired/refused actors
 remain separate in the retained raw experiment records.
+
+
+The shared declaration now also preserves the original worker TARGET dummy
+characteristic. The source guard compares type, intent, optional and target
+characteristics as well as argument order, and rejects duplicate declarations.
+TARGET is a procedure characteristic (Intel compiler procedure-characteristics
+reference: https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2024-2/procedure-characteristics.html).
+No numerical body changes in this last declaration correction. Rebuild the
+changed module and its actual consumers using exact compiler/source/object/module
+checks, then rerun the selected native cases. The public v5 mapper's existing
+reuse-record path supports the same conservative dependent rebuild. The completed
+pre-TARGET O0/O2 v5 controls remain their original actors, not relabelled new runs.
