@@ -522,7 +522,9 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !  start iteration loop, MaxIt specified in the input
    MaxIt1 = MaxIt
-   if (fldtmin) MaxIt1 = 2*MaxIt
+   ! The explicit typed route owns its numerical request; an ambient legacy
+   ! minimum-step flag must neither select its path nor be mutated on retry.
+   if (legacy_state_binding .and. fldtmin) MaxIt1 = 2*MaxIt
    if (legacy_state_binding) then
       if (fldecmprat) MaxIt1 = 2*MaxIt
    else if (swmacro == 1) then
@@ -626,7 +628,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !        factor reduces the change of state%h (fsi_ws%delta_head) calculated as a full Newton Raphson step
 
 !        update state%h
-         if (fldtmin .AND. state%numbit > MaxIt .and. .not.consistent_provider_conductivity) then
+         if (legacy_state_binding .and. fldtmin .AND. state%numbit > MaxIt .and. .not.consistent_provider_conductivity) then
             factmax = 0.0d0
             do i = 1, NN
                if (dabs(fsi_ws%old_head(i) ) < 1.0d0 ) then
@@ -773,7 +775,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       if (dt < 0.01d0 .AND. macropore_iteration_policy_active() .AND. .NOT.flnonconv3) then
          flok = .TRUE.
          if (dt > 10.d0*dtmin) then
-            do i = 1, nodgwl
+            do i = 1, macropore_iteration_last_node()
                if (state%h(i) > 0.0d0 .AND. fsi_ws%nonconverged_balance(i) .AND. fsi_ws%nonconverged_head(i)) flok = .FALSE.
             end do
          else
@@ -938,7 +940,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          end if
       end block
    end if
-   if (.NOT.fldtmin) then
+   if (.not.(legacy_state_binding .and. fldtmin)) then
 
 !     reset soil state variables
       do j = 1, numnod
@@ -963,7 +965,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1
       FlDecMpRat = .TRUE.
       state%dtold      = dt
-      fldtmin    = .FALSE.
+      if (legacy_state_binding) fldtmin = .FALSE.
 
       if (legacy_state_binding) call publish_legacy_state(state)
 
@@ -1158,6 +1160,16 @@ logical function macropore_exchange_retry_available()
       macropore_exchange_retry_available = IDecMpRat < 3
    end if
 end function macropore_exchange_retry_available
+
+integer function macropore_iteration_last_node() result(last_node)
+   ! Explicit request arrays own their extent. The separately initialized
+   ! legacy groundwater index can exceed a reused typed worker's node count.
+   if (legacy_state_binding) then
+      last_node = nodgwl
+   else
+      last_node = numnod
+   end if
+end function macropore_iteration_last_node
 
 logical function macropore_iteration_policy_active()
    if (swmacro == 1) then

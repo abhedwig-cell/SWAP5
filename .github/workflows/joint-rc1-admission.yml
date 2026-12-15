@@ -43,6 +43,12 @@ jobs:
             /integration/nomacro-coverage01/*.json
             /integration/f-ci/hupsel51-water-balance/WINDOWS.json
             /integration/nomacro-science100/*.json
+            # ARCH-MOD01-BEGIN
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.csv
+            # ARCH-MOD01-END
             /integration/nomacro-science124/*.json
             /integration/nomacro-release-current123/
             /integration/nomacro-science122/*.json
@@ -112,6 +118,15 @@ jobs:
           from pathlib import Path
           out=Path(os.environ['RUNNER_TEMP'])/'rc1-admission';out.mkdir()
           commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
+          # ARCH-MOD01-BEGIN
+          if Path('integration/architecture-modularity01/verify_scope.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['integration/architecture-modularity01/test_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['integration/architecture-modularity01/verify_scope.py','--output',str(out/'RESULT.json')]]
+              for index,args in enumerate(commands):
+                  q=subprocess.run([sys.executable,'-B',*args],capture_output=True)
+                  (out/(str(index)+'.stdout')).write_bytes(q.stdout);(out/(str(index)+'.stderr')).write_bytes(q.stderr)
+                  if q.returncode:print(q.stderr.decode(errors='replace'));raise SystemExit(q.returncode)
+              raise SystemExit(0)
+          # ARCH-MOD01-END
           if Path('tests/nomacro_science124/verify.py').is_file():
               commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science124/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science124/verify.py','--output',str(out/'RESULT.json')]]
           elif Path('tests/nomacro_science122/verify.py').is_file():

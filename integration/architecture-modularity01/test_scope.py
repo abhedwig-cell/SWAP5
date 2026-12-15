@@ -1,0 +1,63 @@
+"""Source-bound positive and actual negative controls for the new scope."""
+import unittest
+import verify_scope as s
+import select_native
+
+
+class Scope(unittest.TestCase):
+    def setUp(self):
+        self.head = s.git('rev-parse', 'HEAD').decode().strip()
+        self.now = s.tree(self.head)
+
+    def read(self, path):
+        return s.git('show', self.head + ':' + path)
+
+    def test_exact_persisted_postimage(self):
+        s.validate(self.now, self.read)
+
+    def test_unqualified_physical_change(self):
+        self.now['src/legacy/b1_10_port/headcalc.f90'] = s.entry(b'changed physics')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_unrelated_source_change(self):
+        self.now['src/runtime/mod_canonical_contracts.f90'] = s.entry(b'changed state contract')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_immutable_RC1_archive_change(self):
+        self.now['integration/release-consolidation01/FINAL_SOURCE.zip'] = s.entry(b'changed archive')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_unknown_new_process(self):
+        self.now['src/process/mod_unqualified_process.f90'] = s.entry(b'new physics')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_archive_byte_view_policy_changed(self):
+        self.now[s.PREFIX + '.gitattributes'] = s.entry(b'*.zip text\n')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_changed_prior_workflow_command(self):
+        path = '.github/workflows/fci-canonical.yml'
+        body = self.read(path) + b'\n# changed prior command body\n'
+        self.now[path] = s.entry(body)
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, lambda p: body if p == path else self.read(p))
+
+    def test_native_selection_retains_scientific_work(self):
+        workflow = b'  native:\n    unchanged recipe\n'
+        self.assertFalse(select_native.requires_native(
+            ['integration/architecture-modularity01/STATUS.json'], workflow, workflow))
+        for path in ('src/legacy/b1_10_port/headcalc.f90',
+                     'integration/architecture-modularity01/run_native_checks.py',
+                     'integration/architecture-modularity01/hydraulic_probe.f90'):
+            self.assertTrue(select_native.requires_native([path], workflow, workflow))
+        self.assertTrue(select_native.requires_native([select_native.WORKFLOW], workflow,
+                        b'  native:\n    changed native recipe\n'))
+
+
+if __name__ == '__main__':
+    unittest.main()

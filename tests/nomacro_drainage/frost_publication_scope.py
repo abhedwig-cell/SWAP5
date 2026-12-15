@@ -6,6 +6,14 @@ from pathlib import Path
 
 
 def unchanged():
+    # ARCH-MOD01-BEGIN
+    if (Path(__file__).resolve().parents[2]/'integration/architecture-modularity01/verify_scope.py').exists():
+        import importlib.util
+        path=Path(__file__).resolve().parents[2]/'integration/architecture-modularity01/verify_scope.py'
+        spec=importlib.util.spec_from_file_location('architecture_modularity01_scope',path)
+        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)
+        return owner.publication_dependencies_preserved()
+    # ARCH-MOD01-END
     if (Path(__file__).resolve().parents[2]/'tests/nomacro_science124/verify.py').exists():
         import importlib.util
         path=Path(__file__).resolve().parents[2]/'tests/nomacro_science124/verify.py'

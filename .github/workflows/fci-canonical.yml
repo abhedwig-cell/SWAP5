@@ -131,6 +131,13 @@ jobs:
                git diff --quiet "$sixteen_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
+          # ARCH-MOD01-BEGIN
+          if [[ -f integration/architecture-modularity01/verify_scope.py ]]; then
+            mkdir -p "$RUNNER_TEMP/modular-feedback"
+            python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/modular-feedback/architecture-modularity01.json"
+            exit 0
+          fi
+          # ARCH-MOD01-END
           if [[ -f tests/nomacro_science124/verify.py ]]; then
             mkdir -p "$RUNNER_TEMP/modular-feedback"
             python3 -B tests/nomacro_science124/verify.py --output "$RUNNER_TEMP/modular-feedback/nomacro-science124.json"

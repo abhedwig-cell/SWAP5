@@ -1,0 +1,601 @@
+{
+  "head": "aa0674f06ad3e3ced5a60d6fbc757c8260fab0f3",
+  "PR": 2118,
+  "selection_role": "Changed-interface architecture/native and actual source/preservation seams; no general historical solver campaign",
+  "selected_run_ids": [
+    49493026442,
+    49493026463,
+    49493026802,
+    49493026857,
+    49493027026
+  ],
+  "unselected_status_role": "NOT_SELECTED_IMPACT; actual partial/cancelled/failed executions remain separate, never PASS",
+  "models_in_unselected_runs": "UNKNOWN until original logs read; no zero-execution claim",
+  "why_not_full_replay": "Physical equations/legacy execution semantics and all other source/input/evidence are preserved. Tests discriminate finite-input boundary and explicit/private/global ownership. Old mandatory labels alone do not select broader sweeps; user explicitly forbids a new general solver campaign.",
+  "runs_before_cancellation": [
+    {
+      "id": 49493028659,
+      "name": "PPA MICRO06 stacked source and runtime qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493028659",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493028651,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493028651",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026554,
+      "name": "SW431 crop F-KT B110 shared-owner scientific successor",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026554",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026732,
+      "name": "F-GC42 live whole-window service",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026732",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026878,
+      "name": "Hupsel root numerical accuracy production profile",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026878",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026442,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026442",
+      "selected": true
+    },
+    {
+      "id": 49493026882,
+      "name": "F-PE-APPROX02 A2C production qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026882",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026943,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026943",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027026,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027026",
+      "selected": true
+    },
+    {
+      "id": 49493026340,
+      "name": "F-CI72 EB-I23 moving preservation",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026340",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026905,
+      "name": "F-GC44 real FMR participant",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026905",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026754,
+      "name": "PPA-WU04-A Black evaporation admission",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026754",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026347,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026347",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026348,
+      "name": "F-CI110 reconstructed performance admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026348",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026366,
+      "name": "PPA-WU04-B Boesten evaporation admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026366",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027025,
+      "name": "SWAP431 crop CO2 response qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027025",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026898,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026898",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026857,
+      "name": "F-CI canonical qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026857",
+      "selected": true
+    },
+    {
+      "id": 49493027096,
+      "name": "PUB-ME D5 workspace authority",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027096",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026873,
+      "name": "F-PE-ELASTIC65 mode7 C-SAFE binding",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026873",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026601,
+      "name": "F-PE-BALTOL02 scaled Reference balance-floor admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026601",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026876,
+      "name": "F-PERF-CANON01 D AHL50",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026876",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026919,
+      "name": "F-VQ116 F-GC44 independent qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026919",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026811,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026811",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027018,
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027018",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026861,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026861",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027044,
+      "name": "F-KT22 current-canonical qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027044",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026968,
+      "name": "PPA-WU01 production application bootstrap",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026968",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027006,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027006",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026462,
+      "name": "PUB-P2E04 Reference B/C sweeps",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026462",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026331,
+      "name": "F-MIG431 LOW08-A qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026331",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026996,
+      "name": "F-CI107 RossFast transform cache admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026996",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026447,
+      "name": "PUB-ME D3 origin authority",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026447",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027019,
+      "name": "SWAP431 root constant LRV qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027019",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026846,
+      "name": "F-MIG431-INT13 Rutter physics and production qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026846",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026871,
+      "name": "SWAP431 HYD/HYST hydraulic coverage",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026871",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026918,
+      "name": "VQ reference qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026918",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026881,
+      "name": "F-PE-ZERO-WASTE01 paired runtime",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026881",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027161,
+      "name": "PUB-P2E01 E0 paired pilot",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027161",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026950,
+      "name": "PUB-P2E02 Reference uncertainty",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026950",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026989,
+      "name": "F-PE-REPAIR01 root-sink qbot ownership",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026989",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027065,
+      "name": "PPA-LOW02-TIME legacy prescribed-qbot application",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027065",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026930,
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026930",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027378,
+      "name": "SW431 crop F-KT immutable B110 parameter identity qualification",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027378",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027382,
+      "name": "PUB-P2E10 broad E0 paired matrix",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027382",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026852,
+      "name": "F-SI39 B1.11 KSATEXM preservation",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026852",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026838,
+      "name": "Registered Grassgrowth thermal production profile",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026838",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027007,
+      "name": "F-GC44 real SWAP MODFLOW6 end-to-end",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027007",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026722,
+      "name": "F-CI109R1 F-APP09 current canonical admission",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026722",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493027400,
+      "name": "F-ROSS12 serialized production wiring",
+      "status": "queued",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493027400",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026708,
+      "name": "F-CI74 EB-I24 moving preservation",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026708",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026464,
+      "name": "F-CI79 EB-I25 moving preservation",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026464",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026439,
+      "name": "DATAQUAL15 nonlinear contact and accepted thermal process data",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026439",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026929,
+      "name": "PUB-P2E04 Reference failure census",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026929",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026802,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026802",
+      "selected": true
+    },
+    {
+      "id": 49493026354,
+      "name": "PUB-P2E07 Reference cancellation floor",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026354",
+      "selected": false
+    },
+    {
+      "id": 49493026731,
+      "name": "F-PE-ELASTIC08 runtime materialization",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026731",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026350,
+      "name": "PUB-ME D1 transition authority",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026350",
+      "selected": false
+    },
+    {
+      "id": 49493026847,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026847",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026377,
+      "name": "PUB-P2E06 Reference local-balance scaling",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026377",
+      "selected": false
+    },
+    {
+      "id": 49493026335,
+      "name": "PUB-P2E09 Reference-only threshold freeze",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026335",
+      "selected": false
+    },
+    {
+      "id": 49493026927,
+      "name": "PUB-GC E7 current-canonical preservation",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026927",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026416,
+      "name": "PUB-P2E08 Reference valid calibration domain",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026416",
+      "selected": false
+    },
+    {
+      "id": 49493026463,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026463",
+      "selected": true
+    },
+    {
+      "id": 49493026741,
+      "name": "PPA-WU05B bounded frost qualification and admission",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026741",
+      "selected": false,
+      "cancel_http": 202
+    },
+    {
+      "id": 49493026955,
+      "name": "PUB-P1E02 post-solver rollback",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49493026955",
+      "selected": false,
+      "cancel_http": 202
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source_head": "296e99bc7a7490a5e2dc65318c8c6f7ba7feb299",
+  "real_valid_and_rejection_retry": {
+    "driver": "hydraulic",
+    "mode": "valid",
+    "executable_sha256": "d25e3426c12602b5e947bebedaeaa683b6b1730431d88051422e9a14e9837e79",
+    "returncode": 0,
+    "censored": false,
+    "stdout": "ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS\r\nINTEGRATED_MASS_CM= -5.9202642788136473E-17\r\n",
+    "stderr": "",
+    "seconds": 0.7215106000003289
+  },
+  "negative_controls": [
+    {
+      "driver": "hydraulic",
+      "mode": "invalid-duration",
+      "executable_sha256": "d25e3426c12602b5e947bebedaeaa683b6b1730431d88051422e9a14e9837e79",
+      "returncode": 3,
+      "censored": false,
+      "stdout": "",
+      "stderr": "\nProgram received signal SIGFPE: Floating-point exception - erroneous arithmetic operation.\n\nBacktrace for this error:\n#0  0xe3e89b94\n#1  0xe3df2253\n#2  0x88956eae\n#3  0x2baf107f\n#4  0x8af464ae\n#5  0x8aea4064\n#6  0x8af45ded\n#7  0x2bb0173a\n#8  0x2bb8547f\n#9  0x2bb89c24\n#10  0x2baf912f\n#11  0x2bafb8c9\n#12  0x2baf1156\n#13  0x89c9dda6\n#14  0x8ae5ee4b\n#15  0xffffffff\n",
+      "seconds": 0.052332100000057835
+    },
+    {
+      "driver": "hydraulic",
+      "mode": "invalid-head",
+      "executable_sha256": "d25e3426c12602b5e947bebedaeaa683b6b1730431d88051422e9a14e9837e79",
+      "returncode": 3,
+      "censored": false,
+      "stdout": "",
+      "stderr": "\nProgram received signal SIGFPE: Floating-point exception - erroneous arithmetic operation.\n\nBacktrace for this error:\n#0  0xe3e89b94\n#1  0xe3df2253\n#2  0x88956eae\n#3  0x2baf107f\n#4  0x8af464ae\n#5  0x8aea4064\n#6  0x8af45ded\n#7  0x2bb08128\n#8  0x2bb09546\n#9  0x2bb9def6\n#10  0x2bb8c5a4\n#11  0x2baf988b\n#12  0x2bafb8c9\n#13  0x2baf1156\n#14  0x89c9dda6\n#15  0x8ae5ee4b\n#16  0xffffffff\n",
+      "seconds": 0.0382417999971949
+    }
+  ],
+  "compile_seconds": 17.429211899994698,
+  "archive_sha256": "faa664797185e750b5698ef0cd079079c3dbad9e9853930aba47757b6eadb08f",
+  "archive_bytes": 942610,
+  "common_cause": "Non-finite data reaches floating comparisons/constitutive algebra before a shared representation guard; two actual baseline processes return3 under floating traps.",
+  "proposed_fix": "Only existing validate_soil_water_request; finite geometry/base-state/time representation, no equation/provider/state/restart/tolerance change."
+}
