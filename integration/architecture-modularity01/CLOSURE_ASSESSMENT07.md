@@ -38,3 +38,14 @@ without changing their recorded outcomes. The old complete-v1 actor label saying
 The published bounded water tag and its frozen package remain unchanged. The
 remaining functional blockers above concern the user's broader architecture and
 closure objective; they do not retroactively broaden that bounded release.
+
+A post-admission aggregate historical role, macro-window09 run49580581703,
+failed before model execution at its shallow-history ancestry check. Both old
+anchors are actual ancestors in the complete graph,2676 successor commits later.
+Fetching history alone would still leave its old literal postimage contract
+incompatible with later admitted HeadCalc/public-host changes. The workflow and
+scientific guard are not weakened. CI_M6_UNSELECTED_WINDOW09_FAILURE.json retains
+the actual O0/O2 logs and scope decision. It was not selected for the Python-only
+07 predicate, whose global source/canonical/FROSS/RC1 gates pass. It is not a
+fresh successful macro-window09 qualification at current canonical; that focused
+owner-successor validation remains open alongside the broader macro criteria.
