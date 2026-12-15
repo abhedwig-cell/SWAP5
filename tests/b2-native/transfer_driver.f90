@@ -84,6 +84,24 @@ program transfer_driver
  if(any(bare%root_sink_cm_day/=0).or.any(bare%component_rn_w_m2(:2)/=0))error stop 'bare roots/radiation'
  if(any(bare%temperature(:2)/=bare%temperature(4)))error stop 'bare inactive temperatures'
  if(abs(bare%rn-bare%h-bare%vapor_air_w_m2-bare%g)>1d-5)error stop 'independent bare caloric ledger'
+ ! Actual Bratislava absent-crop seam: a negative massless canopy hint is
+ ! irrelevant only for the already validated exact LAI/cover/capacity/store=0.
+ r%canopy_water_temperature0_c=-.07184333097d0
+ call trial_b2_shared_surface(r,retry);call energy_valid(retry)
+ if(any(retry%temperature/=bare%temperature).or.retry%node_q/=bare%node_q.or. &
+  any(retry%residual/=bare%residual))error stop 'absent canopy hint changed physics'
+ block
+  type(b2_surface_request_t)::nonempty
+  nonempty=r;nonempty%lai=3;nonempty%cover=.8d0
+  nonempty%canopy_capacity_mm=1;nonempty%storage_mm=.1d0
+  nonempty%dynamic_transfer=.false.
+  call trial_b2_shared_surface(nonempty,retry)
+  if(retry%produced.or.retry%status/=B2_ENERGY_INPUT)error stop 'nonempty cold liquid admitted'
+  nonempty%storage_mm=0
+  call trial_b2_shared_surface(nonempty,retry)
+  if(retry%produced.or.retry%status/=B2_ENERGY_INPUT)error stop 'present empty canopy cold liquid admitted'
+ end block
+ r%canopy_water_temperature0_c=0
  r%snow=.true.;call trial_b2_shared_surface(r,retry)
  if(retry%produced)error stop 'snow silently admitted'
  r%snow=.false.;call trial_b2_shared_surface(r,retry);call energy_valid(retry)

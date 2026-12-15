@@ -594,7 +594,9 @@ contains
     r%top_liquid_slope_w_m2_k,r%top_liquid_intercept_w_m2])))return
    if(r%rain_temperature_c<0.and..not.(r%ground_phase_active.or.r%canopy_phase_active))return
    if(r%rain_temperature_c< -50)return
-   if(r%canopy_water_temperature0_c<0.and..not.r%canopy_phase_active)return
+   ! An exactly absent canopy has no material inventory at this temperature.
+   ! Its caller-owned massless hint may be subzero without a phase owner.
+   if(r%canopy_water_temperature0_c<0.and..not.r%canopy_phase_active.and..not.bare)return
   endif
   if(.not.allocated(r%hydraulic%pressure_head).or..not.allocated(r%hydraulic%water_content))return
   if(any(.not.ieee_is_finite(r%hydraulic%pressure_head)).or.any(.not.ieee_is_finite(r%hydraulic%water_content)))return
