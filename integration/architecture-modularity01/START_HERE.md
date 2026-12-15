@@ -8,7 +8,10 @@ legacy receipt leaked177 physical words (head delta11.08038cm), and sticky
 attempt-control refused the immediately valid retry. Actual O0/O2 correction
 preserves1529476 existing private capsule bytes and complete native retry/direct
 files exactly. New public35/cold and macro v5 direct/owncold pass O0/O2.
-Current production source d2d38b875a0502f04aa345ec3860b5cc75f59c28.
+Current production source337b171b192b7683398f4065acad4b5d1cccefc4.
+Minimum-step zero-correction division and unverified receipt continuation are
+also corrected. Actual floor discriminator passes O0/O2; prior SIGFPE and rejected
+warning-format hypothesis remain explicit historical roles.
 Exact-head owner/native CI and controlled06 admission are pending. No new release
 or tag. Full functional closure remains partial as separately recorded below.
 

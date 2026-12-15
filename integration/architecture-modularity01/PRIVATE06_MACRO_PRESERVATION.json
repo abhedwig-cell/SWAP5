@@ -1,11 +1,11 @@
 {
   "baseline": "1a5e331ad95a9fd2d9bd5925719dc0805852c2e0",
-  "production_source": "d2d38b875a0502f04aa345ec3860b5cc75f59c28",
+  "production_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
   "mechanical_inverse_restores_complete_previous_bodies": true,
   "files": {
     "src/legacy/b1_10_port/headcalc.f90": {
       "old_sha256": "f3030d5079156e3d0fe711079dd8856e629f411f5c060e28fcbeb6825a645b21",
-      "new_sha256": "7c614389e952a49b1c27cc0a0b59553c097e5c7e4c3e0f698e508124fb53b344",
+      "new_sha256": "8ad493ac9883cb5549811d54862329f59b946e99e3d726bcbbb5b76f7ce82764",
       "inverse_splices": [
         {
           "old_start": 82,
@@ -32,26 +32,34 @@
           "new": "   if (legacy_state_binding .and. receipt_active) then\n      legacy_receipt_origin = state\n      legacy_receipt_history = hist\n      legacy_receipt_surface_rates = [epd,reva,runon]\n      legacy_receipt_origin_ready = .true.\n   end if\n"
         },
         {
-          "old_start": 982,
-          "old_end": 983,
-          "new_start": 996,
-          "new_end": 1001,
-          "old": "      if (legacy_state_binding) call publish_legacy_state(state)\n",
-          "new": "      if (legacy_receipt_origin_ready) then\n         call restore_rejected_legacy_receipt_origin()\n      else if (legacy_state_binding) then\n         call publish_legacy_state(state)\n      end if\n"
+          "old_start": 670,
+          "old_end": 671,
+          "new_start": 684,
+          "new_end": 688,
+          "old": "            factmax1 = min(1.0d0, 1.0d0 / factmax)\n",
+          "new": "            ! A zero Newton correction needs no damping. It can still fail a\n            ! separate physical receipt; do not divide by zero at the floor.\n            factmax1 = 1.0d0\n            if (factmax > 0.0d0) factmax1 = min(1.0d0, 1.0d0 / factmax)\n"
+        },
+        {
+          "old_start": 966,
+          "old_end": 966,
+          "new_start": 983,
+          "new_end": 990,
+          "old": "",
+          "new": "   if (legacy_receipt_origin_ready) then\n      ! The historical minimum-step escape may continue an unverified legacy\n      ! solve. It cannot satisfy a selected physical receipt, even at the floor.\n      call refuse_physical_trial_receipt()\n      ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1\n      return\n   end if\n"
         },
         {
           "old_start": 1041,
           "old_end": 1041,
-          "new_start": 1059,
-          "new_end": 1060,
+          "new_start": 1065,
+          "new_end": 1066,
           "old": "",
           "new": "   call restore_rejected_legacy_receipt_origin()\n"
         },
         {
           "old_start": 1045,
           "old_end": 1045,
-          "new_start": 1064,
-          "new_end": 1081,
+          "new_start": 1070,
+          "new_end": 1087,
           "old": "",
           "new": "\nsubroutine restore_rejected_legacy_receipt_origin()\n   ! Default historical execution is unchanged. For the selected receipt path,\n   ! restore all fields of the existing legacy binding, its surface-rate outputs\n   ! and accepted solver history before returning the numerical retry signal.\n   ! Worker scratch/diagnostics remain trial-local. This does not claim rollback\n   ! of additional root/macro processes outside the qualified fixed-K profile.\n   if (.not. legacy_receipt_origin_ready) return\n   state = legacy_receipt_origin\n   call publish_legacy_state(state)\n   epd = legacy_receipt_surface_rates(1)\n   reva = legacy_receipt_surface_rates(2)\n   runon = legacy_receipt_surface_rates(3)\n   hist = legacy_receipt_history\n   state%fldecdt = .true.\n   fldecdt = .true.\nend subroutine restore_rejected_legacy_receipt_origin\n"
         }
@@ -88,13 +96,15 @@
       "direct_and_own_cold": "PASS",
       "native_byte_exact_to_prior04": true,
       "verified_reused": 280,
-      "actual_new_compiles": 1
+      "actual_new_compiles": 1,
+      "final_floor_source_native_byte_exact_to_prior04": true
     },
     "O2": {
       "direct_and_own_cold": "PASS",
       "native_byte_exact_to_prior04": true,
       "verified_reused": 280,
-      "actual_new_compiles": 1
+      "actual_new_compiles": 1,
+      "final_floor_source_native_byte_exact_to_prior04": true
     }
   }
 }
