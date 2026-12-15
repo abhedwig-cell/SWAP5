@@ -83,12 +83,16 @@ module mod_profile_gas_soil_energy62
   character(128),allocatable::owners(:)
   type(soil_freezing57_context_t),allocatable::reference0(:),reference1(:)
   real(real64),allocatable::m0(:,:),gas1(:)
+  type(profile_gas62_context_t)::context
+  type(profile_gas62_state_t)::prior
+  type(profile_gas62_forcing_t)::forcing
  end type
  public::create_profile_gas62,seed_profile_gas62,trial_profile_gas62,commit_profile_gas62
  public::export_profile_gas62,import_profile_gas62,inspect_profile_gas62,inspect_trial_profile_gas62
  public::profile_gas62_words,profile_gas62_cells
  public::observe_profile_gas62_stocks
  public::evaluate_profile_gas62_temperature_trial,evaluate_profile_gas62_cell_trial
+ public::evaluate_prepared_profile_gas62_temperature_trial,evaluate_prepared_profile_gas62_cell_trial
  public::prepare_profile_gas62_temperature_trial
 contains
  ! Exact dependency image, not a hash: no collision or tolerance can admit a
@@ -102,6 +106,7 @@ contains
   real(real128),allocatable,intent(out)::values(:)
   character(128),allocatable,intent(out)::owners(:)
   type(soil_freezing57_parameters_t)::p
+  real(real128)::material_values(24,c%n)
   integer::j
   values=[real([c%n],real128),real(c%initial%time,real128),real(c%initial%temperature,real128), &
    real(c%initial%water,real128),real(c%initial%theta,real128),reshape(c%origin,[3*c%n]), &
@@ -120,12 +125,13 @@ contains
   allocate(owners(6+c%n));owners(:6)=[character(128)::c%identity,c%p%owner,c%initial%owner,s%context,f%owner,f%context]
   do j=1,c%n
    p=c%p%material(j)%soil;owners(6+j)=p%owner
-   values=[values,real([p%theta_r,p%theta_s,p%alpha,p%n,p%m,p%psi0,p%rho,p%dz,p%tm,p%g,p%latent, &
+   material_values(:,j)=[real([p%theta_r,p%theta_s,p%alpha,p%n,p%m,p%psi0,p%rho,p%dz,p%tm,p%g,p%latent, &
     p%water_cp,p%ice_cp,p%background_capacity,p%tmin,p%tmax,c%p%material(j)%gas_density, &
     c%p%material(j)%gas_cp,c%p%material(j)%saturated_reference],real128), &
     real(merge(1,0,[p%known,p%vapor_active,p%solute_active,p%expansion_active, &
      c%p%material(j)%saturated_reference_known]),real128)]
   enddo
+  values=[values,reshape(material_values,[24*c%n])]
  end subroutine
  logical function matches_prepared62(c,s,f,prepared)result(ok)
   type(profile_gas62_context_t),intent(in)::c
@@ -169,11 +175,25 @@ contains
    call reference62(c,j,f%theta1(j),v%reference1(j),v%gas1(j),k);status=k;if(k/=PG62_OK)return
   enddo
   call signature62(c,s,f,v%signature,v%owners)
+  v%context=c;v%prior=s;v%forcing=f
   v%ready=.true.;prepared=v;status=PG62_OK
  end subroutine
- ! Additive read-only probes for a caller-owned Newton method. The incumbent
- ! PG62 iterative solver below is unchanged; these expose its exact native
- ! SF57 partition, E13 residuals and E56 binding at an explicit temperature.
+ ! Prepared-only probes evaluate the handle's PRIVATE immutable request.
+ ! They accept no replacement context/state/forcing, so stale rebinding is
+ ! impossible by construction. The bound optional API below still checks every
+ ! dependency exactly when a caller supplies external c/s/f again.
+ subroutine evaluate_prepared_profile_gas62_cell_trial(prepared,j,t,q,ledger,residual,status)
+  type(profile_gas62_prepared_t),intent(in)::prepared
+  integer,intent(in)::j
+  real(real64),intent(in)::t(:)
+  type(phase_energy13_request_t),intent(out)::q
+  type(phase_energy13_result_t),intent(out)::ledger
+  real(real128),intent(out)::residual
+  integer,intent(out)::status
+  q=phase_energy13_request_t();ledger=phase_energy13_result_t();residual=0;status=PG62_CONTEXT
+  if(.not.prepared%ready)return
+  call cell_trial62(prepared%context,prepared%prior,prepared%forcing,j,t,q,ledger,residual,status,prepared,.true.)
+ end subroutine
  subroutine evaluate_profile_gas62_cell_trial(c,s,f,j,t,q,ledger,residual,status,prepared)
   type(profile_gas62_context_t),intent(in)::c
   type(profile_gas62_state_t),intent(in)::s
@@ -185,17 +205,19 @@ contains
   real(real128),intent(out)::residual
   integer,intent(out)::status
   type(profile_gas62_prepared_t),optional,intent(in)::prepared
-  status=PG62_STATE;residual=0;q=phase_energy13_request_t();ledger=phase_energy13_result_t()
-  if(.not.c%ready.or..not.s%ready)return
-  if(s%context/=c%identity)return
-  status=PG62_INPUT
-  if(j<1.or.j>c%n.or.size(t)/=c%n)return
-  if(any(.not.ieee_is_finite(t)))return
-  if(.not.valid_forcing(c,s,f))return
-  if(present(prepared))then
-   status=PG62_CONTEXT;if(.not.matches_prepared62(c,s,f,prepared))return
-  endif
-  call residual62(c,s,f,j,t(j),t,q,ledger,residual,status,prepared)
+  call cell_trial62(c,s,f,j,t,q,ledger,residual,status,prepared)
+ end subroutine
+ subroutine evaluate_prepared_profile_gas62_temperature_trial(prepared,t,q,ledger,binding,residual,status)
+  type(profile_gas62_prepared_t),intent(in)::prepared
+  real(real64),intent(in)::t(:)
+  type(phase_energy13_request_t),intent(out)::q
+  type(phase_energy13_result_t),intent(out)::ledger
+  type(soil_phase_binding56_result_t),intent(out)::binding
+  real(real128),allocatable,intent(out)::residual(:)
+  integer,intent(out)::status
+  q=phase_energy13_request_t();ledger=phase_energy13_result_t();binding=soil_phase_binding56_result_t();status=PG62_CONTEXT
+  if(.not.prepared%ready)return
+  call temperature_trial62(prepared%context,prepared%prior,prepared%forcing,t,q,ledger,binding,residual,status,prepared,.true.)
  end subroutine
  subroutine evaluate_profile_gas62_temperature_trial(c,s,f,t,q,ledger,binding,residual,status,prepared)
   type(profile_gas62_context_t),intent(in)::c
@@ -208,20 +230,71 @@ contains
   real(real128),allocatable,intent(out)::residual(:)
   integer,intent(out)::status
   type(profile_gas62_prepared_t),optional,intent(in)::prepared
+  call temperature_trial62(c,s,f,t,q,ledger,binding,residual,status,prepared)
+ end subroutine
+ ! Additive read-only probes for a caller-owned Newton method. The incumbent
+ ! PG62 iterative solver below is unchanged; these expose its exact native
+ ! SF57 partition, E13 residuals and E56 binding at an explicit temperature.
+ subroutine cell_trial62(c,s,f,j,t,q,ledger,residual,status,prepared,immutable)
+  type(profile_gas62_context_t),intent(in)::c
+  type(profile_gas62_state_t),intent(in)::s
+  type(profile_gas62_forcing_t),intent(in)::f
+  integer,intent(in)::j
+  real(real64),intent(in)::t(:)
+  type(phase_energy13_request_t),intent(out)::q
+  type(phase_energy13_result_t),intent(out)::ledger
+  real(real128),intent(out)::residual
+  integer,intent(out)::status
+  type(profile_gas62_prepared_t),optional,intent(in)::prepared
+  logical,optional,intent(in)::immutable
+  logical::owned
+  owned=.false.;if(present(immutable))owned=immutable
+  status=PG62_STATE;residual=0;q=phase_energy13_request_t();ledger=phase_energy13_result_t()
+  if(.not.c%ready.or..not.s%ready)return
+  if(s%context/=c%identity)return
+  status=PG62_INPUT
+  if(j<1.or.j>c%n.or.size(t)/=c%n)return
+  if(any(.not.ieee_is_finite(t)))return
+  if(.not.owned)then
+   if(.not.valid_forcing(c,s,f))return
+  endif
+  if(present(prepared).and..not.owned)then
+   status=PG62_CONTEXT;if(.not.matches_prepared62(c,s,f,prepared))return
+  endif
+  call residual62(c,s,f,j,t(j),t,q,ledger,residual,status,prepared)
+ end subroutine
+ subroutine temperature_trial62(c,s,f,t,q,ledger,binding,residual,status,prepared,immutable)
+  type(profile_gas62_context_t),intent(in)::c
+  type(profile_gas62_state_t),intent(in)::s
+  type(profile_gas62_forcing_t),intent(in)::f
+  real(real64),intent(in)::t(:)
+  type(phase_energy13_request_t),intent(out)::q
+  type(phase_energy13_result_t),intent(out)::ledger
+  type(soil_phase_binding56_result_t),intent(out)::binding
+  real(real128),allocatable,intent(out)::residual(:)
+  integer,intent(out)::status
+  type(profile_gas62_prepared_t),optional,intent(in)::prepared
+  logical,optional,intent(in)::immutable
+  logical::owned
   type(phase_energy13_request_t),allocatable::leaves(:)
   type(hydraulic_inventory56_t)::h
   type(soil_phase_observation56_t)::phase
   integer::j,k
+  owned=.false.;if(present(immutable))owned=immutable
   status=PG62_STATE;q=phase_energy13_request_t();ledger=phase_energy13_result_t();binding=soil_phase_binding56_result_t()
-  if(present(prepared))then
-   status=PG62_CONTEXT;if(.not.matches_prepared62(c,s,f,prepared))return
-  else
-   if(.not.valid_state(c,s))return
+  if(.not.owned)then
+   if(present(prepared))then
+    status=PG62_CONTEXT;if(.not.matches_prepared62(c,s,f,prepared))return
+   else
+    if(.not.valid_state(c,s))return
+   endif
   endif
   status=PG62_INPUT
   if(size(t)/=c%n)return
   if(any(.not.ieee_is_finite(t)))return
-  if(.not.valid_forcing(c,s,f))return
+  if(.not.owned)then
+   if(.not.valid_forcing(c,s,f))return
+  endif
   allocate(leaves(c%n),residual(c%n))
   do j=1,c%n
    call leaf_request62(c,s,f,j,t(j),t,leaves(j),k,prepared)

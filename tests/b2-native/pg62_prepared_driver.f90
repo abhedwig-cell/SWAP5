@@ -55,8 +55,12 @@ program pg62_prepared_driver
    call evaluate_profile_gas62_cell_trial(c,s,f,j,t,qcell,lc,rc,k);call good(k)
    call evaluate_profile_gas62_cell_trial(c,s,f,j,t,qpcell,lpc,rpc,k,prepared=prepared);call good(k)
    if(rc/=rpc.or.any(qcell%m1/=qpcell%m1).or.any(lc%u1/=lpc%u1))error stop 'cell mismatch'
+   call evaluate_prepared_profile_gas62_cell_trial(prepared,j,t,qpcell,lpc,rpc,k);call good(k)
+   if(rc/=rpc.or.any(qcell%m1/=qpcell%m1).or.any(lc%u1/=lpc%u1))error stop 'owned cell mismatch'
   enddo
   call evaluate_profile_gas62_temperature_trial(c,s,f,t,qp,lp,bp,rp,k,prepared=empty)
+  call refused(k)
+  call evaluate_prepared_profile_gas62_temperature_trial(empty,t,qp,lp,bp,rp,k)
   call refused(k)
   g=f;g%known=.false.
   call prepare_profile_gas62_temperature_trial(c,s,g,empty,k)
@@ -86,7 +90,10 @@ program pg62_prepared_driver
   call seed_profile_gas62(changed,changed_s,k);call good(k)
   g=f;g%theta0=initial%theta;g%theta1=initial%theta;g%water0=initial%water;g%water1=initial%water
   call evaluate_profile_gas62_temperature_trial(changed,changed_s,g,t,qp,lp,bp,rp,k,prepared=prepared)
-  call refused(k);initial%theta(1)=.3d0;initial%water=100*initial%theta
+  call refused(k)
+  call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,qp,lp,bp,rp,k);call good(k)
+  if(any(rp/=r).or.any(qp%m0/=q%m0))error stop 'owned request aliased external mutation'
+  initial%theta(1)=.3d0;initial%water=100*initial%theta
   call create_profile_gas62(p,initial,repeat('b',64),changed,k);call good(k)
   call seed_profile_gas62(changed,changed_s,k);call good(k)
   g=f;g%context=repeat('b',64)
@@ -100,7 +107,7 @@ program pg62_prepared_driver
    if(mode==1)then
     call evaluate_profile_gas62_temperature_trial(c,s,f,t,q,l,b,r,k)
    else
-    call evaluate_profile_gas62_temperature_trial(c,s,f,t,q,l,b,r,k,prepared=prepared)
+    call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,q,l,b,r,k)
    endif
    call good(k)
   enddo
@@ -138,5 +145,10 @@ contains
    if(any(b%binding0/=bp%binding0).or.any(b%binding1/=bp%binding1).or. &
     any(b%hydraulic_balance/=bp%hydraulic_balance))error stop 'native inventory parity'
   endif
+  call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,qp,lp,bp,rp,kp);call good(kp)
+  if(any(r/=rp).or.any(q%m0/=qp%m0).or.any(q%m1/=qp%m1).or.any(q%transfer/=qp%transfer)) &
+   error stop 'immutable prepared partition parity'
+  if(any(l%u1/=lp%u1).or.any(l%net_energy/=lp%net_energy).or. &
+   any(l%energy_residual/=lp%energy_residual).or.(b%admissible.neqv.bp%admissible))error stop 'immutable ledger/binding parity'
  end subroutine
 end program
