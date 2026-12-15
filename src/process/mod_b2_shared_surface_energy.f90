@@ -375,12 +375,13 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton)
+ subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
   ! Retained solely as an explicit numerical control, never a phase owner.
   logical,optional,intent(in)::reference_prescribed_newton
+  integer,optional,intent(in)::diagnostics_unit
   type(b2_surface_result_t)::base,plus,minus,candidate
   type(root_water_uptake_request_t)::probe
   type(root_water_uptake_flux_result_t)::probe_flux
@@ -492,6 +493,12 @@ contains
     y=base;call failed(1);return
    endif
    norm=maxval(abs(base%residual))
+   if(present(diagnostics_unit))then
+    write(diagnostics_unit,*)'SURFACE_NEWTON_X',it,x
+    write(diagnostics_unit,*)'SURFACE_NEWTON_RESIDUAL',it,base%residual
+    write(diagnostics_unit,*)'SURFACE_NEWTON_FLUX',it,base%mean_wet_fraction,base%interception_mm, &
+     base%dew_mm,base%soil_mm,base%transpiration_mm,base%transfer%ra,base%transfer%rb,base%transfer%rf
+   endif
    if(norm<1d-5)then
     if(minval(x(1:4))<0.and..not.(r%ground_phase_active.or.r%canopy_phase_active))then
      y%status=B2_ENERGY_DOMAIN;return
@@ -525,6 +532,11 @@ contains
     a(:,j)=(plus%residual-minus%residual)/2d-4
    enddo
    a(:,6)=-base%residual
+   if(present(diagnostics_unit))then
+    do k=1,5
+     write(diagnostics_unit,*)'SURFACE_NEWTON_JACOBIAN_ROW',it,k,a(k,:)
+    enddo
+   endif
    do k=1,5
     m=k-1+maxloc(abs(a(k:5,k)),dim=1);tmp=a(k,:);a(k,:)=a(m,:);a(m,:)=tmp
     pivot=a(k,k)
@@ -540,6 +552,7 @@ contains
     delta(k)=a(k,6)-sum(a(k,k+1:5)*delta(k+1:5))
    enddo
    where(fixed)delta=0
+   if(present(diagnostics_unit))write(diagnostics_unit,*)'SURFACE_NEWTON_STEP',it,delta
    scale=1
    do back=1,20
     xp=x+scale*delta
