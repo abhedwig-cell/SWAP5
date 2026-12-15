@@ -45,6 +45,16 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_changed_normal_builder_implementation(self):
+        self.now['app/hybrid_water/daily_host.py']=s.entry(b'changed process owner')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
+    def test_changed_public_interface_selection(self):
+        self.now['tools/solute/run_water.py']=s.entry(b'changed public interface selection')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
     def test_archive_byte_view_policy_changed(self):
         self.now[s.PREFIX + '.gitattributes'] = s.entry(b'*.zip text\n')
         with self.assertRaises(AssertionError):

@@ -1,6 +1,6 @@
 {
   "base": "d56aaaaf513f9dc060477ff4697043370e2e30f0",
-  "implementation": "64c5793f3f3def79ffeda2ad9a84b064ae82b9b5",
+  "implementation": "d8ba8b769aaa32e5464083cbe703e09571fae150",
   "files": {
     "app/hybrid_water/daily_host.py": {
       "old_sha256": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9",
@@ -69,9 +69,56 @@
           "new": "    from original_typed_build import validate_application as validate_typed_original_application\n    validate_typed_original_application(bundle,reference,project,identity.get('original_typed_interface'))\n"
         }
       ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "cb1755e677e6dc962e3e0750ebef68344a04ac9294f8b96c5f2916364bd325a1",
+      "new_sha256": "452202163647476d45cb911262d97050e21933e61d9c99aebe528fe6e66ac7e4",
+      "inverse_splices": [
+        {
+          "old_start": 208,
+          "old_end": 208,
+          "new_start": 208,
+          "new_end": 212,
+          "old": "",
+          "new": "    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1',),\n                        help='Explicit shared Task2 interface for the bounded original-project receipt profile')\n    parser.add_argument('--reuse-record',type=Path,\n                        help='Verified typed module build record; requires an explicit typed interface build')\n"
+        },
+        {
+          "old_start": 242,
+          "old_end": 243,
+          "new_start": 246,
+          "new_end": 247,
+          "old": "                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt))):\n",
+          "new": "                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt,args.experimental_hydraulic_interface,args.reuse_record))):\n"
+        },
+        {
+          "old_start": 253,
+          "old_end": 253,
+          "new_start": 257,
+          "new_end": 261,
+          "old": "",
+          "new": "    if args.experimental_hydraulic_interface is not None and not (experimental and args.original_output):\n        parser.error('--experimental-hydraulic-interface requires an explicit original-output project')\n    if args.reuse_record is not None and (args.experimental_hydraulic_interface is None or args.build_bundle is not None):\n        parser.error('--reuse-record requires a new explicit typed interface build')\n"
+        },
+        {
+          "old_start": 358,
+          "old_end": 358,
+          "new_start": 366,
+          "new_end": 369,
+          "old": "",
+          "new": "            if (args.experimental_hydraulic_interface is not None and\n                    meta['identity'].get('original_typed_interface',{}).get('interface')!=args.experimental_hydraulic_interface):\n                raise ValueError('Requested hydraulic interface differs from the verified build')\n"
+        },
+        {
+          "old_start": 380,
+          "old_end": 381,
+          "new_start": 391,
+          "new_end": 393,
+          "old": "            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt)\n",
+          "new": "            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt,\n            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)\n"
+        }
+      ]
     }
   },
   "qualification_by_this_inverse": false,
   "actual_default_O0_O2_emitted_sources_and_flags_literal": "DEFAULT_PUBLIC_SOURCE_O0/O2_COMPARISON.json",
-  "actual_new_public35_and_own_cold": "NORMAL_PUBLIC_TYPED_O0/O2_RAW.json"
+  "actual_new_public35_and_own_cold": "NORMAL_PUBLIC_TYPED_O0/O2_RAW.json",
+  "explicit_CLI_new_build_and_own_cold": "arch-mod05-normal-cli-O2"
 }

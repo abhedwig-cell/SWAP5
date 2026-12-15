@@ -10,8 +10,8 @@ R = Path(__file__).resolve().parents[2]
 BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
 IMPLEMENTATION = '0155d659b9a'
 INTERFACE_IMPLEMENTATION = '1a5e331ad95a9fd2d9bd5925719dc0805852c2e0'
-PUBLIC_BUILD_IMPLEMENTATION = '64c5793f3f3def79ffeda2ad9a84b064ae82b9b5'
-PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py'}
+PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
+PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
     'src/legacy/b1_10_port/headcalc.f90',
