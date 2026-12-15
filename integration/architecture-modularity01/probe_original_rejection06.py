@@ -21,6 +21,7 @@ def main():
     p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--candidate-headcalc',action='store_true')
     a=p.parse_args();base=a.bundle.resolve();out=a.output.resolve();out.mkdir(exist_ok=True)
     provider=a.cache.resolve()/'provider';meta=json.loads((base/'BUILD.json').read_text());identity=meta['identity']
     record=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R).decode().strip(),
@@ -39,7 +40,19 @@ def main():
     from daily_coupling import validate_bundle
     project=load(a.cache/'independent-water',original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',
         tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
-    validate_bundle(base,provider,project)
+    if not a.candidate_headcalc:
+        validate_bundle(base,provider,project)
+    else:
+        # Explicit changed-source experiment, never an old public BUILD reuse.
+        # The complete unchanged baseline was already validated by the first
+        # causal actor; authenticate all source identities against retained Git.
+        component=identity['original_typed_interface']
+        changed={path for path,digest in component['typed_source_files'].items() if H(R/path)!=digest}
+        assert changed=={'src/legacy/b1_10_port/headcalc.f90'}
+        for path,digest in component['typed_source_files'].items():
+            old=subprocess.check_output(['git','show','1a5e331ad95a9fd2d9bd5925719dc0805852c2e0:'+path],cwd=R)
+            assert digest in (hashlib.sha256(old).hexdigest(),hashlib.sha256(old.replace(b'\n',b'\r\n')).hexdigest())
+        record['changed_source_experiment_not_old_public_validation']=True
     save()
     source=(R/'app/hybrid_water/original_trial_receipt.f90').read_text()
     anchor='  private\n';assert source.count(anchor)==1
@@ -88,6 +101,13 @@ def main():
     generated={p.name:p for p in base.glob('*.o')}
     generated['original_trial_receipt.o']=out/'original_trial_receipt.o'
     native=[Path(row['object']) for row in json.loads((base/'typed-soil-water/ORIGINAL_TYPED_CLOSURE.json').read_text())['events']]
+    if a.candidate_headcalc:
+        flags0=[v for v in typed['typed_flags'] if not v.startswith(('-I','-J'))]
+        candidate=out/'candidate-headcalc.o'
+        q=run([fc,*flags0,*includes,'-J'+str(out),'-c',R/'src/legacy/b1_10_port/headcalc.f90','-o',candidate],'compile_candidate_headcalc')
+        assert q.returncode==0,q.stderr.decode(errors='replace')[-2000:]
+        native=[candidate if p.name.endswith('-headcalc.o') else p for p in native]
+        record['candidate_HeadCalc_sha256']=H(R/'src/legacy/b1_10_port/headcalc.f90')
     original=[p for p in sorted((provider/'build/swap-obj').glob('*.o')) if p.name not in generated and p.name!='headcalc.o']
     objects=[*original,*generated.values(),*native]
     assert len(set(map(str,objects)))==len(objects)

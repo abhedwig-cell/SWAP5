@@ -80,6 +80,13 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    type(physical_trial_receipt_t) :: candidate_receipt
    real(8), allocatable :: receipt_root_rate(:)
    logical :: receipt_active, receipt_refused
+   ! The compatibility callbacks temporarily publish their candidate into the
+   ! original modules. A selected physical receipt may reject after that call.
+   ! Keep the existing binding's entry image separate from that candidate.
+   type(reference_richards_state_binding_t) :: legacy_receipt_origin
+   type(a23bu_solver_history_t) :: legacy_receipt_history
+   real(8) :: legacy_receipt_surface_rates(3)
+   logical :: legacy_receipt_origin_ready
    integer :: receipt_polish_remaining
    ! Optional diagnostic of the final converged HeadCalc evaluation only.
    ! This is not yet an admitted transaction receipt.
@@ -144,6 +151,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !---------------------------------------------------------------------
 
    legacy_state_binding = .not. present(state_binding)
+   legacy_receipt_origin_ready = .false.
    typed_bottom_invalid=.false.
    consistent_provider_conductivity=.false.
    typed_bottom_conductance=0.0d0
@@ -318,6 +326,12 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       return
    end if
    receipt_active = associated(receipt_context%physical_trial_receipt)
+   if (legacy_state_binding .and. receipt_active) then
+      legacy_receipt_origin = state
+      legacy_receipt_history = hist
+      legacy_receipt_surface_rates = [epd,reva,runon]
+      legacy_receipt_origin_ready = .true.
+   end if
    receipt_polish_remaining = receipt_numerical%physical_trial_receipt_polish_iterations
    ! Inactive optional physics must not allocate or initialize node arrays.
    ! Active providers retain their original call-local zeroed workspace.
@@ -980,7 +994,11 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       ctx%control%request_dt_reduction = .TRUE.
       ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1
 
-      if (legacy_state_binding) call publish_legacy_state(state)
+      if (legacy_receipt_origin_ready) then
+         call restore_rejected_legacy_receipt_origin()
+      else if (legacy_state_binding) then
+         call publish_legacy_state(state)
+      end if
 
       return
    else if (macropore_exchange_retry_available()) then
@@ -1039,10 +1057,28 @@ end subroutine resolve_final_bottom_candidate
 subroutine refuse_physical_trial_receipt()
    ! Numerical refusal only: never publish the candidate physical state.
    receipt_refused = .true.
+   call restore_rejected_legacy_receipt_origin()
    state%fldecdt = .true.
    ctx%control%request_dt_reduction = .true.
    if (legacy_state_binding) fldecdt = .true.
 end subroutine refuse_physical_trial_receipt
+
+subroutine restore_rejected_legacy_receipt_origin()
+   ! Default historical execution is unchanged. For the selected receipt path,
+   ! restore all fields of the existing legacy binding, its surface-rate outputs
+   ! and accepted solver history before returning the numerical retry signal.
+   ! Worker scratch/diagnostics remain trial-local. This does not claim rollback
+   ! of additional root/macro processes outside the qualified fixed-K profile.
+   if (.not. legacy_receipt_origin_ready) return
+   state = legacy_receipt_origin
+   call publish_legacy_state(state)
+   epd = legacy_receipt_surface_rates(1)
+   reva = legacy_receipt_surface_rates(2)
+   runon = legacy_receipt_surface_rates(3)
+   hist = legacy_receipt_history
+   state%fldecdt = .true.
+   fldecdt = .true.
+end subroutine restore_rejected_legacy_receipt_origin
 
 subroutine evaluate_physical_trial_observation()
    type(soil_water_top_boundary_result_t) :: observed_top
