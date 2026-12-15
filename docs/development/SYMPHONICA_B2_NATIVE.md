@@ -11,8 +11,9 @@ This document records the first warm, prescribed-resistance composition. Its
 "Deliberate limits" below describe that original route, which remains available;
 they do not describe all subsequent opt-in B2 modules. Current atmospheric and
 phase interfaces are specified in [SYMPHONICA_B2_TRANSFER.md](SYMPHONICA_B2_TRANSFER.md),
-the seasonal [contract](../../integration/symphonica-b2-seasonal/CONTRACT.md), and
-the native [winter interface](../../tests/b2-native/WINTER_INTERFACE.md).
+the seasonal contract at source path
+`integration/symphonica-b2-seasonal/CONTRACT.md`, and the native winter interface
+at source path `tests/b2-native/WINTER_INTERFACE.md`.
 
 The newer route has native shared material calorics, dynamic RSL/stability
 exchange, phase canopy and snow/pond pools, E08/PG62 heat, bounded frozen pore
