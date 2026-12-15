@@ -155,7 +155,7 @@ program b2_native
  read(forcing_unit,'(a)',iostat=ios)magic
  if(ios/=0.or.trim(magic)/='SWAP5_B2_CALORIC_FORCING_V1')error stop 'forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,EIC_mm,dew_mm,soil_mm,potential_transpiration_mm,transpiration_mm,storage_mm,Rn_W_m2,H_W_m2,LE_W_m2,G_W_m2,vapor_enthalpy_air_W_m2,water_residual_mm,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,top_flux_cm_day,bottom_flux_cm_day,canopy_T_C,soil_skin_T_C,dry_leaf_T_C,iterations,retries,Tnode_C,node_q_kg_kg,ra_s_m,rb_s_m,rf_s_m,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,boesten_SPEV_cm,boesten_SAEV_cm,root_endpoint_mismatch_mm,heat_interface_mismatch_W_m2,root_enthalpy_mismatch_W_m2,top_liquid_mismatch_W_m2,top_liquid_W_m2,root_liquid_W_m2,mean_wet_fraction,air_C,air_q_kg_kg,pressure_Pa,air_density_kg_m3,top_gas_energy_J_m2,bottom_gas_energy_J_m2,root_replacement_gas_J_m2,rain_T_C,canopy_capacity_mm,cover,LAI,wind_m_s,zref_m,canopy_height_m,BLH_m'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,EIC_mm,dew_mm,soil_mm,potential_transpiration_mm,transpiration_mm,storage_mm,Rn_W_m2,H_W_m2,LE_W_m2,G_W_m2,vapor_enthalpy_air_W_m2,water_residual_mm,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,top_flux_cm_day,bottom_flux_cm_day,canopy_T_C,soil_skin_T_C,dry_leaf_T_C,iterations,retries,Tnode_C,node_q_kg_kg,ra_s_m,rb_s_m,rf_s_m,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,boesten_SPEV_cm,boesten_SAEV_cm,root_endpoint_mismatch_mm,heat_interface_mismatch_W_m2,root_enthalpy_mismatch_W_m2,top_liquid_mismatch_W_m2,top_liquid_W_m2,root_liquid_W_m2,mean_wet_fraction,air_C,air_q_kg_kg,pressure_Pa,air_density_kg_m3,top_gas_energy_J_m2,bottom_gas_energy_J_m2,root_replacement_gas_J_m2,rain_T_C,canopy_capacity_mm,cover,LAI,wind_m_s,zref_m,canopy_height_m,BLH_m,rain_enthalpy_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,gas_external_J_m2'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
  write(profiles,'(a)')'time_seconds,node,H_cm,theta,T_C,root_sink_cm_day'
  ! Initial accepted profile and caloric parameters make stock0 independently auditable.
@@ -164,7 +164,7 @@ program b2_native
    state%water%water_content(i),state%soil_temperature_c(i),0d0
  enddo
  open(newunit=parameter_unit,file=trim(out)//'/parameters.csv',status='new',action='write')
- write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_Cp_J_cm3_K,liquid_Cp_J_cm3_K,gas_Cp_J_cm3_K,sand,silt,clay,organic'
+ write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_cp_J_cm3_K,liquid_cp_J_cm3_K,gas_cp_J_cm3_K,sand,silt,clay,organic'
  do i=1,n
   write(parameter_unit,'(i0,9(",",es24.16))')i,geometry%dz(i),heat%material(i)%theta_sat, &
    heat%material(i)%solid_heat_capacity_j_cm3_k,heat%material(i)%liquid_heat_capacity_j_cm3_k, &
@@ -242,14 +242,15 @@ program b2_native
    component_le=(B2_LATENT_REF+(B2_VAPOR_CP-B2_LIQUID_CP)*result%surface%temperature(1:3))* &
     [result%surface%interception_mm-result%surface%dew_mm,result%surface%transpiration_mm,result%surface%soil_mm]/seconds
    root_gas_j_m2=sum(result%surface%root_sink_cm_day*request%step_duration)*cg*atmosphere%air_c*1d4
-   write(ledger,'(38(",",es24.16))')result%surface%temperature(4),result%surface%node_q, &
+   write(ledger,'(42(",",es24.16))')result%surface%temperature(4),result%surface%node_q, &
     atmosphere%ra,atmosphere%rb,atmosphere%rf,result%surface%component_rn_w_m2,result%surface%component_h_w_m2, &
     component_le,state%boesten%spev,state%boesten%saev,result%root_endpoint_mismatch_mm, &
     result%heat_interface_residual_w_m2,result%root_enthalpy_mismatch_w_m2,result%top_liquid_mismatch_w_m2, &
     result%surface%top_liquid_w_m2,result%surface%root_liquid_w_m2,result%surface%mean_wet_fraction, &
     atmosphere%air_c,atmosphere%air_q,atmosphere%pressure_pa,atmosphere%air_density, &
     result%heat%gas_energy(1)*1d4,result%heat%gas_energy(n+1)*1d4,root_gas_j_m2, &
-    rain_t,atmosphere%canopy_capacity_mm,cover,lai,wind,zref,height,blh
+    rain_t,atmosphere%canopy_capacity_mm,cover,lai,wind,zref,height,blh, &
+    result%rain_enthalpy_j_m2,result%bottom_conduction_j_m2,result%bottom_liquid_j_m2,result%gas_external_j_m2
    do i=1,n
     write(profiles,'(es24.16,",",i0,4(",",es24.16))')state%time_seconds,i,state%water%pressure_head(i), &
      state%water%water_content(i),state%soil_temperature_c(i),result%surface%root_sink_cm_day(i)

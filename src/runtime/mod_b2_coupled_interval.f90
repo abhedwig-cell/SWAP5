@@ -27,6 +27,7 @@ module mod_b2_coupled_interval
   real(real64)::full_water_residual_mm=0
   logical::whole_caloric_available=.false.
   real(real64)::whole_caloric_residual_j_m2=0,whole_storage_change_j_m2=0,whole_external_j_m2=0
+  real(real64)::gas_external_j_m2=0,bottom_conduction_j_m2=0,bottom_liquid_j_m2=0,rain_enthalpy_j_m2=0
   real(real64)::root_enthalpy_mismatch_w_m2=0,top_liquid_mismatch_w_m2=0
  end type
  public::trial_b2_coupled_interval
@@ -217,6 +218,10 @@ contains
        +hr%material(i)%gas_heat_capacity_j_cm3_k*(hr%material(i)%theta_sat-hr%water0(i)))*hr%temperature0(i))
     enddo
     whole_residual=storage_j-external_j
+    result%gas_external_j_m2=gas_external_j
+    result%bottom_conduction_j_m2=heat%conductive_energy(n+1)*1d4
+    result%bottom_liquid_j_m2=heat%water_energy(n+1)*1d4
+    result%rain_enthalpy_j_m2=atmosphere%rain_mm*B2_LIQUID_CP*atmosphere%rain_temperature_c
    endif
    if(flux_error<1d-8.and.heat_error<1d-4.and.donor_error<1d-5.and.liquid_error<1d-5 &
       .and.abs(whole_residual)<max(.01d0,seconds*1d-4))then
