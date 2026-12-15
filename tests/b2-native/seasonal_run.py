@@ -61,6 +61,8 @@ def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90'
   target=Path(native_args[2])/'NATIVE_RUN.json'
   if target.exists():raise RuntimeError('Refusing to overwrite run receipt')
   target.write_text(json.dumps(receipt,indent=2))
+  shutil.copyfile(stdout_path,target.parent/'native_stdout.txt')
+  shutil.copyfile(stderr_path,target.parent/'native_stderr.txt')
  print(json.dumps(dict(receipt=str(receipt_path),returncode=returncode,compile_s=compile_s,native_s=receipt['native_s'],source_image=image,
   stdout_tail=receipt['stdout'][-1500:],stderr_tail=receipt['stderr'][-500:]),indent=2))
  return receipt

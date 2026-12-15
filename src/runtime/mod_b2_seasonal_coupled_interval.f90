@@ -12,6 +12,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_frozen_liquid_hydraulics75
  use mod_b2_frozen_pore_hydraulics
  use mod_b2_shared_surface_energy
+ use mod_b2_surface_newton_trace,only:trace_b2_shared_surface_request
  use mod_b2_surface_phase_pool
  use mod_b2_phase_canopy
  use mod_b2_canopy_interval
@@ -327,6 +328,7 @@ contains
     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_SURFACE_FAILURE',surface%status, &
      ground_t,canopy_t,qg,qc,evg,ew,surface%solver_reason,surface%solver_iterations, &
      surface%solver_last_x,surface%solver_last_residual,surface%solver_last_step,surface%solver_last_candidate
+    if(present(diagnostics_unit))call trace_b2_shared_surface_request(ar,diagnostics_unit)
     return
    endif
    old_root=maxval(abs(sink-surface%root_sink_cm_day))*dt*10
