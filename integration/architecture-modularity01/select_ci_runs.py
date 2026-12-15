@@ -21,8 +21,8 @@ def main():
     p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04'),default='codex/architecture-closure02')
-    p.add_argument('--owned-open-pr',type=int,choices=(2120,))
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05'),default='codex/architecture-closure02')
+    p.add_argument('--owned-open-pr',type=int,choices=(2120,2121))
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -41,7 +41,7 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        assert branch=='codex/architecture-candidate-receipt04' and a.event=='pull_request'
+        assert branch=={2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05'}[a.owned_open_pr] and a.event=='pull_request'
         assert a.owned_pr is None and a.aggregate_pr is None
         _, opened=request('pulls/'+str(a.owned_open_pr))
         assert opened['state']=='open' and opened['head']['ref']==branch and opened['head']['sha']==a.head
