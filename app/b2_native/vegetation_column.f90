@@ -304,6 +304,13 @@ program b2_vegetation_column
   write(*,*)'VEGETATION_NATIVE_RESTART_OR_INIT_STATUS',status
   error stop 'native vegetation physical kernel initialization rejected'
  endif
+ open(newunit=parameter_unit,file=trim(out)//'/initial_phase_state.csv',status='new',action='write')
+ write(parameter_unit,'(a)')'time_seconds,ground_liquid_mm,ground_ice_mm,ground_T_C,ground_snow_ice_mm,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,canopy_snow_ice_mm'
+ write(parameter_unit,'(*(g0,:,","))')state%time_seconds,winter%surface%water%liquid,winter%surface%water%ice, &
+  winter%surface%water%temperature,winter%surface%snow_ice,canopy_checkpoint%surface%water%liquid, &
+  canopy_checkpoint%surface%water%ice,canopy_checkpoint%surface%water%temperature,canopy_checkpoint%surface%snow_ice
+ close(parameter_unit)
+
  prepared_day=0
  open(newunit=crop_log,file=trim(out)//'/crop_daily.csv',status='new',action='write')
  write(crop_log,'(a)')'day_index,crop_state_available,DVS,root_biomass_kg_ha,leaf_biomass_kg_ha,stem_biomass_kg_ha,storage_biomass_kg_ha,PGASS_available,GASS_available,physiology_disabled,native_PGASS_kgCH2O_ha_day,native_GASS_kgCH2O_ha_day,TPOT_cm,TACT_cm,deepest_root_O2_factor_daymean,rootzone_drought_factor_daymean,drought_loss_cm,O2_loss_cm,frost_loss_cm'
@@ -312,7 +319,7 @@ program b2_vegetation_column
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_VEGETATION_FORCING_V1')error stop 'vegetation forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction,pressure_Pa,air_q_kg_kg,air_density_kg_m3,rain_T_C,canopy_capacity_mm'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
  write(profiles,'(a)')'time_seconds,node,H_liquid_cm,theta_total,theta_liquid,theta_ice,T_C,root_sink_cm_day'
  call write_profile(.true.)
@@ -348,7 +355,8 @@ program b2_vegetation_column
   atmosphere%air_c=air;atmosphere%air_q=q;atmosphere%pressure_pa=pressure
   atmosphere%air_density=pressure/(287.05d0*(air+273.15d0)*(1+.609133d0*q))
   atmosphere%sw_down=sw;atmosphere%lw_down=lw;atmosphere%cover=cover;atmosphere%lai=lai
-  atmosphere%canopy_capacity_mm=cap_lai*lai;atmosphere%rain_temperature_c=rain_t
+  ! The selected original crop packet owns interception capacity.
+  atmosphere%rain_temperature_c=rain_t
   atmosphere%dynamic_transfer=.true.
   atmosphere%transfer_parameters%canopy_active=lai>0
   atmosphere%transfer_parameters%height_m=height;atmosphere%transfer_parameters%reference_height_m=zref
@@ -392,7 +400,7 @@ program b2_vegetation_column
    call stage_b2_winter_candidate(canopy_checkpoint,stageheat,result%canopy%phase,seconds,next_canopy,status)
    if(status/=0)error stop 'canopy seasonal stage'
    ! All three candidates validated before any accepted component is changed.
-   call commit_b2_seasonal_kernel_candidate(physical_kernel,candidate,next_canopy,result,atmosphere,step_snow,physical_before,status)
+   call commit_b2_seasonal_kernel_candidate(physical_kernel,candidate,next_canopy,result,atmosphere,step_snow,physical_before,status,numerical_mode)
    if(status/=0)error stop 'native kernel refused seasonal candidate'
    call vegetation%admit_interval(physical_before,physical_kernel,result%surface,seconds,status)
    if(status/=0)error stop 'native crop refused actual accepted physical interval'
@@ -415,7 +423,8 @@ program b2_vegetation_column
     result%rain_enthalpy_j_m2,result%snow_enthalpy_j_m2,result%runoff_enthalpy_j_m2, &
     result%surface%potential_transpiration_mm,result%surface%le,actual_g_w_m2,result%surface%component_rn_w_m2, &
     result%surface%component_h_w_m2,result%surface%component_le_w_m2,height,lai,cover,blh,wind,zref, &
-    result%surface%temperature(2),result%surface%temperature(3),result%surface%mean_wet_fraction
+    result%surface%temperature(2),result%surface%temperature(3),result%surface%mean_wet_fraction, &
+    pressure,q,atmosphere%air_density,rain_t,atmosphere%canopy_capacity_mm
    call write_profile(.false.)
    if(abs(state%time_seconds/86400d0-real(nint(state%time_seconds/86400d0),real64))<1d-10)then
     call vegetation%finish_active_day(status)

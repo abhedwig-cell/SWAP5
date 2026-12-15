@@ -13,7 +13,7 @@ module mod_b2_kernel_state_adapter
  use mod_linear_mixture_sensible_storage,only:linear_mixture_sensible_storage_parameters_t
  use mod_crop_b111_pressure_head_average,only:compute_b111_pressure_head_average,CROP_HAVG_OK
  use mod_b2_winter_state
- use mod_b2_seasonal_coupled_interval,only:b2_seasonal_result_t
+ use mod_b2_seasonal_coupled_interval,only:b2_seasonal_result_t,b2_seasonal_numerics_t,bind_b2_seasonal_numerics
  use mod_pure_water_phase31,only:PW31_FUSION,PW31_LIQUID_CP
  implicit none
  private
@@ -36,6 +36,7 @@ module mod_b2_kernel_state_adapter
   type(b2_seasonal_result_t),allocatable::seasonal
   type(b2_winter_state_t),allocatable::next_canopy
   real(real64)::snow_mm=0
+  real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
  end type
  type,extends(kernel_model_t)::b2_publication_model_t
   type(b2_publication_forcing_t)::forcing
@@ -133,7 +134,7 @@ contains
   call committed%initialize(lineage_id,physical,ok,initial_time=initial_day)
   if(ok)status=0
  end subroutine
- subroutine commit_b2_seasonal_kernel_candidate(committed,staged,next_canopy,result,atmosphere,snow_mm,before,status)
+ subroutine commit_b2_seasonal_kernel_candidate(committed,staged,next_canopy,result,atmosphere,snow_mm,before,status,numerical_mode)
   type(kernel_committed_state_t),intent(inout)::committed
   type(b2_interval_state_t),intent(in)::staged
   type(b2_winter_state_t),intent(in)::next_canopy
@@ -142,6 +143,8 @@ contains
   real(real64),intent(in)::snow_mm
   type(kernel_checkpoint_t),intent(out)::before
   integer,intent(out)::status
+  character(*),optional,intent(in)::numerical_mode
+  type(b2_seasonal_numerics_t)::numerical
   type(b2_publication_model_t),target::model
   type(b2_publication_parameters_t)::parameters
   type(b2_publication_forcing_t)::forcing
@@ -154,6 +157,12 @@ contains
   logical::ok
   class(transaction_state_t),allocatable::physical
   status=1
+  if(present(numerical_mode))then
+   call bind_b2_seasonal_numerics(numerical_mode,numerical,status)
+   if(status/=0)return
+   status=1
+  endif
+  forcing%whole_energy_abs_j=numerical%whole_energy_abs_j;forcing%whole_energy_w=numerical%whole_energy_w
   call committed%capture_checkpoint(before,ok);if(.not.ok)return
   call committed%current_time(t0,ok);if(.not.ok)return
   if(.not.ieee_is_finite(atmosphere%seconds).or.atmosphere%seconds<=0)return
@@ -361,7 +370,7 @@ contains
    if(.not.all(ieee_is_finite([f%snow_mm,a%rain_mm,r%water_residual_mm,r%whole_enthalpy_residual_j_m2, &
     r%whole_external_j_m2,r%water%bottom_flux,r%ground%runoff])))return
    if(min(f%snow_mm,a%rain_mm,r%ground%runoff)<0)return
-   if(abs(r%water_residual_mm)>1d-7.or.abs(r%whole_enthalpy_residual_j_m2)>max(.02d0,seconds*1d-4))return
+   if(abs(r%water_residual_mm)>1d-7.or.abs(r%whole_enthalpy_residual_j_m2)>max(f%whole_energy_abs_j,seconds*f%whole_energy_w))return
    next=state
    call accept_b2_interval_candidate(next%value,f%candidate,state%value%accepted_steps,s);if(s/=0)return
    call accept_b2_winter_candidate(r%winter_candidate,next%winter,s);if(s/=0)return
@@ -387,7 +396,7 @@ contains
    if(abs(seasonal_water_stock(next)-seasonal_water_stock(state)-external)>1d-7)return
    energy_change=seasonal_caloric_stock(next)-seasonal_caloric_stock(state)
    if(.not.ieee_is_finite(energy_change))return
-   if(abs(energy_change-r%whole_external_j_m2)>max(.02d0,seconds*1d-4))return
+   if(abs(energy_change-r%whole_external_j_m2)>max(f%whole_energy_abs_j,seconds*f%whole_energy_w))return
    outcome%mass_in=a%rain_mm+f%snow_mm+r%surface%dew_mm+max(0d0,bottom_mm)+max(0d0,-r%surface%soil_mm)
    outcome%mass_out=r%surface%interception_mm+root_mm+r%ground%runoff+max(0d0,-bottom_mm)+max(0d0,r%surface%soil_mm)
    if(min(outcome%mass_in,outcome%mass_out)<0)return

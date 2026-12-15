@@ -112,6 +112,8 @@ program vegetation_contract
   if(any(d_reference%oxygen_factor/=d_prepared%oxygen_factor))error stop 63
   if(d_reference%drought_loss/=d_prepared%drought_loss.or.d_reference%oxygen_loss/=d_prepared%oxygen_loss)error stop 64
  enddo
+ if(maxval(d_reference%oxygen_factor)<=0.or.f2%actual_uptake_total<=0)error stop 67
+ print *, 'PREPARED_AEROBIC_FACTOR_AND_UPTAKE',d_reference%oxygen_factor,f2%actual_uptake_total
  call evaluate_b2_vegetation_roots(c,h,t,.3d0,f2,s,environment=unprepared)
  if(s/=B2_ROOT_INVALID.or.allocated(f2%root_extraction_sink))error stop 65
  h%pressure_head(1)=-101
