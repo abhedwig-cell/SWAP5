@@ -68,8 +68,10 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     pattern=r'(?mi)^([ \t]*)call[ \t]+headcalc[ \t]*(?:\(\))?[ \t]*$'
     assert len(re.findall(pattern,text))==1,'Unknown original SoilWater service entry'
     text=re.sub(pattern,r'\1call run_original_task2_with_receipt()',text)
-    marker='module MOD_SoilWater\n';assert text.count(marker)==1
-    text=text.replace(marker,marker+'  use original_trial_receipt, only: run_original_task2_with_receipt\n',1)
+    headers=list(re.finditer(r'(?mi)^module[ \t]+MOD_SoilWater[ \t]*\n',text))
+    assert len(headers)==1,'Unknown original SoilWater module header'
+    end=headers[0].end()
+    text=text[:end]+'  use original_trial_receipt, only: run_original_task2_with_receipt\n'+text[end:]
     soil.write_text(text,encoding='cp1252')
     if 'soilwater' not in patched:patched.append('soilwater')
     assert 'headcalc' in patched,'Expected replaced original hydraulic object'
