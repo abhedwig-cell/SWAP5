@@ -20,6 +20,12 @@ ice `0.0014940207335678692` and tracer `0.0014940207335678694` mm before the fix
 range of native vapor demands; native E13 still admits every thermal trial.
 Neither total phase water nor an admission budget is clipped or relaxed.
 
+An absent canopy returns an explicitly evaluated empty native E13 ledger. Its
+admissibility must propagate into the nested phase-component produced flag,
+so all three native components stage before acceptance. The `bare-vegetation`
+probe checks actual Richards/heat coupling, empty canopy staging and discarded
+repeat under the existing budget profile. No artificial canopy reservoir is used.
+
 The seasonal composition is `mod_b2_seasonal_coupled_interval`; actual standalone
 application entry point is `app/b2_native/seasonal_main.f90`. It uses real
 HeadCalc through explicit providers and the native link ABI, without test stubs.

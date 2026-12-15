@@ -178,7 +178,8 @@ contains
     result%ground%produced=.true.;result%ground%status=0
     call initialize_b2_pool_caloric(result%ground%caloric,parameters%pool)
     call evaluate_phase_energy13(result%ground%caloric,result%ground%ledger)
-    result%canopy%produced=.true.;result%canopy%phase%produced=.true.
+    result%canopy%produced=.true.;result%canopy%status=0
+    result%canopy%phase%produced=.true.;result%canopy%phase%status=B2_POOL_OK
     result%canopy%phase%candidate%water%liquid=result%surface%storage_end_mm
     result%canopy%phase%candidate%water%temperature=result%surface%canopy_water_temperature1_c
     stageheat%produced=.true.;stageheat%liquid_theta=result%heat%liquid_theta;stageheat%ice_theta=result%heat%ice_theta
@@ -247,9 +248,14 @@ contains
    call trial_b2_phase_canopy(parameters%pool,canopy_base,ar%canopy_capacity_mm, &
     ar%cover*ar%rain_mm,ar%cover*snow_mm,ar%rain_temperature_c,snow_c,node_donor_c,ew,qc,canopy)
    if(ar%canopy_capacity_mm<=0)then
-    canopy=b2_phase_canopy_result_t();canopy%produced=.true.
+    canopy=b2_phase_canopy_result_t()
     call initialize_b2_pool_caloric(canopy%phase%caloric,parameters%pool)
     call evaluate_phase_energy13(canopy%phase%caloric,canopy%phase%ledger)
+    canopy%phase%produced=canopy%phase%ledger%admissible
+    canopy%produced=canopy%phase%produced
+    if(canopy%produced)then
+     canopy%phase%status=B2_POOL_OK;canopy%status=0
+    endif
    endif
    if(.not.canopy%produced)then
     result%status=6;result%canopy=canopy;return

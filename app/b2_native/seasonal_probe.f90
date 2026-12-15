@@ -37,7 +37,7 @@ program seasonal_probe
  type(soil_energy08_request_t)::heat_base
  type(b2_seasonal_result_t)::result,again
  type(b2_seasonal_parameters_t)::season
- type(b2_winter_state_t)::winter
+ type(b2_winter_state_t)::winter,canopy_base_state,canopy_staged
  type(b2_phase_pool_state_t)::canopy0
  type(soil_energy08_request_t)::seed_request
  type(b2_winter_heat_result_t)::seed
@@ -119,12 +119,24 @@ program seasonal_probe
   winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
  endif
+ if(trim(arg)=='bare-vegetation')then
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
+  atmosphere%cover=0;atmosphere%lai=0;atmosphere%canopy_capacity_mm=0;atmosphere%storage_mm=0
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  if(status/=0)error stop 'native budget binding'
+ endif
+ atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
  result%heat%status,result%ground%status,result%canopy%status,result%surface%status
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
+ ! Every returned component must stage, including absent canopy's empty E13.
+ canopy_base_state=winter;canopy_base_state%surface=canopy0
+ seed%produced=result%heat%produced;seed%liquid_theta=result%heat%liquid_theta;seed%ice_theta=result%heat%ice_theta
+ call stage_b2_winter_candidate(canopy_base_state,seed,result%canopy%phase,seconds,canopy_staged,status)
+ if(status/=B2_WS_OK)error stop 'native canopy component did not stage'
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,again)
  if(.not.again%produced)error stop 'discarded seasonal retry'
