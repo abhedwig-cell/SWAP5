@@ -1,6 +1,8 @@
 """Freeze production-only source bytes before building the vegetation column."""
-import argparse,hashlib,importlib.util,json,re,shutil,subprocess,time,zipfile
+import argparse,hashlib,importlib.util,json,re,shutil,subprocess,time,zipfile,os,sys
 from pathlib import Path
+# Child Python selectors must inherit the same external-storage hygiene.
+os.environ['PYTHONDONTWRITEBYTECODE']='1';sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[2]
 def preserve_prior_image(out):
  """Keep exact prior runtime bytes BEFORE any frozen source/executable overwrite.
