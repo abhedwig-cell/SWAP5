@@ -48,5 +48,30 @@ program clear_surface_driver
  if(.not.root%produced.or.root%condensate_air_mm/=0)error stop 'bare clear certified root'
  if(maxval(abs(root%residual))>=1d-5.or.root%transpiration_mm/=0.or.root%interception_mm/=0) &
   error stop 'bare original native gates'
+ ! Actual Jan9 Bratislava atmospheric boundary. One inactive native root cell
+ ! isolates the numerical surface (not the original full soil/crop trajectory).
+ r%seconds=3600;r%air_c=-5.9794808295930579d0;r%air_q=.0017267251387238503d0
+ r%pressure_pa=100877.4375d0;r%air_density=1.3139880118273992d0
+ r%lw_down=210.93927083333332d0;r%sw_down=0
+ r%cover=.28387460881418047d0;r%lai=.742d0;r%storage_mm=.006943921026130043d0
+ r%canopy_capacity_mm=.21072800000000003d0;r%stomatal=151.65452830188676d0
+ r%ground_temperature_c=-2.9181836509621757d0;r%ground_bare_soil=.true.
+ r%ground_vapor_capacity_mm=.0005510604245269555d0
+ r%ground_albedo=.15d0;r%ground_emissivity=.98d0;r%boesten_parameters%cofred=.54d0
+ r%canopy_phase_active=.true.;r%canopy_ice=.true.;r%canopy_temperature_c=-9.6334851315843899d0
+ r%dynamic_transfer=.true.;r%transfer_parameters%bonan_ground_and_beta=.true.
+ r%transfer_parameters%height_m=.12d0;r%transfer_parameters%reference_height_m=28.663197801595224d0
+ r%transfer_parameters%source_height_m=.09476d0;r%transfer_parameters%wind_m_s=1.4458385573087251d0
+ r%transfer_parameters%lai=r%lai;r%transfer_parameters%leaf_width_m=.05d0
+ r%transfer_parameters%ground_air_layer_reference_m=.05d0;r%transfer_parameters%blh_m=24.879638671875d0
+ call trial_b2_shared_surface(r,y,reduced_search_enabled=.false.)
+ if(y%produced)error stop 'fixture needs measured failed full Newton control'
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced.or.y%solver_attempt/=4.or.y%condensate_air_mm/=0.or.y%dry_condensation_mm<=0) &
+  error stop 'original clear graph numerical safeguard'
+ if(maxval(abs(y%residual))>=1d-5)error stop 'clear safeguard raw gates'
+ call trial_b2_shared_surface(r,root)
+ if(.not.root%produced.or.any(root%temperature/=y%temperature).or.root%node_q/=y%node_q) &
+  error stop 'clear safeguard repeated pure trial'
  print '(a)','B2_NATIVE_CLEAR_AIR_REDUCTION=PASS'
 end program

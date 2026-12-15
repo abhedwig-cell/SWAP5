@@ -896,9 +896,9 @@ contains
     y=retry
     if(y%produced)return
    endif
-   if(allow_reduced.and.air_branch==2.and..not.use_reference.and..not.use_frozen.and.reason/=1.and. &
+   if(allow_reduced.and.(air_branch==1.or.air_branch==2).and..not.use_reference.and..not.use_frozen.and.reason/=1.and. &
     r%ground_phase_active.and.(r%canopy_phase_active.or.r%lai==0))then
-    call reduced_saturated_air_trial(r,dry_branch,y%solver_last_temperature,retry,diagnostics_unit)
+    call reduced_saturated_air_trial(r,dry_branch,y%solver_last_temperature,retry,diagnostics_unit,clear_air=air_branch==1)
     if(retry%produced)then
      y=retry;y%solver_attempt=4;return
     endif
