@@ -21,6 +21,7 @@ def main():
     p.add_argument('--base-build', type=Path, required=True)
     p.add_argument('--cache', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--days', type=int, default=5, choices=range(3,36))
     a = p.parse_args()
     actor, base, cache, out = [x.resolve() for x in (a.actor, a.base_build, a.cache, a.output)]
     record = json.loads((actor / 'TRIAL.json').read_text())
@@ -63,7 +64,7 @@ def main():
         event = dict(label=label)
         try:
             actual = host.run(exe, host.executable(base, 'day_kernel'), cache / 'independent-water',
-                target, 5, runtime=True, publish_day=5, checkpoint_binding=binding,
+                target, a.days, runtime=True, publish_day=a.days, checkpoint_binding=binding,
                 project=project, model=project.model, **kwargs)
             event['actual'] = actual
             assert actual['first_refusal'] is None and not expired.is_set()
@@ -100,13 +101,13 @@ def main():
         receipt = host.verify_checkpoint(origin, 2, binding, restored)
         cold = run('cold', checkpoint_day=2, origin=restored, origin_receipt=receipt)
         arows, brows = rows(direct), rows(cold)
-        assert len(arows) == 5 and len(brows) == 3
+        assert len(arows) == a.days and len(brows) == a.days-2
         for expected, actual in zip(arows[2:], brows, strict=True):
             assert expected == dict(actual, revision=actual['revision']+2)
-        with zipfile.ZipFile(direct/'accepted-column-1-day-5.zip') as x, zipfile.ZipFile(cold/'accepted-column-1-day-5.zip') as y:
+        with zipfile.ZipFile(direct/f'accepted-column-1-day-{a.days}.zip') as x, zipfile.ZipFile(cold/f'accepted-column-1-day-{a.days}.zip') as y:
             assert all(x.read(name) == y.read(name) for name in host.CHECKPOINT_FILES)
         assert H(origin) == before
-        result.update(status='FIVE_DAY_EXPERIMENT_AND_OWN_COLD_PASS', complete_native_byte_exact=True,
+        result.update(status='FIVE_DAY_EXPERIMENT_AND_OWN_COLD_PASS' if a.days==5 else 'BOUNDED_PERIOD_EXPERIMENT_AND_OWN_COLD_PASS', days=a.days, complete_native_byte_exact=True,
                       physical_receipts_exact=True, origin_preserved=True,
                       original_v48_complete_numerical_policy_qualification=False)
     except Exception as error:

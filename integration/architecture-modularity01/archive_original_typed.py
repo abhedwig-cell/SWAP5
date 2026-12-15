@@ -62,6 +62,18 @@ def main():
                 manifest['source_views'].append(dict(member=member, retained_ref=actor, path=row['source'],
                     sha256=H(body), recipe=view,
                     git_blob=subprocess.check_output(['git', 'rev-parse', actor + ':' + row['source']], cwd=R).decode().strip()))
+        for trial_path in sorted(build.rglob('TRIAL.json')):
+            trial = json.loads(trial_path.read_text())
+            actor = trial['source_head']
+            for path, digest in trial.get('additional_repository_sources', {}).items():
+                path = path.replace('\\', '/')
+                raw = subprocess.check_output(['git', 'show', actor + ':' + path], cwd=R)
+                view, body = next((view, body) for view, body in [('raw_git',raw),('LF_to_CRLF',raw.replace(b'\n',b'\r\n'))] if H(body)==digest)
+                member = 'exact-adapter-source/' + actor + '/' + path
+                add(member, body)
+                manifest['source_views'].append(dict(member=member, retained_ref=actor,path=path,sha256=digest,recipe=view,
+                    role='compiled original adapter, physical owner or actual derivation recipe; generated candidate bytes retained in raw actor',
+                    git_blob=subprocess.check_output(['git','rev-parse',actor+':'+path],cwd=R).decode().strip()))
         z.writestr('MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
     with zipfile.ZipFile(output) as z:
         assert z.testzip() is None

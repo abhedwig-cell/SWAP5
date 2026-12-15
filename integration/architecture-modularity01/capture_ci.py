@@ -51,6 +51,13 @@ def main():
         raw = get('/actions/runs?head_sha=' + a.head + '&event=' + a.event + '&per_page=100')
         archive.writestr('runs.json', raw)
         runs = json.loads(raw)['workflow_runs']
+        total = json.loads(raw)['total_count']
+        assert total <= 500, 'Explicit bounded custody required for larger run sets'
+        for page in range(2, (total + 99)//100 + 1):
+            later = get('/actions/runs?head_sha=' + a.head + '&event=' + a.event + '&per_page=100&page=' + str(page))
+            archive.writestr('runs-page-' + str(page) + '.json', later)
+            runs.extend(json.loads(later)['workflow_runs'])
+        assert len({run['id'] for run in runs}) == total
         for run in runs:
             assert run['head_sha'] == a.head and run['head_branch'] == a.branch and run['event'] == a.event
             rid = run['id']
