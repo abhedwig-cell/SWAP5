@@ -23,7 +23,7 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--artifacts-run', type=int)
-    p.add_argument('--event', choices=('pull_request', 'push'), default='pull_request')
+    p.add_argument('--event', choices=('pull_request', 'push','workflow_dispatch'), default='pull_request')
     p.add_argument('--branch', default='codex/architecture-closure02')
     a = p.parse_args()
     out = R / 'integration/architecture-modularity01'

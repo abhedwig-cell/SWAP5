@@ -18,6 +18,8 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119))
+    p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -35,13 +37,24 @@ def main():
             return reply.status, json.loads(raw) if raw else None
 
     branch = 'codex/architecture-closure02'
+    ownership = None
+    if a.owned_pr is not None:
+        _, ownership = request('pulls/'+str(a.owned_pr))
+        expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
+                    2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6'}[a.owned_pr]
+        assert ownership['merged'] and ownership['merge_commit_sha']==a.head
+        assert ownership['base']['ref']=='integration/f-ci-canonical'
+        assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
+        branch='integration/f-ci-canonical'
     if a.aggregate_pr is not None:
         # This is the automatic cascade of this task's admitted PR2118, never
         # a license to cancel another chat/head or advance aggregate PR58.
         assert a.aggregate_pr == 58
-        assert a.head == '1900d9715397ee43e52e03de58cf443b2d998f39'
+        assert a.head == '1900d9715397ee43e52e03de58cf443b2d998f39' or ownership is not None
         branch = 'integration/f-ci-canonical'
-    query = 'actions/runs?head_sha=' + a.head + '&event=pull_request&per_page=100'
+    if a.event=='push':
+        assert ownership is not None and a.aggregate_pr is None
+    query = 'actions/runs?head_sha=' + a.head + '&event='+a.event+'&per_page=100'
     _, data = request(query)
     assert data['total_count'] <= 500
     runs = list(data['workflow_runs'])
@@ -49,12 +62,13 @@ def main():
         _, later = request(query + '&page=' + str(page))
         runs.extend(later['workflow_runs'])
     assert len({x['id'] for x in runs}) == data['total_count']
-    result = {'head': a.head, 'event': 'pull_request', 'branch': branch,
+    result = {'head': a.head, 'event': a.event, 'branch': branch,
               'aggregate_pr': a.aggregate_pr,
+              'owned_merged_pr':a.owned_pr,
               'selected_workflow_names': sorted(SELECTED), 'runs': []}
     path = P / (a.name + '.json')
     for run in runs:
-        assert run['head_sha'] == a.head and run['event'] == 'pull_request'
+        assert run['head_sha'] == a.head and run['event'] == a.event
         assert run['head_branch'] == branch
         if a.aggregate_pr is not None:
             assert [x['number'] for x in run['pull_requests']] == [a.aggregate_pr]
