@@ -30,6 +30,7 @@ module mod_b2_winter_heat
   integer::solver_native_status=0
   integer,allocatable::cell_status(:),root_calls(:)
   logical::produced=.false.
+  logical::initial_temperature_attempted=.false.,initial_temperature_accepted=.false.
   real(real64),allocatable::temperature_c(:),liquid_theta(:),ice_theta(:)
   type(phase_energy13_request_t)::caloric
   type(phase_energy13_result_t)::ledger
@@ -57,7 +58,7 @@ contains
  end function
  ! Imposed actual surface T; full nonlinear thermal trial, never affine ice heat.
  ! Positive warm candidates use E08 without imposing SF57's bounded winter range.
- subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out,prepared_enabled,soil_phase_domain_c,origin_cache)
+ subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out,prepared_enabled,soil_phase_domain_c,origin_cache,initial_temperature_c)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::request
@@ -67,6 +68,7 @@ contains
   logical,intent(in),optional::prepared_enabled
   real(real64),intent(in),optional::soil_phase_domain_c(:)
   type(b2_winter_heat_origin_t),intent(inout),target,optional::origin_cache
+  real(real64),intent(in),optional::initial_temperature_c(:)
   integer(int64),allocatable::origin_key(:)
   logical::origin_valid
   type(soil_energy08_request_t)::r
@@ -111,7 +113,7 @@ contains
    endif
   endif
   call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen,prepared_enabled=prepared_enabled, &
-   soil_phase_domain_c=soil_phase_domain_c,origin_cache=origin_cache)
+   soil_phase_domain_c=soil_phase_domain_c,origin_cache=origin_cache,initial_temperature_c=initial_temperature_c)
   out%status=out%frozen%status
   if(.not.out%frozen%produced)return
   out%temperature_c=out%frozen%temperature_c;out%liquid_theta=out%frozen%liquid_theta;out%ice_theta=out%frozen%ice_theta
@@ -120,7 +122,7 @@ contains
   out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
   out%status=B2_WH_OK;out%produced=.true.
  end subroutine
- subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled,soil_phase_domain_c,origin_cache,adaptive_fd)
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled,soil_phase_domain_c,origin_cache,adaptive_fd,initial_temperature_c)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::r
@@ -140,6 +142,8 @@ contains
   type(profile_gas62_state_t),pointer::active_prior
   type(b2_newton_heat_result_t)::newton
   logical,intent(in),optional::adaptive_fd
+  real(real64),intent(in),optional::initial_temperature_c(:)
+  logical::use_initial_temperature
   type(profile_gas62_parameters_t)::p
   type(profile_gas62_initial_t)::initial
   type(profile_gas62_context_t),target::context
@@ -255,11 +259,21 @@ contains
   use_old=.false.
   if(present(reference_iteration))use_old=reference_iteration
   if(.not.use_old)then
-   if(present(origin_cache))then
-    call trial_b2_newton_phase_heat(active_context,active_prior,f,r%temperature0,origin_tmin,origin_tmax,newton, &
-     prepared_enabled,prepared_prior=active_prepared_prior,adaptive_fd=adaptive_fd)
+   use_initial_temperature=.false.
+   if(present(initial_temperature_c))then
+    if(size(initial_temperature_c)==n)then
+     if(all(ieee_is_finite(initial_temperature_c)))then
+      use_initial_temperature=all(initial_temperature_c>=origin_tmin).and.all(initial_temperature_c<=origin_tmax)
+     endif
+    endif
+   endif
+   if(use_initial_temperature)then
+    out%initial_temperature_attempted=.true.
+    call solve_newton_from(initial_temperature_c)
+    out%initial_temperature_accepted=newton%produced
+    if(.not.newton%produced)call solve_newton_from(r%temperature0)
    else
-    call trial_b2_newton_phase_heat(active_context,active_prior,f,r%temperature0,origin_tmin,origin_tmax,newton,prepared_enabled,adaptive_fd=adaptive_fd)
+    call solve_newton_from(r%temperature0)
    endif
    out%iterations=newton%iterations;out%native_status=newton%native_status
    out%solver_native_status=newton%native_status
@@ -297,6 +311,19 @@ contains
   out%produced=.true.;out%status=B2_WH_OK
   if(present(origin_cache).and..not.use_origin)call store_heat_origin(origin_cache,origin_key,identity, &
    context,prior,local_prepared_prior,initial%water,origin_tmin,origin_tmax)
+ contains
+  ! Only the numerical initial iterate varies. The physical initial state,
+  ! native SF0 context and complete forcing are the same in both attempts.
+  subroutine solve_newton_from(guess)
+   real(real64),intent(in)::guess(:)
+   if(present(origin_cache))then
+    call trial_b2_newton_phase_heat(active_context,active_prior,f,guess,origin_tmin,origin_tmax,newton, &
+     prepared_enabled,prepared_prior=active_prepared_prior,adaptive_fd=adaptive_fd)
+   else
+    call trial_b2_newton_phase_heat(active_context,active_prior,f,guess,origin_tmin,origin_tmax,newton, &
+     prepared_enabled,adaptive_fd=adaptive_fd)
+   endif
+  end subroutine
  end subroutine
  subroutine clear_b2_winter_heat_origin(cache)
   type(b2_winter_heat_origin_t),intent(out)::cache
