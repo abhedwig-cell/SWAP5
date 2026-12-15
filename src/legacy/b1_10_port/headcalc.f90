@@ -682,7 +682,10 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
                   factmax = max(factmax, dabs(fsi_ws%delta_head(i) / fsi_ws%old_head(i)))
                end if
             end do
-            factmax1 = min(1.0d0, 1.0d0 / factmax)
+            ! A zero Newton correction needs no damping. It can still fail a
+            ! separate physical receipt; do not divide by zero at the floor.
+            factmax1 = 1.0d0
+            if (factmax > 0.0d0) factmax1 = min(1.0d0, 1.0d0 / factmax)
             do i = 1, NN
                state%h(i) = fsi_ws%old_head(i) - fsi_ws%delta_head(i) * factmax1
             end do
