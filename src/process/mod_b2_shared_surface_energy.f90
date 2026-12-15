@@ -47,6 +47,7 @@ module mod_b2_shared_surface_energy
   real(real64)::temperature(4)=0,node_q=0,residual(5)=0
   real(real64)::rn=0,h=0,le=0,g=0,energy_residual=0
   real(real64)::component_h_w_m2(3)=0,component_rn_w_m2(3)=0
+  real(real64)::component_le_w_m2(3)=0
   real(real64)::interception_mm=0,dew_mm=0,soil_mm=0,transpiration_mm=0,potential_transpiration_mm=0
   real(real64)::net_rain_mm=0,storage_end_mm=0,mean_wet_fraction=0,canopy_water_residual_mm=0
   logical::caloric_mode=.false.
@@ -195,7 +196,7 @@ contains
   type(root_water_uptake_flux_result_t)::root
   type(root_water_uptake_diagnostics_t)::diag
   real(real64)::ra,rb,rf,ew,ed,es,hw,hd,hs,rw,rd,rs,f,tswet,tdwet,ep,soilpot,ha,ea,dryle
-  real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg,canopy_precip
+  real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg,canopy_precip,latent_correction
   logical::ok,bare
   integer::root_status
   y=b2_surface_result_t();y%status=B2_ENERGY_DOMAIN
@@ -278,6 +279,7 @@ contains
   ha=r%air_density*cp*(x(4)-r%air_c)/ra
   ea=r%air_density*(x(5)/1000-r%air_q)/ra
   y%h=f*hw+(1-f)*hd+hs;y%le=lv*(f*ew+ed+es)
+  y%component_le_w_m2=lv*[f*ew,ed,es]
   y%g=r%heat_conductance*(x(3)-r%heat_intercept_c)
   y%residual(1)=rw-hw-lv*ew
   if(1-f>1d-8)then
@@ -324,6 +326,8 @@ contains
    y%h=ha
    y%le=(vapor_h(x(1))-liquid_h(x(1)))*f*ew+(vapor_h(x(2))-liquid_h(x(2)))*ed &
     +(vapor_h(x(3))-liquid_h(x(3)))*es
+   y%component_le_w_m2=[(vapor_h(x(1))-liquid_h(x(1)))*f*ew, &
+    (vapor_h(x(2))-liquid_h(x(2)))*ed,(vapor_h(x(3))-liquid_h(x(3)))*es]
    y%energy_residual=y%rn-ha-va-y%g-fl+rootheat+rc+rsrain-over-uc
    y%caloric_mode=.true.;y%canopy_water_storage_change_j_m2=uc*r%seconds
    y%vapor_surface_w_m2=[vw,vd,vs];y%vapor_air_w_m2=va;y%root_liquid_w_m2=rootheat
@@ -343,15 +347,18 @@ contains
   y%ground_phase_active=r%ground_phase_active;y%canopy_phase_active=r%canopy_phase_active
   if(r%canopy_phase_active)then
    y%residual(1)=x(1)-r%canopy_temperature_c
-   if(r%canopy_ice.and.x(1)<0) &
-    y%le=y%le+(liquid_h(x(1))-(-333580d0+2100d0*x(1)))*f*ew
+   if(r%canopy_ice.and.x(1)<0)then
+    latent_correction=(liquid_h(x(1))-(-333580d0+2100d0*x(1)))*f*ew
+    y%le=y%le+latent_correction;y%component_le_w_m2(1)=y%component_le_w_m2(1)+latent_correction
+   endif
   endif
   if(r%ground_phase_active)then
    y%residual(3)=x(3)-r%ground_temperature_c
    if(r%caloric_mode.and.r%ground_ice.and.x(3)<0.and..not.r%ground_bare_soil)then
     ! Diagnostic latent heat of sublimation; actual vapor enthalpy in the air
     ! node and pool ledger is already vapor_h(Tdonor), never added twice.
-    y%le=y%le+(liquid_h(x(3))-(-333580d0+2100d0*x(3)))*es
+    latent_correction=(liquid_h(x(3))-(-333580d0+2100d0*x(3)))*es
+    y%le=y%le+latent_correction;y%component_le_w_m2(3)=y%component_le_w_m2(3)+latent_correction
    endif
   endif
   y%status=B2_ENERGY_OK
