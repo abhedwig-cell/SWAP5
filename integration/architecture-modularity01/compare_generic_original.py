@@ -15,6 +15,7 @@ def main():
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--candidate',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--cold',type=Path)
     a=p.parse_args()
     def rows(path):
         return [json.loads(x,parse_float=Decimal) for x in path.read_text().splitlines()]
@@ -34,6 +35,13 @@ def main():
         exact_physical_field_groups=list(FIELDS),independent_decimal_daily_max_cm=str(maximum),
         numerical_policy_or_complete_historical_model_equivalence_claim=False,
         second_authentic_field_claim=False)
+    if a.cold:
+        restored=rows(a.cold)
+        assert len(restored)==33
+        for direct,cold in zip(new[2:],restored,strict=True):
+            assert direct==dict(cold,revision=cold['revision']+2)
+        record.update(own_cold_all_physical_and_numerical_receipts_exact=True,
+                      cold_sha256=H(a.cold),cold_rows=33)
     a.output.write_text(json.dumps(record,indent=2)+'\n')
     print(record['status'])
 
