@@ -193,7 +193,10 @@ program b2_native
   fm=log((zref-d)/z0m);fh=log((zref-d)/z0h)
   uh=wind*log((height-d)/z0m)/fm;kh=.16d0*wind*(height-d)/fm
   atmosphere%ra=fm*fh/(.16d0*wind)
-  atmosphere%rb=attenuation*sqrt(width/uh)/(4*.005d0*(1-exp(-attenuation))*lai)
+   ! Lhomme et al. (2015), Appendix B Eq.(B2), exp(-alpha_w/2).
+   ! https://hess.copernicus.org/articles/19/3287/2015/hess-19-3287-2015.pdf
+   ! Previous exp(-attenuation) runs are retained as a superseded control.
+   atmosphere%rb=attenuation*sqrt(width/uh)/(4*.005d0*(1-exp(-attenuation/2))*lai)
   atmosphere%rf=height*exp(attenuation)/(attenuation*kh)*(exp(-attenuation*.01d0/height)-exp(-attenuation*(d+z0m)/height))
   atmosphere%stomatal=rsc/(lai/(.3d0*lai+1.2d0))
   atmosphere%air_c=air;atmosphere%air_q=q;atmosphere%pressure_pa=pressure
