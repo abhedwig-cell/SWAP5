@@ -31,3 +31,14 @@ the actual type has neither. Keep that failed actor. The corrected diagnostic
 passes these two actual legacy process-owned inputs already imported by HeadCalc,
 and the four changing state-binding values directly. It does not invent an
 evaporation ownership boundary or claim that those ambient inputs are modular.
+
+Actual paired O0 result: unchanged final-source closure refuses day1 with
+8.466951747015342e-7cm; the isolated candidate-receipt actor accepts2days in
+1.725s with maximum independent accepted residual2.9502789100632754e-13cm.
+This first diagnostic restored the original1e-10 elapsed-window Newton hook and
+one-extra-iteration rule, not every generated tillage-v48 numerical modification.
+It does not qualify the named original v48 route. Retain its own role unchanged.
+The next actor additionally selects that route's existing absolute1e-12 Newton
+target. The canonical day/prefix1e-10 limits remain unchanged in both actors.
+The original exact linear pond Jacobian is not injected in either diagnostic;
+its required generic connection remains a separate interface/numerical question.
