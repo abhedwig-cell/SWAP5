@@ -160,12 +160,18 @@ program seasonal_probe
  endif
  call get_command_argument(3,cache_arg)
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
+ call get_command_argument(4,cache_arg)
+ if(trim(cache_arg)=='previous-surface')season%numerical%seed_surface_outer=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
  result%heat%status,result%ground%status,result%canopy%status,result%surface%status
  print *, 'PHASE_STREAMS',result%surface%dry_condensation_mm,result%surface%condensate_air_mm
+ if(season%numerical%seed_surface_outer)then
+  print *,'SURFACE_PREVIOUS_SEED',result%surface_seed_attempts,result%surface_seed_accepted
+  if(result%surface_seed_attempts==0.or.result%surface_seed_accepted==0)error stop 'surface hint unused'
+ endif
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
  if(trim(arg)=='supply-recovery'.and.result%ground_supply_retries<=0)error stop 'supply recovery not exercised'
@@ -191,6 +197,34 @@ program seasonal_probe
  endif
  if(trim(arg)=='continuous-fog')then
   if(result%surface%dry_condensation_mm<=0.or.result%surface%condensate_air_mm<=0)error stop 'nondegenerate native phase streams missing'
+  if(any(result%heat%ice_theta/=0))error stop 'warm soil control changed phase'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid+result%ground%candidate%water%ice-20+ &
+   result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice-.1d0- &
+   atmosphere%rain_mm-snowfall+result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
+   result%surface%transpiration_mm+result%ground%runoff-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent cold pool water budget'
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*5d0))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature+ &
+   result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature)+ &
+   result%ground%candidate%water%ice*(-333580+2100*result%ground%candidate%water%temperature)+ &
+   result%canopy%phase%candidate%water%ice*(-333580+2100*result%canopy%phase%candidate%water%temperature)- &
+   20.1d0*(-333580-4200)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%rain_enthalpy_j_m2+result%snow_enthalpy_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+result%gas_external_j_m2-result%runoff_enthalpy_j_m2
+  if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent cold pool caloric budget'
+  print *,'INDEPENDENT_COLD_POOL',mass,stock-external
+ endif
+ if(trim(cache_arg)=='reference-surface'.or.trim(cache_arg)=='previous-surface')then
+  print *,'SURFACE_NUMERICAL_METRICS',result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
+  print *,'SURFACE_PHYSICAL_COMPARE',result%heat%temperature_c,result%ground%candidate%water%liquid, &
+   result%ground%candidate%water%ice,result%ground%candidate%water%temperature, &
+   result%canopy%phase%candidate%water%liquid,result%canopy%phase%candidate%water%ice, &
+   result%canopy%phase%candidate%water%temperature,result%surface%soil_mm,result%surface%interception_mm-result%surface%dew_mm, &
+   sum(result%surface%root_sink_cm_day)*step*10,result%surface%transpiration_mm,result%surface%condensate_air_mm
  endif
  if(trim(arg)=='pond-overflow')then
   if(result%ground%runoff<=0)error stop 'actual runoff missing'

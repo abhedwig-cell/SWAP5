@@ -32,6 +32,7 @@ module mod_b2_seasonal_coupled_interval
  type,public::b2_seasonal_numerics_t
   logical::prepared_heat=.true.,cache_heat_origin=.false.
   logical::recover_ground_supply=.true.
+  logical::seed_surface_outer=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -62,6 +63,7 @@ module mod_b2_seasonal_coupled_interval
   real(real64)::rain_enthalpy_j_m2=0,snow_enthalpy_j_m2=0,runoff_enthalpy_j_m2=0
   real(real64)::surface_cpu_s=0,water_cpu_s=0,heat_cpu_s=0
   integer::water_iterations=0,water_linear_solves=0
+  integer::surface_seed_attempts=0,surface_seed_accepted=0
   real(real64)::conductivity_relative_error=0
   real(real64),allocatable::soil_conductivity_j_cm_k_day(:)
  end type
@@ -105,7 +107,7 @@ contains
   type(b110_root_sink_provider_t),target::roots
   type(point_law_dynamic_top81_provider_t),target::top
   type(b2_surface_request_t)::ar,bound_atmosphere
-  type(b2_surface_result_t)::surface
+  type(b2_surface_result_t)::surface,previous_surface
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_forcing_t)::gf
   type(b2_phase_pool_forcing_t)::cf
@@ -130,6 +132,7 @@ contains
   integer::n,it,st,i
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   result=b2_seasonal_result_t()
+  previous_surface=b2_surface_result_t()
   call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
   if(atmosphere%dew_model==1.or.atmosphere%air_condensate_export)bound_atmosphere%air_phase_parameters=parameters%pool
@@ -370,7 +373,14 @@ contains
    call build_process_hydraulic_view(guess,ar%hydraulic,ok)
    if(.not.ok)return
    call cpu_time(clock_start)
-   call trial_b2_shared_surface(ar,surface)
+   if(parameters%numerical%seed_surface_outer.and.previous_surface%produced)then
+    call trial_b2_shared_surface_from_previous(ar,previous_surface,surface)
+   else
+    call trial_b2_shared_surface(ar,surface)
+   endif
+   if(surface%previous_seed_attempted)result%surface_seed_attempts=result%surface_seed_attempts+1
+   if(surface%previous_seed_accepted)result%surface_seed_accepted=result%surface_seed_accepted+1
+   if(parameters%numerical%seed_surface_outer.and.surface%produced)previous_surface=surface
    call cpu_time(clock_end);result%surface_cpu_s=result%surface_cpu_s+clock_end-clock_start
    if(.not.surface%produced)then
     result%status=3;result%surface=surface
