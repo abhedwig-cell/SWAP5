@@ -436,9 +436,10 @@ contains
     surface%root_diagnostics%oxygen_loss*seconds/86400d0,surface%root_diagnostics%frost_loss*seconds/86400d0]
   endif
  end subroutine
- subroutine finish_owner_active_day(self,status)
+ subroutine finish_owner_active_day(self,status,physical)
   class(b2_vegetation_column_owner_t),intent(inout)::self
   integer,intent(out)::status
+  type(kernel_committed_state_t),intent(in),optional::physical
   type(fmr_wofost_crop_transaction_state_t)::crop
   type(wofost_crop_owner_state_t)::owner
   logical::available
@@ -447,7 +448,16 @@ contains
   if(.not.self%active_day.or..not.self%pending)return
   call self%bridge%snapshot_crop(crop,available);if(.not.available)then;status=1;return;endif
   call crop%snapshot_owner(owner,available);if(.not.available)then;status=1;return;endif
-  if(self%kind==1)return ! Source pre-emergence/current-morning lifecycle delivered on next morning.
+  if(self%kind==1)then
+   ! Preserve the source pre-emergence/current-morning germination ordering.
+   ! An already-emerged crop instead closes its complete ACCEPTED day now:
+   ! the existing active lifecycle path uses retained day weather, not the
+   ! following morning's weather. This makes endpoint/cold receipts complete
+   ! and pending=false prevents the next morning from advancing it twice.
+   if(.not.owner%crop_is_emerged().or..not.present(physical))return
+   call finish_pending_annual(self,physical,self%weather,status)
+   return
+  endif
   call self%bridge%finish_day(self%weather,status)
   if(status==0)then
    self%pending=.false.

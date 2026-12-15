@@ -82,7 +82,8 @@ program b2_vegetation_column
  integer(int64)::before
  logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
- character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode
+ character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
+ character(32)::reduced_surface_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -118,6 +119,17 @@ program b2_vegetation_column
  call get_command_argument(15,micro_pressure_mode)
  if(len_trim(micro_pressure_mode)==0)micro_pressure_mode='source'
  if(trim(micro_pressure_mode)/='source'.and.trim(micro_pressure_mode)/='precise')error stop 'micro pressure mode must be source or precise'
+ call get_command_argument(16,heat_origin_mode)
+ if(len_trim(heat_origin_mode)==0)heat_origin_mode='reference-origin'
+ if(trim(heat_origin_mode)/='cached-origin'.and.trim(heat_origin_mode)/='reference-origin')error stop 'heat origin must be cached-origin or reference-origin'
+ ! Execution path only: the native cache checks the exact request and retains
+ ! identical physical laws/certificates. This is excluded from physical CRC.
+ season%numerical%cache_heat_origin=trim(heat_origin_mode)=='cached-origin'
+ call get_command_argument(17,reduced_surface_mode)
+ if(len_trim(reduced_surface_mode)==0)reduced_surface_mode='bisection'
+ if(trim(reduced_surface_mode)/='bisection'.and.trim(reduced_surface_mode)/='interpolated')error stop 'reduced surface mode must be bisection or interpolated'
+ ! Same native reduced residual/gates; request-local numerical path only.
+ atmosphere%reduced_bisection_reference=trim(reduced_surface_mode)=='bisection'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -137,6 +149,10 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(root_environment_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/micro_pressure_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(micro_pressure_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/heat_origin_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(heat_origin_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/reduced_surface_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(reduced_surface_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
@@ -548,7 +564,7 @@ program b2_vegetation_column
     result%surface%dry_condensate_specific_j_kg,result%surface%interception_mm,result%surface%dew_mm
    call write_profile(.false.)
    if(abs(state%time_seconds/86400d0-real(nint(state%time_seconds/86400d0),real64))<1d-10)then
-    call vegetation%finish_active_day(status)
+    call vegetation%finish_active_day(status,physical_kernel)
     if(status/=0)error stop 'native accepted crop daily transaction rejected'
     call emit_completed_crop_day()
     flush(crop_log)
