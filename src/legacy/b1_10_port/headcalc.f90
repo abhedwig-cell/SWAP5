@@ -286,6 +286,16 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       if (provider_root_sink_active .and. SwKimpl /= 0) &
            error stop 'HeadCalc: root-sink provider requires swkimpl=0 in F-SI11'
    end if
+   ! A legacy process shell can supply an explicit constitutive owner without
+   ! transferring its root/top/drainage or accepted-state ownership.
+   if (legacy_state_binding .and. present(evaluation_context)) then
+      provider_constitutive_active = associated(evaluation_context%constitutive)
+      if (provider_constitutive_active) &
+           provider_point_conductivity_supported = evaluation_context%constitutive%supports_point_conductivity()
+      if (present(numerical_config)) consistent_provider_conductivity = numerical_config%consistent_provider_conductivity
+      if (consistent_provider_conductivity .and. .not. provider_constitutive_active) &
+           error stop 'HeadCalc: consistent legacy conductivity requires its explicit physical provider'
+   end if
    if (picard_conductivity_iteration) then
       if (legacy_state_binding .or. .not. provider_constitutive_active .or. SwKimpl /= 0) &
            error stop 'HeadCalc: Picard conductivity requires explicit constitutive provider and swkimpl=0'
