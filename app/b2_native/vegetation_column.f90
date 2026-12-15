@@ -318,6 +318,10 @@ program b2_vegetation_column
   configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([atmosphere%saturation_model, &
    air_export_flag,atmosphere%dew_model],[0_int8])))
  endif
+ ! B2 seasonal uses the native PW31 finite hard-cap instantaneous-overflow
+ ! owner. Generic Point81 callers retain their default-false capability.
+ configuration_words='B2_INSTANTANEOUS_POOL_OVERFLOW_V1'
+ configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
   call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
@@ -327,6 +331,8 @@ program b2_vegetation_column
  if(stop_after_seconds>0.and.stop_after_seconds<=state%time_seconds)error stop 'checkpoint bound must follow accepted state'
  open(newunit=parameter_unit,file=trim(out)//'/thermal_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(thermal_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/surface_water_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')'PW31-instantaneous-free-liquid-overflow-Point81';close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/saturation_dew_mode.txt',status='new',action='write')
  write(parameter_unit,'(*(g0,:,","))')atmosphere%saturation_model,merge(1,0,atmosphere%air_condensate_export),atmosphere%dew_model
  close(parameter_unit)
