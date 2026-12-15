@@ -26,6 +26,14 @@ adapter finite-differences those same native caloric residuals, solves the
 tridiagonal system with the existing reference linear solver, and line-searches
 within the native temperature domain. Native E13 and E56 must admit the final
 candidate, with the original PG62 leaf residual target PE_ENERGY_LIMIT/1024.
+At native SF57 ice onset, the adapter inspects actual base/plus/minus ice
+inventories. If its central difference crosses the constitutive kink, it uses
+a one-sided native cell difference on the current phase branch. It reconstructs
+no onset temperature or phase law. `winter_kink_driver` discovers onset through
+native inventories and gives a retained central-difference negative control:
+24 iterations leave 2.635 J residual, while the branch-aware derivative solves
+the same native problem in one iteration with zero residual, in O0 and O2.
+The 24-iteration limit and every native physical admission budget are unchanged.
 
 The additive `evaluate_soil_phase_material` in the native DeVries owner shares
 the same cached solid coefficients and dry/wet blend. Explicit ice conductivity,

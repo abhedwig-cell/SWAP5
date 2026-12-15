@@ -22,20 +22,22 @@ module mod_b2_newton_phase_heat
  end type
  public::trial_b2_newton_phase_heat
 contains
- subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled)
+ subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled,branch_aware)
   type(profile_gas62_context_t),intent(in)::context
   type(profile_gas62_state_t),intent(in)::prior
   type(profile_gas62_forcing_t),intent(in)::forcing
   real(real64),intent(in)::guess0(:),tmin,tmax
   type(b2_newton_heat_result_t),intent(out)::out
   logical,intent(in),optional::prepared_enabled
+  logical,intent(in),optional::branch_aware
   type(phase_energy13_request_t)::q,localq,candidate_q
   type(phase_energy13_result_t)::ledger,localledger,candidate_ledger
   type(soil_phase_binding56_result_t)::binding,candidate_binding
   type(profile_gas62_prepared_t),allocatable::prepared
-  logical::use_prepared
+  logical::use_prepared,use_branch
   real(real128),allocatable::r(:),candidate_r(:)
-  real(real128)::rp,rm,norm,candidate_norm
+  real(real128)::rp,rm,rbase,norm,candidate_norm
+  logical::ice_base,ice_plus,ice_minus
   real(real64)::t(size(guess0)),tp(size(guess0)),tm(size(guess0)),candidate(size(guess0)), &
    lower(size(guess0)),diag(size(guess0)),upper(size(guess0)),rhs(size(guess0)),step(size(guess0)),gamma(size(guess0))
   real(real64)::epsilon,alpha,value
@@ -45,7 +47,9 @@ contains
   if(any(.not.ieee_is_finite(guess0)).or..not.all(ieee_is_finite([tmin,tmax])))return
   if(tmin>=tmax.or.any(guess0<tmin).or.any(guess0>tmax))return
   use_prepared=.true.
+  use_branch=.true.
   if(present(prepared_enabled))use_prepared=prepared_enabled
+  if(present(branch_aware))use_branch=branch_aware
   if(use_prepared)then
    allocate(prepared)
    call prepare_profile_gas62_temperature_trial(context,prior,forcing,prepared,k)
@@ -96,6 +100,7 @@ contains
      endif
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
+     ice_base=q%m1(2,j)>0;ice_plus=localq%m1(2,1)>0
      if(use_prepared)then
       call evaluate_prepared_profile_gas62_cell_trial(prepared,j,tm,localq,localledger,rm,k)
      else
@@ -103,7 +108,29 @@ contains
      endif
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
-     value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
+     ice_minus=localq%m1(2,1)>0
+     if(.not.use_branch.or.((ice_plus.eqv.ice_base).and.(ice_minus.eqv.ice_base)))then
+      value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
+     else
+      ! SF57 freezing onset is a native constitutive kink. Sampling across
+      ! it averages two different sensible/phase-storage slopes and can stall
+      ! an otherwise liquid Newton cell. Use the actual current branch's
+      ! one-sided derivative; do not reconstruct an onset temperature/law.
+      if(use_prepared)then
+       call evaluate_prepared_profile_gas62_cell_trial(prepared,j,t,localq,localledger,rbase,k)
+      else
+       call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,t,localq,localledger,rbase,k)
+      endif
+      out%evaluations=out%evaluations+1;out%native_status=k
+      if(k/=PG62_OK)return
+      if((ice_plus.eqv.ice_base).and.tp(col)>t(col))then
+       value=real((rp-rbase)/real(tp(col)-t(col),real128),real64)
+      else if((ice_minus.eqv.ice_base).and.tm(col)<t(col))then
+       value=real((rbase-rm)/real(t(col)-tm(col),real128),real64)
+      else
+       value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
+      endif
+     endif
      if(.not.ieee_is_finite(value))return
      diag(j)=value
    enddo
