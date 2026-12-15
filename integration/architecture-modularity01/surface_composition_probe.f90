@@ -128,7 +128,13 @@ contains
     call require(swst_after > 80.0_real64,'supply raised SWST')
     call require(output%mass%total_in > background_in(forcing),'supply external input missing')
     call require(abs(output%mass%total_out-background_out(forcing)) <= mass_gate,'supply unexpected external out')
-    call require(observation%fixed_weir_surface_water_supply_rate > 0.0_real64,'supply diagnostic')
+    ! S(level)=level+100 in this fixture; head0-dip10 therefore targets S90.
+    ! Capacity100 * dt0.25 exceeds the independently prescribed10cm deficit.
+    ! The last accepted half-step is already full and its point supply is0;
+    ! it must not be used as the earlier interval-integrated supply receipt.
+    call require(abs(swst_after-90.0_real64)<=mass_gate,'independent supply target storage')
+    call require(abs(output%mass%total_in-background_in(forcing)-10.0_real64)<=mass_gate, &
+         'independent integrated supply10 plus background input')
     write(*,'(A)') 'FPM08D7_SUPPLY_EXTERNAL_IN=PASS'
   end subroutine verify_supply_external_in
 

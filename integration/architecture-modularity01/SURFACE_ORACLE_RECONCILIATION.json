@@ -19,5 +19,7 @@
     "Original rollback/once-only/refusal assertions",
     "Frozen old test bytes and actual failed evidence"
   ],
-  "scope": "Hydraulics/drainage/surface-water composition. Required hydraulic/drainage/tillage triple remains separate and open."
+  "scope": "Hydraulics/drainage/surface-water composition. Required hydraulic/drainage/tillage triple remains separate and open.",
+  "second_oracle_issue": "Endpoint observation supply_rate belongs to the final substep; FullHalf first reaches target S90 and then supplies0 in the final half-step. It is not the whole-interval integrated supply.",
+  "stronger_successor_supply_oracle": "Source table has S=H+100; target H=weir0-dip10 gives S90. Capacity100 * dt0.25 exceeds the10cm initial deficit, so require final S90 and external supply exactly10cm above the independently prescribed boundary input, at unchanged mass_gate."
 }
