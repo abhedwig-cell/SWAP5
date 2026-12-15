@@ -232,12 +232,6 @@ program b2_vegetation_column
  state%identity=identity;state%water%active_nodes=n;state%water%pressure_head=h0;state%water%water_content=theta0
  state%water%groundwater_level=-10000;state%soil_temperature_c=t0
  state%canopy_storage_mm=s0;state%canopy_temperature_c=tc0;state%boesten%spev=spev;state%boesten%saev=saev
- if(phase_v3)then
-  configuration_words='B2-VEGETATION-SOIL-PHASE-DOMAIN-V3:ENABLED'
-  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
-  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%soil_phase_tmin_c, &
-   season%soil_phase_tmax_c],[0_int8])))
- endif
  state%configuration_fingerprint=configuration_fingerprint
  if(.not.validate_b2_interval_state(state))error stop 'initial accepted state invalid'
  atmosphere%experimental_enabled=.true.;atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
