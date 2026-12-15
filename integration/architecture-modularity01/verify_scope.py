@@ -76,6 +76,9 @@ def validate(now, read):
             continue
         assert path.startswith(PREFIX), ('Uncontracted new path', path)
         name = path[len(PREFIX):]
+        if name == '.gitattributes':
+            assert now[path] == qualified[path], 'Changed archive/source byte-view policy'
+            continue
         assert re.fullmatch(r'[A-Za-z0-9_.-]+\.(?:py|json|f90|md|csv|zip)', name), ('Uncontracted archive/name', path)
         assert now[path].startswith('100644 blob '), ('Non-file entry', path)
     status = json.loads(read(PREFIX + 'STATUS.json'))

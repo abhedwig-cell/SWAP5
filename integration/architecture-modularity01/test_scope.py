@@ -34,6 +34,11 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_archive_byte_view_policy_changed(self):
+        self.now[s.PREFIX + '.gitattributes'] = s.entry(b'*.zip text\n')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
     def test_changed_prior_workflow_command(self):
         path = '.github/workflows/fci-canonical.yml'
         body = self.read(path) + b'\n# changed prior command body\n'
