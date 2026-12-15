@@ -33,6 +33,7 @@ module mod_b2_shared_surface_energy
   logical::produced=.false.
   real(real64)::temperature(4)=0,node_q=0,residual(5)=0
   real(real64)::rn=0,h=0,le=0,g=0,energy_residual=0
+  real(real64)::component_h_w_m2(3)=0,component_rn_w_m2(3)=0
   real(real64)::interception_mm=0,dew_mm=0,soil_mm=0,transpiration_mm=0,potential_transpiration_mm=0
   real(real64)::net_rain_mm=0,storage_end_mm=0,mean_wet_fraction=0,canopy_water_residual_mm=0
   logical::caloric_mode=.false.
@@ -186,6 +187,8 @@ contains
   hw=r%air_density*cp*(x(1)-x(4))/r%rb
   hd=r%air_density*cp*(x(2)-x(4))/r%rb
   hs=r%air_density*cp*(x(3)-x(4))/r%rf
+  y%component_h_w_m2=[f*hw,(1-f)*hd,hs]
+  y%component_rn_w_m2=[f*rw,(1-f)*rd,rs]
   ha=r%air_density*cp*(x(4)-r%air_c)/r%ra
   ea=r%air_density*(x(5)/1000-r%air_q)/r%ra
   y%h=f*hw+(1-f)*hd+hs;y%le=lv*(f*ew+ed+es)

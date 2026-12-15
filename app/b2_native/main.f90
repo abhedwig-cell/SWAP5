@@ -38,8 +38,9 @@ program b2_native
  real(real64)::rootdepth,cofred,cap_lai,rsc,width,attenuation,d,z0m,z0h,fm,fh,uh,kh
  real(real64)::start_s,duration_s,air,q,pressure,sw,lw,rain,wind,zref,height,lai,cover,blh,rain_t
  real(real64)::maxstep,seconds,end_s,expected_start,delta,s0,tc0,spev,saev,solid,old_time
+ real(real64)::component_le(3),root_gas_j_m2
  real(real64),parameter::cg=.001212d0,cw=4.18d0
- integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit
+ integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
@@ -154,9 +155,27 @@ program b2_native
  read(forcing_unit,'(a)',iostat=ios)magic
  if(ios/=0.or.trim(magic)/='SWAP5_B2_CALORIC_FORCING_V1')error stop 'forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,EIC_mm,dew_mm,soil_mm,potential_transpiration_mm,transpiration_mm,storage_mm,Rn_W_m2,H_W_m2,LE_W_m2,G_W_m2,vapor_enthalpy_air_W_m2,water_residual_mm,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,top_flux_cm_day,bottom_flux_cm_day,canopy_T_C,soil_skin_T_C,dry_leaf_T_C,iterations,retries'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,EIC_mm,dew_mm,soil_mm,potential_transpiration_mm,transpiration_mm,storage_mm,Rn_W_m2,H_W_m2,LE_W_m2,G_W_m2,vapor_enthalpy_air_W_m2,water_residual_mm,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,top_flux_cm_day,bottom_flux_cm_day,canopy_T_C,soil_skin_T_C,dry_leaf_T_C,iterations,retries,Tnode_C,node_q_kg_kg,ra_s_m,rb_s_m,rf_s_m,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,boesten_SPEV_cm,boesten_SAEV_cm,root_endpoint_mismatch_mm,heat_interface_mismatch_W_m2,root_enthalpy_mismatch_W_m2,top_liquid_mismatch_W_m2,top_liquid_W_m2,root_liquid_W_m2,mean_wet_fraction,air_C,air_q_kg_kg,pressure_Pa,air_density_kg_m3,top_gas_energy_J_m2,bottom_gas_energy_J_m2,root_replacement_gas_J_m2,rain_T_C,canopy_capacity_mm,cover,LAI,wind_m_s,zref_m,canopy_height_m,BLH_m'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
  write(profiles,'(a)')'time_seconds,node,H_cm,theta,T_C,root_sink_cm_day'
+ ! Initial accepted profile and caloric parameters make stock0 independently auditable.
+ do i=1,n
+  write(profiles,'(es24.16,",",i0,4(",",es24.16))')state%time_seconds,i,state%water%pressure_head(i), &
+   state%water%water_content(i),state%soil_temperature_c(i),0d0
+ enddo
+ open(newunit=parameter_unit,file=trim(out)//'/parameters.csv',status='new',action='write')
+ write(parameter_unit,'(a)')'node,dz_cm,theta_sat,solid_Cp_J_cm3_K,liquid_Cp_J_cm3_K,gas_Cp_J_cm3_K,sand,silt,clay,organic'
+ do i=1,n
+  write(parameter_unit,'(i0,9(",",es24.16))')i,geometry%dz(i),heat%material(i)%theta_sat, &
+   heat%material(i)%solid_heat_capacity_j_cm3_k,heat%material(i)%liquid_heat_capacity_j_cm3_k, &
+   heat%material(i)%gas_heat_capacity_j_cm3_k,sand(i),silt(i),clay(i),organic(i)
+ enddo
+ close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/initial_state.csv',status='new',action='write')
+ write(parameter_unit,'(a)')'time_seconds,canopy_storage_mm,canopy_T_C,boesten_SPEV_cm,boesten_SAEV_cm,pond_cm,gwl_cm,accepted_steps'
+ write(parameter_unit,'(7(es24.16,","),i0)')state%time_seconds,state%canopy_storage_mm,state%canopy_temperature_c, &
+ state%boesten%spev,state%boesten%saev,state%water%ponding_depth,state%water%groundwater_level,state%accepted_steps
+ close(parameter_unit)
  expected_start=-1
  do record=1,nforcing
   read(forcing_unit,*,iostat=ios)label,start_s,duration_s,air,q,pressure,sw,lw,rain,wind,zref,height,lai,cover,blh,rain_t
@@ -214,12 +233,23 @@ program b2_native
    if(status/=0)error stop 'candidate staging rejected'
    call accept_b2_interval_candidate(state,candidate,state%accepted_steps,status)
    if(status/=0)error stop 'candidate accept rejected'
-   write(ledger,'(a,23(",",es24.16),2(",",i0))')trim(label),old_time,seconds,atmosphere%rain_mm, &
+   write(ledger,'(a,23(",",es24.16),2(",",i0))',advance='no')trim(label),old_time,seconds,atmosphere%rain_mm, &
     result%surface%interception_mm,result%surface%dew_mm,result%surface%soil_mm,result%surface%potential_transpiration_mm, &
     result%surface%transpiration_mm,state%canopy_storage_mm,result%surface%rn,result%surface%h,result%surface%le,result%surface%g, &
     result%surface%vapor_air_w_m2,result%full_water_residual_mm,result%whole_storage_change_j_m2,result%whole_external_j_m2, &
     result%whole_caloric_residual_j_m2,result%water%top_flux,result%water%bottom_flux,state%canopy_temperature_c, &
     result%surface%temperature(3),result%surface%temperature(2),result%iterations,retries
+   component_le=(B2_LATENT_REF+(B2_VAPOR_CP-B2_LIQUID_CP)*result%surface%temperature(1:3))* &
+    [result%surface%interception_mm-result%surface%dew_mm,result%surface%transpiration_mm,result%surface%soil_mm]/seconds
+   root_gas_j_m2=sum(result%surface%root_sink_cm_day*request%step_duration)*cg*atmosphere%air_c*1d4
+   write(ledger,'(38(",",es24.16))')result%surface%temperature(4),result%surface%node_q, &
+    atmosphere%ra,atmosphere%rb,atmosphere%rf,result%surface%component_rn_w_m2,result%surface%component_h_w_m2, &
+    component_le,state%boesten%spev,state%boesten%saev,result%root_endpoint_mismatch_mm, &
+    result%heat_interface_residual_w_m2,result%root_enthalpy_mismatch_w_m2,result%top_liquid_mismatch_w_m2, &
+    result%surface%top_liquid_w_m2,result%surface%root_liquid_w_m2,result%surface%mean_wet_fraction, &
+    atmosphere%air_c,atmosphere%air_q,atmosphere%pressure_pa,atmosphere%air_density, &
+    result%heat%gas_energy(1)*1d4,result%heat%gas_energy(n+1)*1d4,root_gas_j_m2, &
+    rain_t,atmosphere%canopy_capacity_mm,cover,lai,wind,zref,height,blh
    do i=1,n
     write(profiles,'(es24.16,",",i0,4(",",es24.16))')state%time_seconds,i,state%water%pressure_head(i), &
      state%water%water_content(i),state%soil_temperature_c(i),result%surface%root_sink_cm_day(i)
