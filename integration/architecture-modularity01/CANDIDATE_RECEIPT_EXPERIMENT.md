@@ -25,3 +25,9 @@ Failure, censorship or success alone does not establish a generic physical
 receipt interface or complete legacy private-state closure. A successful result
 would justify a subsequent interface design inside soil_water_solver_t's existing
 evaluation context; it cannot replace that design or its affected qualification.
+
+The first diagnostic compile wrongly addressed epd/reva as state-binding members;
+the actual type has neither. Keep that failed actor. The corrected diagnostic
+passes these two actual legacy process-owned inputs already imported by HeadCalc,
+and the four changing state-binding values directly. It does not invent an
+evaporation ownership boundary or claim that those ambient inputs are modular.

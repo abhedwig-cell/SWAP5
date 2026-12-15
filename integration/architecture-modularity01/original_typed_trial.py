@@ -122,7 +122,7 @@ def main():
             hook = '''      if (legacy_state_binding .and. budget_enabled .and. .not.flnonconv) then
          if (swmacro/=0 .or. swbotb/=6) error stop 'ARCH-MOD04 diagnostic scope'
          budget_step=projected_water_residual(state%theta(1:numnod),state%pond,state%qbot, &
-              state%epd,state%reva,state%runots)
+              epd,reva,state%runots)
          if (abs(budget_total+budget_step)>1d-10*(t1900-budget_start+dt)) flnonconv=.true.
          if (.not.flnonconv .and. arch_mass_polish_at==0) then
             arch_mass_polish_at=state%numbit
