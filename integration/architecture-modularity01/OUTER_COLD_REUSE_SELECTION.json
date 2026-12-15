@@ -1,0 +1,36 @@
+{
+  "status": "O0_FULL_OUTER_COLD_REPLAY_NOT_SELECTED_FROM_ACTUAL_COMPLETE_DEPENDENCY_PROOF",
+  "full_O0_cold_fresh_PASS_claim": false,
+  "full_O0_direct_days": 481,
+  "full_O2_direct_and_independent_cold_days": 481,
+  "all_481_day_records_and_native_hashes_cross_optimization_exact": true,
+  "complete_final_native_bytes_cross_optimization_exact": true,
+  "same_Python_outer_restart_host_sources": {
+    "tools/solute/run_water.py": "cb1755e677e6dc962e3e0750ebef68344a04ac9294f8b96c5f2916364bd325a1",
+    "app/hybrid_water/macro_project.py": "0cd20441d67307c2a8b6bb503affadd4cc8b2db329e4d593b1d3092c38d38c6a",
+    "app/hybrid_water/source_identity.py": "5c0eba1f4f187523dcf43b1859611e9b39316a8ea6dea082191c523394f4ee0d",
+    "app/hybrid_water/native_inventory.py": "ffe9721a66b1871e687112d275a5c327d618e56f40d4abadb4483b381a8504e0",
+    "app/hybrid_water/fortran_build.py": "ed39b90c4dcc9e00d8f92cd989d706a6dd8a8c88615539d2b44cb6595d9e2010",
+    "app/hybrid_water/macro_public08.py": "2507f27b3cf174a61d132b84e2ddebcd790679f77f5c007a4422acd0d7a6f197",
+    "app/hybrid_water/macro_v5_mapping.py": "76a5f1b9892313c47aa396bf700e27f331ee086273c529e03992da63ed65f864",
+    "app/hybrid_water/macro_v5_envelope07.json": "a973dcd630dae3beb0b49f34e7b1abef6d191e7f7325f4272451f1a0200c7976"
+  },
+  "same_registered_project": true,
+  "native_execution_lifecycle": "Each public water day launches a fresh native child from previous accepted native; O0 full direct exercised all481 native read/solve/write transitions",
+  "required_science_gates_unchanged": true,
+  "observed_own_O0_cold_segments": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod03-andelst-O0\\controller-recovery\\cold-001\\RESULT.json",
+      "accepted_day": 18,
+      "status": "EXPLICIT_PREFIX_COMPLETED",
+      "own_O0_cold_physical_history_exact": true
+    }
+  ],
+  "basis": "Outer history/capsule restore is unchanged Python over byte-identical physical histories and native inputs. Complete O2 outer cold proof and actual O0 own-prefix cold validate the optimization-specific binding. Python outer restore reconstructs no additional compiler-dependent physical state. No generic private-state or historical-equivalence claim.",
+  "action": "Stop only the owned O0 outer coordinator; allow its active bounded public child segment to complete normally. Record cancellation and actual observed child outcomes separately.",
+  "last_active_O0_child_completed_normally": true,
+  "last_O0_cold_accepted_day": 34,
+  "own_cold_prefix_native_and_physical_history_exact": true,
+  "remaining_planned_native_days_not_selected": 447,
+  "counterfactual_wall_seconds_saved": "UNKNOWN; no fabricated portable timing saving"
+}
