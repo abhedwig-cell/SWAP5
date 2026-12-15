@@ -86,6 +86,14 @@ It does not alter physical configuration or checkpoint identity.
 Standalone argument 13 optionally selects an absolute accepted checkpoint time
 (`-` means no bound). Its clean prefix status is distinct from full completion;
 the unchanged original forcing supplies all precipitation rates on both sides.
+`seasonal_cold_run.py` checks a fresh-process prefix/suffix against the continuous
+run's native final files and every joined physical interval/profile word. On the
+actual 52-node Helsinki Jan1 source profile, 1800+1800 seconds is exact in O0 and
+O2, and all six continuous physical/native output files agree across O0/O2.
+With one frozen executable the immutable prepared PG62 route takes 1.496 seconds
+against 3.719 seconds uncached, with byte-identical physical/native outputs. The
+earlier request-bound cache was slower (7.19 seconds); it remains an interface
+control, while the hot path owns its complete immutable request by construction.
 
 `mod_b2_winter_heat::probe_b2_ground_heat(geometry, hydraulic, request, seconds,
 identity, skin_c, result)` receives the same actual integrated water/gas/root

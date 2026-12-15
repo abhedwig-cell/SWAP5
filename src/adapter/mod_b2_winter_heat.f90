@@ -21,6 +21,9 @@ module mod_b2_winter_heat
   type(phase_energy13_request_t)::caloric
   type(phase_energy13_result_t)::ledger
   real(real128)::water_residual=0,gas_residual=0,energy_residual=0
+  real(real64),allocatable::solver_temperature(:),solver_step(:)
+  real(real128),allocatable::solver_residual(:)
+  real(real64)::solver_history(25)=0
  end type
  type,public::b2_ground_heat_probe_t
   logical::produced=.false.,phase_active=.false.
@@ -173,6 +176,10 @@ contains
    call trial_b2_newton_phase_heat(context,prior,f,r%temperature0,p%material(1)%soil%tmin,p%material(1)%soil%tmax,newton,prepared_enabled)
    out%iterations=newton%iterations;out%native_status=newton%native_status
    if(.not.newton%produced)then
+    out%solver_history=newton%residual_history
+    if(allocated(newton%last_temperature))out%solver_temperature=newton%last_temperature
+    if(allocated(newton%last_step))out%solver_step=newton%last_step
+    if(allocated(newton%residual))out%solver_residual=newton%residual
     out%native_status=9000+newton%status;return
    endif
    out%caloric=newton%caloric;out%ledger=newton%ledger

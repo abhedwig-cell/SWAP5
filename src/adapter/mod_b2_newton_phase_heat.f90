@@ -17,6 +17,8 @@ module mod_b2_newton_phase_heat
   type(phase_energy13_result_t)::ledger
   type(soil_phase_binding56_result_t)::binding
   real(real128),allocatable::residual(:)
+  real(real64),allocatable::last_temperature(:),last_step(:)
+  real(real64)::residual_history(25)=0
  end type
  public::trial_b2_newton_phase_heat
 contains
@@ -65,6 +67,7 @@ contains
    out%evaluations=out%evaluations+1;out%native_status=k
    out%status=B2_NH_NATIVE;if(k/=PG62_OK)return
    norm=maxval(abs(r))
+   out%residual=r;out%last_temperature=t;out%residual_history(it+1)=real(norm,real64)
    ! Same native leaf residual target as PG62 (/1024) and independent E13/E56.
    if(norm<=real(PE_ENERGY_LIMIT,real128)/1024.and.ledger%admissible.and.binding%admissible)then
     out%caloric=q;out%ledger=ledger;out%binding=binding;out%residual=r
@@ -106,6 +109,7 @@ contains
    enddo
    rhs=-real(r,real64)
    call reference_tridag(n,lower,diag,upper,rhs,step,gamma,linear_status)
+   out%last_step=step
    out%status=B2_NH_LINEAR
    if(linear_status/=0.or.any(.not.ieee_is_finite(step)))return
    alpha=1

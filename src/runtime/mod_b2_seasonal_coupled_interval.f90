@@ -396,6 +396,10 @@ contains
     if(present(diagnostics_unit))then
      write(diagnostics_unit,*)'SEASONAL_FAILED_THETA',maxval(hr%water1-hp%cofgen(2,:)),maxloc(hr%water1-hp%cofgen(2,:))
      if(allocated(heat%frozen%cell_status))write(diagnostics_unit,*)'SEASONAL_CELL_STATUS',heat%frozen%cell_status
+     write(diagnostics_unit,*)'SEASONAL_HEAT_RESIDUAL_HISTORY',heat%frozen%solver_history
+     if(allocated(heat%frozen%solver_temperature))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_T',heat%frozen%solver_temperature
+     if(allocated(heat%frozen%solver_residual))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_R',heat%frozen%solver_residual
+     if(allocated(heat%frozen%solver_step))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_STEP',heat%frozen%solver_step
      flush(diagnostics_unit)
     endif
     return
