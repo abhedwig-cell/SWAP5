@@ -1,0 +1,147 @@
+{
+  "scope": "Dependency selection and current evidence; graph alone never inherits scientific PASS",
+  "classes": [
+    "independent",
+    "one_way",
+    "mutual",
+    "shared_dynamic_state",
+    "historically_invalid",
+    "not_qualified",
+    "deliberately_out_of_scope"
+  ],
+  "interactions": [
+    {
+      "processes": [
+        "hydraulics",
+        "root_stress"
+      ],
+      "class": "mutual",
+      "required": "Same-state sink/residual and accepted water ledger; full source seasonal crop mapping remains open"
+    },
+    {
+      "processes": [
+        "drainage",
+        "surface_water"
+      ],
+      "class": "mutual",
+      "required": "Integrated internal exchange and surface storage; source-derived six-operation successor plus native transactional cases"
+    },
+    {
+      "processes": [
+        "tillage",
+        "material",
+        "hydraulic_cache"
+      ],
+      "class": "shared_dynamic_state",
+      "required": "Event invalidation and owner-native recovery; public seven-event 35-day composition O0/O2 with independent mass and own cold endpoint"
+    },
+    {
+      "processes": [
+        "prescribed_weather",
+        "water"
+      ],
+      "class": "one_way",
+      "scope": "Registered prescribed-forcing water profile only; thermal/crop feedback cannot inherit this classification"
+    },
+    {
+      "processes": [
+        "metadata",
+        "unchanged_native_contract"
+      ],
+      "class": "independent",
+      "required": "Exact source/parameters/interfaces/dependent process identity and owner guard; select_native.py retains prior native evidence with NOT_SELECTED role"
+    },
+    {
+      "processes": [
+        "full_season_macro_crop",
+        "ordinary_project_route"
+      ],
+      "class": "not_qualified",
+      "required": "Actual source-bound crop/root processes and shared interfaces; prescribed two-crop water calendar is insufficient"
+    },
+    {
+      "processes": [
+        "SWTILL=1",
+        "SWBOTB=9"
+      ],
+      "class": "deliberately_out_of_scope",
+      "authority": "Explicit user scope; no claim of historical invalidity"
+    }
+  ],
+  "historically_invalid": {
+    "entries": [],
+    "reason": "No historical-invalid classification established by these experiments; unsupported selectors are not proof of invalid physics"
+  },
+  "proof_reuse": {
+    "requirements": [
+      "exact source",
+      "compiler and flags",
+      "parameter/input identity",
+      "interface characteristics and module images",
+      "dependent-process invariance",
+      "owning scientific and admission gates"
+    ],
+    "actual_final_interface_shared_objects_per_opt": 187,
+    "verified_reused_per_opt": 180,
+    "recompiled_per_opt": 7,
+    "actual_compile_seconds": {
+      "O0": 11.1347294,
+      "O2": 34.8470564
+    },
+    "native_selected_cases": "All nine selected drivers plus cold-write and seven cold/refusal checks per optimization rerun",
+    "counterfactual_wall_seconds_saved": "UNKNOWN; no portable performance claim"
+  },
+  "functional_end_criteria": [
+    {
+      "criterion": 1,
+      "state": "OPEN",
+      "reason": "Typed reference/FMR component contract passes; full original public donor bridge still refused day1 by unchanged mass gate"
+    },
+    {
+      "criterion": 2,
+      "state": "PARTIAL",
+      "reason": "Eleven owner rows documented; complete legacy private-state ownership not yet implemented"
+    },
+    {
+      "criterion": 3,
+      "state": "PASS_WITH_SCOPES",
+      "reason": "A/B/D compiled actual components, analytical legacy fixture explicit; C fresh public manufactured35-day triple"
+    },
+    {
+      "criterion": 4,
+      "state": "PASS_WITH_SCOPE",
+      "reason": "Hydraulics/drainage/tillage combination uses existing physics, seven actual events, O0/O2 independent ledger"
+    },
+    {
+      "criterion": 5,
+      "state": "OPEN",
+      "reason": "77 fixture fields and bounded native cases pass; all original donor SAVE/heap state not observed"
+    },
+    {
+      "criterion": 6,
+      "state": "PARTIAL",
+      "reason": "Registered immutable nonmacro applications preserved; fresh public composition passes; ordinary full thermal/crop/transport closure not complete"
+    },
+    {
+      "criterion": 7,
+      "state": "OPEN",
+      "reason": "Bounded v5 water exists; current affected481-day regression running; generic active season and root uptake not integrated"
+    },
+    {
+      "criterion": 8,
+      "state": "DOCUMENTED_LIMITATION",
+      "reason": "SECOND_FIELD_ASSESSMENT.json records registered inventory and lack of an identified second authentic site; manufactured normalized input is not a field"
+    },
+    {
+      "criterion": 9,
+      "state": "PASS_WITH_SCOPE",
+      "reason": "Actual source-gated native reuse and verified object/module reuse with measured costs; owner gates retained"
+    },
+    {
+      "criterion": 10,
+      "state": "PARTIAL_PENDING",
+      "reason": "Published RC1 literal source identity retained; current affected macro regression and second canonical admission remain pending"
+    }
+  ],
+  "no_new_release_or_tag": true
+}
