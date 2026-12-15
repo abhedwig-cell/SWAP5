@@ -29,6 +29,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--days', type=int, default=5)
     p.add_argument('--static-image-debug', action='store_true')
+    p.add_argument('--candidate-receipt-diagnostic', action='store_true')
     a = p.parse_args()
     base, closure, cache, out = [x.resolve() for x in (a.base_build, a.closure, a.cache, a.output)]
     assert 0 < a.days <= 35
@@ -43,6 +44,7 @@ def main():
               'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip(),
               'original_base_BUILD_sha256': H(base / 'BUILD.json'),
               'typed_closure_sha256': H(closure / 'ORIGINAL_TYPED_CLOSURE.json'), 'events': []}
+    result['isolated_candidate_receipt_diagnostic'] = a.candidate_receipt_diagnostic
 
     def save():
         (out / 'TRIAL.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -85,11 +87,64 @@ def main():
             obj = base / (Path(name).stem + '.o')
             if obj.stem.lower() != 'headcalc':
                 objects.append(obj)
+        candidate_head = None
+        if a.candidate_receipt_diagnostic:
+            # Causal copy of the EXISTING physical receipt, not a second law.
+            budget_source = R / 'app/hybrid_water/hybrid_step_budget.f90'
+            budget = budget_source.read_text()
+            old_use = 'only: dt, theta, thetm1, pond, pondm1, qbot, swbotb, epd, reva, runon, runots'
+            assert budget.count(old_use) == 1
+            budget = budget.replace(old_use, 'only: dt, thetm1, pondm1, swbotb, runon')
+            anchor = '  real(8) function projected_water_residual() result(residual)'
+            assert budget.count(anchor) == 1
+            budget = budget.replace(anchor, '  real(8) function projected_water_residual(theta,pond,qbot,epd,reva,runots) result(residual)\n'
+                '    real(8), intent(in) :: theta(:),pond,qbot,epd,reva,runots')
+            budget = budget.replace('module hybrid_step_budget', 'module arch_candidate_budget')
+            receipt = out / 'arch_candidate_budget.f90'
+            receipt.write_text(budget, encoding='utf-8')
+            diagnostic_flags = [x for x in source_record['flags'] if not x.startswith(('-J', '-I'))]
+            diagnostic_flags += ['-J' + str(out), '-I' + str(out), '-I' + str(closure), '-I' + str(base),
+                                 '-I' + str(provider / 'swap-obj'), '-I' + str(provider / 'ttutil-obj')]
+            command([fc, *diagnostic_flags, '-c', receipt, '-o', out / 'arch_candidate_budget.o'], 'compile_actual_candidate_receipt')
+            head = (R / 'src/legacy/b1_10_port/headcalc.f90').read_text()
+            anchor = '   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite'
+            assert head.count(anchor) == 1
+            head = head.replace(anchor, anchor + '\n   use arch_candidate_budget, only: projected_water_residual\n'
+                '   use hybrid_day_window, only: budget_enabled,budget_step,budget_total,budget_start')
+            anchor = '   integer                          :: numnod'
+            assert head.count(anchor) == 1
+            head = head.replace(anchor, anchor + '\n   integer :: arch_mass_polish_at')
+            anchor = '   legacy_state_binding = .not. present(state_binding)'
+            assert head.count(anchor) == 1
+            head = head.replace(anchor, '   arch_mass_polish_at=0\n' + anchor)
+            anchor = '      if (.NOT.flnonconv) then      ! convergence has been reached'
+            assert head.count(anchor) == 1
+            hook = '''      if (legacy_state_binding .and. budget_enabled .and. .not.flnonconv) then
+         if (swmacro/=0 .or. swbotb/=6) error stop 'ARCH-MOD04 diagnostic scope'
+         budget_step=projected_water_residual(state%theta(1:numnod),state%pond,state%qbot, &
+              state%epd,state%reva,state%runots)
+         if (abs(budget_total+budget_step)>1d-10*(t1900-budget_start+dt)) flnonconv=.true.
+         if (.not.flnonconv .and. arch_mass_polish_at==0) then
+            arch_mass_polish_at=state%numbit
+            flnonconv=.true.
+         end if
+      end if
+'''
+            head = head.replace(anchor, hook + anchor)
+            candidate_source = out / 'headcalc-candidate-receipt.f90'
+            candidate_source.write_text(head, encoding='utf-8')
+            candidate_head = out / 'headcalc-candidate-receipt.o'
+            command([fc, *diagnostic_flags, '-c', candidate_source, '-o', candidate_head], 'compile_isolated_headcalc_receipt_hook')
+            objects.append(out / 'arch_candidate_budget.o')
+            result['diagnostic_source_sha256'] = {str(receipt): H(receipt), str(candidate_source): H(candidate_source)}
+            result['diagnostic_original_source_sha256'] = {str(budget_source.relative_to(R)): H(budget_source),
+                'src/legacy/b1_10_port/headcalc.f90': H(R / 'src/legacy/b1_10_port/headcalc.f90')}
+            save()
         for row in source_record['events']:
             obj = Path(row['object'])
             assert H(obj) == row['object_sha256']
             assert H(R / row['source']) == row['source_sha256']
-            objects.append(obj)
+            objects.append(candidate_head if candidate_head is not None and row['source'] == 'src/legacy/b1_10_port/headcalc.f90' else obj)
         objects.append(out / 'soilwater.o')
         result['actual_linked_object_sha256'] = {str(obj): H(obj) for obj in objects}
         library = provider / 'ttutil-obj/libttutil.a'
