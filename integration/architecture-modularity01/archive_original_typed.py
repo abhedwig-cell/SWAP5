@@ -74,6 +74,19 @@ def main():
                 manifest['source_views'].append(dict(member=member, retained_ref=actor,path=path,sha256=digest,recipe=view,
                     role='compiled original adapter, physical owner or actual derivation recipe; generated candidate bytes retained in raw actor',
                     git_blob=subprocess.check_output(['git','rev-parse',actor+':'+path],cwd=R).decode().strip()))
+        for rejection_path in sorted(build.rglob('REJECTION06.json')):
+            rejection=json.loads(rejection_path.read_text());actor=rejection['source_head']
+            expected=dict(rejection.get('candidate_sources',{}))
+            if rejection.get('candidate_HeadCalc_sha256'):
+                expected['src/legacy/b1_10_port/headcalc.f90']=rejection['candidate_HeadCalc_sha256']
+            for path,digest in expected.items():
+                raw=subprocess.check_output(['git','show',actor+':'+path],cwd=R)
+                view,body=next((v,b) for v,b in [('raw_git',raw),('LF_to_CRLF',raw.replace(b'\n',b'\r\n'))] if H(b)==digest)
+                member='exact-rejection-source/'+actor+'/'+path;add(member,body)
+                manifest['source_views'].append(dict(member=member,retained_ref=actor,path=path,sha256=digest,recipe=view))
+            path='integration/architecture-modularity01/probe_original_rejection06.py'
+            raw=subprocess.check_output(['git','show',actor+':'+path],cwd=R)
+            add('exact-rejection-recipe/'+actor+'/'+path,raw)
         for public_path in sorted(build.rglob('PUBLIC_TYPED.json')):
             public=json.loads(public_path.read_text());actor=public['source_head']
             meta_path=public_path.parent/'bundle/BUILD.json'
@@ -100,7 +113,7 @@ def main():
                'all_member_CRC_and_SHA256_readbacks': True,
                'source_view_records': len(manifest['source_views']),
                'raw_model_scientific_roles': {str(p.relative_to(build)): json.loads(p.read_text())['status']
-                   for pattern in ('TRIAL.json','PUBLIC_TYPED.json') for p in build.rglob(pattern)},
+                   for pattern in ('TRIAL.json','PUBLIC_TYPED.json','REJECTION06.json') for p in build.rglob(pattern)},
                'original_provider_dependency': 'PUBLIC_COMPOSITION_O0_RAW.json immutable_provider_recovery; exact retained original source/module/object provider',
                'old_source_or_failed_native_actors_relabelled': False}
     if a.base_archive:
