@@ -119,4 +119,12 @@ program transfer_phase_driver
  if(abs(final-initial-external)>.001d0)error stop 'independent whole canopy ice ledger'
  print '(a)','B2_NATIVE_PRESCRIBED_PHASE_CANOPY=PASS'
  print '(a,5es24.15)','CANOPY_ICE ',mid,y%interception_mm,final-initial,external,final-initial-external
+ r%storage_mm=0;r%canopy_phase_precip_mm=0;r%canopy_ice=.false.;r%canopy_temperature_c=-5
+ call trial_b2_shared_surface(r,y)
+ if(.not.y%produced)error stop 'empty cold canopy massless probe'
+ if(y%canopy_potential_vapor_mm>0.and.y%interception_mm/=0)error stop 'empty canopy evaporation'
+ r%storage_mm=.01d0
+ call trial_b2_shared_surface(r,again)
+ if(again%produced)error stop 'subzero liquid canopy inventory admitted'
+ print '(a)','B2_NATIVE_EMPTY_COLD_CANOPY_PROBE=PASS'
 end program

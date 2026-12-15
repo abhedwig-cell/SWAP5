@@ -393,7 +393,11 @@ contains
    if(.not.all(ieee_is_finite([r%canopy_temperature_c,r%canopy_phase_precip_mm])))return
    if(r%canopy_temperature_c< -50.or.r%canopy_temperature_c>50.or.r%canopy_phase_precip_mm<0)return
    if(r%canopy_ice.and.r%canopy_temperature_c>0)return
-   if(.not.r%canopy_ice.and.r%canopy_temperature_c<0)return
+   ! An empty canopy has no liquid/ice reservoir. Its massless wet-potential
+   ! probe may be subzero; use liquid qsat until the native phase owner creates
+   ! a real deposit and rebinds canopy_ice. Never label zero inventory as ice.
+   if(.not.r%canopy_ice.and.r%canopy_temperature_c<0.and. &
+    r%storage_mm+r%canopy_phase_precip_mm>0)return
   endif
   if(r%cover<0.or.r%cover>1.or.r%lai<0.or.r%stomatal<0)return
   if(min(r%storage_mm,r%canopy_capacity_mm,r%rain_mm)<0)return
