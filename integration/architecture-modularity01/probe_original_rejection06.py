@@ -49,7 +49,7 @@ def main():
         # causal actor; authenticate all source identities against retained Git.
         component=identity['original_typed_interface']
         changed={path for path,digest in component['typed_source_files'].items() if H(R/path)!=digest}
-        assert changed=={'src/legacy/b1_10_port/headcalc.f90'}
+        assert changed=={'src/legacy/b1_10_port/headcalc.f90','src/adapter/mod_b110_production_soil_water_task2.f90'}
         for path,digest in component['typed_source_files'].items():
             old=subprocess.check_output(['git','show','1a5e331ad95a9fd2d9bd5925719dc0805852c2e0:'+path],cwd=R)
             assert digest in (hashlib.sha256(old).hexdigest(),hashlib.sha256(old.replace(b'\n',b'\r\n')).hexdigest())
@@ -103,22 +103,25 @@ def main():
     record['diagnostic_source_sha256']=H(src)
     fc=shutil.which('gfortran');assert H(fc)==identity['compiler_sha256']
     flags=identity['donor_flags'];includes=['-I'+str(out),'-I'+str(base),'-I'+str(base/'typed-soil-water'),'-I'+str(provider/'build/swap-obj'),'-I'+str(provider/'build/ttutil-obj')]
+    typed=identity['original_typed_interface']
+    replacements={}
+    if a.candidate_headcalc:
+        flags0=[v for v in typed['typed_flags'] if not v.startswith(('-I','-J'))]
+        for path in ('src/adapter/mod_b110_production_soil_water_task2.f90','src/legacy/b1_10_port/headcalc.f90'):
+            candidate=out/('candidate-'+Path(path).stem+'.o')
+            q=run([fc,*flags0,*includes,'-J'+str(out),'-c',R/path,'-o',candidate],'compile_candidate_'+Path(path).stem)
+            assert q.returncode==0,q.stderr.decode(errors='replace')[-2000:]
+            replacements[Path(path).stem]=candidate
+        record['candidate_sources']={path:H(R/path) for path in changed}
     q=run([fc,*flags,*includes,'-J'+str(out),'-c',src,'-o',out/'original_trial_receipt.o'],'compile_diagnostic')
     assert q.returncode==0,q.stderr.decode(errors='replace')[-2000:]
     for name,digest in identity['donor_objects'].items():assert H(provider/'build/swap-obj'/name)==digest
     for name,digest in identity['donor_generated'].items():assert H(base/name)==digest
-    typed=identity['original_typed_interface']
     for name,digest in typed['native_artifacts'].items():assert H(base/name)==digest
     generated={p.name:p for p in base.glob('*.o')}
     generated['original_trial_receipt.o']=out/'original_trial_receipt.o'
     native=[Path(row['object']) for row in json.loads((base/'typed-soil-water/ORIGINAL_TYPED_CLOSURE.json').read_text())['events']]
-    if a.candidate_headcalc:
-        flags0=[v for v in typed['typed_flags'] if not v.startswith(('-I','-J'))]
-        candidate=out/'candidate-headcalc.o'
-        q=run([fc,*flags0,*includes,'-J'+str(out),'-c',R/'src/legacy/b1_10_port/headcalc.f90','-o',candidate],'compile_candidate_headcalc')
-        assert q.returncode==0,q.stderr.decode(errors='replace')[-2000:]
-        native=[candidate if p.name.endswith('-headcalc.o') else p for p in native]
-        record['candidate_HeadCalc_sha256']=H(R/'src/legacy/b1_10_port/headcalc.f90')
+    native=[next((obj for stem,obj in replacements.items() if p.name.endswith('-'+stem+'.o')),p) for p in native]
     original=[p for p in sorted((provider/'build/swap-obj').glob('*.o')) if p.name not in generated and p.name!='headcalc.o']
     objects=[*original,*generated.values(),*native]
     assert len(set(map(str,objects)))==len(objects)

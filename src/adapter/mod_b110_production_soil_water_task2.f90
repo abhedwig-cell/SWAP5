@@ -2,7 +2,7 @@ module mod_b110_production_soil_water_task2
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_quiet_nan, ieee_value
   use, intrinsic :: iso_fortran_env, only: int64, real64
   use mod_a23bu_worker_execution_context, only: a23bu_worker_context_t, a23bu_reset_soil_water_trial_result, &
-       a23bu_discard_unaccepted_trajectory_step
+       a23bu_discard_unaccepted_trajectory_step, a23bu_reset_attempt_control
   use mod_soil_water_solver_contract, only: soil_water_parameter_set_t, soil_water_solve_request_t, &
        soil_water_solve_result_t, soil_water_top_boundary_result_t, soil_water_solver_t, &
        soil_water_solver_workspace_base_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED, SW_SOLVE_FAILED, &
@@ -95,6 +95,10 @@ contains
     ! be a retry of the previous physical substep. Drop that unaccepted
     ! directional candidate before solving the replacement step.
     call a23bu_discard_unaccepted_trajectory_step(worker)
+    ! A refusal is an output of the previous attempt, not an input veto for
+    ! this independent retry. Keep the separately owned minimum-step policy.
+    call a23bu_reset_attempt_control(worker)
+    fldecdt = .false.
     call try_b110_production_task2(worker, handled, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
     if (.not. handled) call run_b110_legacy_compatibility_task2(worker, receipt_provider, receipt_tolerance_cm, receipt_polish_iterations, require_top_linearization, accepted_physical_receipt)
   end subroutine execute_b110_production_task2
