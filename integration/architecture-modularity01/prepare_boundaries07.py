@@ -13,7 +13,7 @@ R=Path(__file__).resolve().parents[2]
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--emit',choices=('none','reference','typed'),default='none');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--emit',choices=('none','reference','typed'),default='none');p.add_argument('--complete-input',action='store_true');a=p.parse_args()
     out=a.output.resolve();out.mkdir(exist_ok=True);base=a.cache/'independent-water'
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
@@ -25,13 +25,18 @@ def main():
         if not case.exists():shutil.copytree(base,case)
         before=(base/'swap.bbc').read_bytes();pattern=rb'(?mi)^([ \t]*SWBOTB[ \t]*=[ \t]*)6\b';assert len(re.findall(pattern,before))==1
         after=re.sub(pattern,lambda m:m[1]+str(bottom).encode(),before)
+        if a.complete_input and bottom==2:
+            # Literal original readswap schema: SW2=1 is a sinusoidal flux.
+            # A zero amplitude supplies an explicit constant outward0.01cm/day.
+            # Do not silently borrow dormant values from a different field.
+            after+=b'\r\n* Explicit manufactured original regional-flux control\r\nSW2 = 1\r\nSINAVE = -0.01\r\nSINAMP = 0.0\r\nSINMAX = 0.0\r\n'
         (case/'swap.bbc').write_bytes(after)
         original={p.relative_to(base).as_posix():H(p) for p in base.rglob('*') if p.is_file()}
         actual={p.relative_to(case).as_posix():H(p) for p in case.rglob('*') if p.is_file()}
         assert set(actual)==set(original) and [p for p in actual if actual[p]!=original[p]]==['swap.bbc']
         project=load(case,original_output=True,time_step_policy='configured-dtmax-physical-growth-v2',tillage_reference='tillage-saturated-redistribution-reference48-v1',water_polish_policy='tillage-strict-water-1e-12-pond-jacobian48-v2')
         selected=inspect(case);assert selected['boundary']['SWBOTB']==bottom
-        row={'case':str(case),'original_bbc_sha256':H(base/'swap.bbc'),'new_bbc_sha256':H(case/'swap.bbc'),'only_input_change':'unique SWBOTB6→'+str(bottom),'new_inputs':actual,'selectors':selected['selectors'],'boundary':selected['boundary'],'project_case':project.case}
+        row={'case':str(case),'original_bbc_sha256':H(base/'swap.bbc'),'new_bbc_sha256':H(case/'swap.bbc'),'only_input_change':'BBC: SWBOTB6→'+str(bottom)+(' plus explicit SW2=1, SINAVE=-0.01, SINAMP=0, SINMAX=0' if a.complete_input and bottom==2 else ''),'new_inputs':actual,'selectors':selected['selectors'],'boundary':selected['boundary'],'project_case':project.case,'original_readswap_sha256':H(a.cache/'provider/build/swap-selected/readswap.f90'),'complete_input_variant':a.complete_input}
         try:require_project(project,INTERFACE,True);row['typed_precompile_boundary']='ACCEPTED_INPUT_ONLY_NO_MODEL_CLAIM'
         except ValueError as e:row['typed_precompile_boundary']='ACTUAL_PRECOMPILE_REFUSAL';row['refusal']=str(e)
         if a.emit!='none':

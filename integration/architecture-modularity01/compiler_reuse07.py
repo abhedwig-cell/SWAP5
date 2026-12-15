@@ -73,8 +73,21 @@ def build(reference,out,opt,project,baseline,receipt,*,interface=None,typed_reus
         'events':[],'old_BUILD_rebound':False,'scientific_PASS_inherited':False,'kernel_module_shadowing_explicitly_excluded':True}
     actual_run=subprocess.run
     def save():(out/'COMPILER_REUSE07.json').write_text(json.dumps(record,indent=2)+'\n')
+    def plain_options(argv):
+        result=[];i=0
+        while i<len(argv):
+            value=str(argv[i])
+            if value in ('-I','-J'):i+=2;continue
+            if value.startswith(('-I','-J')):i+=1;continue
+            result.append(value);i+=1
+        return result
     def resolve(name,argv):
-        paths=[out]+[Path(str(v)[2:]) for v in argv if str(v).startswith('-I')]
+        paths=[out];i=0
+        while i<len(argv):
+            value=str(argv[i])
+            if value=='-I':paths.append(Path(str(argv[i+1])));i+=2;continue
+            if value.startswith('-I'):paths.append(Path(value[2:]))
+            i+=1
         return next((p/(name+'.mod') for p in paths if (p/(name+'.mod')).is_file()),None)
     def expected(name):
         if name in providers:
@@ -95,7 +108,7 @@ def build(reference,out,opt,project,baseline,receipt,*,interface=None,typed_reus
         if '-c' in command:
             unit=Path(command[command.index('-c')+1]);unit=unit if unit.is_absolute() else out/unit
             old=baseline/unit.name;obj=baseline/(unit.stem+'.o')
-            plain=[v for v in command[1:command.index('-c')] if not v.startswith(('-I','-J'))]
+            plain=plain_options(command[1:command.index('-c')])
             names={x.lower() for x in MODULE.findall(unit.read_text(encoding='cp1252'))}
             reason='changed source, flags or unavailable module witness'
             can=(unit.name in sources and H(unit)==sources[unit.name] and plain==identity['donor_flags'] and obj.exists()
