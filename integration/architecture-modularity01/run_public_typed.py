@@ -38,6 +38,7 @@ def main():
             '--experimental-time-step-policy',project.time_step_policy,
             '--experimental-tillage-reference',project.tillage_reference,
             '--experimental-water-polish-policy',project.water_polish_policy,
+            '--experimental-hydraulic-interface',INTERFACE,
             '--build-bundle',str(bundle),'--output',str(out/label),'--timeout-seconds','20',*map(str,extra)]
         tick=time.monotonic()
         with (out/(label+'.stdout')).open('wb') as stdout,(out/(label+'.stderr')).open('wb') as stderr:
