@@ -1,0 +1,134 @@
+program vegetation_contract
+ use iso_fortran_env,only:real64
+ use mod_b2_vegetation_root_composition
+ use mod_process_hydraulic_view
+ use mod_root_water_uptake_process
+ use mod_root_micro_de_willigen_process
+ use mod_root_micro_matric_flux_table
+ use mod_bartholomeus_runtime_input
+ use mod_bartholomeus_factor_provider
+ use mod_b2_wofost_parameter_packet
+ use mod_wofost_rate_parameters
+ use mod_wofost_emergence_initialization
+ use mod_wofost_crop_owner_state
+ use mod_fmr_wofost_crop_transaction
+ use mod_crop_root_depth_rate_owner
+ use mod_crop_adaptive_root_profile_owner
+ use mod_wofost_rate_table
+ use mod_b2_accepted_crop_root_binding
+ use mod_b2_grass_owner_packet
+ implicit none
+ type(b2_vegetation_root_configuration_t)::c
+ type(process_hydraulic_view_t)::h
+ type(root_water_uptake_flux_result_t)::f,f2
+ type(micro_de_willigen_result_t)::expected
+ real(real64)::samples(MICRO_TABLE_POINTS),t(2),stress(2)
+ real(real64),allocatable::factors(:)
+ integer::i,s
+ type(wofost_rate_parameter_bundle_t)::rates
+ type(wofost_rate_scalar_parameters_t)::scalars
+ character(1024)::packet
+ type(wofost_crop_owner_state_t)::owner
+ type(fmr_wofost_crop_transaction_state_t)::crop
+ type(fmr_wofost_crop_transaction_parameters_t)::crop_parameters
+ type(crop_root_depth_rate_parameters_t)::depth
+ type(adaptive_root_profile_configuration_t)::profile
+ type(b2_vegetation_root_configuration_t)::bound
+ ! Actual Helsinki grass microscopic scalar parameters; hydraulic tables and
+ ! root state here are deliberately manufactured, not an observed grass run.
+ c%drought_switch=3;c%rooted_nodes=2
+ c%micro%root_radius_cm=.0075d0;c%micro%root_conductance_cm_per_day=3.5d-5
+ c%micro%stem_a0_per_day=3.1844d-5;c%micro%stem_a1_per_cm=.00017768d0
+ c%micro%half_leaf_pressure_cm=16000d0;c%micro%campbell_exponent=5
+ c%micro%pressure_tolerance_cm=1d-6;c%micro%newton_tolerance_cm=1d-5
+ c%micro%residual_tolerance_cm_per_day=.0001d0;c%micro%max_iterations=500
+ c%micro%oxygen_mode=1;c%micro%reduction_mode=1
+ allocate(c%tables(2));samples=.01d0
+ do i=1,2
+  call build_micro_matric_flux_table(samples,.01d0,.01d0,c%tables(i),s)
+  if(s/=MICRO_TABLE_OK)error stop 1
+ enddo
+ c%dz_cm=[10d0,10d0];c%root_length_density_cm_cm3=[.5d0,.25d0]
+ h%active_nodes=2;h%pressure_head=[-100d0,-200d0];h%water_content=[.3d0,.3d0];t=15
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
+ if(s/=B2_ROOT_OK)error stop 2
+ stress=1
+ call evaluate_micro_de_willigen(c%micro,h%pressure_head,c%dz_cm,c%root_length_density_cm_cm3,stress,2,.3d0,c%tables,expected)
+ if(expected%status/=MICRO_DW_OK)error stop 3
+ if(any(f%root_extraction_sink/=expected%root_extraction_sink))error stop 4
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f2,s)
+ if(s/=B2_ROOT_OK.or.any(f2%root_extraction_sink/=f%root_extraction_sink))error stop 5
+ ! Existing Bartho native factor owner: a nonzero respiratory demand with
+ ! saturated gas porosity exercises zero activity INSIDE microscopic solve.
+ c%oxygen_switch=2
+ allocate(c%oxygen_soil%soil(2))
+ do i=1,2
+  c%oxygen_soil%soil(i)%saturated_water_content=.4d0
+  c%oxygen_soil%soil(i)%percent_org_mat=5;c%oxygen_soil%soil(i)%percent_sand=50
+  c%oxygen_soil%soil(i)%soil_density=1300;c%oxygen_soil%soil(i)%depth_m=.1d0
+  c%oxygen_soil%soil(i)%waterfilm_capac_term=.001d0
+  c%oxygen_soil%soil(i)%waterfilm_n_minus_1=.5d0;c%oxygen_soil%soil(i)%waterfilm_m_plus_1=1.333333333d0
+  c%oxygen_soil%soil(i)%waterfilm_alpha_per_pa=.0001d0;c%oxygen_soil%soil(i)%waterfilm_gen_n=1.5d0
+  c%oxygen_soil%soil(i)%diffusivity%term1=.01d0;c%oxygen_soil%soil(i)%diffusivity%exponent=3
+  c%oxygen_soil%soil(i)%diffusivity%gfp100=.1d0
+ enddo
+ c%oxygen_crop%c_mroot=.001d0;c%oxygen_crop%f_senes=1;c%oxygen_crop%q10_root=2
+ c%oxygen_crop%specific_resp_humus=.0016d0;c%oxygen_crop%q10_microbial=2.8d0
+ c%oxygen_crop%microbial_shape_m=.2d0;c%oxygen_crop%root_shape_m=.2d0
+ c%oxygen_crop%root_radius_m=.000075d0;c%oxygen_crop%max_resp_factor=1
+ c%w_root_kg_m=[1d0/383571,1d0/383571];c%w_root_z0_kg_m3=[1d0,1d0]
+ c%atmospheric_oxygen_kg_m3=.28d0
+ h%water_content=.4d0
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s,factors)
+ if(s/=B2_ROOT_OK)then
+  print *, 'OXYGEN_STATUS',s
+  error stop 6
+ endif
+ call evaluate_micro_de_willigen(c%micro,h%pressure_head,c%dz_cm,c%root_length_density_cm_cm3,factors,2,.3d0,c%tables,expected)
+ if(expected%status/=MICRO_DW_OK)error stop 7
+ if(any(f%root_extraction_sink/=expected%root_extraction_sink))error stop 8
+ print *, 'OXYGEN_FACTORS ',factors,' UPTAKE ',f%actual_uptake_total
+ c%frost_switch=1
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
+ if(s/=B2_ROOT_UNSUPPORTED.or.allocated(f%root_extraction_sink))error stop 9
+ c%frost_switch=0;c%drought_switch=2
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
+ if(s/=B2_ROOT_UNSUPPORTED)error stop 10
+ if(command_argument_count()>0)then
+  call get_command_argument(1,packet)
+  call read_b2_wofost_rate_packet(trim(packet),rates,s)
+  if(s/=0.or..not.rates%ready())error stop 11
+  scalars=rates%scalar_view()
+  if(.not.scalars%grass_development)error stop 12
+  if(scalars%conversion_efficiency_root/=.694d0.or.scalars%diffuse_extinction_coefficient/=.6d0)error stop 13
+  call initialize_wofost_emergence_owner(875d0,rates,owner,s)
+  if(s/=WOFOST_EMERGENCE_INIT_OK)error stop 14
+  depth%initial_root_depth_cm=20;depth%maximum_root_depth_cm=30;depth%maximum_daily_extension_cm=1
+  depth%negligible_transpiration=1d-10
+  profile%adaptation%growth_adaptation_fraction=1;profile%adaptation%death_adaptation_fraction=1
+  profile%adaptation%minimum_root_biomass_per_cm=1;profile%adaptation%specific_root_length_m_per_kg=383571
+  profile%maximum_root_depth_cm=30;profile%ztop_cm=[0d0,-10d0,-20d0]
+  profile%zbot_cm=[-10d0,-20d0,-30d0];profile%dz_cm=[10d0,10d0,10d0]
+  call construct_wofost_rate_table([0d0,1d0],[1d0,0d0],profile%initial_density,s)
+  if(s/=WOFOST_RATE_TABLE_OK)error stop 15
+  call initialize_fmr_wofost_crop_transaction_state(owner,crop,s,enable_potential_shadow=.true., &
+   root_depth_parameters=depth,root_profile_configuration=profile)
+  if(s/=FMR_WOF38_OK.or..not.crop%ready())error stop 16
+  call bind_b2_accepted_adaptive_crop_roots(crop,c,profile%dz_cm,2,383571d0,bound,s)
+  if(s/=B2_ROOT_OK)error stop 17
+  if(size(bound%root_cumulative_fraction)/=3.or.size(bound%root_length_density_cm_cm3)/=3)error stop 18
+  if(bound%root_length_density_cm_cm3(3)/=0.or.sum(bound%root_length_density_cm_cm3)<=0)error stop 19
+  if(any(bound%w_root_kg_m/=1d0/383571))error stop 20
+  print *, 'SOURCE_EMERGENCE_ROOT_BIOMASS ',owner%biomass%root_biomass,' LRV ',bound%root_length_density_cm_cm3
+  print '(a)','ACTUAL_HELSINKI_GRASS_PARAMETER_PACKET=PASS'
+  if(command_argument_count()>1)then
+   call get_command_argument(2,packet)
+   call read_b2_grass_owner_packet(trim(packet),rates,[10d0,10d0,10d0],crop_parameters,crop,s)
+   if(s/=0.or..not.crop_parameters%ready().or..not.crop%ready())error stop 21
+   call bind_b2_accepted_adaptive_crop_roots(crop,c,[10d0,10d0,10d0],2,383571d0,bound,s)
+   if(s/=B2_ROOT_OK)error stop 22
+   print '(a)','ACTUAL_HELSINKI_GRASS_OWNER_CONSTRUCTION=PASS'
+  endif
+ endif
+ print '(a)','B2_VEGETATION_COMPOSITION=PASS'
+end program
