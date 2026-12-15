@@ -62,7 +62,9 @@ def main():
         assert hashlib.sha256(origin.read_bytes()).hexdigest() == digest
         for label in ('direct', 'prefix', 'cold'):
             actual = json.loads((out / label / 'RESULT.json').read_text())
-            assert actual['status'] == ('REQUESTED_INTERVALS_COMPLETED' if a.mode == 'normalized' else 'REQUESTED_DAYS_COMPLETED')
+            expected = ('REQUESTED_INTERVALS_COMPLETED' if a.mode == 'normalized' else
+                        'EXPLICIT_PREFIX_COMPLETED' if label == 'prefix' else 'FULL_ORIGINAL_PERIOD_COMPLETED')
+            assert actual['status'] == expected
             record[label] = actual
         record.update(status='PASS', complete_own_cold_native_byte_exact=True, origin_preserved=True)
     except Exception as error:

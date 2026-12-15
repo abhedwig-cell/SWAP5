@@ -74,3 +74,18 @@ changed module and its actual consumers using exact compiler/source/object/modul
 checks, then rerun the selected native cases. The public v5 mapper's existing
 reuse-record path supports the same conservative dependent rebuild. The completed
 pre-TARGET O0/O2 v5 controls remain their original actors, not relabelled new runs.
+
+
+Selected preservation scope for the declaration/optional guards: existing
+architecture O0/O2 contracts plus the actual public normalized v5 input, and the
+registered481-day Andelst water application with own native cold suffix. This is
+one affected release application, not a new general solver campaign. The public
+normalized controls required729.759s/O0 and778.348s/O2 to compile on this host;
+their direct native/controller phases took3.221s/1.751s and passed unchanged
+20s child limits. Reuse their exact coherent modules for the final declaration
+and Andelst builds, rebuilding changed modules and actual dependent consumers.
+Do not repeat unchanged nonmacro full periods: their original provider,
+generators and twelve shared kernel sources remain literal, and the fresh
+public35-day drainage/tillage composition supplies an additional real control.
+The481-day run retains the existing prescribed two-crop water calendar limits;
+it does not establish full source seasonal crop dynamics or historical equality.
