@@ -145,6 +145,8 @@ def validate_bundle(bundle, reference, project):
     require_transport(project)
     meta = json.loads((bundle / 'BUILD.json').read_text())
     identity = meta['identity']
+    from original_typed_build import validate_application as validate_typed_original_application
+    validate_typed_original_application(bundle,reference,project,identity.get('original_typed_interface'))
     from weather_terminal_receipt import metadata as weather_terminal_metadata
     if identity.get('weather_terminal_receipt')!=weather_terminal_metadata(project):
         raise ValueError('Weather terminal water receipt policy differs from build')

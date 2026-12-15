@@ -142,7 +142,10 @@ def verify_source(distribution):
             raise ValueError(f"Unverified donor archive: {name}")
 
 
-def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False):
+def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None):
+    if hydraulic_interface is not None:
+        from original_typed_build import require_project as require_typed_original_project
+        require_typed_original_project(project,hydraulic_interface,budget_retry)
     if type(source_only) is not bool or source_only and project.macro:
         raise ValueError('Explicit source-only emission requires a no-macro project')
     if project.soil_table_policy not in SOIL_TABLE_POLICIES:
@@ -1045,6 +1048,11 @@ end module plant_interface""")
         patched=coefficient_stagnation_build(output,project,patched)
     from mean7_dispatch61 import apply_build as mean7_build
     patched=mean7_build(output,reference,project,patched)
+    typed_original=None;typed_objects=[]
+    if hydraulic_interface is not None:
+        from original_typed_build import prepare_application as prepare_typed_original
+        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only)
+        if not source_only:common=[*common,'-I'+str(output/'typed-soil-water')]
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
         # This is evidence eligibility, never a compiled/model PASS or BUILD.
@@ -1061,13 +1069,19 @@ end module plant_interface""")
                     implicit_tabular_witness_selected='implicit_tabular_output_domain' in patched,
                     compiler_executions=0,model_executions=0)
     for name in patched:
+        if typed_original is not None and name=='headcalc':continue
         subprocess.run([*common, "-c", name + ".f90"], cwd=output, check=True)
     donor = executable(output, "day_donor")
     replacements = {name + ".o": output / (name + ".o") for name in patched}
+    typed_extra=[]
+    if typed_original is not None:
+        replacements['headcalc.o']=next(p for p in typed_objects if p.name.endswith('-headcalc.o'))
+        typed_extra=[p for p in typed_objects if p!=replacements['headcalc.o']]
     donor_objects = sorted(objects.glob("*.o"))
     ttutil_library = ttutil / "libttutil.a"
     subprocess.run(["gfortran", "-o", str(donor),
                     *(str(replacements.get(p.name, p)) for p in donor_objects),
+                    *map(str,typed_extra),
                     *([str(output/'mod_subsurface_solute_source.o')] if chemical_source else []),
                     *([str(output/'mod_aquifer_solute_reservoir.o')] if aquifer_source else []),
                     *([str(output/(name+'.o')) for name in (*age_patch.PROVIDERS,*age_patch.OUTPUT_PROVIDERS)] if project.age else []),
@@ -1154,6 +1168,7 @@ end module plant_interface""")
         "driver": sha(driver),
         "host": sha(Path(__file__)),
     }
+    if typed_original is not None:build_identity['original_typed_interface']=typed_original
     if direct_kernel is not None:build_identity['direct_day_kernel']=direct_kernel
     from model7_capacity import metadata as model7_capacity_metadata
     model7_policy=model7_capacity_metadata(project)
