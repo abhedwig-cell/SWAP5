@@ -18,6 +18,18 @@ program arch_mod01_macro_switch_supported
        initialize_b110_default_mvg_parameters, bind_b110_default_mvg_provider
   use mod_fixed_flux_top_boundary_provider, only: fixed_flux_top_boundary_provider_t
   use mod_fmr_committed_restart,only:fmr_committed_restart_bundle_t,fmr_export_committed_restart,fmr_restore_committed_restart,FMR_RESTART_OK
+ use MOD_swap_base,only:g0_swmacro => swmacro,g0_i_instance => i_instance
+ use MOD_arrays,only:g1_macp => macp,g1_mabbc => mabbc
+ use MOD_params,only:g2_nihil => nihil
+ use MOD_grid,only:g3_numnod => numnod,g3_z => z,g3_dz => dz,g3_disnod => disnod
+ use variables,only:g4_fldaystart => fldaystart,g4_swbotb => swbotb,g4_runon => runon,g4_epd => epd,g4_reva => reva,g4_pondm1 => pondm1,g4_dt => dt,g4_runots => runots,g4_t1900 => t1900,g4_thetm1 => thetm1,g4_qrot => qrot,g4_swkimpl => swkimpl,g4_swkmean => swkmean,g4_hplate => hplate,g4_swbotb3impl => swbotb3impl,g4_swbotb3resvert => swbotb3resvert,g4_deepgw => deepgw,g4_rimlay => rimlay,g4_sw4 => sw4,g4_qbotab => qbotab,g4_fldtmin => fldtmin,g4_maxit => maxit,g4_maxbacktr => maxbacktr,g4_critdevh2cp => critdevh2cp,g4_critdevh1cp => critdevh1cp,g4_critdevponddt => critdevponddt,g4_dtmin => dtmin,g4_nodgwl => nodgwl,g4_gwlm1 => gwlm1,g4_hm1 => hm1,g4_CritDevBalCp => CritDevBalCp,g4_CritDevBalTot => CritDevBalTot,g4_h => h,g4_theta => theta,g4_kmean => kmean,g4_gwlinp => gwlinp,g4_pond => pond,g4_dtold => dtold,g4_qtop => qtop,g4_qbot => qbot,g4_hbot => hbot,g4_itnumb => itnumb,g4_fllowgwl => fllowgwl,g4_k => k,g4_dimoca => dimoca,g4_numbit => numbit,g4_fldecdt => fldecdt,g4_gwl => gwl
+ use MOD_top,only:g6_q0 => q0,g6_flrunoff => flrunoff,g6_ftoph => ftoph,g6_hsurf => hsurf
+ use MOD_meteo,only:g7_nraidt => nraidt
+ use MOD_snow,only:g10_melt => melt
+ use MOD_frost,only:g11_rfcp => rfcp
+ use MOD_drain,only:g12_nrlevs => nrlevs,g12_qdra => qdra
+ use MOD_irrigation,only:g13_qssdi => qssdi,g13_nird => nird
+ use MOD_swap_mp,only:g14_armpss => armpss,g14_frarmtrx => frarmtrx,g14_qexcmpmtx => qexcmpmtx,g14_dfdhmp => dfdhmp,g14_ictopmp => ictopmp,g14_qmplatss => qmplatss,g14_idecmprat => idecmprat,g14_fldecmprat => fldecmprat,g14_fldecMPmbf => fldecMPmbf
   implicit none
 
   integer(int64),parameter :: column_id=508001_int64
@@ -61,8 +73,10 @@ program arch_mod01_macro_switch_supported
   type(fmr_committed_restart_bundle_t)::off_bundle,restored_bundle
   real(real64)::off_heads(numnod),off_water(numnod),off_fluxes(2),off_mass
   logical :: ok, did_commit, available
+  integer(kind=1),allocatable::ambient_before(:),ambient_after(:)
   integer :: commit_status
 
+  ambient_before=private_snapshot()
   call initialize_parameters(parameters)
   ! Matched common supported physics: a consistent unit-cell hydrostatic
   ! matrix, no external flux, prescribed-zero bottom. The active macro column
@@ -261,9 +275,19 @@ program arch_mod01_macro_switch_supported
   call require(all([off_result_again%mass%total_in,off_result_again%mass%total_out]==off_fluxes),'off on off exact integrated fluxes')
   call require(off_result_again%mass%residual==off_mass,'off on off exact mass')
   call require(abs(off_mass)<=1.0e-10_real64,'off unchanged hard mass')
+  ambient_after=private_snapshot()
+  call require(size(ambient_before)==size(ambient_after),'complete fixture ambient extent')
+  call require(all(ambient_before==ambient_after),'all77 ambient legacy fields preserved across off on off')
   print '(a)','ARCH_MOD01_SAME_WORKER_OFF_ON_OFF_AND_RESTART_RECORD=PASS'
 
 contains
+ function private_snapshot() result(bytes)
+  integer(kind=1),allocatable::bytes(:)
+  integer::unit,extent
+  open(newunit=unit,status='scratch',access='stream',form='unformatted')
+  write(unit) g0_swmacro,g0_i_instance,g1_macp,g1_mabbc,g2_nihil,g3_numnod,g3_z,g3_dz,g3_disnod,g4_fldaystart,g4_swbotb,g4_runon,g4_epd,g4_reva,g4_pondm1,g4_dt,g4_runots,g4_t1900,g4_thetm1,g4_qrot,g4_swkimpl,g4_swkmean,g4_hplate,g4_swbotb3impl,g4_swbotb3resvert,g4_deepgw,g4_rimlay,g4_sw4,g4_qbotab,g4_fldtmin,g4_maxit,g4_maxbacktr,g4_critdevh2cp,g4_critdevh1cp,g4_critdevponddt,g4_dtmin,g4_nodgwl,g4_gwlm1,g4_hm1,g4_CritDevBalCp,g4_CritDevBalTot,g4_h,g4_theta,g4_kmean,g4_gwlinp,g4_pond,g4_dtold,g4_qtop,g4_qbot,g4_hbot,g4_itnumb,g4_fllowgwl,g4_k,g4_dimoca,g4_numbit,g4_fldecdt,g4_gwl,g6_q0,g6_flrunoff,g6_ftoph,g6_hsurf,g7_nraidt,g10_melt,g11_rfcp,g12_nrlevs,g12_qdra,g13_qssdi,g13_nird,g14_armpss,g14_frarmtrx,g14_qexcmpmtx,g14_dfdhmp,g14_ictopmp,g14_qmplatss,g14_idecmprat,g14_fldecmprat,g14_fldecMPmbf
+  inquire(unit,size=extent);allocate(bytes(extent));rewind(unit);read(unit)bytes;close(unit)
+ end function
 
   subroutine initialize_parameters(p)
     type(fmr_b110_physical_parameters_t),intent(out)::p

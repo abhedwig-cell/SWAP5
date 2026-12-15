@@ -18,6 +18,8 @@ DRIVERS = {
     'restart': 'tests/fpm/test_fpm08d7_restart_lifecycle.f90',
     'composition': 'tests/fpm/test_fpm08d7_transactional_runtime.f90',
     'macro_switch': 'integration/architecture-modularity01/macro_switch_probe.f90',
+    'macro_switch_supported': 'integration/architecture-modularity01/macro_switch_supported.f90',
+    'private_poison': 'integration/architecture-modularity01/private_poison_probe.f90',
 }
 MODULE = re.compile(r'^\s*module\s+(?!procedure\b|function\b|subroutine\b)([a-z]\w*)', re.I | re.M)
 USE = re.compile(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?([a-z]\w*)', re.I | re.M)
