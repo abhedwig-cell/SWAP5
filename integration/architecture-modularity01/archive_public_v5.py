@@ -36,7 +36,9 @@ def main():
         path = path.resolve()
         rel = path.relative_to(R).as_posix()
         body = path.read_bytes()
-        assert git('show', head + ':' + rel) == body
+        retained = git('show', head + ':' + rel)
+        assert retained == body or retained == body.replace(b'\r\n', b'\n'), 'Changed retained manifest beyond checkout line endings'
+        body = retained
         base = json.loads(body)
         assert base['all_logical_members_read_back'] is True
         bases.append(dict(path=rel, retained_ref=head, git_blob=git('rev-parse', head + ':' + rel).decode().strip(), sha256=H(body)))
