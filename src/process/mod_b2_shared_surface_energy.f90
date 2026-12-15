@@ -6,6 +6,8 @@ module mod_b2_shared_surface_energy
  use mod_restricted_surface_evaporation
  use mod_root_water_uptake_process
  use mod_process_hydraulic_view,only:process_hydraulic_view_t
+ use mod_b2_atmospheric_transfer
+ use mod_b2_vegetation_root_composition
  implicit none
  private
  integer,parameter,public::B2_ENERGY_OK=0,B2_ENERGY_INPUT=1,B2_ENERGY_DOMAIN=2,B2_ENERGY_SOLVE=3
@@ -15,6 +17,16 @@ module mod_b2_shared_surface_energy
   real(real64)::seconds=0,air_c=0,pressure_pa=101325,air_q=0,air_density=1.2d0
   real(real64)::sw_down=0,lw_down=0,cover=0,lai=0,canopy_capacity_mm=0,storage_mm=0,rain_mm=0
   real(real64)::ra=0,rb=0,rf=0,stomatal=0
+  logical::dynamic_transfer=.false.
+  type(b2_transfer_parameters_t)::transfer_parameters
+  ! Explicit ground pool owns water/ice enthalpy, infiltration and runoff.
+  ! In this mode row3 prescribes its trial temperature, not a fictitious heat
+  ! capacity at the 0 C latent plateau. Outer composition closes pool energy.
+  logical::ground_phase_active=.false.,ground_ice=.false.,ground_bare_soil=.false.
+  real(real64)::ground_temperature_c=0,ground_vapor_capacity_mm=0
+  real(real64)::ground_albedo=.15d0,ground_emissivity=.98d0
+  logical::canopy_phase_active=.false.,canopy_ice=.false.
+  real(real64)::canopy_temperature_c=0,canopy_phase_precip_mm=0
   ! G = conductance*(Tskin - intercept); eliminate the native heat system first.
   real(real64)::heat_conductance=0,heat_intercept_c=0,hydraulic_capacity_mm=0
   logical::caloric_mode=.false.,caloric_inputs_available=.false.
@@ -25,6 +37,7 @@ module mod_b2_shared_surface_energy
   type(boesten_evaporation_state_t)::boesten_state
   type(root_water_uptake_parameters_t)::root_parameters
   type(root_water_uptake_request_t)::root_request
+  type(b2_vegetation_root_configuration_t),allocatable::root_configuration
   type(process_hydraulic_view_t)::hydraulic
   logical::experimental_enabled=.false.,frost=.false.,snow=.false.,ponding=.false.
  end type
@@ -42,7 +55,14 @@ module mod_b2_shared_surface_energy
   real(real64)::rain_canopy_w_m2=0,rain_soil_w_m2=0,overflow_liquid_w_m2=0,top_liquid_w_m2=0
   real(real64)::surface_sensible_w_m2=0,atmospheric_vapor_mm=0
   real(real64),allocatable::root_sink_cm_day(:)
+  type(b2_vegetation_root_diagnostics_t)::root_diagnostics
   type(boesten_evaporation_state_t)::boesten_candidate
+  type(b2_transfer_result_t)::transfer
+  real(real64)::ground_nonadvective_w_m2=0,ground_unclosed_w_m2=0
+  real(real64)::ground_potential_vapor_mm=0
+  real(real64)::canopy_nonadvective_w_m2=0,canopy_unclosed_w_m2=0
+  real(real64)::canopy_potential_vapor_mm=0,canopy_overflow_mm=0
+  logical::ground_phase_active=.false.,canopy_phase_active=.false.
  end type
  public::trial_b2_shared_surface
 contains
@@ -68,6 +88,22 @@ contains
   e=610.78d0*exp(17.2694d0*t/(t+237.3d0))
   q=.622d0*e/(p-.378d0*e)
  end function
+ real(real64) function ice_qsat(t,p)result(q)
+  real(real64),intent(in)::t,p
+  real(real64)::e,tk
+  ! Murphy & Koop (2005), Eq7, doi:10.1256/qj.04.94; Pa and Kelvin.
+  tk=t+273.15d0
+  e=exp(9.550426d0-5723.265d0/tk+3.53068d0*log(tk)-.00728332d0*tk)
+  q=.622d0*e/(p-.378d0*e)
+ end function
+ real(real64) function ground_qsat(r,t)result(q)
+  type(b2_surface_request_t),intent(in)::r
+  real(real64),intent(in)::t
+  q=qsat(t,r%pressure_pa)
+  if(r%ground_phase_active.and.r%ground_ice.and.t<0)then
+   q=ice_qsat(t,r%pressure_pa)
+  endif
+ end function
  subroutine radiation(r,t,f,rw,rd,rs,rn)
   type(b2_surface_request_t),intent(in)::r
   real(real64),intent(in)::t(3),f
@@ -75,19 +111,19 @@ contains
   real(real64)::fs,fl,re,tr,a,down,up,sc,ss,su,b(3),bc,cw,cd,sl,lu
   fs=1-exp(-.4875d0*r%lai);fl=1-exp(-.5d0*r%lai)
   re=fs*.15d0;tr=1-fs;a=fs*.85d0
-  down=tr*r%sw_down/(1-re*.15d0);up=.15d0*down
-  sc=a*(r%sw_down+up);ss=.85d0*down;su=re*r%sw_down+tr*up
+  down=tr*r%sw_down/(1-re*r%ground_albedo);up=r%ground_albedo*down
+  sc=a*(r%sw_down+up);ss=(1-r%ground_albedo)*down;su=re*r%sw_down+tr*up
   b=sigma*(t+273.15d0)**4;bc=f*b(1)+(1-f)*b(2)
   re=fl*.02d0;tr=1-fl;a=fl*.98d0
-  down=(tr*r%lw_down+re*.98d0*b(3)+a*bc)/(1-re*.02d0)
-  up=.98d0*b(3)+.02d0*down
+  down=(tr*r%lw_down+re*r%ground_emissivity*b(3)+a*bc)/(1-re*(1-r%ground_emissivity))
+  up=r%ground_emissivity*b(3)+(1-r%ground_emissivity)*down
   cw=a*(r%lw_down+up-2*b(1));cd=a*(r%lw_down+up-2*b(2))
-  sl=.98d0*(down-b(3));lu=re*r%lw_down+tr*up+a*bc
+  sl=r%ground_emissivity*(down-b(3));lu=re*r%lw_down+tr*up+a*bc
   rw=sc+cw;rd=sc+cd;rs=ss+sl;rn=r%sw_down-su+r%lw_down-lu
  end subroutine
- subroutine conditional_wet_temperature(r,x,f,soil,t,ok)
+ subroutine conditional_wet_temperature(r,x,f,soil,t,ok,rb,rf)
   type(b2_surface_request_t),intent(in)::r
-  real(real64),intent(in)::x(5),f
+  real(real64),intent(in)::x(5),f,rb,rf
   logical,intent(in)::soil
   real(real64),intent(out)::t
   logical,intent(out)::ok
@@ -111,34 +147,38 @@ contains
    integer::j
    t3=x(1:3)
    if(soil)then
-    t3(3)=v;resist=r%rf
+    t3(3)=v;resist=rf
    else
-    t3(2)=v;resist=r%rb+r%stomatal
+    t3(2)=v;resist=rb+r%stomatal
    endif
    call radiation(r,t3,f,rw,rd,rs,rn)
    if(soil)then
-    bal=rs-r%air_density*cp*(v-x(4))/r%rf-lv*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist &
+    bal=rs-r%air_density*cp*(v-x(4))/rf-lv*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist &
        -r%heat_conductance*(v-r%heat_intercept_c)
    else
-    bal=rd-r%air_density*cp*(v-x(4))/r%rb-lv*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist
+    bal=rd-r%air_density*cp*(v-x(4))/rb-lv*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist
    endif
    if(r%caloric_mode)then
     ! Counterfactual potential only: saturated transfer with local liquid donor.
     ! This flux is never added to the actual component energy ledger.
     if(soil)then
-     bal=rs-r%air_density*cp*(v-x(4))/r%rf &
+     bal=rs-r%air_density*cp*(v-x(4))/rf &
        -(vapor_h(v)-liquid_h(v))*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist &
        -r%heat_conductance*(v-r%heat_intercept_c)
     else
      root_temperature=r%air_c
-     if(r%root_request%rooted_nodes>0)then
+     if(allocated(r%root_configuration))then
+      root_temperature=sum((r%root_configuration%root_cumulative_fraction(2:)- &
+       r%root_configuration%root_cumulative_fraction(:size(r%root_configuration%root_cumulative_fraction)-1))* &
+       r%root_donor_c(:r%root_configuration%rooted_nodes))
+     else if(r%root_request%rooted_nodes>0)then
       root_temperature=0
       do j=1,r%root_request%rooted_nodes
        root_temperature=root_temperature+(r%root_request%cumulative_root_fraction(j+1)- &
         r%root_request%cumulative_root_fraction(j))*r%root_donor_c(j)
       enddo
      endif
-     bal=rd-r%air_density*cp*(v-x(4))/r%rb &
+     bal=rd-r%air_density*cp*(v-x(4))/rb &
        -(vapor_h(v)-liquid_h(root_temperature))*r%air_density*(qsat(v,r%pressure_pa)-x(5)/1000)/resist
     endif
    endif
@@ -154,43 +194,89 @@ contains
   type(root_water_uptake_request_t)::rr
   type(root_water_uptake_flux_result_t)::root
   type(root_water_uptake_diagnostics_t)::diag
-  real(real64)::ew,ed,es,hw,hd,hs,rw,rd,rs,f,tswet,tdwet,ep,soilpot,ha,ea,dryle
-  real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg
-  logical::ok
+  real(real64)::ra,rb,rf,ew,ed,es,hw,hd,hs,rw,rd,rs,f,tswet,tdwet,ep,soilpot,ha,ea,dryle
+  real(real64)::vw,vd,vs,va,uc,rc,rsrain,over,rootheat,fl,wetagg,dryagg,soilagg,canopy_precip
+  logical::ok,bare
+  integer::root_status
   y=b2_surface_result_t();y%status=B2_ENERGY_DOMAIN
-  ew=r%air_density*(qsat(x(1),r%pressure_pa)-x(5)/1000)/r%rb
-  call trial_b2_canopy_interval(r%storage_mm,r%cover*r%rain_mm,ew*r%seconds,r%canopy_capacity_mm,can)
-  if(can%status/=B2_CANOPY_OK)return
+  bare=r%lai==0;ra=r%ra;rb=r%rb;rf=r%rf
+  if(r%dynamic_transfer)then
+   call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,x(4),x(5)/1000,y%transfer)
+   if(y%transfer%status/=B2_TRANSFER_OK)return
+   ra=y%transfer%ra;rb=y%transfer%rb;rf=y%transfer%rf
+  endif
+  ew=0;ep=0;ed=0;tdwet=x(4)
+  can=b2_canopy_interval_result_t()
+  canopy_precip=r%cover*r%rain_mm
+  if(r%canopy_phase_active)canopy_precip=r%canopy_phase_precip_mm
+  if(.not.bare)then
+   ew=r%air_density*(qsat(x(1),r%pressure_pa)-x(5)/1000)/rb
+   if(r%canopy_phase_active.and.r%canopy_ice.and.x(1)<0) &
+    ew=r%air_density*(ice_qsat(x(1),r%pressure_pa)-x(5)/1000)/rb
+   call trial_b2_canopy_interval(r%storage_mm,canopy_precip,ew*r%seconds,r%canopy_capacity_mm,can)
+   if(can%status/=B2_CANOPY_OK)return
+  endif
   f=can%mean_wet_fraction
   call radiation(r,x(1:3),f,rw,rd,rs,y%rn)
-  call conditional_wet_temperature(r,x,f,.false.,tdwet,ok)
-  if(.not.ok)return
-  ep=max(0d0,r%air_density*(qsat(tdwet,r%pressure_pa)-x(5)/1000)/(r%rb+r%stomatal))
-  rr=r%root_request;rr%potential_transpiration=(1-f)*ep*8640d0
-  call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,rr,root,diag)
-  if(diag%status/=ROOT_UPTAKE_OK)return
-  ed=root%actual_uptake_total/8640d0
+  rr=r%root_request;rr%potential_transpiration=0
+  if(.not.bare)then
+   call conditional_wet_temperature(r,x,f,.false.,tdwet,ok,rb,rf)
+   if(.not.ok)return
+   ep=max(0d0,r%air_density*(qsat(tdwet,r%pressure_pa)-x(5)/1000)/(rb+r%stomatal))
+   rr%potential_transpiration=(1-f)*ep*8640d0
+   if(allocated(r%root_configuration))then
+    call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+     rr%potential_transpiration,root,root_status,diagnostics=y%root_diagnostics)
+    if(root_status/=B2_ROOT_OK)return
+   else
+    call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,rr,root,diag)
+    if(diag%status/=ROOT_UPTAKE_OK)return
+   endif
+   ed=root%actual_uptake_total/8640d0
+  else
+   allocate(root%root_extraction_sink(r%hydraulic%active_nodes));root%root_extraction_sink=0
+  endif
   y%root_sink_cm_day=root%root_extraction_sink
   y%potential_transpiration_mm=rr%potential_transpiration*r%seconds/8640d0
   y%transpiration_mm=ed*r%seconds
-  call conditional_wet_temperature(r,x,f,.true.,tswet,ok)
-  if(.not.ok)return
-  soilpot=max(0d0,r%air_density*(qsat(tswet,r%pressure_pa)-x(5)/1000)/r%rf)
   y%net_rain_mm=(1-r%cover)*r%rain_mm+can%overflow_mm
-  bf%potential_bare_soil_evaporation=soilpot*8640d0
-  bf%wetting_rate=y%net_rain_mm/r%seconds*8640d0
-  call evaluate_boesten_evaporation_reduction(r%boesten_parameters,r%boesten_state,bf,r%seconds/86400d0,br)
-  if(br%status/=BOESTEN_EVAP_AVAILABLE)return
-  es=r%air_density*(qsat(x(3),r%pressure_pa)-x(5)/1000)/r%rf
-  ! Signed soil dew bypasses nonnegative empirical/hydraulic evaporation limits.
-  es=min(es,br%empirical_bare_soil_evaporation_demand/8640d0,r%hydraulic_capacity_mm/r%seconds)
-  hw=r%air_density*cp*(x(1)-x(4))/r%rb
-  hd=r%air_density*cp*(x(2)-x(4))/r%rb
-  hs=r%air_density*cp*(x(3)-x(4))/r%rf
+  if(r%ground_phase_active)then
+   es=r%air_density*(ground_qsat(r,x(3))-x(5)/1000)/rf
+   y%ground_potential_vapor_mm=es*r%seconds
+   es=min(es,r%ground_vapor_capacity_mm/r%seconds)
+   br%candidate_state=r%boesten_state
+   if(r%ground_bare_soil)then
+    ! Prescribed-temperature frozen soil: its native thermal/phase owner is
+    ! external, so the saturated potential uses THAT same trial temperature.
+    bf%potential_bare_soil_evaporation=max(0d0,y%ground_potential_vapor_mm/r%seconds)*8640d0
+    bf%wetting_rate=y%net_rain_mm/r%seconds*8640d0
+    call evaluate_boesten_evaporation_reduction(r%boesten_parameters,r%boesten_state,bf,r%seconds/86400d0,br)
+    if(br%status/=BOESTEN_EVAP_AVAILABLE)return
+    es=min(es,br%empirical_bare_soil_evaporation_demand/8640d0)
+   endif
+  else
+   call conditional_wet_temperature(r,x,f,.true.,tswet,ok,rb,rf)
+   if(.not.ok)return
+   soilpot=max(0d0,r%air_density*(qsat(tswet,r%pressure_pa)-x(5)/1000)/rf)
+   bf%potential_bare_soil_evaporation=soilpot*8640d0
+   bf%wetting_rate=y%net_rain_mm/r%seconds*8640d0
+   call evaluate_boesten_evaporation_reduction(r%boesten_parameters,r%boesten_state,bf,r%seconds/86400d0,br)
+   if(br%status/=BOESTEN_EVAP_AVAILABLE)return
+   es=r%air_density*(qsat(x(3),r%pressure_pa)-x(5)/1000)/rf
+   y%ground_potential_vapor_mm=es*r%seconds
+   ! Signed soil dew bypasses nonnegative empirical/hydraulic evaporation limits.
+   es=min(es,br%empirical_bare_soil_evaporation_demand/8640d0,r%hydraulic_capacity_mm/r%seconds)
+  endif
+  hw=0;hd=0
+  if(.not.bare)then
+   hw=r%air_density*cp*(x(1)-x(4))/rb
+   hd=r%air_density*cp*(x(2)-x(4))/rb
+  endif
+  hs=r%air_density*cp*(x(3)-x(4))/rf
   y%component_h_w_m2=[f*hw,(1-f)*hd,hs]
   y%component_rn_w_m2=[f*rw,(1-f)*rd,rs]
-  ha=r%air_density*cp*(x(4)-r%air_c)/r%ra
-  ea=r%air_density*(x(5)/1000-r%air_q)/r%ra
+  ha=r%air_density*cp*(x(4)-r%air_c)/ra
+  ea=r%air_density*(x(5)/1000-r%air_q)/ra
   y%h=f*hw+(1-f)*hd+hs;y%le=lv*(f*ew+ed+es)
   y%g=r%heat_conductance*(x(3)-r%heat_intercept_c)
   y%residual(1)=rw-hw-lv*ew
@@ -205,7 +291,8 @@ contains
   y%temperature=x(1:4);y%node_q=x(5)/1000;y%mean_wet_fraction=f
   y%interception_mm=can%evaporation_mm;y%dew_mm=can%dew_mm;y%storage_end_mm=can%storage_end_mm
   y%soil_mm=es*r%seconds;y%boesten_candidate=br%candidate_state
-  y%canopy_water_residual_mm=r%storage_mm+r%cover*r%rain_mm+can%dew_mm-can%evaporation_mm-can%overflow_mm-can%storage_end_mm
+  y%canopy_water_residual_mm=r%storage_mm+canopy_precip+can%dew_mm-can%evaporation_mm-can%overflow_mm-can%storage_end_mm
+  y%canopy_potential_vapor_mm=ew*r%seconds;y%canopy_overflow_mm=can%overflow_mm
   y%canopy_water_temperature1_c=x(1)
   if(r%caloric_mode)then
    vw=vapor_transfer(f*ew,x(1),x(4));vd=vapor_transfer(ed,x(2),x(4));vs=vapor_transfer(es,x(3),x(4))
@@ -215,6 +302,12 @@ contains
    over=can%overflow_mm*liquid_h(x(1))/r%seconds
    rsrain=(1-r%cover)*r%rain_mm*liquid_h(r%rain_temperature_c)/r%seconds+over
    uc=B2_LIQUID_CP*(can%storage_end_mm*x(1)-r%storage_mm*r%canopy_water_temperature0_c)/r%seconds
+   ! An explicitly bound PW31 canopy pool owns its stock and rain/snow/overflow
+   ! material enthalpy. Do not retain a second fictitious warm-liquid ledger.
+   if(r%canopy_phase_active)then
+    rc=0;over=0;uc=0
+    rsrain=(1-r%cover)*r%rain_mm*liquid_h(r%rain_temperature_c)/r%seconds
+   endif
    fl=r%top_liquid_slope_w_m2_k*x(3)+r%top_liquid_intercept_w_m2
    wetagg=f*(rw-hw)+rc-over-vw-uc
    dryagg=(1-f)*(rd-hd)+rootheat-vd
@@ -237,6 +330,30 @@ contains
    y%rain_canopy_w_m2=rc;y%rain_soil_w_m2=rsrain;y%overflow_liquid_w_m2=over;y%top_liquid_w_m2=fl
    y%surface_sensible_w_m2=f*hw+(1-f)*hd+hs;y%atmospheric_vapor_mm=ea*r%seconds
   endif
+  if(bare)then
+   ! Inactive leaf temperatures are algebraic copies of the air node, with no
+   ! leaf radiation, heat, vapor, rain interception or root-water demand.
+   y%residual(1)=x(1)-x(4);y%residual(2)=x(2)-x(4)
+   y%canopy_water_temperature1_c=0
+  endif
+  y%ground_nonadvective_w_m2=rs-hs
+  y%ground_unclosed_w_m2=y%residual(3)
+  y%canopy_nonadvective_w_m2=f*(rw-hw)
+  y%canopy_unclosed_w_m2=f*(rw-hw)-y%vapor_surface_w_m2(1)
+  y%ground_phase_active=r%ground_phase_active;y%canopy_phase_active=r%canopy_phase_active
+  if(r%canopy_phase_active)then
+   y%residual(1)=x(1)-r%canopy_temperature_c
+   if(r%canopy_ice.and.x(1)<0) &
+    y%le=y%le+(liquid_h(x(1))-(-333580d0+2100d0*x(1)))*f*ew
+  endif
+  if(r%ground_phase_active)then
+   y%residual(3)=x(3)-r%ground_temperature_c
+   if(r%caloric_mode.and.r%ground_ice.and.x(3)<0.and..not.r%ground_bare_soil)then
+    ! Diagnostic latent heat of sublimation; actual vapor enthalpy in the air
+    ! node and pool ledger is already vapor_h(Tdonor), never added twice.
+    y%le=y%le+(liquid_h(x(3))-(-333580d0+2100d0*x(3)))*es
+   endif
+  endif
   y%status=B2_ENERGY_OK
  end subroutine
  subroutine trial_b2_shared_surface(r,y)
@@ -247,34 +364,86 @@ contains
   type(root_water_uptake_flux_result_t)::probe_flux
   type(root_water_uptake_diagnostics_t)::probe_diagnostic
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
-  integer::it,j,k,m,back
+  integer::it,j,k,m,back,root_status,nroot
+  logical::bare
   y=b2_surface_result_t()
   if(.not.r%experimental_enabled)return
   y%status=B2_ENERGY_DOMAIN
-  if(r%frost.or.r%snow.or.r%ponding)return
+  if((r%frost.or.r%snow.or.r%ponding).and..not.r%ground_phase_active)return
   y%status=B2_ENERGY_INPUT
   if(.not.all(ieee_is_finite([r%seconds,r%air_c,r%pressure_pa,r%air_q,r%air_density,r%sw_down,r%lw_down, &
    r%cover,r%lai,r%canopy_capacity_mm,r%storage_mm,r%rain_mm,r%ra,r%rb,r%rf,r%stomatal, &
    r%heat_conductance,r%heat_intercept_c,r%hydraulic_capacity_mm])))return
   if(r%seconds<=0.or.r%pressure_pa<60000.or.r%pressure_pa>110000.or.r%air_q<0.or.r%air_q>.05d0)return
-  if(r%air_c<0.or.r%air_c>50.or.r%air_density<=0.or.r%sw_down<0.or.r%lw_down<0)return
-  if(r%cover<=0.or.r%cover>=1.or.r%lai<=0.or.min(r%ra,r%rb,r%rf)<=0.or.r%stomatal<0)return
+  if(r%air_c>50.or.r%air_density<=0.or.r%sw_down<0.or.r%lw_down<0)return
+  if(r%air_c<0.and..not.(r%ground_phase_active.or.r%canopy_phase_active))return
+  if(r%air_c< -50)return
+  if(.not.all(ieee_is_finite([r%ground_albedo,r%ground_emissivity])))return
+  if(r%ground_albedo<0.or.r%ground_albedo>1.or.r%ground_emissivity<=0.or.r%ground_emissivity>1)return
+  if(r%ground_phase_active)then
+   if(.not.r%caloric_mode)return
+   if(.not.all(ieee_is_finite([r%ground_temperature_c,r%ground_vapor_capacity_mm])))return
+   if(r%ground_temperature_c< -50.or.r%ground_temperature_c>50.or.r%ground_vapor_capacity_mm<0)return
+   if(r%ground_ice.and.r%ground_temperature_c>0)return
+   if(.not.r%ground_ice.and.r%ground_temperature_c<0)return
+  endif
+  if(r%ground_bare_soil.and..not.r%ground_phase_active)return
+  if(r%canopy_phase_active)then
+   if(.not.r%caloric_mode.or.r%lai<=0)return
+   if(.not.all(ieee_is_finite([r%canopy_temperature_c,r%canopy_phase_precip_mm])))return
+   if(r%canopy_temperature_c< -50.or.r%canopy_temperature_c>50.or.r%canopy_phase_precip_mm<0)return
+   if(r%canopy_ice.and.r%canopy_temperature_c>0)return
+   if(.not.r%canopy_ice.and.r%canopy_temperature_c<0)return
+  endif
+  if(r%cover<0.or.r%cover>1.or.r%lai<0.or.r%stomatal<0)return
+  if(min(r%storage_mm,r%canopy_capacity_mm,r%rain_mm)<0)return
+  bare=r%lai==0
+  if(bare.and.(r%cover/=0.or.r%canopy_capacity_mm/=0.or.r%storage_mm/=0))return
+  if(.not.r%dynamic_transfer.and.min(r%ra,r%rb,r%rf)<=0)return
+  if(r%dynamic_transfer)then
+   if(r%transfer_parameters%canopy_active.eqv.bare)return
+   if(r%transfer_parameters%lai/=r%lai)return
+  endif
   if(r%heat_conductance<0.or.r%hydraulic_capacity_mm<0)return
   if(r%caloric_mode)then
    if(.not.r%caloric_inputs_available.or..not.allocated(r%root_donor_c))return
-   if(size(r%root_donor_c)/=r%root_parameters%active_nodes)return
-   if(any(.not.ieee_is_finite(r%root_donor_c)).or.any(r%root_donor_c<0))return
+   if(size(r%root_donor_c)/=r%hydraulic%active_nodes)return
+   if(any(.not.ieee_is_finite(r%root_donor_c)))return
+   if(any(r%root_donor_c<0).and..not.(r%ground_phase_active.or.r%canopy_phase_active))return
+   if(any(r%root_donor_c< -50))return
    if(.not.all(ieee_is_finite([r%canopy_water_temperature0_c,r%rain_temperature_c, &
     r%top_liquid_slope_w_m2_k,r%top_liquid_intercept_w_m2])))return
-   if(min(r%canopy_water_temperature0_c,r%rain_temperature_c)<0)return
+   if(r%rain_temperature_c<0.and..not.(r%ground_phase_active.or.r%canopy_phase_active))return
+   if(r%rain_temperature_c< -50)return
+   if(r%canopy_water_temperature0_c<0.and..not.r%canopy_phase_active)return
   endif
   if(.not.allocated(r%hydraulic%pressure_head).or..not.allocated(r%hydraulic%water_content))return
   if(any(.not.ieee_is_finite(r%hydraulic%pressure_head)).or.any(.not.ieee_is_finite(r%hydraulic%water_content)))return
   ! Validate the root CDF even if a completely wet canopy has zero dry demand.
-  probe=r%root_request;probe%potential_transpiration=1d-6
-  call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,probe,probe_flux,probe_diagnostic)
-  if(probe_diagnostic%status/=ROOT_UPTAKE_OK)return
+  if(.not.bare)then
+   probe=r%root_request;probe%potential_transpiration=1d-6
+   if(allocated(r%root_configuration))then
+    if(.not.allocated(r%root_donor_c))return
+    nroot=r%root_configuration%rooted_nodes
+    if(nroot<=0.or.nroot>r%hydraulic%active_nodes)return
+    if(.not.allocated(r%root_configuration%root_cumulative_fraction))return
+    if(size(r%root_configuration%root_cumulative_fraction)/=nroot+1)return
+    if(any(.not.ieee_is_finite(r%root_configuration%root_cumulative_fraction)))return
+    if(abs(r%root_configuration%root_cumulative_fraction(1))>1d-12.or. &
+       abs(r%root_configuration%root_cumulative_fraction(nroot+1)-1)>1d-12)return
+    if(any(r%root_configuration%root_cumulative_fraction(2:)< &
+       r%root_configuration%root_cumulative_fraction(:nroot)))return
+    call evaluate_b2_vegetation_roots(r%root_configuration,r%hydraulic,r%root_donor_c, &
+     probe%potential_transpiration,probe_flux,root_status)
+    if(root_status/=B2_ROOT_OK)return
+   else
+    call evaluate_macro_feddes_drought_uptake(r%root_parameters,r%hydraulic,probe,probe_flux,probe_diagnostic)
+    if(probe_diagnostic%status/=ROOT_UPTAKE_OK)return
+   endif
+  endif
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
+  if(r%ground_phase_active)x(3)=r%ground_temperature_c
+  if(r%canopy_phase_active)x(1)=r%canopy_temperature_c
   do it=1,60
    call evaluate(r,x,base)
    if(base%status/=B2_ENERGY_OK)then
@@ -282,7 +451,13 @@ contains
    endif
    norm=maxval(abs(base%residual))
    if(norm<1d-5)then
-    if(minval(x(1:4))<0)then
+    if(minval(x(1:4))<0.and..not.(r%ground_phase_active.or.r%canopy_phase_active))then
+     y%status=B2_ENERGY_DOMAIN;return
+    endif
+    ! No canopy ice inventory is owned here. A cold dry massless leaf can be
+    ! evaluated, but a subzero intercepted/deposited liquid store is refused.
+    if(x(1)<0.and..not.r%canopy_phase_active.and. &
+     (base%storage_end_mm>0.or.base%dew_mm>0.or.r%storage_mm>0.or.r%cover*r%rain_mm>0))then
      y%status=B2_ENERGY_DOMAIN;return
     endif
     ! No fog/supersaturated-air reservoir is represented in this closure.

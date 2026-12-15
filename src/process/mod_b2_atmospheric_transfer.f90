@@ -1,0 +1,200 @@
+! EXPERIMENTAL_NOT_QUALIFIED. Finite-height HF/Bonan roughness-sublayer transfer.
+! Bonan et al. (2018), doi:10.5194/gmd-11-1467-2018, Eqs19-26,A14-34.
+! Stable MOST gradients use Beljaars & Holtslag (1991), doi:
+! 10.1175/1520-0450(1991)030<0327:FPOLSF>2.0.CO;2, not a bulk-Ri cutoff.
+! This is an explicit single-source reduction of a multilayer closure. Sparse
+! displacement follows A32; the RSL matching coefficients below match the actual
+! sparse mixing length continuously at h (rather than assuming h-d=beta**2 Lc).
+! No wind floor, stability clipping, BLH clipping or imposed minimum LAI is used.
+module mod_b2_atmospheric_transfer
+ use iso_fortran_env,only:real64
+ use ieee_arithmetic,only:ieee_is_finite
+ implicit none
+ private
+ integer,parameter,public::B2_TRANSFER_OK=0,B2_TRANSFER_INPUT=1,B2_TRANSFER_SOLVE=2
+ real(real64),parameter::vk=.4d0,gravity=9.80665d0,virtual_coefficient=.609133d0
+ type,public::b2_transfer_parameters_t
+  logical::canopy_active=.true.
+  real(real64)::height_m=0,reference_height_m=0,source_height_m=0,wind_m_s=0
+  real(real64)::lai=0,stem_area_index=0,leaf_width_m=0,leaf_drag=.25d0,beta_neutral_max=.35d0
+  real(real64)::ground_z0m_m=.01d0,ground_z0h_m=.001d0,blh_m=0
+ end type
+ type,public::b2_transfer_result_t
+  integer::status=B2_TRANSFER_INPUT,iterations=0
+  logical::produced=.false.,extended_stable=.false.
+  logical::outside_hf_range=.false.,reference_within_blh=.false.
+  real(real64)::ra=0,rb=0,rf=0,ustar=0,inv_obukhov_m=0,beta=0,displacement_m=0,schmidt=0
+  real(real64)::source_height_m=0,reference_height_m=0,stability_residual=0
+  real(real64)::above_scalar_resistance=0,inside_scalar_resistance=0,canopy_top_wind_m_s=0
+  real(real64)::reference_zeta=0,blh_m=0
+ end type
+ public::trial_b2_atmospheric_transfer
+contains
+ pure real(real64) function phi(zeta,scalar)result(value)
+  real(real64),intent(in)::zeta
+  logical,intent(in)::scalar
+  real(real64)::term
+  if(zeta<0)then
+   value=(1-16*zeta)**(-.25d0)
+   if(scalar)value=value**2
+  else
+   term=0
+   if(zeta<2000)term=2d0/3*zeta*(6-.35d0*zeta)*exp(-.35d0*zeta)
+   value=1+zeta+term
+   if(scalar)value=1+zeta*sqrt(1+2d0/3*zeta)+term
+  endif
+ end function
+ ! Gauss16 in logarithmic height: no integration to infinity or lookup table.
+ pure real(real64) function integral(lower,upper,inv_l,scalar,length,c1)result(value)
+  real(real64),intent(in)::lower,upper,inv_l,length,c1
+  logical,intent(in)::scalar
+  real(real64),parameter::x(8)=[.09501250983763744d0,.2816035507792589d0,.4580167776572274d0, &
+   .6178762444026437d0,.755404408355003d0,.8656312023878318d0,.9445750230732326d0,.9894009349916499d0]
+  real(real64),parameter::w(8)=[.1894506104550685d0,.1826034150449236d0,.1691565193950025d0, &
+   .1495959888165767d0,.1246289712555339d0,.09515851168249278d0,.06225352393864789d0,.02715245941175409d0]
+  real(real64)::a,b,mid,half,z,correction
+  integer::j,k,s,n
+  value=0
+  if(upper<=lower)return
+  n=max(1,ceiling(log(upper/lower)/2))
+  do k=1,n
+   a=log(lower)+(k-1)*log(upper/lower)/n;b=log(lower)+k*log(upper/lower)/n
+   mid=(a+b)/2;half=(b-a)/2
+   do j=1,8
+    do s=-1,1,2
+     z=exp(mid+s*half*x(j));correction=1
+     if(length>0)correction=1-c1*exp(-.5d0*z/length)
+     value=value+half*w(j)*phi(z*inv_l,scalar)*correction
+    enddo
+   enddo
+  enddo
+ end function
+ subroutine at_stability(p,inv_l,y,ok)
+  type(b2_transfer_parameters_t),intent(in)::p
+  real(real64),intent(in)::inv_l
+  type(b2_transfer_result_t),intent(out)::y
+  logical,intent(out)::ok
+  real(real64)::lc,bn,c_beta,lo,hi,b,hd,lm,length,sc,c1m,c1c,im,ic,eta,utop,alpha,den
+  integer::j
+  y=b2_transfer_result_t();ok=.false.;y%inv_obukhov_m=inv_l
+  y%reference_height_m=p%reference_height_m
+  if(.not.p%canopy_active)then
+   im=integral(p%ground_z0m_m,p%reference_height_m,inv_l,.false.,0d0,0d0)
+   y%ustar=vk*p%wind_m_s/im
+   y%ra=integral(p%ground_z0m_m,p%reference_height_m,inv_l,.true.,0d0,0d0)/(vk*y%ustar)
+   y%rf=integral(p%ground_z0h_m,p%ground_z0m_m,inv_l,.true.,0d0,0d0)/(vk*y%ustar)
+   y%rb=1;y%source_height_m=p%ground_z0m_m;y%above_scalar_resistance=y%ra
+   y%schmidt=1
+  else
+   lc=p%height_m/(p%leaf_drag*(p%lai+p%stem_area_index))
+   c_beta=vk**2/log((p%height_m+p%ground_z0m_m)/p%ground_z0m_m)**2
+   bn=min(p%beta_neutral_max,sqrt(c_beta+.3d0*(p%lai+p%stem_area_index)))
+   lo=0;hi=bn
+   if(inv_l<0)then
+    do j=1,40
+     if(hi*phi(hi**2*lc*inv_l,.false.)>=bn)exit
+     hi=2*hi
+    enddo
+    if(j>40)return
+   endif
+   do j=1,48
+    b=(lo+hi)/2
+    if(b*phi(b**2*lc*inv_l,.false.)>bn)then
+     hi=b
+    else
+     lo=b
+    endif
+   enddo
+   b=(lo+hi)/2;lm=2*b**3*lc;length=lm/b
+   hd=b**2*lc*(1-exp(-p%leaf_drag*(p%lai+p%stem_area_index)/b**2))
+   sc=(1-bn/p%beta_neutral_max)+bn/p%beta_neutral_max*(.5d0+.3d0*tanh(2*lc*inv_l))
+   c1m=(1-vk*hd/(lm*phi(hd*inv_l,.false.)))*exp(.5d0*hd/length)
+   c1c=(1-vk*sc*hd/(lm*phi(hd*inv_l,.true.)))*exp(.5d0*hd/length)
+   im=integral(hd,p%reference_height_m-p%height_m+hd,inv_l,.false.,length,c1m)
+   ic=integral(hd,p%reference_height_m-p%height_m+hd,inv_l,.true.,length,c1c)
+   y%ustar=vk*p%wind_m_s/(im+vk/b);utop=y%ustar/b
+   eta=(p%height_m-p%ground_z0h_m)/length
+   ! An exponential beyond the machine range is a failed mathematical trial,
+   ! not an accepted near-zero exchange flux or a clipped stability state.
+   if(eta>600)return
+   y%above_scalar_resistance=ic/(vk*y%ustar)
+   y%inside_scalar_resistance=sc/(b*y%ustar)*(exp((p%height_m-p%source_height_m)/length)-1)
+   y%ra=y%above_scalar_resistance+y%inside_scalar_resistance
+   y%rf=sc/(b*y%ustar)*(exp(eta)-exp((p%height_m-p%source_height_m)/length))
+   alpha=p%height_m/length
+   den=1-exp(-alpha/2)
+   if(alpha<1d-7)den=alpha/2*(1-alpha/4+alpha**2/24)
+   y%rb=alpha*sqrt(p%leaf_width_m/utop)/(4*.005d0*den*p%lai)
+   y%beta=b;y%displacement_m=p%height_m-hd;y%schmidt=sc
+   y%source_height_m=p%source_height_m;y%canopy_top_wind_m_s=utop
+  endif
+  if(.not.all(ieee_is_finite([y%ra,y%rb,y%rf,y%ustar])))return
+  if(min(y%ra,y%rb,y%rf,y%ustar)<=0)return
+  y%reference_zeta=(p%reference_height_m-y%displacement_m)*inv_l
+  y%extended_stable=y%reference_zeta>1
+  y%outside_hf_range=p%canopy_active.and.(y%reference_zeta>1.or.y%reference_zeta< -2.or.y%beta<.2d0.or.y%beta>.5d0)
+  y%blh_m=p%blh_m;y%reference_within_blh=p%reference_height_m<=p%blh_m
+  y%status=B2_TRANSFER_OK;y%produced=.true.;ok=.true.
+ end subroutine
+ subroutine trial_b2_atmospheric_transfer(p,theta_ref_c,qref,theta_node_c,qnode,y)
+  type(b2_transfer_parameters_t),intent(in)::p
+  ! Both theta temperatures MUST use the same pressure datum. Humidity is kg/kg.
+  ! Actual temperatures for material enthalpy remain the caller's separate donors.
+  real(real64),intent(in)::theta_ref_c,qref,theta_node_c,qnode
+  type(b2_transfer_result_t),intent(out)::y
+  type(b2_transfer_result_t)::candidate
+  real(real64)::tvref,delta,factor,lo,hi,mid,fmid,fhi,scale
+  integer::j
+  logical::ok
+  y=b2_transfer_result_t()
+  if(.not.all(ieee_is_finite([p%height_m,p%reference_height_m,p%source_height_m,p%wind_m_s,p%lai, &
+   p%stem_area_index,p%leaf_width_m,p%leaf_drag,p%beta_neutral_max,p%ground_z0m_m,p%ground_z0h_m, &
+   p%blh_m,theta_ref_c,theta_node_c,qref,qnode])))return
+  if(p%wind_m_s<=0.or.p%ground_z0h_m<=0.or.p%ground_z0m_m<=p%ground_z0h_m)return
+  if(theta_ref_c<=-273.or.theta_node_c<=-273.or.min(qref,qnode)<0.or.max(qref,qnode)>.1d0)return
+  if(p%canopy_active)then
+   if(p%height_m<=p%ground_z0h_m.or.p%reference_height_m<p%height_m)return
+   if(p%source_height_m<=p%ground_z0h_m.or.p%source_height_m>=p%height_m)return
+   if(p%lai<=0.or.p%stem_area_index<0.or.p%leaf_width_m<=0.or.p%leaf_drag<=0)return
+   if(p%beta_neutral_max<=0.or.p%beta_neutral_max>=1)return
+  else
+   if(p%height_m/=0.or.p%lai/=0.or.p%stem_area_index/=0)return
+   if(p%reference_height_m<=p%ground_z0m_m)return
+  endif
+  tvref=(theta_ref_c+273.15d0)*(1+virtual_coefficient*qref)
+  delta=(theta_node_c+273.15d0)*(1+virtual_coefficient*qnode)-tvref
+  factor=-vk*gravity*delta/tvref
+  call at_stability(p,0d0,y,ok)
+  if(.not.ok)then
+   y%status=B2_TRANSFER_SOLVE;return
+  endif
+  if(abs(delta)<1d-12)return
+  scale=max(p%reference_height_m,1d0);lo=0;hi=sign(.01d0/scale,factor)
+  do j=1,64
+   call at_stability(p,hi,candidate,ok)
+   if(.not.ok)exit
+   fhi=hi-factor/(candidate%ustar**2*candidate%ra)
+   if(fhi*hi>=0)exit
+   hi=hi*2
+  enddo
+  if(.not.ok.or.j>64)then
+   y=b2_transfer_result_t();y%status=B2_TRANSFER_SOLVE;return
+  endif
+  do j=1,64
+   mid=(lo+hi)/2
+   call at_stability(p,mid,candidate,ok)
+   if(.not.ok)exit
+   fmid=mid-factor/(candidate%ustar**2*candidate%ra)
+   if(fmid*hi>0)then
+    hi=mid
+   else
+    lo=mid
+   endif
+   if(abs(hi-lo)<1d-13*max(1d0/scale,abs(mid)))exit
+  enddo
+  if(.not.ok)then
+   y=b2_transfer_result_t();y%status=B2_TRANSFER_SOLVE;return
+  endif
+  y=candidate;y%iterations=j;y%stability_residual=fmid
+ end subroutine
+end module
