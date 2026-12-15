@@ -7,7 +7,7 @@ program transfer_driver
  type(b2_transfer_result_t)::neutral,stable,unstable,again,bad,wet,high
  type(b2_surface_request_t)::r
  type(b2_surface_result_t)::surface,control,composed,bare,retry
- real(real64)::tvref,tvnode,closure,expected
+ real(real64)::tvref,tvnode,closure,expected,kinematic_flux,theta_star,obukhov_length
  p%height_m=10;p%reference_height_m=31;p%source_height_m=(2d0/3+.123d0)*10
  p%wind_m_s=2.2d0;p%lai=3.88d0;p%leaf_width_m=.05d0;p%blh_m=12
  call trial_b2_atmospheric_transfer(p,20d0,.009d0,20d0,.009d0,neutral);call valid(neutral)
@@ -16,7 +16,12 @@ program transfer_driver
  if(stable%inv_obukhov_m<=0.or.unstable%inv_obukhov_m>=0.or.neutral%inv_obukhov_m/=0)error stop 'stability sign'
  if(stable%ra<=neutral%ra.or.unstable%ra>=neutral%ra)error stop 'stability response'
  tvref=293.15d0*(1+.609133d0*.009d0);tvnode=291.15d0*(1+.609133d0*.009d0)
- closure=stable%inv_obukhov_m+.4d0*9.80665d0*(tvnode-tvref)/(tvref*stable%ustar**2*stable%ra)
+ ! Independent flux -> theta_star -> A29 length reconstruction. In particular
+ ! deltaT/ra is NOT theta_star; it must first be divided by u_star.
+ kinematic_flux=(tvnode-tvref)/stable%ra
+ theta_star=-kinematic_flux/stable%ustar
+ obukhov_length=stable%ustar**2*tvref/(.4d0*9.80665d0*theta_star)
+ closure=stable%inv_obukhov_m-1/obukhov_length
  if(abs(closure)>1d-11)error stop 'virtual buoyancy closure'
  call trial_b2_atmospheric_transfer(p,20d0,.009d0,20d0,.012d0,wet);call valid(wet)
  if(wet%inv_obukhov_m>=0)error stop 'water vapor missing from buoyancy'

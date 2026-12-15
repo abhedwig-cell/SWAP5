@@ -202,6 +202,9 @@ contains
   endif
   tvref=(theta_ref_c+273.15d0)*(1+virtual_coefficient*qref)
   delta=(theta_node_c+273.15d0)*(1+virtual_coefficient*qnode)-tvref
+  ! delta/ra is the kinematic virtual-temperature flux (K m/s).
+  ! A29 uses theta_v_star = -flux/u_star, hence u_star CUBED here.
+  ! u_star**2 would give 1/s rather than the required inverse length 1/m.
   factor=-vk*gravity*delta/tvref
   call at_stability(p,0d0,y,ok,reference)
   if(.not.ok)then
@@ -209,11 +212,11 @@ contains
   endif
   if(abs(delta)<1d-12)return
   scale=max(p%reference_height_m,1d0);lo=0;hi=sign(.01d0/scale,factor)
-  flo=-factor/(y%ustar**2*y%ra)
+  flo=-factor/(y%ustar**3*y%ra)
   do j=1,64
    call at_stability(p,hi,candidate,ok,reference)
    if(.not.ok)exit
-   fhi=hi-factor/(candidate%ustar**2*candidate%ra)
+   fhi=hi-factor/(candidate%ustar**3*candidate%ra)
    if(fhi*hi>=0)exit
    hi=hi*2
   enddo
@@ -231,7 +234,7 @@ contains
    endif
    call at_stability(p,mid,candidate,ok,reference)
    if(.not.ok)exit
-   fmid=mid-factor/(candidate%ustar**2*candidate%ra)
+   fmid=mid-factor/(candidate%ustar**3*candidate%ra)
    tolerance=1d-13*max(1d0/scale,abs(mid))
    if(.not.reference.and.abs(fmid)<=tolerance)exit
    if(fmid*hi>0)then
