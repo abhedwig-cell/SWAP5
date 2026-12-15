@@ -148,4 +148,16 @@ program transfer_phase_driver
  if(y%temperature(1)/=r%canopy_temperature_c.or.y%temperature(3)/=r%ground_temperature_c) &
   error stop 'cold prescribed phase temperatures drifted'
  print '(a)','B2_NATIVE_EXACT_COLD_PRESCRIBED=PASS'
+ call trial_b2_shared_surface(r,again,frozen_transfer_jacobian=.true.)
+ if(.not.again%produced.or.again%solver_attempt/=2)error stop 'native frozen-transfer Jacobian control'
+ if(maxval(abs(again%residual))>=1d-5)error stop 'quasi-Newton weakened physical residual'
+ if(again%temperature(4)<min(r%air_c,minval(again%temperature(:3))).or. &
+  again%temperature(4)>max(r%air_c,maxval(again%temperature(:3))))error stop 'node outside donor hull'
+ print '(a)','B2_NATIVE_FROZEN_TRANSFER_JACOBIAN=PASS'
+ call trial_b2_shared_surface(r,again,initial_guess=[r%canopy_temperature_c,r%air_c, &
+  r%ground_temperature_c,r%air_c,r%air_q*1000])
+ if(.not.again%produced.or.any(again%temperature/=y%temperature))error stop 'equivalent numerical initial guess'
+ call trial_b2_shared_surface(r,again,initial_guess=[r%canopy_temperature_c,r%air_c, &
+  r%ground_temperature_c,r%air_c,-1d0])
+ if(again%produced)error stop 'invalid numerical guess admitted'
 end program

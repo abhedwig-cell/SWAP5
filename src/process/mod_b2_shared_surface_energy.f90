@@ -68,6 +68,7 @@ module mod_b2_shared_surface_energy
   logical::ground_phase_active=.false.,canopy_phase_active=.false.
   ! Output-only failed-Newton diagnosis, never an accepted physical result.
   integer::solver_reason=0,solver_iterations=0
+  integer::solver_attempt=1
   real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0
   real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
@@ -375,14 +376,17 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
   ! Retained solely as an explicit numerical control, never a phase owner.
   logical,optional,intent(in)::reference_prescribed_newton
   integer,optional,intent(in)::diagnostics_unit
-  type(b2_surface_result_t)::base,plus,minus,candidate
+  logical,optional,intent(in)::frozen_transfer_jacobian
+  real(real64),optional,intent(in)::initial_guess(5)
+  type(b2_surface_result_t)::base,plus,minus,candidate,retry
+  type(b2_surface_request_t)::linearized_request
   type(root_water_uptake_request_t)::probe
   type(root_water_uptake_flux_result_t)::probe_flux
   type(root_water_uptake_diagnostics_t)::probe_diagnostic
@@ -391,7 +395,7 @@ contains
   type(b2_root_environment_t)::root_environment
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot
-  logical::bare,fixed(5),use_reference
+  logical::bare,fixed(5),use_reference,use_frozen,in_hull
   y=b2_surface_result_t()
   if(.not.r%experimental_enabled)return
   y%status=B2_ENERGY_DOMAIN
@@ -479,10 +483,19 @@ contains
    endif
   endif
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
+  if(present(initial_guess))then
+   if(any(.not.ieee_is_finite(initial_guess)))return
+   if(minval(initial_guess(:4))<=-50.or.maxval(initial_guess(:4))>=65.or. &
+    initial_guess(5)<=0.or.initial_guess(5)>=50)return
+   x=initial_guess
+  endif
   if(r%ground_phase_active)x(3)=r%ground_temperature_c
   if(r%canopy_phase_active)x(1)=r%canopy_temperature_c
   use_reference=.false.
   if(present(reference_prescribed_newton))use_reference=reference_prescribed_newton
+  use_frozen=.false.
+  if(present(frozen_transfer_jacobian))use_frozen=frozen_transfer_jacobian
+  use_frozen=use_frozen.and.r%dynamic_transfer
   fixed=.false.
   if(.not.use_reference)then
    fixed(1)=r%canopy_phase_active;fixed(3)=r%ground_phase_active
@@ -513,7 +526,17 @@ contains
     if(x(5)/1000>qsat(x(4),r%pressure_pa)+1d-8)then
      y%status=B2_ENERGY_DOMAIN;return
     endif
-    y=base;y%iterations=it;y%produced=.true.;return
+    y=base;y%iterations=it;y%produced=.true.
+    if(use_frozen)y%solver_attempt=2
+    return
+   endif
+   if(use_frozen)then
+    ! Quasi-Newton preconditioner only: freeze CURRENT native transfer values
+    ! for the Jacobian. Every base/candidate and convergence test still uses
+    ! the original dynamic physical request and unchanged residual tolerance.
+    linearized_request=r;linearized_request%dynamic_transfer=.false.
+    linearized_request%ra=base%transfer%ra;linearized_request%rb=base%transfer%rb
+    linearized_request%rf=base%transfer%rf
    endif
    do j=1,5
     ! A prescribed phase temperature is not a degree of freedom. Its exact
@@ -525,13 +548,21 @@ contains
     endif
     xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4
     call project_fixed(xp);call project_fixed(xm)
-    call evaluate(r,xp,plus,root_environment);call evaluate(r,xm,minus,root_environment)
+    if(use_frozen)then
+     call evaluate(linearized_request,xp,plus,root_environment)
+     call evaluate(linearized_request,xm,minus,root_environment)
+    else
+     call evaluate(r,xp,plus,root_environment);call evaluate(r,xm,minus,root_environment)
+    endif
     if(plus%status/=0.or.minus%status/=0)then
      y%status=B2_ENERGY_SOLVE;call failed(2);return
     endif
     a(:,j)=(plus%residual-minus%residual)/2d-4
    enddo
    a(:,6)=-base%residual
+   ! Invertible numerical row operation removes the common vapor reference
+   ! enthalpy from the node-energy row. Physical outputs/residuals stay intact.
+   if(use_frozen.and.r%caloric_mode)a(4,:)=a(4,:)-B2_LATENT_REF/lv*a(5,:)
    if(present(diagnostics_unit))then
     do k=1,5
      write(diagnostics_unit,*)'SURFACE_NEWTON_JACOBIAN_ROW',it,k,a(k,:)
@@ -557,8 +588,21 @@ contains
    do back=1,20
     xp=x+scale*delta
     call project_fixed(xp)
+    in_hull=.true.
+    ! At simultaneous moist-mass/enthalpy closure the air node is a positive
+    ! weighted mean of atmospheric and CANDIDATE surface temperatures. This
+    ! is diagnostic only: an intermediate mass residual need not satisfy it.
+    if(use_frozen)in_hull=xp(4)>=min(r%air_c,minval(xp(1:3))).and. &
+     xp(4)<=max(r%air_c,maxval(xp(1:3)))
+    if(present(diagnostics_unit))then
+     if(back<=2.or.back==20)write(diagnostics_unit,*)'SURFACE_NEWTON_LINE_X',it,back,in_hull,xp
+    endif
     if(minval(xp(1:4))>-50.and.maxval(xp(1:4))<65.and.xp(5)>0.and.xp(5)<50)then
      call evaluate(r,xp,candidate,root_environment)
+     if(present(diagnostics_unit))then
+      if(back<=2.or.back==20)write(diagnostics_unit,*)'SURFACE_NEWTON_LINE_RESIDUAL',it,back, &
+       candidate%status,candidate%residual
+     endif
      if(candidate%status==0)then
       if(maxval(abs(candidate%residual))<norm)exit
      endif
@@ -580,10 +624,45 @@ contains
   end subroutine
   subroutine failed(reason)
    integer,intent(in)::reason
+   real(real64)::bounds(2),seed(5),fraction
+   integer::side,seed_index
    y%solver_reason=reason;y%solver_iterations=it
+   if(use_frozen)y%solver_attempt=2
    y%solver_last_x=x;y%solver_last_residual=base%residual
    if(reason==4)then
     y%solver_last_step=delta;y%solver_last_candidate=xp
+   endif
+   if(r%dynamic_transfer.and..not.use_frozen.and..not.use_reference.and.reason/=1)then
+    call trial_b2_shared_surface(r,retry,diagnostics_unit=diagnostics_unit, &
+     frozen_transfer_jacobian=.true.,initial_guess=initial_guess)
+    y=retry
+    if(y%produced.or.present(initial_guess))return
+    ! A line-search cannot cross a merit barrier by making smaller steps.
+    ! Restart only from bounded numerical guesses between actual atmospheric
+    ! and prescribed donor temperatures. These are NOT material states. Every
+    ! returned solution must pass the original full-dynamic residual/domain
+    ! gates; no intermediate or frozen-conductance result is committed.
+    bounds=r%air_c
+    if(r%ground_phase_active)then
+     bounds(1)=min(bounds(1),r%ground_temperature_c);bounds(2)=max(bounds(2),r%ground_temperature_c)
+    endif
+    if(r%canopy_phase_active)then
+     bounds(1)=min(bounds(1),r%canopy_temperature_c);bounds(2)=max(bounds(2),r%canopy_temperature_c)
+    endif
+    do side=1,2
+     if(bounds(side)==r%air_c)cycle
+     do seed_index=1,4
+      fraction=real(seed_index,real64)/4
+      seed=r%air_c;seed(5)=r%air_q*1000
+      seed(2)=r%air_c+fraction*(bounds(side)-r%air_c);seed(4)=seed(2)
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SURFACE_NUMERICAL_SEED',side,seed_index,seed
+      call trial_b2_shared_surface(r,retry,initial_guess=seed)
+      if(retry%produced)then
+       y=retry;y%solver_attempt=3;return
+      endif
+     enddo
+    enddo
+    y%solver_attempt=3
    endif
   end subroutine
  end subroutine

@@ -1,7 +1,9 @@
 ! Read-only numerical trace of an actual request. Original case/forcing and
 ! native checkpoint retain full input authority; this is a diagnostic view.
 module mod_b2_surface_newton_trace
+ use iso_fortran_env,only:real64
  use mod_b2_shared_surface_energy
+ use mod_b2_atmospheric_transfer,only:trial_b2_atmospheric_transfer,b2_transfer_result_t
  implicit none
  private
  public::trace_b2_shared_surface_request
@@ -10,6 +12,9 @@ contains
   type(b2_surface_request_t),intent(in)::r
   integer,intent(in)::unit
   type(b2_surface_result_t)::replay
+  type(b2_transfer_result_t)::transfer
+  real(real64)::bounds(2),seed(5),fraction
+  integer::side,j
   write(unit,*)'SURFACE_REQUEST_AIR',r%seconds,r%air_c,r%air_q,r%pressure_pa,r%air_density
   write(unit,*)'SURFACE_REQUEST_RADIATION',r%sw_down,r%lw_down,r%ground_albedo,r%ground_emissivity
   write(unit,*)'SURFACE_REQUEST_CANOPY',r%cover,r%lai,r%storage_mm,r%canopy_capacity_mm,r%rain_mm,r%stomatal
@@ -21,5 +26,28 @@ contains
    r%top_liquid_slope_w_m2_k,r%top_liquid_intercept_w_m2
   call trial_b2_shared_surface(r,replay,diagnostics_unit=unit)
   write(unit,*)'SURFACE_TRACE_RESULT',replay%produced,replay%status,replay%solver_reason,replay%solver_iterations
+  if(replay%produced)return
+  ! Read-only numerical multistart over actual prescribed donor temperatures.
+  ! Each seed must solve the unchanged full native equations and all gates.
+  bounds=r%air_c
+  if(r%ground_phase_active)then
+   bounds(1)=min(bounds(1),r%ground_temperature_c);bounds(2)=max(bounds(2),r%ground_temperature_c)
+  endif
+  if(r%canopy_phase_active)then
+   bounds(1)=min(bounds(1),r%canopy_temperature_c);bounds(2)=max(bounds(2),r%canopy_temperature_c)
+  endif
+  do side=1,2
+   if(bounds(side)==r%air_c)cycle
+   do j=1,4
+    fraction=real(j,real64)/4
+    seed=r%air_c;seed(5)=r%air_q*1000
+    seed(2)=r%air_c+fraction*(bounds(side)-r%air_c);seed(4)=seed(2)
+    call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,seed(4),seed(5)/1000,transfer)
+    write(unit,*)'SURFACE_SEED_TRANSFER',side,j,seed(4),transfer%status,transfer%ra,transfer%rf
+    call trial_b2_shared_surface(r,replay,initial_guess=seed)
+    write(unit,*)'SURFACE_SEED_RESULT',side,j,replay%produced,replay%status,replay%solver_attempt, &
+     replay%solver_reason,replay%temperature,replay%node_q,maxval(abs(replay%residual))
+   enddo
+  enddo
  end subroutine
 end module
