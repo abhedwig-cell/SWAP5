@@ -231,7 +231,8 @@ program b2_seasonal_native
  close(unit);season%pool%phase%available=.true.;season%pool%phase%owner='EXPLICIT_SEASONAL_CASE_PACKET'
  ! This physical route differs from the earlier total-water warm-conductivity
  ! prototype. Bind all explicit phase properties and numerical mode to restart.
- configuration_words='B2-SEASONAL-PHASE-K-V1:'//trim(numerical_mode)//':'//trim(capacity_mode)//':'//trim(transfer_mode)
+ ! V2 binds dimensionally corrected inverse-Obukhov u_star**3 transport.
+ configuration_words='B2-SEASONAL-PHASE-K-V2:'//trim(numerical_mode)//':'//trim(capacity_mode)//':'//trim(transfer_mode)
  configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%pool%phase%ice_cp, &
   season%pool%phase%tmin,season%pool%phase%tmax,season%pool%retention,season%pool%pond_capacity, &
