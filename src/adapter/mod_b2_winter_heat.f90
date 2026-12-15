@@ -1,0 +1,178 @@
+! Experimental B2 bridge to actual PG62/SF57/E13 phase-energy owners.
+! Water fields are TOTAL liquid-equivalent content; liquid/ice are diagnosed.
+module mod_b2_winter_heat
+ use iso_fortran_env,only:real64,real128,int64
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_soil_water_solver_contract,only:soil_water_parameter_set_t
+ use mod_b110_default_mvg_provider,only:b110_default_mvg_parameters_t
+ use mod_frozen_liquid_hydraulics75,only:invert_liquid_content75,FH75_OK
+ use mod_soil_energy08,only:soil_energy08_request_t,soil_energy08_result_t,trial_soil_energy08
+ use mod_profile_gas_soil_energy62
+ use mod_soil_phase_inventory_binding56
+ use mod_phase_energy13
+ implicit none
+ private
+ integer,parameter,public::B2_WH_OK=0,B2_WH_INPUT=1,B2_WH_PHASE=2,B2_WH_SOLVE=3
+ type,public::b2_winter_heat_result_t
+  integer::status=B2_WH_INPUT,native_status=0,iterations=0
+  logical::produced=.false.
+  real(real64),allocatable::temperature_c(:),liquid_theta(:),ice_theta(:)
+  type(phase_energy13_request_t)::caloric
+  type(phase_energy13_result_t)::ledger
+  real(real128)::water_residual=0,gas_residual=0,energy_residual=0
+ end type
+ type,public::b2_ground_heat_probe_t
+  logical::produced=.false.,phase_active=.false.
+  integer::status=B2_WH_INPUT
+  real(real64)::g_down_j_m2=0,top_liquid_down_j_m2=0
+  real(real64),allocatable::temperature_c(:),liquid_theta(:),ice_theta(:)
+  type(soil_energy08_result_t)::warm
+  type(b2_winter_heat_result_t)::frozen
+ end type
+ public::trial_b2_winter_heat,probe_b2_ground_heat
+contains
+ ! Imposed actual surface T; full nonlinear thermal trial, never affine ice heat.
+ ! Positive warm candidates use E08 without imposing SF57's bounded winter range.
+ subroutine probe_b2_ground_heat(geometry,hydraulic,request,seconds,identity,skin_c,out)
+  type(soil_water_parameter_set_t),intent(in)::geometry
+  type(b110_default_mvg_parameters_t),intent(in)::hydraulic
+  type(soil_energy08_request_t),intent(in)::request
+  real(real64),intent(in)::seconds,skin_c
+  character(*),intent(in)::identity
+  type(b2_ground_heat_probe_t),intent(out)::out
+  type(soil_energy08_request_t)::r
+  integer::n
+  out=b2_ground_heat_probe_t()
+  if(.not.ieee_is_finite(skin_c).or..not.ieee_is_finite(seconds).or.seconds<=0)return
+  if(.not.allocated(request%temperature0).or..not.allocated(request%water1))return
+  n=size(request%temperature0)
+  if(n/=geometry%active_nodes.or.n<2)return
+  r=request;r%contact_t(1)=skin_c;r%contact_available(1)=.true.
+  if(.not.allocated(r%water_face).or..not.allocated(r%gas_face))return
+  if(size(r%water_face)/=n+1.or.size(r%gas_face)/=n+1)return
+  if(r%water_face(1)>0)then
+   r%water_boundary_t(1)=skin_c;r%water_boundary_available(1)=.true.
+  endif
+  if(r%gas_face(1)>0)then
+   r%gas_boundary_t(1)=skin_c;r%gas_boundary_available(1)=.true.
+  endif
+  ! E08 is accepted only if its actual candidate and initial T are strictly warm.
+  ! Thus no ice inventory is suppressed; the cold path remains PG62/SF57.
+  if(all(r%temperature0>0).and.skin_c>=0)then
+   r%phase_change_active=.false.;r%snow_active=.false.
+   call trial_soil_energy08(r,out%warm)
+   if(out%warm%produced)then
+    if(all(out%warm%temperature>0))then
+     out%temperature_c=out%warm%temperature;out%liquid_theta=r%water1
+     allocate(out%ice_theta(n));out%ice_theta=0
+     out%g_down_j_m2=out%warm%conductive_energy(1)*1d4
+     out%top_liquid_down_j_m2=out%warm%water_energy(1)*1d4
+     out%status=B2_WH_OK;out%produced=.true.;return
+    endif
+   endif
+  endif
+  call trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out%frozen)
+  out%status=out%frozen%status
+  if(.not.out%frozen%produced)return
+  out%temperature_c=out%frozen%temperature_c;out%liquid_theta=out%frozen%liquid_theta;out%ice_theta=out%frozen%ice_theta
+  out%phase_active=any(out%ice_theta>0).or.any(r%temperature0<=0)
+  out%g_down_j_m2=out%frozen%caloric%conduction(1)
+  out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
+  out%status=B2_WH_OK;out%produced=.true.
+ end subroutine
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out)
+  type(soil_water_parameter_set_t),intent(in)::geometry
+  type(b110_default_mvg_parameters_t),intent(in)::hydraulic
+  type(soil_energy08_request_t),intent(in)::r
+  real(real64),intent(in)::seconds
+  character(*),intent(in)::identity
+  type(b2_winter_heat_result_t),intent(out)::out
+  type(profile_gas62_parameters_t)::p
+  type(profile_gas62_initial_t)::initial
+  type(profile_gas62_context_t)::context
+  type(profile_gas62_state_t)::prior,candidate
+  type(profile_gas62_forcing_t)::f
+  type(profile_gas62_numerics_t)::policy
+  type(profile_gas62_trial_t)::trial
+  type(soil_phase_binding56_result_t)::binding
+  type(phase_energy13_request_t),allocatable::leaves(:)
+  type(phase_energy13_result_t),allocatable::ledgers(:)
+  real(real64),allocatable::reference_head(:),used(:),cu(:),cf(:)
+  integer,allocatable::cell_status(:),root_calls(:)
+  real(real128)::interface_error,residuals(3),external
+  integer::n,i,status,attempts,evaluations
+  logical::available
+  out=b2_winter_heat_result_t();n=geometry%active_nodes
+  if(n<2.or.n>PG62_MAX_CELLS.or.hydraulic%active_nodes/=n)return
+  if(.not.ieee_is_finite(seconds).or.seconds<=0)return
+  if(.not.allocated(r%water0).or..not.allocated(r%water1).or..not.allocated(r%temperature0))return
+  if(.not.allocated(r%material).or..not.allocated(r%dz))return
+  if(size(r%material)/=n.or.size(r%dz)/=n.or.size(r%water0)/=n.or.size(r%water1)/=n.or.size(r%temperature0)/=n)return
+  if(.not.allocated(geometry%dz).or..not.allocated(hydraulic%cofgen))return
+  if(size(geometry%dz)/=n.or.size(hydraulic%cofgen,2)/=n)return
+  if(any(r%dz/=geometry%dz))return
+  if(r%vapor_active.or.r%macro_active.or.r%mechanical_active)return
+  if(.not.allocated(r%conductance).or..not.allocated(r%water_face).or..not.allocated(r%gas_face))return
+  if(size(r%conductance)/=n-1.or.size(r%water_face)/=n+1.or.size(r%gas_face)/=n+1)return
+  if(.not.allocated(r%water_in).or..not.allocated(r%water_out).or..not.allocated(r%gas_in).or..not.allocated(r%gas_out))return
+  if(.not.allocated(r%water_source_t).or..not.allocated(r%gas_source_t))return
+  if(.not.allocated(r%water_source_available).or..not.allocated(r%gas_source_available))return
+  if(any([size(r%water_in),size(r%water_out),size(r%gas_in),size(r%gas_out),size(r%water_source_t), &
+   size(r%gas_source_t),size(r%water_source_available),size(r%gas_source_available)]/=n))return
+  allocate(reference_head(n))
+  call invert_liquid_content75(hydraulic,1d0,r%water0,reference_head,status)
+  out%native_status=status;if(status/=FH75_OK)return
+  p%known=.true.;p%owner='B2_ACTUAL_TOTAL_WATER_AND_NATIVE_PHASE62'
+  allocate(p%material(n))
+  do i=1,n
+   if(.not.r%material(i)%ready())return
+   if(r%material(i)%reference_temperature_c/=0d0.or.r%material(i)%liquid_heat_capacity_j_cm3_k/=4.18d0)return
+   if(r%material(i)%theta_sat/=hydraulic%cofgen(2,i))return
+   associate(m=>p%material(i),s=>p%material(i)%soil)
+    s%known=.true.;s%owner='NATIVE_SF57_RIGID_PORE_FREEZING'
+    s%theta_r=hydraulic%cofgen(1,i);s%theta_s=hydraulic%cofgen(2,i)
+    s%alpha=100*hydraulic%cofgen(4,i);s%n=hydraulic%cofgen(6,i);s%m=hydraulic%cofgen(7,i)
+    ! PG62 owns inversion of each actual theta to its unfrozen reference head.
+    s%psi0=0;s%rho=1000;s%dz=r%dz(i)/100
+    s%tm=273.15d0;s%g=9.81d0;s%latent=333580;s%water_cp=4180;s%ice_cp=2100
+    s%background_capacity=r%material(i)%solid_heat_capacity_j_cm3_k*r%dz(i)*1d4
+    s%tmin=-20;s%tmax=20
+    m%gas_density=1.2d0;m%gas_cp=r%material(i)%gas_heat_capacity_j_cm3_k*1d6/1.2d0
+    m%saturated_reference_known=.true.;m%saturated_reference=0
+   end associate
+  enddo
+  initial%known=.true.;initial%owner='ACCEPTED_B2_WATER_TEMPERATURE';initial%time=0
+  initial%temperature=r%temperature0;initial%theta=r%water0;initial%water=10*r%dz*r%water0
+  out%status=B2_WH_PHASE
+  call create_profile_gas62(p,initial,identity,context,status)
+  out%native_status=status;if(status/=PG62_OK)return
+  call seed_profile_gas62(context,prior,status);out%native_status=status;if(status/=PG62_OK)return
+  f%known=.true.;f%owner='ACTUAL_B2_ACCEPTED_WATER_FACE_AND_ROOT_RECEIPTS';f%conductance_known=.true.
+  f%context=identity;f%generation=1;f%t0=0;f%t1=seconds
+  f%water0=initial%water;f%water1=10*r%dz*r%water1;f%theta0=r%water0;f%theta1=r%water1
+  allocate(f%face(2,n+1),f%source_in(2,n),f%source_out(2,n),f%source_t(2,n),f%source_known(2,n))
+  f%face(1,:)=10*r%water_face;f%face(2,:)=.012d0*r%gas_face
+  f%source_in(1,:)=10*r%water_in;f%source_out(1,:)=10*r%water_out
+  f%source_in(2,:)=.012d0*r%gas_in;f%source_out(2,:)=.012d0*r%gas_out
+  f%source_t(1,:)=r%water_source_t;f%source_t(2,:)=r%gas_source_t
+  f%source_known(1,:)=r%water_source_available;f%source_known(2,:)=r%gas_source_available
+  f%boundary_t(1,:)=r%water_boundary_t;f%boundary_t(2,:)=r%gas_boundary_t
+  f%boundary_known(1,:)=r%water_boundary_available;f%boundary_known(2,:)=r%gas_boundary_available
+  f%conductance=r%conductance*1d4;f%heat=spread(0d0,1,n);f%heat_known=spread(.true.,1,n)
+  f%boundary_heat=r%heat_into*1d4;f%boundary_heat_known=r%heat_available
+  f%boundary_contact=r%contact*1d4;f%boundary_contact_t=r%contact_t;f%boundary_contact_known=r%contact_available
+  out%status=B2_WH_SOLVE
+  policy%max_iterations=96;policy%relaxation=.7d0
+  call trial_profile_gas62(context,prior,f,policy,trial)
+  call inspect_trial_profile_gas62(trial,status,available,out%iterations,attempts,evaluations,cell_status,root_calls, &
+   interface_error,residuals,external,used,cu,cf,candidate,out%caloric,binding,leaves,ledgers)
+  out%native_status=status;if(.not.available.or.status/=PG62_OK)return
+  call evaluate_phase_energy13(out%caloric,out%ledger)
+  if(.not.out%ledger%admissible)return
+  out%temperature_c=out%caloric%t1
+  out%liquid_theta=out%caloric%m1(1,:)/(10*r%dz)
+  out%ice_theta=out%caloric%m1(2,:)/(10*r%dz)
+  out%energy_residual=residuals(1);out%water_residual=residuals(2);out%gas_residual=residuals(3)
+  out%produced=.true.;out%status=B2_WH_OK
+ end subroutine
+end module
