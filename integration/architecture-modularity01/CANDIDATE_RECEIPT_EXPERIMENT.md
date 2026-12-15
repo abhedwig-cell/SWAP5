@@ -42,3 +42,14 @@ The next actor additionally selects that route's existing absolute1e-12 Newton
 target. The canonical day/prefix1e-10 limits remain unchanged in both actors.
 The original exact linear pond Jacobian is not injected in either diagnostic;
 its required generic connection remains a separate interface/numerical question.
+
+The strict-receipt five-day extension accepts days1-3 then the process ends before
+day4 returns. The first follow-up harness did not retain its timeout latch on
+exception, so its cap classification is UNKNOWN. A same-executable control with
+correct latch custody discriminates actual censorship without changing20seconds.
+The next isolated actor also connects the already qualified exact linear pond
+storage Jacobian in the legacy-only top-head branch. It calls the existing
+linear_pond_top_jacobian function, not a copied formula, under its original
+linear-runoff/resistance conditions. The typed dynamic-top derivative branch and
+all actual physical equations remain literal. This tests a missing numerical
+interface dependency, not a general solver-policy or physics campaign.

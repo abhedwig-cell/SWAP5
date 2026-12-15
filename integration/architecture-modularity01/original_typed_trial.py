@@ -30,7 +30,9 @@ def main():
     p.add_argument('--days', type=int, default=5)
     p.add_argument('--static-image-debug', action='store_true')
     p.add_argument('--candidate-receipt-diagnostic', action='store_true')
+    p.add_argument('--candidate-pond-jacobian-diagnostic', action='store_true')
     a = p.parse_args()
+    assert not a.candidate_pond_jacobian_diagnostic or a.candidate_receipt_diagnostic
     base, closure, cache, out = [x.resolve() for x in (a.base_build, a.closure, a.cache, a.output)]
     assert 0 < a.days <= 35
     out.mkdir(parents=True, exist_ok=False)
@@ -45,6 +47,7 @@ def main():
               'original_base_BUILD_sha256': H(base / 'BUILD.json'),
               'typed_closure_sha256': H(closure / 'ORIGINAL_TYPED_CLOSURE.json'), 'events': []}
     result['isolated_candidate_receipt_diagnostic'] = a.candidate_receipt_diagnostic
+    result['isolated_existing_pond_jacobian_diagnostic'] = a.candidate_pond_jacobian_diagnostic
 
     def save():
         (out / 'TRIAL.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
@@ -132,6 +135,19 @@ def main():
       end if
 '''
             head = head.replace(anchor, hook + anchor)
+            if a.candidate_pond_jacobian_diagnostic:
+                anchor = '   use arch_candidate_budget, only: projected_water_residual'
+                assert head.count(anchor) == 1
+                head = head.replace(anchor, anchor + ',linear_pond_top_jacobian\n'
+                    '   use variables, only: rsro,rsroexp,pondmx')
+                anchor = '         fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + state%kmean(1)/grid_disnod(1)'
+                assert head.count(anchor) == 1
+                head = head.replace(anchor, '''         if (legacy_state_binding .and. state%flrunoff .and. rsroexp==1d0 .and. rsro>=1d-3) then
+            fsi_ws%dfdh_main(1)=fsi_ws%dfdh_main(1)+linear_pond_top_jacobian( &
+                 state%kmean(1)/grid_disnod(1),dt,state%pond,pondmx,rsro)
+         else
+'''+anchor+'''
+         end if''')
             candidate_source = out / 'headcalc-candidate-receipt.f90'
             candidate_source.write_text(head, encoding='utf-8')
             candidate_head = out / 'headcalc-candidate-receipt.o'
