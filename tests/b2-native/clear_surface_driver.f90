@@ -5,9 +5,9 @@ program clear_surface_driver
  use mod_b2_surface_phase_pool
  implicit none
  type(b2_surface_request_t)::r
- type(b2_surface_result_t)::y,root
+ type(b2_surface_result_t)::y,root,bisection
  type(b2_phase_pool_parameters_t)::p
- real(real64)::land
+ real(real64)::land,started,reference_cpu,interpolated_cpu
  p%phase%available=.true.;p%phase%owner='focused native dry dew'
  p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=50
  p%retention=.05d0;p%pond_capacity=100;p%snow_density=200;p%ice_density=917;p%water_density=1000
@@ -66,10 +66,24 @@ program clear_surface_driver
  r%transfer_parameters%ground_air_layer_reference_m=.05d0;r%transfer_parameters%blh_m=24.879638671875d0
  call trial_b2_shared_surface(r,y,reduced_search_enabled=.false.)
  if(y%produced)error stop 'fixture needs measured failed full Newton control'
+ r%reduced_bisection_reference=.true.
+ call cpu_time(started);call trial_b2_shared_surface(r,bisection)
+ call cpu_time(reference_cpu);reference_cpu=reference_cpu-started
+ if(.not.bisection%produced.or.bisection%condensate_air_mm/=0)error stop 'bisection native reference'
+ r%reduced_bisection_reference=.false.
+ call cpu_time(started)
  call trial_b2_shared_surface(r,y)
+ call cpu_time(interpolated_cpu);interpolated_cpu=interpolated_cpu-started
  if(.not.y%produced.or.y%solver_attempt/=4.or.y%condensate_air_mm/=0.or.y%dry_condensation_mm<=0) &
   error stop 'original clear graph numerical safeguard'
  if(maxval(abs(y%residual))>=1d-5)error stop 'clear safeguard raw gates'
+ if(y%dry_condensation_branch/=bisection%dry_condensation_branch.or. &
+  y%dry_phase_class/=bisection%dry_phase_class)error stop 'interpolation changed physical branch'
+ print '(a)','REDUCED_COMPARISON_FIELDS reference_evaluations interpolated_evaluations reference_cpu_s interpolated_cpu_s '// &
+  'max_temperature_difference_C node_q_difference_kg_kg max_vapor_enthalpy_difference_W_m2 dry_condensation_difference_mm'
+ print *, 'REDUCED_COMPARISON',bisection%reduced_probe_evaluations,y%reduced_probe_evaluations,reference_cpu,interpolated_cpu, &
+  maxval(abs(y%temperature-bisection%temperature)),y%node_q-bisection%node_q, &
+  maxval(abs(y%vapor_surface_w_m2-bisection%vapor_surface_w_m2)),y%dry_condensation_mm-bisection%dry_condensation_mm
  call trial_b2_shared_surface(r,root)
  if(.not.root%produced.or.any(root%temperature/=y%temperature).or.root%node_q/=y%node_q) &
   error stop 'clear safeguard repeated pure trial'

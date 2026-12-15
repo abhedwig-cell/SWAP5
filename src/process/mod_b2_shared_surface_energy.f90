@@ -26,6 +26,8 @@ module mod_b2_shared_surface_energy
   type(b2_phase_pool_parameters_t),allocatable::air_phase_parameters
   ! Numerical execution option only: default retains the original root API.
   logical::prepare_root_environment=.false.
+  ! Numerical execution control only; true retains the original bisections.
+  logical::reduced_bisection_reference=.false.
   type(b2_transfer_parameters_t)::transfer_parameters
   ! Explicit ground pool owns water/ice enthalpy, infiltration and runoff.
   ! In this mode row3 prescribes its trial temperature, not a fictitious heat
@@ -51,6 +53,7 @@ module mod_b2_shared_surface_energy
  end type
  type,public::b2_surface_result_t
   integer::status=B2_ENERGY_INPUT,iterations=0
+  integer::reduced_probe_evaluations=0
   logical::produced=.false.
   real(real64)::temperature(4)=0,node_q=0,residual(5)=0
   real(real64)::rn=0,h=0,le=0,g=0,energy_residual=0
@@ -86,8 +89,58 @@ module mod_b2_shared_surface_energy
   real(real64)::solver_last_x(5)=0,solver_last_residual(5)=0,solver_last_temperature(4)=0
   real(real64)::solver_last_step(5)=0,solver_last_candidate(5)=0
  end type
+ type::surface_scalar_bracket_t
+  real(real64)::lo=0,hi=0,flo=0,fhi=0,wlo=0,whi=0
+  integer::last=0
+  logical::reference=.false.
+ end type
  public::trial_b2_shared_surface,trace_b2_saturated_air_reduction,trace_b2_clear_air_reduction
 contains
+ ! Illinois weighted secant with strict native sign brackets. Only interpolation
+ ! weights are modified; true endpoint residuals and admission gates are not.
+ ! Invalid/rounded interpolation falls back to the original midpoint. The
+ ! reference control executes the original bisection arithmetic exactly.
+ function scalar_bracket(lo,hi,flo,fhi,reference)result(b)
+  real(real64),intent(in)::lo,hi,flo,fhi
+  logical,intent(in)::reference
+  type(surface_scalar_bracket_t)::b
+  b%lo=lo;b%hi=hi;b%flo=flo;b%fhi=fhi;b%wlo=flo;b%whi=fhi;b%reference=reference
+ end function
+ real(real64) function scalar_probe(b)result(x)
+  type(surface_scalar_bracket_t),intent(in)::b
+  real(real64)::scale,fraction,candidate,denominator
+  x=(b%lo+b%hi)/2
+  if(b%reference)return
+  scale=max(abs(b%wlo),abs(b%whi));if(scale==0)return
+  denominator=b%whi/scale-b%wlo/scale;if(denominator==0)return
+  fraction=-(b%wlo/scale)/denominator
+  if(fraction<=0.or.fraction>=1)return
+  candidate=b%lo+(b%hi-b%lo)*fraction
+  if(.not.ieee_is_finite(candidate))return
+  if(candidate<=b%lo.or.candidate>=b%hi)return
+  x=candidate
+ end function
+ subroutine scalar_advance(b,x,fx)
+  type(surface_scalar_bracket_t),intent(inout)::b
+  real(real64),intent(in)::x,fx
+  if((b%flo<=0.and.fx<=0).or.(b%flo>=0.and.fx>=0))then
+   b%lo=x;b%flo=fx;b%wlo=fx
+   if(b%last==1)then
+    b%whi=b%whi/2
+   else
+    b%whi=b%fhi
+   endif
+   b%last=1
+  else
+   b%hi=x;b%fhi=fx;b%whi=fx
+   if(b%last==2)then
+    b%wlo=b%wlo/2
+   else
+    b%wlo=b%flo
+   endif
+   b%last=2
+  endif
+ end subroutine
  pure elemental real(real64) function liquid_h(t) result(h)
   real(real64),intent(in)::t
   h=B2_LIQUID_CP*t
@@ -999,14 +1052,16 @@ contains
   type(b2_surface_request_t)::view
   type(b2_root_environment_t)::environment
   type(b2_surface_result_t)::point,previous,middle
+  type(surface_scalar_bracket_t)::node_bracket
   real(real64),parameter::offsets(15)=[-1d0,-.1d0,-.01d0,-.005d0,-.001d0,0d0, &
    .001d0,.003d0,.005d0,.01d0,.05d0,.1d0,.5d0,1d0,2d0]
   real(real64)::nodes(32),coordinate(5),previous_coordinate(5),mid_coordinate(5)
   real(real64)::lower_t,upper_t,hc,hv,chi,t,lo,hi,mid,swap,previous_node
-  integer::count,i,j,k,st,air_mode
+  integer::count,i,j,k,st,air_mode,evaluations
   logical::ok,previous_ok,is_clear
   character(20)::label
   root=b2_surface_result_t();root%status=B2_ENERGY_SOLVE
+  evaluations=0
   is_clear=.false.;if(present(clear_air))is_clear=clear_air
   air_mode=2;label='SATURATED_NODE'
   if(is_clear)then
@@ -1072,23 +1127,20 @@ contains
      if((previous%residual(4)<=0.and.point%residual(4)>=0).or. &
       (previous%residual(4)>=0.and.point%residual(4)<=0))then
       lo=previous_node;hi=nodes(i)
+      node_bracket=scalar_bracket(lo,hi,previous%residual(4),point%residual(4),r%reduced_bisection_reference)
       if(present(unit))write(unit,*)trim(label)//'_BRACKET',dry_branch,lo,hi,previous%residual(4),point%residual(4)
       do k=1,56
-       mid=(lo+hi)/2
+       mid=scalar_probe(node_bracket)
        call node_trial(mid,middle,mid_coordinate,ok)
        if(.not.ok)exit
-       if(abs(middle%residual(4))<1d-7.or.mid==lo.or.mid==hi)exit
-       if((previous%residual(4)<=0.and.middle%residual(4)<=0).or. &
-        (previous%residual(4)>=0.and.middle%residual(4)>=0))then
-        lo=mid;previous=middle
-       else
-        hi=mid
-       endif
+       if(abs(middle%residual(4))<1d-7.or.mid==node_bracket%lo.or.mid==node_bracket%hi)exit
+       call scalar_advance(node_bracket,mid,middle%residual(4))
       enddo
       if(ok)then
        ! Only the original full native trial/certificates can admit a root.
        call trial_b2_shared_surface(r,root,initial_guess=mid_coordinate, &
         dry_condensation_branch=dry_branch,air_condensation_branch=air_mode,reduced_search_enabled=.false.)
+       root%reduced_probe_evaluations=evaluations
        if(present(unit))write(unit,*)trim(label)//'_CERTIFIED_ROOT',dry_branch,root%produced,root%status, &
         root%solver_reason,root%temperature,root%node_q,root%dry_potential_vapor_mm,root%condensate_air_mm,root%residual
        if(root%produced)return
@@ -1122,6 +1174,7 @@ contains
    real(real64),intent(out)::x(5)
    logical,intent(out)::valid
    type(b2_surface_result_t)::last,middle
+   type(surface_scalar_bracket_t)::humidity_bracket
    real(real64)::qgrid(20),qref,qs,ql,qh,qm,lastq,temporary,lastx(5),mid_x(5)
    integer::nq,iq,jq,iteration,status
    logical::exists,last_ok
@@ -1154,17 +1207,13 @@ contains
      if((last%residual(5)<=0.and.middle%residual(5)>=0).or. &
       (last%residual(5)>=0.and.middle%residual(5)<=0))then
       ql=lastq;qh=qgrid(iq)
+      humidity_bracket=scalar_bracket(ql,qh,last%residual(5),middle%residual(5),r%reduced_bisection_reference)
       do iteration=1,56
-       qm=(ql+qh)/2
+       qm=scalar_probe(humidity_bracket)
        call dry_trial(node_coordinate,qm,y,x,exists)
        if(.not.exists)exit
-       if(abs(y%residual(5))<1d-9.or.qm==ql.or.qm==qh)exit
-       if((last%residual(5)<=0.and.y%residual(5)<=0).or. &
-        (last%residual(5)>=0.and.y%residual(5)>=0))then
-        ql=qm;last=y
-       else
-        qh=qm
-       endif
+       if(abs(y%residual(5))<1d-9.or.qm==humidity_bracket%lo.or.qm==humidity_bracket%hi)exit
+       call scalar_advance(humidity_bracket,qm,y%residual(5))
       enddo
       if(exists)then
        valid=maxval(abs(y%residual([2,5])))<1d-5
@@ -1182,6 +1231,7 @@ contains
    real(real64),intent(out)::x(5)
    logical,intent(out)::valid
    type(b2_surface_result_t)::left,right
+   type(surface_scalar_bracket_t)::dry_bracket
    real(real64)::a,b,m,temperature,ice,h,unused
    integer::iteration,status
    valid=.false.;y=b2_surface_result_t();x=0
@@ -1193,7 +1243,7 @@ contains
    endif
    if(r%lai==0)then
     x(1)=temperature;x(2)=temperature
-    call evaluate(view,x,y,environment,0,dry_branch,air_mode)
+    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode)
     valid=y%status==B2_ENERGY_OK;return
    endif
    a=lower_t;b=upper_t
@@ -1205,22 +1255,18 @@ contains
     if(status/=0)return
     b=h/B2_LIQUID_CP
    endif
-   x(2)=a;call evaluate(view,x,left,environment,0,dry_branch,air_mode)
-   x(2)=b;call evaluate(view,x,right,environment,0,dry_branch,air_mode)
+   x(2)=a;evaluations=evaluations+1;call evaluate(view,x,left,environment,0,dry_branch,air_mode)
+   x(2)=b;evaluations=evaluations+1;call evaluate(view,x,right,environment,0,dry_branch,air_mode)
    if(left%status/=B2_ENERGY_OK.or.right%status/=B2_ENERGY_OK)return
    if((left%residual(2)>0.and.right%residual(2)>0).or. &
     (left%residual(2)<0.and.right%residual(2)<0))return
+   dry_bracket=scalar_bracket(a,b,left%residual(2),right%residual(2),r%reduced_bisection_reference)
    do iteration=1,60
-    m=(a+b)/2;x(2)=m
-    call evaluate(view,x,y,environment,0,dry_branch,air_mode)
+    m=scalar_probe(dry_bracket);x(2)=m
+    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode)
     if(y%status/=B2_ENERGY_OK)return
-    if(abs(y%residual(2))<1d-9.or.m==a.or.m==b)exit
-    if((left%residual(2)<=0.and.y%residual(2)<=0).or. &
-     (left%residual(2)>=0.and.y%residual(2)>=0))then
-     a=m;left=y
-    else
-     b=m
-    endif
+    if(abs(y%residual(2))<1d-9.or.m==dry_bracket%lo.or.m==dry_bracket%hi)exit
+    call scalar_advance(dry_bracket,m,y%residual(2))
    enddo
    valid=abs(y%residual(2))<1d-5
   end subroutine

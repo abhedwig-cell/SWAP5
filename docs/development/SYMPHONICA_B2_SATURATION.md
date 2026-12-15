@@ -325,3 +325,25 @@ These very strongly stable solutions can lie outside empirical transfer ranges.
 A converged, conservative mathematical root is not observational validation or
 physical qualification of the extreme transport regime. Actual complete coupled
 trajectories and independent whole-budget audits remain separate requirements.
+
+### Numerical interpolation and bisection reference
+
+`request%reduced_bisection_reference=.true.` preserves the original midpoint
+arithmetic, iteration limits and stopping criteria for all three reduced rows.
+The alternative uses Illinois weighted secant interpolation: repeated retention
+of an endpoint halves its interpolation weight, while the actual residual and
+true sign bracket remain unchanged. Invalid, out-of-bracket or rounded endpoint
+interpolation falls back to the original midpoint. The residual tolerances,
+domain refusals, final native trial and physical sign gates are unchanged. This
+is the numerical method described by [Dowell and Jarratt1971](https://www.math.ubc.ca/~loew/mech2/Dowell%2BJarratt.pdf),
+not a transport parameter fit or an additional physical law.
+
+The focused actual Bratislava atmospheric boundary comparison has the same
+clear/dry-condensing phase branch and passes every original gate in O0 and O2.
+The successful reduced branch uses43197 native probes with bisection and1079
+with interpolation. Measured O2 CPU is15.6875 versus0.84375s. Results are not
+word-identical: maximum temperature difference1.91e-8C, node-q difference1.54e-12
+kg/kg, maximum vapor enthalpy flux difference9.50e-10W/m2 and dry-condensate
+amount difference1.39e-12mm. See [native comparison receipts](b2-native-evidence/clear-air-interpolation.json).
+Full original profile/crop same-executable controls and campaign timing remain
+separate evidence; this focused result alone does not establish population cost.
