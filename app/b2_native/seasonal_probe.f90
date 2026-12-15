@@ -125,6 +125,19 @@ program seasonal_probe
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
   if(status/=0)error stop 'native budget binding'
  endif
+ if(trim(arg)=='pond-overflow')then
+  r%base_state%pressure_head=0
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  winter%liquid_theta=r%base_state%water_content;winter%ice_theta=0
+  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0;heat_base%temperature0=5
+  winter%surface=b2_phase_pool_state_t();winter%surface%water%liquid=1;winter%surface%water%temperature=5
+  canopy0=b2_phase_pool_state_t();snowfall=0
+  atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=100;atmosphere%lw_down=350
+  atmosphere%cover=0;atmosphere%lai=0;atmosphere%canopy_capacity_mm=0;atmosphere%storage_mm=0
+  atmosphere%rain_mm=10;atmosphere%rain_temperature_c=5
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  if(status/=0)error stop 'native pond budget binding'
+ endif
  if(trim(arg)=='continuous'.or.trim(arg)=='continuous-fog')then
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
  endif
@@ -140,6 +153,26 @@ program seasonal_probe
  if(trim(arg)=='continuous-fog')then
   if(result%surface%dry_condensation_mm<=0.or.result%surface%condensate_air_mm<=0)error stop 'nondegenerate native phase streams missing'
  endif
+ if(trim(arg)=='pond-overflow')then
+  if(result%ground%runoff<=0)error stop 'actual runoff missing'
+  if(result%ground%pond_liquid/=2.or.result%water%candidate_state%ponding_depth/=.2d0)error stop 'native pond head cap mismatch'
+  delta=workspace%converged_surface_result%runoff_depth*10-result%ground%runoff
+  if(abs(delta)>1d-7)error stop 'native boundary versus PW31 runoff mismatch'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid-1-atmosphere%rain_mm+result%ground%runoff+ &
+   result%surface%soil_mm-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent capped-pond water budget'
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*5d0))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature-5d0)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2)*seconds+ &
+   atmosphere%rain_mm*4180*5-result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+ &
+   result%gas_external_j_m2-result%ground%runoff*result%ground%liquid_specific_j_kg
+  if(abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent capped-pond caloric budget'
+  print *,'INDEPENDENT_CAPPED_POND',mass,stock-external,delta,result%ground%runoff
+ endif
+
  ! Every returned component must stage, including absent canopy's empty E13.
  canopy_base_state=winter;canopy_base_state%surface=canopy0
  seed%produced=result%heat%produced;seed%liquid_theta=result%heat%liquid_theta;seed%ice_theta=result%heat%ice_theta

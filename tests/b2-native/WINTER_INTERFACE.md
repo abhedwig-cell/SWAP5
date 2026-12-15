@@ -252,3 +252,9 @@ film. `winter_canopy_overflow_driver.f90` preserves the negative counterexample
 and exercises 100 native signed intervals after the correction. The historical
 canopy helper remains unchanged. This is an exact ODE constraint, not a water
 threshold; actual full-capacity overflow remains native analytic throughfall.
+
+
+The seasonal PW31 compositor explicitly binds the additive native
+`instantaneous_overflow` Point81 profile. See [the hard-cap contract](INSTANTANEOUS_POOL_OVERFLOW.md)
+for units, Jacobian, unchanged default paths and native runoff/enthalpy proofs.
+The standalone restart fingerprint and output mode bind this physical route.

@@ -385,7 +385,7 @@ contains
    if(bare_ground)cap_mm=surface%soil_mm
    call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
     1,0d0,dt,(free_liquid+max(0d0,-cap_mm))/(10*dt),0d0,0d0,0d0,max(0d0,cap_mm)/(10*dt),0d0, &
-    parameters%pool%pond_capacity/10,0d0,1d0,k(1),st)
+    parameters%pool%pond_capacity/10,0d0,1d0,k(1),st,instantaneous_overflow=.true.)
    if(st/=POINT81_OK)return
    if(present(diagnostics_unit))then
     call inspect_point_law_dynamic_top81(top,ok,top_atmospheric_k,top_saturated_k)

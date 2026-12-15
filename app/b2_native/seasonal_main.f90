@@ -102,6 +102,8 @@ program b2_seasonal_native
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
   configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
+ configuration_words='B2_INSTANTANEOUS_POOL_OVERFLOW_V1'
+ configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
  endif
  if(trim(numerical_mode)=='budget')then
   configuration_words='B2-SEASONAL-NUMERICS-V1:budget:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -292,6 +294,9 @@ program b2_seasonal_native
   atmosphere%transfer_parameters%beta_lower,atmosphere%transfer_parameters%beta_upper
  if(phase_v3)write(parameter_unit,*)season%soil_phase_tmin_c,season%soil_phase_tmax_c
  if(phase_v4)write(parameter_unit,*)atmosphere%saturation_model,merge(1,0,atmosphere%air_condensate_export),atmosphere%dew_model
+ close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/surface_water_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')'PW31-instantaneous-free-liquid-overflow-Point81'
  close(parameter_unit)
  state%configuration_fingerprint=configuration_fingerprint
  if(restarting)then
