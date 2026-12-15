@@ -1,6 +1,6 @@
 ! Native experimental chronological B2 application. No public run_water dispatch.
 program b2_native
- use iso_fortran_env,only:real64,int64,iostat_end
+ use iso_fortran_env,only:real64,int64,int8,iostat_end
  use ieee_arithmetic,only:ieee_is_finite
  use mod_soil_water_solver_contract
  use mod_b110_default_mvg_provider
@@ -46,7 +46,10 @@ program b2_native
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
- character(32)::capacity_mode
+ character(32)::capacity_mode,transfer_mode
+ character(160)::configuration_words
+ integer(int64)::configuration_fingerprint
+ real(real64)::actual_ra,actual_rb,actual_rf
  character(128)::magic,label
  character(64)::identity
  call get_command_argument(1,case_path);call get_command_argument(2,forcing_path);call get_command_argument(3,out)
@@ -61,7 +64,14 @@ program b2_native
  call get_command_argument(6,capacity_mode)
  if(len_trim(capacity_mode)==0)capacity_mode='arithmetic'
  if(trim(capacity_mode)/='arithmetic'.and.trim(capacity_mode)/='darcian')error stop 'capacity_mode must be arithmetic or darcian'
- if(trim(capacity_mode)=='darcian'.and.restarting)error stop 'Darcian restart not yet admitted; mode-bound state identity required'
+ call get_command_argument(7,transfer_mode)
+ if(len_trim(transfer_mode)==0)transfer_mode='neutral'
+ if(trim(transfer_mode)/='neutral'.and.trim(transfer_mode)/='rsl')error stop 'transfer_mode must be neutral or rsl'
+ configuration_fingerprint=0
+ if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
+  configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
+  configuration_fingerprint=b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words)))
+ endif
  ! NEW_OUTPUT is an existing caller-created directory. This new file prevents overwrite.
  open(newunit=statunit,file=trim(out)//'/run_status.txt',status='new',action='write',iostat=ios)
  if(ios/=0)error stop 'NEW_OUTPUT must exist and contain no prior run_status.txt'
@@ -163,9 +173,10 @@ program b2_native
  state%identity=identity;state%water%active_nodes=n;state%water%pressure_head=h0;state%water%water_content=theta0
  state%water%groundwater_level=-10000;state%soil_temperature_c=t0
  state%canopy_storage_mm=s0;state%canopy_temperature_c=tc0;state%boesten%spev=spev;state%boesten%saev=saev
+ state%configuration_fingerprint=configuration_fingerprint
  if(.not.validate_b2_interval_state(state))error stop 'initial accepted state invalid'
  if(restarting)then
-  call read_b2_restart(trim(restart_path),identity,state,status)
+  call read_b2_restart(trim(restart_path),identity,state,status,configuration_fingerprint)
   if(status/=0)error stop 'restart identity or format rejected'
   if(state%water%active_nodes/=n)error stop 'restart geometry differs'
  endif
@@ -203,7 +214,11 @@ program b2_native
   if(ios/=0)error stop 'forcing row malformed or missing'
   if(.not.all(ieee_is_finite([start_s,duration_s,air,q,pressure,sw,lw,rain,wind,zref,height,lai,cover,blh,rain_t])))error stop 'nonfinite forcing'
   if(duration_s<=0.or.start_s<0.or.rain<0.or.wind<=0.or.height<=0.or.lai<=0.or.cover<=0.or.cover>=1)error stop 'forcing domain'
-  if(zref<2*height.or.zref>.1d0*blh)error stop 'forcing reference height outside declared transfer screen'
+  if(trim(transfer_mode)=='neutral')then
+   if(zref<2*height.or.zref>.1d0*blh)error stop 'forcing reference height outside declared transfer screen'
+  else
+   if(zref<height)error stop 'actual meteorological reference must be above the canopy'
+  endif
   if(expected_start>=0)then
    if(abs(start_s-expected_start)>1d-6)error stop 'forcing is not contiguous'
   endif
@@ -224,6 +239,14 @@ program b2_native
   atmosphere%air_density=pressure/(287.05d0*(air+273.15d0)*(1+.609133d0*q))
   atmosphere%sw_down=sw;atmosphere%lw_down=lw;atmosphere%cover=cover;atmosphere%lai=lai
   atmosphere%canopy_capacity_mm=cap_lai*lai;atmosphere%rain_temperature_c=rain_t
+  atmosphere%dynamic_transfer=trim(transfer_mode)=='rsl'
+  atmosphere%transfer_parameters%height_m=height
+  atmosphere%transfer_parameters%reference_height_m=zref
+  atmosphere%transfer_parameters%source_height_m=(2d0/3+.123d0)*height
+  atmosphere%transfer_parameters%wind_m_s=wind
+  atmosphere%transfer_parameters%lai=lai
+  atmosphere%transfer_parameters%leaf_width_m=width
+  atmosphere%transfer_parameters%blh_m=blh
   do while(state%time_seconds<end_s-1d-7)
    seconds=min(maxstep,end_s-state%time_seconds);retries=0
    do
@@ -266,8 +289,12 @@ program b2_native
    component_le=(B2_LATENT_REF+(B2_VAPOR_CP-B2_LIQUID_CP)*result%surface%temperature(1:3))* &
     [result%surface%interception_mm-result%surface%dew_mm,result%surface%transpiration_mm,result%surface%soil_mm]/seconds
    root_gas_j_m2=sum(result%surface%root_sink_cm_day*request%step_duration)*cg*atmosphere%air_c*1d4
+   actual_ra=atmosphere%ra;actual_rb=atmosphere%rb;actual_rf=atmosphere%rf
+   if(atmosphere%dynamic_transfer)then
+    actual_ra=result%surface%transfer%ra;actual_rb=result%surface%transfer%rb;actual_rf=result%surface%transfer%rf
+   endif
    write(ledger,'(42(",",es24.16))')result%surface%temperature(4),result%surface%node_q, &
-    atmosphere%ra,atmosphere%rb,atmosphere%rf,result%surface%component_rn_w_m2,result%surface%component_h_w_m2, &
+    actual_ra,actual_rb,actual_rf,result%surface%component_rn_w_m2,result%surface%component_h_w_m2, &
     component_le,state%boesten%spev,state%boesten%saev,result%root_endpoint_mismatch_mm, &
     result%heat_interface_residual_w_m2,result%root_enthalpy_mismatch_w_m2,result%top_liquid_mismatch_w_m2, &
     result%surface%top_liquid_w_m2,result%surface%root_liquid_w_m2,result%surface%mean_wet_fraction, &

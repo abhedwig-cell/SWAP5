@@ -77,5 +77,15 @@ program state_driver
  close(unit)
  call read_b2_restart(trim(path),base%identity,base,status)
  if(status/=B2_RESTART_FORMAT.or.b2_state_fingerprint(base)/=stamp)stop 23
+ ! A physical route is persisted in V2; a wrong/missing requested route cannot
+ ! replace a caller's accepted state even with matching case identity and CRC.
+ other=base;other%configuration_fingerprint=12345_int64
+ call write_b2_restart(trim(path)//'.config',other,status)
+ if(status/=0)stop 27
+ sentinel=base;stamp=b2_state_fingerprint(sentinel)
+ call read_b2_restart(trim(path)//'.config',base%identity,sentinel,status)
+ if(status/=B2_RESTART_IDENTITY.or.b2_state_fingerprint(sentinel)/=stamp)stop 28
+ call read_b2_restart(trim(path)//'.config',base%identity,sentinel,status,12345_int64)
+ if(status/=0.or.b2_state_fingerprint(sentinel)/=b2_state_fingerprint(other))stop 29
  print *, 'STATE_NATIVE_COLD_TRANSACTION_CORRUPTION=PASS'
 end program

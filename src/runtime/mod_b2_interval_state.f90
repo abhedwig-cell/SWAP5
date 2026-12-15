@@ -14,6 +14,9 @@ module mod_b2_interval_state
   type(boesten_evaporation_state_t)::boesten
   integer(int64)::accepted_steps=0
   integer(int64)::parent_fingerprint=0
+  ! Zero is the original V1 arithmetic/neutral route. Nonzero binds new
+  ! explicit physical routing to native restart and transaction identity.
+  integer(int64)::configuration_fingerprint=0
   character(64)::identity=''
  end type
  public::validate_b2_interval_state,stage_b2_interval_candidate,accept_b2_interval_candidate
@@ -82,6 +85,7 @@ contains
    s%water%ponding_depth,s%water%groundwater_level]
   bytes=[transfer(values,bytes,size(values)*8),transfer(s%accepted_steps,bytes,8), &
    transfer(s%identity,bytes,64)]
+  if(s%configuration_fingerprint/=0)bytes=[bytes,transfer(s%configuration_fingerprint,bytes,8)]
   stamp=b2_crc64(bytes)
  end function
  logical function validate_b2_interval_state(s)result(ok)
@@ -144,6 +148,7 @@ contains
   if(expected_steps==huge(expected_steps))return
   if(candidate%accepted_steps/=expected_steps+1)return
   if(candidate%identity/=committed%identity.or.candidate%time_seconds<=committed%time_seconds)return
+  if(candidate%configuration_fingerprint/=committed%configuration_fingerprint)return
   if(candidate%parent_fingerprint/=b2_state_fingerprint(committed))return
   if(candidate%water%active_nodes/=committed%water%active_nodes)return
   committed=candidate;status=B2_STATE_OK
