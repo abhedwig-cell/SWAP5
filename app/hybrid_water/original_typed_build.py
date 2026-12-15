@@ -53,7 +53,7 @@ def source_inventory():
          R/'app/hybrid_water/original_trial_receipt_build.py',R/'app/hybrid_water/hybrid_step_budget.f90']}
 
 
-def prepare_application(reference, output, common, opt, patched, source_only=False):
+def prepare_application(reference, output, common, opt, patched, source_only=False, reuse_record=None):
     """Connect the existing normal donor build to its actual shared Task2 objects."""
     reference, output = Path(reference),Path(output)
     from original_trial_receipt_build import render_candidate_kernel
@@ -87,9 +87,12 @@ def prepare_application(reference, output, common, opt, patched, source_only=Fal
     if source_only:
         return result,[]
     closure=output/'typed-soil-water'
-    compiled=build_task2(reference,closure,opt)
+    compiled=build_task2(reference,closure,opt,reuse_record)
     actual_objects=[Path(row['object']) for row in compiled['events']]
     head=[p for p in actual_objects if p.name.endswith('-headcalc.o')];assert len(head)==1
+    # The existing normal build emits this module at the start of swap.f90.
+    # The new adapter imports it before the later patched-source compile loop.
+    subprocess.run([*common,'-c','swap.f90'],cwd=output,check=True)
     for source in (kernel,adapter):
         subprocess.run([*common,'-I'+str(closure),'-c',str(source)],cwd=output,check=True)
     result['typed_source_files']={row['source']:row['source_sha256'] for row in compiled['events']}
@@ -119,7 +122,7 @@ def validate_application(bundle, reference, project, metadata):
         raise ValueError('Unexpected original typed HeadCalc source injection')
 
 
-def build_task2(provider, output, opt='O0'):
+def build_task2(provider, output, opt='O0', reuse_record=None):
     from types import SimpleNamespace
     a = SimpleNamespace(provider=Path(provider), output=Path(output), opt=opt)
     if opt not in ('O0','O2'): raise ValueError('Explicit O0/O2 typed closure required')
@@ -175,6 +178,30 @@ def build_task2(provider, output, opt='O0'):
         (out / 'ORIGINAL_TYPED_CLOSURE.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
 
     save()
+    if reuse_record is not None:
+        prior_path=Path(reuse_record).resolve()
+        prior=json.loads(prior_path.read_text())
+        assert prior['status']=='EXISTING_TYPED_SERVICE_COMPILES_WITH_REAL_ORIGINAL_MODULES_NO_MODEL_CLAIM'
+        assert prior['compiler_sha256']==record['compiler_sha256'] and prior['compiler_version']==record['compiler_version']
+        assert prior['optimization']==opt
+        assert prior['external_module_bindings']==record['external_module_bindings']
+        assert prior['original_provider_prepared_sha256']==record['original_provider_prepared_sha256']
+        plain=lambda flags:[f for f in flags if not f.startswith(('-I','-J'))]
+        assert plain(prior['flags'])==plain(record['flags']) and '-flto' not in flags
+        assert [x.relative_to(R).as_posix() for x in ordered]==[row['source'] for row in prior['events']]
+        assert all(H(R/row['source'])==row['source_sha256'] and H(row['object'])==row['object_sha256'] for row in prior['events'])
+        record['reused_context_sha256']=H(prior_path)
+        record['reused_source_head']=prior['source_head']
+        record['reused_module_images']={p.name:H(p) for p in prior_path.parent.glob('*.mod')}
+        for module in prior_path.parent.glob('*.mod'):shutil.copyfile(module,out/module.name)
+        for row in prior['events']:
+            obj=out/Path(row['object']).name;tick=time.monotonic();shutil.copyfile(row['object'],obj)
+            record['events'].append(dict(source=row['source'],source_sha256=row['source_sha256'],object=str(obj),
+                object_sha256=H(obj),compiler_invoked=False,copy_seconds=time.monotonic()-tick,
+                original_actual_compilation=row))
+        record.update(status='EXISTING_TYPED_SERVICE_COMPILES_WITH_REAL_ORIGINAL_MODULES_NO_MODEL_CLAIM',
+            new_compiler_calls=0,reused_module_compile_count=len(ordered))
+        save();return record
     for index, source in enumerate(ordered):
         obj = out / (str(index).zfill(3) + '-' + source.stem + '.o')
         cmd = [str(fc), *flags, '-c', str(source), '-o', str(obj)]

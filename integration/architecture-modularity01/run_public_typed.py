@@ -16,6 +16,7 @@ def main():
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--opt',choices=('O0','O2'),required=True)
+    p.add_argument('--reuse-typed',type=Path)
     a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
@@ -46,7 +47,8 @@ def main():
     try:
         bundle=out/'bundle';bundle.mkdir();tick=time.monotonic()
         donor,kernel,actual_case,inputs,identity=host.build(reference,bundle,budget_retry=True,
-            runtime_checkpoint=True,kernel_opt=a.opt,donor_opt=a.opt,project=project,hydraulic_interface=INTERFACE)
+            runtime_checkpoint=True,kernel_opt=a.opt,donor_opt=a.opt,project=project,hydraulic_interface=INTERFACE,
+            typed_reuse_record=a.reuse_typed)
         binding=host.checkpoint_identity(inputs,identity,project=project,budget_retry=True,
             shared_pond_transfer=False,refresh_macro_final=False)
         meta=dict(project=dict(case=project.case,model=project.model,start_date=project.start_date,

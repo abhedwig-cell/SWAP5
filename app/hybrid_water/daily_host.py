@@ -142,7 +142,8 @@ def verify_source(distribution):
             raise ValueError(f"Unverified donor archive: {name}")
 
 
-def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None):
+def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None, typed_reuse_record=None):
+    if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')
     if hydraulic_interface is not None:
         from original_typed_build import require_project as require_typed_original_project
         require_typed_original_project(project,hydraulic_interface,budget_retry)
@@ -1051,7 +1052,7 @@ end module plant_interface""")
     typed_original=None;typed_objects=[]
     if hydraulic_interface is not None:
         from original_typed_build import prepare_application as prepare_typed_original
-        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only)
+        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record)
         if not source_only:common=[*common,'-I'+str(output/'typed-soil-water')]
     if source_only:
         # Actual production emitters, stopped before the first compiler call.
@@ -1069,7 +1070,7 @@ end module plant_interface""")
                     implicit_tabular_witness_selected='implicit_tabular_output_domain' in patched,
                     compiler_executions=0,model_executions=0)
     for name in patched:
-        if typed_original is not None and name=='headcalc':continue
+        if typed_original is not None and name in ('headcalc','swap'):continue
         subprocess.run([*common, "-c", name + ".f90"], cwd=output, check=True)
     donor = executable(output, "day_donor")
     replacements = {name + ".o": output / (name + ".o") for name in patched}
