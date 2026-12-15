@@ -22,7 +22,7 @@ module mod_b2_newton_phase_heat
  end type
  public::trial_b2_newton_phase_heat
 contains
- subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled,branch_aware,prepared_prior)
+ subroutine trial_b2_newton_phase_heat(context,prior,forcing,guess0,tmin,tmax,out,prepared_enabled,branch_aware,prepared_prior,adaptive_fd)
   type(profile_gas62_context_t),intent(in)::context
   type(profile_gas62_state_t),intent(in)::prior
   type(profile_gas62_forcing_t),intent(in)::forcing
@@ -31,17 +31,19 @@ contains
   logical,intent(in),optional::prepared_enabled
   logical,intent(in),optional::branch_aware
   type(profile_gas62_prepared_prior_t),intent(in),optional::prepared_prior
+  logical,intent(in),optional::adaptive_fd
   type(phase_energy13_request_t)::q,localq,candidate_q
   type(phase_energy13_result_t)::ledger,localledger,candidate_ledger
   type(soil_phase_binding56_result_t)::binding,candidate_binding
   type(profile_gas62_prepared_t),allocatable::prepared
-  logical::use_prepared,use_branch
+  logical::use_prepared,use_branch,use_adaptive
   real(real128),allocatable::r(:),candidate_r(:)
   real(real128)::rp,rm,rbase,norm,candidate_norm
   logical::ice_base,ice_plus,ice_minus
   real(real64)::t(size(guess0)),tp(size(guess0)),tm(size(guess0)),candidate(size(guess0)), &
    lower(size(guess0)),diag(size(guess0)),upper(size(guess0)),rhs(size(guess0)),step(size(guess0)),gamma(size(guess0))
-  real(real64)::epsilon,alpha,value
+  real(real64)::epsilon,alpha,value,accepted_step(size(guess0))
+  real(real128)::previous_norm
   integer::n,it,j,col,k,back,linear_status,phase_index
   out=b2_newton_heat_result_t();n=size(guess0)
   if(n<2.or.n>PG62_MAX_CELLS)return
@@ -49,8 +51,10 @@ contains
   if(tmin>=tmax.or.any(guess0<tmin).or.any(guess0>tmax))return
   use_prepared=.true.
   use_branch=.true.
+  use_adaptive=.true.
   if(present(prepared_enabled))use_prepared=prepared_enabled
   if(present(branch_aware))use_branch=branch_aware
+  if(present(adaptive_fd))use_adaptive=adaptive_fd
   if(use_prepared)then
    allocate(prepared)
    if(present(prepared_prior))then
@@ -66,6 +70,7 @@ contains
   ! Prepared-only calls own immutable context/prior/forcing by construction.
   ! The control path uses identical Newton steps with native uncached PG62.
   t=guess0
+  accepted_step=0;previous_norm=huge(previous_norm)
   do it=0,24
    out%iterations=it
    if(use_prepared)then
@@ -96,6 +101,13 @@ contains
     enddo
     col=j
      epsilon=1d-4*max(1d0,abs(t(col)))
+     ! A large fixed difference can average the steep native SF57 storage
+     ! curve even when both samples contain ice. On measured stagnation,
+     ! resolve the scale of the previous accepted numerical displacement.
+     ! No melting/onset law or temperature is reconstructed here.
+     if(use_adaptive.and.it>=2.and.norm>.5_real128*previous_norm)then
+      epsilon=min(epsilon,max(1d-12,4*abs(accepted_step(col))))
+     endif
      tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
      if(tp(col)<=tm(col))return
      if(use_prepared)then
@@ -165,7 +177,7 @@ contains
     alpha=alpha/2
    enddo
    if(back>32)return
-   t=candidate
+   accepted_step=candidate-t;previous_norm=norm;t=candidate
   enddo
   out%status=B2_NH_LIMIT
  end subroutine

@@ -120,7 +120,7 @@ contains
   out%top_liquid_down_j_m2=out%frozen%ledger%phase_energy_face(1,1)
   out%status=B2_WH_OK;out%produced=.true.
  end subroutine
- subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled,soil_phase_domain_c,origin_cache)
+ subroutine trial_b2_winter_heat(geometry,hydraulic,r,seconds,identity,out,reference_iteration,prepared_enabled,soil_phase_domain_c,origin_cache,adaptive_fd)
   type(soil_water_parameter_set_t),intent(in)::geometry
   type(b110_default_mvg_parameters_t),intent(in)::hydraulic
   type(soil_energy08_request_t),intent(in)::r
@@ -139,6 +139,7 @@ contains
   type(profile_gas62_context_t),pointer::active_context
   type(profile_gas62_state_t),pointer::active_prior
   type(b2_newton_heat_result_t)::newton
+  logical,intent(in),optional::adaptive_fd
   type(profile_gas62_parameters_t)::p
   type(profile_gas62_initial_t)::initial
   type(profile_gas62_context_t),target::context
@@ -256,9 +257,9 @@ contains
   if(.not.use_old)then
    if(present(origin_cache))then
     call trial_b2_newton_phase_heat(active_context,active_prior,f,r%temperature0,origin_tmin,origin_tmax,newton, &
-     prepared_enabled,prepared_prior=active_prepared_prior)
+     prepared_enabled,prepared_prior=active_prepared_prior,adaptive_fd=adaptive_fd)
    else
-    call trial_b2_newton_phase_heat(active_context,active_prior,f,r%temperature0,origin_tmin,origin_tmax,newton,prepared_enabled)
+    call trial_b2_newton_phase_heat(active_context,active_prior,f,r%temperature0,origin_tmin,origin_tmax,newton,prepared_enabled,adaptive_fd=adaptive_fd)
    endif
    out%iterations=newton%iterations;out%native_status=newton%native_status
    out%solver_native_status=newton%native_status
