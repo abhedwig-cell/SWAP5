@@ -74,6 +74,21 @@ def main():
                 manifest['source_views'].append(dict(member=member, retained_ref=actor,path=path,sha256=digest,recipe=view,
                     role='compiled original adapter, physical owner or actual derivation recipe; generated candidate bytes retained in raw actor',
                     git_blob=subprocess.check_output(['git','rev-parse',actor+':'+path],cwd=R).decode().strip()))
+        for public_path in sorted(build.rglob('PUBLIC_TYPED.json')):
+            public=json.loads(public_path.read_text());actor=public['source_head']
+            meta_path=public_path.parent/'bundle/BUILD.json'
+            expected={}
+            if meta_path.exists():
+                expected=json.loads(meta_path.read_text())['identity']['original_typed_interface']['sources']
+            for path in ('app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py',
+                         'app/hybrid_water/original_typed_build.py','app/hybrid_water/original_trial_receipt.f90',
+                         'app/hybrid_water/original_trial_receipt_build.py','app/hybrid_water/hybrid_step_budget.f90'):
+                raw=subprocess.check_output(['git','show',actor+':'+path],cwd=R)
+                choices=[('raw_git',raw),('LF_to_CRLF',raw.replace(b'\n',b'\r\n'))]
+                view,body=next((v,b) for v,b in choices if path not in expected or H(b)==expected[path])
+                member='normal-builder-source/'+actor+'/'+path;add(member,body)
+                manifest['source_views'].append(dict(member=member,retained_ref=actor,path=path,sha256=H(body),recipe=view,
+                    role='actual normal builder/validator or unchanged physical owner at recorded actor; failure roles stay failures'))
         z.writestr('MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
     with zipfile.ZipFile(output) as z:
         assert z.testzip() is None
@@ -85,7 +100,7 @@ def main():
                'all_member_CRC_and_SHA256_readbacks': True,
                'source_view_records': len(manifest['source_views']),
                'raw_model_scientific_roles': {str(p.relative_to(build)): json.loads(p.read_text())['status']
-                   for p in build.rglob('TRIAL.json')},
+                   for pattern in ('TRIAL.json','PUBLIC_TYPED.json') for p in build.rglob(pattern)},
                'original_provider_dependency': 'PUBLIC_COMPOSITION_O0_RAW.json immutable_provider_recovery; exact retained original source/module/object provider',
                'old_source_or_failed_native_actors_relabelled': False}
     if a.base_archive:

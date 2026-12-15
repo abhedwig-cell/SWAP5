@@ -5,18 +5,23 @@ from pathlib import Path
 import subprocess
 
 R = Path(__file__).resolve().parents[2]
-QUALIFIED = 'aa0674f06ad3e3ced5a60d6fbc757c8260fab0f3'
+QUALIFIED = '60d3463644d612c13c8ef1b36803722af3658593'
 WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 RECIPE = { 'integration/architecture-modularity01/' + name for name in
            ('run_probes.py', 'run_linked_probe.py', 'run_native_checks.py') }
 SOURCE_DISPATCH_ONLY = {'tests/fci/verify_fsi35_macro_gated_successor.py'}
+# These Python normal-project owners are absent from this actual fixture/native
+# compile and execution closure. Their own original-provider public35/cold gates
+# remain mandatory; unchanged core CPP proof does not qualify that application.
+PUBLIC_APP_OWNERS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py',
+                   'app/hybrid_water/original_typed_build.py'}
 
 
 def requires_native(changed, old_workflow, new_workflow):
     # Source dispatch changes are independently exact/inverse guarded. They do
     # not appear in the actual native compilation or execution closure.
     for path in changed:
-        if path in SOURCE_DISPATCH_ONLY:
+        if path in SOURCE_DISPATCH_ONLY or path in PUBLIC_APP_OWNERS:
             continue
         if path.startswith(('src/', 'app/', 'tests/')) or path.endswith('.f90') or path in RECIPE:
             return True
@@ -32,8 +37,9 @@ def main():
 
     # The source guard runs immediately before selection and refuses unrelated
     # additions, altered prior workflows and all unqualified production changes.
-    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI_AA_RECEIPT.json'))
+    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI04_QUALIFIED_RECEIPT.json'))
     assert receipt['head'] == QUALIFIED
+    assert next(row for row in receipt['runs'] if row['id']==49539601442)['conclusion']=='success'
     native = [row for row in receipt['artifacts'] if row['path'].endswith(('O0_RAW.zip', 'O2_RAW.zip'))]
     assert len(native) == 2
     for row in native:
@@ -47,6 +53,7 @@ def main():
               'native_required': selected,
               'role': 'SELECTED_CHANGED_EXECUTION_INPUT' if selected else 'INHERITED_UNCHANGED_NATIVE_INPUTS; no fresh native PASS',
               'source_guard_and_FSI35_original_native_preservation_remain_separate': True}
+    result['normal_public_original_provider_gates_qualified_by_this_selector']=False
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             output.write('native_required=' + str(selected).lower() + '\n')
