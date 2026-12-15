@@ -6,6 +6,8 @@ program b2_native
  use mod_b110_default_mvg_provider
  use mod_b110_source_sink_provider
  use mod_b110_surface_evaporation_capacity_provider
+ use mod_surface_evaporation_capacity_contract,only:surface_evaporation_capacity_provider_t
+ use mod_b2_darcian_surface_capacity_provider
  use mod_reference_richards_legacy_binding
  use mod_b2_shared_surface_energy
  use mod_b2_coupled_interval
@@ -22,7 +24,7 @@ program b2_native
  type(b110_default_mvg_parameters_t),target::hp
  type(b110_default_mvg_provider_t),target::hyd
  type(b110_source_sink_provider_t),target::source
- type(b110_surface_evaporation_capacity_provider_t)::capacity
+ class(surface_evaporation_capacity_provider_t),allocatable::capacity
  type(reference_richards_legacy_solver_t)::solver
  type(reference_richards_legacy_workspace_t)::workspace
  type(soil_water_solve_request_t)::request
@@ -44,6 +46,7 @@ program b2_native
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
+ character(32)::capacity_mode
  character(128)::magic,label
  character(64)::identity
  call get_command_argument(1,case_path);call get_command_argument(2,forcing_path);call get_command_argument(3,out)
@@ -54,7 +57,11 @@ program b2_native
  endif
  if(len_trim(case_path)==0.or.len_trim(forcing_path)==0.or.len_trim(out)==0)error stop 'usage: b2_native CASE FORCING NEW_OUTPUT [maxstep_seconds] [restart]'
  if(.not.ieee_is_finite(maxstep).or.maxstep<5.or.maxstep>3600)error stop 'maxstep must be5..3600 seconds'
- call get_command_argument(5,restart_path);restarting=len_trim(restart_path)>0
+ call get_command_argument(5,restart_path);restarting=len_trim(restart_path)>0.and.trim(restart_path)/='-'
+ call get_command_argument(6,capacity_mode)
+ if(len_trim(capacity_mode)==0)capacity_mode='arithmetic'
+ if(trim(capacity_mode)/='arithmetic'.and.trim(capacity_mode)/='darcian')error stop 'capacity_mode must be arithmetic or darcian'
+ if(trim(capacity_mode)=='darcian'.and.restarting)error stop 'Darcian restart not yet admitted; mode-bound state identity required'
  ! NEW_OUTPUT is an existing caller-created directory. This new file prevents overwrite.
  open(newunit=statunit,file=trim(out)//'/run_status.txt',status='new',action='write',iostat=ios)
  if(ios/=0)error stop 'NEW_OUTPUT must exist and contain no prior run_status.txt'
@@ -131,8 +138,22 @@ program b2_native
  heat%water_boundary_t=tc0;heat%gas_boundary_t=tc0
  allocate(drain(1,n),zero(n));drain=0;zero=0
  call bind_b110_source_sink_provider(source,drain,zero,zero)
- call bind_b110_surface_evaporation_capacity_provider(capacity,geometry,hp,1,.false.,.false.,ok)
+ if(trim(capacity_mode)=='arithmetic')then
+  allocate(b110_surface_evaporation_capacity_provider_t::capacity)
+  select type(capacity)
+  type is(b110_surface_evaporation_capacity_provider_t)
+   call bind_b110_surface_evaporation_capacity_provider(capacity,geometry,hp,1,.false.,.false.,ok)
+  end select
+ else
+  allocate(b2_darcian_surface_capacity_provider_t::capacity)
+  select type(capacity)
+  type is(b2_darcian_surface_capacity_provider_t)
+   call bind_b2_darcian_surface_capacity_provider(capacity,geometry,hp,.false.,.false.,ok)
+  end select
+ endif
  if(.not.ok)error stop 'native capacity bind rejected'
+ open(newunit=parameter_unit,file=trim(out)//'/capacity_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(capacity_mode);close(parameter_unit)
  request%parameters=>geometry;request%evaluation%constitutive=>hyd;request%evaluation%source_sink=>source
  request%boundary%bottom_mode=7
  request%numerical%max_iterations=100;request%numerical%max_backtracking=20
