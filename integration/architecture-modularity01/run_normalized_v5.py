@@ -18,19 +18,23 @@ def main():
     p.add_argument('--input', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--opt', choices=('O0', 'O2'), required=True)
+    p.add_argument('--mode', choices=('normalized', 'andelst'), default='normalized')
+    p.add_argument('--reuse-record', type=Path)
     a = p.parse_args()
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     record = {'status': 'RUNNING', 'events': [], 'optimization': a.opt,
               'source_head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip(),
-              'scope': 'Original registered manufactured five-cell normalized v5 input; not a second authentic field',
+              'scope': ('Original registered manufactured five-cell normalized v5 input; not a second authentic field' if a.mode == 'normalized'
+                        else 'Original registered complete 481-day Andelst water profile and prescribed two-crop calendar; no full seasonal crop/heat or new historical-equivalence claim'),
               'unchanged_native_child_limit_seconds': 20, 'changed_physics_or_tolerances': False}
 
     def save():
         (out / 'V5_REGRESSION.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
 
     def call(label, args):
-        cmd = [sys.executable, '-B', str(R / 'tools/solute/run_water.py'), '--macro-v5-project', *map(str, args)]
+        selector = '--macro-v5-project' if a.mode == 'normalized' else '--macro-v5-water'
+        cmd = [sys.executable, '-B', str(R / 'tools/solute/run_water.py'), selector, *map(str, args)]
         tick = time.monotonic()
         with (out / (label + '.stdout')).open('wb') as stdout, (out / (label + '.stderr')).open('wb') as stderr:
             q = subprocess.run(cmd, cwd=R, stdout=stdout, stderr=stderr, timeout=900,
@@ -46,9 +50,11 @@ def main():
 
     save()
     try:
-        call('build', ['--input', a.input, '--build-only', '--kernel-opt', a.opt, '--output', out / 'bundle'])
+        reuse = ['--reuse-record', a.reuse_record] if a.reuse_record else []
+        call('build', ['--input', a.input, '--build-only', '--kernel-opt', a.opt, '--output', out / 'bundle', *reuse])
         call('direct', ['--build-bundle', out / 'bundle', '--output', out / 'direct'])
-        call('prefix', ['--build-bundle', out / 'bundle', '--intervals', 1, '--output', out / 'prefix'])
+        prefix = ['--intervals', 1] if a.mode == 'normalized' else ['--days', 2]
+        call('prefix', ['--build-bundle', out / 'bundle', *prefix, '--output', out / 'prefix'])
         origin = out / 'prefix/latest-accepted.zip'
         digest = hashlib.sha256(origin.read_bytes()).hexdigest()
         call('cold', ['--build-bundle', out / 'bundle', '--restart', origin, '--output', out / 'cold'])
@@ -56,7 +62,7 @@ def main():
         assert hashlib.sha256(origin.read_bytes()).hexdigest() == digest
         for label in ('direct', 'prefix', 'cold'):
             actual = json.loads((out / label / 'RESULT.json').read_text())
-            assert actual['status'] == 'REQUESTED_INTERVALS_COMPLETED'
+            assert actual['status'] == ('REQUESTED_INTERVALS_COMPLETED' if a.mode == 'normalized' else 'REQUESTED_DAYS_COMPLETED')
             record[label] = actual
         record.update(status='PASS', complete_own_cold_native_byte_exact=True, origin_preserved=True)
     except Exception as error:

@@ -110,11 +110,19 @@ def main():
         z.writestr('MANIFEST.json', json.dumps(manifest, indent=2) + '\n')
     with zipfile.ZipFile(output) as z:
         assert z.testzip() is None
+        if base is not None:
+            assert base.testzip() is None
         for name, meta in manifest['members'].items():
-            assert H(z.read(name)) == meta['sha256']
+            body = base.read(name) if name in manifest.get('inherited_members', {}) else z.read(name)
+            assert H(body) == meta['sha256']
     receipt = {'archive': output.name, 'bytes': output.stat().st_size, 'sha256': H(output.read_bytes()),
                'all_member_CRC_and_SHA256_readbacks': True, 'source_head': report['source_head'],
                'source_view_records': len(manifest['source_views']), 'raw_result': report['status']}
+    if base is not None:
+        receipt['central_base'] = manifest['central_base']
+        receipt['unchanged_members_stored_only_in_central_base'] = len(manifest['inherited_members'])
+        receipt['unchanged_payload_bytes_not_duplicated'] = sum(manifest['members'][name]['bytes'] for name in manifest['inherited_members'])
+        base.close()
     output.with_suffix('.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(receipt), flush=True)
 
