@@ -1,3 +1,24 @@
+# Resume authority, 15 December 2026
+
+Current task: ARCHITECTURE-AND-CLOSURE02 / issue2105.
+Canonical pinned at d56aaaaf513f9dc060477ff4697043370e2e30f0;128 successors to
+original4bec9bd. Working branch:codex/architecture-closure02.
+Read STATUS.json, DECISION.md, ACTUAL_CALLGRAPH.md and STATE_OWNERSHIP.csv first.
+Real O0/O2 typed/global-isolation, supported off/on/off and native disk probes
+have now executed; raw failures remain distinct. Current canonical admission
+and complete functional closure are not granted by these local observations.
+
+The bounded RC1 was owner-approved and published on11December with the frozen
+tag swap5-water-profiles-2026.12.11 at63ca899. Its original candidate/admission
+records are historical snapshots, not current publication status. This work
+creates no new release/tag and leaves that frozen distribution unchanged.
+
+The original research contract below is retained as historical starting context.
+Its statements that probes were not yet executed and that RC1 was unpublished
+must not override the newer actual execution/publication records above.
+
+---
+
 # ARCH-MOD01: uitvoerbare architectuurproef
 
 **Startpunt:** `integration/f-ci-canonical@4bec9bd860b6ff1eec545f1074345108856e5bf0` (GitHub compare op 14 december 2026).
