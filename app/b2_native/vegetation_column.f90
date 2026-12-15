@@ -82,7 +82,7 @@ program b2_vegetation_column
  integer(int64)::before
  logical::ok,restarting
  character(2048)::case_path,forcing_path,out,restart_path,arg
- character(32)::capacity_mode,transfer_mode,numerical_mode
+ character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -108,6 +108,10 @@ program b2_vegetation_column
  if(len_trim(numerical_mode)==0)numerical_mode='strict'
  call bind_b2_seasonal_numerics(trim(numerical_mode),season%numerical,status)
  if(status/=0)error stop 'native numerical profile must be strict or budget'
+ call get_command_argument(13,root_environment_mode)
+ if(len_trim(root_environment_mode)==0)root_environment_mode='prepared'
+ if(trim(root_environment_mode)/='prepared'.and.trim(root_environment_mode)/='recompute')error stop 'root environment must be prepared or recompute'
+ atmosphere%prepare_root_environment=trim(root_environment_mode)=='prepared'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -123,6 +127,8 @@ program b2_vegetation_column
  write(statunit,'(a)')'INCOMPLETE_EXPERIMENTAL_NOT_QUALIFIED';close(statunit)
  open(newunit=parameter_unit,file=trim(out)//'/numerical_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(numerical_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/root_environment_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(root_environment_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
