@@ -45,7 +45,7 @@ module mod_fmr_serialized_reference_backend
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_carrier_t, fmr_bottom_thermal_candidate_t
   use mod_fmr_top_sensible_boundary_carrier, only: fmr_top_sensible_boundary_carrier_t, &
        fmr_top_sensible_boundary_candidate_t
-  use mod_soil_water_solver_contract, only: soil_water_parameter_set_t, soil_water_solve_request_t, &
+  use mod_soil_water_solver_contract, only: validate_soil_water_request, soil_water_parameter_set_t, soil_water_solve_request_t, &
        soil_water_solve_result_t, soil_water_solver_diagnostics_t, &
        soil_water_top_boundary_result_t, top_boundary_provider_t, &
        SW_SOLVE_CONVERGED, SW_TOP_BOUNDARY_AVAILABLE, &
@@ -94,7 +94,6 @@ module mod_fmr_serialized_reference_backend
   use mod_root_micro_de_willigen_process, only: micro_de_willigen_parameters_t, micro_de_willigen_result_t, &
        evaluate_micro_de_willigen,attribute_micro_root_stress_losses, MICRO_DW_OK
   use mod_fmr_micro_mvg_table_binding, only: fmr_build_micro_mvg_tables, fmr_micro_horizon_map_valid
-  use mod_b110_serialized_context_binding, only: bind_b110_serialized_legacy_context
   use mod_snow_process, only: snow_parameters_t, snow_state_t, snow_forcing_t, snow_flux_result_t, &
        snow_mass_contribution_t, snow_diagnostics_t, evaluate_snow_reference_call, SNOW_OK
   use mod_process_hydraulic_view, only: process_hydraulic_view_t, build_process_hydraulic_view
@@ -6120,7 +6119,10 @@ contains
     if (self%soil_water_selection%uses_rossfast()) then
       context_ok = .true.
     else
-      call bind_b110_serialized_legacy_context(request, context_ok)
+      ! HeadCalc receives a complete explicit state/provider/configuration
+      ! binding. Validate that request without writing legacy globals or
+      ! constraining its grid to a separately compiled legacy module image.
+      call validate_soil_water_request(request, context_ok)
     end if
     if (.not. context_ok) return
 

@@ -522,7 +522,9 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !  start iteration loop, MaxIt specified in the input
    MaxIt1 = MaxIt
-   if (fldtmin) MaxIt1 = 2*MaxIt
+   ! The explicit typed route owns its numerical request; an ambient legacy
+   ! minimum-step flag must neither select its path nor be mutated on retry.
+   if (legacy_state_binding .and. fldtmin) MaxIt1 = 2*MaxIt
    if (legacy_state_binding) then
       if (fldecmprat) MaxIt1 = 2*MaxIt
    else if (swmacro == 1) then
@@ -626,7 +628,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 !        factor reduces the change of state%h (fsi_ws%delta_head) calculated as a full Newton Raphson step
 
 !        update state%h
-         if (fldtmin .AND. state%numbit > MaxIt .and. .not.consistent_provider_conductivity) then
+         if (legacy_state_binding .and. fldtmin .AND. state%numbit > MaxIt .and. .not.consistent_provider_conductivity) then
             factmax = 0.0d0
             do i = 1, NN
                if (dabs(fsi_ws%old_head(i) ) < 1.0d0 ) then
@@ -938,7 +940,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          end if
       end block
    end if
-   if (.NOT.fldtmin) then
+   if (.not.(legacy_state_binding .and. fldtmin)) then
 
 !     reset soil state variables
       do j = 1, numnod
@@ -963,7 +965,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1
       FlDecMpRat = .TRUE.
       state%dtold      = dt
-      fldtmin    = .FALSE.
+      if (legacy_state_binding) fldtmin = .FALSE.
 
       if (legacy_state_binding) call publish_legacy_state(state)
 
