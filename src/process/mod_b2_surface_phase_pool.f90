@@ -33,7 +33,7 @@ module mod_b2_surface_phase_pool
   real(real64)::runoff=0,infiltration=0,pond_liquid=0,swe=0,resistance_m2_k_w=0
   real(real64)::liquid_specific_j_kg=0,vapor_specific_j_kg=0,ice_vapor_export=0
  end type
- public::trial_b2_surface_phase_pool
+ public::trial_b2_surface_phase_pool,initialize_b2_pool_caloric
 contains
  subroutine trial_b2_surface_phase_pool(p,s,f,o)
   type(b2_phase_pool_parameters_t),intent(in)::p
@@ -43,7 +43,7 @@ contains
   type(phase_energy13_request_t)::r
   type(pure_water31_state_t)::reference
   type(pure_water31_result_t)::native
-  real(real128)::target,mass,energy,left,right,middle,zeroice,zeroliquid,hv,hl,hi,value
+  real(real128)::target,mass,energy,left,right,middle,zeroice,zeroliquid,hv,hl,hi,value,el,er
   real(real64)::t,ev,dep,lin,lout,v_ice,v_liq,delta,retained,ice_before,snow_before,melt
   integer::i,st
   o=b2_phase_pool_result_t()
@@ -57,7 +57,7 @@ contains
   if(s%snow_ice>s%water%ice)return
   if(s%water%temperature<0.and.s%water%liquid/=0)return
   if(s%water%temperature>0.and.s%water%ice/=0)return
-  call initialize(r,p)
+  call initialize_b2_pool_caloric(r,p)
   call evaluate_phase_energy13(r,o%ledger)
   if(.not.o%ledger%admissible)return
   if(min(s%water%temperature,f%rain_c,f%snow_c,f%soil_donor_c,f%vapor_donor_c)<p%phase%tmin)return
@@ -79,18 +79,12 @@ contains
    if(target>zeroliquid)left=0
    i=merge(3,1,target<zeroice)
    o%status=B2_POOL_RANGE
-   if(target<mass*h(i,real(left,real64))+real(ev,real128)*h(2,real(left,real64)))return
-   if(target>mass*h(i,real(right,real64))+real(ev,real128)*h(2,real(right,real64)))return
-   do st=1,100
-    middle=(left+right)/2
-    value=mass*h(i,real(middle,real64))+real(ev,real128)*h(2,real(middle,real64))
-    if(value<target)then
-     left=middle
-    else
-     right=middle
-    endif
-   enddo
-   t=real((left+right)/2,real64)
+   el=mass*h(i,real(left,real64))+real(ev,real128)*h(2,real(left,real64))
+   er=mass*h(i,real(right,real64))+real(ev,real128)*h(2,real(right,real64))
+   if(target<el.or.target>er)return
+   ! E13 is exactly linear within each pure phase branch. Interpolate actual
+   ! native endpoint enthalpies, then retain PW31 inversion and E13 validation.
+   t=real(left+(right-left)*(target-el)/(er-el),real64)
   endif
   hv=h(2,t);energy=target-real(ev,real128)*hv
   reference=pure_water31_state_t(real(mass,real64),0d0,0d0)
@@ -151,7 +145,7 @@ contains
    if(status/=PE_OK)value=huge(1.0_real128)
   end function
  end subroutine
- subroutine initialize(r,p)
+ subroutine initialize_b2_pool_caloric(r,p)
   type(phase_energy13_request_t),intent(out)::r
   type(b2_phase_pool_parameters_t),intent(in)::p
   r%phase=[PE_LIQUID,PE_VAPOR,PE_ICE];r%cp=[PW31_LIQUID_CP,1819d0,p%phase%ice_cp]

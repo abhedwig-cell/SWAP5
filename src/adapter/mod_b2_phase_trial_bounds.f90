@@ -1,0 +1,42 @@
+! Safeguards only: canonical E13 enthalpies bound native PW31 trial heat.
+module mod_b2_phase_trial_bounds
+ use iso_fortran_env,only:real64,real128
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_b2_surface_phase_pool
+ use mod_phase_energy13
+ implicit none
+ private
+ public::bound_b2_phase_trial_heat
+contains
+ subroutine bound_b2_phase_trial_heat(p,s,f,lower,upper,available)
+  type(b2_phase_pool_parameters_t),intent(in)::p
+  type(b2_phase_pool_state_t),intent(in)::s
+  type(b2_phase_pool_forcing_t),intent(in)::f
+  real(real64),intent(out)::lower,upper
+  logical,intent(out)::available
+  type(phase_energy13_request_t)::r
+  type(phase_energy13_result_t)::ledger
+  real(real128)::incoming,mass,ev,dep
+  integer::status
+  available=.false.;lower=0;upper=0
+  call initialize_b2_pool_caloric(r,p)
+  call evaluate_phase_energy13(r,ledger)
+  if(.not.ledger%admissible)return
+  ev=max(0d0,f%vapor_export);dep=max(0d0,-f%vapor_export)
+  mass=real(s%water%liquid,real128)+s%water%ice+f%rain+f%snow+f%exfiltration+dep-ev
+  if(mass<=0)return
+  incoming=real(s%water%liquid,real128)*h(1,s%water%temperature)+ &
+   real(s%water%ice,real128)*h(3,s%water%temperature)+real(f%rain,real128)*h(1,f%rain_c)+ &
+   real(f%snow,real128)*h(3,f%snow_c)+real(f%exfiltration,real128)*h(1,f%soil_donor_c)+dep*h(2,f%vapor_donor_c)
+  lower=real(mass*h(3,p%phase%tmin)+ev*h(2,p%phase%tmin)-incoming,real64)
+  upper=real(mass*h(1,p%phase%tmax)+ev*h(2,p%phase%tmax)-incoming,real64)
+  available=ieee_is_finite(lower).and.ieee_is_finite(upper).and.lower<=upper
+ contains
+  real(real128) function h(phase,t)result(value)
+   integer,intent(in)::phase
+   real(real64),intent(in)::t
+   call observe_specific_enthalpy_phase_energy13(r,phase,t,.true.,value,status)
+   if(status/=PE_OK)value=huge(1.0_real128)
+  end function
+ end subroutine
+end module
