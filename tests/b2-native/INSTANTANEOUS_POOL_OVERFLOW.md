@@ -66,3 +66,8 @@ independent caloric residual3.25e-9J/m2; actual boundary versus PW31 runoff
 mismatch-4.25e-12mm at8.96834318mm runoff. The helper also repeats the discarded
 trial from the same committed base. These bounded tests do not claim a complete
 regional period; the fresh original grass chronology must be rerun next.
+
+`winter_overflow_default_driver.f90` additionally checks the untouched default
+linear/power laws at exponents0.5,1,1.7,2 and three below/above-cap heads.
+For each opt, its full native output is byte-identical with the pre-extension
+provider source; the native surface water identity is checked for every case.
