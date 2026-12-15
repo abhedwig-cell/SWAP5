@@ -140,14 +140,15 @@ def main():
                 assert head.count(anchor) == 1
                 head = head.replace(anchor, anchor + ',linear_pond_top_jacobian\n'
                     '   use variables, only: rsro,rsroexp,pondmx')
-                anchor = '         fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + state%kmean(1)/grid_disnod(1)'
+                anchor = '         fsi_ws%dfdh_main(1) = fsi_ws%dfdh_main(1) + state%kmean(1)/grid_disnod(1)\n'
                 assert head.count(anchor) == 1
                 head = head.replace(anchor, '''         if (legacy_state_binding .and. state%flrunoff .and. rsroexp==1d0 .and. rsro>=1d-3) then
             fsi_ws%dfdh_main(1)=fsi_ws%dfdh_main(1)+linear_pond_top_jacobian( &
                  state%kmean(1)/grid_disnod(1),dt,state%pond,pondmx,rsro)
          else
 '''+anchor+'''
-         end if''')
+         end if
+''')
             candidate_source = out / 'headcalc-candidate-receipt.f90'
             candidate_source.write_text(head, encoding='utf-8')
             candidate_head = out / 'headcalc-candidate-receipt.o'
