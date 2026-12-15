@@ -54,6 +54,7 @@ program b2_seasonal_native
  real(real64)::start_s,duration_s,air,q,pressure,sw,lw,rain,wind,zref,height,lai,cover,blh,rain_t
  real(real64)::maxstep,seconds,end_s,expected_start,delta,s0,tc0,spev,saev,solid,old_time
  real(real64)::component_le(3),root_gas_j_m2
+ real(real64)::checkpoint_stop=-1
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit,metrics
  integer(int64)::before
@@ -90,6 +91,12 @@ program b2_seasonal_native
  if(len_trim(prepared_mode)==0)prepared_mode='prepared'
  if(trim(prepared_mode)/='prepared'.and.trim(prepared_mode)/='unprepared')error stop 'PG62 preparation must be prepared or unprepared'
  season%numerical%prepared_heat=trim(prepared_mode)=='prepared'
+ call get_command_argument(13,arg)
+ if(len_trim(arg)>0.and.trim(arg)/='-')then
+  read(arg,*,iostat=ios)checkpoint_stop
+  if(ios/=0)error stop 'invalid checkpoint stop time'
+  if(.not.ieee_is_finite(checkpoint_stop).or.checkpoint_stop<=0)error stop 'checkpoint stop time must be positive finite'
+ endif
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -312,7 +319,12 @@ program b2_seasonal_native
   atmosphere%transfer_parameters%leaf_width_m=width;atmosphere%transfer_parameters%blh_m=blh
   atmosphere%stomatal=rsc/(lai/(.3d0*lai+1.2d0))
   do while(state%time_seconds<end_s-1d-7)
-   seconds=min(maxstep,end_s-state%time_seconds);retries=0
+   seconds=min(maxstep,end_s-state%time_seconds)
+   if(checkpoint_stop>0)then
+    if(checkpoint_stop<=state%time_seconds)error stop 'checkpoint stop must follow imported state'
+    seconds=min(seconds,checkpoint_stop-state%time_seconds)
+   endif
+   retries=0
    do
     before=b2_state_fingerprint(state);winter_before=b2_winter_fingerprint(winter);canopy_before=b2_winter_fingerprint(canopy_checkpoint)
     old_time=state%time_seconds;request%base_state=state%water;request%step_duration=seconds/86400
@@ -368,6 +380,13 @@ program b2_seasonal_native
     result%water_iterations,result%water_linear_solves,state%boesten%spev,state%boesten%saev
    write(metrics,'(*(g0,:,","))')old_time,seconds,result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
    call write_profile(.false.)
+   if(checkpoint_stop>0.and.state%time_seconds>=checkpoint_stop)then
+    call checkpoint('final')
+    open(newunit=statunit,file=trim(out)//'/run_status.txt',status='replace',action='write')
+    write(statunit,'(a)')'PREFIX_COMPLETE_EXPERIMENTAL_NOT_QUALIFIED';close(statunit)
+    write(*,*)'CHECKPOINT_PREFIX_EXPERIMENTAL_NOT_QUALIFIED',state%accepted_steps,state%time_seconds
+    stop
+   endif
   enddo
  enddo
  read(forcing_unit,*,iostat=ios)arg

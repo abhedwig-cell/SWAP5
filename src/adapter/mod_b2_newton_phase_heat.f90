@@ -52,12 +52,16 @@ contains
     out%status=B2_NH_NATIVE;return
    endif
   endif
-  ! An unallocated actual to an OPTIONAL nonallocatable dummy is absent.
-  ! Thus this control uses the same Newton steps with native uncached PG62.
+  ! Prepared-only calls own immutable context/prior/forcing by construction.
+  ! The control path uses identical Newton steps with native uncached PG62.
   t=guess0
   do it=0,24
    out%iterations=it
-   call evaluate_profile_gas62_temperature_trial(context,prior,forcing,t,q,ledger,binding,r,k,prepared=prepared)
+   if(use_prepared)then
+    call evaluate_prepared_profile_gas62_temperature_trial(prepared,t,q,ledger,binding,r,k)
+   else
+    call evaluate_profile_gas62_temperature_trial(context,prior,forcing,t,q,ledger,binding,r,k)
+   endif
    out%evaluations=out%evaluations+1;out%native_status=k
    out%status=B2_NH_NATIVE;if(k/=PG62_OK)return
    norm=maxval(abs(r))
@@ -82,10 +86,18 @@ contains
      epsilon=1d-4*max(1d0,abs(t(col)))
      tp=t;tm=t;tp(col)=min(tmax,t(col)+epsilon);tm(col)=max(tmin,t(col)-epsilon)
      if(tp(col)<=tm(col))return
-     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tp,localq,localledger,rp,k,prepared=prepared)
+     if(use_prepared)then
+      call evaluate_prepared_profile_gas62_cell_trial(prepared,j,tp,localq,localledger,rp,k)
+     else
+      call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tp,localq,localledger,rp,k)
+     endif
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
-     call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tm,localq,localledger,rm,k,prepared=prepared)
+     if(use_prepared)then
+      call evaluate_prepared_profile_gas62_cell_trial(prepared,j,tm,localq,localledger,rm,k)
+     else
+      call evaluate_profile_gas62_cell_trial(context,prior,forcing,j,tm,localq,localledger,rm,k)
+     endif
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k/=PG62_OK)return
      value=real((rp-rm)/real(tp(col)-tm(col),real128),real64)
@@ -101,8 +113,13 @@ contains
    do back=0,32
     candidate=t+alpha*step
     if(all(candidate>=tmin).and.all(candidate<=tmax))then
-     call evaluate_profile_gas62_temperature_trial(context,prior,forcing,candidate,candidate_q, &
-      candidate_ledger,candidate_binding,candidate_r,k,prepared=prepared)
+     if(use_prepared)then
+      call evaluate_prepared_profile_gas62_temperature_trial(prepared,candidate,candidate_q, &
+       candidate_ledger,candidate_binding,candidate_r,k)
+     else
+      call evaluate_profile_gas62_temperature_trial(context,prior,forcing,candidate,candidate_q, &
+       candidate_ledger,candidate_binding,candidate_r,k)
+     endif
      out%evaluations=out%evaluations+1;out%native_status=k
      if(k==PG62_OK)then
       candidate_norm=maxval(abs(candidate_r))

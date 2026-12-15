@@ -83,6 +83,9 @@ Standalone argument 12 `prepared|unprepared` controls only request-local PG62
 reference-context reuse. Both execute the same Newton steps and native residuals;
 the focused freeze/thaw control requires identical states and E13 storage words.
 It does not alter physical configuration or checkpoint identity.
+Standalone argument 13 optionally selects an absolute accepted checkpoint time
+(`-` means no bound). Its clean prefix status is distinct from full completion;
+the unchanged original forcing supplies all precipitation rates on both sides.
 
 `mod_b2_winter_heat::probe_b2_ground_heat(geometry, hydraulic, request, seconds,
 identity, skin_c, result)` receives the same actual integrated water/gas/root

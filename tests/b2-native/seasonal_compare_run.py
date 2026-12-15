@@ -8,9 +8,9 @@ def run(baseline,output,build,mode):
  if sha(archive)!=reference['source_archive_sha256']:raise ValueError('Frozen source archive changed')
  output.mkdir();argv=list(reference['argv']);argv[3]=str(output);compile_s=0;command=[]
  if mode=='strict':argv[11]='strict'
- if mode=='unprepared':
-  if len(argv)==12:argv.append('unprepared')
-  else:argv[12]='unprepared'
+ if mode in ('prepared','unprepared'):
+  if len(argv)==12:argv.append(mode)
+  else:argv[12]=mode
  if mode=='O0':
   frozen=build/('same_source_'+reference['source_image'][:16]);frozen.mkdir(parents=True,exist_ok=True)
   with zipfile.ZipFile(archive) as z:
@@ -35,12 +35,12 @@ def run(baseline,output,build,mode):
  if returncode:return returncode
  spec=importlib.util.spec_from_file_location('audit',ROOT/'tests/b2-native/seasonal_audit.py');audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
  audit.audit(output,Path(argv[8]))
- if mode in ('O0','unprepared'):
+ if mode in ('O0','prepared','unprepared'):
   files=['profiles.csv','intervals.csv','parameters.csv','final.b2state','final.winter','final.canopy']
   comparison={name:dict(equal=(baseline/name).read_bytes()==(output/name).read_bytes(),baseline_sha256=sha(baseline/name),comparison_sha256=sha(output/name)) for name in files}
   (output/(mode+'_comparison.json')).write_text(json.dumps(comparison,indent=2));print('PHYSICAL_BYTES_IDENTICAL',all(v['equal'] for v in comparison.values()))
   if not all(v['equal'] for v in comparison.values()):return 2
  return 0
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('output',type=Path);p.add_argument('build',type=Path);p.add_argument('--mode',choices=['strict','O0','unprepared'],required=True)
+ p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('output',type=Path);p.add_argument('build',type=Path);p.add_argument('--mode',choices=['strict','O0','prepared','unprepared'],required=True)
  a=p.parse_args();raise SystemExit(run(a.baseline,a.output,a.build,a.mode))
