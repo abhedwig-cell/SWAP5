@@ -4,7 +4,7 @@
   "production_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
   "implemented": true,
   "tested": true,
-  "qualified": false,
+  "qualified": true,
   "canonically_admitted": false,
   "actual_causes": [
     "Legacy callback bridges publish their candidate globally before an unavailable physical receipt refuses; observed177 changed physical words with11.080381348007357cm head delta O0/O2",
@@ -27,7 +27,7 @@
     "source_controls": "13 actual source/negative controls PASS106.548s atbc9d344 with final source337 pinned"
   },
   "pending": [
-    "Exact-head Linux native/source and FSI35 owner CI, Windows/Ubuntu RC1 metadata, review and controlled canonical admission"
+    "Controlled expected-head admission and exact parent/full-tree readback"
   ],
   "remaining_full_closure": [
     "All original SAVE/heap/root/crop/heat ownership beyond observed capsules",
@@ -56,5 +56,14 @@
     "PRIVATE06_FINAL_PUBLIC_O2_RAW.json",
     "PRIVATE06_FINAL_MACRO_RAW.json"
   ],
-  "no_new_release_or_tag": true
+  "no_new_release_or_tag": true,
+  "qualified_candidate": "8ea879ac00336aa86c0a974bfa110f652af7e56d",
+  "current_CI": [
+    49568115458,
+    49568115469,
+    49568115476,
+    49568247939
+  ],
+  "core_native_authority": "Actual Linux O0/O2 native187/floor/rollback at867, unchanged SRC/recipes inherited by source-only recovery8ea; no fresh native187 claim at8ea",
+  "evidence_note": "Post-candidate CI receipts are retained on codex/architecture-public-boundaries07. That branch also contains subsequent07 prototypes; only exact06 candidate8ea is qualified/admitted by06."
 }
