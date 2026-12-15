@@ -5,6 +5,7 @@ module arch06_receipt_observer
  implicit none
  logical::available=.false.
  integer::observations=0
+ logical::bad_balance=.false.
  type,extends(physical_trial_receipt_provider_t)::observer_t
  contains
   procedure::evaluate=>observe
@@ -18,6 +19,7 @@ contains
   type(physical_trial_receipt_t),intent(out)::receipt
   observations=observations+1
   receipt%available=available;receipt%integrated_residual_cm=0d0
+  if(bad_balance)receipt%integrated_residual_cm=.125d0
  end subroutine
 end module
 
@@ -66,6 +68,15 @@ program legacy_receipt_rollback
   evaluation_context=evaluation,numerical_config=numerical)
  if(fldecdt.or.direct_worker%control%request_dt_reduction)error stop 'Independent direct solve rejected'
  if(any(snapshot()/=retry_state))error stop 'Immediate retry differs from independent direct solve'
+ call initial()
+ origin=snapshot();fldtmin=.true.;bad_balance=.true.
+ call a23bu_reset_attempt_control(worker)
+ call headcalc(worker=worker,fsi_workspace=workspace,history=worker%history, &
+  evaluation_context=evaluation,numerical_config=numerical)
+ if(.not.fldecdt.or..not.worker%control%request_dt_reduction)error stop 'Minimum-step escape bypassed required physical receipt'
+ if(any(snapshot()/=origin))error stop 'Unverified floor trial published physical state'
+ if(workspace%converged_physical_trial_receipt%available)error stop 'Floor exported unavailable physical receipt'
+ print *, 'ARCH_MOD06_MINIMUM_STEP_REQUIRED_RECEIPT_REFUSAL_WITHOUT_PUBLICATION=PASS'
  print *, 'ARCH_MOD06_LEGACY_PHYSICAL_REFUSAL_HISTORY_AND_IMMEDIATE_RETRY_EXACT=PASS',size(origin),observations
 contains
  subroutine initial()

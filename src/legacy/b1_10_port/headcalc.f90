@@ -978,6 +978,13 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          end if
       end block
    end if
+   if (legacy_receipt_origin_ready) then
+      ! The historical minimum-step escape may continue an unverified legacy
+      ! solve. It cannot satisfy a selected physical receipt, even at the floor.
+      call refuse_physical_trial_receipt()
+      ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1
+      return
+   end if
    if (.not.(legacy_state_binding .and. fldtmin)) then
 
 !     reset soil state variables
@@ -994,11 +1001,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       ctx%control%request_dt_reduction = .TRUE.
       ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1
 
-      if (legacy_receipt_origin_ready) then
-         call restore_rejected_legacy_receipt_origin()
-      else if (legacy_state_binding) then
-         call publish_legacy_state(state)
-      end if
+      if (legacy_state_binding) call publish_legacy_state(state)
 
       return
    else if (macropore_exchange_retry_available()) then
