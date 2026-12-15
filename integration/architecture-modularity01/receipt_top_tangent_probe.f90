@@ -41,6 +41,7 @@ program receipt_top_tangent_probe
        poison_reference_workspace,release_reference_workspace
   use mod_a23bu_worker_execution_context,only:a23bu_worker_context_t,a23bu_reset_attempt_control
   use variables,only:swbotb,h,hm1,theta,thetm1,hbot,qtop,qbot,fldecdt
+  use MOD_meteo,only:nraidt
   implicit none
   type(top_receipt_t),target::provider
   type(hydraulic_evaluation_context_t)::evaluation
@@ -57,7 +58,10 @@ program receipt_top_tangent_probe
   numerical%require_physical_top_linearization=.true.
   evaluation%physical_trial_receipt=>provider
   do mode=1,3
-     swbotb=5;h=-100d0;hm1=h;theta=0.30d0;thetm1=theta;hbot=-100d0
+     ! Unit downward throughflow needs matching external rain to conserve the
+     ! legacy pond. The earlier finite control omitted it and correctly failed
+     ! that independent existing gate, even though its soil receipt was zero.
+     swbotb=5;h=0d0;hm1=h;theta=0.30d0;thetm1=theta;hbot=0d0;nraidt=1d0
      qtop=-1d0;qbot=-1d0;fldecdt=.false.
      provider%mode=mode;before=observations
      ! Raw HeadCalc's caller owns this existing attempt-control boundary.
@@ -78,7 +82,7 @@ program receipt_top_tangent_probe
         if(.not.workspace%converged_physical_trial_receipt%available)error stop 'Successful receipt absent'
         if(abs(workspace%converged_physical_trial_receipt%integrated_residual_cm)>1d-10)error stop 'Steady physical ledger'
      endif
-     if(any(h/=-100d0).or.any(theta/=0.30d0).or.qbot/=-1d0)error stop 'Steady accepted physical origin mutated'
+     if(any(h/=0d0).or.any(theta/=0.30d0).or.qbot/=-1d0)error stop 'Steady accepted physical origin mutated'
      print '(a,i0,a,i0)','TOP_MODE=',mode,'|LINEAR_SOLVES=',worker%diagnostics%linear_solves
   enddo
   call poison_reference_workspace(workspace)

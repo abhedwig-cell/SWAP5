@@ -68,7 +68,7 @@ def main():
         text=raw.decode().replace('\r\n','\n')
         needle='    ftoph = .false.\n    qtop = -1.0d0'
         assert text.count(needle)==1
-        replacement='    ftoph = .true.\n    hsurf = -100.0d0\n    qtop = -1.0d0'
+        replacement='    ftoph = .true.\n    hsurf = 0.0d0\n    qtop = -1.0d0'
         fixture_dir=out/('fixture-'+a.name);fixture_dir.mkdir(exist_ok=False)
         # gfortran records this basename in every .mod image. Preserve it so
         # exact module equality remains the dependent-object reuse condition.
