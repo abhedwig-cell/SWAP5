@@ -135,3 +135,26 @@ This essential uncovered vegetation risk is selected by the user's full-run
 request. The existing immutable135-source seventeen-route execution continues
 independently; neither its results nor earlier full cells may be relabelled as
 the new recipe or as complete8479 coverage.
+
+## Actual V5 warm-domain chronological gate
+
+Selected essential uncovered risk: actual Kalmthout bare source135 stops on
+August14,2026 with physical skin fixed50C and nonzero ground energy residual.
+Same-image fulltrace reproduces all328accepted physical intervals/profiles
+wordexact and confirms bound stagnation. Shared16e0, runtime371ebd and app52cf
+add an explicit V5 physical route, original V4 unchanged, with declared pool
+and soil58C maximum strictly below MK10's published332K upper domain.
+Paired native component/composition and old-default word controls passed.
+They do not certify the original chronological Kalmthout crossing.
+
+Select one fresh coherent committed O2 full build (~130s measured previous),
+three original24hour EOF/physical-mode attestation controls, then fresh original
+Kalmthout bare all1035days using the new V5 input identity and source. No old
+image or V4 checkpoint import. Keep exact monthly four-owner checkpoints and
+all native/all-step/daily gates. Bound monthly work at1800s; partial/failure
+remains incomplete. Source50 reference stays available. A successful V5 cell
+may not be mixed with source135/0530/8860 as a common campaign recipe.
+The separate actual maize new136 certificate progression retained121admitted
+days; its uncompleted May duplicate was explicitly operator-stopped after a
+same-image independently reproduced physical coupling cycle, not TIMEOUT or
+success. That source negative remains scientific evidence, no gate bypass.
