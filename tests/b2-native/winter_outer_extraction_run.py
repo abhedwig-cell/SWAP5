@@ -16,6 +16,7 @@ def run(out,opt,reference):
   args=old['argv'][1:];r=m.run(out,opt,float(args[0]),native_args=args,source_overrides=overrides)
   changed={k for k in before['source_sha256'] if before['source_sha256'][k]!=r['source_sha256'].get(k)}
   assert changed=={r'src\runtime\mod_b2_seasonal_coupled_interval.f90'},changed
+  assert set(r['source_sha256'])-set(before['source_sha256']) in (set(),{r'src\adapter\mod_b2_two_coordinate_step.f90'})
   assert r['returncode']==old['returncode'],name
   assert scientific_words(r['stdout'])==scientific_words(old['stdout']),name
   rows[name]=r

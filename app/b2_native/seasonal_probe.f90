@@ -46,7 +46,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg,exchange_arg,domain_arg
+ character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg,exchange_arg,domain_arg,joint_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -234,6 +234,17 @@ program seasonal_probe
   season%pool%phase%tmax=58
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
+ if(trim(arg)=='joint-warm')then
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
+  canopy0%water%liquid=.05d0;canopy0%water%temperature=15
+  atmosphere%canopy_capacity_mm=.2d0;heat_base%temperature0=15
+  atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=400;atmosphere%lw_down=350
+  atmosphere%rain_mm=0;atmosphere%rain_temperature_c=20
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
+ call get_command_argument(10,joint_arg)
+ if(trim(joint_arg)=='joint-surface')season%numerical%joint_surface_step=.true.
  call get_command_argument(9,domain_arg)
  if(trim(domain_arg)=='declared-surface')season%extended_surface_phase_domain=.true.
  call get_command_argument(3,cache_arg)
@@ -249,6 +260,7 @@ program seasonal_probe
  call get_command_argument(8,exchange_arg)
  if(trim(exchange_arg)=='certified-exchange')season%numerical%certify_canopy_exchange=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
+ saved_request=r
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
@@ -265,7 +277,30 @@ program seasonal_probe
   result%canopy_exchange_water_defect_mm,result%canopy_exchange_energy_defect_j_m2,result%canopy_exchange_root_defect_mm, &
   result%canopy_exchange_fresh_water_residual_mm,result%canopy_exchange_fresh_enthalpy_residual_j_m2
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
+ if(season%numerical%joint_surface_step)print *,'JOINT_SURFACE_METRICS',result%joint_surface_attempts, &
+  result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
+  result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='joint-warm')then
+  if(season%numerical%joint_surface_step)then
+   if(result%joint_surface_proposals<=0.or.result%joint_surface_isolation_checks<=0)error stop 'joint proposal unexercised'
+   if(result%joint_surface_native_evaluations>64)error stop 'joint native work exceeded'
+  endif
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid+result%canopy%phase%candidate%water%liquid-canopy0%water%liquid+ &
+   result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
+   result%surface%transpiration_mm-result%water%bottom_flux*step*10
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*heat_base%temperature0)) &
+   +4180*(result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature- &
+    canopy0%water%liquid*canopy0%water%temperature)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%gas_external_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2
+  if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent joint budget'
+  print *,'INDEPENDENT_JOINT_WARM',mass,stock-external
+ endif
  if(trim(arg)=='hot-domain')then
   if(result%surface%temperature(3)<=50.or.result%surface%temperature(3)>58)error stop 'hot native skin outside declared interval'
   mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
@@ -442,6 +477,15 @@ program seasonal_probe
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,again)
  if(.not.again%produced)error stop 'discarded seasonal retry'
+ if(season%numerical%joint_surface_step)then
+  if(any(r%base_state%pressure_head/=saved_request%base_state%pressure_head))error stop 'joint mutated original H'
+  if(any(r%base_state%water_content/=saved_request%base_state%water_content))error stop 'joint mutated original water'
+  if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'joint repeated raw H'
+  if(any(result%surface%temperature/=again%surface%temperature))error stop 'joint repeated surface'
+  if(result%canopy%phase%candidate%water%liquid/=again%canopy%phase%candidate%water%liquid)error stop 'joint repeated canopy'
+  if(result%joint_surface_native_evaluations/=again%joint_surface_native_evaluations)error stop 'joint repeated work'
+  if(result%root_endpoint_error_mm/=again%root_endpoint_error_mm)error stop 'joint repeated endpoint'
+ endif
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
  if(trim(arg)=='hot-domain')then
   if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'hot repeated raw H'
