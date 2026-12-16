@@ -278,6 +278,15 @@ def transform(source, module, filename):
     fields=original+[r['field'] for r in records]
     assert len({f['name'].lower() for f in fields})==len(fields)
     header,body=codec(fields,module)
+    if module=='MOD_cropdevelopment':
+        header+='\n logical,save::hps_crop_restored=.false.\n public::hps_crop_mark_restored\n'
+        body+='\nsubroutine hps_crop_mark_restored()\nhps_crop_restored=.true.\nend subroutine\n'
+        anchor='            if (fl_initialize .OR. fl_start_croprotation) then'
+        if owner.count(anchor)!=1:raise ValueError('Changed original crop cold initialization boundary')
+        owner=owner.replace(anchor,'            if ((fl_initialize.and..not.hps_crop_restored) .OR. fl_start_croprotation) then')
+        anchor='         vcover = 1.d0 - dexp(-1.d0 * kdir * kdif * lai)'
+        if owner.count(anchor)!=1:raise ValueError('Changed original crop daily continuation boundary')
+        owner=owner.replace(anchor,anchor+'\n         hps_crop_restored=.false.')
     c=re.search(r'(?im)^\s*contains\b', owner)
     if c:
         owner=owner[:c.start()]+'\n'+'\n'.join(promoted)+header+owner[c.start():]
@@ -316,6 +325,16 @@ def apply_build(output, selected, patched):
             # shared blanket SAVE helpers are transformed by the same routine.
             current,_,_=promote(current,module,filename)
             header,body=codec(row['fields'],module)
+            if module=='MOD_cropdevelopment':
+                # The same two ownership edits as transform(), while retaining
+                # the existing interception management correction literally.
+                header+='\n logical,save::hps_crop_restored=.false.\n public::hps_crop_mark_restored\n'
+                body+='\nsubroutine hps_crop_mark_restored()\nhps_crop_restored=.true.\nend subroutine\n'
+                from donor_sources import replace
+                current=replace(current,'            if (fl_initialize .OR. fl_start_croprotation) then',
+                                '            if ((fl_initialize.and..not.hps_crop_restored) .OR. fl_start_croprotation) then')
+                anchor='         vcover = 1.d0 - dexp(-1.d0 * kdir * kdif * lai)'
+                current=replace(current,anchor,anchor+'\n         hps_crop_restored=.false.')
             additions=[]
             for record in row['promoted_locals']:
                 n=record['promoted_name']
@@ -340,6 +359,7 @@ def apply_build(output, selected, patched):
     reads='\n'.join('call hps_'+m.lower()+'_read(unit,ok)\nif(.not.ok)return' for _,m in OWNERS)
     coordinator=f'''module private_process_state10
 {imports}
+use MOD_cropdevelopment,only:hps_crop_mark_restored
 implicit none
 private
 public::private_capture,private_rollback,private_write,private_read,private_apply
@@ -372,9 +392,13 @@ read(unit,iostat=ios)magic
 ok=ios==0.and.magic=='S5PVEND1'
 staged=ok
 end subroutine
-subroutine private_apply()
+subroutine private_apply(cold)
+logical,intent(in),optional::cold
 if(.not.staged)error stop 'Private process restore has no complete staged image'
 {calls('apply')}
+if(present(cold))then
+ if(cold)call hps_crop_mark_restored()
+end if
 staged=.false.
 end subroutine
 end module
@@ -405,8 +429,11 @@ def native_adapter(output):
     path=output/'swap.f90';source=path.read_text(encoding='cp1252')
     source=replace(source,'use MOD_wofost,only:hybrid_apply_wofost',
                    'use private_process_state10,only:private_apply\nuse MOD_wofost,only:hybrid_apply_wofost')
-    source=replace(source,'         call hybrid_apply_wofost(fl_cropemergence)',
-                   '         call hybrid_apply_wofost(fl_cropemergence)\n         if(swinco==3.and.fl_initialize)call private_apply()')
+    # Crop/root/heat continuation is required by the day's weather/ET owner.
+    # Restore before Meteo(2), then let croprotation perform its real daily
+    # transition without reinitializing a completely restored active crop.
+    source=replace(source,'         call TimeControl(2)',
+                   '         call TimeControl(2)\n         if(swinco==3.and.fl_initialize)call private_apply(.true.)')
     path.write_text(source,encoding='cp1252')
 
 
