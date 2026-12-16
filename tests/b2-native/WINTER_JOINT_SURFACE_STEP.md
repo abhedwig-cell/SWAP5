@@ -68,3 +68,18 @@ coupling and branch-change refusal; independent accepted budgets; original
 raw-root endpoint; discarded-trial immutability; same-source O0/O2; and genuine
 original-seed May continuation with reference/candidate mode attestation.
 No numerical or physical implementation is claimed by this design note.
+
+Mechanical extraction checkpoint: the existing351-line native evaluation body
+now lives in one internal evaluate_native_outer(action). Its retry action2
+preserves the two original same-base recovery paths; action1 returns the same
+native refusal. No coordinate proposal, probe or new acceptance policy is
+selected. Reference O0/O2 tests compare all scientific stdout words (only CPU
+metrics excluded), exact return codes and all80 source hashes against the
+retained pre-extraction executables. ONLY the runtime hash differs. All eight
+controls pass word exact: cold fog, root positive/160-negative, capacity release,
+microscopic exchange certificate, declared hot/old-domain-negative, and true
+ground-supply retry. O0 compilation4.5500712s, O2 compilation22.6605123s;
+outer_extraction_1797389196306982100.json / _1797389259305111000.json retain
+commands, immutable source/executable hashes and complete native outputs.
+This checkpoint is still reference-only and host-associated; probe isolation
+into explicit local auxiliary/result bundles is a separate next change.

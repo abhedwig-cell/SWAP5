@@ -153,7 +153,7 @@ contains
    qlo,qhi,oldqc,oldrc,rc,can_step,dq,dr,nextqc,oldqg,oldrg,rg,nextqg,oldbare_t,oldbare_r,nextbare_t,effective_rf,canopy_probe_c, &
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
-  integer::n,it,st,i,rooted
+  integer::n,it,st,i,rooted,outer_action
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
   real(real64)::root_weight,endpoint_error,exchange_mass,exchange_energy,exchange_root,fresh_water,fresh_external
@@ -300,357 +300,9 @@ contains
   call seed_b2_phase_coordinate(canopy_work,canopy_coordinate)
   gf=b2_phase_pool_forcing_t()
   do it=1,160
-   if(ar%canopy_capacity_mm>0)then
-    if(ar%dew_model==1)then
-     call trial_b2_canopy_signed_interval(ar%storage_mm,ar%canopy_phase_precip_mm,ew,dry_demand,ar%canopy_capacity_mm,allocation)
-    else
-     call trial_b2_canopy_interval(ar%storage_mm,ar%canopy_phase_precip_mm,ew,ar%canopy_capacity_mm,allocation)
-    endif
-    cf=b2_phase_pool_forcing_t();cf%rain=ar%cover*ar%rain_mm;cf%snow=ar%cover*snow_mm
-    cf%rain_c=ar%rain_temperature_c;cf%snow_c=snow_c;cf%vapor_donor_c=node_donor_c
-    cf%vapor_export=allocation%evaporation_mm-allocation%dew_mm
-    if(ar%dew_model==1)then
-     cf%vapor_export=allocation%wet_vapor_mm
-     cf%material_liquid_in=dry_liquid;cf%material_ice_in=dry_ice
-     cf%material_liquid_c=dry_c;cf%material_ice_c=dry_c
-    endif
-    if(canopy_work%water%liquid+canopy_work%water%ice+cf%rain+cf%snow-cf%vapor_export==0) &
-     canopy_coordinate%temperature=canopy_probe_c
-    call materialize_b2_phase_coordinate(parameters%pool,canopy_work,cf,canopy_coordinate,qc,bounds)
-    if(.not.bounds)then
-     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_BOUND_FAILURE',it,qc,cf%vapor_export,cf%material_liquid_in,cf%material_ice_in,canopy_coordinate%temperature
-     result%status=6;return
-    endif
-   endif
-   if(ar%dew_model==1)then
-    call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm, &
-     ar%cover*ar%rain_mm,ar%cover*snow_mm,ar%rain_temperature_c,snow_c,node_donor_c,ew,qc,canopy, &
-     dry_demand,dry_liquid,dry_ice,dry_c)
-   else
-    call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm, &
-    ar%cover*ar%rain_mm,ar%cover*snow_mm,ar%rain_temperature_c,snow_c,node_donor_c,ew,qc,canopy)
-   endif
-   if(ar%canopy_capacity_mm<=0)then
-    canopy=b2_phase_canopy_result_t()
-    call initialize_b2_pool_caloric(canopy%phase%caloric,parameters%pool)
-    call evaluate_phase_energy13(canopy%phase%caloric,canopy%phase%ledger)
-    canopy%phase%produced=canopy%phase%ledger%admissible
-    canopy%produced=canopy%phase%produced
-    if(canopy%produced)then
-     canopy%phase%status=B2_POOL_OK;canopy%status=0
-    endif
-   endif
-   if(.not.canopy%produced)then
-    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_POOL_FAILURE',it,canopy%status,canopy%phase%status,canopy%allocation%status,qc,ew,dry_demand
-    result%status=6;result%canopy=canopy;return
-   endif
-   liquid_rain=(1-ar%cover)*ar%rain_mm+canopy%liquid_throughfall
-   solid_rain=(1-ar%cover)*snow_mm+canopy%ice_throughfall
-   liquid_t=ar%rain_temperature_c;solid_t=snow_c
-   if(liquid_rain>0)liquid_t=((1-ar%cover)*ar%rain_mm*ar%rain_temperature_c+ &
-    canopy%liquid_throughfall*canopy%phase%candidate%water%temperature)/liquid_rain
-   if(solid_rain>0)solid_t=((1-ar%cover)*snow_mm*snow_c+ &
-    canopy%ice_throughfall*canopy%phase%candidate%water%temperature)/solid_rain
-   gf%rain=liquid_rain;gf%snow=solid_rain;gf%rain_c=liquid_t;gf%snow_c=solid_t
-   gf%material_liquid_in=0;gf%material_ice_in=0;gf%material_liquid_c=0;gf%material_ice_c=0
-   if(ar%dew_model==1)then
-    gf%snow=(1-ar%cover)*snow_mm+canopy%snow_ice_throughfall
-    gf%material_ice_in=canopy%ice_throughfall-canopy%snow_ice_throughfall
-    gf%material_ice_c=canopy%phase%candidate%water%temperature
-    if(gf%snow>0)gf%snow_c=((1-ar%cover)*snow_mm*snow_c+ &
-     canopy%snow_ice_throughfall*canopy%phase%candidate%water%temperature)/gf%snow
-   end if
-   call route_capacity_release(result%capacity_release,gf)
-   gf%vapor_export=evg;gf%vapor_donor_c=node_donor_c;gf%heat_j_m2=qg;gf%soil_donor_c=soil_t
-   gf%infiltration=0
-   p=parameters%pool;p%pond_capacity=huge(1d0)/100
-   if(bare_ground.and.solid_rain<=0.and.(liquid_rain<=0.or.bare_t>=0))then
-    available=b2_phase_pool_result_t();available%produced=.true.;available%status=0
-    available%candidate%water%temperature=bare_t
-    call initialize_b2_pool_caloric(available%caloric,p)
-    call evaluate_phase_energy13(available%caloric,available%ledger)
-   else
-    if(bare_ground)ground_secant_ready=.false.
-    bare_ground=.false.
-    call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds)
-    if(ground_seed_needed)then
-     pool_temperature=ground_seed_c;pool_temperature_mode=.true.;pool_secant_ready=.false.
-     ground_seed_needed=.false.
-    endif
-    if(pool_temperature_mode)then
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,pool_temperature,qg)
-    else
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction)
-    endif
-    if(bounds)then
-     if(qg<qlo.or.qg>qhi)ground_secant_ready=.false.
-     qg=max(qlo+1d-12*(qhi-qlo),min(qhi-1d-12*(qhi-qlo),qg));gf%heat_j_m2=qg
-    endif
-    call trial_b2_surface_phase_pool(p,winter_base%surface,gf,available)
-   endif
-   if(.not.available%produced)then
-    if(present(diagnostics_unit))then
-     write(diagnostics_unit,*)'SEASONAL_GROUND_POOL_FAILURE',it,available%status,available%native_status,qg
-     write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
-      gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
-    endif
-    result%status=7;result%ground=available;return
-   endif
-   ground_t=available%candidate%water%temperature;canopy_t=canopy%phase%candidate%water%temperature
-   if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0)then
-    canopy_t=canopy_probe_c;canopy%phase%candidate%water%temperature=canopy_t
-   endif
-   ar%ground_temperature_c=ground_t;ar%ground_ice=available%candidate%water%ice>0
-   ar%ground_bare_soil=bare_ground
-   if(bare_ground)ar%ground_ice=ground_t<0
-   ! Capacity is the inventory BEFORE this interval's signed vapour exchange.
-   ! available already contains that exchange; subtracting it twice creates
-   ! the false fixed point export <= (initial water - previous export).
-   ar%ground_vapor_capacity_mm=max(0d0,available%candidate%water%liquid+available%candidate%water%ice+evg)
-   if(available%empty_endpoint.and.ground_t<0)ar%ground_ice=.true.
-   if(bare_ground)then
-    call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
-     1,0d0,dt,0d0,0d0,0d0,0d0,1d6,0d0,0d0,0d0,1d0,k(1),st)
-    if(st/=POINT81_OK)return
-    call top%evaluate(guess%pressure_head(1),guess%water_content(1),0d0,wr%boundary,cap_top)
-    if(cap_top%status/=SW_TOP_BOUNDARY_AVAILABLE)return
-    ar%ground_vapor_capacity_mm=max(0d0,cap_top%bare_soil_evaporation*dt*10)
-   endif
-   ar%ground_albedo=parameters%pond_albedo
-   if(available%candidate%snow_ice>0)ar%ground_albedo=parameters%snow_albedo
-   ar%canopy_temperature_c=canopy_t;ar%canopy_ice=canopy%phase%candidate%water%ice>0
-   ! At an empty subzero store this selects the incipient condensate phase,
-   ! not an ice inventory. Positive export remains zero through native f=0.
-   if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0.and.canopy_t<0)ar%canopy_ice=.true.
-   call build_process_hydraulic_view(guess,ar%hydraulic,ok)
-   if(.not.ok)return
-   call cpu_time(clock_start)
-   if(parameters%numerical%seed_surface_outer.and.previous_surface%produced)then
-    call trial_b2_shared_surface_from_previous(ar,previous_surface,surface)
-   else
-    call trial_b2_shared_surface(ar,surface)
-   endif
-   if(surface%previous_seed_attempted)result%surface_seed_attempts=result%surface_seed_attempts+1
-   if(surface%previous_seed_accepted)result%surface_seed_accepted=result%surface_seed_accepted+1
-   if(parameters%numerical%seed_surface_outer.and.surface%produced)previous_surface=surface
-   call cpu_time(clock_end);result%surface_cpu_s=result%surface_cpu_s+clock_end-clock_start
-   if(.not.surface%produced)then
-    result%status=3;result%surface=surface
-    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_SURFACE_FAILURE',surface%status, &
-     ground_t,canopy_t,qg,qc,evg,ew,surface%solver_reason,surface%solver_iterations, &
-     surface%solver_last_x,surface%solver_last_residual,surface%solver_last_step,surface%solver_last_candidate
-    if(present(diagnostics_unit))call trace_b2_shared_surface_request(ar,diagnostics_unit)
-    return
-   endif
-   old_root=maxval(abs(sink-surface%root_sink_cm_day))*dt*10
-   sink=surface%root_sink_cm_day;call bind_b110_root_sink_provider(roots,sink)
-   free_liquid=available%pond_liquid
-   if(bare_ground)free_liquid=free_liquid+liquid_rain
-   cap_mm=0
-   if(bare_ground)cap_mm=surface%soil_mm
-   call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
-    1,0d0,dt,(free_liquid+max(0d0,-cap_mm))/(10*dt),0d0,0d0,0d0,max(0d0,cap_mm)/(10*dt),0d0, &
-    parameters%pool%pond_capacity/10,0d0,1d0,k(1),st,instantaneous_overflow=.true.)
-   if(st/=POINT81_OK)return
-   if(present(diagnostics_unit))then
-    call inspect_point_law_dynamic_top81(top,ok,top_atmospheric_k,top_saturated_k)
-    write(diagnostics_unit,*)'SEASONAL_TOP_CONTEXT',it,ok,top%step_duration,top%previous_ponding_depth, &
-     top%precipitation_rate,top%potential_bare_soil_evaporation,top%potential_pond_evaporation, &
-     top%ponding_max,top%runoff_resistance,top%runoff_exponent,top%fixed_top_node_conductivity, &
-     top_atmospheric_k,top_saturated_k
-    flush(diagnostics_unit)
-   endif
-   call cpu_time(clock_start)
-   call solver%solve(wr,workspace,water)
-   call cpu_time(clock_end);result%water_cpu_s=result%water_cpu_s+clock_end-clock_start
-   result%water_iterations=result%water_iterations+water%diagnostics%nonlinear_iterations
-   result%water_linear_solves=result%water_linear_solves+water%diagnostics%linear_solves
-   if(present(diagnostics_unit))then
-    if(it<=3.or.mod(it,10)==0)then
-     write(diagnostics_unit,*)'SEASONAL_WATER',it,water%status,ground_t,canopy_t,qg,qc
-     flush(diagnostics_unit)
-    endif
-   endif
-   if(water%status/=SW_SOLVE_CONVERGED)then
-    result%status=2;result%water=water;return
-   endif
-   ! An actual dynamic-boundary pond activates the finite phase reservoir.
-   ! Liquid throughflow alone does not invent a thermal water film.
-   if(bare_ground.and.water%candidate_state%ponding_depth>1d-10)then
-    call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
-    bare_ground=.false.;ground_secant_ready=.false.;qg=0
-    ground_seed_needed=.true.;ground_seed_c=bare_t
-    evg=surface%soil_mm;ew=surface%canopy_potential_vapor_mm
-    dry_demand=min(0d0,surface%dry_potential_vapor_mm);dry_liquid=surface%dry_condensate_liquid_mm
-    dry_ice=surface%dry_condensate_ice_mm;dry_c=surface%temperature(2);guess=water%candidate_state
-    node_donor_c=surface%temperature(4)
-    cycle
-   endif
-   up(1)=water%top_flux
-   do i=1,n
-    up(i+1)=up(i)+(water%candidate_state%water_content(i)-wr%base_state%water_content(i))* &
-     request%parameters%dz(i)/dt+sink(i)
-   enddo
-   hr=heat_base;hr%water1=water%candidate_state%water_content
-   hr%water_face=-up*dt;hr%gas_face=-hr%water_face
-   hr%water_in=0;hr%water_out=sink*dt;hr%gas_in=sink*dt;hr%gas_out=0
-   hr%gas_source_t=ar%air_c;hr%gas_source_available=.true.
-   hr%water_boundary_available=.true.;hr%gas_boundary_available=.true.
-   hr%water_boundary_t=[ground_t,heat_base%water_boundary_t(2)]
-   hr%gas_boundary_t=[ar%air_c,heat_base%gas_boundary_t(2)]
-   if(present(thermal_material))then
-    do i=1,n-1
-     hr%conductance(i)=2/(hr%dz(i)/conductivity_guess(i)+hr%dz(i+1)/conductivity_guess(i+1))*seconds/86400
-    enddo
-    hr%contact(1)=2*conductivity_guess(1)/hr%dz(1)*seconds/86400
-   endif
-   soil_r=seconds/(hr%contact(1)*1d4)
-   hr%contact(1)=seconds/(1d4*(soil_r+available%resistance_m2_k_w))
-   call cpu_time(clock_start)
-   if(parameters%numerical%cache_heat_origin)then
-    if(parameters%extended_soil_phase_domain)then
-     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
-      parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c], &
-      origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
-    else
-     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
-      parameters%numerical%prepared_heat,origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
-    endif
-   else
-   if(parameters%extended_soil_phase_domain)then
-    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
-     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],initial_temperature_c=previous_heat_temperature)
-   else
-    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
-     initial_temperature_c=previous_heat_temperature)
-   endif
-   endif
-   call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
-   if(heat%frozen%initial_temperature_attempted)result%heat_seed_attempts=result%heat_seed_attempts+1
-   if(heat%frozen%initial_temperature_accepted)result%heat_seed_accepted=result%heat_seed_accepted+1
-   result%heat_newton_iterations=result%heat_newton_iterations+heat%frozen%iterations
-   if(parameters%numerical%seed_heat_outer.and.heat%produced)previous_heat_temperature=heat%temperature_c
-   if(present(diagnostics_unit))then
-    if(it<=3.or.mod(it,10)==0)then
-     write(diagnostics_unit,*)'SEASONAL_HEAT',it,heat%produced,heat%frozen%native_status,heat%frozen%iterations
-     flush(diagnostics_unit)
-    endif
-   endif
-   if(.not.heat%produced)then
-    result%status=4;result%heat=heat;result%water=water
-    if(present(diagnostics_unit))then
-     write(diagnostics_unit,*)'SEASONAL_FAILED_THETA',maxval(hr%water1-hp%cofgen(2,:)),maxloc(hr%water1-hp%cofgen(2,:))
-     write(diagnostics_unit,*)'SEASONAL_HEAT_NATIVE_STATUS',heat%frozen%solver_native_status
-     if(allocated(heat%frozen%cell_status))write(diagnostics_unit,*)'SEASONAL_CELL_STATUS',heat%frozen%cell_status
-     write(diagnostics_unit,*)'SEASONAL_HEAT_RESIDUAL_HISTORY',heat%frozen%solver_history
-     if(allocated(heat%frozen%solver_temperature))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_T',heat%frozen%solver_temperature
-     if(allocated(heat%frozen%solver_residual))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_R',heat%frozen%solver_residual
-     if(allocated(heat%frozen%solver_step))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_STEP',heat%frozen%solver_step
-     flush(diagnostics_unit)
-    endif
-    return
-   endif
-   if(present(thermal_material))then
-    call evaluate_soil_phase_material(thermal_material,water%candidate_state%water_content,heat%ice_theta, &
-     parameters%pool%ice_k,parameters%ice_pore_shape,parameters%pool%phase%ice_cp,thermal_capacity,conductivity_next,st)
-    if(st/=SOIL_TEMP_OK)return
-    kappa_error=maxval(abs(conductivity_next-conductivity_guess)/(1+abs(conductivity_guess)))
-   endif
-   ! Evaluate the outer residual with CURRENT exchange receipts, rather than
-   ! carrying a previous vapour mass's large reference enthalpy into this trial.
-   ! Temperature/ice-fraction are the coordinates; Q is native E13's required
-   ! heat for those coordinates and the actual current water/vapour amounts.
-   if(ar%canopy_capacity_mm>0)then
-    if(ar%dew_model==1)then
-     call trial_b2_canopy_signed_interval(ar%storage_mm,ar%canopy_phase_precip_mm,surface%canopy_potential_vapor_mm, &
-      min(0d0,surface%dry_potential_vapor_mm),ar%canopy_capacity_mm,allocation)
-    else
-     call trial_b2_canopy_interval(ar%storage_mm,ar%canopy_phase_precip_mm,surface%canopy_potential_vapor_mm, &
-     ar%canopy_capacity_mm,allocation)
-    endif
-    cf%vapor_export=allocation%evaporation_mm-allocation%dew_mm;cf%vapor_donor_c=surface%temperature(4)
-    if(ar%dew_model==1)then
-     cf%vapor_export=allocation%wet_vapor_mm
-     cf%material_liquid_in=surface%dry_condensate_liquid_mm;cf%material_ice_in=surface%dry_condensate_ice_mm
-     cf%material_liquid_c=surface%temperature(2);cf%material_ice_c=surface%temperature(2)
-    endif
-    call materialize_b2_phase_coordinate(parameters%pool,canopy_work,cf,canopy_coordinate,qc,bounds)
-    if(.not.bounds)then
-     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_BOUND_FAILURE',it,qc,cf%vapor_export,cf%material_liquid_in,cf%material_ice_in,canopy_coordinate%temperature
-     result%status=6;return
-    endif
-    if(ar%dew_model==1)then
-     call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm,cf%rain,cf%snow, &
-      cf%rain_c,cf%snow_c,cf%vapor_donor_c,surface%canopy_potential_vapor_mm,qc,canopy, &
-      min(0d0,surface%dry_potential_vapor_mm),surface%dry_condensate_liquid_mm,surface%dry_condensate_ice_mm,surface%temperature(2))
-    else
-     call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm,cf%rain,cf%snow, &
-     cf%rain_c,cf%snow_c,cf%vapor_donor_c,surface%canopy_potential_vapor_mm,qc,canopy)
-    endif
-    if(.not.canopy%produced)then
-     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_POOL_FAILURE',it,canopy%status,canopy%phase%status,canopy%allocation%status,qc,ew,dry_demand
-    result%status=6;result%canopy=canopy;return
-    endif
-    if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0) &
-     canopy%phase%candidate%water%temperature=canopy_t
-    liquid_rain=(1-ar%cover)*ar%rain_mm+canopy%liquid_throughfall
-    solid_rain=(1-ar%cover)*snow_mm+canopy%ice_throughfall
-    liquid_t=ar%rain_temperature_c;solid_t=snow_c
-    if(liquid_rain>0)liquid_t=((1-ar%cover)*ar%rain_mm*ar%rain_temperature_c+canopy%liquid_throughfall*canopy_t)/liquid_rain
-    if(solid_rain>0)solid_t=((1-ar%cover)*snow_mm*snow_c+canopy%ice_throughfall*canopy_t)/solid_rain
-    gf%rain=liquid_rain;gf%snow=solid_rain;gf%rain_c=liquid_t;gf%snow_c=solid_t
-   gf%material_liquid_in=0;gf%material_ice_in=0;gf%material_liquid_c=0;gf%material_ice_c=0
-    if(ar%dew_model==1)then
-     gf%snow=(1-ar%cover)*snow_mm+canopy%snow_ice_throughfall
-     gf%material_ice_in=canopy%ice_throughfall-canopy%snow_ice_throughfall
-     gf%material_ice_c=canopy%phase%candidate%water%temperature
-     if(gf%snow>0)gf%snow_c=((1-ar%cover)*snow_mm*snow_c+ &
-      canopy%snow_ice_throughfall*canopy%phase%candidate%water%temperature)/gf%snow
-    end if
-    call route_capacity_release(result%capacity_release,gf)
-   endif
-   gf%infiltration=max(0d0,-water%top_flux*dt*10)
-   gf%exfiltration=max(0d0,water%top_flux*dt*10);gf%soil_donor_c=heat%temperature_c(1)
-   gf%vapor_export=surface%soil_mm;gf%vapor_donor_c=surface%temperature(4)
-   if(.not.bare_ground)then
-    if(pool_temperature_mode)then
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,ground_t,qg,supply_deficit=supply_deficit)
-    else
-     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction,supply_deficit)
-    endif
-    if(.not.bounds)then
-     if(supply_deficit.and.parameters%numerical%recover_ground_supply)then
-      ! This surface trial used lagged canopy throughfall, whose CURRENT
-      ! native allocation is smaller. Discard the whole iterate. Re-seed
-      ! only lagged numerical fluxes so the next native canopy trial has no
-      ! overflow and the next ground demand uses a conservative true source.
-      ! No accepted flux, material receipt or committed inventory is clipped.
-      result%ground_supply_retries=result%ground_supply_retries+1
-      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_GROUND_SUPPLY_RETRY',it,gf%vapor_export, &
-       winter_base%surface%water%liquid,winter_base%surface%water%ice,gf%rain,gf%snow, &
-       gf%material_liquid_in,gf%material_ice_in,gf%exfiltration
-      ew=0
-      if(ar%canopy_capacity_mm>0)ew=ar%storage_mm+ar%canopy_phase_precip_mm+ar%canopy_capacity_mm
-      evg=0;dry_demand=0;dry_liquid=0;dry_ice=0;gf%exfiltration=0
-      qg=0;qc=0;ground_secant_ready=.false.;pool_secant_ready=.false.
-      call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
-      canopy_coordinate%secant_ready=.false.
-      canopy_probe_c=surface%temperature(2);dry_c=canopy_probe_c;node_donor_c=surface%temperature(4)
-      if(present(thermal_material))conductivity_guess=conductivity_next
-      guess=water%candidate_state;ar%root_donor_c=heat%temperature_c;soil_t=heat%temperature_c(1)
-      cycle
-     endif
-     if(present(diagnostics_unit))then
-      write(diagnostics_unit,*)'SEASONAL_GROUND_BOUND_FAILURE',it,ground_t,pool_temperature,pool_fraction,pool_temperature_mode
-      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
-       gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
-      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_DONORS',gf%rain_c,gf%snow_c,gf%material_liquid_c,gf%material_ice_c, &
-       gf%soil_donor_c,gf%vapor_donor_c
-     endif
-     result%status=7;return
-    endif
-    gf%heat_j_m2=qg
-   endif
+   call evaluate_native_outer(outer_action)
+   if(outer_action==1)return
+   if(outer_action==2)cycle
    newqg=surface%ground_nonadvective_w_m2*seconds-heat%g_down_j_m2
    newqc=surface%canopy_nonadvective_w_m2*seconds
    rc=newqc-qc;nextqc=qc
@@ -957,6 +609,365 @@ contains
   call stage_b2_winter_candidate(winter_base,stageheat,ground,seconds,result%winter_candidate,st)
   if(st/=B2_WS_OK)return
   result%status=0;result%produced=.true.
+ contains
+  subroutine evaluate_native_outer(action)
+   integer,intent(out)::action
+   ! Mechanical reference extraction: preserve the original native call order.
+   ! Retry=2 retains exactly the existing numerical recovery updates.
+   action=1
+   if(ar%canopy_capacity_mm>0)then
+    if(ar%dew_model==1)then
+     call trial_b2_canopy_signed_interval(ar%storage_mm,ar%canopy_phase_precip_mm,ew,dry_demand,ar%canopy_capacity_mm,allocation)
+    else
+     call trial_b2_canopy_interval(ar%storage_mm,ar%canopy_phase_precip_mm,ew,ar%canopy_capacity_mm,allocation)
+    endif
+    cf=b2_phase_pool_forcing_t();cf%rain=ar%cover*ar%rain_mm;cf%snow=ar%cover*snow_mm
+    cf%rain_c=ar%rain_temperature_c;cf%snow_c=snow_c;cf%vapor_donor_c=node_donor_c
+    cf%vapor_export=allocation%evaporation_mm-allocation%dew_mm
+    if(ar%dew_model==1)then
+     cf%vapor_export=allocation%wet_vapor_mm
+     cf%material_liquid_in=dry_liquid;cf%material_ice_in=dry_ice
+     cf%material_liquid_c=dry_c;cf%material_ice_c=dry_c
+    endif
+    if(canopy_work%water%liquid+canopy_work%water%ice+cf%rain+cf%snow-cf%vapor_export==0) &
+     canopy_coordinate%temperature=canopy_probe_c
+    call materialize_b2_phase_coordinate(parameters%pool,canopy_work,cf,canopy_coordinate,qc,bounds)
+    if(.not.bounds)then
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_BOUND_FAILURE',it,qc,cf%vapor_export,cf%material_liquid_in,cf%material_ice_in,canopy_coordinate%temperature
+     result%status=6;return
+    endif
+   endif
+   if(ar%dew_model==1)then
+    call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm, &
+     ar%cover*ar%rain_mm,ar%cover*snow_mm,ar%rain_temperature_c,snow_c,node_donor_c,ew,qc,canopy, &
+     dry_demand,dry_liquid,dry_ice,dry_c)
+   else
+    call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm, &
+    ar%cover*ar%rain_mm,ar%cover*snow_mm,ar%rain_temperature_c,snow_c,node_donor_c,ew,qc,canopy)
+   endif
+   if(ar%canopy_capacity_mm<=0)then
+    canopy=b2_phase_canopy_result_t()
+    call initialize_b2_pool_caloric(canopy%phase%caloric,parameters%pool)
+    call evaluate_phase_energy13(canopy%phase%caloric,canopy%phase%ledger)
+    canopy%phase%produced=canopy%phase%ledger%admissible
+    canopy%produced=canopy%phase%produced
+    if(canopy%produced)then
+     canopy%phase%status=B2_POOL_OK;canopy%status=0
+    endif
+   endif
+   if(.not.canopy%produced)then
+    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_POOL_FAILURE',it,canopy%status,canopy%phase%status,canopy%allocation%status,qc,ew,dry_demand
+    result%status=6;result%canopy=canopy;return
+   endif
+   liquid_rain=(1-ar%cover)*ar%rain_mm+canopy%liquid_throughfall
+   solid_rain=(1-ar%cover)*snow_mm+canopy%ice_throughfall
+   liquid_t=ar%rain_temperature_c;solid_t=snow_c
+   if(liquid_rain>0)liquid_t=((1-ar%cover)*ar%rain_mm*ar%rain_temperature_c+ &
+    canopy%liquid_throughfall*canopy%phase%candidate%water%temperature)/liquid_rain
+   if(solid_rain>0)solid_t=((1-ar%cover)*snow_mm*snow_c+ &
+    canopy%ice_throughfall*canopy%phase%candidate%water%temperature)/solid_rain
+   gf%rain=liquid_rain;gf%snow=solid_rain;gf%rain_c=liquid_t;gf%snow_c=solid_t
+   gf%material_liquid_in=0;gf%material_ice_in=0;gf%material_liquid_c=0;gf%material_ice_c=0
+   if(ar%dew_model==1)then
+    gf%snow=(1-ar%cover)*snow_mm+canopy%snow_ice_throughfall
+    gf%material_ice_in=canopy%ice_throughfall-canopy%snow_ice_throughfall
+    gf%material_ice_c=canopy%phase%candidate%water%temperature
+    if(gf%snow>0)gf%snow_c=((1-ar%cover)*snow_mm*snow_c+ &
+     canopy%snow_ice_throughfall*canopy%phase%candidate%water%temperature)/gf%snow
+   end if
+   call route_capacity_release(result%capacity_release,gf)
+   gf%vapor_export=evg;gf%vapor_donor_c=node_donor_c;gf%heat_j_m2=qg;gf%soil_donor_c=soil_t
+   gf%infiltration=0
+   p=parameters%pool;p%pond_capacity=huge(1d0)/100
+   if(bare_ground.and.solid_rain<=0.and.(liquid_rain<=0.or.bare_t>=0))then
+    available=b2_phase_pool_result_t();available%produced=.true.;available%status=0
+    available%candidate%water%temperature=bare_t
+    call initialize_b2_pool_caloric(available%caloric,p)
+    call evaluate_phase_energy13(available%caloric,available%ledger)
+   else
+    if(bare_ground)ground_secant_ready=.false.
+    bare_ground=.false.
+    call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds)
+    if(ground_seed_needed)then
+     pool_temperature=ground_seed_c;pool_temperature_mode=.true.;pool_secant_ready=.false.
+     ground_seed_needed=.false.
+    endif
+    if(pool_temperature_mode)then
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,pool_temperature,qg)
+    else
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction)
+    endif
+    if(bounds)then
+     if(qg<qlo.or.qg>qhi)ground_secant_ready=.false.
+     qg=max(qlo+1d-12*(qhi-qlo),min(qhi-1d-12*(qhi-qlo),qg));gf%heat_j_m2=qg
+    endif
+    call trial_b2_surface_phase_pool(p,winter_base%surface,gf,available)
+   endif
+   if(.not.available%produced)then
+    if(present(diagnostics_unit))then
+     write(diagnostics_unit,*)'SEASONAL_GROUND_POOL_FAILURE',it,available%status,available%native_status,qg
+     write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
+      gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
+    endif
+    result%status=7;result%ground=available;return
+   endif
+   ground_t=available%candidate%water%temperature;canopy_t=canopy%phase%candidate%water%temperature
+   if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0)then
+    canopy_t=canopy_probe_c;canopy%phase%candidate%water%temperature=canopy_t
+   endif
+   ar%ground_temperature_c=ground_t;ar%ground_ice=available%candidate%water%ice>0
+   ar%ground_bare_soil=bare_ground
+   if(bare_ground)ar%ground_ice=ground_t<0
+   ! Capacity is the inventory BEFORE this interval's signed vapour exchange.
+   ! available already contains that exchange; subtracting it twice creates
+   ! the false fixed point export <= (initial water - previous export).
+   ar%ground_vapor_capacity_mm=max(0d0,available%candidate%water%liquid+available%candidate%water%ice+evg)
+   if(available%empty_endpoint.and.ground_t<0)ar%ground_ice=.true.
+   if(bare_ground)then
+    call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
+     1,0d0,dt,0d0,0d0,0d0,0d0,1d6,0d0,0d0,0d0,1d0,k(1),st)
+    if(st/=POINT81_OK)return
+    call top%evaluate(guess%pressure_head(1),guess%water_content(1),0d0,wr%boundary,cap_top)
+    if(cap_top%status/=SW_TOP_BOUNDARY_AVAILABLE)return
+    ar%ground_vapor_capacity_mm=max(0d0,cap_top%bare_soil_evaporation*dt*10)
+   endif
+   ar%ground_albedo=parameters%pond_albedo
+   if(available%candidate%snow_ice>0)ar%ground_albedo=parameters%snow_albedo
+   ar%canopy_temperature_c=canopy_t;ar%canopy_ice=canopy%phase%candidate%water%ice>0
+   ! At an empty subzero store this selects the incipient condensate phase,
+   ! not an ice inventory. Positive export remains zero through native f=0.
+   if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0.and.canopy_t<0)ar%canopy_ice=.true.
+   call build_process_hydraulic_view(guess,ar%hydraulic,ok)
+   if(.not.ok)return
+   call cpu_time(clock_start)
+   if(parameters%numerical%seed_surface_outer.and.previous_surface%produced)then
+    call trial_b2_shared_surface_from_previous(ar,previous_surface,surface)
+   else
+    call trial_b2_shared_surface(ar,surface)
+   endif
+   if(surface%previous_seed_attempted)result%surface_seed_attempts=result%surface_seed_attempts+1
+   if(surface%previous_seed_accepted)result%surface_seed_accepted=result%surface_seed_accepted+1
+   if(parameters%numerical%seed_surface_outer.and.surface%produced)previous_surface=surface
+   call cpu_time(clock_end);result%surface_cpu_s=result%surface_cpu_s+clock_end-clock_start
+   if(.not.surface%produced)then
+    result%status=3;result%surface=surface
+    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_SURFACE_FAILURE',surface%status, &
+     ground_t,canopy_t,qg,qc,evg,ew,surface%solver_reason,surface%solver_iterations, &
+     surface%solver_last_x,surface%solver_last_residual,surface%solver_last_step,surface%solver_last_candidate
+    if(present(diagnostics_unit))call trace_b2_shared_surface_request(ar,diagnostics_unit)
+    return
+   endif
+   old_root=maxval(abs(sink-surface%root_sink_cm_day))*dt*10
+   sink=surface%root_sink_cm_day;call bind_b110_root_sink_provider(roots,sink)
+   free_liquid=available%pond_liquid
+   if(bare_ground)free_liquid=free_liquid+liquid_rain
+   cap_mm=0
+   if(bare_ground)cap_mm=surface%soil_mm
+   call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
+    1,0d0,dt,(free_liquid+max(0d0,-cap_mm))/(10*dt),0d0,0d0,0d0,max(0d0,cap_mm)/(10*dt),0d0, &
+    parameters%pool%pond_capacity/10,0d0,1d0,k(1),st,instantaneous_overflow=.true.)
+   if(st/=POINT81_OK)return
+   if(present(diagnostics_unit))then
+    call inspect_point_law_dynamic_top81(top,ok,top_atmospheric_k,top_saturated_k)
+    write(diagnostics_unit,*)'SEASONAL_TOP_CONTEXT',it,ok,top%step_duration,top%previous_ponding_depth, &
+     top%precipitation_rate,top%potential_bare_soil_evaporation,top%potential_pond_evaporation, &
+     top%ponding_max,top%runoff_resistance,top%runoff_exponent,top%fixed_top_node_conductivity, &
+     top_atmospheric_k,top_saturated_k
+    flush(diagnostics_unit)
+   endif
+   call cpu_time(clock_start)
+   call solver%solve(wr,workspace,water)
+   call cpu_time(clock_end);result%water_cpu_s=result%water_cpu_s+clock_end-clock_start
+   result%water_iterations=result%water_iterations+water%diagnostics%nonlinear_iterations
+   result%water_linear_solves=result%water_linear_solves+water%diagnostics%linear_solves
+   if(present(diagnostics_unit))then
+    if(it<=3.or.mod(it,10)==0)then
+     write(diagnostics_unit,*)'SEASONAL_WATER',it,water%status,ground_t,canopy_t,qg,qc
+     flush(diagnostics_unit)
+    endif
+   endif
+   if(water%status/=SW_SOLVE_CONVERGED)then
+    result%status=2;result%water=water;return
+   endif
+   ! An actual dynamic-boundary pond activates the finite phase reservoir.
+   ! Liquid throughflow alone does not invent a thermal water film.
+   if(bare_ground.and.water%candidate_state%ponding_depth>1d-10)then
+    call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
+    bare_ground=.false.;ground_secant_ready=.false.;qg=0
+    ground_seed_needed=.true.;ground_seed_c=bare_t
+    evg=surface%soil_mm;ew=surface%canopy_potential_vapor_mm
+    dry_demand=min(0d0,surface%dry_potential_vapor_mm);dry_liquid=surface%dry_condensate_liquid_mm
+    dry_ice=surface%dry_condensate_ice_mm;dry_c=surface%temperature(2);guess=water%candidate_state
+    node_donor_c=surface%temperature(4)
+    action=2;return
+   endif
+   up(1)=water%top_flux
+   do i=1,n
+    up(i+1)=up(i)+(water%candidate_state%water_content(i)-wr%base_state%water_content(i))* &
+     request%parameters%dz(i)/dt+sink(i)
+   enddo
+   hr=heat_base;hr%water1=water%candidate_state%water_content
+   hr%water_face=-up*dt;hr%gas_face=-hr%water_face
+   hr%water_in=0;hr%water_out=sink*dt;hr%gas_in=sink*dt;hr%gas_out=0
+   hr%gas_source_t=ar%air_c;hr%gas_source_available=.true.
+   hr%water_boundary_available=.true.;hr%gas_boundary_available=.true.
+   hr%water_boundary_t=[ground_t,heat_base%water_boundary_t(2)]
+   hr%gas_boundary_t=[ar%air_c,heat_base%gas_boundary_t(2)]
+   if(present(thermal_material))then
+    do i=1,n-1
+     hr%conductance(i)=2/(hr%dz(i)/conductivity_guess(i)+hr%dz(i+1)/conductivity_guess(i+1))*seconds/86400
+    enddo
+    hr%contact(1)=2*conductivity_guess(1)/hr%dz(1)*seconds/86400
+   endif
+   soil_r=seconds/(hr%contact(1)*1d4)
+   hr%contact(1)=seconds/(1d4*(soil_r+available%resistance_m2_k_w))
+   call cpu_time(clock_start)
+   if(parameters%numerical%cache_heat_origin)then
+    if(parameters%extended_soil_phase_domain)then
+     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
+      parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c], &
+      origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
+    else
+     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
+      parameters%numerical%prepared_heat,origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
+    endif
+   else
+   if(parameters%extended_soil_phase_domain)then
+    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
+     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],initial_temperature_c=previous_heat_temperature)
+   else
+    call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
+     initial_temperature_c=previous_heat_temperature)
+   endif
+   endif
+   call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
+   if(heat%frozen%initial_temperature_attempted)result%heat_seed_attempts=result%heat_seed_attempts+1
+   if(heat%frozen%initial_temperature_accepted)result%heat_seed_accepted=result%heat_seed_accepted+1
+   result%heat_newton_iterations=result%heat_newton_iterations+heat%frozen%iterations
+   if(parameters%numerical%seed_heat_outer.and.heat%produced)previous_heat_temperature=heat%temperature_c
+   if(present(diagnostics_unit))then
+    if(it<=3.or.mod(it,10)==0)then
+     write(diagnostics_unit,*)'SEASONAL_HEAT',it,heat%produced,heat%frozen%native_status,heat%frozen%iterations
+     flush(diagnostics_unit)
+    endif
+   endif
+   if(.not.heat%produced)then
+    result%status=4;result%heat=heat;result%water=water
+    if(present(diagnostics_unit))then
+     write(diagnostics_unit,*)'SEASONAL_FAILED_THETA',maxval(hr%water1-hp%cofgen(2,:)),maxloc(hr%water1-hp%cofgen(2,:))
+     write(diagnostics_unit,*)'SEASONAL_HEAT_NATIVE_STATUS',heat%frozen%solver_native_status
+     if(allocated(heat%frozen%cell_status))write(diagnostics_unit,*)'SEASONAL_CELL_STATUS',heat%frozen%cell_status
+     write(diagnostics_unit,*)'SEASONAL_HEAT_RESIDUAL_HISTORY',heat%frozen%solver_history
+     if(allocated(heat%frozen%solver_temperature))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_T',heat%frozen%solver_temperature
+     if(allocated(heat%frozen%solver_residual))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_R',heat%frozen%solver_residual
+     if(allocated(heat%frozen%solver_step))write(diagnostics_unit,*)'SEASONAL_HEAT_LAST_STEP',heat%frozen%solver_step
+     flush(diagnostics_unit)
+    endif
+    return
+   endif
+   if(present(thermal_material))then
+    call evaluate_soil_phase_material(thermal_material,water%candidate_state%water_content,heat%ice_theta, &
+     parameters%pool%ice_k,parameters%ice_pore_shape,parameters%pool%phase%ice_cp,thermal_capacity,conductivity_next,st)
+    if(st/=SOIL_TEMP_OK)return
+    kappa_error=maxval(abs(conductivity_next-conductivity_guess)/(1+abs(conductivity_guess)))
+   endif
+   ! Evaluate the outer residual with CURRENT exchange receipts, rather than
+   ! carrying a previous vapour mass's large reference enthalpy into this trial.
+   ! Temperature/ice-fraction are the coordinates; Q is native E13's required
+   ! heat for those coordinates and the actual current water/vapour amounts.
+   if(ar%canopy_capacity_mm>0)then
+    if(ar%dew_model==1)then
+     call trial_b2_canopy_signed_interval(ar%storage_mm,ar%canopy_phase_precip_mm,surface%canopy_potential_vapor_mm, &
+      min(0d0,surface%dry_potential_vapor_mm),ar%canopy_capacity_mm,allocation)
+    else
+     call trial_b2_canopy_interval(ar%storage_mm,ar%canopy_phase_precip_mm,surface%canopy_potential_vapor_mm, &
+     ar%canopy_capacity_mm,allocation)
+    endif
+    cf%vapor_export=allocation%evaporation_mm-allocation%dew_mm;cf%vapor_donor_c=surface%temperature(4)
+    if(ar%dew_model==1)then
+     cf%vapor_export=allocation%wet_vapor_mm
+     cf%material_liquid_in=surface%dry_condensate_liquid_mm;cf%material_ice_in=surface%dry_condensate_ice_mm
+     cf%material_liquid_c=surface%temperature(2);cf%material_ice_c=surface%temperature(2)
+    endif
+    call materialize_b2_phase_coordinate(parameters%pool,canopy_work,cf,canopy_coordinate,qc,bounds)
+    if(.not.bounds)then
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_BOUND_FAILURE',it,qc,cf%vapor_export,cf%material_liquid_in,cf%material_ice_in,canopy_coordinate%temperature
+     result%status=6;return
+    endif
+    if(ar%dew_model==1)then
+     call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm,cf%rain,cf%snow, &
+      cf%rain_c,cf%snow_c,cf%vapor_donor_c,surface%canopy_potential_vapor_mm,qc,canopy, &
+      min(0d0,surface%dry_potential_vapor_mm),surface%dry_condensate_liquid_mm,surface%dry_condensate_ice_mm,surface%temperature(2))
+    else
+     call trial_b2_phase_canopy(parameters%pool,canopy_work,ar%canopy_capacity_mm,cf%rain,cf%snow, &
+     cf%rain_c,cf%snow_c,cf%vapor_donor_c,surface%canopy_potential_vapor_mm,qc,canopy)
+    endif
+    if(.not.canopy%produced)then
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_POOL_FAILURE',it,canopy%status,canopy%phase%status,canopy%allocation%status,qc,ew,dry_demand
+    result%status=6;result%canopy=canopy;return
+    endif
+    if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0) &
+     canopy%phase%candidate%water%temperature=canopy_t
+    liquid_rain=(1-ar%cover)*ar%rain_mm+canopy%liquid_throughfall
+    solid_rain=(1-ar%cover)*snow_mm+canopy%ice_throughfall
+    liquid_t=ar%rain_temperature_c;solid_t=snow_c
+    if(liquid_rain>0)liquid_t=((1-ar%cover)*ar%rain_mm*ar%rain_temperature_c+canopy%liquid_throughfall*canopy_t)/liquid_rain
+    if(solid_rain>0)solid_t=((1-ar%cover)*snow_mm*snow_c+canopy%ice_throughfall*canopy_t)/solid_rain
+    gf%rain=liquid_rain;gf%snow=solid_rain;gf%rain_c=liquid_t;gf%snow_c=solid_t
+   gf%material_liquid_in=0;gf%material_ice_in=0;gf%material_liquid_c=0;gf%material_ice_c=0
+    if(ar%dew_model==1)then
+     gf%snow=(1-ar%cover)*snow_mm+canopy%snow_ice_throughfall
+     gf%material_ice_in=canopy%ice_throughfall-canopy%snow_ice_throughfall
+     gf%material_ice_c=canopy%phase%candidate%water%temperature
+     if(gf%snow>0)gf%snow_c=((1-ar%cover)*snow_mm*snow_c+ &
+      canopy%snow_ice_throughfall*canopy%phase%candidate%water%temperature)/gf%snow
+    end if
+    call route_capacity_release(result%capacity_release,gf)
+   endif
+   gf%infiltration=max(0d0,-water%top_flux*dt*10)
+   gf%exfiltration=max(0d0,water%top_flux*dt*10);gf%soil_donor_c=heat%temperature_c(1)
+   gf%vapor_export=surface%soil_mm;gf%vapor_donor_c=surface%temperature(4)
+   if(.not.bare_ground)then
+    if(pool_temperature_mode)then
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,ground_t,qg,supply_deficit=supply_deficit)
+    else
+     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,0d0,qg,pool_fraction,supply_deficit)
+    endif
+    if(.not.bounds)then
+     if(supply_deficit.and.parameters%numerical%recover_ground_supply)then
+      ! This surface trial used lagged canopy throughfall, whose CURRENT
+      ! native allocation is smaller. Discard the whole iterate. Re-seed
+      ! only lagged numerical fluxes so the next native canopy trial has no
+      ! overflow and the next ground demand uses a conservative true source.
+      ! No accepted flux, material receipt or committed inventory is clipped.
+      result%ground_supply_retries=result%ground_supply_retries+1
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_GROUND_SUPPLY_RETRY',it,gf%vapor_export, &
+       winter_base%surface%water%liquid,winter_base%surface%water%ice,gf%rain,gf%snow, &
+       gf%material_liquid_in,gf%material_ice_in,gf%exfiltration
+      ew=0
+      if(ar%canopy_capacity_mm>0)ew=ar%storage_mm+ar%canopy_phase_precip_mm+ar%canopy_capacity_mm
+      evg=0;dry_demand=0;dry_liquid=0;dry_ice=0;gf%exfiltration=0
+      qg=0;qc=0;ground_secant_ready=.false.;pool_secant_ready=.false.
+      call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
+      canopy_coordinate%secant_ready=.false.
+      canopy_probe_c=surface%temperature(2);dry_c=canopy_probe_c;node_donor_c=surface%temperature(4)
+      if(present(thermal_material))conductivity_guess=conductivity_next
+      guess=water%candidate_state;ar%root_donor_c=heat%temperature_c;soil_t=heat%temperature_c(1)
+      action=2;return
+     endif
+     if(present(diagnostics_unit))then
+      write(diagnostics_unit,*)'SEASONAL_GROUND_BOUND_FAILURE',it,ground_t,pool_temperature,pool_fraction,pool_temperature_mode
+      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_MASS',winter_base%surface%water%liquid,winter_base%surface%water%ice, &
+       gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
+      write(diagnostics_unit,*)'SEASONAL_GROUND_CURRENT_DONORS',gf%rain_c,gf%snow_c,gf%material_liquid_c,gf%material_ice_c, &
+       gf%soil_donor_c,gf%vapor_donor_c
+     endif
+     result%status=7;return
+    endif
+    gf%heat_j_m2=qg
+   endif
+   action=0
+  end subroutine
  end subroutine
  subroutine certify_canopy_observables(p,base,cf,ar,used,canopy,water,temperature,old_demand,seconds, &
   mass_limit,energy_limit,temperature_limit,fresh,mass_error,energy_error,root_error,available)
