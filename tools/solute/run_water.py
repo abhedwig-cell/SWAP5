@@ -259,6 +259,8 @@ def main():
     experimental = args.experimental_project is not None
     if args.experimental_hydraulic_interface is not None and not (experimental and args.original_output):
         parser.error('--experimental-hydraulic-interface requires an explicit original-output project')
+    if args.private_state_policy is not None and not (experimental and args.original_output):
+        parser.error('--private-state-policy requires an explicit original-output project')
     if args.reuse_record is not None and (args.experimental_hydraulic_interface is None or args.build_bundle is not None):
         parser.error('--reuse-record requires a new explicit typed interface build')
     if args.original_output and not experimental:parser.error('--original-output requires --experimental-project')
