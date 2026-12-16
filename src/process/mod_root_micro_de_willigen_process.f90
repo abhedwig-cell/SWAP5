@@ -178,8 +178,6 @@ contains
     m=count(pressure_head(1:rooted_nodes)<0.0_real64.and.stress_factor(1:rooted_nodes)>0.0_real64)
     if(m==0) then
       call publish()
-      result%potential_root_sink(1:rooted_nodes)= &
-           root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
       return
     end if
     allocate(node_of(m),pav(m),phiav(m),q(m),s(m),x(m),delta(m))
@@ -325,8 +323,6 @@ contains
       end if
     end if
     call publish()
-    result%potential_root_sink(1:rooted_nodes)= &
-         root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
     result%root_pressure_cm=mid
     result%leaf_pressure_cm=mid+dpl
     result%reduction_factor=1.0_real64
@@ -336,10 +332,33 @@ contains
   contains
 
     subroutine publish()
+      real(real64)::weight
+      integer::i
       allocate(result%root_extraction_sink(n),result%potential_root_sink(n))
       result%root_extraction_sink=candidate_sink
       result%potential_root_sink=0.0_real64
       result%actual_uptake_total=sum(candidate_sink)
+      if(rooted_nodes>0.and.potential_transpiration>0.0_real64)then
+        ! The source NIHIL cutoff still suppresses ACTUAL extraction. It must
+        ! not erase a positive requested potential from its layer receipt:
+        ! the native crop lineage correctly checks that receipt's completeness.
+        ! Reuse the same native root-length weighting as the ordinary route.
+        if(potential_transpiration<1.0e-10_real64)then
+          ! Validate new diagnostic work before products/sums under FPE traps.
+          total_length=0.0_real64
+          do i=1,rooted_nodes
+            if(thickness(i)>1.0_real64)then
+              if(root_length_density(i)>huge(1.0_real64)/thickness(i))return
+            endif
+            weight=root_length_density(i)*thickness(i)
+            if(total_length>huge(1.0_real64)-weight)return
+            total_length=total_length+weight
+          enddo
+        endif
+        if(.not.ieee_is_finite(total_length).or.total_length<=0.0_real64)return
+        result%potential_root_sink(1:rooted_nodes)= &
+             root_length_density(1:rooted_nodes)*thickness(1:rooted_nodes)/total_length*potential_transpiration
+      endif
       result%status=MICRO_DW_OK
     end subroutine
 
