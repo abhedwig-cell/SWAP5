@@ -16,7 +16,7 @@ def verified_existing_executable(out,exe,image,hashes,archive_sha,compiler_sha):
       r.get('source_archive_sha256')==archive_sha and r.get('compiler_sha256')==compiler_sha and
       r.get('exe_sha256')==actual):return path
  raise RuntimeError('Unverified existing executable: preserve it and use a fresh allocated build directory')
-def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120,source_overrides=None,source_closure=None):
+def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120,source_overrides=None,source_closure=None,compile_timeout=180):
  out.mkdir(parents=True,exist_ok=True);runner_sha=sha(__file__)
  spec=importlib.util.spec_from_file_location('native_build',ROOT/'app/b2_native/build.py')
  b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
@@ -57,7 +57,7 @@ def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90'
  started=time.perf_counter();commands=[]
  if selected:
   command=[compiler,*flags,'-c',*map(str,selected)];commands.append(command)
-  a=subprocess.run(command,cwd=out,capture_output=True,text=True,timeout=180)
+  a=subprocess.run(command,cwd=out,capture_output=True,text=True,timeout=compile_timeout)
   if a.returncode:
    (out/('BUILD_FAILED_'+image[:16]+'.json')).write_text(json.dumps(dict(image=image,commands=commands,source_sha256=hashes,stdout=a.stdout,stderr=a.stderr),indent=2));raise RuntimeError(a.stderr)
  if not reused:
@@ -77,7 +77,7 @@ def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90'
   except subprocess.TimeoutExpired:timed_out=True;returncode=124
  if sha(exe)!=exe_sha:raise RuntimeError('Executable changed during the native trial')
  receipt=dict(qualification='EXPERIMENTAL_NOT_QUALIFIED',opt=opt,seconds=seconds,bare=bare,entrypoint=entrypoint,argv=argv,
-  runner_sha256=runner_sha,compile_s=compile_s,native_s=time.perf_counter()-started,timed_out=timed_out,timeout_s=timeout,
+  runner_sha256=runner_sha,compile_s=compile_s,compile_timeout_s=compile_timeout,native_s=time.perf_counter()-started,timed_out=timed_out,timeout_s=timeout,
   source_image=image,source_archive=str(archive),source_archive_sha256=sha(archive),compiler_sha256=compiler_sha,
   source_sha256=hashes,source_override_sha256={k:hashes[k] for k in overrides},exe_sha256=exe_sha,build_reused=bool(reused),build_receipt_reference=str(reused or image_receipt),commands=commands,returncode=returncode,stdout=stdout_path.read_text(),stderr=stderr_path.read_text())
  receipt_path=out/('seasonal_receipt_'+runid+'.json');receipt_path.write_text(json.dumps(receipt,indent=2))

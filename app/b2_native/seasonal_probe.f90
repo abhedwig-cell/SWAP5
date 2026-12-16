@@ -237,6 +237,7 @@ program seasonal_probe
  endif
  if(trim(arg)=='joint-warm'.or.trim(arg)=='empty-ground-owner'.or.trim(arg)=='zero-end-phase-flow'.or. &
   trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen'.or. &
+  trim(arg)=='zero-end-phase-flow-release'.or. &
   (trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
   canopy0%water%liquid=.05d0;canopy0%water%temperature=15
@@ -246,7 +247,8 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
- if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+ if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen' &
+  .or.trim(arg)=='zero-end-phase-flow-release')then
   season%zero_end_phase_throughflow=.true.;snowfall=1d-8
   winter%surface%water%temperature=15
   if(trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
@@ -254,6 +256,11 @@ program seasonal_probe
    canopy0%snow_ice=.05d0
    atmosphere%air_c=-2;atmosphere%air_q=.002d0;atmosphere%sw_down=30;atmosphere%lw_down=280
    if(trim(arg)=='zero-end-phase-flow-cold')heat_base%contact(1)=.0015d0*seconds
+  endif
+  if(trim(arg)=='zero-end-phase-flow-release')then
+   season%release_canopy_capacity=.true.
+   canopy0%water%liquid=0;canopy0%water%ice=.2001d0;canopy0%water%temperature=-2
+   canopy0%snow_ice=0
   endif
  endif
  if(trim(arg)=='empty-ground-owner')then
@@ -395,7 +402,8 @@ program seasonal_probe
   result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
   result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
- if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+ if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen' &
+  .or.trim(arg)=='zero-end-phase-flow-release')then
   if(trim(arg)/='zero-end-phase-flow-frozen')then
    if(.not.result%zero_end_phase_throughflow_used.or.result%zero_end_phase_throughflow_ice_mm<=0) &
    error stop 'zero-end native positive ice conversion unexercised'
@@ -409,6 +417,10 @@ program seasonal_probe
   endif
   if(trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
    if(result%canopy%phase%candidate%water%ice<=0)error stop 'genuine canopy ice discarded'
+  endif
+  if(trim(arg)=='zero-end-phase-flow-release')then
+   if(.not.result%capacity_release%released.or.result%capacity_release%ice_mm<=0)error stop 'generic release ice unexercised'
+   if(result%zero_end_phase_throughflow_ice_mm<result%capacity_release%ice_mm)error stop 'generic release ice omitted'
   endif
   mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
    result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice- &

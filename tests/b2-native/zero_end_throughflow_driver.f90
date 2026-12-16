@@ -47,6 +47,8 @@ program zero_end_throughflow_driver
   max_mass=max(max_mass,real(abs(mass-out%liquid_out_mm),real64))
   max_energy=max(max_energy,real(abs(energy_defect),real64))
   if(abs(mass-out%liquid_out_mm)>1d-14.or.abs(energy_defect)>1d-7)error stop 'independent material closure'
+  if(abs(incoming_h-out%incoming_enthalpy_j_m2)>1d-8.or. &
+   abs(outgoing_h-out%outgoing_enthalpy_j_m2)>1d-8)error stop 'native source/outflow enthalpy observer mismatch'
   if(out%ice_converted_mm/=f%snow+f%material_ice_in)error stop 'incoming ice conversion omitted'
   if(out%snow_melted_mm/=f%snow.or.out%native%candidate%snow_ice/=0)error stop 'snow origin omitted'
   if(any(out%native%caloric%m1/=0).or.out%native%runoff/=0)error stop 'not actual zero-end internal flow'

@@ -15,6 +15,7 @@ def main():
     p.add_argument('--reference', type=Path, required=True)
     p.add_argument('--source-ref', default='4d4d37236f7')
     p.add_argument('--candidate-ref')
+    p.add_argument('--compile-timeout', type=float, default=180)
     a = p.parse_args()
     build = load('native_build', ROOT / 'app/b2_native/build.py')
     runner = load('seasonal_run', ROOT / 'tests/b2-native/seasonal_run.py')
@@ -43,7 +44,7 @@ def main():
             args = item['argv'][1:]
             rows[label][mode] = runner.run(a.output.resolve(), a.opt, float(args[0]),
                                            native_args=args, source_overrides=selected,
-                                           source_closure=(paths, imports))
+                                           source_closure=(paths, imports), compile_timeout=a.compile_timeout)
     for label, pair in rows.items():
         before, after = pair['before'], pair['after']
         def words(value):

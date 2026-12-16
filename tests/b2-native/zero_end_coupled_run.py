@@ -21,6 +21,7 @@ def main():
     p.add_argument('--dependency-root', type=Path)
     p.add_argument('--fallback-root', type=Path)
     p.add_argument('--source-root', type=Path)
+    p.add_argument('--compile-timeout', type=float, default=360)
     a = p.parse_args()
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -57,9 +58,11 @@ def main():
         (frozen / 'source_inventory.json').write_text(json.dumps({
             'paths': [str(path.relative_to(ROOT)) for path in paths], 'imports': imports}, indent=2))
     cases = {}
-    for mode in ['zero-end-phase-flow', 'zero-end-phase-flow-cold', 'zero-end-phase-flow-frozen']:
+    for mode in ['zero-end-phase-flow', 'zero-end-phase-flow-cold', 'zero-end-phase-flow-frozen',
+                 'zero-end-phase-flow-release']:
         result = runner.run(out, a.opt, 60, native_args=['60', mode],
-                            source_overrides=blobs, source_closure=(paths, imports))
+                            source_overrides=blobs, source_closure=(paths, imports),
+                            compile_timeout=a.compile_timeout)
         cases[mode] = result
         if result['returncode'] != 0:
             raise RuntimeError(mode + ': preserve native rejection and inspect its receipt')
