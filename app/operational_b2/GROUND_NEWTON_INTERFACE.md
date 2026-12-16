@@ -7,13 +7,14 @@ source files and the scalar reference APIs unchanged.
 
 `trial_operational_ground_one_newton` has the arguments of
 `trial_operational_ground_closure`, followed by optional input-only
-`previous_surface`. Only after the ordinary solve fails, the existing public
-numerical warmstart rebuilds every operator and falls back to original complete
-enumeration on any failed hint. Ordinary successful results are untouched.
+`previous_surface`. If supplied, the existing public numerical warmstart is
+tried first, rebuilds every operator and falls back to original complete
+enumeration on any failed hint. This is an explicit numerical search recipe;
+its trajectory need not be word-identical to the ordinary-first recipe.
 The caller must keep a separate result object; no input/output
 alias is permitted. Without the argument the original route is unchanged.
 Both phase contexts are immutable per call.
-If the ordinary and optional previous-point searches fail, a warm-liquid
+If the ordinary/optional previous-point search fails, a warm-liquid
 canopy over exactly empty ground may use the retained bounded scalar reference
 as a search for a numerical seed. Its stocks, fluxes, forcing, carry and phase
 receipts are never returned. The current callback graph is solved again from

@@ -470,11 +470,12 @@ COUPLED_WRAPPER = '''
     canopy_base%water%liquid+canopy_base%water%ice/=0)return
    request%canopy_phase_active=.false.
   endif
-  call trial_b2_shared_surface(request,surface)
-  if(.not.surface%produced.and.present(previous_surface))then
+  if(present(previous_surface))then
    ! Caller-owned numerical coordinates only. The public helper rebuilds all
    ! operators and retains the original complete native fallback on failure.
    call trial_b2_shared_surface_from_previous(request,previous_surface,surface,diagnostics_unit=6)
+  else
+   call trial_b2_shared_surface(request,surface)
   endif
   if(.not.surface%produced.and.ground_base%water%liquid==0.and.ground_base%water%ice==0.and. &
    ground_base%snow_ice==0.and.incoming%snow==0.and.incoming%material_ice_in==0.and. &
