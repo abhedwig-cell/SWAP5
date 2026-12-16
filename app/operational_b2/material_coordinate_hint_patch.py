@@ -64,24 +64,18 @@ def patch_shared(path):
                  f'    if(operational_{kind}_mode(r%operational_{kind}_context)==2.and..not.point_only.and. &\n'
                  '     .not.encoded_material_hint)then\n')
     begin = s.index(' subroutine trial_b2_shared_surface_from_previous(')
-    end = s.index('\n end subroutine', begin) + len('\n end subroutine')
-    body = s[begin:end]
-    body = once(body, '  real(real64)::seed(5)\n',
-                '  real(real64)::seed(5)\n  type(b2_surface_request_t)::hint_request,fallback_request\n')
-    body = once(body, '  usable=previous_success%produced.and.previous_success%status==B2_ENERGY_OK\n',
-                '  hint_request=r;fallback_request=r\n'
-                '  if(r%operational_material_coordinate_hint)fallback_request%operational_material_coordinate_hint=.false.\n'
-                '  usable=previous_success%produced.and.previous_success%status==B2_ENERGY_OK\n')
-    body = once(body, '   usable=usable.and.all(ieee_is_finite(seed))\n',
-                '   if(usable.and.r%operational_material_coordinate_hint) &\n'
-                '    call pack_operational_material_hint(r,previous_success,hint_request,seed,usable)\n'
-                '   usable=usable.and.all(ieee_is_finite(seed))\n')
-    body = once(body, '   call trial_b2_shared_surface(r,y,initial_guess=seed,',
-                '   call trial_b2_shared_surface(hint_request,y,initial_guess=seed,')
-    body = body.replace('   call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit)',
-                        '   call trial_b2_shared_surface(fallback_request,y,diagnostics_unit=diagnostics_unit)')
-    s = s[:begin] + body + s[end:]
-    s = once(s, '\nend module\n', '\n' + PACK + '\nend module\n')
+    at = s.index('  usable=previous_success%produced.and.previous_success%status==B2_ENERGY_OK\n', begin)
+    s = s[:at] + '''  if(r%operational_material_coordinate_hint)then
+   call trial_operational_material_from_previous(r,previous_success,y,diagnostics_unit)
+   return
+  endif
+''' + s[at:]
+    previous = PREVIOUS.replace('  ! OPTIONAL_CURRENT_JACOBIAN\n', JACOBIAN if 'operational_previous_jacobian=.false.' in s else '')
+    # A profiled frozen copy also contains a separate profiling module.
+    # Append only inside the actual Shared owner, never that companion.
+    owner = s.index('module mod_b2_shared_surface_energy\n')
+    end = s.index('\nend module\n', owner)
+    s = s[:end] + '\n' + PACK + previous + s[end:]
     path.write_text(s, newline='\n')
 
 
@@ -135,5 +129,71 @@ PACK = ''' subroutine pack_operational_material_hint(r,previous,request,seed,usa
   endif
   request%operational_material_coordinate_hint=.true.
   usable=all(ieee_is_finite(seed))
+ end subroutine
+'''
+
+
+JACOBIAN = '''  request%operational_jacobian_available=.false.
+  if(r%operational_previous_jacobian.and.previous%operational_jacobian_available)then
+   if(all(ieee_is_finite(previous%operational_jacobian)))then
+    request%operational_jacobian=previous%operational_jacobian
+    request%operational_jacobian_key=previous%operational_jacobian_key
+    request%operational_jacobian_available=.true.
+   endif
+  endif
+'''
+
+PREVIOUS = ''' subroutine trial_operational_material_from_previous(r,previous,y,diagnostics_unit)
+  type(b2_surface_request_t),intent(in)::r
+  type(b2_surface_result_t),intent(in)::previous
+  type(b2_surface_result_t),intent(out)::y
+  integer,optional,intent(in)::diagnostics_unit
+  type(b2_surface_request_t)::request,fallback
+  real(real64)::seed(5)
+  integer::dry_branch,air_branch,reason
+  logical::usable
+  fallback=r;fallback%operational_material_coordinate_hint=.false.
+  usable=previous%produced.and.previous%status==B2_ENERGY_OK
+  usable=usable.and.all(ieee_is_finite(previous%temperature)).and.ieee_is_finite(previous%node_q)
+  dry_branch=0;air_branch=0
+  if(usable)then
+   seed(:4)=previous%temperature;seed(5)=1000*previous%node_q
+   if(r%lai==0)seed(:2)=previous%temperature(4)
+   if(r%canopy_phase_active.and..not.allocated(r%operational_wet_context))seed(1)=r%canopy_temperature_c
+   if(r%ground_phase_active.and..not.allocated(r%operational_ground_context))seed(3)=r%ground_temperature_c
+   if(r%dew_model==1.and.r%lai>0)then
+    dry_branch=previous%dry_condensation_branch
+    if(dry_branch/=1.and.dry_branch/=2)usable=.false.
+    if(dry_branch==2)then
+     if(.not.allocated(r%air_phase_parameters))usable=.false.
+     seed(2)=previous%dry_condensate_specific_j_kg/B2_LIQUID_CP
+    endif
+   endif
+   if(r%air_condensate_export)then
+    air_branch=1
+    if(previous%condensate_air_mm>0)then
+     air_branch=2
+     if(.not.allocated(r%air_phase_parameters))usable=.false.
+     seed(4)=previous%condensate_air_specific_j_kg/B2_LIQUID_CP
+    endif
+   endif
+   if(usable)call pack_operational_material_hint(r,previous,request,seed,usable)
+   usable=usable.and.all(ieee_is_finite(seed))
+  endif
+  if(.not.usable)then
+   call trial_b2_shared_surface(fallback,y,diagnostics_unit=diagnostics_unit)
+   return
+  endif
+  ! OPTIONAL_CURRENT_JACOBIAN
+  call trial_b2_shared_surface(request,y,initial_guess=seed,dry_condensation_branch=dry_branch, &
+   air_condensation_branch=air_branch,diagnostics_unit=diagnostics_unit)
+  if(y%produced)then
+   y%previous_seed_attempted=.true.;y%previous_seed_accepted=.true.;return
+  endif
+  reason=y%solver_reason
+  if(present(diagnostics_unit))write(diagnostics_unit,*)'OPERATIONAL_CURRENT_MATERIAL_HINT_REJECT', &
+   y%status,reason,y%solver_iterations,seed,y%solver_last_temperature,y%solver_last_residual
+  call trial_b2_shared_surface(fallback,y,diagnostics_unit=diagnostics_unit)
+  y%previous_seed_attempted=.true.;y%previous_seed_fallback_reason=reason
  end subroutine
 '''

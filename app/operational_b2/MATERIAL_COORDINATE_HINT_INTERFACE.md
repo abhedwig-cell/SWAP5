@@ -2,8 +2,9 @@
 
 `material_coordinate_hint_patch.patch_shared(path)` adds the request logical
 `operational_material_coordinate_hint`, default `FALSE`. Apply after the
-operational wet/ground hooks, before shared-probe, quasi-Newton, transfer-cache
-and profiling hooks. Also call `patch_ground(path)` on the generated combined
+operational wet/ground hooks. For a previous-Jacobian build apply after its
+Shared-probe/quasi-Newton/previous-Jacobian hooks, before transfer-cache and
+profiling hooks; already-profiled frozen donors are also supported. Also call `patch_ground(path)` on the generated combined
 wrapper: its discarded scalar SEARCH explicitly resets this flag to `FALSE`.
 The request layout changes; rebuild **all dependent native objects**.
 
