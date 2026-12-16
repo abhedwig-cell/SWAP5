@@ -1,0 +1,96 @@
+{
+  "base": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "implementation": "f61d78fb8e7d5f3d5a4d52939bac84aff69105aa",
+  "files": {
+    "app/hybrid_water/daily_host.py": {
+      "old_sha256": "ad5b572e1faa9564f396cecb752946feca33fb89030352a6a84e0dbc3fa4d2f0",
+      "new_sha256": "b56d51c471dc31d774ec082584757f131a62f08f05ee7ed095aae1311fa54293",
+      "inverse_splices": [
+        {
+          "old_start": 144,
+          "old_end": 145,
+          "new_start": 144,
+          "new_end": 149,
+          "old": "def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt=\"O2\", project=ANDELST, donor_opt=\"O2\", source_only=False, hydraulic_interface=None, typed_reuse_record=None):\n",
+          "new": "def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt=\"O2\", project=ANDELST, donor_opt=\"O2\", source_only=False, hydraulic_interface=None, typed_reuse_record=None, private_state_policy=None):\n    if private_state_policy is not None:\n        from private_process_state10 import POLICY\n        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:\n            raise ValueError('Private process policy requires explicit nonmacro native application')\n"
+        },
+        {
+          "old_start": 192,
+          "old_end": 193,
+          "new_start": 196,
+          "new_end": 197,
+          "old": "    management_state = project.solute or bool(project.input_directory)\n",
+          "new": "    management_state = project.solute or bool(project.input_directory) or private_state_policy is not None\n"
+        },
+        {
+          "old_start": 1051,
+          "old_end": 1051,
+          "new_start": 1055,
+          "new_end": 1060,
+          "old": "",
+          "new": "    private_process=None\n    if private_state_policy is not None:\n        from private_process_state10 import apply_build as private_build,native_adapter\n        private_process=private_build(output,donor_build/'swap-selected',patched)\n        native_adapter(output)\n"
+        },
+        {
+          "old_start": 1080,
+          "old_end": 1080,
+          "new_start": 1089,
+          "new_end": 1090,
+          "old": "",
+          "new": "    if private_process is not None:typed_extra.append(output/'private_process_state10.o')\n"
+        },
+        {
+          "old_start": 1172,
+          "old_end": 1172,
+          "new_start": 1182,
+          "new_end": 1185,
+          "old": "",
+          "new": "    if private_process is not None:\n        build_identity['private_process_state10']=dict(policy=private_state_policy,schema=private_process['schema'],\n            generator_sha256=sha(APP/'private_process_state10.py'),inventory_sha256=sha(output/'PRIVATE_PROCESS_INVENTORY10.json'))\n"
+        }
+      ]
+    },
+    "app/hybrid_water/daily_coupling.py": {
+      "old_sha256": "655b368ccc64cd63a5679a40525d7a0ba2edd7b71aca709347b3b46a058d6056",
+      "new_sha256": "b0c2228b956e5f8fa78701502f66439e7c6aa2e626cb27e96f32bbebd00e0d37",
+      "inverse_splices": [
+        {
+          "old_start": 147,
+          "old_end": 147,
+          "new_start": 147,
+          "new_end": 149,
+          "old": "",
+          "new": "    from private_process_state10 import validate_bundle as validate_private_process\n    validate_private_process(bundle,identity.get('private_process_state10'))\n"
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "a48a1468ee206d13a95820c7b380148800b1567f326daf5c3e33f3d716bd17e0",
+      "new_sha256": "0763b9685837049c7f62b6d49a21e51bca158e3657377124c3731ed4425965f3",
+      "inverse_splices": [
+        {
+          "old_start": 212,
+          "old_end": 212,
+          "new_start": 212,
+          "new_end": 214,
+          "old": "",
+          "new": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),\n                        help='Explicit original crop/root/heat owner rollback and native state policy')\n"
+        },
+        {
+          "old_start": 366,
+          "old_end": 366,
+          "new_start": 368,
+          "new_end": 370,
+          "old": "",
+          "new": "            if args.private_state_policy!=meta['identity'].get('private_process_state10',{}).get('policy'):\n                raise ValueError('Selected private process policy differs from build bundle')\n"
+        },
+        {
+          "old_start": 392,
+          "old_end": 393,
+          "new_start": 396,
+          "new_end": 398,
+          "old": "            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)\n",
+          "new": "            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record,\n            private_state_policy=args.private_state_policy)\n"
+        }
+      ]
+    }
+  }
+}
