@@ -1,7 +1,9 @@
 # Two-coordinate numerical proposal
 
 Status: accepted bounded interface; implemented numerical helper, **not yet
-tested or integrated**. Baseline: ce92824743323b47bf5a2850d2dd54cacf5d138b.
+integrated or qualified for an actual physical case**. Baseline:
+ce92824743323b47bf5a2850d2dd54cacf5d138b. Initial O0/O2 algebra checks pass;
+the persisted-postimage replay is the next recorded gate.
 Owner: helper here; seasonal composition/physical probes remain with the native
 seasonal owner. No native physical process or admitted default is changed.
 
@@ -21,8 +23,11 @@ coordinate bounds. No separate component clipping is performed. Output
 predicted_residual, step_fraction and reciprocal_condition. It never declares
 physical production or convergence. Nonfinite/malformed, singular, immobile or
 unrepresentable numerical proposals are refused without publishing a candidate.
-Wide numerical scratch avoids overflow in ordinary binary64 intermediate work;
-this is not a change to native calorics or physical arithmetic.
+Wide numerical scratch solves the original raw matrix and checks exact rank
+before row scaling can introduce an apparent nonzero determinant. Scales affect
+trust/condition diagnostics, not the mathematical Newton step. An unrepresentable
+reported common factor is refused. This is not a change to native calorics or
+physical arithmetic.
 
 The first caller scope is **warm bare ground plus a positive warm-liquid canopy**,
 with x=[physical Ts, physical Tw]. Empty-ground qg is accumulated bookkeeping,

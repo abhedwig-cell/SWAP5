@@ -19,8 +19,8 @@ contains
   real(real64),intent(in)::x(:),residual(:),jacobian(:,:),coordinate_scale(:),residual_scale(:),lower(:),upper(:),trust_radius
   type(b2_two_coordinate_step_t),intent(out)::out
   type(b2_two_coordinate_step_t)::trial
-  real(real128)::a(2,2),b(2),numerator(2),direction(2),fraction(2),bound(2),point(2),actual_delta(2),predicted(2)
-  real(real128)::matrix_scale,det,norm_a,norm_adjugate,condition,alpha,step_norm
+  real(real128)::a(2,2),raw(2,2),r(2),numerator(2),direction(2),fraction(2),bound(2),point(2),actual_delta(2),predicted(2)
+  real(real128)::matrix_scale,det,scaled_det,norm_a,norm_adjugate,condition,alpha,step_norm
   logical::bound_active(2)
   integer::i,j
   out=b2_two_coordinate_step_t()
@@ -32,27 +32,26 @@ contains
    .not.all(ieee_is_finite(upper)).or..not.ieee_is_finite(trust_radius))return
   if(minval(coordinate_scale)<=0.or.minval(residual_scale)<=0.or.trust_radius<=0)return
   if(any(lower>upper).or.any(x<lower).or.any(x>upper))return
-  ! Row/column scaling changes only representation of J*dx=-R. Wide scratch
-  ! prevents finite binary64 model coefficients overflowing intermediate work.
+  ! Solve the ORIGINAL 2x2 system in wide scratch. Products of binary64
+  ! coefficients fit here; exact rank is checked before row divisions could
+  ! turn a singular matrix into a rounded, apparently invertible one.
+  raw=real(jacobian,real128);r=real(residual,real128)
+  det=raw(1,1)*raw(2,2)-raw(1,2)*raw(2,1)
+  out%status=B2_TWO_STEP_SINGULAR
+  if(det==0)return
+  numerator=[-r(1)*raw(2,2)+raw(1,2)*r(2),-raw(1,1)*r(2)+r(1)*raw(2,1)]
+  direction=(numerator/det)/real(coordinate_scale,real128)
+  out%status=B2_TWO_STEP_NUMERIC
+  if(.not.all(ieee_is_finite(direction)))return
+  ! Scaled matrix supplies a unit-aware condition diagnostic. Row scaling
+  ! does not change the mathematical Newton step or any physical residual.
   do i=1,2
    do j=1,2
     a(i,j)=real(jacobian(i,j),real128)*real(coordinate_scale(j),real128)/real(residual_scale(i),real128)
    enddo
-   b(i)=-real(residual(i),real128)/real(residual_scale(i),real128)
   enddo
-  matrix_scale=maxval(abs(a));out%status=B2_TWO_STEP_SINGULAR
-  if(matrix_scale==0)return
-  a=a/matrix_scale;b=b/matrix_scale
-  det=a(1,1)*a(2,2)-a(1,2)*a(2,1)
-  if(det==0)return
-  ! General nonsymmetric/indefinite matrix; no positive-definite hypothesis.
-  numerator=[b(1)*a(2,2)-a(1,2)*b(2),a(1,1)*b(2)-b(1)*a(2,1)]
-  out%status=B2_TWO_STEP_NUMERIC
-  if(abs(det)<1)then
-   if(any(abs(numerator)>huge(1.0_real128)*abs(det)))return
-  endif
-  direction=numerator/det
-  if(.not.all(ieee_is_finite(direction)))return
+  matrix_scale=maxval(abs(a));a=a/matrix_scale
+  scaled_det=a(1,1)*a(2,2)-a(1,2)*a(2,1)
   step_norm=maxval(abs(direction));out%status=B2_TWO_STEP_NO_MOVE
   if(step_norm==0)return
   alpha=1
@@ -97,7 +96,7 @@ contains
   if(.not.all(ieee_is_finite(predicted)).or.any(abs(predicted)>real(huge(1d0),real128)))return
   norm_a=maxval(sum(abs(a),dim=2))
   norm_adjugate=max(abs(a(2,2))+abs(a(1,2)),abs(a(2,1))+abs(a(1,1)))
-  condition=abs(det)/(norm_a*norm_adjugate)
+  condition=abs(scaled_det)/(norm_a*norm_adjugate)
   trial%predicted_residual=real(predicted,real64)
   trial%reciprocal_condition=real(condition,real64);trial%step_fraction=real(alpha,real64)
   trial%status=B2_TWO_STEP_OK;trial%available=.true.;out=trial
