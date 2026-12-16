@@ -47,10 +47,14 @@ def audit(run,phase,detailed=True):
   dry_condensate_check={'dry_condensate_liquid_mm','dry_condensate_ice_mm','dry_condensation_mm'}<=set(ledger.fieldnames)
   capacity_fields={'canopy_capacity_release_mm','canopy_capacity_release_liquid_mm','canopy_capacity_release_ice_mm','canopy_capacity_release_snow_ice_mm','canopy_capacity_release_T_C','canopy_capacity_release_J_m2'}
   capacity_check=bool(capacity_fields&set(ledger.fieldnames))
+  phase_flow_fields={'zero_end_phase_throughflow_evaluations','zero_end_phase_throughflow_used','zero_end_phase_throughflow_ice_mm','zero_end_phase_throughflow_heat_j_m2'}
+  phase_flow_check=bool(phase_flow_fields&set(ledger.fieldnames))
+  phase_flow_summary=dict(evaluations=0,used_intervals=0);phase_flow_ice=[];phase_flow_heat=[]
+  if phase_flow_check and not phase_flow_fields<=set(ledger.fieldnames):raise ValueError('Incomplete native zero-end phase-throughflow schema')
   if capacity_check:
    if not capacity_fields<=set(ledger.fieldnames):raise ValueError('Incomplete native capacity release schema')
    for key in ('capacity_release_phase_residual_mm','capacity_release_excess_residual_mm','capacity_release_enthalpy_residual_J_m2'):maximum[key]=0.;cumulative[key]=0.
-  canopy_previous=c0
+  canopy_previous=c0;ground=g0
   for key,enabled in [('atmospheric_node_water_residual_mm',node_check),('condensate_phase_water_residual_mm',condensate_check),('dry_condensate_phase_water_residual_mm',dry_condensate_check)]:
    if enabled:maximum[key]=0.;cumulative[key]=0.
   for r in ledger:
@@ -58,6 +62,19 @@ def audit(run,phase,detailed=True):
    if not all(math.isfinite(float(v)) for k,v in r.items() if k!='timestamp'):raise ValueError('Nonfinite native ledger')
    if n('start_seconds')!=previous or n('seconds')<=0:raise ValueError('Chronology gap')
    end=previous+n('seconds');g=[n('ground_liquid_mm'),n('ground_ice_mm'),n('ground_T_C')];c=[n('canopy_liquid_mm'),n('canopy_ice_mm'),n('canopy_T_C')]
+   if phase_flow_check:
+    evaluations=n('zero_end_phase_throughflow_evaluations');used=n('zero_end_phase_throughflow_used')
+    ice=n('zero_end_phase_throughflow_ice_mm');heat=n('zero_end_phase_throughflow_heat_j_m2')
+    if evaluations<0 or evaluations!=int(evaluations) or used not in (0.,1.) or evaluations<used:raise ValueError('Invalid native phase-throughflow counters')
+    if ice<0 or (used==0 and (ice!=0 or heat!=0)):raise ValueError('Unused native phase-throughflow certificate carries material/heat')
+    if used:
+     if ground[0]!=0 or ground[1]!=0 or g[0]!=0 or g[1]!=0:raise ValueError('Native phase-throughflow has nonzero prior/end ground stock')
+     if 'ground_snow_ice_mm' in r and n('ground_snow_ice_mm')!=0:raise ValueError('Native phase-throughflow retains ground snow tracer')
+     if 'soil_skin_T_C' in r and n('soil_skin_T_C')<=0:raise ValueError('Native phase-throughflow is not warm exposed ground')
+     mode=run/'zero_end_phase_throughflow_mode.txt'
+     if not mode.is_file() or mode.read_text().strip()!='zero-end-phase-flow':raise ValueError('Unattested physical phase-throughflow route')
+    phase_flow_summary['evaluations']+=int(evaluations);phase_flow_summary['used_intervals']+=int(used)
+    phase_flow_ice.append(ice);phase_flow_heat.append(heat)
    profile_time,profile=next(groups);profile=list(profile)
    if profile_time!=end:raise ValueError('Actual accepted endpoint profile clock differs')
    wn,en=inventory(profile,g,c)
@@ -95,13 +112,15 @@ def audit(run,phase,detailed=True):
    for key in ('atmospheric_node_water_residual_mm','condensate_phase_water_residual_mm','dry_condensate_phase_water_residual_mm'):
     limit=n('seconds')*1e-5/2.45e6+1e-12 if key=='atmospheric_node_water_residual_mm' else 1e-8
     if key in receipt and abs(receipt[key])>limit:raise ValueError('Independent atmospheric water partition failed: '+str(receipt))
-   previous=end;water=wn;energy=en;canopy_previous=c
+   previous=end;water=wn;energy=en;canopy_previous=c;ground=g
   if next(groups,None) is not None:raise ValueError('Unconsumed actual endpoint profiles')
  complete=(run/'run_status.txt').read_text().strip()=='COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
  sources=[phase,run/'profiles.csv',run/'intervals.csv',run/'parameters.csv']+([initial_path] if initial is not None else [])
+ if phase_flow_check and (run/'zero_end_phase_throughflow_mode.txt').is_file():sources.append(run/'zero_end_phase_throughflow_mode.txt')
  result=dict(status='PASS_EXPERIMENTAL_NOT_QUALIFIED' if complete else 'INCOMPLETE',intervals=receipts,accepted_steps=count,numerical_mode=numerical_mode,
   independent_energy_budget_W_m2=energy_w,maximum_absolute_residual=maximum,cumulative_residual=cumulative,worst_intervals=worst,
   first_seconds=first,final_seconds=previous,actual_initial_phase_state=initial is not None,input_sha256={p.name:sha(p) for p in sources})
+ if phase_flow_check:result['zero_end_phase_throughflow_internal_diagnostics']=dict(**phase_flow_summary,ice_mm=math.fsum(phase_flow_ice),heat_j_m2=math.fsum(phase_flow_heat),scope='Internal conversion diagnostics only; excluded from independently reconstructed exterior water/energy; native conversion certificate is not reconstructed from these four fields')
  (run/'independent_budget_audit.json').write_text(json.dumps(result,indent=2));return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('phase',type=Path);p.add_argument('--compact',action='store_true');a=p.parse_args();print(json.dumps(audit(a.run,a.phase,not a.compact),indent=2))
