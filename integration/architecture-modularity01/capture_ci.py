@@ -1,10 +1,12 @@
 """Preserve original GitHub response bytes and terminal roles without credential redirects."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
 import json
 from pathlib import Path
 import subprocess
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -32,8 +34,14 @@ def main():
     fields = dict(line.split('=', 1) for line in credential.splitlines() if '=' in line)
     headers = {'Authorization': 'Bearer ' + fields['password'],
                'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+    prefetched = {}
 
     def get(path):
+        if path in prefetched:
+            value = prefetched[path]
+            if isinstance(value, urllib.error.HTTPError):
+                raise value
+            return value
         request = urllib.request.Request(API + path, headers=headers)
         try:
             return urllib.request.build_opener(NoRedirect).open(request, timeout=90).read()
@@ -58,6 +66,21 @@ def main():
             archive.writestr('runs-page-' + str(page) + '.json', later)
             runs.extend(json.loads(later)['workflow_runs'])
         assert len({run['id'] for run in runs}) == total
+        # Independent immutable original responses, bounded concurrency. ZIP
+        # writes, role ordering and every checksum remain on the main thread.
+        def prefetch(path):
+            for attempt in range(3):
+                try:
+                    return path, get(path)
+                except urllib.error.HTTPError as error:
+                    if error.code not in (502,503,504) or attempt==2:
+                        return path, error
+                    time.sleep(attempt+1)
+        paths = [path for run in runs for path in (
+            '/actions/runs/' + str(run['id']) + '/jobs?per_page=100',
+            '/actions/runs/' + str(run['id']) + '/logs')]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            prefetched.update(pool.map(prefetch, paths))
         for run in runs:
             assert run['head_sha'] == a.head and run['head_branch'] == a.branch and run['event'] == a.event
             rid = run['id']

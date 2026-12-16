@@ -1,12 +1,17 @@
-# Current active unit: ARCH-MOD10, 16 December 2026
+# Current admitted unit: ARCH-MOD10, 16 December 2026
 
-Read PRIVATE_PROCESS_STATUS10.json, PRIVATE_PROCESS_COVERAGE10.md,
-PRIVATE_PROCESS_QUALIFICATION10.json and RECOVERY10.md first. Canonical baseline
-is afec0682814f98765be2829ad913b74d9bab4b30 (PR2125). Final defined-storage crop,
-root and numerical/analytic heat actors pass locally O0/O2, including all21 heaps,
-real refused transaction, immediate retry, repeated cold and harvest/gap/new crop.
-Independent Ubuntu run49760246421 passes. Exact-head PR gates and canonical
-admission are still separate requirements. No release or tag is authorized.
+PR2126 admitted frozen candidate ac22bdda3ef4ba6bb3835313ccf8d05349023217 into
+canonical as1c3badbffccf662873522a744f0a3b58d6bc7416. Read
+CANONICAL_ADMISSION10.json, PRIVATE_PROCESS_STATUS10.json,
+PRIVATE_PROCESS_QUALIFICATION10.json and CLOSURE_ASSESSMENT10.md for actual scope.
+Final declared private crop/root/heat owner storage passes O0/O2, including
+rollback, immediate valid retry, staged malformed reads, all21 heaps, repeated
+cold and harvest/gap/new crop. Premerge selected source/native/RC1 and postmerge
+selected canonical/FSI35/FROSS/RC1 pass. Full functional closure remains partial.
+No release or tag was published. Evidence branch:
+codex/architecture-private-process10-evidence. Broader macro-daily11's historical
+closed allowlist rejects an architecture01 file already present before10; its
+actual failure is retained, no guard weakened or new macro11 PASS claimed.
 
 The text below is historical recovery, not current admission authority.
 

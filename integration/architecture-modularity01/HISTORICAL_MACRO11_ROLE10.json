@@ -1,0 +1,24 @@
+{
+  "run": 49763134463,
+  "status": "ACTUAL_FAILURE_RETAINED_NOT_QUALIFIED",
+  "workflow": "Bounded macro daily forcing11",
+  "stage": "Original closed source allowlist, before model execution",
+  "failure": "Unexpected A .github/workflows/architecture-modularity01.yml",
+  "comparison": {
+    "tests/macro_day11/source_guard.py": {
+      "baseline_blob": "3f56868404ff6fa4b6d2fa5f419862ca1b9bfadb",
+      "canonical_blob": "3f56868404ff6fa4b6d2fa5f419862ca1b9bfadb"
+    },
+    ".github/workflows/macro-day11.yml": {
+      "baseline_blob": "c786dc331378509903924c059fcee606b8d62a9f",
+      "canonical_blob": "c786dc331378509903924c059fcee606b8d62a9f"
+    }
+  },
+  "offending_path_already_present_in_prior_canonical": true,
+  "prior_canonical": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "original_guard_baseline": "2739b34b1240f093c4068bd11326f6f8c0fb9103",
+  "guard_relaxed": false,
+  "no_new_macro_daily11_PASS": true,
+  "impact": "Historical source seal excludes architecture successors already present before10; not a new crop/root/heat model failure. Separate historical successor admission remains open.",
+  "raw_logs": "CI_M8_AGGREGATE_LOGS.zip and terminal successor"
+}

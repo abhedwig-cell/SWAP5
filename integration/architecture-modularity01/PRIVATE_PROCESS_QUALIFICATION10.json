@@ -1,5 +1,5 @@
 {
-  "status": "FINAL_LOCAL_OWNER_STATE_QUALIFIED_PENDING_EXACT_HEAD_CI_AND_CANONICAL_ADMISSION",
+  "status": "QUALIFIED_BOUNDED_PRIVATE_OWNER_STATE_CANONICALLY_ADMITTED",
   "source_implementation": "3c93721173fbb90b6e649e6ec1a1009ed292878d",
   "qualification_recipe": "3ee442a26a04b5c9b78301de75981d56a8e705fc",
   "original_fields": 429,
@@ -601,5 +601,15 @@
   },
   "default_preservation": "FINAL_LOCAL10 authenticated prior reference and literal default emitted source, flags and unchanged objects. No reference reexecution or BUILD rebinding in this audit.",
   "optimizer_scope": "Changed original owner/adapter closure compiled at selected O0/O2; unaffected original provider objects reused under recorded GNU16.2 source/object identity. Shared core187 inherited only under literal CI09 inputs; no fresh whole-core or whole481 claim.",
-  "no_release_or_tag": true
+  "no_release_or_tag": true,
+  "canonical_merge": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "candidate": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "PR": 2126,
+  "final_gate_receipts": [
+    "CI10_QUALIFIED_RECEIPT.json",
+    "CI10_SOURCE_QUALIFIED_RECEIPT.json",
+    "CI10_RC1_QUALIFIED_RECEIPT.json"
+  ],
+  "actual_CI_checkout": "CI10_ACTOR_TREE_BINDING.json: synthetic PR actor24eaaddc has exactly the full candidate/canonical tree; original actor identity retained",
+  "postmerge_admission": "CANONICAL_ADMISSION10.json"
 }
