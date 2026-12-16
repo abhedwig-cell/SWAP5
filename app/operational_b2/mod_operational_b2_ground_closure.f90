@@ -9,6 +9,8 @@ module mod_operational_b2_ground_closure
  use mod_b2_zero_end_phase_throughflow
  use mod_operational_b2_canopy_closure,only:trial_operational_canopy_closure
  use mod_phase_energy13,only:PE_ENERGY_LIMIT
+ use mod_restricted_surface_evaporation,only:boesten_evaporation_forcing_t,boesten_evaporation_result_t, &
+  evaluate_boesten_evaporation_reduction,BOESTEN_EVAP_AVAILABLE
  implicit none
  private
  type,public::operational_ground_closure_info_t
@@ -35,6 +37,8 @@ contains
   type(operational_ground_closure_info_t),optional,intent(out)::information
   type(b2_phase_pool_forcing_t)::incoming,accepted
   type(operational_ground_closure_info_t)::info
+  type(boesten_evaporation_forcing_t)::soil_wetting
+  type(boesten_evaporation_result_t)::soil_carry
   real(real64)::xs(128),fs(128),x,f,lo,hi,flo,fhi,wl,wh,scale,frac,seed,samples(11),dx,df,hint
   integer::n,i,j,k,last
   logical::ok,found,bare
@@ -148,7 +152,24 @@ contains
   ! Native pool runoff here is INTERNAL drainage into the native top system.
   ! Original HeadCalc remains owner of native pond and exterior runoff.
   drain_to_soil_mm=ground%infiltration+ground%runoff
+  if(.not.bare)then
+   ! A pack suppresses SOIL vapor, not rewetting of the soil it drains into.
+   ! Recompute the empirical candidate from the immutable old carry once;
+   ! the caller alone publishes it after native water/energy acceptance.
+   soil_wetting%wetting_rate=drain_to_soil_mm*8640d0/r%seconds
+   call evaluate_boesten_evaporation_reduction(r%boesten_parameters,r%boesten_state, &
+    soil_wetting,r%seconds/86400d0,soil_carry)
+   if(soil_carry%status/=BOESTEN_EVAP_AVAILABLE)then
+    available=.false.;info%observable_certificate=.false.;info%status=4;goto 900
+   endif
+   y%boesten_candidate=soil_carry%candidate_state
+  endif
 900 continue
+  if(.not.available)then
+   ! A last successful atmospheric subtrial is not an overall closure result.
+   if(y%produced)y%status=B2_ENERGY_SOLVE
+   y%produced=.false.
+  endif
   if(present(information))information=info
  contains
   subroutine evaluate(coordinate,residual,valid)

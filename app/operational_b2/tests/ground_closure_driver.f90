@@ -4,6 +4,7 @@ program ground_closure_contract
  use mod_b2_surface_phase_pool
  use mod_b2_phase_canopy
  use mod_operational_b2_ground_closure
+ use mod_restricted_surface_evaporation
  implicit none
  type(b2_surface_request_t)::r
  type(b2_surface_result_t)::y,again
@@ -13,6 +14,8 @@ program ground_closure_contract
  type(b2_phase_pool_result_t)::ground
  type(b2_phase_canopy_result_t)::canopy
  type(operational_ground_closure_info_t)::info
+ type(boesten_evaporation_forcing_t)::wetting
+ type(boesten_evaporation_result_t)::wet_expected
  real(real64)::drain,t0,t1
  logical::ok
  integer::i
@@ -27,7 +30,7 @@ program ground_closure_contract
  r%hydraulic%active_nodes=1;r%hydraulic%pressure_head=[-500d0];r%hydraulic%water_content=[.3d0]
  r%root_donor_c=[10d0];r%heat_conductance=12;r%heat_intercept_c=8;r%hydraulic_capacity_mm=.5d0
  r%boesten_parameters%cofred=.54d0
- do i=1,4
+ do i=1,5
   if(i==2)then
    incoming%rain=.2d0;incoming%rain_c=15;incoming%soil_donor_c=10
    r%rain_mm=.2d0;r%rain_temperature_c=15
@@ -41,6 +44,11 @@ program ground_closure_contract
    incoming%snow=.05d0;incoming%snow_c=-3
    r%air_c=15;r%air_q=.005d0;r%sw_down=300;r%lw_down=340
    r%heat_conductance=12;r%heat_intercept_c=8;r%root_donor_c=10
+  elseif(i==5)then
+   g=b2_phase_pool_state_t();g%water%ice=10;g%snow_ice=10
+   incoming=b2_phase_pool_forcing_t();incoming%rain=.2d0;incoming%rain_c=15
+   r%rain_mm=.2d0;r%rain_temperature_c=15
+   r%boesten_state%spev=4;r%boesten_state%saev=1.08d0
   endif
   call cpu_time(t0)
   call trial_operational_ground_closure(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
@@ -53,15 +61,26 @@ program ground_closure_contract
    if(.not.info%bare_soil.or.info%pool_vapor_mm/=0)error stop 'soil vapor owner'
   elseif(i==3)then
    if(info%bare_soil.or.info%soil_vapor_mm/=0.or.ground%candidate%water%ice<=0)error stop 'snow vapor owner'
-  else
+  elseif(i==4)then
    if(info%bare_soil.or.info%soil_vapor_mm/=0)error stop 'incoming ice owner'
    if(abs(ground%candidate%water%liquid+ground%candidate%water%ice+drain+info%pool_vapor_mm-.05d0)>1d-12) &
     error stop 'incoming ice mass ledger'
+  else
+   if(info%bare_soil.or.drain<=0)error stop 'melt rewetting case did not drain'
+   wetting%wetting_rate=drain*8640d0/r%seconds
+   call evaluate_boesten_evaporation_reduction(r%boesten_parameters,r%boesten_state,wetting,r%seconds/86400d0,wet_expected)
+   if(wet_expected%status/=BOESTEN_EVAP_AVAILABLE)error stop 'actual native wetting unavailable'
+   if(y%boesten_candidate%spev/=wet_expected%candidate_state%spev.or. &
+    y%boesten_candidate%saev/=wet_expected%candidate_state%saev)error stop 'melt did not update native soil carry'
+   if(r%boesten_state%spev/=4.or.r%boesten_state%saev/=1.08d0)error stop 'trial mutated empirical origin'
   endif
   if(i==2.and.abs(drain-.2d0)>1d-12)error stop 'native rain throughflow'
   again=y
   call trial_operational_ground_closure(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
   if(.not.ok.or.any(y%temperature/=again%temperature))error stop 'local retry changed immutable input'
  enddo
+ r%sw_down=1d8
+ call trial_operational_ground_closure(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
+ if(ok.or.y%produced.or.info%observable_certificate)error stop 'unclosed energy exported as produced'
  print '(a)','PASS actual local shared atmosphere + phase canopy/ground, warm/dry/rain/cold snow; no soil solves'
 end program

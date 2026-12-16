@@ -35,6 +35,13 @@ under a pack it must not be interpreted as native soil extraction. The dispatche
 must map each component to its actual water owner, including signed deposition.
 `accepted_forcing` is the actual phase-box receipt, not whole precipitation.
 
+A pack has zero soil vapor, but its accepted drainage still rewets the soil.
+The helper therefore calls the same native Boesten owner with zero soil demand
+and actual drainage, always from the immutable old empirical carry. The caller
+publishes that candidate only after accepted water/energy feedback. Failed
+overall closure clears `y%produced`; a produced inner atmospheric probe cannot
+be exported as a produced coupled interval.
+
 Bare soil closes nonadvective energy minus native conductive G and surface
 vapor enthalpy, with the explicit soil-liquid sensible source. Finite stock
 closes `(Rn-H-G)*seconds-Q_required`; native PW31/E13 supplies the required
@@ -43,9 +50,11 @@ the shared atmospheric residual and phase ledgers keep their existing guards.
 This does not add advection, soil ice or fusion storage to the retained native
 soil-temperature equation, and does not qualify whole SWAP caloric conservation.
 
-Initial actual tests use real shared/PW31 objects, four synthetic interface
+Initial actual tests use real shared/PW31 objects, five synthetic interface
 cases and immutable retries: dry warm soil, rain throughflow, cold snow stock,
-and snow arriving on an empty warm surface. They establish this bounded seam,
+snow arriving on an empty warm surface, and pack melt rewetting a dry Boesten
+carry. An unclosable energy input must refuse without a produced result.
+They establish this bounded seam,
 not full field qualification. Source/objects/compiler/cost receipts accompany
 the driver. Nested atmospheric probes remain an explicitly measured performance
 limitation; a green component gate is not proof of regional runtime.
