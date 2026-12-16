@@ -125,7 +125,8 @@ subroutine operational_b2_apply_trial()
  use plant_interface,only:lai,vcover,ch,siccap,sicact,crsflx_in,crsflx_out,dt_interc_event,noddrz,rsc
  use MOD_SoilTemperature,only:tsoil,heacon,original_temperature_response_t, &
   prepare_current_original_temperature_response,query_original_temperature_response
- use variables,only:dt,t1900,tstart,h,theta,pond,spev,saev,cofred,swinco,swmacro
+ use variables,only:dt,t1900,tstart,h,theta,pond,spev,saev,cofred
+ use MOD_swap_base,only:swinco,swmacro
  implicit none
  type(b2_surface_request_t)::r
  type(original_temperature_response_t)::thermal
