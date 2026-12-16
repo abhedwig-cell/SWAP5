@@ -1,13 +1,32 @@
-# Current unit11: complete original crop and heat seasons
+# Current unit12: complete active macro water seasons
 
-Read SEASON_STATUS11.json, SEASON_QUALIFICATION11.json, SEASON_COVERAGE11.md,
-CLOSURE_ASSESSMENT11.md and RECOVERY11.md. Local Windows and independent Linux
-O0/O2 full annual crop/heat/cold/rollback audits pass. Canonical admission is a
-separate exact-head gate in CANONICAL_ADMISSION11.json; its completed evidence
-is retained on codex/architecture-crop-heat-seasons11-evidence. Current canonical
-baseline is1c3badb (PR2126). No whole1827 CLI speed claim or release/tag.
+Read MACRO_SEASON_STATUS12, MACRO_SEASON_QUALIFICATION12,
+MACRO_SEASON_COVERAGE12, CLOSURE_ASSESSMENT12 and RECOVERY12. Windows/Linux O0/O2
+fresh complete original481-day registered Andelst v5 water, all source phases,
+full native/day-mass/cold and real late owner rollback/retry pass. No production
+source changed. Canonical admission is a separate exact-head gate in
+CANONICAL_ADMISSION12 on codex/architecture-active-macro-seasons12-evidence.
+Current baselinebeac63c (PR2127). Distinct normalized input contracts remain
+bounded. No macro heat/chemistry or second-field claim; no release/tag.
 
-# Current admitted unit: ARCH-MOD10, 16 December 2026
+# Current admitted unit11: complete original annual crop and heat seasons
+
+PR2127 admitted frozen candidate91c914ec5d99d39558c25d153ec3e7237ef6bf11 into
+canonical asbeac63c43d9eb4399a36611af2f9ab453190562c. Read the completed
+CANONICAL_ADMISSION11.json on codex/architecture-crop-heat-seasons11-evidence,
+SEASON_QUALIFICATION11, SEASON_COVERAGE11 and CLOSURE_ASSESSMENT11. Local Windows
+GNU16 and independent Linux GNU15 O0/O2 complete annual crop/root/heat, late
+rollback/retry, annual cold and exact original reference audits pass. All selected
+pre/postmerge canonical/RC1/preservation gates pass; private10 is also actually
+rerun successfully on canonical O0/O2. Scientific source/input/recipe inheritance
+is explicit; no fresh final-head full-season model PASS is invented.
+
+Five complete1980-1984 Grass annual windows are admitted in the bounded nonmacro
+Feddes profile, numerical heat plus separately manufactured analytical heat.
+Whole1827 CLI cost remains censored; no whole-five-year performance admission.
+Other macro/input/compact ownership objectives remain open. No release or tag.
+
+# Historical admitted unit: ARCH-MOD10, 16 December 2026
 
 PR2126 admitted frozen candidate ac22bdda3ef4ba6bb3835313ccf8d05349023217 into
 canonical as1c3badbffccf662873522a744f0a3b58d6bc7416. Read

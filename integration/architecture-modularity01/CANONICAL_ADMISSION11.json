@@ -1,9 +1,74 @@
 {
-  "status": "PENDING_EXACT_CANDIDATE_CI_REVIEW_AND_MERGE",
+  "status": "CANONICALLY_ADMITTED_COMPLETE_ANNUAL_CROP_ROOT_HEAT_PROFILE",
   "base": "1c3badbffccf662873522a744f0a3b58d6bc7416",
   "qualification": "SEASON_QUALIFICATION11.json",
   "actual_scientific_actor": "0e198b79fcc3427793a05a70d96931997d3b58d0",
   "actual_scientific_run": 49783840235,
   "final_admission_evidence_branch": "codex/architecture-crop-heat-seasons11-evidence",
-  "no_release_or_tag": true
+  "no_release_or_tag": true,
+  "PR": 2127,
+  "candidate": "91c914ec5d99d39558c25d153ec3e7237ef6bf11",
+  "all_selected_premerge_success": [
+    49785881676,
+    49785881685,
+    49785957072
+  ],
+  "actual_independent_season_success": 49783840235,
+  "scientific_execution_reuse": "SEASON_EXECUTION_CLOSURE11.json (literal inputs, no fresh final-head model claim)",
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "source_packaging_failure": "3fa75ec8a59 invalid segment names; repaired under same source guard in91c914; retained CI11_PACKAGING_INITIAL and CI11_RC1_PACKAGING_INITIAL",
+  "postmerge": {
+    "status": "COMPLETE",
+    "push_success": [
+      49786572802,
+      49786572923
+    ],
+    "RC1_success": 49786705102,
+    "aggregate_RC1_success": 49786613668,
+    "FROSS_success": 49786611523,
+    "aggregate_canonical_and_private10": "PASS",
+    "raw_custody": [
+      "CI_M9_PUSH_RECEIPT.json",
+      "CI_M9_RC1_RECEIPT.json",
+      "CI_M9_AGGREGATE_TERMINAL_RECEIPT.json"
+    ],
+    "aggregate_canonical_success": 49786615551,
+    "aggregate_private10_success": 49786614371,
+    "all_selected_success": [
+      49786572802,
+      49786572923,
+      49786705102,
+      49786615551,
+      49786614371,
+      49786613668,
+      49786611523
+    ],
+    "fresh_private10_role": "Actual original owners O0/O2 rerun on canonical aggregate; separate from actual complete seasons run49783840235",
+    "remote_canonical_verified": "beac63c43d9eb4399a36611af2f9ab453190562c",
+    "tag_remote_verified": {
+      "name": "swap5-water-profiles-2026.12.11",
+      "target": "63ca89974a4b2d0552c462d410a18ea977a0eaed"
+    },
+    "B2_head_unchanged": "9031001207c28010177f1f5955f2cd6692d3f35d",
+    "all_roles_terminal": true,
+    "aggregate_roles": 146,
+    "aggregate_failed_roles": [],
+    "selected_native_scope": "Actual private10 O0/O2 rerun with synthetic checkout tree exactly equal to qualified candidate/canonical, plus actual closed native preservation. Shared native187 remains inherited from accepted09 under literal closure.",
+    "season_scope": "Actual five full annual science at0e198b79fcc, inherited by literal execution closure on frozen candidate/canonical; no fresh final-head full-season PASS claim.",
+    "raw_log_custody": "FINAL_CI_CUSTODY11.json",
+    "actual_FSI35_artifacts_API_count": 0,
+    "actual_selected_other_artifacts_API": "CI11_SELECTED_OTHER_ARTIFACTS.json",
+    "fresh_private10_actor_tree": "CI_M9_PRIVATE10_ACTOR_TREE_BINDING.json"
+  },
+  "raw_custody": "TEXT_AND_RAW_CUSTODY11.json",
+  "canonical_merge": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT11.md",
+  "premerge_terminal_custody": [
+    "CI11_QUALIFIED_TERMINAL_RECEIPT.json",
+    "CI11_RC1_QUALIFIED_RECEIPT.json"
+  ]
 }

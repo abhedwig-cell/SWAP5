@@ -1,0 +1,115 @@
+{
+  "pre_freeze_source_actor": "b743c1634063a2f30939e8ba058940187e75afc5",
+  "actual_Linux_science_actor": "207f03edf4412848d4f1b48925422d960af7e72b",
+  "all_declared_execution_and_validation_inputs_literal": true,
+  "closure_groups": {
+    "model_execution_inputs": 1068,
+    "observation_and_oracle_inputs": 4,
+    "source_gate_inputs": 2,
+    "workflow": 1
+  },
+  "production_delta_since_canonical": [],
+  "actual_binary_parts": {
+    "PRIVATE_PROCESS10_RAW_001.zip": {
+      "sha256": "d7811b9f0fbcf90e7274ff8150e44b334344d42ebb9d2a81e1a41660040aba86",
+      "bytes": 7649597
+    },
+    "MACRO12_O2_RAW_001.zip": {
+      "sha256": "0069373b21391618eafaaee1ffc67a7fd7b5f5e3d222930db2a4fb2f150b57ed",
+      "bytes": 7433896
+    },
+    "MACRO12_O2_RAW_002.zip": {
+      "sha256": "e7d2fbfa1cfab99318c6859dfb8ba456cb5963987d77a409bc5e61292eff7b99",
+      "bytes": 7425817
+    },
+    "MACRO12_O2_RAW_003.zip": {
+      "sha256": "dcbf179f09aeeacbc158b5a4fe4a8279e5bbe1d089375f5ae4b69c143d87d2ad",
+      "bytes": 9182555
+    },
+    "MACRO12_O2_RAW_004.zip": {
+      "sha256": "0dd582713988796f83fe6f0179cf8ac61c0c3e7df3cd4b2f23848b12117ef975",
+      "bytes": 8072914
+    },
+    "PRIVATE_PROCESS10_RAW_003.zip": {
+      "sha256": "2a123189812b2aa41549d4d89f18c476440ddc27483967ceea7267d1bac8770a",
+      "bytes": 7415541
+    },
+    "SEASON11_RAW_014.zip": {
+      "sha256": "56cf190d6eeea27f6695110b33e5f643f6e413e18e519f0a7e8f91e5289a351f",
+      "bytes": 4721769
+    },
+    "PRIVATE_PROCESS10_RAW_004.zip": {
+      "sha256": "54a72e5ec14b7688d5270a2f54224bfdb195cf70c25afd8bd75b8bb727273a67",
+      "bytes": 461293
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW_004.zip": {
+      "sha256": "77bb7c24a7de31c1d169dd0acfd3b32105018e625ee489593487fb276a28b1f7",
+      "bytes": 862189
+    },
+    "MACRO12_O2_RAW_005.zip": {
+      "sha256": "a4192de7e368b3dea0ad5ef260c244e4bfcb1048d89d8b3bea90c0c62fc94551",
+      "bytes": 269756
+    },
+    "MACRO12_RAW_001.zip": {
+      "sha256": "30f5688911aaa127816d3c67e17fd0258da123b82e6b08e8cf2ce3be5c14a067",
+      "bytes": 7390580
+    },
+    "MACRO12_RAW_002.zip": {
+      "sha256": "6dfc8953c359a11b28c46c8b59f5c87c124454060ef7a33afb2ea1af20f28409",
+      "bytes": 10537752
+    },
+    "MACRO12_RAW_003.zip": {
+      "sha256": "27a98e2db43c071aa41b606ed1bdd4aeb2350a28fcfa53862f866d1c559fabab",
+      "bytes": 10747680
+    },
+    "MACRO12_RAW_004.zip": {
+      "sha256": "07c2c8a86e156da105c103875b2142181f2b18071e2759dca10cc685746189b1",
+      "bytes": 5375788
+    },
+    "CI12_LINUX_O0_QUALIFIED_arch-mod12-O0_RAW.zip": {
+      "sha256": "05d085690e1042a87a79509ab3af39617e02e334c3fc2c40d09bbe3b3b2f001e",
+      "bytes": 53662215
+    },
+    "CI12_LINUX_O0_QUALIFIED_LOGS.zip": {
+      "sha256": "b437e9d019e078b9b5272fe4a7753661680c1a2f775fd24d71f23790bb16f3da",
+      "bytes": 34972
+    },
+    "CI12_LINUX_O2_RAW.zip": {
+      "sha256": "fd68892e259fcc2c36f4c52919fd4649321d316cd8d4ae331160088ff1335b3a",
+      "bytes": 34043132
+    },
+    "CI12_LINUX_O2_API.zip": {
+      "sha256": "a8f76f778e679d3e7044e380ac128bc3a5870f12c697cfc778e6e4dd273836e3",
+      "bytes": 3161
+    }
+  },
+  "metadata_text_views": {
+    "MACRO12_O2_RAW.json": {
+      "checkout_raw_sha256": "12fc6a87cfee225cb994bc23b99625d49273c346d9dfcd808ad28ae68becdacd",
+      "Git_LF_sha256": "060f642f252702615f4212d5fe5570c5226a4898c7f8c6eb62380e1fd688c099",
+      "recipe": "Git LF bytes; replace LF with CRLF only for actual recorded Windows raw metadata representation"
+    },
+    "MACRO12_RAW.json": {
+      "checkout_raw_sha256": "5b5ee6ad9ac30902cc45275453f87ba73512b2fc3ac1b7c053205603e01bfe82",
+      "Git_LF_sha256": "f84ab6e2dc53f31505ab1326b20cac6916e77c292b1aae25f0fc90d8bc06b493",
+      "recipe": "Git LF bytes; replace LF with CRLF only for actual recorded Windows raw metadata representation"
+    },
+    "SEASON11_RAW.json": {
+      "checkout_raw_sha256": "f3775cf9a9c562fdbf690302e4752421e873b1cbaa6429a664b14e843fd96b01",
+      "Git_LF_sha256": "45d649a40fd8b9c1633bd8d7d8e11dc8808c8f697708fbed8ae99e37ffdd44b7",
+      "recipe": "Git LF bytes; replace LF with CRLF only for actual recorded Windows raw metadata representation"
+    },
+    "CI12_LINUX_O0_QUALIFIED_RECEIPT.json": {
+      "checkout_raw_sha256": "36f71aa1fde74a6b5398fb2e929f438c69f485622ba844b8b98ba735990b6879",
+      "Git_LF_sha256": "6d2612c3676c286c205c1e9b33a080f575928b7ce9b7387f7cef1d6e2757898a",
+      "recipe": "Git LF -> CRLF only to reconstruct actual recorded Windows metadata bytes"
+    },
+    "CI12_LINUX_O2_RECEIPT.json": {
+      "checkout_raw_sha256": "d6ff52c653113e8362b08eb5e86b979bb110bb7b8ef8021e765b3eca325bd5d3",
+      "Git_LF_sha256": "2c60f558550ee688b0a8e0cdbcea94d06a15c2082404e9ec4060d4a47da75159",
+      "recipe": "Git LF -> CRLF only to reconstruct actual recorded Windows metadata bytes"
+    }
+  },
+  "all_original_scientific_parts_read_back": true,
+  "no_regeneration_substitute": true
+}
