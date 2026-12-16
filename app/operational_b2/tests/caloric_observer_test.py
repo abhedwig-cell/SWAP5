@@ -22,6 +22,7 @@ def main(out,opt):
   if variant=='prepared':
    patch=load('caloric_patch',frozen/'caloric_observer_patch.py')
    patch.patch_energy(frozen/'mod_phase_energy13.f90');patch.patch_pool(frozen/'mod_b2_surface_phase_pool.f90');patch.patch_bounds(frozen/'mod_b2_phase_trial_bounds.f90')
+   patch.patch_condensate(frozen/'mod_b2_air_condensate_export.f90')
    flags=['-DPREPARED']
   cmd=['C:/msys64/ucrt64/bin/gfortran.exe','-'+opt,'-cpp',*flags,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(frozen/s.name) for s in sources],'-o',str(folder/'test.exe')]
   start=time.monotonic();cp=subprocess.run(cmd,cwd=folder,env=env,capture_output=True,text=True,timeout=120)

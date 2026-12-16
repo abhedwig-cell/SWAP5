@@ -16,6 +16,13 @@ energy and phase-conversion ledgers still undergo the original final E13 and
 PW31 checks. This observer is a material-property query, never trajectory
 admission; a prepared handle cannot certify a later changed physical ledger.
 
+Optional `patch_condensate(path)` applies the same local reuse to the three
+liquid/ice/vapor observations on the unchanged initialized request inside
+`observe_b2_condensate_enthalpy`. It replaces four full E13 evaluations by one,
+keeps every phase/fraction/temperature guard, and introduces no cross-query
+cache. It is an additive generator step; an already frozen three-file build is
+unchanged until its owner explicitly applies this step.
+
 O0/O2 tests compare complete native warm/cold/mixed wet receipts and positive
 liquid/ice `1e-310` inventories, plus real128 enthalpy words. Within each build,
 original and prepared streams must match exactly. Native compiler zero-sign

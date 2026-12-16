@@ -4,6 +4,7 @@ program caloric_observer_contract
  use mod_phase_energy13
  use mod_b2_surface_phase_pool
  use mod_operational_b2_wet_callback
+ use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy,decode_b2_condensate_coordinate
  implicit none
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::base
@@ -15,7 +16,7 @@ program caloric_observer_contract
 #ifdef PREPARED
  type(phase_energy13_material_observer_t)::observer,unprepared
 #endif
- real(real64)::coordinate,demand,t0,t1,temperatures(5)
+ real(real64)::coordinate,demand,t0,t1,temperatures(5),tc,chi,hc,hv
  real(real128)::h,original
  integer::i,j,status,reference_status,u
  p%phase%available=.true.;p%phase%owner='PREPARED_NATIVE_MATERIAL_OBSERVER_CONTROL'
@@ -62,6 +63,49 @@ program caloric_observer_contract
  call observe_prepared_specific_enthalpy_phase_energy13(observer,1,0d0,.false.,h,status)
  if(status==PE_OK)error stop 'unknown temperature'
 #endif
+ ! All native material branches, endpoints and tiny represented mixed fraction.
+ do i=1,7
+  tc=0;chi=0
+  if(i==1)then
+   tc=-50;chi=1
+  elseif(i==2)then
+   tc=-2;chi=1
+  elseif(i==3)then
+   chi=.5d0
+  elseif(i==4)then
+   chi=1d-310
+  elseif(i==5)then
+   chi=1
+  elseif(i==6)then
+   tc=17
+  else
+   tc=58
+  endif
+  call observe_b2_condensate_enthalpy(p,tc,chi,hc,hv,status)
+  if(status/=0)error stop 'native condensate observation'
+  if(i==4.and.hc>=0)error stop 'tiny mixed fraction erased'
+  write(u)tc,chi,hc,hv,status
+ enddo
+ do i=1,6
+  tc=0;chi=0
+  if(i==1)tc=58.1d0
+  if(i==2)tc=ieee_value(0d0,ieee_quiet_nan)
+  if(i==3)chi=ieee_value(0d0,ieee_quiet_nan)
+  if(i==4)chi=1.1d0
+  if(i==5)tc=-1
+  if(i==6)then
+   tc=1;chi=1
+  endif
+  call observe_b2_condensate_enthalpy(p,tc,chi,hc,hv,status)
+  if(status==0)error stop 'invalid condensate observation'
+  write(u)hc,hv,status
+ enddo
+ do i=1,2
+  coordinate=merge(-1d-310,1d-310,i==1)
+  call decode_b2_condensate_coordinate(p,coordinate,tc,chi,hc,status)
+  if(status/=0)error stop 'native subnormal coordinate'
+  write(u)tc,chi,hc,status
+ enddo
  do i=1,5
   base=b2_phase_pool_state_t();caught=b2_phase_pool_forcing_t();demand=.01d0
   if(i==1)then
