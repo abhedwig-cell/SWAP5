@@ -8,7 +8,8 @@ def main():
  frozen=root/'operational_sources';frozen.mkdir(exist_ok=True)
  owned={'build.py','patch.py','mod_operational_b2_boundary.f90','native_dispatch.f90',
         'thermal_patch.py','thermal_response.inc','thermal_tridag.inc','THERMAL_INTERFACE.md'}
- owned.update(['capacity_patch.py','mfp_patch.py'])
+ owned.update(['capacity_patch.py','mfp_patch.py','phase_callback_patch.py','ground_callback_patch.py',
+               'mod_operational_b2_wet_callback.f90','mod_operational_b2_ground_callback.f90'])
  owned.add('mod_operational_b2_canopy_closure.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
@@ -46,6 +47,13 @@ def main():
   "        from patch import patch_original,patch_shared\n"
   "        patch_original(root/'source/SWAP')\n"
   "        patch_shared(root/'b2_sources/mod_b2_shared_surface_energy.f90')\n"
+  "        import phase_callback_patch as wet_callback\n"
+  "        import ground_callback_patch as ground_callback\n"
+  "        shared=root/'b2_sources/mod_b2_shared_surface_energy.f90'\n"
+  "        canopy=root/'operational_sources/mod_operational_b2_canopy_closure.f90'\n"
+  "        ground=root/'operational_sources/mod_operational_b2_ground_closure.f90'\n"
+  "        wet_callback.patch_shared(shared);wet_callback.patch_canopy(canopy)\n"
+  "        ground_callback.patch_shared(shared);ground_callback.patch_canopy(canopy);ground_callback.patch_ground(ground)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')

@@ -49,7 +49,7 @@ contains
   ! Radiation follows the real canonical snow-origin stock, not an old daily
   ! native Snow2 switch or a temperature-based inferred phase.
   if(operational_ground_snapshot%pool%snow_ice>0)current%ground_albedo=operational_snow_albedo
-  call trial_operational_ground_closure(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
+  call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
    operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
    input_forcing=operational_precipitation,information=operational_ground_information)
   operational_trials=operational_trials+1
