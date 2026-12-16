@@ -47,3 +47,23 @@ PR2129 merged as5173f96a05b327818d79a04eecb6e0b801e8593a; exact parents294fa484+
 Postmerge annual11 run49833630127 fails O0/O2 only at old changed==[daily_host] path-list assertion. Actual generated-source/flags/donor objects/modules/library comparisons already passed, as did full numeric1827, strict original warm/native, five-year cold, late owner and external rollback. Original failing artifacts CI_M13_ANNUAL_FAILED retained, analytic mode not executed. No solver/time/mass failure or changed physics indicated. Controlled narrow emission-scope successor required; keep canonical admission on HOLD until repaired actual owner gates complete.
 
 RepairPR2130 frozen823b0d70a8db52b60b9f51632ada8730632c0762 changes only exact annual emission eligibility plus focused source tests and decision doc. Three local mutation/path controls and source guard PASS. Actual annual O0/O2 full numeric+analytic five-year/native/reference/rollback/cold run49835590309 SUCCESS, all original artifact bytes retained in CI13_EMISSION_ANNUAL; exact actual synthetic actor trees match candidate. RC1Windows/Ubuntu run49835789852 SUCCESS. All12 repair candidate roles terminal, only annual owner selected; shared-core native correctly inherited under literal unchanged entire execution closure from5fd actual native gate. Ready for controlled expectedSHA merge, then postmerge evidence/cleanup.
+
+COMPLETED normalized seasonal unit13. Final canonical2dfc7795026ed71a220659a8d79c18513eedaf1d
+is exact parents5173f96a+823b0d70 and exact repaired candidate tree8d48bad0.
+All selected final canonical source/FCI, FROSS, FSI35, private10 and both RC1 roles
+SUCCESS. Actual annual full numeric/analytic O0/O2 run49835590309 inherited only
+under exact candidate/final-tree equality; actual full normalized481 at original
+Windows/Linux actors unchanged, with separately qualified stronger validator binding.
+All146 final aggregate roles terminal. One unselected historical window09 guard
+fails shallow64 ancestry before any model, with16 relevant files unchanged from
+pre-unit canonical and full ancestor proof; UNSELECTED_CI_FINDINGS13 records this
+as non-PASS maintenance, not a physical regression. Unselected Documentation stuck
+after ordinary cancellation; exact owned head/PR verified before force-cancel202,
+original jobs/logs and terminal cancelled role retained. No fullCI green claim.
+Actual original raw/source/archive custody verified; old source cache and superseded
+unit12/unit13 builds deleted only after retained Git bytes verified. Newest binding
+O0/O2 retained and causal debug retained7days; blocked deletions0, net+1.969GiB.
+Older unclassified broader architecture resources and the owned checkout remain active.
+B2 remains draft/open at9031001; frozen water release tag still63ca899. No release/tag.
+Use canonical or this reconciled evidence checkout for the fixed emission successor;
+follow the shared storage start lifecycle before new work. No model is left running.

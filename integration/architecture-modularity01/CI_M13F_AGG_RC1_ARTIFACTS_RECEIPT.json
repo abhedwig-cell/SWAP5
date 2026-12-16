@@ -1,0 +1,80 @@
+{
+  "head": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "run": 49836809826,
+  "original_api_archive": {
+    "path": "CI_M13F_AGG_RC1_ARTIFACTS_API.zip",
+    "sha256": "39fd73f33cfba9647831d1eaaa8485899f4ae95c4e147ecffc4057841356c511"
+  },
+  "artifacts": [
+    {
+      "descriptor": {
+        "id": 17019151379,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxOTE1MTM3OQ==",
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 3154,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17019151379",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17019151379/zip",
+        "expired": false,
+        "digest": "sha256:aab178b7dbbb9e40d5e1aa1928a3c0123600da0e616171310bfc606ee493bda9",
+        "created_at": "2026-12-16T15:47:12Z",
+        "updated_at": "2026-12-16T15:47:12Z",
+        "expires_at": "2027-01-15T15:47:11Z",
+        "workflow_run": {
+          "id": 49836809826,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
+        }
+      },
+      "original_bytes": 3154,
+      "original_sha256": "aab178b7dbbb9e40d5e1aa1928a3c0123600da0e616171310bfc606ee493bda9",
+      "parts": [
+        {
+          "path": "CI_M13F_AGG_RC1_ARTIFACTS_rc1-current-source-ubuntu-26.04_001.zip",
+          "sha256": "730bbe11ba75e89d1fa5198b3fbc123f6e50f7082cfde228b5451409c8c715fe",
+          "payload_sha256": "aab178b7dbbb9e40d5e1aa1928a3c0123600da0e616171310bfc606ee493bda9",
+          "payload_bytes": 3154
+        }
+      ],
+      "reports": {}
+    },
+    {
+      "descriptor": {
+        "id": 17016829413,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxNjgyOTQxMw==",
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 3173,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17016829413",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17016829413/zip",
+        "expired": false,
+        "digest": "sha256:52e46153d211d9d6bda823fc29af848718fa7fa2ce3d6360e3ebd226fe94b8e4",
+        "created_at": "2026-12-16T15:47:40Z",
+        "updated_at": "2026-12-16T15:47:40Z",
+        "expires_at": "2027-01-15T15:47:39Z",
+        "workflow_run": {
+          "id": 49836809826,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
+        }
+      },
+      "original_bytes": 3173,
+      "original_sha256": "52e46153d211d9d6bda823fc29af848718fa7fa2ce3d6360e3ebd226fe94b8e4",
+      "parts": [
+        {
+          "path": "CI_M13F_AGG_RC1_ARTIFACTS_rc1-current-source-windows-2022_001.zip",
+          "sha256": "61bb17f3f87244c0a0d892af33f2ab19dd92d19f96542ee0767151f0c691491a",
+          "payload_sha256": "52e46153d211d9d6bda823fc29af848718fa7fa2ce3d6360e3ebd226fe94b8e4",
+          "payload_bytes": 3173
+        }
+      ],
+      "reports": {}
+    }
+  ],
+  "selected_terminal_job": null,
+  "full_run_terminal_success": true,
+  "omitted_artifacts": [],
+  "decoding": "For each artifact concatenate payload.bin from numbered containers in recorded order. These are exact original API ZIP bytes, not a regenerated archive."
+}

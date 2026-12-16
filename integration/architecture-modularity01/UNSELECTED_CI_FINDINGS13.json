@@ -1,0 +1,35 @@
+{
+  "bounded_window09": {
+    "run": 49836804973,
+    "status": "failure",
+    "selection": "NOT_SELECTED_IMPACT; not PASS",
+    "actual_failure": "Historical ancestry check to620cedde fails in checkout with fetch-depth64 before any build/model; full retained Git graph proves ancestor of both pre-unit canonical and final canonical.",
+    "commits_since_historical_base": {
+      "before_unit": 2777,
+      "final": 2802
+    },
+    "entire_window09_producer_driver_guard_workflow_files_unchanged": {
+      ".github/workflows/macro-window09.yml": "553f810b982b2f0ef4e781bdce4caff29258ad5d",
+      "app/hybrid_water/macro_window09.f90": "8dfcf01cc8b76078d07f1c0d5168c399999abe67",
+      "app/hybrid_water/macro_window09.py": "54e231ff82d3f94d40e25b10692872676940db70",
+      "src/adapter/mod_fmr_macropore_public_input08.f90": "a32e23e7ebd97cdc18c0a7be719ad2b6a085ff02",
+      "src/adapter/mod_fmr_macropore_source_window09.f90": "bcda84ffa9a95f6e68f256a93a467c57c4fdb9a3",
+      "tests/macro_window09/audit.py": "0c55a096e8d8784e006fb02d0d4c691f68309f0e",
+      "tests/macro_window09/build.py": "715f9a5ae20b854c913a1373134352abcdea0227",
+      "tests/macro_window09/clock.py": "0b48db780b0b599a98314c08041914f7d358c14e",
+      "tests/macro_window09/clock_case.f90": "c986a878c55f91bd857562abb35b1ed96b8f42b3",
+      "tests/macro_window09/package.py": "776652830cd2274e73d1fe8a47f211497b7299c1",
+      "tests/macro_window09/prepare.py": "e0db64f5d55bbe8a6a5beb98f87ec550114c54a0",
+      "tests/macro_window09/producer.py": "da41707b072ce97d63dfaaad57b227777e3966d8",
+      "tests/macro_window09/producer_cold.py": "e169e2336ec7dced613924ce3f6cf23bc2bdd167",
+      "tests/macro_window09/public.py": "657918b310d45e159b306aafbda667080b10f3b3",
+      "tests/macro_window09/source_guard.py": "255124acfb9e10b77eeab687f6872eac35854a1d",
+      "tests/macro_window09/window.py": "3780662a82c9ce67c2bfa2bdbda278fd1a95583d"
+    },
+    "source": "294fa484ca21173b79f259289604343f13840763",
+    "final": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+    "downstream_native_steps": "All skipped per original job API/logs; no new window09 science or compatibility PASS claimed.",
+    "custody": "CI_M13F_AGGREGATE_LOGS.zip; terminal receipt retains original failure.",
+    "scope": "Historical automatic guard maintenance; no physical regression found and no waiver of selected normalized13/native/annual/private/RC1 admission."
+  }
+}

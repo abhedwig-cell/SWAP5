@@ -1,3 +1,15 @@
+## Unit13 canonical closure
+
+PR2129 admits full normalized active macro seasons; PR2130 repairs the exact
+annual emission-eligibility guard. Final canonical2dfc7795026ed71a220659a8d79c18513eedaf1d
+has the exact repaired qualified candidate tree. All selected source/native/RC1,
+annual and private preservation controls pass. Complete481-day normalized science
+is actual Windows/Linux O0/O2, with actual rollback/cold/source/native/mass proof.
+See CANONICAL_ADMISSION13, FINAL_CI_CUSTODY13 and CLOSURE_ASSESSMENT13 on
+codex/architecture-normalized-macro-seasons13-evidence. The initial annual failure
+and an unselected historical shallow-ancestry CI refusal remain explicitly retained;
+neither is relabelled PASS. No release or tag.
+
 ## Unit13 normalized active macro seasons
 
 Read NORMALIZED_SEASON_STATUS13, NORMALIZED_SEASON_QUALIFICATION13,

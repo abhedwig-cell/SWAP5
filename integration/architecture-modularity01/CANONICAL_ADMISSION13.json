@@ -1,5 +1,5 @@
 {
-  "status": "EMISSION_GUARD_REPAIR_CANDIDATE_ALL_OWNING_GATES_PASS",
+  "status": "CANONICALLY_ADMITTED_NORMALIZED_COMPLETE_ACTIVE_MACRO_WATER_SEASONS",
   "base": "294fa484ca21173b79f259289604343f13840763",
   "independent_scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
   "independent_scientific_run": 49818156429,
@@ -28,7 +28,7 @@
     "CI13_RC1_QUALIFIED_RECEIPT.json"
   ],
   "all_premerge_roles_terminal": true,
-  "canonical_merge": "5173f96a05b327818d79a04eecb6e0b801e8593a",
+  "canonical_merge": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
   "exact_parents_verified": true,
   "full_tree_equals_qualified_candidate": true,
   "blocker": {
@@ -46,5 +46,47 @@
   "repair_reviews": 0,
   "repair_unresolved_threads": 0,
   "repair_scope": "Only exact emission eligibility and focused source-control helpers/docs; every production/math/native input/recipe byte unchanged.",
-  "old_failure_preserved": "CI_M13_ANNUAL_FAILED_RECEIPT.json, CI_M13_AGGREGATE_TERMINAL_RECEIPT.json"
+  "old_failure_preserved": "CI_M13_ANNUAL_FAILED_RECEIPT.json, CI_M13_AGGREGATE_TERMINAL_RECEIPT.json",
+  "initial_canonical_merge": "5173f96a05b327818d79a04eecb6e0b801e8593a",
+  "final_candidate": "823b0d70a8db52b60b9f51632ada8730632c0762",
+  "final_exact_parents_verified": true,
+  "final_full_tree_equals_repaired_qualified_candidate": true,
+  "canonical_admitted": true,
+  "postmerge": {
+    "status": "ALL_SELECTED_SUCCESS",
+    "canonical_merge": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+    "selected_success": [
+      49836809826,
+      49836804266,
+      49836797389,
+      49836797178,
+      49836728504,
+      49836775948
+    ],
+    "actual_private10_success": 49836797389,
+    "actual_private10_actor_tree": "CI_M13F_PRIVATE10_ACTOR_TREE.json",
+    "actual_annual_success": 49835590309,
+    "annual_actor": "823b0d70a8db52b60b9f51632ada8730632c0762",
+    "annual_inheritance": "Exact entire tree equality of repaired qualified candidate and final canonical; no fresh postmerge annual model claim.",
+    "shared_native_success": 49832543106,
+    "shared_native_actor": "5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a",
+    "shared_native_inheritance": "Only three exact named integration helper/doc deltas; all native source/recipe/input bytes unchanged. No fresh native rerun PASS claim.",
+    "all_aggregate_roles_terminal": true,
+    "aggregate_roles": 146,
+    "unselected_failed_roles": [
+      49836804973
+    ],
+    "unselected_failure_classification": "UNSELECTED_CI_FINDINGS13.json; historical shallow-ancestry refusal before build/model, all16 route/guard/workflow files unchanged from pre-unit canonical. Not a PASS.",
+    "terminal_custody": "CI_M13F_AGGREGATE_TERMINAL_RECEIPT.json",
+    "raw_custody": "FINAL_CI_CUSTODY13.json",
+    "zero_artifact_API_roles": [
+      "CI_M13F_CANONICAL_ARTIFACTS_RECEIPT.json",
+      "CI_M13F_FSI35_ARTIFACTS_RECEIPT.json",
+      "CI_M13F_FROSS_ARTIFACTS_RECEIPT.json"
+    ],
+    "no_new_full481_model_claim": true,
+    "remote_tag_verified": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+    "B2_unchanged": "9031001207c28010177f1f5955f2cd6692d3f35d"
+  },
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT13.md"
 }

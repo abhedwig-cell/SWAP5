@@ -1,0 +1,101 @@
+{
+  "head": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "event": "workflow_dispatch",
+  "branch": "integration/f-ci-canonical",
+  "runs": [
+    {
+      "id": 49836775948,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49836775948",
+      "jobs": [
+        {
+          "id": 153559265066,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T15:45:09Z",
+          "completed_at": "2026-12-16T15:46:25Z"
+        },
+        {
+          "id": 153559265842,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T15:45:08Z",
+          "completed_at": "2026-12-16T15:48:03Z"
+        }
+      ],
+      "original_logs_sha256": "8519f1d04cccebf75649c4f081b6933a22907be266e30578b6436108b0d50572"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CI_M13F_RC1_rc1-current-source-windows-2022_RAW.zip",
+      "sha256": "e964f3d704f0e97d6e89a293ecc53aa958ca435c0342e20fc0301d23a4bec2cc",
+      "bytes": 3173,
+      "reports": {}
+    },
+    {
+      "path": "CI_M13F_RC1_rc1-current-source-ubuntu-26.04_RAW.zip",
+      "sha256": "bec04fff5f72f0b26cbaf8daa4aff188b7392e34b19f64433084280e7ab02a98",
+      "bytes": 3152,
+      "reports": {}
+    }
+  ],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI_M13F_RC1_LOGS.zip",
+    "bytes": 41723,
+    "sha256": "38c255f445147574417c2538f69809568e48daa05c9139ba9178fbadae576ceb"
+  },
+  "artifacts_api_response": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 17018482906,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxODQ4MjkwNg==",
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 3173,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17018482906",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17018482906/zip",
+        "expired": false,
+        "digest": "sha256:e964f3d704f0e97d6e89a293ecc53aa958ca435c0342e20fc0301d23a4bec2cc",
+        "created_at": "2026-12-16T15:46:21Z",
+        "updated_at": "2026-12-16T15:46:21Z",
+        "expires_at": "2027-01-15T15:46:20Z",
+        "workflow_run": {
+          "id": 49836775948,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
+        }
+      },
+      {
+        "id": 17017134149,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxNzEzNDE0OQ==",
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 3152,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17017134149",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17017134149/zip",
+        "expired": false,
+        "digest": "sha256:bec04fff5f72f0b26cbaf8daa4aff188b7392e34b19f64433084280e7ab02a98",
+        "created_at": "2026-12-16T15:48:00Z",
+        "updated_at": "2026-12-16T15:48:00Z",
+        "expires_at": "2027-01-15T15:48:00Z",
+        "workflow_run": {
+          "id": 49836775948,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
+        }
+      }
+    ]
+  },
+  "artifact_name_filter": null,
+  "omitted_artifacts": []
+}

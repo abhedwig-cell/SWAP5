@@ -1,0 +1,77 @@
+{
+  "head": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "event": "push",
+  "branch": "integration/f-ci-canonical",
+  "runs": [
+    {
+      "id": 49836728504,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49836728504",
+      "jobs": [
+        {
+          "id": 153559052203,
+          "name": "fsi35-permanent-preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T15:44:52Z",
+          "completed_at": "2026-12-16T15:45:45Z"
+        },
+        {
+          "id": 153559055858,
+          "name": "fci58p-postimage-reconciliation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T15:44:50Z",
+          "completed_at": "2026-12-16T15:44:50Z"
+        }
+      ],
+      "original_logs_sha256": "b25ebeff151e2dcb6fd375aafc44ca95366c6f32523efc8dea2c94d225dc69e0"
+    },
+    {
+      "id": 49836728367,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49836728367",
+      "jobs": [
+        {
+          "id": 153559049990,
+          "name": "closeout",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T15:44:52Z",
+          "completed_at": "2026-12-16T15:45:25Z"
+        }
+      ],
+      "original_logs_sha256": "f90ce138fcbc3b5b2b23e9a73fe1e5d8adbf13ddc4e8bc5e7030cf6f10b270f8"
+    },
+    {
+      "id": 49836728481,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49836728481",
+      "jobs": [
+        {
+          "id": 153559049843,
+          "name": "preserve-qualified-wof43a",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T15:44:52Z",
+          "completed_at": "2026-12-16T15:45:27Z"
+        }
+      ],
+      "original_logs_sha256": "afbacf6498b6c8d65d3d405b3685119c0c4ca1494025f642d11199e9081823e0"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI_M13F_PUSH_LOGS.zip",
+    "bytes": 560457,
+    "sha256": "4208f6e5b4dd8efbb2fac83e46b3f204cb173a8612a809234404b4642fe4f147"
+  }
+}

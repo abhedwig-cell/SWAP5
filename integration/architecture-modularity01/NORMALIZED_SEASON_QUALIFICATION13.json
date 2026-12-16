@@ -1,5 +1,5 @@
 {
-  "status": "QUALIFIED_PENDING_CONTROLLED_CANONICAL_ADMISSION",
+  "status": "QUALIFIED_AND_CANONICALLY_ADMITTED_WITH_EXPLICIT_PROFILE_LIMITS",
   "contract": "NORMALIZED_SEASON_CONTRACT13.md",
   "scope": "Registered Andelst IDEV1 normalized water-only full-seasons extension; two launcher aliases of one implementation",
   "full_scientific_actor_Linux": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
@@ -1681,5 +1681,7 @@
   },
   "no_final_head_full_model_replay_claim": true,
   "no_release_or_tag": true,
-  "reachable_knots": 26
+  "reachable_knots": 26,
+  "canonical_admission": "CANONICAL_ADMISSION13.json",
+  "final_canonical": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
 }

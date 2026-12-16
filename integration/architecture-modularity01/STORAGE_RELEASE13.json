@@ -1,0 +1,111 @@
+{
+  "retained_raw": "FROZEN_RAW_GIT_CUSTODY13.json; NORMALIZED_RAW_CUSTODY13.json; actual archives/source315 already committed and pushed before release.",
+  "no_live_local_model_or_archive_consumer": true,
+  "unit13_resources_only": [
+    {
+      "args": [
+        "unprotect",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod12-macro-O0"
+      ],
+      "receipt": {
+        "unprotected": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod12-macro-O0",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "unprotect",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod12-macro-O2"
+      ],
+      "receipt": {
+        "unprotected": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod12-macro-O2",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-source-cache"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-source-cache",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-causal"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-causal",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-O0"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-O0",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-O2"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-normalized-O2",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-binding-O0"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-binding-O0",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    },
+    {
+      "args": [
+        "release",
+        "--task",
+        "01a24f5e-1454-76e1-a6bc-657eaaac74af",
+        "--path",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-binding-O2"
+      ],
+      "receipt": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod13-binding-O2",
+        "task": "01a24f5e-1454-76e1-a6bc-657eaaac74af"
+      }
+    }
+  ],
+  "broader_architecture_lifecycle": "Remains active; older unclassified resources and owned checkout are not released."
+}

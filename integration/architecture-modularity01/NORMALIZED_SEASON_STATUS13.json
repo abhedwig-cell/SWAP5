@@ -6,7 +6,7 @@
   "persisted": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "contract": "NORMALIZED_SEASON_CONTRACT13.md",
   "branch": "codex/architecture-normalized-macro-seasons13",
   "no_release_or_tag": true,
@@ -19,12 +19,12 @@
     "expected_orchestration_minutes": 90,
     "no_metadata_model_replay": true
   },
-  "next_action": "Freeze exact candidate, source/native/RC1 admission and controlled canonical merge; no release/tag.",
+  "next_action": "This normalized seasonal unit is complete; remaining broader criteria are listed in CLOSURE_ASSESSMENT13.md.",
   "actual_source_controls": {
     "tests": 25,
     "status": "PASS",
-    "seconds": 17.643,
-    "source_actor": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c"
+    "seconds": 15.136,
+    "source_actor": "5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a"
   },
   "local_small_O0_O2": "Both actual normalized two-day and alias cold, strict solver refusal/rollback/independent retry/mid-window cold, four real source-interface and eight checkpoint refusals passed.",
   "actual_bounded_O2": "Current ZERO10/CROP09-v2 (positive/zero-demand/full-drought) and PHASE11 original owner gates PASS; historical CROP09-v1 reader failed obsolete result key and is retained as a negative finding, not relabelled PASS.",
@@ -36,9 +36,7 @@
     "status": "SUCCESS"
   },
   "explicit_execution_policy": "Full-seasons opts into the already qualified original source_window_step_proposal=true and complete-day orchestration; old bounded mode remains unchanged. Newton/retry/mass controls and each20s native budget unchanged.",
-  "release_blockers_before_canonical": [
-    "Exact candidate source/native/RC1/review and canonical postmerge admission."
-  ],
+  "release_blockers_before_canonical": [],
   "O2_completed": {
     "Windows": "ACTUAL_FULL_NORMALIZED_ACTIVE_SEASONS_SOURCE_NATIVE_MASS_ROLLBACK_COLD_AUDIT_PASS",
     "Linux_job": 153492953645,
@@ -63,5 +61,15 @@
     "old_complete481_data_current_validator_readback": "PASS",
     "no_full_model_replay": true,
     "independent_binding_CI": "SUCCESS O0/O2 run49829743328"
-  }
+  },
+  "canonical_source": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "emission_guard_successor": {
+    "PR": 2130,
+    "candidate": "823b0d70a8db52b60b9f51632ada8730632c0762",
+    "focused_source_tests": 3,
+    "actual_annual_O0_O2": "SUCCESS run49835590309",
+    "actual_RC1": "SUCCESS run49835789852",
+    "scope": "Exact emission eligibility only; all native/math/input/solver/budget bytes unchanged; original failed run retained."
+  },
+  "final_canonical": "2dfc7795026ed71a220659a8d79c18513eedaf1d"
 }

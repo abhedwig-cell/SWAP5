@@ -1,8 +1,9 @@
 # Remaining end criteria after normalized seasonal science13
 
-Scientific qualification GO for the explicit normalized full-seasons extension;
-canonical admission remains a separate exact-candidate gate in
-CANONICAL_ADMISSION13.json. No complete-release claim follows from this unit.
+GO for the explicit normalized full-seasons extension, canonically admitted at
+2dfc7795026ed71a220659a8d79c18513eedaf1d through PR2129 and the exact annual
+emission-guard repair PR2130. CANONICAL_ADMISSION13 records all selected terminal
+pre/postmerge gates. No complete-release claim follows from this unit.
 
 | Criterion | Evidence and boundary |
 | --- | --- |

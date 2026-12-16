@@ -1,7 +1,9 @@
 # Qualified normalized active macro seasons13
 
 Qualified scientifically on Windows GNU16 and independent Linux GNU15, O0/O2.
-Canonical admission is separately recorded in CANONICAL_ADMISSION13.json.
+Admitted at2dfc7795026ed71a220659a8d79c18513eedaf1d through PR2129/2130;
+exact source/native/RC1 and selected postmerge controls pass. Full receipts are
+separately recorded in CANONICAL_ADMISSION13.json.
 Both --macro-v5-crop-project --full-seasons and --macro-v5-crop-phase
 --full-seasons are aliases of one common implementation, using explicit
 macro-v5-crop-season/1 input. The original bounded modes remain unchanged.
