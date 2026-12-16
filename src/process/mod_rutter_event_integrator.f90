@@ -3,7 +3,8 @@ module mod_rutter_event_integrator
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_rutter_interception_process, only: rutter_state_t, rutter_interval_input_t, &
        rutter_interval_result_t, rutter_diagnostics_t, RUTTER_OK, RUTTER_INVALID_INPUT, &
-       RUTTER_INVALID_STATE, RUTTER_INVALID_RESULT
+       RUTTER_INVALID_STATE, RUTTER_INVALID_RESULT, RUTTER_WETNESS_LEGACY, &
+       RUTTER_WETNESS_LINEAR_STORAGE, evaluate_linear_storage_interval
   implicit none
   private
   real(real64), parameter :: NIHIL = 1.0e-10_real64
@@ -27,7 +28,12 @@ contains
     result = rutter_interval_result_t()
     diagnostics = rutter_diagnostics_t()
     if (present(event_substeps)) event_substeps = 0
-    if (.not. valid_input(input)) then
+    if (input%wetness_law == RUTTER_WETNESS_LINEAR_STORAGE) then
+      call evaluate_linear_storage_interval(accepted_state,input,result,diagnostics)
+      if (present(event_substeps).and.diagnostics%result_produced) event_substeps=1
+      return
+    end if
+    if (input%wetness_law /= RUTTER_WETNESS_LEGACY .or. .not. valid_input(input)) then
       diagnostics%status = RUTTER_INVALID_INPUT
       return
     end if
