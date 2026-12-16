@@ -15,7 +15,8 @@ SOURCE_DISPATCH_ONLY = {'tests/fci/verify_fsi35_macro_gated_successor.py'}
 # remain mandatory; unchanged core CPP proof does not qualify that application.
 PUBLIC_APP_OWNERS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py',
                    'app/hybrid_water/original_typed_build.py','app/hybrid_water/private_process_state10.py',
-                   'integration/architecture-modularity01/private_owner_probe10.f90'}
+                   'integration/architecture-modularity01/private_owner_probe10.f90',
+                   'integration/architecture-modularity01/season_witness11.f90'}
 
 
 def requires_native(changed, old_workflow, new_workflow):
