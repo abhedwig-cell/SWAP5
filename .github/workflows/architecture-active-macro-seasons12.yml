@@ -1,0 +1,57 @@
+name: ARCH-MOD12 full active macro seasons
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-mod12-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-macro-seasons:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/swap-4.3.1/projects/3.macroporeflow/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual native compiler
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          gfortran --version
+      - name: Exact current source and all negative controls
+        run: |
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/macro-source12.json"
+      - name: Complete original active seasons, own cold and actual rollback
+        run: |
+          python -B integration/architecture-modularity01/qualify_macro_platform12.py --work "$RUNNER_TEMP/macro12" --opt ${{ matrix.opt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod12-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/macro-source12.json
+            ${{ runner.temp }}/macro12
+          retention-days: 30
