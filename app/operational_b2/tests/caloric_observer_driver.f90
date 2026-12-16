@@ -1,0 +1,120 @@
+program caloric_observer_contract
+ use iso_fortran_env,only:real64,real128
+ use ieee_arithmetic,only:ieee_value,ieee_quiet_nan
+ use mod_phase_energy13
+ use mod_b2_surface_phase_pool
+ use mod_operational_b2_wet_callback
+ implicit none
+ type(b2_phase_pool_parameters_t)::p
+ type(b2_phase_pool_state_t)::base
+ type(b2_phase_pool_forcing_t)::caught
+ type(operational_wet_context_t)::context
+ type(operational_wet_receipt_t)::out
+ type(phase_energy13_request_t)::r,bad
+ type(phase_energy13_result_t)::ledger
+#ifdef PREPARED
+ type(phase_energy13_material_observer_t)::observer,unprepared
+#endif
+ real(real64)::coordinate,demand,t0,t1,temperatures(5)
+ real(real128)::h,original
+ integer::i,j,status,reference_status,u
+ p%phase%available=.true.;p%phase%owner='PREPARED_NATIVE_MATERIAL_OBSERVER_CONTROL'
+ p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=58
+ p%retention=.07d0;p%pond_capacity=0;p%snow_density=200;p%ice_density=917;p%water_density=1000
+ p%snow_k=.3d0;p%ice_k=2.2d0;p%water_k=.6d0
+ call initialize_b2_pool_caloric(r,p)
+ temperatures=[-50d0,-0d0,0d0,17d0,58d0]
+ open(newunit=u,file='physical.dat',access='stream',form='unformatted',status='replace')
+#ifdef PREPARED
+ call prepare_phase_energy13_material_observer(r,observer,status)
+ if(status/=PE_OK)error stop 'valid native factory'
+ call observe_prepared_specific_enthalpy_phase_energy13(unprepared,1,0d0,.true.,h,status)
+ if(status==PE_OK)error stop 'unprepared handle'
+ bad=r;bad%properties_available=.false.
+ call prepare_phase_energy13_material_observer(bad,unprepared,status)
+ if(status==PE_OK)error stop 'invalid material factory'
+ bad=r;bad%m1(1,1)=.1d0
+ call evaluate_phase_energy13(bad,ledger)
+ if(ledger%admissible)error stop 'variable ledger native gate disappeared'
+ call prepare_phase_energy13_material_observer(bad,unprepared,status)
+ if(status==PE_OK)error stop 'invalid variable ledger factory'
+#endif
+ do i=1,3
+  do j=1,5
+   call observe_specific_enthalpy_phase_energy13(r,i,temperatures(j),.true.,original,reference_status)
+   if(reference_status/=PE_OK)error stop 'native material observation'
+#ifdef PREPARED
+   call observe_prepared_specific_enthalpy_phase_energy13(observer,i,temperatures(j),.true.,h,status)
+   if(status/=reference_status.or.h/=original)error stop 'prepared enthalpy changed'
+   write(u)h
+#else
+   write(u)original
+#endif
+  enddo
+ enddo
+#ifdef PREPARED
+ call observe_prepared_specific_enthalpy_phase_energy13(observer,0,0d0,.true.,h,status)
+ if(status==PE_OK)error stop 'bad index'
+ call observe_prepared_specific_enthalpy_phase_energy13(observer,1,58.1d0,.true.,h,status)
+ if(status==PE_OK)error stop 'bad domain'
+ call observe_prepared_specific_enthalpy_phase_energy13(observer,1,ieee_value(0d0,ieee_quiet_nan),.true.,h,status)
+ if(status==PE_OK)error stop 'nonfinite temperature'
+ call observe_prepared_specific_enthalpy_phase_energy13(observer,1,0d0,.false.,h,status)
+ if(status==PE_OK)error stop 'unknown temperature'
+#endif
+ do i=1,5
+  base=b2_phase_pool_state_t();caught=b2_phase_pool_forcing_t();demand=.01d0
+  if(i==1)then
+   base%water%liquid=.1d0;base%water%temperature=17
+  elseif(i==2)then
+   base%water%ice=.2d0;base%water%temperature=-4;base%snow_ice=.15d0
+  elseif(i==3)then
+   base%water%liquid=.1d0;base%water%ice=.1d0
+  elseif(i==4)then
+   base%water%liquid=1d-310;base%water%temperature=17;demand=1d-312
+  else
+   base%water%ice=1d-310;base%water%temperature=-2;demand=1d-312
+  endif
+  call prepare_operational_wet_context(p,base,1d0,caught,context,status)
+  if(status/=0)error stop 'wet context'
+  call select_operational_wet_mode(context,merge(2,1,i==3))
+  call seed_operational_wet_coordinate(context,coordinate,status)
+  if(status/=0)error stop 'native wet coordinate'
+  call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
+  if(.not.out%available)error stop 'native wet trial'
+  if(i>=4.and.sum(out%canopy%phase%caloric%m0(:,1))<=0)error stop 'tiny positive stock erased'
+  write(u)out%status,out%coordinate_mode,out%empty_gauge,out%target_c,out%target_ice_fraction
+  write(u)out%condensed_specific_j_kg,out%heat_j_m2,out%canopy%produced,out%canopy%status,out%canopy%allocation
+  write(u)out%canopy%liquid_throughfall,out%canopy%ice_throughfall,out%canopy%snow_ice_throughfall
+  call dump(u,out%canopy%phase)
+ enddo
+ close(u)
+ call cpu_time(t0)
+ do i=1,2000
+  call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
+  if(.not.out%available)error stop 'benchmark native phase'
+ enddo
+ call cpu_time(t1)
+ print *,'FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS',t1-t0
+contains
+ subroutine dump(u,o)
+  integer,intent(in)::u
+  type(b2_phase_pool_result_t),intent(in)::o
+  write(u)o%status,o%native_status,o%produced,o%empty_endpoint,o%candidate
+  write(u)o%runoff,o%infiltration,o%pond_liquid,o%swe,o%resistance_m2_k_w
+  write(u)o%liquid_specific_j_kg,o%vapor_specific_j_kg,o%ice_vapor_export
+  write(u)o%caloric%phase,o%caloric%cp,o%caloric%href,o%caloric%tref,o%caloric%tmin,o%caloric%tmax
+  write(u)o%caloric%properties_available,o%caloric%conduction_role,o%caloric%solid_role
+  write(u)o%caloric%phase_owner,o%caloric%conduction_owner
+  write(u)o%caloric%t0,o%caloric%t1,o%caloric%solid,o%caloric%m0,o%caloric%m1
+  write(u)o%caloric%face,o%caloric%source_in,o%caloric%source_out,o%caloric%source_t
+  write(u)o%caloric%boundary_t,o%caloric%transfer,o%caloric%conduction,o%caloric%heat
+  write(u)o%caloric%inventory_known,o%caloric%source_t_known,o%caloric%boundary_t_known
+  write(u)o%caloric%solid_known,o%caloric%conduction_known,o%caloric%heat_known,o%caloric%transfer_known
+  write(u)o%ledger%status,o%ledger%evaluated,o%ledger%admissible
+  write(u)o%ledger%phase_equilibrium_qualified,o%ledger%whole_swap_energy_qualified
+  write(u)o%ledger%mass_residual,o%ledger%phase_column,o%ledger%energy_residual
+  write(u)o%ledger%u0,o%ledger%u1,o%ledger%phase_energy_face,o%ledger%net_energy
+  write(u)o%ledger%water_column,o%ledger%dry_gas_column,o%ledger%energy_column
+ end subroutine
+end program
