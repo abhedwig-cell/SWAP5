@@ -1,5 +1,8 @@
 name: ARCH-MOD12 full active macro seasons
 on:
+  push:
+    branches: [codex/architecture-active-macro-seasons12]
+    paths: ['.github/workflows/architecture-active-macro-seasons12.yml']
   workflow_dispatch:
 permissions:
   contents: read

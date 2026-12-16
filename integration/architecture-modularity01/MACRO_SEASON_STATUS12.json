@@ -2,7 +2,7 @@
   "work_unit": "ARCH-MOD12 full active macro water seasons",
   "baseline": "beac63c43d9eb4399a36611af2f9ab453190562c",
   "predecessor_evidence": "163e7eec0b21c9aa6a6d1f97ee564b793b9bf609",
-  "implemented": false,
+  "implemented": true,
   "persisted": true,
   "tested": false,
   "qualified": false,
@@ -10,5 +10,20 @@
   "branch": "codex/architecture-active-macro-seasons12",
   "no_release_or_tag": true,
   "next_action": "Fresh normal public O0/O2 build/full481day and independent all-day native/component audits; causal refusal/rollback/independent retry and selected full cold continuations",
-  "contract": "MACRO_SEASON_CONTRACT12.md"
+  "contract": "MACRO_SEASON_CONTRACT12.md",
+  "tested_local_subset": {
+    "normal_O0_O2_build": true,
+    "actual_original_prefix": "Ongoing; actual full day native images compared to original Windows baseline on all completed days, no full PASS yet",
+    "real_day1_refusal_full_rollback_direct_retry_cold": "PASS O0/O2",
+    "first_late_day116_O2": "PASS"
+  },
+  "test_selection": {
+    "changed_dependency": "Qualification only; no production app/src/tools/input/physics changes since canonical M9. Every existing complete native day stays20s.",
+    "actual_compiled_source": "8cfb0903893 (build start), host-source pin retained in each APPLICATION; source-only changes later in owning tests/metadata",
+    "new_workflow_seal": "f7ca0283f7a785c43db9179770cc178df77ccd6d",
+    "local_expected_cost": "Observed first active native days O0 mean about7.5s, O2 about2.8s; complete original481day route remains in progress under original per-day cap.",
+    "integrated_selection": "One persisted independent Linux O0/O2 full481/cold/rollback matrix after successful local native construction, real focused refusal/retry/cold and exact19 source controls. Overlap long unchanged local full seasons with independent necessary host qualification; no duplicated local trajectories.",
+    "inherited_core": "Accepted canonical native187 under exact unchanged scientific closure; no fresh core PASS claim",
+    "preexisting_full_reference": "bf901fc5... actual original complete windows native source/flags/compiler receipts;12 compiled source bodies differ, therefore no whole-period inheritance from a superficial HEAD match"
+  }
 }
