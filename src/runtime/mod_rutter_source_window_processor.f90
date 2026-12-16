@@ -54,6 +54,8 @@ module mod_rutter_source_window_processor
     real(real64) :: candidate_canopy_storage = 0.0_real64
     type(interception_trial_t) :: source_progress_trial
     type(rutter_window_parameters_t) :: parameters
+  contains
+    procedure, public :: gross_rain_amount => trial_gross_rain_amount
   end type
 
   type, public :: rutter_source_restart_t
@@ -67,6 +69,12 @@ module mod_rutter_source_window_processor
   public :: accept_rutter_source_trial, export_rutter_source_restart, restore_rutter_source_restart
 
 contains
+
+  ! Read-only receipt for coupling sensible rain heat to the exact water amount.
+  pure real(real64) function trial_gross_rain_amount(self)
+    class(rutter_source_trial_t),intent(in)::self
+    trial_gross_rain_amount=self%source_progress_trial%apportioned_amount()
+  end function
 
   ! Source MOD_cropdevelopment read_interception task2/3: falling leaves or
   ! harvest can reduce SICCAP below SICACT. SICCAPLOSS is exported as EIC by
