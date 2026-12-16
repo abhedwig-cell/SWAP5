@@ -15,6 +15,11 @@ class Scope(unittest.TestCase):
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 
+    def test_full_active_macro_workflow_cannot_be_replaced(self):
+        self.now['.github/workflows/architecture-active-macro-seasons12.yml'] = s.entry(b'skipped full active macro seasons')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
     def test_reference_tree_mapping_is_not_shared(self):
         left, right = s.tree(self.head), s.tree(self.head)
         path = 'src/legacy/b1_10_port/headcalc.f90'

@@ -18,6 +18,8 @@ PRIVATE10_IMPLEMENTATION = '3ee442a26a04b5c9b78301de75981d56a8e705fc'
 PRIVATE10_NEW = {'app/hybrid_water/private_process_state10.py', '.github/workflows/architecture-private-process10.yml'}
 SEASON11_IMPLEMENTATION = '4c75d0faa8bdb7e18b0607f6dfe22442ce548467'
 SEASON11_NEW = {'.github/workflows/architecture-crop-heat-seasons11.yml'}
+MACRO12_IMPLEMENTATION = 'f7ca0283f7a785c43db9179770cc178df77ccd6d'
+MACRO12_NEW = {'.github/workflows/architecture-active-macro-seasons12.yml'}
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -146,6 +148,7 @@ def headcalc_characteristics(body):
 
 def validate(now, read):
     # Recover the exact admitted10 host before the existing closed owner chain.
+    macro12=tree(MACRO12_IMPLEMENTATION)
     season11=tree(SEASON11_IMPLEMENTATION)
     inverse11=json.loads(read(PREFIX+'SEASON_RUNTIME_INVERSE11.json'))
     assert inverse11['implementation']==SEASON11_IMPLEMENTATION
@@ -236,6 +239,9 @@ def validate(now, read):
         else:
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
+        if path in MACRO12_NEW:
+            assert now[path]==macro12[path]==entry(read(path)),('Changed full active macro qualification recipe',path)
+            continue
         if path in SEASON11_NEW:
             assert now[path]==season11[path]==entry(read(path)),('Changed season qualification recipe',path)
             continue
