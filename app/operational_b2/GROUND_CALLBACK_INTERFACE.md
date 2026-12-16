@@ -65,3 +65,16 @@ Neither receipt is altered. Positive equal-receipt controls and natively
 admissible cancelling gross mass/heat replacements verify that equal NET
 residuals cannot hide different physical operators. Mixed frost born at zero
 from deposition, without old stock or rain, is also covered at O0/O2.
+
+At a warm empty endpoint the native pool can emit a represented liquid
+remainder through its `runoff` port when the requested infiltration and the
+native grouped source sum differ by rounding. In this APP composition both
+native ports feed the same INTERNAL native top boundary. The adapter retains
+`drain_mm=infiltration+runoff`, exactly zero final phase/Pond stocks, and full
+native E13 admission. It must not reject, erase or relabel that internal amount
+as exterior runoff. This repaired the actual pure-T refusal at native
+clock1604592.000022321s, whose native receipt was already admissible with
+runoff5.5511151231257827e-17mm and zero end stocks. The old and corrected
+providers' native infiltration/runoff and E13 values remain word-exact in the
+focused O0/O2 64-stream control; two previously refused valid cases now pass.
+This is a provider correction, not a phase tolerance change or full-run claim.
