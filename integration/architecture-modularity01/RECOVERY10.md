@@ -1,5 +1,15 @@
 # Resume ARCH-MOD10 private crop/root/temperature ownership
 
+FINAL AUDIT CONTINUATION: PRIVATE_PROCESS10_RAW and the prior CI/local rows
+retain the pre-admission byte-exact prototype. A final audit now makes inactive
+original owner storage explicitly defined before original Initialize, preserving
+all original explicit defaults. The new optional profile refuses active soil-N
+and non-Feddes root physics rather than storing an undefined legacy lookup tail.
+Rebuild/requalify the affected owner/application routes on O0/O2, update the exact
+source inverse, then complete draft PR/CI/review/canonical admission. Do not merge
+the previously tested producer until this postimage is qualified. Earlier source
+refs and qualification roles below remain historical, not the new postimage.
+
 One owned checkout remains architecture-closure02/SWAP5. Current branch is
 codex/architecture-private-process10. Canonical baseline is
 afec0682814f98765be2829ad913b74d9bab4b30 (PR2125). No release or tag is authorized.

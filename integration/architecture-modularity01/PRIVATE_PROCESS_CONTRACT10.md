@@ -29,3 +29,12 @@ qualification.
 
 Affected invariants: 2,3,4,5,7,8,21,23,27,30. Ownership and transactional state are
 strengthened; no physical option or solver acceptance policy is changed.
+
+Final source audit: the conservative whole-owner image includes inactive static
+storage. Define that storage explicitly once, before the original model
+initialization, retaining every explicit original initializer. Do not rely on
+implicit compiler/BSS zero bytes or serialize an undefined legacy microscopic
+lookup tail. The executable state profile is scoped to the qualified Feddes
+water/crop/heat domain; active soil-N and unqualified microscopic lookup domains
+are refused by this new optional policy. Generic heap representation is tested
+separately as storage, without admitting another physical root configuration.

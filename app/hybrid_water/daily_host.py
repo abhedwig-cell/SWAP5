@@ -144,9 +144,10 @@ def verify_source(distribution):
 
 def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None, typed_reuse_record=None, private_state_policy=None):
     if private_state_policy is not None:
-        from private_process_state10 import POLICY
+        from private_process_state10 import POLICY,require_project as require_private_project
         if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:
             raise ValueError('Private process policy requires explicit nonmacro native application')
+        require_private_project(project)
     if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')
     if hydraulic_interface is not None:
         from original_typed_build import require_project as require_typed_original_project

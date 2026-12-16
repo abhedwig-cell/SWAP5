@@ -10,6 +10,24 @@ import re
 from pathlib import Path
 
 POLICY = 'original-private-crop-root-heat-v1'
+
+
+def require_project(project):
+    # This profile qualifies original water/crop/heat ownership. Active soil-N
+    # has additional owners. Uncorrected microscopic lookup arrays have an
+    # undefined legacy dry-end/tail and are not an admissible native payload.
+    if not project.input_directory or not project.original_output or project.macro:
+        raise ValueError('Private owner policy requires explicit original-output nonmacro input')
+    from experimental_project import crop_entries
+    root=Path(project.input_directory);control=(root/'swap.swp').read_text(encoding='cp1252')
+    nutrient=re.findall(r'(?mi)^\s*SWCROPSNM\s*=\s*(\d+)\b',control)
+    if nutrient and (len(nutrient)!=1 or int(nutrient[0])!=0):
+        raise ValueError('Private water/crop/heat policy does not admit active soil-N owners')
+    for name,_ in crop_entries(control):
+        text=(root/(name+'.crp')).read_text(encoding='cp1252')
+        drought=re.findall(r'(?mi)^\s*SWDROUGHT\s*=\s*(\d+)\b',text)
+        if len(drought)!=1 or int(drought[0])!=1:
+            raise ValueError('Private owner profile requires the qualified original Feddes root domain')
 OWNERS = (
     ('interface_plant', 'plant_interface'),
     ('variables', 'MOD_re_global'),
@@ -100,8 +118,9 @@ def declarations(s):
             rank = len(split_items(dimensions)) if dimensions else 0
             alloc = bool(re.search(r'\ballocatable\b', left, re.I))
             clean = re.sub(r',\s*save\b', '', left, flags=re.I).strip()
+            initializer=item.split('=',1)[1].strip() if '=' in item else None
             fields.append(dict(name=name, declaration=clean + ' :: ' + value,
-                               allocatable=alloc, rank=rank))
+                               allocatable=alloc, rank=rank,initializer=initializer))
     return fields
 
 
@@ -188,10 +207,35 @@ def copy_fields(fields, destination, origin):
     return '\n'.join(result)
 
 
-def codec(fields, module):
+def initialization(fields, types, prefix=''):
+    result=[]
+    for f in fields:
+        n=prefix+f['name'];decl=f['declaration']
+        if f['allocatable']:
+            result.append(f'if(allocated({n}))deallocate({n})')
+            continue
+        derived=re.match(r'type\s*\(\s*(\w+)\s*\)',decl,re.I)
+        if derived:
+            result.extend(initialization(types[derived[1].lower()],types,n+'%'))
+            continue
+        value=f.get('initializer')
+        if value is None:
+            kind=re.match(r'(real|integer|logical|character)\b',decl,re.I)
+            if not kind:raise ValueError('Unclassified original initialization '+decl)
+            value={'real':'0d0','integer':'0','logical':'.false.','character':"''"}[kind[1].lower()]
+        result.append(n+'='+value)
+    return result
+
+
+def original_types(source):
+    return {m[1].lower():declarations(m[2]) for m in re.finditer(
+        r'(?ims)^\s*type\s+(\w+)\s*\n(.*?)^\s*end\s*type\s+\1\b',source)}
+
+
+def codec(fields, module, types):
     prefix = 'hps_' + module.lower()
     decl = '\n'.join('  '+f['declaration'] for f in fields)
-    header = f'''\n  public :: {prefix}_capture,{prefix}_rollback,{prefix}_write,{prefix}_read,{prefix}_apply
+    header = f'''\n  public :: {prefix}_capture,{prefix}_rollback,{prefix}_write,{prefix}_read,{prefix}_apply,{prefix}_initialize
   type :: hps_state_t
 {decl}
   end type
@@ -219,7 +263,11 @@ def codec(fields, module):
             writing.append(f'write(unit){n}')
             reading += [f'read(unit,iostat=ios){target}','if(ios/=0)return']
     clear_pending='\n'.join('if(allocated(hps_pending%'+f['name']+'))deallocate(hps_pending%'+f['name']+')' for f in fields if f['allocatable'])
+    zeros='\n'.join(initialization(fields,types))
     body=f'''
+subroutine {prefix}_initialize()
+{zeros}
+end subroutine
 subroutine {prefix}_capture()
 {capture}
 hps_has_origin=.true.
@@ -277,7 +325,7 @@ def transform(source, module, filename):
     owner,promoted,records=promote(owner,module,filename)
     fields=original+[r['field'] for r in records]
     assert len({f['name'].lower() for f in fields})==len(fields)
-    header,body=codec(fields,module)
+    header,body=codec(fields,module,original_types(owner))
     if module=='MOD_cropdevelopment':
         header+='\n logical,save::hps_crop_restored=.false.\n public::hps_crop_mark_restored\n'
         body+='\nsubroutine hps_crop_mark_restored()\nhps_crop_restored=.true.\nend subroutine\n'
@@ -324,7 +372,7 @@ def apply_build(output, selected, patched):
             # For these sources the only original persistent local is the warning;
             # shared blanket SAVE helpers are transformed by the same routine.
             current,_,_=promote(current,module,filename)
-            header,body=codec(row['fields'],module)
+            header,body=codec(row['fields'],module,original_types(original))
             if module=='MOD_cropdevelopment':
                 # The same two ownership edits as transform(), while retaining
                 # the existing interception management correction literally.
@@ -353,7 +401,7 @@ def apply_build(output, selected, patched):
         inventory.append(row)
         if filename in patched:patched.remove(filename)
     schema=hashlib.sha256(json.dumps(inventory,sort_keys=True).encode()).hexdigest()
-    imports='\n'.join('use '+m+',only:'+','.join('hps_'+m.lower()+'_'+a for a in ('capture','rollback','write','read','apply')) for _,m in OWNERS)
+    imports='\n'.join('use '+m+',only:'+','.join('hps_'+m.lower()+'_'+a for a in ('capture','rollback','write','read','apply','initialize')) for _,m in OWNERS)
     calls=lambda action:'\n'.join('call hps_'+m.lower()+'_'+action+'()' for _,m in OWNERS)
     writes='\n'.join('call hps_'+m.lower()+'_write(unit)' for _,m in OWNERS)
     reads='\n'.join('call hps_'+m.lower()+'_read(unit,ok)\nif(.not.ok)return' for _,m in OWNERS)
@@ -362,17 +410,25 @@ def apply_build(output, selected, patched):
 use MOD_cropdevelopment,only:hps_crop_mark_restored
 implicit none
 private
-public::private_capture,private_rollback,private_write,private_read,private_apply
-logical,save::staged=.false.
+public::private_capture,private_rollback,private_write,private_read,private_apply,private_initialize
+logical,save::staged=.false.,storage_initialized=.false.
 contains
+subroutine private_initialize()
+if(storage_initialized)return
+{calls('initialize')}
+storage_initialized=.true.
+end subroutine
 subroutine private_capture()
+if(.not.storage_initialized)error stop 'Private owner storage was not initialized'
 {calls('capture')}
 end subroutine
 subroutine private_rollback()
+if(.not.storage_initialized)error stop 'Private owner storage was not initialized'
 {calls('rollback')}
 end subroutine
 subroutine private_write(unit)
 integer,intent(in)::unit
+if(.not.storage_initialized)error stop 'Private owner storage was not initialized'
 write(unit)'S5PVT010','{schema}'
 {writes}
 write(unit)'S5PVEND1'
@@ -384,6 +440,7 @@ integer::ios
 character(8)::magic
 character(64)::schema
 staged=.false.;ok=.false.
+if(.not.storage_initialized)error stop 'Private owner storage was not initialized'
 read(unit,iostat=ios)magic,schema
 if(ios/=0)return
 if(magic/='S5PVT010'.or.schema/='{schema}')return
@@ -394,6 +451,7 @@ staged=ok
 end subroutine
 subroutine private_apply(cold)
 logical,intent(in),optional::cold
+if(.not.storage_initialized)error stop 'Private owner storage was not initialized'
 if(.not.staged)error stop 'Private process restore has no complete staged image'
 {calls('apply')}
 if(present(cold))then
@@ -428,7 +486,8 @@ def native_adapter(output):
     source=source[:m.start()]+body+source[m.end():];path.write_text(source,encoding='cp1252')
     path=output/'swap.f90';source=path.read_text(encoding='cp1252')
     source=replace(source,'use MOD_wofost,only:hybrid_apply_wofost',
-                   'use private_process_state10,only:private_apply\nuse MOD_wofost,only:hybrid_apply_wofost')
+                   'use private_process_state10,only:private_apply,private_initialize\nuse MOD_wofost,only:hybrid_apply_wofost')
+    source=replace(source,'if (iTask == 1) then','if (iTask == 1) then\n   call private_initialize()')
     # Crop/root/heat continuation is required by the day's weather/ET owner.
     # Restore before Meteo(2), then let croprotation perform its real daily
     # transition without reinitializing a completely restored active crop.
