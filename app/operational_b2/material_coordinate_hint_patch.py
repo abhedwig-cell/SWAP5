@@ -22,11 +22,23 @@ def patch_shared(path):
              '  logical::operational_constitutive_probes=.false.\n'
              '  logical::operational_material_coordinate_hint=.false.\n')
     s = once(s, '  logical::point_only\n', '  logical::point_only,encoded_material_hint\n')
+    s = once(s, '  type(b2_surface_request_t)::ground_request\n',
+             '  type(b2_surface_request_t)::ground_request,unencoded_request\n')
     # Explicit hints require selected CURRENT charts; mode0 guesses cannot be
     # interpreted across subsequent automatic chart changes.
     start = s.index(' recursive subroutine trial_b2_shared_surface(')
     at = s.index('  point_only=.false.\n', start)
-    s = s[:at] + '''  encoded_material_hint=r%operational_material_coordinate_hint.and.present(initial_guess)
+    s = s[:at] + '''  if(r%operational_material_coordinate_hint.and..not.present(initial_guess))then
+   ! An ordinary call must not label its later internal restart guesses as
+   ! externally encoded coordinates. Enter the complete legacy route once.
+   unencoded_request=r;unencoded_request%operational_material_coordinate_hint=.false.
+   call trial_b2_shared_surface(unencoded_request,y,reference_prescribed_newton,diagnostics_unit, &
+    frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch, &
+    air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry, &
+    opposite_dry_branch_retry,saturated_regime_retry,operational_point_certificate)
+   return
+  endif
+  encoded_material_hint=r%operational_material_coordinate_hint.and.present(initial_guess)
   if(encoded_material_hint)then
    if(.not.all(ieee_is_finite(initial_guess)))return
    if(.not.allocated(r%operational_wet_context).and..not.allocated(r%operational_ground_context))return
@@ -70,6 +82,15 @@ def patch_shared(path):
                         '   call trial_b2_shared_surface(fallback_request,y,diagnostics_unit=diagnostics_unit)')
     s = s[:begin] + body + s[end:]
     s = once(s, '\nend module\n', '\n' + PACK + '\nend module\n')
+    path.write_text(s, newline='\n')
+
+
+def patch_ground(path):
+    """The discarded scalar SEARCH has no current operational chart owner."""
+    path = Path(path); s = path.read_text()
+    s = once(s, '   scalar_request%operational_constitutive_probes=.false.\n',
+             '   scalar_request%operational_constitutive_probes=.false.\n'
+             '   scalar_request%operational_material_coordinate_hint=.false.\n')
     path.write_text(s, newline='\n')
 
 
