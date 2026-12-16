@@ -27,7 +27,7 @@ contains
  integer,intent(in)::window
  character(40)::name
  if(window<=0)return
- if(window==1)then
+ if(observation_unit==0)then
   open(newunit=observation_unit,file='season-observations.bin',status='new',access='stream',form='unformatted')
   write(observation_unit)numnod,z(:numnod)
  end if

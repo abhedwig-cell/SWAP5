@@ -19,14 +19,18 @@ H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('provider','bundle','case','output'):p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--first',type=int,default=0)
+    p.add_argument('--last',type=int,default=1827)
+    p.add_argument('--origin',type=Path)
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
     from experimental_project import load
     import daily_host as host
     project=load(a.case,original_output=True);meta,_=validate_bundle(a.bundle,a.provider,project)
+    assert 0<=a.first<a.last<=1827 and (a.first==0)==(a.origin is None)
     report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
-                BUILD_sha256=H(a.bundle/'BUILD.json'),events=[],scope='Continuous unchanged original worker physics; no second public water solve or whole1827 CLI speed claim')
+                BUILD_sha256=H(a.bundle/'BUILD.json'),first=a.first,last=a.last,events=[],scope='Unchanged original worker physics over declared interval; no second public water solve or whole1827 CLI speed claim')
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     def command(label,argv):
         q=subprocess.run(list(map(str,argv)),cwd=out,capture_output=True,timeout=60)
@@ -52,11 +56,15 @@ def main():
         executable=out/'season_witness.exe'
         command('link',['gfortran','-o',executable,*objects,out/'season_witness11.o',a.provider/'build/ttutil-obj/libttutil.a'])
         run=out/'actual'
-        host.prepare_column(a.case,run,host.ColumnStart('original',0,None,None),True,True,project)
+        origin=None;origin_receipt=None
+        if a.origin is not None:
+            origin=out/'verified-origin';origin_receipt=host.verify_checkpoint(a.origin,a.first,meta['binding'],origin)
+            report['origin_sha256']=H(a.origin)
+        host.prepare_column(a.case,run,host.ColumnStart('original',a.first,origin,origin_receipt),True,True,project)
         cuts={366,731,1096,1461,1827}
         # Same day commands as the public adapter. Only annual snapshots ask
         # the existing original checkpoint owner to write its native state.
-        text=''.join(f'{d} {project.start_clock+d if d in cuts else -1}\n' for d in range(1,1828))+'0 -1\n'
+        text=''.join(f'{d} {project.start_clock+d if d in cuts else -1}\n' for d in range(a.first+1,a.last+1))+'0 -1\n'
         (out/'stdin.txt').write_text(text);tick=time.monotonic()
         with (out/'native.stdout').open('wb') as stdout,(out/'native.stderr').open('wb') as stderr:
             q=subprocess.run([str(executable)],cwd=run,input=text.encode(),stdout=stdout,stderr=stderr,timeout=20)
@@ -65,18 +73,19 @@ def main():
         body=(run/'season-observations.bin').read_bytes();nodes=struct.unpack_from('<i',body)[0]
         assert nodes==project.nodes and sys.byteorder=='little'
         grid=list(struct.unpack_from('<'+str(nodes)+'d',body,4));offset=4+8*nodes
-        layout=struct.Struct('<6i'+str(7+nodes)+'d');assert len(body)==offset+1827*layout.size
+        count=a.last-a.first
+        layout=struct.Struct('<6i'+str(7+nodes)+'d');assert len(body)==offset+count*layout.size
         rows={}
-        for i in range(1827):
+        for i in range(count):
             v=layout.unpack_from(body,offset+i*layout.size);d,doy,crop,cohorts,emerged,harvest=v[:6];values=list(v[6:13]);t=list(v[13:])
             assert all(map(math.isfinite,values+t))
             rows[d]=dict(day=d,day_of_year=doy,crop=crop,cohorts=cohorts,emerged=bool(emerged),harvest=bool(harvest),lai=values[0],root_depth_cm=values[1],dvs=values[2],live_leaf=values[3],live_root=values[4],live_stem=values[5],storage=values[6],temperature_C=t)
-        assert set(rows)==set(range(1,1828)) and len(grid)==project.nodes
-        assert {v['crop'] for v in rows.values()}=={1,2,3,4,5}
+        assert set(rows)==set(range(a.first+1,a.last+1)) and len(grid)==project.nodes
+        if a.first==0 and a.last==1827:assert {v['crop'] for v in rows.values()}=={1,2,3,4,5}
         for v in rows.values():assert len(v['temperature_C'])==project.nodes
         (out/'SEASON_ROWS.json').write_text(json.dumps(dict(grid_cm=grid,rows=list(rows.values())),indent=2)+'\n')
-        report.update(status='ACTUAL_CONTINUOUS_NATIVE_FIVE_SEASON_WITNESS_PASS',days=len(rows),years=5,nodes=project.nodes,
-                      annual_native={str(d):{n:H(run/f'witness-day-{d}.{ext}') for n,ext in [('result.end','end'),('macro.bin','bin')]} for d in sorted(cuts)})
+        report.update(status='ACTUAL_NATIVE_SEASON_INTERVAL_WITNESS_PASS',days=len(rows),nodes=project.nodes,
+                      annual_native={str(d):{n:H(run/f'witness-day-{d}.{ext}') for n,ext in [('result.end','end'),('macro.bin','bin')]} for d in sorted(cuts) if a.first<d<=a.last})
     except Exception as error:
         report.update(status='ACTUAL_FAILURE_RETAINED',error=repr(error),traceback=traceback.format_exc());raise
     finally:save()
