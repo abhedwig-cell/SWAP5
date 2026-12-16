@@ -14,19 +14,23 @@ def main():
     p.add_argument('--dependency-root', type=Path, required=True)
     p.add_argument('--reference', type=Path, required=True)
     p.add_argument('--source-ref', default='4d4d37236f7')
+    p.add_argument('--candidate-ref')
     a = p.parse_args()
     build = load('native_build', ROOT / 'app/b2_native/build.py')
     runner = load('seasonal_run', ROOT / 'tests/b2-native/seasonal_run.py')
-    paths, _ = build.sources('app/b2_native/seasonal_probe.f90')
+    paths, imports = build.sources('app/b2_native/seasonal_probe.f90')
     runtime = 'src/runtime/mod_b2_seasonal_coupled_interval.f90'
     probe = 'app/b2_native/seasonal_probe.f90'
-    frozen_runtime = (ROOT / runtime).read_bytes()
+    frozen_runtime = (subprocess.check_output(['git', 'show', a.candidate_ref + ':' + runtime], cwd=ROOT)
+                      if a.candidate_ref else (ROOT / runtime).read_bytes())
     overrides = {}
     for path in paths:
         key = path.relative_to(ROOT).as_posix()
         donor = a.dependency_root / key
         if key != runtime and donor.is_file():
             overrides[key] = donor.read_bytes()
+        elif key != runtime:
+            overrides[key] = path.read_bytes()
     def git_bytes(key):
         return subprocess.check_output(['git', 'show', a.source_ref + ':' + key], cwd=ROOT)
     overrides[probe] = git_bytes(probe)
@@ -38,7 +42,8 @@ def main():
         for label, item in cases.items():
             args = item['argv'][1:]
             rows[label][mode] = runner.run(a.output.resolve(), a.opt, float(args[0]),
-                                           native_args=args, source_overrides=selected)
+                                           native_args=args, source_overrides=selected,
+                                           source_closure=(paths, imports))
     for label, pair in rows.items():
         before, after = pair['before'], pair['after']
         def words(value):
@@ -52,7 +57,7 @@ def main():
     target = a.output / ('pre_pool_preservation_' + str(time.time_ns()) + '.json')
     target.write_text(json.dumps({'status': 'PASS_SCIENTIFIC_WORD_EXACT',
         'qualification': 'EXPERIMENTAL_NOT_QUALIFIED', 'opt': a.opt,
-        'reference_source': a.source_ref, 'cases': rows}, indent=2))
+        'reference_source': a.source_ref, 'candidate_source': a.candidate_ref, 'cases': rows}, indent=2))
     print(target)
 
 

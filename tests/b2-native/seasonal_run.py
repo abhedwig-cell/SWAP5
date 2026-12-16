@@ -16,11 +16,11 @@ def verified_existing_executable(out,exe,image,hashes,archive_sha,compiler_sha):
       r.get('source_archive_sha256')==archive_sha and r.get('compiler_sha256')==compiler_sha and
       r.get('exe_sha256')==actual):return path
  raise RuntimeError('Unverified existing executable: preserve it and use a fresh allocated build directory')
-def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120,source_overrides=None):
+def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120,source_overrides=None,source_closure=None):
  out.mkdir(parents=True,exist_ok=True);runner_sha=sha(__file__)
  spec=importlib.util.spec_from_file_location('native_build',ROOT/'app/b2_native/build.py')
  b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
- paths,imports=b.sources(entrypoint)
+ paths,imports=b.sources(entrypoint) if source_closure is None else source_closure
  blobs={str(p.relative_to(ROOT)):p.read_bytes() for p in paths}
  overrides={str(Path(k)):v for k,v in (source_overrides or {}).items()}
  if not set(overrides)<=set(blobs) or any(not isinstance(v,bytes) for v in overrides.values()):raise ValueError('Invalid immutable native source override')
