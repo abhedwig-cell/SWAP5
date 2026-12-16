@@ -1,0 +1,27 @@
+# Numerical phase probes — not physical admission
+
+`probe_phase_patch.py` acts only on owned frozen native copies after the
+caloric/material-context patches. It factors the existing PW31 constitutive
+candidate calculation once. Original full APIs call that same calculation and
+retain their original complete E13 trajectory evaluation.
+
+`pure_water31_probe_t` and `b2_phase_pool_probe_t` are separate numerical types.
+They contain no `produced` or physical-ledger member and use unique nonzero
+candidate status codes. The native pool's one common body retains its material,
+supply, phase, tracer, drainage and temperature arithmetic; its numerical branch
+uses prepared material properties and skips trajectory allocations/checks.
+This branch can return a numerical candidate that the full E13 gate rejects.
+That distinction is intentional and explicitly tested.
+
+These APIs are currently component primitives, not an enabled operational
+route. A future numerical root must be reevaluated through the complete current
+native callbacks at the same physical point, including gross ports, native
+root, water, heat and composed phase certificates. Only that full bundle may be
+returned as physical output. Any failed probe/certificate must fall back to the
+original full solver. Probe objects must never be copied into physical result
+objects or given a fabricated produced flag.
+
+O0/O2 tests preserve original complete native receipt words within each build
+and compare numerical/full candidate words for warm/cold/mixed and positive
+`1e-310` states. Native zero-sign differences across optimizations are retained.
+The bounded primitive timing is not a full1035 or full8479 performance claim.

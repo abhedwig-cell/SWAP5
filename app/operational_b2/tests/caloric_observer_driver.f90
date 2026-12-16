@@ -7,6 +7,7 @@ program caloric_observer_contract
  use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy,decode_b2_condensate_coordinate
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
+ use mod_pure_water_phase31
  implicit none
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::base
@@ -17,6 +18,16 @@ program caloric_observer_contract
  type(phase_energy13_result_t)::ledger
 #ifdef PREPARED
  type(phase_energy13_material_observer_t)::observer,unprepared
+#endif
+#ifdef PROBE_PHASE
+ type(b2_phase_pool_probe_t)::pool_probe
+ type(b2_phase_pool_result_t)::full_pool
+ type(pure_water31_probe_t)::water_probe
+ type(pure_water31_result_t)::full_water
+ type(pure_water31_state_t)::large_water
+ type(b2_phase_pool_parameters_t)::pool_p
+ type(b2_phase_pool_forcing_t)::pool_f
+ integer::uf,up
 #endif
 #ifdef MATERIAL_CONTEXT
  type(b2_pool_material_context_t)::material,missing_material
@@ -62,6 +73,15 @@ program caloric_observer_contract
 #endif
  temperatures=[-50d0,-0d0,0d0,17d0,58d0]
  open(newunit=u,file='physical.dat',access='stream',form='unformatted',status='replace')
+#ifdef PROBE_PHASE
+ open(newunit=uf,file='full_candidate.dat',access='stream',form='unformatted',status='replace')
+ open(newunit=up,file='probe_candidate.dat',access='stream',form='unformatted',status='replace')
+ large_water=pure_water31_state_t(1d14,0d0,17d0)
+ call trial_pure_water31(p%phase,large_water,1d0,.true.,full_water)
+ call probe_pure_water31(p%phase,large_water,1d0,.true.,water_probe)
+ if(full_water%candidate_available.or..not.water_probe%numerical_available)error stop 'probe/full variable E13 distinction'
+ if(water_probe%status/=PW31_NUMERICAL_CANDIDATE)error stop 'numerical status is not distinct'
+#endif
 #ifdef PREPARED
  call prepare_phase_energy13_material_observer(r,observer,status)
  if(status/=PE_OK)error stop 'valid native factory'
@@ -162,6 +182,21 @@ program caloric_observer_contract
   if(status/=0)error stop 'native wet coordinate'
   call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
   if(.not.out%available)error stop 'native wet trial'
+#ifdef PROBE_PHASE
+  pool_p=p;pool_p%retention=0;pool_p%pond_capacity=huge(1d0)/100
+  pool_f=caught;pool_f%vapor_donor_c=5
+  pool_f%vapor_export=out%canopy%allocation%wet_vapor_mm;pool_f%heat_j_m2=out%heat_j_m2
+  call trial_b2_surface_phase_pool_prepared(pool_p,base,pool_f,full_pool,material)
+  call probe_b2_surface_phase_pool(pool_p,base,pool_f,material,pool_probe)
+  if(.not.full_pool%produced.or..not.pool_probe%numerical_available)error stop 'probe/native candidate'
+  if(pool_probe%status/=B2_POOL_NUMERICAL_CANDIDATE)error stop 'pool numerical status is not distinct'
+  write(uf)full_pool%candidate,full_pool%empty_endpoint,full_pool%runoff,full_pool%infiltration, &
+   full_pool%pond_liquid,full_pool%swe,full_pool%resistance_m2_k_w, &
+   full_pool%liquid_specific_j_kg,full_pool%vapor_specific_j_kg,full_pool%ice_vapor_export
+  write(up)pool_probe%candidate,pool_probe%empty_endpoint,pool_probe%runoff,pool_probe%infiltration, &
+   pool_probe%pond_liquid,pool_probe%swe,pool_probe%resistance_m2_k_w, &
+   pool_probe%liquid_specific_j_kg,pool_probe%vapor_specific_j_kg,pool_probe%ice_vapor_export
+#endif
   if(i>=4.and.sum(out%canopy%phase%caloric%m0(:,1))<=0)error stop 'tiny positive stock erased'
   write(u)out%status,out%coordinate_mode,out%empty_gauge,out%target_c,out%target_ice_fraction
   write(u)out%condensed_specific_j_kg,out%heat_j_m2,out%canopy%produced,out%canopy%status,out%canopy%allocation
@@ -169,6 +204,29 @@ program caloric_observer_contract
   call dump(u,out%canopy%phase)
  enddo
  close(u)
+#ifdef PROBE_PHASE
+ close(uf);close(up)
+ pool_f%vapor_export=1d0
+ base=b2_phase_pool_state_t()
+ call probe_b2_surface_phase_pool(pool_p,base,pool_f,material,pool_probe)
+ if(pool_probe%numerical_available.or.pool_probe%status/=B2_POOL_SUPPLY)error stop 'native probe supply guard'
+ pool_f=b2_phase_pool_forcing_t();pool_f%vapor_donor_c=5
+ base%water%ice=1d-310;base%water%temperature=-2
+ call cpu_time(t0)
+ do i=1,20000
+  call probe_b2_surface_phase_pool(pool_p,base,pool_f,material,pool_probe)
+  if(.not.pool_probe%numerical_available)error stop 'benchmark numerical probe'
+ enddo
+ call cpu_time(t1)
+ print *,'NUMERICAL_POOL_PROBE_20000_CPU_SECONDS',t1-t0
+ call cpu_time(t0)
+ do i=1,20000
+  call trial_b2_surface_phase_pool_prepared(pool_p,base,pool_f,full_pool,material)
+  if(.not.full_pool%produced)error stop 'benchmark full native'
+ enddo
+ call cpu_time(t1)
+ print *,'FULL_NATIVE_POOL_20000_CPU_SECONDS',t1-t0
+#endif
  call cpu_time(t0)
  do i=1,2000
   call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
