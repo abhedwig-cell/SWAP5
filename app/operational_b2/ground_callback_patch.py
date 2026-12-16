@@ -381,7 +381,7 @@ def patch_ground(path):
 
 COUPLED_WRAPPER = '''
  subroutine trial_operational_ground_one_newton(p,ground_base,canopy_base,r,y,ground,canopy, &
-  drain_to_soil_mm,available,input_forcing,information)
+  drain_to_soil_mm,available,input_forcing,information,previous_surface)
   type(b2_phase_pool_parameters_t),intent(in)::p
   type(b2_phase_pool_state_t),intent(in)::ground_base,canopy_base
   type(b2_surface_request_t),intent(in)::r
@@ -392,6 +392,7 @@ COUPLED_WRAPPER = '''
   logical,intent(out)::available
   type(b2_phase_pool_forcing_t),optional,intent(in)::input_forcing
   type(operational_ground_closure_info_t),optional,intent(out)::information
+  type(b2_surface_result_t),optional,intent(in)::previous_surface
   type(b2_phase_pool_forcing_t)::incoming,caught,zero
   type(b2_surface_request_t)::request
   type(b2_surface_result_t)::surface,certificate
@@ -447,6 +448,11 @@ COUPLED_WRAPPER = '''
    request%canopy_phase_active=.false.
   endif
   call trial_b2_shared_surface(request,surface)
+  if(.not.surface%produced.and.present(previous_surface))then
+   ! Caller-owned numerical coordinates only. The public helper rebuilds all
+   ! operators and retains the original complete native fallback on failure.
+   call trial_b2_shared_surface_from_previous(request,previous_surface,surface)
+  endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
    ! Diagnostic projection only: no failed physical flux, state, forcing or

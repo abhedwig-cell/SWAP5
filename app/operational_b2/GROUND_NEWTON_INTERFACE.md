@@ -5,8 +5,14 @@ Apply the operational root patch, `phase_callback_patch.py`, then
 Shared, canopy-closure and ground-closure source paths. It leaves all original
 source files and the scalar reference APIs unchanged.
 
-`trial_operational_ground_one_newton` has exactly the arguments of
-`trial_operational_ground_closure`. Both phase contexts are immutable per call.
+`trial_operational_ground_one_newton` has the arguments of
+`trial_operational_ground_closure`, followed by optional input-only
+`previous_surface`. Only after the ordinary solve fails, the existing public
+numerical warmstart rebuilds every operator and falls back to original complete
+enumeration on any failed hint. Ordinary successful results are untouched.
+The caller must keep a separate result object; no input/output
+alias is permitted. Without the argument the original route is unchanged.
+Both phase contexts are immutable per call.
 Each residual evaluates current native canopy allocation/PW31 first, then the
 native ground map with actual throughfall, before moisture/enthalpy balances.
 Temperature or native specific-enthalpy coordinates are decoded before all

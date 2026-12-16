@@ -103,6 +103,16 @@ program ground_closure_contract
  again=y
  call trial_operational_ground_one_newton(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
  if(.not.ok.or.any(y%temperature/=again%temperature))error stop 'coupled repeat'
+ call trial_operational_ground_one_newton(p,g,c,r,y,ground,canopy,drain,ok,incoming,info,previous_surface=again)
+ if(.not.ok.or.y%previous_seed_attempted.or.any(y%temperature/=again%temperature)) &
+  error stop 'ordinary success must precede numerical recovery'
+ if(.not.ground%ledger%admissible.or..not.canopy%phase%ledger%admissible)error stop 'hint native E13'
+ if(c%water%liquid/=.1d0.or.c%water%temperature/=17.or.g%water%ice/=0)error stop 'hint mutated base'
+ ! An unavailable hint is rejected as a numerical hint and enters the exact
+ ! original complete solve. It cannot provide any physical stock or flux.
+ again%produced=.false.
+ call trial_operational_ground_one_newton(p,g,c,r,y,ground,canopy,drain,ok,incoming,info,previous_surface=again)
+ if(.not.ok.or.any(y%temperature/=again%temperature))error stop 'unavailable hint default fallback'
  r%sw_down=1d8
  call trial_operational_ground_one_newton(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
  if(ok.or.y%produced.or.info%observable_certificate)error stop 'unclosed energy exported as produced'
