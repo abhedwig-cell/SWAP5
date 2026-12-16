@@ -1,0 +1,74 @@
+{
+  "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip",
+  "bytes": 108768145,
+  "sha256": "7361e87931cdbf84ac5150b3e0655c1769bea1a046d6f4e0c9fffcced2b70766",
+  "parts": [
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part001",
+      "bytes": 8388608,
+      "sha256": "454a789281c1e22459a4ef34ad10bc4f80dfe58fbcce9b05b60e2907e3b17c86"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part002",
+      "bytes": 8388608,
+      "sha256": "9275e51b09341f724cfa2299886a6d1de595b170582664015fbb095e20272f87"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part003",
+      "bytes": 8388608,
+      "sha256": "eb5ee69044b324c305bb1b4352afb41ae375abcb162264180bff1e169d7ac76c"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part004",
+      "bytes": 8388608,
+      "sha256": "52c4021152011f3bb04eec575da0b60dc015d3cb7b63e4b555729b3f3887fec7"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part005",
+      "bytes": 8388608,
+      "sha256": "ec7a92d5e11aa586254ef97c3f9e66227290f551b76a34941afe05c4a28261d0"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part006",
+      "bytes": 8388608,
+      "sha256": "5ca780cc95efa6148f659433d343fcc58a82b1302dded5636b5855642dcc2505"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part007",
+      "bytes": 8388608,
+      "sha256": "c8c64d7265bb9243abef1272b7c67cc728cc4a305e072d05fc25280694fb5289"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part008",
+      "bytes": 8388608,
+      "sha256": "7d99a53cc648f9e737ef93d3cc7aaaedf6a380b430dea1258ae82f9c64b852f2"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part009",
+      "bytes": 8388608,
+      "sha256": "2a5475ad6f5703818ebf7ac0130898c25af62fba43d335eb235fe7cf729f9284"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part010",
+      "bytes": 8388608,
+      "sha256": "2c46b87bc75978554b468429c688c1db2d6d52b5cf068dfd1fda1c6a9c181e22"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part011",
+      "bytes": 8388608,
+      "sha256": "dbd88c90de396a04f6b690798c93fec3376874d434ffccdcc0c808af45ab3a0b"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part012",
+      "bytes": 8388608,
+      "sha256": "9751f552247f113de97359207aacfda2cf28a4217cbb77b163001a1aa9ec57b1"
+    },
+    {
+      "path": "CI11_SEASONS_QUALIFIED_arch-mod11-O0_RAW.zip.part013",
+      "bytes": 8104849,
+      "sha256": "4bcc817ec407005262868b3f8e0cb622181d20c245b51c9f4e065b819251d624"
+    }
+  ],
+  "recipe": "Concatenate parts in listed order to recover original API artifact ZIP exactly; verify SHA256 then ZIP CRC. Original API digest is retained in CI11_SEASONS_QUALIFIED_RECEIPT.json.",
+  "reassembled_exact": true
+}

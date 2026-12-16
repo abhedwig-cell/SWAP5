@@ -1,10 +1,11 @@
 # Current unit11: complete original crop and heat seasons
 
-Read SEASON_STATUS11.json, SEASON_CONTRACT11.md and RECOVERY11.md first.
-Canonical remains1c3badb (PR2126). Five complete annual numeric and valid analytic
-seasons with yearly own cold pass O0/O2; daily/native/default/rollback final audit
-and CI/admission remain separate. Whole1827 CLI cost censored at20s is retained;
-no whole-route speed PASS or release/tag. Earlier admission10 below is history.
+Read SEASON_STATUS11.json, SEASON_QUALIFICATION11.json, SEASON_COVERAGE11.md,
+CLOSURE_ASSESSMENT11.md and RECOVERY11.md. Local Windows and independent Linux
+O0/O2 full annual crop/heat/cold/rollback audits pass. Canonical admission is a
+separate exact-head gate in CANONICAL_ADMISSION11.json; its completed evidence
+is retained on codex/architecture-crop-heat-seasons11-evidence. Current canonical
+baseline is1c3badb (PR2126). No whole1827 CLI speed claim or release/tag.
 
 # Current admitted unit: ARCH-MOD10, 16 December 2026
 
