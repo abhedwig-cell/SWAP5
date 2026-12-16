@@ -26,6 +26,8 @@ module mod_b2_shared_surface_energy
   type(b2_phase_pool_parameters_t),allocatable::air_phase_parameters
   ! Numerical execution option only: default retains the original root API.
   logical::prepare_root_environment=.false.
+  ! Numerical acceleration, local to one solve; no accepted-state history.
+  logical::prepare_transfer_geometry=.false.
   ! Numerical execution control only; true retains the original bisections.
   logical::reduced_bisection_reference=.false.
   type(b2_transfer_parameters_t)::transfer_parameters
@@ -326,9 +328,10 @@ contains
    endif
   end function
  end subroutine
- subroutine evaluate(r,coordinate,y,root_environment,topology,dry_branch,air_branch)
+ subroutine evaluate(r,coordinate,y,root_environment,topology,dry_branch,air_branch,transfer_geometry)
   type(b2_surface_request_t),intent(in)::r
   type(b2_root_environment_t),intent(in)::root_environment
+  type(b2_transfer_geometry_t),optional,intent(in)::transfer_geometry
   real(real64),intent(in)::coordinate(5)
   real(real64)::x(5),ec0,ec,hc,chi,hv_unused,dry_gradient,air_hc,air_chi,c_air
   type(b2_surface_result_t),intent(out)::y
@@ -366,7 +369,7 @@ contains
    if(saturation_status/=B2_SAT_OK)return
   enddo
   if(r%dynamic_transfer)then
-   call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,x(4),x(5)/1000,y%transfer)
+   call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,x(4),x(5)/1000,y%transfer,transfer_geometry)
    if(y%transfer%status/=B2_TRANSFER_OK)return
    ra=y%transfer%ra;rb=y%transfer%rb;rf=y%transfer%rf
   endif
@@ -592,6 +595,8 @@ contains
   ! Trial-local immutable environment only. Oxygen does not depend on leaf
   ! potential demand, but actual native uptake does and is evaluated afresh.
   type(b2_root_environment_t)::root_environment
+  type(b2_transfer_geometry_t),allocatable::transfer_geometry
+  integer::transfer_geometry_status
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
@@ -773,6 +778,11 @@ contains
     if(probe_diagnostic%status/=ROOT_UPTAKE_OK)return
    endif
   endif
+  if(r%prepare_transfer_geometry.and.r%dynamic_transfer)then
+   allocate(transfer_geometry)
+   call prepare_b2_transfer_geometry(r%transfer_parameters,transfer_geometry,transfer_geometry_status)
+   if(transfer_geometry_status/=B2_TRANSFER_OK)deallocate(transfer_geometry)
+  endif
   x=[r%air_c,r%air_c,r%heat_intercept_c,r%air_c,r%air_q*1000]
   if(present(initial_guess))then
    if(any(.not.ieee_is_finite(initial_guess)))return
@@ -803,7 +813,7 @@ contains
   if(air_branch==2)fixed(5)=.true.
   call project_fixed(x)
   do it=1,60
-   call evaluate(r,x,base,root_environment,topology,dry_branch,air_branch)
+   call evaluate(r,x,base,root_environment,topology,dry_branch,air_branch,transfer_geometry)
    if(base%status==B2_ENERGY_OK)then
     if(r%dew_model==1.and.dry_branch==2)then
      if(base%temperature(2)<=-50.or.base%temperature(2)>=65)base%status=B2_ENERGY_DOMAIN
@@ -903,10 +913,10 @@ contains
     xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4
     call project_fixed(xp);call project_fixed(xm)
     if(use_frozen)then
-     call evaluate(linearized_request,xp,plus,root_environment,topology,dry_branch,air_branch)
-     call evaluate(linearized_request,xm,minus,root_environment,topology,dry_branch,air_branch)
+     call evaluate(linearized_request,xp,plus,root_environment,topology,dry_branch,air_branch,transfer_geometry)
+     call evaluate(linearized_request,xm,minus,root_environment,topology,dry_branch,air_branch,transfer_geometry)
     else
-     call evaluate(r,xp,plus,root_environment,topology,dry_branch,air_branch);call evaluate(r,xm,minus,root_environment,topology,dry_branch,air_branch)
+     call evaluate(r,xp,plus,root_environment,topology,dry_branch,air_branch,transfer_geometry);call evaluate(r,xm,minus,root_environment,topology,dry_branch,air_branch,transfer_geometry)
     endif
     base_dew=base%dew_mm>0
     plus_same=.false.;minus_same=.false.
@@ -985,7 +995,7 @@ contains
      if(xp(j)<=-50.or.xp(j)>=65)candidate_range=.false.
     enddo
     if(candidate_range.and.xp(5)>0.and.xp(5)<50)then
-     call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch)
+     call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch,transfer_geometry)
      if(candidate%status==B2_ENERGY_OK)then
       if(r%dew_model==1.and.dry_branch==2)then
        if(candidate%temperature(2)<=-50.or.candidate%temperature(2)>=65)candidate%status=B2_ENERGY_DOMAIN
@@ -1142,6 +1152,7 @@ contains
   logical,optional,intent(in)::clear_air
   type(b2_surface_request_t)::view
   type(b2_root_environment_t)::environment
+  type(b2_transfer_geometry_t),allocatable::transfer_geometry
   type(b2_surface_result_t)::point,previous,middle
   type(surface_scalar_bracket_t)::node_bracket
   real(real64),parameter::offsets(15)=[-1d0,-.1d0,-.01d0,-.005d0,-.001d0,0d0, &
@@ -1166,6 +1177,11 @@ contains
    call prepare_b2_root_environment(r%root_configuration,r%hydraulic,r%root_donor_c,environment,st)
    if(st/=B2_ROOT_OK)return
    view%prepare_root_environment=.true.
+  endif
+  if(r%prepare_transfer_geometry.and.r%dynamic_transfer)then
+   allocate(transfer_geometry)
+   call prepare_b2_transfer_geometry(r%transfer_parameters,transfer_geometry,st)
+   if(st/=B2_TRANSFER_OK)deallocate(transfer_geometry)
   endif
   lower_t=max(r%air_phase_parameters%phase%tmin,nearest(-50d0,1d0))
   upper_t=min(r%air_phase_parameters%phase%tmax,nearest(65d0,-1d0), &
@@ -1334,7 +1350,7 @@ contains
    endif
    if(r%lai==0)then
     x(1)=temperature;x(2)=temperature
-    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode)
+    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode,transfer_geometry)
     valid=y%status==B2_ENERGY_OK;return
    endif
    a=lower_t;b=upper_t
@@ -1346,15 +1362,15 @@ contains
     if(status/=0)return
     b=h/B2_LIQUID_CP
    endif
-   x(2)=a;evaluations=evaluations+1;call evaluate(view,x,left,environment,0,dry_branch,air_mode)
-   x(2)=b;evaluations=evaluations+1;call evaluate(view,x,right,environment,0,dry_branch,air_mode)
+   x(2)=a;evaluations=evaluations+1;call evaluate(view,x,left,environment,0,dry_branch,air_mode,transfer_geometry)
+   x(2)=b;evaluations=evaluations+1;call evaluate(view,x,right,environment,0,dry_branch,air_mode,transfer_geometry)
    if(left%status/=B2_ENERGY_OK.or.right%status/=B2_ENERGY_OK)return
    if((left%residual(2)>0.and.right%residual(2)>0).or. &
     (left%residual(2)<0.and.right%residual(2)<0))return
    dry_bracket=scalar_bracket(a,b,left%residual(2),right%residual(2),r%reduced_bisection_reference)
    do iteration=1,60
     m=scalar_probe(dry_bracket);x(2)=m
-    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode)
+    evaluations=evaluations+1;call evaluate(view,x,y,environment,0,dry_branch,air_mode,transfer_geometry)
     if(y%status/=B2_ENERGY_OK)return
     if(abs(y%residual(2))<1d-9.or.m==dry_bracket%lo.or.m==dry_bracket%hi)exit
     call scalar_advance(dry_bracket,m,y%residual(2))
