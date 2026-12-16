@@ -22,6 +22,7 @@ def main():
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
     from experimental_project import load
+    import daily_host as host
     project=load(a.case,original_output=True);meta,_=validate_bundle(a.bundle,a.provider,project)
     report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
                 BUILD_sha256=H(a.bundle/'BUILD.json'),events=[],scope='Continuous unchanged original worker physics; no second public water solve or whole1827 CLI speed claim')
@@ -49,7 +50,8 @@ def main():
         objects += [f for n,f in replacement.items() if n not in {x.name for x in original}]
         executable=out/'season_witness.exe'
         command('link',['gfortran','-o',executable,*objects,out/'season_witness11.o',a.provider/'build/ttutil-obj/libttutil.a'])
-        run=out/'actual';shutil.copytree(a.case,run)
+        run=out/'actual'
+        host.prepare_column(a.case,run,host.ColumnStart('original',0,None,None),True,True,project)
         cuts={366,731,1096,1461,1827}
         # Same day commands as the public adapter. Only annual snapshots ask
         # the existing original checkpoint owner to write its native state.
