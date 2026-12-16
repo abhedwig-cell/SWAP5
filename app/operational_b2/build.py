@@ -12,6 +12,7 @@ def main():
                'mod_operational_b2_wet_callback.f90','mod_operational_b2_ground_callback.f90'])
  owned.add('mod_operational_b2_canopy_closure.f90')
  owned.add('mod_operational_b2_timing.f90')
+ owned.add('profile_callback_patch.py')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
   f=Path(__file__).with_name(name);shutil.copyfile(f,frozen/name)
@@ -55,6 +56,7 @@ def main():
   "        ground=root/'operational_sources/mod_operational_b2_ground_closure.f90'\n"
   "        wet_callback.patch_shared(shared);wet_callback.patch_canopy(canopy)\n"
   "        ground_callback.patch_shared(shared);ground_callback.patch_canopy(canopy);ground_callback.patch_ground(ground)\n"
+  "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')

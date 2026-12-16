@@ -1,6 +1,7 @@
 ! Native observation only; overlapping local time includes root queries.
 module mod_operational_b2_timing
  use iso_fortran_env,only:int64,real64
+ use mod_operational_b2_shared_profile,only:print_operational_shared_work
  implicit none
  integer(int64),save::local_ok_ticks=0,local_failed_ticks=0,local_ok_calls=0,local_failed_calls=0
  integer(int64),save::root_ticks=0,local_ticks=0,water_ticks=0,root_calls=0,local_calls=0,water_calls=0,corrector_calls=0
@@ -37,6 +38,7 @@ contains
   write(*,*)'OPERATIONAL_B2_TIMING_LOCAL_FAILED',local_failed_calls,real(local_failed_ticks,real64)/real(rate,real64)
   write(*,*)'OPERATIONAL_B2_TIMING_NATIVE_WATER',water_calls,real(water_ticks,real64)/real(rate,real64)
   write(*,*)'OPERATIONAL_B2_CORRECTOR_TOTAL',corrector_calls
+  call print_operational_shared_work(6)
   flush(6)
  end subroutine
 end module
