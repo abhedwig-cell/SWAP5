@@ -59,6 +59,18 @@ module mod_restricted_soil_temperature
   public :: copy_soil_temperature_profile, soil_temperature_at_node, export_soil_temperature_restart
   public :: reconstruct_soil_temperature_restart
   public :: evaluate_b111_analytical_temperature_profile, resolve_b111_surface_temperature
+  ! B2 opt-in conservative sensible enthalpy path. Legacy conduction unchanged.
+  ! Liquid and displaced gas represented by their difference in volumetric
+  ! heat capacity at the liquid donor temperature (no independent gas transport).
+  real(real64), parameter, public :: B2_NET_WATER_HEAT_CAPACITY_J_CM3_K=(CD_WATER-CD_AIR)*1.0e-6_real64
+  type, public :: b2_advective_heat_result_t
+    integer :: status=SOIL_TEMP_INVALID_STATE
+    real(real64) :: top_conductive=0, bottom_conductive_into=0
+    real(real64) :: top_advective_into=0,bottom_advective_into=0,root_advective_out=0
+    real(real64) :: storage_change=0,energy_residual=0,max_cell_water_residual_cm=0
+    real(real64) :: top_conductance_w_m2_k=0
+  end type
+  public :: b2_top_thermal_conductance, trial_b2_advective_soil_temperature
 
 contains
 
@@ -438,6 +450,137 @@ contains
     if (.not. ieee_is_finite(surface_temperature_c)) return
     status=SOIL_TEMP_OK
   end subroutine resolve_b111_surface_temperature
+
+  ! Native De Vries conductivity, evaluated at the same time-mean water
+  ! content as the heat solve; W m-2 K-1 across the top half cell.
+  subroutine b2_top_thermal_conductance(parameters,theta_start,theta_end,conductance,status)
+    type(soil_temperature_parameters_t),intent(in)::parameters
+    real(real64),intent(in)::theta_start(:),theta_end(:)
+    real(real64),intent(out)::conductance
+    integer,intent(out)::status
+    real(real64),allocatable::theta(:),c(:),k(:)
+    integer::n
+    conductance=0;status=SOIL_TEMP_INVALID_PARAMETERS
+    if(.not.parameters%ready())return
+    n=parameters%active_nodes
+    if(size(theta_start)/=n.or.size(theta_end)/=n)return
+    if(.not.all(ieee_is_finite(theta_start)).or..not.all(ieee_is_finite(theta_end)))return
+    if(any(theta_start<0).or.any(theta_end<0).or.any(theta_start>parameters%theta_sat).or.any(theta_end>parameters%theta_sat))return
+    allocate(theta(n),c(n),k(n));theta=(theta_start+theta_end)/2
+    call evaluate_devries(parameters,theta,c,k,status)
+    if(status/=SOIL_TEMP_OK)return
+    conductance=k(1)/(8.64_real64*parameters%distance_above_cm(1))
+  end subroutine
+
+  ! Exact discrete sensible stock C(theta_end)T_end-C(theta_start)T_start,
+  ! implicit donor-cell transport from the same signed native water fluxes.
+  ! top/bottom flux sign positive upward, root extraction positive outward.
+  ! Entering melt/rain/groundwater temperature must be explicit, not inferred.
+  ! No vapor diffusion, freeze/thaw, separate gas transport or other source.
+  subroutine trial_b2_advective_soil_temperature(parameters,numerical,forcing,hydraulic_start,hydraulic_end, &
+       committed_state,t0,t1,water_face_cm_day,root_cm_day,top_water_t,bottom_water_t,water_tol_cm, &
+       workspace,trial_state,result)
+    type(soil_temperature_parameters_t),intent(in)::parameters
+    type(soil_temperature_numerical_config_t),intent(in)::numerical
+    type(soil_temperature_forcing_t),intent(in)::forcing
+    type(process_hydraulic_view_t),intent(in)::hydraulic_start,hydraulic_end
+    type(soil_temperature_state_t),intent(in)::committed_state
+    real(real64),intent(in)::t0,t1,water_face_cm_day(:),root_cm_day(:),top_water_t,bottom_water_t,water_tol_cm
+    type(soil_temperature_workspace_t),intent(inout)::workspace
+    type(soil_temperature_state_t),intent(out)::trial_state
+    type(b2_advective_heat_result_t),intent(out)::result
+    real(real64),allocatable::told(:),c0(:),c1(:),dtheta(:)
+    real(real64)::dt,cpnet,q,a,tc,top_t,bottom_t
+    integer::n,i,status
+    result=b2_advective_heat_result_t()
+    if(.not.parameters%ready())return
+    n=parameters%active_nodes
+    if(parameters%solution_mode/=SOIL_TEMP_SOLUTION_NUMERIC.or. &
+       forcing%top_boundary_mode/=SOIL_TEMP_TOP_PRESCRIBED_TEMPERATURE)return
+    if(.not.forcing_usable(parameters,forcing).or.forcing%snow_water_storage_cm/=0)return
+    if(forcing%prescribed_surface_temperature_c<=0)return
+    if(.not.all(ieee_is_finite([t0,t1,top_water_t,bottom_water_t,water_tol_cm,numerical%energy_abs_tolerance_j_cm2])))return
+    dt=t1-t0;cpnet=B2_NET_WATER_HEAT_CAPACITY_J_CM3_K
+    if(dt<=0.or.water_tol_cm<=0.or.numerical%energy_abs_tolerance_j_cm2<0)return
+    if(size(water_face_cm_day)/=n+1.or.size(root_cm_day)/=n)return
+    if(.not.all(ieee_is_finite(water_face_cm_day)).or..not.all(ieee_is_finite(root_cm_day)).or.any(root_cm_day<0))return
+    if(.not.hydraulic_view_usable(parameters,hydraulic_start).or..not.hydraulic_view_usable(parameters,hydraulic_end))return
+    if(any(hydraulic_start%water_content<0).or.any(hydraulic_end%water_content<0).or. &
+       any(hydraulic_start%water_content>parameters%theta_sat).or.any(hydraulic_end%water_content>parameters%theta_sat))return
+    if(.not.committed_state%ready().or.committed_state%node_count()/=n)return
+    call copy_soil_temperature_profile(committed_state,told,status)
+    if(status/=SOIL_TEMP_OK)return
+    if(any(told<=0))return
+    if(water_face_cm_day(1)<0.and.top_water_t<=0)return
+    if(water_face_cm_day(n+1)>0.and.bottom_water_t<=0)return
+    allocate(c0(n),c1(n),dtheta(n))
+    dtheta=hydraulic_end%water_content-hydraulic_start%water_content
+    result%max_cell_water_residual_cm=maxval(abs(parameters%dz_cm*dtheta- &
+         dt*(water_face_cm_day(2:n+1)-water_face_cm_day(1:n)-root_cm_day)))
+    if(result%max_cell_water_residual_cm>water_tol_cm)return
+    call ensure_workspace(workspace,n,status)
+    if(status/=SOIL_TEMP_OK)return
+    workspace%old_temperature_c=told
+    workspace%average_water_content=(hydraulic_start%water_content+hydraulic_end%water_content)/2
+    call evaluate_devries(parameters,workspace%average_water_content,workspace%heat_capacity_j_cm3_k, &
+         workspace%node_conductivity_j_cm_k_day,status)
+    if(status/=SOIL_TEMP_OK)return
+    c0=workspace%heat_capacity_j_cm3_k-cpnet*dtheta/2
+    c1=workspace%heat_capacity_j_cm3_k+cpnet*dtheta/2
+    workspace%face_conductivity_j_cm_k_day(1)=workspace%node_conductivity_j_cm_k_day(1)
+    do i=2,n
+      workspace%face_conductivity_j_cm_k_day(i)=0.5_real64*(workspace%node_conductivity_j_cm_k_day(i-1)+ &
+         workspace%node_conductivity_j_cm_k_day(i))
+    end do
+    tc=forcing%prescribed_surface_temperature_c
+    call assemble_system(parameters,forcing,tc,dt,workspace)
+    workspace%diagonal=workspace%diagonal+c1-workspace%heat_capacity_j_cm3_k+dt*cpnet*root_cm_day/parameters%dz_cm
+    workspace%rhs=workspace%rhs+(c0-workspace%heat_capacity_j_cm3_k)*told
+    do i=1,n-1
+      q=water_face_cm_day(i+1)
+      if(q>=0)then
+        workspace%upper(i)=workspace%upper(i)-dt*cpnet*q/parameters%dz_cm(i)
+        workspace%diagonal(i+1)=workspace%diagonal(i+1)+dt*cpnet*q/parameters%dz_cm(i+1)
+      else
+        workspace%diagonal(i)=workspace%diagonal(i)-dt*cpnet*q/parameters%dz_cm(i)
+        workspace%lower(i+1)=workspace%lower(i+1)+dt*cpnet*q/parameters%dz_cm(i+1)
+      end if
+    end do
+    q=water_face_cm_day(1);a=dt*cpnet*q/parameters%dz_cm(1)
+    if(q>=0)then
+      workspace%diagonal(1)=workspace%diagonal(1)+a
+    else
+      workspace%rhs(1)=workspace%rhs(1)-a*top_water_t
+    end if
+    q=water_face_cm_day(n+1);a=dt*cpnet*q/parameters%dz_cm(n)
+    if(q>=0)then
+      workspace%rhs(n)=workspace%rhs(n)+a*bottom_water_t
+    else
+      workspace%diagonal(n)=workspace%diagonal(n)-a
+    end if
+    call solve_tridiagonal(workspace,n,status)
+    if(status/=SOIL_TEMP_OK.or.any(workspace%solution<=0))return
+    top_t=workspace%solution(1)
+    if(water_face_cm_day(1)<0)top_t=top_water_t
+    bottom_t=workspace%solution(n)
+    if(water_face_cm_day(n+1)>0)bottom_t=bottom_water_t
+    result%top_conductive=workspace%face_conductivity_j_cm_k_day(1)*(tc-workspace%solution(1))/parameters%distance_above_cm(1)
+    result%top_conductance_w_m2_k=workspace%face_conductivity_j_cm_k_day(1)/(8.64_real64*parameters%distance_above_cm(1))
+    if(forcing%bottom_boundary_mode==SOIL_TEMP_BOTTOM_PRESCRIBED_TEMPERATURE) &
+       result%bottom_conductive_into=workspace%node_conductivity_j_cm_k_day(n)* &
+           (forcing%prescribed_bottom_temperature_c-workspace%solution(n))/(0.5_real64*parameters%dz_cm(n))
+    result%top_advective_into=-cpnet*water_face_cm_day(1)*top_t
+    result%bottom_advective_into=cpnet*water_face_cm_day(n+1)*bottom_t
+    result%root_advective_out=cpnet*sum(root_cm_day*workspace%solution)
+    result%storage_change=sum(parameters%dz_cm*(c1*workspace%solution-c0*told))
+    result%energy_residual=result%storage_change-dt*(result%top_conductive+result%bottom_conductive_into+ &
+         result%top_advective_into+result%bottom_advective_into-result%root_advective_out)
+    if(.not.ieee_is_finite(result%energy_residual).or.abs(result%energy_residual)>numerical%energy_abs_tolerance_j_cm2)then
+      result%status=SOIL_TEMP_ENERGY_CLOSURE_FAILURE;return
+    end if
+    call materialize_soil_temperature_trial_state(workspace%solution,trial_state,status)
+    result%status=status
+  end subroutine trial_b2_advective_soil_temperature
 
   subroutine assemble_system(parameters,forcing,surface_temperature_c,dt,w)
     type(soil_temperature_parameters_t), intent(in) :: parameters
