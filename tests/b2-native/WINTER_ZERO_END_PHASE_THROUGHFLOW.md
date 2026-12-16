@@ -71,3 +71,34 @@ conversion heat in J/m2. Unused current receipts publish zero ice/heat regardles
 of previous probes. These are INTERNAL flows, never precipitation, ET or exterior
 energy. Component and four-node positive/cold-complementarity controls precede
 the required fresh actual chronology and four-owner cold continuity checks.
+
+## Bounded verification
+
+Kernel ce7a4540ca0 passes four Full Richards/native soil heat/shared-atmosphere/
+root/phase laboratory controls at O0/O2 using the same frozen85-source inputs.
+The warm and cold-canopy controls retain actual Darcian soil export and nonzero
+native root uptake; the cold canopy keeps0.0495184mm of real ice while ground
+throughflow melts2e-9mm. The cold-ground control stays on native ice export,
+and the generic canopy-capacity ice release control converts0.000907761mm with
+571.409J/m2 of signed internal native heat while keeping0.0267631mm canopy ice.
+Independent full-column residual maxima are3.69e-12mm water and0.002137J/m2
+energy, with all original gates and fresh RAW-root certificates unchanged.
+
+Each unchanged executable was rerun for every case with exact stdout/stderr.
+Across optimization levels the actual state/root/budget words and every
+nonzero reported value match. Inactive native E13 vapor-input/transfer slots
+contain signed-zero differences in two positive controls; one rejected-iterate
+diagnostic also differs only in the sign of zero. These raw differences are
+retained, not silently normalized or called full-result IEEE equality. The
+release control is full-stdout word-identical. Nine ordinary default-false
+controls per optimization are word-identical before/after the runtime change
+(CPU-only reporting excluded), with one frozen dependency closure per side.
+
+`zero_end_coupled_proof.json` identifies all source/executable hashes, full
+outputs, repeated-run receipts and preservation digests. Its dependencies are
+the frozen139 image plus the owned adapters/runtime/probe, not a claim that
+the complete closure equals current Git HEAD. Initial O2 compilation reached
+the old180s compiler work limit; the bounded retry used an explicit360s build
+allowance, with the original120s native limit and physical gates unchanged.
+Fresh52-node chronology and four-owner cold continuation remain separate
+required gates; these laboratory controls alone do not admit a field run.

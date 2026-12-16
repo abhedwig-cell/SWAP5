@@ -440,6 +440,18 @@ program seasonal_probe
   print *,'ZERO_END_PHASE_FLOW_NATIVE',result%zero_end_phase_throughflow_evaluations, &
    result%zero_end_phase_throughflow_ice_mm,result%zero_end_phase_throughflow_heat_j_m2, &
    result%surface%soil_mm,result%surface%transpiration_mm,result%canopy%phase%candidate%water%ice,mass,stock-external
+  print *,'ZERO_END_RAW_H',result%water%candidate_state%pressure_head
+  print *,'ZERO_END_RAW_THETA',result%water%candidate_state%water_content
+  print *,'ZERO_END_ROOT_SINK',result%surface%root_sink_cm_day
+  print *,'ZERO_END_SOIL_ICE',result%heat%ice_theta
+  print *,'ZERO_END_CANOPY_STATE',result%canopy%phase%candidate%water%liquid, &
+   result%canopy%phase%candidate%water%ice,result%canopy%phase%candidate%water%temperature,result%canopy%phase%candidate%snow_ice
+  print *,'ZERO_END_GROUND_CALORIC',result%ground%caloric%m0,result%ground%caloric%m1, &
+   result%ground%caloric%source_in,result%ground%caloric%source_out,result%ground%caloric%source_t, &
+   result%ground%caloric%transfer,result%ground%caloric%heat,result%ground%ledger%u0,result%ground%ledger%u1
+  print *,'ZERO_END_CANOPY_CALORIC',result%canopy%phase%caloric%m0,result%canopy%phase%caloric%m1, &
+   result%canopy%phase%caloric%source_in,result%canopy%phase%caloric%source_out,result%canopy%phase%caloric%source_t, &
+   result%canopy%phase%caloric%transfer,result%canopy%phase%caloric%heat,result%canopy%phase%ledger%u0,result%canopy%phase%ledger%u1
  endif
  if(trim(arg)=='dry-onset-native')then
   print *,'DRY_ONSET_NATIVE_PROPOSALS',result%joint_surface_dry_onset_proposals
