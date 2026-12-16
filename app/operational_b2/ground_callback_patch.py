@@ -417,7 +417,7 @@ COUPLED_WRAPPER = '''
   type(b2_surface_result_t),optional,intent(in)::previous_surface
   type(b2_phase_pool_forcing_t)::incoming,caught,zero
   type(b2_surface_request_t)::request,scalar_request
-  type(b2_surface_result_t)::surface,certificate,scalar_seed
+  type(b2_surface_result_t)::surface,certificate,scalar_seed,diagnostic_surface
   type(b2_phase_pool_result_t)::scalar_ground
   type(b2_phase_canopy_result_t)::scalar_canopy
   type(operational_ground_closure_info_t)::info,scalar_info
@@ -427,12 +427,15 @@ COUPLED_WRAPPER = '''
   integer(int64)::scalar_started,scalar_finished,scalar_rate
   integer(int64),save::scalar_search_calls=0
   character(8)::trace_value
-  logical::ok,trace_shared
+  logical::ok,trace_shared,failure_trace
   y=b2_surface_result_t();ground=b2_phase_pool_result_t();canopy=b2_phase_canopy_result_t()
   available=.false.;drain_to_soil_mm=0;info=operational_ground_closure_info_t()
   trace_value=''
   call get_environment_variable('SWAP_OPERATIONAL_TRACE',trace_value,status=trace_status)
   trace_shared=trace_status==0.and.trim(trace_value)=='1'
+  trace_value=''
+  call get_environment_variable('SWAP_OPERATIONAL_FAILURE_TRACE',trace_value,status=trace_status)
+  failure_trace=trace_status==0.and.trim(trace_value)=='1'
   if(present(information))information=info
   if(.not.r%caloric_mode.or..not.r%caloric_inputs_available)return
   if(.not.allocated(r%root_donor_c))return
@@ -516,6 +519,17 @@ COUPLED_WRAPPER = '''
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
+   if(failure_trace)then
+    ! Observation-only replay of THIS immutable request. The result is NEVER
+    ! selected or promoted, even if it happens to produce a root.
+    if(present(previous_surface))then
+     call trial_b2_shared_surface_from_previous(request,previous_surface,diagnostic_surface,diagnostics_unit=6)
+    else
+     call trial_b2_shared_surface(request,diagnostic_surface,diagnostics_unit=6)
+    endif
+    write(6,*)'OPERATIONAL_UNADMITTED_FAILURE_TRACE',diagnostic_surface%produced, &
+     diagnostic_surface%status,diagnostic_surface%solver_reason
+   endif
    write(6,*)'OPERATIONAL_FAILED_SURFACE_SUPPORT f dry_potential dryL dryI S0 C caught seconds', &
     surface%mean_wet_fraction,surface%dry_potential_vapor_mm,surface%dry_condensate_liquid_mm, &
     surface%dry_condensate_ice_mm,r%storage_mm,r%canopy_capacity_mm,request%canopy_phase_precip_mm,r%seconds
