@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import struct
 import sys
 import time
 import traceback
@@ -61,16 +62,15 @@ def main():
             q=subprocess.run([str(executable)],cwd=run,input=text.encode(),stdout=stdout,stderr=stderr,timeout=20)
         report.update(native_returncode=q.returncode,native_seconds=time.monotonic()-tick,executable_sha256=H(executable));save()
         assert q.returncode==100,q.returncode
-        rows={};grid=None
-        for line in (out/'native.stdout').read_text(errors='replace').splitlines():
-            v=line.split()
-            if not v:continue
-            if v[0]=='PVT11_CROP':
-                d,doy,crop,cohorts=map(int,v[1:5]);values=list(map(float,v[7:]));assert len(values)==7 and all(map(math.isfinite,values))
-                rows[d]=dict(day=d,day_of_year=doy,crop=crop,cohorts=cohorts,emerged=v[5]=='T',harvest=v[6]=='T',lai=values[0],root_depth_cm=values[1],dvs=values[2],live_leaf=values[3],live_root=values[4],live_stem=values[5],storage=values[6])
-            elif v[0]=='PVT11_GRID':grid=list(map(float,v[1:]))
-            elif v[0]=='PVT11_HEAT':
-                t=list(map(float,v[2:]));assert len(t)==project.nodes and all(map(math.isfinite,t));rows[int(v[1])]['temperature_C']=t
+        body=(run/'season-observations.bin').read_bytes();nodes=struct.unpack_from('<i',body)[0]
+        assert nodes==project.nodes and sys.byteorder=='little'
+        grid=list(struct.unpack_from('<'+str(nodes)+'d',body,4));offset=4+8*nodes
+        layout=struct.Struct('<6i'+str(7+nodes)+'d');assert len(body)==offset+1827*layout.size
+        rows={}
+        for i in range(1827):
+            v=layout.unpack_from(body,offset+i*layout.size);d,doy,crop,cohorts,emerged,harvest=v[:6];values=v[6:13];t=list(v[13:])
+            assert all(map(math.isfinite,values+t))
+            rows[d]=dict(day=d,day_of_year=doy,crop=crop,cohorts=cohorts,emerged=bool(emerged),harvest=bool(harvest),lai=values[0],root_depth_cm=values[1],dvs=values[2],live_leaf=values[3],live_root=values[4],live_stem=values[5],storage=values[6],temperature_C=t)
         assert set(rows)==set(range(1,1828)) and len(grid)==project.nodes
         assert {v['crop'] for v in rows.values()}=={1,2,3,4,5}
         for v in rows.values():assert len(v['temperature_C'])==project.nodes

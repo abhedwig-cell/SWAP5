@@ -2,6 +2,7 @@
 module season_witness11
  use iso_fortran_env,only:int8
  implicit none
+ integer,save::observation_unit=0
 contains
  subroutine keep_file(source,target)
  character(*),intent(in)::source,target
@@ -26,17 +27,22 @@ contains
  integer,intent(in)::window
  character(40)::name
  if(window<=0)return
- write(*,'(a,4(1x,i0),2(1x,l1),7(1x,es26.17e3))') &
-  'PVT11_CROP',window,daynr,icrop,s_act%ilv,fl_cropemergence,fl_cropharvest, &
-  lai,rd,dvs,s_act%wlv,s_act%wrt,s_act%wst,s_act%wso
- if(window==1)write(*,'(a,*(1x,es26.17e3))')'PVT11_GRID',z(:numnod)
- write(*,'(a,1x,i0,*(1x,es26.17e3))')'PVT11_HEAT',window,tsoil(:numnod)
+ if(window==1)then
+  open(newunit=observation_unit,file='season-observations.bin',status='new',access='stream',form='unformatted')
+  write(observation_unit)numnod,z(:numnod)
+ end if
+ ! Typed fields, with no record padding or descriptor bytes. Preserve every
+ ! daily scalar and every soil temperature without duplicate decimal stdout.
+ write(observation_unit)window,daynr,icrop,s_act%ilv,merge(1,0,fl_cropemergence),merge(1,0,fl_cropharvest), &
+  lai,rd,dvs,s_act%wlv,s_act%wrt,s_act%wst,s_act%wso,tsoil(:numnod)
  if(any(window==[366,731,1096,1461,1827]))then
   call inoutend(2)
   write(name,'(a,i0,a)')'witness-day-',window,'.end'
   call keep_file('result.end',trim(name))
   write(name,'(a,i0,a)')'witness-day-',window,'.bin'
   call keep_file('macro.bin',trim(name))
+  write(*,*)'PVT11_ANNUAL_NATIVE',window
  end if
+ if(window==1827)close(observation_unit)
  end subroutine
 end module
