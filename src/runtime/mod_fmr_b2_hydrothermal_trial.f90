@@ -94,7 +94,7 @@ contains
      end if
    end if
    if(ct%surface_irrigation_cm_per_day/=0.or. &
-     base_request%boundary%bottom_flux/=0.or.heat_forcing%snow_water_storage_cm/=0.or.f%vegetation_storage_flux/=0)then
+     base_request%boundary%bottom_flux>0.or.heat_forcing%snow_water_storage_cm/=0.or.f%vegetation_storage_flux/=0)then
      diagnostics%status=B2_HYDROTHERMAL_UNSUPPORTED;return
    end if
    n=geometry%active_nodes
@@ -144,6 +144,8 @@ contains
      end do
      if(abs(faces(n+1)-water%water%bottom_flux)*dt>water_tol)return
      faces(n+1)=water%water%bottom_flux
+     ! Only outward bottom water; upward flow requires a supplied donor temperature.
+     if(faces(n+1)>0)return
      if(abs(faces(1)-(water%surface%soil_actual-water%surface%canopy%net_rain_cm_per_day))>flux_tol)return
      hf%prescribed_surface_temperature_c=water%surface%soil_t
      call trial_b2_advective_soil_temperature(heat_parameters,heat_numerical,hf,start_view,end_view,heat_state, &
