@@ -39,7 +39,9 @@ Default tracing remains quiet apart from this bounded recovery observation.
 The first pure-T-only retry compiled at O0/O2 and recovered eight earlier
 actual warm sign refusals, but excluded mixed coordinates and exactly full
 wet fraction. Those restrictions did not prove the real2024-01-19 refusal
-at native clock1588856.743652327s. The bounded extension above
-must pass its own native check. A compile check does not prove point recovery.
-That native control,
-full1035-day vegetation controls and population validation remain required.
+at native clock1588856.743652327s. The extension has now passed that actual
+point: compact native metadata proves f=1 and modes1/1; the full current dry1
+trial and subsequent actual-water correction both pass the original physical
+certificates. The same run subsequently refuses at1604592.000022321s, reason2;
+its32.112s elapsed time is not a full1035-day benchmark. Full1035-day
+vegetation controls and population validation remain required.
