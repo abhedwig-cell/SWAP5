@@ -4,6 +4,7 @@ subroutine operational_native_root_query(potential,sink,total,status)
  use iso_fortran_env,only:real64,int64
  use mod_operational_b2_timing
  use MOD_grid,only:numnod
+ use plant_interface,only:fl_cropemergence
  use MOD_meteo,only:ptra
  use MOD_rootextraction,only:RootExtraction
  use MOD_re_global
@@ -15,13 +16,36 @@ subroutine operational_native_root_query(potential,sink,total,status)
  real(real64),allocatable,intent(out)::sink(:)
  real(real64),intent(out)::total
  integer,intent(out)::status
- real(real64)::old_ptra,old_h(numnod),old_theta(numnod),saved_fixed(size(qrot),10),saved_scalar(9)
- real(real64),allocatable::saved_alpha(:,:),saved_upw(:)
+ real(real64)::old_ptra,old_h(numnod),old_theta(numnod),saved_fixed(numnod,10),saved_scalar(9)
+ real(real64),allocatable::saved_alpha(:,:),saved_upw(:),saved_q_tail(:,:),checked_tail(:,:)
+ logical,save::tail_checked(2)=.false.
+ logical::check_tail,tail_bad
+ integer::regime
  integer(int64)::query_start
  call system_clock(query_start)
- saved_fixed(:,1)=qrot;saved_fixed(:,2)=qpotrot;saved_fixed(:,3)=hroot;saved_fixed(:,4)=mroot
- saved_fixed(:,5)=mflux;saved_fixed(:,6)=qredwet;saved_fixed(:,7)=qreddry;saved_fixed(:,8)=qredsol
- saved_fixed(:,9)=qredfrs;saved_fixed(:,10)=qredrwu
+ ! The emitted/native kernels write only active nodes. The top-level
+ ! NONEMERGED shortcut is the exception: it zeroes ALL qrot/qpotrot.
+ regime=merge(1,2,fl_cropemergence);check_tail=.not.tail_checked(regime)
+ if(.not.fl_cropemergence)then
+  allocate(saved_q_tail(size(qrot)-numnod,2))
+  saved_q_tail(:,1)=qrot(numnod+1:);saved_q_tail(:,2)=qpotrot(numnod+1:)
+ endif
+ if(check_tail)then
+  allocate(checked_tail(size(qrot)-numnod,10))
+  checked_tail(:,1)=qrot(numnod+1:)
+  checked_tail(:,2)=qpotrot(numnod+1:)
+  checked_tail(:,3)=hroot(numnod+1:)
+  checked_tail(:,4)=mroot(numnod+1:)
+  checked_tail(:,5)=mflux(numnod+1:)
+  checked_tail(:,6)=qredwet(numnod+1:)
+  checked_tail(:,7)=qreddry(numnod+1:)
+  checked_tail(:,8)=qredsol(numnod+1:)
+  checked_tail(:,9)=qredfrs(numnod+1:)
+  checked_tail(:,10)=qredrwu(numnod+1:)
+ endif
+ saved_fixed(:,1)=qrot(1:numnod);saved_fixed(:,2)=qpotrot(1:numnod);saved_fixed(:,3)=hroot(1:numnod);saved_fixed(:,4)=mroot(1:numnod)
+ saved_fixed(:,5)=mflux(1:numnod);saved_fixed(:,6)=qredwet(1:numnod);saved_fixed(:,7)=qreddry(1:numnod);saved_fixed(:,8)=qredsol(1:numnod)
+ saved_fixed(:,9)=qredfrs(1:numnod);saved_fixed(:,10)=qredrwu(1:numnod)
  saved_scalar=[qrosum,qredwetsum,qreddrysum,qredsolsum,qredfrssum,alpwetnoddrz,alpdrynodrtz,PP,PL]
  if(allocated(alpwet))then
   allocate(saved_alpha(size(alpwet),5));saved_alpha(:,1)=alpwet;saved_alpha(:,2)=alpsol
@@ -39,17 +63,48 @@ subroutine operational_native_root_query(potential,sink,total,status)
  ! at the now-current (possibly accepted water-candidate) head.
  h(1:numnod)=old_h;theta(1:numnod)=old_theta
  ptra=old_ptra
- qrot=saved_fixed(:,1);qpotrot=saved_fixed(:,2);hroot=saved_fixed(:,3);mroot=saved_fixed(:,4)
- mflux=saved_fixed(:,5);qredwet=saved_fixed(:,6);qreddry=saved_fixed(:,7);qredsol=saved_fixed(:,8)
- qredfrs=saved_fixed(:,9);qredrwu=saved_fixed(:,10)
+ qrot(1:numnod)=saved_fixed(:,1);qpotrot(1:numnod)=saved_fixed(:,2);hroot(1:numnod)=saved_fixed(:,3);mroot(1:numnod)=saved_fixed(:,4)
+ mflux(1:numnod)=saved_fixed(:,5);qredwet(1:numnod)=saved_fixed(:,6);qreddry(1:numnod)=saved_fixed(:,7);qredsol(1:numnod)=saved_fixed(:,8)
+ qredfrs(1:numnod)=saved_fixed(:,9);qredrwu(1:numnod)=saved_fixed(:,10)
  qrosum=saved_scalar(1);qredwetsum=saved_scalar(2);qreddrysum=saved_scalar(3);qredsolsum=saved_scalar(4)
  qredfrssum=saved_scalar(5);alpwetnoddrz=saved_scalar(6);alpdrynodrtz=saved_scalar(7);PP=saved_scalar(8);PL=saved_scalar(9)
  if(allocated(saved_alpha))then
   alpwet=saved_alpha(:,1);alpsol=saved_alpha(:,2);alpfrs=saved_alpha(:,3);alpdry=saved_alpha(:,4);alptot=saved_alpha(:,5)
  endif
  if(allocated(saved_upw))UpwPot=saved_upw
+ if(allocated(saved_q_tail))then
+  qrot(numnod+1:)=saved_q_tail(:,1);qpotrot(numnod+1:)=saved_q_tail(:,2)
+ endif
+ if(check_tail)then
+  tail_bad=.false.
+  call verify_and_restore_tail(qrot,checked_tail(:,1),tail_bad)
+  call verify_and_restore_tail(qpotrot,checked_tail(:,2),tail_bad)
+  call verify_and_restore_tail(hroot,checked_tail(:,3),tail_bad)
+  call verify_and_restore_tail(mroot,checked_tail(:,4),tail_bad)
+  call verify_and_restore_tail(mflux,checked_tail(:,5),tail_bad)
+  call verify_and_restore_tail(qredwet,checked_tail(:,6),tail_bad)
+  call verify_and_restore_tail(qreddry,checked_tail(:,7),tail_bad)
+  call verify_and_restore_tail(qredsol,checked_tail(:,8),tail_bad)
+  call verify_and_restore_tail(qredfrs,checked_tail(:,9),tail_bad)
+  call verify_and_restore_tail(qredrwu,checked_tail(:,10),tail_bad)
+  if(tail_bad)then
+   write(*,*)'OPERATIONAL_B2_ROOT_UNUSED_TAIL_WRITE_REFUSED',regime,numnod,size(qrot)
+   call observe_operational_ticks(query_start,1);status=1;return
+  endif
+  tail_checked(regime)=.true.
+  write(*,*)'OPERATIONAL_B2_ROOT_UNUSED_TAIL_PRESERVED',regime,numnod,size(qrot)
+ endif
  call observe_operational_ticks(query_start,1)
  status=0
+contains
+ subroutine verify_and_restore_tail(values,before,bad)
+  real(real64),intent(inout)::values(:)
+  real(real64),intent(in)::before(:)
+  logical,intent(inout)::bad
+  if(any(transfer(values(numnod+1:),0_int64,size(before))/=transfer(before,0_int64,size(before))))then
+   bad=.true.;values(numnod+1:)=before
+  endif
+ end subroutine
 end subroutine
 
 subroutine operational_b2_apply_trial()
