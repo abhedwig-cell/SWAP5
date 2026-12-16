@@ -22,7 +22,7 @@ It does not establish a qualified initial energy stock. Phase inconsistency
 
 `observe_operational_snow(snapshot,status)` is read-only. `snapshot%pool`
 contains the canonical phase stock, temperature and snow-origin tracer.
-`commit_operational_snow(snapshot,phase_result,flux,seconds,status)` requires
+`commit_operational_snow(snapshot,phase_result,flux,seconds,status,gross_snow_mm)` requires
 a produced/admissible native phase result bound to the same old stock and
 candidate, a balanced explicit interval mass ledger, and an unchanged native
 stock/revision. NaN, wrong origin, wrong mass, external mutation and repeated
@@ -31,7 +31,18 @@ commit refuse before writes. Canonical refrozen rain remains non-snow ice.
 The typed flux bundle uses mm water equivalent; vapor is signed (+out,
 negative deposition). Sources are snow, rain and explicit material input;
 sinks are drainage to soil, signed vapor and explicit material output. Native
-`gsnow/snrai/melt/subl` receive accepted cm/day rates; `ssnow/slw` receive
+`gsnow` receives the explicitly supplied **whole exterior** snowfall, while
+the flux bundle's snow source is the **net pack** input after interception.
+These are different control volumes: internal canopy throughfall must never
+be counted as new exterior precipitation, nor may intercepted snowfall be
+dropped from whole-system precipitation. The dispatcher supplies whole exterior
+liquid rain separately. `subl` receives signed pack vapor in cm/day. B2
+publishes whole exterior rain in `graidt` and total internal drainage in `nraidt`.
+Therefore `snrai=0` and `melt=0`: original CSV otherwise adds pack rain again
+to `RAIN`, and original HeadCalc adds melt again to the native top input.
+The dispatcher must apply this projection during each trial, before HeadCalc.
+Actual pack rain, fusion and drainage remain in the separate phase receipt;
+legacy `cmelt` is not a B2 fusion diagnostic. `ssnow/slw` receive
 total/liquid cm. Source/sink transfers from intercepted material require the
 caller to account for those same transfers in its native total water ledger.
 No hidden material source is supplied by this adapter.

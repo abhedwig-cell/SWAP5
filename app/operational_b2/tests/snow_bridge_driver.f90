@@ -30,23 +30,23 @@ program snow_bridge_contract
  flux%snow_in=2
  stocks=[ssnow,slw,gsnow,snrai,melt,subl]
  bad=trial;bad%candidate%water%ice=bad%candidate%water%ice+1
- call commit_operational_snow(base,bad,flux,3600d0,status)
+ call commit_operational_snow(base,bad,flux,3600d0,status,3d0)
  if(status==0)error stop 'wrong candidate mass accepted'
  if(any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'rejected mass changed native state'
  flux%snow_in=3
- call commit_operational_snow(base,trial,flux,3600d0,status)
+ call commit_operational_snow(base,trial,flux,3600d0,status,3d0)
  if(status/=OP_SNOW_BALANCE)error stop 'wrong boundary mass accepted'
  if(any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'rejected boundary changed native state'
  flux%snow_in=2
  bad=trial;bad%candidate%water%temperature=ieee_value(0d0,ieee_quiet_nan)
- call commit_operational_snow(base,bad,flux,3600d0,status)
+ call commit_operational_snow(base,bad,flux,3600d0,status,3d0)
  if(status==0.or.any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'NaN commit mutation'
- call commit_operational_snow(base,trial,flux,3600d0,status)
- if(status/=0.or.ssnow/=1.2d0.or.slw/=0.or.abs(gsnow-4.8d0)>1d-14)error stop 'actual snow commit'
+ call commit_operational_snow(base,trial,flux,3600d0,status,3d0)
+ if(status/=0.or.ssnow/=1.2d0.or.slw/=0.or.abs(gsnow-7.2d0)>1d-14)error stop 'actual snow commit'
  call observe_operational_snow(next,status)
  if(status/=0.or.next%pool%snow_ice/=12)error stop 'snow origin lost'
  stocks=[ssnow,slw,gsnow,snrai,melt,subl]
- call commit_operational_snow(base,trial,flux,3600d0,status)
+ call commit_operational_snow(base,trial,flux,3600d0,status,3d0)
  if(status/=OP_SNOW_STALE.or.any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'double commit'
  ! Actual PW31 complete fusion + accepted liquid transfer to soil; this is
  ! synthetic interface verification, not a meteorological/field energy claim.
@@ -55,8 +55,9 @@ program snow_bridge_contract
  call trial_b2_surface_phase_pool(p,base%pool,f,trial)
  if(.not.trial%produced)error stop 'native complete melt refused'
  flux%drain_to_soil=12
- call commit_operational_snow(base,trial,flux,86400d0,status)
- if(status/=0.or.ssnow/=0.or.slw/=0.or.melt/=1.2d0)error stop 'complete melt bridge'
+ call commit_operational_snow(base,trial,flux,86400d0,status,0d0)
+ if(status/=0.or.ssnow/=0.or.slw/=0.or.melt/=0)error stop 'complete melt bridge projection'
+ if(trial%infiltration/=12)error stop 'actual drain receipt lost'
  call observe_operational_snow(base,status)
  if(status/=0.or.base%pool%snow_ice/=0)error stop 'snow origin after complete melt'
  ! Refrozen rain is surface ice, not newly invented snow-origin ice.
@@ -65,7 +66,7 @@ program snow_bridge_contract
  call trial_b2_surface_phase_pool(p,base%pool,f,trial)
  if(.not.trial%produced)error stop 'native refreeze refused'
  flux%rain_in=1
- call commit_operational_snow(base,trial,flux,3600d0,status)
+ call commit_operational_snow(base,trial,flux,3600d0,status,0d0)
  if(status/=0)error stop 'native refreeze handoff refused'
  call observe_operational_snow(base,status)
  if(status/=0.or.base%pool%snow_ice/=0.or.base%pool%water%ice/=1)error stop 'refreeze snow tracer'

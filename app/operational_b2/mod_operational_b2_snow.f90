@@ -60,12 +60,14 @@ contains
   status=OP_SNOW_OK
  end subroutine
 
- subroutine commit_operational_snow(base,trial,flux,seconds,status)
+ subroutine commit_operational_snow(base,trial,flux,seconds,status,gross_snow_mm)
   type(operational_snow_snapshot_t),intent(in)::base
   type(b2_phase_pool_result_t),intent(in)::trial
   type(operational_snow_flux_t),intent(in)::flux
   real(real64),intent(in)::seconds
   integer,intent(out)::status
+  ! Whole exterior snowfall, distinct from net PACK input after interception.
+  real(real64),intent(in)::gross_snow_mm
   real(real128)::stock0,stock1,residual
   real(real64)::days,new_total,new_liquid
   status=OP_SNOW_ORIGIN
@@ -96,7 +98,8 @@ contains
   if(trial%caloric%t1(1)/=trial%candidate%water%temperature)return
   status=OP_SNOW_INPUT
   if(.not.all(ieee_is_finite([seconds,flux%snow_in,flux%rain_in,flux%material_in, &
-   flux%material_out,flux%drain_to_soil,flux%vapor_out])))return
+   flux%material_out,flux%drain_to_soil,flux%vapor_out,gross_snow_mm])))return
+  if(gross_snow_mm<0)return
   if(seconds<=0.or.min(flux%snow_in,flux%rain_in,flux%material_in,flux%material_out,flux%drain_to_soil)<0)return
   ! This adapter excludes pond: drain/export must already have been removed
   ! from the canonical candidate by the owning phase transaction.
@@ -110,13 +113,16 @@ contains
   if(days<=0)return
   new_total=(trial%candidate%water%liquid+trial%candidate%water%ice)/10
   new_liquid=trial%candidate%water%liquid/10
-  if(.not.all(ieee_is_finite([new_total,new_liquid,flux%snow_in/(10*days), &
-   flux%rain_in/(10*days),flux%drain_to_soil/(10*days),flux%vapor_out/(10*days)])))return
+  if(.not.all(ieee_is_finite([new_total,new_liquid,gross_snow_mm/(10*days), &
+   flux%vapor_out/(10*days)])))return
   ! All rejection paths above leave every native/canonical byte unchanged.
   ! Original integral(3) accumulates accepted rates once; it is NOT called here.
   ssnow=new_total;slw=new_liquid
-  gsnow=flux%snow_in/(10*days);snrai=flux%rain_in/(10*days)
-  melt=flux%drain_to_soil/(10*days);subl=flux%vapor_out/(10*days)
+  gsnow=gross_snow_mm/(10*days);subl=flux%vapor_out/(10*days)
+  ! B2 publishes whole liquid rain in graidt and total drainage in nraidt.
+  ! CSV adds snrai to graidt; HeadCalc adds melt to nraidt. Avoid duplication.
+  ! Actual pack rain/fusion/drainage remain in the native phase receipt.
+  snrai=0;melt=0
   committed=trial%candidate;projected_total=ssnow;projected_liquid=slw
   revision=revision+1;status=OP_SNOW_OK
  end subroutine
