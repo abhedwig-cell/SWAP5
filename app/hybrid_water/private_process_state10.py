@@ -40,6 +40,16 @@ def split_items(s):
     return result
 
 
+def rename_identifiers(source, mapping):
+    # Input keys, diagnostics and paths inside literals are part of the original
+    # I/O contract. Never rename them when promoting an identically named local.
+    token = r"'(?:''|[^'])*'|\"(?:\"\"|[^\"])*\"|![^\n]*|\b[A-Za-z_]\w*\b"
+    def replace(match):
+        value=match[0]
+        return mapping.get(value.lower(),value) if value[0] not in "'\"!" else value
+    return re.sub(token,replace,source)
+
+
 def statements(s):
     """Declarations in this pinned source do not use quoted exclamation marks."""
     pending = ''
@@ -143,8 +153,7 @@ def promote(s, module, filename):
                 continue
             kept.append(line)
         routine = ''.join(kept)
-        for old, new in mapping.items():
-            routine = re.sub(r'\b' + re.escape(old) + r'\b', new, routine, flags=re.I)
+        routine=rename_identifiers(routine,mapping)
         for field in selected:
             old = field['name']; new = mapping[old.lower()]
             field = dict(field, name=new,
@@ -209,6 +218,7 @@ def codec(fields, module):
         else:
             writing.append(f'write(unit){n}')
             reading += [f'read(unit,iostat=ios){target}','if(ios/=0)return']
+    clear_pending='\n'.join('if(allocated(hps_pending%'+f['name']+'))deallocate(hps_pending%'+f['name']+')' for f in fields if f['allocatable'])
     body=f'''
 subroutine {prefix}_capture()
 {capture}
@@ -231,6 +241,7 @@ integer::ios,lower(2),upper(2)
 logical::present_value
 ok=.false.;hps_has_pending=.false.
 {chr(10).join(reading)}
+{clear_pending}
 hps_pending=candidate
 hps_has_pending=.true.;ok=.true.
 end subroutine
