@@ -16,7 +16,8 @@ module mod_pond_thermal_restart_file
  use mod_soil_temperature_contract,only:soil_temperature_field_view_t,build_soil_temperature_field_view, &
   initialize_soil_temperature_state
  use mod_restricted_surface_evaporation,only:boesten_evaporation_state_t,black_evaporation_state_t
- use mod_rutter_source_window_processor,only:rutter_source_restart_t,restore_rutter_source_restart,initialize_rutter_canopy_state
+ use mod_rutter_source_window_processor,only:rutter_source_restart_t,restore_rutter_source_restart,initialize_rutter_canopy_state, &
+      RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA
  use mod_interception_source_window_runtime,only:interception_source_window_t
  use mod_age_joint_restart_file,only:crc32
  implicit none
@@ -188,7 +189,19 @@ contains
     if(io/=0)exit writing
     if(black)write(u,iostat=io)black_pair%ldwet
     if(io/=0)exit writing
-    if(rutter)write(u,iostat=io)micro_present,micro_carry,rutter_record
+    if(rutter)then
+      write(u,iostat=io)micro_present,micro_carry, & 
+       rutter_record%schema,rutter_record%canopy_storage_cm,rutter_record%source_progress, &
+       rutter_record%parameters%bound,rutter_record%parameters%vegetation_cover_fraction, &
+       rutter_record%parameters%canopy_storage_capacity_cm, &
+       rutter_record%parameters%interception_evaporation_capacity_cm_per_day, &
+       rutter_record%parameters%potential_transpiration_dry_cm_per_day, &
+       rutter_record%parameters%potential_transpiration_wet_cm_per_day, &
+       rutter_record%parameters%surface_irrigation_cm_per_day, &
+       rutter_record%parameters%surface_irrigation_is_intercepted
+      if(io==0.and.rutter_record%schema==RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA) &
+       write(u,iostat=io)rutter_record%parameters%wetness_law
+    end if
     if(boesten)write(u,iostat=io)pair%spev,pair%saev
     if(io/=0)exit writing
     if(history)write(u,iostat=io)derivative
@@ -291,7 +304,20 @@ contains
      io=0
     end if
     if(rutter)then
-     read(u,iostat=io)micro_present,micro_carry,rutter_record;if(io/=0)exit decoding
+     read(u,iostat=io)micro_present,micro_carry, &
+       rutter_record%schema,rutter_record%canopy_storage_cm,rutter_record%source_progress, &
+       rutter_record%parameters%bound,rutter_record%parameters%vegetation_cover_fraction, &
+       rutter_record%parameters%canopy_storage_capacity_cm, &
+       rutter_record%parameters%interception_evaporation_capacity_cm_per_day, &
+       rutter_record%parameters%potential_transpiration_dry_cm_per_day, &
+       rutter_record%parameters%potential_transpiration_wet_cm_per_day, &
+       rutter_record%parameters%surface_irrigation_cm_per_day, &
+       rutter_record%parameters%surface_irrigation_is_intercepted
+     if(io/=0)exit decoding
+     if(rutter_record%schema==RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA)then
+       read(u,iostat=io)rutter_record%parameters%wetness_law
+       if(io/=0)exit decoding
+     end if
      io=1
      if(.not.logical_value_valid(rutter_record%parameters%bound))exit decoding
      if(.not.logical_value_valid(rutter_record%parameters%surface_irrigation_is_intercepted))exit decoding
