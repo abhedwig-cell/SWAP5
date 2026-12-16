@@ -1,0 +1,252 @@
+! Immutable local ground material/energy map for a SINGLE atmospheric Newton.
+! No shared-atmosphere import, native water solve, heat-profile solve or commit.
+module mod_operational_b2_ground_callback
+ use iso_fortran_env,only:real64
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_b2_surface_phase_pool
+ use mod_b2_phase_coordinate
+ use mod_b2_phase_canopy
+ use mod_b2_zero_end_phase_throughflow
+ use mod_b2_air_condensate_export,only:decode_b2_condensate_coordinate,observe_b2_condensate_enthalpy
+ use mod_pure_water_phase31,only:PW31_LIQUID_CP
+ use mod_restricted_surface_evaporation
+ implicit none
+ private
+ type,public::operational_ground_context_t
+  private
+  logical::ready=.false.
+  integer::mode=0
+  type(b2_phase_pool_parameters_t)::p
+  type(b2_phase_pool_state_t)::base
+  type(b2_phase_pool_forcing_t)::incoming
+  type(boesten_evaporation_parameters_t)::boesten_parameters
+  type(boesten_evaporation_state_t)::boesten_state
+  real(real64)::cover=0,seconds=0,hydraulic_capacity_mm=0,soil_donor_c=0,pond_cm=0
+ end type
+ type,public::operational_ground_receipt_t
+  logical::available=.false.,bare_soil=.false.,empty_gauge=.false.
+  integer::status=1,coordinate_mode=0
+  real(real64)::target_c=0,target_ice_fraction=0,condensed_specific_j_kg=0
+  real(real64)::potential_vapor_mm=0,vapor_mm=0,soil_vapor_mm=0,pool_vapor_mm=0
+  real(real64)::drain_mm=0,heat_j_m2=0,soil_sensible_source_j_m2=0
+  type(b2_phase_pool_result_t)::phase
+  type(b2_phase_pool_forcing_t)::forcing
+  type(boesten_evaporation_state_t)::boesten_candidate
+ end type
+ public::prepare_operational_ground_context,valid_operational_ground_context
+ public::operational_ground_mode,select_operational_ground_mode,preferred_operational_ground_mode
+ public::operational_ground_has_material,seed_operational_ground_coordinate,decode_operational_ground_coordinate
+ public::trial_operational_ground_callback,operational_ground_phase_class
+contains
+ subroutine prepare_operational_ground_context(p,base,incoming,cover,seconds,hydraulic_capacity_mm, &
+  soil_donor_c,boesten_parameters,boesten_state,context,status,pond_cm)
+  type(b2_phase_pool_parameters_t),intent(in)::p
+  type(b2_phase_pool_state_t),intent(in)::base
+  type(b2_phase_pool_forcing_t),intent(in)::incoming
+  real(real64),intent(in)::cover,seconds,hydraulic_capacity_mm,soil_donor_c
+  type(boesten_evaporation_parameters_t),intent(in)::boesten_parameters
+  type(boesten_evaporation_state_t),intent(in)::boesten_state
+  type(operational_ground_context_t),intent(out)::context
+  integer,intent(out)::status
+  real(real64),optional,intent(in)::pond_cm
+  type(b2_phase_pool_forcing_t)::zero
+  type(b2_phase_pool_result_t)::probe
+  type(boesten_evaporation_forcing_t)::bf
+  type(boesten_evaporation_result_t)::br
+  context=operational_ground_context_t();status=1
+  if(present(pond_cm))context%pond_cm=pond_cm
+  if(.not.ieee_is_finite(context%pond_cm).or.context%pond_cm<0)return
+  if(.not.all(ieee_is_finite([cover,seconds,hydraulic_capacity_mm,soil_donor_c,incoming%rain, &
+   incoming%snow,incoming%rain_c,incoming%snow_c,incoming%material_liquid_in,incoming%material_ice_in, &
+   incoming%material_liquid_c,incoming%material_ice_c])))return
+  if(cover<0.or.cover>1.or.seconds<=0.or.hydraulic_capacity_mm<0)return
+  if(min(incoming%rain,incoming%snow,incoming%material_liquid_in,incoming%material_ice_in)<0)return
+  if(any([incoming%infiltration,incoming%exfiltration,incoming%heat_j_m2,incoming%vapor_export]/=0))return
+  call trial_b2_surface_phase_pool(p,base,zero,probe)
+  if(.not.probe%produced)return
+  call evaluate_boesten_evaporation_reduction(boesten_parameters,boesten_state,bf,seconds/86400d0,br)
+  if(br%status/=BOESTEN_EVAP_AVAILABLE)return
+  context%p=p;context%p%pond_capacity=0;context%base=base;context%incoming=incoming
+  context%cover=cover;context%seconds=seconds;context%hydraulic_capacity_mm=hydraulic_capacity_mm
+  context%soil_donor_c=soil_donor_c;context%boesten_parameters=boesten_parameters;context%boesten_state=boesten_state
+  context%ready=.true.;status=0
+ end subroutine
+ logical function valid_operational_ground_context(context,seconds,cover,rain_mm,canopy_precip_mm, &
+  hydraulic_capacity_mm,soil_donor_c,boesten_parameters,boesten_state,pond_cm)result(valid)
+  type(operational_ground_context_t),intent(in)::context
+  real(real64),intent(in)::seconds,cover,rain_mm,canopy_precip_mm,hydraulic_capacity_mm,soil_donor_c
+  type(boesten_evaporation_parameters_t),intent(in)::boesten_parameters
+  type(boesten_evaporation_state_t),intent(in)::boesten_state
+  real(real64),optional,intent(in)::pond_cm
+  valid=.false.
+  if(.not.context%ready)return
+  valid=seconds==context%seconds.and.cover==context%cover.and.rain_mm==context%incoming%rain.and. &
+   canopy_precip_mm==context%cover*context%incoming%rain+context%cover*context%incoming%snow.and. &
+   hydraulic_capacity_mm==context%hydraulic_capacity_mm.and.soil_donor_c==context%soil_donor_c.and. &
+   boesten_parameters%cofred==context%boesten_parameters%cofred.and. &
+   boesten_state%spev==context%boesten_state%spev.and.boesten_state%saev==context%boesten_state%saev
+  if(present(pond_cm))then
+   valid=valid.and.pond_cm==context%pond_cm
+  else
+   valid=valid.and.context%pond_cm==0
+  endif
+ end function
+ integer function operational_ground_mode(context)result(mode)
+  type(operational_ground_context_t),intent(in)::context
+  mode=context%mode
+ end function
+ subroutine select_operational_ground_mode(context,mode)
+  type(operational_ground_context_t),intent(inout)::context
+  integer,intent(in)::mode
+  context%mode=mode
+  if(mode<0.or.mode>2)context%ready=.false.
+ end subroutine
+ integer function preferred_operational_ground_mode(context)result(mode)
+  type(operational_ground_context_t),intent(in)::context
+  mode=1
+  if(context%base%water%temperature==0.and.min(context%base%water%liquid,context%base%water%ice)>0)mode=2
+ end function
+ logical function operational_ground_has_material(context)result(material)
+  type(operational_ground_context_t),intent(in)::context
+  material=context%base%water%liquid+context%base%water%ice+context%incoming%rain+context%incoming%snow+ &
+   context%incoming%material_liquid_in+context%incoming%material_ice_in>0
+ end function
+ integer function operational_ground_phase_class(receipt)result(kind)
+  type(operational_ground_receipt_t),intent(in)::receipt
+  kind=0
+  if(receipt%target_ice_fraction==1)kind=1
+  if(receipt%target_ice_fraction>0.and.receipt%target_ice_fraction<1)kind=2
+ end function
+ subroutine seed_operational_ground_coordinate(context,coordinate,status)
+  type(operational_ground_context_t),intent(in)::context
+  real(real64),intent(out)::coordinate
+  integer,intent(out)::status
+  real(real64)::mass,chi,hc,hv
+  status=1;coordinate=0
+  if(.not.context%ready)return
+  coordinate=context%base%water%temperature
+  if(context%mode/=2)then
+   status=0;return
+  endif
+  mass=context%base%water%liquid+context%base%water%ice;chi=merge(1d0,0d0,coordinate<0)
+  if(mass>0)chi=context%base%water%ice/mass
+  call observe_b2_condensate_enthalpy(context%p,coordinate,chi,hc,hv,status)
+  if(status==0)coordinate=hc/PW31_LIQUID_CP
+ end subroutine
+ subroutine decode_operational_ground_coordinate(context,coordinate,t,chi,hc,status)
+  type(operational_ground_context_t),intent(in)::context
+  real(real64),intent(in)::coordinate
+  real(real64),intent(out)::t,chi,hc
+  integer,intent(out)::status
+  real(real64)::hv
+  t=0;chi=0;hc=0;status=1
+  if(.not.context%ready.or..not.ieee_is_finite(coordinate))return
+  if(context%mode==2)then
+   call decode_b2_condensate_coordinate(context%p,coordinate,t,chi,hc,status)
+  else
+   t=coordinate;chi=merge(1d0,0d0,t<0)
+   if(t<context%p%phase%tmin.or.t>context%p%phase%tmax)return
+   call observe_b2_condensate_enthalpy(context%p,t,chi,hc,hv,status)
+  endif
+ end subroutine
+ subroutine trial_operational_ground_callback(context,coordinate,canopy,potential_vapor_mm,node_c,out)
+  type(operational_ground_context_t),intent(in)::context
+  real(real64),intent(in)::coordinate,potential_vapor_mm,node_c
+  type(b2_phase_canopy_result_t),intent(in)::canopy
+  type(operational_ground_receipt_t),intent(out)::out
+  type(b2_phase_pool_forcing_t)::gf
+  type(b2_phase_coordinate_t)::c
+  type(boesten_evaporation_forcing_t)::bf
+  type(boesten_evaporation_result_t)::br
+  real(real64)::temperature,chi,hc,total,capacity,ct,snow_from_canopy,non_snow_ice,liquid_from_canopy,mass
+  integer::status
+  logical::ok
+  out=operational_ground_receipt_t()
+  if(.not.context%ready)return
+  if(.not.all(ieee_is_finite([potential_vapor_mm,node_c])))return
+  call decode_operational_ground_coordinate(context,coordinate,temperature,chi,hc,status)
+  if(status/=0)return
+  gf=context%incoming;gf%rain=(1-context%cover)*gf%rain;gf%snow=(1-context%cover)*gf%snow
+  snow_from_canopy=0;non_snow_ice=0;liquid_from_canopy=0;ct=0
+  if(canopy%produced)then
+   liquid_from_canopy=canopy%liquid_throughfall;snow_from_canopy=canopy%snow_ice_throughfall
+   non_snow_ice=canopy%ice_throughfall-snow_from_canopy;ct=canopy%phase%candidate%water%temperature
+  elseif(context%cover>0)then
+   return
+  elseif(any([canopy%liquid_throughfall,canopy%ice_throughfall,canopy%snow_ice_throughfall]/=0))then
+   return
+  endif
+  gf%material_liquid_in=context%incoming%material_liquid_in+liquid_from_canopy
+  gf%material_ice_in=context%incoming%material_ice_in+non_snow_ice
+  if(gf%material_liquid_in>0)gf%material_liquid_c=(context%incoming%material_liquid_in* &
+   context%incoming%material_liquid_c+liquid_from_canopy*ct)/gf%material_liquid_in
+  if(gf%material_ice_in>0)gf%material_ice_c=(context%incoming%material_ice_in* &
+   context%incoming%material_ice_c+non_snow_ice*ct)/gf%material_ice_in
+  if(gf%snow+snow_from_canopy>0)gf%snow_c=(gf%snow*context%incoming%snow_c+snow_from_canopy*ct)/(gf%snow+snow_from_canopy)
+  gf%snow=gf%snow+snow_from_canopy;gf%soil_donor_c=context%soil_donor_c;gf%vapor_donor_c=node_c
+  total=gf%rain+gf%snow+gf%material_liquid_in+gf%material_ice_in
+  out%bare_soil=context%base%water%liquid+context%base%water%ice==0.and.gf%snow+gf%material_ice_in==0
+  if(temperature<0.and.gf%rain+gf%material_liquid_in>0)out%bare_soil=.false.
+  if(temperature<0.and.potential_vapor_mm<0)out%bare_soil=.false.
+  if(temperature==0.and.chi>0.and.total>0)out%bare_soil=.false.
+  ! At a completely liquid endpoint all retained old snow/ice must first be
+  ! melted and exported at its ACTUAL native material heat. Soil vapor then
+  ! has its own native supply; it is not capped to a vanishing old snow mass.
+  if(temperature>=0.and.chi==0)out%bare_soil=.true.
+  out%target_c=temperature;out%target_ice_fraction=chi;out%condensed_specific_j_kg=hc
+  out%potential_vapor_mm=potential_vapor_mm;out%coordinate_mode=context%mode
+  if(out%bare_soil)then
+   mass=context%base%water%liquid+context%base%water%ice+total
+   out%empty_gauge=mass==0
+   if(out%empty_gauge.and.context%mode==2.and.temperature==0)return
+   if(context%pond_cm>BOESTEN_EVAP_PONDING_CLASSIFICATION_CM.and.temperature<0)then
+    out%status=5;return ! Native pond has no PW31 ice/enthalpy owner in this seam.
+   endif
+   if(mass>0)then
+    if(temperature<0.or.chi/=0)return
+    c%temperature=temperature;c%temperature_mode=.true.
+    call materialize_b2_phase_coordinate(context%p,context%base,gf,c,out%heat_j_m2,ok)
+    if(.not.ok)return
+    gf%heat_j_m2=out%heat_j_m2;gf%infiltration=mass
+    call trial_b2_surface_phase_pool(context%p,context%base,gf,out%phase)
+    if(.not.out%phase%produced)return
+    if(out%phase%candidate%water%liquid/=0.or.out%phase%candidate%water%ice/=0.or. &
+     out%phase%candidate%snow_ice/=0.or.out%phase%pond_liquid/=0.or.out%phase%runoff/=0)return
+   else
+    call trial_b2_surface_phase_pool(context%p,context%base,gf,out%phase)
+    if(.not.out%phase%produced)return
+   endif
+   out%drain_mm=out%phase%infiltration+out%phase%runoff
+   bf%wetting_rate=out%drain_mm*8640d0/context%seconds
+   bf%potential_bare_soil_evaporation=max(0d0,potential_vapor_mm)*8640d0/context%seconds
+   bf%surface_is_ponded=context%pond_cm>BOESTEN_EVAP_PONDING_CLASSIFICATION_CM
+   call evaluate_boesten_evaporation_reduction(context%boesten_parameters,context%boesten_state,bf, &
+    context%seconds/86400d0,br)
+   if(br%status/=BOESTEN_EVAP_AVAILABLE)return
+   out%vapor_mm=min(potential_vapor_mm,context%hydraulic_capacity_mm, &
+    br%empirical_bare_soil_evaporation_demand*context%seconds/8640d0)
+   out%soil_vapor_mm=out%vapor_mm
+   out%soil_sensible_source_j_m2=out%vapor_mm*PW31_LIQUID_CP*temperature
+   if(out%vapor_mm>0)out%soil_sensible_source_j_m2=out%vapor_mm*PW31_LIQUID_CP*context%soil_donor_c
+   if(bf%surface_is_ponded)out%soil_sensible_source_j_m2=out%vapor_mm*PW31_LIQUID_CP*temperature
+  else
+   capacity=context%base%water%liquid+context%base%water%ice+total
+   out%vapor_mm=min(potential_vapor_mm,capacity);out%pool_vapor_mm=out%vapor_mm
+   gf%vapor_export=out%vapor_mm
+   c%temperature=temperature;c%ice_fraction=chi;c%temperature_mode=temperature/=0.or.context%mode/=2
+   call materialize_b2_phase_coordinate(context%p,context%base,gf,c,out%heat_j_m2,ok)
+   if(.not.ok)return
+   gf%heat_j_m2=out%heat_j_m2
+   call trial_b2_surface_phase_pool(context%p,context%base,gf,out%phase)
+   if(.not.out%phase%produced)return
+   if(abs(out%phase%candidate%water%temperature-temperature)>1d-8)return
+   out%drain_mm=out%phase%infiltration+out%phase%runoff
+   bf%wetting_rate=out%drain_mm*8640d0/context%seconds
+   bf%surface_is_ponded=context%pond_cm>BOESTEN_EVAP_PONDING_CLASSIFICATION_CM
+   call evaluate_boesten_evaporation_reduction(context%boesten_parameters,context%boesten_state,bf, &
+    context%seconds/86400d0,br)
+   if(br%status/=BOESTEN_EVAP_AVAILABLE)return
+  endif
+  out%forcing=gf;out%boesten_candidate=br%candidate_state;out%available=.true.;out%status=0
+ end subroutine
+end module
