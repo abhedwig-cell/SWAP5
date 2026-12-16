@@ -76,3 +76,5 @@ comparison. Conditional wet balances already consume evaluate's actual rb/rf.
 All shared/runtime/app files are untouched by this provider experiment. Coupled
 word parity, actual call counts and full application benefit require their own
 future same-source proof before any production recommendation.
+
+Preparation validates through an actual native neutral trial. If this numerical preparation refuses, a future acceleration caller must retain the original unprepared trial as fallback; preparation must not introduce a new physical exclusion. Passing a known stale/unprepared handle itself remains fail-closed. Persisted-source match and unchanged-binary1000repeat reruns pass at O0/O2; native result lines match the full benchmark exactly (CPU timing lines are deliberately not compared).
