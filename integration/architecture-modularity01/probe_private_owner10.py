@@ -22,7 +22,7 @@ def main():
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
     from experimental_project import load
-    from private_process_state10 import POLICY
+    from private_process_state10 import POLICY,module_region
     meta,_=validate_bundle(a.bundle,a.provider,load(a.case,original_output=True));identity=meta['identity']
     assert identity['private_process_state10']['policy']==POLICY
     assert H(shutil.which('gfortran'))==identity['compiler_sha256']
@@ -40,6 +40,41 @@ def main():
     try:
         includes=['-I'+str(out),'-I'+str(a.bundle),'-I'+str(a.provider/'build/swap-obj'),'-I'+str(a.provider/'build/ttutil-obj')]
         common=['gfortran',*flags,'-fcheck=all',*includes]
+        # Manufactured storage control ONLY: expose a diagnostic heap mutator
+        # within each owner. Original procedures and production codecs remain
+        # literal; the helper is not emitted by the production builder.
+        inventory=json.loads((a.bundle/'PRIVATE_PROCESS_INVENTORY10.json').read_text())
+        filenames={'plant_interface':'interface_plant','MOD_re_global':'variables','MOD_fixed':'fixed',
+                   'MOD_wofost_nut':'wofostnut','MOD_wofost':'wofost','MOD_cropdevelopment':'MOD_cropdevelopment',
+                   'O2_pars':'oxygenstress','mod_RWU_micro':'RWU_micro','MOD_rootextraction':'rootextraction',
+                   'MOD_SoilTemperature':'temperature'}
+        heap_objects={};imports=[];calls=[];heap_count=0
+        for owner in inventory['owners']:
+            fields=[f for f in owner['fields'] if f['allocatable']]
+            if not fields:continue
+            module=owner['module'];filename=filenames[module];name='hps_heap_'+module.lower()
+            source=(a.bundle/(filename+'.f90')).read_text(encoding='cp1252')
+            begin,end=module_region(source,module);region=source[begin:end]
+            import re
+            c=re.search(r'(?im)^\s*contains\b',region);assert c
+            region=region[:c.start()]+'\npublic :: '+name+'\n'+region[c.start():]
+            lines=['subroutine '+name+'(mode)','integer,intent(in)::mode']
+            for i,f in enumerate(fields,1):
+                heap_count+=1;n=f['name'];rank=f['rank']
+                seed=','.join(['-3:4']+['2:4']*(rank-1));changed=','.join(['1:3']*rank)
+                lines += [f'if(allocated({n}))deallocate({n})','if(mode==1)then',f'allocate({n}({seed}))',
+                          f'{n}='+ (str(i) if f['declaration'].lower().startswith('integer') else str(i)+'/7d0'),
+                          'else']
+                if i%2==0:lines += [f'allocate({n}({changed}))',f'{n}=0']
+                lines += ['end if']
+            lines+=['end subroutine']
+            e=re.search(r'(?im)^\s*end\s*module',region);region=region[:e.start()]+'\n'+'\n'.join(lines)+'\n'+region[e.start():]
+            (out/(filename+'.f90')).write_text(source[:begin]+region+source[end:],encoding='cp1252')
+            compile('heap-'+filename,[*common,'-c',filename+'.f90'])
+            heap_objects[filename+'.o']=out/(filename+'.o');imports.append('use '+module+',only:'+name);calls.append('call '+name+'(mode)')
+        helper='subroutine poison_owner_heaps10(mode)\n'+'\n'.join(imports)+'\nimplicit none\ninteger,intent(in)::mode\n'+'\n'.join(calls)+'\nend subroutine\n'
+        (out/'heap_helper10.f90').write_text(helper);compile('heap-helper',[*common,'-c','heap_helper10.f90'])
+        report['manufactured_heap_slots']=heap_count
         engine=R/'src/transaction/mod_transaction_reference.f90';observer=R/'integration/architecture-modularity01/private_owner_probe10.f90'
         compile('engine',[*common,'-c',str(engine)])
         compile('observer',[*common,'-c',str(observer)])
@@ -51,12 +86,12 @@ def main():
         (out/'swap_main.f90').write_text(main,encoding='cp1252')
         compile('main',[*common,'-c','swap_main.f90'])
         original=list(sorted((a.provider/'build/swap-obj').glob('*.o')))
-        replacements={p.name:p for p in a.bundle.glob('*.o')};replacements['swap_main.o']=out/'swap_main.o'
+        replacements={p.name:p for p in a.bundle.glob('*.o')};replacements.update(heap_objects);replacements['swap_main.o']=out/'swap_main.o'
         objects=[replacements.get(p.name,p) for p in original]
         extras=[p for name,p in replacements.items() if name not in {o.name for o in original}]
         executable=out/'private_owner_probe.exe'
         compile('link',['gfortran','-o',str(executable),*map(str,objects),*map(str,extras),
-                        str(out/'mod_transaction_reference.o'),str(out/'private_owner_probe10.o'),str(a.provider/'build/ttutil-obj/libttutil.a')])
+                        str(out/'mod_transaction_reference.o'),str(out/'private_owner_probe10.o'),str(out/'heap_helper10.o'),str(a.provider/'build/ttutil-obj/libttutil.a')])
         report['observer_executable_sha256']=H(executable)
         for mode in ('retry','direct'):
             run=out/mode;shutil.copytree(a.case,run)
@@ -75,6 +110,9 @@ def main():
         assert (retry/'owner-end.bin').read_bytes()==(direct/'owner-end.bin').read_bytes()
         assert (retry/'owner-public-qrot.bin').read_bytes()==(direct/'owner-public-qrot.bin').read_bytes()
         assert (retry/'owner-origin.bin').read_bytes()!=(retry/'owner-mutated.bin').read_bytes()
+        assert (retry/'owner-heap-seed.bin').read_bytes()==(retry/'owner-heap-rollback.bin').read_bytes()
+        assert (retry/'owner-heap-seed.bin').read_bytes()==(direct/'owner-heap-cold.bin').read_bytes()
+        assert (retry/'owner-heap-seed.bin').read_bytes()!=(retry/'owner-heap-mutated.bin').read_bytes()
         report.update(status='ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS',
                       owner_image_bytes=(retry/'owner-origin.bin').stat().st_size,
                       images={str(p.relative_to(out)):dict(sha256=H(p),bytes=p.stat().st_size) for folder in (retry,direct) for p in folder.glob('owner-*.bin')})

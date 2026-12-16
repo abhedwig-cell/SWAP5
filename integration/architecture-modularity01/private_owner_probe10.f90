@@ -177,6 +177,21 @@ contains
  open(newunit=u,file='owner-public-qrot.bin',status='new',access='stream',form='unformatted')
  write(u)qrot;close(u)
  print *,'PVT10_VALID_ORIGINAL_OWNER_CONTINUATION',size(origin),result%commits
+ if(trim(mode)/='direct')then
+  call poison_owner_heaps10(1);call image(origin);call save_image('owner-heap-seed.bin')
+  call private_capture();call poison_owner_heaps10(2);call image(mutated);call save_image('owner-heap-mutated.bin')
+  if(size(origin)==size(mutated))error stop 'Heap control did not change allocation shapes/status'
+  call private_rollback();call image(restored)
+  if(size(origin)/=size(restored))error stop 'Heap rollback changed allocation shape/status'
+  if(any(origin/=restored))error stop 'Heap rollback changed values or nonunit lower bounds'
+  call save_image('owner-heap-rollback.bin')
+ else
+  open(newunit=u,file='../retry/owner-heap-seed.bin',status='old',access='stream',form='unformatted')
+  call private_read(u,ok);close(u)
+  if(.not.ok)error stop 'Independent cold heap image refused'
+  call private_apply();call save_image('owner-heap-cold.bin')
+ end if
+ print *,'PVT10_ALL_DECLARED_HEAP_BOUNDS_STATUS_VALUES_PASS'
  stop 'PVT10_OBSERVER_COMPLETE'
  end subroutine
 end module
