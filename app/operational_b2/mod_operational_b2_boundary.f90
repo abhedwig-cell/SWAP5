@@ -37,10 +37,11 @@ module mod_operational_b2_boundary
  real(real64),save::operational_snow_albedo=.65d0
  real(real64),save::operational_drain=0
 contains
- subroutine evaluate_operational_boundary(r,y,available)
+ subroutine evaluate_operational_boundary(r,y,available,previous_surface)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   logical,intent(out)::available
+  type(b2_surface_result_t),optional,intent(in)::previous_surface
   integer::status
   integer(int64)::start
   type(b2_surface_request_t)::current
@@ -53,7 +54,13 @@ contains
   ! native Snow2 switch or a temperature-based inferred phase.
   if(operational_ground_snapshot%pool%snow_ice>0)current%ground_albedo=operational_snow_albedo
   call system_clock(start)
-  if(operational_surface_hint%produced)then
+  if(present(previous_surface))then
+   ! Actual-water corrections reuse a DISTINCT successful trial of THIS
+   ! immutable physical interval; no candidate stock/source becomes its base.
+   call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
+    operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
+    input_forcing=operational_precipitation,information=operational_ground_information,previous_surface=previous_surface)
+  elseif(operational_surface_hint%produced)then
    ! Numerical coordinates from a DISTINCT last ACCEPTED result only. Native
    ! operators, physical bases, sources and every certificate remain CURRENT.
    call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &

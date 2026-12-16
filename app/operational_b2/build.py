@@ -54,6 +54,7 @@ def main():
   "        caloric.patch_energy(root/'b2_sources/mod_phase_energy13.f90')\n"
   "        caloric.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
   "        caloric.patch_bounds(root/'b2_sources/mod_b2_phase_trial_bounds.f90')\n"
+  "        caloric.patch_condensate(root/'b2_sources/mod_b2_air_condensate_export.f90')\n"
   "        patch_shared(root/'b2_sources/mod_b2_shared_surface_energy.f90')\n"
   "        import phase_callback_patch as wet_callback\n"
   "        import ground_callback_patch as ground_callback\n"

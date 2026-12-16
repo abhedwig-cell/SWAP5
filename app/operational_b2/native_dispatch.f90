@@ -366,7 +366,7 @@ subroutine operational_b2_check_water(repeat)
  if(status/=0)error stop 'operationalB2 fresh native evaporation envelope unavailable'
  r%hydraulic_capacity_mm=capacity_cm_day*10*dt
  if(pond>1d-10)r%hydraulic_capacity_mm=r%hydraulic_capacity_mm+pond*10+r%rain_mm
- call evaluate_operational_boundary(r,fresh,available)
+ call evaluate_operational_boundary(r,fresh,available,previous_surface=operational_result)
  if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
  error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
  error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
