@@ -38,8 +38,9 @@ def patch_original(folder):
         '      if (swhea > 0) call operational_b2_soil_temperature()\n')
     p.write_text(s,newline='\n')
     p=folder/'integral.f90';s=p.read_text(errors='replace')
-    s=replace_once(s,'module MOD_integral\n',
-        'module MOD_integral\n   use mod_operational_b2_boundary,only:operational_b2_enabled\n')
+    assert s.startswith('module MOD_integral\n')
+    s=s.replace('module MOD_integral\n',
+        'module MOD_integral\n   use mod_operational_b2_boundary,only:operational_b2_enabled\n',1)
     assert s.count('if (swsnow == 1) then')==3
     s=s.replace('if (swsnow == 1) then','if (swsnow == 1.or.operational_b2_enabled()) then')
     p.write_text(s,newline='\n')
