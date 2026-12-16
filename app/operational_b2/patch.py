@@ -50,7 +50,8 @@ def patch_original(folder):
         '            if (fldtreduce) call SoilWaterStateVar(2)\n'
         '         endif\n')
     s=replace_once(s,'      call integral(3)\n','      call operational_b2_accept_water()\n      call integral(3)\n')
-    s=replace_once(s,'      call TimeControl(3)\n','      call TimeControl(3)\n      call operational_b2_daily_clock()\n')
+    s=replace_once(s,'      call TimeControl(3)\n','      call TimeControl(3)\n      call operational_b2_daily_clock()\n'
+        '      call operational_b2_reconcile_capacity()\n')
     s=replace_once(s,'         call integral (4)\n','         call integral (4)\n         call operational_b2_daily_emit()\n')
     s=replace_once(s,'      if (swhea > 0) call SoilTemperature(2)\n',
         '      if (swhea > 0) call operational_b2_soil_temperature()\n')

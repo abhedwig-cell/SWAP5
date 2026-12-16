@@ -542,6 +542,43 @@ end subroutine
 
 subroutine operational_b2_capacity_change(native_isintc)
  use iso_fortran_env,only:real64
+ use mod_operational_b2_boundary,only:operational_b2_enabled
+ use plant_interface,only:lai,siccap,fl_cropharvestday
+ implicit none
+ real(real64),intent(inout)::native_isintc
+ real(real64)::capacity
+ if(.not.operational_b2_enabled())return
+ capacity=siccap*10
+ if(lai==0.or.fl_cropharvestday)capacity=0
+ call operational_b2_capacity_target(capacity,native_isintc)
+end subroutine
+
+subroutine operational_b2_reconcile_capacity()
+ use iso_fortran_env,only:real64,real128
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_operational_b2_boundary,only:operational_b2_enabled,operational_canopy_base,operational_request,operational_result
+ use MOD_integral,only:isintc
+ implicit none
+ real(real64)::capacity
+ if(.not.operational_b2_enabled())return
+ ! AFTER TimeControl(3) and daily clock acceptance; BEFORE any next interval
+ ! water/S0/daily snapshot. This target is the actually solved interval's
+ ! capacity, not a crop value which may change at the forthcoming day hook.
+ if(.not.operational_result%produced)error stop 'operationalB2 capacity reconciliation requires accepted surface'
+ capacity=operational_request%canopy_capacity_mm
+ if(.not.all(ieee_is_finite([capacity,operational_canopy_base%water%liquid,operational_canopy_base%water%ice]))) &
+  error stop 'operationalB2 nonfinite capacity reconciliation input'
+ if(min(capacity,operational_canopy_base%water%liquid,operational_canopy_base%water%ice)<0) &
+  error stop 'operationalB2 negative capacity reconciliation input'
+ if(real(operational_canopy_base%water%liquid,real128)+real(operational_canopy_base%water%ice,real128)>real(huge(1d0),real128)) &
+  error stop 'operationalB2 unrepresentable capacity reconciliation mass'
+ ! Exact represented constraint only. No epsilon capacity or stock floor.
+ if(operational_canopy_base%water%liquid+operational_canopy_base%water%ice<=capacity)return
+ call operational_b2_capacity_target(capacity,isintc)
+end subroutine
+
+subroutine operational_b2_capacity_target(capacity,native_isintc)
+ use iso_fortran_env,only:real64
  use mod_b2_surface_phase_pool,only:b2_phase_pool_state_t
  use ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
@@ -550,18 +587,17 @@ subroutine operational_b2_capacity_change(native_isintc)
   observe_operational_snow,commit_operational_snow_material
  use mod_operational_b2_native_daily,only:capacity_native_daily
  use variables,only:pond
- use plant_interface,only:lai,siccap,sicact,siccaploss,fl_cropharvestday
+ use plant_interface,only:sicact,siccaploss
  implicit none
  real(real64),intent(inout)::native_isintc
+ real(real64),intent(in)::capacity
  type(operational_snow_snapshot_t)::snapshot
  type(operational_snow_flux_t)::flux
  type(operational_capacity_event_t)::event
  type(b2_phase_pool_state_t)::old_canopy
- real(real64)::capacity,release_mm,new_pond,new_sicact,new_isintc,old_pond
+ real(real64)::release_mm,new_pond,new_sicact,new_isintc,old_pond
  integer::status
  if(.not.operational_b2_enabled())return
- capacity=siccap*10
- if(lai==0.or.fl_cropharvestday)capacity=0
  call observe_operational_snow(snapshot,status)
  if(status/=0)error stop 'operationalB2 capacity ground origin unavailable'
  old_canopy=operational_canopy_base;old_pond=pond
