@@ -153,3 +153,12 @@ phase. This is a fail-closed proposal eligibility check; no native phase is
 forced and no physical admission gate changes. The36e warm control is not
 evidence of an atmospheric/dry mixed-phase crossing. Final paired revalidation
 must use the hardened source identity before runtime integration.
+
+Integrated numerical geometry binding is additive: seasonal
+numerical%prepare_transfer_geometry defaults false and is copied once to
+bound_atmosphere before warm/phase dispatch. Shared owner7d9e8607907's local
+geometry context is independently qualified by767193dd7e0 paired component
+controls; this binding does not cache thermodynamic donors or physical state.
+The isolated81-source joint proofs deliberately retain their original owner
+dependencies. A combined full-CLI source image and actual May continuation
+must be measured separately; component proof is not a full-app speed claim.

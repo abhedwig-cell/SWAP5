@@ -44,6 +44,7 @@ module mod_b2_seasonal_coupled_interval
   logical::damp_root_hydraulics=.false.
   logical::certify_canopy_exchange=.false.
   logical::joint_surface_step=.false.
+  logical::prepare_transfer_geometry=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -199,6 +200,7 @@ contains
   if(allocated(previous_heat_temperature))deallocate(previous_heat_temperature)
   call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
+  bound_atmosphere%prepare_transfer_geometry=parameters%numerical%prepare_transfer_geometry
   if(atmosphere%dew_model==1.or.atmosphere%air_condensate_export)bound_atmosphere%air_phase_parameters=parameters%pool
   if(parameters%extended_soil_phase_domain)then
    if(.not.all(ieee_is_finite([parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c])))return
