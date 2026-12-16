@@ -480,7 +480,17 @@ subroutine operational_b2_check_water(repeat)
   operational_pond_vapor_error,operational_pond_source_error,operational_pond_view_error,operational_pond_native_match
  ! Bounded additional SAME-S0 solution work; the native 1e-8 mm gate above
  ! remains authoritative. No candidate flux or stock is extrapolated.
- if(operational_correctors>=8)error stop 'operationalB2 bounded native corrector did not converge'
+ if(operational_correctors>=8)then
+  write(*,*)'OPERATIONAL_POND_FINAL_NATIVE seconds qtop runoff REVA EPD raw phase Pond0 Pond1 soilT', &
+   operational_actual_ports%seconds,operational_actual_ports%qtop_mm,operational_actual_ports%runoff_mm, &
+   operational_actual_ports%reva_mm,operational_actual_ports%epd_mm,operational_actual_ports%native_liquid_input_mm, &
+   operational_actual_ports%phase_source_applied_mm,operational_actual_ports%pond_begin_cm, &
+   operational_actual_ports%pond_end_cm,operational_actual_ports%soil_donor_c
+  write(*,*)'OPERATIONAL_POND_FINAL_PRIOR free retained alias_error; CURRENT source_error view_error', &
+   operational_pond_projection%free_liquid_mm,operational_pond_projection%retained_liquid_mm, &
+   operational_pond_projection%native_alias_error_mm,operational_pond_source_error,operational_pond_view_error
+  error stop 'operationalB2 bounded native corrector did not converge'
+ endif
  operational_request=r;operational_result=fresh;operational_pending=.true.;repeat=.true.
 end subroutine
 
