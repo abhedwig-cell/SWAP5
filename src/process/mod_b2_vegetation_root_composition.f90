@@ -260,7 +260,8 @@ contains
    if(size(config%tables)/=n.or.size(config%dz_cm)/=n.or.size(config%root_length_density_cm_cm3)/=n)return
    call evaluate_micro_de_willigen(config%micro,hydraulic%pressure_head,config%dz_cm, &
     config%root_length_density_cm_cm3,stress,k,potential_cm_day,config%tables,result, &
-    precise_pressure_search=config%precise_micro_pressure_search)
+    precise_pressure_search=config%precise_micro_pressure_search, &
+    cache_matric_lookups=present(environment))
    status=B2_ROOT_PHYSICS
    if(result%status/=MICRO_DW_OK)return
    flux%root_extraction_sink=result%root_extraction_sink
