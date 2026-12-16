@@ -13,6 +13,30 @@ OWNER='app/hybrid_water/daily_host.py'
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 
+NORMALIZED13_PRODUCTION = {
+    'app/hybrid_water/macro_project.py',
+    'app/hybrid_water/macro_season13.f90',
+    'app/hybrid_water/macro_season13.py',
+    'app/hybrid_water/macro_season13_build.py',
+    'src/adapter/mod_fmr_project_sources.f90',
+    'tools/solute/run_water.py',
+}
+
+
+def require_emission_scope(changed):
+    # The original M8 emission comparison below remains literal on the actual
+    # provider. This successor admits only the already closed normalized13 seam,
+    # never a path-prefix waiver or a different physical compile input.
+    if changed == [OWNER]:
+        return {'role': 'ORIGINAL_SEASON11_OWNER_ONLY'}
+    assert changed == sorted({OWNER} | NORMALIZED13_PRODUCTION), changed
+    from verify_scope import check
+    closed = check()
+    return {'role': 'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
+            'closed_source': closed, 'added_paths': sorted(NORMALIZED13_PRODUCTION),
+            'literal_emitted_source_object_flag_module_library_checks_unchanged': True}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('provider','bundle','case','output','source-cache'):p.add_argument('--'+n,type=Path,required=True)
@@ -45,10 +69,10 @@ def main():
              'donor_modules':'donor_modules','ttutil_modules':'ttutil_modules','ttutil_library':'ttutil_library'}
     assert all(emitted[k]==current[v] for k,v in mapping.items())
     changed=subprocess.check_output(['git','diff','--name-only',BASE,'HEAD','--','app/','src/','tools/solute/run_water.py'],cwd=R,text=True).splitlines()
-    assert changed==[OWNER],changed
+    dependency_scope=require_emission_scope(changed)
     result=dict(status='ACTUAL_M8_EMITTED_COMPILE_INPUTS_LITERAL_NOT_MODEL_PASS',source=provenance,
                 emitted=emitted,current_BUILD_sha256=H((a.bundle/'BUILD.json').read_bytes()),fields=list(mapping),
-                only_changed_production_owner=changed,compiler_executions=0,model_executions=0,
+                actual_changed_production_paths=changed,dependency_scope=dependency_scope,compiler_executions=0,model_executions=0,
                 scope='Eligibility on this actual provider/compiler platform. No Windows/Linux object identity or new seasonal PASS inferred.')
     (a.output/'EMISSION11.json').write_text(json.dumps(result,indent=2)+'\n');print(result['status'])
 
