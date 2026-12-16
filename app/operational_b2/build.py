@@ -29,6 +29,7 @@ def main():
                'cold_dry_air_retry_patch.py','ground_endpoint_chart_retry_patch.py','dry_graph_material_patch.py'])
  owned.update(['ground_pond_patch.py','mod_operational_b2_ground_pond.f90'])
  owned.add('warm_unponded_interface_patch.py')
+ owned.update(['ground_mixed_current_seed_patch.py','wet_mixed_current_seed_patch.py'])
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -129,6 +130,11 @@ def main():
   "        import ground_endpoint_chart_retry_patch;ground_endpoint_chart_retry_patch.patch_shared(shared)\n"
   "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
   "        warm_interface.patch_shared(shared)\n"
+  "        import ground_mixed_current_seed_patch as ground_mixed\n"
+  "        import wet_mixed_current_seed_patch as wet_mixed\n"
+  "        ground_mixed.patch_shared(shared);wet_mixed.patch_shared(shared)\n"
+  "        ground_mixed.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
+  "        wet_mixed.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import exact_point_coordinate_patch;exact_point_coordinate_patch.patch_shared(shared)\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
