@@ -23,6 +23,8 @@ def require_project(project):
     nutrient=re.findall(r'(?mi)^\s*SWCROPSNM\s*=\s*(\d+)\b',control)
     if nutrient and (len(nutrient)!=1 or int(nutrient[0])!=0):
         raise ValueError('Private water/crop/heat policy does not admit active soil-N owners')
+    crop=re.findall(r'(?mi)^\s*SWCROP\s*=\s*(\d+)\b',control)
+    if crop==['0']:return
     for name,_ in crop_entries(control):
         text=(root/(name+'.crp')).read_text(encoding='cp1252')
         drought=re.findall(r'(?mi)^\s*SWDROUGHT\s*=\s*(\d+)\b',text)
