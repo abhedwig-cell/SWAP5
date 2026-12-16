@@ -16,6 +16,10 @@ def patch_original(folder):
     s=replace_once(s,'use atmosphere_interface,  only: tav, rad, grai',
         'use mod_operational_b2_boundary, only: operational_b2_enabled\nuse atmosphere_interface,  only: tav, rad, grai')
     s=replace_once(s,'         call ETpot\n','         if (.not.operational_b2_enabled()) call ETpot\n')
+    # Detailed-meteo's legacy snow omission must not erase the accepted PW31
+    # projection. ON-mode has its own single phase owner; OFF stays literal.
+    s=replace_once(s,'         ssnow = 0.d0\n',
+        '         if (.not.operational_b2_enabled()) ssnow = 0.d0\n')
     s=replace_once(s,'      use plant_interface, only: sw_inter\n',
         '      use plant_interface, only: sw_inter,dt_interc_event\n')
     s=replace_once(s,'      ! interception storage\n',
