@@ -86,6 +86,7 @@ program b2_vegetation_column
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
  character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode,canopy_exchange_mode,joint_surface_mode,transfer_geometry_mode
+ character(32)::zero_end_phase_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -169,6 +170,10 @@ program b2_vegetation_column
  if(len_trim(transfer_geometry_mode)==0)transfer_geometry_mode='source-transfer'
  if(trim(transfer_geometry_mode)/='source-transfer'.and.trim(transfer_geometry_mode)/='prepared-transfer')error stop 'transfer geometry must be source-transfer or prepared-transfer'
  season%numerical%prepare_transfer_geometry=trim(transfer_geometry_mode)=='prepared-transfer'
+ call get_command_argument(26,zero_end_phase_mode)
+ if(len_trim(zero_end_phase_mode)==0)zero_end_phase_mode='source-phase-flow'
+ if(trim(zero_end_phase_mode)/='source-phase-flow'.and.trim(zero_end_phase_mode)/='zero-end-phase-flow')error stop 'phase throughflow must be source-phase-flow or zero-end-phase-flow'
+ season%zero_end_phase_throughflow=trim(zero_end_phase_mode)=='zero-end-phase-flow'
  ! These execution paths are numerical only; physical CRC inputs stay unchanged.
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
@@ -209,6 +214,8 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(joint_surface_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/transfer_geometry_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(transfer_geometry_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/zero_end_phase_throughflow_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(zero_end_phase_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
@@ -304,6 +311,12 @@ program b2_vegetation_column
  state%identity=identity;state%water%active_nodes=n;state%water%pressure_head=h0;state%water%water_content=theta0
  state%water%groundwater_level=-10000;state%soil_temperature_c=t0
  state%canopy_storage_mm=s0;state%canopy_temperature_c=tc0;state%boesten%spev=spev;state%boesten%saev=saev
+ ! Opt-in physical routing must reject a restart from the former phase flow.
+ ! The default-false route retains the previous configuration words exactly.
+ if(season%zero_end_phase_throughflow)then
+  configuration_words='B2_ZERO_END_PHASE_THROUGHFLOW_V1'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+ endif
  state%configuration_fingerprint=configuration_fingerprint
  if(.not.validate_b2_interval_state(state))error stop 'initial accepted state invalid'
  atmosphere%experimental_enabled=.true.;atmosphere%caloric_mode=.true.;atmosphere%caloric_inputs_available=.true.
