@@ -33,6 +33,9 @@ module mod_b2_shared_surface_energy
   ! In this mode row3 prescribes its trial temperature, not a fictitious heat
   ! capacity at the 0 C latent plateau. Outer composition closes pool energy.
   logical::ground_phase_active=.false.,ground_ice=.false.,ground_bare_soil=.false.
+  ! Explicit declared phase envelope; original callers retain [-50,50] C.
+  ! This bounded research extension never enlarges the MK10 vapor-law domain.
+  real(real64)::phase_temperature_bounds_c(2)=[-50d0,50d0]
   real(real64)::ground_temperature_c=0,ground_vapor_capacity_mm=0
   real(real64)::ground_albedo=.15d0,ground_emissivity=.98d0
   logical::canopy_phase_active=.false.,canopy_ice=.false.
@@ -691,10 +694,14 @@ contains
   if(r%air_c< -50)return
   if(.not.all(ieee_is_finite([r%ground_albedo,r%ground_emissivity])))return
   if(r%ground_albedo<0.or.r%ground_albedo>1.or.r%ground_emissivity<=0.or.r%ground_emissivity>1)return
+  if(.not.all(ieee_is_finite(r%phase_temperature_bounds_c)))return
+  if(r%phase_temperature_bounds_c(1)<-50.or.r%phase_temperature_bounds_c(1)>=0.or. &
+   r%phase_temperature_bounds_c(2)<=0.or.r%phase_temperature_bounds_c(2)>58)return
   if(r%ground_phase_active)then
    if(.not.r%caloric_mode)return
    if(.not.all(ieee_is_finite([r%ground_temperature_c,r%ground_vapor_capacity_mm])))return
-   if(r%ground_temperature_c< -50.or.r%ground_temperature_c>50.or.r%ground_vapor_capacity_mm<0)return
+   if(r%ground_temperature_c<r%phase_temperature_bounds_c(1).or. &
+    r%ground_temperature_c>r%phase_temperature_bounds_c(2).or.r%ground_vapor_capacity_mm<0)return
    if(r%ground_ice.and.r%ground_temperature_c>0)return
    if(.not.r%ground_ice.and.r%ground_temperature_c<0)return
   endif
@@ -702,7 +709,8 @@ contains
   if(r%canopy_phase_active)then
    if(.not.r%caloric_mode.or.r%lai<=0)return
    if(.not.all(ieee_is_finite([r%canopy_temperature_c,r%canopy_phase_precip_mm])))return
-   if(r%canopy_temperature_c< -50.or.r%canopy_temperature_c>50.or.r%canopy_phase_precip_mm<0)return
+   if(r%canopy_temperature_c<r%phase_temperature_bounds_c(1).or. &
+    r%canopy_temperature_c>r%phase_temperature_bounds_c(2).or.r%canopy_phase_precip_mm<0)return
    if(r%canopy_ice.and.r%canopy_temperature_c>0)return
    ! An empty canopy has no liquid/ice reservoir. Its massless wet-potential
    ! probe may be subzero; use liquid qsat until the native phase owner creates
