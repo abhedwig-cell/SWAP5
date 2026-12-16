@@ -23,6 +23,7 @@ def main():
  owned.update(['previous_jacobian_carry_patch.py','full_ledger_observer_patch.py'])
  owned.add('canopy_quadrature_patch.py')
  owned.add('transfer_root_continuation_patch.py')
+ owned.add('material_coordinate_hint_patch.py')
  owned.update(['ground_pond_patch.py','mod_operational_b2_ground_pond.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -108,6 +109,8 @@ def main():
   "        import quasi_newton_patch;quasi_newton_patch.patch_shared(shared)\n"
   "        import previous_jacobian_patch;previous_jacobian_patch.patch_shared(shared)\n"
   "        import previous_jacobian_carry_patch;previous_jacobian_carry_patch.patch_shared(shared)\n"
+  "        import material_coordinate_hint_patch as material_hint\n"
+  "        material_hint.patch_shared(shared);material_hint.patch_ground(ground)\n"
   "        import shared_transfer_cache_patch;shared_transfer_cache_patch.patch_shared(shared)\n"
   "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")

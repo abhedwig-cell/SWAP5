@@ -249,6 +249,7 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"transfer_initial_or_neutral_crossing":"ORIGINAL_BRACKET_PREDICTOR",'
   write(u,'(a)')'"transfer_dynamic_stability_claim":false,'
   write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",'
+  write(u,'(a)')'"material_coordinate_hint":"CURRENT_NATIVE_CHART_FROM_PRODUCED_METADATA",'
   write(u,'(a)')'"case_identity":"'//trim(case_identity)//'",'
   write(u,'(a,es25.17e3,a)')'"boesten_cofred":',boundary_cofred,','
   write(u,'(a)')'"soil_thermal_scope":"ORIGINAL_CVBAR_CONDUCTION_NO_ADVECTIVE_FUSION",'

@@ -80,6 +80,9 @@ contains
   available=.false.
   if(status/=0)return
   current=r
+  ! ONLY numerical chart metadata from a distinct produced predictor/hint;
+  ! all physical providers/stocks and final native certificates are CURRENT.
+  current%operational_material_coordinate_hint=.true.
   current%operational_combined_pond=.true.;current%operational_native_runoff_mm=0
   if(allocated(current%operational_pond_origin))deallocate(current%operational_pond_origin)
   allocate(current%operational_pond_origin);current%operational_pond_origin=operational_pond_snapshot
