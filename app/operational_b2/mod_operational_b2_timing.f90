@@ -37,5 +37,6 @@ contains
   write(*,*)'OPERATIONAL_B2_TIMING_LOCAL_FAILED',local_failed_calls,real(local_failed_ticks,real64)/real(rate,real64)
   write(*,*)'OPERATIONAL_B2_TIMING_NATIVE_WATER',water_calls,real(water_ticks,real64)/real(rate,real64)
   write(*,*)'OPERATIONAL_B2_CORRECTOR_TOTAL',corrector_calls
+  flush(6)
  end subroutine
 end module
