@@ -18,6 +18,7 @@ def main():
   call('normal-build',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--build-only','--input',cache/'input/season.json','--output',bundle,'--kernel-opt',a.opt])
   helper('focused-real-contracts','focus_normalized13.py','--bundle',bundle,'--input',cache/'input/season.json','--work',out)
   helper('current-bounded-owners','preserve_bounded13.py','--bundle',bundle,'--input',cache/'input/crop1.json','--reference',cache/'input/strict-reference-input/native-input','--output',out/'bounded-current-preservation')
+  helper('strict-original-optional-seam','preserve_original13.py','--normalized-bundle',bundle,'--input',cache/'input/original','--reference-zip',reference,'--output',out/'original-seam-preservation')
   helper('complete-normalized481','execute_full_normalized13.py','--bundle',bundle,'--prefix',out/'pilot-two-days','--cold-prefix',out/'pilot-cold-one-two','--source-controls',out/'source-controls/REPORT13.json','--work',out)
   for day in(63,116,231,366,428,480):helper('actual-normalized-owner-'+str(day),'probe_normalized13.py','--bundle',bundle,'--origin',out/'full481'/f'day-{day:04d}'/'native.bin','--day',day,'--output',out/('owner-day'+str(day)))
   helper('selected-external-colds','cold_normalized13.py','--bundle',bundle,'--prefix',out/'pilot-two-days','--work',out)
