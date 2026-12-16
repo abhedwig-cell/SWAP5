@@ -33,3 +33,12 @@ and mass accounting remain exactly their existing procedures. Requalify the
 actual50-day before/after physical/native control, independently exercise two
 host selections, and require literal generated sources/flags before carrying
 old native core/default scientific evidence. Existing20s caps remain unchanged.
+
+Post-repair scope selection: full1827 CLI is still censored by its unchanged20s
+cap at1088/1283 accepted days. This is retained as a distinct uncompleted whole
+route, not a seasonal PASS. The user requests full seasons: qualify complete
+annual366/365-day requests under the same cap, explicit accepted annual cold
+continuations, and a continuous full original native reference with read-only
+seasonal witnesses. Exact daily physical/thermal/crop and complete native state
+comparison binds the annual chain to that continuous reference. Do not claim
+that the uncompleted whole1827 CLI meets its20s performance envelope.
