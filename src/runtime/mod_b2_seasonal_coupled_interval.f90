@@ -1542,9 +1542,9 @@ contains
      packet%phase_throughflow=phase_flow;packet%phase_throughflow_active=.true.
     else
      packet%phase_throughflow_active=.false.
-     if(solid_rain>0)then
+     if(gf%snow>0.or.gf%material_ice_in>0)then
       if(present(diagnostics_unit).and.log_evaluation)write(diagnostics_unit,*)'SEASONAL_ZERO_END_PHASE_FLOW_REJECTED', &
-       it,phase_flow%status,phase_flow%native%status,phase_flow%native%native_status,ground_t,solid_rain
+       it,phase_flow%status,phase_flow%native%status,phase_flow%native%native_status,ground_t,gf%snow,gf%material_ice_in
       result%status=7;return
      endif
     endif
