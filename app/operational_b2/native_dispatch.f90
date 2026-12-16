@@ -484,7 +484,7 @@ subroutine operational_b2_capacity_change(native_isintc)
   observe_operational_snow,commit_operational_snow_material
  use mod_operational_b2_native_daily,only:capacity_native_daily
  use variables,only:pond
- use plant_interface,only:lai,siccap,sicact,siccaploss
+ use plant_interface,only:lai,siccap,sicact,siccaploss,fl_cropharvestday
  implicit none
  real(real64),intent(inout)::native_isintc
  type(operational_snow_snapshot_t)::snapshot
@@ -495,14 +495,16 @@ subroutine operational_b2_capacity_change(native_isintc)
  integer::status
  if(.not.operational_b2_enabled())return
  capacity=siccap*10
- if(lai==0)capacity=0
+ if(lai==0.or.fl_cropharvestday)capacity=0
  call observe_operational_snow(snapshot,status)
  if(status/=0)error stop 'operationalB2 capacity ground origin unavailable'
  old_canopy=operational_canopy_base;old_pond=pond
  call trial_operational_capacity_event(operational_pool,old_canopy,snapshot%pool,capacity,event)
  if(.not.event%produced)error stop 'operationalB2 capacity material transaction refused'
  if(.not.event%changed)then
-  siccaploss=0;return
+  new_sicact=(old_canopy%water%liquid+old_canopy%water%ice)/10
+  if(.not.ieee_is_finite(new_sicact).or.new_sicact<0)error stop 'operationalB2 invalid canonical capacity projection'
+  sicact=new_sicact;siccaploss=0;return
  endif
  release_mm=event%release%liquid_mm+event%release%ice_mm
  new_pond=pond+event%Pond_add_mm/10
