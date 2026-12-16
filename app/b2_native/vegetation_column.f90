@@ -85,7 +85,7 @@ program b2_vegetation_column
  logical::ok,restarting,phase_v2,phase_v3,phase_v4,phase_v5
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
- character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode,canopy_exchange_mode
+ character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode,canopy_exchange_mode,joint_surface_mode,transfer_geometry_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -161,6 +161,15 @@ program b2_vegetation_column
  ! Numerical interface certification only; native actual flow/root/energy gates
  ! remain in the owning compositor. No physical CRC parameter is introduced.
  season%numerical%certify_canopy_exchange=trim(canopy_exchange_mode)=='certified-exchange'
+ call get_command_argument(24,joint_surface_mode)
+ if(len_trim(joint_surface_mode)==0)joint_surface_mode='reference-outer'
+ if(trim(joint_surface_mode)/='reference-outer'.and.trim(joint_surface_mode)/='joint-surface')error stop 'joint surface must be reference-outer or joint-surface'
+ season%numerical%joint_surface_step=trim(joint_surface_mode)=='joint-surface'
+ call get_command_argument(25,transfer_geometry_mode)
+ if(len_trim(transfer_geometry_mode)==0)transfer_geometry_mode='source-transfer'
+ if(trim(transfer_geometry_mode)/='source-transfer'.and.trim(transfer_geometry_mode)/='prepared-transfer')error stop 'transfer geometry must be source-transfer or prepared-transfer'
+ season%numerical%prepare_transfer_geometry=trim(transfer_geometry_mode)=='prepared-transfer'
+ ! These execution paths are numerical only; physical CRC inputs stay unchanged.
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -196,6 +205,10 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(diagnostics_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/canopy_exchange_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(canopy_exchange_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/joint_surface_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(joint_surface_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/transfer_geometry_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(transfer_geometry_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
@@ -501,7 +514,7 @@ program b2_vegetation_column
  read(forcing_unit,'(a)')magic
  if(trim(magic)/='SWAP5_B2_VEGETATION_FORCING_V1')error stop 'vegetation forcing schema'
  open(newunit=ledger,file=trim(out)//'/intervals.csv',status='new',action='write')
- write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction,pressure_Pa,air_q_kg_kg,air_density_kg_m3,rain_T_C,canopy_capacity_mm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1,reference_vapor_mm,condensate_air_mm,condensate_air_W_m2,condensate_air_liquid_mm,condensate_air_ice_mm,condensate_air_specific_J_kg,dry_condensation_mm,dry_condensate_liquid_mm,dry_condensate_ice_mm,dry_condensate_specific_J_kg,canopy_evaporation_mm,canopy_condensation_mm,canopy_capacity_release_mm,canopy_capacity_release_liquid_mm,canopy_capacity_release_ice_mm,canopy_capacity_release_snow_ice_mm,canopy_capacity_release_T_C,canopy_capacity_release_J_m2'
+ write(ledger,'(a)')'timestamp,start_seconds,seconds,rain_mm,snow_mm,wet_vapor_mm,soil_vapor_mm,transpiration_mm,Rn_W_m2,H_W_m2,vapor_air_W_m2,whole_storage_J_m2,whole_external_J_m2,whole_residual_J_m2,water_residual_mm,ground_liquid_mm,ground_ice_mm,ground_T_C,canopy_liquid_mm,canopy_ice_mm,canopy_T_C,runoff_mm,top_flux_cm_day,bottom_flux_cm_day,outer_iterations,retries,ra_s_m,rb_s_m,rf_s_m,Tnode_C,node_q,air_C,phase_temperature_error,gas_external_J_m2,bottom_conduction_J_m2,bottom_liquid_J_m2,rain_enthalpy_J_m2,snow_enthalpy_J_m2,runoff_enthalpy_J_m2,potential_transpiration_mm,LE_W_m2,G_W_m2,Rn_wet_W_m2,Rn_dry_W_m2,Rn_soil_W_m2,H_wet_W_m2,H_dry_W_m2,H_soil_W_m2,LE_wet_signed_W_m2,LE_dry_W_m2,LE_soil_signed_W_m2,canopy_height_m,LAI,cover,BLH_m,wind_m_s,zref_m,dry_leaf_T_C,soil_skin_T_C,mean_wet_fraction,pressure_Pa,air_q_kg_kg,air_density_kg_m3,rain_T_C,canopy_capacity_mm,ground_snow_ice_mm,canopy_snow_ice_mm,ground_SWE_mm,ground_thermal_resistance_m2_K_W,canopy_mean_wet_fraction,surface_solver_attempt,RSL_beta_unbounded,RSL_beta,RSL_ustar_m_s,RSL_invL_m1,RSL_Sc,RSL_z1_m,RSL_Uz1_m_s,RSL_ground_log_s_m,RSL_ground_canopy_s_m,RSL_beta_bounded,RSL_sparse_beta_extension,RSL_outside_hf_range,RSL_extended_stable,RSL_bonan_ground_active,RSL_reference_within_BLH,RSL_stability_residual_m1,reference_vapor_mm,condensate_air_mm,condensate_air_W_m2,condensate_air_liquid_mm,condensate_air_ice_mm,condensate_air_specific_J_kg,dry_condensation_mm,dry_condensate_liquid_mm,dry_condensate_ice_mm,dry_condensate_specific_J_kg,canopy_evaporation_mm,canopy_condensation_mm,canopy_capacity_release_mm,canopy_capacity_release_liquid_mm,canopy_capacity_release_ice_mm,canopy_capacity_release_snow_ice_mm,canopy_capacity_release_T_C,canopy_capacity_release_J_m2,joint_surface_attempts,joint_surface_proposals,joint_surface_native_evaluations,joint_surface_isolation_checks,joint_surface_last_reason,canopy_exchange_certificate_used'
  open(newunit=profiles,file=trim(out)//'/profiles.csv',status='new',action='write')
  write(profiles,'(a)')'time_seconds,node,H_liquid_cm,theta_total,theta_liquid,theta_ice,T_C,root_sink_cm_day'
  call write_profile(.true.)
@@ -665,7 +678,10 @@ program b2_vegetation_column
     result%surface%dry_condensate_specific_j_kg,result%surface%interception_mm,result%surface%dew_mm, &
     result%capacity_release%liquid_mm+result%capacity_release%ice_mm,result%capacity_release%liquid_mm, &
     result%capacity_release%ice_mm,result%capacity_release%snow_ice_mm,result%capacity_release%temperature_c, &
-    result%capacity_release%enthalpy_out_j_m2
+    result%capacity_release%enthalpy_out_j_m2, &
+    result%joint_surface_attempts,result%joint_surface_proposals, &
+    result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
+    result%joint_surface_last_reason,merge(1,0,result%canopy_exchange_certificate_used)
    call write_profile(.false.)
    if(abs(state%time_seconds/86400d0-real(nint(state%time_seconds/86400d0),real64))<1d-10)then
     call vegetation%finish_active_day(status,physical_kernel)
