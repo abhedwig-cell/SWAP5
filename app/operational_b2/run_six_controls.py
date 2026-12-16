@@ -105,6 +105,7 @@ def prepare(a):
  config=dict(schema='OPERATIONAL_SIX_CONTROLS_V1',scope='SIX_PFT_FIVE_AOI_VALIDATION_NOT_FULL8479_OR_PHYSICS_GO',
   status='PREPARED_RELEASE_GATE_VERIFIED_NO_MODEL_STARTED',workers=a.workers,native_timeout_seconds=a.timeout_seconds,
   terminal_failure_trace=a.failure_trace,
+  diagnostic_trace_scope='LOCAL_UNADMITTED_FAILURE_REPLAYS_MAY_RECOVER_IN_NATIVE_CORRECTORS' if a.failure_trace else 'NO_EXTRA_LOCAL_REPLAYS_TERMINAL_SUMMARY_RETAINED',
   root=str(a.out.resolve()),release=pin(a.gate),build=pin(build_path),source_verification=pin(vpath),
   source_ref=marker['source_ref'],original_native_source_ref=b.get('original_native_source_ref',b['source_ref']),operational_source=pin(source_pin),
   executable=pin(b['executable']),compiler=pin(b['compiler']),
@@ -190,7 +191,7 @@ if __name__=='__main__':
  q.add_argument('--task',required=True)
  q.add_argument('--workers',type=int,default=5)
  q.add_argument('--timeout-seconds',type=int,default=3600,help='Host wall bound; expiration never counts as native scientific refusal')
- q.add_argument('--failure-trace',action='store_true',help='Collect unadmitted terminal diagnostics on genuine ON refusal')
+ q.add_argument('--failure-trace',action='store_true',help='Verbose unadmitted local-failure replays; later native correctors may still recover. Exclude from production timing.')
  r=sub.add_parser('run');r.add_argument('config',type=Path)
  a=p.parse_args();result=prepare(a) if a.command=='prepare' else run(a.config)
  print(json.dumps({k:v for k,v in result.items() if k in ['status','scope','completed_controls','model_processes_started']},indent=2))
