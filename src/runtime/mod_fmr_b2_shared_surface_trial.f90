@@ -15,6 +15,7 @@ module mod_fmr_b2_shared_surface_trial
  private
  real(real64),parameter :: cp=1004.67d0,rd=287.05d0,g=9.81d0,kappa=.4d0,sigma=5.670374419d-8, &
    conv=8640d0,lvref=2.45d6,virt=.609133d0
+ real(real64),parameter,public :: B2_CANOPY_WATER_HEAT_CAPACITY=4.18d0
  integer,parameter,public :: B2_SHARED_OK=0,B2_SHARED_INVALID=1,B2_SHARED_NO_ROOT=2,B2_SHARED_UNSUPPORTED=3
  type,public :: b2_surface_forcing_t
    real(real64) :: t=0,q=0,p=0,ps=0,wind=0,z=0,h=0,d=0,z0m=0,z0h=0,blh=0
@@ -26,13 +27,18 @@ module mod_fmr_b2_shared_surface_trial
    ! surfaces. Capacity J/cm3/K; supply temperature one value per root node.
    real(real64) :: water_heat_capacity_j_cm3_k=0,soil_water_temperature_c=0
    real(real64),allocatable :: root_water_temperature_c(:)
+   logical :: canopy_heat_active=.false.,rain_temperature_available=.false.
+   real(real64) :: canopy_sensible_start_j_cm2=0,rain_temperature_c=0
  end type
  type,public :: b2_surface_result_t
    integer :: status=B2_SHARED_INVALID,iterations=0
    real(real64) :: wet_t=0,dry_t=0,soil_t=0,node_t=0,node_q=0,zeta=0,ra=0
+   real(real64) :: reflected_shortwave_w_m2=0,effective_shortwave_albedo=0
    real(real64) :: rn=0,h_up=0,le_up=0,ground_heat=0,vegetation_storage_flux=0
    real(real64) :: le_wet=0,le_dry=0,le_soil=0,energy_residual=0,vapour_residual=0
    real(real64) :: root_water_sensible_heating=0,soil_water_sensible_heating=0
+   real(real64) :: canopy_sensible_heating=0,canopy_sensible_end_j_cm2=0
+   real(real64) :: gross_rain_cm_day=0,direct_rain_cm_day=0,overflow_cm_day=0,net_rain_temperature_c=0
    real(real64) :: soil_potential=0,soil_empirical=0,soil_hydraulic=0,soil_actual=0
    real(real64) :: transpiration_potential=0,transpiration_actual=0,interception_actual=0
    real(real64) :: wet_reference_dry_t=0,wet_reference_soil_t=0,soil_reference_residual=0,dry_reference_residual=0
@@ -68,14 +74,16 @@ contains
      ph=1-(1+2*z/3)**1.5d0+c
    end if
  end subroutine
- pure subroutine radiation(f,tw,td,ts,wet,rn,rw,rdry,rs)
+ pure subroutine radiation(f,tw,td,ts,wet,rn,rw,rdry,rs,reflected_sw)
    type(b2_surface_forcing_t),intent(in)::f
    real(real64),intent(in)::tw,td,ts,wet
    real(real64),intent(out)::rn,rw,rdry,rs
+   real(real64),optional,intent(out)::reflected_sw
    real(real64)::r,t,a,ds,us,sc,ss,su,bw,bd,bs,bc,dl,ul,lu
    r=f%fs*f%ac;t=1-f%fs;a=f%fs*(1-f%ac)
    ds=t*f%sw/(1-r*f%asoil);us=f%asoil*ds
    sc=a*(f%sw+us);ss=(1-f%asoil)*ds;su=r*f%sw+t*us
+   if(present(reflected_sw))reflected_sw=su
    bw=sigma*(tw+273.15d0)**4;bd=sigma*(td+273.15d0)**4;bs=sigma*(ts+273.15d0)**4
    bc=wet*bw+(1-wet)*bd
    r=f%fl*(1-f%ec);t=1-f%fl;a=f%fl*f%ec
@@ -132,6 +140,20 @@ contains
        if(size(root_template%cumulative_root_fraction)/=n+1)return
        root_reference_t=sum(f%root_water_temperature_c(1:n)* &
           (root_template%cumulative_root_fraction(2:n+1)-root_template%cumulative_root_fraction(1:n)))
+     end if
+   end if
+   if(f%canopy_heat_active)then
+     if(.not.all(ieee_is_finite([f%canopy_sensible_start_j_cm2,f%rain_temperature_c])))return
+     if(accepted_canopy%canopy_storage()>canopy_template%canopy_storage_capacity_cm)return
+     if(accepted_canopy%canopy_storage()>0)then
+       if(f%canopy_sensible_start_j_cm2<=0.or.f%canopy_sensible_start_j_cm2> &
+         B2_CANOPY_WATER_HEAT_CAPACITY*accepted_canopy%canopy_storage()*65d0)return
+     else
+       if(f%canopy_sensible_start_j_cm2/=0)return
+     end if
+     if(.not.window%valid())return
+     if(window%aggregate_value()>0)then
+       if(.not.f%rain_temperature_available.or.f%rain_temperature_c<=0.or.f%rain_temperature_c>65)return
      end if
    end if
    if(canopy_template%wetness_law/=RUTTER_WETNESS_LINEAR_STORAGE)return
@@ -210,7 +232,7 @@ contains
      logical,intent(out)::valid
      real(real64)::tw,td,ts,tn,qn,zeta,ze,pm,ph,pm0,ph0,fm,fh,ri,ra,ha,ea,tv,tvn
      real(real64)::rw,rdry,rs,rn,hw,hd,hs,ew,ed,ee,wet,dry,wd,sd,gheat,tref,eref,lo,hi
-     real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s,dry_sensible
+     real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s,dry_sensible,wet_sensible,captured,water_heat_input
      type(rutter_interval_input_t)::ct
      type(rutter_diagnostics_t)::cd
      type(boesten_evaporation_forcing_t)::bf
@@ -283,7 +305,8 @@ contains
      if(dry>1d-10)ed=a%transpiration_actual/(dry*conv)
      ! Demand is computed from the conditional unstressed surface; actual
      ! transpiration is the root sink, not a second Penman demand.
-     call radiation(f,tw,td,ts,wet,rn,rw,rdry,rs)
+     call radiation(f,tw,td,ts,wet,rn,rw,rdry,rs,a%reflected_shortwave_w_m2)
+     if(f%sw>0)a%effective_shortwave_albedo=a%reflected_shortwave_w_m2/f%sw
      gheat=f%soil_conductance*(ts-f%soil_t)
      a%le_wet=latent(tw)*a%interception_actual/conv
      a%le_dry=latent(td)*a%transpiration_actual/conv
@@ -298,10 +321,33 @@ contains
        dry_sensible=f%water_heat_capacity_j_cm3_k*1000*ed*(td-root_reference_t)
        if(dry>1d-10)dry_sensible=a%root_water_sensible_heating/dry
      end if
+     wet_sensible=0
+     if(f%canopy_heat_active)then
+       ! The source interval is a uniform observed/declared rain-rate event,
+       ! not an assumed 24 h distribution. Separate direct rain and overflow.
+       a%gross_rain_cm_day=a%canopy_trial%gross_rain_amount()/dt
+       captured=a%gross_rain_cm_day*ct%vegetation_cover_fraction
+       if(ct%canopy_storage_capacity_cm==0)captured=0
+       a%direct_rain_cm_day=a%gross_rain_cm_day-captured
+       a%overflow_cm_day=a%canopy%net_rain_cm_per_day-a%direct_rain_cm_day
+       if(a%overflow_cm_day< -1d-10)return
+       a%overflow_cm_day=max(0d0,a%overflow_cm_day)
+       a%canopy_sensible_end_j_cm2=B2_CANOPY_WATER_HEAT_CAPACITY*a%canopy%candidate_state%canopy_storage_cm*tw
+       water_heat_input=captured*f%rain_temperature_c
+       a%canopy_sensible_heating=((a%canopy_sensible_end_j_cm2-f%canopy_sensible_start_j_cm2)/dt+ &
+           B2_CANOPY_WATER_HEAT_CAPACITY*((a%overflow_cm_day+a%interception_actual)*tw-water_heat_input))/8.64d0
+       if(wet>0)then
+         wet_sensible=a%canopy_sensible_heating/wet
+       else
+         if(abs(a%canopy_sensible_heating)>1d-10)return
+       end if
+       if(a%canopy%net_rain_cm_per_day>0) a%net_rain_temperature_c= &
+          (a%direct_rain_cm_day*f%rain_temperature_c+a%overflow_cm_day*tw)/a%canopy%net_rain_cm_per_day
+     end if
      a%energy_residual=rn-ha-a%le_up-gheat-f%vegetation_storage_flux- &
-         a%root_water_sensible_heating-a%soil_water_sensible_heating
+         a%root_water_sensible_heating-a%soil_water_sensible_heating-a%canopy_sensible_heating
      a%vapour_residual=(a%interception_actual+a%transpiration_actual+a%soil_actual)/conv-ea
-     rr=[rw-hw-latent(tw)*ew,rdry-hd-latent(td)*ed-dry_sensible,rs-hs-a%le_soil-gheat-a%soil_water_sensible_heating, &
+     rr=[rw-hw-latent(tw)*ew-wet_sensible,rdry-hd-latent(td)*ed-dry_sensible,rs-hs-a%le_soil-gheat-a%soil_water_sensible_heating, &
        wet*hw+dry*hd+hs-f%vegetation_storage_flux-ha,a%vapour_residual*lvref,100*(zeta-ri*fm*fm/fh)]
      a%wet_t=tw;a%dry_t=td;a%soil_t=ts;a%node_t=tn;a%node_q=qn;a%zeta=zeta;a%ra=ra
      valid=all(ieee_is_finite(rr))
