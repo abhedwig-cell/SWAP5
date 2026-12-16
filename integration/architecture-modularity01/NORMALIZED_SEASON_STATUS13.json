@@ -21,11 +21,19 @@
   },
   "next_action": "Finish existing Windows full481 normalized runs, execute independent Linux O0/O2 full matrix, seasonal source/CDF/native/budget audit and late rollback/external host colds. Controlled canonical admission after all selected gates pass.",
   "actual_source_controls": {
-    "tests": 22,
+    "tests": 23,
     "status": "PASS",
-    "seconds": 34.425
+    "seconds": 43.237,
+    "source_actor": "18a59dade957144943b5e3a1be992b24f635207f"
   },
   "local_small_O0_O2": "Both actual normalized two-day and alias cold, strict solver refusal/rollback/independent retry/mid-window cold, four real source-interface and eight checkpoint refusals passed.",
   "actual_bounded_O2": "Current ZERO10/CROP09-v2 (positive/zero-demand/full-drought) and PHASE11 original owner gates PASS; historical CROP09-v1 reader failed obsolete result key and is retained as a negative finding, not relabelled PASS.",
-  "running_complete_O0_O2": true
+  "running_complete_O0_O2": true,
+  "independent_CI": {
+    "head": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+    "run": 49818156429,
+    "workflow": 456618927,
+    "status": "RUNNING_O0_O2"
+  },
+  "explicit_execution_policy": "Full-seasons opts into the already qualified original source_window_step_proposal=true and complete-day orchestration; old bounded mode remains unchanged. Newton/retry/mass controls and each20s native budget unchanged."
 }
