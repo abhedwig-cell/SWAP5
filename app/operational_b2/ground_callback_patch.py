@@ -667,11 +667,17 @@ COUPLED_WRAPPER = '''
    write(6,*)'OPERATIONAL_PRE_SHARED_GROUND L I T snowI hydraulic_capacity pond', &
     ground_base%water%liquid,ground_base%water%ice,ground_base%water%temperature,ground_base%snow_ice, &
     r%hydraulic_capacity_mm,r%hydraulic%ponding_depth
+   write(6,*)'OPERATIONAL_PRE_SHARED_BOESTEN cofred SPEV SAEV', &
+    r%boesten_parameters%cofred,r%boesten_state%spev,r%boesten_state%saev
+   if(allocated(r%root_donor_c))then
+    if(size(r%root_donor_c)>0)write(6,*)'OPERATIONAL_PRE_SHARED_SOIL_DONOR_C',r%root_donor_c(1)
+   endif
    write(6,*)'OPERATIONAL_PRE_SHARED_FORCING rain snow rainC snowC caughtRain caughtSnow caughtRainC caughtSnowC', &
     incoming%rain,incoming%snow,incoming%rain_c,incoming%snow_c,caught%rain,caught%snow,caught%rain_c,caught%snow_c
    write(6,*)'OPERATIONAL_PRE_SHARED_MATERIAL iceCp Tmin Tmax retention pondcap rhoSnow rhoIce rhoWater kSnow kIce kWater', &
     p%phase%ice_cp,p%phase%tmin,p%phase%tmax,p%retention,p%pond_capacity,p%snow_density,p%ice_density, &
     p%water_density,p%snow_k,p%ice_k,p%water_k
+   write(6,*)'OPERATIONAL_PRE_SHARED_PHASE available owner',p%phase%available,trim(p%phase%owner)
   end subroutine
  end subroutine
 '''
