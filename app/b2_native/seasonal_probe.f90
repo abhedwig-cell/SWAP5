@@ -390,6 +390,11 @@ program seasonal_probe
    if(result%ground%candidate%water%liquid<=0.or.result%ground%candidate%water%ice/=0)error stop 'warm pool endpoint missing'
    if(season%numerical%joint_surface_step.and.result%joint_surface_pool_checks<=0)error stop 'native pool check unexercised'
    if(result%joint_surface_pool_checks>128)error stop 'native pool work exceeded'
+   if(trim(arg)=='joint-pool-flow'.and.season%numerical%joint_surface_step)then
+    if(result%joint_surface_branch_rejections<1)error stop 'native pool refusal unexercised'
+   endif
+   if(winter%surface%water%liquid/=1.or.winter%surface%water%temperature/=15)error stop 'joint changed original pool'
+   if(canopy0%water%liquid/=.2d0.or.canopy0%water%temperature/=15)error stop 'joint changed original canopy'
    print *,'INDEPENDENT_JOINT_POOL',mass,stock-external,result%joint_surface_pool_checks, &
     result%ground%candidate%water%liquid,result%ground%candidate%water%temperature
   endif

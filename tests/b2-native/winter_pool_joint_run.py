@@ -1,5 +1,6 @@
 """Bounded full-native warm-pool mechanisms, without Python physical solvers."""
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -23,6 +24,8 @@ def main():
         donor = a.dependency_root / key
         if key not in owned and donor.is_file():
             overrides[key] = donor.read_bytes()
+        elif key in owned:
+            overrides[key] = path.read_bytes()
     rows = {}
     for fixture in ('joint-pool-warm', 'joint-pool-flow', 'joint-pool-cold'):
         for mode in ('reference-surface-step', 'joint-surface'):
@@ -41,6 +44,7 @@ def main():
                'status': 'PASS_FULL_NATIVE_POOL_MECHANISMS',
                'scope': 'Four-node native laboratory inputs; no original52-node chronology or foreignC1 import.',
                'dependency_root': str(a.dependency_root.resolve()),
+               'runner_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'controls': rows}
     target = a.output / ('pool_joint_' + str(time.time_ns()) + '.json')
     target.write_text(json.dumps(receipt, indent=2))
