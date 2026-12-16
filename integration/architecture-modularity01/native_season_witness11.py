@@ -17,6 +17,25 @@ R=Path(__file__).resolve().parents[2]
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def water_rows(path,nodes,tolerance):
+    current={};rows=[]
+    for line in path.read_text(errors='replace').splitlines():
+        v=line.split()
+        if not v:continue
+        if v[0] in ('HYBRID_STOCK_FLUX','HYBRID_EXTERNAL_FLUX','HYBRID_HYDRAULIC'):
+            current[v[0]]=list(map(float,v[1:]))
+        if v[0]=='HYBRID_DAY_RETURN':
+            s=current['HYBRID_STOCK_FLUX'];f=current['HYBRID_EXTERNAL_FLUX'];h=current['HYBRID_HYDRAULIC']
+            assert len(s)==12 and len(f)==16 and len(h)==nodes+2 and all(map(math.isfinite,s+f+h))
+            residual=math.fsum([*f[:7],*(-q for q in f[7:]),*s[6:],*(-q for q in s[:6])])
+            assert abs(residual)<=tolerance
+            if rows:assert rows[-1]['stock_end_cm']==s[6:]
+            rows.append(dict(day=int(v[1]),stock_end_cm=s[:6],stock_start_cm=s[6:],external_flux_cm=f,
+                             pressure_head_cm=h[2:],groundwater_cm=h[0],independent_residual_cm=residual))
+            current={}
+    return rows
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('provider','bundle','case','output'):p.add_argument('--'+n,type=Path,required=True)
@@ -121,7 +140,11 @@ def main():
         if a.first==0 and a.last==1827:assert {v['crop'] for v in rows.values()}=={1,2,3,4,5}
         for v in rows.values():assert len(v['temperature_C'])==project.nodes
         (out/'SEASON_ROWS.json').write_text(json.dumps(dict(grid_cm=grid,rows=list(rows.values())),indent=2)+'\n')
+        water=water_rows(out/'native.stdout',project.nodes,project.water_tolerance)
+        assert [r['day'] for r in water]==list(range(a.first+1,a.last+1))
+        (out/'WATER_ROWS.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in water))
         report.update(status='ACTUAL_NATIVE_SEASON_INTERVAL_WITNESS_PASS',days=len(rows),nodes=project.nodes,
+                      max_independent_residual_cm=max(abs(r['independent_residual_cm']) for r in water),
                       annual_native={str(d):{n:H(run/f'witness-day-{d}.{ext}') for n,ext in [('result.end','end'),('macro.bin','bin')]} for d in sorted(cuts) if a.first<d<=a.last})
     except Exception as error:
         report.update(status='ACTUAL_FAILURE_RETAINED',error=repr(error),traceback=traceback.format_exc());raise
