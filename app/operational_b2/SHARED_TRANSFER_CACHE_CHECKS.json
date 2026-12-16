@@ -42,5 +42,37 @@
     "shared_transfer_cache_patch.py": "4ef3efd7ae400e0b401d766b7d9c692badce71d693f3311265bec56a5511dc0a",
     "profile_callback_patch.py": "3894dc79721ff125b5111537866240931925c37c4b4d6ecc94971855062c7237"
   },
-  "generated_sha256": "80ff4c48489cbb5cd6d3b35b481aff145c6f81a83bc51742484bc3bbb7cd4b87"
+  "generated_sha256": "80ff4c48489cbb5cd6d3b35b481aff145c6f81a83bc51742484bc3bbb7cd4b87",
+  "both_FD_call_coverage": {
+    "generator_sha256": "e25546ea4508a004b1eaaaf0bd5c69b7d5c80ca7fdcef94244199b82003bdf23",
+    "notes": "Individual calls on semicolon lines are both forwarded; initial paired proof above retained unchanged.",
+    "paired": [
+      {
+        "opt": "O0",
+        "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O0\\transfer-cache-both-FD\\receipt.json",
+        "byteexact_to_previous_cached_and_uncached": true,
+        "physical_bytes": 8888,
+        "physical_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "counts": {
+          "queries": 1244,
+          "hits": 584,
+          "misses": 660,
+          "neutral_constructors": 28
+        }
+      },
+      {
+        "opt": "O2",
+        "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O2\\transfer-cache-both-FD\\receipt.json",
+        "byteexact_to_previous_cached_and_uncached": true,
+        "physical_bytes": 8888,
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "counts": {
+          "queries": 1244,
+          "hits": 584,
+          "misses": 660,
+          "neutral_constructors": 28
+        }
+      }
+    ]
+  }
 }

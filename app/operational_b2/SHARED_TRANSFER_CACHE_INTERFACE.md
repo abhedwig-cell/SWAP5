@@ -23,8 +23,10 @@ cached. Final full native phase/root/energy certificates remain unchanged.
 
 The profiler measures the entire query including construction/hits/misses.
 Test-only counters are inserted into owned provider copies, not production.
-The coupled O0 and O2 controls each exercised 836 eligible queries, 338 exact hits, 498
-misses and 28 neutral constructor queries; its full physical receipt stream
+The corrected coupled O0 and O2 controls each exercise 1,244 eligible queries,
+584 exact hits, 660 misses and 28 neutral constructor queries. Both FD calls
+on a semicolon line forward the workspace. The initial partial-coverage proof
+(836 requests) remains recorded separately. The full physical receipt stream
 is byte-identical to its uncached control within the compiler optimization.
 `SHARED_TRANSFER_CACHE_CHECKS.json` records the receipts and all nine generator
 stages, including the separately owned chord hook. Component and field performance

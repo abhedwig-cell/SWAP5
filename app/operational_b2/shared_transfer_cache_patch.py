@@ -38,7 +38,8 @@ def patch_shared(path):
  trial=s[start:end]
  trial=once(trial,'  type(b2_surface_request_t)::full_phase_request\n',
   '  type(b2_surface_request_t)::full_phase_request\n  type(operational_transfer_query_t)::transfer_query\n')
- trial=re.sub(r'(^  +call evaluate(?:_solver)?\([^\n]*)(\)\n)',r'\1,transfer_query\2',trial,flags=re.M)
+ # Match individual calls, including two FD calls on a semicolon line.
+ trial=re.sub(r'(call evaluate(?:_solver)?\([^()\n]*)(\))',r'\1,transfer_query\2',trial)
  s=s[:start]+trial+s[end:]
  call='   call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,x(4),x(5)/1000,y%transfer,transfer_geometry)\n'
  s=once(s,call,'''   ! EXACT_TRANSFER_QUERY_STAGE_BEGIN
