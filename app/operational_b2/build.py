@@ -13,6 +13,7 @@ def main():
  owned.add('mod_operational_b2_canopy_closure.f90')
  owned.add('mod_operational_b2_timing.f90')
  owned.add('profile_callback_patch.py')
+ owned.add('caloric_observer_patch.py')
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
@@ -49,6 +50,10 @@ def main():
   "        sys.path.insert(0,str(root/'operational_sources'))\n"
   "        from patch import patch_original,patch_shared\n"
   "        patch_original(root/'source/SWAP')\n"
+  "        import caloric_observer_patch as caloric\n"
+  "        caloric.patch_energy(root/'b2_sources/mod_phase_energy13.f90')\n"
+  "        caloric.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
+  "        caloric.patch_bounds(root/'b2_sources/mod_b2_phase_trial_bounds.f90')\n"
   "        patch_shared(root/'b2_sources/mod_b2_shared_surface_energy.f90')\n"
   "        import phase_callback_patch as wet_callback\n"
   "        import ground_callback_patch as ground_callback\n"
