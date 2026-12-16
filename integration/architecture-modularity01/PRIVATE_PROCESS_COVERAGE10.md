@@ -37,6 +37,17 @@ evaluation before use. Source and compiled-symbol records retain these
 classifications; a missing optimized symbol is not evidence that a SAVE does
 not exist. Temporary automatic allocatables are not persistent state.
 
+The final implementation defines all conservative owner storage explicitly once
+before original Initialize: it retains every original explicit initializer and
+defines remaining real/integer/logical/character values as zero/false/blank,
+including every derived-record component. Allocatable status starts unallocated;
+the original active process constructs and fills its heaps. This removes reliance
+on compiler/BSS null bytes in inactive views. Public codec use before this startup
+is refused on O0/O2. The new executable profile admits the qualified Feddes root
+domain and refuses active soil-N and unqualified microscopic lookup tails. All21
+heap representations are nevertheless tested independently as storage. Existing
+physical routes outside the new policy are unchanged.
+
 Capture and rollback copy the existing owner values without cross-owner writes.
 Native reads stage every owner first; the coordinator applies no owner until
 the schema, all payloads and the end marker have been read. A deliberately

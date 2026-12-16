@@ -7,15 +7,17 @@
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
-  "next_action": "Requalify explicit defined-storage initialization and scoped profile guard on O0/O2; update source inverse, preserve final raw, exact-head CI/review and canonical admission",
+  "next_action": "Finish final analytic owner controls, freeze defined-storage qualification/raw, exact-head CI/review and canonical admission",
   "recovery_point": "PRIVATE_PROCESS_COVERAGE10.md and PRIVATE_PROCESS_QUALIFICATION10.json",
   "blockers": [],
   "no_new_release_or_tag": true,
   "local_qualified": false,
-  "source_implementation": "77d2cb2d527d322f1fe98c663343b4f440bf8c5d",
+  "source_implementation": "345f74c3df4566747011a8aede450f0cd512930c",
   "fields": 429,
   "owners": 10,
   "heaps": 21,
   "prior_local_qualified": true,
-  "final_audit": "Inactive conservative storage must be explicitly defined before original initialization; original defaults retained. No reliance on implicit compiler/BSS zeros."
+  "final_audit": "Inactive conservative storage must be explicitly defined before original initialization; original defaults retained. No reliance on implicit compiler/BSS zeros.",
+  "defined_storage_numeric_public_and_owner_O0_O2": "PASS",
+  "defined_storage_analytic_public_O0_O2": "PASS"
 }

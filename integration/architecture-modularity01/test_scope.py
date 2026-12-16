@@ -52,6 +52,16 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_private_owner_implementation_cannot_be_replaced(self):
+        self.now['app/hybrid_water/private_process_state10.py'] = s.entry(b'changed or incomplete owner codec')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
+    def test_private_native_workflow_cannot_be_replaced(self):
+        self.now['.github/workflows/architecture-private-process10.yml'] = s.entry(b'skipped original owner gates')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, self.read)
+
     def test_changed_optional_original_adapter(self):
         self.now['app/hybrid_water/original_trial_receipt.f90'] = s.entry(b'changed acceptance')
         with self.assertRaises(AssertionError):
