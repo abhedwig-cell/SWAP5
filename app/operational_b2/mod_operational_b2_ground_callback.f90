@@ -1,7 +1,7 @@
 ! Immutable local ground material/energy map for a SINGLE atmospheric Newton.
 ! No shared-atmosphere import, native water solve, heat-profile solve or commit.
 module mod_operational_b2_ground_callback
- use iso_fortran_env,only:real64
+ use iso_fortran_env,only:real64,real128
  use ieee_arithmetic,only:ieee_is_finite
  use mod_b2_surface_phase_pool
  use mod_b2_phase_coordinate
@@ -10,6 +10,7 @@ module mod_operational_b2_ground_callback
  use mod_b2_air_condensate_export,only:decode_b2_condensate_coordinate,observe_b2_condensate_enthalpy
  use mod_pure_water_phase31,only:PW31_LIQUID_CP
  use mod_restricted_surface_evaporation
+ use mod_phase_energy13,only:phase_energy13_result_t,evaluate_phase_energy13,observe_specific_enthalpy_phase_energy13,PE_OK
  implicit none
  private
  type,public::operational_ground_context_t
@@ -37,6 +38,7 @@ module mod_operational_b2_ground_callback
  public::operational_ground_mode,select_operational_ground_mode,preferred_operational_ground_mode
  public::operational_ground_has_material,seed_operational_ground_coordinate,decode_operational_ground_coordinate
  public::trial_operational_ground_callback,operational_ground_phase_class
+ public::compare_operational_ground_receipts
 contains
  subroutine prepare_operational_ground_context(p,base,incoming,cover,seconds,hydraulic_capacity_mm, &
   soil_donor_c,boesten_parameters,boesten_state,context,status,pond_cm)
@@ -188,7 +190,7 @@ contains
   out%bare_soil=context%base%water%liquid+context%base%water%ice==0.and.gf%snow+gf%material_ice_in==0
   if(temperature<0.and.gf%rain+gf%material_liquid_in>0)out%bare_soil=.false.
   if(temperature<0.and.potential_vapor_mm<0)out%bare_soil=.false.
-  if(temperature==0.and.chi>0.and.total>0)out%bare_soil=.false.
+  if(temperature==0.and.chi>0.and.(total>0.or.potential_vapor_mm<0))out%bare_soil=.false.
   ! At a completely liquid endpoint all retained old snow/ice must first be
   ! melted and exported at its ACTUAL native material heat. Soil vapor then
   ! has its own native supply; it is not capped to a vanishing old snow mass.
@@ -248,5 +250,85 @@ contains
    if(br%status/=BOESTEN_EVAP_AVAILABLE)return
   endif
   out%forcing=gf;out%boesten_candidate=br%candidate_state;out%available=.true.;out%status=0
+ end subroutine
+
+ subroutine compare_operational_ground_receipts(previous,current,mass_error_mm,energy_error_j_m2,available)
+  type(operational_ground_receipt_t),intent(in)::previous,current
+  real(real64),intent(out)::mass_error_mm,energy_error_j_m2
+  logical,intent(out)::available
+  type(phase_energy13_result_t)::lp,lc
+  real(real128)::hp0(3),hc0(3),hp1(3),hc1(3),hps(3),hcs(3),dp,dc,energy_error
+  integer::i,j,status
+  available=.false.;mass_error_mm=huge(1d0);energy_error_j_m2=huge(1d0)
+  if(.not.previous%available.or..not.current%available)return
+  if(previous%bare_soil.neqv.current%bare_soil)return
+  if(.not.previous%phase%produced.or..not.current%phase%produced)return
+  ! Re-evaluate the ACTUAL native ledgers, not a copied cached admissible bit.
+  call evaluate_phase_energy13(previous%phase%caloric,lp)
+  call evaluate_phase_energy13(current%phase%caloric,lc)
+  if(.not.lp%admissible.or..not.lc%admissible)return
+  if(size(previous%phase%caloric%phase)/=3.or.size(current%phase%caloric%phase)/=3)return
+  if(any(previous%phase%caloric%phase/=[1,2,3]).or.any(current%phase%caloric%phase/=[1,2,3]))return
+  if(any(shape(previous%phase%caloric%m0)/=[3,1]).or.any(shape(current%phase%caloric%m0)/=[3,1]))return
+  if(any(previous%phase%caloric%cp/=current%phase%caloric%cp))return
+  if(any(previous%phase%caloric%href/=current%phase%caloric%href))return
+  if(previous%phase%caloric%tref/=current%phase%caloric%tref)return
+  mass_error_mm=maxval(abs(masses(previous)-masses(current)))
+  mass_error_mm=max(mass_error_mm,maxval(abs(previous%phase%caloric%m0-current%phase%caloric%m0)), &
+   maxval(abs(previous%phase%caloric%m1-current%phase%caloric%m1)), &
+   maxval(abs(previous%phase%caloric%source_in-current%phase%caloric%source_in)), &
+   maxval(abs(previous%phase%caloric%source_out-current%phase%caloric%source_out)), &
+   maxval(abs(previous%phase%caloric%face-current%phase%caloric%face)), &
+   maxval(abs(previous%phase%caloric%transfer-current%phase%caloric%transfer)))
+  energy_error=max(abs(real(previous%heat_j_m2,real128)-current%heat_j_m2), &
+   abs(real(previous%soil_sensible_source_j_m2,real128)-current%soil_sensible_source_j_m2), &
+   maxval(abs(real(previous%phase%caloric%heat,real128)-current%phase%caloric%heat)), &
+   maxval(abs(real(previous%phase%caloric%conduction,real128)-current%phase%caloric%conduction)), &
+   maxval(abs(real(lp%phase_energy_face,real128)-lc%phase_energy_face)))
+  do i=1,3
+   call observe_specific_enthalpy_phase_energy13(previous%phase%caloric,i,previous%phase%caloric%t0(1),.true.,hp0(i),status)
+   if(status/=PE_OK)return
+   call observe_specific_enthalpy_phase_energy13(current%phase%caloric,i,current%phase%caloric%t0(1),.true.,hc0(i),status)
+   if(status/=PE_OK)return
+   call observe_specific_enthalpy_phase_energy13(previous%phase%caloric,i,previous%phase%caloric%t1(1),.true.,hp1(i),status)
+   if(status/=PE_OK)return
+   call observe_specific_enthalpy_phase_energy13(current%phase%caloric,i,current%phase%caloric%t1(1),.true.,hc1(i),status)
+   if(status/=PE_OK)return
+   call observe_specific_enthalpy_phase_energy13(previous%phase%caloric,i,previous%phase%caloric%source_t(i,1),.true.,hps(i),status)
+   if(status/=PE_OK)return
+   call observe_specific_enthalpy_phase_energy13(current%phase%caloric,i,current%phase%caloric%source_t(i,1),.true.,hcs(i),status)
+   if(status/=PE_OK)return
+   ! Preserve each gross phase stock/source/transfer ENERGY channel. Equal
+   ! net residuals cannot hide a compensating source or phase substitution.
+   dp=real(previous%phase%caloric%m0(i,1),real128)*hp0(i)
+   dc=real(current%phase%caloric%m0(i,1),real128)*hc0(i);energy_error=max(energy_error,abs(dp-dc))
+   dp=real(previous%phase%caloric%m1(i,1),real128)*hp1(i)
+   dc=real(current%phase%caloric%m1(i,1),real128)*hc1(i);energy_error=max(energy_error,abs(dp-dc))
+   dp=real(previous%phase%caloric%source_in(i,1),real128)*hps(i)
+   dc=real(current%phase%caloric%source_in(i,1),real128)*hcs(i);energy_error=max(energy_error,abs(dp-dc))
+   dp=real(previous%phase%caloric%source_out(i,1),real128)*hp1(i)
+   dc=real(current%phase%caloric%source_out(i,1),real128)*hc1(i);energy_error=max(energy_error,abs(dp-dc))
+  enddo
+  do i=1,3
+   do j=1,3
+    dp=real(previous%phase%caloric%transfer(i,j,1),real128)*(hp1(j)-hp1(i))
+    dc=real(current%phase%caloric%transfer(i,j,1),real128)*(hc1(j)-hc1(i))
+    energy_error=max(energy_error,abs(dp-dc))
+   enddo
+  enddo
+  energy_error_j_m2=real(energy_error,real64)
+  if(.not.all(ieee_is_finite([mass_error_mm,energy_error_j_m2])))return
+  available=.true.
+ contains
+  function masses(o)result(v)
+   type(operational_ground_receipt_t),intent(in)::o
+   real(real64)::v(24)
+   v=[o%soil_vapor_mm,o%pool_vapor_mm,o%vapor_mm,o%drain_mm,o%phase%candidate%water%liquid, &
+    o%phase%candidate%water%ice,o%phase%candidate%snow_ice,o%phase%infiltration,o%phase%runoff, &
+    o%phase%pond_liquid,o%phase%swe,o%phase%ice_vapor_export,o%forcing%rain,o%forcing%snow, &
+    o%forcing%material_liquid_in,o%forcing%material_ice_in,o%forcing%infiltration,o%forcing%exfiltration, &
+    o%forcing%vapor_export,o%boesten_candidate%spev*10,o%boesten_candidate%saev*10, &
+    o%phase%caloric%source_in(:,1)]
+  end function
  end subroutine
 end module

@@ -54,3 +54,14 @@ preserve actual zero-catch canopy throughfall, and check warm pond/reset and
 cold-pond refusal. Existing shared and native phase gates are unchanged.
 These are component map tests; the combined single-Newton and full 1035-day
 operational gates remain separate. Affected invariants: 3, 5, 7, 13–15, 21–23, 26.
+
+`compare_operational_ground_receipts(previous,current,mass_error_mm,
+energy_error_j_m2,available)` supplies native-only gross-channel differences.
+It re-evaluates both actual E13 ledgers and observes each phase enthalpy from
+E13, then compares every phase stock/source/face/transfer energy separately,
+plus actual vapor, drainage, origin and empirical carry. `available` means
+the comparison is valid; the caller must apply its existing mass/energy limits.
+Neither receipt is altered. Positive equal-receipt controls and natively
+admissible cancelling gross mass/heat replacements verify that equal NET
+residuals cannot hide different physical operators. Mixed frost born at zero
+from deposition, without old stock or rain, is also covered at O0/O2.

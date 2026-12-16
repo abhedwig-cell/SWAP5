@@ -4,6 +4,7 @@ program ground_callback_contract
  use mod_b2_surface_phase_pool
  use mod_b2_phase_canopy
  use mod_operational_b2_ground_callback
+ use mod_phase_energy13,only:evaluate_phase_energy13,phase_energy13_result_t
  use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy
  use mod_pure_water_phase31,only:PW31_LIQUID_CP
  use mod_operational_b2_ground_closure
@@ -17,7 +18,9 @@ program ground_callback_contract
  type(b2_phase_pool_result_t)::ground
  type(b2_phase_canopy_result_t)::canopy
  type(operational_ground_context_t)::ctx
- type(operational_ground_receipt_t)::mapped
+ type(operational_ground_receipt_t)::mapped,changed
+ type(phase_energy13_result_t)::negative_ledger
+ real(real64)::mass_error,energy_error
  real(real64)::coordinate,chi,hc,hv,residual
  integer::status
  type(operational_ground_closure_info_t)::info
@@ -147,6 +150,36 @@ program ground_callback_contract
  if(.not.mapped%available.or.mapped%vapor_mm/=.1d0)error stop 'pond incorrectly soil-empirical limited'
  call trial_operational_ground_callback(ctx,-2d0,canopy,.1d0,15d0,mapped)
  if(mapped%available.or.mapped%status/=5)error stop 'unowned cold pond accepted'
+ ! Mixed frost can be BORN at exactly zero without an old pool or precip.
+ call prepare_operational_ground_context(p,g,incoming,0d0,900d0,.5d0,10d0, &
+  r%boesten_parameters,r%boesten_state,ctx,status)
+ call select_operational_ground_mode(ctx,2)
+ call observe_b2_condensate_enthalpy(p,0d0,.5d0,hc,hv,status)
+ if(status/=0)error stop 'native mixed frost seed'
+ call trial_operational_ground_callback(ctx,hc/PW31_LIQUID_CP,canopy,-.1d0,-1d0,mapped)
+ if(.not.mapped%available.or.mapped%bare_soil.or.mapped%soil_vapor_mm/=0)error stop 'mixed frost onset discarded'
+ if(abs(mapped%phase%candidate%water%ice-.05d0)>1d-12.or.mapped%phase%candidate%snow_ice/=0) &
+  error stop 'new frost phase/origin incorrect'
+ ! Comparison must retain gross native channels, not only net residuals.
+ call prepare_operational_ground_context(p,g,incoming,0d0,900d0,.5d0,10d0, &
+  r%boesten_parameters,r%boesten_state,ctx,status)
+ call select_operational_ground_mode(ctx,1)
+ call trial_operational_ground_callback(ctx,0d0,canopy,0d0,15d0,mapped)
+ call compare_operational_ground_receipts(mapped,mapped,mass_error,energy_error,ok)
+ if(.not.ok.or.mass_error/=0.or.energy_error/=0)error stop 'identical actual receipt comparison'
+ changed=mapped
+ changed%phase%caloric%source_in(1,1)=.1d0;changed%phase%caloric%source_out(1,1)=.1d0
+ call evaluate_phase_energy13(changed%phase%caloric,negative_ledger)
+ if(.not.negative_ledger%admissible)error stop 'gross cancelling mass control not natively admissible'
+ call compare_operational_ground_receipts(mapped,changed,mass_error,energy_error,ok)
+ if(.not.ok.or.mass_error<.09d0)error stop 'gross cancelling mass channels hidden'
+ mapped=changed
+ changed%phase%caloric%t1(1)=10;changed%phase%caloric%heat(1)=4180
+ changed%heat_j_m2=4180;changed%phase%candidate%water%temperature=10;changed%target_c=10
+ call evaluate_phase_energy13(changed%phase%caloric,negative_ledger)
+ if(.not.negative_ledger%admissible)error stop 'gross cancelling energy control not natively admissible'
+ call compare_operational_ground_receipts(mapped,changed,mass_error,energy_error,ok)
+ if(.not.ok.or.mass_error/=0.or.energy_error<4179d0)error stop 'gross material heat replacement hidden'
  r%sw_down=1d8
  call trial_operational_ground_closure(p,g,c,r,y,ground,canopy,drain,ok,incoming,info)
  if(ok.or.y%produced.or.info%observable_certificate)error stop 'unclosed energy exported as produced'

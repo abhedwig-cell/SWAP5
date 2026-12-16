@@ -5,9 +5,9 @@
   "runner_sha256": "90ea9dc730eb9ea5220f9496e97dfce74d3d715c17521daa97b68588a94ef409",
   "source_sha256": {
     "mod_operational_b2_canopy_closure.f90": "8e3fe24fab15f8c4ba48566250ebfea0ea476b6227d8ab255d139a50c25f0c14",
-    "mod_operational_b2_ground_callback.f90": "1b8a25fffa74d6527cfef1e9b321a8c96ea0d6e9b6a47b12ce06123f370884ba",
+    "mod_operational_b2_ground_callback.f90": "18ee01d465388dbc4d77f27bff8b76898a4f8a5b2e01aefd4a56df4df717f901",
     "mod_operational_b2_ground_closure.f90": "3484e4cdb31652c1390bb1b793845a8afc2dc233b64d83cc06eee565e62e8e59",
-    "ground_callback_driver.f90": "6f1eece998ad0495ed127b5d8ba78faad9a95ec3973978033e689f1301762ab8"
+    "ground_callback_driver.f90": "21a4740c1dc613290543fcd9215062836ade888cee9ecba793398b85b50eb654"
   },
   "linked_objects_sha256": {
     "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-combined2c38-O2\\mod_b2_air_condensate_export.o": "cbd9be2976f69d5af1b528553149b6dcc65a9e03c472e2efb15e966c85dccbea",
@@ -115,10 +115,10 @@
       "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-callback-O0\\ground_closure.exe"
     ]
   ],
-  "build_seconds": 1.2997603000258096,
-  "native_seconds": 0.6369234999874607,
+  "build_seconds": 1.461731100018369,
+  "native_seconds": 0.6905962000018917,
   "exit_code": 0,
-  "stdout": " GROUND_CASE           1 T           0          11   1.9576873455662280E-010   3.1250000000000000E-002\n GROUND_CASE           2 T           0          10  -7.2803345574357081E-009   3.1250000000000000E-002\n GROUND_CASE           3 T           0           6  -1.0593794286251068E-008   1.5625000000000000E-002\n GROUND_CASE           4 T           0           9  -8.7705557234585285E-006   3.1250000000000000E-002\n GROUND_CASE           5 T           0           3   5.8207660913467407E-011   1.5625000000000000E-002\nPASS actual local shared atmosphere + phase canopy/ground, warm/dry/rain/cold snow; no soil solves\n",
+  "stdout": " GROUND_CASE           1 T           0          11   1.9576873455662280E-010   1.5625000000000000E-002\n GROUND_CASE           2 T           0          10  -7.2803345574357081E-009   4.6875000000000000E-002\n GROUND_CASE           3 T           0           6  -1.0593794286251068E-008   1.5625000000000000E-002\n GROUND_CASE           4 T           0           9  -8.7705557234585285E-006   3.1250000000000000E-002\n GROUND_CASE           5 T           0           3   5.8207660913467407E-011   3.1250000000000000E-002\nPASS actual local shared atmosphere + phase canopy/ground, warm/dry/rain/cold snow; no soil solves\n",
   "stderr": "",
-  "executable_sha256": "dc9ccc24a2c5bc2b50c821a9a76ab9686de3f7d621a5dc664ba8bd4b06ab00cf"
+  "executable_sha256": "2f243225c85748cf817acc35e201b3bc20ed43e05a8f2032239db589e6d4be75"
 }
