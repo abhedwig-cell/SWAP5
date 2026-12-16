@@ -80,3 +80,16 @@ and review/overlap gates, expected-head controlled merge and full tree/parents
 verification; retain postmerge originals on a separate evidence branch.
 B2 PR2122 remains draft/unmerged head9031001; re-read before admission.
 Published tag remains swap5-water-profiles-2026.12.11@63ca899. No release/tag.
+
+Live continuation update: exact final workflow seal is a5e2470db13; source19
+controls at207f03edf4412848d4f1b48925422d960af7e72b pass16.865s with original
+stdout/stderr hashes under causal/SOURCE19_FINAL12.json. One independent Linux
+matrix is running at that exact push head: run49794749059, workflow456479107,
+both source19 jobs pass and full481 stages are in progress. Do not start another.
+Both local owner-day116 reports now PASS, accepted root8.711200810315719e-5cm,
+full rollback/direct retry/cold exact. Early day1 pilot root is positive too.
+After source cache materialization, Original FULL baseline has identical compiler
+but12 changed compiled source bodies, so full fresh trajectories remain required.
+All observed actual new native days match old Windows and same-host cross-opt
+reference exactly; partial still not full PASS. EARLY_SOURCE_NATIVE_PREFIX12.json
+is a read-only partial observer and has full_period_qualified=false.
