@@ -34,3 +34,25 @@ state. Ordinary default controls and both source-consistent optimization
 levels, genuine-positive-material refusal tests and a NEW-image actual March
 crossing are required independently. No foreign-image restart or field-state
 reconstruction is authorized by this component contract.
+
+## Isolated verification and remaining actual chronology
+
+The dc9d5925db3 source image passes O0/O2 exact-zero classification, genuine
+positive/subnormal material refusal, repeated/discarded Full Richards trials,
+and nine ordinary native controls with word-identical scientific output versus
+the preceding reference. The coupled four-node recovery takes one handback and
+17 outer evaluations; independent water residual is -3.6832e-12 mm and whole
+enthalpy residual -0.0154232 J/m2. Persisted unchanged executables were rerun:
+O0 0.584 s, O2 0.512 s; both stdout/stderr match their original receipts exactly.
+`empty_ground_proof.json` records every compiled source hash, commands, executable
+hashes, full coupled output, predicate receipts and preservation digests. The
+nine-control harness freezes its complete dependency inventory before either
+variant; an unused graph-helper source is present in both comparison closures.
+
+This isolated correction does not establish chronological closure. Fresh actual
+source139 advances the Catgrass March9 failure by one 7.03125 s step, then
+refuses again at5950821.09375 s after eight genuine handbacks. Current ice
+throughfall reappears on the bare leg and vanishes on the empty-pool leg; the
+native material remains authoritative. Increasing the handback count or treating
+the positive ice as zero is not justified by this proof. The actual counterexample
+is retained separately; a phase-throughflow ownership composition remains needed.
