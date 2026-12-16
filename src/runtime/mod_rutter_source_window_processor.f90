@@ -125,7 +125,7 @@ contains
   end subroutine initialize_rutter_canopy_state
 
   subroutine prepare_rutter_source_trial(window, accepted_state, endpoint, forcing_template, result, trial, &
-                                         diagnostics, status)
+                                         diagnostics, status, dynamic_energy_demand)
     type(interception_source_window_t), intent(in) :: window
     type(rutter_source_state_t), intent(in) :: accepted_state
     real(real64), intent(in) :: endpoint
@@ -134,6 +134,8 @@ contains
     type(rutter_source_trial_t), intent(out) :: trial
     type(rutter_diagnostics_t), intent(out) :: diagnostics
     integer, intent(out) :: status
+    logical, optional, intent(in) :: dynamic_energy_demand
+    type(rutter_window_parameters_t) :: comparable
     type(interception_trial_t) :: source_trial
     type(interception_progress_t) :: source_progress
     type(rutter_interval_input_t) :: interval_input
@@ -174,7 +176,19 @@ contains
     end if
     if (accepted_state%progress%valid_for(window) .and. &
         .not. accepted_state%progress%complete(window) .and. accepted_state%parameters%bound) then
-      if (.not. same_window_parameters(accepted_state%parameters,forcing_template)) then
+      comparable=accepted_state%parameters
+      ! Explicit B2 weather trial: rainfall, cover, capacity, irrigation and law
+      ! remain source-bound; energetic demand may change across accepted substeps.
+      ! Default callers and legacy law preserve the strict original identity.
+      if(present(dynamic_energy_demand))then
+        if(dynamic_energy_demand.and.comparable%wetness_law==RUTTER_WETNESS_LINEAR_STORAGE.and. &
+           forcing_template%wetness_law==RUTTER_WETNESS_LINEAR_STORAGE)then
+          comparable%interception_evaporation_capacity_cm_per_day=forcing_template%interception_evaporation_capacity_cm_per_day
+          comparable%potential_transpiration_dry_cm_per_day=forcing_template%potential_transpiration_dry_cm_per_day
+          comparable%potential_transpiration_wet_cm_per_day=forcing_template%potential_transpiration_wet_cm_per_day
+        end if
+      end if
+      if (.not. same_window_parameters(comparable,forcing_template)) then
         status=RUTTER_WINDOW_REJECTED
         return
       end if
