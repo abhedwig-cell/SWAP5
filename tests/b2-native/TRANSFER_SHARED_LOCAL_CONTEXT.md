@@ -26,3 +26,30 @@ committed shared source, failed/discarded/repeated trials, and constructor failu
 falling through the original numerical route. Full model performance and coupled
 production integration remain later scope; the standalone provider19% CPU result
 does not establish them.
+
+## Bounded proof completed
+
+Source checkpoint7d9e8607907 precedes all selected tests. Frozen native fixtures
+caloric_surface_driver (seven caloric cases), transfer_phase_driver (ice,
+Boesten, canopy/phase plateau, cold prescribed coordinates, frozen-transfer
+Jacobian and invalid-seed controls) and clear_surface_driver (genuine boundary
+and reduced-clear cases) pass at BOTH O0/O2. Each actual selected trial is
+repeated with a deep request copy and prepare_transfer_geometry=true, comparing
+182 public result fields recursively, including floating-point words, native
+material caloric/ledger arrays, roots, Boesten memory, transfer, flags and solver
+receipts. Prior39799 shared source, currentdefaultfalse and currenttrue physical
+stdout is exact; only the two actual CPU timing values in the existing clear
+comparison row are excluded, retaining probe counts and physical differences.
+
+Explicit invalid wind makes native preparation refuse. Currenttrue falls through
+to the same original unprepared refusal with every result field equal. A later
+valid request remains produced and word-equal after that discarded failed trial.
+No native objects or caller states are committed by the opt-in. The existing
+clear driver is deliberately selected because it exercises the reduced solve;
+its paired O0 test takes about60s (bounded120s timeout). This is an essential
+component proof, not a population or full chronological experiment.
+
+Commands, frozen source hashes, generated assertion/driver source hashes, actual
+binary SHA and raw native stdout are recorded in transfer_local_proof.json and
+registered b2-transfer-local-O0/O2 outputs. No runtime/app/parser binding, new CLI,
+full application build or measured full-model speedup is included in this stage.
