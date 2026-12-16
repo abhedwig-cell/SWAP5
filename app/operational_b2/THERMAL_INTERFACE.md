@@ -24,11 +24,13 @@ prepare_original_temperature_response(dt_days,theta0,theta1,T0,bottom_kind,botto
                                      top_scale,top_offset,response,status)
 query_original_temperature_response(response,Tboundary,G_W_m2,status,alpha,beta)
 trial_original_temperature_response(response,Tboundary,T1,G_W_m2,Tinterface,status)
+prepare_current_original_temperature_response(dt_days,theta0,theta1,T0,response,status)
+commit_original_temperature_response(response,Tboundary,status)
 ```
 
 `G = alpha*Tboundary + beta`, downward positive. `Tinterface = top_offset +
 top_scale*Tboundary`. Bare native temperature boundary uses scale1/offset0.
-Native snow resistance can supply its original affine top-interface mapping;
+The current-origin convenience constructor supplies original snow resistance and actual bottom boundary automatically. It uses the SAME extracted original snow-contact body;
 its actual snow state and old conductivity must be used. This interface does
 not invent a second snow mass, fusion, sublimation or heat owner. Explicit
 prescribed native heat-flux/top-condition4 cases require their own caller
@@ -37,7 +39,7 @@ policy; the original path remains available.
 One response belongs to exactly one unchanged geometry/material/water/T0/dt and
 bottom-boundary candidate. Rebuild if any changes. The response owns only its
 matrix/factor/RHS and never writes native Tsoil, heat arrays, crop or water.
-The caller commits a final profile once; there is no cross-interval cache.
+The convenience commit validates an exact native origin key (time/dt, water, T0, geometry/material, old Cv/K, snow and boundary data) before any global write; stale/NaN trials leave globals unchanged. It sets actual Tsoil, Cv/K, TeTop/TeBot and the bottom-table cursor once. There is no cross-interval cache. Explicit prescribed top-temperature/flux boundaries are refused by this convenience constructor; their original path remains unchanged.
 
 Native limitations retained: Cv depends on mean water; storage is
 `Cv_bar*(T1-T0)`, not `Cv1*T1-Cv0*T0`. No native liquid-water sensible advection,
@@ -46,7 +48,7 @@ Native snow/frost remain explicit original mechanisms. This response therefore
 does not establish the prototype PW31/PG62 whole-caloric contract.
 
 The original OFF dispatch/TriDag remains. Meaningful checks use unchanged actual
-full1035-day inputs, compare all daily output bytes to the immutable Windows
+full1035-day inputs, compare all daily output bytes except the generation timestamp to the immutable Windows
 baseline, and wrap the actual full native SoilTemperature body to compare every
 profile against its frozen-response reconstruction, including original snow
 boundary values. No full-profile finite differences or manufactured column.
@@ -71,3 +73,13 @@ seam, with no second Richards solve per local atmospheric residual.
 Capacity release is a same-time throughfall/material event; do not retain the
 original integral419–422 classification of capacity loss as interception ET
 for the new B2 branch. Original B0/B1 OFF behaviour stays unchanged.
+
+## First actual checks
+
+On the original Helsinki forest full1035-day case with snow and frost, O2 OFF,
+full-native observer and response-commit runs each preserve the complete native
+CSV byte-for-byte except its generated timestamp. The observer checked every
+native full temperature profile; maximum profile difference is exactly0 C.
+At its last persisted78000-call checkpoint, affine-vs-native flux difference
+was8.57e-13 W/m2. Invalid-NaN and stale repeated commit refuse without mutation.
+This is a thermal-interface check, not an ET/B2 regional qualification.

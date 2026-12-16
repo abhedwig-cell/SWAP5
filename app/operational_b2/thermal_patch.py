@@ -27,6 +27,9 @@ def patch_temperature(source):
     e = line_start('subroutine DeVries (iTask, theta, HeaCap, HeaCon)')
     f = source.index('\n', source.index('end subroutine DeVries', e)) + 1
     devries = source[e:f]
+    snow_a = line_start('Rosnw     = 170.d0')
+    snow_b = line_start('TeTop = (Tsoil(1) + apar*tav)')
+    snow_contact = source[snow_a:snow_b]
     assert assembly.count('thomf(i) = heacap(i) * tmpold(i) - thoma(i) * TeTop') == 1
     assert coefficients.count('call DeVries(2, theave, heacap, heacnd)') == 1
     helpers = '''
@@ -48,7 +51,16 @@ def patch_temperature(source):
 ''' + coefficients + '''
     end subroutine prepare_temperature_numeric_coefficients
 
-''' + devries.replace('only: numlay, layer', 'only: numlay, layer, numnod')
+''' + devries.replace('only: numlay, layer', 'only: numlay, layer, numnod') + '''
+    subroutine prepare_original_snow_contact(ssnow,dz,heacon,apar)
+      implicit none
+      real(8),intent(in)::ssnow,dz(:)
+      real(8),intent(inout)::heacon(:)
+      real(8),intent(out)::apar
+      real(8)::Rosnw,heaconsnw,dzsnw
+''' + snow_contact + '''
+    end subroutine prepare_original_snow_contact
+'''
     result = source[:a] + '''
             call assemble_temperature_numeric_system(numnod,dt,dz,disnod,heacap,heacon,heacnd,tmpold, &
                  swtopbhea,swbotbhea,TeTop,QTtop,TeBot,thoma,thomb,thomc,thomf)
@@ -57,12 +69,14 @@ def patch_temperature(source):
     result = result.replace(coefficients,
         '            call prepare_temperature_numeric_coefficients(numnod,theave,heacap,heacnd,heacon)\n\n', 1)
     result = result.replace(devries, '', 1)
+    result = result.replace(snow_contact, '               call prepare_original_snow_contact(ssnow,dz,heacon,apar)\n', 1)
     fragment = Path(__file__).with_name('thermal_response.inc').read_text()
     split = fragment.index('subroutine prepare_original_temperature_response')
     declarations, procedures = fragment[:split], fragment[split:]
     declarations += '''
     public :: prepare_original_temperature_response,query_original_temperature_response
     public :: trial_original_temperature_response
+    public :: prepare_current_original_temperature_response,commit_original_temperature_response
 '''
     result = result.replace('   contains\n', declarations + '\n   contains\n', 1)
     result = result.replace('   subroutine temperature_analytic(task)',

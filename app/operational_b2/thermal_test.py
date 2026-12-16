@@ -28,6 +28,8 @@ subroutine observe_original_temperature(task) bind(C,name="__wrap___mod_soiltemp
   use MOD_grid,only:numnod
   use MOD_swap_base,only:swcalt
   use variables,only:theta,thetm1,dt
+  use atmosphere_interface,only:tav
+  use,intrinsic::ieee_arithmetic,only:ieee_value,ieee_quiet_nan
   implicit none
   integer(c_int),intent(in)::task
   interface
@@ -37,7 +39,8 @@ subroutine observe_original_temperature(task) bind(C,name="__wrap___mod_soiltemp
     end subroutine
   end interface
   type(original_temperature_response_t)::response
-  real(8)::candidate(numnod),g,g_affine,interface_c,alpha,beta,error
+  real(8)::candidate(numnod),g,g_affine,interface_c,alpha,beta,error,saved(numnod)
+  logical,parameter::replace_native=.false.
   integer::status
   integer,save::calls=0
   real(8),save::max_error=0d0,max_flux_error=0d0
@@ -47,17 +50,32 @@ subroutine observe_original_temperature(task) bind(C,name="__wrap___mod_soiltemp
   endif
   ! B0 authoritative numeric temperature boundary and zero-flux bottom.
   if(swtopbhea/=1.or.swbotbhea/=1)stop 81
-  call prepare_original_temperature_response(dt,thetm1(1:numnod),theta(1:numnod), &
-       tsoil(1:numnod),1,tsoil(numnod),1d0,0d0,response,status)
+  call prepare_current_original_temperature_response(dt,thetm1(1:numnod),theta(1:numnod), &
+       tsoil(1:numnod),response,status)
   if(status/=0)stop 82
-  call original_temperature(task)
+  if(replace_native)then
+    if(calls==0)then
+      saved=tsoil(1:numnod)
+      call commit_original_temperature_response(response,ieee_value(0d0,ieee_quiet_nan),status)
+      if(status==0.or.any(tsoil(1:numnod)/=saved))stop 87
+    endif
+    call commit_original_temperature_response(response,tav,status)
+    if(status/=0)stop 88
+    if(calls==0)then
+      saved=tsoil(1:numnod)
+      call commit_original_temperature_response(response,tav,status)
+      if(status==0.or.any(tsoil(1:numnod)/=saved))stop 89
+    endif
+  else
+    call original_temperature(task)
+  endif
   ! tetop was produced by the actual original native snow/air boundary body.
-  call trial_original_temperature_response(response,tetop,candidate,g,interface_c,status)
+  call trial_original_temperature_response(response,tav,candidate,g,interface_c,status)
   if(status/=0)stop 83
   error=maxval(abs(candidate-tsoil(1:numnod)))
   max_error=max(max_error,error)
-  if(error>1d-11)stop 84
-  call query_original_temperature_response(response,tetop,g_affine,status,alpha,beta)
+  if(error>1d-11.or.interface_c/=tetop)stop 84
+  call query_original_temperature_response(response,tav,g_affine,status,alpha,beta)
   if(status/=0)stop 85
   max_flux_error=max(max_flux_error,abs(g-g_affine))
   if(abs(g-g_affine)>1d-9)stop 86
@@ -115,17 +133,23 @@ def main():
         assert len(objects) == 216
         off = args.out / 'swap_thermal_off.exe'
         run([compiler, *objects, '-o', str(off)])
-        wrapper = generated / 'thermal_observer.f90'; wrapper.write_text(WRAPPER, newline='\n')
-        run([compiler, '-' + args.optimization, '-ffree-line-length-none', '-I', str(generated),
-             '-I', str(original), '-J', str(generated), '-c', str(wrapper), '-o', str(generated / 'observer.o')])
-        observed = args.out / 'swap_thermal_observed.exe'
-        run([compiler, *objects, str(generated / 'observer.o'),
-             '-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature', '-o', str(observed)])
+        variants = [('off', off)]
+        for mode, replace in [('observed', False), ('committed', True)]:
+            wrapper = generated / ('thermal_' + mode + '.f90')
+            wrapper.write_text(WRAPPER.replace('replace_native=.false.',
+                'replace_native=.true.' if replace else 'replace_native=.false.'), newline='\n')
+            obj = generated / (mode + '.o')
+            run([compiler, '-' + args.optimization, '-ffree-line-length-none', '-I', str(generated),
+                 '-I', str(original), '-J', str(generated), '-c', str(wrapper), '-o', str(obj)])
+            observed = args.out / ('swap_thermal_' + mode + '.exe')
+            run([compiler, *objects, str(obj),
+                 '-Wl,--wrap=__mod_soiltemperature_MOD_soiltemperature', '-o', str(observed)])
+            variants.append((mode, observed))
         manifest = json.loads((args.case / 'input_manifest.json').read_text())
         assert all(sha(args.case / name) == digest for name, digest in manifest['input_sha256'].items())
         receipt['runs'] = {}
         baseline_csv = (args.case / 'result_output.csv').read_bytes()
-        for name, exe in [('off', off), ('observed', observed)]:
+        for name, exe in variants:
             case = args.out / name; case.mkdir()
             for filename in manifest['input_sha256']:
                 shutil.copyfile(args.case / filename, case / filename)
@@ -134,12 +158,14 @@ def main():
             (case / 'stdout.txt').write_bytes(result.stdout)
             (case / 'stderr.txt').write_bytes(result.stderr)
             output = (case / 'result_output.csv').read_bytes()
-            assert output == baseline_csv, name + ' original full1035 CSV changed'
+            def physical_csv(data):
+                return b'\n'.join(line for line in data.splitlines() if not line.startswith(b'* Generated at:'))
+            assert physical_csv(output) == physical_csv(baseline_csv), name + ' original full1035 CSV changed'
             assert all(sha(case / n) == d for n, d in manifest['input_sha256'].items())
             receipt['runs'][name] = {'seconds': time.monotonic() - started,
-                'executable_sha256': sha(exe), 'full1035_csv_byteexact': True,
+                'executable_sha256': sha(exe), 'full1035_csv_exact_except_generation_timestamp': True,
                 'output_sha256': hashlib.sha256(output).hexdigest()}
-            if name == 'observed':
+            if name != 'off':
                 receipt['runs'][name]['native_observer'] = (case / 'thermal_response_observer.txt').read_text().strip()
         receipt['status'] = 'PASS'
     except Exception as exc:
@@ -147,7 +173,7 @@ def main():
         raise
     finally:
         save()
-    print(json.dumps(receipt, indent=2))
+    print(json.dumps({k:v for k,v in receipt.items() if k != 'commands'}, indent=2))
 
 
 if __name__ == '__main__':
