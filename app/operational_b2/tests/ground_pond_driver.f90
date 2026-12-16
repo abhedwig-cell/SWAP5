@@ -3,9 +3,10 @@ program ground_pond_contract
  use ieee_arithmetic,only:ieee_value,ieee_quiet_nan
  use mod_operational_b2_ground_pond
  use mod_b2_surface_phase_pool
+ use mod_b2_canopy_capacity_release
  use mod_phase_energy13
  implicit none
- type(ground_pond_owner_t)::owner,untouched,other,snow_owner,tiny_owner
+ type(ground_pond_owner_t)::owner,untouched,other,snow_owner,tiny_owner,bare_owner
  type(ground_pond_snapshot_t)::snapshot,stale
  type(ground_pond_projection_t)::projection,old,after
  type(ground_pond_native_ports_t)::ports,bad_ports
@@ -13,9 +14,13 @@ program ground_pond_contract
  type(b2_phase_pool_parameters_t)::p,bad_p
  type(b2_phase_pool_forcing_t)::f
  type(b2_phase_pool_result_t)::phase,copy
+ type(b2_phase_pool_state_t)::canopy_event,canonical_copy
+ type(b2_canopy_capacity_release_t)::release
  real(real64)::source,source_error,view_error,identity,out_energy,in_energy
- real(real128)::water_error,exterior,energy_error
+ real(real128)::water_error,exterior,energy_error,hl,hv,bare_q
+ type(phase_energy13_request_t)::caloric
  logical::matched
+ logical::structural
  integer::status,u,count
  character(64),parameter::identity_a=repeat('a',64),identity_b=repeat('b',64)
  p%phase%available=.true.;p%phase%owner='CONTROLLED_GROUND_POND_NATIVE_CONTRACT_NOT_FIELD_ADMISSION'
@@ -35,6 +40,36 @@ program ground_pond_contract
  if(status==GP_OK)error stop 'second initialization overwrote owner'
  open(newunit=u,file='words.dat',access='stream',form='unformatted',status='new')
  projection=ground_pond_projection_t();count=0
+ ! Actual zero-volume soil interface: its hydraulic input equals vapor loss,
+ ! not a finite surface inventory or a retained evaporation-demand cache.
+ call initialize_empty_ground_pond(bare_owner,p,identity_b,1,0d0,0d0,0d0,status)
+ call observe_ground_pond(bare_owner,0d0,0d0,0d0,snapshot,old,status)
+ if(status/=GP_OK)error stop 'bare authorized origin'
+ call initialize_b2_pool_caloric(caloric,p)
+ call observe_specific_enthalpy_phase_energy13(caloric,2,-.01d0,.true.,hv,status)
+ if(status/=PE_OK)error stop 'bare native vapor h'
+ call observe_specific_enthalpy_phase_energy13(caloric,1,2d0,.true.,hl,status)
+ if(status/=PE_OK)error stop 'bare native soil donor h'
+ ports=ground_pond_native_ports_t();ports%observed=.true.;ports%native_water_admitted=.true.
+ ports%seconds=900;ports%qtop_mm=.001d0;ports%reva_mm=.001d0;ports%soil_donor_c=2
+ bare_q=real(ports%reva_mm,real128)*hv-real(ports%qtop_mm,real128)*hl
+ call trial_ground_pond_bare_interface(snapshot,p,ports,-.01d0,real(bare_q,real64),trial,status)
+ if(status/=GP_OK)error stop 'native exact-empty interface'
+ call observe_ground_pond_trial(trial,phase,after,source,matched,status)
+ if(status/=GP_OK.or..not.matched.or.any(phase%caloric%m1/=0))error stop 'bare no ghost inventory'
+ call observe_exterior_phase_energy13(phase%caloric,exterior,status)
+ if(status/=PE_OK.or.abs(exterior)>real(PE_ENERGY_LIMIT,real128))error stop 'bare independent exterior'
+ write(u)phase%caloric%source_in,phase%caloric%source_out,phase%caloric%source_t,phase%caloric%transfer, &
+  phase%caloric%heat,phase%ledger%energy_column,phase%ledger%water_column
+ bad_ports=ports;bad_ports%pond_end_cm=nearest(0d0,1d0)
+ call trial_ground_pond_bare_interface(snapshot,p,bad_ports,-.01d0,real(bare_q,real64),bad_trial,status)
+ if(status==GP_OK)error stop 'positive Pond hidden as empty interface'
+ call trial_ground_pond_bare_interface(snapshot,p,ports,-.01d0,real(bare_q,real64)+1d0,bad_trial,status)
+ if(status==GP_OK)error stop 'bare true physical energy mismatch admitted'
+ bad_ports=ports;bad_ports%native_water_admitted=.false.
+ call trial_ground_pond_bare_interface(snapshot,p,bad_ports,-.01d0,real(bare_q,real64),bad_trial,status)
+ if(status==GP_OK)error stop 'unadmitted native water accepted'
+ print *, 'EXACT_EMPTY_INTERFACE=PASS',real(bare_q,real64)
  ! CONTROLLED rain fill from authorized empty initialization, same8.146mm
  ! quantity as Helsinki refusal; this is NOT its unknown old thermal history.
  f%rain=8.1464461086275763d0;f%rain_c=15
@@ -102,6 +137,23 @@ program ground_pond_contract
  call trial_ground_pond(stale,p,f,ports,bad_trial,status)
  call commit_ground_pond(owner,stale,trial,projection%native_pond_cm,projection%ssnow_cm,projection%slw_cm,after,status)
  if(status/=GP_STALE)error stop 'old revision committed'
+ ! Native zero-time capacity transfer. No artificial interval/native water
+ ! admission: the opaque event can only be made by the native release owner.
+ call observe_ground_pond(owner,projection%native_pond_cm,projection%ssnow_cm,projection%slw_cm,snapshot,old,status)
+ call ground_pond_snapshot_state(snapshot,canonical_copy,old,status)
+ if(status/=GP_OK)error stop 'capacity canonical snapshot'
+ canopy_event%water%liquid=.1d0;canopy_event%water%temperature=20
+ call trial_ground_pond_capacity(snapshot,p,canopy_event,.05d0,release,f,trial,status)
+ if(status/=GP_OK.or..not.release%released)error stop 'native capacity transaction'
+ call observe_ground_pond_trial(trial,phase,after,source,matched,status,structural_event=structural)
+ if(status/=GP_OK.or..not.matched.or..not.structural)error stop 'zero time event ownership'
+ energy_error=sum(real(phase%ledger%u1,real128))-sum(real(phase%ledger%u0,real128))+ &
+  sum(real(release%ledger%u1,real128))-sum(real(release%ledger%u0,real128))
+ if(abs(energy_error)>real(PE_ENERGY_LIMIT,real128))error stop 'capacity whole native energy'
+ call commit_ground_pond(owner,snapshot,trial,after%native_pond_cm,old%ssnow_cm,old%slw_cm,projection,status)
+ if(status/=GP_OK)error stop 'capacity atomic phase commit'
+ write(u)projection%free_liquid_mm,projection%total_ice_mm,projection%temperature_c,release%liquid_mm,release%enthalpy_out_j_m2
+ print *, 'CAPACITY_ZERO_TIME',projection%free_liquid_mm,real(energy_error,real64)
  call initialize_empty_ground_pond(other,p,identity_b,1,0d0,0d0,0d0,status)
  if(status==GP_OK)error stop 'already initialized owner changed identity'
  ! Snow-retained liquid and Pond are disjoint projections of ONE inventory.

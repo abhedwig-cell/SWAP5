@@ -1,0 +1,64 @@
+{
+  "scope": "CONTROLLED_NATIVE_PW31_OWNER_NOT_HEADCALC_OR_FIELD_GO",
+  "source_sha256": {
+    "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+    "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+    "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+    "src/process/mod_b2_canopy_capacity_release.f90": "2b51851e2fa99a75b45d8f713f66c491ace02b515e923386d2e343e943b2f49f",
+    "app/operational_b2/mod_operational_b2_ground_pond.f90": "e1b5959ae03439a6ffdf3e999e29aef1a8b06532a4e3c663039d319fe041762e",
+    "app/operational_b2/tests/ground_pond_driver.f90": "27524be3ab677f34f799e460bed599f905e9f3b751d97dfd5aa0eb36a3d0f5e2"
+  },
+  "runs": {
+    "O0": {
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\mod_b2_canopy_capacity_release.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\mod_operational_b2_ground_pond.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\source\\ground_pond_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r4\\ground_pond.exe"
+      ],
+      "exe_sha256": "34c872576baf5c7fe573533abf20a2a7543980b2439f35f2f766a11b370e77b5",
+      "words_sha256": "7a3b1c71e0150b6d7096ad76018ee42588e777ca536e18f0cb1ba01139a72301",
+      "bytes": 3408,
+      "compile_and_run_seconds": 1.8869407000020146,
+      "stdout": " EXACT_EMPTY_INTERFACE=PASS   2492.6218100000001     \r\n CASEcontrolled8mmfill   8.1464461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        14.926002006119500       -5.5424415057458987E-016   0.0000000000000000       -2.1755567258776105E-011\r\n CASEfreeze   3.6745424591680749        4.4719036494595006       0.44719036494595005        0.0000000000000000        0.0000000000000000       -4.4719036494595006        0.0000000000000000       -5.8207660913467407E-011\r\n CASEnativeLiquidPorts   2.3745424591680750        4.4719036494595006       0.44719036494595005        0.0000000000000000        0.0000000000000000        0.0000000000000000        1.6653345369377348E-016   0.0000000000000000     \r\n CASEthaw   6.8464461086275756        0.0000000000000000        0.0000000000000000        0.0000000000000000        17.760144318801046        4.4719036494595006        0.0000000000000000        0.0000000000000000     \r\n CASEsoilDonorPondEvap   6.9664461086275757        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.071946167496854        0.0000000000000000        9.7144514654701197E-017   4.7552597589043476E-011\r\n CASEsignedDeposition   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.904116166428775        0.0000000000000000       -2.1337098754514727E-016  -5.1744502779782486E-011\r\n CASEnoop   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.904116166428775        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CAPACITY_ZERO_TIME   7.0264461086275753        0.0000000000000000     \r\n CASEsnow   0.0000000000000000        2.0000000000000000       0.20000000000000001        0.0000000000000000       -5.0000000000000000        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnowRetainedPlusPond  0.43257839198992748        1.9689729600095929       0.20674216080100724        9.8448648000479637E-003   0.0000000000000000       -6.7421608010072520E-002   0.0000000000000000        0.0000000000000000     \r\n CASEsubnormal   9.9999999999999694E-311   0.0000000000000000        0.0000000000000000        0.0000000000000000        17.000000000000000        0.0000000000000000        0.0000000000000000        1.7786363250284876E-322\r\n GROUND_POND_NATIVE_COMPONENT=PASS          10\r\n"
+    },
+    "O2": {
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\mod_b2_canopy_capacity_release.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\mod_operational_b2_ground_pond.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\source\\ground_pond_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r4\\ground_pond.exe"
+      ],
+      "exe_sha256": "74150155decb33f56ce527be178c71ee39198ec299e92bd15e7bfe0f70e5664f",
+      "words_sha256": "b3c659b8172ca1c238c084b4cb00d532aa39cfa0ab773c0585dc796904f2898a",
+      "bytes": 3408,
+      "compile_and_run_seconds": 5.221181000000797,
+      "stdout": " EXACT_EMPTY_INTERFACE=PASS   2492.6218100000001     \r\n CASEcontrolled8mmfill   8.1464461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        14.926002006119500       -5.5424415057458987E-016   0.0000000000000000       -2.1755567258776105E-011\r\n CASEfreeze   3.6745424591680749        4.4719036494595006       0.44719036494595005        0.0000000000000000        0.0000000000000000       -4.4719036494595006        0.0000000000000000       -5.8207660913467407E-011\r\n CASEnativeLiquidPorts   2.3745424591680750        4.4719036494595006       0.44719036494595005        0.0000000000000000        0.0000000000000000        0.0000000000000000        1.6653345369377348E-016   0.0000000000000000     \r\n CASEthaw   6.8464461086275756        0.0000000000000000        0.0000000000000000        0.0000000000000000        17.760144318801046        4.4719036494595006        0.0000000000000000        0.0000000000000000     \r\n CASEsoilDonorPondEvap   6.9664461086275757        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.071946167496854        0.0000000000000000        9.7144514654701197E-017   4.7552597589043476E-011\r\n CASEsignedDeposition   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.904116166428775        0.0000000000000000       -2.1337098754514727E-016  -5.1744502779782486E-011\r\n CASEnoop   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.904116166428775        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CAPACITY_ZERO_TIME   7.0264461086275753        0.0000000000000000     \r\n CASEsnow   0.0000000000000000        2.0000000000000000       0.20000000000000001        0.0000000000000000       -5.0000000000000000        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnowRetainedPlusPond  0.43257839198992748        1.9689729600095929       0.20674216080100724        9.8448648000479637E-003   0.0000000000000000       -6.7421608010072520E-002   0.0000000000000000        0.0000000000000000     \r\n CASEsubnormal   9.9999999999999694E-311   0.0000000000000000        0.0000000000000000        0.0000000000000000        17.000000000000000        0.0000000000000000        0.0000000000000000        1.7786363250284876E-322\r\n GROUND_POND_NATIVE_COMPONENT=PASS          10\r\n"
+    }
+  },
+  "O0_O2_native_words_byteexact": false,
+  "O0_O2_nonzero_words_exact": true,
+  "O0_O2_native_signed_zero_byte_differences": 14
+}

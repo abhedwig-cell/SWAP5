@@ -6,7 +6,8 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(o0,o2,proof):
  if proof.exists():raise ValueError('new protected proof root required')
  proof.mkdir();names=['src/process/mod_phase_energy13.f90','src/process/mod_pure_water_phase31.f90',
-  'src/process/mod_b2_surface_phase_pool.f90','app/operational_b2/mod_operational_b2_ground_pond.f90',
+  'src/process/mod_b2_surface_phase_pool.f90','src/process/mod_b2_canopy_capacity_release.f90',
+  'app/operational_b2/mod_operational_b2_ground_pond.f90',
   'app/operational_b2/tests/ground_pond_driver.f90']
  frozen={n:(ROOT/n).read_bytes() for n in names}
  env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1');env['PATH']='C:/msys64/ucrt64/bin;'+env['PATH']

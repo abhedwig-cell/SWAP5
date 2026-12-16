@@ -3,11 +3,13 @@ module mod_operational_b2_native_daily
  use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
- use mod_operational_b2_snow,only:operational_snow_snapshot_t,observe_operational_snow
+ use mod_operational_b2_ground_pond
+ use mod_phase_energy13,only:observe_specific_enthalpy_phase_energy13,PE_OK
+ use MOD_snow,only:ssnow,slw
  use mod_operational_b2_daily_output
  use mod_operational_b2_step_output,only:flush_operational_step_output
  use mod_operational_b2_capacity_event,only:operational_capacity_event_t
- use mod_b2_surface_phase_pool,only:b2_phase_pool_state_t
+ use mod_b2_surface_phase_pool,only:b2_phase_pool_state_t,b2_phase_pool_result_t
  use mod_pure_water_phase31,only:PW31_LIQUID_CP,PW31_FUSION
  use MOD_grid,only:numnod,dz
  use MOD_SoilTemperature,only:tsoil
@@ -19,7 +21,7 @@ module mod_operational_b2_native_daily
  implicit none
  private
  public::begin_native_daily,accept_native_daily,clock_native_daily,emit_native_daily,capacity_native_daily
- integer,parameter::nf=66,ns=32,nr=16
+ integer,parameter::nf=70,ns=35,nr=20
  character(48),parameter::fn(nf)=[character(48):: &
   'rain_mm','snow_mm','canopy_evap_gross_mm','canopy_wet_dew_mm', &
   'canopy_dry_dew_liquid_mm','canopy_dry_dew_ice_mm','canopy_vapor_net_mm', &
@@ -40,7 +42,9 @@ module mod_operational_b2_native_daily
   'soil_pond_liquid_enthalpy_in_J_m2','surface_composed_residual_J_m2','air_node_residual_J_m2', &
   'canopy_energy_change_J_m2','ground_energy_change_J_m2','canopy_fusion_mm','canopy_freezing_mm', &
   'ground_fusion_mm','ground_freezing_mm','capacity_release_liquid_mm','capacity_release_ice_mm', &
-  'capacity_to_pond_mm','capacity_energy_residual_J_m2','bare_ground_vapor_enthalpy_out_J_m2']
+  'capacity_to_pond_mm','capacity_energy_residual_J_m2','bare_ground_vapor_enthalpy_out_J_m2', &
+  'native_phase_liquid_source_mm','native_top_liquid_enthalpy_in_J_m2', &
+  'native_top_liquid_enthalpy_out_J_m2','native_runoff_liquid_enthalpy_out_J_m2']
  character(48),parameter::sn(ns)=[character(48):: &
   'canopy_liquid_mm','canopy_ice_mm','canopy_snow_origin_mm','canopy_water_temperature_C','canopy_water_energy_J_m2', &
   'ground_liquid_mm','ground_ice_mm','ground_snow_origin_mm','ground_water_temperature_C','ground_water_energy_J_m2', &
@@ -50,13 +54,15 @@ module mod_operational_b2_native_daily
   'soil_temperature_10p5cm_C','soil_temperature_22p5cm_C','soil_temperature_42p5cm_C', &
   'soil_temperature_82p5cm_C','soil_temperature_162p5cm_C', &
   'pressure_head_10p5cm_cm','pressure_head_22p5cm_cm','pressure_head_42p5cm_cm', &
-  'pressure_head_82p5cm_cm','pressure_head_162p5cm_cm']
+  'pressure_head_82p5cm_cm','pressure_head_162p5cm_cm', &
+  'ground_free_liquid_mm','ground_retained_liquid_mm','native_pond_view_error_mm']
  character(48),parameter::rn(nr)=[character(48):: &
   'canopy_native_mass_mm','ground_native_mass_mm','canopy_native_energy_J_m2','ground_native_energy_J_m2', &
   'canopy_composed_energy_J_m2','ground_composed_energy_J_m2','surface_composed_energy_W_m2', &
   'air_node_energy_W_m2','air_node_mass_mm','actual_root_feedback_mm','actual_soil_pond_feedback_mm', &
   'whole_water_mm','capacity_event_water_mm','capacity_event_energy_J_m2', &
-  'canopy_composed_energy_W_m2','ground_composed_energy_W_m2']
+  'canopy_composed_energy_W_m2','ground_composed_energy_W_m2', &
+  'pond_projection_mm','phase_source_feedback_mm','raw_liquid_input_feedback_mm','pond_vapor_feedback_mm']
  type(operational_daily_t),save::daily
  logical,save::initialized=.false.,begun=.false.,pending=.false.
  integer,save::day_index=1,unit=0,profile_nodes(5)=0
@@ -71,7 +77,8 @@ contains
  end subroutine
  real(real64) function water_total(s)result(v)
   real(real64),intent(in)::s(ns)
-  v=sum(s([1,2,6,7,11,12,13,14]))
+  ! Native Pond is a hydraulic VIEW already included in canonical ground L.
+  v=sum(s([1,2,6,7,12,13,14]))
  end function
  real(real64) function pool_energy(s)result(v)
   type(b2_phase_pool_state_t),intent(in)::s
@@ -81,16 +88,21 @@ contains
  end function
  subroutine read_states(v)
   real(real64),intent(out)::v(ns)
-  type(operational_snow_snapshot_t)::snow
+  type(ground_pond_snapshot_t)::snapshot
+  type(ground_pond_projection_t)::projection
+  type(b2_phase_pool_state_t)::ground
   integer::status
-  call observe_operational_snow(snow,status)
-  if(status/=0)error stop 'native daily stale canonical ground stock'
+  call observe_ground_pond(operational_pond_owner,pond,ssnow,slw,snapshot,projection,status)
+  if(status/=GP_OK)error stop 'native daily stale canonical ground Pond stock'
+  call ground_pond_snapshot_state(snapshot,ground,projection,status)
+  if(status/=GP_OK)error stop 'native daily canonical ground Pond snapshot'
   v(1:5)=[operational_canopy_base%water%liquid,operational_canopy_base%water%ice, &
    operational_canopy_base%snow_ice,operational_canopy_base%water%temperature,pool_energy(operational_canopy_base)]
-  v(6:10)=[snow%pool%water%liquid,snow%pool%water%ice,snow%pool%snow_ice, &
-   snow%pool%water%temperature,pool_energy(snow%pool)]
+  v(6:10)=[ground%water%liquid,ground%water%ice,ground%snow_ice, &
+   ground%water%temperature,pool_energy(ground)]
   v(11:17)=[pond*10,sum(theta(1:numnod)*dz(1:numnod))*10,wasrdm1*10,wasrdm2*10,spev,saev,gwl]
   v(18:22)=theta(profile_nodes);v(23:27)=tsoil(profile_nodes);v(28:32)=h(profile_nodes)
+  v(33:35)=[projection%free_liquid_mm,projection%retained_liquid_mm,projection%native_alias_error_mm]
   if(.not.all(ieee_is_finite(v)))error stop 'native daily nonfinite physical state'
  end subroutine
  subroutine begin_native_daily()
@@ -110,7 +122,7 @@ contains
     profile_nodes(i)=minloc(abs(centers-depths(i)),dim=1)
     if(abs(centers(profile_nodes(i))-depths(i))>1d-8)error stop 'native daily unsupported depth support'
    enddo
-   fu='mm';fu(39:57)='J_m-2';fu(65:66)='J_m-2'
+   fu='mm';fu(39:57)='J_m-2';fu(65:66)='J_m-2';fu(68:70)='J_m-2'
    su='mm';su([4,9,23,24,25,26,27])='degC';su([5,10])='J_m-2'
    su([15,16,17,28,29,30,31,32])='cm';su(18:22)='m3_m-3'
    ru='mm';ru([3,4,5,6,14])='J_m-2';ru([7,8,15,16])='W_m-2'
@@ -127,7 +139,12 @@ contains
   begun=.true.
  end subroutine
  subroutine accept_native_daily()
-  real(real64)::s,canq,groundq,soil_h,dry_h,surface_r,native(16),net_ic,soil_v,pack_v,can_r,ground_r
+  real(real64)::s,canq,groundq,soil_h,dry_h,surface_r,native(16),net_ic,soil_v,pack_v,can_r,ground_r,phase_source,soil_in
+  real(real128)::hl
+  type(b2_phase_pool_result_t)::phase
+  type(ground_pond_projection_t)::projection
+  logical::matched
+  integer::status
   if(.not.operational_b2_enabled())return
   if(.not.begun.or.pending)error stop 'native daily missing or duplicate step acceptance'
   if(.not.operational_result%produced)error stop 'native daily unproduced physical result'
@@ -136,7 +153,8 @@ contains
   native=native-old_native
   s=dt*86400d0
   net_ic=operational_canopy_candidate%allocation%evaporation_mm-operational_canopy_candidate%allocation%dew_mm
-  soil_v=operational_ground_information%soil_vapor_mm;pack_v=operational_ground_information%pool_vapor_mm
+  soil_v=operational_actual_ports%reva_mm+operational_actual_ports%epd_mm
+  pack_v=operational_ground_information%pool_vapor_mm
   canq=sum(operational_canopy_candidate%phase%caloric%heat)
   groundq=sum(operational_ground_candidate%caloric%heat)
   soil_h=0
@@ -145,10 +163,11 @@ contains
   endif
   dry_h=operational_result%dry_condensation_mm*operational_result%dry_condensate_specific_j_kg
   can_r=operational_result%canopy_nonadvective_w_m2*s-canq
-  ground_r=operational_ground_information%energy_residual_j_m2
+  ground_r=(operational_result%ground_nonadvective_w_m2-operational_result%g)*s-groundq
   surface_r=operational_result%rn-sum(operational_result%component_h_w_m2)-operational_result%g &
    -(canq+groundq)/s+operational_result%root_liquid_w_m2-operational_result%vapor_surface_w_m2(2)-dry_h/s
-  if(operational_ground_information%bare_soil)surface_r=surface_r-operational_result%vapor_surface_w_m2(3)+soil_h/s
+  ! Canonical groundq includes the empty-interface vapor/soil donor ports.
+  ! The old separate bare correction would count their enthalpy twice here.
   flux=0;residual=0
   flux(1:7)=[operational_precipitation%rain,operational_precipitation%snow, &
    operational_canopy_candidate%allocation%evaporation_mm, &
@@ -180,7 +199,16 @@ contains
    operational_result%transpiration_mm-native(12),soil_v-native(13)-native(14)]
   residual(12)=water_total(new)-water_total(old)-(sum(native(1:5))-sum(native(6:14)))
   if(operational_ground_information%bare_soil)flux(66)=operational_result%vapor_surface_w_m2(3)*s
+  call observe_ground_pond_trial(operational_pond_trial,phase,projection,phase_source,matched,status,soil_in_j_m2=soil_in)
+  if(status/=GP_OK.or..not.matched)error stop 'native daily missing actual ground Pond transaction'
+  call observe_specific_enthalpy_phase_energy13(phase%caloric,1,phase%candidate%water%temperature,.true.,hl,status)
+  if(status/=PE_OK)error stop 'native daily Pond liquid donor enthalpy'
+  flux(67:70)=[operational_actual_ports%phase_source_applied_mm,soil_in, &
+   real(real(max(0d0,-operational_actual_ports%qtop_mm),real128)*hl,real64), &
+   real(real(operational_actual_ports%runoff_mm,real128)*hl,real64)]
   residual(15:16)=[can_r/s,ground_r/s]
+  residual(17:20)=[operational_pond_view_error,operational_pond_source_error, &
+   operational_pond_input_error,operational_pond_vapor_error]
   pending=.true.;begun=.false.
  end subroutine
  subroutine clock_native_daily()
@@ -198,10 +226,11 @@ contains
   endif
   clock=endpoint;ordinal=ordinal+1;pending=.false.
  end subroutine
- subroutine capacity_native_daily(old_canopy,old_ground,old_pond,event)
+ subroutine capacity_native_daily(old_canopy,old_ground,old_pond,event,old_projection)
   type(b2_phase_pool_state_t),intent(in)::old_canopy,old_ground
   real(real64),intent(in)::old_pond ! native cm
   type(operational_capacity_event_t),intent(in)::event
+  type(ground_pond_projection_t),optional,intent(in)::old_projection
   real(real64)::before(ns),after(ns),amount(nf),errors(nr)
   integer::status
   if(.not.operational_b2_enabled())return
@@ -215,6 +244,13 @@ contains
   before(6:10)=[old_ground%water%liquid,old_ground%water%ice,old_ground%snow_ice, &
    old_ground%water%temperature,pool_energy(old_ground)]
   before(11)=old_pond*10
+  ! Event old-ground canonical L includes Pond; only its free/retained view
+  ! changes at zero elapsed time. Never add native Pond to unique water twice.
+  before(33)=old_pond*10
+  before(34)=old_ground%water%liquid-old_pond*10
+  before(35)=0
+  if(present(old_projection))before(33:35)=[old_projection%free_liquid_mm, &
+   old_projection%retained_liquid_mm,old_projection%native_alias_error_mm]
   amount=0;errors=0
   amount(56)=after(5)-before(5);amount(57)=after(10)-before(10)
   amount(60)=event%ground%caloric%transfer(3,1,1);amount(61)=event%ground%caloric%transfer(1,3,1)

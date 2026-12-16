@@ -114,7 +114,8 @@ subroutine operational_b2_apply_trial()
  use, intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
  use mod_b2_shared_surface_energy
- use mod_operational_b2_snow,only:initialize_operational_snow
+ use mod_operational_b2_ground_pond
+ use MOD_snow,only:ssnow,slw
  use MOD_grid,only:numnod,dz,disnod
  use MOD_meteo,only:graidt,nraidt,aintcdt,ptra,ptra_dry,ptra_wet,peva,empreva,epond,wfrac
  use MOD_irrigation,only:gird,nird
@@ -124,7 +125,7 @@ subroutine operational_b2_apply_trial()
  use plant_interface,only:lai,vcover,ch,siccap,sicact,crsflx_in,crsflx_out,dt_interc_event,noddrz,rsc
  use MOD_SoilTemperature,only:tsoil,heacon,original_temperature_response_t, &
   prepare_current_original_temperature_response,query_original_temperature_response
- use variables,only:dt,t1900,tstart,h,theta,pond,spev,saev,cofred
+ use variables,only:dt,t1900,tstart,h,theta,pond,spev,saev,cofred,swinco,swmacro
  implicit none
  type(b2_surface_request_t)::r
  type(original_temperature_response_t)::thermal
@@ -196,8 +197,7 @@ subroutine operational_b2_apply_trial()
   read(u,'(a)')phase_identity
   if(phase_identity/=case_identity)error stop 'operationalB2 case/phase identity mismatch'
   read(u,*)unused_ground
-  call initialize_operational_snow(unused_ground(3),'EMPTY_INITIAL_STOCK',thermal_status)
-  if(thermal_status/=0)error stop 'operationalB2 native snow initialization unavailable'
+  if(any(unused_ground([1,2,4])/=0))error stop 'operationalB2 nonempty initial ground phase lacks native authority'
   read(u,*)operational_canopy_base%water%liquid,operational_canopy_base%water%ice,operational_canopy_base%water%temperature
   if(abs(sicact*10-operational_canopy_base%water%liquid-operational_canopy_base%water%ice)>1d-12) &
    error stop 'operationalB2 canopy initial native projection mismatch'
@@ -225,16 +225,26 @@ subroutine operational_b2_apply_trial()
   ! declared parameter as unsupported soil physics, never apply a hidden law.
   write(*,*)'OPERATIONAL_B2_RETAINED_SOIL_ICE_IMPEDANCE_NOT_APPLIED',phase_optics(1)
   operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
+  if(swmacro/=0)error stop 'operationalB2 combined Pond macropore ports not yet supplied'
+  call initialize_empty_ground_pond(operational_pond_owner,operational_pool,case_identity,swinco, &
+   pond,ssnow,slw,thermal_status,empty_temperature_c=unused_ground(3))
+  if(thermal_status/=GP_OK)error stop 'operationalB2 unauthorized native ground Pond origin'
+  call begin_operational_ground_pond(pond,ssnow,slw,thermal_status)
+  if(thermal_status/=GP_OK)error stop 'operationalB2 native ground Pond observation'
   call operational_b2_daily_begin()
   open(newunit=u,file='operational_b2_mode.json',status='new',action='write')
   write(u,'(a)')'{"schema":"OPERATIONAL_B2_MODE_V1",'
   write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
+  write(u,'(a)')'"ground_inventory":"ONE_CANONICAL_PW31_GROUND_PLUS_NATIVE_POND",'
+  write(u,'(a)')'"pond_hydraulics":"ORIGINAL_PONDMX_RSRO_WITH_INTERNAL_PHASE_RHS",'
+  write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
+  write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V2",'
   write(u,'(a)')'"surface_seed_policy":"PREVIOUS_ACCEPTED_FIRST_FALLBACK_ORDINARY",'
   write(u,'(a)')'"phase_numerics":"NATIVE_CONSTITUTIVE_PROBES_FULL_FINAL_CERTIFICATE",'
   write(u,'(a)')'"canopy_numerics":"SAME_SIGNED_ODE_STABLE_GROWING_MOMENTS",'
   write(u,'(a)')'"jacobian_numerics":"PREVIOUS_J_HINT_ONE_TRUE_MERIT_TRIAL_THEN_FD_ONE_CHORD_STEP",'
   write(u,'(a)')'"transfer_numerics":"EXACT_NODE_T_Q_LOCAL_CACHE",'
-  write(u,'(a)')'"transfer_root_selection":"EXPERIMENTAL_IMMUTABLE_PREVIOUS_ACCEPTED_CONTINUATION",'
+  write(u,'(a)')'"transfer_root_selection":"EXPERIMENTAL_IMMUTABLE_NATIVE_SAMPLED_SEGMENT",'
   write(u,'(a)')'"transfer_initial_or_neutral_crossing":"ORIGINAL_BRACKET_PREDICTOR",'
   write(u,'(a)')'"transfer_dynamic_stability_claim":false,'
   write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",'
@@ -256,6 +266,8 @@ subroutine operational_b2_apply_trial()
  if(dt<=0)error stop 'operationalB2 nonpositive source event step'
  if(clock/=operational_clock.or.dt/=operational_dt)then
   operational_clock=clock;operational_dt=dt;operational_correctors=0
+  call begin_operational_ground_pond(pond,ssnow,slw,thermal_status)
+  if(thermal_status/=GP_OK)error stop 'operationalB2 changed ground Pond start projection'
  endif
  dtseconds=dt*86400d0
  r%seconds=dtseconds;r%air_c=met(3,index);r%air_q=met(4,index);r%pressure_pa=met(5,index)
@@ -287,6 +299,7 @@ subroutine operational_b2_apply_trial()
  r%operational_constitutive_probes=.true.
  r%operational_chord_newton=.true.
  r%operational_previous_jacobian=.true.
+ r%operational_combined_pond=.true.
  r%transfer_parameters%canopy_active=lai>0
  r%transfer_parameters%lai=lai;r%transfer_parameters%height_m=ch/100
  r%transfer_parameters%reference_height_m=met(10,index)
@@ -343,7 +356,8 @@ subroutine operational_b2_publish_trial()
  ! BoundTop SWREDU0 consumes PEVA, not EMPREVA. Both carry the actual B2
  ! atmosphere/Boesten demand; native Darcy/pond water remains authoritative.
  peva=empreva;epond=empreva
- nraidt=operational_drain/(10*dt);nird=0
+ nraidt=operational_raw_liquid_mm/(10*dt);nird=0
+ operational_phase_source_rate=operational_phase_source_mm/(10*dt)
  graidt=operational_precipitation%rain/(10*dt)
  melt=0d0;snrai=0d0
  captured=vcover*(operational_precipitation%rain+operational_precipitation%snow)/(10*dt)
@@ -403,13 +417,16 @@ subroutine operational_b2_check_water(repeat)
  use mod_operational_b2_timing,only:corrector_calls
  use mod_operational_b2_boundary
  use mod_b2_shared_surface_energy
+ use mod_operational_b2_ground_pond,only:ground_pond_native_ports_t
  use MOD_SoilTemperature,only:original_temperature_response_t, &
   prepare_current_original_temperature_response,query_original_temperature_response,tsoil
  use MOD_grid,only:numnod
  use MOD_re_global,only:qrosum
  use MOD_top,only:observe_original_evaporation_capacity
  use MOD_meteo,only:nraidt
- use variables,only:dt,h,theta,thetm1,reva,epd,pond,qrot
+ use MOD_irrigation,only:nird
+ use MOD_snow,only:melt
+ use variables,only:dt,h,theta,thetm1,reva,epd,pond,qrot,qtop,runots,runon,pondm1
  implicit none
  logical,intent(out)::repeat
  type(original_temperature_response_t)::thermal
@@ -420,6 +437,15 @@ subroutine operational_b2_check_water(repeat)
  logical::available
  repeat=.false.
  if(.not.operational_b2_enabled())return
+ operational_actual_ports=ground_pond_native_ports_t()
+ operational_actual_ports%observed=.true.;operational_actual_ports%native_water_admitted=.true.
+ operational_actual_ports%seconds=dt*86400d0
+ operational_actual_ports%qtop_mm=qtop*10*dt;operational_actual_ports%runoff_mm=runots*10
+ operational_actual_ports%reva_mm=reva*10*dt;operational_actual_ports%epd_mm=epd*10*dt
+ operational_actual_ports%native_liquid_input_mm=(nraidt+nird+melt+runon)*10*dt
+ operational_actual_ports%phase_source_applied_mm=operational_phase_source_rate*10*dt
+ operational_actual_ports%pond_begin_cm=pondm1;operational_actual_ports%pond_end_cm=pond
+ operational_actual_ports_ready=.true.
  r=operational_request
  call prepare_current_original_temperature_response(dt,thetm1(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,status)
  if(status/=0)error stop 'operationalB2 actualwater response unavailable'
@@ -437,8 +463,9 @@ subroutine operational_b2_check_water(repeat)
  if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
  error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
  error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
- error_water=max(abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm),abs(nraidt*10*dt-operational_drain))
- if(max(error_root,error_water)<=1d-8)then
+ error_water=max(abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm), &
+  abs(nraidt*10*dt-operational_raw_liquid_mm),abs(operational_pond_source_error),abs(operational_pond_view_error))
+ if(max(error_root,error_water)<=1d-8.and.operational_pond_native_match)then
   operational_result=fresh;operational_request=r
   ! Native CURRENT fluxes/stocks remain untouched; final boundary is certified
   ! against these actual receipts. Only pending canopy/empirical states publish.
@@ -447,6 +474,8 @@ subroutine operational_b2_check_water(repeat)
  operational_correctors=operational_correctors+1
  corrector_calls=corrector_calls+1
  write(*,*)'OPERATIONAL_B2_PREDICT_CORRECT',operational_clock,operational_correctors,error_root,error_water
+ write(*,*)'OPERATIONAL_POND_FEEDBACK input vapor phase_source view native_match',operational_pond_input_error, &
+  operational_pond_vapor_error,operational_pond_source_error,operational_pond_view_error,operational_pond_native_match
  ! Bounded additional SAME-S0 solution work; the native 1e-8 mm gate above
  ! remains authoritative. No candidate flux or stock is extrapolated.
  if(operational_correctors>=8)error stop 'operationalB2 bounded native corrector did not converge'
@@ -487,26 +516,31 @@ subroutine operational_b2_finish_material()
  use mod_operational_b2_timing,only:print_operational_timing
  use mod_operational_b2_step_output,only:append_operational_step_output
  use mod_operational_b2_boundary
- use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
- use variables,only:dt,t1900,tstart,spev,saev
+ use mod_operational_b2_ground_pond
+ use mod_b2_surface_phase_pool,only:b2_phase_pool_result_t
+ use MOD_snow,only:ssnow,slw,gsnow,subl,snrai,melt
+ use variables,only:dt,t1900,tstart,spev,saev,pond
  use plant_interface,only:sicact
  implicit none
  integer::status
- type(operational_snow_flux_t)::pack_flux
+ type(ground_pond_projection_t)::projection
+ type(b2_phase_pool_result_t)::phase
+ real(8)::source
+ logical::matched
  real(8)::clock
  real(8),save::next_timing_s=86400d0
  ! Called only AFTER successful native heat commit. Every emitted row therefore
  ! represents an accepted water + heat + material interval, not a pending trial.
  if(.not.operational_b2_enabled())return
- pack_flux%rain_in=operational_ground_information%accepted_forcing%rain
- pack_flux%snow_in=operational_ground_information%accepted_forcing%snow
- pack_flux%material_in=operational_ground_information%accepted_forcing%material_liquid_in &
-  +operational_ground_information%accepted_forcing%material_ice_in
- pack_flux%vapor_out=operational_ground_information%accepted_forcing%vapor_export
- pack_flux%drain_to_soil=operational_drain
- call commit_operational_snow(operational_ground_snapshot,operational_ground_candidate,pack_flux, &
-  dt*86400d0,status,operational_precipitation%snow)
- if(status/=0)error stop 'operationalB2 pack transaction refused'
+ call observe_ground_pond_trial(operational_pond_trial,phase,projection,source,matched,status)
+ if(status/=GP_OK.or..not.matched)error stop 'operationalB2 missing admitted native Pond transaction'
+ call commit_ground_pond(operational_pond_owner,operational_pond_snapshot,operational_pond_trial, &
+  pond,ssnow,slw,projection,status)
+ if(status/=GP_OK)error stop 'operationalB2 ground Pond transaction refused'
+ operational_ground_candidate=phase;operational_pond_projection=projection
+ ssnow=projection%ssnow_cm;slw=projection%slw_cm
+ gsnow=operational_precipitation%snow/(10*dt)
+ subl=operational_ground_information%pool_vapor_mm/(10*dt);snrai=0;melt=0
  spev=operational_result%boesten_candidate%spev;saev=operational_result%boesten_candidate%saev
  clock=(t1900-tstart)*86400d0
  call append_operational_step_output([clock,dt*86400,operational_result%temperature,operational_result%soil_mm, &
@@ -586,45 +620,58 @@ subroutine operational_b2_capacity_target(capacity,native_isintc)
  use ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
  use mod_operational_b2_capacity_event
- use mod_operational_b2_snow,only:operational_snow_snapshot_t,operational_snow_flux_t, &
-  observe_operational_snow,commit_operational_snow_material
+ use mod_operational_b2_ground_pond
+ use mod_b2_canopy_capacity_release
  use mod_operational_b2_native_daily,only:capacity_native_daily
+ use MOD_snow,only:ssnow,slw
  use variables,only:pond
  use plant_interface,only:sicact,siccaploss
  implicit none
  real(real64),intent(inout)::native_isintc
  real(real64),intent(in)::capacity
- type(operational_snow_snapshot_t)::snapshot
- type(operational_snow_flux_t)::flux
+ type(ground_pond_snapshot_t)::snapshot
+ type(ground_pond_trial_t)::trial
+ type(ground_pond_projection_t)::projection,old_projection
  type(operational_capacity_event_t)::event
- type(b2_phase_pool_state_t)::old_canopy
+ type(b2_phase_pool_state_t)::old_canopy,old_ground
  real(real64)::release_mm,new_pond,new_sicact,new_isintc,old_pond
+ real(real64)::source
+ logical::matched
  integer::status
  if(.not.operational_b2_enabled())return
- call observe_operational_snow(snapshot,status)
- if(status/=0)error stop 'operationalB2 capacity ground origin unavailable'
+ call observe_ground_pond(operational_pond_owner,pond,ssnow,slw,snapshot,old_projection,status)
+ if(status/=GP_OK)error stop 'operationalB2 capacity ground Pond origin unavailable'
+ call ground_pond_snapshot_state(snapshot,old_ground,old_projection,status)
+ if(status/=GP_OK)error stop 'operationalB2 capacity ground Pond snapshot'
  old_canopy=operational_canopy_base;old_pond=pond
- call trial_operational_capacity_event(operational_pool,old_canopy,snapshot%pool,capacity,event)
- if(.not.event%produced)error stop 'operationalB2 capacity material transaction refused'
- if(.not.event%changed)then
+ call trial_ground_pond_capacity(snapshot,operational_pool,old_canopy,capacity,event%release,event%ground_forcing,trial,status)
+ if(status/=GP_OK.or..not.event%release%produced)error stop 'operationalB2 capacity Pond material transaction refused'
+ if(.not.event%release%released)then
   new_sicact=(old_canopy%water%liquid+old_canopy%water%ice)/10
   if(.not.ieee_is_finite(new_sicact).or.new_sicact<0)error stop 'operationalB2 invalid canonical capacity projection'
   sicact=new_sicact;siccaploss=0;return
  endif
+ call observe_ground_pond_trial(trial,event%ground,projection,source,matched,status)
+ if(status/=GP_OK.or..not.matched)error stop 'operationalB2 unproduced capacity Pond event'
+ event%produced=.true.;event%changed=.true.;event%status=0
  release_mm=event%release%liquid_mm+event%release%ice_mm
- new_pond=pond+event%Pond_add_mm/10
+ new_pond=projection%native_pond_cm
+ event%Pond_add_mm=(new_pond-old_pond)*10 ! Signed diagnostic projection change; INTERNAL.
+ event%mass_defect_mm=event%ground%candidate%water%liquid+event%ground%candidate%water%ice &
+  -old_ground%water%liquid-old_ground%water%ice-release_mm
+ event%energy_defect_j_m2=sum(event%ground%ledger%u1)-sum(event%ground%ledger%u0)-event%release%enthalpy_out_j_m2
  new_sicact=(event%release%candidate%water%liquid+event%release%candidate%water%ice)/10
  new_isintc=native_isintc-release_mm/10
  ! Every native assignment is preflighted BEFORE the one canonical commit.
  if(.not.all(ieee_is_finite([release_mm,new_pond,new_sicact,new_isintc,pond,sicact,native_isintc]))) &
   error stop 'operationalB2 nonfinite capacity publication'
  if(min(release_mm,new_pond,new_sicact)<0)error stop 'operationalB2 invalid capacity publication'
- flux%material_in=release_mm;flux%drain_to_soil=event%Pond_add_mm
- call commit_operational_snow_material(snapshot,event%ground,flux,status)
- if(status/=0)error stop 'operationalB2 stale capacity material commit'
+ call commit_ground_pond(operational_pond_owner,snapshot,trial,new_pond,ssnow,slw,projection,status)
+ if(status/=GP_OK)error stop 'operationalB2 stale capacity Pond material commit'
  operational_canopy_base=event%release%candidate
  sicact=new_sicact;pond=new_pond;native_isintc=new_isintc;siccaploss=0
+ ssnow=projection%ssnow_cm;slw=projection%slw_cm;operational_pond_projection=projection
  ! Structural release is INTERNAL: no rain, evaporation, elapsed time or
  ! atmosphere is manufactured; original IINTC/CAINTC remain untouched.
- call capacity_native_daily(old_canopy,snapshot%pool,old_pond,event)
+ call capacity_native_daily(old_canopy,old_ground,old_pond,event,old_projection=old_projection)
 end subroutine
