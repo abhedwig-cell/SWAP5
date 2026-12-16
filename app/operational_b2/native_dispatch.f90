@@ -162,6 +162,16 @@ subroutine operational_b2_apply_trial()
   ! declared parameter as unsupported soil physics, never apply a hidden law.
   write(*,*)'OPERATIONAL_B2_RETAINED_SOIL_ICE_IMPEDANCE_NOT_APPLIED',phase_optics(1)
   operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
+  open(newunit=u,file='operational_b2_mode.json',status='new',action='write')
+  write(u,'(a)')'{"schema":"OPERATIONAL_B2_MODE_V1",'
+  write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
+  write(u,'(a)')'"case_identity":"'//trim(case_identity)//'",'
+  write(u,'(a,es25.17e3,a)')'"boesten_cofred":',boundary_cofred,','
+  write(u,'(a)')'"soil_thermal_scope":"ORIGINAL_CVBAR_CONDUCTION_NO_ADVECTIVE_FUSION",'
+  write(u,'(a)')'"soil_ice_impedance":"DECLARED_NOT_APPLIED_RETAINED_NATIVE_KERNEL",'
+  write(u,'(a)')'"legacy_mfp_endpoints":"DEFINED_NATIVE_DRY_ENDPOINTS",'
+  write(u,'(a)')'"whole_caloric_qualified":false}'
+  close(u)
   open(newunit=u,file='operational_b2_boundary.csv',status='new',action='write')
   write(u,'(a)')'clock_s,seconds,Twet_C,Tdry_C,Tskin_C,Tnode_C,soil_mm,potential_transpiration_mm,actual_transpiration_mm,canopy_vapor_mm,canopy_end_mm,surface_energy_W_m2,node_water_W_m2'
   close(u)
