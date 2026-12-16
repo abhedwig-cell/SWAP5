@@ -622,6 +622,15 @@ program b2_vegetation_column
      write(*,*)'INCOMPLETE_SURFACE_LAST_RESIDUAL',result%surface%solver_last_residual
      write(*,*)'INCOMPLETE_SURFACE_LAST_STEP',result%surface%solver_last_step
      write(*,*)'INCOMPLETE_SURFACE_LAST_CANDIDATE',result%surface%solver_last_candidate
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_NATIVE_REJECTIONS',result%joint_surface_native_rejections
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_SHARED_REASON7_REJECTIONS',result%joint_surface_shared_reason7_rejections
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_BRANCH_REJECTIONS',result%joint_surface_branch_rejections
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_MERIT_REJECTIONS',result%joint_surface_merit_rejections
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_BASELINE_REJECTIONS',result%joint_surface_baseline_rejections
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_PROBE_LIMIT_HITS',result%joint_surface_probe_limit_hits
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_LAST_FAILED_NATIVE_STATUS',result%joint_surface_last_failed_native_status
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_LAST_FAILED_SHARED_REASON',result%joint_surface_last_failed_shared_reason
+     write(*,*)'INCOMPLETE_JOINT_SURFACE_LAST_BRANCH_REASON',result%joint_surface_last_branch_reason
      call checkpoint('last_accepted');error stop 'seasonal bounded retry exhausted'
     endif
     seconds=seconds/2
