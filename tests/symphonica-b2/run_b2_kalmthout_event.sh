@@ -62,7 +62,7 @@ read -r -a flags <<< "${FFLAGS:--O0 -g -ffree-line-length-none -fcheck=all -ffpe
   "$root/src/legacy/b1_10_port/headcalc.f90" \
   "$root/tests/symphonica-b2/run_b2_kalmthout_event.f90" -o event_driver
 if [[ $# -ge 5 ]]; then
-  ./event_driver "$inputdir" "$destination/rainT_$5" "$5" "$stem" "$case_id"
+  ./event_driver "$inputdir" "$destination/rainT_$5" "$5" "$stem" "$case_id" "${6:-}"
 else
   for rain_t in 12 16 20; do
     ./event_driver "$inputdir" "$destination/rainT_$rain_t" "$rain_t" "$stem" "$case_id"

@@ -19,6 +19,8 @@ module mod_fmr_b2_shared_surface_trial
  integer,parameter,public :: B2_SHARED_OK=0,B2_SHARED_INVALID=1,B2_SHARED_NO_ROOT=2,B2_SHARED_UNSUPPORTED=3
  type,public :: b2_surface_forcing_t
    real(real64) :: t=0,q=0,p=0,ps=0,wind=0,z=0,h=0,d=0,z0m=0,z0h=0,blh=0
+   ! Opt-in local finite-depth K-profile diagnostic; strict MOST remains default.
+   logical :: finite_depth_exchange=.false.
    real(real64) :: sw=0,lw=0,fs=0,fl=0,ac=.15d0,asoil=.15d0,ec=.98d0,es=.98d0
    real(real64) :: rb=0,rf=0,rstom=0,soil_t=0,soil_conductance=0
    ! Explicit mean heat flux into other vegetation storage from a coupled trial.
@@ -48,7 +50,7 @@ module mod_fmr_b2_shared_surface_trial
    type(boesten_evaporation_result_t) :: boesten
    type(root_water_uptake_flux_result_t) :: root
  end type
- public :: solve_b2_surface_trial
+ public :: solve_b2_surface_trial, b2_reference_admitted, b2_transfer_integrals
 contains
  pure real(real64) function qsat(t,p)
    real(real64),intent(in)::t,p
@@ -73,6 +75,65 @@ contains
      pm=-z+c
      ph=1-(1+2*z/3)**1.5d0+c
    end if
+ end subroutine
+ ! Finite-depth continuation: match the existing local MOST diffusivity at
+ ! 0.1 BLH, then multiply K by [(BLH-z)/(BLH-z_match)]^2 above it.
+ ! This is a local-gradient approximation inspired by boundary-layer K
+ ! profiles; it is NOT a nonlocal convective closure or local BLH estimate.
+ pure logical function b2_reference_admitted(f) result(ok)
+   type(b2_surface_forcing_t),intent(in)::f
+   ok=.false.
+   if(.not.all(ieee_is_finite([f%h,f%d,f%z,f%z0m,f%z0h,f%blh])))return
+   if(f%h<=0.or.f%d<0.or.f%d>=f%h.or.f%z<5*f%h.or.min(f%z0m,f%z0h)<=0.or. &
+      f%z-f%d<=max(f%z0m,f%z0h).or.f%blh<=0)return
+   if(f%z<=.1d0*f%blh)then
+     ok=.true.
+   else if(f%finite_depth_exchange)then
+     ! Below the inversion; both roughness intercepts must be below match.
+     ok=f%z<f%blh.and..1d0*f%blh-f%d>max(f%z0m,f%z0h)
+   end if
+ end function
+ pure subroutine local_phi(z,pm,ph)
+   real(real64),intent(in)::z
+   real(real64),intent(out)::pm,ph
+   real(real64)::c
+   if(z<0)then
+     pm=(1-16*z)**(-.25d0);ph=(1-16*z)**(-.5d0)
+   else
+     c=(2d0/3)*(6-.35d0*z)*exp(-.35d0*z)
+     pm=1+z*(1+c);ph=1+z*(sqrt(1+2*z/3)+c)
+   end if
+ end subroutine
+ pure subroutine b2_transfer_integrals(f,zeta,fm,fh,ok)
+   type(b2_surface_forcing_t),intent(in)::f
+   real(real64),intent(in)::zeta
+   real(real64),intent(out)::fm,fh
+   logical,intent(out)::ok
+   real(real64)::ze,pm,ph,pm0,ph0,xc,dx,x,weight,taper,am,ah
+   integer::i
+   integer,parameter::n=128
+   ok=.false.;fm=0;fh=0
+   if(.not.b2_reference_admitted(f).or..not.ieee_is_finite(zeta))return
+   ze=f%z-f%d
+   call psi(zeta,pm,ph);call psi(zeta*f%z0m/ze,pm0,ph0)
+   fm=log(ze/f%z0m)-pm+pm0
+   call psi(zeta*f%z0h/ze,pm0,ph0)
+   fh=log(ze/f%z0h)-ph+ph0
+   if(f%z>.1d0*f%blh)then
+     xc=.1d0*f%blh-f%d;dx=(ze-xc)/n;am=0;ah=0
+     do i=0,n
+       x=xc+i*dx
+       taper=((f%blh-f%d-xc)/(f%blh-f%d-x))**2-1
+       call local_phi(zeta*x/ze,pm,ph)
+       weight=2
+       if(mod(i,2)==1)weight=4
+       if(i==0.or.i==n)weight=1
+       am=am+weight*taper*pm/x
+       ah=ah+weight*taper*ph/x
+     end do
+     fm=fm+am*dx/3;fh=fh+ah*dx/3
+   end if
+   ok=all(ieee_is_finite([fm,fh])).and.min(fm,fh)>0
  end subroutine
  pure subroutine radiation(f,tw,td,ts,wet,rn,rw,rdry,rs,reflected_sw)
    type(b2_surface_forcing_t),intent(in)::f
@@ -122,8 +183,7 @@ contains
    if(.not.all(ieee_is_finite([f%t,f%q,f%p,f%ps,f%wind,f%z,f%h,f%d,f%z0m,f%z0h,f%blh, &
      f%sw,f%lw,f%fs,f%fl,f%ac,f%asoil,f%ec,f%es,f%rb,f%rf,f%rstom,f%soil_t,f%soil_conductance,f%vegetation_storage_flux])))return
    if(f%t<=-35.or.f%t>=50.or.f%q<=0.or.f%q>=.06.or.f%p<=40.or.f%ps<f%p.or.f%ps>120.or.f%wind<=0)return
-   if(f%h<=0.or.f%d<0.or.f%d>=f%h.or.f%z<5*f%h.or.f%z>.1d0*f%blh.or. &
-      min(f%z0m,f%z0h)<=0.or.f%z-f%d<=max(f%z0m,f%z0h))return
+   if(.not.b2_reference_admitted(f))return
    if(min(f%rb,f%rf)<=0.or.f%rstom<0.or.f%soil_conductance<=0.or.f%sw<0.or.f%lw<0.or. &
       min(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)<0.or.max(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)>=1)return
    if(.not.ieee_is_finite(f%water_heat_capacity_j_cm3_k).or.f%water_heat_capacity_j_cm3_k<0)return
@@ -243,11 +303,9 @@ contains
      if(.not.valid_x(xx))return
      tw=xx(1);td=xx(2);ts=xx(3);tn=xx(4);qn=xx(5)/1000;zeta=xx(6)
      ze=f%z-f%d
-     call psi(zeta,pm,ph);call psi(zeta*f%z0m/ze,pm0,ph0)
-     fm=log(ze/f%z0m)-pm+pm0
-     call psi(zeta*f%z0h/ze,pm0,ph0)
-     fh=log(ze/f%z0h)-ph+ph0
-     if(min(fm,fh)<=0)return
+     call b2_transfer_integrals(f,zeta,fm,fh,valid)
+     if(.not.valid)return
+     valid=.false.
      ra=fm*fh/(kappa*kappa*f%wind)
      ha=rho*cp*(tn-ta)/ra;ea=rho*(qn-f%q)/ra
      tv=(ta+273.15d0)*(1+virt*f%q);tvn=(tn+273.15d0)*(1+virt*qn)

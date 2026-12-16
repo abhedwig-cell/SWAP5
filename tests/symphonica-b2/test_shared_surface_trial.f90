@@ -41,12 +41,39 @@ program test_shared_surface_trial
  integer::i
  real(real64)::coeff(24,2),dt,heads(2),n,maxenergy=0d0,maxvapour=0d0,maxeq=0d0
  integer::status
+ real(real64)::fm,fh,fm0,fh0,he,xc,ze,exact
+ type(b2_surface_forcing_t)::tf
  logical::ok
  dt=1d0/24
  ! Archived Kalmthout forcing, 50m reference, record 15 (common_exchange_inputs.json).
  f%t=16.145919651090473d0;f%q=.008404659783497474d0;f%p=100.12246214576d0
  f%ps=100.711390625d0;f%wind=8.039837525369451d0;f%z=50;f%h=10;f%d=20d0/3
  f%z0m=1.23d0;f%z0h=.123d0;f%blh=1677.90283203125d0
+ ! Strict and opt-in modes exactly coincide inside the old domain.
+ tf=f
+ call b2_transfer_integrals(tf,-.4d0,fm0,fh0,ok)
+ call require(ok,'strict transfer')
+ tf%finite_depth_exchange=.true.
+ call b2_transfer_integrals(tf,-.4d0,fm,fh,ok)
+ call require(ok.and.fm==fm0.and.fh==fh0,'opt in preserves strict domain')
+ tf%blh=100
+ call b2_transfer_integrals(tf,0d0,fm,fh,ok)
+ he=tf%blh-tf%d;ze=tf%z-tf%d;xc=.1d0*tf%blh-tf%d
+ exact=(he-xc)**2*(log((ze/(he-ze))/(xc/(he-xc)))/he**2+ &
+       (1/(he-ze)-1/(he-xc))/he)-log(ze/xc)
+ call require(ok.and.abs(fm-log(ze/tf%z0m)-exact)<2d-6.and. &
+     abs(fh-log(ze/tf%z0h)-exact)<2d-6,'finite depth neutral integral versus analytic')
+ tf%finite_depth_exchange=.false.
+ call require(.not.b2_reference_admitted(tf),'default rejects shallow domain')
+ tf%finite_depth_exchange=.true.;tf%blh=50
+ call require(.not.b2_reference_admitted(tf),'reject reference at inversion')
+ tf%blh=500
+ call b2_transfer_integrals(tf,.4d0,fm0,fh0,ok)
+ call require(ok,'exact matching height')
+ tf%blh=499.999d0
+ call b2_transfer_integrals(tf,.4d0,fm,fh,ok)
+ call require(ok.and.abs(fm-fm0)<1d-9.and.abs(fh-fh0)<1d-9,'continuous matching')
+ print *, 'PASS finite-depth transfer analytic neutral, boundary continuity, strict gate and inversion rejection'
  f%sw=545.4949305555556d0;f%lw=341.89736111111114d0;f%soil_t=16.246728515625023d0
  f%fs=1-exp(-.4875d0*4);f%fl=1-exp(-.5d0*4)
  f%rb=25d0/.53256735d0;f%rf=150;f%rstom=150d0/(4d0/(.3d0*4+1.2d0));f%soil_conductance=.75d0/.105d0

@@ -6,6 +6,7 @@ program run_b2_kalmthout_event
  use MOD_grid,only:numnod,z,dz,disnod
  use mod_b110_default_mvg_provider
  use mod_fmr_b2_kernel_application
+ use mod_fmr_b2_shared_surface_trial,only:b2_reference_admitted
  use mod_kernel_transactions
  use mod_canonical_contracts
  use mod_transaction_reference,only:transaction_state_t
@@ -32,7 +33,7 @@ program run_b2_kalmthout_event
  real(real64)::thickness,hyd(9),texture(4),rain,elapsed,endpoint,dt,tstart,tend,lai,cover,kdir,rsc,canopycap
  real(real64)::spev,saev,initial_water,storage,ledger,rain_t,interval_le_over_rn_j,accepted_et
  integer::unit,forcing_unit,out,profile_out,status,nlayers,ncells,layer,i,k,ix,nroot,nstate,nrecords,rec,hour,part,nhours
- integer::hydro_status,water_status,heat_status
+ integer::hydro_status,water_status,heat_status,surface_status
  integer(int64)::case_id
  character(len=256)::stem
  logical::ok
@@ -47,6 +48,10 @@ program run_b2_kalmthout_event
  else
    stem="kalmthout"
  end if
+ call get_command_argument(6,arg)
+ if(len_trim(arg)>0.and.trim(arg)/='finite-depth')error stop 'unknown atmosphere mode'
+ f%surface%finite_depth_exchange=trim(arg)=='finite-depth'
+ if(f%surface%finite_depth_exchange)print *, 'EXPERIMENTAL finite-depth local K-profile; no nonlocal transport'
  if(rain_t<=0.or.rain_t>65)error stop 'invalid rain temperature scenario'
  if(trim(stem)=='kalmthout')then
    open(newunit=unit,file=trim(directory)//'/kalmthout_3918_3162_profile.txt',status='old',action='read')
@@ -133,7 +138,7 @@ program run_b2_kalmthout_event
  do hour=1,nrecords
    read(forcing_unit,*)rec,f%surface%t,f%surface%q,f%surface%p,f%surface%ps,f%surface%wind,f%surface%z, &
       f%surface%blh,f%surface%sw,f%surface%lw,rain
-   if(f%surface%z<5*f%surface%h.or.f%surface%z>.1d0*f%surface%blh)then
+   if(.not.b2_reference_admitted(f%surface))then
      print '(a,i0,a,3f12.4)','OUTSIDE_DECLARED_REFERENCE_DOMAIN record ',rec,' z/minimum z/maximum z m ', &
        f%surface%z,5*f%surface%h,.1d0*f%surface%blh
      exit
@@ -156,8 +161,8 @@ program run_b2_kalmthout_event
      if(part==4)endpoint=tend
      call executor%advance_interval(p,committed,f,config,elapsed,endpoint,result,candidate,kd)
      if(.not.result%completed.or..not.result%mass%complete)then
-       call model%last_trial_status(hydro_status,water_status,heat_status)
-       print *, 'INCOMPLETE_NO_FILL',rec,part,' kernel/hydro/water/heat',result%status,hydro_status,water_status,heat_status, &
+       call model%last_trial_status(hydro_status,water_status,heat_status,surface_status)
+       print *, 'INCOMPLETE_NO_FILL',rec,part,' kernel/hydro/water/heat/surface',result%status,hydro_status,water_status,heat_status,surface_status, &
          'solver/temporal/mass rejects',kd%solver_rejections,kd%temporal_rejections,kd%mass_rejections
        close(out);close(profile_out);stop 2
      end if
