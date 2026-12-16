@@ -574,7 +574,7 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
@@ -584,7 +584,7 @@ contains
   logical,optional,intent(in)::frozen_transfer_jacobian,reduced_search_enabled
   ! Numerical routing control only. False retains the former direct reason9
   ! refusal after the ordinary clear/fog searches; no physical gate changes.
-  logical,optional,intent(in)::clear_regime_retry
+  logical,optional,intent(in)::clear_regime_retry,dry_complementarity_retry
   real(real64),optional,intent(in)::initial_guess(5)
   integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch
   type(b2_surface_result_t)::base,plus,minus,candidate,retry
@@ -600,18 +600,25 @@ contains
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
-  logical::candidate_range,allow_reduced,enable_clear_retry
+  logical::candidate_range,allow_reduced,enable_clear_retry,enable_dry_retry
+  integer::regime_reason
   logical::bare,fixed(5),use_reference,use_frozen,in_hull,plus_same,minus_same,base_dew
   y=b2_surface_result_t()
   allow_reduced=.true.
   if(present(reduced_search_enabled))allow_reduced=reduced_search_enabled
   enable_clear_retry=.true.
   if(present(clear_regime_retry))enable_clear_retry=clear_regime_retry
+  enable_dry_retry=.true.
+  if(present(dry_complementarity_retry))enable_dry_retry=dry_complementarity_retry
   if(present(reference_prescribed_newton))then
-   if(reference_prescribed_newton)enable_clear_retry=.false.
+   if(reference_prescribed_newton)then
+    enable_clear_retry=.false.;enable_dry_retry=.false.
+   endif
   endif
   if(present(frozen_transfer_jacobian))then
-   if(frozen_transfer_jacobian)enable_clear_retry=.false.
+   if(frozen_transfer_jacobian)then
+    enable_clear_retry=.false.;enable_dry_retry=.false.
+   endif
   endif
   if(.not.r%experimental_enabled)return
   if(r%saturation_model<B2_SAT_LEGACY.or.r%saturation_model>B2_SAT_PW31)return
@@ -638,20 +645,25 @@ contains
     if(branch_status/=0)return
     branch_seed(4)=branch_hc/B2_LIQUID_CP
     call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit,initial_guess=branch_seed,air_condensation_branch=2,reduced_search_enabled=allow_reduced)
-    ! A converged active-fog trial with C<=0 is inadmissible. It does NOT prove
+    ! A small-energy but wrong dry sign (7), or active fog C<=0 (9), is
+    ! inadmissible. Neither proves
     ! the clear graph has no root: the ordinary clear Newton search may have
     ! stopped on another branch before its reduced safeguard was reached.
     ! Search that SAME clear graph; only its original complete native trial
     ! may return produced. No C clipping, saturation or budget relaxation.
-    if(.not.y%produced.and.y%solver_reason==9.and.enable_clear_retry.and.allow_reduced.and. &
+    if(.not.y%produced.and.((y%solver_reason==9.and.enable_clear_retry).or. &
+     (y%solver_reason==7.and.enable_dry_retry)).and.allow_reduced.and. &
      r%ground_phase_active.and.(r%canopy_phase_active.or.r%lai==0))then
+     regime_reason=y%solver_reason
      do j=1,2
       if(j==2.and.(r%dew_model/=1.or.r%lai==0))exit
       call reduced_saturated_air_trial(r,j,y%solver_last_temperature,retry,diagnostics_unit,clear_air=.true.)
       if(present(diagnostics_unit))write(diagnostics_unit,*)'CLEAR_REGIME_RETRY_RESULT',j, &
        retry%produced,retry%status,retry%solver_reason,retry%temperature,retry%condensate_air_mm,retry%residual
       if(retry%produced)then
-       y=retry;y%solver_attempt=5;return
+       y=retry;y%solver_attempt=5
+       if(regime_reason==7)y%solver_attempt=6
+       return
       endif
      enddo
     endif
