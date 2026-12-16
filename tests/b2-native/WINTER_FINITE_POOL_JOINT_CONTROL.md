@@ -71,3 +71,7 @@ history. Both update the next wet-canopy physical temperature. Every ordinary
 CURRENT native receipt, immutable base, work limit, raw-root endpoint proof
 and publication gate is retained. The next complete outer evaluation still
 owns physical acceptance; a validated probe is never an accepted interval.
+All extra native pool endpoint calls, including a rejected used endpoint,
+are counted separately and bounded at128 per trial (twice the64 complete
+probe work limit). Exhaustion refuses the numerical proposal and leaves the
+ordinary outer path available; it cannot increase either physical budget.

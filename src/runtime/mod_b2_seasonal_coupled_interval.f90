@@ -777,6 +777,9 @@ contains
    logical,intent(out)::valid
    valid=.true.
    if(joint_packet_mode(packet)/=2)return
+   if(aggregate%joint_surface_pool_checks>=128)then
+    valid=.false.;return
+   endif
    ! Additional native endpoint receipt is local to this numerical probe.
    ! The ordinary CURRENT/final ground object remains the physical authority.
    aggregate%joint_surface_pool_checks=aggregate%joint_surface_pool_checks+1
