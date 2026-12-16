@@ -145,6 +145,8 @@ def validate_bundle(bundle, reference, project):
     require_transport(project)
     meta = json.loads((bundle / 'BUILD.json').read_text())
     identity = meta['identity']
+    from private_process_state10 import validate_bundle as validate_private_process
+    validate_private_process(bundle,identity.get('private_process_state10'))
     from original_typed_build import validate_application as validate_typed_original_application
     validate_typed_original_application(bundle,reference,project,identity.get('original_typed_interface'))
     from weather_terminal_receipt import metadata as weather_terminal_metadata
