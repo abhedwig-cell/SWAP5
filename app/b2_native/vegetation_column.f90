@@ -85,7 +85,7 @@ program b2_vegetation_column
  logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
- character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode
+ character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode,canopy_exchange_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -155,6 +155,12 @@ program b2_vegetation_column
  call get_command_argument(22,diagnostics_mode)
  if(len_trim(diagnostics_mode)==0)diagnostics_mode='full-trace'
  if(trim(diagnostics_mode)/='full-trace'.and.trim(diagnostics_mode)/='quiet-trace')error stop 'diagnostics must be full-trace or quiet-trace'
+ call get_command_argument(23,canopy_exchange_mode)
+ if(len_trim(canopy_exchange_mode)==0)canopy_exchange_mode='source-exchange'
+ if(trim(canopy_exchange_mode)/='source-exchange'.and.trim(canopy_exchange_mode)/='certified-exchange')error stop 'canopy exchange must be source-exchange or certified-exchange'
+ ! Numerical interface certification only; native actual flow/root/energy gates
+ ! remain in the owning compositor. No physical CRC parameter is introduced.
+ season%numerical%certify_canopy_exchange=trim(canopy_exchange_mode)=='certified-exchange'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -188,6 +194,8 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(timestep_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/diagnostics_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(diagnostics_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/canopy_exchange_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(canopy_exchange_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
