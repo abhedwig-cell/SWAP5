@@ -15,12 +15,12 @@ def patch_native(folder):
   p=owned(folder/name);s=p.read_text()
   if name=='boundtop.f90':
    marker='module MOD_top\n\n'
-   s=once(s,marker,marker+'   use mod_operational_b2_boundary,only:operational_phase_source_rate,operational_b2_enabled\n')
+   s=once(s,marker,marker+'   use mod_operational_b2_boundary,only:operational_phase_source_rate,operational_view_source_rate,operational_b2_enabled\n')
   else:
    marker='   use MOD_meteo,          only: nraidt\n'
-   s=once(s,marker,marker+'   use mod_operational_b2_boundary,only:operational_phase_source_rate,operational_b2_enabled\n')
+   s=once(s,marker,marker+'   use mod_operational_b2_boundary,only:operational_phase_source_rate,operational_view_source_rate,operational_b2_enabled\n')
   q='q0 = (nraidt+nird+melt)*(1.0d0-ArMpSs) + runon - reva - epd'
-  s=once(s,q,q+'\n      if(operational_b2_enabled())q0=q0+operational_phase_source_rate')
+  s=once(s,q,q+'\n      if(operational_b2_enabled())then\n       q0=q0+operational_phase_source_rate\n       q0=q0+operational_view_source_rate\n      endif')
   if name=='headcalc.f90':
    # Both matrix and macro native pond-balance expressions; source is already
    # a liquid-Pond transfer, not subject to raw-rain macropore partition.
@@ -29,7 +29,10 @@ def patch_native(folder):
    lines=[]
    for line in s.splitlines():
     lines.append(line)
-    if marker in line:lines.append('         if(operational_b2_enabled())deviat=deviat-operational_phase_source_rate*dt')
+    if marker in line:
+     lines.extend(['         if(operational_b2_enabled())then',
+      '          deviat=deviat-operational_phase_source_rate*dt',
+      '          deviat=deviat-operational_view_source_rate*dt','         endif'])
    s='\n'.join(lines)+'\n'
   p.write_text(s,newline='\n')
 

@@ -21,7 +21,7 @@ module mod_operational_b2_native_daily
  implicit none
  private
  public::begin_native_daily,accept_native_daily,clock_native_daily,emit_native_daily,capacity_native_daily
- integer,parameter::nf=70,ns=35,nr=20
+ integer,parameter::nf=71,ns=35,nr=23
  character(48),parameter::fn(nf)=[character(48):: &
   'rain_mm','snow_mm','canopy_evap_gross_mm','canopy_wet_dew_mm', &
   'canopy_dry_dew_liquid_mm','canopy_dry_dew_ice_mm','canopy_vapor_net_mm', &
@@ -44,7 +44,7 @@ module mod_operational_b2_native_daily
   'ground_fusion_mm','ground_freezing_mm','capacity_release_liquid_mm','capacity_release_ice_mm', &
   'capacity_to_pond_mm','capacity_energy_residual_J_m2','bare_ground_vapor_enthalpy_out_J_m2', &
   'native_phase_liquid_source_mm','native_top_liquid_enthalpy_in_J_m2', &
-  'native_top_liquid_enthalpy_out_J_m2','native_runoff_liquid_enthalpy_out_J_m2']
+  'native_top_liquid_enthalpy_out_J_m2','native_runoff_liquid_enthalpy_out_J_m2','native_pond_view_adjustment_mm']
  character(48),parameter::sn(ns)=[character(48):: &
   'canopy_liquid_mm','canopy_ice_mm','canopy_snow_origin_mm','canopy_water_temperature_C','canopy_water_energy_J_m2', &
   'ground_liquid_mm','ground_ice_mm','ground_snow_origin_mm','ground_water_temperature_C','ground_water_energy_J_m2', &
@@ -62,7 +62,8 @@ module mod_operational_b2_native_daily
   'air_node_energy_W_m2','air_node_mass_mm','actual_root_feedback_mm','actual_soil_pond_feedback_mm', &
   'whole_water_mm','capacity_event_water_mm','capacity_event_energy_J_m2', &
   'canopy_composed_energy_W_m2','ground_composed_energy_W_m2', &
-  'pond_projection_mm','phase_source_feedback_mm','raw_liquid_input_feedback_mm','pond_vapor_feedback_mm']
+  'pond_projection_mm','phase_source_feedback_mm','raw_liquid_input_feedback_mm','pond_vapor_feedback_mm', &
+  'pond_view_adjustment_feedback_mm','canopy_energy_stock_scale_J_m2','ground_energy_stock_scale_J_m2']
  type(operational_daily_t),save::daily
  logical,save::initialized=.false.,begun=.false.,pending=.false.
  integer,save::day_index=1,unit=0,profile_nodes(5)=0
@@ -126,6 +127,7 @@ contains
    su='mm';su([4,9,23,24,25,26,27])='degC';su([5,10])='J_m-2'
    su([15,16,17,28,29,30,31,32])='cm';su(18:22)='m3_m-3'
    ru='mm';ru([3,4,5,6,14])='J_m-2';ru([7,8,15,16])='W_m-2'
+   ru(22:23)='J_m-2'
    call initialize_operational_daily(daily,1,0d0,ordinal,fn,fu,sn,su,rn,ru,status)
    if(status/=0)error stop 'native daily initialization refused'
    open(newunit=unit,file='operational_b2_daily.csv',status='new',action='write',iostat=status)
@@ -209,6 +211,9 @@ contains
   residual(15:16)=[can_r/s,ground_r/s]
   residual(17:20)=[operational_pond_view_error,operational_pond_source_error, &
    operational_pond_input_error,operational_pond_vapor_error]
+  flux(71)=operational_actual_ports%view_source_applied_mm
+  residual(21)=operational_view_source_error
+  residual(22:23)=[max(abs(old(5)),abs(new(5))),max(abs(old(10)),abs(new(10)))]
   pending=.true.;begun=.false.
  end subroutine
  subroutine clock_native_daily()
@@ -257,6 +262,7 @@ contains
   amount(62:65)=[event%release%liquid_mm,event%release%ice_mm,event%Pond_add_mm,event%energy_defect_j_m2]
   errors(12)=water_total(after)-water_total(before)
   errors(13:14)=[event%mass_defect_mm,event%energy_defect_j_m2]
+  errors(22:23)=[max(abs(before(5)),abs(after(5))),max(abs(before(10)),abs(after(10)))]
   call accept_operational_daily_event(daily,day_index,clock,ordinal,amount,before,after,errors,status)
   if(status/=0)error stop 'native daily capacity event discontinuity'
   ordinal=ordinal+1

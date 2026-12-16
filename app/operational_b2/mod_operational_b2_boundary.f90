@@ -25,6 +25,7 @@ module mod_operational_b2_boundary
  public::operational_phase_source_mm,operational_raw_liquid_mm,operational_pond_native_match
  public::operational_pond_input_error,operational_pond_vapor_error,operational_pond_source_error,operational_pond_view_error
  public::begin_operational_ground_pond
+ public::operational_view_source_rate,operational_view_source_mm,operational_view_source_error
  type(b2_surface_result_t),save::operational_surface_hint
  type(b2_surface_result_t),save::operational_result
  logical,save::operational_trial_ready=.false.
@@ -53,6 +54,7 @@ module mod_operational_b2_boundary
  real(real64),save::operational_phase_source_rate=0,operational_phase_source_mm=0,operational_raw_liquid_mm=0
  real(real64),save::operational_pond_input_error=0,operational_pond_vapor_error=0
  real(real64),save::operational_pond_source_error=0,operational_pond_view_error=0
+ real(real64),save::operational_view_source_rate=0,operational_view_source_mm=0,operational_view_source_error=0
 contains
  subroutine begin_operational_ground_pond(pond,ssnow,slw,status)
   real(real64),intent(in)::pond,ssnow,slw
@@ -64,6 +66,8 @@ contains
   operational_ground_snapshot%native_total_cm=ssnow;operational_ground_snapshot%native_liquid_cm=slw
   operational_actual_ports=ground_pond_native_ports_t();operational_actual_ports_ready=.false.
   operational_phase_source_rate=0;operational_phase_source_mm=0;operational_pond_native_match=.false.
+  operational_view_source_mm=-operational_pond_projection%native_alias_error_mm
+  operational_view_source_rate=0;operational_view_source_error=0
  end subroutine
  subroutine evaluate_operational_boundary(r,y,available,previous_surface)
   type(b2_surface_request_t),intent(in)::r
@@ -158,6 +162,9 @@ contains
   ports%pack_vapor_mm=operational_ground_information%pool_vapor_mm
   ports%phase_source_applied_mm=operational_phase_source_rate*r%seconds/8640d0
   ports%native_water_admitted=.false.
+  ! Predictor declares the known frozen numerical-view debt. It never grants
+  ! admission; the actual native integrated rate replaces this below.
+  ports%view_source_applied_mm=operational_view_source_mm
   operational_pond_input_error=huge(1d0);operational_pond_vapor_error=huge(1d0)
   if(operational_actual_ports_ready)then
    operational_pond_input_error=operational_actual_ports%native_liquid_input_mm-operational_raw_liquid_mm
@@ -187,7 +194,8 @@ contains
     return
    endif
    call observe_ground_pond_trial(operational_pond_trial,phase,projection,source,match,status, &
-    operational_pond_source_error,operational_pond_view_error,identity)
+    operational_pond_source_error,operational_pond_view_error,identity, &
+    view_source_error_mm=operational_view_source_error)
    if(status/=GP_OK)return
    operational_phase_source_mm=source;operational_pond_native_match=match
    operational_drain=max(0d0,-ports%qtop_mm)
@@ -200,7 +208,8 @@ contains
    return
   endif
   call observe_ground_pond_trial(operational_pond_trial,phase,projection,source,match,status, &
-   operational_pond_source_error,operational_pond_view_error,identity)
+   operational_pond_source_error,operational_pond_view_error,identity, &
+   view_source_error_mm=operational_view_source_error)
   if(status/=GP_OK)return
   mass_error=max(maxval(abs(phase%caloric%m1-operational_ground_candidate%caloric%m1)), &
    maxval(abs(phase%caloric%source_in-operational_ground_candidate%caloric%source_in)), &

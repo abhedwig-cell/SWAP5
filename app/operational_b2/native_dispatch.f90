@@ -239,7 +239,8 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"ground_inventory":"ONE_CANONICAL_PW31_GROUND_PLUS_NATIVE_POND",'
   write(u,'(a)')'"pond_hydraulics":"ORIGINAL_PONDMX_RSRO_WITH_INTERNAL_PHASE_RHS",'
   write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
-  write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V2",'
+  write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V3",'
+  write(u,'(a)')'"pond_view_reconciliation":"FROZEN_ALIAS_DEBT_NUMERICAL_RHS_NOT_PHYSICAL_MATERIAL",'
   write(u,'(a)')'"surface_seed_policy":"PREVIOUS_ACCEPTED_FIRST_FALLBACK_ORDINARY",'
   write(u,'(a)')'"phase_numerics":"NATIVE_CONSTITUTIVE_PROBES_FULL_FINAL_CERTIFICATE",'
   write(u,'(a)')'"canopy_numerics":"SAME_SIGNED_ODE_STABLE_GROWING_MOMENTS",'
@@ -360,6 +361,7 @@ subroutine operational_b2_publish_trial()
  peva=empreva;epond=empreva
  nraidt=operational_raw_liquid_mm/(10*dt);nird=0
  operational_phase_source_rate=operational_phase_source_mm/(10*dt)
+ operational_view_source_rate=operational_view_source_mm/(10*dt)
  graidt=operational_precipitation%rain/(10*dt)
  melt=0d0;snrai=0d0
  captured=vcover*(operational_precipitation%rain+operational_precipitation%snow)/(10*dt)
@@ -446,6 +448,7 @@ subroutine operational_b2_check_water(repeat)
  operational_actual_ports%reva_mm=reva*10*dt;operational_actual_ports%epd_mm=epd*10*dt
  operational_actual_ports%native_liquid_input_mm=(nraidt+nird+melt+runon)*10*dt
  operational_actual_ports%phase_source_applied_mm=operational_phase_source_rate*10*dt
+ operational_actual_ports%view_source_applied_mm=operational_view_source_rate*10*dt
  operational_actual_ports%pond_begin_cm=pondm1;operational_actual_ports%pond_end_cm=pond
  operational_actual_ports_ready=.true.
  r=operational_request

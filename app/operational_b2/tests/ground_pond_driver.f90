@@ -70,6 +70,10 @@ program ground_pond_contract
  call trial_ground_pond_bare_interface(snapshot,p,bad_ports,-.01d0,real(bare_q,real64),bad_trial,status)
  if(status==GP_OK)error stop 'unadmitted native water accepted'
  print *, 'EXACT_EMPTY_INTERFACE=PASS',real(bare_q,real64)
+ call check_alias_gauge(1d0)
+ call check_alias_gauge(-1d0)
+ call check_alias_gauge(1d0,1d-310)
+ call check_alias_gauge(-1d0,1d-310)
  ! CONTROLLED rain fill from authorized empty initialization, same8.146mm
  ! quantity as Helsinki refusal; this is NOT its unknown old thermal history.
  f%rain=8.1464461086275763d0;f%rain_c=15
@@ -191,6 +195,7 @@ contains
   call observe_ground_pond(o,view%native_pond_cm,view%ssnow_cm,view%slw_cm,origin,prior,st)
   if(st/=GP_OK)error stop 'controlled observed origin'
   native%pond_begin_cm=prior%native_pond_cm;native%pond_end_cm=prior%native_pond_cm
+  native%view_source_applied_mm=-prior%native_alias_error_mm
   call trial_ground_pond(origin,p,forcing,native,first,st)
   if(st/=GP_OK)then
    print *, 'FAILED_CONTROL',label,st
@@ -226,5 +231,58 @@ contains
   count=count+1
   print *, 'CASE',label,view%free_liquid_mm,view%total_ice_mm,view%ssnow_cm,view%slw_cm, &
    view%temperature_c,phi2,real(dm,real64),real(energy,real64)
+ end subroutine
+ subroutine check_alias_gauge(sign,amount)
+  real(real64),intent(in)::sign
+  real(real64),optional,intent(in)::amount
+  type(ground_pond_owner_t)::o
+  type(ground_pond_snapshot_t)::origin
+  type(ground_pond_projection_t)::prior,next
+  type(ground_pond_native_ports_t)::n,bad
+  type(ground_pond_trial_t)::t,wrong
+  type(b2_phase_pool_forcing_t)::rain,zero
+  type(b2_phase_pool_result_t)::v
+  real(real64)::phi,err,g,step
+  logical::match
+  integer::st
+  call initialize_empty_ground_pond(o,p,identity_b,1,0d0,0d0,0d0,st)
+  call observe_ground_pond(o,0d0,0d0,0d0,origin,prior,st)
+  rain%rain=2;rain%rain_c=5
+  if(present(amount))rain%rain=amount
+  n%observed=.true.;n%seconds=900;n%native_liquid_input_mm=rain%rain
+  call trial_ground_pond(origin,p,rain,n,t,st)
+  if(st/=GP_OK)error stop 'alias controlled physical fill'
+  call observe_ground_pond_trial(t,v,next,phi,match,st)
+  n%native_water_admitted=.true.;n%phase_source_applied_mm=phi
+  n%pond_end_cm=next%native_pond_cm+sign*5d-14
+  if(present(amount))n%pond_end_cm=next%native_pond_cm+sign*nearest(0d0,1d0)
+  call trial_ground_pond(origin,p,rain,n,t,st)
+  if(st/=GP_OK)error stop 'alias controlled admitted fill'
+  call commit_ground_pond(o,origin,t,n%pond_end_cm,0d0,0d0,next,st)
+  if(st/=GP_OK)error stop 'within-PE native view custody'
+  call observe_ground_pond(o,n%pond_end_cm,next%ssnow_cm,next%slw_cm,origin,prior,st)
+  if(st/=GP_OK.or.sign*prior%native_alias_error_mm<=0)error stop 'signed debt not retained'
+  g=-prior%native_alias_error_mm
+  n=ground_pond_native_ports_t();n%observed=.true.;n%native_water_admitted=.true.;n%seconds=900
+  n%pond_begin_cm=prior%native_pond_cm;n%pond_end_cm=prior%free_liquid_mm/10
+  ! Controlled model of the actual cm/day -> integrated-mm arithmetic only.
+  n%view_source_applied_mm=(g/(10*(n%seconds/86400d0)))*10*(n%seconds/86400d0)
+  call trial_ground_pond(origin,p,zero,n,t,st)
+  if(st/=GP_OK)error stop 'signed view-only reconciliation refused'
+  call observe_ground_pond_trial(t,v,next,phi,match,st,view_source_error_mm=err)
+  if(st/=GP_OK.or..not.match.or.phi/=0.or.any(v%caloric%source_in/=0).or. &
+   any(v%caloric%source_out/=0).or.any(v%caloric%heat/=0))error stop 'view gauge became physical material/heat'
+  bad=n;bad%view_source_applied_mm=0
+  call trial_ground_pond(origin,p,zero,bad,wrong,st)
+  if(st==GP_OK)error stop 'missing alias debt accepted'
+  step=max(abs(nearest(g,1d0)-g),abs(g-nearest(g,-1d0)))
+  bad=n;bad%view_source_applied_mm=g+32*step
+  call trial_ground_pond(origin,p,zero,bad,wrong,st)
+  if(st==GP_OK)error stop 'arbitrary gauge beyond roundtrip accepted'
+  bad=n;bad%view_source_applied_mm=ieee_value(0d0,ieee_quiet_nan)
+  call trial_ground_pond(origin,p,zero,bad,wrong,st)
+  if(st==GP_OK)error stop 'NaN view source accepted'
+  write(u)prior%native_alias_error_mm,n%view_source_applied_mm,err,v%caloric%heat,v%caloric%source_in,v%caloric%source_out
+  print *, 'SIGNED_NUMERICAL_VIEW_ONLY=PASS',prior%native_alias_error_mm,err
  end subroutine
 end program

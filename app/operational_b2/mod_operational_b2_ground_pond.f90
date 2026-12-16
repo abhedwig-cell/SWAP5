@@ -21,6 +21,8 @@ module mod_operational_b2_ground_pond
   real(real64)::seconds=0,qtop_mm=0,runoff_mm=0,reva_mm=0,epd_mm=0,pack_vapor_mm=0
   real(real64)::native_liquid_input_mm=0,phase_source_applied_mm=0
   real(real64)::pond_begin_cm=0,pond_end_cm=0,soil_donor_c=0
+  ! Numerical hydraulic-view reconciliation ONLY; never PW31 material/heat.
+  real(real64)::view_source_applied_mm=0
  end type
  type,public::ground_pond_owner_t
   private
@@ -44,6 +46,7 @@ module mod_operational_b2_ground_pond
   type(ground_pond_native_ports_t)::ports
   real(real64)::phase_source_mm=0,source_error_mm=0,projection_error_mm=0
   real(real64)::port_identity_mm=0,liquid_out_j_m2=0,soil_in_j_m2=0
+  real(real64)::view_source_error_mm=0
  end type
  public::initialize_empty_ground_pond,observe_ground_pond,trial_ground_pond,observe_ground_pond_trial,commit_ground_pond
  public::ground_pond_snapshot_state,bound_ground_pond_phase_parameters,trial_ground_pond_capacity
@@ -92,6 +95,7 @@ contains
   if(.not.snapshot%frozen%ready)return
   if(.not.same_parameters(p,snapshot%frozen%parameters))return
   if(.not.ports%observed.or..not.ports%native_water_admitted)return
+  if(.not.valid_view_source(snapshot%frozen,ports,trial%view_source_error_mm))return
   if(.not.all(ieee_is_finite([ports%seconds,ports%qtop_mm,ports%runoff_mm,ports%reva_mm,ports%epd_mm, &
    ports%pack_vapor_mm,ports%native_liquid_input_mm,ports%phase_source_applied_mm,ports%pond_begin_cm, &
    ports%pond_end_cm,ports%soil_donor_c,temperature_c,surface_heat_j_m2])))return
@@ -223,6 +227,9 @@ contains
   if(.not.same_parameters(p,snapshot%frozen%parameters))return
   status=GP_INPUT
   if(.not.ports%observed)return
+  if(.not.event.and.ports%native_water_admitted)then
+   if(.not.valid_view_source(snapshot%frozen,ports,trial%view_source_error_mm))return
+  endif
   if(.not.all(ieee_is_finite([ports%seconds,ports%qtop_mm,ports%runoff_mm,ports%reva_mm,ports%epd_mm, &
    ports%pack_vapor_mm,ports%native_liquid_input_mm,ports%phase_source_applied_mm,ports%pond_begin_cm, &
    ports%pond_end_cm,ports%soil_donor_c])))return
@@ -343,7 +350,7 @@ contains
  end subroutine
 
  subroutine observe_ground_pond_trial(trial,phase,projection,phase_source_mm,native_match,status, &
-  source_error_mm,projection_error_mm,port_identity_mm,liquid_out_j_m2,soil_in_j_m2,structural_event)
+  source_error_mm,projection_error_mm,port_identity_mm,liquid_out_j_m2,soil_in_j_m2,structural_event,view_source_error_mm)
   type(ground_pond_trial_t),intent(in)::trial
   type(b2_phase_pool_result_t),intent(out)::phase
   type(ground_pond_projection_t),intent(out)::projection
@@ -352,8 +359,10 @@ contains
   integer,intent(out)::status
   real(real64),optional,intent(out)::source_error_mm,projection_error_mm,port_identity_mm,liquid_out_j_m2,soil_in_j_m2
   logical,optional,intent(out)::structural_event
+  real(real64),optional,intent(out)::view_source_error_mm
   phase=b2_phase_pool_result_t();projection=ground_pond_projection_t();phase_source_mm=0;native_match=.false.;status=GP_PHASE
   if(present(structural_event))structural_event=.false.
+  if(present(view_source_error_mm))view_source_error_mm=0
   if(.not.trial%produced)return
   phase=trial%phase;projection=trial%projection;phase_source_mm=trial%phase_source_mm;native_match=trial%native_match
   if(present(source_error_mm))source_error_mm=trial%source_error_mm
@@ -362,8 +371,28 @@ contains
   if(present(liquid_out_j_m2))liquid_out_j_m2=trial%liquid_out_j_m2
   if(present(soil_in_j_m2))soil_in_j_m2=trial%soil_in_j_m2
   if(present(structural_event))structural_event=trial%structural_event
+  if(present(view_source_error_mm))view_source_error_mm=trial%view_source_error_mm
   status=GP_OK
  end subroutine
+
+ logical function valid_view_source(origin,ports,error)result(valid)
+  type(ground_pond_owner_t),intent(in)::origin
+  type(ground_pond_native_ports_t),intent(in)::ports
+  real(real64),intent(out)::error
+  real(real64)::expected,ulp
+  valid=.false.;error=0
+  if(.not.ieee_is_finite(ports%view_source_applied_mm))return
+  expected=-origin%projection%native_alias_error_mm
+  error=ports%view_source_applied_mm-expected
+  if(.not.ieee_is_finite(error))return
+  if(expected==0)then
+   valid=ports%view_source_applied_mm==0;return
+  endif
+  ! Only the represented cm/day -> integrated-mm round trip is allowed.
+  ! NEAREST retains actual subnormal spacing; no TINY/SPACING mass floor.
+  ulp=max(abs(nearest(expected,1d0)-expected),abs(expected-nearest(expected,-1d0)))
+  valid=abs(error)<=8*ulp
+ end function
 
  subroutine commit_ground_pond(owner,snapshot,trial,native_pond_end_cm,ssnow_cm,slw_cm,projection,status)
   type(ground_pond_owner_t),intent(inout)::owner
