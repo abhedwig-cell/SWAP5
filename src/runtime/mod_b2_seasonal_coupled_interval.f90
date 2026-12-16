@@ -209,13 +209,14 @@ contains
    qlo,qhi,oldqc,oldrc,rc,can_step,dq,dr,nextqc,oldqg,oldrg,rg,nextqg,oldbare_t,oldbare_r,nextbare_t,effective_rf,canopy_probe_c, &
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
-  integer::n,it,st,i,rooted,outer_action,joint_mode
+  integer::n,it,st,i,rooted,outer_action,joint_mode,line_owner_mode
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
   logical::joint_available
-  real(real64)::joint_next(4)
+  real(real64)::joint_next(4),joint_line_alpha
   real(real64)::root_weight,endpoint_error,exchange_mass,exchange_energy,exchange_root,fresh_water,fresh_external
   result=b2_seasonal_result_t()
+  joint_line_alpha=1;line_owner_mode=0
   canopy_work=canopy_base
   previous_surface=b2_surface_result_t();certificate_surface=b2_surface_result_t()
   call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
@@ -438,14 +439,20 @@ contains
    if(parameters%numerical%joint_surface_step)frozen_outer=outer
    call evaluate_native_outer(outer_action,outer,result)
    if(outer_action==1)return
-   if(outer_action==2)cycle
+   if(outer_action==2)then
+    joint_line_alpha=1;line_owner_mode=0;cycle
+   endif
    call observe_native_outer(outer,newqg,newqc,rg,rc,bare_residual)
+   if(parameters%numerical%joint_surface_step)then
+    if(joint_packet_mode(outer)/=line_owner_mode)joint_line_alpha=1
+    line_owner_mode=joint_packet_mode(outer)
+   endif
    joint_available=.false.;joint_mode=0
    if(parameters%numerical%joint_surface_step.and.it>=4.and. &
     (max(abs(rg),abs(rc))>outer_limit.or.abs(ew-surface%canopy_potential_vapor_mm)>parameters%numerical%vapor_interface_mm.or. &
      abs(evg-surface%soil_mm)>parameters%numerical%vapor_interface_mm) &
     .and.result%joint_surface_native_evaluations<64) &
-    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode)
+    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode,joint_line_alpha)
    nextqc=qc
    if(ar%canopy_capacity_mm>0)then
     effective_rb=ar%rb
@@ -569,6 +576,7 @@ contains
     call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,gf,ground)
    endif
    if(.not.ground%produced)then
+    joint_line_alpha=1;line_owner_mode=0
     if(present(diagnostics_unit))call write_ground_supply_frame('CURRENT',outer,ground,result)
     call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
     ! A changed vapor/heat guess may leave insufficient liquid. Retry from base.
@@ -1121,12 +1129,13 @@ contains
    residual(4)=output%surface%soil_mm-x(4)
    available_probe=all(ieee_is_finite(residual))
   end subroutine
-  subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode)
+  subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode,line_start)
    type(b2_outer_packet_t),intent(in)::input,used
    type(b2_seasonal_result_t),intent(inout)::aggregate
    real(real64),intent(out)::next(4)
    logical,intent(out)::available_proposal
    integer,intent(out)::coordinate_mode
+   real(real64),intent(inout)::line_start
    type(b2_outer_packet_t),target::trial,certified_used
    type(b2_four_coordinate_step_t)::proposal
    real(real64)::x(4),xp(4),r0(4),r(4),j(4,4),delta,alpha,merit,bounds_low(4),bounds_high(4), &
@@ -1160,13 +1169,17 @@ contains
     return
    endif
    aggregate%joint_surface_isolation_checks=aggregate%joint_surface_isolation_checks+1
-   coordinate_scale=[1d0,1d0,1d-3,1d-3]
+   coordinate_scale=[1d0,1d0, &
+    max(1d-3,abs(x(3)),abs(certified_used%surface%canopy_potential_vapor_mm)), &
+    max(1d-3,abs(x(4)),abs(certified_used%surface%soil_mm))]
    residual_scale=[outer_limit,outer_limit,parameters%numerical%vapor_interface_mm,parameters%numerical%vapor_interface_mm]
    merit=maxval(abs(r0/residual_scale));if(merit<=1)return
    bounds_low=-huge(1d0);bounds_high=huge(1d0)
    bounds_low(1:2)=0;bounds_high(1:2)=min(parameters%pool%phase%tmax,used%ar%phase_temperature_bounds_c(2))
    do column=1,4
-    column_ready=.false.;delta=1d-4*coordinate_scale(column)
+    ! FD resolution is independent of the natural trust-coordinate units.
+    column_ready=.false.;delta=1d-4
+    if(column>=3)delta=delta*1d-3
     do k=1,6
      xp=x;xp(column)=x(column)+delta
      if(xp(column)>bounds_low(column).and.xp(column)<bounds_high(column))then
@@ -1193,13 +1206,17 @@ contains
    call trial_b2_four_coordinate_step(x,r0,j,coordinate_scale,residual_scale,bounds_low,bounds_high,2d0,proposal)
    aggregate%joint_surface_last_reason=3
    if(.not.proposal%available)return
-   alpha=1
+   ! Reuse only a successful numerical fraction within this immutable
+   ! interval; owner changes and rejected-iterate recoveries reset it to 1.
+   alpha=line_start
+   if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_LINE_START',it,alpha,coordinate_scale(3:4)
    do k=1,8
     xp=x+alpha*proposal%delta
     call evaluate_native_four_probe(input,xp,aggregate,trial,r,ok_probe)
     if(ok_probe)then
      if(same_joint_branch(certified_used,trial,key_reason,parameters%numerical%joint_dry_onset,.true.))then
       if(maxval(abs(r/residual_scale))<(1-1d-4*alpha)*merit)then
+       line_start=alpha
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
        if(present(diagnostics_unit))then
