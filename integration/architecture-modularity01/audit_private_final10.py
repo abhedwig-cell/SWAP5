@@ -21,7 +21,8 @@ def main():
         assert path.stat().st_size==record['bytes'] and H(path)==record['sha256'],path
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
-    from experimental_project import load
+    from experimental_project import load,inspect
+    from implicit_groundwater_state import enabled as implicit_groundwater
     provider=w/'arch-mod01-original-input-cache/provider'
     case=provider/'distribution/SWAP_4.3.1/cases/2.grassgrowth'
     project=load(case,original_output=True)
@@ -37,8 +38,9 @@ def main():
             rows[label]=dict(status=row['status'],report_sha256=H(path),actual_head=row.get('head'))
         build=old/'bundle/BUILD.json';authenticated(build)
         identity=json.loads(build.read_text())['identity']
-        emitted=out/('default-final-'+opt);emitted.mkdir()
-        emission=host.build(provider,emitted,budget_retry=True,runtime_checkpoint=True,
+        emitted=out/('default-final02-'+opt);emitted.mkdir()
+        retry=project.solute or project.age or implicit_groundwater(project) or inspect(project.input_directory)['boundary']['SWBOTB']!=1
+        emission=host.build(provider,emitted,budget_retry=retry,runtime_checkpoint=True,
                             project=project,kernel_opt=opt,donor_opt=opt,source_only=True)
         assert emission['generated']==identity['donor_generated']
         assert emission['donor_flags']==identity['donor_flags']
