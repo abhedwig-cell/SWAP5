@@ -180,6 +180,26 @@ def patch_shared(path):
         '   if(allocated(r%operational_wet_context))y%operational_wet=base%operational_wet\n'
         '   if(allocated(r%operational_ground_context))y%operational_ground=base%operational_ground\n')
     text = patch_point_certificate(text)
+    # Observe the FIRST native material evaluation before any failed-evaluate
+    # early return or automatic alternate-coordinate retry. Diagnostics only.
+    anchor = '   call evaluate(r,x,base,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
+    text = once(text, anchor, anchor + '''   if(it==1.and.present(diagnostics_unit))then
+    write(diagnostics_unit,*)'OPERATIONAL_FIRST_EVALUATE',x,base%status
+    if(allocated(r%operational_wet_context))write(diagnostics_unit,*) &
+     'OPERATIONAL_FIRST_WET',operational_wet_mode(r%operational_wet_context), &
+     base%operational_wet%available,base%operational_wet%status, &
+     base%operational_wet%canopy%produced,base%operational_wet%canopy%status, &
+     base%operational_wet%canopy%phase%produced,base%operational_wet%canopy%phase%status
+    if(allocated(r%operational_ground_context))write(diagnostics_unit,*) &
+     'OPERATIONAL_FIRST_GROUND',operational_ground_mode(r%operational_ground_context), &
+     base%operational_ground%available,base%operational_ground%status, &
+     base%operational_ground%phase%produced,base%operational_ground%phase%status, &
+     base%operational_ground%phase%infiltration,base%operational_ground%phase%runoff, &
+     base%operational_ground%phase%candidate%water%liquid, &
+     base%operational_ground%phase%candidate%water%ice, &
+     base%operational_ground%phase%candidate%snow_ice,base%operational_ground%phase%pond_liquid
+   endif
+''')
     path.write_text(text, newline='\n')
 
 
