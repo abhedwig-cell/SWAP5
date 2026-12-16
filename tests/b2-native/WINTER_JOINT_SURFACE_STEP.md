@@ -95,3 +95,17 @@ physical branch. Singular, nonfinite or unavailable probes leave the original
 next guesses. Count all successful AND failed probe evaluations separately,
 bounded64 per interval, while retaining the original160 outer-work limit.
 This is an opt-in numerical block preconditioner, not physical acceptance.
+
+Packet checkpoint: mutable native requests/results, hydraulic and material
+guesses, phase coordinates, root/top providers, arrays and origin/hint caches
+now belong to a caller-local b2_outer_packet_t. One initial packet is used by
+reference execution; there is no per-outer deep copy. The native evaluator
+accepts a packet plus a SEPARATE diagnostic/result summary. Root/top pointers
+are rebound to packet-local targets on every entry. BareTs is an explicit
+packet coordinate. All eight old controls again produce identical scientific
+stdout/return codes at O0/O2, with79 original dependency byteimages pinned and
+only the runtime changed. Concurrent transfer-provider edits were correctly
+refused by the first source guard; they were not treated as a physics failure
+or silently incorporated into this parity test. Final packet receipts are
+outer_extraction_1797389842851738800.json / _1797389909782500300.json.
+No finite-difference probe or joint proposal is selected at this checkpoint.

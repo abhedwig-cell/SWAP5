@@ -87,6 +87,33 @@ module mod_b2_seasonal_coupled_interval
   real(real64)::conductivity_relative_error=0
   real(real64),allocatable::soil_conductivity_j_cm_k_day(:)
  end type
+ ! Caller-local numerical/receipt packet. Copies own allocatable inventories;
+ ! solver workspace remains scratch under the immutable-base solve contract.
+ type::b2_outer_packet_t
+  type(soil_water_solve_request_t)::wr
+  type(soil_water_solve_result_t)::water
+  type(soil_water_physical_state_t)::guess
+  type(b110_root_sink_provider_t)::roots
+  type(point_law_dynamic_top81_provider_t)::top
+  type(b2_surface_request_t)::ar
+  type(b2_surface_result_t)::surface,previous_surface
+  type(b2_root_fixed_point_t)::root_iteration
+  type(b2_phase_pool_parameters_t)::p
+  type(b2_phase_pool_forcing_t)::gf,cf
+  type(b2_canopy_interval_result_t)::allocation
+  type(soil_water_top_boundary_result_t)::cap_top
+  type(b2_phase_pool_result_t)::available
+  type(b2_phase_canopy_result_t)::canopy
+  type(b2_phase_coordinate_t)::canopy_coordinate
+  type(b2_ground_heat_probe_t)::heat
+  type(b2_winter_heat_origin_t)::heat_origin
+  type(soil_energy08_request_t)::hr
+  real(real64)::qg=0,qc=0,evg=0,ew=0,soil_t=0,ground_t=0,canopy_t=0,old_root=0,liquid_rain=0,solid_rain=0,liquid_t=0,solid_t=0,free_liquid=0,soil_r=0,cap_mm=0,qlo=0,qhi=0,canopy_probe_c=0,ground_seed_c=0,pool_temperature=0,pool_fraction=0,node_donor_c=0,clock_start=0,clock_end=0,kappa_error=0,top_atmospheric_k=0,top_saturated_k=0,dry_demand=0,dry_liquid=0,dry_ice=0,dry_c=0,root_weight=0
+  logical::ok=.false.,bare_ground=.false.,bounds=.false.,ground_secant_ready=.false.,ground_seed_needed=.false.,pool_temperature_mode=.false.,pool_secant_ready=.false.,supply_deficit=.false.,root_relaxed=.false.
+  real(real64),allocatable::sink(:),up(:),thermal_capacity(:),conductivity_guess(:),conductivity_next(:),previous_heat_temperature(:)
+  integer::st=0,i=0
+  real(real64)::bare_t=0
+ end type
  public::trial_b2_seasonal_interval,bind_b2_seasonal_numerics
 contains
  subroutine bind_b2_seasonal_numerics(mode,numerical,status)
@@ -114,6 +141,7 @@ contains
   class(surface_evaporation_capacity_provider_t),intent(in)::capacity
   type(b110_default_mvg_parameters_t),target,intent(in)::hp
   type(b2_seasonal_parameters_t),intent(in)::parameters
+  type(b2_outer_packet_t),target::outer
   type(b2_winter_state_t),intent(in)::winter_base
   type(b2_phase_pool_state_t),intent(in)::canopy_base
   type(b2_phase_pool_state_t)::canopy_work
@@ -299,8 +327,72 @@ contains
   node_donor_c=ar%air_c
   call seed_b2_phase_coordinate(canopy_work,canopy_coordinate)
   gf=b2_phase_pool_forcing_t()
+  ! One initial packet; reference execution does not deep-copy per outer.
+  outer%wr=wr
+  outer%guess=guess
+  outer%ar=ar
+  outer%previous_surface=previous_surface
+  outer%root_iteration=root_iteration
+  outer%gf=gf
+  outer%canopy_coordinate=canopy_coordinate
+  outer%heat_origin=heat_origin
+  outer%hr=hr
+  outer%qg=qg
+  outer%qc=qc
+  outer%evg=evg
+  outer%ew=ew
+  outer%soil_t=soil_t
+  outer%bare_t=bare_t
+  outer%bare_ground=bare_ground
+  outer%ground_secant_ready=ground_secant_ready
+  outer%ground_seed_needed=ground_seed_needed
+  outer%ground_seed_c=ground_seed_c
+  outer%pool_temperature=pool_temperature
+  outer%pool_fraction=pool_fraction
+  outer%pool_temperature_mode=pool_temperature_mode
+  outer%pool_secant_ready=pool_secant_ready
+  outer%canopy_probe_c=canopy_probe_c
+  outer%node_donor_c=node_donor_c
+  outer%dry_demand=dry_demand
+  outer%dry_liquid=dry_liquid
+  outer%dry_ice=dry_ice
+  outer%dry_c=dry_c
+  outer%root_relaxed=root_relaxed
+  outer%root_weight=root_weight
+  outer%kappa_error=kappa_error
+  outer%sink=sink
+  allocate(outer%up(n+1))
+  if(present(thermal_material))then
+   outer%conductivity_guess=conductivity_guess
+   allocate(outer%conductivity_next(n),outer%thermal_capacity(n))
+  endif
+  associate( &
+   bare_t=>outer%bare_t, &
+   wr=>outer%wr,water=>outer%water,guess=>outer%guess, &
+   roots=>outer%roots,top=>outer%top,ar=>outer%ar, &
+   surface=>outer%surface,previous_surface=>outer%previous_surface,root_iteration=>outer%root_iteration, &
+   p=>outer%p,gf=>outer%gf,cf=>outer%cf, &
+   allocation=>outer%allocation,cap_top=>outer%cap_top,available=>outer%available, &
+   canopy=>outer%canopy,canopy_coordinate=>outer%canopy_coordinate,heat=>outer%heat, &
+   heat_origin=>outer%heat_origin,hr=>outer%hr,qg=>outer%qg, &
+   qc=>outer%qc,evg=>outer%evg,ew=>outer%ew, &
+   soil_t=>outer%soil_t,ground_t=>outer%ground_t,canopy_t=>outer%canopy_t, &
+   old_root=>outer%old_root,liquid_rain=>outer%liquid_rain,solid_rain=>outer%solid_rain, &
+   liquid_t=>outer%liquid_t,solid_t=>outer%solid_t,free_liquid=>outer%free_liquid, &
+   soil_r=>outer%soil_r,cap_mm=>outer%cap_mm,qlo=>outer%qlo, &
+   qhi=>outer%qhi,canopy_probe_c=>outer%canopy_probe_c,ground_seed_c=>outer%ground_seed_c, &
+   pool_temperature=>outer%pool_temperature,pool_fraction=>outer%pool_fraction,node_donor_c=>outer%node_donor_c, &
+   clock_start=>outer%clock_start,clock_end=>outer%clock_end,kappa_error=>outer%kappa_error, &
+   top_atmospheric_k=>outer%top_atmospheric_k,top_saturated_k=>outer%top_saturated_k,dry_demand=>outer%dry_demand, &
+   dry_liquid=>outer%dry_liquid,dry_ice=>outer%dry_ice,dry_c=>outer%dry_c, &
+   root_weight=>outer%root_weight,ok=>outer%ok,bare_ground=>outer%bare_ground, &
+   bounds=>outer%bounds,ground_secant_ready=>outer%ground_secant_ready,ground_seed_needed=>outer%ground_seed_needed, &
+   pool_temperature_mode=>outer%pool_temperature_mode,pool_secant_ready=>outer%pool_secant_ready,supply_deficit=>outer%supply_deficit, &
+   root_relaxed=>outer%root_relaxed,sink=>outer%sink,up=>outer%up, &
+   thermal_capacity=>outer%thermal_capacity,conductivity_guess=>outer%conductivity_guess,conductivity_next=>outer%conductivity_next, &
+   st=>outer%st,i=>outer%i)
   do it=1,160
-   call evaluate_native_outer(outer_action)
+   call evaluate_native_outer(outer_action,outer,result)
    if(outer_action==1)return
    if(outer_action==2)cycle
    newqg=surface%ground_nonadvective_w_m2*seconds-heat%g_down_j_m2
@@ -609,12 +701,43 @@ contains
   call stage_b2_winter_candidate(winter_base,stageheat,ground,seconds,result%winter_candidate,st)
   if(st/=B2_WS_OK)return
   result%status=0;result%produced=.true.
+  end associate
  contains
-  subroutine evaluate_native_outer(action)
+  subroutine evaluate_native_outer(action,packet,summary)
    integer,intent(out)::action
+   type(b2_outer_packet_t),target,intent(inout)::packet
+   type(b2_seasonal_result_t),intent(inout)::summary
+   associate( &
+    bare_t=>packet%bare_t, &
+    wr=>packet%wr,water=>packet%water,guess=>packet%guess, &
+    roots=>packet%roots,top=>packet%top,ar=>packet%ar, &
+    surface=>packet%surface,previous_surface=>packet%previous_surface,root_iteration=>packet%root_iteration, &
+    p=>packet%p,gf=>packet%gf,cf=>packet%cf, &
+    allocation=>packet%allocation,cap_top=>packet%cap_top,available=>packet%available, &
+    canopy=>packet%canopy,canopy_coordinate=>packet%canopy_coordinate,heat=>packet%heat, &
+    heat_origin=>packet%heat_origin,hr=>packet%hr,qg=>packet%qg, &
+    qc=>packet%qc,evg=>packet%evg,ew=>packet%ew, &
+    soil_t=>packet%soil_t,ground_t=>packet%ground_t,canopy_t=>packet%canopy_t, &
+    old_root=>packet%old_root,liquid_rain=>packet%liquid_rain,solid_rain=>packet%solid_rain, &
+    liquid_t=>packet%liquid_t,solid_t=>packet%solid_t,free_liquid=>packet%free_liquid, &
+    soil_r=>packet%soil_r,cap_mm=>packet%cap_mm,qlo=>packet%qlo, &
+    qhi=>packet%qhi,canopy_probe_c=>packet%canopy_probe_c,ground_seed_c=>packet%ground_seed_c, &
+    pool_temperature=>packet%pool_temperature,pool_fraction=>packet%pool_fraction,node_donor_c=>packet%node_donor_c, &
+    clock_start=>packet%clock_start,clock_end=>packet%clock_end,kappa_error=>packet%kappa_error, &
+    top_atmospheric_k=>packet%top_atmospheric_k,top_saturated_k=>packet%top_saturated_k,dry_demand=>packet%dry_demand, &
+    dry_liquid=>packet%dry_liquid,dry_ice=>packet%dry_ice,dry_c=>packet%dry_c, &
+    root_weight=>packet%root_weight,ok=>packet%ok,bare_ground=>packet%bare_ground, &
+    bounds=>packet%bounds,ground_secant_ready=>packet%ground_secant_ready,ground_seed_needed=>packet%ground_seed_needed, &
+    pool_temperature_mode=>packet%pool_temperature_mode,pool_secant_ready=>packet%pool_secant_ready,supply_deficit=>packet%supply_deficit, &
+    root_relaxed=>packet%root_relaxed,sink=>packet%sink,up=>packet%up, &
+    thermal_capacity=>packet%thermal_capacity,conductivity_guess=>packet%conductivity_guess,conductivity_next=>packet%conductivity_next, &
+    st=>packet%st,i=>packet%i, &
+    result=>summary)
    ! Mechanical reference extraction: preserve the original native call order.
    ! Retry=2 retains exactly the existing numerical recovery updates.
    action=1
+   wr%evaluation%root_sink=>roots
+   wr%evaluation%dynamic_top_boundary=>top
    if(ar%canopy_capacity_mm>0)then
     if(ar%dew_model==1)then
      call trial_b2_canopy_signed_interval(ar%storage_mm,ar%canopy_phase_precip_mm,ew,dry_demand,ar%canopy_capacity_mm,allocation)
@@ -826,25 +949,25 @@ contains
     if(parameters%extended_soil_phase_domain)then
      call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
       parameters%numerical%prepared_heat,[parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c], &
-      origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
+      origin_cache=heat_origin,initial_temperature_c=packet%previous_heat_temperature)
     else
      call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat, &
-      parameters%numerical%prepared_heat,origin_cache=heat_origin,initial_temperature_c=previous_heat_temperature)
+      parameters%numerical%prepared_heat,origin_cache=heat_origin,initial_temperature_c=packet%previous_heat_temperature)
     endif
    else
    if(parameters%extended_soil_phase_domain)then
     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
-     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],initial_temperature_c=previous_heat_temperature)
+     [parameters%soil_phase_tmin_c,parameters%soil_phase_tmax_c],initial_temperature_c=packet%previous_heat_temperature)
    else
     call probe_b2_ground_heat(request%parameters,hp,hr,seconds,winter_base%identity,ground_t,heat,parameters%numerical%prepared_heat, &
-     initial_temperature_c=previous_heat_temperature)
+     initial_temperature_c=packet%previous_heat_temperature)
    endif
    endif
    call cpu_time(clock_end);result%heat_cpu_s=result%heat_cpu_s+clock_end-clock_start
    if(heat%frozen%initial_temperature_attempted)result%heat_seed_attempts=result%heat_seed_attempts+1
    if(heat%frozen%initial_temperature_accepted)result%heat_seed_accepted=result%heat_seed_accepted+1
    result%heat_newton_iterations=result%heat_newton_iterations+heat%frozen%iterations
-   if(parameters%numerical%seed_heat_outer.and.heat%produced)previous_heat_temperature=heat%temperature_c
+   if(parameters%numerical%seed_heat_outer.and.heat%produced)packet%previous_heat_temperature=heat%temperature_c
    if(present(diagnostics_unit))then
     if(it<=3.or.mod(it,10)==0)then
      write(diagnostics_unit,*)'SEASONAL_HEAT',it,heat%produced,heat%frozen%native_status,heat%frozen%iterations
@@ -967,6 +1090,7 @@ contains
     gf%heat_j_m2=qg
    endif
    action=0
+   end associate
   end subroutine
  end subroutine
  subroutine certify_canopy_observables(p,base,cf,ar,used,canopy,water,temperature,old_demand,seconds, &
