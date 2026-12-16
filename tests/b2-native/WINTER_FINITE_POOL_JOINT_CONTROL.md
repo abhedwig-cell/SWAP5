@@ -75,3 +75,32 @@ All extra native pool endpoint calls, including a rejected used endpoint,
 are counted separately and bounded at128 per trial (twice the64 complete
 probe work limit). Exhaustion refuses the numerical proposal and leaves the
 ordinary outer path available; it cannot increase either physical budget.
+
+Focused source-consistent O0/O2 checkpoint: pool_joint_proof.json records all81
+compiled source byte hashes, commands/executable identities and eight native
+laboratory controls (four mechanisms, each reference/joint). Scientific stdout
+is word exact across both optimization levels, excluding only CPU metrics.
+The retained warm pond ends at.755778mm: reference10outer versus joint7outer,
+one proposal/four full probes/five extra PW31 checks. The rain-throughflow
+case ends at a positive native7.22058e-9mm: reference10 versus joint6, one
+proposal/five full probes/six PW31 checks, including a real nativeSUPPLY3 FD
+refusal followed by a valid opposite-sided probe. No film or heat-capacity
+floor is applied. These work counts do not establish an overall CPU speedup.
+
+A partial wet canopy additionally exercises positive native root uptake
+.03638534mm and two proposals/nine full probes/eleven PW31 checks. Its fresh
+raw-candidate root endpoint passes the original1e-8mm gate. A genuine mixed
+0C ground endpoint retains19.50043mm ice and uses zero warm proposals/checks.
+All cases independently close water within3.68e-12mm and whole enthalpy within
+.011824J/m2. Discarded repeats retain native states/work and original bases.
+Eight previous default controls plus the previous bare-ground joint control
+retain scientific words/status at EACH optimization level against ce73.
+
+The tests use controlled4-node inputs, not an imported field restart. The
+initial all-saturated partial-canopy test correctly refused native Richards
+status2 before the numerical joint route; that rejected input is retained,
+and the positive active-root control explicitly starts at-75cm. No Richards
+gate or hydraulic law was changed. Actual52-node Catforest construction via
+authenticated detached physical data/public prescribed vegetation remains a
+separate component test; only a new-image original-seed chronology crossing
+October26 can establish the corresponding chronological positive result.

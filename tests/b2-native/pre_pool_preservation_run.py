@@ -20,6 +20,7 @@ def main():
     paths, _ = build.sources('app/b2_native/seasonal_probe.f90')
     runtime = 'src/runtime/mod_b2_seasonal_coupled_interval.f90'
     probe = 'app/b2_native/seasonal_probe.f90'
+    frozen_runtime = (ROOT / runtime).read_bytes()
     overrides = {}
     for path in paths:
         key = path.relative_to(ROOT).as_posix()
@@ -33,7 +34,7 @@ def main():
     cases = reference.get('controls', reference.get('cases'))
     rows = {label: {} for label in cases}
     for mode in ('before', 'after'):
-        selected = {**overrides, runtime: git_bytes(runtime)} if mode == 'before' else overrides
+        selected = {**overrides, runtime: git_bytes(runtime) if mode == 'before' else frozen_runtime}
         for label, item in cases.items():
             args = item['argv'][1:]
             rows[label][mode] = runner.run(a.output.resolve(), a.opt, float(args[0]),
@@ -45,6 +46,9 @@ def main():
                     if not x.strip().startswith('SURFACE_NUMERICAL_METRICS')]
         assert before['returncode'] == after['returncode'], label
         assert words(before['stdout']) == words(after['stdout']), label
+    for mode in ('before', 'after'):
+        first = next(iter(rows.values()))[mode]['source_sha256']
+        assert all(pair[mode]['source_sha256'] == first for pair in rows.values())
     target = a.output / ('pre_pool_preservation_' + str(time.time_ns()) + '.json')
     target.write_text(json.dumps({'status': 'PASS_SCIENTIFIC_WORD_EXACT',
         'qualification': 'EXPERIMENTAL_NOT_QUALIFIED', 'opt': a.opt,
