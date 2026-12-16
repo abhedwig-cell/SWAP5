@@ -25,6 +25,7 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--artifacts-run', type=int)
+    p.add_argument('--artifact-name', help='Retrieve only this exact artifact; retain complete API listing and explicit omission identities')
     p.add_argument('--event', choices=('pull_request', 'push','workflow_dispatch'), default='pull_request')
     p.add_argument('--branch', default='codex/architecture-closure02')
     a = p.parse_args()
@@ -106,7 +107,12 @@ def main():
     if a.artifacts_run:
         raw = get('/actions/runs/' + str(a.artifacts_run) + '/artifacts?per_page=100')
         receipt['artifacts_api_response'] = json.loads(raw)
+        receipt['artifact_name_filter']=a.artifact_name
+        receipt['omitted_artifacts']=[]
         for artifact in json.loads(raw)['artifacts']:
+            if a.artifact_name and artifact['name']!=a.artifact_name:
+                receipt['omitted_artifacts'].append({k:artifact[k] for k in ('id','name','digest','size_in_bytes')})
+                continue
             body = get('/actions/artifacts/' + str(artifact['id']) + '/zip')
             digest = hashlib.sha256(body).hexdigest()
             assert artifact['digest'] == 'sha256:' + digest
