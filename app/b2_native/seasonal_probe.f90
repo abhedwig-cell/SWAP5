@@ -235,7 +235,8 @@ program seasonal_probe
   season%pool%phase%tmax=58
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
- if(trim(arg)=='joint-warm'.or.trim(arg)=='empty-ground-owner'.or. &
+ if(trim(arg)=='joint-warm'.or.trim(arg)=='empty-ground-owner'.or.trim(arg)=='zero-end-phase-flow'.or. &
+  trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen'.or. &
   (trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
   canopy0%water%liquid=.05d0;canopy0%water%temperature=15
@@ -244,6 +245,16 @@ program seasonal_probe
   atmosphere%rain_mm=0;atmosphere%rain_temperature_c=20
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
+ if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+  season%zero_end_phase_throughflow=.true.;snowfall=1d-8
+  winter%surface%water%temperature=15
+  if(trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+   canopy0%water%liquid=0;canopy0%water%ice=.05d0;canopy0%water%temperature=-2
+   canopy0%snow_ice=.05d0
+   atmosphere%air_c=-2;atmosphere%air_q=.002d0;atmosphere%sw_down=30;atmosphere%lw_down=280
+   if(trim(arg)=='zero-end-phase-flow-cold')heat_base%contact(1)=.0015d0*seconds
+  endif
  endif
  if(trim(arg)=='empty-ground-owner')then
   season%numerical%initial_ground_pool_owner=.true.;season%numerical%recover_empty_ground=.false.
@@ -384,6 +395,40 @@ program seasonal_probe
   result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
   result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='zero-end-phase-flow'.or.trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+  if(trim(arg)/='zero-end-phase-flow-frozen')then
+   if(.not.result%zero_end_phase_throughflow_used.or.result%zero_end_phase_throughflow_ice_mm<=0) &
+   error stop 'zero-end native positive ice conversion unexercised'
+   if(result%zero_end_phase_throughflow_evaluations<1)error stop 'zero-end native owner unused'
+   if(result%ground%candidate%water%liquid/=0.or.result%ground%candidate%water%ice/=0.or. &
+   result%ground%candidate%snow_ice/=0.or.result%water%candidate_state%ponding_depth/=0)error stop 'not actual zero-end'
+   if(result%ground%caloric%transfer(3,1,1)/=result%zero_end_phase_throughflow_ice_mm)error stop 'native ice receipt mismatch'
+  else
+   if(result%zero_end_phase_throughflow_used)error stop 'frozen branch misclassified as warm melt'
+   if(result%ground%ice_vapor_export<=0.and.result%ground%candidate%water%ice<=0)error stop 'native ice vanished'
+  endif
+  if(trim(arg)=='zero-end-phase-flow-cold'.or.trim(arg)=='zero-end-phase-flow-frozen')then
+   if(result%canopy%phase%candidate%water%ice<=0)error stop 'genuine canopy ice discarded'
+  endif
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice- &
+   canopy0%water%liquid-canopy0%water%ice-snowfall+result%surface%soil_mm+ &
+   result%surface%interception_mm-result%surface%dew_mm+result%surface%transpiration_mm-result%water%bottom_flux*step*10
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*heat_base%temperature0)) &
+   +4180*(result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature- &
+    canopy0%water%liquid*canopy0%water%temperature) &
+   +result%canopy%phase%candidate%water%ice*(-333580d0+2100*result%canopy%phase%candidate%water%temperature) &
+   -canopy0%water%ice*(-333580d0+2100*canopy0%water%temperature)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%gas_external_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+snowfall*(-333580d0-2100*5d0)
+  if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent zero-end whole budget'
+  print *,'ZERO_END_PHASE_FLOW_NATIVE',result%zero_end_phase_throughflow_evaluations, &
+   result%zero_end_phase_throughflow_ice_mm,result%zero_end_phase_throughflow_heat_j_m2, &
+   result%surface%soil_mm,result%surface%transpiration_mm,result%canopy%phase%candidate%water%ice,mass,stock-external
+ endif
  if(trim(arg)=='dry-onset-native')then
   print *,'DRY_ONSET_NATIVE_PROPOSALS',result%joint_surface_dry_onset_proposals
   if(result%joint_surface_dry_onset_proposals<1)error stop 'native onset transition unexercised'

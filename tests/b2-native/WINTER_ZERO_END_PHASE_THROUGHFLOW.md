@@ -38,3 +38,36 @@ small genuine ice controls, rejection/retry/input immutability, independent
 mass/enthalpy/phase/tracer checks at O0/O2, then full native coupled water/heat/
 surface/root/whole gates and four-owner cold continuity on a NEW source image.
 This component alone is not a field continuation, C1 import or qualification.
+
+## Runtime route and compatibility
+
+The physical parameter `season%zero_end_phase_throughflow` defaults false.
+CLI26 explicitly opts in through `zero-end-phase-flow`; its enabled-only physical
+CRC tag is `B2_ZERO_END_PHASE_THROUGHFLOW_V1`. The source route retains its prior
+CRC, CLI argument prefix and liquid-only arithmetic. This is an experimental
+physical variant; the source image, effective physical CRC and modefile bind it.
+
+An incoming positive ice stream can select the conditional conversion at a
+positive bare temperature. PRE selection is only provisional. After the actual
+surface, RAW Richards and native heat evaluations, CURRENT canopy throughfall is
+re-materialized and a fresh native conversion must pass at the actual prescribed
+temperature and EXACT RAW zero pond. Its current native receipt becomes the
+zero-end ground object. A positive actual pond returns to the finite owner,
+including any represented pond smaller than the older activation tolerance.
+The actual RAW net face and soil vapor remain untouched; their apparent exfil/
+infil amounts are not also passed as new conversion-pool material inputs.
+
+The bare energy equation receives native E13 incoming enthalpy from all current
+phase/material streams, including fusion and snow origin. It still subtracts the
+actual native soil heat, net liquid enthalpy and atmospheric vapor enthalpy.
+The conversion ledger has zero stock change; it is not added as exterior heat.
+The old bare/pool Schur proposal graph excludes an active new conversion owner.
+Full ordinary iterations, all original publication gates and a fresh RAW-root
+endpoint certificate remain mandatory. No frozen probe receipt is publishable.
+
+Native telemetry comprises total conversion evaluations (including probe-local
+calls), CURRENT accepted-use flag, actual converted ice in mm and signed native
+conversion heat in J/m2. Unused current receipts publish zero ice/heat regardless
+of previous probes. These are INTERNAL flows, never precipitation, ET or exterior
+energy. Component and four-node positive/cold-complementarity controls precede
+the required fresh actual chronology and four-owner cold continuity checks.

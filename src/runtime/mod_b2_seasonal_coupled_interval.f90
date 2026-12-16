@@ -15,6 +15,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_surface_newton_trace,only:trace_b2_shared_surface_request
  use mod_b2_surface_phase_pool
  use mod_b2_ground_surface_ownership
+ use mod_b2_zero_end_phase_throughflow
  use mod_b2_phase_canopy
  use mod_b2_canopy_capacity_release
  use mod_b2_canopy_demand_comparison
@@ -59,6 +60,7 @@ module mod_b2_seasonal_coupled_interval
  end type
  type,public::b2_seasonal_parameters_t
   logical::release_canopy_capacity=.false.
+  logical::zero_end_phase_throughflow=.false.
   logical::extended_surface_phase_domain=.false.
   logical::extended_soil_phase_domain=.false.
   real(real64)::soil_phase_tmin_c=-20,soil_phase_tmax_c=20
@@ -73,6 +75,9 @@ module mod_b2_seasonal_coupled_interval
   integer::status=1,iterations=0,ground_supply_retries=0
   integer::ground_pre_supply_retries=0
   integer::empty_ground_handbacks=0
+  integer::zero_end_phase_throughflow_evaluations=0
+  logical::zero_end_phase_throughflow_used=.false.
+  real(real64)::zero_end_phase_throughflow_ice_mm=0,zero_end_phase_throughflow_heat_j_m2=0
   type(soil_water_solve_result_t)::water
   type(soil_water_physical_state_t)::accepted_water
   type(b2_surface_result_t)::surface
@@ -123,6 +128,8 @@ module mod_b2_seasonal_coupled_interval
   type(b2_canopy_interval_result_t)::allocation
   type(soil_water_top_boundary_result_t)::cap_top
   type(b2_phase_pool_result_t)::available,joint_ground
+  type(b2_zero_end_throughflow_t)::phase_throughflow
+  logical::phase_throughflow_active=.false.
   type(b2_phase_canopy_result_t)::canopy
   type(b2_phase_coordinate_t)::canopy_coordinate
   type(b2_ground_heat_probe_t)::heat
@@ -546,6 +553,16 @@ contains
    gf%exfiltration=max(0d0,water%top_flux*dt*10);gf%soil_donor_c=heat%temperature_c(1)
    if(bare_ground)then
     ground=available
+    if(parameters%zero_end_phase_throughflow)then
+     if(outer%phase_throughflow_active)then
+      ground=outer%phase_throughflow%native
+     else
+      ground=b2_phase_pool_result_t();ground%produced=.true.;ground%status=0
+      ground%candidate%water%temperature=ground_t
+      call initialize_b2_pool_caloric(ground%caloric,p)
+      call evaluate_phase_energy13(ground%caloric,ground%ledger)
+     endif
+    endif
    else
     call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,gf,ground)
    endif
@@ -606,7 +623,8 @@ contains
       exchange_ok,exchange_mass,exchange_energy,exchange_root
     endif
     endpoint_ok=wet_interface_ok
-    if(wet_interface_ok.and.(result%root_hydraulic_relaxation_active.or.result%joint_surface_proposals>0) &
+    if(wet_interface_ok.and.(result%root_hydraulic_relaxation_active.or.result%joint_surface_proposals>0 &
+     .or.outer%phase_throughflow_active) &
      .and..not.result%canopy_exchange_certificate_used)then
      call certify_root_endpoint(ar,surface,water%candidate_state,heat%temperature_c,seconds,endpoint_error,st)
      result%root_endpoint_error_mm=endpoint_error
@@ -680,6 +698,11 @@ contains
   enddo
   result%iterations=min(it,160);result%water=water;result%surface=surface;result%heat=heat
   result%ground=ground;result%canopy=canopy;result%status=8
+  if(parameters%zero_end_phase_throughflow.and.outer%phase_throughflow_active)then
+   result%zero_end_phase_throughflow_used=.true.
+   result%zero_end_phase_throughflow_ice_mm=outer%phase_throughflow%ice_converted_mm
+   result%zero_end_phase_throughflow_heat_j_m2=outer%phase_throughflow%required_heat_j_m2
+  endif
   result%conductivity_relative_error=kappa_error
   if(present(thermal_material))result%soil_conductivity_j_cm_k_day=conductivity_guess
   if(it>160)return
@@ -761,9 +784,35 @@ contains
    if(packet%bare_ground)then
     bare_energy=new_ground-packet%heat%top_liquid_down_j_m2-packet%surface%vapor_surface_w_m2(3)*seconds &
      +packet%liquid_rain*4180*packet%liquid_t
+    if(packet%phase_throughflow_active)then
+     bare_energy=new_ground-packet%heat%top_liquid_down_j_m2-packet%surface%vapor_surface_w_m2(3)*seconds &
+      +real(packet%phase_throughflow%incoming_enthalpy_j_m2,real64)
+    endif
     new_ground=packet%qg+bare_energy
    endif
    ground_residual=new_ground-packet%qg
+  end subroutine
+  subroutine conditional_phase_throughflow(packet,temperature,trial_pond,aggregate,flow)
+   type(b2_outer_packet_t),intent(in)::packet
+   real(real64),intent(in)::temperature,trial_pond
+   type(b2_seasonal_result_t),intent(inout)::aggregate
+   type(b2_zero_end_throughflow_t),intent(out)::flow
+   type(b2_phase_pool_forcing_t)::incoming
+   flow=b2_zero_end_throughflow_t()
+   if(.not.parameters%zero_end_phase_throughflow)return
+   if(temperature<=0)return
+   if(winter_base%surface%water%liquid/=0.or.winter_base%surface%water%ice/=0.or.winter_base%surface%snow_ice/=0)return
+   if(request%base_state%ponding_depth/=0.or.trial_pond/=0)return
+   if(packet%gf%snow+packet%gf%material_ice_in<=0.and..not.packet%phase_throughflow_active)return
+   if(packet%gf%rain+packet%gf%snow+packet%gf%material_liquid_in+packet%gf%material_ice_in<=0)return
+   incoming=packet%gf
+   ! These are the distinct RAW net-soil/Darcian exchanges, not material
+   ! inputs to the zero-end conversion. Their actual values remain in gf,
+   ! the water RHS, native soil heat and the complete bare energy equation.
+   incoming%infiltration=0;incoming%exfiltration=0;incoming%vapor_export=0;incoming%heat_j_m2=0
+   aggregate%zero_end_phase_throughflow_evaluations=aggregate%zero_end_phase_throughflow_evaluations+1
+   call trial_b2_zero_end_phase_throughflow(parameters%pool,winter_base%surface,incoming,temperature, &
+    request%base_state%ponding_depth,trial_pond,flow)
   end subroutine
   logical function warm_joint_packet(packet) result(eligible)
    type(b2_outer_packet_t),intent(in)::packet
@@ -772,6 +821,9 @@ contains
   integer function joint_packet_mode(packet) result(mode)
    type(b2_outer_packet_t),intent(in)::packet
    mode=0
+   ! New physical throughflow owner is outside the previously certified
+   ! bare/pool joint-probe graphs. Ordinary complete iterations still apply.
+   if(packet%phase_throughflow_active)return
    if(.not.packet%canopy_coordinate%temperature_mode)return
    if(.not.packet%surface%produced.or..not.packet%heat%produced.or..not.packet%canopy%produced)return
    if(packet%water%status/=SW_SOLVE_CONVERGED)return
@@ -961,6 +1013,8 @@ contains
    aggregate%surface_seed_accepted=aggregate%surface_seed_accepted+local_summary%surface_seed_accepted
    aggregate%heat_seed_attempts=aggregate%heat_seed_attempts+local_summary%heat_seed_attempts
    aggregate%heat_seed_accepted=aggregate%heat_seed_accepted+local_summary%heat_seed_accepted
+   aggregate%zero_end_phase_throughflow_evaluations=aggregate%zero_end_phase_throughflow_evaluations &
+    +local_summary%zero_end_phase_throughflow_evaluations
    if(action/=0)then
     aggregate%joint_surface_native_rejections=aggregate%joint_surface_native_rejections+1
     aggregate%joint_surface_last_failed_native_status=local_summary%status
@@ -1098,6 +1152,7 @@ contains
    type(b2_seasonal_result_t),intent(inout)::summary
    logical,intent(in),optional::log_trial
    logical::log_evaluation
+   type(b2_zero_end_throughflow_t)::phase_flow
    log_evaluation=.true.;if(present(log_trial))log_evaluation=log_trial
    associate( &
     bare_t=>packet%bare_t, &
@@ -1194,12 +1249,21 @@ contains
    gf%vapor_export=evg;gf%vapor_donor_c=node_donor_c;gf%heat_j_m2=qg;gf%soil_donor_c=soil_t
    gf%infiltration=0
    p=parameters%pool;p%pond_capacity=huge(1d0)/100
-   if(bare_ground.and.solid_rain<=0.and.(liquid_rain<=0.or.bare_t>=0))then
+   call conditional_phase_throughflow(packet,bare_t,guess%ponding_depth,result,phase_flow)
+   if(phase_flow%available)then
+    if(.not.bare_ground)then
+     ground_secant_ready=.false.;pool_secant_ready=.false.;qg=0
+    endif
+    bare_ground=.true.;packet%phase_throughflow_active=.true.;packet%phase_throughflow=phase_flow
+    available=phase_flow%native
+   else if(bare_ground.and.solid_rain<=0.and.(liquid_rain<=0.or.bare_t>=0))then
+    packet%phase_throughflow_active=.false.
     available=b2_phase_pool_result_t();available%produced=.true.;available%status=0
     available%candidate%water%temperature=bare_t
     call initialize_b2_pool_caloric(available%caloric,p)
     call evaluate_phase_energy13(available%caloric,available%ledger)
    else
+    packet%phase_throughflow_active=.false.
     if(bare_ground)ground_secant_ready=.false.
     bare_ground=.false.
     call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds)
@@ -1298,7 +1362,13 @@ contains
    old_root=maxval(abs(sink-surface%root_sink_cm_day))*dt*10
    sink=surface%root_sink_cm_day;call bind_b110_root_sink_provider(roots,sink)
    free_liquid=available%pond_liquid
-   if(bare_ground)free_liquid=free_liquid+liquid_rain
+   if(bare_ground)then
+    if(packet%phase_throughflow_active)then
+     free_liquid=packet%phase_throughflow%liquid_out_mm
+    else
+     free_liquid=free_liquid+liquid_rain
+    endif
+   endif
    cap_mm=0
    if(bare_ground)cap_mm=surface%soil_mm
    call bind_point_law_dynamic_top81(top,request%parameters,hp,hyd,request%base_state%water_content(1), &
@@ -1329,7 +1399,8 @@ contains
    endif
    ! An actual dynamic-boundary pond activates the finite phase reservoir.
    ! Liquid throughflow alone does not invent a thermal water film.
-   if(bare_ground.and.water%candidate_state%ponding_depth>1d-10)then
+   if(bare_ground.and.(water%candidate_state%ponding_depth>1d-10.or. &
+    (packet%phase_throughflow_active.and.water%candidate_state%ponding_depth/=0)))then
     call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
     bare_ground=.false.;ground_secant_ready=.false.;qg=0
     ground_seed_needed=.true.;ground_seed_c=bare_t
@@ -1465,6 +1536,19 @@ contains
    gf%infiltration=max(0d0,-water%top_flux*dt*10)
    gf%exfiltration=max(0d0,water%top_flux*dt*10);gf%soil_donor_c=heat%temperature_c(1)
    gf%vapor_export=surface%soil_mm;gf%vapor_donor_c=surface%temperature(4)
+   if(parameters%zero_end_phase_throughflow.and.bare_ground)then
+    call conditional_phase_throughflow(packet,ground_t,water%candidate_state%ponding_depth,result,phase_flow)
+    if(phase_flow%available)then
+     packet%phase_throughflow=phase_flow;packet%phase_throughflow_active=.true.
+    else
+     packet%phase_throughflow_active=.false.
+     if(solid_rain>0)then
+      if(present(diagnostics_unit).and.log_evaluation)write(diagnostics_unit,*)'SEASONAL_ZERO_END_PHASE_FLOW_REJECTED', &
+       it,phase_flow%status,phase_flow%native%status,phase_flow%native%native_status,ground_t,solid_rain
+      result%status=7;return
+     endif
+    endif
+   endif
    if(.not.bare_ground)then
     if(pool_temperature_mode)then
      call bound_b2_phase_trial_heat(p,winter_base%surface,gf,qlo,qhi,bounds,ground_t,qg,supply_deficit=supply_deficit)

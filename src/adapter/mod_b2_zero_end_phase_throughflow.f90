@@ -4,6 +4,7 @@ module mod_b2_zero_end_phase_throughflow
  use ieee_arithmetic,only:ieee_is_finite
  use mod_b2_surface_phase_pool
  use mod_b2_phase_trial_bounds,only:bound_b2_phase_trial_heat
+ use mod_phase_energy13,only:observe_specific_enthalpy_phase_energy13,PE_OK
  implicit none
  private
  integer,parameter,public::B2_ZF_OK=0,B2_ZF_INPUT=1,B2_ZF_NATIVE=2,B2_ZF_ENDPOINT=3
@@ -13,6 +14,7 @@ module mod_b2_zero_end_phase_throughflow
   type(b2_phase_pool_result_t)::native
   real(real64)::required_heat_j_m2=0,liquid_out_mm=0,ice_converted_mm=0,snow_melted_mm=0
   real(real64)::temperature_c=0
+  real(real128)::incoming_enthalpy_j_m2=0,outgoing_enthalpy_j_m2=0
  end type
  public::trial_b2_zero_end_phase_throughflow
 contains
@@ -23,9 +25,10 @@ contains
   real(real64),intent(in)::temperature_c,accepted_pond_cm,trial_pond_cm
   type(b2_zero_end_throughflow_t),intent(out)::out
   type(b2_phase_pool_forcing_t)::f
-  real(real128)::mass
+  real(real128)::mass,h
   real(real64)::lower,upper,q
   logical::ok
+  integer::i,st
   out=b2_zero_end_throughflow_t()
   if(.not.ieee_is_finite(p%phase%tmax))return
   if(any(.not.ieee_is_finite([temperature_c,accepted_pond_cm,trial_pond_cm,base%water%liquid, &
@@ -61,6 +64,14 @@ contains
   out%ice_converted_mm=out%native%caloric%transfer(3,1,1)
   out%snow_melted_mm=incoming%snow-out%native%candidate%snow_ice
   out%temperature_c=out%native%candidate%water%temperature
+  do i=1,3
+   call observe_specific_enthalpy_phase_energy13(out%native%caloric,i,out%native%caloric%source_t(i,1),.true.,h,st)
+   if(st/=PE_OK)return
+   out%incoming_enthalpy_j_m2=out%incoming_enthalpy_j_m2+real(out%native%caloric%source_in(i,1),real128)*h
+   call observe_specific_enthalpy_phase_energy13(out%native%caloric,i,out%temperature_c,.true.,h,st)
+   if(st/=PE_OK)return
+   out%outgoing_enthalpy_j_m2=out%outgoing_enthalpy_j_m2+real(out%native%caloric%source_out(i,1),real128)*h
+  enddo
   out%status=B2_ZF_OK;out%available=.true.
  end subroutine
 end module
