@@ -1,64 +1,117 @@
 {
-  "status": "LOCAL_OWNER_STATE_QUALIFIED_PENDING_FINAL_CI_AND_CANONICAL_ADMISSION",
-  "source_implementation": "77d2cb2d527d322f1fe98c663343b4f440bf8c5d",
+  "status": "FINAL_LOCAL_OWNER_STATE_QUALIFIED_PENDING_EXACT_HEAD_CI_AND_CANONICAL_ADMISSION",
+  "source_implementation": "3c93721173fbb90b6e649e6ec1a1009ed292878d",
+  "qualification_recipe": "3ee442a26a04b5c9b78301de75981d56a8e705fc",
   "original_fields": 429,
   "original_owners": 10,
   "heap_slots": 21,
-  "cases": {
-    "numeric-original": {
-      "contexts": {
-        "O0": {
-          "public": "ACTUAL_DIRECT_AND_COLD_PASS",
-          "producer": "8bd25c0c946f6f99ec0675d8d03fe3c21a12a981",
-          "days": 152,
-          "cold": "150 to152; both physical receipts exact and complete native endpoint exact",
-          "owner_probe": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
-          "owner_bytes": 2270184,
-          "manufactured_heaps": 21,
-          "measured_float_residual_max_cm": 3.3065673442844116e-14,
-          "external02": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
-          "warm-reference01": "ACTUAL_WARM_PHYSICAL_RECEIPTS_AND_PREEXISTING_NATIVE_EXACT"
+  "final_local_audit": {
+    "head": "fb417f3f048926f3fe8a08b384cf5c50c71dafb5",
+    "reference_model_reexecutions": 0,
+    "optimizations": {
+      "O0": {
+        "actors": {
+          "numeric02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "e580db739575c23efbd9b723205709a95463c355bd9ab2d69aa6267e0a6dd00c",
+            "actual_head": "b168995bb0268fe5e4296e8882d777926d4aafff"
+          },
+          "analytic02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "d88f238158b76e2c27f6e2c665e5a35c490596af154d4dea667152b97e24b666",
+            "actual_head": "b168995bb0268fe5e4296e8882d777926d4aafff"
+          },
+          "rotation02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "b26e142da7fb06942cbcd2d1bc3c57929db49ac6e6ea8bbb71f264002f1e406d",
+            "actual_head": "3c93721173fbb90b6e649e6ec1a1009ed292878d"
+          },
+          "numeric02-owner": {
+            "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+            "report_sha256": "791db928005e21a75e753795bf6950c508041a6d8b1ad025cda0fc4d4d6c7fbd",
+            "actual_head": "b168995bb0268fe5e4296e8882d777926d4aafff"
+          },
+          "analytic02-owner": {
+            "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+            "report_sha256": "821d05eff042b5581c80f4a6c5ba2049a9535cfa554904d4cba8fd9428317a2b",
+            "actual_head": "f26239a561b9c48353ed2386dd23c7a62134f4b4"
+          },
+          "numeric02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "246d48cb1f52821b8107a0c7a6a3ac6d066524123aff4d551a3c9efd69d1443b",
+            "actual_head": null
+          },
+          "analytic02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "d5ddbef71c9cb099fc90342c14cd0eb111b3e2a78c444b749fcc240b71fccf32",
+            "actual_head": null
+          },
+          "rotation02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "d7948f3acf4cd887d852bc06c00b088cd51b0135b37d10ac5c4214f5e9218b2f",
+            "actual_head": null
+          }
         },
-        "O2": {
-          "public": "ACTUAL_DIRECT_AND_COLD_PASS",
-          "producer": "8bd25c0c946f6f99ec0675d8d03fe3c21a12a981",
-          "days": 152,
-          "cold": "150 to152; both physical receipts exact and complete native endpoint exact",
-          "owner_probe": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
-          "owner_bytes": 2270184,
-          "manufactured_heaps": 21,
-          "measured_float_residual_max_cm": 3.3065673442844116e-14,
-          "external02": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
-          "warm-reference01": "ACTUAL_WARM_PHYSICAL_RECEIPTS_AND_PREEXISTING_NATIVE_EXACT"
-        }
+        "default_source_and_flags_literal": true,
+        "default_unchanged_object_eligibility_literal": true,
+        "physical_days_exact": 152,
+        "preexisting_native_bytes_exact": 1481608,
+        "reference_locator": "arch-mod10-private-process-O0/warm-reference01/direct/accepted-column-1-day-152.zip",
+        "actual_current_startup_refused": true
       },
-      "cross_optimization_complete_native_exact": true
+      "O2": {
+        "actors": {
+          "numeric02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "79665b462144c7509fbbcd3043e4ab39b1965a3b72ddf724e6dd368f7e80709b",
+            "actual_head": "b168995bb0268fe5e4296e8882d777926d4aafff"
+          },
+          "analytic02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "efa3ba4b59ef9b662769bcbd7e2da0dbb56f4c8cf6f946779d530b5b4ebe595d",
+            "actual_head": "3ee442a26a04b5c9b78301de75981d56a8e705fc"
+          },
+          "rotation02": {
+            "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+            "report_sha256": "4392a8bf78ba47234e70046ab3ec16b7069a727513fd7c80cb9a5c34ce1f5e2f",
+            "actual_head": "3c93721173fbb90b6e649e6ec1a1009ed292878d"
+          },
+          "numeric02-owner": {
+            "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+            "report_sha256": "b2b2eabea04163034e8bfacd735bfd925e90b1a32fb0e9e5311ede318b1a19a6",
+            "actual_head": "b168995bb0268fe5e4296e8882d777926d4aafff"
+          },
+          "analytic02-owner": {
+            "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+            "report_sha256": "24d463d676b799347106db31f88727b083ed99b222be5a5619ee7977d42f923c",
+            "actual_head": "f26239a561b9c48353ed2386dd23c7a62134f4b4"
+          },
+          "numeric02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "2250646a45cdee29500b7d41b0bbe70e85e143b3084d4a2bcddbf27b10096df3",
+            "actual_head": null
+          },
+          "analytic02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "48249e85353e2dd46c146fca61ced0cb165744aed8531bd39ebe0dfdffe183fe",
+            "actual_head": null
+          },
+          "rotation02-external": {
+            "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+            "report_sha256": "2ec7cc66e3acbe326b6cf1c17476a758b49a24136b19dd442e1b4bbece4c3847",
+            "actual_head": null
+          }
+        },
+        "default_source_and_flags_literal": true,
+        "default_unchanged_object_eligibility_literal": true,
+        "physical_days_exact": 152,
+        "preexisting_native_bytes_exact": 1481608,
+        "reference_locator": "arch-mod10-private-process-O2/warm-reference01/direct/accepted-column-1-day-152.zip",
+        "actual_current_startup_refused": true
+      }
     },
-    "analytic-manufactured": {
-      "contexts": {
-        "O0": {
-          "public": "ACTUAL_DIRECT_AND_COLD_PASS",
-          "producer": "d30a918008abbd6c51739ff1132ba303ccd42180",
-          "days": 152,
-          "cold": "150 to152; both physical receipts exact and complete native endpoint exact",
-          "owner_probe": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
-          "owner_bytes": 2269272,
-          "manufactured_heaps": 21,
-          "measured_float_residual_max_cm": 3.9451948652402535e-14
-        },
-        "O2": {
-          "public": "ACTUAL_DIRECT_AND_COLD_PASS",
-          "producer": "d30a918008abbd6c51739ff1132ba303ccd42180",
-          "days": 152,
-          "cold": "150 to152; both physical receipts exact and complete native endpoint exact",
-          "owner_probe": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
-          "owner_bytes": 2269272,
-          "manufactured_heaps": 21,
-          "measured_float_residual_max_cm": 3.9451948652402535e-14
-        }
-      },
-      "cross_optimization_complete_native_exact": true
-    }
+    "status": "FINAL_LOCAL_ACTORS_AND_AUTHENTICATED_REFERENCE_AUDIT_PASS",
+    "cross_optimization_complete_native_exact": true
   },
   "compiled_module_symbol_coverage": {
     "status": "ACTUAL_ORIGINAL_COMPILED_MODULE_DATA_SYMBOLS_COVERED",
@@ -525,20 +578,28 @@
     ],
     "local_SAVE": "Source promotion/classification inventory separately retains locals; optimized-out recomputed locals are not inferred from nm absence"
   },
-  "default_emission": "DEFAULT_PRESERVATION10.json; exact default source/flags and unchanged object eligibility; no model executed by emission",
-  "private_scope": "Original water/crop/root/numerical or valid analytic heat compatibility owner; not active soil-N, all seasons or all root physics",
-  "failed_repeated_cold_prototype": "external01 retained; corrected by dd97759693c before final public152/owner/external qualification",
-  "CI_prior_scopes": [
-    {
-      "head": "f61d78fb8e7d5f3d5a4d52939bac84aff69105aa",
-      "run": 49747645127,
-      "scope": "Actual Ubuntu O0/O2 public, owner, external"
-    },
-    {
-      "head": "30dbd56f6fd4ee60353741b9d3abea6e6228f2cb",
-      "run": 49749520964,
-      "scope": "Same plus actual unchanged default warm reference"
-    }
+  "profile": "Explicit original-private-crop-root-heat-v1: original nonmacro water, active Feddes crop/root, numerical or valid analytical heat; active soil-N and unqualified microscopic root domain refused",
+  "scope_limits": [
+    "No full-season crop/thermal or active macro season admission",
+    "No independent second authentic macro application",
+    "No compact thread-safe in-process MultiSWAP representation",
+    "Fixed crop structure and SWGERM1 remain refused by existing experimental preflight"
   ],
+  "prior_raw": "PRIVATE_PROCESS10_RAW.json; earlier late-apply, input-literal and invalid analytic controls remain distinct actors",
+  "final_raw": "PRIVATE_PROCESS10_DEFINED_RAW.json",
+  "independent_Ubuntu": {
+    "head": "f26239a561b9c48353ed2386dd23c7a62134f4b4",
+    "run": 49760246421,
+    "status": "success",
+    "scope": "Actual newly compiled original owners O0/O2, numeric152 cold150, full owner/engine/heap, public external, freshly compiled default warm reference, rotation10 cold4 and rotation external"
+  },
+  "negative_Ubuntu": {
+    "head": "f73546957d77dad2bb11cfc11b5a0f22c1a95ee4",
+    "run": 49758115181,
+    "status": "failure",
+    "scope": "Actual source native read_ini refuses missing crop information at fallow to new crop restart; original logs and artifacts retained"
+  },
+  "default_preservation": "FINAL_LOCAL10 authenticated prior reference and literal default emitted source, flags and unchanged objects. No reference reexecution or BUILD rebinding in this audit.",
+  "optimizer_scope": "Changed original owner/adapter closure compiled at selected O0/O2; unaffected original provider objects reused under recorded GNU16.2 source/object identity. Shared core187 inherited only under literal CI09 inputs; no fresh whole-core or whole481 claim.",
   "no_release_or_tag": true
 }

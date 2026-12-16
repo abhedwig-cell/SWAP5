@@ -92,3 +92,16 @@ science, nutrient/soil-N coupling, all calendar transitions or universal solver
 convergence. The already published bounded water release and its tag/package
 remain frozen. The old v1 free-drainage refusal is unchanged; the separately
 qualified explicit continuous-MvG route remains available.
+
+The final crop-gap control uses the original Grass input with only its crop
+calendar changed to harvest on day3 and start the next grass crop on day5.
+The original producer omitted crop payload in the day4 gap, so its cold reader
+correctly refused missing crop information. Under this explicit private policy,
+the existing native writer now retains the fully defined crop payload whenever
+crop simulation is enabled. Its I/O presence flag is separate from the actual
+calendar flag in the private owner image. The original missing-payload refusal
+remains active. At a real cold crop start the owner performs the same event reset
+as the warm run; redundant initialization of an already active restored crop
+remains suppressed. O0/O2 direct10/cold4 to10, full native equality and public
+discard/retry/accept/repeated cold across this crop start all pass. This is a
+manufactured lifecycle control, not an authentic new field or full crop season.

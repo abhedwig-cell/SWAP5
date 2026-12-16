@@ -1,74 +1,61 @@
 # Resume ARCH-MOD10 private crop/root/temperature ownership
 
-FINAL AUDIT CONTINUATION: PRIVATE_PROCESS10_RAW and the prior CI/local rows
-retain the pre-admission byte-exact prototype. A final audit now makes inactive
-original owner storage explicitly defined before original Initialize, preserving
-all original explicit defaults. The new optional profile refuses active soil-N
-and non-Feddes root physics rather than storing an undefined legacy lookup tail.
-Rebuild/requalify the affected owner/application routes on O0/O2, update the exact
-source inverse, then complete draft PR/CI/review/canonical admission. Do not merge
-the previously tested producer until this postimage is qualified. Earlier source
-refs and qualification roles below remain historical, not the new postimage.
+Read PRIVATE_PROCESS_STATUS10, PRIVATE_PROCESS_QUALIFICATION10 and
+PRIVATE_PROCESS_COVERAGE10 as current authority. No release or tag is authorized.
+One owned checkout: architecture-closure02/SWAP5. Branch:
+codex/architecture-private-process10. Canonical baseline:
+afec0682814f98765be2829ad913b74d9bab4b30 (PR2125).
 
-One owned checkout remains architecture-closure02/SWAP5. Current branch is
-codex/architecture-private-process10. Canonical baseline is
-afec0682814f98765be2829ad913b74d9bab4b30 (PR2125). No release or tag is authorized.
-Read PRIVATE_PROCESS_STATUS10, PRIVATE_PROCESS_CONTRACT10,
-PRIVATE_PROCESS_COVERAGE10 and PRIVATE_PROCESS_QUALIFICATION10 first.
+The shared storage task01a24f5e-1454-76e1-a6bc-657eaaac74af remains active because
+broader functional closure is incomplete. Resume with the wrapper cleanup.py
+start/heartbeat. Registered arch-mod10-defined-O0/O2 and defined-causal roots
+contain the final actors; original provider and prior raw/reference dependencies
+remain live. Reproducible source caches may be released only after accepted
+central archive hashes are checked and their final use ends. Never release
+another chat's task or unique scientific evidence.
 
-Resume storage task01a24f5e-1454-76e1-a6bc-657eaaac74af with the shared wrapper
-tools/storage/cleanup.py. It stays active because full functional closure is
-incomplete. New intermediates belong under registered SWAP5-work allocations.
-Current10 O0/O2 build roots, causal root and the original source provider remain
-live. The separate old-host cache is reproducible git materialization and can be
-released after its last default-source observation; its source ref/blob/hash are
-in DEFAULT_PRESERVATION10.json. Never release another chat's task or resource.
+Final physical implementation3c93721173fbb90b6e649e6ec1a1009ed292878d. The optional
+policy defines all original owner storage before Initialize, captures429 typed
+fields/21 heaps in10 source owners, stages all native reads before publication,
+and restores before dependent daily weather. Genuine new crop starts retain
+warm event resets. The existing native crop payload marker now denotes presence
+separately from the physical calendar, so a fallow checkpoint carries actual
+source-owned crop state into the next crop. The original missing-information
+refusal is retained. No physical equation or existing default route changes.
 
-Final production bytes are at77d2cb2d527d322f1fe98c663343b4f440bf8c5d.
-The final owner implementation is unchanged since dd97759693c; the last source
-change refuses the private policy outside the explicit original-output CLI.
-The explicit policy adds owner-local capture/rollback, staged read/apply and a
-private native section. Warm physical formulas and ordinary defaults remain.
-The corrected cold order applies before Meteo(2) and prevents only redundant
-crop cold reinitialization. It retains real crop-start and daily crop work.
+Current local final actors (bothO0/O2): numeric02 and analytic02 actual152 days,
+prefix150/cold150 to152, full owner/real-engine/heap probes, public external
+rollback/retry/accept/repeated cold; rotation02 actual10 days with day3 harvest,
+day4 gap, day5 new crop and cold4 to10; rotation02-external across crop start.
+FINAL_LOCAL10 authenticates old actual default warm-reference01 against retained
+raw hashes and compares every physical day and preexisting native bytes.
+Default source/flags/unchanged objects remain literal; this audit reexecutes no
+reference model and never rebinds a BUILD. Current startup refusal is separately
+compiled/linked/executed O0/O2. All reports and source views are retained in
+PRIVATE_PROCESS10_DEFINED_RAW, using PRIVATE_PROCESS10_RAW as immutable CAS base.
 
-Qualified local numeric actors: grass03 (actual152, prefix150, cold150→152),
-owner-proof03 (actual owner calls, real engine refusal, independent valid retry,
-all21 heap slots and a late truncated native read), external02 (public discard,
-exact retry, accept and repeated disk cold), warm-reference01 (actual unchanged
-default152 warm reference). Analytic actors: analytic02 and analytic-owner01.
-Analytic-valid-input changes SWCALT to1 and SWOXYGEN to0 and supplies the original
-analytic parameters; it is manufactured verification, not a second field.
+The pre-defined-storage prototype corpus remains PRIVATE_PROCESS10_RAW, with
+its original local/CI roles. Old external01 failed repeated cold after a late
+restore; input-literal renaming also failed before correction. Defined-storage
+rotation-before01 and Ubuntu49758115181 failed the missing crop information
+check before the crop-gap repair. The germination and fixed-crop proposals were
+refused by existing experimental admission and are not qualified here. Two
+source-auditor setup failures changed no model and remain described separately.
+No failure is relabelled PASS or removed by loosening a physical/acceptance guard.
 
-Do not treat grass02/grass200 or owner-proof01/02 as final-source qualification.
-Those roles belong to the late-apply prototype. In particular external01 fails
-against the continuous warm trajectory even though long cold150→200 passed.
-The complete failed native data and quantitative physical difference remain.
-grass-build01/grass-direct01 retain the input-literal renaming defect. The
-analytic-input parent is refused by the unchanged physical-oxygen/analytic-heat
-guard. No acceptance guard was weakened to remove any failure.
+Ubuntu49760246421 at f26239 passes actualO0/O2 public, owner/engine/heaps,
+external, freshly compiled unchanged default warm reference and crop rotation
+plus external rotation. Its logs/artifacts and SHA/CRC checks are in
+CI10_DEFINED_ORIGINAL_RECEIPT. Final exact-head source/preservation/native gates
+and postmerge roles still require their own admission receipt. Shared core187
+is inherited only while its literal execution inputs equal qualified09; no fresh
+whole-core or full481 execution is claimed.
 
-CI10_ORIGINAL records run49747645127 at f61d78 on Ubuntu O0/O2, with actual
-public/owner/external execution. CI10_WARM_REFERENCE records run49749520964 at
-30dbd56 including the independently compiled unchanged warm reference. Their
-original artifacts and logs are retained with API digests and ZIP CRC readback.
-Final exact-head PR source/preservation and private-native gates remain separate
-admission requirements. Native core187 work may be inherited from qualified
-7b2c57/CI09 only while its actual source/driver/recipe inputs stay literal; the
-private application uses real newly compiled original owner objects.
+Concurrent PR2122 remains open at9031001207c28010177f1f5955f2cd6692d3f35d.
+Its175 paths do not overlap this unit's five application/recipe paths. Re-read
+canonical and this head before admission. Do not edit or merge the other task.
 
-PRIVATE_PROCESS10_RAW is the content-addressed local raw archive. Restore only
-after checking part/member SHA-256 and length, using a separately registered
-cache and retaining source actor identity. Some failed probe metadata is compact;
-its original generated source, logs and binaries remain distinct raw roles.
-
-B2_RECONCILIATION10 pins concurrent open PR2122 at9031001. Its175 changed paths
-include shared crop/heat/HeadCalc work, but none of our five production/recipe
-paths overlap. Do not merge or modify that workstream. Re-read canonical before
-admission and reconcile any actual change rather than projecting old evidence.
-
-Complete declared original owner state is distinct from full physical seasons,
-active soil-N, all calendar transitions, general root/thermal configurations or
-thread-safe in-process MultiSWAP. The source-owned conservative original-worker
-codec is not a new compact persistent canonical column state. The original
-bounded release/package/tag and free-drainage profile boundaries remain frozen.
+Remaining end criteria: full source crop/heat seasons, active macro crop/root
+season, active soil-N and unqualified root/germination/fixed structures under
+this profile, a second authentic independent macro input/reference, and compact
+thread-safe in-process ownership. See CLOSURE_ASSESSMENT10. No release/tag.
