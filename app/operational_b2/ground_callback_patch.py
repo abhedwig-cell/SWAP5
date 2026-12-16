@@ -508,6 +508,9 @@ COUPLED_WRAPPER = '''
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
+   write(6,*)'OPERATIONAL_FAILED_SURFACE_SUPPORT f dry_potential dryL dryI S0 C caught seconds', &
+    surface%mean_wet_fraction,surface%dry_potential_vapor_mm,surface%dry_condensate_liquid_mm, &
+    surface%dry_condensate_ice_mm,r%storage_mm,r%canopy_capacity_mm,request%canopy_phase_precip_mm,r%seconds
    ! Diagnostic projection only: no failed physical flux, state, forcing or
    ! phase receipt is published as an available operational result.
    y%status=surface%status
