@@ -403,7 +403,85 @@ def patch_canopy(path):
     call trial_b2_shared_surface_from_previous(local,surface,fresh)
    endif
 ''')
+    text = patch_canopy_certificate_diagnostics(text)
     path.write_text(text, newline='\n')
+
+
+def patch_canopy_certificate_diagnostics(text):
+    start = text.index(' subroutine certify_operational_canopy_receipt(')
+    end = text.index('\n  end subroutine', start)
+    body = text[start:end]
+    body = once(body, '   valid=.false.\n',
+        '   valid=.false.;mass_error=huge(1d0);energy_error=huge(1d0)\n')
+    guards = [
+        ('info%evaluations>=64', 'evaluation_budget'),
+        ('.not.fresh%produced', 'fresh_full_point'),
+        ('abs(r%seconds*fresh%canopy_nonadvective_w_m2-q)>tolerance', 'fresh_canopy_energy'),
+        ('.not.original%comparison_valid', 'original_demand_comparison'),
+        ('.not.comparison%comparison_valid', 'fresh_demand_comparison'),
+        ('.not.allocated(fresh%root_sink_cm_day).or..not.allocated(surface%root_sink_cm_day)', 'root_sink_unallocated'),
+        ('size(fresh%root_sink_cm_day)/=size(surface%root_sink_cm_day)', 'root_sink_shape'),
+        ('mass_error>1d-12.or.energy_error>tolerance', 'gross_mass_energy'),
+    ]
+    for condition, stage in guards:
+        body = once(body, '   if('+condition+')return\n',
+            "   if("+condition+")then\n    call report_wet_certificate('"+stage+"');return\n   endif\n")
+    guard = '''   if(any(original%current%phase%caloric%m1/=pool%phase%caloric%m1).or. &
+      any(original%current%phase%caloric%source_out/=pool%phase%caloric%source_out).or. &
+      any(original%current%phase%caloric%source_in/=pool%phase%caloric%source_in))return
+'''
+    body = once(body, guard, guard[:-7]+'''then
+    call report_wet_certificate('original_exact_material_ports');return
+   endif
+''')
+    return text[:start]+body+WET_CERTIFICATE_DIAGNOSTICS+text[end:]
+
+
+WET_CERTIFICATE_DIAGNOSTICS = '''
+ contains
+  subroutine report_wet_certificate(stage)
+   character(*),intent(in)::stage
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_FAILURE stage',stage
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_MARGINS massError energyError tolerance dt Q freshNonadv', &
+    mass_error,energy_error,tolerance,r%seconds,q,fresh%canopy_nonadvective_w_m2
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_SURFACE originalProduced freshProduced freshStatus reason iterations T nodeQ residual', &
+    surface%produced,fresh%produced,fresh%status,fresh%solver_reason,fresh%solver_iterations, &
+    fresh%temperature,fresh%node_q,fresh%residual
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_BASE L I T snowI C rain snow rainC snowC', &
+    canopy_base%water%liquid,canopy_base%water%ice,canopy_base%water%temperature,canopy_base%snow_ice, &
+    r%canopy_capacity_mm,input%rain,input%snow,input%rain_c,input%snow_c
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_INPUT nodeC EW dryDemand dryL dryI dryC', &
+    surface%temperature(4),surface%canopy_potential_vapor_mm,min(0d0,surface%dry_potential_vapor_mm), &
+    surface%dry_condensate_liquid_mm,surface%dry_condensate_ice_mm,surface%temperature(2)
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_COMPARISONS originalValid originalStatus freshValid freshStatus', &
+    original%comparison_valid,original%status,comparison%comparison_valid,comparison%status
+   if(allocated(original%current%phase%caloric%m1).and.allocated(pool%phase%caloric%m1))then
+    write(6,*)'OPERATIONAL_WET_CERTIFICATE_EXACT_DIFF M1 sourceOut sourceIn', &
+     maxval(abs(original%current%phase%caloric%m1-pool%phase%caloric%m1)), &
+     maxval(abs(original%current%phase%caloric%source_out-pool%phase%caloric%source_out)), &
+     maxval(abs(original%current%phase%caloric%source_in-pool%phase%caloric%source_in))
+   endif
+   call report_wet_phase('CURRENT',pool%phase)
+   call report_wet_phase('ORIGINAL_PREVIOUS',original%previous%phase)
+   call report_wet_phase('ORIGINAL_CURRENT',original%current%phase)
+   call report_wet_phase('FRESH_CURRENT',comparison%current%phase)
+  end subroutine
+  subroutine report_wet_phase(name,phase)
+   character(*),intent(in)::name
+   type(b2_phase_pool_result_t),intent(in)::phase
+   write(6,*)'OPERATIONAL_WET_CERTIFICATE_PHASE ',name,' produced status nativeStatus ledgerStatus admissible L I T snowI', &
+    phase%produced,phase%status,phase%native_status,phase%ledger%status,phase%ledger%admissible, &
+    phase%candidate%water%liquid,phase%candidate%water%ice,phase%candidate%water%temperature,phase%candidate%snow_ice
+   if(allocated(phase%caloric%m0))write(6,*)'OPERATIONAL_WET_CERTIFICATE_M0 ',name,phase%caloric%m0
+   if(allocated(phase%caloric%m1))write(6,*)'OPERATIONAL_WET_CERTIFICATE_M1 ',name,phase%caloric%m1
+   if(allocated(phase%caloric%source_in))write(6,*)'OPERATIONAL_WET_CERTIFICATE_SOURCE_IN ',name,phase%caloric%source_in
+   if(allocated(phase%caloric%source_out))write(6,*)'OPERATIONAL_WET_CERTIFICATE_SOURCE_OUT ',name,phase%caloric%source_out
+   if(allocated(phase%caloric%source_t))write(6,*)'OPERATIONAL_WET_CERTIFICATE_SOURCE_T ',name,phase%caloric%source_t
+   if(allocated(phase%caloric%heat))write(6,*)'OPERATIONAL_WET_CERTIFICATE_HEAT ',name,phase%caloric%heat
+   if(allocated(phase%caloric%t0))write(6,*)'OPERATIONAL_WET_CERTIFICATE_T0_T1 ',name,phase%caloric%t0,phase%caloric%t1
+   if(allocated(phase%ledger%energy_residual))write(6,*)'OPERATIONAL_WET_CERTIFICATE_ENERGY_RESIDUAL ',name,phase%ledger%energy_residual
+  end subroutine
+'''
 
 
 def patch_ground(path):
@@ -451,6 +529,9 @@ COUPLED_WRAPPER = '''
   logical::ok,trace_shared,failure_trace
   y=b2_surface_result_t();ground=b2_phase_pool_result_t();canopy=b2_phase_canopy_result_t()
   available=.false.;drain_to_soil_mm=0;info=operational_ground_closure_info_t()
+  certificate=b2_surface_result_t()
+  mass_error=huge(1d0);energy_error=huge(1d0);ground_error=huge(1d0);tolerance=huge(1d0);wet_q=0
+  ok=.false.
   trace_value=''
   call get_environment_variable('SWAP_OPERATIONAL_TRACE',trace_value,status=trace_status)
   trace_shared=trace_status==0.and.trim(trace_value)=='1'
@@ -585,23 +666,33 @@ COUPLED_WRAPPER = '''
    y%previous_seed_accepted=surface%previous_seed_accepted
    y%previous_seed_fallback_reason=surface%previous_seed_fallback_reason
   endif
-  if(.not.surface%produced.or..not.surface%operational_ground%available)goto 980
+  if(.not.surface%produced.or..not.surface%operational_ground%available)then
+   call report_post('shared_or_ground_unavailable');goto 980
+  endif
   tolerance=1d-5*r%seconds
   if(r%lai>0)then
-   if(.not.surface%operational_wet%available)goto 980
+   if(.not.surface%operational_wet%available)then
+    call report_post('wet_unavailable');goto 980
+   endif
    wet_q=surface%operational_wet%heat_j_m2
    certificate=surface
    call certify_operational_canopy_receipt(p,canopy_base,r,request,caught,tolerance,wet_info, &
     certificate,surface%operational_wet%canopy,wet_q,ok)
-   if(.not.ok)goto 980
+   if(.not.ok)then
+    call report_post('certify_canopy_receipt');goto 980
+   endif
   else
    call certify_operational_shared_phase_point(request,surface,certificate)
-   if(.not.certificate%produced)goto 980
+   if(.not.certificate%produced)then
+    call report_post('bare_full_point_certificate');goto 980
+   endif
   endif
   info%evaluations=2
   call compare_operational_ground_receipts(surface%operational_ground,certificate%operational_ground, &
    mass_error,energy_error,ok)
-  if(.not.ok.or.mass_error>1d-12.or.energy_error>tolerance)goto 980
+  if(.not.ok.or.mass_error>1d-12.or.energy_error>tolerance)then
+   call report_post('compare_ground_receipts');goto 980
+  endif
   ! Full source quantities, rather than cancelling net residuals. The SAME
   ! underlying shared/native root operators were evaluated at actual PW31 T.
   mass_error=max(mass_error,maxval(abs([certificate%soil_mm-surface%soil_mm, &
@@ -616,8 +707,12 @@ COUPLED_WRAPPER = '''
    certificate%dry_condensation_mm-surface%dry_condensation_mm, &
    certificate%dry_condensate_liquid_mm-surface%dry_condensate_liquid_mm, &
    certificate%dry_condensate_ice_mm-surface%dry_condensate_ice_mm])))
-  if(.not.allocated(surface%root_sink_cm_day).or..not.allocated(certificate%root_sink_cm_day))goto 980
-  if(size(surface%root_sink_cm_day)/=size(certificate%root_sink_cm_day))goto 980
+  if(.not.allocated(surface%root_sink_cm_day).or..not.allocated(certificate%root_sink_cm_day))then
+   call report_post('root_sink_unallocated');goto 980
+  endif
+  if(size(surface%root_sink_cm_day)/=size(certificate%root_sink_cm_day))then
+   call report_post('root_sink_shape');goto 980
+  endif
   mass_error=max(mass_error,maxval(abs(surface%root_sink_cm_day-certificate%root_sink_cm_day))*r%seconds/8640d0)
   energy_error=max(energy_error,r%seconds*max( &
    maxval(abs(certificate%component_rn_w_m2-surface%component_rn_w_m2)), &
@@ -626,20 +721,28 @@ COUPLED_WRAPPER = '''
    abs(certificate%g-surface%g),abs(certificate%vapor_air_w_m2-surface%vapor_air_w_m2), &
    abs(certificate%root_liquid_w_m2-surface%root_liquid_w_m2), &
    abs(certificate%condensate_air_w_m2-surface%condensate_air_w_m2)))
-  if(mass_error>1d-12.or.energy_error>tolerance)goto 980
+  if(mass_error>1d-12.or.energy_error>tolerance)then
+   call report_post('full_surface_gross_channels');goto 980
+  endif
   ground_error=(certificate%ground_nonadvective_w_m2-certificate%g)*r%seconds &
    -surface%operational_ground%heat_j_m2
   if(surface%operational_ground%bare_soil)ground_error=ground_error &
    -certificate%vapor_surface_w_m2(3)*r%seconds+surface%operational_ground%soil_sensible_source_j_m2
-  if(abs(ground_error)>tolerance)goto 980
+  if(abs(ground_error)>tolerance)then
+   call report_post('ground_energy_closure');goto 980
+  endif
   if(r%lai>0)then
-   if(abs(certificate%canopy_nonadvective_w_m2*r%seconds-wet_q)>tolerance)goto 980
+   if(abs(certificate%canopy_nonadvective_w_m2*r%seconds-wet_q)>tolerance)then
+    call report_post('canopy_energy_closure');goto 980
+   endif
    canopy=surface%operational_wet%canopy
   else
    ! True absent canopy: a real empty native ledger, no epsilon leaf/store.
    zero=b2_phase_pool_forcing_t()
    call trial_b2_surface_phase_pool(p,canopy_base,zero,canopy%phase)
-   if(.not.canopy%phase%produced)goto 980
+   if(.not.canopy%phase%produced)then
+    call report_post('absent_canopy_empty_ledger');goto 980
+   endif
    canopy%produced=.true.;canopy%status=0;canopy%allocation%status=B2_CANOPY_OK
   endif
   ! Retain ALL ORIGINAL native physical operators/receipts/forcing/carry.
@@ -656,11 +759,66 @@ COUPLED_WRAPPER = '''
   if(.not.available.and.info%status==0)info%status=1
   if(present(information))information=info
  contains
+  subroutine report_post(stage)
+   character(*),intent(in)::stage
+   write(6,*)'OPERATIONAL_POST_SHARED_FAILURE stage',stage
+   call report_inputs()
+   write(6,*)'OPERATIONAL_POST_CURRENT produced status reason wetAvailable groundAvailable', &
+    surface%produced,surface%status,surface%solver_reason,surface%operational_wet%available,surface%operational_ground%available
+   write(6,*)'OPERATIONAL_POST_CERTIFICATE produced status reason wetAvailable groundAvailable', &
+    certificate%produced,certificate%status,certificate%solver_reason,certificate%operational_wet%available,certificate%operational_ground%available
+   write(6,*)'OPERATIONAL_POST_MARGINS comparisonOK massError_mm energyError_J tolerance_J groundError_J wetQ_J', &
+    ok,mass_error,energy_error,tolerance,ground_error,wet_q
+   write(6,*)'OPERATIONAL_POST_CURRENT Tphysical nodeQ residual',surface%temperature,surface%node_q,surface%residual
+   write(6,*)'OPERATIONAL_POST_CERTIFICATE Tphysical nodeQ residual',certificate%temperature,certificate%node_q,certificate%residual
+   write(6,*)'OPERATIONAL_POST_CURRENT RN H vaporSurface G rootLiquid vaporAir wetNonadv groundNonadv', &
+    surface%component_rn_w_m2,surface%component_h_w_m2,surface%vapor_surface_w_m2,surface%g, &
+    surface%root_liquid_w_m2,surface%vapor_air_w_m2,surface%canopy_nonadvective_w_m2,surface%ground_nonadvective_w_m2
+   write(6,*)'OPERATIONAL_POST_CERTIFICATE RN H vaporSurface G rootLiquid vaporAir wetNonadv groundNonadv', &
+    certificate%component_rn_w_m2,certificate%component_h_w_m2,certificate%vapor_surface_w_m2,certificate%g, &
+    certificate%root_liquid_w_m2,certificate%vapor_air_w_m2,certificate%canopy_nonadvective_w_m2,certificate%ground_nonadvective_w_m2
+   write(6,*)'OPERATIONAL_POST_CURRENT wetInfo status stage phaseStatus surfaceStatus evaluations observable energyResidual', &
+    wet_info%status,wet_info%stage,wet_info%phase_status,wet_info%surface_status,wet_info%evaluations, &
+    wet_info%observable_certificate,wet_info%energy_residual_j_m2
+   call report_phase('CURRENT_WET',surface%operational_wet%canopy%phase)
+   call report_phase('CURRENT_GROUND',surface%operational_ground%phase)
+   call report_phase('CERTIFICATE_WET',certificate%operational_wet%canopy%phase)
+   call report_phase('CERTIFICATE_GROUND',certificate%operational_ground%phase)
+   call report_forcing('CURRENT_GROUND',surface%operational_ground%forcing)
+   call report_forcing('CERTIFICATE_GROUND',certificate%operational_ground%forcing)
+  end subroutine
+  subroutine report_phase(name,phase)
+   character(*),intent(in)::name
+   type(b2_phase_pool_result_t),intent(in)::phase
+   write(6,*)'OPERATIONAL_POST_PHASE ',name,' produced status nativeStatus empty ledgerStatus admissible', &
+    phase%produced,phase%status,phase%native_status,phase%empty_endpoint,phase%ledger%status,phase%ledger%admissible
+   write(6,*)'OPERATIONAL_POST_PHASE_STATE ',name,' L I T snowI runoff infiltration pond', &
+    phase%candidate%water%liquid,phase%candidate%water%ice,phase%candidate%water%temperature,phase%candidate%snow_ice, &
+    phase%runoff,phase%infiltration,phase%pond_liquid
+   if(allocated(phase%caloric%m0))write(6,*)'OPERATIONAL_POST_PHASE_M0 ',name,phase%caloric%m0
+   if(allocated(phase%caloric%m1))write(6,*)'OPERATIONAL_POST_PHASE_M1 ',name,phase%caloric%m1
+   if(allocated(phase%caloric%source_in))write(6,*)'OPERATIONAL_POST_PHASE_SOURCE_IN ',name,phase%caloric%source_in
+   if(allocated(phase%caloric%source_out))write(6,*)'OPERATIONAL_POST_PHASE_SOURCE_OUT ',name,phase%caloric%source_out
+   if(allocated(phase%caloric%source_t))write(6,*)'OPERATIONAL_POST_PHASE_SOURCE_T ',name,phase%caloric%source_t
+   if(allocated(phase%caloric%heat))write(6,*)'OPERATIONAL_POST_PHASE_HEAT ',name,phase%caloric%heat
+   if(allocated(phase%caloric%t0))write(6,*)'OPERATIONAL_POST_PHASE_T0_T1 ',name,phase%caloric%t0,phase%caloric%t1
+   if(allocated(phase%ledger%energy_residual))write(6,*)'OPERATIONAL_POST_PHASE_ENERGY_RESIDUAL ',name,phase%ledger%energy_residual
+  end subroutine
+  subroutine report_forcing(name,f)
+   character(*),intent(in)::name
+   type(b2_phase_pool_forcing_t),intent(in)::f
+   write(6,*)'OPERATIONAL_POST_FORCING ',name,' rain snow rainC snowC materialL materialI materialLC materialIC infiltration exfiltration soilC vapor vaporC heat', &
+    f%rain,f%snow,f%rain_c,f%snow_c,f%material_liquid_in,f%material_ice_in,f%material_liquid_c,f%material_ice_c, &
+    f%infiltration,f%exfiltration,f%soil_donor_c,f%vapor_export,f%vapor_donor_c,f%heat_j_m2
+  end subroutine
   subroutine report_pre(stage,native_status)
    character(*),intent(in)::stage
    integer,intent(in)::native_status
    ! Failure-only observation, never publish a phase candidate/physical flow.
    write(6,*)'OPERATIONAL_PRE_SHARED_FAILURE stage native_status',stage,native_status
+   call report_inputs()
+  end subroutine
+  subroutine report_inputs()
    write(6,*)'OPERATIONAL_PRE_SHARED_CANOPY L I T snowI S0 capacity cover LAI seconds', &
     canopy_base%water%liquid,canopy_base%water%ice,canopy_base%water%temperature,canopy_base%snow_ice, &
     r%storage_mm,r%canopy_capacity_mm,r%cover,r%lai,r%seconds
