@@ -128,5 +128,14 @@ def main():
  driver=root/'frozen_build_driver.py';driver.write_text(template)
  identity['driver_sha256']=sha(driver);(root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
  cp=subprocess.run([sys.executable,'-B',str(driver),str(root),'--swap-repo',str(repo)])
+ # The original archive commit remains explicit; it is not the complete B2
+ # application source identity consumed by admission/compiled-source checks.
+ receipt_path=root/'BUILD_OPERATIONAL.json'
+ if receipt_path.exists():
+  receipt=json.loads(receipt_path.read_text())
+  receipt['original_native_source_ref']=receipt['source_ref']
+  receipt['operational_source_ref']=identity['git_source']
+  receipt['source_ref']=identity['git_source']
+  receipt_path.write_text(json.dumps(receipt,indent=2)+'\n')
  raise SystemExit(cp.returncode)
 if __name__=='__main__':main()
