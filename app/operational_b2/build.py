@@ -17,6 +17,10 @@ def main():
  owned.add('dry_branch_retry_patch.py')
  owned.update(['air_branch_retry_patch.py','material_context_patch.py','probe_phase_patch.py',
                'operational_probe_patch.py','shared_probe_patch.py'])
+ owned.update(['quasi_newton_patch.py','shared_transfer_cache_patch.py',
+               'mod_operational_b2_transfer_cache.f90'])
+ owned.add('previous_jacobian_patch.py')
+ owned.add('canopy_quadrature_patch.py')
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
@@ -54,6 +58,8 @@ def main():
   "        sys.path.insert(0,str(root/'operational_sources'))\n"
   "        from patch import patch_original,patch_shared\n"
   "        patch_original(root/'source/SWAP')\n"
+  "        import canopy_quadrature_patch\n"
+  "        canopy_quadrature_patch.patch_canopy_interval(root/'b2_sources/mod_b2_canopy_interval.f90')\n"
   "        import caloric_observer_patch as caloric\n"
   "        caloric.patch_energy(root/'b2_sources/mod_phase_energy13.f90')\n"
   "        caloric.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
@@ -86,6 +92,9 @@ def main():
   "        import dry_branch_retry_patch;dry_branch_retry_patch.patch_shared(shared)\n"
   "        import air_branch_retry_patch;air_branch_retry_patch.patch_shared(shared)\n"
   "        import shared_probe_patch;shared_probe_patch.patch_shared(shared)\n"
+  "        import quasi_newton_patch;quasi_newton_patch.patch_shared(shared)\n"
+  "        import previous_jacobian_patch;previous_jacobian_patch.patch_shared(shared)\n"
+  "        import shared_transfer_cache_patch;shared_transfer_cache_patch.patch_shared(shared)\n"
   "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',

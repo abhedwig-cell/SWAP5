@@ -231,6 +231,9 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
   write(u,'(a)')'"surface_seed_policy":"PREVIOUS_ACCEPTED_FIRST_FALLBACK_ORDINARY",'
   write(u,'(a)')'"phase_numerics":"NATIVE_CONSTITUTIVE_PROBES_FULL_FINAL_CERTIFICATE",'
+  write(u,'(a)')'"canopy_numerics":"SAME_SIGNED_ODE_STABLE_GROWING_MOMENTS",'
+  write(u,'(a)')'"jacobian_numerics":"PREVIOUS_J_HINT_ONE_TRUE_MERIT_TRIAL_THEN_FD_ONE_CHORD_STEP",'
+  write(u,'(a)')'"transfer_numerics":"EXACT_NODE_T_Q_LOCAL_CACHE",'
   write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",'
   write(u,'(a)')'"case_identity":"'//trim(case_identity)//'",'
   write(u,'(a,es25.17e3,a)')'"boesten_cofred":',boundary_cofred,','
@@ -279,6 +282,8 @@ subroutine operational_b2_apply_trial()
  r%air_phase_parameters=operational_pool
  r%dynamic_transfer=.true.;r%prepare_transfer_geometry=.true.
  r%operational_constitutive_probes=.true.
+ r%operational_chord_newton=.true.
+ r%operational_previous_jacobian=.true.
  r%transfer_parameters%canopy_active=lai>0
  r%transfer_parameters%lai=lai;r%transfer_parameters%height_m=ch/100
  r%transfer_parameters%reference_height_m=met(10,index)
