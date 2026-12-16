@@ -227,7 +227,13 @@ contains
     call trial_b2_surface_phase_pool(context%p,context%base,gf,out%phase)
     if(.not.out%phase%produced)return
     if(out%phase%candidate%water%liquid/=0.or.out%phase%candidate%water%ice/=0.or. &
-     out%phase%candidate%snow_ice/=0.or.out%phase%pond_liquid/=0.or.out%phase%runoff/=0)return
+     out%phase%candidate%snow_ice/=0.or.out%phase%pond_liquid/=0)return
+    ! Native PW31 groups liquid sources before adding snow. A rounded-down
+    ! infiltration request may leave a represented liquid remainder, which
+    ! pond_capacity=0 exports through its runoff port. BOTH native ports feed
+    ! the same internal top boundary below; neither is exterior runoff here.
+    ! Preserve the real receipt/amount rather than erase it or refuse a valid
+    ! empty endpoint. Native E13 still owns all mass/energy admission limits.
    else
     call trial_empty_ground_phase(context,gf,out%phase)
     if(.not.out%phase%produced)return
