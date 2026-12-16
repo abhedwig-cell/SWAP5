@@ -14,6 +14,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_shared_surface_energy
  use mod_b2_surface_newton_trace,only:trace_b2_shared_surface_request
  use mod_b2_surface_phase_pool
+ use mod_b2_ground_surface_ownership
  use mod_b2_phase_canopy
  use mod_b2_canopy_capacity_release
  use mod_b2_canopy_demand_comparison
@@ -39,6 +40,7 @@ module mod_b2_seasonal_coupled_interval
  type,public::b2_seasonal_numerics_t
   logical::prepared_heat=.true.,cache_heat_origin=.false.
   logical::recover_ground_supply=.true.
+  logical::recover_empty_ground=.true.,initial_ground_pool_owner=.false.
   logical::seed_surface_outer=.false.
   logical::seed_heat_outer=.false.
   logical::damp_root_hydraulics=.false.
@@ -66,6 +68,7 @@ module mod_b2_seasonal_coupled_interval
   logical::produced=.false.,warm_dispatched=.false.
   integer::status=1,iterations=0,ground_supply_retries=0
   integer::ground_pre_supply_retries=0
+  integer::empty_ground_handbacks=0
   type(soil_water_solve_result_t)::water
   type(soil_water_physical_state_t)::accepted_water
   type(b2_surface_result_t)::surface
@@ -305,6 +308,7 @@ contains
   endif
   bare_ground=winter_base%surface%water%liquid+winter_base%surface%water%ice+snow_mm<=0
   if(result%capacity_release%released)bare_ground=.false.
+  if(parameters%numerical%initial_ground_pool_owner)bare_ground=.false.
   call bind_b2_frozen_pore(hyd,hp,dt,winter_base%ice_theta,parameters%ice_impedance,st)
   if(st/=B2_FP_OK)return
   call inspect_b2_frozen_pore(hyd,ok,cap_heads)
@@ -1207,6 +1211,18 @@ contains
       gf%rain,gf%snow,gf%material_liquid_in,gf%material_ice_in,gf%exfiltration,gf%infiltration,gf%vapor_export
     endif
     result%status=7;result%ground=available;return
+   endif
+   if(parameters%numerical%recover_empty_ground.and..not.bare_ground.and.result%empty_ground_handbacks<8)then
+    if(b2_ground_owner_is_absent(winter_base%surface,gf,available,request%base_state%ponding_depth, &
+     guess%ponding_depth,result%capacity_release%released))then
+     ! Exact native zero inventory/streams: discard this numerical iterate.
+     ! The existing bare temperature guess owns the NEXT complete evaluation.
+     result%empty_ground_handbacks=result%empty_ground_handbacks+1
+     if(present(diagnostics_unit).and.log_evaluation)write(diagnostics_unit,*)'SEASONAL_EMPTY_GROUND_HANDBACK', &
+      it,result%empty_ground_handbacks,bare_t,available%candidate%water%temperature
+     bare_ground=.true.;ground_secant_ready=.false.;pool_secant_ready=.false.
+     qg=0;action=2;return
+    endif
    endif
    ground_t=available%candidate%water%temperature;canopy_t=canopy%phase%candidate%water%temperature
    if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0)then

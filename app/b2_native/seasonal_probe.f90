@@ -235,7 +235,8 @@ program seasonal_probe
   season%pool%phase%tmax=58
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
- if(trim(arg)=='joint-warm'.or.(trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
+ if(trim(arg)=='joint-warm'.or.trim(arg)=='empty-ground-owner'.or. &
+  (trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
   canopy0%water%liquid=.05d0;canopy0%water%temperature=15
   atmosphere%canopy_capacity_mm=.2d0;heat_base%temperature0=15
@@ -243,6 +244,14 @@ program seasonal_probe
   atmosphere%rain_mm=0;atmosphere%rain_temperature_c=20
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
+ if(trim(arg)=='empty-ground-owner')then
+  season%numerical%initial_ground_pool_owner=.true.;season%numerical%recover_empty_ground=.false.
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again)
+  if(again%produced.or.again%status/=8.or.again%empty_ground_handbacks/=0)error stop 'empty owner reference not refused'
+  print *,'EMPTY_GROUND_OWNER_REFERENCE',again%status,again%iterations
+  season%numerical%recover_empty_ground=.true.
  endif
  if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
   winter%surface%water%liquid=1;winter%surface%water%temperature=15
@@ -334,6 +343,22 @@ program seasonal_probe
   result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
   result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='empty-ground-owner')then
+  if(result%empty_ground_handbacks/=1)error stop 'empty owner handback unexercised'
+  season%numerical%initial_ground_pool_owner=.false.
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,zero_seed)
+  if(.not.zero_seed%produced.or.zero_seed%empty_ground_handbacks/=0)error stop 'ordinary bare control refused'
+  if(any(result%water%candidate_state%pressure_head/=zero_seed%water%candidate_state%pressure_head))error stop 'empty owner rawH words'
+  if(any(result%water%candidate_state%water_content/=zero_seed%water%candidate_state%water_content))error stop 'empty owner water words'
+  if(any(result%heat%temperature_c/=zero_seed%heat%temperature_c))error stop 'empty owner heat words'
+  if(any(result%surface%temperature/=zero_seed%surface%temperature))error stop 'empty owner surface words'
+  if(any(result%canopy%phase%caloric%m1/=zero_seed%canopy%phase%caloric%m1))error stop 'empty owner canopy words'
+  if(any(result%canopy%phase%ledger%u1/=zero_seed%canopy%phase%ledger%u1))error stop 'empty owner energy words'
+  if(winter%surface%water%liquid/=0.or.winter%surface%water%ice/=0)error stop 'original ground changed'
+  season%numerical%initial_ground_pool_owner=.true.
+  print *,'EMPTY_GROUND_OWNER_RECOVERY',result%empty_ground_handbacks,result%iterations
+ endif
  if(trim(arg)=='pre-supply-recovery')then
   if(result%ground_pre_supply_retries/=1)error stop 'pre-supply retry count'
   season%numerical%initial_ground_vapor_mm=0
@@ -363,7 +388,8 @@ program seasonal_probe
   if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent pre-supply budget'
   print *,'INDEPENDENT_PRE_SUPPLY',mass,stock-external,result%ground_pre_supply_retries
  endif
- if(trim(arg)=='joint-warm'.or.(trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
+ if(trim(arg)=='joint-warm'.or.trim(arg)=='empty-ground-owner'.or. &
+  (trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'.or.trim(arg)=='joint-pool-partial').or.trim(arg)=='joint-pool-cold')then
   if(season%numerical%joint_surface_step.and.trim(arg)/='joint-pool-cold')then
    if(result%joint_surface_proposals<=0.or.result%joint_surface_isolation_checks<=0)error stop 'joint proposal unexercised'
    if(result%joint_surface_native_evaluations>64)error stop 'joint native work exceeded'
@@ -586,6 +612,11 @@ program seasonal_probe
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,again)
  if(.not.again%produced)error stop 'discarded seasonal retry'
+ if(trim(arg)=='empty-ground-owner')then
+  if(result%empty_ground_handbacks/=again%empty_ground_handbacks)error stop 'empty owner repeated work'
+  if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'empty owner repeated rawH'
+  if(result%canopy%phase%candidate%water%ice/=again%canopy%phase%candidate%water%ice)error stop 'empty owner repeated canopy ice'
+ endif
  if(trim(arg)=='pre-supply-recovery')then
   if(result%ground_pre_supply_retries/=again%ground_pre_supply_retries)error stop 'pre-supply repeated retry'
   if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'pre-supply repeat raw H'
