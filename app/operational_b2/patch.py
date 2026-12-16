@@ -36,7 +36,7 @@ def patch_original(folder):
         '         ! Local boundary trial only; this calls neither HeadCalc nor heat.\n'
         '         call operational_b2_apply_trial()\n')
     s=replace_once(s,'         if (.NOT.fldecdt) call SoilWater(2)\n',
-        '         if (.NOT.fldecdt) call SoilWater(2)\n'
+        '         if (.NOT.fldecdt) call operational_b2_native_water()\n'
         '         if (.not.fldecdt) then\n'
         '            call operational_b2_check_water(fldtreduce)\n'
         '            if (fldtreduce) call SoilWaterStateVar(2)\n'

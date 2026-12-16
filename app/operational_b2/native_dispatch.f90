@@ -1,7 +1,8 @@
 ! External native assembly avoids a MOD_meteo <-> MOD_rootextraction module cycle.
 ! Experimental boundary only. No replacement water/heat kernel is introduced.
 subroutine operational_native_root_query(potential,sink,total,status)
- use iso_fortran_env,only:real64
+ use iso_fortran_env,only:real64,int64
+ use mod_operational_b2_timing
  use MOD_grid,only:numnod
  use MOD_meteo,only:ptra
  use MOD_rootextraction,only:RootExtraction
@@ -16,6 +17,8 @@ subroutine operational_native_root_query(potential,sink,total,status)
  integer,intent(out)::status
  real(real64)::old_ptra,old_h(numnod),old_theta(numnod),saved_fixed(size(qrot),10),saved_scalar(9)
  real(real64),allocatable::saved_alpha(:,:),saved_upw(:)
+ integer(int64)::query_start
+ call system_clock(query_start)
  saved_fixed(:,1)=qrot;saved_fixed(:,2)=qpotrot;saved_fixed(:,3)=hroot;saved_fixed(:,4)=mroot
  saved_fixed(:,5)=mflux;saved_fixed(:,6)=qredwet;saved_fixed(:,7)=qreddry;saved_fixed(:,8)=qredsol
  saved_fixed(:,9)=qredfrs;saved_fixed(:,10)=qredrwu
@@ -45,10 +48,12 @@ subroutine operational_native_root_query(potential,sink,total,status)
   alpwet=saved_alpha(:,1);alpsol=saved_alpha(:,2);alpfrs=saved_alpha(:,3);alpdry=saved_alpha(:,4);alptot=saved_alpha(:,5)
  endif
  if(allocated(saved_upw))UpwPot=saved_upw
+ call observe_operational_ticks(query_start,1)
  status=0
 end subroutine
 
 subroutine operational_b2_apply_trial()
+ use mod_operational_b2_timing,only:print_operational_timing
  use iso_fortran_env,only:real64
  use, intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
@@ -242,6 +247,10 @@ subroutine operational_b2_apply_trial()
   write(*,*)'OPERATIONAL_B2_BOUNDARY_REFUSAL',clock,operational_result%status, &
    operational_result%solver_reason,operational_result%solver_last_temperature, &
    operational_ground_information%status,operational_ground_information%energy_residual_j_m2
+  write(*,*)'OPERATIONAL_B2_FAILED_SOLVER_R',operational_result%solver_last_residual
+  write(*,*)'OPERATIONAL_B2_FAILED_SOLVER_X',operational_result%solver_last_x
+  write(*,*)'OPERATIONAL_B2_FAILED_SOLVER_STEP',operational_result%solver_last_step
+  call print_operational_timing()
   error stop 'operationalB2 native local boundary unavailable'
  endif
  operational_trial_ready=.true.
@@ -320,6 +329,7 @@ subroutine RootExtraction_native_refresh()
 end subroutine
 
 subroutine operational_b2_check_water(repeat)
+ use mod_operational_b2_timing,only:corrector_calls
  use mod_operational_b2_boundary
  use mod_b2_shared_surface_energy
  use MOD_SoilTemperature,only:original_temperature_response_t, &
@@ -364,6 +374,7 @@ subroutine operational_b2_check_water(repeat)
   return
  endif
  operational_correctors=operational_correctors+1
+ corrector_calls=corrector_calls+1
  write(*,*)'OPERATIONAL_B2_PREDICT_CORRECT',operational_clock,operational_correctors,error_root,error_water
  if(operational_correctors>=4)error stop 'operationalB2 bounded native corrector did not converge'
  operational_request=r;operational_result=fresh;operational_pending=.true.;repeat=.true.
@@ -431,4 +442,19 @@ subroutine operational_b2_finish_material()
  operational_trial_ready=.false.
  operational_canopy_base=operational_canopy_candidate%phase%candidate
  sicact=(operational_canopy_base%water%liquid+operational_canopy_base%water%ice)/10
+end subroutine
+
+subroutine operational_b2_native_water()
+ use iso_fortran_env,only:int64
+ use mod_operational_b2_boundary,only:operational_b2_enabled
+ use mod_operational_b2_timing,only:observe_operational_ticks
+ use MOD_soilwater,only:SoilWater
+ implicit none
+ integer(int64)::start
+ if(.not.operational_b2_enabled())then
+  call SoilWater(2);return
+ endif
+ call system_clock(start)
+ call SoilWater(2)
+ call observe_operational_ticks(start,3)
 end subroutine

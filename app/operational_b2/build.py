@@ -11,6 +11,7 @@ def main():
  owned.update(['capacity_patch.py','mfp_patch.py','phase_callback_patch.py','ground_callback_patch.py',
                'mod_operational_b2_wet_callback.f90','mod_operational_b2_ground_callback.f90'])
  owned.add('mod_operational_b2_canopy_closure.f90')
+ owned.add('mod_operational_b2_timing.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
   f=Path(__file__).with_name(name);shutil.copyfile(f,frozen/name)
