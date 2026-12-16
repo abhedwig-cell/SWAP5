@@ -165,6 +165,8 @@ contains
     logical,allocatable :: lookup_ready(:)
     integer(int64),allocatable :: lookup_head_bits(:)
     real(real64),allocatable :: lookup_mflux(:),lookup_k(:)
+    integer(int64),allocatable :: setup_head_bits(:)
+    real(real64),allocatable :: setup_k(:)
 
     result=micro_de_willigen_result_t()
     if(present(lookup_diagnostics))lookup_diagnostics=micro_lookup_diagnostics_t()
@@ -198,6 +200,7 @@ contains
     allocate(node_of(m),pav(m),phiav(m),q(m),s(m),x(m),delta(m))
     if(use_lookup_cache)then
       allocate(lookup_ready(m),lookup_head_bits(m),lookup_mflux(m),lookup_k(m))
+      allocate(setup_head_bits(m),setup_k(m))
       lookup_ready=.false.
     endif
     active_count=0
@@ -225,10 +228,10 @@ contains
         lookup_diagnostics%setup_native_evaluations=lookup_diagnostics%setup_native_evaluations+1
       if(table_status/=MICRO_TABLE_OK) return
       if(use_lookup_cache)then
-        lookup_head_bits(active_count)=transfer(pressure_head(j),0_int64)
-        lookup_mflux(active_count)=phiav(active_count)
-        lookup_k(active_count)=conductivity
-        lookup_ready(active_count)=.true.
+        ! Every residual restarts at PAV: keep that immutable setup key/value
+        ! separately from the last successful changing Newton head.
+        setup_head_bits(active_count)=transfer(pressure_head(j),0_int64)
+        setup_k(active_count)=conductivity
       endif
     end do
 
@@ -372,6 +375,11 @@ contains
       if(present(lookup_diagnostics))lookup_diagnostics%newton_requests=lookup_diagnostics%newton_requests+1
       if(use_lookup_cache)then
         bits=transfer(head,0_int64)
+        if(bits==setup_head_bits(i))then
+          mflux=phiav(i);kcond=setup_k(i);lookup_status=MICRO_TABLE_OK
+          if(present(lookup_diagnostics))lookup_diagnostics%newton_exact_hits=lookup_diagnostics%newton_exact_hits+1
+          return
+        endif
         if(lookup_ready(i))then
           if(bits==lookup_head_bits(i))then
             mflux=lookup_mflux(i);kcond=lookup_k(i);lookup_status=MICRO_TABLE_OK

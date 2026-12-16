@@ -15,6 +15,10 @@ Each active-node slot is local to this call. Full key: the immutable `tables`
 binding for this invocation, actual node/table index and exact64-bit head bits.
 Only original native statusOK `(MFP,K)` values can populate a slot. No SAVE,
 global, pointer-identity or hash-only cache, and no reuse across calls/trials.
+There are exactly two bounded keys per node: immutable setup H/phiav/K and
+the last successful changing Newton head. The first is not evicted when X
+changes, since every root-pressure residual restarts X=PAV. The earlier
+one-last-key control is retained separately; its normal hit count was only3/110.
 Nonfinite/failed lookups never populate a slot. Setup phiav/K may seed the exact
 initial H lookup. Only numerical inner-Newton lookups can hit; independent
 soil-balance and published-pressure certificate lookups stay native and fresh.
