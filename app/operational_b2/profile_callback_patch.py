@@ -38,7 +38,8 @@ def patch_shared(path):
  at=s.index('  y=b2_surface_result_t()\n',start)
  s=s[:at]+'  call profile_event(1)\n'+s[at:]
  s=once(s,'  do it=1,60\n','  do it=1,60\n   call profile_event(2)\n')
- s=once(s,'   do j=1,5\n','   do j=1,5\n    call profile_event(3)\n')
+ s=once(s,'    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n',
+  '    call profile_event(3)\n    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n')
  needle='     call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
  s=once(s,needle,'     call profile_event(4)\n'+needle)
  path.write_text(PROFILE+'\n'+s,newline='\n')
@@ -71,7 +72,7 @@ contains
   do j=1,5
    write(u,*)trim(names(j)),profile_calls(j),real(profile_ticks(j),real64)/real(rate,real64)
   enddo
-  write(u,*)'OPERATIONAL_SHARED_EVENTS trial_entries Newton_iterations FD_columns line_candidates',profile_events
+  write(u,*)'OPERATIONAL_SHARED_EVENTS trial_entries Newton_base_evaluations actual_FD_columns line_candidates',profile_events
  end subroutine
 end module
 '''
