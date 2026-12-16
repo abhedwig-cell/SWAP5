@@ -41,3 +41,42 @@ cells; then all8479 original accepted columns with independent daily/cumulative
 water and caloric QA. New physics requires its owning tests; unrelated broad
 campaigns remain NOT_SELECTED_IMPACT. Full model-product input is not independent
 field validation. No absent/censored trajectory may enter AOI means as zero.
+
+## Persisted integration selection, 2026-12-16
+
+Recovery navigation: `tests/b2-native/WINTER_RUNTIME_RECOVERY.md`; native source
+8860c229346 and documentation checkpoint7dc7c645e8c. The full actual compiled
+closure is132files, not a component-only mock. Its Windows O2 runtime is retained
+once in SYMPHONICA `native-runtime-committed-8860`. Native flags16--19 select
+immutable heat-origin reuse, safeguarded scalar interpolation and request-local
+surface/heat hints. They do not change physical initial stocks or restart identity.
+Shared constitutive extensions retain their default/reference controls; targeted
+owner O0/O2, real HeadCalc coupling and original-word preservation evidence are
+linked by the winter recovery record and the surface/crop owning contracts.
+
+Selected integrated gate: the private SYMPHONICA workflow
+`b2-native-seasonal-control.yml`, two real January days for all19 original
+area/PFT routes, independent all-step and daily ledgers, all four owner cold
+checkpoints, Linux O0/O2 and same-host physical-word comparison. This tests the
+combined native dependency surface and compiler path that the isolated owner
+fixtures cannot establish. Original translated V4 inputs are bound to asset
+887361678, SHA256d1c8bcc000f83078eda37556b34e30112b28e07486ade89216286b6aec0509c1.
+Both native and orchestration source commits must be recorded by the dispatched
+run. A registration-only push job is not this gate. Cross-host byte identity is
+not claimed. Expected bounded cost is two132-file builds plus38cell-days per
+optimization; exact Linux duration is UNKNOWN, bounded at45minutes/job. Do not
+start duplicate qualification for the same proven dependency surface.
+
+Actual chronological representatives and then all8479original cells remain
+explicitly selected by the user for366spinup+669reporting days. Their cost is
+measured separately from the short integration gate. No abbreviated route,
+timeout, failed prefix or representative may stand in for the full population.
+Original B0/B1 trajectories are reused. The current8860 Kalm wetland/forest
+January Feddes--Richards Picard cycle remains a genuine blocker under unchanged
+gates; it is being diagnosed in the owning winter runtime work unit.
+
+No canonical admission or production-dispatch change is requested. Unrelated
+full F-CI and retired highest-low-air stress are NOT_SELECTED_IMPACT for this
+experimental execution checkpoint; their evidence is not fabricated or replaced
+by this gate. Any later production admission must apply its owning mandatory
+preservation/admission boundary. Keep EXPERIMENTAL_NOT_QUALIFIED meanwhile.
