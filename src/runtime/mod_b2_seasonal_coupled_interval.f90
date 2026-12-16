@@ -23,7 +23,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
  use mod_b2_root_fixed_point
- use mod_b2_two_coordinate_step
+ use mod_b2_four_coordinate_step
  use mod_b2_joint_surface_graph,only:b2_warm_liquid_dry_onset
  use mod_b2_vegetation_root_composition,only:evaluate_b2_vegetation_roots,B2_ROOT_OK
  use mod_root_water_uptake_process,only:root_water_uptake_request_t,root_water_uptake_flux_result_t, &
@@ -213,7 +213,7 @@ contains
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
   logical::joint_available
-  real(real64)::joint_next(2)
+  real(real64)::joint_next(4)
   real(real64)::root_weight,endpoint_error,exchange_mass,exchange_energy,exchange_root,fresh_water,fresh_external
   result=b2_seasonal_result_t()
   canopy_work=canopy_base
@@ -441,7 +441,9 @@ contains
    if(outer_action==2)cycle
    call observe_native_outer(outer,newqg,newqc,rg,rc,bare_residual)
    joint_available=.false.;joint_mode=0
-   if(parameters%numerical%joint_surface_step.and.it>=4.and.max(abs(rg),abs(rc))>outer_limit &
+   if(parameters%numerical%joint_surface_step.and.it>=4.and. &
+    (max(abs(rg),abs(rc))>outer_limit.or.abs(ew-surface%canopy_potential_vapor_mm)>parameters%numerical%vapor_interface_mm.or. &
+     abs(evg-surface%soil_mm)>parameters%numerical%vapor_interface_mm) &
     .and.result%joint_surface_native_evaluations<64) &
     call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode)
    nextqc=qc
@@ -677,6 +679,8 @@ contains
     endif
     canopy_coordinate%temperature=joint_next(2);canopy_coordinate%temperature_mode=.true.
     canopy_coordinate%ice_fraction=0;canopy_coordinate%secant_ready=.false.
+    ! These are NEXT numerical demands, never modified CURRENT flux receipts.
+    ew=joint_next(3);evg=joint_next(4)
    endif
    if(parameters%numerical%damp_root_hydraulics)then
     call advance_b2_root_fixed_point(guess%pressure_head,water%candidate_state%pressure_head,rooted,old_root, &
@@ -1025,13 +1029,14 @@ contains
    endif
    same=.true.
   end function
-  subroutine evaluate_joint_probe(input,x,aggregate,output,residual,available_probe)
+  subroutine evaluate_joint_probe(input,x,aggregate,output,residual,available_probe,vapor_guesses)
    type(b2_outer_packet_t),intent(in)::input
    real(real64),intent(in)::x(2)
    type(b2_seasonal_result_t),intent(inout)::aggregate
    type(b2_outer_packet_t),target,intent(out)::output
    real(real64),intent(out)::residual(2)
    logical,intent(out)::available_probe
+   real(real64),intent(in),optional::vapor_guesses(2)
    logical::valid_pool
    type(b2_seasonal_result_t)::local_summary
    real(real64)::g,c,bare_energy
@@ -1042,6 +1047,10 @@ contains
    endif
    if(any(.not.ieee_is_finite(x)).or.minval(x)<=0)return
    output=input
+   if(present(vapor_guesses))then
+    if(any(.not.ieee_is_finite(vapor_guesses)))return
+    output%ew=vapor_guesses(1);output%evg=vapor_guesses(2)
+   endif
    if(input%bare_ground)then
     output%bare_t=x(1)
    else
@@ -1097,17 +1106,37 @@ contains
    call observe_native_outer(output,g,c,residual(1),residual(2),bare_energy)
    available_probe=all(ieee_is_finite(residual))
   end subroutine
+  subroutine evaluate_native_four_probe(input,x,aggregate,output,residual,available_probe)
+   type(b2_outer_packet_t),intent(in)::input
+   real(real64),intent(in)::x(4)
+   type(b2_seasonal_result_t),intent(inout)::aggregate
+   type(b2_outer_packet_t),target,intent(out)::output
+   real(real64),intent(out)::residual(4)
+   logical,intent(out)::available_probe
+   residual=huge(1d0);available_probe=.false.
+   if(any(.not.ieee_is_finite(x)))return
+   call evaluate_joint_probe(input,x(1:2),aggregate,output,residual(1:2),available_probe,x(3:4))
+   if(.not.available_probe)return
+   residual(3)=output%surface%canopy_potential_vapor_mm-x(3)
+   residual(4)=output%surface%soil_mm-x(4)
+   available_probe=all(ieee_is_finite(residual))
+  end subroutine
   subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode)
    type(b2_outer_packet_t),intent(in)::input,used
    type(b2_seasonal_result_t),intent(inout)::aggregate
-   real(real64),intent(out)::next(2)
+   real(real64),intent(out)::next(4)
    logical,intent(out)::available_proposal
    integer,intent(out)::coordinate_mode
    type(b2_outer_packet_t),target::trial,certified_used
-   type(b2_two_coordinate_step_t)::proposal
-   real(real64)::x(2),xp(2),r0(2),r(2),j(2,2),delta,alpha,merit,bounds_low(2),bounds_high(2)
-   logical::ok_probe,column_ready,columns_ready,valid_pool
-   integer::column,k,key_reason,fd_pass
+   type(b2_four_coordinate_step_t)::proposal
+   real(real64)::x(4),xp(4),r0(4),r(4),j(4,4),delta,alpha,merit,bounds_low(4),bounds_high(4), &
+    coordinate_scale(4),residual_scale(4)
+   logical::ok_probe,column_ready,valid_pool
+   integer::column,k,key_reason
+   ! Experimental joint fixed point: physical temperature coordinates and
+   ! SIGNED potential-canopy/ground demands. All four NEXT guesses move on
+   ! one native-merit ray. No current inventory, sink or accepted flux is mixed.
+   ! The 1e-3 mm coordinate unit is numerical scaling, not a water-mass floor.
    available_proposal=.false.;next=0;coordinate_mode=0
    if(.not.warm_joint_packet(used))return
    coordinate_mode=joint_packet_mode(used)
@@ -1118,9 +1147,9 @@ contains
    if(.not.valid_pool)return
    aggregate%joint_surface_attempts=aggregate%joint_surface_attempts+1
    aggregate%joint_surface_last_reason=1
-   x=[input%bare_t,input%canopy_coordinate%temperature]
+   x=[input%bare_t,input%canopy_coordinate%temperature,input%ew,input%evg]
    if(coordinate_mode==2)x(1)=input%pool_temperature
-   call evaluate_joint_probe(input,x,aggregate,trial,r0,ok_probe)
+   call evaluate_native_four_probe(input,x,aggregate,trial,r0,ok_probe)
    if(.not.ok_probe)return
    if(.not.same_outer_receipts(certified_used,trial))then
     aggregate%joint_surface_baseline_rejections=aggregate%joint_surface_baseline_rejections+1
@@ -1131,29 +1160,17 @@ contains
     return
    endif
    aggregate%joint_surface_isolation_checks=aggregate%joint_surface_isolation_checks+1
-   merit=maxval(abs(r0));if(merit<=outer_limit)return
-   bounds_low=0;bounds_high=min(parameters%pool%phase%tmax,used%ar%phase_temperature_bounds_c(2))
-   ! Preserve the original FD/line pass. Only its unavailable-column or
-   ! unsuccessful-line path may retry with a local FD scale, using exactly
-   ! the same immutable input, baseline x/r0 and shared remaining budgets.
-   do fd_pass=1,2
-   if(fd_pass==2)then
-    if(aggregate%joint_surface_native_evaluations>=64)return
-    if(coordinate_mode==2.and.aggregate%joint_surface_pool_checks>=128)return
-    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FD_REFINEMENT', &
-     it,aggregate%joint_surface_native_evaluations,x,r0
-   endif
-   columns_ready=.true.
-   do column=1,2
-    column_ready=.false.;delta=1d-3*max(1d0,abs(x(column)))
-    if(fd_pass==2)then
-     delta=delta*1d-3
-     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FD_REFINEMENT_STEP',it,column,delta
-    endif
+   coordinate_scale=[1d0,1d0,1d-3,1d-3]
+   residual_scale=[outer_limit,outer_limit,parameters%numerical%vapor_interface_mm,parameters%numerical%vapor_interface_mm]
+   merit=maxval(abs(r0/residual_scale));if(merit<=1)return
+   bounds_low=-huge(1d0);bounds_high=huge(1d0)
+   bounds_low(1:2)=0;bounds_high(1:2)=min(parameters%pool%phase%tmax,used%ar%phase_temperature_bounds_c(2))
+   do column=1,4
+    column_ready=.false.;delta=1d-4*coordinate_scale(column)
     do k=1,6
      xp=x;xp(column)=x(column)+delta
      if(xp(column)>bounds_low(column).and.xp(column)<bounds_high(column))then
-      call evaluate_joint_probe(input,xp,aggregate,trial,r,ok_probe)
+      call evaluate_native_four_probe(input,xp,aggregate,trial,r,ok_probe)
       if(ok_probe)then
        if(same_joint_branch(certified_used,trial,key_reason))then
         j(:,column)=(r-r0)/(xp(column)-x(column));column_ready=.true.;exit
@@ -1171,21 +1188,18 @@ contains
      endif
     enddo
     aggregate%joint_surface_last_reason=2
-    if(.not.column_ready)then
-     columns_ready=.false.;exit
-    endif
+    if(.not.column_ready)return
    enddo
-   if(.not.columns_ready)cycle
-   call trial_b2_two_coordinate_step(x,r0,j,[1d0,1d0],[outer_limit,outer_limit],bounds_low,bounds_high,2d0,proposal)
+   call trial_b2_four_coordinate_step(x,r0,j,coordinate_scale,residual_scale,bounds_low,bounds_high,2d0,proposal)
    aggregate%joint_surface_last_reason=3
    if(.not.proposal%available)return
    alpha=1
    do k=1,8
     xp=x+alpha*proposal%delta
-    call evaluate_joint_probe(input,xp,aggregate,trial,r,ok_probe)
+    call evaluate_native_four_probe(input,xp,aggregate,trial,r,ok_probe)
     if(ok_probe)then
      if(same_joint_branch(certified_used,trial,key_reason,parameters%numerical%joint_dry_onset,.true.))then
-      if(maxval(abs(r))<(1-1d-4*alpha)*merit)then
+      if(maxval(abs(r/residual_scale))<(1-1d-4*alpha)*merit)then
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
        if(present(diagnostics_unit))then
@@ -1200,15 +1214,14 @@ contains
         aggregate%joint_surface_dry_onset_proposals=aggregate%joint_surface_dry_onset_proposals+1
         if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_DRY_ONSET',it, &
          certified_used%surface%dry_condensation_branch,trial%surface%dry_condensation_branch, &
-         certified_used%surface%temperature(2),certified_used%surface%temperature(4), &
          trial%surface%temperature(2),trial%surface%temperature(4),r0,r
        endif
-       if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_SURFACE_PROPOSAL',it,x,next,r0,r, &
+       if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FOUR_PROPOSAL',it,x,next,r0,r, &
         aggregate%joint_surface_native_evaluations
        return
       endif
       aggregate%joint_surface_merit_rejections=aggregate%joint_surface_merit_rejections+1
-      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_MERIT_REJECTION', &
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FOUR_MERIT_REJECTION', &
        it,aggregate%joint_surface_native_evaluations,alpha,xp,r0,r
      else
       aggregate%joint_surface_branch_rejections=aggregate%joint_surface_branch_rejections+1
@@ -1220,7 +1233,6 @@ contains
     alpha=alpha/2
    enddo
    aggregate%joint_surface_last_reason=4
-   enddo
   end subroutine
   subroutine evaluate_native_outer(action,packet,summary,log_trial)
    integer,intent(out)::action
