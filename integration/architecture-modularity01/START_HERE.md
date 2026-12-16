@@ -1,3 +1,14 @@
+# Current unit12: complete active macro water seasons
+
+Read MACRO_SEASON_STATUS12, MACRO_SEASON_QUALIFICATION12,
+MACRO_SEASON_COVERAGE12, CLOSURE_ASSESSMENT12 and RECOVERY12. Windows/Linux O0/O2
+fresh complete original481-day registered Andelst v5 water, all source phases,
+full native/day-mass/cold and real late owner rollback/retry pass. No production
+source changed. Canonical admission is a separate exact-head gate in
+CANONICAL_ADMISSION12 on codex/architecture-active-macro-seasons12-evidence.
+Current baselinebeac63c (PR2127). Distinct normalized input contracts remain
+bounded. No macro heat/chemistry or second-field claim; no release/tag.
+
 # Current admitted unit11: complete original annual crop and heat seasons
 
 PR2127 admitted frozen candidate91c914ec5d99d39558c25d153ec3e7237ef6bf11 into

@@ -4,12 +4,12 @@
   "predecessor_evidence": "163e7eec0b21c9aa6a6d1f97ee564b793b9bf609",
   "implemented": true,
   "persisted": true,
-  "tested": false,
-  "qualified": false,
+  "tested": true,
+  "qualified": true,
   "canonical_admitted": false,
   "branch": "codex/architecture-active-macro-seasons12",
   "no_release_or_tag": true,
-  "next_action": "Observe existing full Windows O0/O2 and independent Linux O0/O2 through completion. Execute selected host cold and remaining own seasonal snapshots116/366/480, independent full audits and source/canonical/RC1 admission. No duplicate full local run; no release/tag.",
+  "next_action": "Freeze candidate with all source/raw custody. Draft PR and exact source/canonical/RC1 admission checks plus review/overlap. Controlled canonical merge; no release or tag.",
   "contract": "MACRO_SEASON_CONTRACT12.md",
   "tested_local_subset": {
     "normal_O0_O2_build": true,
@@ -29,10 +29,12 @@
   "independent_CI": {
     "head": "207f03edf4412848d4f1b48925422d960af7e72b",
     "run": 49794749059,
-    "workflow_id": 456479107,
-    "status": "O2_SUCCESS_O0_RUNNING",
-    "source_and_all19_negatives": "PASS O0/O2 jobs",
-    "scope": "Actual fresh Linux original481day registered application, selected external cold, late refusal/rollback/independent retry"
+    "status": "COMPLETE_SUCCESS_O0_O2",
+    "raw": [
+      "CI12_LINUX_O0_QUALIFIED_RECEIPT.json",
+      "CI12_LINUX_O2_RECEIPT.json",
+      "CI12_LINUX_PAIR_AUDIT.json"
+    ]
   },
   "source_controls": {
     "head": "207f03edf4412848d4f1b48925422d960af7e72b",
@@ -96,5 +98,6 @@
     "windows_raw": "MACRO12_O2_RAW.json",
     "Linux_job_success": true,
     "Linux_raw": "CI12_LINUX_O2_RECEIPT.json"
-  }
+  },
+  "full_qualification": "MACRO_SEASON_QUALIFICATION12.json"
 }

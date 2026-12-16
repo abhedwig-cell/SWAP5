@@ -112,3 +112,23 @@ are done. Read live progress, no duplicate full run. After O0 completes, do its
 selected colds/probes366/480 and all-day audit. Joint O0/O2 old-reference audit
 and independent Linux O0 are still required; no overall full qualification or
 canonical admission yet. No tag/release.
+
+Final scientific completion: Windows O0 full481 and independent native/mass
+readback passed. Its8 selected external host colds and8 zero-native malformed
+restart refusals pass, plus actual owner116/366/480 and original day1 pilot.
+Joint AUDIT_BOTH_12.json in causal PASS: all481 native/physical daily records
+O0/O2 exact and all equal original Windows native reference. Both Ubuntu jobs
+run49794749059 at207f03edf4412848d4f1b48925422d960af7e72b are terminal SUCCESS;
+CI12_LINUX_O0_QUALIFIED collects O0 and original full run logs, explicitly omits
+O2 already kept in CI12_LINUX_O2. API IDs/digests match. CI12_LINUX_PAIR_AUDIT
+verifies all481 native initial/end and daily physical records exact across
+actual Ubuntu runners, without a universal cross-host byte claim.
+All local sessions are finished. MACRO12_RAW adds actual O0/causal once, reusing
+prior O2 CAS objects. SRC297files actual bytes map to retained8cf Git sources
+and explicit raw decoding. SOURCE_AND_RAW_CUSTODY12 checks both raw manifests,
+all CI ZIP CRC/digests and every physical/observer/source/workflow Git input
+literal to scientific207. No source or physics changed in production.
+Now freeze source+raw candidate, source19 final filename/guard check and draft
+PR to canonicalbeac63c, then exact source/canonical/RC1 admission/reviews and
+controlled merge. Do not rerun complete models for metadata. No release/tag.
+B2 reread remains draft/unmerged9031001; no production overlap at all.
