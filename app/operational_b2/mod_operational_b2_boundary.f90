@@ -11,6 +11,7 @@ module mod_operational_b2_boundary
  use mod_operational_b2_ground_closure
  use mod_operational_b2_snow
  use mod_operational_b2_ground_pond
+ use mod_operational_b2_zero_end_comparison,only:compatible_exact_zero_end_phase
  use mod_phase_energy13,only:PE_MASS_LIMIT,PE_ENERGY_LIMIT
  implicit none
  private
@@ -166,8 +167,8 @@ contains
   type(ground_pond_native_ports_t)::ports
   type(b2_phase_pool_result_t)::phase
   type(ground_pond_projection_t)::projection
-  real(real64)::mass_error,energy_error,source,identity
-  logical::match
+  real(real64)::mass_error,energy_error,source,identity,zero_mass_error,zero_energy_error
+  logical::match,temperature_matches,zero_end_matches
   integer::status
   available=.false.;operational_pond_native_match=.false.
   raw=operational_ground_information%accepted_forcing
@@ -250,8 +251,19 @@ contains
    maxval(abs(phase%caloric%transfer-operational_ground_candidate%caloric%transfer)))
   energy_error=max(abs(sum(phase%ledger%u1)-sum(operational_ground_candidate%ledger%u1)), &
    maxval(abs(phase%caloric%heat-operational_ground_candidate%caloric%heat)))
-  if(mass_error>PE_MASS_LIMIT.or.energy_error>PE_ENERGY_LIMIT.or. &
-   abs(phase%candidate%water%temperature-operational_ground_candidate%candidate%water%temperature)>1d-8)then
+  temperature_matches=abs(phase%candidate%water%temperature- &
+   operational_ground_candidate%candidate%water%temperature)<=1d-8
+  if(.not.temperature_matches)then
+   if(mass_error<=PE_MASS_LIMIT.and.energy_error<=PE_ENERGY_LIMIT)then
+    ! Only a native EXACT-zero M1 endpoint may make its temperature a gauge.
+    ! Fresh FULL native gross phase/enthalpy/ports comparison remains binding;
+    ! two positive endpoints retain the original absolute-temperature test.
+    call compatible_exact_zero_end_phase(phase,operational_ground_candidate,zero_end_matches, &
+     zero_mass_error,zero_energy_error)
+    temperature_matches=zero_end_matches
+   endif
+  endif
+  if(mass_error>PE_MASS_LIMIT.or.energy_error>PE_ENERGY_LIMIT.or..not.temperature_matches)then
    write(*,*)'OPERATIONAL_POND_CURRENT_PHASE_MISMATCH',mass_error,energy_error
    return
   endif
