@@ -412,7 +412,33 @@ def patch_canopy_certificate_diagnostics(text):
     end = text.index('\n  end subroutine', start)
     body = text[start:end]
     body = once(body, '   valid=.false.\n',
-        '   valid=.false.;mass_error=huge(1d0);energy_error=huge(1d0)\n')
+        '   valid=.false.;mass_error=huge(1d0);energy_error=huge(1d0);legacy_invalid=.false.\n')
+    body = once(body, '   type(b2_canopy_demand_comparison_t)::original,comparison\n',
+        '   type(b2_canopy_demand_comparison_t)::original,comparison,legacy\n   logical::legacy_invalid\n')
+    # A hybrid old EW / fresh dry allocation is not an actual operator. Keep
+    # successful old controls literal; on refusal re-evaluate the ACTUAL fresh
+    # self-map. All actual original-to-fresh gross bounds below are unchanged.
+    anchor = '''   if(.not.comparison%comparison_valid)return
+'''
+    body = once(body, anchor, '''   if(.not.comparison%comparison_valid)then
+    legacy=comparison;legacy_invalid=.true.
+    call compare_b2_phase_canopy_demands(p,canopy_base,r%canopy_capacity_mm,input%rain,input%snow, &
+     input%rain_c,input%snow_c,fresh%temperature(4),fresh%canopy_potential_vapor_mm, &
+     fresh%canopy_potential_vapor_mm,q,comparison,min(0d0,fresh%dry_potential_vapor_mm), &
+     fresh%dry_condensate_liquid_mm,fresh%dry_condensate_ice_mm,fresh%temperature(2))
+    write(6,*)'OPERATIONAL_CANOPY_ACTUAL_SELF_MAP legacyValid actualValid legacyStatus actualStatus', &
+     legacy%comparison_valid,comparison%comparison_valid,legacy%status,comparison%status
+    write(6,*)'OPERATIONAL_CANOPY_LEGACY_HYBRID previousProduced currentProduced previousPhaseStatus currentPhaseStatus', &
+     legacy%previous%produced,legacy%current%produced,legacy%previous%phase%status,legacy%current%phase%status
+    write(6,*)'OPERATIONAL_CANOPY_FRESH_ACTUAL_INPUT EWold EWfresh nodeC dryDemand dryL dryI dryC sameQ', &
+     surface%canopy_potential_vapor_mm,fresh%canopy_potential_vapor_mm,fresh%temperature(4), &
+     min(0d0,fresh%dry_potential_vapor_mm),fresh%dry_condensate_liquid_mm,fresh%dry_condensate_ice_mm,fresh%temperature(2),q
+   endif
+'''+anchor)
+    body = once(body, '   surface=fresh;valid=.true.', '''   if(legacy_invalid)write(6,*)'OPERATIONAL_CANOPY_ACTUAL_SELF_GROSS_GATES_PASSED massError energyError tolerance', &
+    mass_error,energy_error,tolerance
+   surface=fresh;valid=.true.
+''')
     guards = [
         ('info%evaluations>=64', 'evaluation_budget'),
         ('.not.fresh%produced', 'fresh_full_point'),
