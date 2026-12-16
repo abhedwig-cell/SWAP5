@@ -25,6 +25,7 @@ program vegetation_contract
  type(b2_vegetation_root_diagnostics_t)::d_reference,d_prepared
  real(real64)::potentials(3)=[0d0,.01d0,.3d0]
  integer::trial
+ integer(int64)::public_words(14)
  type(process_hydraulic_view_t)::h
  type(root_water_uptake_flux_result_t)::f,f2
  type(micro_de_willigen_result_t)::expected
@@ -99,8 +100,8 @@ program vegetation_contract
  if(expected%status/=MICRO_DW_OK)error stop 7
  if(any(f%root_extraction_sink/=expected%root_extraction_sink))error stop 8
  print *, 'OXYGEN_FACTORS ',factors,' UPTAKE ',f%actual_uptake_total
- ! Cache only the native environment-dependent oxygen law. Uptake remains a
- ! fresh potential-dependent native call; exact stale dependencies are refused.
+ ! Prepared oxygen and invocation-local exact MFP memo retain a fresh native
+ ! potential-dependent uptake; exact stale environment dependencies refuse.
  h%water_content=.3d0
  call prepare_b2_root_environment(c,h,t,environment,s)
  if(s/=B2_ROOT_OK)error stop 60
@@ -125,6 +126,15 @@ program vegetation_contract
          transfer([d_prepared%drought_loss,d_prepared%oxygen_loss,d_prepared%frost_loss, &
                   d_prepared%drought_factor],[0_int64],4)))error stop 169
   if(d_reference%source_clipped_reduction.neqv.d_prepared%source_clipped_reduction)error stop 170
+  public_words(1:2)=transfer(f%root_extraction_sink,public_words(1:2))
+  public_words(3)=transfer(f%actual_uptake_total,0_int64)
+  public_words(4:5)=transfer(d_reference%potential_root_sink,public_words(4:5))
+  public_words(6:7)=transfer(d_reference%root_sink_reduction,public_words(6:7))
+  public_words(8:9)=transfer(d_reference%oxygen_factor,public_words(8:9))
+  public_words(10:13)=transfer([d_reference%drought_loss,d_reference%oxygen_loss, &
+   d_reference%frost_loss,d_reference%drought_factor],public_words(10:13))
+  public_words(14)=merge(1_int64,0_int64,d_reference%source_clipped_reduction)
+  print '(a,i0,1x,14(z16.16,1x))','PREPARED_PUBLIC_WORDS ',trial,public_words
  enddo
  if(maxval(d_reference%oxygen_factor)<=0.or.f2%actual_uptake_total<=0)error stop 67
  print *, 'PREPARED_AEROBIC_FACTOR_AND_UPTAKE',d_reference%oxygen_factor,f2%actual_uptake_total
@@ -153,6 +163,14 @@ program vegetation_contract
  c=c_saved;h%water_content=.4d0
  print '(a)','B2_PREPARED_ROOT_ENVIRONMENT_PARITY_AND_STALE_REFUSAL=PASS'
  print '(a)','B2_PREPARED_MICRO_LOOKUP_PUBLIC_WORD_PARITY=PASS'
+ ! The original MICRO source refuses SWFROST=1: preparation cannot bypass it.
+ c%frost_switch=1;t=[-1d0,1d0]
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
+ if(s/=B2_ROOT_UNSUPPORTED.or.allocated(f%root_extraction_sink))error stop 171
+ call evaluate_b2_vegetation_roots(c,h,t,.3d0,f2,s,environment=environment)
+ if(s/=B2_ROOT_UNSUPPORTED.or.allocated(f2%root_extraction_sink))error stop 172
+ c%frost_switch=0;t=15
+ print '(a)','B2_MICRO_COLD_FROST_SOURCE_REFUSAL_UNCHANGED=PASS'
 
  c%frost_switch=1
  call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
