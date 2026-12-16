@@ -30,7 +30,7 @@
     "head": "207f03edf4412848d4f1b48925422d960af7e72b",
     "run": 49794749059,
     "workflow_id": 456479107,
-    "status": "RUNNING",
+    "status": "O2_SUCCESS_O0_RUNNING",
     "source_and_all19_negatives": "PASS O0/O2 jobs",
     "scope": "Actual fresh Linux original481day registered application, selected external cold, late refusal/rollback/independent retry"
   },
@@ -40,5 +40,61 @@
     "actual_returncode": 0,
     "actual_seconds": 16.865,
     "raw": "arch-mod12-macro-causal/SOURCE19_FINAL12.json"
+  },
+  "O2_completed": {
+    "windows_audit": {
+      "status": "ACTUAL_FULL_ACTIVE_MACRO_SEASONS_SOURCE_NATIVE_MASS_ROLLBACK_COLD_AUDIT_PASS",
+      "contexts": {
+        "O2": {
+          "days": 481,
+          "first_active_crop_days": 232,
+          "bare_days": 133,
+          "second_active_crop_days": 116,
+          "actual_harvests": [
+            232,
+            481
+          ],
+          "actual_source_windows": 3085,
+          "all_source_crop_recurrence_exact": true,
+          "all_daily_native_cold_imports_exact": true,
+          "selected_public_host_cold_exact": true,
+          "source_table_LAI_and_root_calendar": "SEASON_CALENDAR12.json; independent source-table reconstruction, not additional hydraulic solves",
+          "owners": [
+            {
+              "day": 1,
+              "actual_accepted_root_cm": 3.9211163952081573e-07,
+              "actual_rejection_work": 1,
+              "all_native_exact": true
+            },
+            {
+              "day": 116,
+              "actual_accepted_root_cm": 8.711200810315719e-05,
+              "actual_rejection_work": 1,
+              "all_native_exact": true
+            },
+            {
+              "day": 366,
+              "actual_accepted_root_cm": 5.980150118578539e-07,
+              "actual_rejection_work": 1,
+              "all_native_exact": true
+            },
+            {
+              "day": 480,
+              "actual_accepted_root_cm": 0.00024094452688725666,
+              "actual_rejection_work": 1,
+              "all_native_exact": true
+            }
+          ],
+          "max_cumulative_mass_cm": 3.603872755775228e-11,
+          "max_daily_mass_cm": 6.06514838352723e-13,
+          "max_native_day_seconds": 8.16493569999875,
+          "original_Windows_native_exact": true
+        }
+      },
+      "scope": "Original registered481day v5 water, two source-prescribed IDEV1 seasons; not normalized-project seasonal mapping, heat/chemistry or historical4.3.1 equivalence"
+    },
+    "windows_raw": "MACRO12_O2_RAW.json",
+    "Linux_job_success": true,
+    "Linux_raw": "CI12_LINUX_O2_RECEIPT.json"
   }
 }

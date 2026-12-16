@@ -93,3 +93,22 @@ but12 changed compiled source bodies, so full fresh trajectories remain required
 All observed actual new native days match old Windows and same-host cross-opt
 reference exactly; partial still not full PASS. EARLY_SOURCE_NATIVE_PREFIX12.json
 is a read-only partial observer and has full_period_qualified=false.
+
+Milestone: complete Windows O2 full481, all8 selected public colds,8 preflight
+refusals and all4 owner phase probes (day1pilot,116,366,480) pass. Final independent
+Windows O2 AUDIT_O2_12 in macro-causal passes, ALL481new native images exact to
+retained original Windows reference. Full mass max3.603872755775228e-11cm under
+unchanged1e-9; max native8.1649357s under20. Raw actual O2+causal is now centrally
+MACRO12_O2_RAW with3364logical members,2261objects,10parts(5new), all read back.
+Compiled source identity297files is bound to8cf exact Git bytes/CRLF recipe.
+Old source-cache materializations are excluded; their locator metadata is in
+causal CACHE_*.json and originals remain at bf901fc5 data refs.
+Linux O2 job of run49794749059 also completed SUCCESS; actual34043132byte API
+artifact is CI12_LINUX_O2_RAW.zip, digest/CRC verified; platform and audit PASS.
+CI12_LINUX_O2_RECEIPT captures O2 terminal job, overall O0 still pending. Do not
+redownload this immutable O2 artifact when collecting later O0 terminal data.
+Windows O0 full run session63894 remains active. All other local model sessions
+are done. Read live progress, no duplicate full run. After O0 completes, do its
+selected colds/probes366/480 and all-day audit. Joint O0/O2 old-reference audit
+and independent Linux O0 are still required; no overall full qualification or
+canonical admission yet. No tag/release.
