@@ -40,7 +40,11 @@ def patch_shared(path):
   endif
 """
  part=once(part,marker,replacement+marker);s=s[:start]+part+s[end:]
- s=once(s,'\nend module\n','\n'+CONSISTENCY+'\nend module\n');p.write_text(s,newline='\n')
+ # The profiler may prepend its own module; insert only in the Shared owner.
+ owner=s.index('\nmodule mod_b2_shared_surface_energy\n')
+ prefix=s[:owner];body=s[owner:]
+ body=once(body,'\nend module\n','\n'+CONSISTENCY+'\nend module\n')
+ p.write_text(prefix+body,newline='\n')
 
 CONSISTENCY=""" logical function current_raw_point_consistent(r,previous)result(ok)
   type(b2_surface_request_t),intent(in)::r
