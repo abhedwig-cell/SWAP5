@@ -129,7 +129,8 @@ subroutine operational_b2_apply_trial()
   read(u,*)initial_storage,initial_c,initial_spev,initial_saev
   read(u,*)root_depth,boundary_cofred,capacity_lai,input_stomatal,boundary_width,boundary_attenuation
   close(u)
-  if(boundary_cofred<=0.or.boundary_width<=0)error stop 'operationalB2 declared parameter domain'
+  if(boundary_cofred<=0.or.(case_kind/=0.and.boundary_width<=0)) &
+   error stop 'operationalB2 declared parameter domain'
   spev=initial_spev;saev=initial_saev
   open(newunit=u,file='operational_b2_phase.in',status='old',action='read',iostat=ios)
   if(ios/=0)error stop 'operationalB2 missing declared PW31 properties'
@@ -156,7 +157,7 @@ subroutine operational_b2_apply_trial()
    error stop 'operationalB2 nonfinite declared phase interface'
   if(phase_optics(1)<0.or.minval(phase_optics(2:3))<0.or.maxval(phase_optics(2:3))>1.or. &
      phase_optics(4)<=0.or.phase_optics(4)>1)error stop 'operationalB2 declared optical domain'
-  if(phase_bonan(1)<=0.or.phase_bonan(2)<=0.or.phase_bonan(3)<phase_bonan(2)) &
+  if((case_kind/=0.and.phase_bonan(1)<=0).or.phase_bonan(2)<=0.or.phase_bonan(3)<phase_bonan(2)) &
    error stop 'operationalB2 declared transfer domain'
   if(phase_bounds(1)<-50.or.phase_bounds(1)>=0.or.phase_bounds(2)<=50.or.phase_bounds(2)>58.or. &
      phase_bounds(1)/=operational_pool%phase%tmin.or.phase_bounds(2)/=operational_pool%phase%tmax) &
@@ -223,7 +224,7 @@ subroutine operational_b2_apply_trial()
  r%transfer_parameters%source_height_m=(2d0/3+.123d0)*ch/100
  r%transfer_parameters%wind_m_s=met(9,index);r%transfer_parameters%blh_m=met(11,index)
  r%transfer_parameters%leaf_width_m=boundary_width
- r%transfer_parameters%bonan_ground_and_beta=.true.
+ r%transfer_parameters%bonan_ground_and_beta=lai>0
  r%transfer_parameters%ground_air_layer_reference_m=phase_bonan(1)
  r%transfer_parameters%beta_lower=phase_bonan(2);r%transfer_parameters%beta_upper=phase_bonan(3)
  r%boesten_parameters%cofred=boundary_cofred
