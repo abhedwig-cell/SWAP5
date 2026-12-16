@@ -70,6 +70,31 @@ program snow_bridge_contract
  if(status/=0)error stop 'native refreeze handoff refused'
  call observe_operational_snow(base,status)
  if(status/=0.or.base%pool%snow_ice/=0.or.base%pool%water%ice/=1)error stop 'refreeze snow tracer'
+ ! Zero-time structural release: incoming cold canopy material retains its
+ ! origin; no exterior snowfall or previous interval rate is manufactured.
+ f=b2_phase_pool_forcing_t();flux=operational_snow_flux_t()
+ f%material_ice_in=.25d0;f%material_ice_c=-1d0
+ f%snow=.5d0;f%snow_c=-1d0
+ call trial_b2_surface_phase_pool(p,base%pool,f,trial)
+ if(.not.trial%produced)error stop 'material phase trial refused'
+ flux%material_in=.75d0
+ stocks=[ssnow,slw,gsnow,snrai,melt,subl]
+ bad=trial;bad%caloric%heat=1d0
+ call commit_operational_snow_material(base,bad,flux,status)
+ if(status==0.or.any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'event heat mutation'
+ flux%snow_in=.5d0;flux%material_in=.25d0
+ call commit_operational_snow_material(base,trial,flux,status)
+ if(status==0.or.any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'event exterior source'
+ flux%snow_in=0;flux%material_in=.75d0
+ call commit_operational_snow_material(base,trial,flux,status)
+ if(status/=0)error stop 'zero time material commit refused'
+ if(any(stocks(3:6)/=[gsnow,snrai,melt,subl]))error stop 'event changed interval rates'
+ call observe_operational_snow(next,status)
+ if(status/=0.or.next%pool%snow_ice/=.5d0)error stop 'event snow tracer'
+ if(abs(ssnow-.175d0)>1d-15)error stop 'event stock projection'
+ stocks=[ssnow,slw,gsnow,snrai,melt,subl]
+ call commit_operational_snow_material(base,trial,flux,status)
+ if(status/=OP_SNOW_STALE.or.any(stocks/=[ssnow,slw,gsnow,snrai,melt,subl]))error stop 'event repeated'
  ! Native model interference is detected instead of silently resynchronizing.
  ssnow=1
  call observe_operational_snow(next,status)

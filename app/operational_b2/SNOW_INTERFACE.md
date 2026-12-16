@@ -55,6 +55,20 @@ The original scalar `ssnow` is only a total water projection, while the saved
 canonical phase pool retains ice origin. No new soil freezing law or whole
 SWAP caloric qualification is claimed.
 
+`commit_operational_snow_material(snapshot,phase_result,flux,status)` is the
+zero-time structural-transfer seam. It applies the same origin, revision,
+phase and mass checks, additionally requiring zero exterior rain/snow,
+vapor, exterior material export and caloric heat. All internally released
+canopy material, including snow-origin ice, belongs in `flux%material_in`.
+Internal liquid transfer to native Pond belongs in `flux%drain_to_soil`.
+Only canonical stock, `ssnow/slw` and revision change; rates, integrals and
+clock remain untouched. The caller must prevalidate and commit the matching
+canopy loss and Pond gain as one material transaction. It must observe a fresh
+snapshot after the last interval commit, rather than reuse that interval's S0.
+No-release events should bypass this commit and retain the exact old stock.
+O0/O2 tests verify material-source/snow-origin projection, rate preservation,
+heat/exterior-source refusal and repeated-event refusal.
+
 Affected invariants: 3 (explicit state/flux data), 7 (snapshot/commit),
 13 (mass conservation), 21 (native stock/integral reuse), 23 (opt-in physical
 owner), 26 (refusal diagnostics). Integration and field qualification remain

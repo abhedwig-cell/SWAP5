@@ -24,6 +24,7 @@ module mod_operational_b2_snow
  type(b2_phase_pool_state_t),save::committed
  real(real64),save::projected_total=0,projected_liquid=0
  public::initialize_operational_snow,observe_operational_snow,commit_operational_snow
+ public::commit_operational_snow_material
 contains
  subroutine initialize_operational_snow(initial_c,policy,status)
   real(real64),intent(in)::initial_c
@@ -68,8 +69,36 @@ contains
   integer,intent(out)::status
   ! Whole exterior snowfall, distinct from net PACK input after interception.
   real(real64),intent(in)::gross_snow_mm
-  real(real128)::stock0,stock1,residual
   real(real64)::days,new_total,new_liquid
+  call validate_operational_snow_trial(base,trial,flux,status)
+  if(status/=OP_SNOW_OK)return
+  status=OP_SNOW_INPUT
+  if(.not.all(ieee_is_finite([seconds,gross_snow_mm])))return
+  if(seconds<=0.or.gross_snow_mm<0)return
+  days=seconds/86400d0
+  if(days<=0)return
+  new_total=(trial%candidate%water%liquid+trial%candidate%water%ice)/10
+  new_liquid=trial%candidate%water%liquid/10
+  if(.not.all(ieee_is_finite([new_total,new_liquid,gross_snow_mm/(10*days), &
+   flux%vapor_out/(10*days)])))return
+  ! All rejection paths above leave every native/canonical byte unchanged.
+  ! Original integral(3) accumulates accepted rates once; it is NOT called here.
+  ssnow=new_total;slw=new_liquid
+  gsnow=gross_snow_mm/(10*days);subl=flux%vapor_out/(10*days)
+  ! B2 publishes whole liquid rain in graidt and total drainage in nraidt.
+  ! CSV adds snrai to graidt; HeadCalc adds melt to nraidt. Avoid duplication.
+  ! Actual pack rain/fusion/drainage remain in the native phase receipt.
+  snrai=0;melt=0
+  committed=trial%candidate;projected_total=ssnow;projected_liquid=slw
+  revision=revision+1;status=OP_SNOW_OK
+ end subroutine
+
+ subroutine validate_operational_snow_trial(base,trial,flux,status)
+  type(operational_snow_snapshot_t),intent(in)::base
+  type(b2_phase_pool_result_t),intent(in)::trial
+  type(operational_snow_flux_t),intent(in)::flux
+  integer,intent(out)::status
+  real(real128)::stock0,stock1,residual
   status=OP_SNOW_ORIGIN
   if(.not.initialized)return
   status=OP_SNOW_STALE
@@ -97,10 +126,9 @@ contains
   endif
   if(trial%caloric%t1(1)/=trial%candidate%water%temperature)return
   status=OP_SNOW_INPUT
-  if(.not.all(ieee_is_finite([seconds,flux%snow_in,flux%rain_in,flux%material_in, &
-   flux%material_out,flux%drain_to_soil,flux%vapor_out,gross_snow_mm])))return
-  if(gross_snow_mm<0)return
-  if(seconds<=0.or.min(flux%snow_in,flux%rain_in,flux%material_in,flux%material_out,flux%drain_to_soil)<0)return
+  if(.not.all(ieee_is_finite([flux%snow_in,flux%rain_in,flux%material_in, &
+   flux%material_out,flux%drain_to_soil,flux%vapor_out])))return
+  if(min(flux%snow_in,flux%rain_in,flux%material_in,flux%material_out,flux%drain_to_soil)<0)return
   ! This adapter excludes pond: drain/export must already have been removed
   ! from the canonical candidate by the owning phase transaction.
   stock0=real(committed%water%liquid,real128)+committed%water%ice
@@ -109,22 +137,32 @@ contains
    flux%material_out+flux%drain_to_soil+flux%vapor_out
   status=OP_SNOW_BALANCE
   if(abs(residual)>real(PE_MASS_LIMIT,real128))return
-  days=seconds/86400d0
-  if(days<=0)return
+  status=OP_SNOW_OK
+ end subroutine
+
+ subroutine commit_operational_snow_material(base,trial,flux,status)
+  type(operational_snow_snapshot_t),intent(in)::base
+  type(b2_phase_pool_result_t),intent(in)::trial
+  type(operational_snow_flux_t),intent(in)::flux
+  integer,intent(out)::status
+  real(real64)::new_total,new_liquid
+  call validate_operational_snow_trial(base,trial,flux,status)
+  if(status/=OP_SNOW_OK)return
+  status=OP_SNOW_INPUT
+  ! Structural transfer only: no elapsed time, atmosphere, precipitation,
+  ! arbitrary heat or exterior material export is manufactured by this seam.
+  if(any([flux%snow_in,flux%rain_in,flux%material_out,flux%vapor_out]/=0))return
+  if(.not.allocated(trial%caloric%heat))return
+  if(.not.all(ieee_is_finite(trial%caloric%heat)))return
+  if(any(trial%caloric%heat/=0))return
   new_total=(trial%candidate%water%liquid+trial%candidate%water%ice)/10
   new_liquid=trial%candidate%water%liquid/10
-  if(.not.all(ieee_is_finite([new_total,new_liquid,gross_snow_mm/(10*days), &
-   flux%vapor_out/(10*days)])))return
-  ! All rejection paths above leave every native/canonical byte unchanged.
-  ! Original integral(3) accumulates accepted rates once; it is NOT called here.
+  if(.not.all(ieee_is_finite([new_total,new_liquid])))return
   ssnow=new_total;slw=new_liquid
-  gsnow=gross_snow_mm/(10*days);subl=flux%vapor_out/(10*days)
-  ! B2 publishes whole liquid rain in graidt and total drainage in nraidt.
-  ! CSV adds snrai to graidt; HeadCalc adds melt to nraidt. Avoid duplication.
-  ! Actual pack rain/fusion/drainage remain in the native phase receipt.
-  snrai=0;melt=0
   committed=trial%candidate;projected_total=ssnow;projected_liquid=slw
   revision=revision+1;status=OP_SNOW_OK
+  ! Native rates/integrals/time are deliberately untouched. The caller commits
+  ! the matching canopy loss and liquid Pond increment in the SAME transaction.
  end subroutine
 
  pure logical function valid_pool(p)result(valid)

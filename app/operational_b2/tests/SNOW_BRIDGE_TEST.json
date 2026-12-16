@@ -5,8 +5,8 @@
   "phase_build_manifest_sha256": "d02ebed66971555ddb2bbb99c290d5130133ca4084db8688ff84e1a047c9b537",
   "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
   "source_sha256": {
-    "snow_bridge_driver.f90": "2813b8104e23db84b88b613461f8a892df8ac492f5022822d0c1e9989f5bade9",
-    "mod_operational_b2_snow.f90": "c338c1d5d0d9b8753c2093e80b206a9b07c97b8533465799ecde9388c96128ed"
+    "snow_bridge_driver.f90": "7758f9b20907d4353d2b3150b319e5176980b51685af584eaab8eba767f1efc3",
+    "mod_operational_b2_snow.f90": "2ea01ca97627b0ca5065d3b00710190e8e61c74e328b415bf939bb629df40aaf"
   },
   "linked_objects_sha256": {
     "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-swap431-Windows-O2\\gnu\\addinf.o": "5597301e2472c904f387d067f5b73896219d24f2b65f40c2a32bf654dfaeacd1",
@@ -269,12 +269,12 @@
           "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-snow-bridge-O2\\snow_bridge_O0.exe"
         ]
       ],
-      "build_seconds": 2.359131300006993,
-      "native_seconds": 0.580927300004987,
+      "build_seconds": 0.7712489999830723,
+      "native_seconds": 0.5391398000065237,
       "exit_code": 0,
       "stdout": "PASS actual PW31/E13 + original snow globals: initialize, trial, reject, commit, stale, fusion\n",
       "stderr": "",
-      "executable_sha256": "2bd448da51f627612a2447724fd3c37bdb2ba4e05507e02736e14a1b2ebdd818"
+      "executable_sha256": "ec55299f2ca74f7c54726d11c7f859abf8fc291418890f525c06e7a6e9c59b3a"
     },
     {
       "variant": "O2",
@@ -316,12 +316,12 @@
           "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-snow-bridge-O2\\snow_bridge_O2.exe"
         ]
       ],
-      "build_seconds": 2.4606489000143483,
-      "native_seconds": 0.603405500005465,
+      "build_seconds": 1.0133682999876328,
+      "native_seconds": 0.411931500013452,
       "exit_code": 0,
       "stdout": "PASS actual PW31/E13 + original snow globals: initialize, trial, reject, commit, stale, fusion\n",
       "stderr": "",
-      "executable_sha256": "d17c0866be69a8910001f79f39186b7f2bc88373831420879b4ab9dab3bbbc2f"
+      "executable_sha256": "0df6fc291cf8de582230277941539d1da2d655b19bcc07970c449bfa1ea8ca9e"
     }
   ]
 }
