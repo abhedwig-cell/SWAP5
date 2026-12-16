@@ -158,3 +158,33 @@ The separate actual maize new136 certificate progression retained121admitted
 days; its uncompleted May duplicate was explicitly operator-stopped after a
 same-image independently reproduced physical coupling cycle, not TIMEOUT or
 success. That source negative remains scientific evidence, no gate bypass.
+
+## Combined joint-temperature and transfer-geometry chronological gate
+
+Hardened joint1ad+independent review, shared local-geometry7d9e/767+provider45d,
+appfc1568 and numerical binding93c0 are coherent experimental source. Native
+paired focused controls retain old default words and all physical gates.
+Joint proposals change NEXT coordinates only, freeze native probe auxiliaries,
+record at most64native probe evaluations and require the fresh raw-root gate.
+Geometry reuses only exact same-point quadrature work, with no stability/flux
+cache or accepted-state history; transfer-only timing is not full-app speed.
+
+Explicitly select one fresh137-source O2 full build (~130s measured previous),
+three real original24hour EOF controls on the new V5 input identity with both
+opt-ins and mode/usage output, then original Catalunya maize freshJan1 full1035
+target under joint-surface/prepared-transfer. Preserve monthly native4owner
+continuity, all-step/daily gates, bounded1800s monthly censoring and actual
+quiet usage counters. Do not import older136/135 native checkpoints. A same
+NEWimage pre-hardhour checkpoint reference/joint control is selected only if
+the actual chronological target leaves a meaningful uncovered coupling risk.
+Earlier branch-negative/default/geometry proofs qualify only their measured
+bounded surface; no actualMay/full669 success is inferred.
+
+The separate original V5 Kalmthout bare sourcefb8 completed all1035days and
+actual50.926012924773893C maximum onAugust14,2026 under original budgets.
+Original Lemvig grass ce928 also completed1035days. They remain distinct older
+images, not results from this new combined137-source recipe or all8479.
+Actual old135Helsinki grass crop-admission rejection inFebruary is a newly
+opened owning vegetation issue; no zero-filled or invented replacement is
+allowed. No canonical production admission or unrelated F-CI/highestlowair
+selection is implied by these research execution gates.
