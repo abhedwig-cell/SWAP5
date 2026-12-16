@@ -22,7 +22,7 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
-    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127,2128))
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127,2128,2129))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
     p.add_argument('--inherit-season11',action='store_true',help='Reuse actual terminal seasonal actors only under literal declared execution closure')
@@ -70,7 +70,7 @@ def main():
         assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
-        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11',2128:'codex/architecture-active-macro-seasons12'}[a.owned_pr]
+        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11',2128:'codex/architecture-active-macro-seasons12',2129:'codex/architecture-normalized-macro-seasons13'}[a.owned_pr]
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6',
@@ -78,7 +78,7 @@ def main():
                     2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea',
                     2123:'8ea879ac00336aa86c0a974bfa110f652af7e56d',
                     2124:'1a94ddcd717dc0897b22ee0ebe3581fecfa55955',
-                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11',2128:'7b72249fbe555ad31216d24123166cd4d71791c8'}[a.owned_pr]
+                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11',2128:'7b72249fbe555ad31216d24123166cd4d71791c8',2129:'5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a'}[a.owned_pr]
         assert ownership['merged'] and ownership['merge_commit_sha']==a.head
         assert ownership['base']['ref']=='integration/f-ci-canonical'
         assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
@@ -92,7 +92,28 @@ def main():
     if a.event=='push':
         assert ownership is not None and a.aggregate_pr is None
     inherited = set()
-    if a.inherit_qualified_tree:
+    if a.inherit_qualified_tree and a.owned_pr==2129:
+        assert ownership is not None
+        def same_tree(ref):
+            return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
+        assert same_tree(a.head)==same_tree(ownership['head']['sha'])
+        proof=json.loads((P/'CI13_CANDIDATE_RECEIPT.json').read_text())
+        assert proof['head']==ownership['head']['sha']
+        assert next(x for x in proof['runs'] if x['id']==49832543106)['conclusion']=='success'
+        assert next(x for x in proof['runs'] if x['id']==49832543458)['conclusion']=='success'
+        raw=json.loads((P/'CI13_CANDIDATE_NATIVE_RECEIPT.json').read_text())
+        assert raw['head']==proof['head'] and raw['run']==49832543106 and raw['full_run_terminal_success']
+        natives=[x for x in raw['artifacts'] if x['descriptor']['name'] in ('arch-mod01-O0','arch-mod01-O2')]
+        assert len(natives)==2
+        for artifact in natives:
+            reports=artifact['reports']
+            assert next(v for n,v in reports.items() if n.endswith('REPORT.json'))['status']=='ALL_PASS'
+            assert next(v for n,v in reports.items() if n.endswith('NATIVE_CHECKS.json'))['status']=='PASS'
+        rc1=json.loads((P/'CI13_RC1_QUALIFIED_RECEIPT.json').read_text())
+        assert rc1['head']==proof['head']
+        assert len(rc1['runs'])==1 and rc1['runs'][0]['conclusion']=='success'
+        inherited.add('ARCH-MOD01 explicit hydraulic isolation')
+    if a.inherit_qualified_tree and a.owned_pr!=2129:
         assert a.owned_pr in (2119,2120,2121,2123,2124,2125,2126,2127) and ownership is not None
         def git_tree(ref):
             return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)

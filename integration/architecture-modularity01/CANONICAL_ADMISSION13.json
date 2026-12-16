@@ -1,9 +1,31 @@
 {
-  "status": "PENDING_COMPLETE_SCIENCE_AND_EXACT_CANDIDATE_CI_REVIEW_MERGE",
+  "status": "EXACT_CANDIDATE_ALL_PREMERGE_GATES_PASS_READY_FOR_CONTROLLED_MERGE",
   "base": "294fa484ca21173b79f259289604343f13840763",
   "independent_scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
   "independent_scientific_run": 49818156429,
   "final_admission_evidence_branch": "codex/architecture-normalized-macro-seasons13-evidence",
   "contract": "NORMALIZED_SEASON_CONTRACT13.md",
-  "no_release_or_tag": true
+  "no_release_or_tag": true,
+  "PR": 2129,
+  "candidate": "5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a",
+  "qualification": "NORMALIZED_SEASON_QUALIFICATION13.json",
+  "execution_closure": "NORMALIZED_EXECUTION_CLOSURE13.json",
+  "scientific_matrix": "Windows/Linux O0/O2 full481 PASS",
+  "stronger_binding_acceptance": "Windows/Linux O0/O2 PASS, independent run49829743328",
+  "actual_native_source_run": 49832543106,
+  "actual_RC1_run": 49832749474,
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "all_selected_premerge_success": [
+    49832543106,
+    49832543458,
+    49832749474
+  ],
+  "premerge_raw": [
+    "CI13_CANDIDATE_RECEIPT.json",
+    "CI13_CANDIDATE_NATIVE_RECEIPT.json",
+    "CI13_RC1_QUALIFIED_RECEIPT.json"
+  ],
+  "all_premerge_roles_terminal": true
 }

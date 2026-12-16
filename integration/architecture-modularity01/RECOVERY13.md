@@ -39,3 +39,5 @@ from retained original bytes after artifact collector reused the metadata filena
 CI13_BINDING_RECEIPT is the separate original artifact receipt. No bytes lost.
 Next: frozen candidate PR/source/native/RC1 admission; exact-tree canonical merge,
 postmerge preservation and storage lifecycle cleanup. Do not duplicate full science.
+
+PR2129 frozen5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a. Exact candidate ARCH01 source/native O0/O2 run49832543106, FCI modular source run49832543458, Windows/Ubuntu RC1 run49832749474 allSUCCESS. All31 candidate roles terminal;29 unselected cancelled with original status/jobs/logs retained, no zero-execution claim. Actual native original artifact and RC1 bytes retained. PR ready, zero reviews/threads, no independent approval claim. Live B2 unchanged, zero overlapping producer paths. Evidence branch protects frozen root candidate. Next controlled merge with expectedSHA, verify exact parents/tree, postmerge admission.
