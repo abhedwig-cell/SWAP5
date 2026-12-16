@@ -15,6 +15,8 @@ def once(text,old,new):
 
 def patch_shared(path):
  path=Path(path);s=path.read_text()
+ if ' subroutine evaluate_native_impl(' in s:
+  return patch_numerical_shared(path,s)
  s=once(s,'module mod_b2_shared_surface_energy\n',
   'module mod_b2_shared_surface_energy\n use mod_operational_b2_shared_profile\n')
  s=once(s,' subroutine conditional_wet_temperature(r,x,f,soil,t,ok,rb,rf)\n',CONDITIONAL+
@@ -41,6 +43,38 @@ def patch_shared(path):
  s=once(s,'    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n',
   '    call profile_event(3)\n    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n')
  needle='     call evaluate(r,xp,candidate,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
+ s=once(s,needle,'     call profile_event(4)\n'+needle)
+ path.write_text(PROFILE+'\n'+s,newline='\n')
+
+def patch_numerical_shared(path,s):
+ """Instrument the common full/probe implementation, not just its full shim."""
+ s=once(s,'module mod_b2_shared_surface_energy\n',
+  'module mod_b2_shared_surface_energy\n use mod_operational_b2_shared_profile\n')
+ s=once(s,' subroutine conditional_wet_temperature(r,x,f,soil,t,ok,rb,rf)\n',CONDITIONAL+
+  ' subroutine profile_native_conditional_wet_temperature(r,x,f,soil,t,ok,rb,rf)\n')
+ header=' subroutine evaluate_native_impl(r,coordinate,y,root_environment,topology,dry_branch,air_branch,transfer_geometry,numerical_probe)\n'
+ start=s.index(header);end=s.index('\n end subroutine',start)
+ e=s[start:end]
+ decl='\n'.join(l for l in e.splitlines()[1:] if 'intent(' in l.lower())+'\n'
+ wrapper=header+decl+'''  integer(int64)::started
+  call system_clock(started)
+  call profile_native_evaluate_impl(r,coordinate,y,root_environment,topology,dry_branch,air_branch,transfer_geometry,numerical_probe)
+  call profile_elapsed(1,started)
+ end subroutine
+'''
+ e=e.replace(header,header.replace('evaluate_native_impl','profile_native_evaluate_impl'),1)
+ e=once(e,'  integer::root_status,saturation_status,j\n','  integer::root_status,saturation_status,j\n  integer(int64)::profile_tick\n')
+ call='   call trial_b2_atmospheric_transfer(r%transfer_parameters,r%air_c,r%air_q,x(4),x(5)/1000,y%transfer,transfer_geometry)\n'
+ e=once(e,call,'   call system_clock(profile_tick)\n'+call+'   call profile_elapsed(3,profile_tick)\n')
+ for name,kind in [('WET',4),('GROUND',5)]:
+  e=once(e,'   ! NUMERICAL_'+name+'_STAGE_BEGIN\n','   call system_clock(profile_tick)\n   ! NUMERICAL_'+name+'_STAGE_BEGIN\n')
+  e=once(e,'   ! NUMERICAL_'+name+'_STAGE_END\n','   call profile_elapsed('+str(kind)+',profile_tick)\n   ! NUMERICAL_'+name+'_STAGE_END\n')
+ s=s[:start]+wrapper+e+s[end:]
+ start=s.index(' recursive subroutine trial_b2_shared_surface(');at=s.index('  y=b2_surface_result_t()\n',start)
+ s=s[:at]+'  call profile_event(1)\n'+s[at:]
+ s=once(s,'  do it=1,60\n','  do it=1,60\n   call profile_event(2)\n')
+ s=once(s,'    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n','    call profile_event(3)\n    xp=x;xm=x;xp(j)=xp(j)+1d-4;xm(j)=xm(j)-1d-4\n')
+ needle='     call evaluate_solver(r,xp,candidate,candidate_probe,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
  s=once(s,needle,'     call profile_event(4)\n'+needle)
  path.write_text(PROFILE+'\n'+s,newline='\n')
 

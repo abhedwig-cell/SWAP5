@@ -21,7 +21,7 @@ def patch_wet(path):
  p=Path(path);s=p.read_text()
  s=once(s,' implicit none\n',' use mod_b2_air_condensate_export,only:probe_b2_condensate_coordinate,b2_condensate_coordinate_probe_t,observe_b2_condensate_enthalpy_prepared\n implicit none\n')
  s=once(s,' public::prepare_operational_wet_context,valid_operational_wet_context\n',
-  WET_TYPE+' public::prepare_operational_wet_context,valid_operational_wet_context,probe_operational_wet_callback\n')
+  WET_TYPE+' public::prepare_operational_wet_context,valid_operational_wet_context,probe_operational_wet_callback,decode_operational_wet_probe_coordinate\n')
  a,b,args,body,decl=block(s,'trial_operational_wet_callback')
  signature=','.join(args)
  wrapper=' subroutine trial_operational_wet_callback('+signature+')\n'+decl+\
@@ -74,7 +74,8 @@ def patch_ground(path):
  p=Path(path);s=p.read_text()
  s=once(s,' implicit none\n',' use mod_b2_air_condensate_export,only:probe_b2_condensate_coordinate,b2_condensate_coordinate_probe_t,observe_b2_condensate_enthalpy_prepared\n implicit none\n')
  s=once(s,' public::prepare_operational_ground_context,valid_operational_ground_context\n',
-  GROUND_TYPE+' public::prepare_operational_ground_context,valid_operational_ground_context,probe_operational_ground_callback\n')
+  GROUND_TYPE+' public::prepare_operational_ground_context,valid_operational_ground_context,probe_operational_ground_callback, &\n'
+  '  decode_operational_ground_probe_coordinate,probe_operational_ground_air_coordinate\n')
  a,b,args,body,decl=block(s,'trial_operational_ground_callback')
  signature=','.join(args)
  wrapper=' subroutine trial_operational_ground_callback('+signature+')\n'+decl+\
@@ -112,7 +113,7 @@ def patch_ground(path):
  implementation=' subroutine operational_ground_callback_impl(context,coordinate,canopy_ready,canopy_liquid,canopy_ice, &\n'+\
   '  canopy_snow_ice,canopy_c,potential_vapor_mm,node_c,out,numerical_probe)\n'+body
  s=s[:a]+wrapper+probe+implementation+s[b:]
- s=once(s,'\nend module\n','\n'+WET_DECODER.replace('SCOPE','ground')+'\nend module\n')
+ s=once(s,'\nend module\n','\n'+WET_DECODER.replace('SCOPE','ground')+GROUND_AIR_PROXY+'\nend module\n')
  p.write_text(s,newline='\n')
 WET_TYPE=''' integer,parameter,public::OPERATIONAL_WET_NUMERICAL_CANDIDATE=390
  type,public::operational_wet_probe_t
@@ -184,4 +185,14 @@ GROUND_FINISH='''  if(present(numerical_probe))then
    numerical_probe%forcing=gf;numerical_probe%boesten_candidate=br%candidate_state
    numerical_probe%status=OPERATIONAL_GROUND_NUMERICAL_CANDIDATE;numerical_probe%numerical_available=.true.;return
   endif
+'''
+GROUND_AIR_PROXY=''' subroutine probe_operational_ground_air_coordinate(context,parameters,coordinate,probe)
+  type(operational_ground_context_t),intent(in)::context
+  type(b2_phase_pool_parameters_t),intent(in)::parameters
+  real(real64),intent(in)::coordinate
+  type(b2_condensate_coordinate_probe_t),intent(out)::probe
+  probe=b2_condensate_coordinate_probe_t()
+  if(.not.context%ready)return
+  call probe_b2_condensate_coordinate(parameters,context%material,coordinate,probe)
+ end subroutine
 '''
