@@ -33,8 +33,15 @@ def main():
    for n,raw in frozen.items():(build/n).write_bytes(raw)
    f=build/'mod_operational_b2_ground_callback.f90';s=f.read_text()
    old='real(total,real128)+gf%exfiltration,gf%infiltration)'
-   assert s.count(old)==1
-   if variant=='candidate':f.write_text(s.replace(old,'real(total,real128)+gf%exfiltration+real(max(0d0,-potential_vapor_mm),real128),gf%infiltration)'),newline='\n')
+   with_deposition='real(total,real128)+gf%exfiltration+real(max(0d0,-potential_vapor_mm),real128),gf%infiltration)'
+   reference_has_deposition=with_deposition in s
+   assert s.count(old)+s.count(with_deposition)==1
+   if variant=='candidate':
+    if not reference_has_deposition:s=s.replace(old,with_deposition)
+    anchor='   if(context%combined_pond)then\n    available_mass=remaining_b2_pool_mass('
+    assert s.count(anchor)==1
+    s=s.replace(anchor,'   if(context%combined_pond.and.potential_vapor_mm>=0)then\n    available_mass=remaining_b2_pool_mass(')
+    f.write_text(s,newline='\n')
    (build/'driver.f90').write_bytes(driver);exe=build/'provider.exe'
    command=['C:/msys64/ucrt64/bin/gfortran.exe','-'+opt,'-ffp-contract=off','-ffree-line-length-none','-fcheck=all',
     '-ffpe-trap=invalid,zero,overflow',*[str(build/f.name) for f in order],str(build/'driver.f90'),'-o',str(exe)]
@@ -44,11 +51,13 @@ def main():
    out=a.proof/(opt+'-'+variant);out.mkdir();cp=subprocess.run([str(exe)],cwd=out,env=env,capture_output=True,timeout=20)
    (out/'stdout.txt').write_bytes(cp.stdout);(out/'stderr.txt').write_bytes(cp.stderr)
    if cp.returncode:raise RuntimeError(cp.stderr.decode(errors='replace'))
-   raw=(out/'words.dat').read_bytes();v=struct.unpack('<25d',raw);data[opt,variant]=raw
+   raw=(out/'words.dat').read_bytes();v=struct.unpack('<30d',raw);data[opt,variant]=raw
    report['runs'][opt+'-'+variant]={'exe_sha256':sha(exe),'provider_source_sha256':sha(f),'stdout':cp.stdout.decode(),'words_sha256':sha(out/'words.dat')}
    assert v[20]==0
-   if variant=='candidate':assert v[0]==v[5]==v[10]==v[15]==1
-   else:assert v[0]==v[5]==v[15]==0
+   if variant=='candidate':assert v[0]==v[5]==v[10]==v[15]==v[25]==1
+   else:
+    assert v[25]==0,'old outgoing-capacity guard did not reproduce exact point deficit'
+    assert v[0]==v[5]==v[15]==int(reference_has_deposition)
   assert data[opt,'reference'][80:120]==data[opt,'candidate'][80:120],'positive evaporation path changed'
  assert data['O0','candidate']==data['O2','candidate'],'O0/O2 nonidentical provider output words'
  report.update(status='PASS',positive_vapor_reference_byteexact=True,O0_O2_candidate_byteexact=True)

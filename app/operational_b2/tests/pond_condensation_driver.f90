@@ -18,7 +18,7 @@ program pond_condensation_supply
  type(operational_ground_receipt_t)::r
  type(boesten_evaporation_parameters_t)::bp
  type(boesten_evaporation_state_t)::bs
- real(real64)::potential(5),withdrawal(5),skin(5),seconds(5),values(5)
+ real(real64)::potential(6),withdrawal(6),skin(6),seconds(6),values(5)
  integer::i,status,u
  p%phase%available=.true.;p%phase%owner='CONTROLLED_PROVIDER_ACTUAL_PORT_MAGNITUDES_NOT_FIELD_GO'
  p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=58
@@ -27,12 +27,12 @@ program pond_condensation_supply
  call initialize_empty_ground_pond(owner,p,repeat('a',64),1,0d0,0d0,0d0,status)
  call observe_ground_pond(owner,0d0,0d0,0d0,origin,projection,status)
  if(status/=GP_OK)error stop 'native authorized empty origin'
- potential=[-6.7951633756134283d-5,-3.9162094427317692d-5,.01d0,-1d-310,-1d-4]
- withdrawal=[6.7951633756134269d-5,3.9162094427317699d-5,.02d0,.5d-310,2d-4]
- skin=[2.0770784491146612d0,4.3523939309947819d0,5d0,17d0,2d0]
- seconds=[1014.9236352648586d0,863.99084609001557d0,900d0,900d0,900d0]
+ potential=[-6.7951633756134283d-5,-3.9162094427317692d-5,.01d0,-1d-310,-1d-4,-5.7045930697172630d-5]
+ withdrawal=[6.7951633756134269d-5,3.9162094427317699d-5,.02d0,.5d-310,2d-4,5.7045930697404886d-5]
+ skin=[2.0770784491146612d0,4.3523939309947819d0,5d0,17d0,2d0,2.0286154842488440d0]
+ seconds=[1014.9236352648586d0,863.99084609001557d0,900d0,900d0,900d0,555.22909420542419d0]
  open(newunit=u,file='words.dat',access='stream',form='unformatted',status='new')
- do i=1,5
+ do i=1,6
   f=b2_phase_pool_forcing_t();f%infiltration=withdrawal(i)
   if(i==3)then
    f%rain=.1d0;f%rain_c=5

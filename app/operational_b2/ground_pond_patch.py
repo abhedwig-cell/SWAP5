@@ -165,7 +165,7 @@ def patch_callback(path):
   '   if(context%pond_cm>BOESTEN_EVAP_PONDING_CLASSIFICATION_CM.and.temperature<0.and..not.context%combined_pond)then')
  body=once(body,'   capacity=context%base%water%liquid+context%base%water%ice+total\n',
  '''   capacity=context%base%water%liquid+context%base%water%ice+total
-   if(context%combined_pond)then
+   if(context%combined_pond.and.potential_vapor_mm>=0)then
     available_mass=remaining_b2_pool_mass(real(context%base%water%liquid,real128)+context%base%water%ice+ &
      real(total,real128)+gf%exfiltration+real(max(0d0,-potential_vapor_mm),real128),gf%infiltration)
     if(available_mass<0)return
