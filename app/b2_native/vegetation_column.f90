@@ -82,7 +82,7 @@ program b2_vegetation_column
  real(real64),parameter::cg=.001212d0,cw=4.18d0
  integer::air_export_flag,n,nforcing,nknots,unit,forcing_unit,ledger,profiles,status,ios,i,j,record,retries,statunit,parameter_unit
  integer(int64)::before
- logical::ok,restarting,phase_v2,phase_v3,phase_v4
+ logical::ok,restarting,phase_v2,phase_v3,phase_v4,phase_v5
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
  character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode,canopy_exchange_mode
@@ -312,7 +312,8 @@ program b2_vegetation_column
  open(newunit=unit,file=trim(phase_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'seasonal phase packet unavailable'
  read(unit,'(a)')magic
- phase_v4=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V4'
+ phase_v5=trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V5'
+ phase_v4=phase_v5.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V4'
  phase_v3=phase_v4.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V3'
  phase_v2=phase_v3.or.trim(magic)=='SWAP5_B2_SEASONAL_PHASE_V2'
  if(.not.phase_v2.and.trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V1')error stop 'seasonal phase schema'
@@ -347,6 +348,13 @@ program b2_vegetation_column
   if(air_export_flag==1.and.atmosphere%saturation_model/=2)error stop 'air condensate export requires equilibrium saturation'
   atmosphere%air_condensate_export=air_export_flag==1
  endif
+ if(phase_v5)then
+  if(.not.phase_v3.or.atmosphere%saturation_model/=2)error stop 'V5 surface phase domain requires explicit soil domain and MK2'
+  if(.not.all(ieee_is_finite([season%pool%phase%tmin,season%pool%phase%tmax])))error stop 'nonfinite V5 surface phase domain'
+  if(season%pool%phase%tmax<=50.or.season%pool%phase%tmax>58.or. &
+   season%pool%phase%tmax/=season%soil_phase_tmax_c)error stop 'V5 pool and soil upper bounds must agree in50..58C'
+ endif
+ season%extended_surface_phase_domain=phase_v5
  read(unit,*,iostat=ios)arg
  if(ios/=iostat_end)error stop 'extra seasonal phase words'
  close(unit);season%pool%phase%available=.true.;season%pool%phase%owner='EXPLICIT_SEASONAL_CASE_PACKET'
@@ -377,6 +385,12 @@ program b2_vegetation_column
   configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([atmosphere%saturation_model, &
    air_export_flag,atmosphere%dew_model],[0_int8])))
  endif
+ if(phase_v5)then
+  configuration_words='B2-VEGETATION-SURFACE-PHASE-DOMAIN-V5:ENABLED'
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer(configuration_words,[0_int8],len(configuration_words))))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([merge(1,0,season%extended_surface_phase_domain)],[0_int8])))
+  configuration_fingerprint=ieor(configuration_fingerprint,b2_crc64(transfer([season%pool%phase%tmin,season%pool%phase%tmax],[0_int8])))
+ endif
  ! B2 seasonal uses the native PW31 finite hard-cap instantaneous-overflow
  ! owner. Generic Point81 callers retain their default-false capability.
  ! Explicit physical composition: homogeneous capacity changes release actual
@@ -401,6 +415,13 @@ program b2_vegetation_column
  endif
  open(newunit=parameter_unit,file=trim(out)//'/thermal_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(thermal_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/surface_phase_domain_mode.txt',status='new',action='write')
+ if(phase_v5)then
+  write(parameter_unit,'(a)')'declared-V5-phase-bounds'
+ else
+  write(parameter_unit,'(a)')'source-50C'
+ endif
+ close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/surface_water_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')'PW31-instantaneous-free-liquid-overflow-Point81';close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/capacity_release_mode.txt',status='new',action='write')
