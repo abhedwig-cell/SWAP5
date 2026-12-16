@@ -1,0 +1,70 @@
+# Conditional two-temperature numerical step: design and actual counterexample
+
+Status: design only. No accepted route selects this step. The existing native
+canopy exchange certificate is a separate numerical control; it can remove
+unobservable raw-demand iteration at a microscopic store, but it does not
+authorize accepting a nonzero physical ground/canopy energy residual.
+
+The authentic original-January-seed Catmaize diagnostic contains a3150s trial
+after a450s accepted substep on May17. At outer158/159, actual bare skin/wet
+canopy temperatures change from [20.6259194,17.2763823] to
+[21.2233458,20.8945262]C. The corresponding physical [Rg,Rc] change from
+[93433,16757] to [-455181,-56343]J/m2. Actual ground vapor changes from
+.00954 to .20501mm, wet potential from -.00650 to +.10980mm. Ground liquid
+and ice are exactly zero in both trials. Potential/actual root quantities
+.00856723105/.00856708927mm give a ratio .99998345 in the latter trial.
+This witness does not support blaming discontinuous root stress. It also
+does not identify a Jacobian: hydraulic, donor, vapor and heat-conductivity
+auxiliaries changed between those outer evaluations.
+
+The negative raw data, source bytes, executable and independent refusal of the
+incomplete tail are preserved in SYMPHONICA commit b96a4ef. That incomplete
+execution must not become an admitted state or be repaired from CSV output.
+
+The proposed implementation first factors the EXISTING native outer body into
+one common conditional evaluator. It receives an explicit immutable auxiliary
+packet and numerical coordinates, and returns a local result bundle. It calls
+the existing actual shared atmosphere, signed canopy allocation, PW31/E13,
+Full Richards and E08/PG62 owners; it must not copy their constitutive formulas.
+The reference outer iteration uses that same evaluator, so extraction itself
+must prove word-identical native outputs and rejection status before any new
+step is selected.
+
+Initial scope is warm bare ground plus a nonempty liquid canopy. Coordinates
+are [physical bare skin temperature, native wet-canopy temperature] in Celsius.
+Qg/Qc are interval heats, not generic coordinates; shared-surface dry/fog
+enthalpy coordinates are different objects. Mixed-phase/empty/tiny-film
+transitions invalidate the numerical block rather than being assigned a heat
+capacity or water floor. Existing scalar fallback remains available.
+
+For one base and its two finite-difference evaluations, pin the SAME numerical
+H/theta view, conductivity, root/soil donor temperatures, lagged wet/dry/ground
+vapor, dry material and donor-node inputs. All native water/heat trials start
+from the SAME original accepted physical bases. Materialize Qg/Qc using each
+probe's actual native material receipts at its requested physical coordinates;
+do not freeze bookkeeping heat while changing the temperature coordinate.
+Any failure/domain/availability/phase change rejects that Jacobian. Prepared
+contexts are immutable request-local objects; mutable caches/hints belong in
+the probe-local bundle and cannot modify the chosen reference evaluation.
+
+The stateless public trial_b2_two_coordinate_step helper proposes a scaled
+2x2 Newton direction with a common trust/bound fraction. The caller evaluates
+true native residuals at every backtracking candidate and accepts only actual
+merit reduction within the same branch. An indefinite or nonsymmetric matrix
+is allowed. A failed/singular/no-motion proposal has no physical side effects.
+Only after choosing a numerical point may the outer caller advance its
+hydraulic, material, donor and conductivity auxiliaries.
+
+Publication still requires the original full outer, raw-candidate root endpoint,
+water/material, native phase and independent whole-enthalpy gates. Raw native
+Richards candidates own the accepted inventories. No averaged flux, mixed
+accepted stock or proxy residual may be published. Count every native probe
+and line-search call explicitly; a nested numerical loop must not hide work
+behind the old160 outer-work provenance.
+
+Required controls before selection: extraction word parity and failure parity;
+same-request frozen-auxiliary FD reproducibility; warm two-temperature cross
+coupling and branch-change refusal; independent accepted budgets; original
+raw-root endpoint; discarded-trial immutability; same-source O0/O2; and genuine
+original-seed May continuation with reference/candidate mode attestation.
+No numerical or physical implementation is claimed by this design note.
