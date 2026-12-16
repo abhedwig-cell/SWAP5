@@ -156,6 +156,8 @@ program ground_pond_contract
  if(abs(energy_error)>real(PE_ENERGY_LIMIT,real128))error stop 'capacity whole native energy'
  call commit_ground_pond(owner,snapshot,trial,after%native_pond_cm,old%ssnow_cm,old%slw_cm,projection,status)
  if(status/=GP_OK)error stop 'capacity atomic phase commit'
+ if(projection%native_alias_error_mm/=real(real(projection%native_pond_cm,real128)*10- &
+  real(projection%free_liquid_mm,real128),real64))error stop 'capacity converted view debt omitted'
  write(u)projection%free_liquid_mm,projection%total_ice_mm,projection%temperature_c,release%liquid_mm,release%enthalpy_out_j_m2
  print *, 'CAPACITY_ZERO_TIME',projection%free_liquid_mm,real(energy_error,real64)
  call initialize_empty_ground_pond(other,p,identity_b,1,0d0,0d0,0d0,status)

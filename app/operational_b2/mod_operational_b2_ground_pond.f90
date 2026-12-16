@@ -346,7 +346,16 @@ contains
   endif
   trial%structural_event=.true.;trial%native_match=.true.
   trial%ports%pond_end_cm=trial%projection%native_pond_cm
-  trial%source_error_mm=0;trial%projection_error_mm=0;status=GP_OK
+  trial%source_error_mm=0
+  ! The native view is the actual assigned cm word, including its conversion
+  ! roundoff. Record that debt even for a zero-time physical transaction.
+  trial%projection_error_mm=real(real(trial%ports%pond_end_cm,real128)*10- &
+   real(trial%projection%free_liquid_mm,real128),real64)
+  if(abs(trial%projection_error_mm)>PE_MASS_LIMIT)then
+   trial=ground_pond_trial_t();status=GP_PORTS;return
+  endif
+  trial%projection%native_alias_error_mm=trial%projection_error_mm
+  status=GP_OK
  end subroutine
 
  subroutine observe_ground_pond_trial(trial,phase,projection,phase_source_mm,native_match,status, &
