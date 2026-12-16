@@ -1,7 +1,7 @@
 # Authentic warm finite-pool coupling counterexample
 
-Status: read-only diagnosis and design. Current joint numerical selection is
-bare-ground only. No finite-pool solver change is implied by this record.
+Status: implementation contract checkpoint. The prior committed joint route is
+bare-ground only; the additive warm-liquid mode is being tested separately.
 
 Actual source: Catforest catalunya_3513_2088, original V4 closed inputs and the
 immutable135 executable8c1aeec7d191bd6fee0cd81a7b03c7437e0e5776445e71fec2486ffc7a7bd29e.
@@ -54,3 +54,20 @@ controls must precede selection. The final acceptance test is a NEW native
 image's original-seed chronology actually crossing October26; laboratory
 actual-atmosphere/stock packets must be labelled as such and cannot replace
 that gate or bypass a compiled-image checkpoint guard.
+
+Mode2 endpoint validation calls the existing native surface-pool owner using
+the SAME original ground base and CURRENT probe forcing/heat. It must produce
+a strictly warm, positive liquid stock with zero ice. This additional receipt
+is probe-local and cannot replace the ordinary interval's final ground object.
+The graph compares native phase-presence, phase source-in/out and face-flow
+support, phase transfers, snow tracer and runoff support, in addition to the
+existing atmospheric/root/top-boundary keys. No source or material amount is
+inferred from a small-stock threshold.
+
+The proposal returns an explicit numerical coordinate mode. Mode1 updates
+only next bare_t as before. Mode2 updates only next pool_temperature, selects
+temperature mode/zero ice fraction and clears its obsolete scalar secant
+history. Both update the next wet-canopy physical temperature. Every ordinary
+CURRENT native receipt, immutable base, work limit, raw-root endpoint proof
+and publication gate is retained. The next complete outer evaluation still
+owns physical acceptance; a validated probe is never an accepted interval.
