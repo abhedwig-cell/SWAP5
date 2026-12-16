@@ -858,14 +858,17 @@ contains
    valid=packet%joint_ground%candidate%water%temperature>0.and. &
     packet%joint_ground%candidate%water%liquid>0.and.packet%joint_ground%candidate%water%ice==0
   end subroutine
-  logical function same_joint_branch(a,b,reason,allow_dry_onset) result(same)
+  logical function same_joint_branch(a,b,reason,allow_dry_onset,allow_root_support_switch) result(same)
    type(b2_outer_packet_t),intent(in)::a,b
    integer,intent(out),optional::reason
    logical,intent(in),optional::allow_dry_onset
+   logical,intent(in),optional::allow_root_support_switch
    type(soil_water_top_boundary_result_t)::ta,tb
-   logical::dry_switch
+   logical::dry_switch,root_switch
    same=.false.
    dry_switch=.false.
+   root_switch=.false.
+   if(present(allow_root_support_switch))root_switch=allow_root_support_switch
    if(present(allow_dry_onset))dry_switch=allow_dry_onset
    if(dry_switch)dry_switch=b2_warm_liquid_dry_onset(a%surface,b%surface)
    if(present(reason))reason=1
@@ -919,9 +922,25 @@ contains
    if(present(reason))reason=11
    if((a%allocation%overflow_mm>0).neqv.(b%allocation%overflow_mm>0))return
    if(present(reason))reason=12
-   if((a%surface%potential_transpiration_mm>0).neqv.(b%surface%potential_transpiration_mm>0))return
+   ! Only a fully native LINE candidate may cross root-support zero events.
+   ! It still has the same frozen request/base/provider/donors; no sink is
+   ! edited or accepted here. FD and baseline callers retain the strict keys.
+   ! The caller must additionally lower the TRUE residual merit and returns
+   ! NEXT coordinates only; final RAW-root and whole-column gates still apply.
+   if(root_switch)then
+    if(.not.all(ieee_is_finite([a%surface%potential_transpiration_mm,b%surface%potential_transpiration_mm, &
+       a%surface%transpiration_mm,b%surface%transpiration_mm])))return
+    if(min(a%surface%potential_transpiration_mm,b%surface%potential_transpiration_mm, &
+       a%surface%transpiration_mm,b%surface%transpiration_mm)<0)return
+    if(any(.not.ieee_is_finite(a%sink)).or.any(.not.ieee_is_finite(b%sink)))return
+    if(any(a%sink<0).or.any(b%sink<0))return
+   else
+    if((a%surface%potential_transpiration_mm>0).neqv.(b%surface%potential_transpiration_mm>0))return
+   endif
    if(present(reason))reason=13
-   if(any((a%sink>0).neqv.(b%sink>0)))return
+   if(.not.root_switch)then
+    if(any((a%sink>0).neqv.(b%sink>0)))return
+   endif
    if(present(reason))reason=14
    if(any((a%heat%ice_theta>0).neqv.(b%heat%ice_theta>0)))return
    call a%top%evaluate(a%water%candidate_state%pressure_head(1),a%water%candidate_state%water_content(1), &
@@ -1117,7 +1136,7 @@ contains
     xp=x+alpha*proposal%delta
     call evaluate_joint_probe(input,xp,aggregate,trial,r,ok_probe)
     if(ok_probe)then
-     if(same_joint_branch(certified_used,trial,key_reason,parameters%numerical%joint_dry_onset))then
+     if(same_joint_branch(certified_used,trial,key_reason,parameters%numerical%joint_dry_onset,.true.))then
       if(maxval(abs(r))<(1-1d-4*alpha)*merit)then
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
