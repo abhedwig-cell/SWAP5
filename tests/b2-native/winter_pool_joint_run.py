@@ -27,7 +27,7 @@ def main():
         elif key in owned:
             overrides[key] = path.read_bytes()
     rows = {}
-    for fixture in ('joint-pool-warm', 'joint-pool-flow', 'joint-pool-cold'):
+    for fixture in ('joint-pool-warm', 'joint-pool-flow', 'joint-pool-partial', 'joint-pool-cold'):
         for mode in ('reference-surface-step', 'joint-surface'):
             args = ['900', fixture, 'cached-origin', 'reference-surface',
                     'previous-heat', 'relaxed-hydraulic', 'reference-capacity',
