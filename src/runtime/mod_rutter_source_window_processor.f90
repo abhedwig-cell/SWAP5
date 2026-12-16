@@ -6,7 +6,8 @@ module mod_rutter_source_window_processor
        prepare_interception_trial, accept_interception_trial, export_interception_restart, &
        restore_interception_restart
   use mod_rutter_interception_process, only: rutter_state_t, rutter_interval_input_t, &
-       rutter_interval_result_t, rutter_diagnostics_t, RUTTER_OK
+       rutter_interval_result_t, rutter_diagnostics_t, RUTTER_OK, &
+       RUTTER_WETNESS_LEGACY, RUTTER_WETNESS_LINEAR_STORAGE
   use mod_rutter_event_integrator, only: evaluate_rutter_forcing_interval
   implicit none
   private
@@ -17,6 +18,8 @@ module mod_rutter_source_window_processor
   integer, parameter, public :: RUTTER_WINDOW_ORDER = 3
   integer, parameter, public :: RUTTER_WINDOW_RESTART_SCHEMA = 2
 
+  integer, parameter, public :: RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA = 3
+
   type :: rutter_window_parameters_t
     logical :: bound = .false.
     real(real64) :: vegetation_cover_fraction = 0.0_real64
@@ -26,6 +29,7 @@ module mod_rutter_source_window_processor
     real(real64) :: potential_transpiration_wet_cm_per_day = 0.0_real64
     real(real64) :: surface_irrigation_cm_per_day = 0.0_real64
     logical :: surface_irrigation_is_intercepted = .true.
+    integer :: wetness_law = RUTTER_WETNESS_LEGACY
   end type rutter_window_parameters_t
 
   type, public :: rutter_source_state_t
@@ -243,6 +247,7 @@ contains
       return
     end if
     record%schema = RUTTER_WINDOW_RESTART_SCHEMA
+    if(state%parameters%wetness_law==RUTTER_WETNESS_LINEAR_STORAGE) record%schema=RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA
     record%canopy_storage_cm = state%canopy%canopy_storage_cm
     record%parameters = state%parameters
     status = RUTTER_WINDOW_OK
@@ -258,7 +263,14 @@ contains
     window = interception_source_window_t()
     state = rutter_source_state_t()
     status = RUTTER_WINDOW_INVALID
-    if(record%schema/=RUTTER_WINDOW_RESTART_SCHEMA)return
+    select case(record%schema)
+    case(RUTTER_WINDOW_RESTART_SCHEMA)
+      if(record%parameters%wetness_law/=RUTTER_WETNESS_LEGACY)return
+    case(RUTTER_WINDOW_LINEAR_STORAGE_SCHEMA)
+      if(record%parameters%wetness_law/=RUTTER_WETNESS_LINEAR_STORAGE)return
+    case default
+      return
+    end select
     if(.not.ieee_is_finite(record%canopy_storage_cm))return
     if(record%canopy_storage_cm<0.0_real64)return
     if(.not.all(ieee_is_finite([record%parameters%vegetation_cover_fraction, &
@@ -320,6 +332,7 @@ contains
     type(rutter_interval_input_t), intent(in) :: input
     type(rutter_window_parameters_t) :: parameters
     parameters%bound=.true.
+    parameters%wetness_law=input%wetness_law
     parameters%vegetation_cover_fraction=input%vegetation_cover_fraction
     parameters%canopy_storage_capacity_cm=input%canopy_storage_capacity_cm
     parameters%interception_evaporation_capacity_cm_per_day=input%interception_evaporation_capacity_cm_per_day
@@ -341,7 +354,8 @@ contains
     type(rutter_window_parameters_t), intent(in) :: left,right
     same_window_parameter_records=left%bound .eqv. right%bound
     if (.not. same_window_parameter_records .or. .not. left%bound) return
-    same_window_parameter_records=left%vegetation_cover_fraction == right%vegetation_cover_fraction .and. &
+    same_window_parameter_records=left%wetness_law == right%wetness_law .and. &
+      left%vegetation_cover_fraction == right%vegetation_cover_fraction .and. &
       left%canopy_storage_capacity_cm == right%canopy_storage_capacity_cm .and. &
       left%interception_evaporation_capacity_cm_per_day == right%interception_evaporation_capacity_cm_per_day .and. &
       left%potential_transpiration_dry_cm_per_day == right%potential_transpiration_dry_cm_per_day .and. &
