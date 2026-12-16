@@ -118,3 +118,20 @@ successes. A bounded30minute segment timeout is incomplete, never PASS. Native
 wall/CPU and actual work are reported separately; no regional speed guarantee
 follows from a unit controller or a diagnostic-only timing. The new options'
 full-app physics and restart gates are PENDING until actually executed.
+
+## Actual annual canopy exchange certification gate
+
+Selected after39d27249e43 native O0/O2 focused certificate and physical-negative
+controls: one fresh committed full-closure O2 build; original three-cell24hour
+EOF policy/attestation controls; then the original Catalunya maize cell from
+Jan1 through its actual May transition, with all four native checkpoint owners.
+Use explicit certified-exchange, retained-step and quiet-trace. Never import
+an older image checkpoint. The original accepted objects remain authoritative;
+fresh objects only certify native observable interfaces and both whole budgets.
+No process, budget, state or iteration tolerance changes. Native focused PASS
+does not imply this chronological gate passes. Bound each monthly segment at
+1800 seconds, retain incomplete raw tails, and report actual admitted support.
+This essential uncovered vegetation risk is selected by the user's full-run
+request. The existing immutable135-source seventeen-route execution continues
+independently; neither its results nor earlier full cells may be relabelled as
+the new recipe or as complete8479 coverage.
