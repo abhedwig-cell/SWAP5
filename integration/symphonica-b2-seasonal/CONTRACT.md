@@ -106,7 +106,7 @@ after every tiny accepted substep; its supported restart/control boundaries are
 whole forcing hours. Source-step remains default. Quiet-trace omits optional
 inner diagnostics while retaining every physical CSV and checkpoint; full-trace
 remains default. Neither option changes physical CRC or any solver/budget gate.
-See `tests/b2-native/FORCING_STEP_CONTROLLER.md` for the owning detailed contract.
+See `docs/science/B2_RETAINED_FORCING_STEP.md` for the owning detailed contract.
 
 Selected next expensive gates: one verified135-source O2 app image; same-image
 three original24hour full/quiet physical-file and four-checkpoint comparison;
