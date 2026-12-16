@@ -15,7 +15,7 @@ from source_identity import source_commit
 ROOT=Path(__file__).resolve().parents[2]
 H=lambda b:hashlib.sha256(b).hexdigest()
 SCHEMA='macro-v5-crop-season/1'
-HOST=CROP_HOST+tuple('app/hybrid_water/'+n for n in ('macro_season13.py','macro_season13_build.py'))
+HOST=CROP_HOST+tuple('app/hybrid_water/'+n for n in ('macro_season13.py','macro_season13_build.py','native_inventory.py'))
 
 def bound_source(root,row):
  keys(row,('path','sha256'));name=row['path']
