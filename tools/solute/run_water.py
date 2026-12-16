@@ -210,6 +210,8 @@ def main():
                         help='Explicit shared Task2 interface for the bounded original-project receipt profile')
     parser.add_argument('--reuse-record',type=Path,
                         help='Verified typed module build record; requires an explicit typed interface build')
+    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),
+                        help='Explicit original crop/root/heat owner rollback and native state policy')
     parser.add_argument('--experimental-solute-step-policy',choices=host_module.SOLUTE_STEP_POLICIES,
                         help='Explicit experimental chemical execution policy; no automatic fallback')
     parser.add_argument('--experimental-soil-table-policy',choices=host_module.SOIL_TABLE_POLICIES,
@@ -257,6 +259,8 @@ def main():
     experimental = args.experimental_project is not None
     if args.experimental_hydraulic_interface is not None and not (experimental and args.original_output):
         parser.error('--experimental-hydraulic-interface requires an explicit original-output project')
+    if args.private_state_policy is not None and not (experimental and args.original_output):
+        parser.error('--private-state-policy requires an explicit original-output project')
     if args.reuse_record is not None and (args.experimental_hydraulic_interface is None or args.build_bundle is not None):
         parser.error('--reuse-record requires a new explicit typed interface build')
     if args.original_output and not experimental:parser.error('--original-output requires --experimental-project')
@@ -364,6 +368,8 @@ def main():
         try:
             bundle=args.build_bundle.resolve()
             meta,case=validate_bundle(bundle,args.reference_work.resolve(),project)
+            if args.private_state_policy!=meta['identity'].get('private_process_state10',{}).get('policy'):
+                raise ValueError('Selected private process policy differs from build bundle')
             if (args.experimental_hydraulic_interface is not None and
                     meta['identity'].get('original_typed_interface',{}).get('interface')!=args.experimental_hydraulic_interface):
                 raise ValueError('Requested hydraulic interface differs from the verified build')
@@ -390,7 +396,8 @@ def main():
         output.mkdir(parents=True)
         donor,kernel,case,inputs,build_id=build(args.reference_work.resolve(),output,**profile,
             runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt,
-            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)
+            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record,
+            private_state_policy=args.private_state_policy)
         binding=checkpoint_identity(inputs,build_id,project=project,**profile)
     origin=None;receipt=None
     if args.restart is not None:

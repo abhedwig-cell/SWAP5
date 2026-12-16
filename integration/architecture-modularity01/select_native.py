@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 
 R = Path(__file__).resolve().parents[2]
-QUALIFIED = '867ed55bfacb5f29f8fe7719a492003e9d7148cc'
+QUALIFIED = '7b2c57d8371dfc7e81928f58015eb2fa50e91ffc'
 WORKFLOW = '.github/workflows/architecture-modularity01.yml'
 RECIPE = { 'integration/architecture-modularity01/' + name for name in
            ('run_probes.py', 'run_linked_probe.py', 'run_native_checks.py') }
@@ -14,7 +14,8 @@ SOURCE_DISPATCH_ONLY = {'tests/fci/verify_fsi35_macro_gated_successor.py'}
 # compile and execution closure. Their own original-provider public35/cold gates
 # remain mandatory; unchanged core CPP proof does not qualify that application.
 PUBLIC_APP_OWNERS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py',
-                   'app/hybrid_water/original_typed_build.py'}
+                   'app/hybrid_water/original_typed_build.py','app/hybrid_water/private_process_state10.py',
+                   'integration/architecture-modularity01/private_owner_probe10.f90'}
 
 
 def requires_native(changed, old_workflow, new_workflow):
@@ -37,9 +38,9 @@ def main():
 
     # The source guard runs immediately before selection and refuses unrelated
     # additions, altered prior workflows and all unqualified production changes.
-    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI06_QUALIFIED_RECEIPT.json'))
+    receipt = json.loads(git('show', 'HEAD:integration/architecture-modularity01/CI09_QUALIFIED_RECEIPT.json'))
     assert receipt['head'] == QUALIFIED
-    assert next(row for row in receipt['runs'] if row['id']==49566269357)['conclusion']=='success'
+    assert next(row for row in receipt['runs'] if row['id']==49600660483)['conclusion']=='success'
     native = [row for row in receipt['artifacts'] if row['path'].endswith(('O0_RAW.zip', 'O2_RAW.zip'))]
     assert len(native) == 2
     for row in native:

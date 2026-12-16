@@ -14,6 +14,8 @@ INTERFACE_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PUBLIC_BUILD_IMPLEMENTATION = 'd8ba8b769aaa32e5464083cbe703e09571fae150'
 PUBLIC_NEW_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PUBLIC09_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
+PRIVATE10_IMPLEMENTATION = '3ee442a26a04b5c9b78301de75981d56a8e705fc'
+PRIVATE10_NEW = {'app/hybrid_water/private_process_state10.py', '.github/workflows/architecture-private-process10.yml'}
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -141,6 +143,29 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    # Exact optional application inverse. Restore the admitted09 byte view
+    # before applying the existing09→05→BASE guards; no old owner is projected
+    # through changed source and no physical/native PASS follows from this.
+    private10=tree(PRIVATE10_IMPLEMENTATION)
+    inverse10=json.loads(read(PREFIX+'PRIVATE_BUILD_INVERSE10.json'))
+    assert inverse10['implementation']==PRIVATE10_IMPLEMENTATION
+    assert inverse10['base']=='afec0682814f98765be2829ad913b74d9bab4b30'
+    assert set(inverse10['files'])==PUBLIC_BUILD_PATHS
+    parent10=tree(inverse10['base']);now=dict(now);restored10={}
+    for path,proof in inverse10['files'].items():
+        body=read(path)
+        assert now.get(path)==private10[path]==entry(body),('Changed private-process dispatch',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        lines=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+            lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        restored10[path]=''.join(lines).encode()
+        assert entry(restored10[path])==parent10[path]
+        assert hashlib.sha256(restored10[path]).hexdigest()==proof['old_sha256']
+        now[path]=entry(restored10[path])
+    original_read=read
+    read=lambda p:restored10[p] if p in restored10 else original_read(p)
     before = tree(BASE)
     qualified = tree(IMPLEMENTATION)
     successor = tree(INTERFACE_IMPLEMENTATION)
@@ -188,6 +213,9 @@ def validate(now, read):
         else:
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
+        if path in PRIVATE10_NEW:
+            assert now[path]==private10[path]==entry(read(path)),('Changed private owner implementation',path)
+            continue
         if path in PUBLIC_NEW_PATHS:
             assert now[path]==public_new[path],('Changed normal typed build algorithm',path)
             continue

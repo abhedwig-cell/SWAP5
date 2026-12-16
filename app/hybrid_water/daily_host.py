@@ -142,7 +142,12 @@ def verify_source(distribution):
             raise ValueError(f"Unverified donor archive: {name}")
 
 
-def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None, typed_reuse_record=None):
+def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None, typed_reuse_record=None, private_state_policy=None):
+    if private_state_policy is not None:
+        from private_process_state10 import POLICY,require_project as require_private_project
+        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:
+            raise ValueError('Private process policy requires explicit nonmacro native application')
+        require_private_project(project)
     if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')
     if hydraulic_interface is not None:
         from original_typed_build import require_project as require_typed_original_project
@@ -190,7 +195,7 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
     require_ria_weather(project)
     from active_tillage43 import require_project as require_tillage
     require_tillage(project)
-    management_state = project.solute or bool(project.input_directory)
+    management_state = project.solute or bool(project.input_directory) or private_state_policy is not None
     if donor_opt not in ('O0','O2') or (donor_opt!='O2' and project.macro):
         raise ValueError('Generated-donor optimization requires explicit no-macro qualification')
     if ((not project.macro and any((trace_richards,shared_pond_transfer,refresh_macro_final)))
@@ -1049,6 +1054,11 @@ end module plant_interface""")
         patched=coefficient_stagnation_build(output,project,patched)
     from mean7_dispatch61 import apply_build as mean7_build
     patched=mean7_build(output,reference,project,patched)
+    private_process=None
+    if private_state_policy is not None:
+        from private_process_state10 import apply_build as private_build,native_adapter
+        private_process=private_build(output,donor_build/'swap-selected',patched)
+        native_adapter(output)
     typed_original=None;typed_objects=[]
     if hydraulic_interface is not None:
         from original_typed_build import prepare_application as prepare_typed_original
@@ -1078,6 +1088,7 @@ end module plant_interface""")
     if typed_original is not None:
         replacements['headcalc.o']=next(p for p in typed_objects if p.name.endswith('-headcalc.o'))
         typed_extra=[p for p in typed_objects if p!=replacements['headcalc.o']]
+    if private_process is not None:typed_extra.append(output/'private_process_state10.o')
     donor_objects = sorted(objects.glob("*.o"))
     ttutil_library = ttutil / "libttutil.a"
     subprocess.run(["gfortran", "-o", str(donor),
@@ -1170,6 +1181,9 @@ end module plant_interface""")
         "host": sha(Path(__file__)),
     }
     if typed_original is not None:build_identity['original_typed_interface']=typed_original
+    if private_process is not None:
+        build_identity['private_process_state10']=dict(policy=private_state_policy,schema=private_process['schema'],
+            generator_sha256=sha(APP/'private_process_state10.py'),inventory_sha256=sha(output/'PRIVATE_PROCESS_INVENTORY10.json'))
     if direct_kernel is not None:build_identity['direct_day_kernel']=direct_kernel
     from model7_capacity import metadata as model7_capacity_metadata
     model7_policy=model7_capacity_metadata(project)

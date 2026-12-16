@@ -17,6 +17,7 @@ def main():
     p.add_argument('--work', type=Path, required=True)
     p.add_argument('--name', default='BOUNDARY07_RAW')
     p.add_argument('--actor', action='append', type=Path)
+    p.add_argument('--prior-manifest',type=Path)
     a = p.parse_args()
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R).decode().strip()
     assert a.name.replace('_','').isalnum()
@@ -24,8 +25,15 @@ def main():
     assert not manifest.exists(), 'Never overwrite retained evidence'
     roots = a.actor or (sorted(a.work.glob('arch-mod07-bottom*-*-O*')) + [a.work/'arch-mod07-boundary-inputs', a.work/'arch-mod07-bottom7-causal'])
     members, objects, parts, actors = {}, {}, {}, {}
+    prior=None
+    if a.prior_manifest:
+        prior=json.loads(a.prior_manifest.read_text())
+        for part,meta in prior['parts'].items():
+            assert H((P/part).read_bytes())==meta['sha256'],('Changed retained prior archive',part)
     writer = None
     unique_bytes = duplicate_bytes = 0
+    reused_prior_bytes=0
+    new_part_count=0
 
     def close():
         nonlocal writer
@@ -35,16 +43,23 @@ def main():
             writer = None
 
     def add(name, body):
-        nonlocal writer, target, unique_bytes, duplicate_bytes
+        nonlocal writer, target, unique_bytes, duplicate_bytes,reused_prior_bytes,new_part_count
         assert name not in members
         digest = H(body)
         members[name] = {'sha256': digest, 'bytes': len(body)}
         if digest in objects:
             duplicate_bytes += len(body)
             return
+        if prior is not None and digest in prior['objects']:
+            location=prior['objects'][digest]
+            objects[digest]=location
+            parts[location['part']]=prior['parts'][location['part']]
+            reused_prior_bytes+=len(body)
+            return
         if writer is None or writer.fp.tell() >= 7*1024*1024:
             close()
-            target = P / (a.name+'_' + str(len(parts)+1).zfill(3) + '.zip')
+            new_part_count+=1
+            target = P / (a.name+'_' + str(new_part_count).zfill(3) + '.zip')
             assert not target.exists()
             writer = zipfile.ZipFile(target, 'x', zipfile.ZIP_DEFLATED)
         member = 'objects/' + digest
@@ -60,6 +75,10 @@ def main():
                 record = json.loads(f.read_text())
                 assert record['status'] != 'RUNNING', str(f)
                 records[f.relative_to(root).as_posix()] = record['status']
+            for f in root.rglob('REPORT.json'):
+                record = json.loads(f.read_text())
+                assert record.get('status') != 'RUNNING', str(f)
+                records[f.relative_to(root).as_posix()] = record.get('status','NO_MODEL_STATUS_CLAIM')
             actors[root.name] = {'path': str(root), 'actual_actor_statuses': records}
             for f in sorted(root.rglob('*')):
                 if f.is_file():
@@ -115,6 +134,9 @@ def main():
                       repeated_payload_bytes_stored_only_once=duplicate_bytes,
                       failed_actors_and_unaccepted_diagnostic_tangent_preserved=True,
                       diagnostic_copy_does_not_qualify_production=True)
+        if prior is not None:
+            result['retained_prior_manifest']={'path':a.prior_manifest.name,'sha256':H(a.prior_manifest.read_bytes()),
+                'source_actor':prior['source_actor'],'unique_prior_payload_bytes_referenced_not_duplicated':reused_prior_bytes}
         manifest.write_text(json.dumps(result, indent=2)+'\n')
         print(json.dumps({'logical_members':len(members),'objects':len(objects),
                           'parts':len(parts),'unique_bytes':unique_bytes,

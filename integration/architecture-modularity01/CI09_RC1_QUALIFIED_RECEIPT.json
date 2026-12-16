@@ -1,0 +1,41 @@
+{
+  "head": "7b2c57d8371dfc7e81928f58015eb2fa50e91ffc",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-free-drainage09",
+  "runs": [
+    {
+      "id": 49601042400,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49601042400",
+      "jobs": [
+        {
+          "id": 152744133592,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T17:20:49Z",
+          "completed_at": "2026-12-15T17:21:48Z"
+        },
+        {
+          "id": 152744134526,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T17:20:54Z",
+          "completed_at": "2026-12-15T17:22:10Z"
+        }
+      ],
+      "original_logs_sha256": "28573debd2a234ea1b075457ee30c7b2717be27d2752056ee413898334dd83f6"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI09_RC1_QUALIFIED_LOGS.zip",
+    "bytes": 41978,
+    "sha256": "03a840e750ba2ffa478608a36593c51fa30fbb28d95954f76ff2d228f8a14833"
+  }
+}

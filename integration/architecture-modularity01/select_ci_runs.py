@@ -9,6 +9,7 @@ import urllib.error
 P = Path(__file__).resolve().parent
 R = P.parents[1]
 SELECTED = {'ARCH-MOD01 explicit hydraulic isolation', 'F-CI canonical qualification',
+            'ARCH-MOD10 original crop root heat private state',
             'F-CI58P F-SI35 postimage reconciliation and preservation',
             'F-CI96 F-ROSS12 postimage preservation', 'Joint RC1 admission'}
 
@@ -18,10 +19,10 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
-    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124))
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'),default='codex/architecture-closure02')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09','codex/architecture-private-process10'),default='codex/architecture-closure02')
     p.add_argument('--owned-open-pr',type=int)
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
@@ -41,7 +42,10 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        if branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'):
+        if branch=='codex/architecture-private-process10':
+            assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
+            subprocess.run(['git','merge-base','--is-ancestor','afec0682814f98765be2829ad913b74d9bab4b30',a.head],cwd=R,check=True)
+        elif branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'):
             assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
             subprocess.run(['git','merge-base','--is-ancestor',('edb590270a9c8d87c6a7f3b6066d195a1efbcd0c' if branch=='codex/architecture-free-drainage09' else 'cd5544b51e4b03c7ac0023f90d066f8d79c259e2' if branch=='codex/architecture-public-boundaries07' else 'b29085df7edbdee01d220478856029b28379fbe5'),a.head],cwd=R,check=True)
         else:
@@ -53,14 +57,15 @@ def main():
         assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
-        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07'}[a.owned_pr]
+        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09'}[a.owned_pr]
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6',
                     2120:'60d3463644d612c13c8ef1b36803722af3658593',
                     2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea',
                     2123:'8ea879ac00336aa86c0a974bfa110f652af7e56d',
-                    2124:'1a94ddcd717dc0897b22ee0ebe3581fecfa55955'}[a.owned_pr]
+                    2124:'1a94ddcd717dc0897b22ee0ebe3581fecfa55955',
+                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc'}[a.owned_pr]
         assert ownership['merged'] and ownership['merge_commit_sha']==a.head
         assert ownership['base']['ref']=='integration/f-ci-canonical'
         assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
@@ -75,11 +80,24 @@ def main():
         assert ownership is not None and a.aggregate_pr is None
     inherited = set()
     if a.inherit_qualified_tree:
-        assert a.owned_pr in (2119,2120,2121,2123,2124) and ownership is not None
+        assert a.owned_pr in (2119,2120,2121,2123,2124,2125) and ownership is not None
         def git_tree(ref):
             return subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
         assert git_tree(a.head)==git_tree(ownership['head']['sha'])
-        if a.owned_pr==2124:
+        if a.owned_pr==2125:
+            qualified=json.loads((P/'CI09_QUALIFIED_RECEIPT.json').read_text())
+            assert qualified['head']==ownership['head']['sha']
+            for rid in (49600660483,49600660498,49600660972):
+                assert next(x for x in qualified['runs'] if x['id']==rid)['conclusion']=='success'
+            rc1=json.loads((P/'CI09_RC1_QUALIFIED_RECEIPT.json').read_text())
+            assert rc1['head']==ownership['head']['sha']
+            assert next(x for x in rc1['runs'] if x['id']==49601042400)['conclusion']=='success'
+            for artifact in qualified['artifacts']:
+                for name,report in artifact['reports'].items():
+                    if name.endswith('REPORT.json'):assert report['status']=='ALL_PASS'
+                    if name.endswith('NATIVE_CHECKS.json'):assert report['status']=='PASS'
+            receipt_name='CI09_QUALIFIED_RECEIPT.json'
+        elif a.owned_pr==2124:
             qualified=json.loads((P/'CI07_QUALIFIED_RECEIPT.json').read_text())
             assert qualified['head']==ownership['head']['sha']
             for rid in (49579277138,49579277262):
@@ -122,7 +140,7 @@ def main():
             receipt_name='CI04_QUALIFIED_RECEIPT.json' if a.owned_pr==2120 else 'CI03_QUALIFIED_RECEIPT.json'
         proof=json.loads((P/receipt_name).read_text())
         assert proof['head']==('867ed55bfacb5f29f8fe7719a492003e9d7148cc' if a.owned_pr in (2123,2124) else '60d3463644d612c13c8ef1b36803722af3658593' if a.owned_pr==2121 else ownership['head']['sha'])
-        for rid in ((49566269357,49566268877) if a.owned_pr in (2123,2124) else (49539601442,49539601392) if a.owned_pr in (2120,2121) else (49535654917,49535654994)):
+        for rid in ((49600660483,49600660972) if a.owned_pr==2125 else (49566269357,49566268877) if a.owned_pr in (2123,2124) else (49539601442,49539601392) if a.owned_pr in (2120,2121) else (49535654917,49535654994)):
             assert next(x for x in proof['runs'] if x['id']==rid)['conclusion']=='success'
         inherited={'ARCH-MOD01 explicit hydraulic isolation','F-CI58P F-SI35 postimage reconciliation and preservation'}
     query = 'actions/runs?head_sha=' + a.head + '&event='+a.event+'&per_page=100'

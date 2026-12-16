@@ -1,4 +1,18 @@
-# Current active unit: ARCH-MOD06, 15 December 2026
+# Current active unit: ARCH-MOD10, 16 December 2026
+
+Read PRIVATE_PROCESS_STATUS10.json, PRIVATE_PROCESS_COVERAGE10.md,
+PRIVATE_PROCESS_QUALIFICATION10.json and RECOVERY10.md first. Canonical baseline
+is afec0682814f98765be2829ad913b74d9bab4b30 (PR2125). Final defined-storage crop,
+root and numerical/analytic heat actors pass locally O0/O2, including all21 heaps,
+real refused transaction, immediate retry, repeated cold and harvest/gap/new crop.
+Independent Ubuntu run49760246421 passes. Exact-head PR gates and canonical
+admission are still separate requirements. No release or tag is authorized.
+
+The text below is historical recovery, not current admission authority.
+
+---
+
+# Historical active unit: ARCH-MOD06, 15 December 2026
 
 Canonical remains b29085df7edbdee01d220478856029b28379fbe5 (PR2121).
 Branch codex/architecture-private-owner06, same registered checkout and task.
