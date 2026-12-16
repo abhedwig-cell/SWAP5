@@ -25,7 +25,9 @@ def main():
     parser.add_argument('build', type=Path)
     parser.add_argument('failed_case', type=Path)
     parser.add_argument('new_output', type=Path)
+    parser.add_argument('--host-timeout-seconds', type=int, default=600)
     args = parser.parse_args()
+    assert args.host_timeout_seconds > 0
     build = json.loads((args.build / 'BUILD_OPERATIONAL.json').read_text())
     prior = json.loads((args.failed_case / 'run_receipt.json').read_text())
     assert build['status'] == 'BUILT' and prior['status'] == 'GENUINE_NATIVE_FAILURE'
@@ -44,6 +46,7 @@ def main():
                   script_sha256=sha(Path(__file__)), original_case=str(args.failed_case),
                   executable_sha256=sha(exe), prior_receipt_sha256=sha(args.failed_case / 'run_receipt.json'),
                   input_sha256=names, expected_refusal_clock=refusal_clock(args.failed_case / 'stdout.txt'))
+    report['host_timeout_seconds'] = args.host_timeout_seconds
     def save():
         target = args.new_output / 'TRACE_RECEIPT.json'
         partial = target.with_suffix('.partial')
@@ -58,7 +61,7 @@ def main():
         report.update(status='RUNNING', pid=process.pid)
         save()
         try:
-            process.wait(timeout=600)
+            process.wait(timeout=args.host_timeout_seconds)
             timed_out = False
         except subprocess.TimeoutExpired:
             process.kill()
