@@ -422,10 +422,14 @@ COUPLED_WRAPPER = '''
   type(operational_ground_closure_info_t)::info,scalar_info
   type(operational_canopy_closure_info_t)::wet_info
   real(real64)::coordinate,t,chi,hc,mass_error,energy_error,ground_error,ground_energy,tolerance,wet_q,scalar_drain
-  integer::status
-  logical::ok
+  integer::status,trace_status
+  character(8)::trace_value
+  logical::ok,trace_shared
   y=b2_surface_result_t();ground=b2_phase_pool_result_t();canopy=b2_phase_canopy_result_t()
   available=.false.;drain_to_soil_mm=0;info=operational_ground_closure_info_t()
+  trace_value=''
+  call get_environment_variable('SWAP_OPERATIONAL_TRACE',trace_value,status=trace_status)
+  trace_shared=trace_status==0.and.trim(trace_value)=='1'
   if(present(information))information=info
   if(.not.r%caloric_mode.or..not.r%caloric_inputs_available)return
   if(.not.allocated(r%root_donor_c))return
@@ -473,7 +477,11 @@ COUPLED_WRAPPER = '''
   if(present(previous_surface))then
    ! Caller-owned numerical coordinates only. The public helper rebuilds all
    ! operators and retains the original complete native fallback on failure.
-   call trial_b2_shared_surface_from_previous(request,previous_surface,surface,diagnostics_unit=6)
+   if(trace_shared)then
+    call trial_b2_shared_surface_from_previous(request,previous_surface,surface,diagnostics_unit=6)
+   else
+    call trial_b2_shared_surface_from_previous(request,previous_surface,surface)
+   endif
   else
    call trial_b2_shared_surface(request,surface)
   endif
@@ -490,8 +498,13 @@ COUPLED_WRAPPER = '''
     scalar_canopy,scalar_drain,ok,incoming,scalar_info)
    write(6,*)'OPERATIONAL_SCALAR_SEED available status evaluations physical_T node_q; CURRENT callback recertification required'
    write(6,*)ok,scalar_info%status,scalar_info%evaluations,scalar_seed%temperature,scalar_seed%node_q
-   if(ok.and.scalar_seed%produced) &
-    call trial_b2_shared_surface_from_previous(request,scalar_seed,surface,diagnostics_unit=6)
+   if(ok.and.scalar_seed%produced)then
+    if(trace_shared)then
+     call trial_b2_shared_surface_from_previous(request,scalar_seed,surface,diagnostics_unit=6)
+    else
+     call trial_b2_shared_surface_from_previous(request,scalar_seed,surface)
+    endif
+   endif
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
