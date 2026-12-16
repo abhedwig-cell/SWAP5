@@ -1,6 +1,8 @@
 # Conditional two-temperature numerical step: design and actual counterexample
 
-Status: design only. No accepted route selects this step. The existing native
+Status: experimental opt-in numerical kernel; actual May continuation remains
+a separate required test. Earlier checkpoints below record design/extraction
+scope at their original source identities. The existing native
 canopy exchange certificate is a separate numerical control; it can remove
 unobservable raw-demand iteration at a microscopic store, but it does not
 authorize accepting a nonzero physical ground/canopy energy residual.
@@ -109,3 +111,37 @@ refused by the first source guard; they were not treated as a physics failure
 or silently incorporated into this parity test. Final packet receipts are
 outer_extraction_1797389842851738800.json / _1797389909782500300.json.
 No finite-difference probe or joint proposal is selected at this checkpoint.
+
+Implemented candidate36e5182b0b2: numerical joint_surface_step defaults false.
+It copies the immutable pre-evaluation packet only when selected, repeats the
+same coordinate and requires exact current native receipt reproduction before
+forming two finite-difference columns. Native phase, surface supply/overflow,
+root activity, dry/fog graph and soil-ice presence changes invalidate a column
+or backtracking candidate. Native top-boundary regime/route is observed again
+at the raw water candidate. Every temperature probe starts from the SAME
+pre-evaluation packet and separate summary/event. Failed probes cannot update
+the original packet, secant/history, receipts or accepted inventory.
+
+The pure numerical2x2 helper proposes a common ray/trust-bounded step. True
+native residual merit selects only NEXT temperature guesses; all original
+CURRENT objects remain. Any interval that has used a proposal additionally
+requires the original1e-8mm fresh raw-water/current-heat root endpoint check,
+even if hydraulic relaxation was never active. All native probe calls,
+including failed ones, count against64 and contribute to CPU/solver-work
+counters; the original160 outer iterations and physical budgets remain.
+
+O0/O2 compile the same81 source byteimages with the retained original
+dependencies explicitly pinned. The positive reference/joint controls produce
+identical scientific stdout words across optimization levels (CPU excluded).
+Reference15outer versus joint8outer,3proposals/12nativeprobes/3exact baseline
+checks; actual fresh root defect5.075800891e-14mm. Independent accepted water
+-3.688479091e-12mm and caloric residual-.0002331412652J/m2. Discarded repeats
+reproduce native raw heads, heat/surface temperatures, canopy mass and work.
+The genuine frozen-root physical negative still refuses at160 with0probes.
+Its debug exfiltration zero has O0−0/O2+0; full negative TRACE word identity is
+not claimed. Defaultfalse all eight old scientific stdout/return-code controls
+remain word exact against their pre-extraction executable at EACH optimization
+level. Receipts joint_surface_1797390308764257000.json /
+_1797390413263395800.json and outer_extraction_1797390227143828700.json /
+_1797390448929636700.json retain commands, full outputs and actual bytehashes.
+This mechanism proof does not establish completion of authentic May17.
