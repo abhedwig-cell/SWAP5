@@ -771,6 +771,31 @@ contains
     if(present(thermal_material))conductivity_guess=conductivity_next
     guess=water%candidate_state;ar%root_donor_c=heat%temperature_c;cycle
    endif
+   if(present(diagnostics_unit))then
+    if(it>=153)then
+     ! Read-only failed/final-outer witness, including finite pool regimes.
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_PHASE_POINT',it,bare_ground,bare_t,ground_t,canopy_t, &
+      pool_temperature,pool_fraction,qg,qc,rg,rc,error
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_VAPOR',it,evg,surface%soil_mm,ew,surface%canopy_potential_vapor_mm, &
+      dry_demand,surface%dry_potential_vapor_mm,node_donor_c,surface%temperature(4)
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_GROUND_INPUT',it,gf%rain,gf%snow,gf%rain_c,gf%snow_c, &
+      gf%material_liquid_in,gf%material_ice_in,gf%material_liquid_c,gf%material_ice_c, &
+      gf%vapor_export,gf%vapor_donor_c,gf%infiltration,gf%exfiltration,gf%soil_donor_c,gf%heat_j_m2
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_STORES',it,canopy_work%water%liquid,canopy_work%water%ice, &
+      canopy%phase%candidate%water%liquid,canopy%phase%candidate%water%ice,canopy%phase%candidate%water%temperature, &
+      ground%candidate%water%liquid,ground%candidate%water%ice,ground%candidate%water%temperature, &
+      available%candidate%water%liquid,available%candidate%water%ice,available%candidate%water%temperature
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_ROOT_TOTAL',it,surface%potential_transpiration_mm,surface%transpiration_mm, &
+      old_root,root_weight,result%root_hydraulic_relaxation_active
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_ROOT_SINK',it,sink
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_GUESS_H',it,guess%pressure_head
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_RAW_H',it,water%candidate_state%pressure_head
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_GUESS_THETA',it,guess%water_content
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_RAW_THETA',it,water%candidate_state%water_content
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_USED_DONOR_T',it,ar%root_donor_c
+     write(diagnostics_unit,*)'SEASONAL_COUPLED_CURRENT_HEAT_T',it,heat%temperature_c
+    endif
+   endif
    if(error<outer_limit.and.abs(evg-surface%soil_mm)<parameters%numerical%vapor_interface_mm.and. &
     abs(ew-surface%canopy_potential_vapor_mm)<parameters%numerical%vapor_interface_mm.and.old_root<1d-8 &
     .and.abs(dry_liquid-surface%dry_condensate_liquid_mm)<parameters%numerical%vapor_interface_mm &
