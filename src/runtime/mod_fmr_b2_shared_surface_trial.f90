@@ -1,0 +1,315 @@
+! Experimental B2 shared air/surface trial. No state publication or solver ownership.
+! Native units: water cm/day, time day; energy W/m2, temperature C, pressure kPa.
+module mod_fmr_b2_shared_surface_trial
+ use iso_fortran_env, only: real64
+ use ieee_arithmetic, only: ieee_is_finite
+ use mod_rutter_interception_process
+ use mod_rutter_source_window_processor
+ use mod_interception_source_window_runtime
+ use mod_restricted_surface_evaporation
+ use mod_root_water_uptake_process
+ use mod_process_hydraulic_view
+ use mod_soil_water_solver_contract, only: soil_water_physical_state_t
+ use mod_surface_evaporation_capacity_contract
+ implicit none
+ private
+ real(real64),parameter :: cp=1004.67d0,rd=287.05d0,g=9.81d0,kappa=.4d0,sigma=5.670374419d-8, &
+   conv=8640d0,lvref=2.45d6,virt=.609133d0
+ integer,parameter,public :: B2_SHARED_OK=0,B2_SHARED_INVALID=1,B2_SHARED_NO_ROOT=2,B2_SHARED_UNSUPPORTED=3
+ type,public :: b2_surface_forcing_t
+   real(real64) :: t=0,q=0,p=0,ps=0,wind=0,z=0,h=0,d=0,z0m=0,z0h=0,blh=0
+   real(real64) :: sw=0,lw=0,fs=0,fl=0,ac=.15d0,asoil=.15d0,ec=.98d0,es=.98d0
+   real(real64) :: rb=0,rf=0,rstom=0,soil_t=0,soil_conductance=0
+   ! Explicit mean heat flux into other vegetation storage from a coupled trial.
+   real(real64) :: vegetation_storage_flux=0
+ end type
+ type,public :: b2_surface_result_t
+   integer :: status=B2_SHARED_INVALID,iterations=0
+   real(real64) :: wet_t=0,dry_t=0,soil_t=0,node_t=0,node_q=0,zeta=0,ra=0
+   real(real64) :: rn=0,h_up=0,le_up=0,ground_heat=0,vegetation_storage_flux=0
+   real(real64) :: le_wet=0,le_dry=0,le_soil=0,energy_residual=0,vapour_residual=0
+   real(real64) :: soil_potential=0,soil_empirical=0,soil_hydraulic=0,soil_actual=0
+   real(real64) :: transpiration_potential=0,transpiration_actual=0,interception_actual=0
+   real(real64) :: wet_reference_dry_t=0,wet_reference_soil_t=0,soil_reference_residual=0,dry_reference_residual=0
+   real(real64) :: max_equation_residual=0
+   type(rutter_interval_result_t) :: canopy
+   type(rutter_source_trial_t) :: canopy_trial
+   type(boesten_evaporation_result_t) :: boesten
+   type(root_water_uptake_flux_result_t) :: root
+ end type
+ public :: solve_b2_surface_trial
+contains
+ pure real(real64) function qsat(t,p)
+   real(real64),intent(in)::t,p
+   real(real64)::e
+   e=.6108d0*exp(17.27d0*t/(t+237.3d0))
+   qsat=.622d0*e/(p-.378d0*e)
+ end function
+ pure real(real64) function latent(t)
+   real(real64),intent(in)::t
+   latent=2501000d0-2361d0*t
+ end function
+ pure subroutine psi(z,pm,ph)
+   real(real64),intent(in)::z
+   real(real64),intent(out)::pm,ph
+   real(real64)::x,c
+   if(z<0)then
+     x=(1-16*z)**.25d0
+     pm=2*log((1+x)/2)+log((1+x*x)/2)-2*atan(x)+acos(-1d0)/2
+     ph=2*log((1+x*x)/2)
+   else
+     c=-(2d0/3)*(z-5d0/.35d0)*exp(-.35d0*z)-(2d0/3)*5d0/.35d0
+     pm=-z+c
+     ph=1-(1+2*z/3)**1.5d0+c
+   end if
+ end subroutine
+ pure subroutine radiation(f,tw,td,ts,wet,rn,rw,rdry,rs)
+   type(b2_surface_forcing_t),intent(in)::f
+   real(real64),intent(in)::tw,td,ts,wet
+   real(real64),intent(out)::rn,rw,rdry,rs
+   real(real64)::r,t,a,ds,us,sc,ss,su,bw,bd,bs,bc,dl,ul,lu
+   r=f%fs*f%ac;t=1-f%fs;a=f%fs*(1-f%ac)
+   ds=t*f%sw/(1-r*f%asoil);us=f%asoil*ds
+   sc=a*(f%sw+us);ss=(1-f%asoil)*ds;su=r*f%sw+t*us
+   bw=sigma*(tw+273.15d0)**4;bd=sigma*(td+273.15d0)**4;bs=sigma*(ts+273.15d0)**4
+   bc=wet*bw+(1-wet)*bd
+   r=f%fl*(1-f%ec);t=1-f%fl;a=f%fl*f%ec
+   dl=(t*f%lw+r*f%es*bs+a*bc)/(1-r*(1-f%es))
+   ul=f%es*bs+(1-f%es)*dl
+   rw=sc+a*(f%lw+ul-2*bw);rdry=sc+a*(f%lw+ul-2*bd);rs=ss+f%es*(dl-bs)
+   lu=r*f%lw+t*ul+a*bc
+   rn=f%sw-su+f%lw-lu
+ end subroutine
+ pure logical function valid_x(x)
+   real(real64),intent(in)::x(6)
+   valid_x=all(ieee_is_finite(x)).and.all(x(1:4)>-35d0).and.all(x(1:4)<65d0).and. &
+       x(5)>0d0.and.x(5)<60d0.and.abs(x(6))<1d0
+ end function
+ subroutine solve_b2_surface_trial(f,window,accepted_canopy,endpoint,canopy_template,boesten_params,accepted_boesten, &
+      hydraulic,capacity_provider,root_params,root_template,result)
+   type(b2_surface_forcing_t),intent(in)::f
+   type(interception_source_window_t),intent(in)::window
+   type(rutter_source_state_t),intent(in)::accepted_canopy
+   real(real64),intent(in)::endpoint
+   type(rutter_interval_input_t),intent(in)::canopy_template
+   type(boesten_evaporation_parameters_t),intent(in)::boesten_params
+   type(boesten_evaporation_state_t),intent(in)::accepted_boesten
+   type(soil_water_physical_state_t),intent(in)::hydraulic
+   class(surface_evaporation_capacity_provider_t),intent(in)::capacity_provider
+   type(root_water_uptake_parameters_t),intent(in)::root_params
+   type(root_water_uptake_request_t),intent(in)::root_template
+   type(b2_surface_result_t),intent(out)::result
+   type(process_hydraulic_view_t)::view
+   type(surface_evaporation_capacity_result_t)::capacity
+   type(b2_surface_result_t)::r,rt
+   real(real64)::x(6),y(6),res(6),res2(6),jac(6,6),delta(6),eps,fac,err,ta,rho,dt
+   integer::i,j,n,b,nstart
+   logical::ok,good,solved
+   result=b2_surface_result_t()
+   if(.not.all(ieee_is_finite([f%t,f%q,f%p,f%ps,f%wind,f%z,f%h,f%d,f%z0m,f%z0h,f%blh, &
+     f%sw,f%lw,f%fs,f%fl,f%ac,f%asoil,f%ec,f%es,f%rb,f%rf,f%rstom,f%soil_t,f%soil_conductance,f%vegetation_storage_flux])))return
+   if(f%t<=-35.or.f%t>=50.or.f%q<=0.or.f%q>=.06.or.f%p<=40.or.f%ps<f%p.or.f%ps>120.or.f%wind<=0)return
+   if(f%h<=0.or.f%d<0.or.f%d>=f%h.or.f%z<5*f%h.or.f%z>.1d0*f%blh.or. &
+      min(f%z0m,f%z0h)<=0.or.f%z-f%d<=max(f%z0m,f%z0h))return
+   if(min(f%rb,f%rf)<=0.or.f%rstom<0.or.f%soil_conductance<=0.or.f%sw<0.or.f%lw<0.or. &
+      min(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)<0.or.max(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)>=1)return
+   if(canopy_template%wetness_law/=RUTTER_WETNESS_LINEAR_STORAGE)return
+   if(canopy_template%surface_irrigation_cm_per_day/=0.or.hydraulic%ponding_depth>1d-10.or.f%soil_t<=0)then
+      result%status=B2_SHARED_UNSUPPORTED;return
+   end if
+   dt=endpoint-accepted_canopy%accepted_until()
+   if(.not.ieee_is_finite(dt).or.dt<=0)return
+   call build_process_hydraulic_view(hydraulic,view,ok)
+   if(.not.ok)return
+   call capacity_provider%evaluate(hydraulic,capacity)
+   if(capacity%status/=SURFACE_EVAP_CAPACITY_AVAILABLE.or..not.ieee_is_finite(capacity%evaporation_capacity))return
+   if(capacity%evaporation_capacity<0)return
+   ta=(f%t+273.15d0)*(f%ps/f%p)**(rd/cp)-273.15d0
+   rho=f%p*1000/(rd*(f%t+273.15d0)*(1+virt*f%q))
+   solved=.false.
+   ! Multiple initial guesses as a recovery policy, not proof of root uniqueness.
+   do nstart=1,3
+     x=[ta+4d0*(nstart-2),ta+4d0*(nstart-2),f%soil_t,ta,1000*f%q,0d0]
+     do i=1,60
+       call evaluate(x,res,r,ok)
+       if(.not.ok)exit
+       err=maxval(abs(res))
+       if(err<1d-5)then
+         solved=.true.;exit
+       end if
+       good=.true.
+       do j=1,6
+         y=x;eps=1d-5*max(1d0,abs(x(j)));y(j)=x(j)+eps
+         call evaluate(y,res2,rt,ok)
+         if(.not.ok)then
+           y(j)=x(j)-eps;eps=-eps
+           call evaluate(y,res2,rt,ok)
+         end if
+         if(.not.ok)then
+           good=.false.;exit
+         end if
+         jac(:,j)=(res2-res)/eps
+       end do
+       if(.not.good)exit
+       call linear_solve(jac,-res,delta,ok)
+       if(.not.ok)exit
+       fac=1
+       good=.false.
+       do b=1,24
+         y=x+fac*delta
+         call evaluate(y,res2,rt,ok)
+         if(ok)then
+           if(maxval(abs(res2))<err)then
+             good=.true.;exit
+           end if
+         end if
+         fac=fac/2
+       end do
+       if(.not.good)exit
+       x=y
+     end do
+     if(solved)exit
+   end do
+   if(.not.solved)then
+     result%status=B2_SHARED_NO_ROOT;return
+   end if
+   ! Condensation, ice and supersaturation have no qualified native water route.
+   if(minval(x(1:4))<=0.or.x(5)/1000>qsat(x(4),f%ps)+1d-9.or. &
+      abs(x(6))>=.9999d0.or.qsat(x(1),f%ps)<x(5)/1000-1d-9.or. &
+      qsat(x(2),f%ps)<x(5)/1000-1d-9.or.qsat(x(3),f%ps)<x(5)/1000-1d-9)then
+     result%status=B2_SHARED_UNSUPPORTED;return
+   end if
+   r%status=B2_SHARED_OK;r%iterations=i;r%max_equation_residual=maxval(abs(res))
+   result=r
+ contains
+   subroutine evaluate(xx,rr,a,valid)
+     real(real64),intent(in)::xx(6)
+     real(real64),intent(out)::rr(6)
+     type(b2_surface_result_t),intent(out)::a
+     logical,intent(out)::valid
+     real(real64)::tw,td,ts,tn,qn,zeta,ze,pm,ph,pm0,ph0,fm,fh,ri,ra,ha,ea,tv,tvn
+     real(real64)::rw,rdry,rs,rn,hw,hd,hs,ew,ed,ee,wet,dry,wd,sd,gheat,tref,eref,lo,hi
+     real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s
+     type(rutter_interval_input_t)::ct
+     type(rutter_diagnostics_t)::cd
+     type(boesten_evaporation_forcing_t)::bf
+     type(root_water_uptake_request_t)::rq
+     type(root_water_uptake_diagnostics_t)::rootdiag
+     integer::status,l,which
+     valid=.false.;a=b2_surface_result_t();rr=huge(1d0)
+     if(.not.valid_x(xx))return
+     tw=xx(1);td=xx(2);ts=xx(3);tn=xx(4);qn=xx(5)/1000;zeta=xx(6)
+     ze=f%z-f%d
+     call psi(zeta,pm,ph);call psi(zeta*f%z0m/ze,pm0,ph0)
+     fm=log(ze/f%z0m)-pm+pm0
+     call psi(zeta*f%z0h/ze,pm0,ph0)
+     fh=log(ze/f%z0h)-ph+ph0
+     if(min(fm,fh)<=0)return
+     ra=fm*fh/(kappa*kappa*f%wind)
+     ha=rho*cp*(tn-ta)/ra;ea=rho*(qn-f%q)/ra
+     tv=(ta+273.15d0)*(1+virt*f%q);tvn=(tn+273.15d0)*(1+virt*qn)
+     ri=g*ze*(tv-tvn)/(tv*f%wind*f%wind)
+     hw=rho*cp*(tw-tn)/f%rb;hd=rho*cp*(td-tn)/f%rb;hs=rho*cp*(ts-tn)/f%rf
+     ew=max(0d0,rho*(qsat(tw,f%ps)-qn)/f%rb)
+     ct=canopy_template
+     ct%interception_evaporation_capacity_cm_per_day=ew*conv
+     ct%potential_transpiration_dry_cm_per_day=0;ct%potential_transpiration_wet_cm_per_day=0
+     call prepare_rutter_source_trial(window,accepted_canopy,endpoint,ct,a%canopy,a%canopy_trial,cd,status, &
+        dynamic_energy_demand=.true.)
+     if(status/=RUTTER_WINDOW_OK)return
+     wet=a%canopy%wet_canopy_fraction;dry=1-wet
+     ! Conditional unstressed dry canopy and saturated soil references, each
+     ! at the common node and current other surface temperatures.
+     do which=1,2
+       lo=-35d0;hi=65d0
+       call reference_residual(lo,tw,td,ts,tn,qn,wet,which,rlo,eref)
+       call reference_residual(hi,tw,td,ts,tn,qn,wet,which,rhi,eref)
+       if(rlo<0.or.rhi>0)return
+       do l=1,45
+         tref=(lo+hi)/2
+         call reference_residual(tref,tw,td,ts,tn,qn,wet,which,rm,eref)
+         if(rm>0)then
+           lo=tref
+         else
+           hi=tref
+         end if
+       end do
+       if(which==1)then
+         a%wet_reference_dry_t=tref;a%dry_reference_residual=rm
+         wd=max(0d0,eref)*conv
+       else
+         a%wet_reference_soil_t=tref;a%soil_reference_residual=rm
+         sd=max(0d0,eref)*conv
+       end if
+     end do
+     ct%potential_transpiration_dry_cm_per_day=wd
+     call prepare_rutter_source_trial(window,accepted_canopy,endpoint,ct,a%canopy,a%canopy_trial,cd,status, &
+        dynamic_energy_demand=.true.)
+     if(status/=RUTTER_WINDOW_OK)return
+     rq=root_template;rq%potential_transpiration=a%canopy%potential_transpiration_cm_per_day
+     call evaluate_macro_feddes_drought_uptake(root_params,view,rq,a%root,rootdiag)
+     if(rootdiag%status/=ROOT_UPTAKE_OK)return
+     a%transpiration_potential=rq%potential_transpiration;a%transpiration_actual=a%root%actual_uptake_total
+     bf%potential_bare_soil_evaporation=sd;bf%wetting_rate=a%canopy%net_rain_cm_per_day
+     call evaluate_boesten_evaporation_reduction(boesten_params,accepted_boesten,bf,dt,a%boesten)
+     if(a%boesten%status/=BOESTEN_EVAP_AVAILABLE)return
+     a%soil_potential=sd;a%soil_empirical=a%boesten%empirical_bare_soil_evaporation_demand
+     a%soil_hydraulic=capacity%evaporation_capacity
+     ee=max(0d0,min(rho*(qsat(ts,f%ps)-qn)/f%rf,a%soil_empirical/conv,a%soil_hydraulic/conv))
+     a%soil_actual=ee*conv
+     a%interception_actual=a%canopy%reservoir_outflow_cm_per_day
+     ed=wd/conv
+     if(dry>1d-10)ed=a%transpiration_actual/(dry*conv)
+     ! Demand is computed from the conditional unstressed surface; actual
+     ! transpiration is the root sink, not a second Penman demand.
+     call radiation(f,tw,td,ts,wet,rn,rw,rdry,rs)
+     gheat=f%soil_conductance*(ts-f%soil_t)
+     a%le_wet=latent(tw)*a%interception_actual/conv
+     a%le_dry=latent(td)*a%transpiration_actual/conv
+     a%le_soil=latent(ts)*ee
+     a%h_up=ha;a%rn=rn;a%ground_heat=gheat;a%vegetation_storage_flux=f%vegetation_storage_flux
+     a%le_up=a%le_wet+a%le_dry+a%le_soil
+     a%energy_residual=rn-ha-a%le_up-gheat-f%vegetation_storage_flux
+     a%vapour_residual=(a%interception_actual+a%transpiration_actual+a%soil_actual)/conv-ea
+     rr=[rw-hw-latent(tw)*ew,rdry-hd-latent(td)*ed,rs-hs-a%le_soil-gheat, &
+       wet*hw+dry*hd+hs-f%vegetation_storage_flux-ha,a%vapour_residual*lvref,100*(zeta-ri*fm*fm/fh)]
+     a%wet_t=tw;a%dry_t=td;a%soil_t=ts;a%node_t=tn;a%node_q=qn;a%zeta=zeta;a%ra=ra
+     valid=all(ieee_is_finite(rr))
+   end subroutine
+   subroutine reference_residual(t,tw,td,ts,tn,qn,wet,which,resid,e)
+     real(real64),intent(in)::t,tw,td,ts,tn,qn,wet
+     integer,intent(in)::which
+     real(real64),intent(out)::resid,e
+     real(real64)::rn,rw,rdry,rs
+     if(which==1)then
+       call radiation(f,tw,t,ts,wet,rn,rw,rdry,rs)
+       e=rho*(qsat(t,f%ps)-qn)/(f%rb+f%rstom)
+       resid=rdry-rho*cp*(t-tn)/f%rb-latent(t)*e
+     else
+       call radiation(f,tw,td,t,wet,rn,rw,rdry,rs)
+       e=rho*(qsat(t,f%ps)-qn)/f%rf
+       resid=rs-rho*cp*(t-tn)/f%rf-latent(t)*e-f%soil_conductance*(t-f%soil_t)
+     end if
+   end subroutine
+ end subroutine
+ subroutine linear_solve(a,b,x,ok)
+   real(real64),intent(in)::a(6,6),b(6)
+   real(real64),intent(out)::x(6)
+   logical,intent(out)::ok
+   real(real64)::m(6,7),row(7),fac
+   integer::i,j,p
+   m(:,1:6)=a;m(:,7)=b;x=0;ok=.false.
+   do i=1,6
+     p=i-1+maxloc(abs(m(i:6,i)),dim=1)
+     if(abs(m(p,i))<1d-12)return
+     row=m(i,:);m(i,:)=m(p,:);m(p,:)=row
+     do j=i+1,6
+       fac=m(j,i)/m(i,i);m(j,i:7)=m(j,i:7)-fac*m(i,i:7)
+     end do
+   end do
+   do i=6,1,-1
+     x(i)=(m(i,7)-dot_product(m(i,i+1:6),x(i+1:6)))/m(i,i)
+   end do
+   ok=all(ieee_is_finite(x))
+ end subroutine
+end module
