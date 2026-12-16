@@ -274,6 +274,39 @@ program seasonal_probe
   winter%surface%water%liquid=0;winter%surface%water%ice=20
   winter%surface%water%temperature=-2;winter%surface%snow_ice=20
  endif
+ if(trim(arg)=='dry-onset-native')then
+  ! Actual May-hour meteorology/PFT scalars; explicitly laboratory4-node
+  ! soil and macro roots, not an annual-crop restart or field reconstruction.
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
+  canopy0%water%liquid=.0028417592484258226d0;canopy0%water%temperature=16.627894801562668d0
+  r%base_state%pressure_head=-100
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  winter%liquid_theta=r%base_state%water_content;winter%ice_theta=0
+  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
+  heat_base%temperature0=23d0
+  atmosphere%air_c=21.394961215924866d0;atmosphere%air_q=.0055906856432557106d0
+  atmosphere%pressure_pa=97984.7265625d0;atmosphere%air_density=1.156d0
+  atmosphere%sw_down=.39527777777777778d0;atmosphere%lw_down=351.49274305555554d0
+  atmosphere%rain_mm=.3d0*seconds/3600;atmosphere%rain_temperature_c=atmosphere%air_c
+  atmosphere%lai=.17683619416429922d0;atmosphere%cover=.078938832111231094d0
+  atmosphere%canopy_capacity_mm=.006189266795750473d0;atmosphere%stomatal=1390
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  atmosphere%dynamic_transfer=.true.
+  atmosphere%transfer_parameters%height_m=.10127999835544171d0
+  atmosphere%transfer_parameters%source_height_m=.079976798701d0
+  atmosphere%transfer_parameters%reference_height_m=31.737721582591782d0
+  atmosphere%transfer_parameters%wind_m_s=1.2165872559627462d0
+  atmosphere%transfer_parameters%lai=atmosphere%lai;atmosphere%transfer_parameters%leaf_width_m=.05d0
+  atmosphere%transfer_parameters%blh_m=448.8828125d0
+  atmosphere%transfer_parameters%bonan_ground_and_beta=.true.
+  atmosphere%transfer_parameters%ground_air_layer_reference_m=.05d0
+  call get_command_argument(11,cache_arg);delta=1.5d0
+  if(len_trim(cache_arg)>0)read(cache_arg,*)delta
+  heat_base%contact(1)=delta*seconds/1d4
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  season%numerical%initial_canopy_guess_available=.true.
+  season%numerical%initial_canopy_guess_c=atmosphere%air_c
+ endif
  if(trim(arg)=='pre-supply-recovery')then
   r%base_state%pressure_head=0
   call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
@@ -323,6 +356,14 @@ program seasonal_probe
  if(trim(exchange_arg)=='certified-exchange')season%numerical%certify_canopy_exchange=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  saved_request=r
+ if(trim(arg)=='dry-onset-native')then
+  season%numerical%joint_surface_step=.true.;season%numerical%joint_dry_onset=.false.
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,zero_seed)
+  print *,'DRY_ONSET_REFERENCE',zero_seed%produced,zero_seed%status,zero_seed%iterations, &
+   zero_seed%joint_surface_branch_rejections,zero_seed%joint_surface_dry_onset_proposals
+  season%numerical%joint_dry_onset=.true.
+ endif
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
@@ -343,6 +384,10 @@ program seasonal_probe
   result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
   result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='dry-onset-native')then
+  print *,'DRY_ONSET_NATIVE_PROPOSALS',result%joint_surface_dry_onset_proposals
+  if(result%joint_surface_dry_onset_proposals<1)error stop 'native onset transition unexercised'
+ endif
  if(trim(arg)=='empty-ground-owner')then
   if(result%empty_ground_handbacks/=1)error stop 'empty owner handback unexercised'
   season%numerical%initial_ground_pool_owner=.false.

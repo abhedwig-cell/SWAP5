@@ -28,3 +28,11 @@ true is gated by joint_surface_step, which remains defaultfalse. Record actual
 cross-onset proposals separately. No condensation/sign/mass tolerance or
 physical law is changed. New-source native positive/negative controls and a
 fresh chronological May crossing are independent required gates.
+
+The focused numerical initial_canopy_guess_available defaultsfalse; its finite
+bounded Celsius hint affects only the initial temperature-mode coordinate.
+It never changes physical canopy T0 or any inventory; native PW31 computes
+the required trial heat from the original base. The laboratory onset test
+uses the actual air temperature as this numerical guess. Mixed-phase initial
+coordinates ignore the hint. This is a predictor control, not a crop-state
+reconstruction, physical initial-temperature adjustment or restart field.
