@@ -42,6 +42,7 @@ contains
   write(name,'(a,i0,a)')'witness-day-',window,'.bin'
   call keep_file('macro.bin',trim(name))
   write(*,*)'PVT11_ANNUAL_NATIVE',window
+  flush(6)
  end if
  if(window==1827)close(observation_unit)
  end subroutine

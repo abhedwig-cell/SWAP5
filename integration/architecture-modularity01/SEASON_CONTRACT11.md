@@ -42,3 +42,13 @@ continuations, and a continuous full original native reference with read-only
 seasonal witnesses. Exact daily physical/thermal/crop and complete native state
 comparison binds the annual chain to that continuous reference. Do not claim
 that the uncompleted whole1827 CLI meets its20s performance envelope.
+
+The native reference is also identified by actual request scope. O2 continuous
+1827-day native reference passed16.62s. O0 whole1827 native observations were
+censored at20s, retained as failures, including the typed binary observation
+attempt. No whole-request O0 speed claim follows. Select five complete annual
+caller windows on one original warm worker, each independently capped at20s;
+keep its actual process and all physical memory continuous across annual calls.
+Compare every daily crop/root/temperature value, water receipt and annual native
+endpoint against actual annual cold chains. This changes neither original day
+requests nor physics and does not relabel a whole1827 CLI/native cost failure.

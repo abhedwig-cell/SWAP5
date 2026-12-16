@@ -10,6 +10,7 @@ import subprocess
 import struct
 import sys
 import time
+import threading
 import traceback
 
 R=Path(__file__).resolve().parents[2]
@@ -22,6 +23,7 @@ def main():
     p.add_argument('--first',type=int,default=0)
     p.add_argument('--last',type=int,default=1827)
     p.add_argument('--origin',type=Path)
+    p.add_argument('--annual-warm',action='store_true',help='Five bounded annual requests on one continuous warm worker; no whole1827 speed claim')
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
@@ -30,7 +32,7 @@ def main():
     project=load(a.case,original_output=True);meta,_=validate_bundle(a.bundle,a.provider,project)
     assert 0<=a.first<a.last<=1827 and (a.first==0)==(a.origin is None)
     report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
-                BUILD_sha256=H(a.bundle/'BUILD.json'),first=a.first,last=a.last,events=[],scope='Unchanged original worker physics over declared interval; no second public water solve or whole1827 CLI speed claim')
+                BUILD_sha256=H(a.bundle/'BUILD.json'),first=a.first,last=a.last,annual_warm=a.annual_warm,events=[],scope='Unchanged original worker physics over declared interval; no second public water solve or whole1827 CLI speed claim')
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     def command(label,argv):
         q=subprocess.run(list(map(str,argv)),cwd=out,capture_output=True,timeout=60)
@@ -67,9 +69,44 @@ def main():
         text=''.join(f'{d} {project.start_clock+d if d in cuts else -1}\n' for d in range(a.first+1,a.last+1))+'0 -1\n'
         (out/'stdin.txt').write_text(text);tick=time.monotonic()
         with (out/'native.stdout').open('wb') as stdout,(out/'native.stderr').open('wb') as stderr:
-            q=subprocess.run([str(executable)],cwd=run,input=text.encode(),stdout=stdout,stderr=stderr,timeout=20)
-        report.update(native_returncode=q.returncode,native_seconds=time.monotonic()-tick,executable_sha256=H(executable));save()
-        assert q.returncode==100,q.returncode
+            if not a.annual_warm:
+                q=subprocess.run([str(executable)],cwd=run,input=text.encode(),stdout=stdout,stderr=stderr,timeout=20)
+                code=q.returncode
+            else:
+                assert a.first==0 and a.last==1827
+                # The original worker API accepts day requests. Keep its actual
+                # state warm across five complete annual caller windows. Each
+                # window includes its readback and remains capped at20s.
+                process=subprocess.Popen([str(executable)],cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=stderr)
+                report['warm_annual_requests']=[];previous=0
+                try:
+                    for end in sorted(cuts):
+                        started=time.monotonic();expired=threading.Event()
+                        def stop():expired.set();process.kill()
+                        timer=threading.Timer(20,stop);timer.start()
+                        try:
+                            payload=''.join(f'{d} {project.start_clock+d if d==end else -1}\n' for d in range(previous+1,end+1))
+                            process.stdin.write(payload.encode());process.stdin.flush();observed=False
+                            for line in process.stdout:
+                                stdout.write(line)
+                                words=line.split()
+                                if words[:1]==[b'PVT11_ANNUAL_NATIVE'] and int(words[1])==end:observed=True;break
+                            if not observed or expired.is_set():raise RuntimeError(('Annual native request did not complete',previous,end))
+                            if end==1827:
+                                process.stdin.write(b'0 -1\n');process.stdin.flush()
+                                for line in process.stdout:stdout.write(line)
+                                process.wait(timeout=max(0.01,20-(time.monotonic()-started)))
+                            seconds=time.monotonic()-started
+                            assert seconds<20
+                            report['warm_annual_requests'].append(dict(first=previous,last=end,seconds=seconds,worker_pid=process.pid))
+                            save();previous=end
+                        finally:timer.cancel()
+                    code=process.returncode
+                finally:
+                    if process.poll() is None:process.kill()
+                    process.wait(timeout=5)
+        report.update(native_returncode=code,native_seconds=time.monotonic()-tick,executable_sha256=H(executable));save()
+        assert code==100,code
         body=(run/'season-observations.bin').read_bytes();nodes=struct.unpack_from('<i',body)[0]
         assert nodes==project.nodes and sys.byteorder=='little'
         grid=list(struct.unpack_from('<'+str(nodes)+'d',body,4));offset=4+8*nodes
