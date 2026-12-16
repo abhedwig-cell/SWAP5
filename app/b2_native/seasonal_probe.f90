@@ -235,7 +235,7 @@ program seasonal_probe
   season%pool%phase%tmax=58
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
- if(trim(arg)=='joint-warm')then
+ if(trim(arg)=='joint-warm'.or.(trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')then
   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
   canopy0%water%liquid=.05d0;canopy0%water%temperature=15
   atmosphere%canopy_capacity_mm=.2d0;heat_base%temperature0=15
@@ -243,6 +243,23 @@ program seasonal_probe
   atmosphere%rain_mm=0;atmosphere%rain_temperature_c=20
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
+ if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')then
+  winter%surface%water%liquid=1;winter%surface%water%temperature=15
+  canopy0%water%liquid=.2d0
+  atmosphere%rain_mm=1.1d0*seconds/3600d0
+  atmosphere%rain_temperature_c=15
+  atmosphere%sw_down=.4d0;atmosphere%lw_down=351
+ endif
+ if(trim(arg)=='joint-pool-warm')then
+  r%base_state%pressure_head=0
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  winter%liquid_theta=r%base_state%water_content
+  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
+ endif
+ if(trim(arg)=='joint-pool-cold')then
+  winter%surface%water%liquid=0;winter%surface%water%ice=20
+  winter%surface%water%temperature=-2;winter%surface%snow_ice=20
  endif
  if(trim(arg)=='pre-supply-recovery')then
   r%base_state%pressure_head=0
@@ -342,8 +359,8 @@ program seasonal_probe
   if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent pre-supply budget'
   print *,'INDEPENDENT_PRE_SUPPLY',mass,stock-external,result%ground_pre_supply_retries
  endif
- if(trim(arg)=='joint-warm')then
-  if(season%numerical%joint_surface_step)then
+ if(trim(arg)=='joint-warm'.or.(trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')then
+  if(season%numerical%joint_surface_step.and.trim(arg)/='joint-pool-cold')then
    if(result%joint_surface_proposals<=0.or.result%joint_surface_isolation_checks<=0)error stop 'joint proposal unexercised'
    if(result%joint_surface_native_evaluations>64)error stop 'joint native work exceeded'
   endif
@@ -351,16 +368,36 @@ program seasonal_probe
    result%ground%candidate%water%liquid+result%canopy%phase%candidate%water%liquid-canopy0%water%liquid+ &
    result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
    result%surface%transpiration_mm-result%water%bottom_flux*step*10
+  if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')mass=mass+result%ground%candidate%water%ice- &
+   winter%surface%water%liquid-winter%surface%water%ice-atmosphere%rain_mm+result%ground%runoff
   stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
    .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
    (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*heat_base%temperature0)) &
    +4180*(result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature- &
     canopy0%water%liquid*canopy0%water%temperature)
+  if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')stock=stock+4180*(result%ground%candidate%water%liquid* &
+   result%ground%candidate%water%temperature-winter%surface%water%liquid*winter%surface%water%temperature)+ &
+   result%ground%candidate%water%ice*(-333580d0+2100*result%ground%candidate%water%temperature)- &
+   winter%surface%water%ice*(-333580d0+2100*winter%surface%water%temperature)
   external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
    result%surface%condensate_air_w_m2)*seconds+result%gas_external_j_m2- &
    result%bottom_conduction_j_m2-result%bottom_liquid_j_m2
+  if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow').or.trim(arg)=='joint-pool-cold')external=external+4180*atmosphere%rain_mm*atmosphere%rain_temperature_c- &
+   result%runoff_enthalpy_j_m2
   if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent joint budget'
   print *,'INDEPENDENT_JOINT_WARM',mass,stock-external
+  if((trim(arg)=='joint-pool-warm'.or.trim(arg)=='joint-pool-flow'))then
+   if(result%ground%candidate%water%liquid<=0.or.result%ground%candidate%water%ice/=0)error stop 'warm pool endpoint missing'
+   if(season%numerical%joint_surface_step.and.result%joint_surface_pool_checks<=0)error stop 'native pool check unexercised'
+   if(result%joint_surface_pool_checks>128)error stop 'native pool work exceeded'
+   print *,'INDEPENDENT_JOINT_POOL',mass,stock-external,result%joint_surface_pool_checks, &
+    result%ground%candidate%water%liquid,result%ground%candidate%water%temperature
+  endif
+  if(trim(arg)=='joint-pool-cold')then
+   if(result%ground%candidate%water%ice<=0)error stop 'cold pool control lost ice'
+   if(result%joint_surface_proposals/=0.or.result%joint_surface_pool_checks/=0)error stop 'cold phase admitted warm proposal'
+   print *,'INDEPENDENT_JOINT_COLD_POOL',mass,stock-external,result%ground%candidate%water%ice
+  endif
  endif
  if(trim(arg)=='hot-domain')then
   if(result%surface%temperature(3)<=50.or.result%surface%temperature(3)>58)error stop 'hot native skin outside declared interval'
@@ -551,6 +588,9 @@ program seasonal_probe
   if(result%canopy%phase%candidate%water%liquid/=again%canopy%phase%candidate%water%liquid)error stop 'joint repeated canopy'
   if(result%joint_surface_native_evaluations/=again%joint_surface_native_evaluations)error stop 'joint repeated work'
   if(result%root_endpoint_error_mm/=again%root_endpoint_error_mm)error stop 'joint repeated endpoint'
+  if(result%joint_surface_pool_checks/=again%joint_surface_pool_checks)error stop 'joint repeated pool work'
+  if(result%ground%candidate%water%liquid/=again%ground%candidate%water%liquid)error stop 'joint repeated ground'
+  if(result%ground%candidate%water%temperature/=again%ground%candidate%water%temperature)error stop 'joint repeated ground T'
  endif
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
  if(trim(arg)=='hot-domain')then

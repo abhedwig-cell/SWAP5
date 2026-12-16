@@ -91,6 +91,7 @@ module mod_b2_seasonal_coupled_interval
   real(real64)::canopy_exchange_fresh_enthalpy_residual_j_m2=0
   integer::joint_surface_attempts=0,joint_surface_proposals=0,joint_surface_native_evaluations=0
   integer::joint_surface_isolation_checks=0,joint_surface_last_reason=0
+  integer::joint_surface_pool_checks=0
   integer::joint_surface_native_rejections=0,joint_surface_shared_reason7_rejections=0
   integer::joint_surface_branch_rejections=0,joint_surface_merit_rejections=0,joint_surface_baseline_rejections=0
   integer::joint_surface_probe_limit_hits=0,joint_surface_last_failed_native_status=0
@@ -113,7 +114,7 @@ module mod_b2_seasonal_coupled_interval
   type(b2_phase_pool_forcing_t)::gf,cf
   type(b2_canopy_interval_result_t)::allocation
   type(soil_water_top_boundary_result_t)::cap_top
-  type(b2_phase_pool_result_t)::available
+  type(b2_phase_pool_result_t)::available,joint_ground
   type(b2_phase_canopy_result_t)::canopy
   type(b2_phase_coordinate_t)::canopy_coordinate
   type(b2_ground_heat_probe_t)::heat
@@ -193,7 +194,7 @@ contains
    qlo,qhi,oldqc,oldrc,rc,can_step,dq,dr,nextqc,oldqg,oldrg,rg,nextqg,oldbare_t,oldbare_r,nextbare_t,effective_rf,canopy_probe_c, &
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
-  integer::n,it,st,i,rooted,outer_action
+  integer::n,it,st,i,rooted,outer_action,joint_mode
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
   logical::joint_available
@@ -415,10 +416,10 @@ contains
    if(outer_action==1)return
    if(outer_action==2)cycle
    call observe_native_outer(outer,newqg,newqc,rg,rc,bare_residual)
-   joint_available=.false.
+   joint_available=.false.;joint_mode=0
    if(parameters%numerical%joint_surface_step.and.it>=4.and.max(abs(rg),abs(rc))>outer_limit &
     .and.result%joint_surface_native_evaluations<64) &
-    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available)
+    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode)
    nextqc=qc
    if(ar%canopy_capacity_mm>0)then
     effective_rb=ar%rb
@@ -632,7 +633,12 @@ contains
    if(joint_available)then
     ! Proposal only: every CURRENT native receipt and publication gate stays.
     ! The NEXT outer recomputes all owners after its auxiliary updates.
-    bare_t=joint_next(1);oldbare_t=bare_t;oldbare_r=0
+    if(joint_mode==1)then
+     bare_t=joint_next(1);oldbare_t=bare_t;oldbare_r=0
+    else if(joint_mode==2)then
+     pool_temperature=joint_next(1);pool_temperature_mode=.true.;pool_fraction=0
+     pool_secant_ready=.false.;ground_secant_ready=.false.
+    endif
     canopy_coordinate%temperature=joint_next(2);canopy_coordinate%temperature_mode=.true.
     canopy_coordinate%ice_fraction=0;canopy_coordinate%secant_ready=.false.
    endif
@@ -744,17 +750,42 @@ contains
   end subroutine
   logical function warm_joint_packet(packet) result(eligible)
    type(b2_outer_packet_t),intent(in)::packet
-   eligible=.false.
-   if(.not.packet%bare_ground.or..not.packet%canopy_coordinate%temperature_mode)return
+   eligible=joint_packet_mode(packet)>0
+  end function
+  integer function joint_packet_mode(packet) result(mode)
+   type(b2_outer_packet_t),intent(in)::packet
+   mode=0
+   if(.not.packet%canopy_coordinate%temperature_mode)return
    if(.not.packet%surface%produced.or..not.packet%heat%produced.or..not.packet%canopy%produced)return
    if(packet%water%status/=SW_SOLVE_CONVERGED)return
-   if(packet%available%candidate%water%liquid/=0.or.packet%available%candidate%water%ice/=0)return
-   if(packet%water%candidate_state%ponding_depth>1d-10)return
-   if(min(packet%bare_t,packet%canopy_coordinate%temperature,packet%canopy_t)<=0)return
+   if(min(packet%canopy_coordinate%temperature,packet%canopy_t)<=0)return
    if(packet%canopy%phase%candidate%water%liquid<=0.or.packet%canopy%phase%candidate%water%ice/=0)return
    if(packet%surface%mean_wet_fraction<=0)return
-   eligible=.true.
+   if(packet%bare_ground)then
+    if(packet%available%candidate%water%liquid/=0.or.packet%available%candidate%water%ice/=0)return
+    if(packet%water%candidate_state%ponding_depth>1d-10.or.packet%bare_t<=0)return
+    mode=1
+   else
+    if(.not.packet%pool_temperature_mode.or.min(packet%pool_temperature,packet%ground_t)<=0)return
+    if(packet%available%candidate%water%liquid<=0.or.packet%available%candidate%water%ice/=0)return
+    mode=2
+   endif
   end function
+  subroutine validate_joint_pool(packet,aggregate,valid)
+   type(b2_outer_packet_t),intent(inout)::packet
+   type(b2_seasonal_result_t),intent(inout)::aggregate
+   logical,intent(out)::valid
+   valid=.true.
+   if(joint_packet_mode(packet)/=2)return
+   ! Additional native endpoint receipt is local to this numerical probe.
+   ! The ordinary CURRENT/final ground object remains the physical authority.
+   aggregate%joint_surface_pool_checks=aggregate%joint_surface_pool_checks+1
+   call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,packet%gf,packet%joint_ground)
+   valid=packet%joint_ground%produced
+   if(.not.valid)return
+   valid=packet%joint_ground%candidate%water%temperature>0.and. &
+    packet%joint_ground%candidate%water%liquid>0.and.packet%joint_ground%candidate%water%ice==0
+  end subroutine
   logical function same_joint_branch(a,b,reason) result(same)
    type(b2_outer_packet_t),intent(in)::a,b
    integer,intent(out),optional::reason
@@ -762,6 +793,31 @@ contains
    same=.false.
    if(present(reason))reason=1
    if(.not.warm_joint_packet(a).or..not.warm_joint_packet(b))return
+   if(present(reason))reason=18
+   if(joint_packet_mode(a)/=joint_packet_mode(b))return
+   if(joint_packet_mode(a)==2)then
+    if(present(reason))reason=19
+    if(.not.a%joint_ground%produced.or..not.b%joint_ground%produced)return
+    if(present(reason))reason=20
+    if(any((a%joint_ground%caloric%m1>0).neqv.(b%joint_ground%caloric%m1>0)))return
+    if(present(reason))reason=21
+    if(any((a%joint_ground%caloric%source_in>0).neqv.(b%joint_ground%caloric%source_in>0)))return
+    if(present(reason))reason=22
+    if(any((a%joint_ground%caloric%source_out>0).neqv.(b%joint_ground%caloric%source_out>0)))return
+    if(present(reason))reason=23
+    if(any((a%joint_ground%caloric%face>0).neqv.(b%joint_ground%caloric%face>0)).or. &
+       any((a%joint_ground%caloric%face<0).neqv.(b%joint_ground%caloric%face<0)))return
+    if(present(reason))reason=24
+    if(any((a%joint_ground%caloric%transfer>0).neqv.(b%joint_ground%caloric%transfer>0)))return
+    if(present(reason))reason=25
+    if((a%joint_ground%candidate%snow_ice>0).neqv.(b%joint_ground%candidate%snow_ice>0))return
+    if(present(reason))reason=26
+    if((a%joint_ground%runoff>0).neqv.(b%joint_ground%runoff>0))return
+    if(present(reason))reason=27
+    if((a%gf%infiltration>0).neqv.(b%gf%infiltration>0))return
+    if(present(reason))reason=28
+    if((a%gf%exfiltration>0).neqv.(b%gf%exfiltration>0))return
+   endif
    if(present(reason))reason=2
    if(a%surface%dry_condensation_branch/=b%surface%dry_condensation_branch)return
    if(present(reason))reason=3
@@ -819,6 +875,28 @@ contains
    if(any(a%canopy%phase%caloric%t1/=b%canopy%phase%caloric%t1))return
    if(any(a%canopy%phase%caloric%source_in/=b%canopy%phase%caloric%source_in))return
    if(any(a%canopy%phase%caloric%source_out/=b%canopy%phase%caloric%source_out))return
+   if(joint_packet_mode(a)==2)then
+    if(a%joint_ground%candidate%water%liquid/=b%joint_ground%candidate%water%liquid)return
+    if(a%joint_ground%candidate%water%ice/=b%joint_ground%candidate%water%ice)return
+    if(a%joint_ground%candidate%water%temperature/=b%joint_ground%candidate%water%temperature)return
+    if(a%joint_ground%candidate%snow_ice/=b%joint_ground%candidate%snow_ice)return
+    if(a%joint_ground%runoff/=b%joint_ground%runoff)return
+    if(a%joint_ground%infiltration/=b%joint_ground%infiltration)return
+    if(a%joint_ground%ice_vapor_export/=b%joint_ground%ice_vapor_export)return
+    if(any(a%joint_ground%caloric%m0/=b%joint_ground%caloric%m0))return
+    if(any(a%joint_ground%caloric%m1/=b%joint_ground%caloric%m1))return
+    if(any(a%joint_ground%caloric%t0/=b%joint_ground%caloric%t0))return
+    if(any(a%joint_ground%caloric%t1/=b%joint_ground%caloric%t1))return
+    if(any(a%joint_ground%caloric%face/=b%joint_ground%caloric%face))return
+    if(any(a%joint_ground%caloric%boundary_t/=b%joint_ground%caloric%boundary_t))return
+    if(any(a%joint_ground%caloric%source_in/=b%joint_ground%caloric%source_in))return
+    if(any(a%joint_ground%caloric%source_out/=b%joint_ground%caloric%source_out))return
+    if(any(a%joint_ground%caloric%source_t/=b%joint_ground%caloric%source_t))return
+    if(any(a%joint_ground%caloric%heat/=b%joint_ground%caloric%heat))return
+    if(any(a%joint_ground%caloric%transfer/=b%joint_ground%caloric%transfer))return
+    if(any(a%joint_ground%ledger%u0/=b%joint_ground%ledger%u0))return
+    if(any(a%joint_ground%ledger%u1/=b%joint_ground%ledger%u1))return
+   endif
    same=.true.
   end function
   subroutine evaluate_joint_probe(input,x,aggregate,output,residual,available_probe)
@@ -828,6 +906,7 @@ contains
    type(b2_outer_packet_t),target,intent(out)::output
    real(real64),intent(out)::residual(2)
    logical,intent(out)::available_probe
+   logical::valid_pool
    type(b2_seasonal_result_t)::local_summary
    real(real64)::g,c,bare_energy
    integer::action
@@ -836,7 +915,13 @@ contains
     aggregate%joint_surface_probe_limit_hits=aggregate%joint_surface_probe_limit_hits+1;return
    endif
    if(any(.not.ieee_is_finite(x)).or.minval(x)<=0)return
-   output=input;output%bare_t=x(1);output%canopy_coordinate%temperature=x(2)
+   output=input
+   if(input%bare_ground)then
+    output%bare_t=x(1)
+   else
+    output%pool_temperature=x(1);output%pool_temperature_mode=.true.;output%pool_fraction=0
+   endif
+   output%canopy_coordinate%temperature=x(2)
    output%canopy_coordinate%temperature_mode=.true.
    local_summary=b2_seasonal_result_t();local_summary%capacity_release=aggregate%capacity_release
    aggregate%joint_surface_native_evaluations=aggregate%joint_surface_native_evaluations+1
@@ -873,27 +958,43 @@ contains
      output%canopy%phase%candidate%water%liquid,output%canopy%phase%candidate%water%ice
     return
    endif
+   call validate_joint_pool(output,aggregate,valid_pool)
+   if(.not.valid_pool)then
+    aggregate%joint_surface_branch_rejections=aggregate%joint_surface_branch_rejections+1
+    aggregate%joint_surface_last_branch_reason=19
+    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_POOL_REJECTION',it, &
+     aggregate%joint_surface_native_evaluations,output%joint_ground%status,output%joint_ground%native_status,x
+    return
+   endif
    call observe_native_outer(output,g,c,residual(1),residual(2),bare_energy)
    available_probe=all(ieee_is_finite(residual))
   end subroutine
-  subroutine propose_native_joint(input,used,aggregate,next,available_proposal)
+  subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode)
    type(b2_outer_packet_t),intent(in)::input,used
    type(b2_seasonal_result_t),intent(inout)::aggregate
    real(real64),intent(out)::next(2)
    logical,intent(out)::available_proposal
-   type(b2_outer_packet_t),target::trial
+   integer,intent(out)::coordinate_mode
+   type(b2_outer_packet_t),target::trial,certified_used
    type(b2_two_coordinate_step_t)::proposal
    real(real64)::x(2),xp(2),r0(2),r(2),j(2,2),delta,alpha,merit,bounds_low(2),bounds_high(2)
-   logical::ok_probe,column_ready
+   logical::ok_probe,column_ready,valid_pool
    integer::column,k,key_reason
-   available_proposal=.false.;next=0
+   available_proposal=.false.;next=0;coordinate_mode=0
    if(.not.warm_joint_packet(used))return
+   coordinate_mode=joint_packet_mode(used)
+   if(input%bare_ground.neqv.used%bare_ground)return
+   if(coordinate_mode==2.and.(.not.input%pool_temperature_mode.or.input%pool_temperature<=0))return
+   certified_used=used
+   call validate_joint_pool(certified_used,aggregate,valid_pool)
+   if(.not.valid_pool)return
    aggregate%joint_surface_attempts=aggregate%joint_surface_attempts+1
    aggregate%joint_surface_last_reason=1
    x=[input%bare_t,input%canopy_coordinate%temperature]
+   if(coordinate_mode==2)x(1)=input%pool_temperature
    call evaluate_joint_probe(input,x,aggregate,trial,r0,ok_probe)
    if(.not.ok_probe)return
-   if(.not.same_outer_receipts(used,trial))then
+   if(.not.same_outer_receipts(certified_used,trial))then
     aggregate%joint_surface_baseline_rejections=aggregate%joint_surface_baseline_rejections+1
     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_BASELINE_REJECTION',it, &
      aggregate%joint_surface_native_evaluations,maxval(abs(used%water%candidate_state%pressure_head-trial%water%candidate_state%pressure_head)), &
@@ -911,7 +1012,7 @@ contains
      if(xp(column)>bounds_low(column).and.xp(column)<bounds_high(column))then
       call evaluate_joint_probe(input,xp,aggregate,trial,r,ok_probe)
       if(ok_probe)then
-       if(same_joint_branch(used,trial,key_reason))then
+       if(same_joint_branch(certified_used,trial,key_reason))then
         j(:,column)=(r-r0)/(xp(column)-x(column));column_ready=.true.;exit
        endif
        aggregate%joint_surface_branch_rejections=aggregate%joint_surface_branch_rejections+1
@@ -937,7 +1038,7 @@ contains
     xp=x+alpha*proposal%delta
     call evaluate_joint_probe(input,xp,aggregate,trial,r,ok_probe)
     if(ok_probe)then
-     if(same_joint_branch(used,trial,key_reason))then
+     if(same_joint_branch(certified_used,trial,key_reason))then
       if(maxval(abs(r))<(1-1d-4*alpha)*merit)then
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
