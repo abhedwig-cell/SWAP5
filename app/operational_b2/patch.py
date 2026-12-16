@@ -12,9 +12,14 @@ def patch_original(folder):
     s=replace_once(s,'use atmosphere_interface,  only: tav, rad, grai',
         'use mod_operational_b2_boundary, only: operational_b2_enabled\nuse atmosphere_interface,  only: tav, rad, grai')
     s=replace_once(s,'         call ETpot\n','         if (.not.operational_b2_enabled()) call ETpot\n')
+    s=replace_once(s,'      use plant_interface, only: sw_inter\n',
+        '      use plant_interface, only: sw_inter,dt_interc_event\n')
     s=replace_once(s,'      ! interception storage\n',
         '      ! Opt-in trial is evaluated after native dt selection, also on retries.\n'
-        '      if (operational_b2_enabled()) return\n\n      ! interception storage\n')
+        '      if (operational_b2_enabled()) then\n'
+        '         dt_interc_event=1d0 ! Exact analytic allocation needs no Rutter event split.\n'
+        '         return\n'
+        '      endif\n\n      ! interception storage\n')
     p.write_text(s,newline='\n')
     p=folder/'swap.f90';s=p.read_text(errors='replace')
     s=replace_once(s,'use MOD_meteo,           only: meteo, interception_daily, peva, empreva, epond\n',
