@@ -12,6 +12,7 @@ program b2_vegetation_column
  use mod_reference_richards_legacy_binding
  use mod_b2_shared_surface_energy
  use mod_b2_seasonal_coupled_interval
+ use mod_b2_forcing_step_controller
  use mod_b2_winter_heat
  use mod_b2_winter_state
  use mod_b2_surface_phase_pool
@@ -34,6 +35,7 @@ program b2_vegetation_column
  use mod_wofost_crop_owner_state
  implicit none
  type(b2_vegetation_column_owner_t)::vegetation
+ type(b2_forcing_step_controller_t)::step_controller
  type(kernel_committed_state_t)::physical_kernel
  type(kernel_checkpoint_t)::physical_before
  type(wofost_one_day_forcing_t),allocatable::crop_weather(:)
@@ -83,7 +85,7 @@ program b2_vegetation_column
  logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
- character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode
+ character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode,timestep_mode,diagnostics_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -147,6 +149,12 @@ program b2_vegetation_column
  ! Only the root/hydraulic fixed-point iterate is safeguarded; accepted native
  ! candidates, initial physical state and certificates remain authoritative.
  season%numerical%damp_root_hydraulics=trim(hydraulic_iteration_mode)=='relaxed-hydraulic'
+ call get_command_argument(21,timestep_mode)
+ if(len_trim(timestep_mode)==0)timestep_mode='source-step'
+ if(trim(timestep_mode)/='source-step'.and.trim(timestep_mode)/='retained-step')error stop 'timestep mode must be source-step or retained-step'
+ call get_command_argument(22,diagnostics_mode)
+ if(len_trim(diagnostics_mode)==0)diagnostics_mode='full-trace'
+ if(trim(diagnostics_mode)/='full-trace'.and.trim(diagnostics_mode)/='quiet-trace')error stop 'diagnostics must be full-trace or quiet-trace'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -176,6 +184,10 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(heat_seed_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/hydraulic_iteration_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(hydraulic_iteration_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/timestep_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(timestep_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/diagnostics_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(diagnostics_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
@@ -373,6 +385,12 @@ program b2_vegetation_column
   if(state%water%active_nodes/=n)error stop 'restart geometry differs'
  endif
  if(stop_after_seconds>0.and.stop_after_seconds<=state%time_seconds)error stop 'checkpoint bound must follow accepted state'
+ if(trim(timestep_mode)=='retained-step')then
+  if(.not.b2_whole_forcing_hour(state%time_seconds))error stop 'retained-step requires whole-forcing-hour cold clocks'
+  if(stop_after_seconds>0)then
+   if(.not.b2_whole_forcing_hour(stop_after_seconds))error stop 'retained-step requires whole-forcing-hour control endpoints'
+  endif
+ endif
  open(newunit=parameter_unit,file=trim(out)//'/thermal_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(thermal_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/surface_water_mode.txt',status='new',action='write')
@@ -473,9 +491,16 @@ program b2_vegetation_column
   if(expected_start>=0)then
    if(abs(start_s-expected_start)>1d-6)error stop 'seasonal forcing gap'
   endif
+  if(trim(timestep_mode)=='retained-step')then
+   if(.not.b2_whole_forcing_hour(start_s).or.duration_s/=3600d0)error stop 'retained-step requires original whole3600s forcing rows'
+  endif
   expected_start=start_s+duration_s;end_s=expected_start
   if(end_s<=state%time_seconds+1d-7)cycle
   if(state%time_seconds<start_s-1d-7.or.state%time_seconds>=end_s)error stop 'restart forcing alignment'
+  if(trim(timestep_mode)=='retained-step')then
+   call begin_b2_forcing_hour(step_controller,start_s,duration_s,maxstep,status)
+   if(status/=0)error stop 'retained-step forcing controller rejected source row'
+  endif
   day_index=int(floor(state%time_seconds/86400d0))+1
   if(day_index/=prepared_day)then
    if(day_index>weather_count)error stop 'missing authentic crop daily weather'
@@ -504,7 +529,12 @@ program b2_vegetation_column
   do while(state%time_seconds<end_s-1d-7)
    call vegetation%bind_interval_root_history(atmosphere,status)
    if(status/=0)error stop 'native accepted root history binding rejected'
-   seconds=min(maxstep,end_s-state%time_seconds)
+   if(trim(timestep_mode)=='retained-step')then
+    call propose_b2_forcing_step(step_controller,end_s-state%time_seconds,seconds,status)
+    if(status/=0)error stop 'retained-step proposal rejected'
+   else
+    seconds=min(maxstep,end_s-state%time_seconds)
+   endif
    if(stop_after_seconds>0)seconds=min(seconds,stop_after_seconds-state%time_seconds)
    retries=0
    do
@@ -527,9 +557,17 @@ program b2_vegetation_column
     atmosphere%storage_mm=state%canopy_storage_mm;atmosphere%canopy_water_temperature0_c=state%canopy_temperature_c
     atmosphere%boesten_state=state%boesten
     if(trim(thermal_mode)=='phase')then
-     call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6,thermal)
+     if(trim(diagnostics_mode)=='full-trace')then
+      call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6,thermal)
+     else
+      call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,thermal_material=thermal)
+     endif
     else
-     call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6)
+     if(trim(diagnostics_mode)=='full-trace')then
+      call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result,6)
+     else
+      call trial_b2_seasonal_interval(solver,workspace,request,atmosphere,heat,capacity,hp,season,winter,canopy0,step_snow,snow_t,result)
+     endif
     endif
     if(b2_state_fingerprint(state)/=before.or.b2_winter_fingerprint(winter)/=winter_before.or.b2_winter_fingerprint(canopy_checkpoint)/=canopy_before)error stop 'trial mutated accepted state'
     if(result%produced)exit
@@ -562,6 +600,10 @@ program b2_vegetation_column
    if(.not.ok)error stop 'native accepted physical snapshot unavailable'
    winter=result%winter_candidate;canopy_checkpoint=next_canopy
    canopy0=canopy_checkpoint%surface
+   if(trim(timestep_mode)=='retained-step')then
+    call record_b2_accepted_forcing_step(step_controller,seconds,retries>0,status)
+    if(status/=0)error stop 'retained-step accepted-duration contract rejected'
+   endif
    actual_g_w_m2=result%surface%g
    if(.not.result%warm_dispatched)actual_g_w_m2=result%heat%g_down_j_m2/seconds
    write(ledger,'(*(g0,:,","))')trim(label),old_time,seconds,atmosphere%rain_mm,step_snow, &
