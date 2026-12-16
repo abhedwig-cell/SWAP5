@@ -2,13 +2,18 @@
   "work_unit": "ARCH-MOD10 complete private crop/root/heat owner state",
   "baseline": "afec0682814f98765be2829ad913b74d9bab4b30",
   "previous_evidence": "3ca1682db0ec4a617bbb9f7d9f6ff60b7c53b3af",
-  "implemented": false,
+  "implemented": true,
   "persisted": true,
-  "tested": false,
+  "tested": true,
   "qualified": false,
   "canonical_admitted": false,
-  "next_action": "Complete pinned source inventory, implement source-owned state, actual original O0/O2 rejection/retry and cold qualification",
-  "recovery_point": "PRIVATE_PROCESS_CONTRACT10.md and RECOVERY09.md",
+  "next_action": "Retain all raw, complete exact-head selected CI and review, controlled canonical admission; no release/tag",
+  "recovery_point": "PRIVATE_PROCESS_COVERAGE10.md and PRIVATE_PROCESS_QUALIFICATION10.json",
   "blockers": [],
-  "no_new_release_or_tag": true
+  "no_new_release_or_tag": true,
+  "local_qualified": true,
+  "source_implementation": "77d2cb2d527d322f1fe98c663343b4f440bf8c5d",
+  "fields": 429,
+  "owners": 10,
+  "heaps": 21
 }

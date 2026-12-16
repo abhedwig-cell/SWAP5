@@ -1,4 +1,18 @@
-# Current active unit: ARCH-MOD06, 15 December 2026
+# Current active unit: ARCH-MOD10, 16 December 2026
+
+Read PRIVATE_PROCESS_STATUS10.json, PRIVATE_PROCESS_COVERAGE10.md,
+PRIVATE_PROCESS_QUALIFICATION10.json and RECOVERY10.md first. Current canonical
+baseline is afec0682814f98765be2829ad913b74d9bab4b30 (PR2125).
+The complete declared original crop/root/heat owner set is locally O0/O2
+qualified; final exact-head CI/review and canonical admission are separate.
+The earlier late-apply prototype's repeated-cold failure is retained, and its
+corrected successor restores before daily weather. No release or tag is allowed.
+
+The text below is historical recovery, not current admission authority.
+
+---
+
+# Historical active unit: ARCH-MOD06, 15 December 2026
 
 Canonical remains b29085df7edbdee01d220478856029b28379fbe5 (PR2121).
 Branch codex/architecture-private-owner06, same registered checkout and task.

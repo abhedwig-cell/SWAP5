@@ -1,6 +1,6 @@
 {
   "base": "afec0682814f98765be2829ad913b74d9bab4b30",
-  "implementation": "30dbd56f6fd4ee60353741b9d3abea6e6228f2cb",
+  "implementation": "77d2cb2d527d322f1fe98c663343b4f440bf8c5d",
   "files": {
     "app/hybrid_water/daily_host.py": {
       "old_sha256": "ad5b572e1faa9564f396cecb752946feca33fb89030352a6a84e0dbc3fa4d2f0",
@@ -64,7 +64,7 @@
     },
     "tools/solute/run_water.py": {
       "old_sha256": "a48a1468ee206d13a95820c7b380148800b1567f326daf5c3e33f3d716bd17e0",
-      "new_sha256": "0763b9685837049c7f62b6d49a21e51bca158e3657377124c3731ed4425965f3",
+      "new_sha256": "bb22e8ed26d6f0e2fc0525f681be2128cb52b33c75e028d4403ddc0c53372d34",
       "inverse_splices": [
         {
           "old_start": 212,
@@ -75,18 +75,26 @@
           "new": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),\n                        help='Explicit original crop/root/heat owner rollback and native state policy')\n"
         },
         {
+          "old_start": 259,
+          "old_end": 259,
+          "new_start": 261,
+          "new_end": 263,
+          "old": "",
+          "new": "    if args.private_state_policy is not None and not (experimental and args.original_output):\n        parser.error('--private-state-policy requires an explicit original-output project')\n"
+        },
+        {
           "old_start": 366,
           "old_end": 366,
-          "new_start": 368,
-          "new_end": 370,
+          "new_start": 370,
+          "new_end": 372,
           "old": "",
           "new": "            if args.private_state_policy!=meta['identity'].get('private_process_state10',{}).get('policy'):\n                raise ValueError('Selected private process policy differs from build bundle')\n"
         },
         {
           "old_start": 392,
           "old_end": 393,
-          "new_start": 396,
-          "new_end": 398,
+          "new_start": 398,
+          "new_end": 400,
           "old": "            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)\n",
           "new": "            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record,\n            private_state_policy=args.private_state_policy)\n"
         }
