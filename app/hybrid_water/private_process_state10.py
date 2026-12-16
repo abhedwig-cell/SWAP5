@@ -334,6 +334,9 @@ def transform(source, module, filename):
         anchor='            if (fl_initialize .OR. fl_start_croprotation) then'
         if owner.count(anchor)!=1:raise ValueError('Changed original crop cold initialization boundary')
         owner=owner.replace(anchor,'            if ((fl_initialize.and..not.hps_crop_restored) .OR. fl_start_croprotation) then')
+        anchor='               if (.NOT. fl_initialize) then'
+        if owner.count(anchor)!=1:raise ValueError('Changed original crop event reset boundary')
+        owner=owner.replace(anchor,'               if (.NOT.fl_initialize.or.hps_crop_restored) then')
         anchor='         vcover = 1.d0 - dexp(-1.d0 * kdir * kdif * lai)'
         if owner.count(anchor)!=1:raise ValueError('Changed original crop daily continuation boundary')
         owner=owner.replace(anchor,anchor+'\n         hps_crop_restored=.false.')
@@ -383,6 +386,8 @@ def apply_build(output, selected, patched):
                 from donor_sources import replace
                 current=replace(current,'            if (fl_initialize .OR. fl_start_croprotation) then',
                                 '            if ((fl_initialize.and..not.hps_crop_restored) .OR. fl_start_croprotation) then')
+                current=replace(current,'               if (.NOT. fl_initialize) then',
+                                '               if (.NOT.fl_initialize.or.hps_crop_restored) then')
                 anchor='         vcover = 1.d0 - dexp(-1.d0 * kdir * kdif * lai)'
                 current=replace(current,anchor,anchor+'\n         hps_crop_restored=.false.')
             additions=[]
@@ -477,6 +482,27 @@ def native_adapter(output):
     """Append a staged owner section to the existing native application codec."""
     from donor_sources import replace
     output=Path(output)
+    # FL_CROPCALENDAR in the legacy end file denotes payload presence, whereas
+    # the private owner image retains the actual calendar flag. A checkpoint
+    # in a fallow gap must still carry defined crop state for the next crop.
+    path=output/'swapoutput.f90';source=path.read_text(encoding='cp1252')
+    start=source.index('   subroutine inoutend (task)')
+    end=source.index('      case (2)',start)
+    body=source[start:end]
+    body=replace(body,'                                     swdra, swhyst, swsnow, sw_end, sw_endtype, sw_endfilter',
+                      '                                     swdra, swhyst, swsnow, sw_end, sw_endtype, sw_endfilter, swcrop')
+    body=replace(body,'      logical              :: rw_status, found',
+                      '      logical              :: rw_status, found, hps_crop_payload')
+    body=replace(body,'               if (fl_cropcalendar) then',
+                      '               hps_crop_payload = fl_cropcalendar\n'
+                      '               if(rw==2)hps_crop_payload=swcrop==1\n'
+                      '               if (fl_cropcalendar.or.(rw==2.and.hps_crop_payload)) then')
+    marker='call my_rwslog(unit_ini, rw, fl_cropcalendar, "FL_CROPCALENDAR")'
+    if body.count(marker)!=2:raise ValueError('Changed original crop payload markers')
+    body=body.replace(marker,'call my_rwslog(unit_ini, rw, hps_crop_payload, "FL_CROPCALENDAR")')
+    body=replace(body,'if (.NOT. fl_cropcalendar) call swap_error',
+                      'if (.NOT. hps_crop_payload) call swap_error')
+    source=source[:start]+body+source[end:];path.write_text(source,encoding='cp1252')
     path=output/'macropore.f90';source=path.read_text(encoding='cp1252')
     m=re.search(r'(?ims)^\s*subroutine hybrid_macro_checkpoint\b.*?^\s*end subroutine hybrid_macro_checkpoint',source)
     if not m:raise ValueError('Private owner state requires the existing native checkpoint')
