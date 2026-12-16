@@ -255,6 +255,7 @@ subroutine operational_b2_soil_temperature()
  endif
  call commit_original_temperature_response(thermal,operational_result%temperature(3),status)
  if(status/=0)error stop 'operationalB2 stale final thermal response'
+ call operational_b2_finish_material()
 end subroutine
 
 subroutine RootExtraction_native_refresh()
@@ -303,6 +304,7 @@ subroutine operational_b2_check_water(repeat)
  call evaluate_operational_boundary(r,fresh,available)
  if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
  error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
+ error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
  error_water=max(abs(reva*10*dt-operational_ground_information%soil_vapor_mm),abs(nraidt*10*dt-operational_drain))
  if(max(error_root,error_water)<=1d-8)then
   operational_result=fresh;operational_request=r
@@ -318,15 +320,14 @@ end subroutine
 
 subroutine operational_b2_accept_water()
  use mod_operational_b2_boundary
- use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
  use MOD_grid,only:numnod
- use variables,only:dt,t1900,tstart,spev,saev,reva
+ use MOD_snow,only:gsnow,subl,snrai,melt
+ use MOD_meteo,only:aintcdt,wfrac
+ use plant_interface,only:crsflx_in,crsflx_out
+ use variables,only:dt,reva
  use MOD_re_global,only:qrosum
  implicit none
- integer::u
- integer::status
- type(operational_snow_flux_t)::pack_flux
- real(8)::clock
+ real(8)::captured,overflow
  if(.not.operational_b2_enabled())return
  if(.not.operational_trial_ready)error stop 'operationalB2 missing native trial'
  ! Actual native uptake/evaporation must agree; not a potential-as-actual export.
@@ -336,6 +337,29 @@ subroutine operational_b2_accept_water()
    reva*10*dt,operational_result%soil_mm
   error stop 'operationalB2 current flux feedback requires correction'
  endif
+ ! Publish CURRENT certified material/source rates before the native integral;
+ ! do not overwrite the actual water RHS or advance either phase reservoir.
+ gsnow=operational_precipitation%snow/(10*dt)
+ subl=operational_ground_information%pool_vapor_mm/(10*dt);snrai=0;melt=0
+ captured=operational_request%cover*(operational_precipitation%rain+operational_precipitation%snow)
+ overflow=operational_canopy_candidate%liquid_throughfall+operational_canopy_candidate%ice_throughfall
+ crsflx_in=(captured-overflow)/(10*dt)
+ crsflx_out=(operational_canopy_candidate%allocation%evaporation_mm-operational_canopy_candidate%allocation%dew_mm)/(10*dt)
+ aintcdt=crsflx_out;wfrac=operational_result%mean_wet_fraction
+end subroutine
+
+subroutine operational_b2_finish_material()
+ use mod_operational_b2_boundary
+ use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
+ use variables,only:dt,t1900,tstart,spev,saev
+ use plant_interface,only:sicact
+ implicit none
+ integer::u,status
+ type(operational_snow_flux_t)::pack_flux
+ real(8)::clock
+ ! Called only AFTER successful native heat commit. Every emitted row therefore
+ ! represents an accepted water + heat + material interval, not a pending trial.
+ if(.not.operational_b2_enabled())return
  pack_flux%rain_in=operational_ground_information%accepted_forcing%rain
  pack_flux%snow_in=operational_ground_information%accepted_forcing%snow
  pack_flux%material_in=operational_ground_information%accepted_forcing%material_liquid_in &
@@ -355,4 +379,5 @@ subroutine operational_b2_accept_water()
  close(u)
  operational_trial_ready=.false.
  operational_canopy_base=operational_canopy_candidate%phase%candidate
+ sicact=(operational_canopy_base%water%liquid+operational_canopy_base%water%ice)/10
 end subroutine
