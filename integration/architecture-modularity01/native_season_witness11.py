@@ -68,7 +68,7 @@ def main():
         layout=struct.Struct('<6i'+str(7+nodes)+'d');assert len(body)==offset+1827*layout.size
         rows={}
         for i in range(1827):
-            v=layout.unpack_from(body,offset+i*layout.size);d,doy,crop,cohorts,emerged,harvest=v[:6];values=v[6:13];t=list(v[13:])
+            v=layout.unpack_from(body,offset+i*layout.size);d,doy,crop,cohorts,emerged,harvest=v[:6];values=list(v[6:13]);t=list(v[13:])
             assert all(map(math.isfinite,values+t))
             rows[d]=dict(day=d,day_of_year=doy,crop=crop,cohorts=cohorts,emerged=bool(emerged),harvest=bool(harvest),lai=values[0],root_depth_cm=values[1],dvs=values[2],live_leaf=values[3],live_root=values[4],live_stem=values[5],storage=values[6],temperature_C=t)
         assert set(rows)==set(range(1,1828)) and len(grid)==project.nodes
