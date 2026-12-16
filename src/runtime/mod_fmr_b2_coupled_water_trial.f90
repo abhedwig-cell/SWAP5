@@ -65,7 +65,8 @@ contains
    if(flux_tol<=0.or.water_tol<=0.or.max_outer<=0)return
    if(.not.associated(base_request%parameters,geometry))return
    if(base_request%physical%macropore_active.or.base_request%boundary%matrix_source_area_partition.or. &
-      base_request%boundary%top_mode/=FSI_TOP_MODE_DYNAMIC_PROVIDER.or.base_request%boundary%bottom_mode/=2)return
+      base_request%boundary%top_mode/=FSI_TOP_MODE_DYNAMIC_PROVIDER)return
+   if(base_request%boundary%bottom_mode/=2.and.base_request%boundary%bottom_mode/=7)return
    if(.not.associated(base_request%evaluation%source_sink).or..not.associated(base_request%evaluation%constitutive))return
    n=geometry%active_nodes
    if(n<=0.or..not.allocated(geometry%dz))return
