@@ -113,6 +113,37 @@ def patch_canopy(path):
 ''')
  s=once(s,'\ncontains\n','\ncontains\n'+CANOPY_API)
  p.write_text(s,newline='\n')
+def patch_condensate(path):
+ p=Path(path);s=p.read_text()
+ line=' public::observe_b2_condensate_enthalpy_prepared,decode_b2_condensate_coordinate_prepared\n'
+ s=once(s,line,COORDINATE_TYPE+line+' public::probe_b2_condensate_coordinate\n')
+ header=' subroutine decode_b2_condensate_coordinate_impl(p,coordinate,t,chi,hc,status,material_context)\n'
+ s=once(s,header,header[:-2]+',numerical_probe)\n  type(b2_condensate_coordinate_probe_t),optional,intent(out)::numerical_probe\n')
+ start=s.index(' subroutine decode_b2_condensate_coordinate_impl(');end=s.index('\n end subroutine',start)
+ part=s[start:end]
+ part=once(part,'  type(pure_water31_result_t)::native\n',
+  '  type(pure_water31_result_t)::native\n  type(pure_water31_probe_t)::water_probe\n')
+ part=once(part,'  t=0;chi=0;hc=0;status=1\n',
+  '  t=0;chi=0;hc=0;status=1\n  if(present(numerical_probe))numerical_probe=b2_condensate_coordinate_probe_t()\n')
+ old='''  call trial_pure_water31(p%phase,reference,coordinate*PW31_LIQUID_CP,.true.,native)
+  if(.not.native%candidate_available)return
+'''
+ part=once(part,old,'''  if(present(numerical_probe))then
+   if(.not.present(material_context))return
+   if(.not.valid_b2_pool_material_context(p,material_context))return
+   call probe_pure_water31(p%phase,reference,coordinate*PW31_LIQUID_CP,.true.,water_probe)
+   if(.not.water_probe%numerical_available)return
+   native%candidate=water_probe%candidate
+  else
+'''+old+'  endif\n')
+ part+='''
+  if(present(numerical_probe).and.status==0)then
+   numerical_probe%temperature_c=t;numerical_probe%ice_fraction=chi;numerical_probe%specific_j_kg=hc
+   numerical_probe%status=B2_COORDINATE_NUMERICAL_CANDIDATE;numerical_probe%numerical_available=.true.
+  endif'''
+ s=s[:start]+part+s[end:]
+ s=once(s,'\ncontains\n','\ncontains\n'+COORDINATE_API)
+ p.write_text(s,newline='\n')
 WATER_TYPE=''' integer,parameter,public::PW31_NUMERICAL_CANDIDATE=3190
  type,public::pure_water31_probe_t
   integer::status=PW31_PROPERTIES
@@ -191,6 +222,24 @@ CANOPY_API=''' subroutine probe_b2_phase_canopy(parameters,base,capacity,rain,sn
   call trial_b2_phase_canopy_impl(parameters,base,capacity,rain,snow,rain_c,snow_c,vapor_donor_c,demand,heat, &
    stage,dry_demand,dry_liquid,dry_ice,dry_c,material_context,probe)
   if(.not.probe%numerical_available)probe%status=stage%status
+ end subroutine
+'''
+COORDINATE_TYPE=''' integer,parameter,public::B2_COORDINATE_NUMERICAL_CANDIDATE=290
+ type,public::b2_condensate_coordinate_probe_t
+  integer::status=1
+  logical::numerical_available=.false.
+  real(real64)::temperature_c=0,ice_fraction=0,specific_j_kg=0
+ end type
+'''
+COORDINATE_API=''' subroutine probe_b2_condensate_coordinate(p,material_context,coordinate,probe)
+  type(b2_phase_pool_parameters_t),intent(in)::p
+  type(b2_pool_material_context_t),intent(in)::material_context
+  real(real64),intent(in)::coordinate
+  type(b2_condensate_coordinate_probe_t),intent(out)::probe
+  real(real64)::t,chi,hc
+  integer::status
+  call decode_b2_condensate_coordinate_impl(p,coordinate,t,chi,hc,status,material_context,probe)
+  if(.not.probe%numerical_available)probe%status=status
  end subroutine
 '''
 if __name__=='__main__':

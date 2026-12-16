@@ -28,6 +28,15 @@ perform the original final variable E13 evaluation. Rain overflow and the exact
 empty shortcut are compared against those full APIs; minimum positive IEEE
 inventory is never classified as empty.
 
+`operational_probe_patch.py` adds separate numerical wet/ground receipt types.
+Each physical/probe pair delegates to one private callback body. Ground's
+canopy port is passed as explicit readiness/throughfall/temperature scalars;
+no fabricated physical canopy produced flag is needed. Probe coordinate
+decoding uses the same native PW31 constitutive owner and prepared material
+query. Full public callback APIs retain their original complete receipts.
+These maps are still components: Shared must perform a fresh full evaluation
+and its existing composed certificate before any physical result is produced.
+
 O0/O2 tests preserve original complete native receipt words within each build
 and compare numerical/full candidate words for warm/cold/mixed and positive
 `1e-310` states. Native zero-sign differences across optimizations are retained.

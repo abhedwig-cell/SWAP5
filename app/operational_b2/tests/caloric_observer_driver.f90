@@ -9,6 +9,10 @@ program caloric_observer_contract
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
  use mod_pure_water_phase31
+#ifdef PROBE_PHASE
+ use mod_b2_air_condensate_export,only:b2_condensate_coordinate_probe_t,probe_b2_condensate_coordinate, &
+  B2_COORDINATE_NUMERICAL_CANDIDATE
+#endif
  implicit none
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::base
@@ -24,6 +28,8 @@ program caloric_observer_contract
  type(b2_phase_pool_probe_t)::pool_probe
  type(b2_phase_canopy_probe_t)::canopy_probe
  type(b2_phase_canopy_result_t)::full_canopy
+ type(operational_wet_probe_t)::wet_probe
+ type(b2_condensate_coordinate_probe_t)::coordinate_probe
  type(b2_phase_pool_result_t)::full_pool
  type(pure_water31_probe_t)::water_probe
  type(pure_water31_result_t)::full_water
@@ -164,6 +170,13 @@ program caloric_observer_contract
   call decode_b2_condensate_coordinate(p,coordinate,tc,chi,hc,status)
   if(status/=0)error stop 'native subnormal coordinate'
   write(u)tc,chi,hc,status
+#ifdef PROBE_PHASE
+  call probe_b2_condensate_coordinate(p,material,coordinate,coordinate_probe)
+  if(.not.coordinate_probe%numerical_available.or.coordinate_probe%status/=B2_COORDINATE_NUMERICAL_CANDIDATE) &
+   error stop 'native coordinate numerical candidate'
+  write(uf)tc,chi,hc
+  write(up)coordinate_probe%temperature_c,coordinate_probe%ice_fraction,coordinate_probe%specific_j_kg
+#endif
  enddo
  do i=1,8
   base=b2_phase_pool_state_t();caught=b2_phase_pool_forcing_t();demand=.01d0
@@ -192,6 +205,15 @@ program caloric_observer_contract
   call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
   if(.not.out%available)error stop 'native wet trial'
 #ifdef PROBE_PHASE
+  call probe_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,wet_probe)
+  if(.not.wet_probe%numerical_available.or.wet_probe%status/=OPERATIONAL_WET_NUMERICAL_CANDIDATE) &
+   error stop 'operational wet numerical candidate'
+  write(uf)out%target_c,out%target_ice_fraction,out%condensed_specific_j_kg,out%heat_j_m2,out%empty_gauge
+  write(up)wet_probe%target_c,wet_probe%target_ice_fraction,wet_probe%condensed_specific_j_kg,wet_probe%heat_j_m2,wet_probe%empty_gauge
+  write(uf)out%canopy%allocation,out%canopy%phase%candidate,out%canopy%liquid_throughfall, &
+   out%canopy%ice_throughfall,out%canopy%snow_ice_throughfall
+  write(up)wet_probe%canopy%allocation,wet_probe%canopy%phase%candidate,wet_probe%canopy%liquid_throughfall, &
+   wet_probe%canopy%ice_throughfall,wet_probe%canopy%snow_ice_throughfall
   pool_p=p;pool_p%retention=0;pool_p%pond_capacity=huge(1d0)/100
   pool_f=caught;pool_f%vapor_donor_c=5
   pool_f%vapor_export=out%canopy%allocation%wet_vapor_mm;pool_f%heat_j_m2=out%heat_j_m2

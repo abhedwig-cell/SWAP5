@@ -29,6 +29,7 @@ def main(out,opt):
     context=load('context_patch',frozen/'material_context_patch.py')
     context.patch_pool(frozen/'mod_b2_surface_phase_pool.f90');context.patch_bounds(frozen/'mod_b2_phase_trial_bounds.f90')
     context.patch_coordinate(frozen/'mod_b2_phase_coordinate.f90');context.patch_canopy(frozen/'mod_b2_phase_canopy.f90')
+    context.patch_condensate(frozen/'mod_b2_air_condensate_export.f90')
     context.patch_wet(frozen/'mod_operational_b2_wet_callback.f90')
     flags.append('-DMATERIAL_CONTEXT')
     if variant=='probe':
@@ -36,6 +37,10 @@ def main(out,opt):
      probe=load('probe_patch',frozen/'probe_phase_patch.py')
      probe.patch_water(frozen/'mod_pure_water_phase31.f90');probe.patch_pool(frozen/'mod_b2_surface_phase_pool.f90')
      probe.patch_canopy(frozen/'mod_b2_phase_canopy.f90')
+     probe.patch_condensate(frozen/'mod_b2_air_condensate_export.f90')
+     shutil.copyfile(ROOT/'app/operational_b2/operational_probe_patch.py',frozen/'operational_probe_patch.py')
+     operational=load('operational_probe',frozen/'operational_probe_patch.py')
+     operational.patch_wet(frozen/'mod_operational_b2_wet_callback.f90')
      flags.append('-DPROBE_PHASE')
   cmd=['C:/msys64/ucrt64/bin/gfortran.exe','-'+opt,'-cpp',*flags,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(frozen/s.name) for s in sources],'-o',str(folder/'test.exe')]
   start=time.monotonic();cp=subprocess.run(cmd,cwd=folder,env=env,capture_output=True,text=True,timeout=120)

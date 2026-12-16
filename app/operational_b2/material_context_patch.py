@@ -89,6 +89,28 @@ def patch_canopy(path):
    else
 '''+old+'   endif\n')
  p.write_text(s,newline='\n')
+def patch_condensate(path):
+ """Add explicit prepared coordinate/property APIs; old full APIs unchanged."""
+ p=Path(path);s=p.read_text()
+ line=' public::trial_b2_air_condensate_export,observe_b2_condensate_enthalpy,decode_b2_condensate_coordinate\n'
+ s=once(s,line,line+' public::observe_b2_condensate_enthalpy_prepared,decode_b2_condensate_coordinate_prepared\n')
+ s=common(s,'observe_b2_condensate_enthalpy')
+ s=common(s,'decode_b2_condensate_coordinate')
+ old='  call initialize_b2_pool_caloric(q,p)\n  call prepare_phase_energy13_material_observer(q,material_observer,st,ledger)\n  if(.not.ledger%admissible)return\n'
+ s=once(s,old,'''  if(present(material_context))then
+   if(.not.valid_b2_pool_material_context(p,material_context))return
+  else
+'''+old+'  endif\n')
+ for phase,result in [(1,'hl128'),(3,'hi128'),(2,'hv128')]:
+  line=f'  call observe_prepared_specific_enthalpy_phase_energy13(material_observer,{phase},t,.true.,{result},st)\n'
+  s=once(s,line,'  if(present(material_context))then\n'+
+   f'   call observe_b2_pool_material(material_context,{phase},t,.true.,{result},st)\n  else\n'+line+'  endif\n')
+ old='  call observe_b2_condensate_enthalpy(p,t,chi,hc,hv,status)\n'
+ s=once(s,old,'''  if(present(material_context))then
+   call observe_b2_condensate_enthalpy_prepared(p,t,chi,hc,hv,status,material_context)
+  else
+'''+old+'  endif\n')
+ p.write_text(s,newline='\n')
 def patch_wet(path):
  p=Path(path);s=p.read_text()
  s=once(s,'  type(b2_phase_pool_parameters_t)::p\n','  type(b2_phase_pool_parameters_t)::p\n  type(b2_pool_material_context_t)::material\n')
