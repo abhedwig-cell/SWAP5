@@ -307,13 +307,11 @@ def patch_point_certificate(text):
 
 POINT_CERTIFICATE = '''
  subroutine certify_operational_shared_phase_point(r,previous,fresh)
-  use iso_fortran_env,only:real128
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(in)::previous
   type(b2_surface_result_t),intent(out)::fresh
   type(b2_surface_request_t)::request
-  real(real64)::seed(5),t,chi,hc,hv,m,exported
-  real(real128)::pre_mass
+  real(real64)::seed(5),t,chi,hc,hv
   integer::mode,status,dry_branch,air_branch
   logical::ok
   fresh=b2_surface_result_t()
@@ -324,17 +322,10 @@ POINT_CERTIFICATE = '''
    if(.not.previous%operational_wet%available)return
    mode=previous%operational_wet%coordinate_mode
    call select_operational_wet_mode(request%operational_wet_context,mode)
-   m=previous%operational_wet%canopy%phase%candidate%water%liquid+ &
-     previous%operational_wet%canopy%phase%candidate%water%ice
+   ! A SAME-point certificate repeats the CURRENT solver coordinates.
+   ! PW31 readback T/retained fractions remain physical receipt data, not
+   ! replacement radiative coordinates (including exact zero-end flow).
    t=previous%operational_wet%target_c;chi=previous%operational_wet%target_ice_fraction
-   if(m>0)then
-    t=previous%operational_wet%canopy%phase%candidate%water%temperature
-    chi=previous%operational_wet%canopy%phase%candidate%water%ice/m
-   elseif(any(previous%operational_wet%canopy%phase%caloric%source_out(:,1)>0))then
-    ! The material/vapor export has an actual native donor temperature.
-    t=previous%operational_wet%canopy%phase%caloric%t1(1)
-    if(t/=0)chi=merge(1d0,0d0,t<0)
-   endif
    call encode(mode,t,chi,seed(1),ok)
    if(.not.ok)return
   endif
@@ -343,19 +334,8 @@ POINT_CERTIFICATE = '''
    mode=previous%operational_ground%coordinate_mode
    call select_operational_ground_mode(request%operational_ground_context,mode)
    t=previous%operational_ground%target_c;chi=previous%operational_ground%target_ice_fraction
-   m=previous%operational_ground%phase%candidate%water%liquid+ &
-     previous%operational_ground%phase%candidate%water%ice
-   if(m>0)then
-    t=previous%operational_ground%phase%candidate%water%temperature
-   elseif(any(previous%operational_ground%phase%caloric%source_out(:,1)>0))then
-    t=previous%operational_ground%phase%caloric%t1(1)
-   endif
-   ! Native ground drains LIQUID only: reconstruct phase fraction BEFORE
-   ! drain, AFTER vapor, rather than the biased retained I/(I+L).
-   pre_mass=sum(real(previous%operational_ground%phase%caloric%m1(:,1),real128))+ &
-     real(previous%operational_ground%phase%caloric%source_out(1,1),real128)
-   if(pre_mass>0)chi=real(real(previous%operational_ground%phase%caloric%m1(3,1),real128)/pre_mass,real64)
-   if(t/=0)chi=merge(1d0,0d0,t<0)
+   ! Keep the actual CURRENT target chart/coordinates. Native post-drain
+   ! caloric t1 is still retained and compared in the complete fresh receipt.
    call encode(mode,t,chi,seed(3),ok)
    if(.not.ok)return
   endif
