@@ -411,6 +411,7 @@ subroutine operational_b2_accept_water()
 end subroutine
 
 subroutine operational_b2_finish_material()
+ use mod_operational_b2_timing,only:print_operational_timing
  use mod_operational_b2_boundary
  use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
  use variables,only:dt,t1900,tstart,spev,saev
@@ -419,6 +420,7 @@ subroutine operational_b2_finish_material()
  integer::u,status
  type(operational_snow_flux_t)::pack_flux
  real(8)::clock
+ real(8),save::next_timing_s=86400d0
  ! Called only AFTER successful native heat commit. Every emitted row therefore
  ! represents an accepted water + heat + material interval, not a pending trial.
  if(.not.operational_b2_enabled())return
@@ -441,6 +443,13 @@ subroutine operational_b2_finish_material()
  close(u)
  operational_trial_ready=.false.
  operational_surface_hint=operational_result
+ if(clock+dt*86400d0>=next_timing_s)then
+  write(*,*)'OPERATIONAL_B2_ACCEPTED_TIMING_CLOCK',clock+dt*86400d0
+  call print_operational_timing()
+  do while(next_timing_s<=clock+dt*86400d0)
+   next_timing_s=next_timing_s+86400d0
+  enddo
+ endif
  operational_canopy_base=operational_canopy_candidate%phase%candidate
  sicact=(operational_canopy_base%water%liquid+operational_canopy_base%water%ice)/10
 end subroutine
