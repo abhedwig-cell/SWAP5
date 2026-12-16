@@ -84,13 +84,44 @@ def patch_numerical_shared(path,s):
  needle='     call evaluate_solver(r,xp,candidate,candidate_probe,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
  if 'type(operational_transfer_query_t)' in decl:needle=needle.replace('transfer_geometry)','transfer_geometry,transfer_query)')
  s=once(s,needle,'     call profile_event(4)\n'+needle)
+ s=instrument_jacobians(s)
  path.write_text(PROFILE+'\n'+s,newline='\n')
+
+def instrument_jacobians(s):
+ """Optional numerical scheduling counters; never change a branch or value."""
+ hooks=[
+  ('     ! OPERATIONAL_PREVIOUS_J_ACCEPT\n','     call profile_jacobian_event(1)\n'),
+  ('     ! OPERATIONAL_PREVIOUS_J_REJECT\n',
+   '     call profile_jacobian_event(2)\n'+
+   '     if(chord_valid)then\n'+
+   '      call profile_jacobian_mismatch(chord_key,r%operational_jacobian_key)\n'+
+   '     else\n      call profile_jacobian_event(3)\n     endif\n'),
+  ('    ! OPERATIONAL_CHORD_J_REUSE\n','    call profile_jacobian_event(4)\n'),
+  ('      ! OPERATIONAL_CHORD_REFRESH\n','      call profile_jacobian_event(5)\n'),
+  ('    ! OPERATIONAL_CHORD_REFRESH\n','    call profile_jacobian_event(6)\n'),
+  ('    base=candidate;base_probe=candidate_probe;chord_have_base=.false.\n',
+   '    call profile_jacobian_event(9)\n'),
+ ]
+ for marker,observation in hooks:
+  marker='\n'+marker
+  if s.count(marker)>1:raise ValueError(('ambiguous Jacobian profile marker',marker))
+  if marker in s:s=s.replace(marker,marker+observation,1)
+ publication='\n      y%operational_jacobian_available=.true.\n'
+ if '     ! OPERATIONAL_PREVIOUS_J_ACCEPT\n' in s:
+  s=once(s,publication,publication+'      call profile_jacobian_event(7)\n')
+ carry='! OPERATIONAL_PREVIOUS_J_ZERO_WORK_CARRY'
+ lines=s.splitlines(keepends=True)
+ if sum(carry in line for line in lines)>1:raise ValueError('ambiguous zero-work carry marker')
+ s=''.join(line+(line[:len(line)-len(line.lstrip())]+'call profile_jacobian_event(8)\n'
+                 if carry in line else '') for line in lines)
+ return s
 
 PROFILE='''! OBSERVATION-ONLY frozen copy; no physical quantities or gates altered.
 module mod_operational_b2_shared_profile
  use iso_fortran_env,only:int64,real64
  implicit none
  integer(int64),save::profile_calls(5)=0,profile_ticks(5)=0,profile_events(4)=0
+ integer(int64),save::profile_jacobian_events(9)=0,profile_jacobian_key_misses(35)=0
 contains
  subroutine profile_elapsed(kind,started)
   integer,intent(in)::kind
@@ -102,6 +133,17 @@ contains
  subroutine profile_event(kind)
   integer,intent(in)::kind
   profile_events(kind)=profile_events(kind)+1
+ end subroutine
+ subroutine profile_jacobian_event(kind)
+  integer,intent(in)::kind
+  profile_jacobian_events(kind)=profile_jacobian_events(kind)+1
+ end subroutine
+ subroutine profile_jacobian_mismatch(current,previous)
+  integer,intent(in)::current(35),previous(35)
+  integer::j
+  do j=1,35
+   if(current(j)/=previous(j))profile_jacobian_key_misses(j)=profile_jacobian_key_misses(j)+1
+  enddo
  end subroutine
  subroutine print_operational_shared_work(unit)
   integer,optional,intent(in)::unit
@@ -115,6 +157,8 @@ contains
    write(u,*)trim(names(j)),profile_calls(j),real(profile_ticks(j),real64)/real(rate,real64)
   enddo
   write(u,*)'OPERATIONAL_SHARED_EVENTS trial_entries Newton_base_evaluations actual_FD_columns line_candidates',profile_events
+  write(u,*)'OPERATIONAL_JACOBIAN_EVENTS prior_accept prior_reject invalid_current_key J_reuse pivot_refresh merit_refresh published zero_work_carry base_reuse',profile_jacobian_events
+  write(u,*)'OPERATIONAL_JACOBIAN_KEY_MISMATCH indices1_to35',profile_jacobian_key_misses
  end subroutine
 end module
 '''
