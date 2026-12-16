@@ -457,16 +457,24 @@ COUPLED_WRAPPER = '''
   call get_environment_variable('SWAP_OPERATIONAL_FAILURE_TRACE',trace_value,status=trace_status)
   failure_trace=trace_status==0.and.trim(trace_value)=='1'
   if(present(information))information=info
-  if(.not.r%caloric_mode.or..not.r%caloric_inputs_available)return
-  if(.not.allocated(r%root_donor_c))return
-  if(size(r%root_donor_c)<1.or.r%seconds<=0)return
+  if(.not.r%caloric_mode.or..not.r%caloric_inputs_available)then
+   call report_pre('caloric_inputs',1);return
+  endif
+  if(.not.allocated(r%root_donor_c))then
+   call report_pre('root_donor_unallocated',1);return
+  endif
+  if(size(r%root_donor_c)<1.or.r%seconds<=0)then
+   call report_pre('root_donor_shape_or_duration',1);return
+  endif
   incoming=b2_phase_pool_forcing_t()
   if(present(input_forcing))then
    incoming=input_forcing
   else
    incoming%rain=r%rain_mm;incoming%rain_c=r%rain_temperature_c
   endif
-  if(incoming%rain/=r%rain_mm)return
+  if(incoming%rain/=r%rain_mm)then
+   call report_pre('incoming_rain_binding',1);return
+  endif
   incoming%soil_donor_c=r%root_donor_c(1)
   caught=b2_phase_pool_forcing_t()
   caught%rain=r%cover*incoming%rain;caught%snow=r%cover*incoming%snow
@@ -479,11 +487,17 @@ COUPLED_WRAPPER = '''
   call prepare_operational_ground_context(p,ground_base,incoming,r%cover,r%seconds,r%hydraulic_capacity_mm, &
    r%root_donor_c(1),r%boesten_parameters,r%boesten_state,request%operational_ground_context,status, &
    r%hydraulic%ponding_depth)
-  if(status/=0)return
+  if(status/=0)then
+   call report_pre('prepare_ground_context',status);return
+  endif
   call seed_operational_ground_coordinate(request%operational_ground_context,coordinate,status)
-  if(status/=0)return
+  if(status/=0)then
+   call report_pre('seed_ground_coordinate',status);return
+  endif
   call decode_operational_ground_coordinate(request%operational_ground_context,coordinate,t,chi,hc,status)
-  if(status/=0)return
+  if(status/=0)then
+   call report_pre('decode_ground_coordinate',status);return
+  endif
   request%ground_temperature_c=t;request%ground_ice=t<0.or.chi>0
   request%ground_bare_soil=.false. ! CURRENT provider receipt determines this branch.
   if(allocated(request%operational_wet_context))deallocate(request%operational_wet_context)
@@ -494,10 +508,14 @@ COUPLED_WRAPPER = '''
    request%canopy_ice=canopy_base%water%ice>0.or.canopy_base%water%temperature<0
    allocate(request%operational_wet_context)
    call prepare_operational_wet_context(p,canopy_base,r%canopy_capacity_mm,caught,request%operational_wet_context,status)
-   if(status/=0)return
+   if(status/=0)then
+    call report_pre('prepare_wet_context',status);return
+   endif
   else
    if(r%cover/=0.or.r%storage_mm/=0.or.r%canopy_capacity_mm/=0.or. &
-    canopy_base%water%liquid+canopy_base%water%ice/=0)return
+    canopy_base%water%liquid+canopy_base%water%ice/=0)then
+    call report_pre('absent_canopy_binding',1);return
+   endif
    request%canopy_phase_active=.false.
   endif
   if(present(previous_surface))then
@@ -635,6 +653,24 @@ COUPLED_WRAPPER = '''
 980 continue
   if(.not.available.and.info%status==0)info%status=1
   if(present(information))information=info
+ contains
+  subroutine report_pre(stage,native_status)
+   character(*),intent(in)::stage
+   integer,intent(in)::native_status
+   ! Failure-only observation, never publish a phase candidate/physical flow.
+   write(6,*)'OPERATIONAL_PRE_SHARED_FAILURE stage native_status',stage,native_status
+   write(6,*)'OPERATIONAL_PRE_SHARED_CANOPY L I T snowI S0 capacity cover LAI seconds', &
+    canopy_base%water%liquid,canopy_base%water%ice,canopy_base%water%temperature,canopy_base%snow_ice, &
+    r%storage_mm,r%canopy_capacity_mm,r%cover,r%lai,r%seconds
+   write(6,*)'OPERATIONAL_PRE_SHARED_GROUND L I T snowI hydraulic_capacity pond', &
+    ground_base%water%liquid,ground_base%water%ice,ground_base%water%temperature,ground_base%snow_ice, &
+    r%hydraulic_capacity_mm,r%hydraulic%ponding_depth
+   write(6,*)'OPERATIONAL_PRE_SHARED_FORCING rain snow rainC snowC caughtRain caughtSnow caughtRainC caughtSnowC', &
+    incoming%rain,incoming%snow,incoming%rain_c,incoming%snow_c,caught%rain,caught%snow,caught%rain_c,caught%snow_c
+   write(6,*)'OPERATIONAL_PRE_SHARED_MATERIAL iceCp Tmin Tmax retention pondcap rhoSnow rhoIce rhoWater kSnow kIce kWater', &
+    p%phase%ice_cp,p%phase%tmin,p%phase%tmax,p%retention,p%pond_capacity,p%snow_density,p%ice_density, &
+    p%water_density,p%snow_k,p%ice_k,p%water_k
+  end subroutine
  end subroutine
 '''
 
