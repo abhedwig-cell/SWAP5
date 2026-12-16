@@ -167,7 +167,7 @@ def patch_callback(path):
  '''   capacity=context%base%water%liquid+context%base%water%ice+total
    if(context%combined_pond)then
     available_mass=remaining_b2_pool_mass(real(context%base%water%liquid,real128)+context%base%water%ice+ &
-     real(total,real128)+gf%exfiltration,gf%infiltration)
+     real(total,real128)+gf%exfiltration+real(max(0d0,-potential_vapor_mm),real128),gf%infiltration)
     if(available_mass<0)return
     capacity=real(available_mass,real64)
    endif
