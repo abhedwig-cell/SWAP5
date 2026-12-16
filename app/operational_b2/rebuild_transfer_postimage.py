@@ -23,13 +23,14 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--base-ref", required=True)
     p.add_argument("--generator-ref", required=True)
+    p.add_argument("--kind", choices=["transfer", "dry-graph"], default="transfer")
     a = p.parse_args()
     repo = Path(__file__).resolve().parents[2]
     base, out = a.base.resolve(), a.output.resolve()
     old = json.loads((base / "BUILD_OPERATIONAL.json").read_text())
     old_scv = json.loads((base / "COMPILED_SOURCE_VERIFICATION.json").read_text())
     assert old["status"] == "BUILT" and old_scv["status"] == "PASS"
-    assert old_scv["source_ref"] == a.base_ref
+    assert old_scv.get("source_ref", old_scv.get("candidate_generator_ref", old_scv.get("transfer_generator_ref"))) == a.base_ref
     assert sha(Path(old["executable"])) == old["executable_sha256"]
     assert sha(Path(old["compiler"])) == old["compiler_sha256"]
     assert out.is_dir() and not (out / "gnu").exists(), "Allocate a NEW owned build root"
@@ -41,33 +42,44 @@ def main():
     frozen.mkdir()
     def blob(ref, name):
         return subprocess.check_output(["git", "show", ref + ":" + name], cwd=repo)
-    generator_name = "app/operational_b2/transfer_root_continuation_patch.py"
+    generator_name = "app/operational_b2/" + ("transfer_root_continuation_patch.py" if a.kind == "transfer" else "dry_graph_material_patch.py")
     generator = frozen / Path(generator_name).name
     generator.write_bytes(blob(a.generator_ref, generator_name))
     source_name = "src/process/mod_b2_atmospheric_transfer.f90"
-    native = blob(a.generator_ref, source_name)
+    native = blob(a.generator_ref, source_name) if a.kind == "transfer" else b""
     transfer = out / "gnu/source/mod_b2_atmospheric_transfer.f90"
-    transfer.write_bytes(native)
+    if a.kind == "transfer":
+        transfer.write_bytes(native)
     namespace = {"__file__": str(generator)}
     exec(compile(generator.read_text(), str(generator), "exec"), namespace)
-    namespace["patch_transfer"](transfer)
+    if a.kind == "transfer":
+        namespace["patch_transfer"](transfer)
+    else:
+        namespace["patch_shared"](out / "gnu/source/mod_b2_shared_surface_energy.f90")
     mode = out / "gnu/source/native_dispatch.f90"
     text = mode.read_text()
     before = '"transfer_root_selection":"EXPERIMENTAL_IMMUTABLE_PREVIOUS_ACCEPTED_CONTINUATION"'
     after = '"transfer_root_selection":"EXPERIMENTAL_IMMUTABLE_NATIVE_SAMPLED_SEGMENT"'
+    if a.kind == "dry-graph":
+        before = '''  write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",' '''.rstrip()
+        after = '''  write(u,'(a)')'"dry_material_numerics":"SELECTED_GRAPH_EC0_RAW_GRADIENT_FINAL_SIGN",'
+''' + before
     assert text.count(before) == 1
     mode.write_text(text.replace(before, after, 1), newline="\n")
     changed = [name for name, digest in old["compiled_source_sha256"].items()
                if sha(out / "gnu/source" / name) != digest]
-    assert sorted(changed) == ["mod_b2_atmospheric_transfer.f90", "native_dispatch.f90"]
+    expected_owner = "mod_b2_atmospheric_transfer.f90" if a.kind == "transfer" else "mod_b2_shared_surface_energy.f90"
+    assert sorted(changed) == [expected_owner, "native_dispatch.f90"]
     post = {name: sha(out / "gnu/source" / name) for name in old["compiled_source_sha256"]}
     manifest = {"schema": "OPERATIONAL_DUAL_SOURCE_TRANSFER_CANDIDATE_V1",
                 "scope": "ISOLATED_CANDIDATE_NOT_POPULATION_GO", "base_ref": a.base_ref,
                 "base_build_receipt_sha256": sha(base / "BUILD_OPERATIONAL.json"),
+                "base_source_verification_sha256": sha(base / "COMPILED_SOURCE_VERIFICATION.json"),
                 "base_compiled_source_sha256": old["compiled_source_sha256"],
+                "candidate_kind": a.kind,
                 "generator_ref": a.generator_ref, "generator_path": generator_name,
                 "generator_sha256": sha(generator), "native_transfer_path": source_name,
-                "native_transfer_sha256": hashlib.sha256(native).hexdigest(),
+                "native_transfer_sha256": hashlib.sha256(native).hexdigest() if native else old["compiled_source_sha256"][transfer.name],
                 "metadata_only_mode_change": {"before": before, "after": after},
                 "changed_postimages": changed, "compiled_source_sha256": post,
                 "recipe_sha256": sha(Path(__file__)), "compiler_sha256": old["compiler_sha256"]}
@@ -83,7 +95,8 @@ def main():
     env["PATH"] = str(Path(old["compiler"]).parent) + os.pathsep + env["PATH"]
     started = time.monotonic()
     receipt = dict(old, status="BUILDING", commands=commands,
-                   operational_base_ref=a.base_ref, transfer_generator_ref=a.generator_ref,
+                   operational_base_ref=a.base_ref, candidate_generator_ref=a.generator_ref,
+                   candidate_kind=a.kind,
                    dual_source_manifest_sha256=sha(out / "DUAL_SOURCE_MANIFEST.json"),
                    compiled_source_sha256=post, script_sha256=sha(Path(__file__)))
     def save():
@@ -115,7 +128,8 @@ def main():
                        link_response_sha256=sha(response))
         save()
         scv = {"status": "PASS", "scope": "EXPLICIT_DUAL_SOURCE_NO_LIVE_MAIN_FILES",
-               "operational_base_ref": a.base_ref, "transfer_generator_ref": a.generator_ref,
+               "operational_base_ref": a.base_ref, "candidate_generator_ref": a.generator_ref,
+               "candidate_kind": a.kind,
                "compiled_source_count": len(post), "object_count": len(objects),
                "dual_source_manifest_sha256": sha(out / "DUAL_SOURCE_MANIFEST.json"),
                "executable_sha256": sha(exe)}
