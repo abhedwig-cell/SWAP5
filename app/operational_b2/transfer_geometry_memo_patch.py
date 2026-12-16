@@ -108,6 +108,15 @@ def patch_shared(path):
 def patch_boundary(path):
     p = Path(path)
     s = p.read_text()
+    # The automatic target must outlive nested calls. Refuse an unfamiliar
+    # binding, especially one that might retain CURRENT's borrowed pointer.
+    for anchor in [
+        " recursive subroutine evaluate_operational_boundary(r,y,available,previous_surface,proposal_context)\n"
+        "  type(b2_surface_request_t),intent(in)::r\n",
+        "  logical,optional,intent(in)::proposal_context\n",
+        "   call evaluate_operational_boundary(r,y,available,previous_surface,proposal_context=.true.)\n",
+    ]:
+        s = once(s, anchor, anchor)
     s = once(s, " use mod_b2_shared_surface_energy\n", " use mod_b2_shared_surface_energy\n use mod_b2_atmospheric_transfer,only:b2_transfer_geometry_memo_t\n")
     s = once(s, "  type(b2_surface_request_t)::current\n", """  type(b2_surface_request_t)::current
   type(b2_transfer_geometry_memo_t),target::geometry_memo

@@ -23,6 +23,7 @@ def main():
  owned.update(['previous_jacobian_carry_patch.py','full_ledger_observer_patch.py'])
  owned.add('canopy_quadrature_patch.py')
  owned.add('transfer_root_continuation_patch.py')
+ owned.add('transfer_geometry_memo_patch.py')
  owned.add('material_coordinate_hint_patch.py')
  owned.update(['phase_event_newton_patch.py','cold_air_branch_retry_patch.py',
                'cold_dry_air_retry_patch.py','ground_endpoint_chart_retry_patch.py','dry_graph_material_patch.py'])
@@ -70,6 +71,8 @@ def main():
   "        canopy_quadrature_patch.patch_canopy_interval(root/'b2_sources/mod_b2_canopy_interval.f90')\n"
   "        import transfer_root_continuation_patch\n"
   "        transfer_root_continuation_patch.patch_transfer(root/'b2_sources/mod_b2_atmospheric_transfer.f90')\n"
+  "        import transfer_geometry_memo_patch as geometry_memo\n"
+  "        geometry_memo.patch_transfer(root/'b2_sources/mod_b2_atmospheric_transfer.f90')\n"
   "        import caloric_observer_patch as caloric\n"
   "        caloric.patch_energy(root/'b2_sources/mod_phase_energy13.f90')\n"
   "        import full_ledger_observer_patch as full_observer\n"
@@ -120,6 +123,8 @@ def main():
   "        import cold_dry_air_retry_patch;cold_dry_air_retry_patch.patch_shared(shared)\n"
   "        import ground_endpoint_chart_retry_patch;ground_endpoint_chart_retry_patch.patch_shared(shared)\n"
   "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
+  "        geometry_memo.patch_shared(shared)\n"
+  "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')
