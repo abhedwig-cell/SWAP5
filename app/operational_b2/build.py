@@ -24,6 +24,8 @@ def main():
  owned.add('canopy_quadrature_patch.py')
  owned.add('transfer_root_continuation_patch.py')
  owned.add('material_coordinate_hint_patch.py')
+ owned.update(['phase_event_newton_patch.py','cold_air_branch_retry_patch.py',
+               'cold_dry_air_retry_patch.py','ground_endpoint_chart_retry_patch.py','dry_graph_material_patch.py'])
  owned.update(['ground_pond_patch.py','mod_operational_b2_ground_pond.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -113,6 +115,11 @@ def main():
   "        material_hint.patch_shared(shared);material_hint.patch_ground(ground)\n"
   "        import shared_transfer_cache_patch;shared_transfer_cache_patch.patch_shared(shared)\n"
   "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
+  "        import phase_event_newton_patch;phase_event_newton_patch.patch_shared(shared)\n"
+  "        import cold_air_branch_retry_patch;cold_air_branch_retry_patch.patch_shared(shared)\n"
+  "        import cold_dry_air_retry_patch;cold_dry_air_retry_patch.patch_shared(shared)\n"
+  "        import ground_endpoint_chart_retry_patch;ground_endpoint_chart_retry_patch.patch_shared(shared)\n"
+  "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')
