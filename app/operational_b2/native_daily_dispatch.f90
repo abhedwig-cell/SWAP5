@@ -146,7 +146,7 @@ contains
   can_r=operational_result%canopy_nonadvective_w_m2*s-canq
   ground_r=operational_ground_information%energy_residual_j_m2
   surface_r=operational_result%rn-sum(operational_result%component_h_w_m2)-operational_result%g &
-   -(canq+groundq)/s+operational_result%root_liquid_w_m2-operational_result%vapor_surface_w_m2(2)+dry_h/s
+   -(canq+groundq)/s+operational_result%root_liquid_w_m2-operational_result%vapor_surface_w_m2(2)-dry_h/s
   if(operational_ground_information%bare_soil)surface_r=surface_r-operational_result%vapor_surface_w_m2(3)+soil_h/s
   flux=0;residual=0
   flux(1:7)=[operational_precipitation%rain,operational_precipitation%snow, &

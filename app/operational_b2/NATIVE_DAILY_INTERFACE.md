@@ -69,11 +69,13 @@ The independently assembled supported **surface** energy residual is
 ```
 Rn - sum(H_surface) - G - (Q_canopy + Q_ground)/dt
  + root_liquid_enthalpy - dry_vapor_enthalpy
- + dry_condensate_material_enthalpy/dt
+ - dry_condensate_material_enthalpy/dt
  + [soil/pond_liquid_enthalpy/dt - ground_vapor_enthalpy] if bare soil
 ```
 
-Q values come from the actual accepted PW31/E13 heat requests. Finite ground
+Dry condensate is a material export from the dry leaf and input to CW; its
+signed enthalpy is subtracted at the dry donor. Q values come from the actual
+accepted PW31/E13 heat requests. Finite ground
 pool vapor/material transport is already within that pool ledger. The air-node
 energy residual is the current Shared row4, with signed air vapor enthalpy and
 condensate export. Row5 is converted back to mm with its declared2.45e6
