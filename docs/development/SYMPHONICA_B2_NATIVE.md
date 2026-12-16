@@ -1,6 +1,6 @@
 # SYMPHONICA B2 native integration (experimental)
 
-Status: **EXPERIMENTAL_NOT_QUALIFIED**, workstream HY/TX/RT/VQ, 2026-12-15.
+Status: **EXPERIMENTAL_NOT_QUALIFIED**, workstream HY/TX/RT/VQ, 2026-12-16.
 Baseline: integration/f-ci-canonical `b29085df7edbdee01d220478856029b28379fbe5`.
 This is the SYMPHONICA surface-energy experiment, not a renaming or promotion of
 the repository's separately qualified B0/B1/B2 migration reference chain.
@@ -17,12 +17,30 @@ at source path `tests/b2-native/WINTER_INTERFACE.md`.
 
 The newer route has native shared material calorics, dynamic RSL/stability
 exchange, phase canopy and snow/pond pools, E08/PG62 heat, bounded frozen pore
-hydraulics and exact native restart state. Actual five-area representative
-forest controls completed18h; full seasonal application is still being tested.
+hydraulics and exact native restart state. Source8860c229346 completed actual
+Linux O0/O2 controls for all19 original area/PFT routes over two days, including
+all four native owner cold checkpoints. The original artifacts were downloaded,
+SHA-verified and independently compared: all38 segment pairs have identical
+physical CSV/checkpoint bytes. This is bounded integration evidence, not
+cross-host checkpoint identity or regional scientific qualification.
+
+On that Windows candidate,17 original routes completed January2024; two Kalm
+Feddes--Richards coupling cycles remain under repair. The genuine Helsinki
+forest chain reached257 days before a September LAI/capacity contraction
+refused its oversized canopy stock. Its required conservative initial release
+is specified and isolated in [the capacity event contract](B2_CANOPY_CAPACITY_RELEASE.md);
+seasonal wiring and actual event crossing remain separate gates. Longer bare
+soil and annual native trajectories continue to expose later physical/numerical
+limits. Native daily GASS is carbohydrate assimilation with explicit availability,
+not an inferred carbon-GPP series.
 Focused caloric Newton trials reuse the native PG62 residual and SF57/E13/SP56
 validation, while retaining the original solver for comparison. Their numerical
 agreement is not regional scientific qualification. Native vegetation/calendar
-application and the full669day comparison remain work in progress.
+application and the full669day/all8479 comparison remain work in progress.
+Durable exact-source/evidence navigation is in
+`tests/b2-native/WINTER_RUNTIME_RECOVERY.md` and the private SYMPHONICA
+`docs/swap-wofost/b2-native-evidence/seasonal-all19-v4/` records. The public
+canonical Status-A boundary and historical reference authorities are unchanged.
 
 ## Interface decision and scope
 
