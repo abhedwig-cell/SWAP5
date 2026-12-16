@@ -1,0 +1,46 @@
+{
+  "paired": [
+    {
+      "opt": "O0",
+      "cached_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O0\\transfer-cache-connected-final\\receipt.json",
+      "uncached_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O0\\post-certificate-diagnostic-final\\receipt.json",
+      "physical_bytes": 8888,
+      "physical_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "byteexact": true,
+      "counts": {
+        "queries": 836,
+        "hits": 338,
+        "misses": 498,
+        "neutral_constructors": 28
+      },
+      "scope": "COMPONENT_ONLY_NOT_FIELD_SPEED"
+    },
+    {
+      "opt": "O2",
+      "cached_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O2\\transfer-cache-connected\\receipt.json",
+      "uncached_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O2\\shared-probe-r1\\receipt.json",
+      "physical_bytes": 8888,
+      "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+      "byteexact": true,
+      "counts": {
+        "queries": 836,
+        "hits": 338,
+        "misses": 498,
+        "neutral_constructors": 28
+      },
+      "scope": "COMPONENT_ONLY_NOT_FIELD_SPEED"
+    }
+  ],
+  "generator_order": {
+    "patch.py": "e24ef1dbb7eb61a5f213b00554a59ba0ac8f07e75eb2efd0a655f40efb60b0d6",
+    "phase_callback_patch.py": "690eae40f74c2ef7edc29a34608038d9bc78b3692ff8faa2e231179150889cfc",
+    "ground_callback_patch.py": "d8b39e808e606fcf90bf04286251531eddc3f515457365ad3cd531bbf73d6588",
+    "dry_branch_retry_patch.py": "5792891abf451a5db74b473d02c3099bedce472a3df95b4ef438554617261f87",
+    "air_branch_retry_patch.py": "de2381624d200c05ad1d0867a3152480418018b6623db09eaf357e5e8a1b59ca",
+    "shared_probe_patch.py": "7bc6cb1039262d4aea7111c56332d28fad6453d436c33b0bec4ec447438f257f",
+    "quasi_newton_patch.py": "de06cff69f807beaa5e65ee18ee1a43613cd0b031ef1995c978e3197e2559b52",
+    "shared_transfer_cache_patch.py": "4ef3efd7ae400e0b401d766b7d9c692badce71d693f3311265bec56a5511dc0a",
+    "profile_callback_patch.py": "3894dc79721ff125b5111537866240931925c37c4b4d6ecc94971855062c7237"
+  },
+  "generated_sha256": "80ff4c48489cbb5cd6d3b35b481aff145c6f81a83bc51742484bc3bbb7cd4b87"
+}

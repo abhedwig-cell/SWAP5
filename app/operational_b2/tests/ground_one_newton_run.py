@@ -5,14 +5,22 @@ import shutil, subprocess, time
 ROOT=Path(__file__).resolve().parents[3]
 def load(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
-def run(out,opt,reference=False,numerical=False,numerical_reference=False,profile=False):
+def run(out,opt,reference=False,numerical=False,numerical_reference=False,profile=False,transfer_cache=False):
  out.mkdir(parents=True,exist_ok=False);frozen=out/'source';frozen.mkdir()
  deps=load('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
  app='app/operational_b2/'
  extra=[app+n for n in ['mod_operational_b2_wet_callback.f90','mod_operational_b2_ground_callback.f90',
   'mod_operational_b2_canopy_closure.f90','mod_operational_b2_ground_closure.f90','tests/ground_one_newton_driver.f90']]
  if reference:extra[-1]=app+'tests/canopy_closure_driver.f90'
- sources,_=deps.strict_closure(ROOT,[extra[0],extra[1],extra[-1]],extra_sources=extra)
+ driver_name=Path(extra[-1]).name
+ if transfer_cache:extra.append(app+'mod_operational_b2_transfer_cache.f90')
+ sources,_=deps.strict_closure(ROOT,[extra[0],extra[1],app+'tests/'+driver_name],extra_sources=extra)
+ if transfer_cache:
+  if not any(s.name=='mod_operational_b2_transfer_cache.f90' for s in sources):
+   sources.append(ROOT/app/'mod_operational_b2_transfer_cache.f90')
+ if transfer_cache:
+  cache_source=next(s for s in sources if s.name=='mod_operational_b2_transfer_cache.f90')
+  sources.remove(cache_source);sources.insert(next(j for j,s in enumerate(sources) if s.name=='mod_b2_shared_surface_energy.f90'),cache_source)
  for src in sources:shutil.copyfile(src,frozen/src.name)
  for name in ['patch.py','phase_callback_patch.py','ground_callback_patch.py']:
   shutil.copyfile(ROOT/app/name,frozen/name)
@@ -45,10 +53,20 @@ def run(out,opt,reference=False,numerical=False,numerical_reference=False,profil
   s=s.replace('    base=full_phase_check;base_probe=operational_surface_probe_t()',
    '    test_probe_work(4)=test_probe_work(4)+1\n    base=full_phase_check;base_probe=operational_surface_probe_t()')
   shared.write_text(s,newline='\n')
+ if transfer_cache:
+  shutil.copyfile(ROOT/app/'shared_transfer_cache_patch.py',frozen/'shared_transfer_cache_patch.py')
+  load('transfer_integration',frozen/'shared_transfer_cache_patch.py').patch_shared(shared)
+  cache=frozen/'mod_operational_b2_transfer_cache.f90';s=cache.read_text()
+  s=s.replace(' integer,parameter::slots=8',' integer,public,save::test_transfer_requests=0,test_transfer_hits=0,test_transfer_native=0,test_transfer_ctors=0\n integer,parameter::slots=8',1)
+  s=s.replace('  cache%counts%constructor_native_calls=1;','  test_transfer_ctors=test_transfer_ctors+1\n  cache%counts%constructor_native_calls=1;',1)
+  s=s.replace('  cache%counts%requests=cache%counts%requests+1','  test_transfer_requests=test_transfer_requests+1\n  cache%counts%requests=cache%counts%requests+1',1)
+  s=s.replace('y=cache%value(i);cache%counts%hits=cache%counts%hits+1;return','test_transfer_hits=test_transfer_hits+1\n     y=cache%value(i);cache%counts%hits=cache%counts%hits+1;return',1)
+  s=s.replace('  cache%counts%native_calls=cache%counts%native_calls+1','  test_transfer_native=test_transfer_native+1\n  cache%counts%native_calls=cache%counts%native_calls+1',1)
+  cache.write_text(s,newline='\n')
  if profile:
   shutil.copyfile(ROOT/app/'profile_callback_patch.py',frozen/'profile_callback_patch.py')
   load('profile',frozen/'profile_callback_patch.py').patch_shared(shared)
- driver=frozen/Path(extra[-1]).name
+ driver=frozen/driver_name
  if reference:driver.write_text(driver.read_text().replace('do k=1,8','do k=1,5'),newline='\n')
  if numerical and not numerical_reference:
   s=driver.read_text().replace('call trial_operational_ground_one_newton(', 'r%operational_constitutive_probes=.true.\n call trial_operational_ground_one_newton(')
@@ -86,6 +104,9 @@ end program''',1)
  if profile:
   s=s.replace(' use mod_b2_shared_surface_energy',' use mod_operational_b2_shared_profile,only:print_operational_shared_work\n use mod_b2_shared_surface_energy',1)
   s=s.replace(' close(91)',' call print_operational_shared_work()\n close(91)',1)
+ if transfer_cache:
+  s=s.replace(' use mod_b2_shared_surface_energy',' use mod_operational_b2_transfer_cache,only:test_transfer_requests,test_transfer_hits,test_transfer_native,test_transfer_ctors\n use mod_b2_shared_surface_energy',1)
+  s=s.replace(' close(91)',' write(*,*)"EXACT_TRANSFER_CACHE requests hits native_queries neutral_constructors",test_transfer_requests,test_transfer_hits,test_transfer_native,test_transfer_ctors\n if(test_transfer_hits<=0)error stop "cache unexercised"\n close(91)',1)
  driver.write_text(s,newline='\n')
  compiler='C:/msys64/ucrt64/bin/gfortran.exe';env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1');env['PATH']=str(Path(compiler).parent)+os.pathsep+env['PATH']
  command=[compiler,'-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(frozen/s.name) for s in sources],'-o',str(out/'ground.exe')]
@@ -98,4 +119,4 @@ end program''',1)
  report.update(native_s=time.monotonic()-start,returncode=cp.returncode,stdout=cp.stdout,stderr=cp.stderr);save();print(cp.stdout,cp.stderr)
  if cp.returncode:raise RuntimeError('native refused')
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reference',action='store_true');p.add_argument('--numerical',action='store_true');p.add_argument('--numerical-reference',action='store_true');p.add_argument('--profile',action='store_true');a=p.parse_args();run(a.out.resolve(),a.opt,a.reference,a.numerical or a.numerical_reference,a.numerical_reference,a.profile)
+ p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--reference',action='store_true');p.add_argument('--numerical',action='store_true');p.add_argument('--numerical-reference',action='store_true');p.add_argument('--profile',action='store_true');p.add_argument('--transfer-cache',action='store_true');a=p.parse_args();run(a.out.resolve(),a.opt,a.reference,a.numerical or a.numerical_reference,a.numerical_reference,a.profile,a.transfer_cache)
