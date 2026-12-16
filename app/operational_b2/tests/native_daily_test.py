@@ -23,9 +23,11 @@ def main():
     source = Path(__file__).resolve().parents[1]
     repo = source.parents[1]
     compiler = Path(r'C:\msys64\ucrt64\bin\gfortran.exe')
-    files = [source / 'mod_operational_b2_snow.f90', source / 'mod_operational_b2_daily_output.f90',
+    files = [source / 'mod_operational_b2_step_output.f90',
+             source / 'mod_operational_b2_snow.f90', source / 'mod_operational_b2_daily_output.f90',
              repo / 'src/process/mod_b2_canopy_capacity_release.f90',
              source / 'mod_operational_b2_capacity_event.f90', source / 'native_daily_dispatch.f90',
+             source / 'native_dispatch.f90',
              source / 'tests/native_daily_driver.f90']
     excluded = {p.stem.lower() + '.o' for p in files} | {'swap_main.o'}
     objects = sorted(p for p in native.glob('*.o') if p.name.lower() not in excluded)

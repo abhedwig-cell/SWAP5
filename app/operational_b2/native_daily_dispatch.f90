@@ -5,6 +5,7 @@ module mod_operational_b2_native_daily
  use mod_operational_b2_boundary
  use mod_operational_b2_snow,only:operational_snow_snapshot_t,observe_operational_snow
  use mod_operational_b2_daily_output
+ use mod_operational_b2_step_output,only:flush_operational_step_output
  use mod_operational_b2_capacity_event,only:operational_capacity_event_t
  use mod_b2_surface_phase_pool,only:b2_phase_pool_state_t
  use mod_pure_water_phase31,only:PW31_LIQUID_CP,PW31_FUSION
@@ -229,6 +230,8 @@ contains
   if(.not.operational_b2_enabled())return
   if(pending)error stop 'native daily pending step before day output'
   if(clock/=real(day_index,real64)*86400d0)return
+  call flush_operational_step_output(status)
+  if(status/=0)error stop 'native daily accepted step output flush refused'
   call write_operational_daily(daily,unit,status)
   if(status/=0)error stop 'native daily day output refused'
   day_index=day_index+1

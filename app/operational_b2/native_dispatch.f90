@@ -109,6 +109,7 @@ end subroutine
 
 subroutine operational_b2_apply_trial()
  use mod_operational_b2_timing,only:print_operational_timing
+ use mod_operational_b2_step_output,only:open_operational_step_output
  use iso_fortran_env,only:real64
  use, intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
@@ -238,9 +239,9 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"legacy_mfp_endpoints":"DEFINED_NATIVE_DRY_ENDPOINTS",'
   write(u,'(a)')'"whole_caloric_qualified":false}'
   close(u)
-  open(newunit=u,file='operational_b2_boundary.csv',status='new',action='write')
-  write(u,'(a)')'clock_s,seconds,Twet_C,Tdry_C,Tskin_C,Tnode_C,soil_mm,potential_transpiration_mm,actual_transpiration_mm,canopy_vapor_mm,canopy_end_mm,surface_energy_W_m2,node_water_W_m2'
-  close(u)
+  call open_operational_step_output('operational_b2_boundary.csv', &
+   'clock_s,seconds,Twet_C,Tdry_C,Tskin_C,Tnode_C,soil_mm,potential_transpiration_mm,actual_transpiration_mm,canopy_vapor_mm,canopy_end_mm,surface_energy_W_m2,node_water_W_m2',ios)
+  if(ios/=0)error stop 'operationalB2 accepted step output initialization refused'
  endif
  clock=(t1900-tstart)*86400d0;index=int(floor((clock+1d-5)/3600d0))+1
  if(index<1.or.index>count)error stop 'operationalB2 forcing clock'
@@ -476,12 +477,13 @@ end subroutine
 
 subroutine operational_b2_finish_material()
  use mod_operational_b2_timing,only:print_operational_timing
+ use mod_operational_b2_step_output,only:append_operational_step_output
  use mod_operational_b2_boundary
  use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
  use variables,only:dt,t1900,tstart,spev,saev
  use plant_interface,only:sicact
  implicit none
- integer::u,status
+ integer::status
  type(operational_snow_flux_t)::pack_flux
  real(8)::clock
  real(8),save::next_timing_s=86400d0
@@ -499,12 +501,11 @@ subroutine operational_b2_finish_material()
  if(status/=0)error stop 'operationalB2 pack transaction refused'
  spev=operational_result%boesten_candidate%spev;saev=operational_result%boesten_candidate%saev
  clock=(t1900-tstart)*86400d0
- open(newunit=u,file='operational_b2_boundary.csv',status='old',position='append',action='write')
- write(u,'(*(g0,:,","))')clock,dt*86400,operational_result%temperature,operational_result%soil_mm, &
+ call append_operational_step_output([clock,dt*86400,operational_result%temperature,operational_result%soil_mm, &
   operational_result%potential_transpiration_mm,operational_result%transpiration_mm, &
   operational_result%interception_mm-operational_result%dew_mm,operational_result%storage_end_mm, &
-  operational_result%energy_residual,operational_result%residual(5)
- close(u)
+  operational_result%energy_residual,operational_result%residual(5)],status)
+ if(status/=0)error stop 'operationalB2 accepted step output append refused'
  operational_trial_ready=.false.
  operational_surface_hint=operational_result
  if(clock+dt*86400d0>=next_timing_s)then
