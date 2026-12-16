@@ -59,7 +59,7 @@ contains
   real(real64)::endpoint
   status=1
   if(.not.a%initialized.or.a%ready)return
-  if(day_index/=a%day_index.or.ordinal/=a%next_ordinal)return
+  if(day_index/=a%day_index.or.ordinal/=a%next_ordinal.or.ordinal==huge(ordinal))return
   if(.not.ieee_is_finite(clock).or..not.ieee_is_finite(seconds))return
   if(seconds<=0.or.clock/=a%clock)return
   endpoint=clock+seconds
