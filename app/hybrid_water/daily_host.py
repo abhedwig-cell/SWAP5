@@ -1672,6 +1672,12 @@ class DailyHost:
         model=project.model if model is None else model
         if model!=project.model:raise ValueError("Model and project identity differ")
         self.project=project
+        # The donor reads its prepared case at startup. Bind optional drainage
+        # dispatch to that same validated configuration, rather than reopening
+        # and hashing the original source directory twice on every model day.
+        # This is instance-local configuration, never a global path cache.
+        from extended_drainage import enabled as extended_enabled
+        self.extended_drainage_enabled = extended_enabled(project)
         self.columns = []
         self.output = output
         self.binding = binding
@@ -1714,7 +1720,7 @@ class DailyHost:
                     if start.receipt is None:raise ValueError('Original AGE groundwater restore requires accepted receipt')
                     validate_age_groundwater((directory/'macro-origin.bin').read_bytes(),start.receipt,project)
             from extended_drainage import enabled as extended_enabled,validate_candidate as validate_extended
-            if start.origin is not None and extended_enabled(project):
+            if start.origin is not None and self.extended_drainage_enabled:
                 if start.receipt is None:raise ValueError('Extended drain restore requires accepted receipt')
                 validate_extended((directory/'macro-origin.bin').read_bytes(),start.receipt,project)
             worker, transcript = start_process(stack, [donor, "./swap.swp"], directory, "donor")
@@ -1752,7 +1758,7 @@ class DailyHost:
                 if start.receipt is not None and age_effluent!=start.receipt['age_effluent']:
                     raise ValueError('Restored original age effluent differs from accepted receipt')
             self.columns.append(DailyColumn(directory, start.variant, worker, transcript, start.day, stocks, pressure,solute_stock=solute_stock,aquifer_state=aquifer_state,age_state=age_state,age_effluent=age_effluent))
-            if extended_enabled(project):
+            if self.extended_drainage_enabled:
                 from extended_drainage import state_witness as extended_witness
                 state=extended_witness(initial.get('HYBRID_EXTENDED_DRAIN_STATE',[]),project,start.day)
                 if start.receipt is not None and state!=start.receipt.get('extended_drainage_state'):
@@ -1850,7 +1856,7 @@ class DailyHost:
         from mean7_dispatch61 import enabled as mean7_enabled,validate_candidate as validate_mean7
         if committed and checkpoint and mean7_enabled(self.project):
             validate_mean7((current.directory/'macro.bin').read_bytes(),{**budget,**solute_budget},self.project)
-        if extended_enabled(self.project):
+        if self.extended_drainage_enabled:
             budget['extended_drainage_state']=extended_witness(response.get('HYBRID_EXTENDED_DRAIN_STATE',[]),self.project,day)
             from extended_drainage import flux_witness as extended_flux_witness
             budget['surfacewater']=extended_flux_witness(response.get('HYBRID_EXTENDED_DRAIN_FLUX',[]),self.project,budget,current.extended_drainage_state)
@@ -1872,7 +1878,7 @@ class DailyHost:
             budget["budget_step_retries"] = int(count)
             budget["integrated_guard_residual_cm"] = float(residual)
         if committed:
-            if extended_enabled(self.project):current.extended_drainage_state=budget['extended_drainage_state']
+            if self.extended_drainage_enabled:current.extended_drainage_state=budget['extended_drainage_state']
             current.day = day
             current.revision = revision
             current.stocks = budget["stock_end_cm"].copy()

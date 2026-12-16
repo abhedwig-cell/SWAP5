@@ -22,3 +22,14 @@ repair requires its own causal control, persisted source and affected O0/O2
 requalification. Source/recipe equality may inherit already accepted unchanged
 core proof; this does not inherit a full seasonal PASS. Invariants2,3,4,5,7,8,
 13,21,23,24,26,27,30 remain normative. No release or tag is authorized.
+
+Causal operational repair: the actual50-day profile found102 extended-drain
+selection reads consuming3.576s inside3.968s of stepping even when inactive.
+The worker's configured original case is fixed at startup. Bind this optional
+dispatch once per validated DailyHost instance, matching that physical case,
+with no global directory cache. New instances re-evaluate the selection and
+retain all input/build validation. Active extended witnesses, native validation
+and mass accounting remain exactly their existing procedures. Requalify the
+actual50-day before/after physical/native control, independently exercise two
+host selections, and require literal generated sources/flags before carrying
+old native core/default scientific evidence. Existing20s caps remain unchanged.
