@@ -83,7 +83,12 @@ def checkpoint(path,native,record,replace=False):
  with temporary.open('r+b')as f:f.flush();os.fsync(f.fileno())
  os.replace(temporary,path)
 def run_application(bundle,output,days=None,restart=None,checkpoints=()):
- meta,exe=verify_bundle(bundle);bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days
+ meta,exe=verify_bundle(bundle)
+ return run_verified_application(meta,exe,bundle,output,days,restart,checkpoints)
+
+def run_verified_application(meta,exe,bundle,output,days=None,restart=None,checkpoints=()):
+ """Shared orchestration after the owning public adapter verifies its bundle."""
+ bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days
  if not 1<=last<=meta['project']['complete_days']:raise ValueError('Requested endpoint is outside original period')
  record=dict(binding=meta['binding'],day=0,origin_stock_cm=None,total_in_cm=0.0,total_out_cm=0.0,rows=[]);native=None;payload=None
  if restart:
