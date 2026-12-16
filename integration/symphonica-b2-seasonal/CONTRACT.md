@@ -80,3 +80,41 @@ full F-CI and retired highest-low-air stress are NOT_SELECTED_IMPACT for this
 experimental execution checkpoint; their evidence is not fabricated or replaced
 by this gate. Any later production admission must apply its owning mandatory
 preservation/admission boundary. Keep EXPERIMENTAL_NOT_QUALIFIED meanwhile.
+
+## Combined physical route and execution-cost checkpoint
+
+The committed0530d4425c7 vegetation closure has134 native sources: raw-candidate
+root certification, native clear-regime retry and homogeneous initial canopy
+capacity release. Actual original Kalm forest/wetland both completed January
+with the preceding3de root candidate; the clear retry crossed the original
+Bratislava June16 refusal in paired fresh O0/O2 runs. On fresh0530 Helsinki,
+the actual September14 capacity event crossed with independently audited
+internal phase/mass/enthalpy, then completed the original366day spinup. These
+are explicitly bounded proofs; the reporting trajectory remains active.
+
+The independent seasonal auditor now checks the six optional native release
+columns against actual preceding canopy stock, current capacity, phase/tracer
+partition, initial donor temperature and signed native caloric datum. It never
+adds this internal transfer to precipitation or exterior heat. A real September
+positive and six corrupted-ledger refusals pass. Old-format actual audits retain
+their complete original result dictionary. Full raw/accepted source recovery is
+kept in private SYMPHONICA evidence, with original hashes.
+
+App2390f7628fb adds two explicitly selected execution options. The numerical
+retained-step controller avoids repeatedly retrying a rejected near-hour step
+after every tiny accepted substep; its supported restart/control boundaries are
+whole forcing hours. Source-step remains default. Quiet-trace omits optional
+inner diagnostics while retaining every physical CSV and checkpoint; full-trace
+remains default. Neither option changes physical CRC or any solver/budget gate.
+See `tests/b2-native/FORCING_STEP_CONTROLLER.md` for the owning detailed contract.
+
+Selected next expensive gates: one verified135-source O2 app image; same-image
+three original24hour full/quiet physical-file and four-checkpoint comparison;
+fresh original annual January--May transition with both timestep policies;
+whole-hour own cold restart; then chronological representative completion.
+The annual transition is an essential uncovered cost/stability risk: the0530
+reference repeatedly spends160 outer trials after approximately12second
+successes. A bounded30minute segment timeout is incomplete, never PASS. Native
+wall/CPU and actual work are reported separately; no regional speed guarantee
+follows from a unit controller or a diagnostic-only timing. The new options'
+full-app physics and restart gates are PENDING until actually executed.

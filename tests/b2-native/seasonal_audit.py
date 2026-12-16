@@ -45,6 +45,12 @@ def audit(run,phase,detailed=True):
   node_check={'reference_vapor_mm','condensate_air_mm'}<=set(ledger.fieldnames)
   condensate_check={'condensate_air_liquid_mm','condensate_air_ice_mm','condensate_air_mm'}<=set(ledger.fieldnames)
   dry_condensate_check={'dry_condensate_liquid_mm','dry_condensate_ice_mm','dry_condensation_mm'}<=set(ledger.fieldnames)
+  capacity_fields={'canopy_capacity_release_mm','canopy_capacity_release_liquid_mm','canopy_capacity_release_ice_mm','canopy_capacity_release_snow_ice_mm','canopy_capacity_release_T_C','canopy_capacity_release_J_m2'}
+  capacity_check=bool(capacity_fields&set(ledger.fieldnames))
+  if capacity_check:
+   if not capacity_fields<=set(ledger.fieldnames):raise ValueError('Incomplete native capacity release schema')
+   for key in ('capacity_release_phase_residual_mm','capacity_release_excess_residual_mm','capacity_release_enthalpy_residual_J_m2'):maximum[key]=0.;cumulative[key]=0.
+  canopy_previous=c0
   for key,enabled in [('atmospheric_node_water_residual_mm',node_check),('condensate_phase_water_residual_mm',condensate_check),('dry_condensate_phase_water_residual_mm',dry_condensate_check)]:
    if enabled:maximum[key]=0.;cumulative[key]=0.
   for r in ledger:
@@ -64,6 +70,16 @@ def audit(run,phase,detailed=True):
    if node_check:receipt['atmospheric_node_water_residual_mm']=n('wet_vapor_mm')+n('soil_vapor_mm')+n('transpiration_mm')-n('reference_vapor_mm')-n('condensate_air_mm')
    if condensate_check:receipt['condensate_phase_water_residual_mm']=n('condensate_air_liquid_mm')+n('condensate_air_ice_mm')-n('condensate_air_mm')
    if dry_condensate_check:receipt['dry_condensate_phase_water_residual_mm']=n('dry_condensate_liquid_mm')+n('dry_condensate_ice_mm')-n('dry_condensation_mm')
+   if capacity_check:
+    total=n('canopy_capacity_release_mm');liquid=n('canopy_capacity_release_liquid_mm');ice=n('canopy_capacity_release_ice_mm');snow=n('canopy_capacity_release_snow_ice_mm');temperature=n('canopy_capacity_release_T_C')
+    if min(total,liquid,ice,snow)<0 or snow>ice:raise ValueError('Invalid native capacity release phase/tracer')
+    if total>0 and temperature!=canopy_previous[2]:raise ValueError('Native capacity release does not use actual initial donor temperature')
+    receipt['capacity_release_phase_residual_mm']=liquid+ice-total
+    receipt['capacity_release_excess_residual_mm']=total-max(0.,canopy_previous[0]+canopy_previous[1]-n('canopy_capacity_mm'))
+    expected=pool([liquid,ice,temperature])
+    receipt['capacity_release_enthalpy_residual_J_m2']=n('canopy_capacity_release_J_m2')-expected
+    if abs(receipt['capacity_release_phase_residual_mm'])>1e-8 or abs(receipt['capacity_release_excess_residual_mm'])>1e-8:raise ValueError('Native capacity release does not match actual initial excess')
+    if abs(receipt['capacity_release_enthalpy_residual_J_m2'])>max(1e-8,abs(expected)*1e-12):raise ValueError('Native capacity release signed enthalpy differs')
    for key in ('condensate_air_mm','condensate_air_liquid_mm','condensate_air_ice_mm','dry_condensation_mm','dry_condensate_liquid_mm','dry_condensate_ice_mm','canopy_evaporation_mm','canopy_condensation_mm'):
     if key in r and n(key)<0:raise ValueError('Negative native gross phase amount: '+key)
    count+=1
@@ -79,7 +95,7 @@ def audit(run,phase,detailed=True):
    for key in ('atmospheric_node_water_residual_mm','condensate_phase_water_residual_mm','dry_condensate_phase_water_residual_mm'):
     limit=n('seconds')*1e-5/2.45e6+1e-12 if key=='atmospheric_node_water_residual_mm' else 1e-8
     if key in receipt and abs(receipt[key])>limit:raise ValueError('Independent atmospheric water partition failed: '+str(receipt))
-   previous=end;water=wn;energy=en
+   previous=end;water=wn;energy=en;canopy_previous=c
   if next(groups,None) is not None:raise ValueError('Unconsumed actual endpoint profiles')
  complete=(run/'run_status.txt').read_text().strip()=='COMPLETE_EXPERIMENTAL_NOT_QUALIFIED'
  sources=[phase,run/'profiles.csv',run/'intervals.csv',run/'parameters.csv']+([initial_path] if initial is not None else [])
