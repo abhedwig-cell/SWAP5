@@ -59,11 +59,13 @@ def main():
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')
  template=template.replace("for folder in [root/'ttutil/TTUTIL',root/'source/SWAP']:",
   "for folder in [root/'ttutil/TTUTIL',root/'source/SWAP',root/'b2_sources',root/'operational_sources']:")
- template=template.replace("        run([str(a.compiler),*objects,'-o',str(exe)])",
+ link_anchor="        run([str(a.compiler),*diagnostic_flags,*objects,'-o',str(exe)])"
+ assert template.count(link_anchor)==1,'Unknown original link recipe'
+ template=template.replace(link_anchor,
   "        response=root/'link_objects.rsp'\n"
   "        response.write_text('\\n'.join(chr(34)+Path(o).as_posix()+chr(34) for o in objects)+'\\n')\n"
   "        receipt['link_response_sha256']=sha(response.read_bytes())\n"
-  "        run([str(a.compiler),'@'+str(response),'-o',str(exe)])")
+  "        run([str(a.compiler),*diagnostic_flags,'@'+str(response),'-o',str(exe)])")
  driver=root/'frozen_build_driver.py';driver.write_text(template)
  identity['driver_sha256']=sha(driver);(root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
  cp=subprocess.run([sys.executable,'-B',str(driver),str(root),'--swap-repo',str(repo)])
