@@ -34,13 +34,31 @@ def main():
                 hot=root/('numeric-native-warm04' if opt=='O0' and mode=='numeric' else 'numeric-native03' if mode=='numeric' else 'analytic-native-warm01')
                 standard=root/('reference-'+mode+'-native01')
                 warm=json.loads((hot/'SEASON_ROWS.json').read_text());reference=json.loads((standard/'SEASON_ROWS.json').read_text())
-                assert warm==reference,(opt,mode,'Original default daily crop/heat differs')
+                normal_standard=standard;normal_reference=reference;reference_role='normal default route'
+                if opt=='O0' and mode=='analytic':
+                    # Do not mask the mixed-opt default difference with a tolerance.
+                    # Both counterfactuals use the literal same original source,
+                    # and each must match its actual actor exactly, for every day.
+                    for selected_opt,expected in [('O0',warm),('O2',normal_reference)]:
+                        control=root/('reference-analytic-temperature-'+selected_opt+'-native02')
+                        record=json.loads((control/'REPORT.json').read_text())
+                        assert record['status']=='ACTUAL_NATIVE_SEASON_INTERVAL_WITNESS_PASS'
+                        assert record['original_temperature_control']['flags'][0]=='-'+selected_opt
+                        assert not record['original_temperature_control']['BUILD_rebound']
+                        assert json.loads((control/'SEASON_ROWS.json').read_text())==expected,(selected_opt,'Original owner compile causal control differs')
+                    assert warm['grid_cm']==normal_reference['grid_cm']
+                    assert [{k:v for k,v in r.items() if k!='temperature_C'} for r in warm['rows']]==[{k:v for k,v in r.items() if k!='temperature_C'} for r in normal_reference['rows']]
+                    standard=root/'reference-analytic-temperature-O0-native02'
+                    reference=json.loads((standard/'SEASON_ROWS.json').read_text())
+                    reference_role='literal original temperature owner at matching O0; mixed provider O2 separately reproduced exactly'
+                assert warm==reference,(opt,mode,'Original same-opt daily crop/heat differs')
                 rows=warm['rows'];states[(opt,mode)]=warm
                 assert [r['day'] for r in rows]==list(range(1,1828))
                 assert {r['crop'] for r in rows}=={1,2,3,4,5}
                 original_water=water_rows(hot/'native.stdout',113,1e-10)
                 default_water=water_rows(standard/'native.stdout',113,1e-10)
                 assert original_water==default_water
+                assert original_water==water_rows(normal_standard/'native.stdout',113,1e-10)
                 chain=root/(mode+'-annual01');chain_report=json.loads((chain/'REPORT.json').read_text())
                 assert chain_report['status']=='ACTUAL_FIVE_COMPLETE_ANNUAL_COLD_SEASONS_PASS'
                 accepted=read_rows(chain/'ALL_DAYS.jsonl');assert len(accepted)==1827
@@ -81,7 +99,8 @@ def main():
                 assert len(ext['requests'])==4 and all(e['seconds']<20 for e in ext['requests'])
                 (out/(opt+'-'+mode+'-WATER.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in original_water))
                 report['contexts'][opt+'-'+mode]=dict(days=1827,years=5,nodes=113,daily_crop_root_heat_fields_default_exact=True,daily_water_and_public_annual_chain_exact=True,
-                    actual_full_daily_cold_fields_exact=cold_reports,complete_annual_native_exact=True,all_preexisting_default_native_bytes_exact=True,
+                    actual_full_daily_cold_fields_exact=cold_reports,complete_annual_native_exact=True,all_preexisting_same_opt_original_native_bytes_exact=True,reference_role=reference_role,
+                    normal_default_daily_temperature_exact=warm==normal_reference,
                     max_independent_water_residual_cm=max(abs(r['independent_residual_cm']) for r in original_water),analytic_formula_max_error_C=oracle_max if mode=='analytic' else None,
                     actual_late_owner_refusal_rollback_independent_retry=True,actual_public_external_discard_retry_and_repeated_cold=True,actual_public_requests_under20s=True,
                     physical_compile_eligibility='EMITTED_SOURCE_PRESERVATION11, BUILD_OTHER11 and per-host actual M8 source emission',no_fresh_shared_core187_or_whole1827_CLI_PASS_claim=True);save()

@@ -52,3 +52,15 @@ keep its actual process and all physical memory continuous across annual calls.
 Compare every daily crop/root/temperature value, water receipt and annual native
 endpoint against actual annual cold chains. This changes neither original day
 requests nor physics and does not relabel a whole1827 CLI/native cost failure.
+
+Independent Ubuntu GNU15 O0 canary found the normal provider temperature object
+is compiled at O2, while private ownership recompiles that identical equation
+at requested O0. Only analytical daily temperatures differ at roundoff scale;
+this is not admitted by relaxing the exact oracle. Require two actual complete
+original-source counterfactuals: literal selected temperature.f90 at O0 must
+match every private O0 daily field and native endpoint exactly; literal original
+at O2 must reproduce every normal provider daily field exactly. Normal default
+water/crop/root must remain exact as well. Both sources/flags/objects and the
+failed canary are retained. The normal BUILD is never rebound, production
+flags and source remain unchanged. Report the same-opt reference role explicitly;
+no bitwise normal mixed-opt temperature claim follows for Linux O0 analytic.

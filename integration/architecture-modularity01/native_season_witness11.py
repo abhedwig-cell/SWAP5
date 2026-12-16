@@ -43,6 +43,7 @@ def main():
     p.add_argument('--last',type=int,default=1827)
     p.add_argument('--origin',type=Path)
     p.add_argument('--annual-warm',action='store_true',help='Five bounded annual requests on one continuous warm worker; no whole1827 speed claim')
+    p.add_argument('--original-temperature-opt',choices=('O0','O2'),help='Diagnostic only: recompile literal original temperature owner at explicit matched flags; never rebind BUILD')
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
@@ -74,6 +75,18 @@ def main():
         replacement={f.name:f for f in a.bundle.glob('*.o')};replacement['swap_main.o']=out/'swap_main.o'
         objects=[replacement.get(f.name,f) for f in original]
         objects += [f for n,f in replacement.items() if n not in {x.name for x in original}]
+        if a.original_temperature_opt:
+            assert 'private_process_state10' not in meta['identity'], 'Only a default reference may use this diagnostic'
+            source=a.provider/'build/swap-selected/temperature.f90'
+            raw=source.read_bytes();(out/'original_temperature.f90').write_bytes(raw)
+            matched=list(flags);assert matched[0] in ('-O0','-O2');matched[0]='-'+a.original_temperature_opt
+            command('original-temperature',['gfortran',*matched,*include,'-c','original_temperature.f90','-o','original_temperature.o'])
+            objects=[out/'original_temperature.o' if f.name=='temperature.o' else f for f in objects]
+            report['original_temperature_control']=dict(source=str(source),sha256=H(source),flags=matched,
+                normal_provider_object_sha256=H(a.provider/'build/swap-obj/temperature.o'),
+                diagnostic_object_sha256=H(out/'original_temperature.o'),BUILD_rebound=False,
+                scope='Literal original selected source; isolate provider O2 versus requested owner optimization. No production source or flags changed.')
+            save()
         executable=out/'season_witness.exe'
         command('link',['gfortran','-o',executable,*objects,out/'season_witness11.o',a.provider/'build/ttutil-obj/libttutil.a'])
         run=out/'actual'

@@ -45,6 +45,10 @@ def main():
             run(mode+'-warm','native_season_witness11.py','--provider',a.provider,'--bundle',bundle,'--case',case,'--annual-warm','--output',warm)
             reference_bundle=out/('reference-'+mode+'-bundle01')
             run(mode+'-original-reference','native_season_witness11.py','--provider',a.provider,'--bundle',reference_bundle,'--case',case,'--annual-warm','--output',out/('reference-'+mode+'-native01'))
+            if a.opt=='O0' and mode=='analytic':
+                for selected_opt in ('O0','O2'):
+                    run('original-temperature-control-'+selected_opt,'native_season_witness11.py','--provider',a.provider,'--bundle',reference_bundle,'--case',case,
+                        '--annual-warm','--original-temperature-opt',selected_opt,'--output',out/('reference-analytic-temperature-'+selected_opt+'-native02'))
             start=366;origin=out/(mode+'-year1/actual/accepted-column-1-day-366.zip')
             for year,end in zip(range(1981,1985),(731,1096,1461,1827)):
                 run(mode+'-cold-'+str(year),'native_season_witness11.py','--provider',a.provider,'--bundle',bundle,'--case',case,'--first',start,'--last',end,'--origin',origin,'--output',out/(mode+'-cold-state-'+str(year)))
