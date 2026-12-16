@@ -1,0 +1,47 @@
+"""Frozen opt-in integration build; original archive/reference are never edited."""
+import argparse,hashlib,json,os,re,shutil,subprocess,sys
+from pathlib import Path
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--sym',type=Path,required=True);a=p.parse_args()
+ repo=Path(__file__).resolve().parents[2];root=a.out.resolve();root.mkdir(parents=True,exist_ok=True)
+ frozen=root/'operational_sources';frozen.mkdir(exist_ok=True)
+ owned={'build.py','patch.py','mod_operational_b2_boundary.f90','native_dispatch.f90',
+        'thermal_patch.py','thermal_response.inc','THERMAL_INTERFACE.md'}
+ owned.add('mod_operational_b2_canopy_closure.f90')
+ owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
+ for name in owned:
+  f=Path(__file__).with_name(name);shutil.copyfile(f,frozen/name)
+ providers={}
+ for f in (repo/'src').rglob('*.f90'):
+  for module in re.findall(r'^\s*module\s+(?!procedure\b)(\w+)',f.read_text(errors='replace'),re.I|re.M):providers[module.lower()]=f
+ selected={};pending=['mod_b2_shared_surface_energy']
+ for f in frozen.glob('*.f90'):
+  pending.extend(x.lower() for x in re.findall(r'^\s*use\s+(\w+)',f.read_text(errors='replace'),re.I|re.M))
+ while pending:
+  name=pending.pop()
+  if name in selected or name not in providers:continue
+  f=providers[name];selected[name]=f
+  pending.extend(x.lower() for x in re.findall(r'^\s*use\s+(\w+)',f.read_text(errors='replace'),re.I|re.M))
+ b2=root/'b2_sources';b2.mkdir(exist_ok=True)
+ for f in set(selected.values()):shutil.copyfile(f,b2/f.name)
+ identity={'scope':'DEVELOPMENTAL_OPERATIONAL_B2_NO_FULL_CALORIC_QUALIFICATION','git_source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),
+  'operational_sha256':{f.name:sha(f) for f in frozen.iterdir()},'b2_source_sha256':{f.name:sha(f) for f in b2.iterdir()}}
+ (root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
+ template=(a.sym/'workflows/swap-wofost/legacy/operational_windows_build.py').read_text()
+ shutil.copyfile(a.sym/'workflows/swap-wofost/legacy/v02_output_portability.patch',root/'v02_output_portability.patch')
+ template=template.replace("        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)",
+  "        sys.path.insert(0,str(root/'operational_sources'))\n"
+  "        from patch import patch_original,patch_shared\n"
+  "        patch_original(root/'source/SWAP')\n"
+  "        patch_shared(root/'b2_sources/mod_b2_shared_surface_energy.f90')\n"
+  "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
+ template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
+  'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')
+ template=template.replace("for folder in [root/'ttutil/TTUTIL',root/'source/SWAP']:",
+  "for folder in [root/'ttutil/TTUTIL',root/'source/SWAP',root/'b2_sources',root/'operational_sources']:")
+ driver=root/'frozen_build_driver.py';driver.write_text(template)
+ identity['driver_sha256']=sha(driver);(root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
+ cp=subprocess.run([sys.executable,'-B',str(driver),str(root),'--swap-repo',str(repo)])
+ raise SystemExit(cp.returncode)
+if __name__=='__main__':main()

@@ -1,0 +1,357 @@
+! External native assembly avoids a MOD_meteo <-> MOD_rootextraction module cycle.
+! Experimental boundary only. No replacement water/heat kernel is introduced.
+subroutine operational_native_root_query(potential,sink,total,status)
+ use iso_fortran_env,only:real64
+ use MOD_grid,only:numnod
+ use MOD_meteo,only:ptra
+ use MOD_rootextraction,only:RootExtraction
+ use MOD_re_global
+ use MOD_RWU_micro,only:PP,PL,UpwPot
+ use variables,only:qrot,h,theta
+ use mod_operational_b2_boundary,only:root_query_head,root_query_theta
+ implicit none
+ real(real64),intent(in)::potential
+ real(real64),allocatable,intent(out)::sink(:)
+ real(real64),intent(out)::total
+ integer,intent(out)::status
+ real(real64)::old_ptra,old_h(numnod),old_theta(numnod),saved_fixed(size(qrot),10),saved_scalar(9)
+ real(real64),allocatable::saved_alpha(:,:),saved_upw(:)
+ saved_fixed(:,1)=qrot;saved_fixed(:,2)=qpotrot;saved_fixed(:,3)=hroot;saved_fixed(:,4)=mroot
+ saved_fixed(:,5)=mflux;saved_fixed(:,6)=qredwet;saved_fixed(:,7)=qreddry;saved_fixed(:,8)=qredsol
+ saved_fixed(:,9)=qredfrs;saved_fixed(:,10)=qredrwu
+ saved_scalar=[qrosum,qredwetsum,qreddrysum,qredsolsum,qredfrssum,alpwetnoddrz,alpdrynodrtz,PP,PL]
+ if(allocated(alpwet))then
+  allocate(saved_alpha(size(alpwet),5));saved_alpha(:,1)=alpwet;saved_alpha(:,2)=alpsol
+  saved_alpha(:,3)=alpfrs;saved_alpha(:,4)=alpdry;saved_alpha(:,5)=alptot
+ endif
+ if(allocated(UpwPot))saved_upw=UpwPot
+ old_h=h(1:numnod);old_theta=theta(1:numnod)
+ if(allocated(root_query_head))then
+  h(1:numnod)=root_query_head;theta(1:numnod)=root_query_theta
+ endif
+ old_ptra=ptra;ptra=potential
+ call RootExtraction(2)
+ allocate(sink(numnod));sink=qrot(1:numnod);total=qrosum
+ ! Restore actual native RHS/diagnostics exactly, not a second root evaluation
+ ! at the now-current (possibly accepted water-candidate) head.
+ h(1:numnod)=old_h;theta(1:numnod)=old_theta
+ ptra=old_ptra
+ qrot=saved_fixed(:,1);qpotrot=saved_fixed(:,2);hroot=saved_fixed(:,3);mroot=saved_fixed(:,4)
+ mflux=saved_fixed(:,5);qredwet=saved_fixed(:,6);qreddry=saved_fixed(:,7);qredsol=saved_fixed(:,8)
+ qredfrs=saved_fixed(:,9);qredrwu=saved_fixed(:,10)
+ qrosum=saved_scalar(1);qredwetsum=saved_scalar(2);qreddrysum=saved_scalar(3);qredsolsum=saved_scalar(4)
+ qredfrssum=saved_scalar(5);alpwetnoddrz=saved_scalar(6);alpdrynodrtz=saved_scalar(7);PP=saved_scalar(8);PL=saved_scalar(9)
+ if(allocated(saved_alpha))then
+  alpwet=saved_alpha(:,1);alpsol=saved_alpha(:,2);alpfrs=saved_alpha(:,3);alpdry=saved_alpha(:,4);alptot=saved_alpha(:,5)
+ endif
+ if(allocated(saved_upw))UpwPot=saved_upw
+ status=0
+end subroutine
+
+subroutine operational_b2_apply_trial()
+ use iso_fortran_env,only:real64
+ use mod_operational_b2_boundary
+ use mod_b2_shared_surface_energy
+ use mod_operational_b2_snow,only:initialize_operational_snow
+ use MOD_grid,only:numnod,dz,disnod
+ use MOD_meteo,only:graidt,nraidt,aintcdt,ptra,ptra_dry,ptra_wet,peva,empreva,epond,wfrac
+ use MOD_irrigation,only:gird,nird
+ use MOD_soilwater,only:SoilWaterStateVar
+ use MOD_cropdevelopment,only:cumdens_top
+ use plant_interface,only:lai,vcover,ch,siccap,sicact,crsflx_in,crsflx_out,dt_interc_event,noddrz,rsc
+ use MOD_SoilTemperature,only:tsoil,heacon,original_temperature_response_t, &
+  prepare_current_original_temperature_response,query_original_temperature_response
+ use variables,only:dt,t1900,tstart,h,theta,pond,spev,saev,cofred
+ implicit none
+ type(b2_surface_request_t)::r
+ type(original_temperature_response_t)::thermal
+ real(real64),allocatable,save::met(:,:)
+ integer,save::count=0
+ real(real64),save::boundary_cofred=0,boundary_width=0,boundary_attenuation=0
+ integer::u,ios,i,index,thermal_status
+ logical::available
+ real(real64)::clock,record(14),captured,evaporation,overflow,dtseconds,thermal_g,thermal_alpha,thermal_beta
+ real(real64)::initial_storage,initial_c,initial_spev,initial_saev,root_depth,capacity_lai,input_stomatal
+ integer::case_nodes,case_hours,case_kind
+ character(40)::magic,date
+ real(real64)::unused_ground(4),unused_radiation(4)
+ interface
+  subroutine operational_native_root_query(potential,sink,total,status)
+   import real64
+   real(real64),intent(in)::potential
+   real(real64),allocatable,intent(out)::sink(:)
+   real(real64),intent(out)::total
+   integer,intent(out)::status
+  end subroutine
+ end interface
+ if(.not.operational_b2_enabled())return
+ ! Freeze the same accepted water origin that SoilWater(2) itself records.
+ ! This is scratch rollback bookkeeping, not a second water integration.
+ call SoilWaterStateVar(1)
+ if(operational_pending)then
+  operational_pending=.false.
+  call operational_b2_publish_trial()
+  return
+ endif
+ if(.not.allocated(met))then
+  open(newunit=u,file='operational_b2_forcing.in',status='old',action='read',iostat=ios)
+  if(ios/=0)error stop 'operationalB2 missing genuine forcing'
+  read(u,'(a)')magic
+  if(trim(magic)/='SWAP5_B2_VEGETATION_FORCING_V1')error stop 'operationalB2 forcing schema'
+  do
+   read(u,*,iostat=ios)date,record
+   if(ios/=0)exit
+   count=count+1
+  enddo
+  rewind(u);read(u,'(a)')magic;allocate(met(14,count))
+  do i=1,count
+   read(u,*)date,met(:,i)
+  enddo
+  close(u)
+  open(newunit=u,file='operational_b2_case.in',status='old',action='read',iostat=ios)
+  if(ios/=0)error stop 'operationalB2 missing declared physical parameters'
+  read(u,'(a)')magic
+  if(trim(magic)/='SWAP5_B2_VEGETATION_CASE_V1')error stop 'operationalB2 case schema'
+  read(u,'(a)')date
+  read(u,*)case_nodes,case_hours,case_kind
+  if(case_nodes/=numnod.or.case_hours/=count)error stop 'operationalB2 source geometry/clock mismatch'
+  read(u,*)initial_storage,initial_c,initial_spev,initial_saev
+  read(u,*)root_depth,boundary_cofred,capacity_lai,input_stomatal,boundary_width,boundary_attenuation
+  close(u)
+  if(boundary_cofred<=0.or.boundary_width<=0)error stop 'operationalB2 declared parameter domain'
+  spev=initial_spev;saev=initial_saev
+  open(newunit=u,file='operational_b2_phase.in',status='old',action='read',iostat=ios)
+  if(ios/=0)error stop 'operationalB2 missing declared PW31 properties'
+  read(u,'(a)')magic
+  read(u,'(a)')date
+  read(u,*)unused_ground
+  call initialize_operational_snow(unused_ground(3),'EMPTY_INITIAL_STOCK',thermal_status)
+  if(thermal_status/=0)error stop 'operationalB2 native snow initialization unavailable'
+  read(u,*)operational_canopy_base%water%liquid,operational_canopy_base%water%ice,operational_canopy_base%water%temperature
+  if(abs(sicact*10-operational_canopy_base%water%liquid-operational_canopy_base%water%ice)>1d-12) &
+   error stop 'operationalB2 canopy initial native projection mismatch'
+  read(u,*)operational_pool%phase%ice_cp,operational_pool%phase%tmin,operational_pool%phase%tmax, &
+   operational_pool%retention,operational_pool%pond_capacity
+  read(u,*)operational_pool%snow_density,operational_pool%ice_density,operational_pool%water_density, &
+   operational_pool%snow_k,operational_pool%ice_k,operational_pool%water_k
+  close(u)
+  operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
+  open(newunit=u,file='operational_b2_boundary.csv',status='new',action='write')
+  write(u,'(a)')'clock_s,seconds,Twet_C,Tdry_C,Tskin_C,Tnode_C,soil_mm,potential_transpiration_mm,actual_transpiration_mm,canopy_vapor_mm,canopy_end_mm,surface_energy_W_m2,node_water_W_m2'
+  close(u)
+ endif
+ clock=(t1900-tstart)*86400d0;index=int(floor((clock+1d-5)/3600d0))+1
+ if(index<1.or.index>count)error stop 'operationalB2 forcing clock'
+ if(clock<met(1,index)-1d-4)error stop 'operationalB2 native/source clock alignment'
+ dt=min(dt,(sum(met(1:2,index))-clock)/86400d0)
+ if(dt<=0)error stop 'operationalB2 nonpositive source event step'
+ if(clock/=operational_clock.or.dt/=operational_dt)then
+  operational_clock=clock;operational_dt=dt;operational_correctors=0
+ endif
+ dtseconds=dt*86400d0
+ r%seconds=dtseconds;r%air_c=met(3,index);r%air_q=met(4,index);r%pressure_pa=met(5,index)
+ r%air_density=r%pressure_pa/(287.05d0*(r%air_c+273.15d0)*(1+.609133d0*r%air_q))
+ r%sw_down=met(6,index);r%lw_down=met(7,index)
+ if(abs(sicact*10-operational_canopy_base%water%liquid-operational_canopy_base%water%ice)>1d-12) &
+  error stop 'operationalB2 canopy canonical/native projection stale'
+ r%lai=lai;r%cover=vcover
+ r%storage_mm=operational_canopy_base%water%liquid+operational_canopy_base%water%ice
+ r%canopy_capacity_mm=siccap*10
+ if(lai==0)then
+  r%cover=0;r%storage_mm=0;r%canopy_capacity_mm=0
+ endif
+ if(gird/=0)error stop 'operationalB2 irrigation interface not yet supplied'
+ r%rain_mm=met(8,index)*dtseconds/met(2,index);r%experimental_enabled=.true.
+ r%rain_temperature_c=met(12,index)
+ operational_precipitation%rain=r%rain_mm;operational_precipitation%rain_c=met(12,index)
+ operational_precipitation%snow=met(13,index)*dtseconds/met(2,index)
+ operational_precipitation%snow_c=met(14,index)
+ r%caloric_mode=.true.;r%caloric_inputs_available=.true.;r%root_donor_c=tsoil(1:numnod)
+ r%canopy_phase_precip_mm=r%cover*(operational_precipitation%rain+operational_precipitation%snow)
+ r%stomatal=0
+ if(lai>0)r%stomatal=rsc/(lai/(.3d0*lai+1.2d0))
+ r%dynamic_transfer=.true.;r%prepare_transfer_geometry=.true.
+ r%transfer_parameters%canopy_active=lai>0
+ r%transfer_parameters%lai=lai;r%transfer_parameters%height_m=ch/100
+ r%transfer_parameters%reference_height_m=met(10,index)
+ r%transfer_parameters%source_height_m=(2d0/3+.123d0)*ch/100
+ r%transfer_parameters%wind_m_s=met(9,index);r%transfer_parameters%blh_m=met(11,index)
+ r%transfer_parameters%leaf_width_m=boundary_width
+ r%transfer_parameters%bonan_ground_and_beta=.true.
+ r%transfer_parameters%ground_air_layer_reference_m=.25d0
+ r%boesten_parameters%cofred=boundary_cofred
+ r%boesten_state%spev=spev;r%boesten_state%saev=saev
+ r%hydraulic%active_nodes=numnod;r%hydraulic%pressure_head=h(1:numnod)
+ r%hydraulic%water_content=theta(1:numnod);r%hydraulic%ponding_depth=pond
+ r%hydraulic_capacity_mm=max(0d0,theta(1)*dz(1)*10+pond*10+r%rain_mm)
+ call prepare_current_original_temperature_response(dt,theta(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,thermal_status)
+ if(thermal_status/=0)error stop 'operationalB2 native thermal preparation refused'
+ call query_original_temperature_response(thermal,0d0,thermal_g,thermal_status,thermal_alpha,thermal_beta)
+ if(thermal_status/=0.or.thermal_alpha<=0)error stop 'operationalB2 native thermal response refused'
+ r%heat_conductance=thermal_alpha;r%heat_intercept_c=-thermal_beta/thermal_alpha
+ r%root_request%rooted_nodes=noddrz
+ if(noddrz>0)r%root_request%cumulative_root_fraction=cumdens_top(1:noddrz+1)
+ r%operational_root_query=>operational_native_root_query
+ operational_request=r
+ call evaluate_operational_boundary(r,operational_result,available)
+ if(.not.operational_result%produced)then
+  write(*,*)'OPERATIONAL_B2_BOUNDARY_REFUSAL',clock,operational_result%status, &
+   operational_result%solver_reason,operational_result%solver_last_temperature
+  error stop 'operationalB2 native local boundary unavailable'
+ endif
+ operational_trial_ready=.true.
+ call operational_b2_publish_trial()
+end subroutine
+
+subroutine operational_b2_publish_trial()
+ use mod_operational_b2_boundary
+ use MOD_meteo,only:graidt,nraidt,aintcdt,ptra,ptra_dry,ptra_wet,peva,empreva,epond,wfrac
+ use MOD_irrigation,only:nird
+ use MOD_snow,only:melt,snrai
+ use plant_interface,only:vcover,crsflx_in,crsflx_out,dt_interc_event
+ use variables,only:dt
+ implicit none
+ real(8)::captured,overflow,evaporation
+ ptra=operational_result%potential_transpiration_mm/(10*dt)
+ ptra_dry=ptra;ptra_wet=ptra
+ peva=operational_result%ground_potential_vapor_mm/(10*dt)
+ empreva=operational_ground_information%soil_vapor_mm/(10*dt);epond=empreva
+ nraidt=operational_drain/(10*dt);nird=0
+ graidt=operational_precipitation%rain/(10*dt)
+ melt=0d0;snrai=0d0
+ captured=vcover*(operational_precipitation%rain+operational_precipitation%snow)/(10*dt)
+ overflow=(operational_canopy_candidate%liquid_throughfall+operational_canopy_candidate%ice_throughfall)/(10*dt)
+ evaporation=(operational_canopy_candidate%allocation%evaporation_mm-operational_canopy_candidate%allocation%dew_mm)/(10*dt)
+ crsflx_in=captured-overflow;crsflx_out=evaporation
+ aintcdt=evaporation;wfrac=operational_result%mean_wet_fraction
+ dt_interc_event=1d0
+ call RootExtraction_native_refresh()
+end subroutine
+
+subroutine operational_b2_soil_temperature()
+ use mod_operational_b2_boundary
+ use MOD_SoilTemperature,only:SoilTemperature,original_temperature_response_t, &
+  prepare_current_original_temperature_response,trial_original_temperature_response,commit_original_temperature_response,tsoil
+ use MOD_grid,only:numnod
+ use variables,only:dt,theta,thetm1
+ implicit none
+ type(original_temperature_response_t)::thermal
+ real(8),allocatable::candidate(:)
+ real(8)::g,interface_c
+ integer::status
+ if(.not.operational_b2_enabled())then
+  call SoilTemperature(2);return
+ endif
+ ! Rebuild once at actual native accepted water, never inside atmospheric FD.
+ call prepare_current_original_temperature_response(dt,thetm1(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,status)
+ if(status/=0)error stop 'operationalB2 actualwater thermal preparation refused'
+ allocate(candidate(numnod))
+ call trial_original_temperature_response(thermal,operational_result%temperature(3),candidate,g,interface_c,status)
+ if(status/=0)error stop 'operationalB2 final thermal application refused'
+ if(abs(g-operational_result%g)>1d-4)then
+  write(*,*)'OPERATIONAL_B2_THERMAL_FEEDBACK',g,operational_result%g
+  error stop 'operationalB2 actualwater thermal response needs correction'
+ endif
+ call commit_original_temperature_response(thermal,operational_result%temperature(3),status)
+ if(status/=0)error stop 'operationalB2 stale final thermal response'
+end subroutine
+
+subroutine RootExtraction_native_refresh()
+ use MOD_rootextraction,only:RootExtraction
+ use MOD_grid,only:numnod
+ use mod_operational_b2_boundary,only:root_query_head,root_query_theta
+ use variables,only:h,theta
+ implicit none
+ real(8)::old_h(numnod),old_theta(numnod)
+ old_h=h(1:numnod);old_theta=theta(1:numnod)
+ if(allocated(root_query_head))then
+  h(1:numnod)=root_query_head;theta(1:numnod)=root_query_theta
+ endif
+ call RootExtraction(2)
+ h(1:numnod)=old_h;theta(1:numnod)=old_theta
+end subroutine
+
+subroutine operational_b2_check_water(repeat)
+ use mod_operational_b2_boundary
+ use mod_b2_shared_surface_energy
+ use MOD_SoilTemperature,only:original_temperature_response_t, &
+  prepare_current_original_temperature_response,query_original_temperature_response,tsoil
+ use MOD_grid,only:numnod
+ use MOD_re_global,only:qrosum
+ use MOD_meteo,only:nraidt
+ use variables,only:dt,h,theta,thetm1,reva,pond,qrot
+ implicit none
+ logical,intent(out)::repeat
+ type(original_temperature_response_t)::thermal
+ type(b2_surface_request_t)::r
+ type(b2_surface_result_t)::fresh
+ real(8)::g,alpha,beta,error_water,error_root
+ integer::status
+ logical::available
+ repeat=.false.
+ if(.not.operational_b2_enabled())return
+ r=operational_request
+ call prepare_current_original_temperature_response(dt,thetm1(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,status)
+ if(status/=0)error stop 'operationalB2 actualwater response unavailable'
+ call query_original_temperature_response(thermal,0d0,g,status,alpha,beta)
+ if(status/=0.or.alpha<=0)error stop 'operationalB2 actualwater response invalid'
+ r%heat_conductance=alpha;r%heat_intercept_c=-beta/alpha
+ r%hydraulic%pressure_head=h(1:numnod);r%hydraulic%water_content=theta(1:numnod);r%hydraulic%ponding_depth=pond
+ ! Actual native Darcy uptake constrains evaporation, never a clipped published flux.
+ r%hydraulic_capacity_mm=max(0d0,reva*10*dt)
+ call evaluate_operational_boundary(r,fresh,available)
+ if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
+ error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
+ error_water=max(abs(reva*10*dt-operational_ground_information%soil_vapor_mm),abs(nraidt*10*dt-operational_drain))
+ if(max(error_root,error_water)<=1d-8)then
+  operational_result=fresh;operational_request=r
+  ! Native CURRENT fluxes/stocks remain untouched; final boundary is certified
+  ! against these actual receipts. Only pending canopy/empirical states publish.
+  return
+ endif
+ operational_correctors=operational_correctors+1
+ write(*,*)'OPERATIONAL_B2_PREDICT_CORRECT',operational_clock,operational_correctors,error_root,error_water
+ if(operational_correctors>=4)error stop 'operationalB2 bounded native corrector did not converge'
+ operational_request=r;operational_result=fresh;operational_pending=.true.;repeat=.true.
+end subroutine
+
+subroutine operational_b2_accept_water()
+ use mod_operational_b2_boundary
+ use mod_operational_b2_snow,only:operational_snow_flux_t,commit_operational_snow
+ use MOD_grid,only:numnod
+ use variables,only:dt,t1900,tstart,spev,saev,reva
+ use MOD_re_global,only:qrosum
+ implicit none
+ integer::u
+ integer::status
+ type(operational_snow_flux_t)::pack_flux
+ real(8)::clock
+ if(.not.operational_b2_enabled())return
+ if(.not.operational_trial_ready)error stop 'operationalB2 missing native trial'
+ ! Actual native uptake/evaporation must agree; not a potential-as-actual export.
+ if(abs(qrosum*10*dt-operational_result%transpiration_mm)>1d-8.or. &
+    abs(reva*10*dt-operational_ground_information%soil_vapor_mm)>1d-8)then
+  write(*,*)'OPERATIONAL_B2_ACTUAL_FLUX_MISMATCH',qrosum*10*dt,operational_result%transpiration_mm, &
+   reva*10*dt,operational_result%soil_mm
+  error stop 'operationalB2 current flux feedback requires correction'
+ endif
+ pack_flux%rain_in=operational_ground_information%accepted_forcing%rain
+ pack_flux%snow_in=operational_ground_information%accepted_forcing%snow
+ pack_flux%material_in=operational_ground_information%accepted_forcing%material_liquid_in &
+  +operational_ground_information%accepted_forcing%material_ice_in
+ pack_flux%vapor_out=operational_ground_information%accepted_forcing%vapor_export
+ pack_flux%drain_to_soil=operational_drain
+ call commit_operational_snow(operational_ground_snapshot,operational_ground_candidate,pack_flux, &
+  dt*86400d0,status,operational_precipitation%snow)
+ if(status/=0)error stop 'operationalB2 pack transaction refused'
+ spev=operational_result%boesten_candidate%spev;saev=operational_result%boesten_candidate%saev
+ clock=(t1900-tstart)*86400d0
+ open(newunit=u,file='operational_b2_boundary.csv',status='old',position='append',action='write')
+ write(u,'(*(g0,:,","))')clock,dt*86400,operational_result%temperature,operational_result%soil_mm, &
+  operational_result%potential_transpiration_mm,operational_result%transpiration_mm, &
+  operational_result%interception_mm-operational_result%dew_mm,operational_result%storage_end_mm, &
+  operational_result%energy_residual,operational_result%residual(5)
+ close(u)
+ operational_trial_ready=.false.
+ operational_canopy_base=operational_canopy_candidate%phase%candidate
+end subroutine

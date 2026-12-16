@@ -1,0 +1,57 @@
+! Experimental operational ET boundary. Original water/heat owners remain native.
+! No HeadCalc or soil-temperature trial is called from this module or callback.
+module mod_operational_b2_boundary
+ use iso_fortran_env,only:real64
+ use mod_b2_shared_surface_energy
+ use mod_b2_surface_phase_pool
+ use mod_b2_phase_canopy
+ use mod_operational_b2_canopy_closure
+ use mod_operational_b2_ground_closure
+ use mod_operational_b2_snow
+ implicit none
+ private
+ public::operational_b2_enabled,operational_result,operational_trial_ready,operational_trials
+ public::operational_request,operational_pending,operational_correctors,operational_clock
+ public::operational_dt
+ public::root_query_head,root_query_theta,evaluate_operational_boundary
+ public::operational_pool,operational_canopy_base,operational_canopy_candidate,operational_precipitation
+ public::operational_ground_snapshot,operational_ground_candidate,operational_ground_information,operational_drain
+ type(b2_surface_result_t),save::operational_result
+ logical,save::operational_trial_ready=.false.
+ integer,save::operational_trials=0
+ type(b2_surface_request_t),save::operational_request
+ logical,save::operational_pending=.false.
+ integer,save::operational_correctors=0
+ real(real64),save::operational_clock=-1
+ real(real64),save::operational_dt=-1
+ real(real64),allocatable,save::root_query_head(:),root_query_theta(:)
+ type(b2_phase_pool_parameters_t),save::operational_pool
+ type(b2_phase_pool_state_t),save::operational_canopy_base
+ type(b2_phase_canopy_result_t),save::operational_canopy_candidate
+ type(b2_phase_pool_forcing_t),save::operational_precipitation
+ type(operational_snow_snapshot_t),save::operational_ground_snapshot
+ type(b2_phase_pool_result_t),save::operational_ground_candidate
+ type(operational_ground_closure_info_t),save::operational_ground_information
+ real(real64),save::operational_drain=0
+contains
+ subroutine evaluate_operational_boundary(r,y,available)
+  type(b2_surface_request_t),intent(in)::r
+  type(b2_surface_result_t),intent(out)::y
+  logical,intent(out)::available
+  integer::status
+  root_query_head=r%hydraulic%pressure_head;root_query_theta=r%hydraulic%water_content
+  call observe_operational_snow(operational_ground_snapshot,status)
+  available=.false.
+  if(status/=0)return
+  call trial_operational_ground_closure(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,r,y, &
+   operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
+   input_forcing=operational_precipitation,information=operational_ground_information)
+  operational_trials=operational_trials+1
+ end subroutine
+ logical function operational_b2_enabled()result(enabled)
+  character(32)::value
+  integer::status
+  call get_environment_variable('SWAP_OPERATIONAL_B2',value,status=status)
+  enabled=status==0.and.trim(value)=='1'
+ end function
+end module
