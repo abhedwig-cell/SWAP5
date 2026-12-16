@@ -9,7 +9,7 @@
   "canonical_admitted": true,
   "branch": "codex/architecture-active-macro-seasons12",
   "no_release_or_tag": true,
-  "next_action": "Finish selected postmerge canonical/RC1 preservation, exact raw custody and registered local cleanup. No release or tag.",
+  "next_action": "Unit12 scoped qualification complete and canonically admitted. Continue only remaining end criteria listed in CLOSURE_ASSESSMENT12; no release or tag.",
   "contract": "MACRO_SEASON_CONTRACT12.md",
   "tested_local_subset": {
     "normal_O0_O2_build": true,
@@ -102,5 +102,6 @@
   "full_qualification": "MACRO_SEASON_QUALIFICATION12.json",
   "canonical_merge": "294fa484ca21173b79f259289604343f13840763",
   "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
-  "PR": 2128
+  "PR": 2128,
+  "postmerge_selected_gates": "ALL_PASS"
 }

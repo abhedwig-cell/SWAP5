@@ -1,5 +1,5 @@
 {
-  "status": "CANONICALLY_ADMITTED_REGISTERED_COMPLETE_ACTIVE_MACRO_WATER_PROFILE_POSTMERGE_CHECKS_PENDING",
+  "status": "CANONICALLY_ADMITTED_REGISTERED_COMPLETE_ACTIVE_MACRO_WATER_PROFILE",
   "base": "beac63c43d9eb4399a36611af2f9ab453190562c",
   "qualification": "MACRO_SEASON_QUALIFICATION12.json",
   "actual_scientific_actor": "207f03edf4412848d4f1b48925422d960af7e72b",
@@ -27,5 +27,47 @@
   ],
   "execution_closure": "MACRO_EXECUTION_CLOSURE12.json; literal unchanged compiled/model/validation groups, no final-head model PASS claim",
   "full_fci": "Not triggered because no production/test/canonical-workflow path changed; source19, actual macro12 matrix, actual annual11 matrix and RC1 owners selected. No broad FCI PASS claimed.",
-  "remaining_overall_criteria": "CLOSURE_ASSESSMENT12.md"
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT12.md",
+  "postmerge": {
+    "status": "ALL_SELECTED_SUCCESS",
+    "canonical_merge": "294fa484ca21173b79f259289604343f13840763",
+    "source_success": 49806777843,
+    "canonical_qualification_success": 49806777021,
+    "FSI35_success": 49806724286,
+    "FROSS_success": 49806778285,
+    "RC1_success": 49806932957,
+    "aggregate_RC1_success": 49806773099,
+    "actual_private10_success": 49806773853,
+    "actual_annual11_success": 49806773901,
+    "all_selected_success": [
+      49806777843,
+      49806777021,
+      49806724286,
+      49806778285,
+      49806932957,
+      49806773099,
+      49806773853,
+      49806773901
+    ],
+    "actual_same_tree_synthetic_actors": [
+      "CI_M10_PRIVATE10_ACTOR_TREE.json",
+      "CI_M10_ANNUAL_ACTOR_TREE.json"
+    ],
+    "raw_custody": [
+      "CI_M10_PUSH_RECEIPT.json",
+      "CI_M10_RC1_RECEIPT.json",
+      "CI_M10_AGGREGATE_RECEIPT.json",
+      "CI_M10_ANNUAL_RECEIPT.json"
+    ],
+    "no_new_full_macro_model_execution_claim": "Actual macro science at8cf Windows and207 Linux, inherited by literal model/validation execution closure; postmerge annual/private models are separately actual current tree runs.",
+    "selected_zero_artifact_API_roles": [
+      "CI_M10_CANONICAL_ARTIFACTS_RECEIPT.json",
+      "CI_M10_FSI35_ARTIFACTS_RECEIPT.json",
+      "CI_M10_FROSS_ARTIFACTS_RECEIPT.json"
+    ],
+    "remote_tag_verified": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+    "B2_unchanged": "9031001207c28010177f1f5955f2cd6692d3f35d",
+    "all_aggregate_roles_terminal": false,
+    "remaining_status_custody": "One unselected MULTI04 cancellation pending after ordinary+force202; no selected failure."
+  }
 }

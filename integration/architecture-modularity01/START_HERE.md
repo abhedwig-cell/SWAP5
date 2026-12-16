@@ -1,3 +1,7 @@
+## Unit12 canonical integration
+
+PR2128 merged frozen candidate 7b72249fbe555ad31216d24123166cd4d71791c8 as canonical 294fa484ca21173b79f259289604343f13840763. Exact parents and complete qualified tree verified. The final admission, terminal CI and raw custody receipts are on codex/architecture-active-macro-seasons12-evidence. This admits only registered original Andelst v5 macro-water481 with two prescribed active seasons; see CLOSURE_ASSESSMENT12 for remaining end criteria. No release or tag.
+
 # Current unit12: complete active macro water seasons
 
 Read MACRO_SEASON_STATUS12, MACRO_SEASON_QUALIFICATION12,
