@@ -29,6 +29,9 @@ REPLACEMENT = '''      y=base;y%status=B2_ENERGY_SOLVE;y%solver_reason=9;y%solve
         if(allocated(clear_request%operational_wet_context)) &
          call select_operational_wet_mode(clear_request%operational_wet_context,1)
         branch_seed=x;branch_seed(1:4)=base%temperature
+        ! SAT evaluation overwrites its LOCAL humidity, not the solver's raw
+        ! fixed x5. Reconstruct the actual current SAT point with its owner.
+        branch_seed(5)=1000*node_qsat(r,base%temperature(4))
         ! For warm dry2 the condensate coordinate is liquid Cp*T/Cp; preserve
         ! the selected dry graph. CLEAR node coordinate4 is physical T.
         call trial_b2_shared_surface(clear_request,candidate,initial_guess=branch_seed, &
