@@ -1,0 +1,69 @@
+name: ARCH-MOD10 original crop root heat private state
+on:
+  pull_request:
+    paths:
+      - 'app/hybrid_water/private_process_state10.py'
+      - '.github/workflows/architecture-private-process10.yml'
+  push:
+    branches: [codex/architecture-private-process10]
+    paths:
+      - '.github/workflows/architecture-private-process10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-mod10-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-owners:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: app/hybrid_water
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler and original source provider
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          mkdir -p "$RUNNER_TEMP/private10"
+          python -B -c "import os;from pathlib import Path;from user_prepare import prepare;prepare(Path(os.environ['RUNNER_TEMP'])/'provider')"
+      - name: Actual original warm, prefix and complete cold continuation
+        run: |
+          python -B integration/architecture-modularity01/run_private_process10.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --days 152 --cut 150 --output "$RUNNER_TEMP/private10/public"
+      - name: All declared heaps and real engine refusal after actual owner calls
+        run: |
+          python -B integration/architecture-modularity01/probe_private_owner10.py --provider "$RUNNER_TEMP/provider" --bundle "$RUNNER_TEMP/private10/public/bundle" --case "$RUNNER_TEMP/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth" --output "$RUNNER_TEMP/private10/owner"
+      - name: Complete public native discard retry and repeated cold restart
+        run: |
+          python -B integration/architecture-modularity01/private_external_transactions10.py --provider "$RUNNER_TEMP/provider" --bundle "$RUNNER_TEMP/private10/public/bundle" --case "$RUNNER_TEMP/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth" --origin "$RUNNER_TEMP/private10/public/prefix/accepted-column-1-day-150.zip" --trajectory "$RUNNER_TEMP/private10/public/direct/daily.jsonl" --output "$RUNNER_TEMP/private10/external"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod10-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/private10
+            ${{ runner.temp }}/provider/PREPARED.json
+            ${{ runner.temp }}/provider/compile.log
+          retention-days: 30
