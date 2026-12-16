@@ -5,6 +5,7 @@ module mod_operational_b2_daily_output
  implicit none
  private
  public::operational_daily_t,initialize_operational_daily,accept_operational_daily,write_operational_daily
+ public::accept_operational_daily_event
  type operational_daily_t
   private
   character(:),allocatable::flux_names(:),stock_names(:),residual_names(:)
@@ -13,7 +14,7 @@ module mod_operational_b2_daily_output
   real(real64)::day_start=0,clock=0
   integer::day_index=0,count=0
   integer(int64)::next_ordinal=0
-  logical::initialized=.false.,ready=.false.,header_written=.false.
+  logical::initialized=.false.,ready=.false.,header_written=.false.,has_initial=.false.
  end type
 contains
  logical function valid_labels(names,units)
@@ -68,15 +69,41 @@ contains
      size(stocks_end)/=size(a%last).or.size(residuals)/=size(a%maximum))return
   if(.not.all(ieee_is_finite(amounts)).or..not.all(ieee_is_finite(stocks_begin)).or. &
      .not.all(ieee_is_finite(stocks_end)).or..not.all(ieee_is_finite(residuals)))return
-  if(a%count>0)then
+  if(a%has_initial)then
    if(any(stocks_begin/=a%last))return
   endif
   if(.not.all(ieee_is_finite(a%flux+amounts)))return
   ! Mutation begins only after all request checks; rejected inputs leave a unchanged.
-  if(a%count==0)a%initial=stocks_begin
+  if(.not.a%has_initial)a%initial=stocks_begin
+  a%has_initial=.true.
   a%flux=a%flux+amounts;a%last=stocks_end;a%maximum=max(a%maximum,abs(residuals))
   a%clock=endpoint;a%next_ordinal=ordinal+1;a%count=a%count+1
   a%ready=endpoint==a%day_start+86400._real64;status=0
+ end subroutine
+ subroutine accept_operational_daily_event(a,day_index,clock,ordinal,amounts,stocks_begin,stocks_end,residuals,status)
+  type(operational_daily_t),intent(inout)::a
+  integer,intent(in)::day_index
+  integer(int64),intent(in)::ordinal
+  real(real64),intent(in)::clock,amounts(:),stocks_begin(:),stocks_end(:),residuals(:)
+  integer,intent(out)::status
+  status=1
+  if(.not.a%initialized)return
+  if(day_index/=a%day_index.or.ordinal/=a%next_ordinal.or.ordinal==huge(ordinal))return
+  if(.not.ieee_is_finite(clock))return
+  if(clock/=a%clock)return
+  if(size(amounts)/=size(a%flux).or.size(stocks_begin)/=size(a%last).or. &
+     size(stocks_end)/=size(a%last).or.size(residuals)/=size(a%maximum))return
+  if(.not.all(ieee_is_finite(amounts)).or..not.all(ieee_is_finite(stocks_begin)).or. &
+     .not.all(ieee_is_finite(stocks_end)).or..not.all(ieee_is_finite(residuals)))return
+  if(a%has_initial)then
+   if(any(stocks_begin/=a%last))return
+  endif
+  if(.not.all(ieee_is_finite(a%flux+amounts)))return
+  ! Owner-declared instantaneous event; never invent seconds or a normal step.
+  if(.not.a%has_initial)a%initial=stocks_begin
+  a%has_initial=.true.;a%flux=a%flux+amounts;a%last=stocks_end
+  a%maximum=max(a%maximum,abs(residuals));a%next_ordinal=ordinal+1
+  status=0
  end subroutine
  subroutine write_operational_daily(a,unit,status)
   type(operational_daily_t),intent(inout)::a
@@ -139,6 +166,7 @@ contains
   flush(unit,iostat=ios)
   if(ios/=0)return
   a%day_index=a%day_index+1;a%day_start=a%clock;a%count=0;a%flux=0;a%maximum=0;a%ready=.false.
+  a%has_initial=.false.
   status=0
  end subroutine
 end module
