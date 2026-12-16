@@ -6,7 +6,7 @@ Actual canonical admission and selected CI belong to CANONICAL_ADMISSION12.
 | Criterion | Outcome and remaining boundary |
 | --- | --- |
 | One kernel, common hydraulic/transaction/flux contracts | Preserved. No production source, input, equation, solver control, mass criterion or native schema changes in12. Normal public application reuses existing Full Richards/FMR and process owners. |
-| Full nonmacro crop/heat seasons | Qualified11 original Grass1980-1984 annual numeric/manufactured analytic scopes preserved under literal unchanged execution inputs. |
+| Full nonmacro crop/heat seasons | Qualified11 original Grass1980-1984 annual numeric/manufactured analytic scopes preserved. Fresh O0/O2 annual11 matrix also passes on frozen candidate7b72249; current source gates executed afresh. |
 | Complete active macro seasons | GO for registered original Andelst v5 WATER on Windows/Ubuntu O0/O2:481 days, two source-prescribed IDEV1 crop seasons, bare gap, harvests, active macro surface/exchange and actual coupled root extraction. Every native day is an exact own process-cold continuation. |
 | Private refusal/rollback/restart | New genuine seasonal source work/refusal, full native rollback, independent ordinary retry and own mid-window cold at1/116/366/480;8 external host boundaries and8 zero-native malformed restart refusals per opt. Prior429-field original nonmacro owner admission remains separately scoped. |
 | Distinct normalized macro input routes | Their original first-window, daily-phase and first-table-crossing scopes remain bounded. Registered full481 qualification does not silently expand these different input contracts. |

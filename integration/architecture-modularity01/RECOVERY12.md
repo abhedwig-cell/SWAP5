@@ -132,3 +132,13 @@ Now freeze source+raw candidate, source19 final filename/guard check and draft
 PR to canonicalbeac63c, then exact source/canonical/RC1 admission/reviews and
 controlled merge. Do not rerun complete models for metadata. No release/tag.
 B2 reread remains draft/unmerged9031001; no production overlap at all.
+
+
+## Controlled canonical admission
+PR2128 merged frozen candidate 7b72249fbe555ad31216d24123166cd4d71791c8 as 294fa484ca21173b79f259289604343f13840763. Exact parents M9+candidate and full tree equality verified both by original Git API commit and fetched local Git tree. Source19, actual fresh annual11 O0/O2 and RC1 Windows/Ubuntu all pass. Scientific full macro12 actors remain Windows8cf and Linux207 under literal execution closure. Review submissions/threads empty; no independent approval claimed. No production delta. Postmerge original preservation and RC1 in progress; no release or tag.
+
+Local unit12 resources released after retained binary Git identity verification. Shared cleanup removed only eligible released11 builds and unit12 source cache, net2577924096bytes freed. Unit12 newest O0/O2 builds and seven-day debug retained; earlier active resources/checkouts remain protected. See STORAGE12_RELEASES, STORAGE12_CLEANUP, RETAINED_RAW_VERIFICATION12. Broader architecture lifecycle remains resumable.
+
+All eight selected postmerge source/canonical/private10/annual11/FSI35/FROSS/RC1 roles PASS. Actual annual11 and private10 synthetic actors have tree equal to frozen candidate/canonical, original report heads and API commits retained. Additional year/native raw artifacts preserved exactly, split only into lossless32MiB ZIP containers for Git file size. All146 aggregate statuses known; one unselected MULTI04 cancellation awaits terminal reconciliation after force202. No selected failure.
+
+Final status: all146 aggregate runs terminal; all selected postmerge gates SUCCESS, no failed aggregate roles. Three late status/log deltas reconciled from preserved original roles (canonical, annual11, unselected MULTI04 cancelled). See CI_M10_AGGREGATE_TERMINAL_RECEIPT and FINAL_CI_CUSTODY12. Current unit complete within registered original481day v5 water scope; broader architecture/normalized-input/second-field/compact ownership criteria remain open. No release or tag.

@@ -37,12 +37,14 @@ module mod_fmr_project_sources
   procedure::last_day
  end type
 contains
- subroutine initialize_sources(self,directory,material_id,config,status)
+ subroutine initialize_sources(self,directory,material_id,config,status,prepared_config,prepared_material)
   class(fmr_project_sources_t),intent(inout)::self
   character(*),intent(in)::directory
   integer(int64),intent(in)::material_id
   type(fmr_production_application_config_t),intent(out)::config
   integer,intent(out)::status
+  type(fmr_production_application_config_t),optional,intent(in)::prepared_config
+  type(mapped_v5_water_input_t),optional,intent(in)::prepared_material
   type(crop_calendar_t)::calendar
   type(fixed_crop_forcing_parameters_t),allocatable::parameters(:)
   integer(int64)::header(4),extra
@@ -52,11 +54,30 @@ contains
   character(16)::index
   integer::u,s,i,n
   self%ready=.false.;status=1
+  ! ARCH-MOD13-BEGIN: all-or-none normalized constructor, no physical fork.
+  if(present(prepared_config).neqv.present(prepared_material))return
+  if(present(prepared_config))then
+   if(.not.prepared_material%ready.or.prepared_material%material_id/=material_id)return
+   if(.not.allocated(prepared_config%tiles))return
+   if(size(prepared_config%tiles)/=1)return
+   if(prepared_config%tiles(1)%parameters%parameter_set_id/=material_id)return
+   config=prepared_config;self%material=prepared_material
+  else
+  ! ARCH-MOD13-END
   call prepare_public_macro_application08(directory,material_id,config,s);if(s/=0)return
+  ! ARCH-MOD13-BEGIN
+  endif
+  ! ARCH-MOD13-END
   ! Full source-window application uses the already qualified core numerical
   ! proposal, not Public08's deliberately bounded initial-window default.
   config%macropore_policy%source_window_step_proposal=.true.
+  ! ARCH-MOD13-BEGIN
+  if(.not.present(prepared_material))then
+  ! ARCH-MOD13-END
   call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,self%material,s);if(s/=0)return
+  ! ARCH-MOD13-BEGIN
+  endif
+  ! ARCH-MOD13-END
   path=trim(directory)//'/project-calendar.bin'
   if(.not.mapping_packet_integrity(trim(path)))return
   open(newunit=u,file=trim(path),access='stream',form='unformatted',status='old',action='read',iostat=s)

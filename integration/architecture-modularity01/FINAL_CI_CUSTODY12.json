@@ -1,0 +1,685 @@
+{
+  "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
+  "canonical": "294fa484ca21173b79f259289604343f13840763",
+  "actual_original_bytes": {
+    "integration/architecture-modularity01/CANONICAL_ADMISSION12.json": {
+      "working_sha256": "541f959c93b2f90668a9c6f5791c7229bd73c8f7a2aaca4835a3ed2ccaa6708a",
+      "working_bytes": 3247,
+      "git_lf_sha256": "129f3e17fb7844b2b2854ccf46af9a6c7df30288bb30c56eb849f4191beb7e2f",
+      "expected_git_blob": "274626eda2a5dac919f06e4fd70fb8c976700dd1",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_ACTOR_TREE.json": {
+      "working_sha256": "a5df0c456ab05fee4d50de688f08ea9c946d4ea1c6e25858edb4c814f91e92f5",
+      "working_bytes": 3261,
+      "git_lf_sha256": "834885422193d42477f1943fe30ff2f2ea58cb978eca92a30e375a34b6386543",
+      "expected_git_blob": "48a14d29e1856073dbe2965018f1d4bfd6a384a4",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_API.zip": {
+      "working_sha256": "02b56762a4c8f2184ed629789d3d07a3398d6b6b4663200ba15b223465e1d8e3",
+      "working_bytes": 2480,
+      "git_lf_sha256": "02b56762a4c8f2184ed629789d3d07a3398d6b6b4663200ba15b223465e1d8e3",
+      "expected_git_blob": "a6a5091fe730410490f728cabe05f4b9a58b2d16",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_RECEIPT.json": {
+      "working_sha256": "68e8ec0a7de4fa7786a9e5e4056eaea9fca3eb3c9d0943457d8c841d0bf8560b",
+      "working_bytes": 482952,
+      "git_lf_sha256": "e8e4f79d56c7314349d2c4b3650085c345a0c0db37a764de0950143195ca3166",
+      "expected_git_blob": "c78dd4f40c6870cec6d7396838593afbec4ffb3b",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O0_001.zip": {
+      "working_sha256": "4e83de697a8a06c2895645ea84ab13d429ea3eda1d5a5853518783f1596165ba",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "4e83de697a8a06c2895645ea84ab13d429ea3eda1d5a5853518783f1596165ba",
+      "expected_git_blob": "cf7ba22ffa46cf6beeb5019adef55ea29c89fd03",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O0_002.zip": {
+      "working_sha256": "915c1a5b8e51bfc998ea2806e070433c28bf06abcc501f1ca681a9b91c7201cf",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "915c1a5b8e51bfc998ea2806e070433c28bf06abcc501f1ca681a9b91c7201cf",
+      "expected_git_blob": "2f8ae72ffdb4c2cd75ed13c3cd4e47889d4cd806",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O0_003.zip": {
+      "working_sha256": "45bd188b2c799cefcce5ad56118745e3b847d6b2de5290773dfa9e061f543add",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "45bd188b2c799cefcce5ad56118745e3b847d6b2de5290773dfa9e061f543add",
+      "expected_git_blob": "909aaecbe007da89608c722c17009d520a7af12e",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O0_004.zip": {
+      "working_sha256": "4a4c51bd08cae8c148e5ed2ecbf2a1179059aaf85cbfdbaf50dbd00bd26ceaa2",
+      "working_bytes": 8104987,
+      "git_lf_sha256": "4a4c51bd08cae8c148e5ed2ecbf2a1179059aaf85cbfdbaf50dbd00bd26ceaa2",
+      "expected_git_blob": "345f33f144a2738adacd5da4ac6da7f22459016d",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O2_001.zip": {
+      "working_sha256": "6dbc32674cc26a9b0d60de9fbb13d75eb64eb41a30a60fe99fb6e4ff050b7988",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "6dbc32674cc26a9b0d60de9fbb13d75eb64eb41a30a60fe99fb6e4ff050b7988",
+      "expected_git_blob": "afb1e9be02e4a400f7e69305a781d2070a2c93ae",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O2_002.zip": {
+      "working_sha256": "22a7a0a539383ded51cb78151828c3a0601c25730a62396b1c48b02faed7bfdd",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "22a7a0a539383ded51cb78151828c3a0601c25730a62396b1c48b02faed7bfdd",
+      "expected_git_blob": "356a40a85e8958f8abc0354ba2a453cbecef065a",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_ANNUAL_arch-mod11-O2_003.zip": {
+      "working_sha256": "3839279086684a833022adf12fedb04b8897fc04b7ed52284625234da94b4ce8",
+      "working_bytes": 23663621,
+      "git_lf_sha256": "3839279086684a833022adf12fedb04b8897fc04b7ed52284625234da94b4ce8",
+      "expected_git_blob": "54fbd89f19fac0cb3256156408d0957608ddebc0",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_LOGS.zip": {
+      "working_sha256": "a872e85aa95938ebea5c979f03221131857ca4c130c2df0223b3ef62e2090b12",
+      "working_bytes": 1066107,
+      "git_lf_sha256": "a872e85aa95938ebea5c979f03221131857ca4c130c2df0223b3ef62e2090b12",
+      "expected_git_blob": "952f58fafe75e799bcad0d15973bb81045b44b91",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_RECEIPT.json": {
+      "working_sha256": "f64917c77aeec8225ae66e7e16a44106115d2620fd2d0ce51f939fb4743058fc",
+      "working_bytes": 15634,
+      "git_lf_sha256": "baf564ecb5db7c6ebfed8b339902299cdb9db2fab203b2fb2c9f5e87489b6979",
+      "expected_git_blob": "944d9709ae87f89ed34c0ee07ac2331076298541",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_SELECTION.json": {
+      "working_sha256": "d7b9ebc698b03162b54cb3f1c719c2fd388995ffdd86b821eaa0cc6d333759e3",
+      "working_bytes": 221678,
+      "git_lf_sha256": "f5cc46fe4e4e974c0265b96f6d32d046147326b68c908cc3460c953ad31ee78e",
+      "expected_git_blob": "ee42c86b08af913bd5ec7818d6080239dda36e3e",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_CANDIDATE_source_RAW.zip": {
+      "working_sha256": "9e0616b228e23538c4256a34b36fded917c5297ff1be77c75506f1c82b490f95",
+      "working_bytes": 1055,
+      "git_lf_sha256": "9e0616b228e23538c4256a34b36fded917c5297ff1be77c75506f1c82b490f95",
+      "expected_git_blob": "1b83815f4e74377d43df2ab9e20735b90ef2a393",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_LINUX_O0_QUALIFIED_LOGS.zip": {
+      "working_sha256": "b437e9d019e078b9b5272fe4a7753661680c1a2f775fd24d71f23790bb16f3da",
+      "working_bytes": 34972,
+      "git_lf_sha256": "b437e9d019e078b9b5272fe4a7753661680c1a2f775fd24d71f23790bb16f3da",
+      "expected_git_blob": "114f2058ab1ba13bf92664c1937c90ab1620029d",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_LINUX_O0_QUALIFIED_arch-mod12-O0_RAW.zip": {
+      "working_sha256": "05d085690e1042a87a79509ab3af39617e02e334c3fc2c40d09bbe3b3b2f001e",
+      "working_bytes": 53662215,
+      "git_lf_sha256": "05d085690e1042a87a79509ab3af39617e02e334c3fc2c40d09bbe3b3b2f001e",
+      "expected_git_blob": "e53da387145709b0515cf9f6c5b829420e7a00eb",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_LINUX_O2_API.zip": {
+      "working_sha256": "a8f76f778e679d3e7044e380ac128bc3a5870f12c697cfc778e6e4dd273836e3",
+      "working_bytes": 3161,
+      "git_lf_sha256": "a8f76f778e679d3e7044e380ac128bc3a5870f12c697cfc778e6e4dd273836e3",
+      "expected_git_blob": "715b95d09378eab51a521803544b76c958455579",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_LINUX_O2_RAW.zip": {
+      "working_sha256": "fd68892e259fcc2c36f4c52919fd4649321d316cd8d4ae331160088ff1335b3a",
+      "working_bytes": 34043132,
+      "git_lf_sha256": "fd68892e259fcc2c36f4c52919fd4649321d316cd8d4ae331160088ff1335b3a",
+      "expected_git_blob": "56c13183b33109b1db6509dc1b4cb60728c4b613",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_RC1_DISPATCH.json": {
+      "working_sha256": "27cccca8667445ba1c4624ac71c1a93e9dcdf0b8709b7f43ff0367b7f304f5b1",
+      "working_bytes": 184,
+      "git_lf_sha256": "944f6b1478560c31640baa4e3ba6470a34fc4a8749fec421442c5f72975a01cb",
+      "expected_git_blob": "92cfc7a6afe26a24898cc5b459c0048a86c478f3",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_RC1_QUALIFIED_LOGS.zip": {
+      "working_sha256": "e9d5511c9749f4e98df838f4acf2a02fd58ac0ece21948619d90be274f98a7f6",
+      "working_bytes": 42330,
+      "git_lf_sha256": "e9d5511c9749f4e98df838f4acf2a02fd58ac0ece21948619d90be274f98a7f6",
+      "expected_git_blob": "90009fa961adab78d922e31ce36056e5012093a7",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_RC1_QUALIFIED_RECEIPT.json": {
+      "working_sha256": "6b7dd14f061f113a11306a240c820b6416855c516d93ece6c4abd82df33717f9",
+      "working_bytes": 3920,
+      "git_lf_sha256": "da40728ec1b7d4c9b78d9ed6b2c7f266c37900e0cb3e062b15e6b474657e3785",
+      "expected_git_blob": "f6db5134799bca8c4f1f99fbfa6d482e6088d186",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI12_RC1_QUALIFIED_rc1-current-source-ubuntu-26.04_RAW.zip": {
+      "working_sha256": "5fdf49e8d00bcd345c2fcb37720705484dc0e8eac64f4b93c6d20183abc991a3",
+      "working_bytes": 3157,
+      "git_lf_sha256": "5fdf49e8d00bcd345c2fcb37720705484dc0e8eac64f4b93c6d20183abc991a3",
+      "expected_git_blob": "35696197e8c43005820a44d6bfd1a4dc9e5605b9",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI12_RC1_QUALIFIED_rc1-current-source-windows-2022_RAW.zip": {
+      "working_sha256": "ee71fad7ad172e0dd32b22b311c342a4a60f724195ae0a810db359e588ea1dc2",
+      "working_bytes": 3175,
+      "git_lf_sha256": "ee71fad7ad172e0dd32b22b311c342a4a60f724195ae0a810db359e588ea1dc2",
+      "expected_git_blob": "b4601fea9bd1647d3f46077fcd81f68457c25dd7",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_FINAL_SELECTION.json": {
+      "working_sha256": "5c09c63120f61204ba05fd4431c688a684fb6419d5146f18bd7a11b72de67640",
+      "working_bytes": 140641,
+      "git_lf_sha256": "fa2474b1efde7aee83e34c40e8818178c9f9abd7d102874450cdd630cc5d402b",
+      "expected_git_blob": "c65b024ec388a4f52c492d76965755d56ef3a6cb",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_LOGS.zip": {
+      "working_sha256": "0894a02a20c1ce9c131605aa1f1719e99980f456e2057f1bbd5db6c8057c9f0f",
+      "working_bytes": 1445805,
+      "git_lf_sha256": "0894a02a20c1ce9c131605aa1f1719e99980f456e2057f1bbd5db6c8057c9f0f",
+      "expected_git_blob": "6cb4b00459f3330221ac6d7b26c08602a548954a",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_RC1_API.zip": {
+      "working_sha256": "ebdde971242cb395e04b718b38c05105d3894eefd6cc7cdb475f514dc7ebc2ac",
+      "working_bytes": 2457,
+      "git_lf_sha256": "ebdde971242cb395e04b718b38c05105d3894eefd6cc7cdb475f514dc7ebc2ac",
+      "expected_git_blob": "8b14997242dbef06c5e923594c9a6947e0e5d931",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_RC1_RECEIPT.json": {
+      "working_sha256": "d1d3afe80ba5c81472c80bf53d61991d306fdd7b1a1de89fb4b9789d8c3d0cd5",
+      "working_bytes": 3375,
+      "git_lf_sha256": "145ae5aea50025468356d7630c7303196f2bc08ce4858831bd629f130da51407",
+      "expected_git_blob": "b7b881f8446cdbe8ff7dfa63299abe10262f0ac5",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_RC1_rc1-current-source-ubuntu-26.04_001.zip": {
+      "working_sha256": "19a95c56e51fbb6cd7bfe63cb503ca03a200859f8872f2c481fa44257237766f",
+      "working_bytes": 3276,
+      "git_lf_sha256": "19a95c56e51fbb6cd7bfe63cb503ca03a200859f8872f2c481fa44257237766f",
+      "expected_git_blob": "8ef7752da76f4a783788ae7510cbff605755fedf",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_RC1_rc1-current-source-windows-2022_001.zip": {
+      "working_sha256": "4bc81ff08fd989d3de4005dc7bc5596e0aef55f53a6909900419a7630e688384",
+      "working_bytes": 3296,
+      "git_lf_sha256": "4bc81ff08fd989d3de4005dc7bc5596e0aef55f53a6909900419a7630e688384",
+      "expected_git_blob": "f1e9e1dc21a3ae8bd95a797b007db5ac98b454f5",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_RECEIPT.json": {
+      "working_sha256": "8e5ba62c06f907ec29739e8cc6f349d8aa2cbd0f22be8aaad04408dd9e41352e",
+      "working_bytes": 225113,
+      "git_lf_sha256": "b3696e69deb490f160acb4fedc5ce7de32b2d5263661b2a728fe71dcc0076671",
+      "expected_git_blob": "24d8d54c62cfd89756cf3736031b77c218cad7e6",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_SELECTION.json": {
+      "working_sha256": "f56bee6f50855b473ef7886bc68e42b5eb4e7ebe6319fceb1d206fc323018c81",
+      "working_bytes": 2734334,
+      "git_lf_sha256": "d0367390ead83c22a405e1707d3e5a6ab60c7563b8be976288c0331ff8faa0a8",
+      "expected_git_blob": "d30bc3ad518954dc7e7dfd3ec50d3d3960d13543",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_TERMINAL_LOGS.zip": {
+      "working_sha256": "39921ffbe1e2570b769ca3605887bedd8aaca4e425c9b3fe515d61c2a256103e",
+      "working_bytes": 1623639,
+      "git_lf_sha256": "39921ffbe1e2570b769ca3605887bedd8aaca4e425c9b3fe515d61c2a256103e",
+      "expected_git_blob": "992d5bc9eed3c6c5586ceda4aad5e8223b4ad99f",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_TERMINAL_RECEIPT.json": {
+      "working_sha256": "d0af8b1ab300ea1c9dcec9baebab82414833d439cf647d903383f76987e4e06a",
+      "working_bytes": 228786,
+      "git_lf_sha256": "1ef93d139cbd0bd0ae0cf395392858290df1890e6c52e5a66272b1453c941d31",
+      "expected_git_blob": "5a13c9f54a115dcc1b94b5047ae3beed671c8131",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_arch-mod10-O0_RAW.zip": {
+      "working_sha256": "40a1b655322a886265bede72ba4c9c22d37999906d0e8769524607bf6a3b6285",
+      "working_bytes": 10070769,
+      "git_lf_sha256": "40a1b655322a886265bede72ba4c9c22d37999906d0e8769524607bf6a3b6285",
+      "expected_git_blob": "76b1e2024e200b08e0f114302aa1961af48c005e",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_AGGREGATE_arch-mod10-O2_RAW.zip": {
+      "working_sha256": "a470b5760e08507e6258dc140abc47076e6fa4b9bad0bbe3b18659d3587699f8",
+      "working_bytes": 10031223,
+      "git_lf_sha256": "a470b5760e08507e6258dc140abc47076e6fa4b9bad0bbe3b18659d3587699f8",
+      "expected_git_blob": "b4f500358439e64fa8c55a254cf3320133e96ed8",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_ACTOR_TREE.json": {
+      "working_sha256": "663b93e390f8a3895d5ee101657a6d3c52e302ac1ca760d5c6d456166cc2fea9",
+      "working_bytes": 3213,
+      "git_lf_sha256": "5e28580b9e70a02a7b2f6e97ca128022981602fc8d4793b86c77f02732122f76",
+      "expected_git_blob": "791701427d340d182e67706d79712382956d413f",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_API.zip": {
+      "working_sha256": "7898c1cbbe70879421d9a87f07db5428faea823a8435967c7a73178f39339d69",
+      "working_bytes": 2449,
+      "git_lf_sha256": "7898c1cbbe70879421d9a87f07db5428faea823a8435967c7a73178f39339d69",
+      "expected_git_blob": "9426cd502ef7ac8072c2f4953c605c3407d09f09",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_RECEIPT.json": {
+      "working_sha256": "750872f842c5889f00de579479ad1eb767482f457736ddd747f737b73ed8bd8d",
+      "working_bytes": 482839,
+      "git_lf_sha256": "2a05140f63d8bc5bdfff1c972955ee161c5cf0936ea0450bffcec7772207a7de",
+      "expected_git_blob": "60482061a0bfae5f75a987d65da9f02d0d88724c",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O0_001.zip": {
+      "working_sha256": "4e4716157afe4ac6cd4ea8c8a3ecdaf434f69d94044ff1145eaf06cd8f0668fe",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "4e4716157afe4ac6cd4ea8c8a3ecdaf434f69d94044ff1145eaf06cd8f0668fe",
+      "expected_git_blob": "934719f013c230e4e47667530bb73daa647dfa2e",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O0_002.zip": {
+      "working_sha256": "d4876aaf6b8c18cbb5bf07052a14e67a35caf0f7352c48716e0831a747e7cdc1",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "d4876aaf6b8c18cbb5bf07052a14e67a35caf0f7352c48716e0831a747e7cdc1",
+      "expected_git_blob": "333fe453b1298fca61d3f7070c1a16a170329fbf",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O0_003.zip": {
+      "working_sha256": "cffc5c236078e9b8d3410e4977cc619182f73146686e3dad376d60ec86dc5964",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "cffc5c236078e9b8d3410e4977cc619182f73146686e3dad376d60ec86dc5964",
+      "expected_git_blob": "184329865ea3c902a7387de5f5d97d04dee9ef86",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O0_004.zip": {
+      "working_sha256": "bcfa6e34a76a6bb9d89862829b37e9936edc7b8b69c9cf980a94be42c0904636",
+      "working_bytes": 8104965,
+      "git_lf_sha256": "bcfa6e34a76a6bb9d89862829b37e9936edc7b8b69c9cf980a94be42c0904636",
+      "expected_git_blob": "a68c6585981dfac3dca614d2189893804a680b0e",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O2_001.zip": {
+      "working_sha256": "0043b41f0baf9d295ac7e2d01b81213477d6deb590c6baab75744335d177fdfd",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "0043b41f0baf9d295ac7e2d01b81213477d6deb590c6baab75744335d177fdfd",
+      "expected_git_blob": "a023908a960184b6593d6310d652f72e071b3d16",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O2_002.zip": {
+      "working_sha256": "b3e62d3263591ae90f3a31cee34adbb271ae76a016ab12c34b759c653c1ba295",
+      "working_bytes": 33554552,
+      "git_lf_sha256": "b3e62d3263591ae90f3a31cee34adbb271ae76a016ab12c34b759c653c1ba295",
+      "expected_git_blob": "ec5116127d5e38e38e0feebf923efd162874eb69",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_ANNUAL_arch-mod11-O2_003.zip": {
+      "working_sha256": "cc26aa8a190af9ee5d88b938c7c09b7a52889e37553785c440ec01a02f1eae65",
+      "working_bytes": 23663596,
+      "git_lf_sha256": "cc26aa8a190af9ee5d88b938c7c09b7a52889e37553785c440ec01a02f1eae65",
+      "expected_git_blob": "495b6e44e2c64b5d144701984d276f070fb711ed",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_CANONICAL_ARTIFACTS_API.zip": {
+      "working_sha256": "245356b022809193a3d675865c1a4b8619b1cab49635f553c56de07510ece877",
+      "working_bytes": 1914,
+      "git_lf_sha256": "245356b022809193a3d675865c1a4b8619b1cab49635f553c56de07510ece877",
+      "expected_git_blob": "848b7c40c04e4b472f623abac342cbba87f60f59",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_CANONICAL_ARTIFACTS_RECEIPT.json": {
+      "working_sha256": "53b25d8afd26e31fdff7a641e2d9912c1b39cc1995a705faef9ad802076f6445",
+      "working_bytes": 442,
+      "git_lf_sha256": "3403303e046559ec4b398b6a2c312cb8f050f58c2d7490501c76fc8bdfff77d6",
+      "expected_git_blob": "8682ad462efed1829cc9b73f383366f5068d3445",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_FROSS_ARTIFACTS_API.zip": {
+      "working_sha256": "6db62cdf7bc838fce6a2eea1cdc138dadad39306e3b0f1a92968c740348a7f7c",
+      "working_bytes": 1946,
+      "git_lf_sha256": "6db62cdf7bc838fce6a2eea1cdc138dadad39306e3b0f1a92968c740348a7f7c",
+      "expected_git_blob": "0f46ce0e69d5b2a7bf4bc4b57a6a4e436b01c7f7",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_FROSS_ARTIFACTS_RECEIPT.json": {
+      "working_sha256": "ffaf83f8a2dd8ec1926bb581880c550b91fc23c396736a1512a8fa9c72f149f3",
+      "working_bytes": 438,
+      "git_lf_sha256": "34cbd9dc44b26564f085be4839ebfbe0182e2d6a6a9c7725d26e9e785ba631c9",
+      "expected_git_blob": "f0390266e681bdb2f6a62a802b1365d99c1cd10c",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_FSI35_ARTIFACTS_API.zip": {
+      "working_sha256": "b890ea61a2c342fcafbcf23ff29a816e6ef84f720a780841a8343750d8405df8",
+      "working_bytes": 1953,
+      "git_lf_sha256": "b890ea61a2c342fcafbcf23ff29a816e6ef84f720a780841a8343750d8405df8",
+      "expected_git_blob": "86617f5c98f52e305d26178659669bb9d0dd2cd9",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_FSI35_ARTIFACTS_RECEIPT.json": {
+      "working_sha256": "a5e6e72aa6462bc84275098d5adadf93fafb3564cd8900a0b7249e33f86a082c",
+      "working_bytes": 438,
+      "git_lf_sha256": "582afa1c124b50f32a63f8f9ec83d4daa5d77b7ba2508a0185119454122dee94",
+      "expected_git_blob": "5b1fbfb59e8bfa4700da14e6655e5cecaaeb1d27",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_LATE_UNSELECTED_CANCEL.json": {
+      "working_sha256": "82e23082308f8d78254961a8744ba39c7624b63c234b2a22ad2c63710ffc202a",
+      "working_bytes": 25460,
+      "git_lf_sha256": "d98f7e987c330fc5a45f4447aa97b1b72f2f5d39d53ea31eaf55dcf6ada91714",
+      "expected_git_blob": "9f05d0581378380acd9c0cae6e51ca2772a874f4",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_PRIVATE10_ACTOR_TREE.json": {
+      "working_sha256": "4d43b5b1871d1eb73450627b846ef265357d5b0c2d29a8c6c71db6ab50561c12",
+      "working_bytes": 3134,
+      "git_lf_sha256": "02a272ef3e50c6a1d508c850b767e13f99d977467f19c2463bd4ccaa0569b18b",
+      "expected_git_blob": "d0a83ca5773a45461c9f3ef70ac2c74aee0fc2a6",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_PUSH_LOGS.zip": {
+      "working_sha256": "7900d4b40bf476ff91c5995ced42e54ee7bb37509d907fa924f2491b37538bb0",
+      "working_bytes": 559873,
+      "git_lf_sha256": "7900d4b40bf476ff91c5995ced42e54ee7bb37509d907fa924f2491b37538bb0",
+      "expected_git_blob": "03b41051fb526ff92fd59c6e7facece03fcdadff",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_PUSH_RECEIPT.json": {
+      "working_sha256": "11010cf9c9e0cf5ec41fd509f9a00c4c2af70972dc68ab9a37153354eb5f1adc",
+      "working_bytes": 2708,
+      "git_lf_sha256": "a1de63535fb88ec3db8817de1f3a3406b0f73e935bcae42bd3c2ad4056dc3051",
+      "expected_git_blob": "bf9aad9ea6b3c82e9d7979d869f450fa6f982317",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_PUSH_SELECTION.json": {
+      "working_sha256": "8a7458c9047476bd80269acebe1afb4b1f577d2109122891ad6c7f59a9a761da",
+      "working_bytes": 39849,
+      "git_lf_sha256": "1e1ccb639cd190474103a57b22bdb74835a4b219e3c06d63bdf18ed83a89caf6",
+      "expected_git_blob": "ea50663a46d3f2f980f5747c979ffb195bd627b8",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_RC1_DISPATCH.json": {
+      "working_sha256": "90d5044084314a78c7939d85ecf93013e62f1a87faa32c85403e6eceef5e7121",
+      "working_bytes": 118,
+      "git_lf_sha256": "4844f4094844f022b24ce8360836b58d4fb0cfe8180b67511bcca881329fc3ef",
+      "expected_git_blob": "2dafa43eec6bf7ad1d5217e0289a581eacc684eb",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_RC1_LOGS.zip": {
+      "working_sha256": "17018ada66729b70b1d638c6a636306b04c566a12ddbb30ceaaaf561a80c83a3",
+      "working_bytes": 43860,
+      "git_lf_sha256": "17018ada66729b70b1d638c6a636306b04c566a12ddbb30ceaaaf561a80c83a3",
+      "expected_git_blob": "2f9efcea9e13ffdc51866a19a1cf0586af33061f",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_RC1_RECEIPT.json": {
+      "working_sha256": "d0c1ada1fb733f6a16e551752f506d0f99c21dc6b89e3468ec850509b8331194",
+      "working_bytes": 3851,
+      "git_lf_sha256": "13bafa124eb708d12ad80ef9508b3a7914a107f358a9f9f5e4d4bc5ba665d092",
+      "expected_git_blob": "c0554cf38d016dcf18dfebe7ba49182e684a427c",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_RC1_rc1-current-source-ubuntu-26.04_RAW.zip": {
+      "working_sha256": "23451a6da6fcc4d558318d942651460fe83a064295839165b95d14f7481be8b5",
+      "working_bytes": 3160,
+      "git_lf_sha256": "23451a6da6fcc4d558318d942651460fe83a064295839165b95d14f7481be8b5",
+      "expected_git_blob": "5463bf1831209d01da8c76df6f451c3d5e217292",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_RC1_rc1-current-source-windows-2022_RAW.zip": {
+      "working_sha256": "ae65f6621d05a7725e637864e4f09505e729907b7300884c5c29ad255b242299",
+      "working_bytes": 3181,
+      "git_lf_sha256": "ae65f6621d05a7725e637864e4f09505e729907b7300884c5c29ad255b242299",
+      "expected_git_blob": "2cb8b1bdbec72d97e6b32faf2099ef72f8f50004",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_SOURCE_API.zip": {
+      "working_sha256": "c01743f407ad02a1b3761e10d4ee369a58701b16c9fe6263b21d6a434ccd1e7d",
+      "working_bytes": 2347,
+      "git_lf_sha256": "c01743f407ad02a1b3761e10d4ee369a58701b16c9fe6263b21d6a434ccd1e7d",
+      "expected_git_blob": "85cc3b53ae80cdf440e3cdc4ae346870f5463cc9",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CI_M10_SOURCE_RECEIPT.json": {
+      "working_sha256": "7c15e88dea6edf2f7e4ddee1096e8f606105f4d58c1dcc300a2dd672dd4ad47d",
+      "working_bytes": 1865,
+      "git_lf_sha256": "854bd36b1dc5d1f3589e4c6f85efd67b7d0df1154f35d7f848a3f50217e70682",
+      "expected_git_blob": "f83ccdd7eb441333b8a822502f358043034dd7c7",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/CI_M10_SOURCE_arch-mod01-source_001.zip": {
+      "working_sha256": "93e595992dc98cbdb740f6c63c3fd247f31ba57ef37e5cd01f83c8a96233944b",
+      "working_bytes": 1175,
+      "git_lf_sha256": "93e595992dc98cbdb740f6c63c3fd247f31ba57ef37e5cd01f83c8a96233944b",
+      "expected_git_blob": "92a89336da1e5cffbae10501cb3f347b3f6773cc",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/CLOSURE_ASSESSMENT12.md": {
+      "working_sha256": "6fd0dea2d3a85ce8a77b89a7b4a7e0b4fcbe1efbbcdbb74ab19f9f2c15d7cc49",
+      "working_bytes": 2749,
+      "git_lf_sha256": "8ab6c505cdc92580412b1c0b01941219c09363f82ff2b8811c130c901ddb7376",
+      "expected_git_blob": "82ae23c585b04fff2eb98bf1b58aa2e53a672ecf",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/FINAL_SOURCE_GUARD12.json": {
+      "working_sha256": "b81af8a6ad141a591001dd8aa5db0e587dcd9b58b69302a06605e2b3c0b667ec",
+      "working_bytes": 2016,
+      "git_lf_sha256": "b62ebc3b5cbfead7c74b87a72acbc88f33545549ed4b2ac5f9a8453e4b90217d",
+      "expected_git_blob": "eb6e65a20ce4848fd8e0cd9b745af83e17b8f4e3",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/IMPACT_SELECTION12.json": {
+      "working_sha256": "7c4e888379b21befe223592b64669039ea738947578afe3e4a59865bdfd3cb75",
+      "working_bytes": 15112,
+      "git_lf_sha256": "91bfa77a1354d0bd88b30968b89312c08ba75646636d699494ffbe4493f1d9a0",
+      "expected_git_blob": "17fc302a0932809645ed17ebfd3af71a4ce955e3",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/MACRO12_O2_RAW_001.zip": {
+      "working_sha256": "0069373b21391618eafaaee1ffc67a7fd7b5f5e3d222930db2a4fb2f150b57ed",
+      "working_bytes": 7433896,
+      "git_lf_sha256": "0069373b21391618eafaaee1ffc67a7fd7b5f5e3d222930db2a4fb2f150b57ed",
+      "expected_git_blob": "d3157f8bdf9d3cd80d3cb213a9ba1f54a305e6c4",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_O2_RAW_002.zip": {
+      "working_sha256": "e7d2fbfa1cfab99318c6859dfb8ba456cb5963987d77a409bc5e61292eff7b99",
+      "working_bytes": 7425817,
+      "git_lf_sha256": "e7d2fbfa1cfab99318c6859dfb8ba456cb5963987d77a409bc5e61292eff7b99",
+      "expected_git_blob": "6807e7f9a0c3c93eb1ac9fbf3130de11043a9cb0",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_O2_RAW_003.zip": {
+      "working_sha256": "dcbf179f09aeeacbc158b5a4fe4a8279e5bbe1d089375f5ae4b69c143d87d2ad",
+      "working_bytes": 9182555,
+      "git_lf_sha256": "dcbf179f09aeeacbc158b5a4fe4a8279e5bbe1d089375f5ae4b69c143d87d2ad",
+      "expected_git_blob": "244a16de107dc09c3ca92ba2d899a1b49dbcbaab",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_O2_RAW_004.zip": {
+      "working_sha256": "0dd582713988796f83fe6f0179cf8ac61c0c3e7df3cd4b2f23848b12117ef975",
+      "working_bytes": 8072914,
+      "git_lf_sha256": "0dd582713988796f83fe6f0179cf8ac61c0c3e7df3cd4b2f23848b12117ef975",
+      "expected_git_blob": "f3ae29c4fea434e0e950922d7854682ec3f5ce02",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_O2_RAW_005.zip": {
+      "working_sha256": "a4192de7e368b3dea0ad5ef260c244e4bfcb1048d89d8b3bea90c0c62fc94551",
+      "working_bytes": 269756,
+      "git_lf_sha256": "a4192de7e368b3dea0ad5ef260c244e4bfcb1048d89d8b3bea90c0c62fc94551",
+      "expected_git_blob": "53a25805c2ade0c041b91ff0e2c065c8f5193bc3",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_RAW_001.zip": {
+      "working_sha256": "30f5688911aaa127816d3c67e17fd0258da123b82e6b08e8cf2ce3be5c14a067",
+      "working_bytes": 7390580,
+      "git_lf_sha256": "30f5688911aaa127816d3c67e17fd0258da123b82e6b08e8cf2ce3be5c14a067",
+      "expected_git_blob": "fcd56c39405eecfc500128217d95b735ab789549",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_RAW_002.zip": {
+      "working_sha256": "6dfc8953c359a11b28c46c8b59f5c87c124454060ef7a33afb2ea1af20f28409",
+      "working_bytes": 10537752,
+      "git_lf_sha256": "6dfc8953c359a11b28c46c8b59f5c87c124454060ef7a33afb2ea1af20f28409",
+      "expected_git_blob": "c4d4665fee5b87c26128f29a7211a1442d6741c7",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_RAW_003.zip": {
+      "working_sha256": "27a98e2db43c071aa41b606ed1bdd4aeb2350a28fcfa53862f866d1c559fabab",
+      "working_bytes": 10747680,
+      "git_lf_sha256": "27a98e2db43c071aa41b606ed1bdd4aeb2350a28fcfa53862f866d1c559fabab",
+      "expected_git_blob": "e0a8afad486b5fc94945261316a82214de13bc47",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO12_RAW_004.zip": {
+      "working_sha256": "07c2c8a86e156da105c103875b2142181f2b18071e2759dca10cc685746189b1",
+      "working_bytes": 5375788,
+      "git_lf_sha256": "07c2c8a86e156da105c103875b2142181f2b18071e2759dca10cc685746189b1",
+      "expected_git_blob": "70198b4eafb5051c383a0263be005f2bfacc2a17",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/MACRO_SEASON_STATUS12.json": {
+      "working_sha256": "c3d654d84deb23ed7734271e69bd90e7151074ed0ce7fb070a3d3cd380900b5d",
+      "working_bytes": 5209,
+      "git_lf_sha256": "896f8f335579001367e40faf9b31356b915e894e18de37a1c1cff02a009ff47b",
+      "expected_git_blob": "23e30ee9ca37c3c9e6398934fd2ab1cdbacc08b7",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/NATIVE_REUSE12.json": {
+      "working_sha256": "1b7aa1089f7583f36466cefed2ec65c6ff951ea2893501c85ecb20133c08ecc1",
+      "working_bytes": 20329,
+      "git_lf_sha256": "a57edc62d190d00b43bd1e6e05993f2a30d8c7d095dddda9a045dd0e8374879a",
+      "expected_git_blob": "74d885caaa6a012ba1825048cfc0506b7ff59f1c",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/POSTMERGE_GUARD12.json": {
+      "working_sha256": "cf9c87a8dfb017b5c2bccdd2d8d6bc5766a78477414a6c74015a5a80dfc0da3c",
+      "working_bytes": 5031,
+      "git_lf_sha256": "c159ca4621f05e3849b25f4a878c2cf310c73e6f57e2f13949734aef99f9c614",
+      "expected_git_blob": "23126714000972d3fbe11d08869dc2dd07306f15",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/PREMERGE_GUARD12.json": {
+      "working_sha256": "c26e81e5e5ad214b223fd5afd8636547b5cd51816fcb4ada43d5f9451c83e5ae",
+      "working_bytes": 1762,
+      "git_lf_sha256": "899aacd99f64f4cd616847b1eeb5223f273e70a4fce1eb96f83e764f3bdb1a0c",
+      "expected_git_blob": "4e32528cbef40f1902da60750e1c7cf8849341ca",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/PRIVATE_PROCESS10_DEFINED_RAW_004.zip": {
+      "working_sha256": "77bb7c24a7de31c1d169dd0acfd3b32105018e625ee489593487fb276a28b1f7",
+      "working_bytes": 862189,
+      "git_lf_sha256": "77bb7c24a7de31c1d169dd0acfd3b32105018e625ee489593487fb276a28b1f7",
+      "expected_git_blob": "47ca5681e005dfb3701608df2c2f5863ac5be4c6",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/PRIVATE_PROCESS10_RAW_001.zip": {
+      "working_sha256": "d7811b9f0fbcf90e7274ff8150e44b334344d42ebb9d2a81e1a41660040aba86",
+      "working_bytes": 7649597,
+      "git_lf_sha256": "d7811b9f0fbcf90e7274ff8150e44b334344d42ebb9d2a81e1a41660040aba86",
+      "expected_git_blob": "997152a5ec14b87ab85827763c9142d1160414d9",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/PRIVATE_PROCESS10_RAW_003.zip": {
+      "working_sha256": "2a123189812b2aa41549d4d89f18c476440ddc27483967ceea7267d1bac8770a",
+      "working_bytes": 7415541,
+      "git_lf_sha256": "2a123189812b2aa41549d4d89f18c476440ddc27483967ceea7267d1bac8770a",
+      "expected_git_blob": "cd43af68c33d7202400325352677afbda6e7c20c",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/PRIVATE_PROCESS10_RAW_004.zip": {
+      "working_sha256": "54a72e5ec14b7688d5270a2f54224bfdb195cf70c25afd8bd75b8bb727273a67",
+      "working_bytes": 461293,
+      "git_lf_sha256": "54a72e5ec14b7688d5270a2f54224bfdb195cf70c25afd8bd75b8bb727273a67",
+      "expected_git_blob": "24c1e32cea0c5ad5c62c80285b7995e63ef33514",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/RECOVERY12.md": {
+      "working_sha256": "276a2c2bdffd5386c512498656fe8fcc77e26cb1fe2ce04ef54fe29c1d4be89f",
+      "working_bytes": 11646,
+      "git_lf_sha256": "481aa5258852115c3ca33f7013f7de6835a742317399f2e321989e62871b3988",
+      "expected_git_blob": "9e518545f42f3a75db1f1d6dcfaaec64122031bc",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/RETAINED_RAW_VERIFICATION12.json": {
+      "working_sha256": "da909fe7b91204ff74401b6e52a76484956dfdca749819e34254ae335da74953",
+      "working_bytes": 4327,
+      "git_lf_sha256": "419e9b0c2cc18e7a730e3e33e2c7445d9f5e3de284e96a5564bd11e41a393eca",
+      "expected_git_blob": "0f6c81a9e2b3a84cc65158857460b2a2d996fe14",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/REVIEWS12.json": {
+      "working_sha256": "dca6bab561c742d02c3f223dfa3e7928df6b63ac90c6d5a0050e5b74c3f0c5e6",
+      "working_bytes": 204,
+      "git_lf_sha256": "8edc618992b1cbfec41ad93d997cb13adc188526c9931cf85bcb530aea1e40f2",
+      "expected_git_blob": "16a5f2d97391f76eddb7430e1adb77932992db56",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/SEASON11_RAW_014.zip": {
+      "working_sha256": "56cf190d6eeea27f6695110b33e5f643f6e413e18e519f0a7e8f91e5289a351f",
+      "working_bytes": 4721769,
+      "git_lf_sha256": "56cf190d6eeea27f6695110b33e5f643f6e413e18e519f0a7e8f91e5289a351f",
+      "expected_git_blob": "93fa03ddc63d09e1193ae0f0861e855d27a1147d",
+      "decoding": "Exact binary bytes; no text decoding."
+    },
+    "integration/architecture-modularity01/START_HERE.md": {
+      "working_sha256": "f81ace3a58af2bfa40f6680b55b4c7bbf824c80d3b36d54d262e39ac6b341cea",
+      "working_bytes": 15432,
+      "git_lf_sha256": "1242c24fbe8caade35f0c7eac101035e04fe9689ea71d82d171a43326a79fc93",
+      "expected_git_blob": "46ff9975fc12a913bdd2aaf3cc11a33e9dc7ffd0",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/STORAGE12_CLEANUP.json": {
+      "working_sha256": "46cc8855c272d33197621befc4ec83faaba7e3f9d2ac12ab5998ed4e9c4e5b24",
+      "working_bytes": 13232,
+      "git_lf_sha256": "09ff81febadd0f4931c76c787c6fa388b21bbe1ba7600abfc22f90054d270b73",
+      "expected_git_blob": "3a25d55bddedfd30fd3eecbe7227df4bd5e2cfae",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/STORAGE12_RELEASES.json": {
+      "working_sha256": "082ca816ff95228d593df85bcf51fb50cb425bfdc4fa43604d6cdb354354b729",
+      "working_bytes": 14730,
+      "git_lf_sha256": "dbd10f945ad7332d405cb1dcca69cbbf11af3b3b99cc173ebbfdf41c81dc66c4",
+      "expected_git_blob": "f7da32af0a9e91bed95d77a5529f52cf68a1cc09",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/admission_guard12.py": {
+      "working_sha256": "b1f77772aa3cfcaeda2181098636c9c44db7844918b8aff2791687c57b5c2888",
+      "working_bytes": 4231,
+      "git_lf_sha256": "b1f77772aa3cfcaeda2181098636c9c44db7844918b8aff2791687c57b5c2888",
+      "expected_git_blob": "a808a04887cb0dc75b9aa2e8d4a0f8d4fcf95fda",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/capture_artifacts12.py": {
+      "working_sha256": "42df79bbbf5e32546af72fc1826f225d7132c9c321ebb4872717ba4cc27c7689",
+      "working_bytes": 3216,
+      "git_lf_sha256": "42df79bbbf5e32546af72fc1826f225d7132c9c321ebb4872717ba4cc27c7689",
+      "expected_git_blob": "5456ae6e92e407fa5cdd39247a868da611335c67",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/finalize_custody12.py": {
+      "working_sha256": "4d0e6d33f4d55a5869b1262e914a7b0920c579582a96117c5dd9771342ce16f4",
+      "working_bytes": 4130,
+      "git_lf_sha256": "4d0e6d33f4d55a5869b1262e914a7b0920c579582a96117c5dd9771342ce16f4",
+      "expected_git_blob": "e9429e6525735c26ea17371d0d343272c55e4a24",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    },
+    "integration/architecture-modularity01/select_ci_runs.py": {
+      "working_sha256": "60b7c23744e20fefd12161782df823552591b787d7be0a73e5d96690128e299d",
+      "working_bytes": 17898,
+      "git_lf_sha256": "d44ce8dd7bca838566539f1f4b4410404c0ab21fce6941d59c7b4347ab740211",
+      "expected_git_blob": "b5e0f0489ea563443516cdac32c954426df1da8c",
+      "decoding": "Git stores LF; replace LF with CRLF only when recovering the recorded Windows working-text SHA. Binary scientific/API bytes remain in ZIPs."
+    }
+  },
+  "all_146_aggregate_roles_terminal": true,
+  "all_selected_postmerge_success": true,
+  "actual_failed_aggregate_roles": [],
+  "archive_reconstruction": "All original API ZIP descriptors/digests match concatenated payloads in recorded order. No regeneration substituted for scientific evidence.",
+  "prior_scientific_raw_custody": "SOURCE_AND_RAW_CUSTODY12.json; RETAINED_RAW_VERIFICATION12.json; MACRO12_RAW.json; MACRO12_O2_RAW.json",
+  "actual_scientific_actors": "Windows8cf and Linux207 run49794749059, inherited only under literal declared execution closure. Actual postmerge private10/annual11 synthetic tree separately verified.",
+  "no_release_or_tag": true
+}

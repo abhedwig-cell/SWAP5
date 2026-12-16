@@ -20,6 +20,9 @@ SEASON11_IMPLEMENTATION = '4c75d0faa8bdb7e18b0607f6dfe22442ce548467'
 SEASON11_NEW = {'.github/workflows/architecture-crop-heat-seasons11.yml'}
 MACRO12_IMPLEMENTATION = 'a5e2470db13b388dfc668da3a033d20e3dd76a25'
 MACRO12_NEW = {'.github/workflows/architecture-active-macro-seasons12.yml'}
+NORMALIZED13_IMPLEMENTATION = 'a0547b898d05d58d9e022cd828116ecd70c21d35'
+NORMALIZED13_PATHS = {'src/adapter/mod_fmr_project_sources.f90', 'tools/solute/run_water.py', 'app/hybrid_water/macro_project.py'}
+NORMALIZED13_NEW = {'app/hybrid_water/macro_season13.py', 'app/hybrid_water/macro_season13_build.py', 'app/hybrid_water/macro_season13.f90', '.github/workflows/architecture-normalized-macro-seasons13.yml', '.github/workflows/architecture-normalized-binding13.yml'}
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -147,6 +150,34 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    # Optional normalized seasonal adapter: exact current bytes, exact old
+    # source reconstruction, then the existing closed owner chain unchanged.
+    normalized13=tree(NORMALIZED13_IMPLEMENTATION)
+    inverse13=json.loads(read(PREFIX+'NORMALIZED_RUNTIME_INVERSE13.json'))
+    assert inverse13['implementation']==NORMALIZED13_IMPLEMENTATION
+    assert inverse13['base']=='294fa484ca21173b79f259289604343f13840763'
+    assert set(inverse13['files'])==NORMALIZED13_PATHS
+    assert set(inverse13['new_files'])==NORMALIZED13_NEW
+    parent13=tree(inverse13['base']);now=dict(now);restored13={}
+    for path in NORMALIZED13_NEW:
+        body=read(path)
+        assert now.get(path)==normalized13[path]==entry(body),('Changed normalized seasonal adapter',path)
+        assert hashlib.sha256(body).hexdigest()==inverse13['new_files'][path]
+        del now[path]
+    for path,proof in inverse13['files'].items():
+        body=read(path)
+        assert now.get(path)==normalized13[path]==entry(body),('Changed normalized optional seam',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        lines=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+            lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        restored13[path]=''.join(lines).encode()
+        assert entry(restored13[path])==parent13[path]
+        assert hashlib.sha256(restored13[path]).hexdigest()==proof['old_sha256']
+        now[path]=entry(restored13[path])
+    original_read13=read
+    read=lambda p:restored13[p] if p in restored13 else original_read13(p)
     # Recover the exact admitted10 host before the existing closed owner chain.
     macro12=tree(MACRO12_IMPLEMENTATION)
     season11=tree(SEASON11_IMPLEMENTATION)
