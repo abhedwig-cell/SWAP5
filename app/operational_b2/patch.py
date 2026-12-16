@@ -6,9 +6,8 @@ def replace_once(text, old, new):
 
 def patch_original(folder):
     folder=Path(folder)
-    from thermal_patch import patch_temperature
-    temp=folder/'temperature.f90'
-    temp.write_text(patch_temperature(temp.read_text(errors='replace')),newline='\n')
+    from thermal_patch import generate
+    generate(folder,folder)
     p=folder/'MOD_meteo.f90';s=p.read_text(errors='replace')
     s=replace_once(s,'use atmosphere_interface,  only: tav, rad, grai',
         'use mod_operational_b2_boundary, only: operational_b2_enabled\nuse atmosphere_interface,  only: tav, rad, grai')
