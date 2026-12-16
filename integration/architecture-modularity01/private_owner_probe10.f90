@@ -53,14 +53,24 @@ contains
  use MOD_rootextraction,only:RootExtraction
  use MOD_SoilTemperature,only:SoilTemperature
  use plant_interface,only:fl_cropemergence,croptype,icrop
- use MOD_swap_base,only:swcrop,swhea,swcropsnm
+ use MOD_swap_base,only:swcrop,swhea,swcropsnm,swcalt
+ use variables,only:daynr
+ integer::forcing_day
  if(swcropsnm/=0)error stop 'Nutrient process is a distinct owner outside this fixture'
  if(swcrop==1.and.fl_cropemergence)then
   if(croptype(icrop)==2)call assimilation()
   call cropdevelopment(3)
  end if
  if(swcrop==1)call RootExtraction(2)
- if(swhea>0)call SoilTemperature(2)
+ if(swhea>0)then
+  ! Analytic heat has no integral memory beyond its parameters and profile.
+  ! Evaluate the real next-day forcing so refusal must restore an actually
+  ! changed temperature profile, then immediately return the forcing cursor.
+  forcing_day=daynr
+  if(swcalt==1)daynr=daynr+1
+  call SoilTemperature(2)
+  daynr=forcing_day
+ end if
  end subroutine
  subroutine advance_owner(self,state,t0,t1,outcome)
  class(owner_model_t),intent(inout)::self
