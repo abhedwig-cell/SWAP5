@@ -14,6 +14,7 @@ def main():
  owned.add('mod_operational_b2_timing.f90')
  owned.add('profile_callback_patch.py')
  owned.add('caloric_observer_patch.py')
+ owned.add('dry_branch_retry_patch.py')
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
@@ -63,6 +64,7 @@ def main():
   "        ground=root/'operational_sources/mod_operational_b2_ground_closure.f90'\n"
   "        wet_callback.patch_shared(shared);wet_callback.patch_canopy(canopy)\n"
   "        ground_callback.patch_shared(shared);ground_callback.patch_canopy(canopy);ground_callback.patch_ground(ground)\n"
+  "        import dry_branch_retry_patch;dry_branch_retry_patch.patch_shared(shared)\n"
   "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
