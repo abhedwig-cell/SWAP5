@@ -567,6 +567,7 @@ contains
     call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,gf,ground)
    endif
    if(.not.ground%produced)then
+    if(present(diagnostics_unit))call write_ground_supply_frame('CURRENT',outer,ground,result)
     call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
     ! A changed vapor/heat guess may leave insufficient liquid. Retry from base.
     qg=nextqg;qc=nextqc
@@ -854,9 +855,34 @@ contains
    aggregate%joint_surface_pool_checks=aggregate%joint_surface_pool_checks+1
    call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,packet%gf,packet%joint_ground)
    valid=packet%joint_ground%produced
-   if(.not.valid)return
+   if(.not.valid)then
+    if(present(diagnostics_unit))call write_ground_supply_frame('JOINT',packet,packet%joint_ground,aggregate)
+    return
+   endif
    valid=packet%joint_ground%candidate%water%temperature>0.and. &
     packet%joint_ground%candidate%water%liquid>0.and.packet%joint_ground%candidate%water%ice==0
+  end subroutine
+  subroutine write_ground_supply_frame(label,packet,pool,aggregate)
+   character(*),intent(in)::label
+   type(b2_outer_packet_t),intent(in)::packet
+   type(b2_phase_pool_result_t),intent(in)::pool
+   type(b2_seasonal_result_t),intent(in)::aggregate
+   if(.not.present(diagnostics_unit))return
+   write(diagnostics_unit,*)'SEASONAL_FAILED_GROUND_BASE',label,it, &
+    aggregate%joint_surface_native_evaluations,pool%status,pool%native_status, &
+    winter_base%surface%water%liquid,winter_base%surface%water%ice, &
+    winter_base%surface%water%temperature,winter_base%surface%snow_ice
+   write(diagnostics_unit,*)'SEASONAL_FAILED_GROUND_FORCING',label,it, &
+    packet%gf%rain,packet%gf%snow,packet%gf%material_liquid_in,packet%gf%material_ice_in, &
+    packet%gf%vapor_export,packet%gf%infiltration,packet%gf%exfiltration,packet%gf%heat_j_m2, &
+    packet%gf%rain_c,packet%gf%snow_c,packet%gf%material_liquid_c,packet%gf%material_ice_c, &
+    packet%gf%vapor_donor_c,packet%gf%soil_donor_c
+   write(diagnostics_unit,*)'SEASONAL_FAILED_GROUND_FRAME',label,it,packet%bare_ground, &
+    packet%pool_temperature_mode,packet%pool_temperature,packet%pool_fraction,packet%ground_t, &
+    packet%available%candidate%water%liquid,packet%available%candidate%water%ice, &
+    packet%available%candidate%water%temperature,packet%water%top_flux, &
+    packet%evg,packet%surface%soil_mm,packet%ew,packet%surface%canopy_potential_vapor_mm, &
+    packet%liquid_rain,packet%canopy%liquid_throughfall
   end subroutine
   logical function same_joint_branch(a,b,reason,allow_dry_onset,allow_root_support_switch) result(same)
    type(b2_outer_packet_t),intent(in)::a,b
