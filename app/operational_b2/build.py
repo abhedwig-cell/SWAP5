@@ -21,6 +21,7 @@ def main():
                'mod_operational_b2_transfer_cache.f90'])
  owned.add('previous_jacobian_patch.py')
  owned.add('canopy_quadrature_patch.py')
+ owned.add('transfer_root_continuation_patch.py')
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
@@ -60,6 +61,8 @@ def main():
   "        patch_original(root/'source/SWAP')\n"
   "        import canopy_quadrature_patch\n"
   "        canopy_quadrature_patch.patch_canopy_interval(root/'b2_sources/mod_b2_canopy_interval.f90')\n"
+  "        import transfer_root_continuation_patch\n"
+  "        transfer_root_continuation_patch.patch_transfer(root/'b2_sources/mod_b2_atmospheric_transfer.f90')\n"
   "        import caloric_observer_patch as caloric\n"
   "        caloric.patch_energy(root/'b2_sources/mod_phase_energy13.f90')\n"
   "        caloric.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"

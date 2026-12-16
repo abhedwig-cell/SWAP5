@@ -2,6 +2,7 @@
 ! No HeadCalc or soil-temperature trial is called from this module or callback.
 module mod_operational_b2_boundary
  use iso_fortran_env,only:real64,int64
+ use ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_timing,only:observe_operational_ticks
  use mod_b2_shared_surface_energy
  use mod_b2_surface_phase_pool
@@ -50,6 +51,17 @@ contains
   available=.false.
   if(status/=0)return
   current=r
+  ! EXPLICIT EXPERIMENTAL equilibrium-selection recipe. The accepted anchor
+  ! is frozen for this entire interval, including every FD/line/FULL query and
+  ! native-water corrector. Never use a last evaluated or unaccepted root.
+  if(operational_surface_hint%produced)then
+   if(operational_surface_hint%transfer%produced)then
+    if(ieee_is_finite(operational_surface_hint%transfer%inv_obukhov_m))then
+     current%transfer_parameters%stability_root_continuation=.true.
+     current%transfer_parameters%stability_root_anchor_inv_m=operational_surface_hint%transfer%inv_obukhov_m
+    endif
+   endif
+  endif
   ! Radiation follows the real canonical snow-origin stock, not an old daily
   ! native Snow2 switch or a temperature-based inferred phase.
   if(operational_ground_snapshot%pool%snow_ice>0)current%ground_albedo=operational_snow_albedo
@@ -71,6 +83,8 @@ contains
     operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
     input_forcing=operational_precipitation,information=operational_ground_information)
   endif
+  if(.not.available)write(*,*)'OPERATIONAL_TRANSFER_ROOT_SELECTION_REFUSAL', &
+   current%transfer_parameters%stability_root_continuation,current%transfer_parameters%stability_root_anchor_inv_m
   call observe_operational_ticks(start,2,available)
   operational_trials=operational_trials+1
  end subroutine

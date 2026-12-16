@@ -1,0 +1,81 @@
+{
+  "scope": "ACTUAL_TRANSFER_COMPONENT_NOT_FIELD_GO",
+  "source": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-stable-canopy-previousJ-O2\\b2_sources\\mod_b2_atmospheric_transfer.f90",
+  "source_sha256": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+  "postimage_sha256": "3f56aeaee1930ebc07e9c8600d7bc8f0258fae34f60ba412bc11109c171b2109",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "inputs": {
+    "transfer_root_continuation_test.py": "8898449ddab877010ee08f21db810c1a73c010271320ff3534fab602a93480bf",
+    "transfer_root_continuation_patch.py": "9cd8a70d96ffb61352afa8695b89e19d224fe1665e58827815d28342cf4b02c8",
+    "transfer_root_continuation_driver.f90": "1477c61a9a42ceeb4ae91af258531da0a5088e04963786b2f8ac57f4bed8c167"
+  },
+  "variants": {
+    "O0": {
+      "status": "PASS",
+      "disabled_full_words_exact": true,
+      "commands": [
+        {
+          "command": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O0",
+            "-fcheck=all",
+            "-ffree-line-length-none",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\original.f90",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\baseline_driver.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\O0\\original.exe"
+          ],
+          "exe_sha256": "ddd93a46a453f0884c8c7ed21368a830b9f085aabeb163f56512534d263525bc"
+        },
+        {
+          "command": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O0",
+            "-fcheck=all",
+            "-ffree-line-length-none",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\patched.f90",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\driver.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\O0\\patched.exe"
+          ],
+          "exe_sha256": "2882fa0c98bd507113773590d8fcef00899125b6657e47900400edc56443daf3"
+        }
+      ],
+      "enabled_stdout_sha256": "2f250d9ef49ac281569a8f808e649803ac697de87a589b79638f1180578ddef0"
+    },
+    "O2": {
+      "status": "PASS",
+      "disabled_full_words_exact": true,
+      "commands": [
+        {
+          "command": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O2",
+            "-fcheck=all",
+            "-ffree-line-length-none",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\original.f90",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\baseline_driver.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\O2\\original.exe"
+          ],
+          "exe_sha256": "7ff41d5f1969eed9a8405334b9189e47bc9eb30cb533616fe6b4173aed2869f0"
+        },
+        {
+          "command": [
+            "C:\\msys64\\ucrt64\\bin\\gfortran.exe",
+            "-O2",
+            "-fcheck=all",
+            "-ffree-line-length-none",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\patched.f90",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\driver.f90",
+            "-o",
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-continuation-v1-O2\\O2\\patched.exe"
+          ],
+          "exe_sha256": "74bcd244a098f6b7d7df360b62b1da59336521adcf3a116c2976dd45c3a8dbf0"
+        }
+      ],
+      "enabled_stdout_sha256": "2f250d9ef49ac281569a8f808e649803ac697de87a589b79638f1180578ddef0"
+    }
+  },
+  "status": "PASS"
+}
