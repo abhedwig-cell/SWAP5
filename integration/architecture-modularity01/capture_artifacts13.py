@@ -6,7 +6,7 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k):return None
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run',type=int,required=True);p.add_argument('--head',required=True);p.add_argument('--name',required=True);p.add_argument('--artifact-name');p.add_argument('--completed-job');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run',type=int,required=True);p.add_argument('--head',required=True);p.add_argument('--name',required=True);p.add_argument('--artifact-name');p.add_argument('--completed-job');p.add_argument('--expected-conclusion',choices=('success','failure'),default='success');a=p.parse_args()
     c=dict(x.split('=',1) for x in subprocess.check_output(['git','credential','fill'],input=b'protocol=https\nhost=github.com\n\n').decode().splitlines() if '=' in x)
     def get(path):
         q=urllib.request.Request('https://api.github.com/repos/abhedwig-cell/SWAP5/'+path,headers={'Authorization':'Bearer '+c['password'],'Accept':'application/vnd.github+json'})
@@ -18,7 +18,7 @@ def main():
     jobs_raw=get('actions/runs/'+str(a.run)+'/jobs?per_page=100');jobs=json.loads(jobs_raw)['jobs']
     if a.completed_job:
         job=next(j for j in jobs if j['name']==a.completed_job);assert job['status']=='completed' and job['conclusion']=='success'
-    else:assert run['status']=='completed' and run['conclusion']=='success'
+    else:assert run['status']=='completed' and run['conclusion']==a.expected_conclusion
     raw=get('actions/runs/'+str(a.run)+'/artifacts?per_page=100');listing=json.loads(raw);assert listing['total_count']==len(listing['artifacts'])
     meta=P/(a.name+'_API.zip');assert not meta.exists()
     with zipfile.ZipFile(meta,'x',zipfile.ZIP_DEFLATED) as z:z.writestr('run.json',run_raw);z.writestr('artifacts.json',raw);z.writestr('jobs.json',jobs_raw)

@@ -1,5 +1,5 @@
 {
-  "status": "EXACT_CANDIDATE_ALL_PREMERGE_GATES_PASS_READY_FOR_CONTROLLED_MERGE",
+  "status": "MERGED_POSTMERGE_ANNUAL_EMISSION_GUARD_BLOCKER_IDENTIFIED",
   "base": "294fa484ca21173b79f259289604343f13840763",
   "independent_scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
   "independent_scientific_run": 49818156429,
@@ -27,5 +27,16 @@
     "CI13_CANDIDATE_NATIVE_RECEIPT.json",
     "CI13_RC1_QUALIFIED_RECEIPT.json"
   ],
-  "all_premerge_roles_terminal": true
+  "all_premerge_roles_terminal": true,
+  "canonical_merge": "5173f96a05b327818d79a04eecb6e0b801e8593a",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "blocker": {
+    "run": 49833630127,
+    "O0": "failure",
+    "O2": "failure",
+    "actual_failure": "verify_season_emission11.py asserts changed==[daily_host] after successful literal generated/compiler/donor mapping. Actual normalized13 adapter additions make that old path-list assertion stale.",
+    "numeric_actual_physical_controls": "All numeric1827-day, original warm reference, annual cold, late owner and external rollback controls before emission PASS on both O0/O2. Analytic progression blocked, not claimed PASS.",
+    "required_fix": "Retain failures, narrowly reconcile exact inverse-guarded normalized13 production paths while preserving all literal emission comparisons. Controlled fix admission and actual annual O0/O2 owning gate."
+  }
 }
