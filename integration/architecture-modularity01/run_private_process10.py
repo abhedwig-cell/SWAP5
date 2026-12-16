@@ -20,11 +20,12 @@ def main():
     p.add_argument('--output',required=True,type=Path)
     p.add_argument('--opt',choices=('O0','O2'),required=True)
     p.add_argument('--case',choices=('2.grassgrowth','1.hupselbrook','4.salinitystress-04dS'),default='2.grassgrowth')
+    p.add_argument('--case-path',type=Path)
     p.add_argument('--days',type=int,default=3)
     p.add_argument('--cut',type=int,default=2)
     p.add_argument('--build',type=Path)
     a=p.parse_args();out=a.output.resolve();out.mkdir()
-    case=a.provider/'distribution/SWAP_4.3.1/cases'/a.case
+    case=a.case_path or a.provider/'distribution/SWAP_4.3.1/cases'/a.case
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
     from private_process_state10 import POLICY
@@ -60,6 +61,8 @@ def main():
         rows=lambda label:[json.loads(s) for s in (out/label/'daily.jsonl').read_text().splitlines()]
         direct=rows('direct');cold=rows('cold')
         assert len(cold)==a.days-a.cut
+        physics=lambda row:{k:v for k,v in row.items() if k!='revision'}
+        assert [physics(r) for r in direct[a.cut:]]==[physics(r) for r in cold]
         # Host receipts include process/path timing metadata; compare physics
         # under their explicit physical/numerical receipt owners in the auditor.
         report.update(status='ACTUAL_DIRECT_AND_COLD_PASS',complete_native_byte_exact=True,

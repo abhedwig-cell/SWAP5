@@ -36,7 +36,10 @@ def main():
     retry=c.prepare();assert retry.budget==first.budget;assert images(c._candidate[3])==first_native
     c.accept(retry);assert c.day==a.day+1 and c.revision==1
     disk=CoupledDailyColumn(a.bundle,a.provider,out/'cold',project,'private-process10',origin=c.checkpoint,day=a.day+1)
-    hot=c.prepare();cold=disk.prepare();assert physics(hot.budget)==physics(cold.budget)==physics(rows[a.day+1])
+    hot=c.prepare();cold=disk.prepare()
+    if not physics(hot.budget)==physics(cold.budget)==physics(rows[a.day+1]):
+        report.update(status='ACTUAL_FAILURE_RETAINED',hot=hot.budget,cold=cold.budget,continuous=rows[a.day+1]);save()
+        raise AssertionError('Repeated cold physical continuation differs')
     hot_native=images(c._candidate[3]);cold_native=images(disk._candidate[3]);assert hot_native==cold_native
     c.discard(hot);disk.discard(cold)
     assert H(a.origin)==original and H(a.bundle/'BUILD.json')==build
