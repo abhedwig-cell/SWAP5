@@ -61,6 +61,10 @@ jobs:
       - name: Actual unchanged default reference warm continuation
         run: |
           python -B integration/architecture-modularity01/private_warm_reference10.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --candidate "$RUNNER_TEMP/private10/public" --output "$RUNNER_TEMP/private10/reference"
+      - name: Harvest to new crop cold boundary
+        run: |
+          python -B integration/architecture-modularity01/make_private_rotation10.py --source "$RUNNER_TEMP/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth" --output "$RUNNER_TEMP/private10/rotation-input"
+          python -B integration/architecture-modularity01/run_private_process10.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --case-path "$RUNNER_TEMP/private10/rotation-input" --days 10 --cut 4 --output "$RUNNER_TEMP/private10/rotation"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
