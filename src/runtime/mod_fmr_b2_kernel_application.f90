@@ -30,6 +30,10 @@ module mod_fmr_b2_kernel_application
    real(real64)::rn_j_cm2=0,h_j_cm2=0,le_j_cm2=0,g_j_cm2=0
    real(real64)::reflected_sw_j_cm2=0,combined_residual_j_cm2=0,max_abs_combined_residual_j_cm2=0
  end type
+ type,public::b2_terminal_surface_receipt_t
+   real(real64)::wet_t=0,dry_t=0,skin_t=0,node_t=0,ra=0
+   real(real64)::rn=0,h=0,le=0,g=0,le_interception=0,le_soil=0,le_transpiration=0,albedo=0
+ end type
  type,extends(canonical_state_t),public::b2_kernel_state_t
    integer(int64)::parameter_set_id=0
    type(soil_water_physical_state_t)::water
@@ -38,6 +42,7 @@ module mod_fmr_b2_kernel_application
    type(boesten_evaporation_state_t)::boesten
    real(real64)::canopy_sensible_j_cm2=0
    type(b2_accepted_receipts_t)::receipts
+   type(b2_terminal_surface_receipt_t)::terminal_surface
  contains
    procedure::clone=>clone_b2
  end type
@@ -75,6 +80,7 @@ module mod_fmr_b2_kernel_application
    type(b2_kernel_parameters_t)::parameters
    type(b2_kernel_forcing_t)::forcing
    logical::configured=.false.,forcing_ready=.false.
+   integer::last_hydro_status=-1,last_water_status=-1,last_heat_status=-1
    type(reference_richards_legacy_solver_t)::solver
    type(reference_richards_legacy_workspace_t)::water_workspace
    type(soil_temperature_workspace_t)::heat_workspace
@@ -87,6 +93,7 @@ module mod_fmr_b2_kernel_application
    procedure::storage=>b2_storage
    procedure::storage_accounting_status=>b2_storage_status
    procedure::temporal_error=>b2_temporal_error
+   procedure,public::last_trial_status=>b2_last_trial_status
  end type
 contains
  subroutine clone_b2(self,copy)
@@ -216,6 +223,7 @@ contains
    integer(int64)::local_revision
    logical::ok
    outcome=trial_outcome_t()
+   self%last_hydro_status=-1;self%last_water_status=-1;self%last_heat_status=-1
    if(.not.self%configured.or..not.self%forcing_ready)return
    if(.not.self%parameters%matches_physical_identity(state))return
    select type(state)
@@ -243,12 +251,15 @@ contains
          p%roots,f%roots,geometry,hydraulics,request,self%solver,self%water_workspace,1d0,1d0,1d0, &
          p%flux_tol,p%water_tol,p%max_water_outer,p%heat,p%heat_numerical,f%heat,state%heat,self%heat_workspace, &
          p%heat_tol,p%temp_tol,p%max_heat_outer,1_int64,local_revision,candidate,diag,state%canopy_sensible_j_cm2)
+       self%last_hydro_status=diag%status;self%last_water_status=diag%water_status;self%last_heat_status=diag%heat_status
        if(diag%status/=B2_HYDROTHERMAL_OK)return
        call commit_b2_hydrothermal_trial(candidate,1_int64,local_revision,state%water,state%heat,state%canopy,state%boesten, &
          ok,state%canopy_sensible_j_cm2)
        if(.not.ok)return
      end associate
      s=diag%water%surface
+     state%terminal_surface=b2_terminal_surface_receipt_t(s%wet_t,s%dry_t,s%soil_t,s%node_t,s%ra, &
+        s%rn,s%h_up,s%le_up,s%ground_heat,s%le_wet,s%le_soil,s%le_dry,s%effective_shortwave_albedo)
      outcome%mass_in=dt*s%gross_rain_cm_day
      outcome%mass_out=dt*(s%interception_actual+s%soil_actual+s%transpiration_actual-diag%water%water%bottom_flux)
      outcome%mass_accounting_complete=.true.;outcome%missing_mass_contribution_mask=TX_MASS_MISSING_NONE
@@ -271,6 +282,11 @@ contains
      end associate
      outcome%solver_ok=.true.
    end select
+ end subroutine
+ subroutine b2_last_trial_status(self,hydro,water,heat)
+   class(b2_kernel_model_t),intent(in)::self
+   integer,intent(out)::hydro,water,heat
+   hydro=self%last_hydro_status;water=self%last_water_status;heat=self%last_heat_status
  end subroutine
  real(real64) function b2_storage(self,state) result(value)
    class(b2_kernel_model_t),intent(in)::self
