@@ -1,7 +1,7 @@
 ! Immutable local ground material/energy map for a SINGLE atmospheric Newton.
 ! No shared-atmosphere import, native water solve, heat-profile solve or commit.
 module mod_operational_b2_ground_callback
- use iso_fortran_env,only:real64,real128
+ use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_b2_surface_phase_pool
  use mod_b2_phase_coordinate
@@ -20,6 +20,11 @@ module mod_operational_b2_ground_callback
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_state_t)::base
   type(b2_phase_pool_forcing_t)::incoming
+  ! Native-created immutable template for EXACT empty/zero-stream trials.
+  ! The only varying recorded donor is updated and native E13 re-evaluated.
+  logical::empty_template_ready=.false.
+  type(b2_phase_pool_forcing_t)::empty_forcing
+  type(b2_phase_pool_result_t)::empty_template
   type(boesten_evaporation_parameters_t)::boesten_parameters
   type(boesten_evaporation_state_t)::boesten_state
   real(real64)::cover=0,seconds=0,hydraulic_capacity_mm=0,soil_donor_c=0,pond_cm=0
@@ -71,6 +76,15 @@ contains
   context%p=p;context%p%pond_capacity=0;context%base=base;context%incoming=incoming
   context%cover=cover;context%seconds=seconds;context%hydraulic_capacity_mm=hydraulic_capacity_mm
   context%soil_donor_c=soil_donor_c;context%boesten_parameters=boesten_parameters;context%boesten_state=boesten_state
+  if(base%water%liquid==0.and.base%water%ice==0.and.base%snow_ice==0.and. &
+   incoming%rain==0.and.incoming%snow==0.and.incoming%material_liquid_in==0.and.incoming%material_ice_in==0)then
+   zero=incoming;zero%rain=(1-cover)*incoming%rain;zero%snow=(1-cover)*incoming%snow
+   zero%soil_donor_c=soil_donor_c;zero%vapor_donor_c=0
+   call trial_b2_surface_phase_pool(context%p,base,zero,context%empty_template)
+   if(context%empty_template%produced)then
+    context%empty_forcing=zero;context%empty_template_ready=.true.
+   endif
+  endif
   context%ready=.true.;status=0
  end subroutine
  logical function valid_operational_ground_context(context,seconds,cover,rain_mm,canopy_precip_mm, &
@@ -215,7 +229,7 @@ contains
     if(out%phase%candidate%water%liquid/=0.or.out%phase%candidate%water%ice/=0.or. &
      out%phase%candidate%snow_ice/=0.or.out%phase%pond_liquid/=0.or.out%phase%runoff/=0)return
    else
-    call trial_b2_surface_phase_pool(context%p,context%base,gf,out%phase)
+    call trial_empty_ground_phase(context,gf,out%phase)
     if(.not.out%phase%produced)return
    endif
    out%drain_mm=out%phase%infiltration+out%phase%runoff
@@ -250,6 +264,34 @@ contains
    if(br%status/=BOESTEN_EVAP_AVAILABLE)return
   endif
   out%forcing=gf;out%boesten_candidate=br%candidate_state;out%available=.true.;out%status=0
+ end subroutine
+
+ subroutine trial_empty_ground_phase(context,forcing,phase)
+  type(operational_ground_context_t),intent(in)::context
+  type(b2_phase_pool_forcing_t),intent(in)::forcing
+  type(b2_phase_pool_result_t),intent(out)::phase
+  real(real64)::key(13),reference(13)
+  key=forcing_key(forcing);reference=forcing_key(context%empty_forcing)
+  if(context%empty_template_ready.and. &
+   all(transfer(key,[0_int64],13)==transfer(reference,[0_int64],13)).and. &
+   ieee_is_finite(forcing%vapor_donor_c))then
+   if(forcing%vapor_donor_c>=context%p%phase%tmin.and.forcing%vapor_donor_c<=context%p%phase%tmax)then
+    phase=context%empty_template
+    phase%caloric%source_t(2,1)=forcing%vapor_donor_c
+    call evaluate_phase_energy13(phase%caloric,phase%ledger)
+    phase%produced=phase%ledger%admissible
+    if(.not.phase%produced)phase%status=B2_POOL_ENERGY
+    return
+   endif
+  endif
+  call trial_b2_surface_phase_pool(context%p,context%base,forcing,phase)
+ contains
+  function forcing_key(f)result(values)
+   type(b2_phase_pool_forcing_t),intent(in)::f
+   real(real64)::values(13)
+   values=[f%rain,f%snow,f%rain_c,f%snow_c,f%material_liquid_in,f%material_ice_in, &
+    f%material_liquid_c,f%material_ice_c,f%infiltration,f%exfiltration,f%soil_donor_c,f%vapor_export,f%heat_j_m2]
+  end function
  end subroutine
 
  subroutine compare_operational_ground_receipts(previous,current,mass_error_mm,energy_error_j_m2,available)

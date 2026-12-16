@@ -1,0 +1,31 @@
+"""Bounded full native receipt-word/control comparison, no atmosphere run."""
+import argparse,hashlib,importlib.util,json,os,shutil,subprocess,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
+def main(out,opt):
+ out.mkdir(parents=True,exist_ok=False)
+ spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
+ deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
+ extra=['app/operational_b2/mod_operational_b2_ground_callback.f90','app/operational_b2/tests/empty_ground_template_driver.f90']
+ sources,_=deps.strict_closure(ROOT,[extra[-1]],extra_sources=extra)
+ env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1');env['PATH']='C:/msys64/ucrt64/bin;'+env['PATH']
+ report={'scope':'EMPTY_NATIVE_COMPONENT_NOT_FIELD_PERFORMANCE','opt':opt,'source_sha256':{s.relative_to(ROOT).as_posix():hashlib.sha256(s.read_bytes()).hexdigest() for s in sources},'runs':{}}
+ for variant in ['native','template']:
+  folder=out/variant;folder.mkdir();frozen=folder/'source';frozen.mkdir()
+  for s in sources:shutil.copyfile(s,frozen/s.name)
+  if variant=='native':
+   p=frozen/'mod_operational_b2_ground_callback.f90'
+   p.write_text(p.read_text().replace('if(context%empty_template_ready.and.','if(.false..and.context%empty_template_ready.and.'),newline='\n')
+  cmd=['C:/msys64/ucrt64/bin/gfortran.exe','-'+opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(frozen/s.name) for s in sources],'-o',str(folder/'test.exe')]
+  start=time.monotonic();cp=subprocess.run(cmd,cwd=folder,env=env,capture_output=True,text=True,timeout=120)
+  assert cp.returncode==0,cp.stderr
+  cp=subprocess.run([str(folder/'test.exe')],cwd=folder,env=env,capture_output=True,text=True,timeout=60)
+  assert cp.returncode==0,cp.stdout+cp.stderr
+  mapped=(folder/'mapped.dat').read_bytes();native=(folder/'native.dat').read_bytes()
+  assert mapped==native,'complete native receipt words differ'
+  report['runs'][variant]={'stdout':cp.stdout,'receipt_words_sha256':hashlib.sha256(mapped).hexdigest(),'receipt_bytes':len(mapped),'build_and_run_wall_s':time.monotonic()-start}
+ assert report['runs']['native']['receipt_words_sha256']==report['runs']['template']['receipt_words_sha256']
+ report['all_32_native_receipts_word_exact']=True
+ (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['runs'],indent=2))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();main(a.out.resolve(),a.opt)

@@ -41,3 +41,13 @@ Do not claim equal scalar residual accuracy or bit-identical solutions across
 these two numerical algorithms. No Richards or soil-profile heat solver is
 called by this component. Full1035 performance and conservation remain actual
 operational integration gates, not conclusions of this test.
+
+Exact empty ground may reuse a native-created immutable zero-stream pool
+template. All thirteen forcing ports other than vapor donor temperature must
+match its key bit for bit; any material, including subnormal material, uses the
+original native routine. The current vapor donor must remain in the native
+domain and is written to its recorded `source_t(2,1)`. Native E13 is evaluated
+again on every returned template receipt. No nonempty canopy or ground uses
+this shortcut. Field cost must be measured independently of the component
+benchmark; within each optimization level the entire serialized native pool
+receipt must match the reference bytes, including zero signs.
