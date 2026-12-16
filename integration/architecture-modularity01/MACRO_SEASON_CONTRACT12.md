@@ -38,3 +38,14 @@ invariants1,2,3,7,9,13,21,22,23,24,26,29. Persist before expensive work. Fix act
 blockers with causal controls and affected O0/O2 requalification; do not broaden
 historical source allowlists. No release or tag is authorized. Second authentic
 field, macro heat/chemistry and compact/thread-safe architecture remain separate.
+
+Cold execution selection refined before any external cold run: the existing
+public macro application already creates a fresh native process for EACH of
+all481 days, importing its own complete certified native owner. Verify every
+import against the previous accepted image and record this full daily cold
+chain explicitly. Additional Python-host cold runs select1->2,62->63,116->117,
+231->232,232->233,364->365,365->366 and480->481, with full original-initial history
+and exact own native equality. Replaying a second complete physical period
+solely for the immutable host would duplicate already tested native windows.
+The earlier unexecuted cold1->232/365->481 plan is superseded, never called PASS.
+The native20s limit, scientific coverage and all cold/owner assertions stand.
