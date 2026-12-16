@@ -46,7 +46,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg
+ character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg,exchange_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -213,6 +213,16 @@ program seasonal_probe
    snowfall,-5d0,again)
   if(again%produced.or.again%status/=1)error stop 'invalid structural capacity accepted'
  endif
+ if(trim(arg)=='canopy-nullspace')then
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t()
+  canopy0%water%liquid=9.5105627908539419d-14;canopy0%water%temperature=15.647058833119763d0
+  atmosphere%canopy_capacity_mm=.0035205771213248113d0
+  heat_base%temperature0=25;snowfall=0
+  atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=400;atmosphere%lw_down=350
+  atmosphere%rain_mm=0;atmosphere%rain_temperature_c=20
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
  call get_command_argument(3,cache_arg)
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  call get_command_argument(4,cache_arg)
@@ -223,6 +233,8 @@ program seasonal_probe
  if(trim(hydraulic_arg)=='relaxed-hydraulic')season%numerical%damp_root_hydraulics=.true.
  call get_command_argument(7,capacity_arg)
  if(trim(capacity_arg)=='release-capacity')season%release_canopy_capacity=.true.
+ call get_command_argument(8,exchange_arg)
+ if(trim(exchange_arg)=='certified-exchange')season%numerical%certify_canopy_exchange=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
@@ -236,8 +248,32 @@ program seasonal_probe
   print *,'SURFACE_PREVIOUS_SEED',result%surface_seed_attempts,result%surface_seed_accepted
   if(result%surface_seed_attempts==0.or.result%surface_seed_accepted==0)error stop 'surface hint unused'
  endif
+ if(season%numerical%certify_canopy_exchange)print *,'CANOPY_CERTIFICATE',result%canopy_exchange_certificate_used, &
+  result%canopy_exchange_water_defect_mm,result%canopy_exchange_energy_defect_j_m2,result%canopy_exchange_root_defect_mm, &
+  result%canopy_exchange_fresh_water_residual_mm,result%canopy_exchange_fresh_enthalpy_residual_j_m2
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='canopy-nullspace')then
+  if(season%numerical%certify_canopy_exchange.and..not.result%canopy_exchange_certificate_used)error stop 'native exchange certificate unused'
+  if(result%canopy%phase%candidate%water%liquid<=0)error stop 'positive microstore erased'
+  if(any(result%heat%ice_theta/=0).or.result%canopy%phase%candidate%water%ice/=0)error stop 'warm nullspace phase changed'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid+result%canopy%phase%candidate%water%liquid-canopy0%water%liquid+ &
+   result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
+   result%surface%transpiration_mm+result%ground%runoff-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent observable water'
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*25d0))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature+ &
+   result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature- &
+   canopy0%water%liquid*canopy0%water%temperature)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds-result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+ &
+   result%gas_external_j_m2-result%runoff_enthalpy_j_m2
+  if(abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent observable caloric'
+  print *,'INDEPENDENT_OBSERVABLE_CANOPY',mass,stock-external,result%canopy%phase%candidate%water%liquid
+ endif
  if(trim(arg)=='supply-recovery'.and.result%ground_supply_retries<=0)error stop 'supply recovery not exercised'
  if(trim(arg)=='supply-recovery')then
   if(any(result%heat%ice_theta/=0).or.result%ground%candidate%water%ice/=0.or. &
@@ -381,6 +417,12 @@ program seasonal_probe
  if(.not.again%produced)error stop 'discarded seasonal retry'
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
  if(result%ground%candidate%water%ice/=again%ground%candidate%water%ice)error stop 'seasonal repeat snow'
+ if(season%numerical%certify_canopy_exchange)then
+  if(result%canopy_exchange_certificate_used.neqv.again%canopy_exchange_certificate_used)error stop 'repeat certificate flag'
+  if(result%canopy%phase%candidate%water%liquid/=again%canopy%phase%candidate%water%liquid)error stop 'repeat certified microstore'
+  if(result%canopy%phase%candidate%water%temperature/=again%canopy%phase%candidate%water%temperature)error stop 'repeat certified nativeT'
+  if(result%canopy_exchange_root_defect_mm/=again%canopy_exchange_root_defect_mm)error stop 'repeat certificate root'
+ endif
  if(season%release_canopy_capacity)then
   if(result%capacity_release%released.neqv.again%capacity_release%released)error stop 'repeat capacity event'
   if(result%capacity_release%enthalpy_out_j_m2/=again%capacity_release%enthalpy_out_j_m2)error stop 'repeat capacity enthalpy'

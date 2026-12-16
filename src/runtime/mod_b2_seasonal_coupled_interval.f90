@@ -16,6 +16,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_surface_phase_pool
  use mod_b2_phase_canopy
  use mod_b2_canopy_capacity_release
+ use mod_b2_canopy_demand_comparison
  use mod_b2_canopy_interval
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
@@ -40,6 +41,7 @@ module mod_b2_seasonal_coupled_interval
   logical::seed_surface_outer=.false.
   logical::seed_heat_outer=.false.
   logical::damp_root_hydraulics=.false.
+  logical::certify_canopy_exchange=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -77,6 +79,10 @@ module mod_b2_seasonal_coupled_interval
   integer::heat_newton_iterations=0
   logical::root_hydraulic_relaxation_active=.false.
   real(real64)::root_hydraulic_weight=1,root_endpoint_error_mm=0
+  logical::canopy_exchange_certificate_used=.false.
+  real(real64)::canopy_exchange_water_defect_mm=0,canopy_exchange_energy_defect_j_m2=0
+  real(real64)::canopy_exchange_root_defect_mm=0,canopy_exchange_fresh_water_residual_mm=0
+  real(real64)::canopy_exchange_fresh_enthalpy_residual_j_m2=0
   real(real64)::conductivity_relative_error=0
   real(real64),allocatable::soil_conductivity_j_cm_k_day(:)
  end type
@@ -121,7 +127,7 @@ contains
   type(b110_root_sink_provider_t),target::roots
   type(point_law_dynamic_top81_provider_t),target::top
   type(b2_surface_request_t)::ar,bound_atmosphere
-  type(b2_surface_result_t)::surface,previous_surface
+  type(b2_surface_result_t)::surface,previous_surface,certificate_surface
   type(b2_root_fixed_point_t)::root_iteration
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_forcing_t)::gf
@@ -148,11 +154,11 @@ contains
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
   integer::n,it,st,i,rooted
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
-  logical::root_relaxed,endpoint_ok
-  real(real64)::root_weight,endpoint_error
+  logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
+  real(real64)::root_weight,endpoint_error,exchange_mass,exchange_energy,exchange_root,fresh_water,fresh_external
   result=b2_seasonal_result_t()
   canopy_work=canopy_base
-  previous_surface=b2_surface_result_t()
+  previous_surface=b2_surface_result_t();certificate_surface=b2_surface_result_t()
   call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
   if(allocated(previous_heat_temperature))deallocate(previous_heat_temperature)
   call clear_b2_winter_heat_origin(heat_origin)
@@ -796,14 +802,28 @@ contains
      write(diagnostics_unit,*)'SEASONAL_COUPLED_CURRENT_HEAT_T',it,heat%temperature_c
     endif
    endif
-   if(error<outer_limit.and.abs(evg-surface%soil_mm)<parameters%numerical%vapor_interface_mm.and. &
-    abs(ew-surface%canopy_potential_vapor_mm)<parameters%numerical%vapor_interface_mm.and.old_root<1d-8 &
+   wet_interface_ok=abs(ew-surface%canopy_potential_vapor_mm)<parameters%numerical%vapor_interface_mm
+   if(error<outer_limit.and.abs(evg-surface%soil_mm)<parameters%numerical%vapor_interface_mm.and.old_root<1d-8 &
     .and.abs(dry_liquid-surface%dry_condensate_liquid_mm)<parameters%numerical%vapor_interface_mm &
     .and.abs(dry_ice-surface%dry_condensate_ice_mm)<parameters%numerical%vapor_interface_mm &
     .and.abs(node_donor_c-surface%temperature(4))<parameters%numerical%node_temperature_c &
     .and.kappa_error<parameters%numerical%conductivity_relative)then
-    endpoint_ok=.true.
-    if(result%root_hydraulic_relaxation_active)then
+    if(.not.wet_interface_ok.and.parameters%numerical%certify_canopy_exchange)then
+     call certify_canopy_observables(parameters%pool,canopy_work,cf,ar,surface,canopy,water%candidate_state, &
+      heat%temperature_c,ew,seconds,parameters%numerical%vapor_interface_mm,outer_limit, &
+      parameters%numerical%node_temperature_c,certificate_surface,exchange_mass,exchange_energy,exchange_root,exchange_ok)
+     if(exchange_ok)then
+      wet_interface_ok=.true.;result%canopy_exchange_certificate_used=.true.
+      result%canopy_exchange_water_defect_mm=exchange_mass
+      result%canopy_exchange_energy_defect_j_m2=exchange_energy
+      result%canopy_exchange_root_defect_mm=exchange_root
+      result%root_endpoint_error_mm=exchange_root
+     endif
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_CANOPY_EXCHANGE_CERTIFICATE',it, &
+      exchange_ok,exchange_mass,exchange_energy,exchange_root
+    endif
+    endpoint_ok=wet_interface_ok
+    if(wet_interface_ok.and.result%root_hydraulic_relaxation_active.and..not.result%canopy_exchange_certificate_used)then
      call certify_root_endpoint(ar,surface,water%candidate_state,heat%temperature_c,seconds,endpoint_error,st)
      result%root_endpoint_error_mm=endpoint_error
      if(st/=0)then
@@ -811,7 +831,7 @@ contains
       if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_ROOT_ENDPOINT_NATIVE',st
       return
      endif
-     endpoint_ok=endpoint_error<=1d-8
+     endpoint_ok=endpoint_ok.and.endpoint_error<=1d-8
      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_ROOT_ENDPOINT',it,endpoint_error,endpoint_ok
     endif
     if(endpoint_ok)exit
@@ -879,6 +899,13 @@ contains
   result%water_residual_mm=water_error
   if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_WATER_GATE',water_error
   if(abs(water_error)>1d-7)return
+  if(result%canopy_exchange_certificate_used)then
+   fresh_water=water_error+certificate_surface%interception_mm-certificate_surface%dew_mm &
+    -surface%interception_mm+surface%dew_mm+certificate_surface%soil_mm-surface%soil_mm &
+    +certificate_surface%transpiration_mm-surface%transpiration_mm
+   result%canopy_exchange_fresh_water_residual_mm=fresh_water
+   if(abs(fresh_water)>1d-7)return
+  endif
   if(heat%frozen%produced)then
    stock=sum(heat%frozen%ledger%u1-heat%frozen%ledger%u0)
    gas=heat%frozen%ledger%phase_energy_face(3,1)-heat%frozen%ledger%phase_energy_face(3,n+1)
@@ -906,6 +933,13 @@ contains
   result%whole_enthalpy_residual_j_m2=stock-external
   if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_ENERGY_GATE',stock-external
   if(abs(stock-external)>max(parameters%numerical%whole_energy_abs_j,seconds*parameters%numerical%whole_energy_w))return
+  if(result%canopy_exchange_certificate_used)then
+   fresh_external=external+seconds*(certificate_surface%rn-surface%rn-certificate_surface%h+surface%h &
+    -certificate_surface%vapor_air_w_m2+surface%vapor_air_w_m2)
+   if(ar%air_condensate_export)fresh_external=fresh_external-seconds*(certificate_surface%condensate_air_w_m2-surface%condensate_air_w_m2)
+   result%canopy_exchange_fresh_enthalpy_residual_j_m2=stock-fresh_external
+   if(abs(stock-fresh_external)>max(parameters%numerical%whole_energy_abs_j,seconds*parameters%numerical%whole_energy_w))return
+  endif
   result%accepted_water=water%candidate_state
   call invert_b2_liquid_content(hp,dt,heat%liquid_theta,heads,st)
   if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_HEAD_GATE',st
@@ -920,6 +954,91 @@ contains
   call stage_b2_winter_candidate(winter_base,stageheat,ground,seconds,result%winter_candidate,st)
   if(st/=B2_WS_OK)return
   result%status=0;result%produced=.true.
+ end subroutine
+ subroutine certify_canopy_observables(p,base,cf,ar,used,canopy,water,temperature,old_demand,seconds, &
+  mass_limit,energy_limit,temperature_limit,fresh,mass_error,energy_error,root_error,available)
+  type(b2_phase_pool_parameters_t),intent(in)::p
+  type(b2_phase_pool_state_t),intent(in)::base
+  type(b2_phase_pool_forcing_t),intent(in)::cf
+  type(b2_surface_request_t),intent(in)::ar
+  type(b2_surface_result_t),intent(in)::used
+  type(b2_phase_canopy_result_t),intent(in)::canopy
+  type(soil_water_physical_state_t),intent(in)::water
+  real(real64),intent(in)::temperature(:),old_demand,seconds,mass_limit,energy_limit,temperature_limit
+  type(b2_surface_result_t),intent(out)::fresh
+  real(real64),intent(out)::mass_error,energy_error,root_error
+  logical,intent(out)::available
+  type(b2_surface_request_t)::request
+  type(b2_canopy_demand_comparison_t)::first,second
+  real(real128)::de
+  real(real64)::q,dry,root_difference
+  integer::status
+  logical::ok
+  available=.false.;fresh=b2_surface_result_t()
+  mass_error=huge(1d0);energy_error=huge(1d0);root_error=huge(1d0)
+  if(.not.ar%canopy_phase_active.or.ar%dew_model/=1.or..not.canopy%produced)return
+  if(any(.not.ieee_is_finite([seconds,mass_limit,energy_limit,temperature_limit])))return
+  if(min(seconds,mass_limit,energy_limit,temperature_limit)<=0)return
+  q=canopy%phase%caloric%heat(1);dry=min(0d0,used%dry_potential_vapor_mm)
+  call compare_b2_phase_canopy_demands(p,base,ar%canopy_capacity_mm,cf%rain,cf%snow,cf%rain_c,cf%snow_c, &
+   used%temperature(4),old_demand,used%canopy_potential_vapor_mm,q,first,dry, &
+   used%dry_condensate_liquid_mm,used%dry_condensate_ice_mm,used%temperature(2))
+  if(.not.first%comparison_valid)return
+  ! The CURRENT operator is the actual already-produced native material receipt.
+  if(any(first%current%phase%caloric%m1/=canopy%phase%caloric%m1))return
+  if(any(first%current%phase%caloric%source_in/=canopy%phase%caloric%source_in))return
+  if(any(first%current%phase%caloric%source_out/=canopy%phase%caloric%source_out))return
+  if(any(first%current%phase%caloric%t1/=canopy%phase%caloric%t1))return
+  if(any(first%current%phase%caloric%m0/=canopy%phase%caloric%m0))return
+  if(any(first%current%phase%caloric%t0/=canopy%phase%caloric%t0))return
+  if(any(first%current%phase%caloric%source_t/=canopy%phase%caloric%source_t))return
+  if(any(first%current%phase%caloric%heat/=canopy%phase%caloric%heat))return
+  if(any(first%current%phase%ledger%u1/=canopy%phase%ledger%u1))return
+  if(first%current%allocation%mean_wet_fraction/=canopy%allocation%mean_wet_fraction)return
+  if(first%current%liquid_throughfall/=canopy%liquid_throughfall.or.first%current%ice_throughfall/=canopy%ice_throughfall)return
+  if(first%current%snow_ice_throughfall/=canopy%snow_ice_throughfall)return
+  mass_error=maxval(abs(first%water_difference_mm));de=maxval(abs(first%energy_difference_j_m2))
+  if(mass_error>mass_limit.or.de>real(energy_limit,real128))return
+  energy_error=real(de,real64)
+  request=ar;request%canopy_temperature_c=canopy%phase%candidate%water%temperature
+  request%canopy_ice=canopy%phase%candidate%water%ice>0
+  if(canopy%phase%candidate%water%liquid+canopy%phase%candidate%water%ice==0) &
+   request%canopy_ice=request%canopy_temperature_c<0
+  call build_process_hydraulic_view(water,request%hydraulic,ok);if(.not.ok)return
+  request%root_donor_c=temperature
+  call trial_b2_shared_surface_from_previous(request,used,fresh)
+  if(.not.fresh%produced)return
+  call certify_root_endpoint(ar,used,water,temperature,seconds,root_error,status)
+  if(status/=0.or.root_error>1d-8)return
+  root_difference=max(maxval(abs(fresh%root_sink_cm_day-used%root_sink_cm_day)), &
+   abs(sum(fresh%root_sink_cm_day)-sum(used%root_sink_cm_day)))*seconds/8640
+  root_error=max(root_error,root_difference)
+  if(root_error>1d-8)return
+  mass_error=max(mass_error,maxval(abs([fresh%soil_mm-used%soil_mm,fresh%interception_mm-used%interception_mm, &
+   fresh%dew_mm-used%dew_mm,fresh%transpiration_mm-used%transpiration_mm, &
+   fresh%potential_transpiration_mm-used%potential_transpiration_mm,fresh%storage_end_mm-used%storage_end_mm, &
+   fresh%dry_condensation_mm-used%dry_condensation_mm,fresh%dry_condensate_liquid_mm-used%dry_condensate_liquid_mm, &
+   fresh%dry_condensate_ice_mm-used%dry_condensate_ice_mm,fresh%reference_vapor_mm-used%reference_vapor_mm, &
+   fresh%condensate_air_mm-used%condensate_air_mm,fresh%condensate_air_liquid_mm-used%condensate_air_liquid_mm, &
+   fresh%condensate_air_ice_mm-used%condensate_air_ice_mm,10*(fresh%boesten_candidate%spev-used%boesten_candidate%spev), &
+   10*(fresh%boesten_candidate%saev-used%boesten_candidate%saev)])))
+  energy_error=max(energy_error,seconds*max(maxval(abs(fresh%component_rn_w_m2-used%component_rn_w_m2)), &
+   maxval(abs(fresh%component_h_w_m2-used%component_h_w_m2)),maxval(abs(fresh%vapor_surface_w_m2-used%vapor_surface_w_m2)), &
+   abs(fresh%vapor_air_w_m2-used%vapor_air_w_m2),abs(fresh%condensate_air_w_m2-used%condensate_air_w_m2), &
+   abs(fresh%root_liquid_w_m2-used%root_liquid_w_m2)))
+  if(mass_error>mass_limit.or.energy_error>energy_limit)return
+  if(abs(fresh%temperature(4)-used%temperature(4))>temperature_limit)return
+  ! Close fresh material receipts too; its raw potential is not itself a flux.
+  call compare_b2_phase_canopy_demands(p,base,ar%canopy_capacity_mm,cf%rain,cf%snow,cf%rain_c,cf%snow_c, &
+   fresh%temperature(4),used%canopy_potential_vapor_mm,fresh%canopy_potential_vapor_mm,q,second, &
+   min(0d0,fresh%dry_potential_vapor_mm),fresh%dry_condensate_liquid_mm,fresh%dry_condensate_ice_mm,fresh%temperature(2))
+  if(.not.second%comparison_valid)return
+  mass_error=max(mass_error,maxval(abs(second%water_difference_mm)), &
+   maxval(abs(second%water_mm(:,2)-first%water_mm(:,2))))
+  de=max(maxval(abs(second%energy_difference_j_m2)),maxval(abs(second%energy_j_m2(:,2)-first%energy_j_m2(:,2))))
+  if(mass_error>mass_limit.or.de>real(energy_limit,real128))return
+  energy_error=max(energy_error,real(de,real64))
+  available=.true.
  end subroutine
  subroutine route_capacity_release(release,f)
   type(b2_canopy_capacity_release_t),intent(in)::release
