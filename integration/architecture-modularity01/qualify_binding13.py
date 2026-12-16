@@ -26,7 +26,8 @@ def main():
   try:
    season.ROOT=image;season.verify_bundle(bundle);target=image/'app/hybrid_water/native_inventory.py';target.write_bytes(target.read_bytes()+b'\n# actual isolated source mutation negative13\n')
    try:season.verify_bundle(bundle)
-   except ValueError as e:assert str(e)=='Changed normalized host app/hybrid_water/native_inventory.py';j['new_validator_mutation_refusal']=dict(reason=str(e),native_calls=0,compiler_calls=0,positive_installation_verified_first=True,mutated_body_sha256=H(target.read_bytes()))
+   except ValueError as e:
+    assert str(e)=='Changed normalized host app/hybrid_water/native_inventory.py';(out/'ALTERED_RUNTIME_INVENTORY13.py').write_bytes(target.read_bytes());j['new_validator_mutation_refusal']=dict(reason=str(e),native_calls=0,compiler_calls=0,positive_installation_verified_first=True,mutated_body_sha256=H(target.read_bytes()))
    else:raise AssertionError('Changed inventory validator accepted')
   finally:season.ROOT=actual_root
   # Old incomplete source fingerprints are rejected, not silently rewritten.

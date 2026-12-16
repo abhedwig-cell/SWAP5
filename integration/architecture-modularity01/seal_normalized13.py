@@ -4,7 +4,7 @@ from pathlib import Path
 P=Path(__file__).resolve().parent;R=P.parents[1]
 BASE='294fa484ca21173b79f259289604343f13840763'
 FILES={'src/adapter/mod_fmr_project_sources.f90','tools/solute/run_water.py','app/hybrid_water/macro_project.py'}
-NEW={'app/hybrid_water/macro_season13.py','app/hybrid_water/macro_season13_build.py','app/hybrid_water/macro_season13.f90','.github/workflows/architecture-normalized-macro-seasons13.yml'}
+NEW={'app/hybrid_water/macro_season13.py','app/hybrid_water/macro_season13_build.py','app/hybrid_water/macro_season13.f90','.github/workflows/architecture-normalized-macro-seasons13.yml','.github/workflows/architecture-normalized-binding13.yml'}
 H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--implementation',required=True);a=p.parse_args();ref=a.implementation;assert len(ref)==40
