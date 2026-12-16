@@ -8,6 +8,7 @@ def main():
  frozen=root/'operational_sources';frozen.mkdir(exist_ok=True)
  owned={'build.py','patch.py','mod_operational_b2_boundary.f90','native_dispatch.f90',
         'thermal_patch.py','thermal_response.inc','thermal_tridag.inc','THERMAL_INTERFACE.md'}
+ owned.update(['capacity_patch.py','mfp_patch.py'])
  owned.add('mod_operational_b2_canopy_closure.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:

@@ -8,6 +8,10 @@ def patch_original(folder):
     folder=Path(folder)
     from thermal_patch import generate
     generate(folder,folder)
+    from capacity_patch import generate as generate_capacity
+    generate_capacity(folder/'boundtop.f90',folder/'boundtop.f90')
+    from mfp_patch import apply as apply_mfp
+    apply_mfp(folder/'RWU_micro.f90',folder)
     p=folder/'MOD_meteo.f90';s=p.read_text(errors='replace')
     s=replace_once(s,'use atmosphere_interface,  only: tav, rad, grai',
         'use mod_operational_b2_boundary, only: operational_b2_enabled\nuse atmosphere_interface,  only: tav, rad, grai')

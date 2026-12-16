@@ -57,6 +57,7 @@ subroutine operational_b2_apply_trial()
  use MOD_meteo,only:graidt,nraidt,aintcdt,ptra,ptra_dry,ptra_wet,peva,empreva,epond,wfrac
  use MOD_irrigation,only:gird,nird
  use MOD_soilwater,only:SoilWaterStateVar
+ use MOD_top,only:observe_original_evaporation_capacity
  use MOD_cropdevelopment,only:cumdens_top
  use plant_interface,only:lai,vcover,ch,siccap,sicact,crsflx_in,crsflx_out,dt_interc_event,noddrz,rsc
  use MOD_SoilTemperature,only:tsoil,heacon,original_temperature_response_t, &
@@ -70,7 +71,7 @@ subroutine operational_b2_apply_trial()
  real(real64),save::boundary_cofred=0,boundary_width=0,boundary_attenuation=0
  integer::u,ios,i,index,thermal_status
  logical::available
- real(real64)::clock,record(14),captured,evaporation,overflow,dtseconds,thermal_g,thermal_alpha,thermal_beta
+ real(real64)::clock,record(14),captured,evaporation,overflow,dtseconds,thermal_g,thermal_alpha,thermal_beta,capacity_cm_day
  real(real64)::initial_storage,initial_c,initial_spev,initial_saev,root_depth,capacity_lai,input_stomatal
  integer::case_nodes,case_hours,case_kind
  character(40)::magic,date
@@ -183,7 +184,10 @@ subroutine operational_b2_apply_trial()
  r%boesten_state%spev=spev;r%boesten_state%saev=saev
  r%hydraulic%active_nodes=numnod;r%hydraulic%pressure_head=h(1:numnod)
  r%hydraulic%water_content=theta(1:numnod);r%hydraulic%ponding_depth=pond
- r%hydraulic_capacity_mm=max(0d0,theta(1)*dz(1)*10+pond*10+r%rain_mm)
+ call observe_original_evaporation_capacity(capacity_cm_day,thermal_status)
+ if(thermal_status/=0)error stop 'operationalB2 native evaporation envelope unavailable'
+ r%hydraulic_capacity_mm=capacity_cm_day*10*dt
+ if(pond>1d-10)r%hydraulic_capacity_mm=r%hydraulic_capacity_mm+pond*10+r%rain_mm
  call prepare_current_original_temperature_response(dt,theta(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,thermal_status)
  if(thermal_status/=0)error stop 'operationalB2 native thermal preparation refused'
  call query_original_temperature_response(thermal,0d0,thermal_g,thermal_status,thermal_alpha,thermal_beta)
@@ -215,8 +219,10 @@ subroutine operational_b2_publish_trial()
  real(8)::captured,overflow,evaporation
  ptra=operational_result%potential_transpiration_mm/(10*dt)
  ptra_dry=ptra;ptra_wet=ptra
- peva=operational_result%ground_potential_vapor_mm/(10*dt)
- empreva=operational_ground_information%soil_vapor_mm/(10*dt);epond=empreva
+ empreva=operational_ground_information%soil_vapor_mm/(10*dt)
+ ! BoundTop SWREDU0 consumes PEVA, not EMPREVA. Both carry the actual B2
+ ! atmosphere/Boesten demand; native Darcy/pond water remains authoritative.
+ peva=empreva;epond=empreva
  nraidt=operational_drain/(10*dt);nird=0
  graidt=operational_precipitation%rain/(10*dt)
  melt=0d0;snrai=0d0
@@ -280,14 +286,15 @@ subroutine operational_b2_check_water(repeat)
   prepare_current_original_temperature_response,query_original_temperature_response,tsoil
  use MOD_grid,only:numnod
  use MOD_re_global,only:qrosum
+ use MOD_top,only:observe_original_evaporation_capacity
  use MOD_meteo,only:nraidt
- use variables,only:dt,h,theta,thetm1,reva,pond,qrot
+ use variables,only:dt,h,theta,thetm1,reva,epd,pond,qrot
  implicit none
  logical,intent(out)::repeat
  type(original_temperature_response_t)::thermal
  type(b2_surface_request_t)::r
  type(b2_surface_result_t)::fresh
- real(8)::g,alpha,beta,error_water,error_root
+ real(8)::g,alpha,beta,error_water,error_root,capacity_cm_day
  integer::status
  logical::available
  repeat=.false.
@@ -299,13 +306,17 @@ subroutine operational_b2_check_water(repeat)
  if(status/=0.or.alpha<=0)error stop 'operationalB2 actualwater response invalid'
  r%heat_conductance=alpha;r%heat_intercept_c=-beta/alpha
  r%hydraulic%pressure_head=h(1:numnod);r%hydraulic%water_content=theta(1:numnod);r%hydraulic%ponding_depth=pond
- ! Actual native Darcy uptake constrains evaporation, never a clipped published flux.
- r%hydraulic_capacity_mm=max(0d0,reva*10*dt)
+ ! Query the demand-INDEPENDENT original native envelope at this actual water
+ ! candidate. Previous energy-limited REVA must not become a hydraulic cap.
+ call observe_original_evaporation_capacity(capacity_cm_day,status)
+ if(status/=0)error stop 'operationalB2 fresh native evaporation envelope unavailable'
+ r%hydraulic_capacity_mm=capacity_cm_day*10*dt
+ if(pond>1d-10)r%hydraulic_capacity_mm=r%hydraulic_capacity_mm+pond*10+r%rain_mm
  call evaluate_operational_boundary(r,fresh,available)
  if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
  error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
  error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
- error_water=max(abs(reva*10*dt-operational_ground_information%soil_vapor_mm),abs(nraidt*10*dt-operational_drain))
+ error_water=max(abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm),abs(nraidt*10*dt-operational_drain))
  if(max(error_root,error_water)<=1d-8)then
   operational_result=fresh;operational_request=r
   ! Native CURRENT fluxes/stocks remain untouched; final boundary is certified
@@ -324,7 +335,7 @@ subroutine operational_b2_accept_water()
  use MOD_snow,only:gsnow,subl,snrai,melt
  use MOD_meteo,only:aintcdt,wfrac
  use plant_interface,only:crsflx_in,crsflx_out
- use variables,only:dt,reva
+ use variables,only:dt,reva,epd
  use MOD_re_global,only:qrosum
  implicit none
  real(8)::captured,overflow
@@ -332,7 +343,7 @@ subroutine operational_b2_accept_water()
  if(.not.operational_trial_ready)error stop 'operationalB2 missing native trial'
  ! Actual native uptake/evaporation must agree; not a potential-as-actual export.
  if(abs(qrosum*10*dt-operational_result%transpiration_mm)>1d-8.or. &
-    abs(reva*10*dt-operational_ground_information%soil_vapor_mm)>1d-8)then
+    abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm)>1d-8)then
   write(*,*)'OPERATIONAL_B2_ACTUAL_FLUX_MISMATCH',qrosum*10*dt,operational_result%transpiration_mm, &
    reva*10*dt,operational_result%soil_mm
   error stop 'operationalB2 current flux feedback requires correction'
