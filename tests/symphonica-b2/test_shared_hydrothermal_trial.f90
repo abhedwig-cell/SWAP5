@@ -66,6 +66,9 @@ program test_shared_hydrothermal_trial
  integer(int64)::revision
  real(real64)::sat(numnod),fq(numnod),fc(numnod),fo(numnod),theta0(numnod),temp0(numnod),cs0(numnod),cs1(numnod),stock
  real(real64),allocatable::t1(:)
+ real(real64)::canopy_heat,old_canopy_heat,initial_storage,rain,endpoint,wet_albedo_control,reflected_control,total_water,energy_check
+ real(real64)::cpnet,soil_heat_old,soil_heat_new
+ type(b2_surface_forcing_t)::day_forcing
  dt=1d0/96
  f%t=16.145919651090473d0;f%q=.008404659783497474d0;f%p=100.12246214576d0
  f%ps=100.711390625d0;f%wind=8.039837525369451d0;f%z=50;f%h=10;f%d=20d0/3
@@ -173,8 +176,112 @@ program test_shared_hydrothermal_trial
    print '(a,2f14.6)','E/T cm/day: ',surface%soil_actual,surface%transpiration_actual
 
  end do
+ day_forcing=f
+ cpnet=4.178788d0
+ do case=3,7
+   f=day_forcing
+   rain=.03d0;initial_storage=.02d0
+   if(case==4)then
+     rain=.08d0;initial_storage=.06d0
+   end if
+   if(case==5)rain=0
+   if(case==6)then
+     f%ac=.25d0;f%asoil=.30d0
+   end if
+   if(case==7)then
+     rain=0
+     f%t=12.616871630923958d0;f%q=.007470545333362738d0;f%p=100.21084894984648d0
+     f%ps=100.8086328125d0;f%wind=5.125671711176524d0;f%blh=507.07080078125d0
+     f%sw=1.9622916666666668d0;f%lw=343.4998611111111d0
+   end if
+   f%rain_temperature_available=.true.;f%rain_temperature_c=11d0
+   head0=-50d0;request%base_state%pressure_head=head0
+   call constitutive%evaluate(head0,request%base_state%water_content,kk,cc,dd)
+   call initialize_soil_temperature_state(temp0,hs,status)
+   theta0=request%base_state%water_content
+   call initialize_interception_window(int(case,int64),0d0,dt,rain,window,status)
+   call initialize_rutter_source_state(window,initial_storage,canopy,status)
+   canopy_heat=4.18d0*initial_storage*14d0
+   old_canopy_heat=canopy_heat
+   bs=boesten_evaporation_state_t();revision=0;endpoint=dt
+   if(case==3)then
+     f%rain_temperature_available=.false.
+     call wet_trial(30)
+     call require(diag%status==B2_HYDROTHERMAL_UNSUPPORTED,'missing rain temperature rejected')
+     f%rain_temperature_available=.true.
+     call wet_trial(1)
+     call require(diag%status==B2_HYDROTHERMAL_RETRY,'wet incomplete trial retries')
+     call commit_b2_hydrothermal_trial(candidate,1_int64,revision,request%base_state,hs,canopy,bs,ok,canopy_heat)
+     call require(.not.ok.and.canopy_heat==old_canopy_heat.and.revision==0,'wet rejected trial immutable')
+   end if
+   call wet_trial(30)
+   if(diag%status/=B2_HYDROTHERMAL_OK) print *, 'wet case status',case,diag%status,diag%water_status,diag%heat_status, &
+      diag%outer_iterations,diag%heat_flux_mismatch_w_m2,diag%profile_mismatch_c,diag%combined_sensible_residual_j_cm2
+   call require(diag%status==B2_HYDROTHERMAL_OK,'wet coupled convergence')
+   call require(canopy_heat==old_canopy_heat.and.canopy%canopy_storage()==initial_storage,'wet prepare immutable')
+   call commit_b2_hydrothermal_trial(candidate,1_int64,revision,request%base_state,hs,canopy,bs,ok)
+   call require(.not.ok.and.revision==0,'cannot omit canopy heat owner')
+   canopy_heat=old_canopy_heat+.01d0
+   call commit_b2_hydrothermal_trial(candidate,1_int64,revision,request%base_state,hs,canopy,bs,ok,canopy_heat)
+   call require(.not.ok.and.revision==0,'changed canopy heat owner rejected')
+   canopy_heat=old_canopy_heat
+   call commit_b2_hydrothermal_trial(candidate,1_int64,revision,request%base_state,hs,canopy,bs,ok,canopy_heat)
+   call require(ok.and.revision==1,'wet atomic accept')
+   surface=diag%water%surface
+   call copy_soil_temperature_profile(hs,t1,status)
+   cs0=2.128d0*fq+2.385d0*fc+2.496d0*fo+4.18d0*theta0+.001212d0*(sat-theta0)
+   cs1=2.128d0*fq+2.385d0*fc+2.496d0*fo+4.18d0*request%base_state%water_content+.001212d0*(sat-request%base_state%water_content)
+   soil_heat_old=sum(geom%dz*cs0*temp0);soil_heat_new=sum(geom%dz*cs1*t1)
+   total_water=sum(geom%dz*(request%base_state%water_content-theta0))+canopy%canopy_storage()-initial_storage-rain+ &
+      dt*(surface%soil_actual+surface%transpiration_actual+surface%interception_actual)
+   energy_check=soil_heat_new-soil_heat_old+canopy_heat-old_canopy_heat-dt*(8.64d0*(surface%rn-surface%h_up-surface%le_up) &
+      +diag%heat%bottom_conductive_into+4.18d0*rain/dt*f%rain_temperature_c-4.18d0*surface%interception_actual*surface%wet_t &
+      -cpnet*(surface%soil_actual*surface%soil_t+surface%transpiration_actual*surface%dry_t) &
+      -(4.18d0-cpnet)*surface%canopy%net_rain_cm_per_day*surface%net_rain_temperature_c)
+   call require(abs(total_water)<1d-7.and.abs(energy_check)<1d-5,'independent whole-column water and energy ledgers')
+   call require(abs(canopy_heat-4.18d0*canopy%canopy_storage()*surface%wet_t)<1d-12,'independent canopy sensible stock')
+   call require(abs(diag%heat%top_advective_into-cpnet*(surface%canopy%net_rain_cm_per_day*surface%net_rain_temperature_c- &
+      surface%soil_actual*t1(1)))<1d-10,'gross soil advective receipt')
+   if(case==4)call require(surface%overflow_cm_day>0,'overflow control')
+   if(case==7)call require(surface%le_up>surface%rn.and.surface%h_up<0.and.surface%ground_heat<0,'downward heat supports low-light evaporation')
+   call require(abs(surface%reflected_shortwave_w_m2-f%sw*(f%fs*f%ac+(1-f%fs)**2*f%asoil/ &
+      (1-f%fs*f%ac*f%asoil)))<1d-9,'independent reflection check')
+   if(case==5.or.case==7)call require(canopy%canopy_storage()<initial_storage,'canopy drying')
+   if(case==3)then
+     wet_albedo_control=surface%effective_shortwave_albedo
+     reflected_control=surface%reflected_shortwave_w_m2
+   end if
+   if(case==6)call require(surface%effective_shortwave_albedo>wet_albedo_control.and. &
+      surface%reflected_shortwave_w_m2>reflected_control,'higher albedo reflects more shortwave')
+   print '(a,i0,a,i0,a,i0)','wet case ',case,' heat iterations ',diag%outer_iterations,' total water iterations ',diag%total_water_iterations
+   print '(a,4es16.8)','water ledger, energy ledger, canopy stock change, soil stock change: ',total_water,energy_check, &
+      canopy_heat-old_canopy_heat,soil_heat_new-soil_heat_old
+   print '(a,5f14.6)','Rn/H/LE/G/wet T: ',surface%rn,surface%h_up,surface%le_up,surface%ground_heat,surface%wet_t
+   print '(a,5f14.6)','air/node/skin C, aerodynamic resistance s/m, LE interception W/m2: ', &
+      f%t,surface%node_t,surface%soil_t,surface%ra,surface%le_wet
+   print '(a,6f14.6)','gross/direct/overflow/net/Ei/Es cm/day: ',surface%gross_rain_cm_day,surface%direct_rain_cm_day, &
+      surface%overflow_cm_day,surface%canopy%net_rain_cm_per_day,surface%interception_actual,surface%soil_actual
+   print '(a,4f14.6)','net rain T / canopy stock cm / albedo / reflected SW: ',surface%net_rain_temperature_c, &
+      canopy%canopy_storage(),surface%effective_shortwave_albedo,surface%reflected_shortwave_w_m2
+   if(case==3)then
+     ! New forcing event, same committed water, canopy and thermal state.
+     call initialize_interception_window(100_int64,dt,2*dt,0d0,window,status)
+     endpoint=2*dt;old_canopy_heat=canopy_heat;initial_storage=canopy%canopy_storage()
+     call wet_trial(30)
+     call require(diag%status==B2_HYDROTHERMAL_OK,'wet to dry source transition')
+     call commit_b2_hydrothermal_trial(candidate,1_int64,revision,request%base_state,hs,canopy,bs,ok,canopy_heat)
+     call require(ok.and.revision==2.and.canopy%canopy_storage()<initial_storage,'successive owner continuity')
+     print '(a,3es16.8)','successive drying: storage cm, canopy heat J/cm2, energy ledger: ', &
+       canopy%canopy_storage(),canopy_heat,diag%combined_sensible_residual_j_cm2
+   end if
+ end do
  print '(a)','PASS B2 simultaneous native water/heat/surface trial and joint commit'
 contains
+ subroutine wet_trial(maxit)
+ integer,intent(in)::maxit
+ call prepare_b2_hydrothermal_trial(f,window,canopy,endpoint,ct,bp,bs,capacity,rp,rq,geom,mvg,request,solver,workspace, &
+   1d0,1d0,1d0,1d-7,1d-7,30,hp,hn,hf,hs,hw,1d-4,1d-5,maxit,1_int64,revision,candidate,diag,canopy_heat)
+ end subroutine
  subroutine run_trial(maxit)
  integer,intent(in)::maxit
  call prepare_b2_hydrothermal_trial(f,window,canopy,dt,ct,bp,bs,capacity,rp,rq,geom,mvg,request,solver,workspace, &
