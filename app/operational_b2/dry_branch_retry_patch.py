@@ -22,8 +22,11 @@ REPLACEMENT = '''      y=base;y%status=B2_ENERGY_SOLVE;y%solver_reason=7;y%solve
       ! Switch ONLY the copied numerical material contexts to pure-T, avoiding
       ! their automatic mixed-mode reseeding. S0/sources/phase laws stay current.
       if(allocated(r%operational_wet_context).and.allocated(r%operational_ground_context))then
+       write(6,*)'OPERATIONAL_DRY_SIGN_REFUSAL_POINT',dry_branch,air_branch,base%mean_wet_fraction, &
+        base%dry_potential_vapor_mm,operational_wet_mode(r%operational_wet_context), &
+        operational_ground_mode(r%operational_ground_context),base%temperature
        if(enable_opposite_retry.and.dry_branch==2.and.(air_branch==1.or.air_branch==2).and. &
-        all(base%temperature>0).and.base%dry_potential_vapor_mm>0.and.base%mean_wet_fraction<1.and. &
+        all(base%temperature>0).and.(base%dry_potential_vapor_mm>0.or.base%mean_wet_fraction==1).and. &
         base%dry_condensate_liquid_mm==0.and.base%dry_condensate_ice_mm==0)then
         if(operational_wet_mode(r%operational_wet_context)>=1.and. &
          operational_ground_mode(r%operational_ground_context)>=1)then
