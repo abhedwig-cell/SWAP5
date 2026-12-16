@@ -1,5 +1,5 @@
 program vegetation_contract
- use iso_fortran_env,only:real64
+ use iso_fortran_env,only:real64,int64
  use mod_b2_vegetation_root_composition
  use mod_process_hydraulic_view
  use mod_root_water_uptake_process
@@ -111,6 +111,20 @@ program vegetation_contract
   if(s/=B2_ROOT_OK.or.any(f%root_extraction_sink/=f2%root_extraction_sink))error stop 62
   if(any(d_reference%oxygen_factor/=d_prepared%oxygen_factor))error stop 63
   if(d_reference%drought_loss/=d_prepared%drought_loss.or.d_reference%oxygen_loss/=d_prepared%oxygen_loss)error stop 64
+  if(any(transfer(f%root_extraction_sink,[0_int64],size(f%root_extraction_sink))/= &
+         transfer(f2%root_extraction_sink,[0_int64],size(f2%root_extraction_sink))))error stop 164
+  if(transfer(f%actual_uptake_total,0_int64)/=transfer(f2%actual_uptake_total,0_int64))error stop 165
+  if(any(transfer(d_reference%potential_root_sink,[0_int64],size(d_reference%potential_root_sink))/= &
+         transfer(d_prepared%potential_root_sink,[0_int64],size(d_prepared%potential_root_sink))))error stop 166
+  if(any(transfer(d_reference%root_sink_reduction,[0_int64],size(d_reference%root_sink_reduction))/= &
+         transfer(d_prepared%root_sink_reduction,[0_int64],size(d_prepared%root_sink_reduction))))error stop 167
+  if(any(transfer(d_reference%oxygen_factor,[0_int64],size(d_reference%oxygen_factor))/= &
+         transfer(d_prepared%oxygen_factor,[0_int64],size(d_prepared%oxygen_factor))))error stop 168
+  if(any(transfer([d_reference%drought_loss,d_reference%oxygen_loss,d_reference%frost_loss, &
+                  d_reference%drought_factor],[0_int64],4)/= &
+         transfer([d_prepared%drought_loss,d_prepared%oxygen_loss,d_prepared%frost_loss, &
+                  d_prepared%drought_factor],[0_int64],4)))error stop 169
+  if(d_reference%source_clipped_reduction.neqv.d_prepared%source_clipped_reduction)error stop 170
  enddo
  if(maxval(d_reference%oxygen_factor)<=0.or.f2%actual_uptake_total<=0)error stop 67
  print *, 'PREPARED_AEROBIC_FACTOR_AND_UPTAKE',d_reference%oxygen_factor,f2%actual_uptake_total
@@ -138,6 +152,7 @@ program vegetation_contract
  call stale_environment_refused()
  c=c_saved;h%water_content=.4d0
  print '(a)','B2_PREPARED_ROOT_ENVIRONMENT_PARITY_AND_STALE_REFUSAL=PASS'
+ print '(a)','B2_PREPARED_MICRO_LOOKUP_PUBLIC_WORD_PARITY=PASS'
 
  c%frost_switch=1
  call evaluate_b2_vegetation_roots(c,h,t,.3d0,f,s)
