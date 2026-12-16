@@ -448,6 +448,16 @@ COUPLED_WRAPPER = '''
   endif
   call trial_b2_shared_surface(request,surface)
   info%evaluations=1;info%status=surface%status
+  if(.not.surface%produced)then
+   ! Diagnostic projection only: no failed physical flux, state, forcing or
+   ! phase receipt is published as an available operational result.
+   y%status=surface%status
+   y%solver_reason=surface%solver_reason;y%solver_iterations=surface%solver_iterations
+   y%solver_attempt=surface%solver_attempt;y%solver_one_sided_columns=surface%solver_one_sided_columns
+   y%solver_last_x=surface%solver_last_x;y%solver_last_residual=surface%solver_last_residual
+   y%solver_last_temperature=surface%solver_last_temperature
+   y%solver_last_step=surface%solver_last_step;y%solver_last_candidate=surface%solver_last_candidate
+  endif
   if(.not.surface%produced.or..not.surface%operational_ground%available)goto 980
   tolerance=1d-5*r%seconds
   if(r%lai>0)then
