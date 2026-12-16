@@ -83,7 +83,7 @@ program b2_vegetation_column
  logical::ok,restarting,phase_v2,phase_v3,phase_v4
  character(2048)::case_path,forcing_path,out,restart_path,arg
  character(32)::capacity_mode,transfer_mode,numerical_mode,root_environment_mode,thermal_mode,micro_pressure_mode,heat_origin_mode
- character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode
+ character(32)::reduced_surface_mode,surface_seed_mode,heat_seed_mode,hydraulic_iteration_mode
  character(160)::configuration_words
  integer(int64)::configuration_fingerprint
  real(real64)::actual_ra,actual_rb,actual_rf,actual_g_w_m2
@@ -141,6 +141,12 @@ program b2_vegetation_column
  if(trim(heat_seed_mode)/='reference-heat'.and.trim(heat_seed_mode)/='previous-heat')error stop 'heat seed must be reference-heat or previous-heat'
  ! Numerical iterate only; native heat T0/material/origin remain unchanged.
  season%numerical%seed_heat_outer=trim(heat_seed_mode)=='previous-heat'
+ call get_command_argument(20,hydraulic_iteration_mode)
+ if(len_trim(hydraulic_iteration_mode)==0)hydraulic_iteration_mode='reference-hydraulic'
+ if(trim(hydraulic_iteration_mode)/='reference-hydraulic'.and.trim(hydraulic_iteration_mode)/='relaxed-hydraulic')error stop 'hydraulic iteration must be reference-hydraulic or relaxed-hydraulic'
+ ! Only the root/hydraulic fixed-point iterate is safeguarded; accepted native
+ ! candidates, initial physical state and certificates remain authoritative.
+ season%numerical%damp_root_hydraulics=trim(hydraulic_iteration_mode)=='relaxed-hydraulic'
  configuration_fingerprint=0
  if(trim(capacity_mode)/='arithmetic'.or.trim(transfer_mode)/='neutral')then
   configuration_words='B2-PHYSICAL-ROUTES-V2:'//trim(capacity_mode)//':'//trim(transfer_mode)
@@ -168,6 +174,8 @@ program b2_vegetation_column
  write(parameter_unit,'(a)')trim(surface_seed_mode);close(parameter_unit)
  open(newunit=parameter_unit,file=trim(out)//'/heat_seed_mode.txt',status='new',action='write')
  write(parameter_unit,'(a)')trim(heat_seed_mode);close(parameter_unit)
+ open(newunit=parameter_unit,file=trim(out)//'/hydraulic_iteration_mode.txt',status='new',action='write')
+ write(parameter_unit,'(a)')trim(hydraulic_iteration_mode);close(parameter_unit)
  open(newunit=unit,file=trim(case_path),status='old',action='read',iostat=ios)
  if(ios/=0)error stop 'cannot read case'
  read(unit,'(a)',iostat=ios)magic
