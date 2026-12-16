@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,os,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
-def main(out,opt):
+def main(out,opt,material_context=False):
  out.mkdir(parents=True,exist_ok=False)
  spec=importlib.util.spec_from_file_location('deps',ROOT/'tests/support/augment_bartholomeus_backend_sources.py')
  deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
@@ -13,6 +13,15 @@ def main(out,opt):
  for variant in ['native','template']:
   folder=out/variant;folder.mkdir();frozen=folder/'source';frozen.mkdir()
   for s in sources:shutil.copyfile(s,frozen/s.name)
+  if material_context:
+   def load(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+   for script in ['caloric_observer_patch.py','material_context_patch.py']:shutil.copyfile(ROOT/'app/operational_b2'/script,frozen/script)
+   caloric=load('caloric',frozen/'caloric_observer_patch.py');context=load('material_context',frozen/'material_context_patch.py')
+   caloric.patch_energy(frozen/'mod_phase_energy13.f90');caloric.patch_pool(frozen/'mod_b2_surface_phase_pool.f90');caloric.patch_bounds(frozen/'mod_b2_phase_trial_bounds.f90')
+   context.patch_pool(frozen/'mod_b2_surface_phase_pool.f90');context.patch_bounds(frozen/'mod_b2_phase_trial_bounds.f90')
+   context.patch_coordinate(frozen/'mod_b2_phase_coordinate.f90');context.patch_canopy(frozen/'mod_b2_phase_canopy.f90')
+   context.patch_ground(frozen/'mod_operational_b2_ground_callback.f90')
   if variant=='native':
    p=frozen/'mod_operational_b2_ground_callback.f90'
    p.write_text(p.read_text().replace('if(context%empty_template_ready.and.','if(.false..and.context%empty_template_ready.and.'),newline='\n')
@@ -28,4 +37,4 @@ def main(out,opt):
  report['all_32_native_receipts_word_exact']=True
  (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['runs'],indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args();main(a.out.resolve(),a.opt)
+ p=argparse.ArgumentParser();p.add_argument('out',type=Path);p.add_argument('--opt',choices=['O0','O2'],required=True);p.add_argument('--material-context',action='store_true');a=p.parse_args();main(a.out.resolve(),a.opt,a.material_context)

@@ -5,6 +5,8 @@ program caloric_observer_contract
  use mod_b2_surface_phase_pool
  use mod_operational_b2_wet_callback
  use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy,decode_b2_condensate_coordinate
+ use mod_b2_phase_trial_bounds
+ use mod_b2_phase_coordinate
  implicit none
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::base
@@ -16,6 +18,14 @@ program caloric_observer_contract
 #ifdef PREPARED
  type(phase_energy13_material_observer_t)::observer,unprepared
 #endif
+#ifdef MATERIAL_CONTEXT
+ type(b2_pool_material_context_t)::material,missing_material
+ type(b2_phase_pool_parameters_t)::changed_p
+ type(b2_phase_pool_result_t)::negative_pool
+ type(b2_phase_coordinate_t)::phase_point
+ real(real64)::lower,upper,heat
+ logical::available
+#endif
  real(real64)::coordinate,demand,t0,t1,temperatures(5),tc,chi,hc,hv
  real(real128)::h,original
  integer::i,j,status,reference_status,u
@@ -24,6 +34,32 @@ program caloric_observer_contract
  p%retention=.07d0;p%pond_capacity=0;p%snow_density=200;p%ice_density=917;p%water_density=1000
  p%snow_k=.3d0;p%ice_k=2.2d0;p%water_k=.6d0
  call initialize_b2_pool_caloric(r,p)
+#ifdef MATERIAL_CONTEXT
+ call prepare_b2_pool_material_context(p,material,status)
+ if(status/=0.or..not.valid_b2_pool_material_context(p,material))error stop 'material context factory'
+ call materialize_b2_phase_coordinate_prepared(p,base,caught,phase_point,heat,available,missing_material)
+ if(available)error stop 'missing context on exact empty boundary'
+ do i=1,5
+  changed_p=p
+  if(i==1)changed_p%phase%ice_cp=2101
+  if(i==2)changed_p%phase%tmin=-49
+  if(i==3)changed_p%phase%tmax=57
+  if(i==4)changed_p%phase%owner='DIFFERENT_NATIVE_MATERIAL_OWNER'
+  if(i==5)changed_p%phase%available=.false.
+  if(valid_b2_pool_material_context(changed_p,material))error stop 'stale material key accepted'
+  call bound_b2_phase_trial_heat_prepared(changed_p,base,caught,lower,upper,available,material_context=material)
+  if(available)error stop 'stale bound context'
+  call trial_b2_surface_phase_pool_prepared(changed_p,base,caught,negative_pool,material)
+  if(negative_pool%produced)error stop 'stale pool context'
+  call materialize_b2_phase_coordinate_prepared(changed_p,base,caught,phase_point,heat,available,material)
+  if(available)error stop 'stale exact-empty context bypass'
+ enddo
+ caught%vapor_export=1
+ call trial_b2_surface_phase_pool_prepared(p,base,caught,negative_pool,material)
+ if(negative_pool%produced.or.negative_pool%status/=B2_POOL_SUPPLY)error stop 'native variable supply gate bypass'
+ caught=b2_phase_pool_forcing_t()
+ if(.not.valid_b2_pool_material_context(p,material))error stop 'failed queries mutated context'
+#endif
  temperatures=[-50d0,-0d0,0d0,17d0,58d0]
  open(newunit=u,file='physical.dat',access='stream',form='unformatted',status='replace')
 #ifdef PREPARED
