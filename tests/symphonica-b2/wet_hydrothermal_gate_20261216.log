@@ -1,0 +1,74 @@
+Native wet hydrothermal test, GNU Fortran 14, -O0 -g -fcheck=all -ffpe-trap=invalid,zero,overflow
+conduction equivalence C:   0.0000E+00
+case 1 heat iterations 4 total water iterations 4
+water ledger, heat ledger, combined ledger, storage:  -2.01227923E-16 -2.24561689E-13  9.21543533E-08 -1.38281195E-02
+Rn/H/LE/G/skin:     387.101360    111.137807    210.152853     63.605013     16.251986
+soil profile C:      15.866323     15.467165     15.064949     14.676265
+E/T cm/day:       0.142987      0.598079
+conduction equivalence C:   0.0000E+00
+case 2 heat iterations 4 total water iterations 20
+water ledger, heat ledger, combined ledger, storage:  -8.84708973E-17  7.46069873E-14 -7.68552999E-09  2.54349803E+00
+Rn/H/LE/G/skin:     373.154924    168.290151    110.018186     93.163341     17.865724
+soil profile C:      16.974357     16.176340     15.443511     14.795687
+E/T cm/day:       0.024607      0.364595
+wet case 3 heat iterations 4 total water iterations 4
+water ledger, energy ledger, canopy stock change, soil stock change:  -2.25514052E-16 -5.43663019E-07  1.37510655E+00  7.29486786E-01
+Rn/H/LE/G/wet T:     395.162687     80.116008    243.146709     59.819442     19.177412
+air/node/skin C, aerodynamic resistance s/m, LE interception W/m2:      16.145920     17.598322     16.138651     14.549469    115.209547
+gross/direct/overflow/net/Ei/Es cm/day:       2.880000      1.346206      0.000000      1.346206      0.405343      0.124478
+net rain T / canopy stock cm / albedo / reflected SW:      11.000000      0.031755      0.131755     71.871644
+successive drying: storage cm, canopy heat J/cm2, energy ledger:   2.67808324E-02  2.18065547E+00  1.58022299E-07
+wet case 4 heat iterations 4 total water iterations 4
+water ledger, energy ledger, canopy stock change, soil stock change:  -1.31838984E-16  6.07617796E-08  1.28842166E+00  4.28770369E+00
+Rn/H/LE/G/wet T:     405.233437     41.884861    279.001486     53.913296     19.137247
+air/node/skin C, aerodynamic resistance s/m, LE interception W/m2:      16.145920     17.153366     16.027341     15.027180    249.465182
+gross/direct/overflow/net/Ei/Es cm/day:       7.680000      3.589883      3.212454      6.802337      0.877663      0.103604
+net rain T / canopy stock cm / albedo / reflected SW:      14.842876      0.060000      0.131755     71.871644
+wet case 5 heat iterations 4 total water iterations 4
+water ledger, energy ledger, canopy stock change, soil stock change:  -2.56739074E-16 -5.74987877E-07  1.93121773E-01 -2.38982848E-02
+Rn/H/LE/G/wet T:     392.642033     89.864244    235.725155     60.658473     19.281941
+air/node/skin C, aerodynamic resistance s/m, LE interception W/m2:      16.145920     17.707944     16.195577     14.441284     84.101231
+gross/direct/overflow/net/Ei/Es cm/day:       0.000000      0.000000      0.000000      0.000000      0.295924      0.130469
+net rain T / canopy stock cm / albedo / reflected SW:       0.000000      0.016917      0.131755     71.871644
+wet case 6 heat iterations 4 total water iterations 4
+water ledger, energy ledger, canopy stock change, soil stock change:  -1.71737624E-16 -2.51258595E-07  1.33127773E+00  2.51624223E-01
+Rn/H/LE/G/wet T:     350.061139     66.140792    223.287735     49.673473     18.642277
+air/node/skin C, aerodynamic resistance s/m, LE interception W/m2:      16.145920     17.440235     15.946751     14.743236    105.738943
+gross/direct/overflow/net/Ei/Es cm/day:       2.880000      1.346206      0.000000      1.346206      0.371831      0.120628
+net rain T / canopy stock cm / albedo / reflected SW:      11.000000      0.032104      0.220922    120.511590
+wet case 7 heat iterations 4 total water iterations 4
+water ledger, energy ledger, canopy stock change, soil stock change:  -1.03649728E-16  5.14670706E-08 -2.27903382E-01 -5.84877127E+00
+Rn/H/LE/G/wet T:     -28.695422    -18.357695     54.058886    -61.975138     11.458442
+air/node/skin C, aerodynamic resistance s/m, LE interception W/m2:      12.616872     12.682186     13.862646     27.999827      8.854973
+gross/direct/overflow/net/Ei/Es cm/day:       0.000000      0.000000      0.000000      0.000000      0.030925      0.130286
+net rain T / canopy stock cm / albedo / reflected SW:       0.000000      0.019678      0.131755      0.258542
+PASS B2 simultaneous native water/heat/surface trial and joint commit
+Full B111-authority dependency compile (not application link/run)
+Compiled dependency closure: 41 modules
+=== wet_run_native_linear_storage.sh.log ===
+90 intervals, max split error cm=  3.0531E-16, max mass residual cm=  5.5511E-17
+ PASS analytic, transaction, retry, restart record, legacy default
+PTRA=  0.30518192 unstressed=  0.30518192 stressed=  0.22888644
+PASS native application binding and Feddes sink (no coupled solver/energy claim)
+=== wet_run_shared_surface_trial.sh.log ===
+wet 0   3.9746538E+02   3.0865145E+02   7.6940804E+01   1.1873125E+01   1.9755620E+01   2.2983194E+01   1.7908966E+01   1.7558810E+01   7.6710118E-01   1.9655898E-01   1.2290880E-01   3.4370247E+06
+dry 0   3.9557225E+02   2.9940010E+02   8.4021237E+01   1.2150911E+01   1.9743840E+01   2.4745049E+01   1.7947856E+01   1.7638939E+01   7.7430461E-01   2.0242318E-01   7.7251487E-02   4.3974482E+01
+half 0   3.8980824E+02   2.7080046E+02   1.0600283E+02   1.3004943E+01   1.9709797E+01   2.4934007E+01   1.8067421E+01   1.7883397E+01   5.7821999E-01   2.2020601E-01   1.5525513E-01   4.3974482E+01
+second 0   2.9037656E+02   2.5460633E+02   3.0960582E+01   4.8096457E+00   1.8260204E+01   2.0800207E+01   1.6920079E+01   1.7022256E+01   7.3763144E-01   1.5716188E-01   0.0000000E+00   4.3974482E+01
+retry 0   2.9037656E+02   2.5460633E+02   3.0960582E+01   4.8096457E+00   1.8260204E+01   2.0800207E+01   1.6920079E+01   1.7022256E+01   7.3763144E-01   1.5716188E-01   0.0000000E+00   4.3974482E+01
+soilwet 0   3.8406192E+02   2.4150213E+02   1.2869205E+02   1.3867749E+01   1.9678432E+01   2.3123984E+01   1.8188213E+01   1.8129549E+01   0.0000000E+00   2.3788508E-01   6.1389819E-01   3.4370247E+06
+soildry 0   3.8046975E+02   1.9362792E+02   1.5144626E+02   3.5395565E+01   1.9739136E+01   2.3385892E+01   2.1202108E+01   1.8372351E+01   0.0000000E+00   3.0428007E-02   6.5351916E-01   3.4370247E+06
+native dynamic-top actual evaporation=  3.0428007E-02
+hydraulic dry top 0   3.7936259E+02   1.8368377E+02   1.5700947E+02   3.8669347E+01   1.9745972E+01   2.3535939E+01   2.1660437E+01   1.8430833E+01   0.0000000E+00   1.1390236E-03   6.4783546E-01   1.1390236E-03
+Darcian h=       -50.0   1.1516482E+03   1.1516482E+03
+Darcian h=     -3500.0   5.5860231E-01   5.5860231E-01
+Darcian h=   -100000.0   5.3330719E-04   5.3330719E-04
+Darcian dry top 0   3.7935189E+02   1.8354404E+02   1.5707618E+02   3.8731666E+01   1.9746160E+01   2.3536728E+01   2.1669162E+01   1.8431534E+01   0.0000000E+00   5.3330719E-04   6.4794909E-01   5.3330719E-04
+Low-radiation status=0
+night 0  -2.4410155E+01   2.9260731E+01  -3.4259808E+01  -1.9411072E+01   1.0868285E+01   1.1113873E+01   1.1767078E+01   1.2165355E+01   3.4828174E-02   5.3980033E-02   1.3373722E-02   3.4370247E+06
+max energy W/m2; vapour kg/m2/s; scaled equation residual:   5.7843097E-06   2.3388691E-12   5.7840959E-06
+PASS B2 shared trial with native process providers
+=== wet_run_shared_richards_trial.sh.log ===
+case 1 Picard 1   0.0000000E+00  -1.1709383E-16   8.6736174E-19  -3.1121257E-07   2.2131106E-01   4.1537383E-01  -5.3879580E+01  -5.0863125E+01
+case 2 Picard 4   4.9544026E-08  -3.1225023E-17  -4.3368087E-19  -3.4654875E-09   3.1441963E-02   2.6157974E-01  -3.6766689E+03  -3.5650765E+03
+PASS B2 actual native HeadCalc with explicit provider outer water/energy reconciliation
