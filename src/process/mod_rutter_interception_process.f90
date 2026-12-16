@@ -8,6 +8,8 @@ module mod_rutter_interception_process
   integer, parameter, public :: RUTTER_INVALID_INPUT = 1
   integer, parameter, public :: RUTTER_INVALID_STATE = 2
   integer, parameter, public :: RUTTER_INVALID_RESULT = 3
+  ! Explicit experimental physical option; the existing Rutter regime remains default.
+  integer, parameter, public :: RUTTER_WETNESS_LEGACY = 0, RUTTER_WETNESS_LINEAR_STORAGE = 1
   real(real64), parameter :: NIHIL = 1.0e-10_real64
   real(real64), parameter :: SMALL = 1.0e-6_real64
 
@@ -25,6 +27,7 @@ module mod_rutter_interception_process
     real(real64) :: potential_transpiration_dry_cm_per_day = 0.0_real64
     real(real64) :: potential_transpiration_wet_cm_per_day = 0.0_real64
     real(real64) :: interval_days = 0.0_real64
+    integer :: wetness_law = RUTTER_WETNESS_LEGACY
   end type
 
   type, public :: rutter_interval_result_t
@@ -44,7 +47,7 @@ module mod_rutter_interception_process
     logical :: result_produced = .false.
   end type
 
-  public :: evaluate_rutter_interval
+  public :: evaluate_rutter_interval, evaluate_linear_storage_interval
 
 contains
 
@@ -55,10 +58,14 @@ contains
     type(rutter_diagnostics_t), intent(out) :: diagnostics
     real(real64) :: rpd, flux_in, flux_out, interception, denom
 
+    if (input%wetness_law == RUTTER_WETNESS_LINEAR_STORAGE) then
+      call evaluate_linear_storage_interval(accepted_state,input,result,diagnostics)
+      return
+    end if
     result = rutter_interval_result_t()
     diagnostics = rutter_diagnostics_t()
 
-    if (.not. valid_input(input)) then
+    if (input%wetness_law /= RUTTER_WETNESS_LEGACY .or. .not. valid_input(input)) then
       diagnostics%status = RUTTER_INVALID_INPUT
       return
     end if
@@ -140,6 +147,104 @@ contains
     end if
     diagnostics%result_produced = .true.
   end subroutine
+
+  ! Exact integral of S'=R-D*S/C for constant rates in a source interval.
+  ! Storage and amounts are cm over ground area; no dew/negative potential.
+  ! Returns interval mean wetness; surplus/drainage goes to the same net-rain owner.
+  pure subroutine evaluate_linear_storage_interval(accepted_state,input,result,diagnostics)
+    type(rutter_state_t),intent(in) :: accepted_state
+    type(rutter_interval_input_t),intent(in) :: input
+    type(rutter_interval_result_t),intent(out) :: result
+    type(rutter_diagnostics_t),intent(out) :: diagnostics
+    real(real64) :: cap,s,release,dt,r,d,x,phi,psi,su,mean,send,u,y,ph,ps
+    real(real64) :: rain,irr,eligible,evap,overflow,retained,netrain,netirr,tol
+    result=rutter_interval_result_t()
+    diagnostics=rutter_diagnostics_t()
+    diagnostics%status=RUTTER_INVALID_INPUT
+    if (.not.valid_input(input)) return
+    if (input%wetness_law/=RUTTER_WETNESS_LINEAR_STORAGE) return
+    diagnostics%status=RUTTER_INVALID_STATE
+    if (.not.ieee_is_finite(accepted_state%canopy_storage_cm)) return
+    if (accepted_state%canopy_storage_cm<0.0_real64) return
+    diagnostics%status=RUTTER_INVALID_RESULT
+    cap=input%canopy_storage_capacity_cm; dt=input%interval_days
+    s=min(cap,accepted_state%canopy_storage_cm)
+    release=accepted_state%canopy_storage_cm-s
+    rain=input%gross_rain_cm_per_day*dt; irr=input%surface_irrigation_cm_per_day*dt
+    eligible=rain
+    if(input%surface_irrigation_is_intercepted)eligible=eligible+irr
+    r=eligible*input%vegetation_cover_fraction
+    d=input%interception_evaporation_capacity_cm_per_day*dt
+    if(.not.all(ieee_is_finite([rain,irr,r,d])))return
+    if(cap==0.0_real64)then
+      send=0.0_real64;mean=0.0_real64;evap=0.0_real64
+    else
+      x=d/cap
+      if(.not.ieee_is_finite(x))return
+      call interval_coefficients(x,phi,psi)
+      su=s*exp(-x)+r*phi
+      if(su<=cap)then
+        send=su;mean=s*phi+r*psi
+      else
+        if(x==0.0_real64)then
+          u=(cap-s)/r
+        else
+          y=x*(cap-s)/(r-x*s)
+          if(y<0.0_real64.or.y>=1.0_real64)return
+          ! log1p(-y) via series to avoid cancellation for small y.
+          if(y<1.0e-5_real64)then
+            u=y*(1.0_real64+y*(0.5_real64+y*(1.0_real64/3.0_real64+y/4.0_real64)))/x
+          else
+            u=-log(1.0_real64-y)/x
+          end if
+        end if
+        if(u<0.0_real64.or.u>1.0_real64+1.0e-12_real64)return
+        u=min(1.0_real64,u)
+        call interval_coefficients(x*u,ph,ps)
+        mean=u*(s*ph+r*u*ps)+(1.0_real64-u)*cap
+        send=cap
+      end if
+      if(mean<0.0_real64.or.mean>cap+1.0e-12_real64)return
+      result%wet_canopy_fraction=min(1.0_real64,mean/cap)
+      evap=d*result%wet_canopy_fraction
+    end if
+    overflow=max(0.0_real64,s+r-evap-send)
+    retained=r-overflow
+    tol=256.0_real64*epsilon(1.0_real64)*max(1.0_real64,r,d,s,cap)
+    if(retained< -tol.or.retained>eligible+tol.or.abs(s+r-evap-overflow-send)>tol)return
+    retained=max(0.0_real64,min(eligible,retained))
+    netrain=rain;netirr=irr
+    if(eligible>0.0_real64)then
+      netrain=rain-retained*rain/eligible
+      if(input%surface_irrigation_is_intercepted)netirr=irr-retained*irr/eligible
+    end if
+    netrain=netrain+release
+    result%reservoir_inflow_cm_per_day=retained/dt
+    result%reservoir_outflow_cm_per_day=evap/dt
+    result%interception_rate_cm_per_day=retained/dt
+    result%net_rain_cm_per_day=netrain/dt
+    result%net_surface_irrigation_cm_per_day=netirr/dt
+    result%potential_transpiration_cm_per_day=result%wet_canopy_fraction*input%potential_transpiration_wet_cm_per_day+ &
+      (1.0_real64-result%wet_canopy_fraction)*input%potential_transpiration_dry_cm_per_day
+    result%maximum_event_timestep_days=dt
+    result%candidate_state%canopy_storage_cm=send
+    if(.not.valid_result(result))return
+    if(abs(accepted_state%canopy_storage_cm+rain+irr-netrain-netirr-evap-send)>tol)return
+    diagnostics%status=RUTTER_OK
+    diagnostics%result_produced=.true.
+  end subroutine evaluate_linear_storage_interval
+
+  pure subroutine interval_coefficients(x,phi,psi)
+    real(real64),intent(in)::x
+    real(real64),intent(out)::phi,psi
+    if(x<1.0e-3_real64)then
+      phi=1.0_real64-x/2.0_real64+x*x/6.0_real64-x**3/24.0_real64+x**4/120.0_real64-x**5/720.0_real64
+      psi=0.5_real64-x/6.0_real64+x*x/24.0_real64-x**3/120.0_real64+x**4/720.0_real64-x**5/5040.0_real64
+    else
+      phi=(1.0_real64-exp(-x))/x
+      psi=(1.0_real64-phi)/x
+    end if
+  end subroutine interval_coefficients
 
   pure logical function valid_input(input)
     type(rutter_interval_input_t), intent(in) :: input
