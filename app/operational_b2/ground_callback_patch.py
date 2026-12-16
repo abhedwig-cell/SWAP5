@@ -388,6 +388,7 @@ def patch_canopy(path):
 def patch_ground(path):
     path = Path(path)
     text = path.read_text()
+    text = once(text, ' use iso_fortran_env,only:real64\n', ' use iso_fortran_env,only:real64,int64\n')
     text = once(text, ' use mod_b2_shared_surface_energy\n',
         ' use mod_b2_shared_surface_energy\n use mod_operational_b2_ground_callback\n'
         ' use mod_operational_b2_wet_callback\n use mod_b2_canopy_interval,only:B2_CANOPY_OK\n')
@@ -423,6 +424,8 @@ COUPLED_WRAPPER = '''
   type(operational_canopy_closure_info_t)::wet_info
   real(real64)::coordinate,t,chi,hc,mass_error,energy_error,ground_error,ground_energy,tolerance,wet_q,scalar_drain
   integer::status,trace_status
+  integer(int64)::scalar_started,scalar_finished,scalar_rate
+  integer(int64),save::scalar_search_calls=0
   character(8)::trace_value
   logical::ok,trace_shared
   y=b2_surface_result_t();ground=b2_phase_pool_result_t();canopy=b2_phase_canopy_result_t()
@@ -485,9 +488,11 @@ COUPLED_WRAPPER = '''
   else
    call trial_b2_shared_surface(request,surface)
   endif
-  if(.not.surface%produced.and.ground_base%water%liquid==0.and.ground_base%water%ice==0.and. &
-   ground_base%snow_ice==0.and.incoming%snow==0.and.incoming%material_ice_in==0)then
-   ! Bounded empty-ground reference SEARCH only, including cold/tiny canopy.
+  if(.not.surface%produced)then
+   call system_clock(scalar_started)
+   scalar_search_calls=scalar_search_calls+1
+   ! Bounded reference SEARCH in any material regime. No reference physical
+   ! operator, stock, handback or flux is adopted: ONLY coordinates are used.
    ! Its physical objects
    ! NEVER become this trial's outputs. The current callback graph must solve
    ! afresh and pass its own complete phase/gross-channel certificate below.
@@ -505,6 +510,9 @@ COUPLED_WRAPPER = '''
      call trial_b2_shared_surface_from_previous(request,scalar_seed,surface)
     endif
    endif
+   call system_clock(scalar_finished,count_rate=scalar_rate)
+   if(scalar_rate>0)write(6,*)'OPERATIONAL_SCALAR_RECOVERY_COST count seconds reference_available current_produced', &
+    scalar_search_calls,real(scalar_finished-scalar_started,real64)/real(scalar_rate,real64),ok,surface%produced
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
