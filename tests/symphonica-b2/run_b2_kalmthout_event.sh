@@ -3,13 +3,18 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
-inputdir="$root/tests/symphonica-b2"
+inputdir="${2:-$root/tests/symphonica-b2}"
+inputdir="$(cd "$inputdir" && pwd)"
+stem="${3:-kalmthout}"
+case_id="${4:-39183162}"
+profile="$stem"_profile.txt
+if [[ "$stem" == kalmthout ]]; then profile=kalmthout_3918_3162_profile.txt; fi
 destination="${1:?output directory required}"
 mkdir -p "$destination"
 destination="$(cd "$destination" && pwd)"
 cd "$build"
 context="$build/profile_context.f90"
-python3 "$inputdir/materialize_profile_context.py" "$root/tests/fsi/fsi04_real_headcalc_stubs.f90" "$inputdir/kalmthout_3918_3162_profile.txt" "$context"
+python3 "$root/tests/symphonica-b2/materialize_profile_context.py" "$root/tests/fsi/fsi04_real_headcalc_stubs.f90" "$inputdir/$profile" "$context"
 read -r -a compiler <<< "${FC:-gfortran}"
 read -r -a flags <<< "${FFLAGS:--O0 -g -ffree-line-length-none -fcheck=all -ffpe-trap=invalid,zero,overflow}"
 "${compiler[@]}" "${flags[@]}" \
@@ -56,6 +61,10 @@ read -r -a flags <<< "${FFLAGS:--O0 -g -ffree-line-length-none -fcheck=all -ffpe
   "$root/src/runtime/mod_fmr_b2_kernel_application.f90" \
   "$root/src/legacy/b1_10_port/headcalc.f90" \
   "$root/tests/symphonica-b2/run_b2_kalmthout_event.f90" -o event_driver
-for rain_t in 12 16 20; do
-  ./event_driver "$inputdir" "$destination/rainT_$rain_t" "$rain_t"
-done
+if [[ $# -ge 5 ]]; then
+  ./event_driver "$inputdir" "$destination/rainT_$5" "$5" "$stem" "$case_id"
+else
+  for rain_t in 12 16 20; do
+    ./event_driver "$inputdir" "$destination/rainT_$rain_t" "$rain_t" "$stem" "$case_id"
+  done
+fi

@@ -33,13 +33,26 @@ program run_b2_kalmthout_event
  real(real64)::spev,saev,initial_water,storage,ledger,rain_t,interval_le_over_rn_j,accepted_et
  integer::unit,forcing_unit,out,profile_out,status,nlayers,ncells,layer,i,k,ix,nroot,nstate,nrecords,rec,hour,part,nhours
  integer::hydro_status,water_status,heat_status
+ integer(int64)::case_id
+ character(len=256)::stem
  logical::ok
  character(len=4096)::directory,destination,arg
  call get_command_argument(1,directory);call get_command_argument(2,destination);call get_command_argument(3,arg)
  if(len_trim(directory)==0.or.len_trim(destination)==0.or.len_trim(arg)==0)error stop 'input dir, output prefix, rain T required'
  read(arg,*)rain_t
+ call get_command_argument(4,stem)
+ case_id=39183162_int64
+ if(len_trim(stem)>0)then
+   call get_command_argument(5,arg);read(arg,*)case_id
+ else
+   stem="kalmthout"
+ end if
  if(rain_t<=0.or.rain_t>65)error stop 'invalid rain temperature scenario'
- open(newunit=unit,file=trim(directory)//'/kalmthout_3918_3162_profile.txt',status='old',action='read')
+ if(trim(stem)=='kalmthout')then
+   open(newunit=unit,file=trim(directory)//'/kalmthout_3918_3162_profile.txt',status='old',action='read')
+ else
+   open(newunit=unit,file=trim(directory)//'/'//trim(stem)//'_profile.txt',status='old',action='read')
+ end if
  read(unit,*)nlayers
  ix=0;coeff=0
  do layer=1,nlayers
@@ -56,7 +69,7 @@ program run_b2_kalmthout_event
  close(unit)
  if(ix/=numnod)error stop 'profile size mismatch'
  call initialize_b110_default_mvg_parameters(p%hydraulics,coeff)
- p%geometry%parameter_set_id=39183162_int64;p%geometry%active_nodes=numnod
+ p%geometry%parameter_set_id=case_id;p%geometry%active_nodes=numnod
  p%geometry%z=z;p%geometry%dz=dz;p%geometry%node_distance=disnod(1:numnod)
  sat=coeff(2,:)
  call initialize_soil_temperature_from_texture(dz,disnod(1:numnod),sat,sand,silt,clay,organic,p%heat,status)
@@ -72,7 +85,7 @@ program run_b2_kalmthout_event
  p%theta_scale=1d-3;p%temperature_scale=.1d0;p%canopy_scale_cm=1d-3;p%boesten_scale_cm=.01d0
  p%canopy_heat_scale_j_cm2=.1d0;p%et_scale_cm=.001d0
  config%transaction%temporal_tolerance=1;config%transaction%mass_tolerance=1d-7;config%transaction%max_retries=8
- open(newunit=unit,file=trim(directory)//'/kalmthout_event_state.txt',status='old',action='read')
+ open(newunit=unit,file=trim(directory)//'/'//trim(stem)//'_event_state.txt',status='old',action='read')
  read(unit,*)nstate,nroot
  if(nstate/=numnod.or.nroot<1.or.nroot>numnod)error stop 'checkpoint geometry mismatch'
  allocate(fractions(nroot+1));read(unit,*)spev,saev;read(unit,*)head;read(unit,*)temp;read(unit,*)fractions
@@ -81,7 +94,7 @@ program run_b2_kalmthout_event
  call bind_b110_default_mvg_provider(constitutive,p%hydraulics,1d0/96)
  call constitutive%evaluate(head,water,kk,cc,dd)
  initial_water=sum(dz*water)
- open(newunit=forcing_unit,file=trim(directory)//'/kalmthout_event_forcing.txt',status='old',action='read')
+ open(newunit=forcing_unit,file=trim(directory)//'/'//trim(stem)//'_event_forcing.txt',status='old',action='read')
  read(forcing_unit,*)nrecords
  read(forcing_unit,*)f%surface%h,lai,cover,f%surface%ac,kdir,rsc,canopycap,p%boesten%cofred, &
    p%roots%hlim3h,p%roots%hlim3l,p%roots%hlim4,p%roots%adcrh,p%roots%adcrl
@@ -120,6 +133,11 @@ program run_b2_kalmthout_event
  do hour=1,nrecords
    read(forcing_unit,*)rec,f%surface%t,f%surface%q,f%surface%p,f%surface%ps,f%surface%wind,f%surface%z, &
       f%surface%blh,f%surface%sw,f%surface%lw,rain
+   if(f%surface%z<5*f%surface%h.or.f%surface%z>.1d0*f%surface%blh)then
+     print '(a,i0,a,3f12.4)','OUTSIDE_DECLARED_REFERENCE_DOMAIN record ',rec,' z/minimum z/maximum z m ', &
+       f%surface%z,5*f%surface%h,.1d0*f%surface%blh
+     exit
+   end if
    tstart=real(rec-1,real64)/24;tend=real(rec,real64)/24
    call initialize_interception_window(int(rec,int64),tstart,tend,rain,f%window,status)
    if(status/=INTWIN_OK)error stop 'forcing event'
@@ -129,7 +147,7 @@ program run_b2_kalmthout_event
        call initialize_rutter_source_state(f%window,0d0,s%canopy,status)
        if(status/=RUTTER_WINDOW_OK)error stop 'replay canopy initialization'
      end select
-     call committed%initialize(39183162_int64,initial,ok,tstart,p)
+     call committed%initialize(case_id,initial,ok,tstart,p)
      if(.not.ok)error stop 'kernel state initialization'
    end if
    elapsed=tstart;dt=(tend-tstart)/4
@@ -176,10 +194,16 @@ program run_b2_kalmthout_event
    nhours=nhours+1
  end do
  close(out);close(profile_out);close(forcing_unit)
- print '(a,i0,a,f6.2)','PASS source-bound event hours ',nhours,' rain temperature C ',rain_t
+ if(nhours==nrecords)then
+   print '(a,i0,a,f6.2)','PASS source-bound event hours ',nhours,' rain temperature C ',rain_t
+ else
+   print '(a,i0,a,i0)','INCOMPLETE_NO_FILL completed hours ',nhours,' requested hours ',nrecords
+   if(nhours==0)stop 3
+ end if
  print '(a,6f12.6)','rain/Ei/Es/T/Tpot/bottom mm ',10*[old%rain_cm,old%interception_cm,old%soil_evaporation_cm, &
    old%transpiration_cm,old%potential_transpiration_cm,old%bottom_out_cm]
  print '(a,5es15.7)','Rn/H/LE/G/bottom sensible J/cm2 ',old%rn_j_cm2,old%h_j_cm2,old%le_j_cm2,old%g_j_cm2,old%bottom_sensible_j_cm2
  print '(a,3es15.7)','water residual cm/max energy residual J/cm2/sum positive LE-Rn J/cm2 ', &
    ledger,old%max_abs_combined_residual_j_cm2,interval_le_over_rn_j
+ if(nhours/=nrecords)stop 3
 end program
