@@ -65,6 +65,7 @@ jobs:
         run: |
           python -B integration/architecture-modularity01/make_private_rotation10.py --source "$RUNNER_TEMP/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth" --output "$RUNNER_TEMP/private10/rotation-input"
           python -B integration/architecture-modularity01/run_private_process10.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --case-path "$RUNNER_TEMP/private10/rotation-input" --days 10 --cut 4 --output "$RUNNER_TEMP/private10/rotation"
+          python -B integration/architecture-modularity01/private_external_transactions10.py --provider "$RUNNER_TEMP/provider" --bundle "$RUNNER_TEMP/private10/rotation/bundle" --case "$RUNNER_TEMP/private10/rotation-input" --origin "$RUNNER_TEMP/private10/rotation/prefix/accepted-column-1-day-4.zip" --trajectory "$RUNNER_TEMP/private10/rotation/direct/daily.jsonl" --day 4 --output "$RUNNER_TEMP/private10/rotation-external"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
