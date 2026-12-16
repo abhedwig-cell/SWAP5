@@ -9,8 +9,11 @@ water residuals. Represented dry area is nonzero (failedNewton f=.162701895).
 SAMEexe bisection control remains refused before its diagnostic curve is
 censored at120s. None of this proves physical rootlessness.
 
-In warm dry2 with positive gradient, nativeec0=min(0,gradient)=0. Thus its
-physical equations coincide with dry1, whose coordinate is physical Celsius.
+In warm dry2 with positive gradient, nativeec0=min(0,gradient)=0. Its decoded
+point is only a numerical seed for dry1, whose coordinate is physical Celsius.
+Full dry1 root uptake/transpiration equations are recomputed and may give
+positive uptake in the authentic request. Equation equivalence is demonstrated
+only in the zero-uptake component fixture, not assumed for the actual grass.
 Only AFTER all existing top-level clear/fog/reduced routes remain failed,
 consider their final native CLEAR reason7/dry2 point, strictly positive Td,
 positive raw dry gradient, zero actual dry liquid/ice and represented dry area.

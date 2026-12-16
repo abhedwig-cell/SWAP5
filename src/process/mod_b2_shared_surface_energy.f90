@@ -669,8 +669,10 @@ contains
       endif
      enddo
      ! All original searches have failed. A warm dry2 point with positive
-     ! gradient has ec0=0, exactly the dry1 physical equations. Re-certify
-     ! its actual decoded point; never accept its inadmissible branch.
+     ! gradient has ec0=0. Use its decoded point only as a numerical seed;
+     ! full dry1 root uptake/transpiration equations are recomputed. Equation
+     ! equivalence holds only for the zero-uptake component fixture.
+     ! Never accept the inadmissible dry2 branch itself.
      if(enable_opposite_retry.and.retry%solver_reason==7.and.retry%dry_condensation_branch==2.and. &
       retry%air_condensation_branch==1.and.retry%temperature(2)>0.and.retry%dry_potential_vapor_mm>0.and. &
       retry%mean_wet_fraction<1.and.retry%dry_condensate_liquid_mm==0.and.retry%dry_condensate_ice_mm==0)then
