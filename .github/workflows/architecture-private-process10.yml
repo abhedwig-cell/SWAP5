@@ -58,6 +58,9 @@ jobs:
       - name: Complete public native discard retry and repeated cold restart
         run: |
           python -B integration/architecture-modularity01/private_external_transactions10.py --provider "$RUNNER_TEMP/provider" --bundle "$RUNNER_TEMP/private10/public/bundle" --case "$RUNNER_TEMP/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth" --origin "$RUNNER_TEMP/private10/public/prefix/accepted-column-1-day-150.zip" --trajectory "$RUNNER_TEMP/private10/public/direct/daily.jsonl" --output "$RUNNER_TEMP/private10/external"
+      - name: Actual unchanged default reference warm continuation
+        run: |
+          python -B integration/architecture-modularity01/private_warm_reference10.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --candidate "$RUNNER_TEMP/private10/public" --output "$RUNNER_TEMP/private10/reference"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
