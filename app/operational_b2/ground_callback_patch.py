@@ -478,9 +478,9 @@ COUPLED_WRAPPER = '''
    call trial_b2_shared_surface(request,surface)
   endif
   if(.not.surface%produced.and.ground_base%water%liquid==0.and.ground_base%water%ice==0.and. &
-   ground_base%snow_ice==0.and.incoming%snow==0.and.incoming%material_ice_in==0.and. &
-   canopy_base%water%ice==0.and.canopy_base%water%temperature>0.and.r%air_c>0)then
-   ! Bounded warm/empty-ground reference SEARCH only. Its physical objects
+   ground_base%snow_ice==0.and.incoming%snow==0.and.incoming%material_ice_in==0)then
+   ! Bounded empty-ground reference SEARCH only, including cold/tiny canopy.
+   ! Its physical objects
    ! NEVER become this trial's outputs. The current callback graph must solve
    ! afresh and pass its own complete phase/gross-channel certificate below.
    scalar_request=r

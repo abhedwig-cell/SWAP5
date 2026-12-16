@@ -14,13 +14,14 @@ its trajectory need not be word-identical to the ordinary-first recipe.
 The caller must keep a separate result object; no input/output
 alias is permitted. Without the argument the original route is unchanged.
 Both phase contexts are immutable per call.
-If the ordinary/optional previous-point search fails, a warm-liquid
-canopy over exactly empty ground may use the retained bounded scalar reference
+If the ordinary/optional previous-point search fails, a canopy of any native
+phase over exactly empty ground may use the retained bounded scalar reference
 as a search for a numerical seed. Its stocks, fluxes, forcing, carry and phase
 receipts are never returned. The current callback graph is solved again from
 that hint and must satisfy the same composed actual-phase certificate. This is
 not a claim that scalar and callback ground handling agree for other classes;
-nonempty or incoming-ice ground remains outside this recovery scope.
+nonempty or incoming-ice ground remains outside this recovery scope. Positive
+canopy ice, including subnormal material, is retained by its native owner.
 Each residual evaluates current native canopy allocation/PW31 first, then the
 native ground map with actual throughfall, before moisture/enthalpy balances.
 Temperature or native specific-enthalpy coordinates are decoded before all
