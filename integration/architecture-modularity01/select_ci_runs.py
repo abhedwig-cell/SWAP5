@@ -9,6 +9,7 @@ import urllib.error
 P = Path(__file__).resolve().parent
 R = P.parents[1]
 SELECTED = {'ARCH-MOD01 explicit hydraulic isolation', 'F-CI canonical qualification',
+            'ARCH-MOD10 original crop root heat private state',
             'F-CI58P F-SI35 postimage reconciliation and preservation',
             'F-CI96 F-ROSS12 postimage preservation', 'Joint RC1 admission'}
 
@@ -21,7 +22,7 @@ def main():
     p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'),default='codex/architecture-closure02')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09','codex/architecture-private-process10'),default='codex/architecture-closure02')
     p.add_argument('--owned-open-pr',type=int)
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
@@ -41,7 +42,10 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        if branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'):
+        if branch=='codex/architecture-private-process10':
+            assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
+            subprocess.run(['git','merge-base','--is-ancestor','afec0682814f98765be2829ad913b74d9bab4b30',a.head],cwd=R,check=True)
+        elif branch in ('codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09'):
             assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
             subprocess.run(['git','merge-base','--is-ancestor',('edb590270a9c8d87c6a7f3b6066d195a1efbcd0c' if branch=='codex/architecture-free-drainage09' else 'cd5544b51e4b03c7ac0023f90d066f8d79c259e2' if branch=='codex/architecture-public-boundaries07' else 'b29085df7edbdee01d220478856029b28379fbe5'),a.head],cwd=R,check=True)
         else:
