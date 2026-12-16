@@ -1,0 +1,46 @@
+{
+  "schema": "operational-current-ground-mixed-component-v1",
+  "status": "PASS",
+  "scope": "NATIVE_COMPONENT_NOT_FIELD_GO",
+  "base_source_ref": "83272170f0b91d966cd4540039b817eef730f327",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "source_sha256": {
+    "ground_mixed_current_seed_patch.py": "2a682aa323dfdee2106de59cb7e7d3a76d0bd872589a62544fda977ffdcc28b3",
+    "ground_mixed_current_seed_driver.f90": "caef74373ea515e6e6d8b13cc37dd9c73cfdbdb7c235405ea76d536336d2018a",
+    "ground_mixed_current_seed_run.py": "976b00dc70cd65e67a2472f32d8bcc2c6384af0504a0ded35f4264b6bf43c228",
+    "GROUND_MIXED_CURRENT_SEED_INTERFACE.md": "f8326ddb40fec7af2bc7b06117a3c7d8834df716a361604ea256b479ab9d89a7"
+  },
+  "final_receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare-current-mixed-O2\\final\\RECEIPT.json",
+    "sha256": "2c2342e7b361fe71515c5f934d1df26650e982f86b18b78f20b4d4c026d54d2c"
+  },
+  "default_OFF_normal_proof": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare-current-mixed-O2\\r2\\RECEIPT.json",
+    "sha256": "72a34ac51e560776287364be9cbccaf9bd7b3dc134f99010a5e551abf033519f",
+    "physical_sha256": {
+      "O0": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "O2": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546"
+    }
+  },
+  "O0_O2_actual_stdout_wordexact": true,
+  "actual_stdout_sha256": "2eb1e683b15cb270adca91c08772d032d2d79827df8d070ebbff71b4283184ca",
+  "native_mixed_result": {
+    "skin_c": 0.0,
+    "node_c": 0.45816450186755947,
+    "node_q_kg_kg": 0.003621738870844195,
+    "max_raw_residual_w_m2": 9.600853445590474e-10,
+    "ice_fraction": 0.21245150589753548,
+    "liquid_mm": 0.0893205024685152,
+    "ice_mm": 0.024095373680559185
+  },
+  "controls": [
+    "defaultOFF normal physical stream byteexact per opt",
+    "no-cross/defaultOFF/unsupported SAT no child",
+    "eligible FULL positive-M1 crossing exactly one child",
+    "child retry flag false; original fallback retained",
+    "immutable initial owner and native PW31/E13 retained"
+  ],
+  "limitation": "Actual public Bare S0/forcing/node tuple; thermal zero-degree response reconstructed from observed residual, not an exact full-field request receipt.",
+  "integration_order": "groundMixed -> wetMixed -> exactPoint -> memo; full request-dependent rebuild",
+  "raw_resource_protected": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare-current-mixed-O2"
+}
