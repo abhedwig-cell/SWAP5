@@ -16,6 +16,10 @@ def patch_original(folder):
     s=replace_once(s,'use atmosphere_interface,  only: tav, rad, grai',
         'use mod_operational_b2_boundary, only: operational_b2_enabled\nuse atmosphere_interface,  only: tav, rad, grai')
     s=replace_once(s,'         call ETpot\n','         if (.not.operational_b2_enabled()) call ETpot\n')
+    # B2 publishes its own native boundary demand and Boesten carry. The old
+    # reduction routine also resets carry under ponding even for SWREDU=0.
+    s=replace_once(s,'      call reduceva (nraidt)\n',
+        '      if (.not.operational_b2_enabled()) call reduceva (nraidt)\n')
     # Detailed-meteo's legacy snow omission must not erase the accepted PW31
     # projection. ON-mode has its own single phase owner; OFF stays literal.
     s=replace_once(s,'         ssnow = 0.d0\n',
