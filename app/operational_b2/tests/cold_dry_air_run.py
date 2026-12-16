@@ -14,6 +14,7 @@ def load(name, path):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('out', type=Path)
+    p.add_argument('--endpoint', action='store_true')
     p.add_argument('--donor', type=Path, required=True); a = p.parse_args()
     repo = Path(__file__).resolve().parents[3]; app = repo/'app/operational_b2'
     out = a.out.resolve(); out.mkdir(exist_ok=False); src = out/'src'; src.mkdir()
@@ -24,9 +25,10 @@ def main():
         assert sha(original/name) == digest, name
     for q in original.iterdir():
         if q.is_file():shutil.copyfile(q, src/q.name)
-    shutil.copyfile(app/'tests/cold_dry_air_driver.f90', src/'cold_driver.f90')
+    shutil.copyfile(app/('tests/ground_endpoint_chart_driver.f90' if a.endpoint else 'tests/cold_dry_air_driver.f90'), src/'cold_driver.f90')
     names = ['material_coordinate_hint_patch', 'phase_event_newton_patch',
              'cold_air_branch_retry_patch', 'cold_dry_air_retry_patch']
+    if a.endpoint:names.append('ground_endpoint_chart_retry_patch')
     for n in names:shutil.copyfile(app/(n+'.py'), out/(n+'.py'))
     shared = src/'mod_b2_shared_surface_energy.f90'
     load('hint',out/'material_coordinate_hint_patch.py').patch_shared(shared)
@@ -34,6 +36,9 @@ def main():
     shutil.copyfile(shared, out/'reference.f90')
     load('cold_air',out/'cold_air_branch_retry_patch.py').patch_shared(shared)
     load('cold_dry',out/'cold_dry_air_retry_patch.py').patch_shared(shared)
+    if a.endpoint:
+        shutil.copyfile(shared, out/'reference.f90')
+        load('endpoint',out/'ground_endpoint_chart_retry_patch.py').patch_shared(shared)
     shutil.copyfile(shared, out/'candidate.f90')
     deps = load('deps',repo/'tests/support/augment_bartholomeus_backend_sources.py')
     sources, _ = deps.strict_closure(out, ['src/cold_driver.f90'])
@@ -55,7 +60,10 @@ def main():
             (run/'stdout.txt').write_text(cp.stdout); (run/'stderr.txt').write_text(cp.stderr)
             assert cp.returncode==0,cp.stderr
             target = [x for x in cp.stdout.splitlines() if 'COLD_WRONG_GRAPH' in x]
-            assert len(target)==2 and all(x.split()[2]==('T' if variant=='candidate' else 'F') for x in target)
+            assert len(target)==2 and all(x.split()[2]==('T' if a.endpoint or variant=='candidate' else 'F') for x in target)
+            if a.endpoint:
+                endpoint=next(x for x in cp.stdout.splitlines() if 'DEPLETED_GROUND_ROOT' in x)
+                assert endpoint.split()[1]==('T' if variant=='candidate' else 'F')
             receipt['runs'].append(dict(opt=opt,variant=variant,returncode=cp.returncode,targets=target,
                 normal_sha256=sha(run/'normal.dat'),normal_bytes=(run/'normal.dat').stat().st_size,
                 source_sha256={q.name:sha(frozen/q.name) for q in sources}))

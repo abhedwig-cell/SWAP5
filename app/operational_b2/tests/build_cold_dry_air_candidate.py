@@ -32,6 +32,8 @@ def main():
     hint.patch_ground(src/'mod_operational_b2_ground_closure.f90')
     for name in ['phase_event_newton_patch','cold_air_branch_retry_patch','cold_dry_air_retry_patch']:
         load(name,out/(name+'.py')).patch_shared(src/'mod_b2_shared_surface_energy.f90')
+    if 'ground_endpoint_chart_retry_patch' in checks['generators']:
+        load('endpoint',out/'ground_endpoint_chart_retry_patch.py').patch_shared(src/'mod_b2_shared_surface_energy.f90')
     boundary=src/'mod_operational_b2_boundary.f90';s=boundary.read_text();assert s.count('  current=r\n')==1
     boundary.write_text(s.replace('  current=r\n','  current=r\n  current%operational_material_coordinate_hint=.true.\n',1),newline='\n')
     dispatch=src/'native_dispatch.f90';s=dispatch.read_text()
