@@ -162,3 +162,21 @@ controls; this binding does not cache thermodynamic donors or physical state.
 The isolated81-source joint proofs deliberately retain their original owner
 dependencies. A combined full-CLI source image and actual May continuation
 must be measured separately; component proof is not a full-app speed claim.
+
+Failed-probe diagnosis is output-only. Native refusals record action, seasonal
+status and shared solver reason (including reason7); separate counters record
+graph-class changes, baseline receipt mismatch, failed true-native merit and
+the existing64-evaluation limit. Graph reason1 is warm eligibility,2/3 are
+dry/air branch,4..7 actual airborne/dry liquid/ice presence,8/9 ground vapor
+sign,100 supply-active class,10 full wet fraction,11 overflow,12 positive
+potential,13 rooted sink support,14 soil ice support,15 boundary availability,
+16 boundary regime/route,17 runoff resolution. Solver attempt is not a graph
+key. These diagnostics change neither proposal eligibility nor acceptance.
+
+The immutable137 actual May17 own-checkpoint7.03125s diagnostic reproduces
+native160-outer refusal in158.7406s, with no accepted interval and unchanged
+input bytes. Early successful proposals reduce physical energy residuals, but
+the old137 image does not expose reasons for its failed probes. Neither a
+larger work budget nor another coupled dimension is justified by cap
+saturation alone. The shared owner's subsequent productive CLEAR reason7
+retry is a distinct source image and requires a fresh chronological control.

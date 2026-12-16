@@ -37,6 +37,7 @@ program seasonal_probe
  type(b2_surface_request_t)::atmosphere,invalid_atmosphere
  type(soil_energy08_request_t)::heat_base
  type(b2_seasonal_result_t)::result,again
+ type(b2_seasonal_result_t)::zero_seed
  type(b2_seasonal_parameters_t)::season
  type(b2_winter_state_t)::winter,canopy_base_state,canopy_staged
  type(b2_phase_pool_state_t)::canopy0
@@ -243,6 +244,37 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
+ if(trim(arg)=='pre-supply-recovery')then
+  r%base_state%pressure_head=0
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  winter%liquid_theta=r%base_state%water_content;winter%ice_theta=0
+  heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0;heat_base%temperature0=5
+  winter%surface=b2_phase_pool_state_t();winter%surface%water%liquid=1;winter%surface%water%temperature=5
+  canopy0=b2_phase_pool_state_t();snowfall=0
+  atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=100;atmosphere%lw_down=350
+  atmosphere%cover=0;atmosphere%lai=0;atmosphere%canopy_capacity_mm=0;atmosphere%storage_mm=0
+  atmosphere%rain_mm=0;atmosphere%rain_temperature_c=5
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  saved_request=r
+  season%numerical%initial_ground_vapor_mm=ieee_value(0d0,ieee_quiet_nan)
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again)
+  if(again%produced.or.again%status/=1)error stop 'invalid initial numerical demand accepted'
+  season%numerical%initial_ground_vapor_mm=-1
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again)
+  if(again%produced.or.again%status/=1)error stop 'negative initial numerical demand accepted'
+  season%numerical%initial_ground_vapor_mm=2;season%numerical%recover_ground_supply=.false.
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again,6)
+  print *,'PRE_SUPPLY_REFERENCE',again%produced,again%status,again%ground%status
+  if(again%produced.or.again%status/=7.or.again%ground%status/=B2_POOL_SUPPLY)error stop 'native pre-supply reference'
+  if(any(r%base_state%pressure_head/=saved_request%base_state%pressure_head))error stop 'failed pre-supply mutated base H'
+  if(any(r%base_state%water_content/=saved_request%base_state%water_content))error stop 'failed pre-supply mutated base water'
+  if(winter%surface%water%liquid/=1.or.winter%surface%water%temperature/=5)error stop 'failed pre-supply mutated pond'
+  season%numerical%recover_ground_supply=.true.
+ endif
  call get_command_argument(10,joint_arg)
  if(trim(joint_arg)=='joint-surface')season%numerical%joint_surface_step=.true.
  call get_command_argument(9,domain_arg)
@@ -281,6 +313,35 @@ program seasonal_probe
   result%joint_surface_proposals,result%joint_surface_native_evaluations,result%joint_surface_isolation_checks, &
   result%joint_surface_last_reason,result%root_endpoint_error_mm
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='pre-supply-recovery')then
+  if(result%ground_pre_supply_retries/=1)error stop 'pre-supply retry count'
+  season%numerical%initial_ground_vapor_mm=0
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,zero_seed)
+  if(.not.zero_seed%produced.or.zero_seed%ground_pre_supply_retries/=0)error stop 'zero-seed native control'
+  if(any(result%water%candidate_state%pressure_head/=zero_seed%water%candidate_state%pressure_head))error stop 'pre-supply raw word parity'
+  if(any(result%water%candidate_state%water_content/=zero_seed%water%candidate_state%water_content))error stop 'pre-supply theta word parity'
+  if(any(result%heat%temperature_c/=zero_seed%heat%temperature_c))error stop 'pre-supply heat word parity'
+  if(any(result%surface%temperature/=zero_seed%surface%temperature))error stop 'pre-supply surface word parity'
+  if(result%ground%candidate%water%liquid/=zero_seed%ground%candidate%water%liquid)error stop 'pre-supply retained word parity'
+  if(result%ground%candidate%water%temperature/=zero_seed%ground%candidate%water%temperature)error stop 'pre-supply T word parity'
+  if(any(result%ground%caloric%m1/=zero_seed%ground%caloric%m1))error stop 'pre-supply inventory word parity'
+  if(any(result%ground%caloric%source_in/=zero_seed%ground%caloric%source_in))error stop 'pre-supply input word parity'
+  if(any(result%ground%caloric%source_out/=zero_seed%ground%caloric%source_out))error stop 'pre-supply output word parity'
+  if(any(result%ground%caloric%heat/=zero_seed%ground%caloric%heat))error stop 'pre-supply heat word parity'
+  season%numerical%initial_ground_vapor_mm=2
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid-1+result%surface%soil_mm-result%water%bottom_flux*step*10
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*5d0))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature-5d0)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%gas_external_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2-result%runoff_enthalpy_j_m2
+  if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent pre-supply budget'
+  print *,'INDEPENDENT_PRE_SUPPLY',mass,stock-external,result%ground_pre_supply_retries
+ endif
  if(trim(arg)=='joint-warm')then
   if(season%numerical%joint_surface_step)then
    if(result%joint_surface_proposals<=0.or.result%joint_surface_isolation_checks<=0)error stop 'joint proposal unexercised'
@@ -477,6 +538,11 @@ program seasonal_probe
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,again)
  if(.not.again%produced)error stop 'discarded seasonal retry'
+ if(trim(arg)=='pre-supply-recovery')then
+  if(result%ground_pre_supply_retries/=again%ground_pre_supply_retries)error stop 'pre-supply repeated retry'
+  if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'pre-supply repeat raw H'
+  if(any(result%surface%temperature/=again%surface%temperature))error stop 'pre-supply repeat surface'
+ endif
  if(season%numerical%joint_surface_step)then
   if(any(r%base_state%pressure_head/=saved_request%base_state%pressure_head))error stop 'joint mutated original H'
   if(any(r%base_state%water_content/=saved_request%base_state%water_content))error stop 'joint mutated original water'
