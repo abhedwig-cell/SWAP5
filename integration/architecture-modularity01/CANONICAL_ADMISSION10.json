@@ -1,0 +1,92 @@
+{
+  "PR": 2126,
+  "base": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "candidate": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "canonical_merge": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "all_selected_premerge_success": [
+    49762107154,
+    49762107779,
+    49762107278,
+    49762205993
+  ],
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "policy": "original-private-crop-root-heat-v1",
+  "declared_fields": 429,
+  "owners": 10,
+  "heaps": 21,
+  "local_qualification": "PRIVATE_PROCESS_QUALIFICATION10.json",
+  "raw": [
+    "PRIVATE_PROCESS10_RAW.json",
+    "PRIVATE_PROCESS10_DEFINED_RAW.json"
+  ],
+  "postmerge": {
+    "status": "COMPLETE",
+    "selected_success": [
+      49763092230,
+      49763092161,
+      49763286627,
+      49763138696,
+      49763134631,
+      49763134632
+    ],
+    "raw_log_custody": [
+      {
+        "receipt": "CI_M8_PUSH_RECEIPT.json",
+        "run_count": 6,
+        "all_terminal": true,
+        "selected_success": [
+          49763092230,
+          49763092161
+        ],
+        "failures": [],
+        "outer_and_nested_CRC": "PASS"
+      },
+      {
+        "receipt": "CI_M8_RC1_RECEIPT.json",
+        "run_count": 1,
+        "all_terminal": true,
+        "selected_success": [
+          49763286627
+        ],
+        "failures": [],
+        "outer_and_nested_CRC": "PASS"
+      },
+      {
+        "receipt": "CI_M8_AGGREGATE_TERMINAL_RECEIPT.json",
+        "run_count": 145,
+        "all_terminal": true,
+        "selected_success": [
+          49763138696,
+          49763134631,
+          49763134632
+        ],
+        "failures": [
+          {
+            "id": 49763134463,
+            "name": "Bounded macro daily forcing11"
+          }
+        ],
+        "outer_and_nested_CRC": "PASS"
+      }
+    ],
+    "actual_FSI35_run": 49763092161,
+    "FSI35_artifact_API_count": 0,
+    "FSI35_scope": "Actual unchanged native preservation gate succeeded; its original console logs are retained. Scientific native proof remains inherited under literal execution-input checks from accepted09 raw; no new full postmerge native artifact claim.",
+    "selected_native_evidence": "Full qualified candidate tree equals canonical; CI10_ACTOR_TREE_BINDING retains actual synthetic CI actor. No fresh postmerge private/shared-core PASS claimed.",
+    "unselected_macro_daily11": "HISTORICAL_MACRO11_ROLE10.json; unchanged old source allowlist failure retained before models, not a blocker for this bounded private profile",
+    "cancelled_roles": "145 aggregate roles terminal;142 previously terminal originals retained unchanged plus three actual terminal cancellation log sets. No zero-execution or success claim for cancelled roles.",
+    "remote_canonical_verified": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+    "tag_remote_verified": {
+      "name": "swap5-water-profiles-2026.12.11",
+      "target": "63ca89974a4b2d0552c462d410a18ea977a0eaed"
+    },
+    "B2_head_unchanged": "9031001207c28010177f1f5955f2cd6692d3f35d",
+    "text_manifest_representation": "TEXT_AND_RAW_CUSTODY10.json"
+  },
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT10.md",
+  "no_release_or_tag": true
+}

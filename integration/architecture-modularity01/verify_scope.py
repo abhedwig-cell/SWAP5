@@ -16,6 +16,8 @@ PUBLIC_NEW_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PUBLIC09_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
 PRIVATE10_IMPLEMENTATION = '3ee442a26a04b5c9b78301de75981d56a8e705fc'
 PRIVATE10_NEW = {'app/hybrid_water/private_process_state10.py', '.github/workflows/architecture-private-process10.yml'}
+SEASON11_IMPLEMENTATION = '4c75d0faa8bdb7e18b0607f6dfe22442ce548467'
+SEASON11_NEW = {'.github/workflows/architecture-crop-heat-seasons11.yml'}
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -143,6 +145,27 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    # Recover the exact admitted10 host before the existing closed owner chain.
+    season11=tree(SEASON11_IMPLEMENTATION)
+    inverse11=json.loads(read(PREFIX+'SEASON_RUNTIME_INVERSE11.json'))
+    assert inverse11['implementation']==SEASON11_IMPLEMENTATION
+    assert inverse11['base']=='1c3badbffccf662873522a744f0a3b58d6bc7416'
+    assert set(inverse11['files'])=={'app/hybrid_water/daily_host.py'}
+    parent11=tree(inverse11['base']);now=dict(now);restored11={}
+    for path,proof in inverse11['files'].items():
+        body=read(path)
+        assert now.get(path)==season11[path]==entry(body),('Changed season host dispatch',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        lines=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+            lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        restored11[path]=''.join(lines).encode()
+        assert entry(restored11[path])==parent11[path]
+        assert hashlib.sha256(restored11[path]).hexdigest()==proof['old_sha256']
+        now[path]=entry(restored11[path])
+    original_read11=read
+    read=lambda p:restored11[p] if p in restored11 else original_read11(p)
     # Exact optional application inverse. Restore the admitted09 byte view
     # before applying the existing09→05→BASE guards; no old owner is projected
     # through changed source and no physical/native PASS follows from this.
@@ -213,6 +236,9 @@ def validate(now, read):
         else:
             assert now.get(path) == old, ('Changed prior source/input/evidence/closed owner', path)
     for path in set(now) - set(before):
+        if path in SEASON11_NEW:
+            assert now[path]==season11[path]==entry(read(path)),('Changed season qualification recipe',path)
+            continue
         if path in PRIVATE10_NEW:
             assert now[path]==private10[path]==entry(read(path)),('Changed private owner implementation',path)
             continue

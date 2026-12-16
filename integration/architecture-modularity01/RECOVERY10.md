@@ -1,3 +1,25 @@
+# Current admission and recovery
+
+CANONICAL_ADMISSION10.json is COMPLETE. PR2126 merged candidate ac22bdda into
+canonical1c3badbffccf662873522a744f0a3b58d6bc7416, with exact parents/full tree
+and actual CI actor tree identity verified. All selected pre/postmerge roles
+passed.145 aggregate roles are terminal, including the retained historical
+macro-daily11 source-seal failure described in HISTORICAL_MACRO11_ROLE10.
+Read TEXT_AND_RAW_CUSTODY10 for metadata newline/Git-blob checks and accepted
+archive identities. No release/tag was published; the existing tag is unchanged.
+Evidence branch remains codex/architecture-private-process10-evidence.
+
+The two superseded prototype10 O0/O2 build roots and three source caches were
+released/removed after central raw preservation. Newest final O0/O2 build roots
+are released but retained by policy. Original provider and required analytic/
+rotation input roots stay active dependencies of resumable broader work. To use
+an archived reference again, materialize it in a new registered/protected cache
+with its exact manifest member/object hash and original actor identity. Do not
+recreate an unregistered copy or relabel an earlier BUILD.
+
+The following implementation history retains baseline and original actor roles;
+present admission is the COMPLETE receipt above, not its historical pending text.
+
 # Resume ARCH-MOD10 private crop/root/temperature ownership
 
 Read PRIVATE_PROCESS_STATUS10, PRIVATE_PROCESS_QUALIFICATION10 and

@@ -1,8 +1,8 @@
 # End criteria after complete declared original private owner coverage
 
 This continues the ARCH-MOD09 assessment and its bounded scientific limits.
-Canonical admission is recorded in PRIVATE_PROCESS_STATUS10; local qualification
-alone is not admission. No new release or tag is part of this unit.
+Canonical admission is recorded in CANONICAL_ADMISSION10 and PRIVATE_PROCESS_STATUS10;
+PR2126 admits the qualified bounded unit, with selected pre/postmerge gates. No new release or tag is part of this unit.
 
 | Criterion | Present outcome and remaining boundary |
 | --- | --- |
@@ -30,3 +30,9 @@ PRIVATE_PROCESS_QUALIFICATION10 and PRIVATE_PROCESS10_DEFINED_RAW. Earlier
 prototype or undefined-storage runs retain their own source identity and do not
 substitute for these actors. Final premerge and postmerge CI remain separate
 roles in the admission receipt.
+
+The broader automatic aggregate retains actual macro-daily11 source-seal failure
+49763134463. Its unchanged historical allowlist rejects architecture01's workflow,
+already present in the prior canonical baseline. This is not a new process-model
+failure or a pass under the old macro-daily11 authority. That historical successor
+admission remains open alongside the previously recorded macro-window09 boundary.
