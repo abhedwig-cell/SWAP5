@@ -22,12 +22,17 @@ module mod_fmr_b2_shared_surface_trial
    real(real64) :: rb=0,rf=0,rstom=0,soil_t=0,soil_conductance=0
    ! Explicit mean heat flux into other vegetation storage from a coupled trial.
    real(real64) :: vegetation_storage_flux=0
+   ! Optional sensible warming of liquid delivered from soil to evaporating
+   ! surfaces. Capacity J/cm3/K; supply temperature one value per root node.
+   real(real64) :: water_heat_capacity_j_cm3_k=0,soil_water_temperature_c=0
+   real(real64),allocatable :: root_water_temperature_c(:)
  end type
  type,public :: b2_surface_result_t
    integer :: status=B2_SHARED_INVALID,iterations=0
    real(real64) :: wet_t=0,dry_t=0,soil_t=0,node_t=0,node_q=0,zeta=0,ra=0
    real(real64) :: rn=0,h_up=0,le_up=0,ground_heat=0,vegetation_storage_flux=0
    real(real64) :: le_wet=0,le_dry=0,le_soil=0,energy_residual=0,vapour_residual=0
+   real(real64) :: root_water_sensible_heating=0,soil_water_sensible_heating=0
    real(real64) :: soil_potential=0,soil_empirical=0,soil_hydraulic=0,soil_actual=0
    real(real64) :: transpiration_potential=0,transpiration_actual=0,interception_actual=0
    real(real64) :: wet_reference_dry_t=0,wet_reference_soil_t=0,soil_reference_residual=0,dry_reference_residual=0
@@ -102,7 +107,7 @@ contains
    type(process_hydraulic_view_t)::view
    type(surface_evaporation_capacity_result_t)::capacity
    type(b2_surface_result_t)::r,rt
-   real(real64)::x(6),y(6),res(6),res2(6),jac(6,6),delta(6),eps,fac,err,ta,rho,dt
+   real(real64)::x(6),y(6),res(6),res2(6),jac(6,6),delta(6),eps,fac,err,ta,rho,dt,root_reference_t
    integer::i,j,n,b,nstart
    logical::ok,good,solved
    result=b2_surface_result_t()
@@ -113,6 +118,22 @@ contains
       min(f%z0m,f%z0h)<=0.or.f%z-f%d<=max(f%z0m,f%z0h))return
    if(min(f%rb,f%rf)<=0.or.f%rstom<0.or.f%soil_conductance<=0.or.f%sw<0.or.f%lw<0.or. &
       min(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)<0.or.max(f%fs,f%fl,f%ac,f%asoil,f%ec,f%es)>=1)return
+   if(.not.ieee_is_finite(f%water_heat_capacity_j_cm3_k).or.f%water_heat_capacity_j_cm3_k<0)return
+   root_reference_t=f%soil_t
+   if(f%water_heat_capacity_j_cm3_k>0)then
+     if(.not.ieee_is_finite(f%soil_water_temperature_c).or.f%soil_water_temperature_c<=0)return
+     if(.not.allocated(f%root_water_temperature_c))return
+     if(size(f%root_water_temperature_c)/=hydraulic%active_nodes)return
+     if(.not.all(ieee_is_finite(f%root_water_temperature_c)).or.any(f%root_water_temperature_c<=0))return
+     if(root_template%rooted_nodes>hydraulic%active_nodes.or.root_template%rooted_nodes<0)return
+     if(root_template%rooted_nodes>0)then
+       n=root_template%rooted_nodes
+       if(.not.allocated(root_template%cumulative_root_fraction))return
+       if(size(root_template%cumulative_root_fraction)/=n+1)return
+       root_reference_t=sum(f%root_water_temperature_c(1:n)* &
+          (root_template%cumulative_root_fraction(2:n+1)-root_template%cumulative_root_fraction(1:n)))
+     end if
+   end if
    if(canopy_template%wetness_law/=RUTTER_WETNESS_LINEAR_STORAGE)return
    if(canopy_template%surface_irrigation_cm_per_day/=0.or.hydraulic%ponding_depth>1d-10.or.f%soil_t<=0)then
       result%status=B2_SHARED_UNSUPPORTED;return
@@ -189,7 +210,7 @@ contains
      logical,intent(out)::valid
      real(real64)::tw,td,ts,tn,qn,zeta,ze,pm,ph,pm0,ph0,fm,fh,ri,ra,ha,ea,tv,tvn
      real(real64)::rw,rdry,rs,rn,hw,hd,hs,ew,ed,ee,wet,dry,wd,sd,gheat,tref,eref,lo,hi
-     real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s
+     real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s,dry_sensible
      type(rutter_interval_input_t)::ct
      type(rutter_diagnostics_t)::cd
      type(boesten_evaporation_forcing_t)::bf
@@ -269,9 +290,18 @@ contains
      a%le_soil=latent(ts)*ee
      a%h_up=ha;a%rn=rn;a%ground_heat=gheat;a%vegetation_storage_flux=f%vegetation_storage_flux
      a%le_up=a%le_wet+a%le_dry+a%le_soil
-     a%energy_residual=rn-ha-a%le_up-gheat-f%vegetation_storage_flux
+     dry_sensible=0
+     if(f%water_heat_capacity_j_cm3_k>0)then
+       a%root_water_sensible_heating=f%water_heat_capacity_j_cm3_k/8.64d0* &
+           sum(a%root%root_extraction_sink*(td-f%root_water_temperature_c))
+       a%soil_water_sensible_heating=f%water_heat_capacity_j_cm3_k/8.64d0*a%soil_actual*(ts-f%soil_water_temperature_c)
+       dry_sensible=f%water_heat_capacity_j_cm3_k*1000*ed*(td-root_reference_t)
+       if(dry>1d-10)dry_sensible=a%root_water_sensible_heating/dry
+     end if
+     a%energy_residual=rn-ha-a%le_up-gheat-f%vegetation_storage_flux- &
+         a%root_water_sensible_heating-a%soil_water_sensible_heating
      a%vapour_residual=(a%interception_actual+a%transpiration_actual+a%soil_actual)/conv-ea
-     rr=[rw-hw-latent(tw)*ew,rdry-hd-latent(td)*ed,rs-hs-a%le_soil-gheat, &
+     rr=[rw-hw-latent(tw)*ew,rdry-hd-latent(td)*ed-dry_sensible,rs-hs-a%le_soil-gheat-a%soil_water_sensible_heating, &
        wet*hw+dry*hd+hs-f%vegetation_storage_flux-ha,a%vapour_residual*lvref,100*(zeta-ri*fm*fm/fh)]
      a%wet_t=tw;a%dry_t=td;a%soil_t=ts;a%node_t=tn;a%node_q=qn;a%zeta=zeta;a%ra=ra
      valid=all(ieee_is_finite(rr))
@@ -284,11 +314,13 @@ contains
      if(which==1)then
        call radiation(f,tw,t,ts,wet,rn,rw,rdry,rs)
        e=rho*(qsat(t,f%ps)-qn)/(f%rb+f%rstom)
-       resid=rdry-rho*cp*(t-tn)/f%rb-latent(t)*e
+       resid=rdry-rho*cp*(t-tn)/f%rb-latent(t)*e- &
+         f%water_heat_capacity_j_cm3_k*1000*max(0d0,e)*(t-root_reference_t)
      else
        call radiation(f,tw,td,t,wet,rn,rw,rdry,rs)
        e=rho*(qsat(t,f%ps)-qn)/f%rf
-       resid=rs-rho*cp*(t-tn)/f%rf-latent(t)*e-f%soil_conductance*(t-f%soil_t)
+       resid=rs-rho*cp*(t-tn)/f%rf-latent(t)*e-f%soil_conductance*(t-f%soil_t)- &
+         f%water_heat_capacity_j_cm3_k*1000*max(0d0,e)*(t-f%soil_water_temperature_c)
      end if
    end subroutine
  end subroutine
