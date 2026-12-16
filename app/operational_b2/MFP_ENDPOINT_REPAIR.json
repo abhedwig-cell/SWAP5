@@ -1,0 +1,23 @@
+{
+  "raw": {
+    "schema": "ORIGINAL_NATIVE_MFP_ENDPOINT_DEFINEDNESS_V1",
+    "source_before_sha256": "cac3d723cc11fb001878d53f2747bbff9fd53fb22949b682906df4361cb90477",
+    "source_after_sha256": "27c3d3e6c23ffc5efc77cb2c5b218b8ad06166bd17707d0a277907841bced1aa",
+    "gnu_source_after_sha256": "31d122f8948e3933787f4712a7e9abe6963be1555ec9b1b35772c2a71c3155e5",
+    "original_zip_unchanged": true,
+    "existing_defined_prefix_unchanged": true,
+    "change": "K(start)=native conduc1; M(start+1)=K(start+1)=native dry-branch zero; start+1 guard"
+  },
+  "gnu": {
+    "schema": "ORIGINAL_NATIVE_MFP_ENDPOINT_DEFINEDNESS_V1",
+    "source_before_sha256": "fc58936589fe0289b2d8f3b0fb132e9984d324ae93c452ea07224d168a6a77e4",
+    "source_after_sha256": "31d122f8948e3933787f4712a7e9abe6963be1555ec9b1b35772c2a71c3155e5",
+    "gnu_source_after_sha256": "31d122f8948e3933787f4712a7e9abe6963be1555ec9b1b35772c2a71c3155e5",
+    "original_zip_unchanged": true,
+    "existing_defined_prefix_unchanged": true,
+    "change": "K(start)=native conduc1; M(start+1)=K(start+1)=native dry-branch zero; start+1 guard"
+  },
+  "wrong_source_refusal": "Original RWU_micro source SHA mismatch",
+  "O2_three_replays_reference": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-original-mfp-endpoints-O2\\THREE_REPLAYS.json",
+  "matched669_reference": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-original-mfp-endpoints-O2\\REPAIR_COMPARISON.json"
+}
