@@ -1,3 +1,15 @@
+## Unit13 normalized active macro seasons
+
+Read NORMALIZED_SEASON_STATUS13, NORMALIZED_SEASON_QUALIFICATION13,
+NORMALIZED_SEASON_COVERAGE13, NORMALIZED_EXECUTION_CLOSURE13, CLOSURE_ASSESSMENT13
+and RECOVERY13. Complete own normalized481-day active seasons pass on
+Windows/Linux O0/O2, including actual rollback/cold/native/source/mass controls.
+Current stronger runtime-validator binding acceptance and retained full-data
+readback also pass. Canonical admission is separately recorded in
+CANONICAL_ADMISSION13 on codex/architecture-normalized-macro-seasons13-evidence.
+Both full-season launchers alias one implementation; old bounded modes remain.
+No release/tag and no broader macro-biology/thermal/second-field claim.
+
 ## Unit12 canonical integration
 
 PR2128 merged frozen candidate 7b72249fbe555ad31216d24123166cd4d71791c8 as canonical 294fa484ca21173b79f259289604343f13840763. Exact parents and complete qualified tree verified. The final admission, terminal CI and raw custody receipts are on codex/architecture-active-macro-seasons12-evidence. This admits only registered original Andelst v5 macro-water481 with two prescribed active seasons; see CLOSURE_ASSESSMENT12 for remaining end criteria. No release or tag.

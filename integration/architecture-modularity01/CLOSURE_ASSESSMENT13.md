@@ -1,20 +1,21 @@
-# End criteria during normalized full active macro qualification
+# Remaining end criteria after normalized seasonal science13
 
-Unit12 strict registered Andelst v5 macro-water481 remains admitted at294fa484.
-Unit13 normalized full-seasons extension is implemented and focused O0/O2
-tested; complete seasonal science and canonical admission are pending.
+Scientific qualification GO for the explicit normalized full-seasons extension;
+canonical admission remains a separate exact-candidate gate in
+CANONICAL_ADMISSION13.json. No complete-release claim follows from this unit.
 
-| Criterion | Current boundary |
+| Criterion | Evidence and boundary |
 | --- | --- |
-| Complete strict original macro seasons | GO in unit12 registered water-only scope; unchanged reference. |
-| Complete normalized active crop/phase seasons | Pending full481 own normalized prefix and both source-prescribed seasons on Windows/Ubuntu O0/O2, all source knots/CDF, actual rollback and cold, mass/native equality and admission. No first-window certificate is relabelled. |
-| Default bounded crop/phase/zero routes | Original contracts preserved; actual current O2 owner gates pass. Old positive-only CROP09-v1 reader failure remains explicit; current ZERO10-v2 owns the compound root-budget result. |
-| Root-disabled normalized project08 | Remains its separate declared inactive-root forcing profile. No implicit active biology expansion. |
-| Mutable macro biology and other macro physics | WOFOST/TSUM, macro heat/chemistry remain separate. |
-| Second authentic macro field | Still open. Two prescribed crops in one field are not two fields. |
+| Complete normalized active crop/phase seasons | GO scientifically: own normalized481-day ancestry, both prescribed seasons and all26 reachable source knots on Windows/Linux O0/O2; actual rollback, cold, native/flux equality and mass audit PASS. Both launchers alias one implementation. Stronger runtime binding acceptance and full retained-data revalidation PASS; no fresh final-head full-model claim. |
+| Complete strict original macro seasons | Existing unit12 registered Andelst water-only GO remains the reference. |
+| Existing bounded crop/phase/zero routes | Current owner gates PASS O0/O2; old contracts and failed historical reader evidence retained. |
+| Root-disabled normalized project08 | Separate inactive-root profile; no active biology claim. |
+| Mutable macro biology and other macro physics | WOFOST/TSUM and macro heat/chemistry remain open. |
+| Second authentic macro field | Open; two prescribed crops in one field are not two fields. |
 | Other private domains | Existing soil-N/micro-root/germination/fixed structures retain their explicit boundaries. |
-| Compact/scalable/thread-safe persistent state | Still open; conservative legacy compatibility images and serial globals remain. |
-| Published bounded release | Frozen tag/package remains unchanged; no release or tag in13. |
+| Compact/scalable/thread-safe persistent state | Open; conservative compatibility images and serial globals remain. |
+| Published bounded release | Frozen tag/package unchanged. No release/tag in13. |
 
-Actual final scientific/canonical outcomes belong in
-CANONICAL_ADMISSION13 and NORMALIZED_SEASON_STATUS13, not inferred from filenames.
+See NORMALIZED_SEASON_QUALIFICATION13 for actual actors/results and
+NORMALIZED_RAW_CUSTODY13 for retained evidence. Release-wide remaining criteria
+are not waived by this scoped seasonal qualification.

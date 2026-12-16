@@ -1,57 +1,61 @@
-# Normalized macro seasonal extension13: qualification in progress
+# Qualified normalized active macro seasons13
 
-No complete normalized seasonal or canonical admission claim yet. See STATUS13,
-RECOVERY13 and CANONICAL_ADMISSION13 for actual live stages and source actors.
+Qualified scientifically on Windows GNU16 and independent Linux GNU15, O0/O2.
+Canonical admission is separately recorded in CANONICAL_ADMISSION13.json.
+Both --macro-v5-crop-project --full-seasons and --macro-v5-crop-phase
+--full-seasons are aliases of one common implementation, using explicit
+macro-v5-crop-season/1 input. The original bounded modes remain unchanged.
 
-Both active public launchers gain explicit --full-seasons with new
-macro-v5-crop-season/1 input. They are aliases of exactly one implementation,
-not two independent physical models. The old crop-project/1 first-window and
-crop-phase/1 first-transition modes are unchanged. Root-disabled project08 is
-not silently made an active crop route. Original normalized material is still
-authoritative for hydraulics/geometry; source SWP duplicates are not translated.
+Each actual normalized trajectory starts at its own time0 and spans481 days:
+232 active first-crop days,133 bare days and116 active second-crop days;
+actual harvests occur at232 and481. No strict-original day62 seed is imported.
+All26 reachable CFTB/LAITB/RDTB source knots,3086 source/CDF views and502414
+actual accepted-root receipts are independently audited per local context.
+Full root totals are17.8123714584667cm and2.822878607198097cm. The maximum
+source-density CDF discrepancy is2.220446049250313e-16 under the existing64ulp
+criterion. Native physical words and daily flux records equal the authenticated
+original reference exactly; only declared material/source IDs and CRC differ.
+Both within-platform O0/O2 comparisons pass, without a universal cross-host claim.
 
-The successor composes the existing constructor with the existing immutable
-two-crop calendar, root-table, atmospheric demand, canopy, drainage and FMR
-Full Richards/macro owners. New optional source arguments are all-or-none.
-The whole-day native algorithm is the existing original project algorithm, with
-read-only source CDF and actual accepted-root observations and unchanged budgets.
-The common Python daily orchestration is extracted literally behind the owning
-verified bundle adapters. Exact13 inverses recover all three prior source files;
-existing closed source/admission guard chain remains mandatory.
+Genuine strict solver refusal, complete rollback, ordinary retry versus an
+independent direct run and own mid-window cold pass at days1,63,116,231,366,428,
+480. Every day imports its own complete native state into a fresh native process.
+Nine extra external-host cold ranges cover first/middle/last source knots in each
+crop plus harvest/bare/year/rotation. These are actual controls, not synthetic
+trajectory claims. Four real source-interface and eight checkpoint refusals plus
+nine coherent source/packet refusal controls pass before native execution.
 
-Full-seasons explicitly selects the already qualified original
-source_window_step_proposal=true numerical proposal and predeclared daily-native
-orchestration. The old bounded modes keep their own unchanged execution policy.
-Every complete native day retains20s including process creation. No failed or
-censored request is split after observation. All solver controls, ordinary20s
-compile/link and existing two60s compiler exceptions remain. Independent native,
-daily/whole/component1e-9, child1e-10 and root/canopy1e-12 criteria remain.
+The full-seasons extension explicitly adopts the existing original source-window
+proposal and planned whole-day orchestration; old modes retain their own policy.
+Every native day keeps20s including process creation. Actual Windows maxima are
+15.6317457s O0 and9.9479773s O2. All old solver controls and mass criteria remain:
+complete/component1e-9, child1e-10, canopy/root1e-12. Windows max original-initial
+mass residual is3.603872755775228e-11cm; max daily6.06514838352723e-13cm.
 
-Actual local focused O0/O2: complete normalized first two days, cross-alias own
-cold with exact complete native images and original history, genuine strict
-solver work/refusal with full rollback and ordinary retry versus independent
-fresh direct execution, own mid-window cold, four real source-interface and
-eight zero-native checkpoint refusals PASS. Nine coherent source/packet refusals
-PASS after valid positive bundle verification. No physical mock replaces roots.
-Source23 negative controls PASS; independent Linux O0/O2 run49818156429 is active.
+Actual full Linux actor f14b8818da7dd86a4e4bf4cc286aeac08c52ee27,
+run49818156429, both jobs SUCCESS. Actual Windows build/controller actors are
+retained in each APPLICATION, FULL_REPORT13 and ACTUAL_COMPILED_HOST_SOURCES13.
+A subsequently discovered missing native_inventory.py host fingerprint is closed
+by exactly one added HOST filename. This validator's body, every other producer
+source, all linked object payloads/options/order, native input packets and runtime
+executable sections are unchanged. Old14-source bundles are now refused, and an
+actual isolated validator-file mutation is refused before native execution.
+Fresh stronger-binding first-two-day/cold/rollback acceptance and full retained
+481-day source/native/mass readback pass locally and independently on Linux
+O0/O2 at7ee1cd21bea803d64459866730f7a4eb7ab5e12c/run49829743328.
+This is no fresh final-head full-model run: old actor/bindings remain unchanged.
+NORMALIZED_EXECUTION_CLOSURE13 records the exact single-constant inverse.
 
-Actual O2 current ZERO10/CROP09-v2 (positive/zero-demand/full-drought) and PHASE11
-owner preservation passes. The historical positive-only CROP09-v1 reader raises
-an obsolete field-key error after successful physical commands. That failed
-reader is retained, not labelled PASS or edited into historical evidence.
-Actual strict original construction with both optional arguments absent also
-matches all four accepted original native images over its first two days.
-
-The complete own normalized trajectories are running, from normalized time0,
-not an imported strict-project day62 seed. Every reachable source-table crossing
-will be independently read against original recurrence and density integration,
-with actual coupled root budgets/support. Additional external host colds select
-first/middle/last knot in each crop and harvest/bare/year/rotation; all other
-knots are already covered by every daily own fresh-process native continuation.
-Late actual refusal/retry/cold probes and complete authenticated original native
-physical-word comparisons remain required. Only material/schema/source IDs and
-CRC may differ; no physical tolerance is substituted for native equality.
+Current ZERO10/CROP09-v2 positive/zero-demand/drought and PHASE11 preservation
+pass O0/O2. Optional-arguments-absent strict-original first-two-day native states
+equal their accepted references. The obsolete positive-only CROP09-v1 reader
+failure is retained as a negative finding, never relabelled PASS. Initial calendar
+metadata and first incorrect negative-test failures remain in actual raw custody.
+Source25 closed inverse/mutation tests pass. Original raw bytes are retained once
+in NORMALIZED13_RAW/NORMALIZED13_O2_RAW CAS archives and original CI API ZIP
+containers, with exact source Git blobs and decoding recipes; no regeneration
+claim substitutes for retained evidence.
 
 No WOFOST/TSUM macro biology, macro heat/chemistry, second authentic field,
-historical4.3.1 equivalence or compact/thread-safe ownership is claimed here.
-No release or tag is part of this unit.
+historical4.3.1 equivalence or compact/thread-safe ownership is admitted here.
+Root-disabled project08 remains separate. No release or tag is part of this unit.

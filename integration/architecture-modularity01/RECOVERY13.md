@@ -26,3 +26,16 @@ Independent Linux SCI frozen atf14b8818da7dd86a4e4bf4cc286aeac08c52ee27, actual 
 Windows O2 complete481, full independent native/mass readback and all seven seasonal rollback/direct/cold probes, nine selected external knot/harvest/rotation host colds and full source/CDF/native audit PASS. Actual502414 root receipts, root17.8123714584667cm first crop and2.822878607198097cm second, maxCDFdifference2.220446049250313e-16, maxnative9.9479773s. Linux O2 job153492953645 terminal SUCCESS; O0 still active. Early Linux O2 bounded-container original artifact collection session1670. Before canonical admission close newly identified missing native_inventory.py host fingerprint; VALIDATOR_BINDING_DECISION13 records the narrow validation-only change and required targeted source/acceptance controls/readback. Do not alter host code while local O0 full/audit/controller still uses its frozen body, and never rerun completed full trajectories merely for stricter metadata binding. Keep old actor/binding evidence unchanged and explicit; requalify only the affected acceptance seam plus re-read all original full data.
 
 All four actual complete normalized481 science contexts are now terminal PASS, including full table/CDF/source/root, exact original physical words, seven owner rollback/direct/cold and nine external host cold gates. Linux run49818156429 allSUCCESS; original O2 API ZIP61314128bytes retained once in CI13_LINUX_O2 numbered ZIP containers; original O0 ZIP108737527bytes similarly retained in CI13_LINUX_O0. Terminal original run logs CI13_FULL_SCIENCE. Stricter runtime fingerprint implemented0d54a70d98dffa0d14bb9bc345f7b3f13f825b11, exact only NativeInv filename addition. Both local BINDING_REPORT13 in arch-mod13-binding-O0/O2 PASS: actual normal build with identical289 linked object payloads/options/order and identical runtime executable sections, NativeInv source mutation refusal, actual fresh current two-day/own cold/rollback acceptance, and all962 retained native images/source/flux/mass read again under newly bound validator. No full model reexecution, old scientific bundles/records remain untouched with actual bindings. New stronger acceptance includes explicit current vsactual trajectory binding and does not invent a current-head full-season run. Independent binding workflow and source25 gates next. All model sessions exited.
+
+Final science and stronger-binding acceptance are now terminal PASS on all four
+Windows/Linux O0/O2 contexts. Actual independent full run49818156429 atf14b8818;
+actual independent stronger-binding run49829743328 at7ee1cd21, both SUCCESS.
+No model processes remain. Windows raw CAS archives NORMALIZED13_O2_RAW and
+NORMALIZED13_RAW are complete, preserving old and new builds, actual full native
+states/history/source views, failed controls and diagnostics. Actual source index
+retains315 exact identities across19 applications in reachable Git, with exact
+LF/CRLF decoding. CI13_BINDING_LOG_STATUS_RECEIPT recovers original log receipt
+from retained original bytes after artifact collector reused the metadata filename;
+CI13_BINDING_RECEIPT is the separate original artifact receipt. No bytes lost.
+Next: frozen candidate PR/source/native/RC1 admission; exact-tree canonical merge,
+postmerge preservation and storage lifecycle cleanup. Do not duplicate full science.
