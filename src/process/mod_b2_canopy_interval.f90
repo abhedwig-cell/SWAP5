@@ -29,8 +29,16 @@ contains
  pure subroutine trial_b2_canopy_interval(s0,rain,demand,capacity,result)
   real(real64),intent(in)::s0,rain,demand,capacity
   type(b2_canopy_interval_result_t),intent(out)::result
+  logical::recovered
+  call trial_canopy_interval_core(s0,rain,demand,capacity,result,recovered)
+ end subroutine
+ pure subroutine trial_canopy_interval_core(s0,rain,demand,capacity,result,recovered)
+  real(real64),intent(in)::s0,rain,demand,capacity
+  type(b2_canopy_interval_result_t),intent(out)::result
+  logical,intent(out)::recovered
   real(real64)::x,p,q,endstore,meanstore,u,y,delta,netfill
   result=b2_canopy_interval_result_t()
+  recovered=.false.
   if(any(.not.ieee_is_finite([s0,rain,demand,capacity])))return
   if(capacity<=0.or.s0<0.or.s0>capacity.or.rain<0)return
   if(.not.ieee_is_finite(s0+rain+abs(demand)))return
@@ -47,7 +55,15 @@ contains
    if(.not.ieee_is_finite(x))return
    call moments(x,p,q)
    endstore=s0*exp(-x)+rain*p
-   if(endstore<=capacity)then
+   if(endstore>capacity.and.rain<=demand)then
+    ! Nonpositive rate at capacity cannot cross it. Cancellation in the
+    ! original equivalent solution may lie one ULP above C and falsely
+    ! enter a crossing division by rain-demand=0. Translate about C;
+    ! both correction terms are nonpositive. This is not a storage clip.
+    endstore=capacity+(s0-capacity)*exp(-x)+(rain-demand)*p
+    meanstore=capacity+(s0-capacity)*p+(rain-demand)*q
+    recovered=.true.
+   else if(endstore<=capacity)then
     meanstore=s0*p+rain*q
    else
     ! First crossing of full storage; thereafter input exceeds wet demand.
@@ -75,6 +91,7 @@ contains
    result%storage_end_mm=endstore
    result%evaporation_mm=result%mean_wet_fraction*demand
    result%overflow_mm=max(0d0,s0+rain-result%evaporation_mm-endstore)
+   if(recovered)result%overflow_mm=0
   endif
   result%wet_vapor_mm=result%evaporation_mm-result%dew_mm
   result%status=B2_CANOPY_OK
@@ -85,13 +102,15 @@ contains
   real(real64),intent(in)::s0,rain,wet_demand,dry_demand,capacity
   type(b2_canopy_interval_result_t),intent(out)::result
   real(real64)::a,b,d,u,initial_rate,cap_rate,store,meanstore,z,p,q,logratio
+  logical::recovered
   result=b2_canopy_interval_result_t()
+  recovered=.false.
   if(any(.not.ieee_is_finite([s0,rain,wet_demand,dry_demand,capacity])))return
   if(capacity<=0.or.s0<0.or.s0>capacity.or.rain<0.or.dry_demand>0)return
   a=rain-dry_demand;b=wet_demand-dry_demand
   if(.not.ieee_is_finite(a).or..not.ieee_is_finite(b))return
   if(b>=0)then
-   call trial_b2_canopy_interval(s0,a,b,capacity,result)
+   call trial_canopy_interval_core(s0,a,b,capacity,result,recovered)
    if(result%status/=B2_CANOPY_OK)return
   else
    d=-b/capacity
@@ -143,5 +162,6 @@ contains
   ! strictly below capacity cannot have hit capacity and overflowed earlier.
   ! Budget-subtraction roundoff is NOT an exported material stream.
   if(result%storage_end_mm<capacity)result%overflow_mm=0
+  if(recovered)result%overflow_mm=0
  end subroutine
 end module
