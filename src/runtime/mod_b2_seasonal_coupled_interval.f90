@@ -19,6 +19,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_phase_canopy
  use mod_b2_canopy_capacity_release
  use mod_b2_canopy_demand_comparison
+ use mod_b2_canopy_dry_material_seed
  use mod_b2_canopy_interval
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
@@ -39,6 +40,7 @@ module mod_b2_seasonal_coupled_interval
  use mod_restricted_soil_temperature,only:evaluate_soil_phase_material
  implicit none
  private
+ integer,parameter::B2_JOINT_NATIVE_HARD_MAX=256,B2_JOINT_POOL_HARD_MAX=512
  type,public::b2_seasonal_numerics_t
   logical::prepared_heat=.true.,cache_heat_origin=.false.
   logical::recover_ground_supply=.true.
@@ -48,6 +50,9 @@ module mod_b2_seasonal_coupled_interval
   logical::damp_root_hydraulics=.false.
   logical::certify_canopy_exchange=.false.
   logical::joint_surface_step=.false.
+  ! Caller-local numerical work limits, including failed native probes.
+  ! Reference defaults remain64/128; these are not physical admission gates.
+  integer::joint_native_max=64,joint_pool_max=128
   logical::joint_dry_onset=.true.
   logical::initial_canopy_guess_available=.false.
   real(real64)::initial_canopy_guess_c=0
@@ -152,6 +157,10 @@ contains
   case('strict')
    status=0
   case('budget')
+   ! One bounded work-policy extension. All160 outer iterations and every
+   ! native material/energy/RAW-root publication tolerance remain unchanged.
+   numerical%joint_native_max=B2_JOINT_NATIVE_HARD_MAX
+   numerical%joint_pool_max=B2_JOINT_POOL_HARD_MAX
    numerical%outer_energy_abs_j=0;numerical%outer_energy_w=1d-4
    numerical%whole_energy_w=1d-3;numerical%node_temperature_c=1d-5;numerical%vapor_interface_mm=1d-8
    numerical%conductivity_relative=1d-6
@@ -213,7 +222,7 @@ contains
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
   logical::root_relaxed,endpoint_ok,wet_interface_ok,exchange_ok
   logical::joint_available
-  real(real64)::joint_next(4),joint_line_alpha
+  real(real64)::joint_next(4),joint_next_dry(2),joint_line_alpha
   real(real64)::root_weight,endpoint_error,exchange_mass,exchange_energy,exchange_root,fresh_water,fresh_external
   result=b2_seasonal_result_t()
   joint_line_alpha=1;line_owner_mode=0
@@ -243,6 +252,10 @@ contains
   if(min(parameters%numerical%whole_energy_abs_j,parameters%numerical%whole_energy_w)<0)return
   if(min(parameters%numerical%node_temperature_c,parameters%numerical%vapor_interface_mm)<=0)return
   if(parameters%numerical%conductivity_relative<=0)return
+  if(parameters%numerical%joint_native_max<1.or. &
+   parameters%numerical%joint_native_max>B2_JOINT_NATIVE_HARD_MAX)return
+  if(parameters%numerical%joint_pool_max<1.or. &
+   parameters%numerical%joint_pool_max>B2_JOINT_POOL_HARD_MAX)return
   if(.not.ieee_is_finite(parameters%numerical%initial_ground_vapor_mm))return
   if(parameters%numerical%initial_ground_vapor_mm<0)return
   if(parameters%numerical%initial_canopy_guess_available)then
@@ -451,8 +464,8 @@ contains
    if(parameters%numerical%joint_surface_step.and.it>=4.and. &
     (max(abs(rg),abs(rc))>outer_limit.or.abs(ew-surface%canopy_potential_vapor_mm)>parameters%numerical%vapor_interface_mm.or. &
      abs(evg-surface%soil_mm)>parameters%numerical%vapor_interface_mm) &
-    .and.result%joint_surface_native_evaluations<64) &
-    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode,joint_line_alpha)
+    .and.result%joint_surface_native_evaluations<parameters%numerical%joint_native_max) &
+    call propose_native_joint(frozen_outer,outer,result,joint_next,joint_available,joint_mode,joint_line_alpha,joint_next_dry)
    nextqc=qc
    if(ar%canopy_capacity_mm>0)then
     effective_rb=ar%rb
@@ -689,6 +702,7 @@ contains
     canopy_coordinate%ice_fraction=0;canopy_coordinate%secant_ready=.false.
     ! These are NEXT numerical demands, never modified CURRENT flux receipts.
     ew=joint_next(3);evg=joint_next(4)
+    dry_liquid=joint_next_dry(1);dry_ice=joint_next_dry(2)
    endif
    if(parameters%numerical%damp_root_hydraulics)then
     call advance_b2_root_fixed_point(guess%pressure_head,water%candidate_state%pressure_head,rooted,old_root, &
@@ -859,7 +873,7 @@ contains
    logical,intent(out)::valid
    valid=.true.
    if(joint_packet_mode(packet)/=2)return
-   if(aggregate%joint_surface_pool_checks>=128)then
+   if(aggregate%joint_surface_pool_checks>=parameters%numerical%joint_pool_max)then
     valid=.false.;return
    endif
    ! Additional native endpoint receipt is local to this numerical probe.
@@ -1047,16 +1061,35 @@ contains
    real(real64),intent(in),optional::vapor_guesses(2)
    logical::valid_pool
    type(b2_seasonal_result_t)::local_summary
+   type(b2_canopy_dry_seed_t)::dry_seed
    real(real64)::g,c,bare_energy
    integer::action
    available_probe=.false.;residual=huge(1d0)
-   if(aggregate%joint_surface_native_evaluations>=64)then
+   if(aggregate%joint_surface_native_evaluations>=parameters%numerical%joint_native_max)then
     aggregate%joint_surface_probe_limit_hits=aggregate%joint_surface_probe_limit_hits+1;return
    endif
    if(any(.not.ieee_is_finite(x)).or.minval(x)<=0)return
-   output=input
    if(present(vapor_guesses))then
     if(any(.not.ieee_is_finite(vapor_guesses)))return
+   endif
+   aggregate%joint_surface_native_evaluations=aggregate%joint_surface_native_evaluations+1
+   output=input
+   if(present(vapor_guesses))then
+    if(input%ar%dew_model==1.and.vapor_guesses(1)/=input%ew)then
+     ! The signed native allocation changes its dry-area mass with EW.
+     ! Repack numerical PRE inputs only; CURRENT receipts remain untouched.
+     call trial_b2_canopy_dry_material_seed(input%ar%storage_mm,input%ar%canopy_phase_precip_mm, &
+      input%ew,vapor_guesses(1),input%dry_demand,input%ar%canopy_capacity_mm, &
+      input%dry_liquid,input%dry_ice,input%dry_c,dry_seed)
+     if(.not.dry_seed%available)then
+      aggregate%joint_surface_branch_rejections=aggregate%joint_surface_branch_rejections+1
+      aggregate%joint_surface_last_branch_reason=29 ! Unidentified/unavailable numerical dry phase.
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_DRY_SEED_REJECTION', &
+       it,aggregate%joint_surface_native_evaluations,dry_seed%status
+      return
+     endif
+     output%dry_liquid=dry_seed%liquid_mm;output%dry_ice=dry_seed%ice_mm
+    endif
     output%ew=vapor_guesses(1);output%evg=vapor_guesses(2)
    endif
    if(input%bare_ground)then
@@ -1067,7 +1100,6 @@ contains
    output%canopy_coordinate%temperature=x(2)
    output%canopy_coordinate%temperature_mode=.true.
    local_summary=b2_seasonal_result_t();local_summary%capacity_release=aggregate%capacity_release
-   aggregate%joint_surface_native_evaluations=aggregate%joint_surface_native_evaluations+1
    call evaluate_native_outer(action,output,local_summary,.false.)
    aggregate%surface_cpu_s=aggregate%surface_cpu_s+local_summary%surface_cpu_s
    aggregate%water_cpu_s=aggregate%water_cpu_s+local_summary%water_cpu_s
@@ -1129,24 +1161,25 @@ contains
    residual(4)=output%surface%soil_mm-x(4)
    available_probe=all(ieee_is_finite(residual))
   end subroutine
-  subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode,line_start)
+  subroutine propose_native_joint(input,used,aggregate,next,available_proposal,coordinate_mode,line_start,next_dry)
    type(b2_outer_packet_t),intent(in)::input,used
    type(b2_seasonal_result_t),intent(inout)::aggregate
    real(real64),intent(out)::next(4)
    logical,intent(out)::available_proposal
    integer,intent(out)::coordinate_mode
    real(real64),intent(inout)::line_start
-   type(b2_outer_packet_t),target::trial,certified_used
+   real(real64),intent(out)::next_dry(2)
+   type(b2_outer_packet_t),target::trial,certified_used,next_input,confirmed
    type(b2_four_coordinate_step_t)::proposal
    real(real64)::x(4),xp(4),r0(4),r(4),j(4,4),delta,alpha,merit,bounds_low(4),bounds_high(4), &
-    coordinate_scale(4),residual_scale(4)
+    coordinate_scale(4),residual_scale(4),confirmed_r(4)
    logical::ok_probe,column_ready,valid_pool
    integer::column,k,key_reason
    ! Experimental joint fixed point: physical temperature coordinates and
    ! SIGNED potential-canopy/ground demands. All four NEXT guesses move on
    ! one native-merit ray. No current inventory, sink or accepted flux is mixed.
    ! The 1e-3 mm coordinate unit is numerical scaling, not a water-mass floor.
-   available_proposal=.false.;next=0;coordinate_mode=0
+   available_proposal=.false.;next=0;next_dry=0;coordinate_mode=0
    if(.not.warm_joint_packet(used))return
    coordinate_mode=joint_packet_mode(used)
    if(input%bare_ground.neqv.used%bare_ground)return
@@ -1169,6 +1202,17 @@ contains
     return
    endif
    aggregate%joint_surface_isolation_checks=aggregate%joint_surface_isolation_checks+1
+   ! Confirm only the NEXT dry interface against CURRENT surface material.
+   ! Other auxiliaries (H, conductivity, node donor) stay in the frozen block.
+   ! A confirmation still consumes the same caller-local native/pool quotas.
+   next_input=input
+   if(used%ar%dew_model==1)then
+    next_input%ew=used%surface%canopy_potential_vapor_mm
+    next_input%dry_demand=min(0d0,used%surface%dry_potential_vapor_mm)
+    next_input%dry_liquid=used%surface%dry_condensate_liquid_mm
+    next_input%dry_ice=used%surface%dry_condensate_ice_mm
+    next_input%dry_c=used%surface%temperature(2)
+   endif
    coordinate_scale=[1d0,1d0, &
     max(1d-3,abs(x(3)),abs(certified_used%surface%canopy_potential_vapor_mm)), &
     max(1d-3,abs(x(4)),abs(certified_used%surface%soil_mm))]
@@ -1216,22 +1260,41 @@ contains
     if(ok_probe)then
      if(same_joint_branch(certified_used,trial,key_reason,parameters%numerical%joint_dry_onset,.true.))then
       if(maxval(abs(r/residual_scale))<(1-1d-4*alpha)*merit)then
+       ! The actually applied NEXT dry seed must itself be natively evaluable
+       ! and merit-improving. No probe result becomes an accepted state.
+       call evaluate_native_four_probe(next_input,xp,aggregate,confirmed,confirmed_r,ok_probe)
+       if(.not.ok_probe)then
+        alpha=alpha/2;cycle
+       endif
+       if(.not.same_joint_branch(certified_used,confirmed,key_reason,parameters%numerical%joint_dry_onset,.true.))then
+        aggregate%joint_surface_branch_rejections=aggregate%joint_surface_branch_rejections+1
+        aggregate%joint_surface_last_branch_reason=key_reason
+        alpha=alpha/2;cycle
+       endif
+       if(maxval(abs(confirmed_r/residual_scale))>=(1-1d-4*alpha)*merit)then
+        aggregate%joint_surface_merit_rejections=aggregate%joint_surface_merit_rejections+1
+        if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_DRY_CONFIRM_MERIT_REJECTION', &
+         it,aggregate%joint_surface_native_evaluations,alpha,xp,r0,confirmed_r
+        alpha=alpha/2;cycle
+       endif
+       r=confirmed_r
        line_start=alpha
+       next_dry=[confirmed%dry_liquid,confirmed%dry_ice]
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
        if(present(diagnostics_unit))then
         if(((certified_used%surface%potential_transpiration_mm>0).neqv. &
-            (trial%surface%potential_transpiration_mm>0)).or. &
-           any((certified_used%sink>0).neqv.(trial%sink>0))) &
+            (confirmed%surface%potential_transpiration_mm>0)).or. &
+           any((certified_used%sink>0).neqv.(confirmed%sink>0))) &
          write(diagnostics_unit,*)'SEASONAL_JOINT_ROOT_SUPPORT_SWITCH',it, &
-          certified_used%surface%potential_transpiration_mm,trial%surface%potential_transpiration_mm, &
-          count(certified_used%sink>0),count(trial%sink>0),r0,r
+          certified_used%surface%potential_transpiration_mm,confirmed%surface%potential_transpiration_mm, &
+          count(certified_used%sink>0),count(confirmed%sink>0),r0,r
        endif
-       if(b2_warm_liquid_dry_onset(certified_used%surface,trial%surface))then
+       if(b2_warm_liquid_dry_onset(certified_used%surface,confirmed%surface))then
         aggregate%joint_surface_dry_onset_proposals=aggregate%joint_surface_dry_onset_proposals+1
         if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_DRY_ONSET',it, &
-         certified_used%surface%dry_condensation_branch,trial%surface%dry_condensation_branch, &
-         trial%surface%temperature(2),trial%surface%temperature(4),r0,r
+         certified_used%surface%dry_condensation_branch,confirmed%surface%dry_condensation_branch, &
+         confirmed%surface%temperature(2),confirmed%surface%temperature(4),r0,r
        endif
        if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FOUR_PROPOSAL',it,x,next,r0,r, &
         aggregate%joint_surface_native_evaluations
