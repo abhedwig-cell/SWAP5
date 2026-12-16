@@ -98,6 +98,7 @@ subroutine operational_b2_apply_trial()
  ! Freeze the same accepted water origin that SoilWater(2) itself records.
  ! This is scratch rollback bookkeeping, not a second water integration.
  call SoilWaterStateVar(1)
+ if(operational_pool%phase%available)call operational_b2_daily_begin()
  if(operational_pending)then
   operational_pending=.false.
   call operational_b2_publish_trial()
@@ -168,6 +169,7 @@ subroutine operational_b2_apply_trial()
   ! declared parameter as unsupported soil physics, never apply a hidden law.
   write(*,*)'OPERATIONAL_B2_RETAINED_SOIL_ICE_IMPEDANCE_NOT_APPLIED',phase_optics(1)
   operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
+  call operational_b2_daily_begin()
   open(newunit=u,file='operational_b2_mode.json',status='new',action='write')
   write(u,'(a)')'{"schema":"OPERATIONAL_B2_MODE_V1",'
   write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
@@ -454,6 +456,7 @@ subroutine operational_b2_finish_material()
  endif
  operational_canopy_base=operational_canopy_candidate%phase%candidate
  sicact=(operational_canopy_base%water%liquid+operational_canopy_base%water%ice)/10
+ call operational_b2_daily_accept()
 end subroutine
 
 subroutine operational_b2_native_water()
@@ -469,4 +472,52 @@ subroutine operational_b2_native_water()
  call system_clock(start)
  call SoilWater(2)
  call observe_operational_ticks(start,3)
+end subroutine
+
+subroutine operational_b2_capacity_change(native_isintc)
+ use iso_fortran_env,only:real64
+ use mod_b2_surface_phase_pool,only:b2_phase_pool_state_t
+ use ieee_arithmetic,only:ieee_is_finite
+ use mod_operational_b2_boundary
+ use mod_operational_b2_capacity_event
+ use mod_operational_b2_snow,only:operational_snow_snapshot_t,operational_snow_flux_t, &
+  observe_operational_snow,commit_operational_snow_material
+ use mod_operational_b2_native_daily,only:capacity_native_daily
+ use variables,only:pond
+ use plant_interface,only:lai,siccap,sicact,siccaploss
+ implicit none
+ real(real64),intent(inout)::native_isintc
+ type(operational_snow_snapshot_t)::snapshot
+ type(operational_snow_flux_t)::flux
+ type(operational_capacity_event_t)::event
+ type(b2_phase_pool_state_t)::old_canopy
+ real(real64)::capacity,release_mm,new_pond,new_sicact,new_isintc,old_pond
+ integer::status
+ if(.not.operational_b2_enabled())return
+ capacity=siccap*10
+ if(lai==0)capacity=0
+ call observe_operational_snow(snapshot,status)
+ if(status/=0)error stop 'operationalB2 capacity ground origin unavailable'
+ old_canopy=operational_canopy_base;old_pond=pond
+ call trial_operational_capacity_event(operational_pool,old_canopy,snapshot%pool,capacity,event)
+ if(.not.event%produced)error stop 'operationalB2 capacity material transaction refused'
+ if(.not.event%changed)then
+  siccaploss=0;return
+ endif
+ release_mm=event%release%liquid_mm+event%release%ice_mm
+ new_pond=pond+event%Pond_add_mm/10
+ new_sicact=(event%release%candidate%water%liquid+event%release%candidate%water%ice)/10
+ new_isintc=native_isintc-release_mm/10
+ ! Every native assignment is preflighted BEFORE the one canonical commit.
+ if(.not.all(ieee_is_finite([release_mm,new_pond,new_sicact,new_isintc,pond,sicact,native_isintc]))) &
+  error stop 'operationalB2 nonfinite capacity publication'
+ if(min(release_mm,new_pond,new_sicact)<0)error stop 'operationalB2 invalid capacity publication'
+ flux%material_in=release_mm;flux%drain_to_soil=event%Pond_add_mm
+ call commit_operational_snow_material(snapshot,event%ground,flux,status)
+ if(status/=0)error stop 'operationalB2 stale capacity material commit'
+ operational_canopy_base=event%release%candidate
+ sicact=new_sicact;pond=new_pond;native_isintc=new_isintc;siccaploss=0
+ ! Structural release is INTERNAL: no rain, evaporation, elapsed time or
+ ! atmosphere is manufactured; original IINTC/CAINTC remain untouched.
+ call capacity_native_daily(old_canopy,snapshot%pool,old_pond,event)
 end subroutine

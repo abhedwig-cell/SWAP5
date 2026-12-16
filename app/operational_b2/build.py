@@ -13,6 +13,7 @@ def main():
  owned.add('mod_operational_b2_canopy_closure.f90')
  owned.add('mod_operational_b2_timing.f90')
  owned.add('profile_callback_patch.py')
+ owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
   f=Path(__file__).with_name(name);shutil.copyfile(f,frozen/name)
