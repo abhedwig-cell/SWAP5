@@ -574,7 +574,7 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry,saturated_regime_retry)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
@@ -584,7 +584,7 @@ contains
   logical,optional,intent(in)::frozen_transfer_jacobian,reduced_search_enabled
   ! Numerical routing control only. False retains the former direct reason9
   ! refusal after the ordinary clear/fog searches; no physical gate changes.
-  logical,optional,intent(in)::clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry
+  logical,optional,intent(in)::clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry,saturated_regime_retry
   real(real64),optional,intent(in)::initial_guess(5)
   integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch
   type(b2_surface_result_t)::base,plus,minus,candidate,retry
@@ -600,7 +600,7 @@ contains
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
-  logical::candidate_range,allow_reduced,enable_clear_retry,enable_dry_retry,enable_opposite_retry
+  logical::candidate_range,allow_reduced,enable_clear_retry,enable_dry_retry,enable_opposite_retry,enable_saturated_retry
   integer::regime_reason
   logical::bare,fixed(5),use_reference,use_frozen,in_hull,plus_same,minus_same,base_dew
   y=b2_surface_result_t()
@@ -612,14 +612,16 @@ contains
   if(present(dry_complementarity_retry))enable_dry_retry=dry_complementarity_retry
   enable_opposite_retry=.true.
   if(present(opposite_dry_branch_retry))enable_opposite_retry=opposite_dry_branch_retry
+  enable_saturated_retry=.true.
+  if(present(saturated_regime_retry))enable_saturated_retry=saturated_regime_retry
   if(present(reference_prescribed_newton))then
    if(reference_prescribed_newton)then
-    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.
+    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.;enable_saturated_retry=.false.
    endif
   endif
   if(present(frozen_transfer_jacobian))then
    if(frozen_transfer_jacobian)then
-    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.
+    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.;enable_saturated_retry=.false.
    endif
   endif
   if(.not.r%experimental_enabled)return
@@ -686,6 +688,21 @@ contains
        y=candidate;y%solver_attempt=7;y%reduced_probe_evaluations=y%reduced_probe_evaluations+retry%reduced_probe_evaluations
        return
       endif
+     endif
+     ! Direct post-convergence sign refusal can bypass failed()'s reduced
+     ! saturated search. Only after every former route has failed, enumerate
+     ! the SAME saturated native graphs exactly as the read-only diagnostic.
+     if(enable_saturated_retry)then
+      do j=1,2
+       if(j==2.and.(r%dew_model/=1.or.r%lai==0))exit
+       call reduced_saturated_air_trial(r,j,y%solver_last_temperature,candidate,diagnostics_unit)
+       if(present(diagnostics_unit))write(diagnostics_unit,*)'SATURATED_REGIME_RETRY_RESULT',j, &
+        candidate%produced,candidate%status,candidate%solver_reason,candidate%temperature,candidate%condensate_air_mm,candidate%residual
+       if(candidate%produced)then
+        y=candidate;y%solver_attempt=8
+        return
+       endif
+      enddo
      endif
     endif
     return

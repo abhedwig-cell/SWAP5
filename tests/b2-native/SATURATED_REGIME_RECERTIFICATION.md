@@ -31,3 +31,20 @@ in O0/O2 controls. Chronological proof still requires a fresh source image from
 original input, without importing a checkpoint from the old image. Existing
 SAME54 diagnostic proof establishes actual same-request root existence, not a
 new source chronological crossing or full-population qualification.
+
+## Focused controls
+
+`python -B tests/b2-native/saturated_regime_run.py OUTPUT --opt O0` (and O2)
+freezes the native dependency closure for an explicitly PARTIAL inactive-Feddes
+fixture. It is not labelled the authentic shrub request. Old false refuses9;
+current produces8 with strict negative dry demand and positive condensate
+1.8393090729e-12mm, maximum full residual3.7895888356e-11W and exact repeat.
+O0/O2 full stdout and every compiled source SHA match exactly.
+
+`python -B tests/b2-native/saturated_regime_positive_run.py OUTPUT --opt O0`
+(and O2) compares all182 native result fields at21 existing sites (caloric2,
+phase11, clear8), old54 versus current default and current versus option-false.
+All three families are word-exact in both optimizations. The entire native
+reducer/full-balance physics tail remains unchanged from54. These controls do
+not replace the authentic SAME54 full-context diagnostic certificate above or
+the required fresh new-source chronological gate.
