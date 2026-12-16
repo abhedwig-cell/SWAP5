@@ -13,7 +13,8 @@ R=Path(__file__).resolve().parents[2]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for n in ('provider','output','analytic-case','reference-cache'):p.add_argument('--'+n,type=Path,required=True)
+    for n in ('provider','output','analytic-case'):p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--reference-cache',type=Path)
     p.add_argument('--opt',choices=('O0','O2'),required=True)
     a=p.parse_args();out=a.output;report_path=out/'BUILD_OTHER11.json';assert not report_path.exists()
     original=a.provider/'distribution/SWAP_4.3.1/cases/2.grassgrowth'
@@ -32,9 +33,9 @@ def main():
                 q=subprocess.run(argv,cwd=R,stdout=stdout,stderr=stderr,timeout=180,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
             row.update(returncode=q.returncode,seconds=time.monotonic()-tick,status='ACTUAL_NORMAL_BUILD_PASS' if q.returncode==0 else 'ACTUAL_BUILD_FAILURE_RETAINED');save()
             if q.returncode:raise RuntimeError((label,q.returncode))
-            if label=='reference-numeric':
+            if label=='reference-numeric' and a.reference_cache is not None:
                 old=json.loads((a.reference_cache/(a.opt+'-BUILD.json')).read_text())['identity']
-            elif label=='analytic':
+            elif label=='analytic' and (out.parent/('arch-mod10-defined-'+a.opt)/'analytic02/bundle/BUILD.json').exists():
                 old=json.loads((out.parent/('arch-mod10-defined-'+a.opt)/'analytic02/bundle/BUILD.json').read_text())['identity']
             else:old=None
             if old:

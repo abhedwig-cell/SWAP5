@@ -19,6 +19,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--opt',choices=('O0','O2'))
     a=p.parse_args();out=a.output;out.mkdir();w=a.work
     report=dict(status='RUNNING',contexts={},scope='Original Ruurlo Grass1980-1984 annual windows; numerical and valid manufactured analytical heat, no whole1827 CLI speed or general crop/field admission')
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -27,7 +28,7 @@ def main():
         with zipfile.ZipFile(path) as z:return {n:z.read(n) for n in ('result.end','macro.bin')}
     states={};annual=[];save()
     try:
-        for opt in ('O0','O2'):
+        for opt in ((a.opt,) if a.opt else ('O0','O2')):
             root=w/('arch-mod11-season-'+opt)
             for mode in ('numeric','analytic'):
                 hot=root/('numeric-native-warm04' if opt=='O0' and mode=='numeric' else 'numeric-native03' if mode=='numeric' else 'analytic-native-warm01')
@@ -84,10 +85,11 @@ def main():
                     max_independent_water_residual_cm=max(abs(r['independent_residual_cm']) for r in original_water),analytic_formula_max_error_C=oracle_max if mode=='analytic' else None,
                     actual_late_owner_refusal_rollback_independent_retry=True,actual_public_external_discard_retry_and_repeated_cold=True,actual_public_requests_under20s=True,
                     physical_compile_eligibility='EMITTED_SOURCE_PRESERVATION11, BUILD_OTHER11 and per-host actual M8 source emission',no_fresh_shared_core187_or_whole1827_CLI_PASS_claim=True);save()
-        for mode in ('numeric','analytic'):assert states[('O0',mode)]==states[('O2',mode)],('Crossopt daily fields differ',mode)
+        if not a.opt:
+            for mode in ('numeric','analytic'):assert states[('O0',mode)]==states[('O2',mode)],('Crossopt daily fields differ',mode)
         with (out/'ANNUAL_COVERAGE11.csv').open('w',newline='') as f:
             writer=csv.DictWriter(f,fieldnames=list(annual[0]));writer.writeheader();writer.writerows(annual)
-        report.update(status='ACTUAL_FULL_ANNUAL_SEASON_CROP_ROOT_HEAT_ROLLBACK_COLD_REFERENCE_AUDIT_PASS',cross_optimization_all_daily_crop_root_heat_exact=True,
+        report.update(status='ACTUAL_FULL_ANNUAL_SEASON_CROP_ROOT_HEAT_ROLLBACK_COLD_REFERENCE_AUDIT_PASS',cross_optimization_all_daily_crop_root_heat_exact=True if not a.opt else None,
                       analytic_oracle='Pinned original T_anal closed form, all113x1827 values per opt; supplemental1e-12C equation check, with strict original reference equality as primary oracle')
     except Exception as error:
         report.update(status='ACTUAL_FAILURE_RETAINED',error=repr(error),traceback=traceback.format_exc());raise

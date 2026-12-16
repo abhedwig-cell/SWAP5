@@ -34,6 +34,8 @@ def requires_native(changed, old_workflow, new_workflow):
 
 
 def main():
+    from verify_scope import require_commit
+    require_commit(QUALIFIED)
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=R)
 
