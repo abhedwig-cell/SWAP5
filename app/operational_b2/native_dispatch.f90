@@ -440,6 +440,7 @@ subroutine operational_b2_finish_material()
   operational_result%energy_residual,operational_result%residual(5)
  close(u)
  operational_trial_ready=.false.
+ operational_surface_hint=operational_result
  operational_canopy_base=operational_canopy_candidate%phase%candidate
  sicact=(operational_canopy_base%water%liquid+operational_canopy_base%water%ice)/10
 end subroutine

@@ -13,10 +13,11 @@ module mod_operational_b2_boundary
  private
  public::operational_b2_enabled,operational_result,operational_trial_ready,operational_trials
  public::operational_request,operational_pending,operational_correctors,operational_clock
- public::operational_dt,operational_snow_albedo
+ public::operational_dt,operational_snow_albedo,operational_surface_hint
  public::root_query_head,root_query_theta,evaluate_operational_boundary
  public::operational_pool,operational_canopy_base,operational_canopy_candidate,operational_precipitation
  public::operational_ground_snapshot,operational_ground_candidate,operational_ground_information,operational_drain
+ type(b2_surface_result_t),save::operational_surface_hint
  type(b2_surface_result_t),save::operational_result
  logical,save::operational_trial_ready=.false.
  integer,save::operational_trials=0
@@ -52,10 +53,18 @@ contains
   ! native Snow2 switch or a temperature-based inferred phase.
   if(operational_ground_snapshot%pool%snow_ice>0)current%ground_albedo=operational_snow_albedo
   call system_clock(start)
-  call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
-   operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
-   input_forcing=operational_precipitation,information=operational_ground_information)
-  call observe_operational_ticks(start,2)
+  if(operational_surface_hint%produced)then
+   ! Numerical coordinates from a DISTINCT last ACCEPTED result only. Native
+   ! operators, physical bases, sources and every certificate remain CURRENT.
+   call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
+    operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
+    input_forcing=operational_precipitation,information=operational_ground_information,previous_surface=operational_surface_hint)
+  else
+   call trial_operational_ground_one_newton(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
+    operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
+    input_forcing=operational_precipitation,information=operational_ground_information)
+  endif
+  call observe_operational_ticks(start,2,available)
   operational_trials=operational_trials+1
  end subroutine
  logical function operational_b2_enabled()result(enabled)
