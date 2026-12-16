@@ -35,6 +35,7 @@ def protect(tool,task,paths):
 
 def prepare(a):
  require(not a.out.exists(),'new protected output/control root required')
+ require(1<=a.workers<=6,'one to six native control workers required')
  marker=json.loads(a.gate.read_text());build_dir=Path(marker['build']);build_path=build_dir/'BUILD_OPERATIONAL.json'
  b=json.loads(build_path.read_text())
  require(marker['schema']=='OPERATIONAL_B2_HEALTHY_PREFIX_V1' and marker['status']=='PASS' and
@@ -101,9 +102,10 @@ def prepare(a):
  shutil.copyfile(Path(__file__),worker/Path(__file__).name)
  shutil.copyfile(schema_path,a.out/'DAILY_SCHEMA.json')
  config=dict(schema='OPERATIONAL_SIX_CONTROLS_V1',scope='SIX_PFT_FIVE_AOI_VALIDATION_NOT_FULL8479_OR_PHYSICS_GO',
-  status='PREPARED_RELEASE_GATE_VERIFIED_NO_MODEL_STARTED',workers=5,native_timeout_seconds=3600,
+  status='PREPARED_RELEASE_GATE_VERIFIED_NO_MODEL_STARTED',workers=a.workers,native_timeout_seconds=3600,
+  terminal_failure_trace=a.failure_trace,
   root=str(a.out.resolve()),release=pin(a.gate),build=pin(build_path),source_verification=pin(vpath),
-  source_ref=marker['source_ref'],original_native_source_ref=b['source_ref'],operational_source=pin(source_pin),
+  source_ref=marker['source_ref'],original_native_source_ref=b.get('original_native_source_ref',b['source_ref']),operational_source=pin(source_pin),
   executable=pin(b['executable']),compiler=pin(b['compiler']),
   schema_pin=pin(a.out/'DAILY_SCHEMA.json'),daily_source=pin(daily),original_inventory=pin(a.inventory),master_population=pin(a.master),
   reference_build=pin(a.reference_build),reference_executable=pin(a.reference_exe),
@@ -136,6 +138,7 @@ def run(config_path):
   require(sha(exe)==exe_sha,'executable changed before process')
   env=dict(os.environ);env.update(SWAP_OPERATIONAL_B2='1' if mode=='ON' else '0',PYTHONDONTWRITEBYTECODE='1')
   for name in ['SWAP_OPERATIONAL_TRACE','SWAP_OPERATIONAL_FAILURE_TRACE']:env.pop(name,None)
+  if mode=='ON' and c.get('terminal_failure_trace',False):env['SWAP_OPERATIONAL_FAILURE_TRACE']='1'
   env['PATH']='C:/msys64/ucrt64/bin'+os.pathsep+env['PATH'];start=time.monotonic()
   receipt=dict(cell_id=case['cell_id'],mode=mode,executable_sha256=exe_sha,config_sha256=sha(config_path),
    source_ref=c['source_ref'] if mode!='REFERENCE_FIXED' else 'ORIGINAL_216_MFP_ENDPOINT_ONLY',status='RUNNING')
@@ -184,6 +187,8 @@ if __name__=='__main__':
  for name in ['gate','sym','originals','baselines','master','inventory','reference-build','reference-exe','out','storage-tool']:
   q.add_argument('--'+name,type=Path,required=True)
  q.add_argument('--task',required=True)
+ q.add_argument('--workers',type=int,default=5)
+ q.add_argument('--failure-trace',action='store_true',help='Collect unadmitted terminal diagnostics on genuine ON refusal')
  r=sub.add_parser('run');r.add_argument('config',type=Path)
  a=p.parse_args();result=prepare(a) if a.command=='prepare' else run(a.config)
  print(json.dumps({k:v for k,v in result.items() if k in ['status','scope','completed_controls','model_processes_started']},indent=2))
