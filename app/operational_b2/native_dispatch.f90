@@ -194,9 +194,10 @@ subroutine operational_b2_apply_trial()
  r%operational_root_query=>operational_native_root_query
  operational_request=r
  call evaluate_operational_boundary(r,operational_result,available)
- if(.not.operational_result%produced)then
+ if(.not.available)then
   write(*,*)'OPERATIONAL_B2_BOUNDARY_REFUSAL',clock,operational_result%status, &
-   operational_result%solver_reason,operational_result%solver_last_temperature
+   operational_result%solver_reason,operational_result%solver_last_temperature, &
+   operational_ground_information%status,operational_ground_information%energy_residual_j_m2
   error stop 'operationalB2 native local boundary unavailable'
  endif
  operational_trial_ready=.true.

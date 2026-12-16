@@ -1,5 +1,5 @@
 """Frozen opt-in integration build; original archive/reference are never edited."""
-import argparse,hashlib,json,os,re,shutil,subprocess,sys
+import argparse,hashlib,io,json,os,re,shutil,subprocess,sys,zipfile
 from pathlib import Path
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
@@ -15,6 +15,15 @@ def main():
  providers={}
  for f in (repo/'src').rglob('*.f90'):
   for module in re.findall(r'^\s*module\s+(?!procedure\b)(\w+)',f.read_text(errors='replace'),re.I|re.M):providers[module.lower()]=f
+ native_providers={}
+ for name in ['SWAP.ZIP','TTUTIL.ZIP']:
+  data=subprocess.check_output(['git','show','d56aaaaf513f9dc060477ff4697043370e2e30f0:reference/swap-4.3.1/source-archives/'+name],cwd=repo)
+  with zipfile.ZipFile(io.BytesIO(data)) as archive:
+   for member in archive.namelist():
+    if not member.lower().endswith(('.f90','.for')):continue
+    for module in re.findall(r'^\s*module\s+(?!procedure\b)(\w+)',archive.read(member).decode('latin1'),re.I|re.M):
+     native_providers[module.lower()]=name+'/'+member
+ providers={k:v for k,v in providers.items() if k not in native_providers}
  selected={};pending=['mod_b2_shared_surface_energy']
  for f in frozen.glob('*.f90'):
   pending.extend(x.lower() for x in re.findall(r'^\s*use\s+(\w+)',f.read_text(errors='replace'),re.I|re.M))
@@ -26,6 +35,7 @@ def main():
  b2=root/'b2_sources';b2.mkdir(exist_ok=True)
  for f in set(selected.values()):shutil.copyfile(f,b2/f.name)
  identity={'scope':'DEVELOPMENTAL_OPERATIONAL_B2_NO_FULL_CALORIC_QUALIFICATION','git_source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip(),
+  'native_module_priority':native_providers,
   'operational_sha256':{f.name:sha(f) for f in frozen.iterdir()},'b2_source_sha256':{f.name:sha(f) for f in b2.iterdir()}}
  (root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
  template=(a.sym/'workflows/swap-wofost/legacy/operational_windows_build.py').read_text()
@@ -40,6 +50,11 @@ def main():
   'import argparse, hashlib, io, json, os, re, subprocess, time, zipfile, sys')
  template=template.replace("for folder in [root/'ttutil/TTUTIL',root/'source/SWAP']:",
   "for folder in [root/'ttutil/TTUTIL',root/'source/SWAP',root/'b2_sources',root/'operational_sources']:")
+ template=template.replace("        run([str(a.compiler),*objects,'-o',str(exe)])",
+  "        response=root/'link_objects.rsp'\n"
+  "        response.write_text('\\n'.join(chr(34)+Path(o).as_posix()+chr(34) for o in objects)+'\\n')\n"
+  "        receipt['link_response_sha256']=sha(response.read_bytes())\n"
+  "        run([str(a.compiler),'@'+str(response),'-o',str(exe)])")
  driver=root/'frozen_build_driver.py';driver.write_text(template)
  identity['driver_sha256']=sha(driver);(root/'OPERATIONAL_SOURCE.json').write_text(json.dumps(identity,indent=2))
  cp=subprocess.run([sys.executable,'-B',str(driver),str(root),'--swap-repo',str(repo)])
