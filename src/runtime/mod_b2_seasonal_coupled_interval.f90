@@ -751,6 +751,10 @@ contains
    if(.not.warm_joint_packet(a).or..not.warm_joint_packet(b))return
    if(a%surface%dry_condensation_branch/=b%surface%dry_condensation_branch)return
    if(a%surface%air_condensation_branch/=b%surface%air_condensation_branch)return
+   if((a%surface%condensate_air_liquid_mm>0).neqv.(b%surface%condensate_air_liquid_mm>0))return
+   if((a%surface%condensate_air_ice_mm>0).neqv.(b%surface%condensate_air_ice_mm>0))return
+   if((a%surface%dry_condensate_liquid_mm>0).neqv.(b%surface%dry_condensate_liquid_mm>0))return
+   if((a%surface%dry_condensate_ice_mm>0).neqv.(b%surface%dry_condensate_ice_mm>0))return
    if((a%surface%soil_mm>0).neqv.(b%surface%soil_mm>0))return
    if((a%surface%soil_mm<0).neqv.(b%surface%soil_mm<0))return
    if((a%surface%soil_mm>=a%ar%ground_vapor_capacity_mm).neqv. &

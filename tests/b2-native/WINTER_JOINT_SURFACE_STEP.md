@@ -145,3 +145,11 @@ level. Receipts joint_surface_1797390308764257000.json /
 _1797390413263395800.json and outer_extraction_1797390227143828700.json /
 _1797390448929636700.json retain commands, full outputs and actual bytehashes.
 This mechanism proof does not establish completion of authentic May17.
+
+Pre-GO self/independent review adds explicit positivity-class keys for actual
+dry-leaf and airborne condensate liquid/ice, including mixed0C material.
+Warm skin and wet-canopy temperatures alone do not constrain node/dry-leaf
+phase. This is a fail-closed proposal eligibility check; no native phase is
+forced and no physical admission gate changes. The36e warm control is not
+evidence of an atmospheric/dry mixed-phase crossing. Final paired revalidation
+must use the hardened source identity before runtime integration.
