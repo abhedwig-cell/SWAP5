@@ -35,8 +35,11 @@ def apply(path,owned_root):
     path=Path(path);owned_root=Path(owned_root)
     if path.is_symlink() or path.is_junction() or owned_root.is_symlink() or owned_root.is_junction():
         raise ValueError('Linked source/root refused')
-    path=path.resolve();owned_root=owned_root.resolve();repo=Path(__file__).resolve().parents[2]
-    if path.name!='RWU_micro.f90' or owned_root not in path.parents or repo in path.parents:
+    path=path.resolve();owned_root=owned_root.resolve()
+    # This generator is frozen into external build images. Its own location
+    # cannot identify the repository; inspect the target's actual ancestors.
+    in_git_worktree=any((ancestor/'.git').exists() for ancestor in path.parents)
+    if path.name!='RWU_micro.f90' or owned_root not in path.parents or in_git_worktree:
         raise ValueError('Expected owned external original RWU_micro copy')
     if path.stat().st_nlink!=1:raise ValueError('Hardlinked scientific source refused')
     raw=path.read_bytes();result=patch_bytes(raw);path.write_bytes(result)
