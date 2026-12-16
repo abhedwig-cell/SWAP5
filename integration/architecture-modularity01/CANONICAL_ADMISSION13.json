@@ -1,5 +1,5 @@
 {
-  "status": "MERGED_POSTMERGE_ANNUAL_EMISSION_GUARD_BLOCKER_IDENTIFIED",
+  "status": "EMISSION_GUARD_REPAIR_CANDIDATE_ALL_OWNING_GATES_PASS",
   "base": "294fa484ca21173b79f259289604343f13840763",
   "independent_scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
   "independent_scientific_run": 49818156429,
@@ -38,5 +38,13 @@
     "actual_failure": "verify_season_emission11.py asserts changed==[daily_host] after successful literal generated/compiler/donor mapping. Actual normalized13 adapter additions make that old path-list assertion stale.",
     "numeric_actual_physical_controls": "All numeric1827-day, original warm reference, annual cold, late owner and external rollback controls before emission PASS on both O0/O2. Analytic progression blocked, not claimed PASS.",
     "required_fix": "Retain failures, narrowly reconcile exact inverse-guarded normalized13 production paths while preserving all literal emission comparisons. Controlled fix admission and actual annual O0/O2 owning gate."
-  }
+  },
+  "repair_PR": 2130,
+  "repair_candidate": "823b0d70a8db52b60b9f51632ada8730632c0762",
+  "repair_actual_annual_run": 49835590309,
+  "repair_actual_RC1_run": 49835789852,
+  "repair_reviews": 0,
+  "repair_unresolved_threads": 0,
+  "repair_scope": "Only exact emission eligibility and focused source-control helpers/docs; every production/math/native input/recipe byte unchanged.",
+  "old_failure_preserved": "CI_M13_ANNUAL_FAILED_RECEIPT.json, CI_M13_AGGREGATE_TERMINAL_RECEIPT.json"
 }

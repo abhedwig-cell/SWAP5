@@ -22,12 +22,13 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
-    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127,2128,2129))
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127,2128,2129,2130))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
     p.add_argument('--inherit-season11',action='store_true',help='Reuse actual terminal seasonal actors only under literal declared execution closure')
-    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09','codex/architecture-private-process10','codex/architecture-crop-heat-seasons11','codex/architecture-active-macro-seasons12','codex/architecture-normalized-macro-seasons13'),default='codex/architecture-closure02')
+    p.add_argument('--branch',choices=('codex/architecture-closure02','codex/architecture-candidate-receipt04','codex/architecture-public-interface05','codex/architecture-private-owner06','codex/architecture-public-boundaries07','codex/architecture-free-drainage09','codex/architecture-private-process10','codex/architecture-crop-heat-seasons11','codex/architecture-active-macro-seasons12','codex/architecture-normalized-macro-seasons13','codex/architecture-normalized-emission-preservation13'),default='codex/architecture-closure02')
     p.add_argument('--owned-open-pr',type=int)
+    p.add_argument('--inherit-emission-native13',action='store_true')
     a = p.parse_args()
     assert len(a.head) == 40 and all(c in '0123456789abcdef' for c in a.head)
     assert a.name.replace('_', '').isalnum()
@@ -46,7 +47,10 @@ def main():
 
     branch = a.branch
     if a.owned_open_pr is not None:
-        if branch=='codex/architecture-normalized-macro-seasons13':
+        if branch=='codex/architecture-normalized-emission-preservation13':
+            assert a.owned_open_pr==2130 and a.head=='823b0d70a8db52b60b9f51632ada8730632c0762'
+            assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
+        elif branch=='codex/architecture-normalized-macro-seasons13':
             assert subprocess.check_output(['git','rev-parse','refs/heads/'+branch],cwd=R).decode().strip()==a.head
             subprocess.run(['git','merge-base','--is-ancestor','294fa484ca21173b79f259289604343f13840763',a.head],cwd=R,check=True)
         elif branch=='codex/architecture-active-macro-seasons12':
@@ -70,7 +74,7 @@ def main():
         assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
-        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11',2128:'codex/architecture-active-macro-seasons12',2129:'codex/architecture-normalized-macro-seasons13'}[a.owned_pr]
+        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11',2128:'codex/architecture-active-macro-seasons12',2129:'codex/architecture-normalized-macro-seasons13',2130:'codex/architecture-normalized-emission-preservation13'}[a.owned_pr]
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6',
@@ -78,7 +82,7 @@ def main():
                     2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea',
                     2123:'8ea879ac00336aa86c0a974bfa110f652af7e56d',
                     2124:'1a94ddcd717dc0897b22ee0ebe3581fecfa55955',
-                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11',2128:'7b72249fbe555ad31216d24123166cd4d71791c8',2129:'5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a'}[a.owned_pr]
+                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11',2128:'7b72249fbe555ad31216d24123166cd4d71791c8',2129:'5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a',2130:'823b0d70a8db52b60b9f51632ada8730632c0762'}[a.owned_pr]
         assert ownership['merged'] and ownership['merge_commit_sha']==a.head
         assert ownership['base']['ref']=='integration/f-ci-canonical'
         assert ownership['head']['ref']==branch and ownership['head']['sha']==expected
@@ -92,6 +96,30 @@ def main():
     if a.event=='push':
         assert ownership is not None and a.aggregate_pr is None
     inherited = set()
+    if a.inherit_emission_native13:
+        assert a.owned_open_pr==2130 or a.owned_pr==2130
+        candidate='823b0d70a8db52b60b9f51632ada8730632c0762'
+        actual_native='5fd43d2106bd5dd8c5b1d67088d10f2fc2f2ac8a'
+        changed=subprocess.check_output(['git','diff','--name-only',actual_native,candidate],cwd=R,text=True).splitlines()
+        assert changed==['integration/architecture-modularity01/EMISSION_SCOPE_SUCCESSOR13.md','integration/architecture-modularity01/test_season_emission_scope13.py','integration/architecture-modularity01/verify_season_emission11.py']
+        proof=json.loads((P/'CI13_CANDIDATE_NATIVE_RECEIPT.json').read_text())
+        assert proof['head']==actual_native and proof['run']==49832543106 and proof['full_run_terminal_success']
+        natives=[x for x in proof['artifacts'] if x['descriptor']['name'] in ('arch-mod01-O0','arch-mod01-O2')]
+        assert len(natives)==2
+        for artifact in natives:
+            assert next(v for n,v in artifact['reports'].items() if n.endswith('REPORT.json'))['status']=='ALL_PASS'
+            assert next(v for n,v in artifact['reports'].items() if n.endswith('NATIVE_CHECKS.json'))['status']=='PASS'
+        inherited.add('ARCH-MOD01 explicit hydraulic isolation')
+        if ownership is not None:
+            tree=lambda ref:subprocess.check_output(['git','rev-parse',ref+'^{tree}'],cwd=R)
+            assert tree(a.head)==tree(candidate)
+            annual=json.loads((P/'CI13_EMISSION_ANNUAL_RECEIPT.json').read_text())
+            assert annual['head']==candidate and annual['full_run_terminal_success']
+            assert len(annual['artifacts'])==2
+            for artifact in annual['artifacts']:
+                assert artifact['descriptor']['name'] in ('arch-mod11-O0','arch-mod11-O2')
+                assert next(v for n,v in artifact['reports'].items() if n=='season11/REPORT.json')['status']=='ACTUAL_FULL_SEASON_PLATFORM_QUALIFICATION_PASS'
+            inherited.add('ARCH-MOD11 complete annual crop and heat seasons')
     if a.inherit_qualified_tree and a.owned_pr==2129:
         assert ownership is not None
         def same_tree(ref):
@@ -224,8 +252,13 @@ def main():
               'inherited_identical_tree_native_workflows':sorted(inherited-{'ARCH-MOD11 complete annual crop and heat seasons'}),
               'inherited_literal_season_execution_workflows':['ARCH-MOD11 complete annual crop and heat seasons'] if a.inherit_season11 else [],
               'inherited_native_fresh_PASS_claim':False,
+              'inherited_emission_annual_identical_tree':bool(a.inherit_emission_native13 and ownership is not None),
               'selected_workflow_names': sorted(SELECTED), 'runs': []}
     path = P / (a.name + '.json')
+    # Roles at one fully verified owned head are independent. Retain the
+    # complete original pre-cancellation journal before bounded parallel API
+    # mutations; serialize all receipt writes on this main thread.
+    pending=[]
     for run in runs:
         assert run['head_sha'] == a.head and run['event'] == a.event
         assert run['head_branch'] == branch
@@ -238,24 +271,29 @@ def main():
                  'conclusion': run['conclusion'], 'selected': selected, 'run_attempt': run['run_attempt']}
         result['runs'].append(entry)
         if not selected and run['status'] != 'completed':
-            _, jobs = request('actions/runs/' + str(run['id']) + '/jobs?per_page=100')
-            entry['actual_jobs_before_cancellation'] = jobs
-            entry['original_run_before_cancellation'] = run
-            path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-            try:
-                status, _ = request('actions/runs/' + str(run['id']) + '/cancel', 'POST')
-                entry['cancellation_response'] = status
-            except urllib.error.HTTPError as error:
-                if error.code not in (409,502,503,504):
-                    raise
-                entry['cancellation_response'] = error.code
-                if error.code != 409:
-                    # Preserve the unconfirmed upstream failure and continue
-                    # selecting this exact owned head's remaining campaigns.
-                    # A later bounded pass reconciles the actual terminal role.
-                    entry['cancellation_confirmed'] = False
-                    entry['upstream_error_body'] = error.read().decode(errors='replace')
-        path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+            entry['original_run_before_cancellation']=run
+            pending.append(entry)
+    from concurrent.futures import ThreadPoolExecutor
+    def original_jobs(entry):
+        _, jobs=request('actions/runs/'+str(entry['id'])+'/jobs?per_page=100')
+        return jobs
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for entry,jobs in zip(pending,pool.map(original_jobs,pending)):
+            entry['actual_jobs_before_cancellation']=jobs
+            entry['cancellation_confirmed']=False
+    path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    def cancel(entry):
+        try:
+            status,_=request('actions/runs/'+str(entry['id'])+'/cancel','POST')
+            return {'cancellation_response':status}
+        except urllib.error.HTTPError as error:
+            if error.code not in (409,502,503,504):raise
+            return {'cancellation_response':error.code,'cancellation_confirmed':False,
+                    'upstream_error_body':error.read().decode(errors='replace')}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for entry,receipt in zip(pending,pool.map(cancel,pending)):
+            entry.update(receipt)
+            path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'runs_seen': len(result['runs']), 'selected': [x for x in result['runs'] if x['selected']],
                       'unselected_counts_are_not_zero_execution_claims': True}))
 
