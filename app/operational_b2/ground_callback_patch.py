@@ -415,11 +415,13 @@ COUPLED_WRAPPER = '''
   type(operational_ground_closure_info_t),optional,intent(out)::information
   type(b2_surface_result_t),optional,intent(in)::previous_surface
   type(b2_phase_pool_forcing_t)::incoming,caught,zero
-  type(b2_surface_request_t)::request
-  type(b2_surface_result_t)::surface,certificate
-  type(operational_ground_closure_info_t)::info
+  type(b2_surface_request_t)::request,scalar_request
+  type(b2_surface_result_t)::surface,certificate,scalar_seed
+  type(b2_phase_pool_result_t)::scalar_ground
+  type(b2_phase_canopy_result_t)::scalar_canopy
+  type(operational_ground_closure_info_t)::info,scalar_info
   type(operational_canopy_closure_info_t)::wet_info
-  real(real64)::coordinate,t,chi,hc,mass_error,energy_error,ground_error,ground_energy,tolerance,wet_q
+  real(real64)::coordinate,t,chi,hc,mass_error,energy_error,ground_error,ground_energy,tolerance,wet_q,scalar_drain
   integer::status
   logical::ok
   y=b2_surface_result_t();ground=b2_phase_pool_result_t();canopy=b2_phase_canopy_result_t()
@@ -473,6 +475,22 @@ COUPLED_WRAPPER = '''
    ! Caller-owned numerical coordinates only. The public helper rebuilds all
    ! operators and retains the original complete native fallback on failure.
    call trial_b2_shared_surface_from_previous(request,previous_surface,surface,diagnostics_unit=6)
+  endif
+  if(.not.surface%produced.and.ground_base%water%liquid==0.and.ground_base%water%ice==0.and. &
+   ground_base%snow_ice==0.and.incoming%snow==0.and.incoming%material_ice_in==0.and. &
+   canopy_base%water%ice==0.and.canopy_base%water%temperature>0.and.r%air_c>0)then
+   ! Bounded warm/empty-ground reference SEARCH only. Its physical objects
+   ! NEVER become this trial's outputs. The current callback graph must solve
+   ! afresh and pass its own complete phase/gross-channel certificate below.
+   scalar_request=r
+   if(allocated(scalar_request%operational_wet_context))deallocate(scalar_request%operational_wet_context)
+   if(allocated(scalar_request%operational_ground_context))deallocate(scalar_request%operational_ground_context)
+   call trial_operational_ground_closure(p,ground_base,canopy_base,scalar_request,scalar_seed,scalar_ground, &
+    scalar_canopy,scalar_drain,ok,incoming,scalar_info)
+   write(6,*)'OPERATIONAL_SCALAR_SEED available status evaluations physical_T node_q; CURRENT callback recertification required'
+   write(6,*)ok,scalar_info%status,scalar_info%evaluations,scalar_seed%temperature,scalar_seed%node_q
+   if(ok.and.scalar_seed%produced) &
+    call trial_b2_shared_surface_from_previous(request,scalar_seed,surface,diagnostics_unit=6)
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then

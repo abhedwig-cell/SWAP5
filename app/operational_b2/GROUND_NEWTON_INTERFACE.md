@@ -13,6 +13,13 @@ enumeration on any failed hint. Ordinary successful results are untouched.
 The caller must keep a separate result object; no input/output
 alias is permitted. Without the argument the original route is unchanged.
 Both phase contexts are immutable per call.
+If the ordinary and optional previous-point searches fail, a warm-liquid
+canopy over exactly empty ground may use the retained bounded scalar reference
+as a search for a numerical seed. Its stocks, fluxes, forcing, carry and phase
+receipts are never returned. The current callback graph is solved again from
+that hint and must satisfy the same composed actual-phase certificate. This is
+not a claim that scalar and callback ground handling agree for other classes;
+nonempty or incoming-ice ground remains outside this recovery scope.
 Each residual evaluates current native canopy allocation/PW31 first, then the
 native ground map with actual throughfall, before moisture/enthalpy balances.
 Temperature or native specific-enthalpy coordinates are decoded before all
