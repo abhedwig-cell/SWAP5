@@ -33,6 +33,36 @@ must reconcile requests=nativeevaluations+exacthits and show final certificates
 fresh. Keep actual application image/C1 guards unchanged. No model speed claim
 follows from component counts; actual paired timing needs its own bounded test.
 
-Implementation/proof pending at this contract commit. The live139 profile that
+Implementation/proof was pending at the initial contract commit2b1cbae624f. The live139 profile that
 motivated it measured34 lookup PCs, not table builds, and26 De Willigen residual
 PCs; no DLL caller attribution was measured.
+
+## Native proof update
+
+Production implementation was frozen at66ebb8e33d7 before comparison, following
+the retained one-last-key controlf5e2db1996f. General API optional
+`cache_matric_lookups` defaults OFF; optional `micro_lookup_diagnostics_t` counts
+setup evaluations, Newton requests/native evaluations/exact hits and fresh
+certificate evaluations. Only a present, already validated B2 root environment
+opts in. No app, runtime or shared-surface implementation changed.
+
+Twenty controlled native cases at both O0/O2 passed preimage/default and same-
+executable reference/memo physical-word/status equality, plus cross-opt equality.
+They include precise/ordinary demand, original small-demand metadata/cutoff,
+zero/nearzero oxygen, dry and subnormal heads, changed tables/node/head-by-ULP,
+unready table, NaN and source iteration refusal. Lookup accounting reconciles;
+all final independent certificate counts remain exact. The dry-head case's
+historical label contains "cold" but has no temperature input and is not a
+coupled winter-refusal proof.
+
+Normal controlled Newton requests110 = native81 + exacthits29; precise278 =
+207+71. Setup2 and final fresh2 calls remain in both paths. Nearzero oxygen's
+1000 hits is a NO_CONVERGENCE control, not a production speed result.
+
+Frozen71-source composition testab74ba16a3b passed both opts: all14 old public
+words at three demands are reference/prepared and cross-opt exact. Stale
+H/theta/T/root/material/config guards, original MICRO SWFROST1 unsupported cold
+guard, macro-frost and bare guards remain. This is native component proof, not
+an actual trajectory, cold160 coupled replay or whole-model timing claim.
+Source/image/C1 admission remains unchanged; existing model runs were untouched.
+Full build/raw evidence is retained by SYMPHONICA's native-micro-lookup-memo proof.
