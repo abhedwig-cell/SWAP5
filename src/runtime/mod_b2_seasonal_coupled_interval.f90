@@ -1080,8 +1080,8 @@ contains
    type(b2_outer_packet_t),target::trial,certified_used
    type(b2_two_coordinate_step_t)::proposal
    real(real64)::x(2),xp(2),r0(2),r(2),j(2,2),delta,alpha,merit,bounds_low(2),bounds_high(2)
-   logical::ok_probe,column_ready,valid_pool
-   integer::column,k,key_reason
+   logical::ok_probe,column_ready,columns_ready,valid_pool
+   integer::column,k,key_reason,fd_pass
    available_proposal=.false.;next=0;coordinate_mode=0
    if(.not.warm_joint_packet(used))return
    coordinate_mode=joint_packet_mode(used)
@@ -1107,8 +1107,23 @@ contains
    aggregate%joint_surface_isolation_checks=aggregate%joint_surface_isolation_checks+1
    merit=maxval(abs(r0));if(merit<=outer_limit)return
    bounds_low=0;bounds_high=min(parameters%pool%phase%tmax,used%ar%phase_temperature_bounds_c(2))
+   ! Preserve the original FD/line pass. Only its unavailable-column or
+   ! unsuccessful-line path may retry with a local FD scale, using exactly
+   ! the same immutable input, baseline x/r0 and shared remaining budgets.
+   do fd_pass=1,2
+   if(fd_pass==2)then
+    if(aggregate%joint_surface_native_evaluations>=64)return
+    if(coordinate_mode==2.and.aggregate%joint_surface_pool_checks>=128)return
+    if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FD_REFINEMENT', &
+     it,aggregate%joint_surface_native_evaluations,x,r0
+   endif
+   columns_ready=.true.
    do column=1,2
     column_ready=.false.;delta=1d-3*max(1d0,abs(x(column)))
+    if(fd_pass==2)then
+     delta=delta*1d-3
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_FD_REFINEMENT_STEP',it,column,delta
+    endif
     do k=1,6
      xp=x;xp(column)=x(column)+delta
      if(xp(column)>bounds_low(column).and.xp(column)<bounds_high(column))then
@@ -1130,8 +1145,11 @@ contains
      endif
     enddo
     aggregate%joint_surface_last_reason=2
-    if(.not.column_ready)return
+    if(.not.column_ready)then
+     columns_ready=.false.;exit
+    endif
    enddo
+   if(.not.columns_ready)cycle
    call trial_b2_two_coordinate_step(x,r0,j,[1d0,1d0],[outer_limit,outer_limit],bounds_low,bounds_high,2d0,proposal)
    aggregate%joint_surface_last_reason=3
    if(.not.proposal%available)return
@@ -1176,6 +1194,7 @@ contains
     alpha=alpha/2
    enddo
    aggregate%joint_surface_last_reason=4
+   enddo
   end subroutine
   subroutine evaluate_native_outer(action,packet,summary,log_trial)
    integer,intent(out)::action
