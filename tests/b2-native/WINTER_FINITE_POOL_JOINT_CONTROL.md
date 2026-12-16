@@ -1,0 +1,56 @@
+# Authentic warm finite-pool coupling counterexample
+
+Status: read-only diagnosis and design. Current joint numerical selection is
+bare-ground only. No finite-pool solver change is implied by this record.
+
+Actual source: Catforest catalunya_3513_2088, original V4 closed inputs and the
+immutable135 executable8c1aeec7d191bd6fee0cd81a7b03c7437e0e5776445e71fec2486ffc7a7bd29e.
+Using its OWN September final four-owner checkpoint, a bounded replay completes
+604accepted October intervals through25844400s (October26 03:00). All604CSV
+rows and31460profile rows match the existing original monthly execution BYTE
+EXACT. The same-image cold hard-hour replay accepts one7.03125s interval whose
+CSV row and52endpoint profiles also match exactly, then genuinely refuses at
+25844407.03125s, status8/outer160/dt7.03125s. Prefix37.35995s plus diagnostic
+82.18542s; neither execution timed out and no foreign-image state was imported.
+Both accepted prefixes independently close their existing physical budgets;
+their trajectory status correctly remains INCOMPLETE.
+
+This is not a cold phase/domain50C failure. Actual ground liquid is positive,
+ice zero; canopy is full at.10789920718475693mm; gross rain is1.1mm/hour.
+At the final7s retry, current ground/wet temperatures are16.28040448/14.38046742C
+and actual physical residuals are20.191598/20.092747J/m2, versus the unchanged
+.000703125J outer budget. Earlier valid points155/156 change from
+[16.28192646,14.38649801]C, residuals[-63.1762,-64.7505]J, to
+[16.26788643,14.33673896]C, residuals[48.9839,42.7762]J. Actual transpiration
+potential AND uptake are zero. Current final liquid varies1.5081e-5 to
+7.0374e-5mm, while available pre-infiltration liquid is about.00206mm.
+No ground/canopy supply/domain refusal or root relaxation is logged.
+
+The tiny PRIOR retained film alone does not determine thermal conditioning:
+actual rainfall and infiltration carry material heat. No small-water/heat-
+capacity floor, flux clip, empty-store relabelling or precision explanation is
+justified by this trace. The residual is physically observable and exceeds its
+existing gate by orders of magnitude.
+
+Proposed bounded extension under the SAME defaultfalse joint numeric flag:
+mode1 keeps x1=bare_t; mode2 uses the existing numerical pool_temperature when
+the actual native available/current ground is warm pure liquid and its phase
+coordinate is temperature mode. x2 remains native wet-canopy physical T.
+The next-coordinate setter maps to bare_t or pool_temperature by the SAME
+observed mode. A stale bare_t printed during a finite-pool trial is NOT its
+physical temperature. Mixed0C/ice coordinates remain outside this extension.
+
+Each baseline/FD/backtracking evaluation retains the same immutable accepted
+bases and frozen auxiliary packet. Native PW31/E13 must materialize the probe's
+heat/throughflow at its actual requested pool temperature. Observe its actual
+final ground receipt too; fix pure-phase presence, exhaustion, positive source/
+face throughflow, runoff, typed top regime and dry/air/root graphs. A changed
+mode/phase/availability graph rejects the proposal rather than forcing a branch.
+Keep the64 full native probe cap,160 outer cap, next-guess-only accept-object
+choice, fresh raw-root1e-8mm certificate and ALL original full physical gates.
+
+A bounded full-native positive/negative fixture and source-consistent O0/O2
+controls must precede selection. The final acceptance test is a NEW native
+image's original-seed chronology actually crossing October26; laboratory
+actual-atmosphere/stock packets must be labelled as such and cannot replace
+that gate or bypass a compiled-image checkpoint guard.
