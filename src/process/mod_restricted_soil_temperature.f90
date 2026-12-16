@@ -479,7 +479,7 @@ contains
   ! No vapor diffusion, freeze/thaw, separate gas transport or other source.
   subroutine trial_b2_advective_soil_temperature(parameters,numerical,forcing,hydraulic_start,hydraulic_end, &
        committed_state,t0,t1,water_face_cm_day,root_cm_day,top_water_t,bottom_water_t,water_tol_cm, &
-       workspace,trial_state,result)
+       workspace,trial_state,result,top_infiltration_cm_day,top_evaporation_cm_day)
     type(soil_temperature_parameters_t),intent(in)::parameters
     type(soil_temperature_numerical_config_t),intent(in)::numerical
     type(soil_temperature_forcing_t),intent(in)::forcing
@@ -490,7 +490,8 @@ contains
     type(soil_temperature_state_t),intent(out)::trial_state
     type(b2_advective_heat_result_t),intent(out)::result
     real(real64),allocatable::told(:),c0(:),c1(:),dtheta(:)
-    real(real64)::dt,cpnet,q,a,tc,top_t,bottom_t
+    real(real64),optional,intent(in)::top_infiltration_cm_day,top_evaporation_cm_day
+    real(real64)::dt,cpnet,q,a,tc,top_t,bottom_t,top_in,top_out
     integer::n,i,status
     result=b2_advective_heat_result_t()
     if(.not.parameters%ready())return
@@ -511,7 +512,14 @@ contains
     call copy_soil_temperature_profile(committed_state,told,status)
     if(status/=SOIL_TEMP_OK)return
     if(any(told<=0))return
-    if(water_face_cm_day(1)<0.and.top_water_t<=0)return
+    top_in=max(0d0,-water_face_cm_day(1));top_out=max(0d0,water_face_cm_day(1))
+    if(present(top_infiltration_cm_day).neqv.present(top_evaporation_cm_day))return
+    if(present(top_infiltration_cm_day))then
+      top_in=top_infiltration_cm_day;top_out=top_evaporation_cm_day
+      if(.not.all(ieee_is_finite([top_in,top_out])).or.min(top_in,top_out)<0)return
+      if(abs(top_out-top_in-water_face_cm_day(1))*dt>water_tol_cm)return
+    end if
+    if(top_in>0.and.top_water_t<=0)return
     if(water_face_cm_day(n+1)>0.and.bottom_water_t<=0)return
     allocate(c0(n),c1(n),dtheta(n))
     dtheta=hydraulic_end%water_content-hydraulic_start%water_content
@@ -546,12 +554,9 @@ contains
         workspace%lower(i+1)=workspace%lower(i+1)+dt*cpnet*q/parameters%dz_cm(i+1)
       end if
     end do
-    q=water_face_cm_day(1);a=dt*cpnet*q/parameters%dz_cm(1)
-    if(q>=0)then
-      workspace%diagonal(1)=workspace%diagonal(1)+a
-    else
-      workspace%rhs(1)=workspace%rhs(1)-a*top_water_t
-    end if
+    a=dt*cpnet/parameters%dz_cm(1)
+    workspace%diagonal(1)=workspace%diagonal(1)+a*top_out
+    workspace%rhs(1)=workspace%rhs(1)+a*top_in*top_water_t
     q=water_face_cm_day(n+1);a=dt*cpnet*q/parameters%dz_cm(n)
     if(q>=0)then
       workspace%rhs(n)=workspace%rhs(n)+a*bottom_water_t
@@ -561,7 +566,6 @@ contains
     call solve_tridiagonal(workspace,n,status)
     if(status/=SOIL_TEMP_OK.or.any(workspace%solution<=0))return
     top_t=workspace%solution(1)
-    if(water_face_cm_day(1)<0)top_t=top_water_t
     bottom_t=workspace%solution(n)
     if(water_face_cm_day(n+1)>0)bottom_t=bottom_water_t
     result%top_conductive=workspace%face_conductivity_j_cm_k_day(1)*(tc-workspace%solution(1))/parameters%distance_above_cm(1)
@@ -569,7 +573,7 @@ contains
     if(forcing%bottom_boundary_mode==SOIL_TEMP_BOTTOM_PRESCRIBED_TEMPERATURE) &
        result%bottom_conductive_into=workspace%node_conductivity_j_cm_k_day(n)* &
            (forcing%prescribed_bottom_temperature_c-workspace%solution(n))/(0.5_real64*parameters%dz_cm(n))
-    result%top_advective_into=-cpnet*water_face_cm_day(1)*top_t
+    result%top_advective_into=cpnet*(top_in*top_water_t-top_out*top_t)
     result%bottom_advective_into=cpnet*water_face_cm_day(n+1)*bottom_t
     result%root_advective_out=cpnet*sum(root_cm_day*workspace%solution)
     result%storage_change=sum(parameters%dz_cm*(c1*workspace%solution-c0*told))
