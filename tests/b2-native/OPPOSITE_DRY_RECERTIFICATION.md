@@ -31,3 +31,9 @@ This is a numerical CANDIDATE. A manufactured/partial-root fixture is labelled
 as such and cannot replace an authentic native same-ar produced counterexample
 or a fresh source-consistent chronological crossing. No C1 image-guard bypass,
 private root/crop serializer or unrecorded input assumption is permitted.
+
+## Bounded component controls
+
+python -B tests/b2-native/pg62_prepared_run.py OUTPUT --opt O0 --driver opposite_dry_driver (and O2) uses the generic frozen native closure runner. The explicitly PARTIAL inactive-root fixture retains the former reason9 refusal with the option false, produces attempt7 with it enabled, and still refuses the explicit wrong-positive dry2 point with reason7. Recertification on its decoded point under dry1 produces with all original gates; maximum raw residual is 4.81613e-9 W-equivalent. O0/O2 full stdout and all source hashes match exactly. This is not the authentic full grass request.
+
+python -B tests/b2-native/opposite_dry_positive_run.py OUTPUT --opt O0 (and O2) compares current/default against fixed85e7490 reference and against current/option-false at all existing sites: caloric2, phase11 and clear8. All182 native result fields compare word-exact in all three families, both optimizations. No full chronological crossing is claimed.

@@ -574,7 +574,7 @@ contains
   endif
   y%status=B2_ENERGY_OK
  end subroutine
- recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry)
+ recursive subroutine trial_b2_shared_surface(r,y,reference_prescribed_newton,diagnostics_unit,frozen_transfer_jacobian,initial_guess,diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch,reduced_search_enabled,clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   ! Same physical equations with the former all-coordinate FD Newton route.
@@ -584,7 +584,7 @@ contains
   logical,optional,intent(in)::frozen_transfer_jacobian,reduced_search_enabled
   ! Numerical routing control only. False retains the former direct reason9
   ! refusal after the ordinary clear/fog searches; no physical gate changes.
-  logical,optional,intent(in)::clear_regime_retry,dry_complementarity_retry
+  logical,optional,intent(in)::clear_regime_retry,dry_complementarity_retry,opposite_dry_branch_retry
   real(real64),optional,intent(in)::initial_guess(5)
   integer,optional,intent(in)::diagnostic_canopy_topology,dry_condensation_branch,air_condensation_branch
   type(b2_surface_result_t)::base,plus,minus,candidate,retry
@@ -600,7 +600,7 @@ contains
   real(real64)::x(5),xp(5),xm(5),a(5,6),delta(5),norm,scale,pivot,factor,tmp(6)
   integer::it,j,k,m,back,root_status,nroot,one_sided,topology,dry_branch,branch_status,air_branch
   real(real64)::branch_seed(5),branch_hc,branch_hv,branch_chi
-  logical::candidate_range,allow_reduced,enable_clear_retry,enable_dry_retry
+  logical::candidate_range,allow_reduced,enable_clear_retry,enable_dry_retry,enable_opposite_retry
   integer::regime_reason
   logical::bare,fixed(5),use_reference,use_frozen,in_hull,plus_same,minus_same,base_dew
   y=b2_surface_result_t()
@@ -610,14 +610,16 @@ contains
   if(present(clear_regime_retry))enable_clear_retry=clear_regime_retry
   enable_dry_retry=.true.
   if(present(dry_complementarity_retry))enable_dry_retry=dry_complementarity_retry
+  enable_opposite_retry=.true.
+  if(present(opposite_dry_branch_retry))enable_opposite_retry=opposite_dry_branch_retry
   if(present(reference_prescribed_newton))then
    if(reference_prescribed_newton)then
-    enable_clear_retry=.false.;enable_dry_retry=.false.
+    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.
    endif
   endif
   if(present(frozen_transfer_jacobian))then
    if(frozen_transfer_jacobian)then
-    enable_clear_retry=.false.;enable_dry_retry=.false.
+    enable_clear_retry=.false.;enable_dry_retry=.false.;enable_opposite_retry=.false.
    endif
   endif
   if(.not.r%experimental_enabled)return
@@ -666,6 +668,23 @@ contains
        return
       endif
      enddo
+     ! All original searches have failed. A warm dry2 point with positive
+     ! gradient has ec0=0, exactly the dry1 physical equations. Re-certify
+     ! its actual decoded point; never accept its inadmissible branch.
+     if(enable_opposite_retry.and.retry%solver_reason==7.and.retry%dry_condensation_branch==2.and. &
+      retry%air_condensation_branch==1.and.retry%temperature(2)>0.and.retry%dry_potential_vapor_mm>0.and. &
+      retry%mean_wet_fraction<1.and.retry%dry_condensate_liquid_mm==0.and.retry%dry_condensate_ice_mm==0)then
+      branch_seed=retry%solver_last_x;branch_seed(2)=retry%temperature(2)
+      call trial_b2_shared_surface(r,candidate,initial_guess=branch_seed,dry_condensation_branch=1, &
+       air_condensation_branch=1,reduced_search_enabled=.false.,opposite_dry_branch_retry=.false.)
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'CLEAR_OPPOSITE_DRY_RECERTIFICATION', &
+       candidate%produced,candidate%status,candidate%solver_reason,candidate%temperature,candidate%node_q, &
+       candidate%dry_potential_vapor_mm,candidate%condensate_air_mm,candidate%residual
+      if(candidate%produced)then
+       y=candidate;y%solver_attempt=7;y%reduced_probe_evaluations=y%reduced_probe_evaluations+retry%reduced_probe_evaluations
+       return
+      endif
+     endif
     endif
     return
    endif
