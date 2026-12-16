@@ -67,10 +67,12 @@ program normalized_macro_season13
  else
   call sources%propose(owner,forcing,until,s);call require(s==0,'actual daily source proposal')
  endif
+ call report_forcing13()
  limit=ceiling((target-t0)/config%tiles(1)%parameters%min_step_duration)+1
  do j=1,limit
   if(t0==until)then
    call sources%propose(owner,forcing,until,s);call require(s==0,'next original source window')
+   call report_forcing13()
   endif
   next_time=min(target,until,t0+dt)
   if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)
@@ -118,6 +120,16 @@ program normalized_macro_season13
  print *,'PROJECT_COMPONENTS',start,target,components,max_child_residual
  print *,'PROJECT_DAY_COMPLETE',target,j
 contains
+ subroutine report_forcing13()
+  print *,'NORMALIZED13_FORCING',t0,forcing%substep_root%request%rooted_nodes, &
+   forcing%rutter%process%vegetation_cover_fraction,forcing%rutter%process%canopy_storage_capacity_cm, &
+   forcing%substep_root%request%potential_transpiration
+  if(allocated(forcing%substep_root%request%cumulative_root_fraction))then
+   print *,'NORMALIZED13_CDF',t0,forcing%substep_root%request%cumulative_root_fraction
+  else
+   print *,'NORMALIZED13_CDF',t0
+  endif
+ end subroutine
  subroutine normalized_constructor13()
   use mod_fmr_macropore_public_input08,only:compose_mapped_macro_application08
   use mod_fmr_macropore_v5_forcing_mapping
@@ -178,6 +190,15 @@ contains
     c(4)=-h*sum(a%macropore_matrix_exchange_domain)+covered
     c(5)=-h*a%top_flux;c(6)=h*a%bottom_flux
     c(7)=h*sum(a%subsurface_source-a%root_sink-a%drainage_sink)
+    call require(all(a%root_sink>=0d0),'nonnegative actual coupled seasonal roots')
+    call require(all(a%root_sink(forcing%substep_root%request%rooted_nodes+1:)==0d0), &
+     'no seasonal uptake outside actual source root support')
+    if(a%substep_root_available)then
+     call require(abs(a%root_potential_cm_day-sum(a%root_sink)-a%root_drought_reduction_cm_day- &
+      a%root_oxygen_reduction_cm_day)*h<=1d-12,'actual accepted seasonal root budget')
+    endif
+    print *,'NORMALIZED13_ROOT',a%t0,a%t1,h*sum(a%root_sink), &
+     h*a%root_potential_cm_day,h*a%root_drought_reduction_cm_day,h*a%root_oxygen_reduction_cm_day
     c(8)=h*sum(a%macropore_vertical_face_rate(:,k))-covered
     c(9)=h*sum(a%macropore_vertical_face_rate(:,n+1));c(10)=h*sum(a%macropore_external_outflow_rate)
     call require(all(ieee_is_finite(c)),'finite component receipt')

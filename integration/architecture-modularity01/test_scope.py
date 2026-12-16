@@ -20,6 +20,24 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_normalized_seasonal_constructor_seam_cannot_be_replaced(self):
+        path='src/adapter/mod_fmr_project_sources.f90'
+        self.now[path]=s.entry(b'changed seasonal normalization or project source')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
+    def test_normalized_seasonal_native_cannot_be_replaced(self):
+        path='app/hybrid_water/macro_season13.f90'
+        self.now[path]=s.entry(b'changed complete daily runtime or ledger')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
+    def test_normalized_seasonal_manifest_cannot_be_replaced(self):
+        path='app/hybrid_water/macro_season13.py'
+        self.now[path]=s.entry(b'changed source authentication or alias')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
     def test_reference_tree_mapping_is_not_shared(self):
         left, right = s.tree(self.head), s.tree(self.head)
         path = 'src/legacy/b1_10_port/headcalc.f90'

@@ -69,7 +69,7 @@ def prepare(path):
  packets['project-calendar.bin']=raw_calendar+struct.pack('<I',zlib.crc32(raw_calendar))
  for name in ('material.bin','forcing.bin','controls09.bin'):packets[name]=first['packets'][name]
  packets['sources/andelst_rain.998']=common['rain1'];packets['sources/andelst_rain.999']=common['rain2']
- return dict(document=d,sources=sources,packets=packets,material=first['material'],typed=first['typed'],calendar=entries,complete_days=horizon,manifest_name=path.name)
+ return dict(document=d,sources=sources,packets=packets,material=first['material'],typed=first['typed'],calendar=[list(row)for row in entries],complete_days=horizon,manifest_name=path.name)
 
 def make_bundle(path,out,opt,reuse=None):
  data=prepare(path);out=new_output(out,Path(path).parent);out.mkdir();(out/'source').mkdir()
@@ -108,7 +108,13 @@ def main(argv=None):
   r=make_bundle(a.input,a.output,a.kernel_opt,a.reuse_record);print(json.dumps(dict(status='BUILD_COMPLETE',binding=r['binding'])));return 0
  if not a.build_bundle or a.input or a.reuse_record:raise ValueError('Verified seasonal bundle required')
  meta,exe=verify_bundle(a.build_bundle)
- r=run_verified_application(meta,exe,a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at)
+ existed=a.output.exists()
+ try:r=run_verified_application(meta,exe,a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at)
+ except Exception as error:
+  report=a.output/'RESULT.json'
+  if not existed and report.is_file():
+   failed=parse(report.read_bytes());failed.update(status='PUBLIC_APPLICATION_REFUSED',failure_type=type(error).__name__,failure_message=str(error));atomic_json(report,failed)
+  raise
  return 0 if r['status']in('FULL_ORIGINAL_PERIOD_COMPLETED','EXPLICIT_PREFIX_COMPLETED')else 1
 
 if __name__=='__main__':raise SystemExit(main())
