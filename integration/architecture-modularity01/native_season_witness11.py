@@ -1,0 +1,84 @@
+"""Run unchanged original native physics continuously with read-only season witnesses."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+
+R=Path(__file__).resolve().parents[2]
+H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for n in ('provider','bundle','case','output'):p.add_argument('--'+n,type=Path,required=True)
+    a=p.parse_args();out=a.output.resolve();out.mkdir()
+    sys.path.insert(0,str(R/'app/hybrid_water'))
+    from daily_coupling import validate_bundle
+    from experimental_project import load
+    project=load(a.case,original_output=True);meta,_=validate_bundle(a.bundle,a.provider,project)
+    report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
+                BUILD_sha256=H(a.bundle/'BUILD.json'),events=[],scope='Continuous unchanged original worker physics; no second public water solve or whole1827 CLI speed claim')
+    def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
+    def command(label,argv):
+        q=subprocess.run(list(map(str,argv)),cwd=out,capture_output=True,timeout=60)
+        (out/(label+'.stdout')).write_bytes(q.stdout);(out/(label+'.stderr')).write_bytes(q.stderr)
+        report['events'].append(dict(label=label,argv=list(map(str,argv)),returncode=q.returncode));save()
+        if q.returncode:raise RuntimeError((label,q.returncode))
+    save()
+    try:
+        flags=meta['identity']['donor_flags'];include=['-I'+str(out),'-I'+str(a.bundle),'-I'+str(a.provider/'build/swap-obj'),'-I'+str(a.provider/'build/ttutil-obj')]
+        witness=R/'integration/architecture-modularity01/season_witness11.f90'
+        command('observer',['gfortran',*flags,*include,'-c',witness])
+        main=(a.bundle/'swap_main.f90').read_text(encoding='cp1252')
+        anchor='use hybrid_day_window, only: return_at_day_end';assert main.count(anchor)==1
+        main=main.replace(anchor,'use season_witness11,only:observe_season\n'+anchor)
+        anchor='      call swap(iCaller, iTask, tstart_in, tend_in)';assert main.count(anchor)==1
+        main=main.replace(anchor,anchor+'\n      call observe_season(window)')
+        (out/'swap_main.f90').write_text(main,encoding='cp1252')
+        command('main',['gfortran',*flags,*include,'-c','swap_main.f90'])
+        original=sorted((a.provider/'build/swap-obj').glob('*.o'))
+        replacement={f.name:f for f in a.bundle.glob('*.o')};replacement['swap_main.o']=out/'swap_main.o'
+        objects=[replacement.get(f.name,f) for f in original]
+        objects += [f for n,f in replacement.items() if n not in {x.name for x in original}]
+        executable=out/'season_witness.exe'
+        command('link',['gfortran','-o',executable,*objects,out/'season_witness11.o',a.provider/'build/ttutil-obj/libttutil.a'])
+        run=out/'actual';shutil.copytree(a.case,run)
+        cuts={366,731,1096,1461,1827}
+        # Same day commands as the public adapter. Only annual snapshots ask
+        # the existing original checkpoint owner to write its native state.
+        text=''.join(f'{d} {project.start_clock+d if d in cuts else -1}\n' for d in range(1,1828))+'0 -1\n'
+        (out/'stdin.txt').write_text(text);tick=time.monotonic()
+        with (out/'native.stdout').open('wb') as stdout,(out/'native.stderr').open('wb') as stderr:
+            q=subprocess.run([str(executable)],cwd=run,input=text.encode(),stdout=stdout,stderr=stderr,timeout=20)
+        report.update(native_returncode=q.returncode,native_seconds=time.monotonic()-tick,executable_sha256=H(executable));save()
+        assert q.returncode==100,q.returncode
+        rows={};grid=None
+        for line in (out/'native.stdout').read_text(errors='replace').splitlines():
+            v=line.split()
+            if not v:continue
+            if v[0]=='PVT11_CROP':
+                d,doy,crop,cohorts=map(int,v[1:5]);values=list(map(float,v[7:]));assert len(values)==7 and all(map(math.isfinite,values))
+                rows[d]=dict(day=d,day_of_year=doy,crop=crop,cohorts=cohorts,emerged=v[5]=='T',harvest=v[6]=='T',lai=values[0],root_depth_cm=values[1],dvs=values[2],live_leaf=values[3],live_root=values[4],live_stem=values[5],storage=values[6])
+            elif v[0]=='PVT11_GRID':grid=list(map(float,v[1:]))
+            elif v[0]=='PVT11_HEAT':
+                t=list(map(float,v[2:]));assert len(t)==project.nodes and all(map(math.isfinite,t));rows[int(v[1])]['temperature_C']=t
+        assert set(rows)==set(range(1,1828)) and len(grid)==project.nodes
+        assert {v['crop'] for v in rows.values()}=={1,2,3,4,5}
+        for v in rows.values():assert len(v['temperature_C'])==project.nodes
+        (out/'SEASON_ROWS.json').write_text(json.dumps(dict(grid_cm=grid,rows=list(rows.values())),indent=2)+'\n')
+        report.update(status='ACTUAL_CONTINUOUS_NATIVE_FIVE_SEASON_WITNESS_PASS',days=len(rows),years=5,nodes=project.nodes,
+                      annual_native={str(d):{n:H(run/f'witness-day-{d}.{ext}') for n,ext in [('result.end','end'),('macro.bin','bin')]} for d in sorted(cuts)})
+    except Exception as error:
+        report.update(status='ACTUAL_FAILURE_RETAINED',error=repr(error),traceback=traceback.format_exc());raise
+    finally:save()
+    print(report['status'])
+
+
+if __name__=='__main__':main()
