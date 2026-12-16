@@ -155,6 +155,27 @@ def patch_shared(path):
     m=k-1+maxloc''')
     text = once(text, '   if(r%ground_phase_active)seed(3)=r%ground_temperature_c\n',
         '   if(r%ground_phase_active.and..not.allocated(r%operational_ground_context))seed(3)=r%ground_temperature_c\n')
+    # Optional trace observes ONLY a failed numerical recovery. Existing callers
+    # without the optional unit retain the same operators and fallback route.
+    begin = text.index(' subroutine trial_b2_shared_surface_from_previous(')
+    end = text.index('\n end subroutine', begin) + len('\n end subroutine')
+    previous = text[begin:end]
+    previous = once(previous, ' subroutine trial_b2_shared_surface_from_previous(r,previous_success,y)\n',
+        ' subroutine trial_b2_shared_surface_from_previous(r,previous_success,y,diagnostics_unit)\n')
+    previous = once(previous, '  type(b2_surface_result_t),intent(out)::y\n',
+        '  type(b2_surface_result_t),intent(out)::y\n  integer,optional,intent(in)::diagnostics_unit\n')
+    previous = once(previous, '   call trial_b2_shared_surface(r,y,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch)\n',
+        '   call trial_b2_shared_surface(r,y,initial_guess=seed,dry_condensation_branch=dry_branch,air_condensation_branch=air_branch,diagnostics_unit=diagnostics_unit)\n')
+    previous = once(previous, '   reason=y%solver_reason\n', '''   reason=y%solver_reason
+   if(present(diagnostics_unit))then
+    write(diagnostics_unit,*)'OPERATIONAL_PREVIOUS_SEED_REJECT status reason iterations dry air; seed; last_x; physical_T; residual; step'
+    write(diagnostics_unit,*)y%status,y%solver_reason,y%solver_iterations,dry_branch,air_branch, &
+     seed,y%solver_last_x,y%solver_last_temperature,y%solver_last_residual,y%solver_last_step
+   endif
+''')
+    previous = previous.replace('   call trial_b2_shared_surface(r,y)\n',
+        '   call trial_b2_shared_surface(r,y,diagnostics_unit=diagnostics_unit)\n')
+    text = text[:begin] + previous + text[end:]
     text = once(text, '   if(allocated(r%operational_wet_context))y%operational_wet=base%operational_wet\n',
         '   if(allocated(r%operational_wet_context))y%operational_wet=base%operational_wet\n'
         '   if(allocated(r%operational_ground_context))y%operational_ground=base%operational_ground\n')
@@ -451,7 +472,7 @@ COUPLED_WRAPPER = '''
   if(.not.surface%produced.and.present(previous_surface))then
    ! Caller-owned numerical coordinates only. The public helper rebuilds all
    ! operators and retains the original complete native fallback on failure.
-   call trial_b2_shared_surface_from_previous(request,previous_surface,surface)
+   call trial_b2_shared_surface_from_previous(request,previous_surface,surface,diagnostics_unit=6)
   endif
   info%evaluations=1;info%status=surface%status
   if(.not.surface%produced)then
@@ -463,6 +484,9 @@ COUPLED_WRAPPER = '''
    y%solver_last_x=surface%solver_last_x;y%solver_last_residual=surface%solver_last_residual
    y%solver_last_temperature=surface%solver_last_temperature
    y%solver_last_step=surface%solver_last_step;y%solver_last_candidate=surface%solver_last_candidate
+   y%previous_seed_attempted=surface%previous_seed_attempted
+   y%previous_seed_accepted=surface%previous_seed_accepted
+   y%previous_seed_fallback_reason=surface%previous_seed_fallback_reason
   endif
   if(.not.surface%produced.or..not.surface%operational_ground%available)goto 980
   tolerance=1d-5*r%seconds
