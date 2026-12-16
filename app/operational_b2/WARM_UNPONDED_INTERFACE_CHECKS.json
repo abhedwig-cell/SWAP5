@@ -1,0 +1,81 @@
+{
+  "scope": "CONTROLLED_NATIVE_COMPONENT_ONLY_NOT_CHRONOLOGICAL_OR_POPULATION_GO",
+  "status": "PASS_PROVIDER_AND_COUPLED_O0_O2",
+  "generator_sha256": "8331742868ba3c63ef426cd843db3136f9ae6cc7320ff8e2af644cd9f9da03cc",
+  "provider": {
+    "checks_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\warm-unponded-native-component\\final-ports-r2\\CHECKS.json",
+    "checks_sha256": "50b074e726fe399edca929ce915ff193c0b63f52d65ec5ad91edb2f324fde20e",
+    "native_donor_source": "63ba160f95c4c20e498ef174f84c1f5141f46390",
+    "runs": [
+      {
+        "opt": "O0",
+        "returncode": 0,
+        "exe_sha256": "9060ae46c49bc6e225575a52d69fedb34635149f19bf4e1451ba3c1c1fa57429",
+        "warm_vector_words_sha256": "fcce128b23d607f68b9b0161295cab0c7682f9215186b45d79b05cf20b2f9d37"
+      },
+      {
+        "opt": "O2",
+        "returncode": 0,
+        "exe_sha256": "ad1db9034f4fc7d8e7af975106503f546fa31fcaa067eb2c1a04bdab91df28c9",
+        "warm_vector_words_sha256": "fcce128b23d607f68b9b0161295cab0c7682f9215186b45d79b05cf20b2f9d37"
+      }
+    ],
+    "stored_six_warm_vectors_O0_O2_byteexact": true,
+    "throughfall_vectors_mm": [
+      0,
+      5.740966739641255e-10,
+      1e-16,
+      1e-310,
+      0.005,
+      0.02
+    ],
+    "subnormal_allocated_Ep_preserved_independently": true,
+    "actual_ports_replace_proposal_gross_and_energy_errors_exact_zero": true,
+    "missing_actual_soil_source_refused": true,
+    "soil_envelope_limits_Es_not_Ep": true,
+    "cold_liquid_vapor_is_EPD_not_REVA": true,
+    "negative_zeroC_classification_from_native_transfers_not_target_chi": true,
+    "native_probe_FULL_Es_Ep_Q_words_match": true
+  },
+  "coupled": {
+    "checks_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\warm-unponded-native-component\\coupled-r4\\CHECKS.json",
+    "checks_sha256": "38112313979a90121372ae304a614d4222815baab39e50366432ffca9fc75427",
+    "runs": [
+      {
+        "opt": "O0",
+        "returncode": 0,
+        "legacy_positive_bytes_exact": 8880,
+        "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\warm-unponded-native-component\\coupled-r4\\O0\\receipt.json",
+        "receipt_sha256": "545706aa5ca882acc2031d85de82d25a76351d1aa649ac85fa5b2717d8bcedf2"
+      },
+      {
+        "opt": "O2",
+        "returncode": 0,
+        "legacy_positive_bytes_exact": 8880,
+        "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\warm-unponded-native-component\\coupled-r4\\O2\\receipt.json",
+        "receipt_sha256": "038a6f9a9dbf8f416a1c17899562812a6601e3a82b126b2720402ba07ba96c90"
+      }
+    ],
+    "native_mandatory_FULL_checked_matched_each_run": [
+      15,
+      15
+    ],
+    "canonical_ground_heat_residual_j_m2": -1.0391522664576769e-07,
+    "legacy_positive_physical_bytes_exact_each_opt": 8880,
+    "extreme_energy_request_still_refused": true,
+    "native_HeadCalc_or_field_admission_claim": false
+  },
+  "source_policy": {
+    "canonical_native_source_mutated": false,
+    "native_constitutive_phase_laws_changed": false,
+    "native_mass_energy_sign_supply_gates_unchanged": true,
+    "soil_source_request_is_unadmitted_until_actual_qtop": true,
+    "actual_REVA_not_added_again_to_qtop_material": true,
+    "canonical_heat_row_skips_legacy_bare_extra_term": true,
+    "all_typed_dependents_require_rebuild": true
+  },
+  "integration_dependencies": [
+    "regional ground_pond_patch actual-context flag, three-way BoundTop/Boundary/Dispatch/Daily wiring",
+    "current material-coordinate point certificate owner"
+  ]
+}
