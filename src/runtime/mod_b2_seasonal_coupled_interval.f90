@@ -49,6 +49,7 @@ module mod_b2_seasonal_coupled_interval
  end type
  type,public::b2_seasonal_parameters_t
   logical::release_canopy_capacity=.false.
+  logical::extended_surface_phase_domain=.false.
   logical::extended_soil_phase_domain=.false.
   real(real64)::soil_phase_tmin_c=-20,soil_phase_tmax_c=20
   type(b2_phase_pool_parameters_t)::pool
@@ -274,6 +275,8 @@ contains
   wr%boundary%top_mode=FSI_TOP_MODE_DYNAMIC_PROVIDER
   call hyd%evaluate(heads,theta,k,c,dk)
   guess=wr%base_state;ar=bound_atmosphere;hr=heat_base
+  if(parameters%extended_surface_phase_domain) &
+   ar%phase_temperature_bounds_c=[parameters%pool%phase%tmin,parameters%pool%phase%tmax]
   rooted=ar%root_request%rooted_nodes
   if(allocated(ar%root_configuration))rooted=ar%root_configuration%rooted_nodes
   if(rooted<0.or.rooted>n)return

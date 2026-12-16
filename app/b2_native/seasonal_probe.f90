@@ -46,7 +46,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg,exchange_arg
+ character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg,exchange_arg,domain_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -223,6 +223,19 @@ program seasonal_probe
   atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
   call bind_b2_seasonal_numerics('budget',season%numerical,status)
  endif
+ if(trim(arg)=='hot-domain')then
+  winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t();snowfall=0
+  heat_base%temperature0=55
+  atmosphere%air_c=50;atmosphere%air_q=.01d0;atmosphere%sw_down=100;atmosphere%lw_down=550
+  atmosphere%cover=0;atmosphere%lai=0;atmosphere%canopy_capacity_mm=0;atmosphere%storage_mm=0
+  atmosphere%rain_mm=0;atmosphere%rain_temperature_c=50
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  season%extended_soil_phase_domain=.true.;season%soil_phase_tmin_c=-50;season%soil_phase_tmax_c=58
+  season%pool%phase%tmax=58
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
+ call get_command_argument(9,domain_arg)
+ if(trim(domain_arg)=='declared-surface')season%extended_surface_phase_domain=.true.
  call get_command_argument(3,cache_arg)
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  call get_command_argument(4,cache_arg)
@@ -253,6 +266,20 @@ program seasonal_probe
   result%canopy_exchange_fresh_water_residual_mm,result%canopy_exchange_fresh_enthalpy_residual_j_m2
  print *, 'BUDGET',result%water_residual_mm,result%whole_enthalpy_residual_j_m2,result%phase_temperature_error
  if(.not.result%produced)error stop 'native seasonal coupling'
+ if(trim(arg)=='hot-domain')then
+  if(result%surface%temperature(3)<=50.or.result%surface%temperature(3)>58)error stop 'hot native skin outside declared interval'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%surface%soil_mm-result%water%bottom_flux*step*10
+  stock=1d4*sum(p%dz*((1.2d0+4.18d0*result%water%candidate_state%water_content+ &
+   .0012d0*(.423d0-result%water%candidate_state%water_content))*result%heat%temperature_c- &
+   (1.2d0+4.18d0*r%base_state%water_content+.0012d0*(.423d0-r%base_state%water_content))*heat_base%temperature0))
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%gas_external_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2
+  if(abs(mass)>1d-7.or.abs(stock-external)>max(.02d0,seconds*1d-3))error stop 'independent declared hot budget'
+  print *,'INDEPENDENT_HOT_SURFACE',mass,stock-external
+  print *,'HOT_DECLARED_SURFACE',result%surface%temperature(3),result%water_residual_mm,result%whole_enthalpy_residual_j_m2
+ endif
  if(trim(arg)=='canopy-nullspace')then
   if(season%numerical%certify_canopy_exchange.and..not.result%canopy_exchange_certificate_used)error stop 'native exchange certificate unused'
   if(result%canopy%phase%candidate%water%liquid<=0)error stop 'positive microstore erased'
@@ -416,6 +443,10 @@ program seasonal_probe
   snowfall,-5d0,again)
  if(.not.again%produced)error stop 'discarded seasonal retry'
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
+ if(trim(arg)=='hot-domain')then
+  if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'hot repeated raw H'
+  if(result%surface%temperature(3)/=again%surface%temperature(3))error stop 'hot repeated skin'
+ endif
  if(result%ground%candidate%water%ice/=again%ground%candidate%water%ice)error stop 'seasonal repeat snow'
  if(season%numerical%certify_canopy_exchange)then
   if(result%canopy_exchange_certificate_used.neqv.again%canopy_exchange_certificate_used)error stop 'repeat certificate flag'
