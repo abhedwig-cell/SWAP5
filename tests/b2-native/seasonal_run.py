@@ -16,14 +16,17 @@ def verified_existing_executable(out,exe,image,hashes,archive_sha,compiler_sha):
       r.get('source_archive_sha256')==archive_sha and r.get('compiler_sha256')==compiler_sha and
       r.get('exe_sha256')==actual):return path
  raise RuntimeError('Unverified existing executable: preserve it and use a fresh allocated build directory')
-def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120):
+def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90',native_args=None,timeout=120,source_overrides=None):
  out.mkdir(parents=True,exist_ok=True);runner_sha=sha(__file__)
  spec=importlib.util.spec_from_file_location('native_build',ROOT/'app/b2_native/build.py')
  b=importlib.util.module_from_spec(spec);spec.loader.exec_module(b)
  paths,imports=b.sources(entrypoint)
  blobs={str(p.relative_to(ROOT)):p.read_bytes() for p in paths}
+ overrides={str(Path(k)):v for k,v in (source_overrides or {}).items()}
+ if not set(overrides)<=set(blobs) or any(not isinstance(v,bytes) for v in overrides.values()):raise ValueError('Invalid immutable native source override')
+ blobs.update(overrides)
  hashes={p:hashlib.sha256(data).hexdigest() for p,data in blobs.items()}
- if any(sha(ROOT/p)!=h for p,h in hashes.items()):raise RuntimeError('Source changed during snapshot; retry')
+ if any(sha(ROOT/p)!=h for p,h in hashes.items() if p not in overrides):raise RuntimeError('Source changed during snapshot; retry')
  compiler=shutil.which('gfortran');compiler_sha=sha(compiler)
  flags=['-'+opt,'-g','-ffree-line-length-none','-ffp-contract=off','-fopenmp','-fcheck=all','-ffpe-trap=invalid,zero,overflow','-I'+str(out),'-J'+str(out)]
  image=hashlib.sha256(json.dumps(dict(source=hashes,flags=flags,compiler_sha=compiler_sha),sort_keys=True).encode()).hexdigest()
@@ -76,7 +79,7 @@ def run(out,opt,seconds,bare=False,entrypoint='app/b2_native/seasonal_probe.f90'
  receipt=dict(qualification='EXPERIMENTAL_NOT_QUALIFIED',opt=opt,seconds=seconds,bare=bare,entrypoint=entrypoint,argv=argv,
   runner_sha256=runner_sha,compile_s=compile_s,native_s=time.perf_counter()-started,timed_out=timed_out,timeout_s=timeout,
   source_image=image,source_archive=str(archive),source_archive_sha256=sha(archive),compiler_sha256=compiler_sha,
-  source_sha256=hashes,exe_sha256=exe_sha,build_reused=bool(reused),build_receipt_reference=str(reused or image_receipt),commands=commands,returncode=returncode,stdout=stdout_path.read_text(),stderr=stderr_path.read_text())
+  source_sha256=hashes,source_override_sha256={k:hashes[k] for k in overrides},exe_sha256=exe_sha,build_reused=bool(reused),build_receipt_reference=str(reused or image_receipt),commands=commands,returncode=returncode,stdout=stdout_path.read_text(),stderr=stderr_path.read_text())
  receipt_path=out/('seasonal_receipt_'+runid+'.json');receipt_path.write_text(json.dumps(receipt,indent=2))
  if native_args and len(native_args)>=3 and Path(native_args[2]).is_dir():
   target=Path(native_args[2])/'NATIVE_RUN.json'

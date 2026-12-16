@@ -83,3 +83,15 @@ outer_extraction_1797389196306982100.json / _1797389259305111000.json retain
 commands, immutable source/executable hashes and complete native outputs.
 This checkpoint is still reference-only and host-associated; probe isolation
 into explicit local auxiliary/result bundles is a separate next change.
+
+Approved proposal-only choice: local native finite-difference/backtracking
+receipts may choose ONLY the NEXT bareTs/wetT numerical guesses. They never
+replace current used/accepted water, heat, surface, canopy or ground results.
+The next outer re-evaluates every physical owner after auxiliary updates;
+its merit may differ, and every original publication gate still applies.
+All baseline/FD/backtracking probes use the SAME frozen auxiliary packet.
+Phase/supply/root/dry/air graph changes reject that proposal without forcing a
+physical branch. Singular, nonfinite or unavailable probes leave the original
+next guesses. Count all successful AND failed probe evaluations separately,
+bounded64 per interval, while retaining the original160 outer-work limit.
+This is an opt-in numerical block preconditioner, not physical acceptance.
