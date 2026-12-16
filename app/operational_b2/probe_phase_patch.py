@@ -74,6 +74,45 @@ def patch_pool(path):
  s=s[:start]+body+s[end:]
  s=once(s,'\ncontains\n','\ncontains\n'+POOL_API)
  p.write_text(s,newline='\n')
+def patch_canopy(path):
+ p=Path(path);s=p.read_text()
+ s=once(s,' public::trial_b2_phase_canopy,trial_b2_phase_canopy_prepared\n',
+  CANOPY_TYPE+' public::trial_b2_phase_canopy,trial_b2_phase_canopy_prepared,probe_b2_phase_canopy\n')
+ header=' subroutine trial_b2_phase_canopy_impl(parameters,base,capacity,rain,snow,rain_c,snow_c,vapor_donor_c,demand,heat,out,dry_demand,dry_liquid,dry_ice,dry_c,material_context)\n'
+ s=once(s,header,header[:-2]+',numerical_probe)\n  type(b2_phase_canopy_probe_t),optional,intent(out)::numerical_probe\n')
+ s=once(s,'  out=b2_phase_canopy_result_t()\n','  out=b2_phase_canopy_result_t()\n  if(present(numerical_probe))numerical_probe=b2_phase_canopy_probe_t()\n')
+ start=s.index('  if(m==0.and.heat==0)then\n');end=s.index('  overflow=out%allocation%overflow_mm\n',start)
+ old=s[start:end]
+ replacement='''  if(present(numerical_probe))then
+   if(.not.present(material_context))return
+   if(m==0.and.heat==0)then
+    ! SAME native empty shortcut; no fictitious inventory/trajectory ledger.
+    numerical_probe%phase%numerical_available=.true.
+    numerical_probe%phase%status=B2_POOL_NUMERICAL_CANDIDATE
+   else
+    call probe_b2_surface_phase_pool(p,base,f,material_context,numerical_probe%phase)
+   endif
+   if(.not.numerical_probe%phase%numerical_available)then
+    out%status=numerical_probe%phase%status;return
+   endif
+   out%phase%candidate=numerical_probe%phase%candidate
+  else
+'''+old+'  endif\n'
+ s=s[:start]+replacement+s[end:]
+ s=once(s,'  out%phase%caloric%m1(1,1)=out%phase%candidate%water%liquid\n',
+ '''  if(present(numerical_probe))then
+   numerical_probe%allocation=out%allocation
+   numerical_probe%phase%candidate=out%phase%candidate
+   numerical_probe%liquid_throughfall=out%liquid_throughfall
+   numerical_probe%ice_throughfall=out%ice_throughfall
+   numerical_probe%snow_ice_throughfall=out%snow_ice_throughfall
+   numerical_probe%status=B2_CANOPY_NUMERICAL_CANDIDATE
+   numerical_probe%numerical_available=.true.;return
+  endif
+  out%phase%caloric%m1(1,1)=out%phase%candidate%water%liquid
+''')
+ s=once(s,'\ncontains\n','\ncontains\n'+CANOPY_API)
+ p.write_text(s,newline='\n')
 WATER_TYPE=''' integer,parameter,public::PW31_NUMERICAL_CANDIDATE=3190
  type,public::pure_water31_probe_t
   integer::status=PW31_PROPERTIES
@@ -131,5 +170,29 @@ POOL_API=''' subroutine probe_b2_surface_phase_pool(p,s,f,material_context,probe
   probe%status=B2_POOL_NUMERICAL_CANDIDATE;probe%numerical_available=.true.
  end subroutine
 '''
+CANOPY_TYPE=''' integer,parameter,public::B2_CANOPY_NUMERICAL_CANDIDATE=190
+ type,public::b2_phase_canopy_probe_t
+  integer::status=1
+  logical::numerical_available=.false.
+  type(b2_canopy_interval_result_t)::allocation
+  type(b2_phase_pool_probe_t)::phase
+  real(real64)::liquid_throughfall=0,ice_throughfall=0,snow_ice_throughfall=0
+ end type
+'''
+CANOPY_API=''' subroutine probe_b2_phase_canopy(parameters,base,capacity,rain,snow,rain_c,snow_c,vapor_donor_c,demand,heat, &
+  material_context,probe,dry_demand,dry_liquid,dry_ice,dry_c)
+  type(b2_phase_pool_parameters_t),intent(in)::parameters
+  type(b2_phase_pool_state_t),intent(in)::base
+  real(real64),intent(in)::capacity,rain,snow,rain_c,snow_c,vapor_donor_c,demand,heat
+  type(b2_pool_material_context_t),intent(in)::material_context
+  type(b2_phase_canopy_probe_t),intent(out)::probe
+  real(real64),optional,intent(in)::dry_demand,dry_liquid,dry_ice,dry_c
+  type(b2_phase_canopy_result_t)::stage
+  call trial_b2_phase_canopy_impl(parameters,base,capacity,rain,snow,rain_c,snow_c,vapor_donor_c,demand,heat, &
+   stage,dry_demand,dry_liquid,dry_ice,dry_c,material_context,probe)
+  if(.not.probe%numerical_available)probe%status=stage%status
+ end subroutine
+'''
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('water',type=Path);p.add_argument('pool',type=Path);a=p.parse_args();patch_water(a.water);patch_pool(a.pool)
+ p=argparse.ArgumentParser();p.add_argument('water',type=Path);p.add_argument('pool',type=Path);p.add_argument('--canopy',type=Path);a=p.parse_args();patch_water(a.water);patch_pool(a.pool)
+ if a.canopy:patch_canopy(a.canopy)

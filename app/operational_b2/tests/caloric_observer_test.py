@@ -35,6 +35,7 @@ def main(out,opt):
      shutil.copyfile(ROOT/'app/operational_b2/probe_phase_patch.py',frozen/'probe_phase_patch.py')
      probe=load('probe_patch',frozen/'probe_phase_patch.py')
      probe.patch_water(frozen/'mod_pure_water_phase31.f90');probe.patch_pool(frozen/'mod_b2_surface_phase_pool.f90')
+     probe.patch_canopy(frozen/'mod_b2_phase_canopy.f90')
      flags.append('-DPROBE_PHASE')
   cmd=['C:/msys64/ucrt64/bin/gfortran.exe','-'+opt,'-cpp',*flags,'-std=f2008','-ffree-line-length-none','-ffp-contract=off','-fcheck=all','-ffpe-trap=invalid,zero,overflow',*[str(frozen/s.name) for s in sources],'-o',str(folder/'test.exe')]
   start=time.monotonic();cp=subprocess.run(cmd,cwd=folder,env=env,capture_output=True,text=True,timeout=120)

@@ -21,6 +21,13 @@ returned as physical output. Any failed probe/certificate must fall back to the
 original full solver. Probe objects must never be copied into physical result
 objects or given a fabricated produced flag.
 
+Optional `patch_canopy` adds a distinct `b2_phase_canopy_probe_t` to the same
+native analytic allocation/overflow body. It carries numerical throughfall,
+phase and tracer candidates without trajectory arrays. Full canopy APIs still
+perform the original final variable E13 evaluation. Rain overflow and the exact
+empty shortcut are compared against those full APIs; minimum positive IEEE
+inventory is never classified as empty.
+
 O0/O2 tests preserve original complete native receipt words within each build
 and compare numerical/full candidate words for warm/cold/mixed and positive
 `1e-310` states. Native zero-sign differences across optimizations are retained.

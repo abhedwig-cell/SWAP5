@@ -3,6 +3,7 @@ program caloric_observer_contract
  use ieee_arithmetic,only:ieee_value,ieee_quiet_nan
  use mod_phase_energy13
  use mod_b2_surface_phase_pool
+ use mod_b2_phase_canopy
  use mod_operational_b2_wet_callback
  use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy,decode_b2_condensate_coordinate
  use mod_b2_phase_trial_bounds
@@ -21,6 +22,8 @@ program caloric_observer_contract
 #endif
 #ifdef PROBE_PHASE
  type(b2_phase_pool_probe_t)::pool_probe
+ type(b2_phase_canopy_probe_t)::canopy_probe
+ type(b2_phase_canopy_result_t)::full_canopy
  type(b2_phase_pool_result_t)::full_pool
  type(pure_water31_probe_t)::water_probe
  type(pure_water31_result_t)::full_water
@@ -162,7 +165,7 @@ program caloric_observer_contract
   if(status/=0)error stop 'native subnormal coordinate'
   write(u)tc,chi,hc,status
  enddo
- do i=1,5
+ do i=1,8
   base=b2_phase_pool_state_t();caught=b2_phase_pool_forcing_t();demand=.01d0
   if(i==1)then
    base%water%liquid=.1d0;base%water%temperature=17
@@ -172,8 +175,14 @@ program caloric_observer_contract
    base%water%liquid=.1d0;base%water%ice=.1d0
   elseif(i==4)then
    base%water%liquid=1d-310;base%water%temperature=17;demand=1d-312
-  else
+  elseif(i==5)then
    base%water%ice=1d-310;base%water%temperature=-2;demand=1d-312
+  elseif(i==6)then
+   base%water%liquid=.9d0;base%water%temperature=17;caught%rain=3;caught%rain_c=15
+  elseif(i==7)then
+   base%water%temperature=17
+  else
+   base%water%ice=nearest(0d0,1d0);base%water%temperature=-2;demand=1d-312
   endif
   call prepare_operational_wet_context(p,base,1d0,caught,context,status)
   if(status/=0)error stop 'wet context'
@@ -196,8 +205,18 @@ program caloric_observer_contract
   write(up)pool_probe%candidate,pool_probe%empty_endpoint,pool_probe%runoff,pool_probe%infiltration, &
    pool_probe%pond_liquid,pool_probe%swe,pool_probe%resistance_m2_k_w, &
    pool_probe%liquid_specific_j_kg,pool_probe%vapor_specific_j_kg,pool_probe%ice_vapor_export
+  call trial_b2_phase_canopy_prepared(p,base,1d0,caught%rain,caught%snow,caught%rain_c,caught%snow_c, &
+   5d0,demand,out%heat_j_m2,full_canopy,0d0,0d0,0d0,0d0,material)
+  call probe_b2_phase_canopy(p,base,1d0,caught%rain,caught%snow,caught%rain_c,caught%snow_c, &
+   5d0,demand,out%heat_j_m2,material,canopy_probe,0d0,0d0,0d0,0d0)
+  if(.not.full_canopy%produced.or..not.canopy_probe%numerical_available)error stop 'native canopy numerical candidate'
+  if(canopy_probe%status/=B2_CANOPY_NUMERICAL_CANDIDATE)error stop 'canopy numerical status not distinct'
+  write(uf)full_canopy%allocation,full_canopy%phase%candidate,full_canopy%liquid_throughfall, &
+   full_canopy%ice_throughfall,full_canopy%snow_ice_throughfall
+  write(up)canopy_probe%allocation,canopy_probe%phase%candidate,canopy_probe%liquid_throughfall, &
+   canopy_probe%ice_throughfall,canopy_probe%snow_ice_throughfall
 #endif
-  if(i>=4.and.sum(out%canopy%phase%caloric%m0(:,1))<=0)error stop 'tiny positive stock erased'
+  if(((i>=4.and.i<=5).or.i==8).and.sum(out%canopy%phase%caloric%m0(:,1))<=0)error stop 'tiny positive stock erased'
   write(u)out%status,out%coordinate_mode,out%empty_gauge,out%target_c,out%target_ice_fraction
   write(u)out%condensed_specific_j_kg,out%heat_j_m2,out%canopy%produced,out%canopy%status,out%canopy%allocation
   write(u)out%canopy%liquid_throughfall,out%canopy%ice_throughfall,out%canopy%snow_ice_throughfall
@@ -227,13 +246,18 @@ program caloric_observer_contract
  call cpu_time(t1)
  print *,'FULL_NATIVE_POOL_20000_CPU_SECONDS',t1-t0
 #endif
+ base=b2_phase_pool_state_t();base%water%ice=1d-310;base%water%temperature=-2
+ caught=b2_phase_pool_forcing_t();demand=1d-312
+ call prepare_operational_wet_context(p,base,1d0,caught,context,status)
+ call select_operational_wet_mode(context,1)
+ call seed_operational_wet_coordinate(context,coordinate,status)
  call cpu_time(t0)
  do i=1,2000
   call trial_operational_wet_callback(context,coordinate,demand,0d0,0d0,0d0,0d0,5d0,out)
   if(.not.out%available)error stop 'benchmark native phase'
  enddo
  call cpu_time(t1)
- print *,'FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS',t1-t0
+ print *,'EIGHT_FULL_NATIVE_WET_RECEIPTS_WITH_SUBNORMAL; CALLBACK_2000_CPU_SECONDS',t1-t0
 contains
  subroutine dump(u,o)
   integer,intent(in)::u
