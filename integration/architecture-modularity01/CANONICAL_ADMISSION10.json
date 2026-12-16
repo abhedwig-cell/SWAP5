@@ -1,0 +1,33 @@
+{
+  "PR": 2126,
+  "base": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "candidate": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "canonical_merge": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "all_selected_premerge_success": [
+    49762107154,
+    49762107779,
+    49762107278,
+    49762205993
+  ],
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "policy": "original-private-crop-root-heat-v1",
+  "declared_fields": 429,
+  "owners": 10,
+  "heaps": 21,
+  "local_qualification": "PRIVATE_PROCESS_QUALIFICATION10.json",
+  "raw": [
+    "PRIVATE_PROCESS10_RAW.json",
+    "PRIVATE_PROCESS10_DEFINED_RAW.json"
+  ],
+  "postmerge": {
+    "status": "IN_PROGRESS",
+    "actual_FSI35_success": 49763092161,
+    "selected_native_evidence": "Inherited exact full candidate tree; no fresh private or shared core PASS claimed"
+  },
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT10.md",
+  "no_release_or_tag": true
+}

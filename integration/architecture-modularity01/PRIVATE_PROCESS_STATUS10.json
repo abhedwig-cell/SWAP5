@@ -5,9 +5,9 @@
   "implemented": true,
   "persisted": true,
   "tested": true,
-  "qualified": false,
-  "canonical_admitted": false,
-  "next_action": "Preserve final raw corpus; freeze draft PR candidate, select exact-head CI/review, admit only after selected gates pass",
+  "qualified": true,
+  "canonical_admitted": true,
+  "next_action": "Finish selected canonical postmerge source/FSI35/RC1 runs and preserve original logs; broader end criteria remain open",
   "recovery_point": "PRIVATE_PROCESS_COVERAGE10.md and PRIVATE_PROCESS_QUALIFICATION10.json",
   "blockers": [],
   "no_new_release_or_tag": true,
@@ -21,5 +21,9 @@
   "defined_storage_numeric_public_and_owner_O0_O2": "PASS",
   "defined_storage_analytic_public_O0_O2": "PASS",
   "crop_rotation_rollback_and_cold_O0_O2": "PASS",
-  "independent_Ubuntu_run": 49760246421
+  "independent_Ubuntu_run": 49760246421,
+  "canonical_merge": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "candidate": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "PR": 2126,
+  "postmerge_pending": true
 }

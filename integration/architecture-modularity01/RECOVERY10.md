@@ -1,3 +1,5 @@
+Canonical admission update: PR2126 merged qualified candidate ac22bdda3ef4ba6bb3835313ccf8d05349023217 as 1c3badbffccf662873522a744f0a3b58d6bc7416. Exact parents/full tree verified. CANONICAL_ADMISSION10.json owns present admission; selected postmerge runs/custody are still IN_PROGRESS. Evidence branch codex/architecture-private-process10-evidence; keep frozen candidate unchanged. No release/tag.
+
 # Resume ARCH-MOD10 private crop/root/temperature ownership
 
 Read PRIVATE_PROCESS_STATUS10, PRIVATE_PROCESS_QUALIFICATION10 and
