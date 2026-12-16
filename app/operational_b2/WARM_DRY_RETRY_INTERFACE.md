@@ -11,11 +11,14 @@ reduced searches, so that route is unavailable to this composition.
 
 This additive retry requires all four physical temperatures strictly positive,
 dry branch2, positive dry vapor gradient, wet fraction below1, zero dry
-condensate amounts, and selected pure-temperature(mode1) wet and ground
-contexts. It preserves current internal coordinates1,3,4,5 and uses the decoded
-physical dry-leaf temperature for coordinate2. Mixed material coordinates are
-excluded because their existing automatic seeds can replace an internal eta.
-The current air branch is preserved, including its own coordinate convention.
+condensate amounts, and selected operational wet and ground contexts. It copies
+the current request and switches only its material-coordinate modes to pure
+temperature(mode1). At strictly positive temperatures the liquid enthalpy
+coordinate is Cp*T/Cp, so this is a numerical coordinate change. Decoded
+physical temperatures seed1,2,3; current internal air coordinate4 and humidity5
+are preserved with the same air branch. This avoids automatic mixed-coordinate
+reseeding while retaining the actual old phase stocks, heat and material
+sources. Old ice still pays its actual native melting/transport heat.
 
 The recursive trial evaluates the same current full operators, native root
 query and residual/domain gates on dry branch1. Its retry flags disable another
@@ -30,7 +33,9 @@ roundoff can differ when this previously unavailable retry is exercised.
 `OPERATIONAL_WARM_OPPOSITE_DRY_RESEED` line records each attempted recovery.
 Default tracing remains quiet apart from this bounded recovery observation.
 
-The patched actuala13 Shared source compiles at O0/O2 against the current
-native module interfaces. This compile check does not prove recovery of the
-real2024-01-19 refusal at native clock1588856.743652327s. That native control,
+The first pure-T-only retry compiled at O0/O2 and recovered eight earlier
+actual warm sign refusals, but its mode guard excluded the real2024-01-19
+refusal at native clock1588856.743652327s. The warm-coordinate extension above
+must pass its own native check. A compile check does not prove point recovery.
+That native control,
 full1035-day vegetation controls and population validation remain required.
