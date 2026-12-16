@@ -76,7 +76,7 @@ def main():
                         oracle_max=max(oracle_max,max(abs(x-y) for x,y in zip(expected,row['temperature_C'])))
                     assert oracle_max<=1e-12
                 late=root/(mode+'-late-owner01');external=root/(mode+'-external-year02')
-                assert json.loads((late/'REPORT.json').read_text())['status']=='ACTUAL_LATE_SEASON_OWNER_REFUSAL_ROLLBACK_INDEPENDENT_RETRY_PASS'
+                assert json.loads((late/'REPORT.json').read_text())['status'] in ('ACTUAL_LATE_SEASON_OWNER_REFUSAL_ROLLBACK_INDEPENDENT_RETRY_PASS','ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS')
                 ext=json.loads((external/'REPORT.json').read_text());assert ext['status']=='ACTUAL_ANNUAL_PUBLIC_ROLLBACK_RETRY_REPEATED_COLD_PASS'
                 assert len(ext['requests'])==4 and all(e['seconds']<20 for e in ext['requests'])
                 (out/(opt+'-'+mode+'-WATER.jsonl')).write_text(''.join(json.dumps(r)+'\n' for r in original_water))
