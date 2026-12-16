@@ -240,7 +240,8 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"pond_hydraulics":"ORIGINAL_PONDMX_RSRO_WITH_INTERNAL_PHASE_RHS",'
   write(u,'(a)')'"pond_small_runoff_policy":"ORIGINAL_ANALYTIC_RSRO1_ON_ALL_NONZERO_FLUXES",'
   write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
-  write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V3",'
+  write(u,'(a)')'"surface_vapor_ownership":"REVA_SOIL_EPD_SURFACE_LIQUID_ISUBL_ICE",'
+  write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V4",'
   write(u,'(a)')'"pond_view_reconciliation":"FROZEN_ALIAS_DEBT_NUMERICAL_RHS_NOT_PHYSICAL_MATERIAL",'
   write(u,'(a)')'"surface_seed_policy":"PREVIOUS_ACCEPTED_FIRST_FALLBACK_ORDINARY",'
   write(u,'(a)')'"phase_numerics":"NATIVE_CONSTITUTIVE_PROBES_FULL_FINAL_CERTIFICATE",'
@@ -327,7 +328,8 @@ subroutine operational_b2_apply_trial()
  call observe_original_evaporation_capacity(capacity_cm_day,thermal_status)
  if(thermal_status/=0)error stop 'operationalB2 native evaporation envelope unavailable'
  r%hydraulic_capacity_mm=capacity_cm_day*10*dt
- if(pond>1d-10)r%hydraulic_capacity_mm=r%hydraulic_capacity_mm+pond*10+r%rain_mm
+ ! This is the SOIL-only native envelope. Surface Pond/rain supply belongs
+ ! to the independent canonical EPD port, never an enlargement of Es.
  call prepare_current_original_temperature_response(dt,theta(1:numnod),theta(1:numnod),tsoil(1:numnod),thermal,thermal_status)
  if(thermal_status/=0)error stop 'operationalB2 native thermal preparation refused'
  call query_original_temperature_response(thermal,0d0,thermal_g,thermal_status,thermal_alpha,thermal_beta)
@@ -366,7 +368,10 @@ subroutine operational_b2_publish_trial()
  empreva=operational_ground_information%soil_vapor_mm/(10*dt)
  ! BoundTop SWREDU0 consumes PEVA, not EMPREVA. Both carry the actual B2
  ! atmosphere/Boesten demand; native Darcy/pond water remains authoritative.
- peva=empreva;epond=empreva
+ peva=empreva
+ ! Surface-funded liquid vapor is an EPD port, even when original Pond0=0.
+ ! It is never silently limited by the Darcy envelope for soil REVA.
+ epond=operational_ground_information%surface_liquid_vapor_mm/(10*dt)
  nraidt=operational_raw_liquid_mm/(10*dt);nird=0
  operational_phase_source_rate=operational_phase_source_mm/(10*dt)
  operational_view_source_rate=operational_view_source_mm/(10*dt)
@@ -471,12 +476,12 @@ subroutine operational_b2_check_water(repeat)
  call observe_original_evaporation_capacity(capacity_cm_day,status)
  if(status/=0)error stop 'operationalB2 fresh native evaporation envelope unavailable'
  r%hydraulic_capacity_mm=capacity_cm_day*10*dt
- if(pond>1d-10)r%hydraulic_capacity_mm=r%hydraulic_capacity_mm+pond*10+r%rain_mm
  call evaluate_operational_boundary(r,fresh,available,previous_surface=operational_result)
  if(.not.available)error stop 'operationalB2 actualwater local boundary unavailable'
  error_root=maxval(abs(qrot(1:numnod)*10*dt-fresh%root_sink_cm_day*10*dt))
  error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
- error_water=max(abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm), &
+ error_water=max(abs(reva*10*dt-operational_ground_information%soil_vapor_mm), &
+  abs(epd*10*dt-operational_ground_information%surface_liquid_vapor_mm), &
   abs(nraidt*10*dt-operational_raw_liquid_mm),abs(operational_pond_source_error),abs(operational_pond_view_error))
  if(max(error_root,error_water)<=1d-8.and.operational_pond_native_match.and..not.operational_next_proposal_only)then
   operational_result=fresh;operational_request=r
@@ -520,7 +525,8 @@ subroutine operational_b2_accept_water()
  if(operational_next_proposal_only)error stop 'operationalB2 unadmitted NEXT proposal cannot accept water'
  ! Actual native uptake/evaporation must agree; not a potential-as-actual export.
  if(abs(qrosum*10*dt-operational_result%transpiration_mm)>1d-8.or. &
-    abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm)>1d-8)then
+    abs(reva*10*dt-operational_ground_information%soil_vapor_mm)>1d-8.or. &
+    abs(epd*10*dt-operational_ground_information%surface_liquid_vapor_mm)>1d-8)then
   write(*,*)'OPERATIONAL_B2_ACTUAL_FLUX_MISMATCH',qrosum*10*dt,operational_result%transpiration_mm, &
    reva*10*dt,operational_result%soil_mm
   error stop 'operationalB2 current flux feedback requires correction'

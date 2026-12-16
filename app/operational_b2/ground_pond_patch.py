@@ -17,6 +17,25 @@ def small_runoff(s):
  return once(s,'      else if (dabs(runots) >= 1.0d-6 .AND. swdra /= 2 .AND. dabs(rsroexp-1.0d0) < 1.0d-6) then',
   '      else if ((dabs(runots) >= 1.0d-6.or.operational_b2_enabled()).AND.swdra/=2.AND.dabs(rsroexp-1d0)<1d-6) then')
 
+def three_way_vapor(s):
+ # ON's independently funded Es/Ep ports are not the original mutually
+ # exclusive old-Pond classification. Only SOIL Es uses native Emax;
+ # canonical PW31 FULL receipts own surface-liquid Ep supply/admission.
+ # The complete original OFF block remains literal beneath this branch.
+ start=s.index('      if (pondm1 > 1.0d-10) then')
+ end=s.index('\n      end if',start)+len('\n      end if')
+ original=s[start:end]
+ s=s[:start]+'''      if (operational_b2_enabled()) then
+       if (swredu == 0) then
+         reva = min(peva,max(0.0d0,Emax))
+       else
+         reva = min(empreva,max(0.0d0,Emax))
+       end if
+       epd = epond
+    else
+'''+original+'\n      end if'+s[end:]
+ return s
+
 def patch_native(folder):
  folder=Path(folder)
  for name in ('boundtop.f90','headcalc.f90'):
@@ -43,6 +62,7 @@ def patch_native(folder):
       '          deviat=deviat-operational_view_source_rate*dt','         endif'])
    s='\n'.join(lines)+'\n'
   else:
+   s=three_way_vapor(s)
    # Original shortcut retains a small nonzero runoff but omits its Pond
    # withdrawal. ON uses the SAME existing analytic RSRO1 branch instead.
    # The OFF shortcut/body and other runoff-law routes remain unchanged.
@@ -54,15 +74,15 @@ def patch_shared(path):
  s=once(s,' use mod_b2_surface_phase_pool,only:b2_phase_pool_parameters_t\n',
   ' use mod_b2_surface_phase_pool,only:b2_phase_pool_parameters_t\n use mod_operational_b2_ground_pond,only:ground_pond_snapshot_t\n')
  s=once(s,'  logical::operational_constitutive_probes=.false.\n',
-  '  logical::operational_constitutive_probes=.false.\n  logical::operational_combined_pond=.false.\n  real(real64)::operational_native_runoff_mm=0\n  type(ground_pond_snapshot_t),allocatable::operational_pond_origin\n')
+  '  logical::operational_constitutive_probes=.false.\n  logical::operational_combined_pond=.false.\n  logical::operational_actual_ground_ports=.false.\n  real(real64)::operational_native_runoff_mm=0\n  type(ground_pond_snapshot_t),allocatable::operational_pond_origin\n')
  s=once(s,'    r%boesten_parameters,r%boesten_state,r%hydraulic%ponding_depth))return',
-  '    r%boesten_parameters,r%boesten_state,r%hydraulic%ponding_depth, &\n    r%operational_combined_pond,r%operational_native_runoff_mm,r%operational_pond_origin))return')
+  '    r%boesten_parameters,r%boesten_state,r%hydraulic%ponding_depth, &\n    r%operational_combined_pond,r%operational_native_runoff_mm,r%operational_pond_origin, &\n    r%operational_actual_ground_ports))return')
  p.write_text(s,newline='\n')
 
 def patch_ground_wrapper(path):
  p=owned(path);s=p.read_text()
  old='   r%hydraulic%ponding_depth)\n'
- s=once(s,old,'   r%hydraulic%ponding_depth,r%operational_combined_pond,r%operational_native_runoff_mm,r%operational_pond_origin)\n')
+ s=once(s,old,'   r%hydraulic%ponding_depth,r%operational_combined_pond,r%operational_native_runoff_mm,r%operational_pond_origin, &\n   r%operational_actual_ground_ports)\n')
  p.write_text(s,newline='\n')
 
 def patch_callback(path):

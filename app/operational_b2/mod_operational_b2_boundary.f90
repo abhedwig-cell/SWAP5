@@ -96,6 +96,7 @@ contains
   ! all physical providers/stocks and final native certificates are CURRENT.
   current%operational_material_coordinate_hint=.true.
   current%operational_combined_pond=.true.;current%operational_native_runoff_mm=0
+  current%operational_actual_ground_ports=actual_context.and.operational_actual_ports_ready
   if(allocated(current%operational_pond_origin))deallocate(current%operational_pond_origin)
   allocate(current%operational_pond_origin);current%operational_pond_origin=operational_pond_snapshot
   ground_forcing=operational_precipitation
@@ -180,17 +181,27 @@ contains
   ! NEXT proposal is distinct from actual HeadCalc receipts. It can never
   ! commit until actual vapor/input match the CURRENT full boundary below.
   ports%native_liquid_input_mm=operational_raw_liquid_mm
-  ports%reva_mm=operational_ground_information%soil_vapor_mm;ports%epd_mm=0
+  ports%reva_mm=operational_ground_information%soil_vapor_mm
+  ports%epd_mm=operational_ground_information%surface_liquid_vapor_mm
   ports%pack_vapor_mm=operational_ground_information%pool_vapor_mm
   ports%phase_source_applied_mm=operational_phase_source_rate*r%seconds/8640d0
   ports%native_water_admitted=.false.
+  if(.not.(actual_context.and.operational_actual_ports_ready))then
+   ! An explicit SAME-origin requested soil-liquid port, not a published
+   ! stock/source or actual hydraulic receipt. Fresh HeadCalc replaces it.
+   ports%qtop_mm=y%operational_ground%forcing%exfiltration-y%operational_ground%forcing%infiltration
+   ports%pond_end_cm=y%operational_ground%phase%pond_liquid/10d0
+  endif
   ! Predictor declares the known frozen numerical-view debt. It never grants
   ! admission; the actual native integrated rate replaces this below.
   ports%view_source_applied_mm=operational_view_source_mm
   operational_pond_input_error=huge(1d0);operational_pond_vapor_error=huge(1d0)
   if(actual_context.and.operational_actual_ports_ready)then
    operational_pond_input_error=operational_actual_ports%native_liquid_input_mm-operational_raw_liquid_mm
-   operational_pond_vapor_error=operational_actual_ports%reva_mm+operational_actual_ports%epd_mm-ports%reva_mm
+   ! Each source owner must match independently; cancelling Es/Ep errors
+   ! cannot admit a soil/pool source substitution.
+   operational_pond_vapor_error=max(abs(operational_actual_ports%reva_mm-ports%reva_mm), &
+    abs(operational_actual_ports%epd_mm-ports%epd_mm))
    if(abs(operational_pond_input_error)<=PE_MASS_LIMIT.and.abs(operational_pond_vapor_error)<=PE_MASS_LIMIT)then
     ports=operational_actual_ports
     ports%pack_vapor_mm=operational_ground_information%pool_vapor_mm
@@ -198,7 +209,7 @@ contains
     ports%native_water_admitted=.true.
    endif
   endif
-  if(operational_ground_information%bare_soil.and. &
+  if(operational_ground_information%bare_soil.and..not.y%operational_ground%canonical_vapor_heat.and. &
    operational_ground_snapshot%pool%water%liquid==0.and.operational_ground_snapshot%pool%water%ice==0.and. &
    raw%rain+raw%snow+raw%material_liquid_in+raw%material_ice_in==0)then
    ! No material has yet been supplied by HeadCalc on the predictor. Do not

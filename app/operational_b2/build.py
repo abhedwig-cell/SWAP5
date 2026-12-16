@@ -28,6 +28,7 @@ def main():
  owned.update(['phase_event_newton_patch.py','cold_air_branch_retry_patch.py',
                'cold_dry_air_retry_patch.py','ground_endpoint_chart_retry_patch.py','dry_graph_material_patch.py'])
  owned.update(['ground_pond_patch.py','mod_operational_b2_ground_pond.f90'])
+ owned.add('warm_unponded_interface_patch.py')
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
@@ -94,6 +95,8 @@ def main():
   "        phase_probe.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
   "        phase_probe.patch_canopy(root/'b2_sources/mod_b2_phase_canopy.f90')\n"
   "        phase_probe.patch_condensate(root/'b2_sources/mod_b2_air_condensate_export.f90')\n"
+  "        import warm_unponded_interface_patch as warm_interface\n"
+  "        warm_interface.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
   "        import operational_probe_patch as operational_probe\n"
   "        operational_probe.patch_wet(root/'operational_sources/mod_operational_b2_wet_callback.f90')\n"
   "        operational_probe.patch_ground(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
@@ -110,6 +113,7 @@ def main():
   "        import shared_probe_patch;shared_probe_patch.patch_shared(shared)\n"
   "        ground_pond.patch_shared(shared)\n"
   "        ground_pond.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
+  "        warm_interface.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        ground_pond.patch_ground_wrapper(ground)\n"
   "        import quasi_newton_patch;quasi_newton_patch.patch_shared(shared)\n"
   "        import previous_jacobian_patch;previous_jacobian_patch.patch_shared(shared)\n"
@@ -123,6 +127,7 @@ def main():
   "        import cold_dry_air_retry_patch;cold_dry_air_retry_patch.patch_shared(shared)\n"
   "        import ground_endpoint_chart_retry_patch;ground_endpoint_chart_retry_patch.patch_shared(shared)\n"
   "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
+  "        warm_interface.patch_shared(shared)\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")

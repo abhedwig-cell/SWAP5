@@ -110,7 +110,7 @@ def gross_checks():
  result+='  endif\n'
  result+=same('full%operational_ground%phase','probe%ground%phase',pool)
  result+=same('full%operational_ground','probe%ground',['target_c','target_ice_fraction','condensed_specific_j_kg',
-  'potential_vapor_mm','soil_vapor_mm','pool_vapor_mm'])
+  'potential_vapor_mm','soil_vapor_mm','surface_liquid_vapor_mm','pool_vapor_mm'])
  result+=same('full%operational_ground%forcing','probe%ground%forcing',['rain','snow','rain_c','snow_c',
   'material_liquid_in','material_ice_in','material_liquid_c','material_ice_c','infiltration','exfiltration',
   'soil_donor_c','vapor_export','vapor_donor_c','heat_j_m2'])

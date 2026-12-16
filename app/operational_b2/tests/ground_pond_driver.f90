@@ -66,6 +66,9 @@ program ground_pond_contract
  if(status==GP_OK)error stop 'positive Pond hidden as empty interface'
  call trial_ground_pond_bare_interface(snapshot,p,ports,-.01d0,real(bare_q,real64)+1d0,bad_trial,status)
  if(status==GP_OK)error stop 'bare true physical energy mismatch admitted'
+ bad_ports=ports;bad_ports%epd_mm=bad_ports%reva_mm;bad_ports%reva_mm=0
+ call trial_ground_pond_bare_interface(snapshot,p,bad_ports,-.01d0,real(bare_q,real64),bad_trial,status)
+ if(status==GP_OK)error stop 'surface EPD substituted for empty-interface soil REVA'
  bad_ports=ports;bad_ports%native_water_admitted=.false.
  call trial_ground_pond_bare_interface(snapshot,p,bad_ports,-.01d0,real(bare_q,real64),bad_trial,status)
  if(status==GP_OK)error stop 'unadmitted native water accepted'

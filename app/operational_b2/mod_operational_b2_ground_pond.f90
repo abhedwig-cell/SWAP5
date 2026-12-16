@@ -104,6 +104,9 @@ contains
   if(snapshot%frozen%canonical%water%liquid/=0.or.snapshot%frozen%canonical%water%ice/=0.or. &
    snapshot%frozen%canonical%snow_ice/=0)return
   if(ports%pond_begin_cm/=0.or.ports%pond_end_cm/=0.or.ports%native_liquid_input_mm/=0.or.ports%pack_vapor_mm/=0)return
+  ! No surface-water inventory/source exists in this exact empty interface.
+  ! A surface EPD port cannot be substituted for native soil REVA.
+  if(ports%epd_mm/=0)return
   ev=ports%reva_mm+ports%epd_mm
   if(.not.ieee_is_finite(ev).or.ev<0)return
   up=max(0d0,ports%qtop_mm);down=max(0d0,-ports%qtop_mm)+ports%runoff_mm

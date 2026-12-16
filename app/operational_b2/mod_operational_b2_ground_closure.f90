@@ -17,6 +17,7 @@ module mod_operational_b2_ground_closure
   integer::evaluations=0,status=1
   logical::bare_soil=.false.,observable_certificate=.false.
   real(real64)::energy_residual_j_m2=huge(1d0),soil_vapor_mm=0,pool_vapor_mm=0
+  real(real64)::surface_liquid_vapor_mm=0
   type(b2_phase_pool_forcing_t)::accepted_forcing
  end type
  public::trial_operational_ground_closure

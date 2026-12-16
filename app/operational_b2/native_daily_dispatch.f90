@@ -23,7 +23,7 @@ module mod_operational_b2_native_daily
  private
  public::begin_native_daily,accept_native_daily,clock_native_daily,emit_native_daily,capacity_native_daily
  public::supported_operational_surface_residual
- integer,parameter::nf=71,ns=35,nr=23
+ integer,parameter::nf=73,ns=35,nr=25
  character(48),parameter::fn(nf)=[character(48):: &
   'rain_mm','snow_mm','canopy_evap_gross_mm','canopy_wet_dew_mm', &
   'canopy_dry_dew_liquid_mm','canopy_dry_dew_ice_mm','canopy_vapor_net_mm', &
@@ -46,7 +46,8 @@ module mod_operational_b2_native_daily
   'ground_fusion_mm','ground_freezing_mm','capacity_release_liquid_mm','capacity_release_ice_mm', &
   'capacity_to_pond_mm','capacity_energy_residual_J_m2','bare_ground_vapor_enthalpy_out_J_m2', &
   'native_phase_liquid_source_mm','native_top_liquid_enthalpy_in_J_m2', &
-  'native_top_liquid_enthalpy_out_J_m2','native_runoff_liquid_enthalpy_out_J_m2','native_pond_view_adjustment_mm']
+  'native_top_liquid_enthalpy_out_J_m2','native_runoff_liquid_enthalpy_out_J_m2','native_pond_view_adjustment_mm', &
+  'declared_soil_vapor_mm','declared_surface_liquid_vapor_mm']
  character(48),parameter::sn(ns)=[character(48):: &
   'canopy_liquid_mm','canopy_ice_mm','canopy_snow_origin_mm','canopy_water_temperature_C','canopy_water_energy_J_m2', &
   'ground_liquid_mm','ground_ice_mm','ground_snow_origin_mm','ground_water_temperature_C','ground_water_energy_J_m2', &
@@ -65,7 +66,8 @@ module mod_operational_b2_native_daily
   'whole_water_mm','capacity_event_water_mm','capacity_event_energy_J_m2', &
   'canopy_composed_energy_W_m2','ground_composed_energy_W_m2', &
   'pond_projection_mm','phase_source_feedback_mm','raw_liquid_input_feedback_mm','pond_vapor_feedback_mm', &
-  'pond_view_adjustment_feedback_mm','canopy_energy_stock_scale_J_m2','ground_energy_stock_scale_J_m2']
+  'pond_view_adjustment_feedback_mm','canopy_energy_stock_scale_J_m2','ground_energy_stock_scale_J_m2', &
+  'soil_vapor_source_feedback_mm','surface_liquid_vapor_source_feedback_mm']
  type(operational_daily_t),save::daily
  logical,save::initialized=.false.,begun=.false.,pending=.false.
  integer,save::day_index=1,unit=0,profile_nodes(5)=0
@@ -221,8 +223,12 @@ contains
   residual(17:20)=[operational_pond_view_error,operational_pond_source_error, &
    operational_pond_input_error,operational_pond_vapor_error]
   flux(71)=operational_actual_ports%view_source_applied_mm
+  flux(72:73)=[operational_ground_information%soil_vapor_mm, &
+   operational_ground_information%surface_liquid_vapor_mm]
   residual(21)=operational_view_source_error
   residual(22:23)=[max(abs(old(5)),abs(new(5))),max(abs(old(10)),abs(new(10)))]
+  residual(24:25)=[abs(operational_actual_ports%reva_mm-operational_ground_information%soil_vapor_mm), &
+   abs(operational_actual_ports%epd_mm-operational_ground_information%surface_liquid_vapor_mm)]
   pending=.true.;begun=.false.
  end subroutine
  subroutine clock_native_daily()

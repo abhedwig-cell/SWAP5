@@ -24,14 +24,24 @@ Pond transfer, and invents no normal time step, precipitation or ET. No-op
 events return without changing I/O state.
 
 File: `operational_b2_daily.csv`, new-file-only. The first header contains
-day_index,clock_start_s,clock_end_s,accepted_steps; then the66 named interval
-amounts; then32 pairs of named state_begin/state_end; then16 named
+day_index,clock_start_s,clock_end_s,accepted_steps; then the73 named interval
+amounts; then35 pairs of named state_begin/state_end; then25 named
 residual_max_abs. The following `#units` comment lists their units. Day indices
 are1..1035; days367..1035 represent2025-01-01..2026-10-31. Initial reference
 CSV2023-12-31 is not a simulated day. The source arrays `fn/sn/rn` define the
 literal ABI; input/source/executable attestation is the dispatcher's separate
 responsibility. Every state and amount must be finite; duplicate, missing,
 stale or discontinuous accepts refuse. A partial final day is not emitted.
+
+Current mode is `OPERATIONAL_B2_DAILY_GROUND_POND_V4`, with
+`surface_vapor_ownership=REVA_SOIL_EPD_SURFACE_LIQUID_ISUBL_ICE`.
+F72/F73 append signed `declared_soil_vapor_mm` and
+`declared_surface_liquid_vapor_mm`. Actual native REVA/EPD remain F16/F17;
+F11 is the signed native ice-vapor port. R24/R25 append independent absolute
+`soil_vapor_source_feedback_mm` and `surface_liquid_vapor_source_feedback_mm`,
+each with the existing owner source limit 1e-12 mm. Matching only their sum
+cannot admit a source substitution. Frozen V1--V3 products retain their own
+source/schema identity and are not rewritten as V4.
 
 Water amounts are mm water equivalent per ground area. Positive vapor is
 outward; evaporation/sublimation gross and condensation/deposition gross are

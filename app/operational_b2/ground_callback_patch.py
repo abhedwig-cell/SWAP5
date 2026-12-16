@@ -732,7 +732,7 @@ COUPLED_WRAPPER = '''
   endif
   ground_error=(certificate%ground_nonadvective_w_m2-certificate%g)*r%seconds &
    -surface%operational_ground%heat_j_m2
-  if(surface%operational_ground%bare_soil)ground_error=ground_error &
+  if(surface%operational_ground%bare_soil.and..not.surface%operational_ground%canonical_vapor_heat)ground_error=ground_error &
    -certificate%vapor_surface_w_m2(3)*r%seconds+surface%operational_ground%soil_sensible_source_j_m2
   if(abs(ground_error)>tolerance)then
    call report_post('ground_energy_closure');goto 980
@@ -757,6 +757,7 @@ COUPLED_WRAPPER = '''
   drain_to_soil_mm=surface%operational_ground%drain_mm
   info%bare_soil=surface%operational_ground%bare_soil
   info%soil_vapor_mm=surface%operational_ground%soil_vapor_mm
+  info%surface_liquid_vapor_mm=surface%operational_ground%surface_liquid_vapor_mm
   info%pool_vapor_mm=surface%operational_ground%pool_vapor_mm
   info%accepted_forcing=surface%operational_ground%forcing
   info%energy_residual_j_m2=ground_error
