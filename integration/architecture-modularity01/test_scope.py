@@ -38,6 +38,12 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now,self.read)
 
+    def test_normalized_seasonal_workflow_cannot_be_replaced(self):
+        path='.github/workflows/architecture-normalized-macro-seasons13.yml'
+        self.now[path]=s.entry(b'changed or skipped seasonal qualification')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
     def test_reference_tree_mapping_is_not_shared(self):
         left, right = s.tree(self.head), s.tree(self.head)
         path = 'src/legacy/b1_10_port/headcalc.f90'
