@@ -15,6 +15,8 @@ def main():
  owned.add('profile_callback_patch.py')
  owned.add('caloric_observer_patch.py')
  owned.add('dry_branch_retry_patch.py')
+ owned.update(['air_branch_retry_patch.py','material_context_patch.py','probe_phase_patch.py',
+               'operational_probe_patch.py','shared_probe_patch.py'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.update(['mod_operational_b2_ground_closure.f90','mod_operational_b2_snow.f90'])
  for name in owned:
@@ -56,6 +58,22 @@ def main():
   "        caloric.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
   "        caloric.patch_bounds(root/'b2_sources/mod_b2_phase_trial_bounds.f90')\n"
   "        caloric.patch_condensate(root/'b2_sources/mod_b2_air_condensate_export.f90')\n"
+  "        import material_context_patch as material\n"
+  "        material.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
+  "        material.patch_bounds(root/'b2_sources/mod_b2_phase_trial_bounds.f90')\n"
+  "        material.patch_coordinate(root/'b2_sources/mod_b2_phase_coordinate.f90')\n"
+  "        material.patch_canopy(root/'b2_sources/mod_b2_phase_canopy.f90')\n"
+  "        material.patch_condensate(root/'b2_sources/mod_b2_air_condensate_export.f90')\n"
+  "        material.patch_wet(root/'operational_sources/mod_operational_b2_wet_callback.f90')\n"
+  "        material.patch_ground(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
+  "        import probe_phase_patch as phase_probe\n"
+  "        phase_probe.patch_water(root/'b2_sources/mod_pure_water_phase31.f90')\n"
+  "        phase_probe.patch_pool(root/'b2_sources/mod_b2_surface_phase_pool.f90')\n"
+  "        phase_probe.patch_canopy(root/'b2_sources/mod_b2_phase_canopy.f90')\n"
+  "        phase_probe.patch_condensate(root/'b2_sources/mod_b2_air_condensate_export.f90')\n"
+  "        import operational_probe_patch as operational_probe\n"
+  "        operational_probe.patch_wet(root/'operational_sources/mod_operational_b2_wet_callback.f90')\n"
+  "        operational_probe.patch_ground(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        patch_shared(root/'b2_sources/mod_b2_shared_surface_energy.f90')\n"
   "        import phase_callback_patch as wet_callback\n"
   "        import ground_callback_patch as ground_callback\n"
@@ -65,6 +83,8 @@ def main():
   "        wet_callback.patch_shared(shared);wet_callback.patch_canopy(canopy)\n"
   "        ground_callback.patch_shared(shared);ground_callback.patch_canopy(canopy);ground_callback.patch_ground(ground)\n"
   "        import dry_branch_retry_patch;dry_branch_retry_patch.patch_shared(shared)\n"
+  "        import air_branch_retry_patch;air_branch_retry_patch.patch_shared(shared)\n"
+  "        import shared_probe_patch;shared_probe_patch.patch_shared(shared)\n"
   "        import profile_callback_patch;profile_callback_patch.patch_shared(shared)\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
  template=template.replace('import argparse, hashlib, io, json, os, re, subprocess, time, zipfile',
