@@ -34,7 +34,7 @@ program seasonal_probe
  type(soil_water_solve_result_t)::v
  type(root_water_uptake_parameters_t)::rp
  type(root_water_uptake_request_t)::rq
- type(b2_surface_request_t)::atmosphere
+ type(b2_surface_request_t)::atmosphere,invalid_atmosphere
  type(soil_energy08_request_t)::heat_base
  type(b2_seasonal_result_t)::result,again
  type(b2_seasonal_parameters_t)::season
@@ -46,7 +46,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg,heat_arg,hydraulic_arg
+ character(40)::arg,cache_arg,heat_arg,hydraulic_arg,capacity_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -185,6 +185,34 @@ program seasonal_probe
   if(again%produced.or.again%status/=7)error stop 'supply reference did not reject'
   season%numerical%recover_ground_supply=.true.
  endif
+ if(trim(arg)=='capacity-release'.or.trim(arg)=='capacity-ice-release'.or.trim(arg)=='capacity-zero-release')then
+  if(trim(arg)=='capacity-release')then
+   winter%surface=b2_phase_pool_state_t();canopy0=b2_phase_pool_state_t()
+   canopy0%water%liquid=1;canopy0%water%temperature=15
+   heat_base%temperature0=15;snowfall=0
+   atmosphere%air_c=20;atmosphere%air_q=.009d0;atmosphere%sw_down=400;atmosphere%lw_down=350
+   atmosphere%rain_mm=.001d0;atmosphere%rain_temperature_c=15;atmosphere%canopy_capacity_mm=.05d0
+  else
+   canopy0%water%ice=2;canopy0%water%temperature=-2;canopy0%snow_ice=.6d0
+   atmosphere%canopy_capacity_mm=1
+   if(trim(arg)=='capacity-zero-release')then
+    atmosphere%canopy_capacity_mm=0;atmosphere%cover=0;atmosphere%lai=0
+   endif
+  endif
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again,6)
+  print *,'CAPACITY_REFERENCE',again%produced,again%status
+  if(again%produced)error stop 'capacity reference did not refuse'
+  if(trim(arg)/='capacity-zero-release'.and.again%status/=6)error stop 'capacity reference wrong refusal'
+  season%release_canopy_capacity=.true.
+  invalid_atmosphere=atmosphere;invalid_atmosphere%canopy_capacity_mm=ieee_value(0d0,ieee_quiet_nan)
+  call trial_b2_seasonal_interval(solver,workspace,r,invalid_atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
+   snowfall,-5d0,again)
+  if(again%produced.or.again%status/=1)error stop 'invalid structural capacity accepted'
+ endif
  call get_command_argument(3,cache_arg)
  if(trim(cache_arg)=='cached-origin')season%numerical%cache_heat_origin=.true.
  call get_command_argument(4,cache_arg)
@@ -193,6 +221,8 @@ program seasonal_probe
  if(trim(heat_arg)=='previous-heat')season%numerical%seed_heat_outer=.true.
  call get_command_argument(6,hydraulic_arg)
  if(trim(hydraulic_arg)=='relaxed-hydraulic')season%numerical%damp_root_hydraulics=.true.
+ call get_command_argument(7,capacity_arg)
+ if(trim(capacity_arg)=='release-capacity')season%release_canopy_capacity=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
@@ -280,6 +310,36 @@ program seasonal_probe
   if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent cold pool caloric budget'
   print *,'INDEPENDENT_ROOT_FIXED_POINT',mass,stock-external
  endif
+ if(trim(arg)=='capacity-release'.or.trim(arg)=='capacity-ice-release'.or.trim(arg)=='capacity-zero-release')then
+  if(.not.result%capacity_release%released.or..not.result%capacity_release%ledger%admissible)error stop 'capacity release unused'
+  if(result%capacity_release%candidate%water%temperature/=canopy0%water%temperature)error stop 'capacity donor changed'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid+result%ground%candidate%water%ice- &
+   winter%surface%water%liquid-winter%surface%water%ice+ &
+   result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice- &
+   canopy0%water%liquid-canopy0%water%ice-atmosphere%rain_mm-snowfall+ &
+   result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
+   result%surface%transpiration_mm+result%ground%runoff-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent capacity event water'
+  stock=1d4*sum(p%dz*(1.2d0*(result%heat%temperature_c-heat_base%temperature0)+ &
+   4.18d0*(result%heat%liquid_theta*result%heat%temperature_c-winter%liquid_theta*heat_base%temperature0)+ &
+   result%heat%ice_theta*(-333.58d0+2.1d0*result%heat%temperature_c)- &
+   winter%ice_theta*(-333.58d0+2.1d0*heat_base%temperature0)+ &
+   .0012d0*((.423d0-result%water%candidate_state%water_content)*result%heat%temperature_c- &
+   (.423d0-r%base_state%water_content)*heat_base%temperature0)))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature+ &
+   result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature- &
+   winter%surface%water%liquid*winter%surface%water%temperature-canopy0%water%liquid*canopy0%water%temperature)+ &
+   result%ground%candidate%water%ice*(-333580+2100*result%ground%candidate%water%temperature)+ &
+   result%canopy%phase%candidate%water%ice*(-333580+2100*result%canopy%phase%candidate%water%temperature)- &
+   winter%surface%water%ice*(-333580+2100*winter%surface%water%temperature)- &
+   canopy0%water%ice*(-333580+2100*canopy0%water%temperature)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%rain_enthalpy_j_m2+result%snow_enthalpy_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+result%gas_external_j_m2-result%runoff_enthalpy_j_m2
+  if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent capacity event caloric'
+  print *,'INDEPENDENT_CAPACITY_EVENT',mass,stock-external,result%capacity_release%enthalpy_out_j_m2
+ endif
  if(trim(cache_arg)=='reference-surface'.or.trim(cache_arg)=='previous-surface'.or. &
   trim(heat_arg)=='reference-heat'.or.trim(heat_arg)=='previous-heat')then
   print *,'SURFACE_NUMERICAL_METRICS',result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
@@ -321,6 +381,13 @@ program seasonal_probe
  if(.not.again%produced)error stop 'discarded seasonal retry'
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
  if(result%ground%candidate%water%ice/=again%ground%candidate%water%ice)error stop 'seasonal repeat snow'
+ if(season%release_canopy_capacity)then
+  if(result%capacity_release%released.neqv.again%capacity_release%released)error stop 'repeat capacity event'
+  if(result%capacity_release%enthalpy_out_j_m2/=again%capacity_release%enthalpy_out_j_m2)error stop 'repeat capacity enthalpy'
+  if(result%ground%candidate%snow_ice/=again%ground%candidate%snow_ice)error stop 'repeat capacity snow origin'
+  if(result%canopy%phase%candidate%water%liquid/=again%canopy%phase%candidate%water%liquid)error stop 'repeat capacity liquid'
+  if(result%canopy%phase%candidate%water%ice/=again%canopy%phase%candidate%water%ice)error stop 'repeat capacity ice'
+ endif
  if(trim(arg)=='root-cycle')then
   if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'root repeated raw H'
   if(any(result%surface%root_sink_cm_day/=again%surface%root_sink_cm_day))error stop 'root repeated sink'
