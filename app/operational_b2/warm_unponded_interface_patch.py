@@ -74,10 +74,12 @@ def patch_callback(path):
   endif
 ''' + text[end:]
     marker = '  total=gf%rain+gf%snow+gf%material_liquid_in+gf%material_ice_in\n'
-    text = once(text, marker, marker + '''  if(context%combined_pond.and.context%pond_cm==0.and.temperature>0.and.potential_vapor_mm>=0.and. &
+    text = once(text, marker, marker + '''  if(context%combined_pond.and.context%pond_cm==0.and.potential_vapor_mm>=0.and. &
    context%base%water%ice==0.and.context%base%snow_ice==0.and.gf%snow==0.and.gf%material_ice_in==0)then
-   call trial_warm_unponded_interface(context,gf,temperature,chi,hc,potential_vapor_mm,out,numerical_probe)
-   return
+   if(temperature>0.or.(context%mode/=2.and.cold_liquid_fully_evaporates(context,gf,potential_vapor_mm)))then
+    call trial_warm_unponded_interface(context,gf,temperature,chi,hc,potential_vapor_mm,out,numerical_probe)
+    return
+   endif
   endif
 ''')
     # Signed finite-pool vapor comes from its actual native phase, not its target
@@ -110,7 +112,16 @@ def patch_callback(path):
     path.write_text(text, newline='\n')
 
 
-WARM_INTERFACE = ''' subroutine trial_warm_unponded_interface(context,incoming,temperature,chi,hc,potential,out,numerical_probe)
+WARM_INTERFACE = ''' logical function cold_liquid_fully_evaporates(context,forcing,potential)result(eligible)
+  type(operational_ground_context_t),intent(in)::context
+  type(b2_phase_pool_forcing_t),intent(in)::forcing
+  real(real64),intent(in)::potential
+  real(real128)::available_mass
+  available_mass=real(context%base%water%liquid,real128)+forcing%rain+forcing%material_liquid_in
+  if(context%actual_water_ports)available_mass=remaining_b2_pool_mass(available_mass,forcing%infiltration)
+  eligible=available_mass>=0.and.available_mass<=real(potential,real128)
+ end function
+ subroutine trial_warm_unponded_interface(context,incoming,temperature,chi,hc,potential,out,numerical_probe)
   type(operational_ground_context_t),intent(in)::context
   type(b2_phase_pool_forcing_t),intent(in)::incoming
   real(real64),intent(in)::temperature,chi,hc,potential
@@ -168,6 +179,9 @@ WARM_INTERFACE = ''' subroutine trial_warm_unponded_interface(context,incoming,t
    out%pool_vapor_mm=out%phase%caloric%transfer(3,2,1)-out%phase%caloric%transfer(2,3,1)
   endif
   if(abs(out%phase%candidate%water%temperature-temperature)>1d-8)return
+  ! The cold extension owns a zero-condensed endpoint only. Genuine retained
+  ! liquid/ice must use the existing native finite-pool phase charts.
+  if(temperature<=0.and.any([out%phase%candidate%water%liquid,out%phase%candidate%water%ice]/=0))return
   out%soil_vapor_mm=es
   ! This independently allocated gross channel may be subnormal beside Es.
   ! Do not reconstruct it by subtracting large rounded aggregate fluxes.

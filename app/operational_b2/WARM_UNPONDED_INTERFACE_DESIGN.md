@@ -90,3 +90,28 @@ replacing proposed sources, genuine insufficient actual supply refusal, signed
 cold deposition classification, unchanged legacy/noncombined controls, and
 native FULL/probe agreement. FULL PW31/E13 and fresh raw water/root/heat gates
 remain mandatory before any physical admission.
+
+
+## Cold zero-endpoint extension (component-qualified only)
+
+The same interface can operate at T<=0 only in the physical-temperature chart,
+with exactly no old/incoming ice or snow and no native pond, when accessible
+surface liquid after fixed actual withdrawal is no greater than potential vapor.
+All that liquid is independently retained as Ep; remaining Es uses the unchanged
+native Boesten/Darcy envelope. Predictor upward supply is a numerical request;
+actual evaluation retains the actual qtop ports, without adding Es a second time.
+Native PW31/E13 remains the owner of all phase/heat channels. The cold extension
+requires its FULL condensed endpoint to be exactly zero; retained ice/liquid is
+never discarded. For availability greater than potential, the original finite
+freezing operator remains authoritative. Mixed charts and any old/incoming ice
+remain outside this extension.
+
+The controlled fixture uses the authentic observed Bratmaize stock amount
+3.4694469519536142e-18 mm, constructed through the public native owner, with a
+manufactured 0.01 mm potential (not a complete historical request). At T=-1e-7,
+0,+1e-7 C and actual upward supply at requested Es plus -1/0/+1 ULP, all nine
+FULL evaluations are available with native zero condensed endpoints, O0/O2.
+The existing native exhaustion arithmetic is unchanged. This establishes only
+those tested throughflow packets, not arbitrary actual-supply mismatch: any
+positive retained endpoint refuses the cold extension. Six existing warm vectors
+remain byteexact; the finite A>E control still freezes with the original owner.
