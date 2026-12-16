@@ -20,7 +20,8 @@ def patch_shared(path):
         ' use mod_operational_b2_wet_callback\n use mod_operational_b2_ground_callback\n')
     text = once(text, '  type(operational_wet_context_t),allocatable::operational_wet_context\n',
         '  type(operational_wet_context_t),allocatable::operational_wet_context\n'
-        '  type(operational_ground_context_t),allocatable::operational_ground_context\n')
+        '  type(operational_ground_context_t),allocatable::operational_ground_context\n'
+        '  logical::operational_constitutive_probes=.false.\n')
     text = once(text, '  type(operational_wet_receipt_t)::operational_wet\n',
         '  type(operational_wet_receipt_t)::operational_wet\n'
         '  type(operational_ground_receipt_t)::operational_ground\n')
@@ -538,6 +539,7 @@ COUPLED_WRAPPER = '''
    ! NEVER become this trial's outputs. The current callback graph must solve
    ! afresh and pass its own complete phase/gross-channel certificate below.
    scalar_request=r
+   scalar_request%operational_constitutive_probes=.false.
    if(allocated(scalar_request%operational_wet_context))deallocate(scalar_request%operational_wet_context)
    if(allocated(scalar_request%operational_ground_context))deallocate(scalar_request%operational_ground_context)
    call trial_operational_ground_closure(p,ground_base,canopy_base,scalar_request,scalar_seed,scalar_ground, &

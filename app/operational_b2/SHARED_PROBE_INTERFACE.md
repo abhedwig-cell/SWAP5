@@ -24,8 +24,10 @@ gates and the existing composed phase-point certificate. A mismatch or failed
 numerical branch retries the original full solver with the numerical flag
 false. No probe objects are returned as physical receipts.
 
-Context-free scalar reference searches bypass the numerical path even if
-their copied request still has the flag set. They do not gain another
+The scalar reference SEARCH explicitly sets its copied request flag false
+before removing the operational contexts. Context-free callers additionally
+bypass the numerical path even if their copied request still has the flag
+set. They do not gain another
 numerical fallback. Point-certificate calls always use a full evaluation.
 Exact positive subnormal stocks remain material; no floors or clipping are
 introduced. The ground source includes repair 31336: admissible native runoff

@@ -9,7 +9,8 @@ def once(s,old,new):
  return s.replace(old,new,1)
 def patch_shared(path):
  p=Path(path);s=p.read_text()
- s=once(s,'  logical::dynamic_transfer=.false.\n','  logical::dynamic_transfer=.false.\n  logical::operational_constitutive_probes=.false.\n')
+ if s.count('  logical::operational_constitutive_probes=.false.\n')!=1:
+  raise ValueError('common ground callback numerical flag declaration required')
  s=once(s,' type::surface_scalar_bracket_t\n',PACKET+' type::surface_scalar_bracket_t\n')
  header=' subroutine evaluate(r,coordinate,y,root_environment,topology,dry_branch,air_branch,transfer_geometry)\n'
  start=s.index(header);end=s.index('\n end subroutine',start)+len('\n end subroutine')
