@@ -436,7 +436,9 @@ subroutine operational_b2_check_water(repeat)
  operational_correctors=operational_correctors+1
  corrector_calls=corrector_calls+1
  write(*,*)'OPERATIONAL_B2_PREDICT_CORRECT',operational_clock,operational_correctors,error_root,error_water
- if(operational_correctors>=4)error stop 'operationalB2 bounded native corrector did not converge'
+ ! Bounded additional SAME-S0 solution work; the native 1e-8 mm gate above
+ ! remains authoritative. No candidate flux or stock is extrapolated.
+ if(operational_correctors>=8)error stop 'operationalB2 bounded native corrector did not converge'
  operational_request=r;operational_result=fresh;operational_pending=.true.;repeat=.true.
 end subroutine
 
