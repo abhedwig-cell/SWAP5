@@ -1,0 +1,17 @@
+{
+  "status": "PENDING_VALIDATOR_BINDING_STRENGTHENING",
+  "science_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+  "science_run": 49818156429,
+  "finding": "macro_season13.HOST inherited bounded crop dependencies but omitted native_inventory.py used by the extracted common full-period runner. That validator body is unchanged and closed by source23, but must also be bound by the public runtime bundle.",
+  "planned_fix": "Add exactly that runtime source to HOST. Preserve existing scientific bundles, native/header/history and actual actors unchanged; reject old incomplete bundle fingerprints in the updated public verifier.",
+  "impact": "Source fingerprint/acceptance strengthening only; native math, material/forcing/control bytes and shared full-period execution algorithm unchanged. Do not duplicate full481 model trajectories solely for a metadata fingerprint.",
+  "required_controls": [
+    "All existing local full481 and remaining gates finish against their frozen producer bodies before changing the host.",
+    "Exact single-constant source inverse to sciencef14 and unchanged compiled inputs/object/executable/input packets.",
+    "Fresh current normal build/positive first-two-day/own cold/rollback/source-interface/checkpoint controls O0/O2, including specific validation-file mutation refusal before native execution.",
+    "Independent Linux O0/O2 focused binding acceptance on updated candidate.",
+    "Independent complete native/flux/source/CDF/mass readback of all retained actual full481 evidence using the newly verified validator; old binding remains explicitly attributed, no fresh final-head full-model claim.",
+    "Exact source/review/RC1/native/canonical controlled admission and postmerge preservation."
+  ],
+  "no_release_or_tag": true
+}
