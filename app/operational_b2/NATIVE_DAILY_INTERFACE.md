@@ -24,8 +24,8 @@ Pond transfer, and invents no normal time step, precipitation or ET. No-op
 events return without changing I/O state.
 
 File: `operational_b2_daily.csv`, new-file-only. The first header contains
-day_index,clock_start_s,clock_end_s,accepted_steps; then the65 named interval
-amounts; then32 pairs of named state_begin/state_end; then14 named
+day_index,clock_start_s,clock_end_s,accepted_steps; then the66 named interval
+amounts; then32 pairs of named state_begin/state_end; then16 named
 residual_max_abs. The following `#units` comment lists their units. Day indices
 are1..1035; days367..1035 represent2025-01-01..2026-10-31. Initial reference
 CSV2023-12-31 is not a simulated day. The source arrays `fn/sn/rn` define the
@@ -60,6 +60,10 @@ whole soil enthalpy: retained native soil heat omits advection and fusion.
 `latent_diagnostic_J_m2` is the shared solver's diagnostic LE; it is not the
 complete vapor enthalpy export. All enthalpy and heat channels are separate.
 
+`bare_ground_vapor_enthalpy_out_J_m2` integrates only the bare-soil intervals,
+so this budget remains reconstructible when phase cover changes within a day.
+Canopy/ground composed residuals also have maxima normalized by actual physical
+seconds, matching their existing1e-5 W/m2 gate rather than a guessed daily J bound.
 The independently assembled supported **surface** energy residual is
 
 ```
