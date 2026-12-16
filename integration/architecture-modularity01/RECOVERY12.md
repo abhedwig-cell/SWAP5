@@ -132,3 +132,7 @@ Now freeze source+raw candidate, source19 final filename/guard check and draft
 PR to canonicalbeac63c, then exact source/canonical/RC1 admission/reviews and
 controlled merge. Do not rerun complete models for metadata. No release/tag.
 B2 reread remains draft/unmerged9031001; no production overlap at all.
+
+
+## Controlled canonical admission
+PR2128 merged frozen candidate 7b72249fbe555ad31216d24123166cd4d71791c8 as 294fa484ca21173b79f259289604343f13840763. Exact parents M9+candidate and full tree equality verified both by original Git API commit and fetched local Git tree. Source19, actual fresh annual11 O0/O2 and RC1 Windows/Ubuntu all pass. Scientific full macro12 actors remain Windows8cf and Linux207 under literal execution closure. Review submissions/threads empty; no independent approval claimed. No production delta. Postmerge original preservation and RC1 in progress; no release or tag.

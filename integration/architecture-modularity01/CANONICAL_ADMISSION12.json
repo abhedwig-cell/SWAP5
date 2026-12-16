@@ -1,9 +1,31 @@
 {
-  "status": "PENDING_EXACT_CANDIDATE_CI_REVIEW_AND_MERGE",
+  "status": "CANONICALLY_ADMITTED_REGISTERED_COMPLETE_ACTIVE_MACRO_WATER_PROFILE_POSTMERGE_CHECKS_PENDING",
   "base": "beac63c43d9eb4399a36611af2f9ab453190562c",
   "qualification": "MACRO_SEASON_QUALIFICATION12.json",
   "actual_scientific_actor": "207f03edf4412848d4f1b48925422d960af7e72b",
   "actual_scientific_run": 49794749059,
   "final_admission_evidence_branch": "codex/architecture-active-macro-seasons12-evidence",
-  "no_release_or_tag": true
+  "no_release_or_tag": true,
+  "PR": 2128,
+  "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
+  "canonical_merge": "294fa484ca21173b79f259289604343f13840763",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "all_selected_premerge_success": [
+    49805857062,
+    49805856806,
+    49805944150
+  ],
+  "actual_independent_macro_success": 49794749059,
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "premerge_raw": [
+    "CI12_CANDIDATE_RECEIPT.json",
+    "CI12_CANDIDATE_ANNUAL_RECEIPT.json",
+    "CI12_RC1_QUALIFIED_RECEIPT.json"
+  ],
+  "execution_closure": "MACRO_EXECUTION_CLOSURE12.json; literal unchanged compiled/model/validation groups, no final-head model PASS claim",
+  "full_fci": "Not triggered because no production/test/canonical-workflow path changed; source19, actual macro12 matrix, actual annual11 matrix and RC1 owners selected. No broad FCI PASS claimed.",
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT12.md"
 }

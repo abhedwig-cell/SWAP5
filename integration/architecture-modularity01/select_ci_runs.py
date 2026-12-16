@@ -21,7 +21,7 @@ def main():
     p.add_argument('--head', required=True)
     p.add_argument('--name', required=True)
     p.add_argument('--aggregate-pr', type=int)
-    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127))
+    p.add_argument('--owned-pr',type=int,choices=(2118,2119,2120,2121,2123,2124,2125,2126,2127,2128))
     p.add_argument('--event',choices=('pull_request','push'),default='pull_request')
     p.add_argument('--inherit-qualified-tree',action='store_true')
     p.add_argument('--inherit-season11',action='store_true',help='Reuse actual terminal seasonal actors only under literal declared execution closure')
@@ -66,7 +66,7 @@ def main():
         assert opened['base']['ref']=='integration/f-ci-canonical'
     ownership = None
     if a.owned_pr is not None:
-        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11'}[a.owned_pr]
+        assert a.branch=={2118:'codex/architecture-closure02',2119:'codex/architecture-closure02',2120:'codex/architecture-candidate-receipt04',2121:'codex/architecture-public-interface05',2123:'codex/architecture-private-owner06',2124:'codex/architecture-public-boundaries07',2125:'codex/architecture-free-drainage09',2126:'codex/architecture-private-process10',2127:'codex/architecture-crop-heat-seasons11',2128:'codex/architecture-active-macro-seasons12'}[a.owned_pr]
         _, ownership = request('pulls/'+str(a.owned_pr))
         expected = {2118:'c030077a2f1e2ee305376f00a81e114650a4239d',
                     2119:'47d4df27f24f40c16a7a6111a9c6cd9af268f9c6',
@@ -74,7 +74,7 @@ def main():
                     2121:'4cd3fca533eecfd465c2a110521f6b31c1f391ea',
                     2123:'8ea879ac00336aa86c0a974bfa110f652af7e56d',
                     2124:'1a94ddcd717dc0897b22ee0ebe3581fecfa55955',
-                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11'}[a.owned_pr]
+                    2125:'7b2c57d8371dfc7e81928f58015eb2fa50e91ffc',2126:'ac22bdda3ef4ba6bb3835313ccf8d05349023217',2127:'91c914ec5d99d39558c25d153ec3e7237ef6bf11',2128:'7b72249fbe555ad31216d24123166cd4d71791c8'}[a.owned_pr]
         assert ownership['merged'] and ownership['merge_commit_sha']==a.head
         assert ownership['base']['ref']=='integration/f-ci-canonical'
         assert ownership['head']['ref']==branch and ownership['head']['sha']==expected

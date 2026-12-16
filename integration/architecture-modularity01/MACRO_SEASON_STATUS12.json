@@ -6,22 +6,22 @@
   "persisted": true,
   "tested": true,
   "qualified": true,
-  "canonical_admitted": false,
+  "canonical_admitted": true,
   "branch": "codex/architecture-active-macro-seasons12",
   "no_release_or_tag": true,
-  "next_action": "Freeze candidate with all source/raw custody. Draft PR and exact source/canonical/RC1 admission checks plus review/overlap. Controlled canonical merge; no release or tag.",
+  "next_action": "Finish selected postmerge canonical/RC1 preservation, exact raw custody and registered local cleanup. No release or tag.",
   "contract": "MACRO_SEASON_CONTRACT12.md",
   "tested_local_subset": {
     "normal_O0_O2_build": true,
-    "actual_original_prefix": "Ongoing; actual full day native images compared to original Windows baseline on all completed days, no full PASS yet",
-    "real_day1_refusal_full_rollback_direct_retry_cold": "PASS O0/O2",
+    "actual_original_prefix": "COMPLETE: all481 Windows O0/O2 native initial/end and physical daily records exact; original full reference exact",
+    "real_day1_refusal_full_rollback_direct_retry_cold": "PASS O0/O2 at day1/116/366/480 with independent retry, mid-window cold and eight external host boundaries",
     "first_late_day116_O2": "PASS"
   },
   "test_selection": {
     "changed_dependency": "Qualification only; no production app/src/tools/input/physics changes since canonical M9. Every existing complete native day stays20s.",
     "actual_compiled_source": "8cfb0903893 (build start), host-source pin retained in each APPLICATION; source-only changes later in owning tests/metadata",
     "new_workflow_seal": "a5e2470db13b388dfc668da3a033d20e3dd76a25",
-    "local_expected_cost": "Observed first active native days O0 mean about7.5s, O2 about2.8s; complete original481day route remains in progress under original per-day cap.",
+    "local_expected_cost": "Actual complete481 native day maxima14.0816795s O0 and8.1649357s O2, both below existing20s including creation.",
     "integrated_selection": "One persisted independent Linux O0/O2 full481/cold/rollback matrix after successful local native construction, real focused refusal/retry/cold and exact19 source controls. Overlap long unchanged local full seasons with independent necessary host qualification; no duplicated local trajectories.",
     "inherited_core": "Accepted canonical native187 under exact unchanged scientific closure; no fresh core PASS claim",
     "preexisting_full_reference": "bf901fc5... actual original complete windows native source/flags/compiler receipts;12 compiled source bodies differ, therefore no whole-period inheritance from a superficial HEAD match"
@@ -99,5 +99,8 @@
     "Linux_job_success": true,
     "Linux_raw": "CI12_LINUX_O2_RECEIPT.json"
   },
-  "full_qualification": "MACRO_SEASON_QUALIFICATION12.json"
+  "full_qualification": "MACRO_SEASON_QUALIFICATION12.json",
+  "canonical_merge": "294fa484ca21173b79f259289604343f13840763",
+  "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
+  "PR": 2128
 }
