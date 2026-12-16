@@ -62,6 +62,12 @@ class Scope(unittest.TestCase):
         with self.assertRaises(AssertionError):
             s.validate(self.now, self.read)
 
+    def test_full_season_workflow_cannot_be_replaced(self):
+        path='.github/workflows/architecture-crop-heat-seasons11.yml'
+        self.now[path]=s.entry(b'skipped annual cold or original reference')
+        with self.assertRaises(AssertionError):
+            s.validate(self.now,self.read)
+
     def test_changed_optional_original_adapter(self):
         self.now['app/hybrid_water/original_trial_receipt.f90'] = s.entry(b'changed acceptance')
         with self.assertRaises(AssertionError):
