@@ -9,6 +9,14 @@ def owned(path):
  if any((a/'.git').exists() for a in p.resolve().parents):raise ValueError('Git native source must not be patched')
  return p
 
+def small_runoff(s):
+ # SAME native law; remove only ON's nonconservative numerical shortcut.
+ s=once(s,'      if (dabs(runots) < 1.0d-6) then',
+  '''      if (dabs(runots) < 1.0d-6 .and. .not.(operational_b2_enabled().and.runots/=0d0.and. &
+           swdra/=2.and.dabs(rsroexp-1d0)<1d-6)) then''')
+ return once(s,'      else if (dabs(runots) >= 1.0d-6 .AND. swdra /= 2 .AND. dabs(rsroexp-1.0d0) < 1.0d-6) then',
+  '      else if ((dabs(runots) >= 1.0d-6.or.operational_b2_enabled()).AND.swdra/=2.AND.dabs(rsroexp-1d0)<1d-6) then')
+
 def patch_native(folder):
  folder=Path(folder)
  for name in ('boundtop.f90','headcalc.f90'):
@@ -34,6 +42,11 @@ def patch_native(folder):
       '          deviat=deviat-operational_phase_source_rate*dt',
       '          deviat=deviat-operational_view_source_rate*dt','         endif'])
    s='\n'.join(lines)+'\n'
+  else:
+   # Original shortcut retains a small nonzero runoff but omits its Pond
+   # withdrawal. ON uses the SAME existing analytic RSRO1 branch instead.
+   # The OFF shortcut/body and other runoff-law routes remain unchanged.
+   s=small_runoff(s)
   p.write_text(s,newline='\n')
 
 def patch_shared(path):

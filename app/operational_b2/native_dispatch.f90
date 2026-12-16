@@ -238,6 +238,7 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
   write(u,'(a)')'"ground_inventory":"ONE_CANONICAL_PW31_GROUND_PLUS_NATIVE_POND",'
   write(u,'(a)')'"pond_hydraulics":"ORIGINAL_PONDMX_RSRO_WITH_INTERNAL_PHASE_RHS",'
+  write(u,'(a)')'"pond_small_runoff_policy":"ORIGINAL_ANALYTIC_RSRO1_ON_ALL_NONZERO_FLUXES",'
   write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
   write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V3",'
   write(u,'(a)')'"pond_view_reconciliation":"FROZEN_ALIAS_DEBT_NUMERICAL_RHS_NOT_PHYSICAL_MATERIAL",'
