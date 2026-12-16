@@ -3,6 +3,7 @@ module mod_operational_b2_native_daily
  use iso_fortran_env,only:real64,real128,int64
  use ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
+ use mod_b2_shared_surface_energy,only:b2_surface_result_t
  use mod_operational_b2_ground_pond
  use mod_phase_energy13,only:observe_specific_enthalpy_phase_energy13,PE_OK
  use MOD_snow,only:ssnow,slw
@@ -21,6 +22,7 @@ module mod_operational_b2_native_daily
  implicit none
  private
  public::begin_native_daily,accept_native_daily,clock_native_daily,emit_native_daily,capacity_native_daily
+ public::supported_operational_surface_residual
  integer,parameter::nf=71,ns=35,nr=23
  character(48),parameter::fn(nf)=[character(48):: &
   'rain_mm','snow_mm','canopy_evap_gross_mm','canopy_wet_dew_mm', &
@@ -70,6 +72,14 @@ module mod_operational_b2_native_daily
  integer(int64),save::ordinal=1
  real(real64),save::step_clock=0,clock=0,old(ns)=0,new(ns)=0,flux(nf)=0,residual(nr)=0,old_native(16)=0
 contains
+ pure real(real64) function supported_operational_surface_residual(y,canq,groundq,seconds)result(value)
+  type(b2_surface_result_t),intent(in)::y
+  real(real64),intent(in)::canq,groundq,seconds
+  real(real64)::dry_h
+  dry_h=y%dry_condensation_mm*y%dry_condensate_specific_j_kg
+  value=y%rn-sum(y%component_h_w_m2)-y%g-(canq+groundq)/seconds+y%root_liquid_w_m2 &
+   -y%vapor_surface_w_m2(2)-dry_h/seconds
+ end function
  subroutine native_integrals(v)
   real(real64),intent(out)::v(16)
   ! Read the SAME native ledger as original CSV BALDEV, including macropores.
@@ -166,8 +176,7 @@ contains
   dry_h=operational_result%dry_condensation_mm*operational_result%dry_condensate_specific_j_kg
   can_r=operational_result%canopy_nonadvective_w_m2*s-canq
   ground_r=(operational_result%ground_nonadvective_w_m2-operational_result%g)*s-groundq
-  surface_r=operational_result%rn-sum(operational_result%component_h_w_m2)-operational_result%g &
-   -(canq+groundq)/s+operational_result%root_liquid_w_m2-operational_result%vapor_surface_w_m2(2)-dry_h/s
+  surface_r=supported_operational_surface_residual(operational_result,canq,groundq,s)
   ! Canonical groundq includes the empty-interface vapor/soil donor ports.
   ! The old separate bare correction would count their enthalpy twice here.
   flux=0;residual=0

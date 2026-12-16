@@ -26,6 +26,7 @@ module mod_operational_b2_boundary
  public::operational_pond_input_error,operational_pond_vapor_error,operational_pond_source_error,operational_pond_view_error
  public::begin_operational_ground_pond
  public::operational_view_source_rate,operational_view_source_mm,operational_view_source_error
+ public::operational_next_proposal_only
  type(b2_surface_result_t),save::operational_surface_hint
  type(b2_surface_result_t),save::operational_result
  logical,save::operational_trial_ready=.false.
@@ -55,6 +56,7 @@ module mod_operational_b2_boundary
  real(real64),save::operational_pond_input_error=0,operational_pond_vapor_error=0
  real(real64),save::operational_pond_source_error=0,operational_pond_view_error=0
  real(real64),save::operational_view_source_rate=0,operational_view_source_mm=0,operational_view_source_error=0
+ logical,save::operational_next_proposal_only=.false.
 contains
  subroutine begin_operational_ground_pond(pond,ssnow,slw,status)
   real(real64),intent(in)::pond,ssnow,slw
@@ -69,15 +71,21 @@ contains
   operational_view_source_mm=-operational_pond_projection%native_alias_error_mm
   operational_view_source_rate=0;operational_view_source_error=0
  end subroutine
- subroutine evaluate_operational_boundary(r,y,available,previous_surface)
+ recursive subroutine evaluate_operational_boundary(r,y,available,previous_surface,proposal_context)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(out)::y
   logical,intent(out)::available
   type(b2_surface_result_t),optional,intent(in)::previous_surface
+  logical,optional,intent(in)::proposal_context
+  logical::actual_context
   integer::status
   integer(int64)::start
   type(b2_surface_request_t)::current
   type(b2_phase_pool_forcing_t)::ground_forcing
+  actual_context=.true.
+  if(present(proposal_context))actual_context=.not.proposal_context
+  operational_next_proposal_only=.not.actual_context
+  operational_pond_native_match=.false.
   root_query_head=r%hydraulic%pressure_head;root_query_theta=r%hydraulic%water_content
   call ground_pond_snapshot_state(operational_pond_snapshot,operational_ground_snapshot%pool, &
    operational_pond_projection,status)
@@ -91,7 +99,7 @@ contains
   if(allocated(current%operational_pond_origin))deallocate(current%operational_pond_origin)
   allocate(current%operational_pond_origin);current%operational_pond_origin=operational_pond_snapshot
   ground_forcing=operational_precipitation
-  if(operational_actual_ports_ready)then
+  if(actual_context.and.operational_actual_ports_ready)then
    ground_forcing%infiltration=max(0d0,-operational_actual_ports%qtop_mm)+operational_actual_ports%runoff_mm
    ground_forcing%exfiltration=max(0d0,operational_actual_ports%qtop_mm)
    current%operational_native_runoff_mm=operational_actual_ports%runoff_mm
@@ -128,16 +136,30 @@ contains
     operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
     input_forcing=ground_forcing,information=operational_ground_information)
   endif
-  if(available)call stage_current_ground_pond(current,y,available)
+  if(available)call stage_current_ground_pond(current,y,available,actual_context)
+  if(.not.available.and.actual_context.and.operational_actual_ports_ready)then
+   ! The original CURRENT actual-ports attempt is never admitted on failure.
+   ! Fixed old withdrawals may be outside the CURRENT phase/supply domain.
+   ! Form ONE unadmitted NEXT boundary on the SAME immutable origin instead;
+   ! it only supplies demands/RHS for another ORIGINAL native water solve.
+   call evaluate_operational_boundary(r,y,available,previous_surface,proposal_context=.true.)
+   operational_next_proposal_only=.true.;operational_pond_native_match=.false.
+   if(available)write(*,*)'OPERATIONAL_SAME_S0_UNADMITTED_NEXT_BOUNDARY',operational_clock,r%seconds
+  endif
   if(.not.available)write(*,*)'OPERATIONAL_TRANSFER_ROOT_SELECTION_REFUSAL', &
    current%transfer_parameters%stability_root_continuation,current%transfer_parameters%stability_root_anchor_inv_m
-  call observe_operational_ticks(start,2,available)
-  operational_trials=operational_trials+1
+  if(actual_context)then
+   ! Outer public call includes its bounded proposal work; never add the
+   ! recursive elapsed time twice to the app's local-call observer.
+   call observe_operational_ticks(start,2,available)
+   operational_trials=operational_trials+1
+  endif
  end subroutine
 
- subroutine stage_current_ground_pond(r,y,available)
+ subroutine stage_current_ground_pond(r,y,available,actual_context)
   type(b2_surface_request_t),intent(in)::r
   type(b2_surface_result_t),intent(in)::y
+  logical,intent(in)::actual_context
   logical,intent(out)::available
   type(b2_phase_pool_forcing_t)::raw
   type(ground_pond_native_ports_t)::ports
@@ -151,7 +173,7 @@ contains
   raw%infiltration=0;raw%exfiltration=0;raw%vapor_export=0
   operational_raw_liquid_mm=raw%rain+raw%material_liquid_in
   ports=ground_pond_native_ports_t()
-  if(operational_actual_ports_ready)ports=operational_actual_ports
+  if(actual_context.and.operational_actual_ports_ready)ports=operational_actual_ports
   ports%observed=.true.;ports%seconds=r%seconds
   ports%pond_begin_cm=operational_pond_projection%native_pond_cm;ports%pond_end_cm=r%hydraulic%ponding_depth
   ports%soil_donor_c=r%root_donor_c(1)
@@ -166,7 +188,7 @@ contains
   ! admission; the actual native integrated rate replaces this below.
   ports%view_source_applied_mm=operational_view_source_mm
   operational_pond_input_error=huge(1d0);operational_pond_vapor_error=huge(1d0)
-  if(operational_actual_ports_ready)then
+  if(actual_context.and.operational_actual_ports_ready)then
    operational_pond_input_error=operational_actual_ports%native_liquid_input_mm-operational_raw_liquid_mm
    operational_pond_vapor_error=operational_actual_ports%reva_mm+operational_actual_ports%epd_mm-ports%reva_mm
    if(abs(operational_pond_input_error)<=PE_MASS_LIMIT.and.abs(operational_pond_vapor_error)<=PE_MASS_LIMIT)then

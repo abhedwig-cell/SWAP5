@@ -251,6 +251,9 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"transfer_initial_or_neutral_crossing":"ORIGINAL_BRACKET_PREDICTOR",'
   write(u,'(a)')'"transfer_dynamic_stability_claim":false,'
   write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",'
+  write(u,'(a)')'"water_proposal_policy":"SAME_S0_UNADMITTED_CURRENT_BOUNDARY_THEN_FRESH_NATIVE_PORTS",'
+  write(u,'(a)')'"ground_supply_numerics":"CURRENT_DEPOSITION_COUNTS_AS_INCOMING_MASS",'
+  write(u,'(a)')'"step_surface_observation":"CANONICAL_CANOPY_GROUND_SUPPORTED_CLOSURE",'
   write(u,'(a)')'"material_coordinate_hint":"CURRENT_NATIVE_CHART_FROM_PRODUCED_METADATA",'
   write(u,'(a)')'"dry_material_numerics":"SELECTED_GRAPH_EC0_RAW_GRADIENT_FINAL_SIGN",'
   write(u,'(a)')'"phase_event_numerics":"BOUNDED_CURRENT_CHART_TRIAL_FULL_NATIVE_CERTIFICATE",'
@@ -475,7 +478,7 @@ subroutine operational_b2_check_water(repeat)
  error_root=max(error_root,abs(qrosum*10*dt-fresh%transpiration_mm))
  error_water=max(abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm), &
   abs(nraidt*10*dt-operational_raw_liquid_mm),abs(operational_pond_source_error),abs(operational_pond_view_error))
- if(max(error_root,error_water)<=1d-8.and.operational_pond_native_match)then
+ if(max(error_root,error_water)<=1d-8.and.operational_pond_native_match.and..not.operational_next_proposal_only)then
   operational_result=fresh;operational_request=r
   ! Native CURRENT fluxes/stocks remain untouched; final boundary is certified
   ! against these actual receipts. Only pending canopy/empirical states publish.
@@ -514,6 +517,7 @@ subroutine operational_b2_accept_water()
  real(8)::captured,overflow
  if(.not.operational_b2_enabled())return
  if(.not.operational_trial_ready)error stop 'operationalB2 missing native trial'
+ if(operational_next_proposal_only)error stop 'operationalB2 unadmitted NEXT proposal cannot accept water'
  ! Actual native uptake/evaporation must agree; not a potential-as-actual export.
  if(abs(qrosum*10*dt-operational_result%transpiration_mm)>1d-8.or. &
     abs((reva+epd)*10*dt-operational_ground_information%soil_vapor_mm)>1d-8)then
@@ -535,6 +539,7 @@ end subroutine
 subroutine operational_b2_finish_material()
  use mod_operational_b2_timing,only:print_operational_timing
  use mod_operational_b2_step_output,only:append_operational_step_output
+ use mod_operational_b2_native_daily,only:supported_operational_surface_residual
  use mod_operational_b2_boundary
  use mod_operational_b2_ground_pond
  use mod_b2_surface_phase_pool,only:b2_phase_pool_result_t
@@ -552,6 +557,7 @@ subroutine operational_b2_finish_material()
  ! Called only AFTER successful native heat commit. Every emitted row therefore
  ! represents an accepted water + heat + material interval, not a pending trial.
  if(.not.operational_b2_enabled())return
+ if(operational_next_proposal_only)error stop 'operationalB2 unadmitted NEXT proposal cannot commit material'
  call observe_ground_pond_trial(operational_pond_trial,phase,projection,source,matched,status)
  if(status/=GP_OK.or..not.matched)error stop 'operationalB2 missing admitted native Pond transaction'
  call commit_ground_pond(operational_pond_owner,operational_pond_snapshot,operational_pond_trial, &
@@ -566,7 +572,9 @@ subroutine operational_b2_finish_material()
  call append_operational_step_output([clock,dt*86400,operational_result%temperature,operational_result%soil_mm, &
   operational_result%potential_transpiration_mm,operational_result%transpiration_mm, &
   operational_result%interception_mm-operational_result%dew_mm,operational_result%storage_end_mm, &
-  operational_result%energy_residual,operational_result%residual(5)],status)
+  supported_operational_surface_residual(operational_result, &
+   sum(operational_canopy_candidate%phase%caloric%heat),sum(operational_ground_candidate%caloric%heat),dt*86400d0), &
+  operational_result%residual(5)],status)
  if(status/=0)error stop 'operationalB2 accepted step output append refused'
  operational_trial_ready=.false.
  operational_surface_hint=operational_result
