@@ -11,6 +11,7 @@ program seasonal_probe
  use mod_b2_surface_phase_pool
  use mod_b2_winter_state
  use mod_b2_winter_heat
+ use mod_b2_frozen_pore_hydraulics,only:invert_b2_liquid_content,B2_FP_OK
  use mod_b2_coupled_interval
  use mod_b2_shared_surface_energy
  use mod_b110_surface_evaporation_capacity_provider
@@ -45,7 +46,7 @@ program seasonal_probe
  type(b2_soil_heat_response_t)::response
  type(b2_surface_result_t)::pre_surface
  logical::ok
- character(40)::arg,cache_arg,heat_arg
+ character(40)::arg,cache_arg,heat_arg,hydraulic_arg
  real(real64)::stock,external,c0,c1
  real(real64)::seconds
  real(real64)::snowfall
@@ -151,6 +152,23 @@ program seasonal_probe
   winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
   if(maxval(winter%ice_theta)<=0)error stop 'frozen control lacks native ice'
  endif
+ if(trim(arg)=='root-cycle')then
+  p%dz=1;p%z=[-.5d0,-1.5d0,-2.5d0,-3.5d0];p%node_distance=[.5d0,1d0,1d0,1d0]
+  r%base_state%pressure_head=[-.1d0,-.1d0,-.1d0,-75d0]
+  call hyd%evaluate(r%base_state%pressure_head,r%base_state%water_content,kk,cc,dd)
+  heat_base%dz=p%dz;heat_base%water0=r%base_state%water_content;heat_base%water1=heat_base%water0
+  heat_base%temperature0=[-1d0,-.6d0,-.1d0,.1d0]
+  seed_request=heat_base;seed_request%conductance=0;seed_request%contact=0;seed_request%heat_into=0
+  call trial_b2_winter_heat(p,hp,seed_request,seconds,winter%identity,seed)
+  if(.not.seed%produced)error stop 'root cycle native initial partition'
+  winter%liquid_theta=seed%liquid_theta;winter%ice_theta=seed%ice_theta
+  call invert_b2_liquid_content(hp,step,winter%liquid_theta,r%base_state%pressure_head,status)
+  if(status/=B2_FP_OK)error stop 'root cycle native pressure'
+  winter%surface=b2_phase_pool_state_t();winter%surface%water%ice=20;winter%surface%water%temperature=-2
+  winter%surface%snow_ice=20;canopy0=b2_phase_pool_state_t();snowfall=0
+  atmosphere%saturation_model=2;atmosphere%dew_model=1;atmosphere%air_condensate_export=.true.
+  call bind_b2_seasonal_numerics('budget',season%numerical,status)
+ endif
  if(trim(arg)=='supply-recovery')then
   winter%surface=b2_phase_pool_state_t();winter%surface%water%liquid=1d-10
   winter%surface%water%temperature=15
@@ -173,12 +191,16 @@ program seasonal_probe
  if(trim(cache_arg)=='previous-surface')season%numerical%seed_surface_outer=.true.
  call get_command_argument(5,heat_arg)
  if(trim(heat_arg)=='previous-heat')season%numerical%seed_heat_outer=.true.
+ call get_command_argument(6,hydraulic_arg)
+ if(trim(hydraulic_arg)=='relaxed-hydraulic')season%numerical%damp_root_hydraulics=.true.
  atmosphere%canopy_water_temperature0_c=canopy0%water%temperature
  call trial_b2_seasonal_interval(solver,workspace,r,atmosphere,heat_base,capacity,hp,season,winter,canopy0, &
   snowfall,-5d0,result,6)
  print *, 'SEASONAL_RESULT',result%produced,result%status,result%iterations,result%water%status, &
  result%heat%status,result%ground%status,result%canopy%status,result%surface%status
  print *, 'PHASE_STREAMS',result%surface%dry_condensation_mm,result%surface%condensate_air_mm
+ if(season%numerical%damp_root_hydraulics)print *,'ROOT_HYDRAULIC',result%root_hydraulic_relaxation_active, &
+  result%root_hydraulic_weight,result%root_endpoint_error_mm
  if(season%numerical%seed_heat_outer)print *,'HEAT_PREVIOUS_SEED',result%heat_seed_attempts,result%heat_seed_accepted
  if(season%numerical%seed_surface_outer)then
   print *,'SURFACE_PREVIOUS_SEED',result%surface_seed_attempts,result%surface_seed_accepted
@@ -232,6 +254,32 @@ program seasonal_probe
   if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent cold pool caloric budget'
   print *,'INDEPENDENT_COLD_POOL',mass,stock-external
  endif
+ if(trim(arg)=='root-cycle')then
+  if(.not.result%root_hydraulic_relaxation_active)error stop 'root relaxation not exercised'
+  if(result%root_endpoint_error_mm>1d-8)error stop 'raw candidate root mismatch'
+  mass=10*sum((result%water%candidate_state%water_content-r%base_state%water_content)*p%dz)+ &
+   result%ground%candidate%water%liquid+result%ground%candidate%water%ice-20+ &
+   result%canopy%phase%candidate%water%liquid+result%canopy%phase%candidate%water%ice-0d0- &
+   atmosphere%rain_mm-snowfall+result%surface%soil_mm+result%surface%interception_mm-result%surface%dew_mm+ &
+   result%surface%transpiration_mm+result%ground%runoff-result%water%bottom_flux*step*10
+  if(abs(mass)>1d-7)error stop 'independent cold pool water budget'
+  stock=1d4*sum(p%dz*(1.2d0*(result%heat%temperature_c-heat_base%temperature0)+ &
+   4.18d0*(result%heat%liquid_theta*result%heat%temperature_c-winter%liquid_theta*heat_base%temperature0)+ &
+   result%heat%ice_theta*(-333.58d0+2.1d0*result%heat%temperature_c)- &
+   winter%ice_theta*(-333.58d0+2.1d0*heat_base%temperature0)+ &
+   .0012d0*((.423d0-result%water%candidate_state%water_content)*result%heat%temperature_c- &
+   (.423d0-r%base_state%water_content)*heat_base%temperature0)))+ &
+   4180*(result%ground%candidate%water%liquid*result%ground%candidate%water%temperature+ &
+   result%canopy%phase%candidate%water%liquid*result%canopy%phase%candidate%water%temperature)+ &
+   result%ground%candidate%water%ice*(-333580+2100*result%ground%candidate%water%temperature)+ &
+   result%canopy%phase%candidate%water%ice*(-333580+2100*result%canopy%phase%candidate%water%temperature)- &
+   20d0*(-333580-4200)
+  external=(result%surface%rn-result%surface%h-result%surface%vapor_air_w_m2- &
+   result%surface%condensate_air_w_m2)*seconds+result%rain_enthalpy_j_m2+result%snow_enthalpy_j_m2- &
+   result%bottom_conduction_j_m2-result%bottom_liquid_j_m2+result%gas_external_j_m2-result%runoff_enthalpy_j_m2
+  if(abs(stock-external)>max(.02d0,seconds*1d-4))error stop 'independent cold pool caloric budget'
+  print *,'INDEPENDENT_ROOT_FIXED_POINT',mass,stock-external
+ endif
  if(trim(cache_arg)=='reference-surface'.or.trim(cache_arg)=='previous-surface'.or. &
   trim(heat_arg)=='reference-heat'.or.trim(heat_arg)=='previous-heat')then
   print *,'SURFACE_NUMERICAL_METRICS',result%surface_cpu_s,result%water_cpu_s,result%heat_cpu_s
@@ -273,6 +321,11 @@ program seasonal_probe
  if(.not.again%produced)error stop 'discarded seasonal retry'
  if(any(result%heat%temperature_c/=again%heat%temperature_c))error stop 'seasonal repeat temperature'
  if(result%ground%candidate%water%ice/=again%ground%candidate%water%ice)error stop 'seasonal repeat snow'
+ if(trim(arg)=='root-cycle')then
+  if(any(result%water%candidate_state%pressure_head/=again%water%candidate_state%pressure_head))error stop 'root repeated raw H'
+  if(any(result%surface%root_sink_cm_day/=again%surface%root_sink_cm_day))error stop 'root repeated sink'
+  if(result%root_endpoint_error_mm/=again%root_endpoint_error_mm)error stop 'root repeated endpoint'
+ endif
  print *, 'B2_NATIVE_SEASONAL_FULL_RICHARDS=PASS',result%heat%temperature_c, &
  result%ground%candidate%water%temperature,result%canopy%phase%candidate%water%temperature
 contains

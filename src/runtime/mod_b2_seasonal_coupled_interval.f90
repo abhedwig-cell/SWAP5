@@ -18,11 +18,15 @@ module mod_b2_seasonal_coupled_interval
  use mod_b2_canopy_interval
  use mod_b2_phase_trial_bounds
  use mod_b2_phase_coordinate
+ use mod_b2_root_fixed_point
+ use mod_b2_vegetation_root_composition,only:evaluate_b2_vegetation_roots,B2_ROOT_OK
+ use mod_root_water_uptake_process,only:root_water_uptake_request_t,root_water_uptake_flux_result_t, &
+  root_water_uptake_diagnostics_t,evaluate_macro_feddes_drought_uptake,ROOT_UPTAKE_OK
  use mod_b2_winter_heat
  use mod_b2_winter_state
  use mod_b2_coupled_interval
  use mod_surface_evaporation_capacity_contract
- use mod_process_hydraulic_view,only:build_process_hydraulic_view
+ use mod_process_hydraulic_view,only:build_process_hydraulic_view,process_hydraulic_view_t
  use mod_soil_energy08
  use mod_phase_energy13
  use mod_soil_temperature_contract,only:soil_temperature_parameters_t,SOIL_TEMP_OK
@@ -34,6 +38,7 @@ module mod_b2_seasonal_coupled_interval
   logical::recover_ground_supply=.true.
   logical::seed_surface_outer=.false.
   logical::seed_heat_outer=.false.
+  logical::damp_root_hydraulics=.false.
   real(real64)::outer_energy_abs_j=1d-4,outer_energy_w=0
   real(real64)::whole_energy_abs_j=.02d0,whole_energy_w=1d-4
   real(real64)::node_temperature_c=1d-9,vapor_interface_mm=1d-9
@@ -67,6 +72,8 @@ module mod_b2_seasonal_coupled_interval
   integer::surface_seed_attempts=0,surface_seed_accepted=0
   integer::heat_seed_attempts=0,heat_seed_accepted=0
   integer::heat_newton_iterations=0
+  logical::root_hydraulic_relaxation_active=.false.
+  real(real64)::root_hydraulic_weight=1,root_endpoint_error_mm=0
   real(real64)::conductivity_relative_error=0
   real(real64),allocatable::soil_conductivity_j_cm_k_day(:)
  end type
@@ -111,6 +118,7 @@ contains
   type(point_law_dynamic_top81_provider_t),target::top
   type(b2_surface_request_t)::ar,bound_atmosphere
   type(b2_surface_result_t)::surface,previous_surface
+  type(b2_root_fixed_point_t)::root_iteration
   type(b2_phase_pool_parameters_t)::p
   type(b2_phase_pool_forcing_t)::gf
   type(b2_phase_pool_forcing_t)::cf
@@ -127,16 +135,20 @@ contains
   real(real64),allocatable::heads(:),k(:),c(:),dk(:),theta(:),up(:),source(:),extra(:),cap_heads(:)
   real(real64),allocatable::thermal_capacity(:),conductivity_guess(:),conductivity_next(:)
   real(real64),allocatable::previous_heat_temperature(:)
+  real(real64),allocatable::relaxed_head(:),guess_k(:),guess_c(:),guess_dk(:)
   real(real64)::dt,seconds,qg,qc,newqg,newqc,evg,ew,soil_t,ground_t,canopy_t,old_root,error, &
    liquid_rain,solid_rain,liquid_t,solid_t,free_liquid,soil_r,stock,external,gas,bottom_c,bottom_l, &
    vapor_air,rain_h,snow_h,runoff_h,initial_mass,final_mass,water_error,bare_t,bare_residual,cap_mm, &
    qlo,qhi,oldqc,oldrc,rc,can_step,dq,dr,nextqc,oldqg,oldrg,rg,nextqg,oldbare_t,oldbare_r,nextbare_t,effective_rf,canopy_probe_c, &
    ground_seed_c,qplus,qminus,ground_capacity,pool_temperature,pool_fraction,old_pool_t,old_pool_r,next_pool_t, &
    phase_denominator,q_liquid0,q_ice0,next_fraction,phase_epsilon,node_donor_c,clock_start,clock_end,outer_limit,effective_rb,kappa_error,top_atmospheric_k,top_saturated_k,dry_demand,dry_liquid,dry_ice,dry_c
-  integer::n,it,st,i
+  integer::n,it,st,i,rooted
   logical::ok,bare_ground,bounds,ground_secant_ready,ground_seed_needed,pool_temperature_mode,pool_secant_ready,supply_deficit
+  logical::root_relaxed,endpoint_ok
+  real(real64)::root_weight,endpoint_error
   result=b2_seasonal_result_t()
   previous_surface=b2_surface_result_t()
+  call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
   if(allocated(previous_heat_temperature))deallocate(previous_heat_temperature)
   call clear_b2_winter_heat_origin(heat_origin)
   bound_atmosphere=atmosphere
@@ -229,12 +241,16 @@ contains
   if(st/=B2_FP_OK)return
   where(request%base_state%water_content==hp%cofgen(2,:))heads=request%base_state%pressure_head
   allocate(sink(n),k(n),c(n),dk(n),theta(n),up(n+1));sink=0
+  if(parameters%numerical%damp_root_hydraulics)allocate(relaxed_head(n),guess_k(n),guess_c(n),guess_dk(n))
   wr=request;wr%base_state%pressure_head=heads;wr%base_state%ponding_depth=0
   wr%numerical%reuse_trial_head=.false.;wr%evaluation%constitutive=>hyd;wr%evaluation%root_sink=>roots
   nullify(wr%evaluation%top_boundary);wr%evaluation%dynamic_top_boundary=>top
   wr%boundary%top_mode=FSI_TOP_MODE_DYNAMIC_PROVIDER
   call hyd%evaluate(heads,theta,k,c,dk)
   guess=wr%base_state;ar=bound_atmosphere;hr=heat_base
+  rooted=ar%root_request%rooted_nodes
+  if(allocated(ar%root_configuration))rooted=ar%root_configuration%rooted_nodes
+  if(rooted<0.or.rooted>n)return
   ar%root_donor_c=heat_base%temperature0
   ar%ground_phase_active=.true.;ar%canopy_phase_active=atmosphere%canopy_capacity_mm>0
   ar%canopy_phase_precip_mm=ar%cover*(ar%rain_mm+snow_mm)
@@ -430,6 +446,7 @@ contains
    ! An actual dynamic-boundary pond activates the finite phase reservoir.
    ! Liquid throughflow alone does not invent a thermal water film.
    if(bare_ground.and.water%candidate_state%ponding_depth>1d-10)then
+    call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
     bare_ground=.false.;ground_secant_ready=.false.;qg=0
     ground_seed_needed=.true.;ground_seed_c=bare_t
     evg=surface%soil_mm;ew=surface%canopy_potential_vapor_mm
@@ -583,6 +600,7 @@ contains
       if(ar%canopy_capacity_mm>0)ew=ar%storage_mm+ar%canopy_phase_precip_mm+ar%canopy_capacity_mm
       evg=0;dry_demand=0;dry_liquid=0;dry_ice=0;gf%exfiltration=0
       qg=0;qc=0;ground_secant_ready=.false.;pool_secant_ready=.false.
+      call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
       canopy_coordinate%secant_ready=.false.
       canopy_probe_c=surface%temperature(2);dry_c=canopy_probe_c;node_donor_c=surface%temperature(4)
       if(present(thermal_material))conductivity_guess=conductivity_next
@@ -685,6 +703,27 @@ contains
    endif
    error=max(abs(newqg-qg),abs(newqc-qc))
    if(present(diagnostics_unit))then
+    if(bare_ground.and.it>=153)then
+     write(diagnostics_unit,*)'SEASONAL_BARE_SCALAR_CURRENT',it,bare_t,ground_t,canopy_t,surface%temperature, &
+      surface%node_q,rg,rc,oldbare_t,oldbare_r
+     write(diagnostics_unit,*)'SEASONAL_BARE_ENERGY_TERMS',it,surface%ground_nonadvective_w_m2*seconds, &
+      heat%g_down_j_m2,heat%top_liquid_down_j_m2,surface%vapor_surface_w_m2(3)*seconds, &
+      liquid_rain*4180*liquid_t,hr%contact(1),heat%temperature_c(1)
+     write(diagnostics_unit,*)'SEASONAL_BARE_SURFACE_BRANCH',it,surface%dry_condensation_branch, &
+      surface%air_condensation_branch,surface%solver_attempt,surface%solver_iterations, &
+      surface%transfer%ra,surface%transfer%rb,surface%transfer%rf,surface%transfer%inv_obukhov_m,surface%transfer%beta
+     write(diagnostics_unit,*)'SEASONAL_BARE_ROOT_EXCHANGE',it,surface%transpiration_mm,surface%potential_transpiration_mm, &
+      sum(sink)*dt*10,water%top_flux,water%bottom_flux,surface%root_liquid_w_m2*seconds
+     write(diagnostics_unit,*)'SEASONAL_BARE_WATER_TOTAL',it,hr%water1
+     write(diagnostics_unit,*)'SEASONAL_BARE_ROOT_HEAD_INPUT',it,guess%pressure_head
+     write(diagnostics_unit,*)'SEASONAL_BARE_ROOT_WATER_INPUT',it,guess%water_content
+     if(present(thermal_material))then
+      write(diagnostics_unit,*)'SEASONAL_BARE_KAPPA_GUESS',it,conductivity_guess
+      write(diagnostics_unit,*)'SEASONAL_BARE_KAPPA_NEXT',it,conductivity_next
+      write(diagnostics_unit,*)'SEASONAL_BARE_SOIL_T',it,heat%temperature_c
+      write(diagnostics_unit,*)'SEASONAL_BARE_SOIL_ICE',it,heat%ice_theta
+     endif
+    endif
     if(it<=3.or.mod(it,10)==0)then
      write(diagnostics_unit,*)'SEASONAL_OUTER',it,error,rg,rc,evg,surface%soil_mm,ew,surface%canopy_potential_vapor_mm
      flush(diagnostics_unit)
@@ -698,6 +737,7 @@ contains
     call trial_b2_surface_phase_pool(parameters%pool,winter_base%surface,gf,ground)
    endif
    if(.not.ground%produced)then
+    call reset_b2_root_fixed_point(root_iteration);root_relaxed=.false.;root_weight=1
     ! A changed vapor/heat guess may leave insufficient liquid. Retry from base.
     qg=nextqg;qc=nextqc
     evg=surface%soil_mm;ew=surface%canopy_potential_vapor_mm
@@ -713,7 +753,19 @@ contains
     .and.abs(dry_ice-surface%dry_condensate_ice_mm)<parameters%numerical%vapor_interface_mm &
     .and.abs(node_donor_c-surface%temperature(4))<parameters%numerical%node_temperature_c &
     .and.kappa_error<parameters%numerical%conductivity_relative)then
-    exit
+    endpoint_ok=.true.
+    if(result%root_hydraulic_relaxation_active)then
+     call certify_root_endpoint(ar,surface,water%candidate_state,heat%temperature_c,seconds,endpoint_error,st)
+     result%root_endpoint_error_mm=endpoint_error
+     if(st/=0)then
+      result%status=9
+      if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_ROOT_ENDPOINT_NATIVE',st
+      return
+     endif
+     endpoint_ok=endpoint_error<=1d-8
+     if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_ROOT_ENDPOINT',it,endpoint_error,endpoint_ok
+    endif
+    if(endpoint_ok)exit
    endif
    qg=nextqg;qc=nextqc
    if(bare_ground)then
@@ -742,7 +794,24 @@ contains
    canopy_probe_c=surface%temperature(2)
    node_donor_c=surface%temperature(4)
    if(present(thermal_material))conductivity_guess=conductivity_next
-   guess=water%candidate_state;ar%root_donor_c=heat%temperature_c;soil_t=heat%temperature_c(1)
+   if(parameters%numerical%damp_root_hydraulics)then
+    call advance_b2_root_fixed_point(guess%pressure_head,water%candidate_state%pressure_head,rooted,old_root, &
+     root_iteration,relaxed_head,ok)
+    if(.not.ok)return
+    call inspect_b2_root_fixed_point(root_iteration,root_relaxed,root_weight)
+    guess=water%candidate_state
+    if(root_weight/=1d0)then
+     guess%pressure_head=relaxed_head
+     call hyd%evaluate(guess%pressure_head,guess%water_content,guess_k,guess_c,guess_dk)
+     if(any(.not.ieee_is_finite(guess%water_content)))return
+    endif
+    result%root_hydraulic_relaxation_active=result%root_hydraulic_relaxation_active.or.root_relaxed
+    result%root_hydraulic_weight=root_weight
+    if(present(diagnostics_unit).and.root_relaxed)write(diagnostics_unit,*)'SEASONAL_ROOT_RELAXATION',it,root_weight,old_root
+   else
+    guess=water%candidate_state
+   endif
+   ar%root_donor_c=heat%temperature_c;soil_t=heat%temperature_c(1)
   enddo
   result%iterations=min(it,160);result%water=water;result%surface=surface;result%heat=heat
   result%ground=ground;result%canopy=canopy;result%status=8
@@ -801,5 +870,41 @@ contains
   call stage_b2_winter_candidate(winter_base,stageheat,ground,seconds,result%winter_candidate,st)
   if(st/=B2_WS_OK)return
   result%status=0;result%produced=.true.
+ end subroutine
+ subroutine certify_root_endpoint(ar,surface,water,temperature,seconds,error,status)
+  type(b2_surface_request_t),intent(in)::ar
+  type(b2_surface_result_t),intent(in)::surface
+  type(soil_water_physical_state_t),intent(in)::water
+  real(real64),intent(in)::temperature(:),seconds
+  real(real64),intent(out)::error
+  integer,intent(out)::status
+  type(process_hydraulic_view_t)::view
+  type(root_water_uptake_flux_result_t)::flux
+  type(root_water_uptake_request_t)::rq
+  type(root_water_uptake_diagnostics_t)::diagnostic
+  logical::ok
+  error=0;status=1
+  if(surface%potential_transpiration_mm==0.and.all(surface%root_sink_cm_day==0))then
+   status=0;return
+  endif
+  call build_process_hydraulic_view(water,view,ok)
+  if(.not.ok)return
+  if(allocated(ar%root_configuration))then
+   call evaluate_b2_vegetation_roots(ar%root_configuration,view,temperature, &
+    surface%potential_transpiration_mm*8640/seconds,flux,status)
+   if(status/=B2_ROOT_OK)return
+  else
+   rq=ar%root_request;rq%potential_transpiration=surface%potential_transpiration_mm*8640/seconds
+   call evaluate_macro_feddes_drought_uptake(ar%root_parameters,view,rq,flux,diagnostic)
+   status=diagnostic%status
+   if(status/=ROOT_UPTAKE_OK)return
+  endif
+  status=1
+  if(.not.allocated(flux%root_extraction_sink))return
+  if(size(flux%root_extraction_sink)/=size(surface%root_sink_cm_day))return
+  error=max(maxval(abs(flux%root_extraction_sink-surface%root_sink_cm_day)), &
+   abs(sum(flux%root_extraction_sink)-sum(surface%root_sink_cm_day)))*seconds/8640
+  if(.not.ieee_is_finite(error))return
+  status=0
  end subroutine
 end module
