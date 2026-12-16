@@ -60,6 +60,10 @@ def main():
                 record = json.loads(f.read_text())
                 assert record['status'] != 'RUNNING', str(f)
                 records[f.relative_to(root).as_posix()] = record['status']
+            for f in root.rglob('REPORT.json'):
+                record = json.loads(f.read_text())
+                assert record.get('status') != 'RUNNING', str(f)
+                records[f.relative_to(root).as_posix()] = record.get('status','NO_MODEL_STATUS_CLAIM')
             actors[root.name] = {'path': str(root), 'actual_actor_statuses': records}
             for f in sorted(root.rglob('*')):
                 if f.is_file():
