@@ -868,7 +868,6 @@ contains
    same=.false.
    dry_switch=.false.
    root_switch=.false.
-   if(present(allow_root_support_switch))root_switch=allow_root_support_switch
    if(present(allow_dry_onset))dry_switch=allow_dry_onset
    if(dry_switch)dry_switch=b2_warm_liquid_dry_onset(a%surface,b%surface)
    if(present(reason))reason=1
@@ -922,6 +921,11 @@ contains
    if(present(reason))reason=11
    if((a%allocation%overflow_mm>0).neqv.(b%allocation%overflow_mm>0))return
    if(present(reason))reason=12
+   if(present(allow_root_support_switch))then
+    if(allow_root_support_switch)root_switch= &
+     ((a%surface%potential_transpiration_mm>0).neqv.(b%surface%potential_transpiration_mm>0)).or. &
+     any((a%sink>0).neqv.(b%sink>0))
+   endif
    ! Only a fully native LINE candidate may cross root-support zero events.
    ! It still has the same frozen request/base/provider/donors; no sink is
    ! edited or accepted here. FD and baseline callers retain the strict keys.
@@ -1140,6 +1144,14 @@ contains
       if(maxval(abs(r))<(1-1d-4*alpha)*merit)then
        next=xp;available_proposal=.true.;aggregate%joint_surface_proposals=aggregate%joint_surface_proposals+1
        aggregate%joint_surface_last_reason=0
+       if(present(diagnostics_unit))then
+        if(((certified_used%surface%potential_transpiration_mm>0).neqv. &
+            (trial%surface%potential_transpiration_mm>0)).or. &
+           any((certified_used%sink>0).neqv.(trial%sink>0))) &
+         write(diagnostics_unit,*)'SEASONAL_JOINT_ROOT_SUPPORT_SWITCH',it, &
+          certified_used%surface%potential_transpiration_mm,trial%surface%potential_transpiration_mm, &
+          count(certified_used%sink>0),count(trial%sink>0),r0,r
+       endif
        if(b2_warm_liquid_dry_onset(certified_used%surface,trial%surface))then
         aggregate%joint_surface_dry_onset_proposals=aggregate%joint_surface_dry_onset_proposals+1
         if(present(diagnostics_unit))write(diagnostics_unit,*)'SEASONAL_JOINT_DRY_ONSET',it, &
