@@ -188,3 +188,27 @@ Actual old135Helsinki grass crop-admission rejection inFebruary is a newly
 opened owning vegetation issue; no zero-filled or invented replacement is
 allowed. No canonical production admission or unrelated F-CI/highestlowair
 selection is implied by these research execution gates.
+
+## Combined source recovery and original master-input gates
+
+Selected after actual native137 May17 remainsincomplete at11905853.90625s
+with all physical gates still strict: one coherent O2 build bundling shared
+reason7productive-clear829c (actual O0/O2 original216day proof), nativeMICRO
+potential-profile metadatae953 (zero actual uptake/cutoff and lineage guard
+unchanged), PRE-supplyce73/546 (discardstale numerical demand, nativeowners
+recomputed, genuine tinyice preserved) and failure-only9integer telemetrye701.
+Reference/joint same137own-state7second controls both refuse; no success or
+underflowcausality is inferred. No larger probe budget or new latent dimension
+is selected without typed evidence.
+
+Build current committed full closure (~155s measured). Require compiled-source
+verification and three original V5EOF mode/usage controls, then fresh actual
+master-population representatives for the known crossings: Helsinkigrass
+throughFebruary, Catalunyagrass throughMarch, Catalunyamaize throughMay.
+Use actual NEW all8479 V5master manifests, exact originalcells/weights/weather,
+all four native owners and unchanged monthly independentadmission. Native
+monthly timeout1800s is censoring, notsuccess. No oldimageC1import. The bounded
+prefix selections are deliberate developmental gates, not full1035/669results.
+A complete common-source19/full8479 run remainsrequired after uncovered warm
+finite-pool coupling is resolved. The original source13517-route campaign
+continues as separately labeled chronological evidence; neverzero-fill gaps.
