@@ -1,0 +1,76 @@
+{
+  "schema": "SWAP5_ENERGY47_PROSPECTIVE_ACTUAL_ORIGINAL_WATER_WARM_BARE_EXPLICIT_ATMOSPHERE_V1",
+  "role": "LABELLED_NEW_TWO_DAY_ORIGINAL_WATER_AND_NEW_WARM_BARE_THERMAL_APPLICATION_CONTROL_NOT_FIELD_CALIBRATION",
+  "draft_status": "SOURCE_OWNERSHIP_CONTRACT_BEFORE_IMPLEMENTATION_COMPILE_OR_MODEL",
+  "author_source": "dcbbfb61c35d17a9d0f99149ee74d55dea082756",
+  "author_source_role": "ACTUAL_E46_CANDIDATE_NOT_YET_ADMITTED",
+  "baseline_bounded_science": "070057a109ee79c2a8a98cc34e103db7f87c802b",
+  "existing_closed_component_science": "bfbc097e450ef717e86bd18707116e056f74c236",
+  "old_original_B1_numerical_defect_established": false,
+  "implementation_scope": "New app47/test47 namespace and reversibly generated explicit application callers only; original SRC/B1/default/public code and closed owners literal.",
+  "original_actual_B43_provider": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600-66535c71\\energy43-radiative-actual-sublimation-O0-v2\\build",
+  "physical_domain": {
+    "warm_soil_C": [
+      0,
+      50
+    ],
+    "massless_bare_surface": true,
+    "no_ice_snow_liquid_pond_storage": true,
+    "empty_bulk_temperature_available": false,
+    "canopy_crop_macro_mechanical_active": false,
+    "no_within_interval_phase_transition": true,
+    "excluded_pair": "SWTILL=1 WITH SWBOTB=9 NEVER SELECTED"
+  },
+  "prospective_control": {
+    "case": "Two new labelled warm-bare days adapted from retained controlled B43 producer input, after recording exact original/input inventories",
+    "dates": [
+      "2002-05-10",
+      "2002-05-12"
+    ],
+    "initial_snow_cm": 0,
+    "air_C": 15,
+    "actual_original_PEVA_demand_cm_day": 0.025,
+    "gross_rain_cm_day": 0,
+    "shortwave_J_m2_day": 18000000,
+    "longwave_down_J_m2_day": 25920000,
+    "albedo": 0.15,
+    "emissivity": 0.98,
+    "sigma_J_m2_s_K4": 5.67e-08,
+    "independent_air_contact_J_m2_K_day": 432000,
+    "independent_skin_soil_contact_J_cm2_K_day": 0.01,
+    "bottom_temperature": "Retained actual original SWBOTBHEA2 calendar/donor and original material conductivity",
+    "original_top_water": "Use actual accepted -QTOP*dt rather than fluxes reconstructed q1; retain both original fields unchanged",
+    "actual_evaporation": "REVA*dt only, never potential PEVA as actual vapor export",
+    "sensible_air_temperature": "Actual original interval Tav; refuse mismatch to fixed raw calendar",
+    "physical_radiation_owner": "Explicit raw SW/LW and actual returned skin^4, not old empirical net Rns-Rnl or residual compensation"
+  },
+  "fixed_limits": {
+    "cell_J_cm2": 1e-09,
+    "skin_J_cm2": 1e-09,
+    "true_interval_J_cm2": 1e-09,
+    "true_daily_and_full_origin_J_cm2": 1e-09,
+    "nonlinear_optical_J_m2": 1e-05,
+    "water_kg_m2": 1e-12,
+    "independent_decimal_digits": 100
+  },
+  "proof_required": [
+    "Actual original hydraulic trajectory reruns only for new thermal coupling; never call this frozen-water proof or assume hydraulic temperature independence.",
+    "Every actual observed E15 parent and accepted E08 cell independently checked; independently rebuild true exterior optics, sensible, actual vapor, distributed donors, lower exports; internal skin/soil transfers cancel once.",
+    "Full native result.end/macro.bin direct vs fresh worker at day1 cut byte-exact, including temperature/water/clock, quad full-origin energy/water prefixes and complete accepted caches; immutable forcing/source/compiler/context bound.",
+    "True refusal after actual earlier accepted thermal work: full owned pending/cache/accepted bytes unchanged, valid retry without owned-state restore exact; typed error/no partial output. Do not infer universal private water/crop rollback.",
+    "Actual current O0/O2 Windows/Ubuntu products with original byte/hash/source/compiler/flags custody. Reuse unchanged closed numerical objects and provider.",
+    "Retain all actual failures/censor/negative roles and raw bytes once centrally; do not lower fixed gates or alter physical controls after observing outcomes."
+  ],
+  "scientific_nonclaims": [
+    "No general empty/ice application transition",
+    "No soil-freezing latent law or crop-tissue thermodynamics",
+    "No global whole-SWAP energy or historical equivalence",
+    "No correction of original B1 numeric equations without demonstrated defect"
+  ],
+  "compiler_executions_before_contract": 0,
+  "new_model_executions_before_contract": 0,
+  "old_qualified_periods_repeated": 0,
+  "excluded_pair_actual_selections": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

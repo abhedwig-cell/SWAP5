@@ -1,0 +1,64 @@
+{
+  "baseline": "d659357f8c16ac808d5a49ecceec5b419a5af674",
+  "pins": {
+    "code85": {
+      "data": "327fdf60a14a4a65a38f2369d91e9893549d1dab",
+      "ref": "refs/heads/codex/nomacro-science85-code-admission-data",
+      "path": "integration/nomacro-science85/AUDIT/SCIENCE85_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 566416,
+      "sha256": "83c29df4cbe9944eebbd8cd5c4fd35cc1406f36d6af5e9d8353a47eb79723c42",
+      "logical_files": 221,
+      "actual_code_M": "053c97f841d845cdab968447938b727b41d2a88c",
+      "actual_C": "6ae2f0291b5d50daeec528a3a0e24452fb5eb844",
+      "actual_S": "dae13fdf112367d6c91921c9bbc9285630fb96bd",
+      "hard_guard_observed_tool_chunk": "f6a8ec",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "metadata85": {
+      "data": "37a609ecec538053b176ad58fe264bb1fa63ba4a",
+      "ref": "refs/heads/codex/nomacro-science85-metadata-scope-data",
+      "path": "integration/nomacro-science85/AUDIT/SCIENCE85_METADATA_SCOPE_V1.zip",
+      "bytes": 91314,
+      "sha256": "579b5a962c32a733ef23f061d5c97648c828114a137933f8351a2d306b8eb373",
+      "logical_files": 35,
+      "actual_metadata_M": "d659357f8c16ac808d5a49ecceec5b419a5af674",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "full_energy85_local": {
+      "data": "03f1f8853444ffe5a170a4db5f0645e1d66ae506",
+      "ref": "refs/heads/codex/nomacro-science85-local-persistent-data",
+      "path": "integration/nomacro-science85/RAW/SCIENCE85_LOCAL_PERSISTENT_FROZEN_ROOT_RETENTION_AND_COOLING_COMPLETE_ENERGY_AND_COLD_REFUSAL_RETRY_V1.zip",
+      "bytes": 2350476,
+      "sha256": "fcd9a8179cd7b95cc7cdb71d2dbb5f02e2318f7a2feb6d3dfffadfc1785c3638",
+      "logical_files": 337,
+      "actual_producers": {
+        "O0": "1f4f146a55abfbd6bfaa1cfde926f30d3df8961e",
+        "O2": "68979d71dde8b94019c2d63e1a3b39169369d1e9"
+      },
+      "actual_first_reader": "68979d71dde8b94019c2d63e1a3b39169369d1e9",
+      "actual_current_reader": "aa3586db7e01e3d35c3c34ab7f4aeab1670261f6",
+      "actual_controls_reader": "aa3586db7e01e3d35c3c34ab7f4aeab1670261f6",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "full_energy85_native": {
+      "data": "8239a4c475412895edcdf8dde8a37a400a2633ae",
+      "ref": "refs/heads/codex/nomacro-science85-native-four-data",
+      "path": "integration/nomacro-science85/RAW/SCIENCE85_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_LOCAL_READ_V1.zip",
+      "bytes": 10245526,
+      "sha256": "c7da22acbfdd768a665834e5a619882497906b5d2cb0d7f466d22a841ed614c0",
+      "logical_files": 122,
+      "actual_producer": "dfa4d14c64d96a7a7c286faa287fa10cc9b994dd",
+      "actual_independent_reader": "dfa4d14c64d96a7a7c286faa287fa10cc9b994dd",
+      "original_HTTP_members": 508,
+      "all_actual_Git_and_original_nested_member_bytes_read_back": true,
+      "whole_SWAP_energy_qualified": false
+    }
+  },
+  "roles": "Unchanged complete-energy and accepted-state refusal/retry/cold85 evidence retained, not rerun or expanded into universal private rollback.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

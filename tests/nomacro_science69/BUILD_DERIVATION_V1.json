@@ -1,0 +1,19 @@
+{
+  "base": "6d1a6327af3a0cd1ecd2f6ab9989e13990345f1a",
+  "path": "tests/nomacro_science66/build_run.py",
+  "source_sha256": "b614398ac5fdfa6e4bb6c4efb20201031bd62911811088f82046fb3b35376496",
+  "replacements": [
+    {
+      "before": "tests/nomacro_science66/joint_driver66.f90",
+      "after": "tests/nomacro_science69/joint_driver69.f90"
+    },
+    {
+      "before": "output/'original-warm34.bits'],'model_hot_N'",
+      "after": "output/'original-warm34.bits',0,0],'model_hot_N'"
+    },
+    {
+      "before": "output/'original-warm34.bits'],'model_cold_N'",
+      "after": "output/'original-warm34.bits',0,0],'model_cold_N'"
+    }
+  ]
+}

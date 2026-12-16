@@ -1,0 +1,105 @@
+{
+  "parent": "2880f45a1148637efe19ff65bdb57f54e7509b33",
+  "original_path": "tests/nomacro_science84/phase_mixed_driver84.f90",
+  "original_sha256": "f84fbf5be49a96fe2ff4c36b51b5495b3fadaa7f9e84c9f65b5cef8ff391436d",
+  "replacements": [
+    {
+      "old": "84",
+      "new": "85",
+      "count": 214
+    },
+    {
+      "old": "5335464D49583834",
+      "new": "5335465254303835",
+      "count": 1
+    },
+    {
+      "old": " use mod_reference_water_energy_observer66,only:observe_reference_water_energy75",
+      "new": " use mod_reference_water_energy_observer66,only:observe_reference_water_energy75\n use mod_reference_root_energy_observer85,only:observe_reference_root_energy85\n use mod_b110_root_sink_provider,only:b110_root_sink_provider_t,bind_b110_root_sink_provider",
+      "count": 1
+    },
+    {
+      "old": "  integer::coupling_iterations=0,water_calls=0,heat_calls=0",
+      "new": "  integer::coupling_iterations=0,water_calls=0,heat_calls=0\n  integer::closed75_root_status=-1\n  logical::closed75_root_packet_ready=.false.\n  real(real64),allocatable::native_root_rate(:),requested_root_rate(:)",
+      "count": 1
+    },
+    {
+      "old": "subroutine trial_frozen_phase85(c,s,dt,thermal_forcing,water_policy,heat_policy,out)",
+      "new": "subroutine trial_frozen_phase85(c,s,dt,thermal_forcing,root_rate,water_policy,heat_policy,out)",
+      "count": 1
+    },
+    {
+      "old": "  type(surface_gas63_forcing_t),intent(in)::thermal_forcing",
+      "new": "  type(surface_gas63_forcing_t),intent(in)::thermal_forcing\n  real(real64),target,intent(in)::root_rate(:)",
+      "count": 1
+    },
+    {
+      "old": "  type(b110_source_sink_provider_t),target::sources",
+      "new": "  type(b110_source_sink_provider_t),target::sources\n  type(b110_root_sink_provider_t),target::root_port\n  type(water_energy_packet66_t)::closed_packet85",
+      "count": 1
+    },
+    {
+      "old": "  integer::pass",
+      "new": "  integer::pass,closed_status85",
+      "count": 1
+    },
+    {
+      "old": "  if(dt<=0)return",
+      "new": "  if(dt<=0)return\n  if(size(root_rate)/=c%n)return\n  if(any(.not.ieee_is_finite(root_rate)))return\n  if(any(root_rate<0).or..not.any(root_rate>0))return",
+      "count": 1
+    },
+    {
+      "old": "  drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)",
+      "new": "  drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)\n  call bind_b110_root_sink_provider(root_port,root_rate);q%evaluation%root_sink=>root_port",
+      "count": 1
+    },
+    {
+      "old": "   call observe_reference_water_energy75(q,r,workspace,out%observation%water,k);out%observation%packet_status=k",
+      "new": "   call observe_reference_water_energy75(q,r,workspace,closed_packet85,closed_status85)\n   out%observation%closed75_root_status=closed_status85;out%observation%closed75_root_packet_ready=closed_packet85%ready\n   if(closed_status85/=WE66_ROUTE.or.closed_packet85%ready)then\n    out%observation%status=FP85_BINDING;return\n   endif\n   call observe_reference_root_energy85(q,r,workspace,out%observation%water,k);out%observation%packet_status=k",
+      "count": 1
+    },
+    {
+      "old": "   if(k/=WE66_OK)return\n   water_receipt%interior_face=",
+      "new": "   if(k/=WE66_OK)return\n   out%observation%native_root_rate=workspace%richards%provider_root_sink(1:c%n)\n   out%observation%requested_root_rate=root_rate\n   water_receipt%source_in=out%observation%water%source_kg_m2\n   water_receipt%source_out=out%observation%water%sink_kg_m2\n   water_receipt%interior_face=",
+      "count": 1
+    },
+    {
+      "old": " real(real64)::time\n integer(int64)::generation",
+      "new": " real(real64)::time\n real(real64),target::root_rates(n)\n integer(int64)::generation",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=1",
+      "new": " root_rates=[.001d0,.002d0]\n first=1;last=1",
+      "count": 1
+    },
+    {
+      "old": ",f,wp,hp,",
+      "new": ",f,root_rates,wp,hp,",
+      "count": 4
+    },
+    {
+      "old": ",badf,wp,hp,",
+      "new": ",badf,root_rates,wp,hp,",
+      "count": 2
+    },
+    {
+      "old": ",f,badwp,hp,",
+      "new": ",f,root_rates,badwp,hp,",
+      "count": 1
+    },
+    {
+      "old": ",f,wp,badhp,",
+      "new": ",f,root_rates,wp,badhp,",
+      "count": 1
+    },
+    {
+      "old": "  write(*,*)'ACTUAL_MELT_COUPLING',o%coupling_iterations,o%water_calls,o%heat_calls",
+      "new": "  write(*,*)'ACTUAL_MELT_COUPLING',o%coupling_iterations,o%water_calls,o%heat_calls\n  write(*,*)'ACTUAL_CLOSED75_ROOT_SCOPE_REFUSAL',o%closed75_root_status,merge(1,0,o%closed75_root_packet_ready)\n  call bits('ROOT_REQUEST_RATE',o%requested_root_rate)\n  call bits('NATIVE_ROOT_PROVIDER_RATE',o%native_root_rate)\n  call bits('ACTUAL_ROOT_SINK_MASS',o%water%root_sink_kg_m2)\n  call bits('ACTUAL_GROSS_LIQUID_SOURCE',o%water%source_kg_m2)\n  call bits('ACTUAL_GROSS_LIQUID_SINK',o%water%sink_kg_m2)\n  if(any(o%water%root_sink_kg_m2<=0).or.any(o%water%sink_kg_m2<=0))error stop 'actual root port absent'\n  write(*,*)'ACTUAL_FROZEN_ROOT_PORT',1",
+      "count": 1
+    }
+  ],
+  "new_sha256": "c91c8d263642e5a68f3dd0e840dd08a8c115e8ac159a980606fb4e07e925a284",
+  "new_read_only_adapter": "src/adapter/mod_reference_root_energy_observer85.f90",
+  "new_physical_law": false
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "SCIENCE54_COMPLETED_REPRODUCTIONS_RELEASE_PREFLIGHT_V1",
+  "resources": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-original-private-state-audit-v1",
+      "files": 5,
+      "bytes": 36000,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-refusal-O0-v1",
+      "files": 30,
+      "bytes": 2617492,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-refusal-O0-v2",
+      "files": 16,
+      "bytes": 2253805,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-refusal-O0-v3",
+      "files": 24,
+      "bytes": 2545820,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-refusal-O0-v4",
+      "files": 35,
+      "bytes": 2600115,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-retry-O0-v1",
+      "files": 35,
+      "bytes": 2605362,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-micro-oxygen-retry-O0-v2",
+      "files": 40,
+      "bytes": 2618981,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-original-native-http-v1",
+      "files": 7,
+      "bytes": 3049344,
+      "all_bytes_match_retained_Git_members": true
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-local-raw-pack-v1",
+      "role": "Reproducible archive/index working copy; entire raw ZIP verified against actual retained Git bytes",
+      "custody_receipt": {
+        "data": "651e3472b06800bda5e5ff7f6e8d9193466dcabe",
+        "ref": "refs/heads/codex/nomacro-science54-state-audit-data",
+        "path": "integration/nomacro-science54/RAW/SCIENCE54_LOCAL_STATE_AND_ENERGY_AUDIT_RAW_V1.zip",
+        "bytes": 1448354,
+        "sha256": "48b5b660c7bb79a5a92015175dabe96dac51fd77be56ed20d1fa7b936da6a446",
+        "actual_storage_source": "bd5631a61e1e5899d7cf5d503ee5eeca72bf9734",
+        "logical_files": 119,
+        "unique_bodies": 65,
+        "actual_Git_bytes_read_back": true,
+        "all_logical_member_SHA256_verified": true,
+        "canonical_admitted": false,
+        "whole_SWAP_energy_qualified": false,
+        "historical_scientific_equivalence": "NOT_QUALIFIED",
+        "excluded_pair_actual_selections": 0
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science54-native-protocol-raw-pack-v1",
+      "role": "Reproducible archive/index working copy; entire raw ZIP verified against actual retained Git bytes",
+      "custody_receipt": {
+        "data": "0e4349eb53d281b643ee886feb001b955d70140a",
+        "ref": "refs/heads/codex/nomacro-science54-native-protocol-data",
+        "path": "integration/nomacro-science54/RAW/SCIENCE54_NATIVE_MICRO_OXYGEN_PROTOCOL_RAW_V1.zip",
+        "bytes": 4401796,
+        "sha256": "d42227789d8daee93e3fc25de0d0dccbb97e75f23138b26a3bec37bc62ed869a",
+        "actual_storage_source": "1a368bbba4f7cf2420bd3388e368c0b1a48a8568",
+        "logical_files": 106,
+        "unique_bodies": 72,
+        "actual_Git_bytes_read_back": true,
+        "all_logical_member_SHA256_verified": true,
+        "canonical_admitted": false,
+        "whole_SWAP_energy_qualified": false,
+        "historical_scientific_equivalence": "NOT_QUALIFIED",
+        "excluded_pair_actual_selections": 0
+      }
+    }
+  ],
+  "retained": [
+    {
+      "data": "651e3472b06800bda5e5ff7f6e8d9193466dcabe",
+      "path": "integration/nomacro-science54/RAW/SCIENCE54_LOCAL_STATE_AND_ENERGY_AUDIT_RAW_V1.zip",
+      "sha256": "48b5b660c7bb79a5a92015175dabe96dac51fd77be56ed20d1fa7b936da6a446",
+      "all_Git_member_bytes_verified": true
+    },
+    {
+      "data": "0e4349eb53d281b643ee886feb001b955d70140a",
+      "path": "integration/nomacro-science54/RAW/SCIENCE54_NATIVE_MICRO_OXYGEN_PROTOCOL_RAW_V1.zip",
+      "sha256": "d42227789d8daee93e3fc25de0d0dccbb97e75f23138b26a3bec37bc62ed869a",
+      "all_Git_member_bytes_verified": true
+    }
+  ],
+  "scientific_logical_files_reverified": 192,
+  "scientific_logical_bytes_reverified": 18326919,
+  "root_task_remains_active": true,
+  "worktree_remains_active": true,
+  "historical_evidence_new_dependencies": [],
+  "preserve_physical_original_provider": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy28-retained-provider-O0-v1\\recovered\\provider",
+  "original_scientific_roles_unchanged": true,
+  "cleanup_policy": "Release only these own completed resources; run shared cleanup. Newest released builds may remain by policy.",
+  "unique_source_or_raw_deleted_without_retention": false
+}

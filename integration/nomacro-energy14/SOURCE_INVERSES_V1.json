@@ -1,0 +1,203 @@
+{
+  "baseline": "fba8b98a8e087e61bacd9a4a8609f323e37b7367",
+  "files": {
+    "app/soil_energy08/original_temperature.f90": {
+      "original_sha256": "8931255e7eb22c1433f06df1e745501259e1c039b597f8babf54fd51d4767000",
+      "target_sha256": "9b24d5a74eed93c4f6bc85902feb4c79ff63508e9e9929f87b37e6420f3bbb4a",
+      "edits": [
+        {
+          "old_start": 2,
+          "old_end": 3,
+          "new_start": 2,
+          "new_end": 10,
+          "old": "subroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_MOD_soiltemperature')\n",
+          "new": "module mod_energy14_original_temperature\n use iso_c_binding,only:c_int\n implicit none\n private\n integer,parameter,public::E14_OK=0,E14_DOMAIN=101,E14_MATERIAL=102,E14_LOOKUP=103,E14_RESULT=104,E14_CACHE=105\n public::energy14_try_temperature\n contains\nsubroutine energy14_try_temperature(task,trial_status)\n"
+        },
+        {
+          "old_start": 24,
+          "old_end": 24,
+          "new_start": 31,
+          "new_end": 35,
+          "old": "",
+          "new": " integer(c_int),intent(out)::trial_status\n real(real64)::saved_tsoil(size(tsoil)),saved_heacon(size(heacon)),saved_heacap(size(heacap))\n real(real64)::saved_tetop,saved_tebot\n integer::saved_qtop,saved_tetop_pos,saved_tebot_pos\n"
+        },
+        {
+          "old_start": 49,
+          "old_end": 49,
+          "new_start": 60,
+          "new_end": 61,
+          "old": "",
+          "new": " trial_status=E14_OK\n"
+        },
+        {
+          "old_start": 73,
+          "old_end": 73,
+          "new_start": 85,
+          "new_end": 88,
+          "old": "",
+          "new": "  saved_tsoil=tsoil;saved_heacon=heacon;saved_heacap=heacap\n  saved_tetop=tetop;saved_tebot=tebot\n  saved_qtop=ipos_qtop;saved_tetop_pos=ipos_tetop;saved_tebot_pos=ipos_tebot\n"
+        },
+        {
+          "old_start": 74,
+          "old_end": 74,
+          "new_start": 89,
+          "new_end": 90,
+          "old": "",
+          "new": " thermal_trial:block\n"
+        },
+        {
+          "old_start": 75,
+          "old_end": 77,
+          "new_start": 91,
+          "new_end": 97,
+          "old": " if((swtopbhea==3.or.swtopbhea==4).and.boundary_mode/=0)error stop 'Prescribed heat flux/constraint requires source boundary mode0'\n if(swbotbhea==2.and.boundary_mode/=0)error stop 'Prescribed bottom temperature requires source boundary mode0'\n",
+          "new": " if((swtopbhea==3.or.swtopbhea==4).and.boundary_mode/=0)then\n  trial_status=E14_DOMAIN;exit thermal_trial\n end if\n if(swbotbhea==2.and.boundary_mode/=0)then\n  trial_status=E14_DOMAIN;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 82,
+          "old_end": 83,
+          "new_start": 102,
+          "new_end": 105,
+          "old": "  error stop 'Energy08 phase, frozen or immobile state is outside the declared domain'\n",
+          "new": "  then\n  trial_status=E14_DOMAIN;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 84,
+          "old_end": 85,
+          "new_start": 106,
+          "new_end": 109,
+          "old": "  error stop 'Energy08 original thermal boundary type is outside the declared domain'\n",
+          "new": "  then\n  trial_status=E14_DOMAIN;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 100,
+          "old_end": 101,
+          "new_start": 124,
+          "new_end": 127,
+          "old": "  if(status/=SOIL_TEMP_OK)error stop 'Invalid original nodal material profile'\n",
+          "new": "  if(status/=SOIL_TEMP_OK)then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 103,
+          "old_end": 104,
+          "new_start": 129,
+          "new_end": 132,
+          "old": "  if(status/=SOIL_TEMP_OK)error stop 'Original nodal material query refused'\n",
+          "new": "  if(status/=SOIL_TEMP_OK)then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 105,
+          "old_end": 106,
+          "new_start": 133,
+          "new_end": 136,
+          "old": "   error stop 'Original nodal material capacity/top identity differs'\n",
+          "new": "   then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 107,
+          "old_end": 108,
+          "new_start": 137,
+          "new_end": 140,
+          "old": "   error stop 'Original nodal material face identity differs'\n",
+          "new": "   then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 110,
+          "old_end": 111,
+          "new_start": 142,
+          "new_end": 145,
+          "old": "   error stop 'Original bottom end-time table/cursor differs'\n",
+          "new": "   then\n  trial_status=E14_LOOKUP;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 115,
+          "old_end": 117,
+          "new_start": 149,
+          "new_end": 155,
+          "old": "  if(heat_cursor/=ipos_qtop.or..not.ieee_is_finite(heat_flux))error stop 'Original heat-flux table cursor differs'\n  if(.not.ieee_is_finite(heacon(1)).or.heacon(1)<=0d0)error stop 'Heat-flux cache requires positive conductivity'\n",
+          "new": "  if(heat_cursor/=ipos_qtop.or..not.ieee_is_finite(heat_flux))then\n  trial_status=E14_LOOKUP;exit thermal_trial\n end if\n  if(.not.ieee_is_finite(heacon(1)).or.heacon(1)<=0d0)then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 124,
+          "old_end": 125,
+          "new_start": 162,
+          "new_end": 165,
+          "old": "    error stop 'Original top constraint temperature table/cursor differs'\n",
+          "new": "    then\n  trial_status=E14_LOOKUP;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 127,
+          "old_end": 128,
+          "new_start": 167,
+          "new_end": 170,
+          "old": "   if(constraint_temperature/=original_first_temperature)error stop 'Original first-row constraint differs'\n",
+          "new": "   if(constraint_temperature/=original_first_temperature)then\n  trial_status=E14_LOOKUP;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 133,
+          "old_end": 134,
+          "new_start": 175,
+          "new_end": 178,
+          "old": "  if(status/=LMSS_OK)error stop 'Invalid energy08 original soil material'\n",
+          "new": "  if(status/=LMSS_OK)then\n  trial_status=E14_MATERIAL;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 145,
+          "old_end": 146,
+          "new_start": 189,
+          "new_end": 192,
+          "old": "    error stop 'Thermostat reaction identity differs'\n",
+          "new": "    then\n  trial_status=E14_RESULT;exit thermal_trial\n end if\n"
+        },
+        {
+          "old_start": 151,
+          "old_end": 151,
+          "new_start": 197,
+          "new_end": 221,
+          "old": "",
+          "new": " if(result%status/=E08_OK.or..not.result%produced)then\n  trial_status=result%status\n  if(trial_status==E14_OK)trial_status=E14_RESULT\n  exit thermal_trial\n end if\n tsoil(1:numnod)=result%temperature\n if(swtopbhea==3)then\n  tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)\n  if(.not.ieee_is_finite(tetop))then\n   trial_status=E14_CACHE;exit thermal_trial\n  end if\n else if(boundary_mode==1)then\n  tetop=r%contact_t(1)\n end if\n if(swbotbhea==1)tebot=tsoil(numnod)\n end block thermal_trial\n if(trial_status/=E14_OK)then\n  if(task==2)then\n   tsoil=saved_tsoil;heacon=saved_heacon;heacap=saved_heacap\n   tetop=saved_tetop;tebot=saved_tebot\n   ipos_qtop=saved_qtop;ipos_tetop=saved_tetop_pos;ipos_tebot=saved_tebot_pos\n  end if\n  return\n end if\n"
+        },
+        {
+          "old_start": 154,
+          "old_end": 159,
+          "new_start": 224,
+          "new_end": 224,
+          "old": " if(result%status/=E08_OK.or..not.result%produced)then\n  write(*,'(a,i0)')'ENERGY08_REFUSAL ',result%status\n  error stop 'Energy08 physical step refused; original accepted checkpoints remain authoritative'\n end if\n tsoil(1:numnod)=result%temperature\n",
+          "new": ""
+        },
+        {
+          "old_start": 174,
+          "old_end": 176,
+          "new_start": 239,
+          "new_end": 239,
+          "old": "  tetop=tsoil(1)+heat_flux*0.5d0*dz(1)/heacon(1)\n  if(.not.ieee_is_finite(tetop))error stop 'Nonfinite accepted heat-flux temperature cache'\n",
+          "new": ""
+        },
+        {
+          "old_start": 180,
+          "old_end": 182,
+          "new_start": 243,
+          "new_end": 243,
+          "old": " else if(boundary_mode==1)then\n  tetop=r%contact_t(1)\n",
+          "new": ""
+        },
+        {
+          "old_start": 183,
+          "old_end": 184,
+          "new_start": 244,
+          "new_end": 244,
+          "old": " if(swbotbhea==1)tebot=tsoil(numnod)\n",
+          "new": ""
+        },
+        {
+          "old_start": 185,
+          "old_end": 185,
+          "new_start": 245,
+          "new_end": 262,
+          "old": "",
+          "new": "\nend module mod_energy14_original_temperature\n\n! Stable original entry. Managed refusal has already restored thermal physical\n! state before the outer worker transaction reports the explicit fatal error.\nsubroutine energy08_temperature(task)bind(C,name='__wrap___mod_soiltemperature_MOD_soiltemperature')\n use iso_c_binding,only:c_int\n use mod_energy14_original_temperature,only:energy14_try_temperature,E14_OK\n implicit none\n integer(c_int),intent(in)::task\n integer(c_int)::status\n call energy14_try_temperature(task,status)\n if(status/=E14_OK)then\n  write(*,'(a,i0)')'ENERGY08_REFUSAL ',status\n  error stop 'Energy08 physical step refused; thermal state restored and accepted checkpoints remain authoritative'\n end if\nend subroutine\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "actual_source": "8be32b97dd5519c3818caa3ea5f5acff7e2e777c",
+  "original_report_sha256": "04b1335503ca4371be05fad21c6ac31686c5ee0325a3b0ec0715ab3f5ae9d4c8",
+  "role": "Original twelve accepted input receipts and120 actual refusals retained; one labelled negative was refused earlier by native-temperature mismatch. It did not specifically reach missing-ice guard. No producer/model or original native bytes changed.",
+  "specificity_gap": [
+    {
+      "original_HTTP": "original-http/16373130052.zip",
+      "prefix": "cold/origin",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16373130052.zip",
+      "prefix": "full/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16373130052.zip",
+      "prefix": "cold/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372901104.zip",
+      "prefix": "cold/origin",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372901104.zip",
+      "prefix": "full/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372901104.zip",
+      "prefix": "cold/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372256897.zip",
+      "prefix": "cold/origin",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372256897.zip",
+      "prefix": "full/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16372256897.zip",
+      "prefix": "cold/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16371847710.zip",
+      "prefix": "cold/origin",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16371847710.zip",
+      "prefix": "full/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    },
+    {
+      "original_HTTP": "original-http/16371847710.zip",
+      "prefix": "cold/original",
+      "control": "unknown-ice-inventory",
+      "reason": "ORIGINAL_AND_THERMAL_NATIVE_TEMPERATURES_DISAGREE"
+    }
+  ],
+  "planned_change": "Make both paired temperature vectors negative for the ice-domain control; assert the exact intended reason for every control."
+}

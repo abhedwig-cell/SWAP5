@@ -1,0 +1,169 @@
+{
+  "schema": "SWAP5_PROSPECTIVE_ORIGINAL_WARM_NUMERIC_B1_PRIVATE_TRANSACTION_V1",
+  "baseline": "3a0420f465d29ef5642459925303239aa8b5434c",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_member": "SWAP/temperature.f90",
+  "original_member_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+  "scope": "Warm SWCALT2 actual original B1 persistent private numeric workspace; no all-private-water/crop or global energy promotion",
+  "selection": {
+    "A": "Reuse existing104 full declared bare surface and prior E21-E24 energy/native/thermal rollback by accepted identity; no old owner or unchanged full period replay",
+    "B": "Exact reversible observation variant, same-host/compiler/flags literal-original public-result comparison, then original managed-refusal private-byte witness before any fix",
+    "C": "Targeted same-process private restore/direct retry and only necessary native interface contexts after witness"
+  },
+  "model_executions_before_contract": 0,
+  "compiler_executions_before_contract": 0,
+  "original_source_inventory": {
+    "stage": "SOURCE_INSPECTION_ONLY_NO_COMPILES_OR_MODELS",
+    "source_SHA256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+    "archive_SHA256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+    "member": "SWAP/temperature.f90",
+    "explicit_SAVE_declarations": [
+      {
+        "line": 7,
+        "text": "   real(8),                            save :: tebot      = 0.0d0     ! Temperatures (oC) at bottom of soil profile"
+      },
+      {
+        "line": 8,
+        "text": "   real(8),                            save :: tetop      = 0.0d0     ! Temperatures (oC) at top of soil profile (under snow cover)"
+      },
+      {
+        "line": 9,
+        "text": "   real(8), dimension(macp),           save :: tsoil      = 0.0d0     ! Array with soil temperatures (oC) for each compartment"
+      },
+      {
+        "line": 10,
+        "text": "   real(8), dimension(macp),           save :: heacap     = 0.0d0     ! Array with heat capacity for all compartments (J/cm3/K)"
+      },
+      {
+        "line": 11,
+        "text": "   real(8), dimension(macp),           save :: heacon     = 0.0d0     ! Array with heat conductivity for all compartments (J/cm/K/d)"
+      },
+      {
+        "line": 14,
+        "text": "   integer,                            save :: ntembottab = 0         ! Number of specified bottom temperature (oC) as function of time (T)"
+      },
+      {
+        "line": 15,
+        "text": "   integer,                            save :: ntemtoptab = 0         ! Number of specified soil surface temperature (oC) as function of time (T)"
+      },
+      {
+        "line": 16,
+        "text": "   integer,                            save :: ntgtoptab  = 0         ! Number of specified soil surface heat fluxes (W/m2) as function of time (T)"
+      },
+      {
+        "line": 17,
+        "text": "   integer,                            save :: swbotbhea  = 0         ! Switch for bottom boundary condition: 1 = heat flux is zero; 2 = prescribed temperature"
+      },
+      {
+        "line": 18,
+        "text": "   integer,                            save :: swtopbhea  = 0         ! Switch for top boundary condition: 1 = use air temperatures; 2 = read measured surface temperatures"
+      },
+      {
+        "line": 19,
+        "text": "   integer,                            save :: nheat      = 0         ! Number of initial soil temperatures as provided in the input  (times 2; incl. index)"
+      },
+      {
+        "line": 20,
+        "text": "   real(8), dimension(mabbc),          save :: tembottab              ! Array with specified bottom temperature (oC) as function of time (T)"
+      },
+      {
+        "line": 21,
+        "text": "   real(8), dimension(mabbc),          save :: temtoptab              ! Array with specified soil surface temperature (oC) as function of time (T)"
+      },
+      {
+        "line": 22,
+        "text": "   real(8), dimension(mabbc),          save :: tgtoptab               ! Array with specified soil surface heat fluxes (W/m2) as function of time (T)"
+      },
+      {
+        "line": 23,
+        "text": "   real(8), dimension(maho),           save :: fclay                  ! Array with gravimetric content of clay (g/g mineral parts) of each numerical compartment"
+      },
+      {
+        "line": 24,
+        "text": "   real(8), dimension(maho),           save :: forg                   ! Array with gravimetric organic matter content (g/g mineral parts) of each numerical compartment"
+      },
+      {
+        "line": 25,
+        "text": "   real(8), dimension(maho),           save :: fquartz                ! Array with gravimetric content of sand+silt (g/g mineral parts) of each numerical compartment"
+      },
+      {
+        "line": 26,
+        "text": "   integer,                            save :: ipos_qtop  = 0"
+      },
+      {
+        "line": 27,
+        "text": "   integer,                            save :: ipos_tetop = 0"
+      },
+      {
+        "line": 28,
+        "text": "   integer,                            save :: ipos_tebot = 0"
+      },
+      {
+        "line": 30,
+        "text": "   real(8), dimension(maho),           save :: fkk_QCO_dry, fk_QCO_dry, fkk_QCO_wet, fk_QCO_wet"
+      },
+      {
+        "line": 174,
+        "text": "      real(8), dimension(:), allocatable, save  :: tsoiltb                ! Array with initial soil temperatures as function of soil depth"
+      },
+      {
+        "line": 180,
+        "text": "      real(8), dimension(macp),           save  :: tmpold"
+      },
+      {
+        "line": 181,
+        "text": "      real(8), dimension(macp),           save  :: thoma, thomb, thomc, thomf, thomx"
+      },
+      {
+        "line": 182,
+        "text": "      real(8), dimension(macp),           save  :: theave, heacnd"
+      },
+      {
+        "line": 389,
+        "text": "         real(8), dimension(:), allocatable, save :: fAir"
+      },
+      {
+        "line": 620,
+        "text": "      real(8), save                             :: halfpi,omega"
+      },
+      {
+        "line": 623,
+        "text": "      real(8), save                             :: ddamp      = 0.0d0     ! Damping depth (L) of temperature wave in soil"
+      },
+      {
+        "line": 624,
+        "text": "      real(8), save                             :: tampli     = 0.0d0     ! Amplitude of prescribed annual temperature wave (oC) at soil surface"
+      },
+      {
+        "line": 625,
+        "text": "      real(8), save                             :: timref     = 0.0d0     ! Time in the year (T) with top of prescribed sine temperature wave"
+      },
+      {
+        "line": 626,
+        "text": "      real(8), save                             :: tmean      = 0.0d0     ! Prescribed mean annual temperature (oC) at soil surface"
+      }
+    ],
+    "module_mutable_GAir_assignments": [
+      {
+        "line": 416,
+        "text": "                 GAir    = 0.333d0 - fair(node)/thetas(node)*0.298d0"
+      },
+      {
+        "line": 418,
+        "text": "                 GAirdry = 0.333d0 - fair(node)/thetas(node)*0.298d0"
+      },
+      {
+        "line": 419,
+        "text": "                 GAir    = 0.013d0 + theta(node)/thetaDry*(GAirdry - 0.013d0)"
+      }
+    ],
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "private_rollback_not_yet_proven": true
+  },
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}

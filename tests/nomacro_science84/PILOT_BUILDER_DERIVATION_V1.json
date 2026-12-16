@@ -1,0 +1,47 @@
+{
+  "parent": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "original_path": "tests/nomacro_science83/build_pilot83.py",
+  "replacements": [
+    [
+      "c573eeb38c8effa5f06585199de8146b2f1e1dc2",
+      "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70"
+    ],
+    [
+      "tests/nomacro_science83/phase_exhaustion_driver83.f90",
+      "tests/nomacro_science84/phase_mixed_driver84.f90"
+    ],
+    [
+      "tests/nomacro_science83/",
+      "tests/nomacro_science84/"
+    ],
+    [
+      "integration/nomacro-science83/",
+      "integration/nomacro-science84/"
+    ],
+    [
+      "EXACT83",
+      "EXACT84"
+    ],
+    [
+      "PILOT83",
+      "PILOT84"
+    ],
+    [
+      "fixture83.o",
+      "fixture84.o"
+    ],
+    [
+      "phase_exhaustion83.exe",
+      "phase_mixed84.exe"
+    ],
+    [
+      "ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE",
+      "ACTUAL_MIXED_PHASE_RETENTION_EXPORT"
+    ],
+    [
+      "LOCAL83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_PILOT",
+      "LOCAL84_ONE_INTERVAL_MIXED_PHASE_RETENTION_EXPORT_PILOT"
+    ]
+  ],
+  "new_sha256": "03be721208f47dc61513ba43b5c4e136aa0a6f04597d501ef39bd9186d364808"
+}

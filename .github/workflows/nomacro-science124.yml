@@ -1,0 +1,63 @@
+name: NOMACRO SCIENCE124 explicit public warm native command
+on:
+  push:
+    branches: [codex/nomacro-science124-public-energy-route]
+    paths: [tests/nomacro_science124/SELECT_NATIVE124.json]
+permissions:
+  contents: read
+concurrency:
+  group: science124-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Ubuntu4c741 already passed and its actual original HTTP is retained.
+        # Match the original112/122 Windows label; Windows2022 was a distinct,
+        # nonmatching runtime context, with its unequal result kept explicitly.
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science124.yml
+            /.github/workflows/nomacro-science124-windows-diagnostic.yml
+            /integration/nomacro-science124/
+            /integration/nomacro-release-current123/
+            /integration/nomacro-science116/CURRENT_CUSTODY_V1.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual public command and own native cold O0 O2 without physics recompilation
+        run: python -B -m tests.nomacro_science124.native124 --output "${{ runner.temp }}/science124"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE124-${{ matrix.os }}-actual-public-warm-native-O0-O2
+          path: |
+            ${{ runner.temp }}/science124
+            !${{ runner.temp }}/science124/work/science121-retained-energy112-cache-v1/**
+            !${{ runner.temp }}/science124/work/science122-retained-kernel116-cache-v1/**
+            !${{ runner.temp }}/science124/work/science102-public-provider-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

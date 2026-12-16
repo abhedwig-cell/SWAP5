@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/solute/test_release_source_identity.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.4200056999688968
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "tools/docs/check_docs.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6728765000007115
+    }
+  ],
+  "prior_strict_mkdocs": "passed; original stdout/stderr retained in raw archive; no published docs sources subsequently changed",
+  "model_replays": 0
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "SWAP5_ENERGY50_PRIMARY_MASS_V2_RUNTIME_DERIVATION_V1",
+  "literal_V1": "cb935e627c454385df1ac956d428767007826646",
+  "original_path": "app/soil_energy50/runtime.f90",
+  "original_sha256": "3b02ca8d5ce1525697b4897fef50f64cac06230b225b05f58833ed150b58d803",
+  "result_path": "app/soil_energy50/runtime_v2.f90",
+  "result_sha256": "95695fa7417362f6c574a822910c9a2e6c0779befc188c3d6f3ad28c9eec7aea",
+  "source_before_derivation": "c518b37bb6a55cb1893ae7225bb03adbecc415ba",
+  "changes_after_whole_identifier_namespace": [
+    {
+      "old": "SWAP5_ENERGY50_",
+      "new": "SWAP5_ENERGY50_V2_",
+      "count": 4
+    },
+    {
+      "old": "ENERGY50_ACTUAL_WATER_PERSISTENT_PHASE_V1",
+      "new": "ENERGY50_ACTUAL_WATER_PERSISTENT_PHASE_PRIMARY_MASS_V2",
+      "count": 1
+    },
+    {
+      "old": "energy50-",
+      "new": "energy50v2-",
+      "count": 11
+    },
+    {
+      "old": "'STEP50'",
+      "new": "'STEP50V2'",
+      "count": 1
+    },
+    {
+      "old": "'ATMOS50'",
+      "new": "'ATMOS50V2'",
+      "count": 1
+    },
+    {
+      "old": "'PORTS50'",
+      "new": "'PORTS50V2'",
+      "count": 1
+    },
+    {
+      "old": "'ORIGIN50'",
+      "new": "'ORIGIN50V2'",
+      "count": 1
+    },
+    {
+      "old": "'DAY50'",
+      "new": "'DAY50V2'",
+      "count": 1
+    },
+    {
+      "old": "'PHASE_PARENT50'",
+      "new": "'PHASE_PARENT50V2'",
+      "count": 1
+    },
+    {
+      "old": "'PHASE_CONTEXT50'",
+      "new": "'PHASE_CONTEXT50V2'",
+      "count": 1
+    },
+    {
+      "old": "'PHASE_FORCING50'",
+      "new": "'PHASE_FORCING50V2'",
+      "count": 1
+    },
+    {
+      "old": "   if(abs(10d0*ssnow-candidate%phase%water%ice-candidate%phase%water%liquid)>1d-12.or. &\n    abs(10d0*slw-candidate%phase%water%liquid)>1d-12)error stop 'E50 native original phase join'",
+      "new": "   if(abs(10*real(ssnow,real128)-candidate%phase_mass_kg_m2)>1.e-12_real128.or. &\n    abs(10*real(slw,real128)-real(candidate%phase%water%liquid,real128))>1.e-12_real128)error stop 'E50V2 native original primary phase join'",
+      "count": 1
+    },
+    {
+      "old": "   ssnow=(working%phase%water%ice+working%phase%water%liquid)/10d0;slw=working%phase%water%liquid/10d0",
+      "new": "   ssnow=real(working%phase_mass_kg_m2/10,real64);slw=working%phase%water%liquid/10d0",
+      "count": 1
+    },
+    {
+      "old": "  if(abs(10d0*ssnow-working%phase%water%ice-working%phase%water%liquid)>1d-12.or. &\n   abs(10d0*slw-working%phase%water%liquid)>1d-12)error stop 'E50 original phase day join'",
+      "new": "  if(abs(10*real(ssnow,real128)-working%phase_mass_kg_m2)>1.e-12_real128.or. &\n   abs(10*real(slw,real128)-real(working%phase%water%liquid,real128))>1.e-12_real128)error stop 'E50V2 original primary phase day join'",
+      "count": 1
+    },
+    {
+      "old": "  call write_energy08_request(trace,r);call write_energy08_result(trace,result);flush(trace)",
+      "new": "  write(trace,'(a,4(1x,es46.35e4))')'PRIMARY50V2',working%phase_mass_kg_m2,prospective%candidate%phase_mass_kg_m2, &\n   real(working%phase%water%liquid,real128),real(prospective%candidate%phase%water%liquid,real128)\n  call write_energy08_request(trace,r);call write_energy08_result(trace,result);flush(trace)",
+      "count": 1
+    },
+    {
+      "old": " subroutine precheck_native50_v2(clock)\n  use variables,only:theta\n  use mod_soiltemperature,only:tsoil\n  use mod_grid,only:numnod\n  real(real64),intent(in)::clock\n  integer(int64),allocatable::words(:)\n  integer::status\n  call configure50_v2()\n  if(pending.or.import_pending.or..not.accepted%ready)error stop 'E50 native requires closed accepted day before opening writer'\n  if(accepted%clock/=clock.or.origin_clock+days/=clock)error stop 'E50 native closed clock'\n  if(any(accepted%water/=theta(1:numnod)).or.any(accepted%temperature/=tsoil(1:numnod)))error stop 'E50 native actual physical join'\n  call encode_phase_storage50_v2(context,accepted,words,status)\n  if(status/=C50V2_OK)error stop 'E50 native full origin and cache unavailable'\n end subroutine",
+      "new": " subroutine precheck_native50_v2(clock)\n  use variables,only:theta\n  use mod_snow,only:ssnow,slw\n  use mod_soiltemperature,only:tsoil\n  use mod_grid,only:numnod\n  real(real64),intent(in)::clock\n  integer(int64),allocatable::words(:)\n  integer::status\n  call configure50_v2()\n  if(pending.or.import_pending.or..not.accepted%ready)error stop 'E50 native requires closed accepted day before opening writer'\n  if(accepted%clock/=clock.or.origin_clock+days/=clock)error stop 'E50 native closed clock'\n  if(any(accepted%water/=theta(1:numnod)).or.any(accepted%temperature/=tsoil(1:numnod)))error stop 'E50 native actual physical join'\n  if(abs(10*real(ssnow,real128)-accepted%phase_mass_kg_m2)>1.e-12_real128.or. &\n   abs(10*real(slw,real128)-real(accepted%phase%water%liquid,real128))>1.e-12_real128)error stop 'E50V2 native primary stock join'\n  call encode_phase_storage50_v2(context,accepted,words,status)\n  if(status/=C50V2_OK)error stop 'E50 native full origin and cache unavailable'\n end subroutine",
+      "count": 1
+    }
+  ],
+  "primary_mass_native_SNOW_join_real128": true,
+  "actual_PEVA_and_hydraulic_inputs_unchanged": true,
+  "compiler_calls": 0,
+  "model_calls": 0,
+  "whole_SWAP_energy_qualified": false
+}

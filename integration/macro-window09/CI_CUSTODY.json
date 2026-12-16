@@ -1,0 +1,43 @@
+{
+  "work_unit": "SWAP5-MACRO-WINDOW09",
+  "accepted_data": [
+    {
+      "ref": "refs/heads/codex/data-macro-window09-ci",
+      "commit": "c1aaadfaee050cd7b558fbfc2fd7a271c57c7bda",
+      "record": "CI_RECORD.json",
+      "archive": "CI_RAW.zip",
+      "sha256": "3146eda85b5f24850ee91a9b0c167e7507c50d6a8ae698677ac7db4849a9e5d9",
+      "bytes": 7382238,
+      "all_manifest_members_verified": 26,
+      "original_artifacts_each_members": 109
+    },
+    {
+      "ref": "refs/heads/codex/data-macro-window09-postimage",
+      "commit": "a237173dd9b247cf08584c5ea55b074a91010a74",
+      "record": "POSTIMAGE_CI_RECORD.json",
+      "archive": "POSTIMAGE_CI_RAW.zip",
+      "sha256": "4ca82630ad92d82889f302e1a076c50aa91acfce3723ade68de3c2c16459ac16",
+      "bytes": 7293853,
+      "all_manifest_members_verified": 17,
+      "original_artifacts_each_members": 109
+    }
+  ],
+  "all_actual_Git_bytes_read": true,
+  "Ubuntu_S_M_full_native_images_exact": true,
+  "portability": {
+    "status": "BOUNDED_EXISTING_RETENTION_CRITERION_PASS_BITWISE_CROSS_HOST_FAIL_RETAINED",
+    "all_O0_O2_native_images_exact_within_each_host": true,
+    "cross_host_all_images_bitwise_exact": false,
+    "cross_host_wet_endpoints_exact": true,
+    "dry_theta_node": 42,
+    "word_index_zero_based": 179,
+    "absolute_difference": 1.1102230246251565e-16,
+    "representable_steps": 2,
+    "existing_pointwise_retention_bound": 1e-14,
+    "original_strict_observer": "FAILED_BITWISE_CROSS_HOST_COMPARISON_PRESERVED_NOT_PASS",
+    "interpretation": "Consistent with retention roundoff; compiler/libm cause not isolated. No physics or tolerance change.",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  }
+}

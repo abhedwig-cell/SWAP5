@@ -1,0 +1,576 @@
+{
+  "archive": "SWKMEAN66_ORIGINAL_LABELLED_CROP_BOUNDARY_INPUT_DELTAS_SOURCE_REFUSALS_AND_ACTUAL_OBSERVER_ROLES_RAW_V1.zip",
+  "bytes": 1204314,
+  "sha256": "6de8de40ff71ac8eb319b8c06f857f40268e22702bbe56538ba4296f648d50e9",
+  "parts": [
+    {
+      "file": "SWKMEAN66_ORIGINAL_LABELLED_CROP_BOUNDARY_INPUT_DELTAS_SOURCE_REFUSALS_AND_ACTUAL_OBSERVER_ROLES_RAW_V1.zip",
+      "bytes": 1204314,
+      "sha256": "6de8de40ff71ac8eb319b8c06f857f40268e22702bbe56538ba4296f648d50e9"
+    }
+  ],
+  "members": {
+    "actual-new-inputs/INPUTS.json": {
+      "bytes": 535051,
+      "sha256": "07e25b76947dd51b1e4b7441af7100fe70aec54ebd77ae4afcaee16694a0191d"
+    },
+    "actual-explicit-crop-reference/simple/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "actual-new-inputs/water-ordinary-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35770,
+      "sha256": "9e66d0d0cfab2fc5574efc132de4c9344b08cdf7fd3e9c0bfbb7998dcd09f300"
+    },
+    "actual-explicit-crop-reference/simple/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "actual-new-inputs/water-ordinary-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35768,
+      "sha256": "1a3f171b46527bd1d802fbf5d1b2eb04aa90ee4699f219be50016a2680edde25"
+    },
+    "actual-explicit-crop-reference/wofost/grass.crp": {
+      "bytes": 17209,
+      "sha256": "d7e00a2b1c91bd00870cbcac580b3bea4e9cd47e0607fbbc28fc876e1e4bd012"
+    },
+    "actual-new-inputs/water-ordinary-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35768,
+      "sha256": "e57a1c66c5bf7be4a9c69b3cc11ac4e69611e0eafa5acd62f011af9ad0bb44f9"
+    },
+    "actual-explicit-crop-reference/wofost/mean7-crop-reference.json": {
+      "bytes": 424,
+      "sha256": "cd3eba50ca0704d10068d614f34fd387439e0bceedc82c1ec5a75e49dfd0cd7d"
+    },
+    "actual-new-inputs/water-ordinary-flux2-analytical-simple/swap.swp": {
+      "bytes": 35735,
+      "sha256": "d04b6ed40e3b5027525e566bdb4a307439ddebff6842949515a02473ae1568ef"
+    },
+    "actual-new-inputs/water-ordinary-flux2-numerical-simple/swap.swp": {
+      "bytes": 35733,
+      "sha256": "750b9f8ea318ca4f912f10abab7dfa61dc704a22c9436c5592c2877383f19f1d"
+    },
+    "actual-new-inputs/water-ordinary-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35733,
+      "sha256": "17eb74f50b6a5b9471fc58d432bd0067730050354721835b9e8a00bd00c75a1e"
+    },
+    "actual-new-inputs/water-ordinary-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35753,
+      "sha256": "114f419a34d8c2382da23a83e84498491d1929ac7c0955f9fe13fbf9a4d5c645"
+    },
+    "actual-new-inputs/water-ordinary-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35751,
+      "sha256": "22031600e0f36b7d84567bffbb89ff6e3db4b45323940fd1826e57675836d2f1"
+    },
+    "actual-new-inputs/water-ordinary-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35751,
+      "sha256": "1539481a77dc96c7112ce8f1e5e38dc6746c413e9b9e70d93c0df9862db0895e"
+    },
+    "actual-new-inputs/water-ordinary-plate8-analytical-simple/swap.swp": {
+      "bytes": 35824,
+      "sha256": "250a081236c83d3c75a0d6c9cefc5dd67ebb3438015650553a67ffb33e1bb5b0"
+    },
+    "actual-new-inputs/water-ordinary-plate8-numerical-simple/swap.swp": {
+      "bytes": 35822,
+      "sha256": "135606f6b8621cd91a493e522db1f727f724b29aa2f3bff7fe380e85df075480"
+    },
+    "actual-new-inputs/water-ordinary-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35822,
+      "sha256": "cd0bd3c3cfbe8ebcfd49c1b1afad537fb2f3ddcdec91800a6717e791c855f864"
+    },
+    "actual-new-inputs/water-ordinary-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35736,
+      "sha256": "e21fb9af4993a6ede756d5ab1ee3aa681c224b616665ceca3d4ebb7f0da91799"
+    },
+    "actual-new-inputs/water-ordinary-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35734,
+      "sha256": "7043201c5665d080fd12ad82d65fcfff1e1121a17ede8653dc1fc368479c20bc"
+    },
+    "actual-new-inputs/water-ordinary-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35734,
+      "sha256": "f08cee9982838ab6854084d8b0334fe81c40067cbc5daa7d6c49438fe1671f07"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35770,
+      "sha256": "c152fe9978756360ed5ec57e84f1c6c3188471ceb14e66463df9faa993541f70"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35768,
+      "sha256": "f212f09db87d6d75570be65884efabd9dce3ee1244a19eadc315dc5a90c48563"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35768,
+      "sha256": "fda028e50360da49406cbe157ec5bf55befe79537328237bcc978d394be64f68"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-flux2-analytical-simple/swap.swp": {
+      "bytes": 35735,
+      "sha256": "81cfe6ba3d64d05a0c5caa8d822369150a55b6143cde82ee18560162e8253186"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-flux2-numerical-simple/swap.swp": {
+      "bytes": 35733,
+      "sha256": "4ae46d9b01f638b52b135dde1fd70c5e160a80afe89de37a80ef41a7f8924872"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35733,
+      "sha256": "13d2fb1e87f93555a05752b6db931aefb10d61a1dbacce43e1cd7eae7050e5b0"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35753,
+      "sha256": "70215c54d0b318b8e3e82ecf81a1c43e3a3093bf5e3d7e16afad4848c5f14566"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35751,
+      "sha256": "8ca267879a8f45e355a300f442d989c54e96db2434d63e9bbc2c07aaac105783"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35751,
+      "sha256": "392fc42c9708072a637a3dc5139c5f7cb1b7615ac54ddb88a7baa2eb8d5f94cd"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-plate8-analytical-simple/swap.swp": {
+      "bytes": 35824,
+      "sha256": "a23823589d41d0f3ce30b614263f0906e5b37f1d5cb73a66c1df1388378efd50"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-plate8-numerical-simple/swap.swp": {
+      "bytes": 35822,
+      "sha256": "e2e1bc8370504afb51df219a4d4219bdf003ecc7ed9f8a2486dd8d5385c768ec"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35822,
+      "sha256": "28f649cc2ecd3103fd52642f0fb3d2d3c008b86efd57e5605a96792bb98e5ee8"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35736,
+      "sha256": "ebedcc2e02ac2bf31b2812e7b307c220d38a4af9b1da11c5686a5bb21cad8741"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35734,
+      "sha256": "7d8cac4c9a69a448abf2e68351ff8ae82a851e7cbb01e19c35daf4dcf413cb4b"
+    },
+    "actual-new-inputs/conservative-cde-ordinary-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35734,
+      "sha256": "85639f375938fd7ed8456b299be759b5e94e04d2b52ae788dff0187ae692bc0a"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35725,
+      "sha256": "d34144626c01ae45fbb93bcc2794078ee428bc712b6e0217a4ac52b010ccf23a"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35723,
+      "sha256": "b479ef618de37a9e1f33e5b1307ed556775841346e2e0f478b1d4b35ee98abd3"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35723,
+      "sha256": "9083223ec81a5616e509c25b8eec6c88dd5a25b92cdb5d63edb3ac638852e998"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-flux2-analytical-simple/swap.swp": {
+      "bytes": 35690,
+      "sha256": "b217bb014d266220dd4b573a873a18d9707e0e1165be023c02008895e3588bc2"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-flux2-numerical-simple/swap.swp": {
+      "bytes": 35688,
+      "sha256": "6d1152800338cef3f27e516864365a7fcb45520ce1581ed33f9123452b647a46"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35688,
+      "sha256": "c47e1b3e5a368bbe12c0f9f022521bdb345171bede64eee66fd123a4c60997e1"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35708,
+      "sha256": "c8c74ef0edfc5e8e1a97a09d9ce86c0ab1705c2f78a13dbfe2e69a658a6410a6"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35706,
+      "sha256": "52bd6828fecbf998145c69a4c7a0916c47a73d28f447ad70144c3e309ac090ec"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35706,
+      "sha256": "cd2e6f92c6b5319b08af4aa602425ed456a7fe4de1816ca5eb2d2b4b80a8adb8"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-plate8-analytical-simple/swap.swp": {
+      "bytes": 35779,
+      "sha256": "0e604d23ec7328c01775e3e518821ce9416227e23aee1465b8648628ff4185fb"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-plate8-numerical-simple/swap.swp": {
+      "bytes": 35777,
+      "sha256": "5a8a85d66069002dba65be48a68c6e75765b0e85d3d66102001bea34e779f7de"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35777,
+      "sha256": "04c51db9338f8d44b8dc0f5d3fd044b482b221cd4a7634deaf045617a10dca9d"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35691,
+      "sha256": "26556837a83d2ca3cadefc09568ba20c89ed0d5913bc5756f778ae00a4a128b4"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35689,
+      "sha256": "09b0a348c6992cd874f22a7949dc534053d76d4f1287a34aeb9851d94ba18b84"
+    },
+    "actual-new-inputs/reactive-cde-ordinary-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35689,
+      "sha256": "95f20dcd945769979d56ab00dab168cf8a22302101532b2d1c3740ca98de5c69"
+    },
+    "actual-new-inputs/age-ordinary-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35887,
+      "sha256": "90405edbbe70520b514dc695fbcec08a6859dd4b0d526504ac7a753e978ab2b8"
+    },
+    "actual-new-inputs/age-ordinary-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35885,
+      "sha256": "a9ef9fe73aa7a6cac83cfcf1e79ae9dae7504ad56b0c1f48d101da8c1be90b0e"
+    },
+    "actual-new-inputs/age-ordinary-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35885,
+      "sha256": "68136e9bd25ea42fc148478299a399df1b07e533152d4ee4b8442384bc95a74e"
+    },
+    "actual-new-inputs/age-ordinary-flux2-analytical-simple/swap.swp": {
+      "bytes": 35852,
+      "sha256": "ca10b5a844b186afe0e1908e1252401a979d9c873e1baef9b289f6587df1df68"
+    },
+    "actual-new-inputs/age-ordinary-flux2-numerical-simple/swap.swp": {
+      "bytes": 35850,
+      "sha256": "2035108e61ca0956b4620d21483e39b0e5c7e81ee4a5f6bff2845cfc5e47d39b"
+    },
+    "actual-new-inputs/age-ordinary-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35850,
+      "sha256": "e7e7d1c88bc2886949f649771a1dd22c7dc92216936a5efb3ab71c2bfe2f34cc"
+    },
+    "actual-new-inputs/age-ordinary-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35870,
+      "sha256": "4d716fe8a87a71b450e17bed21ff109fea924317495c57279f5bc3751817081d"
+    },
+    "actual-new-inputs/age-ordinary-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35868,
+      "sha256": "2bd148326e50b5048e0354ab30c1d3f61d3d0be99510784a71b8ef0c9c8cef37"
+    },
+    "actual-new-inputs/age-ordinary-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35868,
+      "sha256": "0309ec9b577aac643ec7d44c4cefbcc18a0844d9c99c0bf0a91200d387afdb17"
+    },
+    "actual-new-inputs/age-ordinary-plate8-analytical-simple/swap.swp": {
+      "bytes": 35941,
+      "sha256": "019b23c813d0cbe3ad958b04f183ab764582d803aa2d2299485fac0b873a57bc"
+    },
+    "actual-new-inputs/age-ordinary-plate8-numerical-simple/swap.swp": {
+      "bytes": 35939,
+      "sha256": "f3becf74cb007280e743eff7b2b111075adb50466be800407fa6d58b2c9daefd"
+    },
+    "actual-new-inputs/age-ordinary-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35939,
+      "sha256": "ec7d174fc81e04661883c9199034667b364b63bd36e4cd8333cc0e5176df0697"
+    },
+    "actual-new-inputs/age-ordinary-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35853,
+      "sha256": "201ceea8f8dfd269212a469df97e63755296258f8e56e1f69b6aafb823f1edcb"
+    },
+    "actual-new-inputs/age-ordinary-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35851,
+      "sha256": "5381900667cc89524822f507343e44f4da8d07ff74d2a915f63d37117061c797"
+    },
+    "actual-new-inputs/age-ordinary-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35851,
+      "sha256": "2ac6f69607a79e9e5e8d02fb7a592683b32b3011abb6c6eb721846f41a76cf7c"
+    },
+    "actual-new-inputs/water-log81-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35770,
+      "sha256": "9e66d0d0cfab2fc5574efc132de4c9344b08cdf7fd3e9c0bfbb7998dcd09f300"
+    },
+    "actual-new-inputs/water-log81-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35768,
+      "sha256": "1a3f171b46527bd1d802fbf5d1b2eb04aa90ee4699f219be50016a2680edde25"
+    },
+    "actual-new-inputs/water-log81-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35770,
+      "sha256": "7a3a2e2d6f697604e3f5bcbe9aada8d940166d82876c4819cf164c704ef92986"
+    },
+    "actual-new-inputs/water-log81-flux2-analytical-simple/swap.swp": {
+      "bytes": 35735,
+      "sha256": "d04b6ed40e3b5027525e566bdb4a307439ddebff6842949515a02473ae1568ef"
+    },
+    "actual-new-inputs/water-log81-flux2-numerical-simple/swap.swp": {
+      "bytes": 35733,
+      "sha256": "750b9f8ea318ca4f912f10abab7dfa61dc704a22c9436c5592c2877383f19f1d"
+    },
+    "actual-new-inputs/water-log81-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35735,
+      "sha256": "93e0e98a3c654d58593f822293893d920be0552d8d8e1c7cb71955ac7f3b2498"
+    },
+    "actual-new-inputs/water-log81-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35753,
+      "sha256": "114f419a34d8c2382da23a83e84498491d1929ac7c0955f9fe13fbf9a4d5c645"
+    },
+    "actual-new-inputs/water-log81-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35751,
+      "sha256": "22031600e0f36b7d84567bffbb89ff6e3db4b45323940fd1826e57675836d2f1"
+    },
+    "actual-new-inputs/water-log81-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35753,
+      "sha256": "296b68c66397dfb2107147adac3dd3155f1a751fae842dc872cd4d424dc4d351"
+    },
+    "actual-new-inputs/water-log81-plate8-analytical-simple/swap.swp": {
+      "bytes": 35824,
+      "sha256": "250a081236c83d3c75a0d6c9cefc5dd67ebb3438015650553a67ffb33e1bb5b0"
+    },
+    "actual-new-inputs/water-log81-plate8-numerical-simple/swap.swp": {
+      "bytes": 35822,
+      "sha256": "135606f6b8621cd91a493e522db1f727f724b29aa2f3bff7fe380e85df075480"
+    },
+    "actual-new-inputs/water-log81-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35824,
+      "sha256": "ec6cf59bf0f5f68e192cc88e5f9c1238c0f497347548f524747893e0cc6297af"
+    },
+    "actual-new-inputs/water-log81-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35736,
+      "sha256": "e21fb9af4993a6ede756d5ab1ee3aa681c224b616665ceca3d4ebb7f0da91799"
+    },
+    "actual-new-inputs/water-log81-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35734,
+      "sha256": "7043201c5665d080fd12ad82d65fcfff1e1121a17ede8653dc1fc368479c20bc"
+    },
+    "actual-new-inputs/water-log81-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35736,
+      "sha256": "0fe7108a7a38c92f242fb8fc4c880c0424489059d61821914f56543d6a6d6bf5"
+    },
+    "actual-new-inputs/conservative-cde-log81-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35770,
+      "sha256": "c152fe9978756360ed5ec57e84f1c6c3188471ceb14e66463df9faa993541f70"
+    },
+    "actual-new-inputs/conservative-cde-log81-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35768,
+      "sha256": "f212f09db87d6d75570be65884efabd9dce3ee1244a19eadc315dc5a90c48563"
+    },
+    "actual-new-inputs/conservative-cde-log81-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35770,
+      "sha256": "4866e89039f2438231afc9c4217b947afd64b44538d6ed2770cc527f630c77c4"
+    },
+    "actual-new-inputs/conservative-cde-log81-flux2-analytical-simple/swap.swp": {
+      "bytes": 35735,
+      "sha256": "81cfe6ba3d64d05a0c5caa8d822369150a55b6143cde82ee18560162e8253186"
+    },
+    "actual-new-inputs/conservative-cde-log81-flux2-numerical-simple/swap.swp": {
+      "bytes": 35733,
+      "sha256": "4ae46d9b01f638b52b135dde1fd70c5e160a80afe89de37a80ef41a7f8924872"
+    },
+    "actual-new-inputs/conservative-cde-log81-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35735,
+      "sha256": "db4c363765d846f8d3159b1cdcc58975871e480410336faf75bc038cf51c1d87"
+    },
+    "actual-new-inputs/conservative-cde-log81-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35753,
+      "sha256": "70215c54d0b318b8e3e82ecf81a1c43e3a3093bf5e3d7e16afad4848c5f14566"
+    },
+    "actual-new-inputs/conservative-cde-log81-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35751,
+      "sha256": "8ca267879a8f45e355a300f442d989c54e96db2434d63e9bbc2c07aaac105783"
+    },
+    "actual-new-inputs/conservative-cde-log81-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35753,
+      "sha256": "8e65a4b24bcd66579a9027c7137595b1a5cad33e38a0f7f6fc896883fdf20332"
+    },
+    "actual-new-inputs/conservative-cde-log81-plate8-analytical-simple/swap.swp": {
+      "bytes": 35824,
+      "sha256": "a23823589d41d0f3ce30b614263f0906e5b37f1d5cb73a66c1df1388378efd50"
+    },
+    "actual-new-inputs/conservative-cde-log81-plate8-numerical-simple/swap.swp": {
+      "bytes": 35822,
+      "sha256": "e2e1bc8370504afb51df219a4d4219bdf003ecc7ed9f8a2486dd8d5385c768ec"
+    },
+    "actual-new-inputs/conservative-cde-log81-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35824,
+      "sha256": "ac8431142426aff2c2069f827f93f1bdfda61e429e6be5c2efd0f4e25a4d829f"
+    },
+    "actual-new-inputs/conservative-cde-log81-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35736,
+      "sha256": "ebedcc2e02ac2bf31b2812e7b307c220d38a4af9b1da11c5686a5bb21cad8741"
+    },
+    "actual-new-inputs/conservative-cde-log81-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35734,
+      "sha256": "7d8cac4c9a69a448abf2e68351ff8ae82a851e7cbb01e19c35daf4dcf413cb4b"
+    },
+    "actual-new-inputs/conservative-cde-log81-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35736,
+      "sha256": "7a37c05c2e3be5eee4e42923f86243c5cc8ebbbb975c25a1f7e7b9b667766206"
+    },
+    "actual-new-inputs/reactive-cde-log81-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35725,
+      "sha256": "d34144626c01ae45fbb93bcc2794078ee428bc712b6e0217a4ac52b010ccf23a"
+    },
+    "actual-new-inputs/reactive-cde-log81-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35723,
+      "sha256": "b479ef618de37a9e1f33e5b1307ed556775841346e2e0f478b1d4b35ee98abd3"
+    },
+    "actual-new-inputs/reactive-cde-log81-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35725,
+      "sha256": "7dcd8232b98d56b56cbf31a5b0f2ced4afc74d647634cdc4364217c8902f1d10"
+    },
+    "actual-new-inputs/reactive-cde-log81-flux2-analytical-simple/swap.swp": {
+      "bytes": 35690,
+      "sha256": "b217bb014d266220dd4b573a873a18d9707e0e1165be023c02008895e3588bc2"
+    },
+    "actual-new-inputs/reactive-cde-log81-flux2-numerical-simple/swap.swp": {
+      "bytes": 35688,
+      "sha256": "6d1152800338cef3f27e516864365a7fcb45520ce1581ed33f9123452b647a46"
+    },
+    "actual-new-inputs/reactive-cde-log81-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35690,
+      "sha256": "745ed0a34b40be9e90e927f9ba19cb254d5fbafe6d201e858e8042a31f4d24bf"
+    },
+    "actual-new-inputs/reactive-cde-log81-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35708,
+      "sha256": "c8c74ef0edfc5e8e1a97a09d9ce86c0ab1705c2f78a13dbfe2e69a658a6410a6"
+    },
+    "actual-new-inputs/reactive-cde-log81-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35706,
+      "sha256": "52bd6828fecbf998145c69a4c7a0916c47a73d28f447ad70144c3e309ac090ec"
+    },
+    "actual-new-inputs/reactive-cde-log81-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35708,
+      "sha256": "b324bf903187f01bda585048b2d8336b8af85d01101271d4f25bdd9a715fb97d"
+    },
+    "actual-new-inputs/reactive-cde-log81-plate8-analytical-simple/swap.swp": {
+      "bytes": 35779,
+      "sha256": "0e604d23ec7328c01775e3e518821ce9416227e23aee1465b8648628ff4185fb"
+    },
+    "actual-new-inputs/reactive-cde-log81-plate8-numerical-simple/swap.swp": {
+      "bytes": 35777,
+      "sha256": "5a8a85d66069002dba65be48a68c6e75765b0e85d3d66102001bea34e779f7de"
+    },
+    "actual-new-inputs/reactive-cde-log81-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35779,
+      "sha256": "32ab8c78562639784ea0d24d16b1a8aa3bc71a589504976ec9ab8bcc67ce25b0"
+    },
+    "actual-new-inputs/reactive-cde-log81-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35691,
+      "sha256": "26556837a83d2ca3cadefc09568ba20c89ed0d5913bc5756f778ae00a4a128b4"
+    },
+    "actual-new-inputs/reactive-cde-log81-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35689,
+      "sha256": "09b0a348c6992cd874f22a7949dc534053d76d4f1287a34aeb9851d94ba18b84"
+    },
+    "actual-new-inputs/reactive-cde-log81-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35691,
+      "sha256": "ca412b3b0ac512628b54019e24847d231abf943d8b5337c83c95781c62712eb0"
+    },
+    "actual-new-inputs/age-log81-groundwater1-analytical-simple/swap.swp": {
+      "bytes": 35887,
+      "sha256": "90405edbbe70520b514dc695fbcec08a6859dd4b0d526504ac7a753e978ab2b8"
+    },
+    "actual-new-inputs/age-log81-groundwater1-numerical-simple/swap.swp": {
+      "bytes": 35885,
+      "sha256": "a9ef9fe73aa7a6cac83cfcf1e79ae9dae7504ad56b0c1f48d101da8c1be90b0e"
+    },
+    "actual-new-inputs/age-log81-groundwater1-numerical-wofost/swap.swp": {
+      "bytes": 35887,
+      "sha256": "b630d491bc933210ad46238ce26400726f9af22be72547ce31191c4017bb2f88"
+    },
+    "actual-new-inputs/age-log81-flux2-analytical-simple/swap.swp": {
+      "bytes": 35852,
+      "sha256": "ca10b5a844b186afe0e1908e1252401a979d9c873e1baef9b289f6587df1df68"
+    },
+    "actual-new-inputs/age-log81-flux2-numerical-simple/swap.swp": {
+      "bytes": 35850,
+      "sha256": "2035108e61ca0956b4620d21483e39b0e5c7e81ee4a5f6bff2845cfc5e47d39b"
+    },
+    "actual-new-inputs/age-log81-flux2-numerical-wofost/swap.swp": {
+      "bytes": 35852,
+      "sha256": "1913a6c8b67224c496c9699900c2797150007e69266ba87dc63b66a5fc62dd54"
+    },
+    "actual-new-inputs/age-log81-pressure5-analytical-simple/swap.swp": {
+      "bytes": 35870,
+      "sha256": "4d716fe8a87a71b450e17bed21ff109fea924317495c57279f5bc3751817081d"
+    },
+    "actual-new-inputs/age-log81-pressure5-numerical-simple/swap.swp": {
+      "bytes": 35868,
+      "sha256": "2bd148326e50b5048e0354ab30c1d3f61d3d0be99510784a71b8ef0c9c8cef37"
+    },
+    "actual-new-inputs/age-log81-pressure5-numerical-wofost/swap.swp": {
+      "bytes": 35870,
+      "sha256": "9d60ac29f0b4756a38d0807d272c4a2b6f07b68a99887ed028a110cde2b5bf0c"
+    },
+    "actual-new-inputs/age-log81-plate8-analytical-simple/swap.swp": {
+      "bytes": 35941,
+      "sha256": "019b23c813d0cbe3ad958b04f183ab764582d803aa2d2299485fac0b873a57bc"
+    },
+    "actual-new-inputs/age-log81-plate8-numerical-simple/swap.swp": {
+      "bytes": 35939,
+      "sha256": "f3becf74cb007280e743eff7b2b111075adb50466be800407fa6d58b2c9daefd"
+    },
+    "actual-new-inputs/age-log81-plate8-numerical-wofost/swap.swp": {
+      "bytes": 35941,
+      "sha256": "2bc937f29ffcc2956d005f4560a3dd749a3c93f42ed89dbececf8f50ebb12347"
+    },
+    "actual-new-inputs/age-log81-undrained6-analytical-simple/swap.swp": {
+      "bytes": 35853,
+      "sha256": "201ceea8f8dfd269212a469df97e63755296258f8e56e1f69b6aafb823f1edcb"
+    },
+    "actual-new-inputs/age-log81-undrained6-numerical-simple/swap.swp": {
+      "bytes": 35851,
+      "sha256": "5381900667cc89524822f507343e44f4da8d07ff74d2a915f63d37117061c797"
+    },
+    "actual-new-inputs/age-log81-undrained6-numerical-wofost/swap.swp": {
+      "bytes": 35853,
+      "sha256": "71ce75c125e426b428c13768ee47cb165a1cf4080dbb8a2cc72594642cbb341b"
+    },
+    "ORIGINAL_UNCHANGED_INPUT_MEMBER_RESTORE_MAP_V1.json": {
+      "bytes": 516603,
+      "sha256": "98c1a70d14d56706adfd7cab1fb8f06b3eb81da0235643d08e41b294c6b4d975"
+    },
+    "original-records/SWKMEAN66_ORIGINAL_INPUT_FACTORY_V1.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-records/SWKMEAN66_ORIGINAL_INPUT_FACTORY_V1.stdout.txt": {
+      "bytes": 158,
+      "sha256": "8971f120a8cba964cdf2d291d6c31b9c653829e01f0be2c990c678010c9086b1"
+    },
+    "original-records/SWKMEAN66_ORIGINAL_SOURCE_INTERFACE_REFUSALS_V1.json": {
+      "bytes": 227825,
+      "sha256": "f1fbc7e8480b135a098c126e0f9a2c51e9e67dc1755be251b87badb83c9d8a57"
+    },
+    "original-records/SWKMEAN66_ORIGINAL_SOURCE_INTERFACE_REFUSALS_V1.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-records/SWKMEAN66_ORIGINAL_SOURCE_INTERFACE_REFUSALS_V1.stdout.txt": {
+      "bytes": 18717,
+      "sha256": "70685f5e2fa0e2ebb49eaa71f43e832a8eab14889a3c3fd2c59e2eaedd8261e0"
+    },
+    "original-records/SWKMEAN66_SOURCE_BEFORE_ALLOCATION_V1.json": {
+      "bytes": 215,
+      "sha256": "40c6192593b81ba21dcb34bef8053a17882ecee29497f00f6dd54a9387fa89c2"
+    },
+    "original-records/SWKMEAN66_PARENT_INPUT_BYTE_CUSTODY_AND_TEMPORAL_ACTIVITY_DEPENDENCY_V1.json": {
+      "bytes": 2653,
+      "sha256": "a4a7f4eccd8335c1a7ac24ee269333e8fd577ee629315d00b7d2d90967d2a066"
+    },
+    "actual-executed-methods/mean7_crop_boundary66_inputs.py": {
+      "bytes": 6418,
+      "sha256": "298ea845ccc6b56c36fdbd7057bc965c6bcee642b29bdc89c1c682ad167fd3a7"
+    },
+    "actual-indexed-methods/mean7_crop_boundary66_inputs.py": {
+      "bytes": 6347,
+      "sha256": "c883b68c21be890b98bdd77bd4f9b88f6e6c18648456412f027511c17c56ebaf"
+    },
+    "actual-executed-methods/mean7_crop_boundary66_source_interfaces.py": {
+      "bytes": 3913,
+      "sha256": "129cb2b9be747a4988b7af5f501e83feff1713e284e8983ca9b57ec5d705d7f5"
+    },
+    "actual-indexed-methods/mean7_crop_boundary66_source_interfaces.py": {
+      "bytes": 3874,
+      "sha256": "ef27a26acebc78f36092f57fbbd9e2c4d46d4ac52cee41148e6ee8c4e4c483d3"
+    },
+    "actual-external-controller/mean7-crop-boundary66-retain-original-source-input-raw-v1.py": {
+      "bytes": 6197,
+      "sha256": "5f704fcb46b19ace081527ccd57d70188d610c5b4b37da98e84b42b3ca769148"
+    },
+    "ORIGINAL_SOURCE_INPUT_AND_OBSERVER_ROLES_V1.json": {
+      "bytes": 584,
+      "sha256": "3c17b11b4f0f9f14a5f08b82d2623d6d07efd72f6fda7e3e5006ee0c1defeeb3"
+    }
+  },
+  "actual_retention_source": "75a1673d167ab901c21fe2a1ca02bd1dc4d944eb",
+  "actual_model_producer": null,
+  "original_source_refusals": 120,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

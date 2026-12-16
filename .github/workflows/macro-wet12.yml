@@ -1,0 +1,59 @@
+name: Bounded macro full wet day12
+on:
+  pull_request:
+    paths: ['app/hybrid_water/macro_wet12.f90','tests/macro_wet12/**','integration/macro-wet12/**','.github/workflows/macro-wet12.yml']
+  push:
+    branches: [integration/f-ci-canonical]
+    paths: ['app/hybrid_water/macro_wet12.f90','tests/macro_wet12/**','.github/workflows/macro-wet12.yml']
+permissions:
+  contents: read
+concurrency:
+  group: macro-wet12-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  wet:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 64
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/
+            /tests/macro_mapping07/
+            /tests/macro_public08/
+            /tests/macro_window09/
+            /tests/macro_day11/
+            /tests/macro_wet12/
+            /tests/support/
+            /integration/macro-wet12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current source and original Windows evidence
+        run: python3 -B tests/macro_wet12/source_guard.py --output "$RUNNER_TEMP/wet12-source.json"
+      - name: Read exact own native input history without replay
+        run: git fetch --filter=blob:none --depth=1 origin 903b5720defd8a175d4a96cfbb84fadd855c8eb8
+      - name: Prepare original source and explicit v5 declaration
+        run: python3 -B tests/macro_window09/prepare.py "$RUNNER_TEMP/wet12-prepared"
+      - name: Coherent production build with unchanged options and budgets
+        run: python3 -B tests/macro_window09/build.py --opt ${{ matrix.opt }} --probe app/hybrid_water/macro_wet12.f90 --build "$RUNNER_TEMP/wet12-build" --output "$RUNNER_TEMP/wet12-build-record" --prepared "$RUNNER_TEMP/wet12-prepared"
+      - name: Same original wet day and own cold under total20s per native route
+        run: python3 -B tests/macro_wet12/run.py --build "$RUNNER_TEMP/wet12-build-record/result.json" --prepared "$RUNNER_TEMP/wet12-prepared" --output "$RUNNER_TEMP/wet12-result"
+      - name: Independent full native cross-host and water inventory readback
+        run: python3 -B tests/macro_wet12/ci_audit.py --result "$RUNNER_TEMP/wet12-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-wet12-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/wet12-source.json
+            ${{ runner.temp }}/wet12-result/**
+            ${{ runner.temp }}/wet12-build-record/**
+            ${{ runner.temp }}/wet12-build/window09.exe

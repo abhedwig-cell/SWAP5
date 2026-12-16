@@ -1,0 +1,445 @@
+{
+  "actual_reader_source": "8e37fef160243ab5e531cd6f6d3d9f8195e84e7a",
+  "contexts": [
+    {
+      "name": "reactive-cde-ordinary-groundwater1",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "09dd589937d6d937158abf89536519fdc535de9a",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "66d3a980e4e79395d51f2dc37f432ec4ac1e63e259b9d26f225c7e8f1d8e336b",
+      "witness_result_sha256": "5fad64fa9a86fdadb013d1a5e4e01a3c734af23eaa9a7729dc38f2cd5fe9ddad",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              1,
+              34,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 0.0,
+            "integrated_absolute_constitutive_error_mg_cm2": "1.512834193353123821755523095614222634843147098209528130889051718761791E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "036c9ab738f781b6bba657c2bfa459eb6ce2752443d4e69a9786b27361524d3b",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              1,
+              34,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 0.0,
+            "integrated_absolute_constitutive_error_mg_cm2": "2.190605600179067481114789861448192309074421964975646726696667037653893E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "302daf234fd284f64523281d85ae2dc663468579f361b3f74287655c11048e34",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              1,
+              34,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "integrated_absolute_constitutive_error_mg_cm2": "1.634163166789482860200101035317853742158817466952742492790381101829892E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "5ccabdf166055954c7192ec2de28bc2fca6e5178bfdba4802aad5fd3d6515d66",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    },
+    {
+      "name": "age-log81-groundwater1",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "63862fdac6f2e127d998c34620100359f8fe1bc32d2b478e71ee8cc2848c8d4e",
+      "witness_result_sha256": "9ebc7501d701b496050d2f46f577abaadff7aa37bbf0bbd056ebfb2baf9bb7ae",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              3,
+              34,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "maximum_node_AGE_law_error_cm_day": "1.7175524956223859787428285806069418310216991138596881460998133660E-16",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "2.30945637296651637571907037426909748353660028775393917022107359554E-15",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 1.3303585354198762e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "8eef7238d4331ece04f2e68543f3ded2c514bd7507dca7dfabcc55194a3c5d5e"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              3,
+              34,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "maximum_node_AGE_law_error_cm_day": "6.3382198764778007410219846210421056946888207256525504806887738600E-16",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "4.90424767333409777995873598884562619406807392635240516742811678301E-15",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 2.658585362754465e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "b39f25a1e4c289033166455bca92dd251b1d8ace7c42eb9ca1900f7e677a3e99"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": {
+            "original_hydraulic_carry_bits_exact": true,
+            "bytes": 1392,
+            "native_domain": [
+              3,
+              34,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "maximum_node_AGE_law_error_cm_day": "1.3866747459059776035062703698691887220029519967035014360590139400E-15",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "1.67833192483974068586487168902610865619752831363539757880687375289E-14",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 5.304729223861411e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "b39635832b55cd2ec98ae858456881bc73dafc89e4b32b72d0884d16e49511f6"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    },
+    {
+      "name": "water-log81-undrained6",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "9c17dd607e179df2fa00b09a0fddc38e615fc26aa768f25061b7d3ac0f3349a6",
+      "witness_result_sha256": "d363fe291cd202cfe7410c7459d40a3749fe4aab098237584cdcc1ad3ca0a39e",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "778c3181f7e3be6ae17524ab7ecaff491c45076bbfb1d824bd24c39ea7e6052f",
+      "witness_result_sha256": "a10759536bffc101ce9e6aaa1ab12b63071fc9f7d0a63f2435cd970f41eef285",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 0.0,
+            "integrated_absolute_constitutive_error_mg_cm2": "1.443519857541004249979125770281925344631939499912616970791274979610939E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "d56a9eb637e29f61beb9eb2fe98f0124d72d9539ce1c2b6f4aa4ca460c0553ab",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "integrated_absolute_constitutive_error_mg_cm2": "1.449406714426311307132253473601609734207695404718150139252996743709200E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "55bafedf08cdd552893028daf44d27e008e9ee127c97e5084bbe3ca953cacb32",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_CML_CMSY_FREUNDLICH_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "integrated_absolute_constitutive_error_mg_cm2": "1.663014961682057248342325150106500976181207042580253558072180902020967E-13",
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "be9cfcadf56cc08d3e8bdfee2fd69ddf2f9c4a1ec4ff4f7aa0cdc947cb06d802",
+            "CDE_sorption": true
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    },
+    {
+      "name": "age-ordinary-undrained6",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "7699403024c065ce76c0703766ce4c2cc56e5cbf28bab9e3a091c4fed83e3a65",
+      "witness_result_sha256": "490b7b968892cc6a4a252ccb6a3de2d37f1d54aae0a6a97ab86ec2c572f8ee88",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 0.0,
+            "maximum_node_AGE_law_error_cm_day": "3.0434321729441352346404830268602494681126396838116709986366004160E-16",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "2.44542752363360637821063389496104154541546744097918822391513060649E-15",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 1.3664652912129137e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "d56a9eb637e29f61beb9eb2fe98f0124d72d9539ce1c2b6f4aa4ca460c0553ab"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "maximum_node_AGE_law_error_cm_day": "4.8984785139132024475238915676636256280656944251186701855260707820E-16",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "4.02034399309987585233971368211342079233422340772512171280794746001E-15",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 2.73079887434049e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "55bafedf08cdd552893028daf44d27e008e9ee127c97e5084bbe3ca953cacb32"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": {
+            "status": "INDEPENDENT_NATIVE_ORIGINAL_THETA_AGEML_AGEMSY_NODE_LAW_PASS",
+            "water_volume_error_cm": 1.4210854715202004e-14,
+            "maximum_node_AGE_law_error_cm_day": "8.000598138807854092574283375786081630059827442431885646811906555E-16",
+            "integrated_absolute_AGE_law_error_cm_day_additional_metric": "1.49800517628053698821152268810803029489987381209312872210048794822E-14",
+            "integrated_AGE_metric_is_owning_acceptance": false,
+            "unchanged_owning_node_scaled_limit_cm_day": 5.453689134521979e-10,
+            "nodes": 34,
+            "actual_native_theta_dz_sha256": "be9cfcadf56cc08d3e8bdfee2fd69ddf2f9c4a1ec4ff4f7aa0cdc947cb06d802"
+          },
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    },
+    {
+      "name": "water-ordinary-flux2",
+      "independent_reader_sha256": "4861a527d66d7ee25e8c189a70e99c008f8ed73de6b7c813a6a6d5194ab45944",
+      "status": "INDEPENDENT_BOUNDARY64_REAL_NATIVE_HYDRAULIC_CARRY_MATRIX_AND_CONSTITUENT_LAWS_PASS",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_observer": "736bbce5381acaa4e895d207573dafc4bd22afd0",
+      "actual_BUILD_sha256": "9828a155d85e4f131bd13f93baaba927419691f543e5b960ae2acccb7ee7e86d",
+      "witness_result_sha256": "f1a7ac1d4620f86298997a15501ce5215a145aaa9771e7fceef1d3fdb9231a49",
+      "observations": [
+        {
+          "day": 1,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 2,
+          "water_stock_error_cm": 1.4210854715202004e-14,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        },
+        {
+          "day": 4,
+          "water_stock_error_cm": 0.0,
+          "original_hydraulic_carry": null,
+          "constituent_law": null,
+          "all_immutable_matrix_bits_exact": true,
+          "actual_inactive_runtime_SWCALT": 0,
+          "original_input_SWCALT": 2.0
+        }
+      ],
+      "physical_model_days_this_read": 0,
+      "compiler_executions_this_read": 0,
+      "canonical_admission": false
+    }
+  ],
+  "model_days_this_read": 0,
+  "status": "SIX_INDEPENDENT_ORIGINAL_NATIVE_HYDRAULIC_MATRIX_AND_CONSTITUENT_LAW_READS_PASS"
+}

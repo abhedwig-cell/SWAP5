@@ -1,0 +1,18 @@
+{
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "original_path": "src/adapter/mod_reference_richards_legacy_binding.f90",
+  "original_sha256": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c",
+  "new_sha256": "5ca5be1c811638fb47cfdb78534df616349248cf120c89d22f6a07c960fca011",
+  "replacements": [
+    {
+      "old": "use mod_b110_dynamic_top_boundary_solver_adapter, only: b110_dynamic_top_boundary_solver_provider_t",
+      "new": "use mod_b110_dynamic_top_boundary_solver_adapter, only: b110_dynamic_top_boundary_solver_provider_t,point_law_dynamic_top81_provider_t",
+      "count": 1
+    },
+    {
+      "old": "                ws%gross_surface_sources_available = .true.\n                ws%precipitation_rate_cm_day = top%precipitation_rate\n                ws%irrigation_rate_cm_day = top%irrigation_rate\n                ws%snowmelt_rate_cm_day = top%snowmelt_rate\n                ws%runon_rate_cm_day = top%runon_rate\n",
+      "new": "                ws%gross_surface_sources_available = .true.\n                ws%precipitation_rate_cm_day = top%precipitation_rate\n                ws%irrigation_rate_cm_day = top%irrigation_rate\n                ws%snowmelt_rate_cm_day = top%snowmelt_rate\n                ws%runon_rate_cm_day = top%runon_rate\n             type is (point_law_dynamic_top81_provider_t)\n                ws%gross_surface_sources_available = .true.\n                ws%precipitation_rate_cm_day = top%precipitation_rate\n                ws%irrigation_rate_cm_day = top%irrigation_rate\n                ws%snowmelt_rate_cm_day = top%snowmelt_rate\n                ws%runon_rate_cm_day = top%runon_rate\n",
+      "count": 1
+    }
+  ]
+}

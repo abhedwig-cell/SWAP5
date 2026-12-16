@@ -1,0 +1,34 @@
+name: Original CDE57 failed-step numerical diagnosis
+on:
+  push:
+    branches: [codex/nomacro-nearest57-diagnostic]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Observe only original failed next day
+        run: python -B tests/nomacro_drainage/coefficient57_nearest_diagnostic_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/nearest57-diagnostic"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-nearest57-diagnostic-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/nearest57-diagnostic

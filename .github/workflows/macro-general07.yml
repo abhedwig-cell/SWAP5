@@ -1,0 +1,60 @@
+name: Dimensioned macro material and inventory qualification
+on:
+  push:
+    branches: [codex/macro-general07]
+    paths: ['.github/workflows/macro-general07.yml','integration/macro-general07/CI_SELECTION.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macro-general07-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  material:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 256
+          filter: blob:none
+          sparse-checkout: |
+            src
+            app
+            tools/solute
+            tests/macro_general07
+            tests/macro_release06
+            tests/macro_core
+            tests/macro_integration05
+            tests/support
+            integration/macro-general07
+            reference/swap-4.3.1/projects/3.macroporeflow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual compiler
+        run: gfortran --version
+      - name: Selected material inventory and handoff
+        run: python3 -B tests/macro_general07/portable.py --root "$RUNNER_TEMP/general07" --opt ${{ matrix.opt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-general07-${{ matrix.opt }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/general07/PORTABLE.json
+            ${{ runner.temp }}/general07/*.stdout
+            ${{ runner.temp }}/general07/*.stderr
+            ${{ runner.temp }}/general07/macro-general07-evidence/**
+            ${{ runner.temp }}/general07/macro-general07-*/material001/material_probe
+            ${{ runner.temp }}/general07/macro-general07-*/material001/link.rsp
+            ${{ runner.temp }}/general07/macro-general07-*/handoff004/handoff
+            ${{ runner.temp }}/general07/macro-general07-*/handoff004/link.rsp
+            ${{ runner.temp }}/general07/macro-general07-*/public001/APPLICATION.json
+            ${{ runner.temp }}/general07/macro-general07-*/public001/input/**
+            ${{ runner.temp }}/general07/macro-general07-*/public001/native-build/BUILD.json
+            ${{ runner.temp }}/general07/macro-general07-*/public001/native-build/project_window

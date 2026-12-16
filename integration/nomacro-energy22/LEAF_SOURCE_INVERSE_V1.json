@@ -1,0 +1,68 @@
+{
+  "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+  "path": "src/process/mod_dry_canopy_energy19.f90",
+  "original_sha256": "ddbb33efe77841a189e4bc0c677e38e5da053527b7a5c939858b388340e8de0a",
+  "target_sha256": "c7e43a385bfb53394286d5efb3b2c8a58415c6d94bbc208d7288be06c3c2dd5d",
+  "changes": [
+    {
+      "old": " public::trial_dry_canopy19",
+      "new": " type,public::instantaneous_canopy22_request_t\n  type(dry_canopy19_request_t)::leaf\n  real(real64)::interception_in=0d0,interception_vapor=0d0,rain_temperature=0d0\n  logical::actual_interception_owned=.false.,rain_donor_available=.false.\n  logical::instantaneous_warm_massless_leaf_declared=.false.\n end type\n type,public::instantaneous_canopy22_result_t\n  integer::status=E19_INPUT\n  logical::produced=.false.,complete_for_declared_instantaneous_leaf=.false.\n  logical::whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.\n  type(dry_canopy19_result_t)::leaf\n  real(real64)::interception_mass_residual=0d0,intercepted_rain_energy=0d0,intercepted_vapor_energy=0d0\n end type\n public::trial_dry_canopy19,trial_instantaneous_canopy22",
+      "count": 1
+    },
+    {
+      "old": " pure subroutine trial_dry_canopy19(r,result)",
+      "new": " pure subroutine trial_dry_canopy19(r,result)\n  type(dry_canopy19_request_t),intent(in)::r\n  type(dry_canopy19_result_t),intent(out)::result\n  call trial_canopy22_core(r,result,r%dry_massless_warm_leaf_declared,.false.,0d0,0d0,0d0)\n end subroutine\n\n pure subroutine trial_instantaneous_canopy22(r,result)\n  type(instantaneous_canopy22_request_t),intent(in)::r\n  type(instantaneous_canopy22_result_t),intent(out)::result\n  type(dry_canopy19_result_t)::leaf\n  result=instantaneous_canopy22_result_t()\n  if(.not.r%actual_interception_owned.or..not.r%rain_donor_available)return\n  result%status=E19_DOMAIN\n  if(.not.r%instantaneous_warm_massless_leaf_declared.or.r%leaf%dry_massless_warm_leaf_declared)return\n  call trial_canopy22_core(r%leaf,leaf,r%instantaneous_warm_massless_leaf_declared,.true., &\n   r%interception_in,r%interception_vapor,r%rain_temperature)\n  result%status=leaf%status\n  if(.not.leaf%produced)return\n  result%leaf=leaf;result%leaf%complete_for_declared_leaf=.false.\n  result%interception_mass_residual=real(real(r%interception_in,real128)-real(r%interception_vapor,real128),real64)\n  result%intercepted_rain_energy=real(real(4.18d0,real128)*real(r%interception_in,real128)*real(r%rain_temperature,real128),real64)\n  result%intercepted_vapor_energy=real(real(r%interception_vapor,real128)*(real(2501d0,real128)+ &\n   real(1.819d0,real128)*real(leaf%leaf_temperature,real128)),real64)\n  result%produced=.true.;result%complete_for_declared_instantaneous_leaf=.true.\n end subroutine\n\n pure subroutine trial_canopy22_core(r,result,domain_declared,wet_enabled,interception_in,interception_vapor,rain_temperature)",
+      "count": 1
+    },
+    {
+      "old": "  real(real128)::root,mass,scale,temperature,denominator,air,vapor,residual",
+      "new": "  logical,intent(in)::domain_declared,wet_enabled\n  real(real64),intent(in)::interception_in,interception_vapor,rain_temperature\n  real(real128)::root,mass,scale,temperature,denominator,air,vapor,residual,rain,interception_mass,interception_scale",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.r%dry_massless_warm_leaf_declared.or.r%other_heat_or_storage_active)return",
+      "new": "  if(.not.domain_declared.or.r%other_heat_or_storage_active)return",
+      "count": 1
+    },
+    {
+      "old": "  if(r%air_contact<0d0.or.r%transpiration<0d0)return",
+      "new": "  if(r%air_contact<0d0.or.r%transpiration<0d0)return\n  if(wet_enabled)then\n   if(any(.not.ieee_is_finite([interception_in,interception_vapor,rain_temperature])))return\n   if(interception_in<0d0.or.interception_vapor<0d0)return\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  if(abs(mass)>min(1.0e-10_real128,128*real(epsilon(1d0),real128)*max(real(tiny(1d0),real128),scale)))return",
+      "new": "  if(abs(mass)>min(1.0e-10_real128,128*real(epsilon(1d0),real128)*max(real(tiny(1d0),real128),scale)))return\n  if(wet_enabled)then\n   interception_mass=real(interception_in,real128)-real(interception_vapor,real128)\n   interception_scale=real(interception_in,real128)+real(interception_vapor,real128)\n   if(abs(interception_mass)>min(1.0e-10_real128,128*real(epsilon(1d0),real128)* &\n     max(real(tiny(1d0),real128),interception_scale)))return\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  if(any(r%donor_temperature<r%temperature_range(1)).or.any(r%donor_temperature>r%temperature_range(2)))return",
+      "new": "  if(any(r%donor_temperature<r%temperature_range(1)).or.any(r%donor_temperature>r%temperature_range(2)))return\n  if(wet_enabled.and.interception_in>0d0)then\n   if(rain_temperature<r%temperature_range(1).or.rain_temperature>r%temperature_range(2))return\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  denominator=real(r%air_contact,real128)+real(1.819d0,real128)*real(r%transpiration,real128)",
+      "new": "  denominator=real(r%air_contact,real128)+real(1.819d0,real128)*real(r%transpiration,real128)\n  if(wet_enabled)denominator=denominator+real(1.819d0,real128)*real(interception_vapor,real128)",
+      "count": 1
+    },
+    {
+      "old": "  temperature=(real(r%radiation,real128)+real(r%air_contact,real128)*real(r%air_temperature,real128)+root- &\n    real(2501d0,real128)*real(r%transpiration,real128))/denominator",
+      "new": "  if(wet_enabled)then\n   rain=real(4.18d0,real128)*real(interception_in,real128)*real(rain_temperature,real128)\n   temperature=(real(r%radiation,real128)+real(r%air_contact,real128)*real(r%air_temperature,real128)+root+rain- &\n    real(2501d0,real128)*real(r%transpiration,real128)-real(2501d0,real128)*real(interception_vapor,real128))/denominator\n  else\n  temperature=(real(r%radiation,real128)+real(r%air_contact,real128)*real(r%air_temperature,real128)+root- &\n    real(2501d0,real128)*real(r%transpiration,real128))/denominator\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  vapor=real(r%transpiration,real128)*(real(2501d0,real128)+real(1.819d0,real128)*temperature)",
+      "new": "  vapor=real(r%transpiration,real128)*(real(2501d0,real128)+real(1.819d0,real128)*temperature)\n  if(wet_enabled)vapor=vapor+real(interception_vapor,real128)*(real(2501d0,real128)+real(1.819d0,real128)*temperature)",
+      "count": 1
+    },
+    {
+      "old": "  residual=real(r%radiation,real128)+air+root-vapor",
+      "new": "  residual=real(r%radiation,real128)+air+root-vapor\n  if(wet_enabled)residual=residual+rain",
+      "count": 1
+    }
+  ],
+  "complete_inverse": true,
+  "old_public_types_and_signatures_literal": true,
+  "old_zero_interception_numeric_statements_literal": true,
+  "one_shared_leaf_core": true,
+  "whole_crop_energy_qualified": false
+}

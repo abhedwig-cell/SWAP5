@@ -1,0 +1,87 @@
+{
+  "parent": "713c17771070fbfe753d1f683942e3f79a8207d6",
+  "original_path": "tests/nomacro_science81/coupled_driver81.f90",
+  "original_sha256": "9b936d5219a84049fa16054f59f894923d4ce6f697011a3a0b0085c32524b8a8",
+  "new_path": "tests/nomacro_science87/root_point_pilot87.f90",
+  "new_sha256": "2ae5af15139327e3fac1cb741cc04eff402c567bfa279db0915448676bfda9ed",
+  "replacements": [
+    {
+      "old": "81",
+      "new": "87",
+      "count": 224
+    },
+    {
+      "old": "p%g=9.87d0",
+      "new": "p%g=9.81d0",
+      "count": 1
+    },
+    {
+      "old": "POINT87_OK",
+      "new": "POINT81_OK",
+      "count": 1
+    },
+    {
+      "old": "bind_point_law_dynamic_top87",
+      "new": "bind_point_law_dynamic_top81",
+      "count": 1
+    },
+    {
+      "old": "point_law_dynamic_top87_provider_t",
+      "new": "point_law_dynamic_top81_provider_t",
+      "count": 1
+    },
+    {
+      "old": "trial_surface_gas87_liquid_skin",
+      "new": "trial_surface_gas81_liquid_skin",
+      "count": 1
+    },
+    {
+      "old": " use mod_reference_water_energy_observer66,only:observe_reference_water_energy87",
+      "new": " use mod_reference_root_surface_energy_observer87,only:observe_reference_root_surface_energy87\n use mod_reference_water_energy_observer66,only:observe_reference_water_energy81\n use mod_reference_root_energy_observer85,only:observe_reference_root_energy85\n use mod_b110_root_sink_provider,only:b110_root_sink_provider_t,bind_b110_root_sink_provider",
+      "count": 1
+    },
+    {
+      "old": "MAGIC=int(z'5335465347323831',int64)",
+      "new": "MAGIC=int(z'5335465347323837',int64)",
+      "count": 1
+    },
+    {
+      "old": "  real(real128),allocatable::hydraulic_thermal_inventory_error(:)",
+      "new": "  real(real128),allocatable::hydraulic_thermal_inventory_error(:)\n  real(real64),allocatable::native_root_rate(:),requested_root_rate(:)\n  integer::closed81_root_status=-1,closed85_surface_status=-1",
+      "count": 1
+    },
+    {
+      "old": "  type(b110_source_sink_provider_t),target::sources",
+      "new": "  type(b110_source_sink_provider_t),target::sources\n  type(b110_root_sink_provider_t),target::root_port\n  type(water_energy_packet66_t)::closed_packet87\n  type(surface_water71_t)::closed_surface87\n  real(real64),target::root_rates87(2)\n  integer::closed_status87",
+      "count": 1
+    },
+    {
+      "old": "  drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)",
+      "new": "  if(c%n/=2)return\n  drain=0;irrigation=0;root=0;call bind_b110_source_sink_provider(sources,drain,irrigation,root)\n  root_rates87=[.001d0,.002d0];call bind_b110_root_sink_provider(root_port,root_rates87)\n  q%evaluation%root_sink=>root_port",
+      "count": 1
+    },
+    {
+      "old": "  call observe_reference_water_energy87(q,r,workspace,out%observation%water,out%observation%actual_surface,k);out%observation%packet_status=k",
+      "new": "  call observe_reference_water_energy81(q,r,workspace,closed_packet87,closed_surface87,closed_status87)\n  out%observation%closed81_root_status=closed_status87\n  if(closed_status87/=WE66_ROUTE.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'closed81 accepted combined root route'\n  call observe_reference_root_energy85(q,r,workspace,closed_packet87,closed_status87)\n  out%observation%closed85_surface_status=closed_status87\n  if(closed_status87/=WE66_ROUTE.or.closed_packet87%ready)error stop 'closed85 accepted dynamic root route'\n  call observe_reference_root_surface_energy87(q,r,workspace,out%observation%water,out%observation%actual_surface,k);out%observation%packet_status=k",
+      "count": 1
+    },
+    {
+      "old": "  water_receipt%source_in=0;water_receipt%source_out=0",
+      "new": "  water_receipt%source_in=out%observation%water%source_kg_m2\n  water_receipt%source_out=out%observation%water%sink_kg_m2\n  out%observation%native_root_rate=workspace%richards%provider_root_sink(1:c%n)\n  out%observation%requested_root_rate=root_rates87",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=3",
+      "new": " first=1;last=1 ! Prospectively selected one-interval pilot only",
+      "count": 1
+    },
+    {
+      "old": "  call bits('FACE',o%water%face_kg_m2)",
+      "new": "  call bits('ROOT_REQUEST_RATE',o%requested_root_rate)\n  call bits('NATIVE_ROOT_PROVIDER_RATE',o%native_root_rate)\n  call bits('ACTUAL_ROOT_SINK_MASS',o%water%root_sink_kg_m2)\n  write(*,*)'ACTUAL_CLOSED81_85_COMBINED_REFUSALS',o%closed81_root_status,o%closed85_surface_status\n  call bits('FACE',o%water%face_kg_m2)",
+      "count": 1
+    }
+  ],
+  "selected_scope": "One frozen interval only; root rates explicitly manufactured. Existing accepted-state refusals/retry/stale/forged code retained; actual execution roles must be read before any claim.",
+  "physical_kernel_changes": 0,
+  "all_original_physical_constants_preserved_including_gravity_9_81": true
+}

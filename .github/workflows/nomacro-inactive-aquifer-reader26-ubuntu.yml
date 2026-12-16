@@ -1,0 +1,74 @@
+name: Original inactive aquifer card native admission Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-inactive-aquifer-reader26]
+    paths: ['.github/workflows/nomacro-inactive-aquifer-reader26-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nomacro-inactive-aquifer-reader26-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/STATUS.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original GNU build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Capture actual source and restore exact accepted original provider
+        run: |
+          proof="$RUNNER_TEMP/proof26"
+          mkdir -p "$proof"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection inactive_aquifer26_portable_native > "$proof/actual-test-selection.json"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-inactive-aquifer-reader26-ubuntu.yml "$proof/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-inactive-aquifer-reader26-ubuntu.yml > "$proof/actual-workflow-git-blob.txt"
+          gfortran --version > "$proof/actual-compiler-version.txt"
+          sha256sum "$(command -v gfortran)" > "$proof/actual-compiler-sha256.txt"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.optimization }} --output "$proof/original-reuse"
+      - name: Prove literal inactive inputs and unchanged whole current programs
+        run: |
+          proof="$RUNNER_TEMP/proof26"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_inputs.py --output "$proof/inputs" --admission-source 22dc808d77fda62f1377cc8626c50eabb4427571 --baseline-source "$GITHUB_SHA"
+          mkdir -p "$proof/source-emissions" "$proof/compiled-runtime"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_preflight.py --inputs "$proof/inputs" --reference-work "$RUNNER_TEMP/provider" --source-output "$proof/source-emissions" --output "$proof/source-preflight" --platform Ubuntu --optimization ${{ matrix.optimization }} --baseline-source "$GITHUB_SHA"
+      - name: Twelve fresh two-day native and exact original-prefix discriminators
+        run: |
+          proof="$RUNNER_TEMP/proof26"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_native_batch.py --inputs "$proof/inputs" --reference-work "$RUNNER_TEMP/provider" --build-root "$proof/compiled-runtime" --output "$proof/runtime" --oracle "$RUNNER_TEMP/proof/reader" --preflight "$proof/source-preflight" --platform Ubuntu --optimization ${{ matrix.optimization }} --baseline-source "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inactive-aquifer-reader26-${{ matrix.optimization }}
+          path: |
+            ${{ runner.temp }}/proof26
+            !${{ runner.temp }}/proof26/compiled-runtime/**/*.o
+            !${{ runner.temp }}/proof26/compiled-runtime/**/*.mod
+          if-no-files-found: error
+          retention-days: 14

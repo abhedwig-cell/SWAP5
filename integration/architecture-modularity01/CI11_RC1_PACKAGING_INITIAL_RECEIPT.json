@@ -1,0 +1,99 @@
+{
+  "head": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-crop-heat-seasons11",
+  "runs": [
+    {
+      "id": 49785556699,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49785556699",
+      "jobs": [
+        {
+          "id": 153379582232,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-16T11:25:57Z",
+          "completed_at": "2026-12-16T11:27:36Z"
+        },
+        {
+          "id": 153379582646,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-16T11:25:57Z",
+          "completed_at": "2026-12-16T11:26:56Z"
+        }
+      ],
+      "original_logs_sha256": "9e5fa7cf503dc22a6d85efaff3d941d16fb06479ab8a518839666d8f0e1d8bcd"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CI11_RC1_PACKAGING_INITIAL_rc1-current-source-windows-2022_RAW.zip",
+      "sha256": "7c4c420f7ae4af5b22fdfe63b60d0ba7192d024188e754ae72531d00d309e3ab",
+      "bytes": 929,
+      "reports": {}
+    },
+    {
+      "path": "CI11_RC1_PACKAGING_INITIAL_rc1-current-source-ubuntu-26.04_RAW.zip",
+      "sha256": "271180fb4b823845ffdf2d17abd7063e6e2ae978f380d62dcd564242f726e7a5",
+      "bytes": 916,
+      "reports": {}
+    }
+  ],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI11_RC1_PACKAGING_INITIAL_LOGS.zip",
+    "bytes": 43375,
+    "sha256": "a5e4dbcf1743a7ea5b7730febbc773b343094522ad9a9efc9604d5c6726f1f31"
+  },
+  "artifacts_api_response": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16994205107,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk5NDIwNTEwNw==",
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 929,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16994205107",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16994205107/zip",
+        "expired": false,
+        "digest": "sha256:7c4c420f7ae4af5b22fdfe63b60d0ba7192d024188e754ae72531d00d309e3ab",
+        "created_at": "2026-12-16T11:27:32Z",
+        "updated_at": "2026-12-16T11:27:32Z",
+        "expires_at": "2027-01-15T11:27:31Z",
+        "workflow_run": {
+          "id": 49785556699,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-crop-heat-seasons11",
+          "head_sha": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e"
+        }
+      },
+      {
+        "id": 16991519662,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk5MTUxOTY2Mg==",
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 916,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16991519662",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16991519662/zip",
+        "expired": false,
+        "digest": "sha256:271180fb4b823845ffdf2d17abd7063e6e2ae978f380d62dcd564242f726e7a5",
+        "created_at": "2026-12-16T11:26:53Z",
+        "updated_at": "2026-12-16T11:26:53Z",
+        "expires_at": "2027-01-15T11:26:52Z",
+        "workflow_run": {
+          "id": 49785556699,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-crop-heat-seasons11",
+          "head_sha": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e"
+        }
+      }
+    ]
+  }
+}

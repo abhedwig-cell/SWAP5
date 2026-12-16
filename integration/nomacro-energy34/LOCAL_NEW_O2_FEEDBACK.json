@@ -1,0 +1,60 @@
+{
+  "status": "ACTUAL_OPEN_PHASE_WARM_SOIL_COLD_EMPTY_NATIVE_AND_POST_SOIL_COMPOUND_REFUSAL_LOCAL_PASS",
+  "actual_reader_source": "f19da6843523b2eeb4b521b62d2d09b790f33e1b",
+  "actual_build_source": "f19da6843523b2eeb4b521b62d2d09b790f33e1b",
+  "new_primary_days": 4,
+  "primary_steps": 1208,
+  "cold_cut_steps": {
+    "1": 701,
+    "2": 336,
+    "3": 179
+  },
+  "maximum_cell_J_cm2": "2.5167184034094713312953683342805931204442744961845929783831278347009873224861029340332539182495E-13",
+  "maximum_full_origin_prefix_J_cm2": "1.283293833640620382510057787024526362862262954822825772122064959090097147503251564372210E-10",
+  "complete_result_end_and_macro_bin_hot_cold_and_clean_worker_retry_exact": true,
+  "cold_ice_and_empty_temperature_availability_restored": true,
+  "actual_post_soil_owned_accepted_bytes_unchanged": true,
+  "actual_post_soil_refusals": {
+    "2": {
+      "error": {
+        "type": "RuntimeError",
+        "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1"
+      },
+      "actual_completed_thermal_steps": 365,
+      "owned_accepted_bytes_unchanged": true,
+      "accepted_bytes_sha256": "98311685c5ccba31b46e1f9073be64d984a7d063ff42d745601721cfc1d51c3d",
+      "stderr_sha256": "50c7ecaab7f30f3aa121851921ac9856541a22d8ae260c891b0eea30785e5a2a",
+      "new_public_native_opened": false
+    },
+    "3": {
+      "error": {
+        "type": "RuntimeError",
+        "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1"
+      },
+      "actual_completed_thermal_steps": 157,
+      "owned_accepted_bytes_unchanged": true,
+      "accepted_bytes_sha256": "ca33f3229e66df8819297bfe3060e5762d73f9f7f5de2386f1f8345ddad4322c",
+      "stderr_sha256": "50c7ecaab7f30f3aa121851921ac9856541a22d8ae260c891b0eea30785e5a2a",
+      "new_public_native_opened": false
+    }
+  },
+  "pending_native_refusal": {
+    "error": {
+      "type": "RuntimeError",
+      "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1"
+    },
+    "new_public_native_opened": false,
+    "actual_thermal_steps": 0
+  },
+  "universal_private_water_crop_rollback_qualified": false,
+  "portable_science_qualified": false,
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "old_qualified_periods_repeated": 0,
+  "excluded_pair_actual_selections": 0,
+  "actual_optimization_scope": "NEW_E34_OWNER_CALLERS_AND_E33_PHASE_O2_ON_UNCHANGED_ACTUAL_LOCAL_E30_O0",
+  "retained_E30_optimization": "O0",
+  "changed_owner_optimization": "O2",
+  "retained_baseline_relabelled": false
+}

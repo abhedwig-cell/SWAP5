@@ -1,0 +1,63 @@
+{
+  "schema": "SCIENCE103_PROSPECTIVE_ACTIVE_ROOT_TO_PUBLIC_SENSIBLE_ENERGY_V1",
+  "stage": "PROSPECTIVE_BEFORE_INPUT_PREFLIGHT_BUILD_OR_MODEL_EXECUTION",
+  "canonical_metadata_base": "be4eb8dd0beb8acf436974ef876ff854835d732d",
+  "actual_energy_scientific_authority": "34580a55db3305e30b538bb22d8f7153e4729fde",
+  "scope": "One manufactured active grass/root uptake composition through the existing public original-project soil sensible energy route",
+  "physics_change_selected": false,
+  "new_state_owner_or_restart_codec_selected": false,
+  "water_acceptance": "energy-cell-stock-v1, unchanged 34-cell SWMACRO0 SWTILL0 SWDRA0 SWKIMPL0 SWBOTB6 domain",
+  "source_input_origin": "Exact retained science102 input-cache-qualified/heat-reversal files, including unchanged original95 grass.crp coefficients; exact per-file retained locators and explicit edits recorded by prepare.py",
+  "manufactured_selection": {
+    "SWCROP": 1,
+    "crop_schedule": "One dynamic grass row 2002-05-10 through 2002-10-15, CROPTYPE2, same start as the simulation",
+    "grass_switch_edits": {
+      "SWDROUGHT": 1,
+      "SWOXYGEN": 0,
+      "SWSALINITY": 0,
+      "SWINTER": 0,
+      "SWCF": 1
+    },
+    "weather": "Preserve the previous declared manufactured radiation, air temperature, rainfall and other weather; prescribe ETref=1 mm/day on May9/10/11 to activate water demand explicitly",
+    "heat": "Retain the science102 actual original-clock +1 to -1 W/m2 top heat interpolation and explicit local gas reservoir input",
+    "soil_and_crop_coefficients": "Retain exact archived values; no guessed scientific field coefficients or historical calibration claim",
+    "original_development_timing": "Keep exact original SWTSUM1; no immediate-growth override or foreign reference selector"
+  },
+  "A_literal_reuse": "Existing E08 operator, public builder, strict water acceptance, soil parameters, gas reservoir model, native publisher and actual science102 callback rollback proof; no sealed owners at a changed HEAD and no unaffected model replay",
+  "B_affected_interfaces": [
+    "Actual active grass growth and root uptake to original qrot and public water_out, original qtop and E08 liquid/gas/solid sensible books",
+    "Actual donor temperature for exported water, generated source/input/runtime/cache identity, original forcing lookup timing",
+    "Independent prescribed atmospheric/bottom water boundary plus measured root and evaporation export, never a reconstructed balancing external port"
+  ],
+  "C_selected_application": "One two-day original34-cell root-active public application, fixed-origin independent cell/column/sensible books, complete own day1-to-day2 native cold continuation and accepted-origin transaction discard/retry; local O0 before O2 and only missing affected native work after local gates",
+  "positive_selection_gate": "Require observed nonzero actual root water export and positive leaf area, with original output/request witnesses. This is active root-water-to-soil-energy qualification, not a claim of biomass growth or complete crop energy. An inactive/refused case remains unqualified.",
+  "energy_limit_J_cm2": 1e-09,
+  "water_limit_kg_m2": 1e-12,
+  "temperature_limit_C": 1e-10,
+  "negative_controls": "Lost/reversed root export, donor temperature, transport units, fixed-origin drift and own native restart/binding corruption, selected only for the changed interface; no model executions of the excluded selector pair",
+  "rollback_scope": "Reuse unchanged 15,250-word actual thermal callback refusal proof. New whole coupled-water-step or universal private rollback claims are not selected.",
+  "cost_selection": "Reuse the protected original public O2 compiler-profile provider on the same local toolchain. Build one parent/energy pair at O0, then O2 only after input/source gates. No broad solver or historical-period campaign.",
+  "whole_crop_energy_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "production_default_B1_patch_selected": false,
+  "excluded_pair_actual_selections": 0,
+  "model_executions_before_this_record": 0,
+  "root_task_active": true,
+  "local102": {
+    "data": "5824f1ea69bb819bcd6a884cfe822306592f71c5",
+    "ref": "refs/heads/codex/nomacro-science102-local-public-energy-data",
+    "path": "integration/nomacro-science102/RAW/SCIENCE102_LOCAL_PUBLIC_ENERGY_NATIVE_AND_REAL_CALLBACK_ROLLBACK_V1.zip",
+    "bytes": 11923569,
+    "sha256": "b4c1a9f539bdb44a448f843d84e688b08537906bcc071ef9191b04b81b6b319e",
+    "logical_files": 1858,
+    "unique_bodies": 870,
+    "original_bytes": 146911463,
+    "actual_reader_source": "70b2b60284600b5098fdb9cd4d3194fc7561db8d",
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "native_four_qualified": false,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "selection_revision": "Before any accepted model step: preserve original SWTSUM1 and crop-factor1; retain two prepare refusals and original crop-calendar initialization failure. Original source checks TSTART > CROPSTART+0.5 and SWINCO !=3; align CROPSTART to TSTART explicitly. Rebuild the input-bound parent/energy pair, no source-physics change."
+}

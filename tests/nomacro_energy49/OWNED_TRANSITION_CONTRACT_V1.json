@@ -1,0 +1,51 @@
+{
+  "schema": "SWAP5_ENERGY49_PROSPECTIVE_SHARED_ORIGIN_INTERNAL_RECEIVER_OWNER_AND_CODEC_V1",
+  "source_before_owner_implementation": "e223712a8c0c3b054049217bc5655779de7d3195",
+  "qualified_local_component_module_source": "735912db4342ca02e8410dd1e2e1f9399cf6932a",
+  "qualified_local_component_caller_source": "154c9f194f2c989ce4a7898ab6aabc590f0dc6a5",
+  "independent_component_reader": "6618bcf61496035b349b314435d3923e344c23a7",
+  "original_local_component_raw": "a65613919a727a18f2cee17b8d5d5722ec18ff6a",
+  "scope": "New labelled offline shared-origin phase-to-soil-liquid then bare owner; original-water runtime is a separate next affected boundary.",
+  "control_sequence": [
+    "Seed warm two-cell material, theta 0.25/0.25, 0.001 kg/m2 ice at -5 C and clock 0, explicit internal liquid receiver policy",
+    "Accept full terminal transfer over 0.001 day: actual gross top water 0.0001 cm, first-cell water1 0.25+0.0001/5, and actual displaced-gas distributed output dz*(water1-water0)",
+    "Continue the same current water/temperature through one bare interval of 0.001 day with the same atmosphere, zero net water/gas changes, zero actual rain/vapor/runoff and soil contact 1e-5 J/cm2/K",
+    "After accepted terminal work request an actual bare parent refusal with shortwave 10000000 J/m2, compare complete accepted state/cache words and retry the valid interval without restoring owned state",
+    "Fresh-process cold continuation at the terminal boundary and complete cold roundtrip after the following bare interval"
+  ],
+  "ownership": {
+    "context": "Immutable material/dz, pure-water properties, internal receiver policy availability/kind/owner and caller-supplied 64-hex profile identity bound by actual source/input/build provenance.",
+    "receiver_policy": "No mutable interval amount is stored as a material-context property. A typed active receiver gets its expected amount from actual integrated gross soil top water; the component independently checks that against initial phase plus declared actual donors minus actual sublimation and confirms complete export after its root.",
+    "state": "Current water/soil temperature, explicit phase mass and temperature availability, total/phase/bare step counters and clock, combined real128 energy/mass origins and exterior prefixes, complete last phase result/cache and its water snapshot, complete reused thermal47 bare substate/cache.",
+    "phase_branch": "This first receiver accepts only complete terminal phase loss, so at most one phase interval is accepted and then the owner is bare. No partial phase candidate or unconfirmed liquid receiver is published.",
+    "liquid_heat": "Separately available heated liquid/interface temperature owns advective input and contact. Empty bulk temperature is unavailable and zero is only the serialization sentinel.",
+    "gas": "Actual displaced-gas volume ports satisfy the unchanged E08 cell gas ledger; their enthalpy is an actual exterior port and remains in the full combined energy budget.",
+    "origin": "One combined soil-plus-phase mass and energy origin persists through the switch. Seeding the reused bare subowner may establish a local soil-only origin; it never resets or compensates the combined origin.",
+    "failure": "Inputs are immutable. Publish only after interval/full-origin energy and total water gates. Failure preserves the accepted owner and every cache byte. Diagnostic parent records may be appended."
+  },
+  "fresh_exterior": "The unchanged thermal47 exterior function already omits top liquid/gas/direct heat and includes actual lower/distributed water/gas ports and atmosphere. With phase top gas/direct heat zero, reuse it with explicitly zero bare mass ports, then add external phase donor enthalpy and subtract vapor once. Do not subtract the internally received liquid export again.",
+  "fixed_limits": {
+    "interval_and_full_origin_J_cm2": "1e-9",
+    "water_kg_m2": "1e-12",
+    "phase_and_bare_nonlinear_J_m2": "1e-10",
+    "independent_digits": 100
+  },
+  "codec": "File-independent canonical int64 words with a new explicit version/context/clock/shape/availability contract. Preserve every scalar, real128 prefix, array allocation/shape/value and both complete caches. Retain the distinct two-phase closed-inverse and three-phase open-ledger layouts. Reuse unchanged state-free words48 helpers and thermal47 pure bare codec where their exact source/compiler ABI matches. No model or I/O in codec. Malformed input publishes no partial state.",
+  "required_evidence": [
+    "Complete canonical state/cache words and independent combined-origin budgets for continuous and fresh cold continuation",
+    "Independent cache-word proof against all bytes of the actual original GNU phase record and original cell results, not only self roundtrip",
+    "Actual post-acceptance parent refusal, unchanged accepted words and direct valid retry without an owned restore",
+    "Typed format/context/clock/shape/nonfinite/unavailable-bulk-temperature/prefix/cache negatives without model calls",
+    "Affected native host/optimization qualification once at the integrated capability boundary, reusing unchanged exact compiler products and original evidence",
+    "Original-water runtime coupling and original full result.end/macro.bin join require additional affected evidence and are not inferred from this offline owner"
+  ],
+  "owner_already_implemented_when_declared": false,
+  "owner_model_executions_when_declared": 0,
+  "actual_original_water_transition_qualified": false,
+  "native_four_contexts_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

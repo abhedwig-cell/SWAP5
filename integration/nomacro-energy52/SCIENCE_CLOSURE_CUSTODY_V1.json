@@ -1,0 +1,110 @@
+{
+  "status": "ALL_ACTUAL_COMPACT_GIT_CRC_MEMBER_SHA_VERIFIED",
+  "data_commit": "b488b39acf365a54e43f3fe1764042235a83919c",
+  "ref": "refs/heads/codex/nomacro-energy52-science-closure-data",
+  "path": "integration/nomacro-energy52/AUDIT/ENERGY52_SCIENCE_CLOSURE_V1.zip",
+  "sha256": "56ef8973bb08fcd01985a0d149a6067bd0cfa76e75ea153f36381fc704a39aba",
+  "bytes": 1570469,
+  "actual_storage_source": "fd8cd6dd2012beec778a0fd678659fc306604302",
+  "raw_campaigns": {
+    "component-owner": {
+      "scientific_actor": "6dd2bd710172d4166fdbb22cdc13d31d02a06ccb",
+      "original_run_id": 48475371107,
+      "actual_independent_reader": "48656634fc2d625158e021d9102f88470b3418ea",
+      "actual_raw_storage_source": "d27cfdc166e796ec70cf8fab7c703d94e6905822",
+      "raw_data_commit": "0780aef07e753c6e8842e704bc211f3ea39bf921",
+      "raw_data_tree": "fad5fe05b2888fff044f519ed8693cec7ec0c6be",
+      "raw_parts": 2,
+      "raw_index": {
+        "path": "integration/nomacro-energy52/RAW/ENERGY52_NATIVE_RAW_V1.zip.parts.json",
+        "git_entry": "100644 blob 40987b318e56a0797cfa2993c766848ffb3758df",
+        "bytes": 578,
+        "sha256": "cac3dbc3b15c5d3801ddc5e0f6227984446f2efa5446366acbc28bb7ffa0b310",
+        "zip_bytes": 13736940,
+        "zip_sha256": "e2cd09c99a994c1340a78d44c9ca969ff1d0204fcdc71d66bbf2d179b105f035"
+      },
+      "original_read_reports": [
+        {
+          "artifact_id": 16368895223,
+          "reader": "48656634fc2d625158e021d9102f88470b3418ea",
+          "report_sha256": "a7f413c010d3d88c8f56482354914f2c1027fd09101bc73a4ae6d14695eb37ec",
+          "original_HTTP_bytes": 2895125,
+          "original_HTTP_sha256": "ba43961b33fbcf48e1bfbf27d4fbd90d65c1d433af5552119a724b240dfd16c4"
+        },
+        {
+          "artifact_id": 16367964230,
+          "reader": "48656634fc2d625158e021d9102f88470b3418ea",
+          "report_sha256": "5421a51ba0ef497d69822a4388dd0422f360218f7d7512bea644c55e9a226d09",
+          "original_HTTP_bytes": 3885829,
+          "original_HTTP_sha256": "7be50282d30c21563267f177cc420fdb201fdb622bb0a41096810b159f5af375"
+        },
+        {
+          "artifact_id": 16367899045,
+          "reader": "48656634fc2d625158e021d9102f88470b3418ea",
+          "report_sha256": "0875bdcd2525983511022150fa68f8e0405a5694bc732f60714495a6ddbb76dc",
+          "original_HTTP_bytes": 3890102,
+          "original_HTTP_sha256": "69c9d224599685d57ee5e7a2a25aaf0967adcdfdfb9d242d392bbb936f112be4"
+        },
+        {
+          "artifact_id": 16367184826,
+          "reader": "48656634fc2d625158e021d9102f88470b3418ea",
+          "report_sha256": "9cd1e770d6dc99f2cee3f7cf7a4d5ea81055f4173671f5f1e3b7d6a1a21837ec",
+          "original_HTTP_bytes": 2868884,
+          "original_HTTP_sha256": "1b1ab7522a3dee621aef96bb69b6aaa9025895e492ee4c7b5a93a4e3d01ddcd5"
+        }
+      ],
+      "all_actual_Git_raw_and_original_nested_HTTP_CRC_and_member_SHA_read_back": true
+    },
+    "actual-water": {
+      "scientific_actor": "5a6cca5101a367dc150415be4cdf028b88e595eb",
+      "original_run_id": 48485194124,
+      "actual_independent_reader": "5931d921cc205d7233a97070371c418f94ddc42f",
+      "actual_raw_storage_source": "581b25bd1ad3dbb28db81eb2fdc733667c829b18",
+      "raw_data_commit": "bbad2b6a9faa629100659407421f292c31e3dadb",
+      "raw_data_tree": "470ea88f833891d2ddb5733f53397cd16d372216",
+      "raw_parts": 8,
+      "raw_index": {
+        "path": "integration/nomacro-energy52/RAW/ENERGY52_APPLICATION_NATIVE_RAW_V1.zip.parts.json",
+        "git_entry": "100644 blob 9f43b790321ff20e7c4dc21d3af0b77e36996394",
+        "bytes": 1904,
+        "sha256": "231cff84cbce4633d6a597dc7de42603244addccb1a5070655870f72b85052dd",
+        "zip_bytes": 60585907,
+        "zip_sha256": "836f5f2b11e8cc3ab1182cd70b0df355e6163d52c73a41a5fd0052dd3e3a9f6d"
+      },
+      "original_read_reports": [
+        {
+          "artifact_id": 16373130052,
+          "reader": "5931d921cc205d7233a97070371c418f94ddc42f",
+          "report_sha256": "1fac9739cf7a028d3570c890fde48c17551d3f2caa52da8a710428a4e9122bd2",
+          "original_HTTP_bytes": 14362358,
+          "original_HTTP_sha256": "5f7d4e86d0a381563f48e2ddd3189ab486e24a8624e242dec9195f874ba74d86"
+        },
+        {
+          "artifact_id": 16372901104,
+          "reader": "5931d921cc205d7233a97070371c418f94ddc42f",
+          "report_sha256": "21a34071a84265a298d0375be6df92222c19a9e9f2144fe2f1d54115b6012601",
+          "original_HTTP_bytes": 15007080,
+          "original_HTTP_sha256": "634a2f614f003a3a17acc9044b4fed2cb5b44e06d3e5db61e6e7643289b8d4cb"
+        },
+        {
+          "artifact_id": 16372256897,
+          "reader": "5931d921cc205d7233a97070371c418f94ddc42f",
+          "report_sha256": "c9abf1ec6e11b590411f2c803d0d69c2167348ca7578ccd935814c80a9d8647b",
+          "original_HTTP_bytes": 14457268,
+          "original_HTTP_sha256": "14cbee43d17e6b5e779330e3f0131f4a1c3eab7d4806a4d1a1df5107b0afa21c"
+        },
+        {
+          "artifact_id": 16371847710,
+          "reader": "5931d921cc205d7233a97070371c418f94ddc42f",
+          "report_sha256": "226bebe09f1964d517bc6e8c13a29eb7505c5db274514a1761d46f046952c566",
+          "original_HTTP_bytes": 15062724,
+          "original_HTTP_sha256": "84a71190209c73582db2c0efc5fe2a4a2edab3109064489bb15081e455ff8061"
+        }
+      ],
+      "all_actual_Git_raw_and_original_nested_HTTP_CRC_and_member_SHA_read_back": true
+    }
+  },
+  "semantic_source_dependencies": 39,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

@@ -1,0 +1,35 @@
+name: Original nonmacro constituent61 native water witness
+on:
+  push:
+    branches: [codex/nomacro-mean7-constituents61-theta]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Read restored native water contents using the original retained objects
+        run: python -B tests/nomacro_drainage/mean7_constituents61_theta_portable.py --optimization ${{ matrix.optimization }} --work "$RUNNER_TEMP/native-theta-work" --output "$RUNNER_TEMP/native-theta-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-mean7-constituents61-native-theta-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/native-theta-evidence
+          retention-days: 90

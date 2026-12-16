@@ -1,0 +1,70 @@
+{
+  "source_pin": {
+    "ref": "e3c422db26919af68fbdf2af742c0f9e10344811",
+    "path": "tests/nomacro_science73/original_profile_driver73.f90",
+    "bytes": 16596,
+    "sha256": "9d2ff0d105ad62a4f0eb5188d1dc8dd30be238c0e3760bd74e6b0d2d26466bf4"
+  },
+  "result_sha256": "25da47251f50e66dae15beb9afa8dbb45c6224f34b56c0a632928a9bb407f2f5",
+  "replacements": [
+    {
+      "before": "program original_profile_driver73",
+      "after": "program multistep_material_driver74"
+    },
+    {
+      "before": " integer(int64)::generation,length",
+      "after": " integer(int64)::generation,length,start_generation"
+    },
+    {
+      "before": " logical::ready",
+      "after": " integer::step,start_step,steps\n character(32)::step_text,step_prefix\n real(real64)::duration\n logical::ready"
+    },
+    {
+      "before": " call get_command_argument(9,material_path);call get_command_argument(10,material_identity)",
+      "after": " call get_command_argument(9,material_path);call get_command_argument(10,material_identity)\n call get_command_argument(11,step_text);read(step_text,*)steps\n call get_command_argument(12,step_text);read(step_text,*)start_step\n if(steps<1.or.steps>3.or.start_step<1.or.start_step+steps>4)error stop 'selected trajectory bounds'\n if(trim(mode)=='cold'.and.steps/=1)error stop 'cold process owns one interval'\n step_prefix='' "
+    },
+    {
+      "before": " call export_joint73(c,s,before,status);if(status/=J66_OK)error stop 'initial full frame'",
+      "after": " duration=properties(2)\n do step=start_step,start_step+steps-1\n write(step_prefix,'(a,i0,a)')'step',step,'-'\n call inspect_joint73(c,s,ready,start_generation,clock,head1,theta1,temperature1,origin,exterior)\n if(.not.ready.or.start_generation/=int(step-1,int64))error stop 'actual trajectory generation'\n head0=head1;theta0=theta1;temperature0=temperature1\n properties(1)=clock;properties(3)=(clock+duration)-clock\n n_invalid=0;negative=0\n write(*,'(a,1x,i0)')'STEP_BEGIN74',step\n write(*,'(a,6(1x,es46.35e4))')'START_ORIGIN_EXTERIOR74',origin,exterior\n call export_joint73(c,s,before,status);if(status/=J66_OK)error stop 'initial full frame' "
+    },
+    {
+      "before": " if(trim(mode)=='hot')call save(trim(checkpoint),before)",
+      "after": " if(trim(mode)=='hot'.and.step==1)call save(trim(checkpoint),before)"
+    },
+    {
+      "before": "  inquire(file=trim(terminal_path),size=length)",
+      "after": "  write(header,'(a,i0,a)')'step',step,'-accepted.bin'\n  inquire(file=trim(terminal_path)//'/'//trim(header),size=length)"
+    },
+    {
+      "before": "  open(newunit=u,file=trim(terminal_path),status='old',access='stream',form='unformatted',action='read');read(u)checked;close(u)",
+      "after": "  open(newunit=u,file=trim(terminal_path)//'/'//trim(header),status='old',access='stream',form='unformatted',action='read');read(u)checked;close(u)"
+    },
+    {
+      "before": " if(.not.ready.or.generation/=1)error stop 'accepted state'",
+      "after": " if(.not.ready.or.generation/=start_generation+1)error stop 'accepted state'"
+    },
+    {
+      "before": " write(*,'(a)')'ORIGINAL_PROFILE73_ACTUAL_REFERENCE_MATERIAL_V1'",
+      "after": " write(*,'(a)')'MULTISTEP74_ACTUAL_REFERENCE_MATERIAL_V1'"
+    },
+    {
+      "before": " write(*,'(a,1x,a)')'COMPLETE_PRISTINE_COLD_OR_POST_REFUSAL_DIRECT_RETRY_STALE_AND_NATIVE_FRAME',trim(mode)",
+      "after": " write(*,'(a,1x,a)')'COMPLETE_PRISTINE_COLD_OR_POST_REFUSAL_DIRECT_RETRY_STALE_AND_NATIVE_FRAME',trim(mode)\n write(*,'(a,6(1x,es46.35e4))')'END_ORIGIN_EXTERIOR74',origin,exterior\n write(*,'(a,1x,i0)')'STEP_END74',step\n enddo "
+    },
+    {
+      "before": " allocate(ports%drainage_cm_day(1,N));ports%drainage_cm_day(1,:)=sink",
+      "after": " if(allocated(ports%drainage_cm_day))deallocate(ports%drainage_cm_day)\n allocate(ports%drainage_cm_day(1,N));ports%drainage_cm_day(1,:)=sink"
+    },
+    {
+      "before": "  integer::unit\n  open(newunit=unit,file=path,",
+      "after": "  integer::unit\n  character(2048)::destination\n  destination=path\n  if(index(path,'/')==0.and.index(path,achar(92))==0.and.index(path,':')==0)destination=trim(step_prefix)//path\n  open(newunit=unit,file=trim(destination),"
+    },
+    {
+      "before": "three original negative-control selection guards",
+      "after": "controls selected only at nonzero generation step2"
+    }
+  ],
+  "production_source_modified": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

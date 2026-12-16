@@ -1,0 +1,10 @@
+{
+  "schema": "E52_REBIND_PREFLIGHT_REFUSAL_V1",
+  "reason": "Unchanged other meteorological rows already contained 1000.0; the guard incorrectly required exactly two occurrences in the whole file.",
+  "actual_actor": "60dacd6614499251c80851adfb32033be9ff66ac",
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "output_created": false,
+  "correction": "Require exactly two original integer fields, exact full-file replacement, and precisely two added real spellings; preserve existing real fields.",
+  "physics_changed": false
+}

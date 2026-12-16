@@ -1,0 +1,62 @@
+{
+  "stage": "ACTUAL88_CODE_C_GENUINE_S_M_AND_ORIGINAL_SOURCE_HTTP_CUSTODY",
+  "actual_code_actors": {
+    "P": "3290bedb0d90ef961809f564623807ab9eb84444",
+    "C": "d35bf1da44bfed077d6db6c84e22801994c0077c",
+    "S": "4502a2582cf2e097f1a95fd2f91eda5ca99706a2",
+    "M": "5383ab4bf08fdd839f006d11935e672d08a3a728",
+    "actual_tree": "2419a64f9c3ddabc8fadd8a0e5fc23c8a277f219",
+    "PR": 2054,
+    "hard_guard_observed_tool_chunk": "e390fc"
+  },
+  "code_admission_custody": {
+    "data": "8af2fe4c8dbd003118485f93c81ddc639635db7f",
+    "ref": "refs/heads/codex/nomacro-science88-code-admission-data",
+    "path": "integration/nomacro-science88/AUDIT/SCIENCE88_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 739655,
+    "sha256": "b01b165a37c207316eea53d7eb25a5dca3f0ba5da847538439aa46dce311fc92",
+    "logical_files": 206,
+    "actual_code_M": "5383ab4bf08fdd839f006d11935e672d08a3a728",
+    "actual_C": "d35bf1da44bfed077d6db6c84e22801994c0077c",
+    "actual_S": "4502a2582cf2e097f1a95fd2f91eda5ca99706a2",
+    "hard_guard_observed_tool_chunk": "e390fc",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "source_HTTP_custody": {
+    "PR": {
+      "data": "0b94e8bf31d86180acfe89b808a4443ec077547f",
+      "ref": "refs/heads/codex/nomacro-science88-pr-source-http-data",
+      "path": "integration/nomacro-science88/AUDIT/SCIENCE88_PR_SOURCE_HTTP_V1.zip",
+      "bytes": 231977,
+      "sha256": "f67296cdcec1239a2f8a1f4a804a9e5f2bd0bc18176e8df996a81882ddd0e40a",
+      "all_original_HTTP_and_actual_Git_bytes_read_back": true,
+      "expected_report_head": "4502a2582cf2e097f1a95fd2f91eda5ca99706a2",
+      "whole_SWAP_energy_qualified": false
+    },
+    "M": {
+      "data": "ed5df8d071c72fc16077cc46fe771fad9eb70d6a",
+      "ref": "refs/heads/codex/nomacro-science88-m-source-http-data",
+      "path": "integration/nomacro-science88/AUDIT/SCIENCE88_M_SOURCE_HTTP_V1.zip",
+      "bytes": 230836,
+      "sha256": "f2301514d1d551d2226c2f1c8d3f3813426c3d58a73ea9fc9aef7cf706db6b86",
+      "all_original_HTTP_and_actual_Git_bytes_read_back": true,
+      "expected_report_head": "5383ab4bf08fdd839f006d11935e672d08a3a728",
+      "whole_SWAP_energy_qualified": false
+    }
+  },
+  "PR_selected_terminal_success": 11,
+  "canonical_selected_terminal_success": 4,
+  "native_original_run": 49006852387,
+  "native_original_source": "9ea8eec95400ccb374709105cf60d38c219a02ca",
+  "native_selected_jobs_terminal_success": 4,
+  "native_original_HTTP_members": 440,
+  "full_native_diagnostic_image_pairs": 36,
+  "exact_native_diagnostic_image_pairs": 24,
+  "unequal_native_diagnostic_image_pairs": 12,
+  "native_actual_backend_calls": 16,
+  "native_physical_reader_controls_refused": 188,
+  "no_new_heat_periods": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

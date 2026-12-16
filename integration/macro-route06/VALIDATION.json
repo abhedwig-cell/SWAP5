@@ -1,0 +1,67 @@
+{
+  "scope": "DOCUMENT_AND_SOURCE_IDENTITY_ONLY",
+  "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "checked_head": "cd29ff4b9cd4258526257a81fd5c6f28030a9988",
+  "dirty": false,
+  "original_reader_fields": 42,
+  "coverage_rows": 24,
+  "source_units": 12,
+  "source_surface": "UNCHANGED_EXCEPT_DECLARED_DOCUMENTS_AND_SINGLE_NAV_ENTRY",
+  "document_controls": [
+    {
+      "control": "missing NKWT coverage",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "false executable route",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "unqualified wave2 promoted",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "historical solute misclassified",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "full project heat promoted",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "historical readiness promoted",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "sorptivity meaning omitted",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "control": "native budget increased",
+      "result": "REJECTED_AS_REQUIRED"
+    }
+  ],
+  "native_calls": 0,
+  "compiler_calls": 0,
+  "scientific_qualification": "NOT_SELECTED_IMPACT",
+  "public_route_implemented": false,
+  "result": "PASS",
+  "documentation_checks": {
+    "docs-source.log": {
+      "sha256": "f1d4798e9e81b657a787f8dbb15d82f6b4f248d4827fce9ba9ccbeb9d424bf0e",
+      "bytes": 37,
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "mkdocs.log": {
+      "sha256": "38e4b97c38014baf4ac6e5c931a7f21b9ea0c2277ec002f89057761a1590edf0",
+      "bytes": 80031,
+      "exit_code": 0,
+      "result": "PASS",
+      "duration_seconds": 44.66
+    },
+    "source_page_git_blob": "3d66ecaebf8c95b10d851353967fe9f121f85dfe",
+    "initial_failures": "Sparse test-bank locator omissions restored; initial four external-to-docs links corrected to explicit repository URLs. Final checks passed without suppressing warnings or altering tools."
+  },
+  "qualification_limit": "Document/source consistency only; no native, compiler, O0/O2, public route or physical application qualification."
+}

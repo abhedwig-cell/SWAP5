@@ -1,0 +1,12 @@
+"""One original default Andelst day after the exact optional launcher insertion."""
+import argparse,hashlib,importlib.util,io,json,os,subprocess,sys,zipfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--reuse-record',type=Path,required=True);p.add_argument('--opt',choices=('O0','O2'),required=True);a=p.parse_args();a.output.mkdir();r=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),optimization=a.opt,commands=[],complete=False)
+def run(label,args):
+ q=subprocess.run([sys.executable,'-B',*map(str,args)],cwd=ROOT,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'});(a.output/(label+'.stdout')).write_bytes(q.stdout);(a.output/(label+'.stderr')).write_bytes(q.stderr);r['commands'].append(dict(label=label,argv=list(map(str,args)),returncode=q.returncode));(a.output/'RESULT.json').write_text(json.dumps(r,indent=2)+'\n');assert q.returncode==0,(label,q.stderr.decode(errors='replace')[-2000:])
+launcher=ROOT/'tools/solute/run_water.py';run('build',[launcher,'--macro-v5-water','--build-only','--input',ROOT/'reference/swap-4.3.1/projects/3.macroporeflow','--output',a.build,'--kernel-opt',a.opt,'--reuse-record',a.reuse_record]);run('default',[launcher,'--macro-v5-water','--build-bundle',a.build,'--output',a.output/'run','--days','1'])
+spec=importlib.util.spec_from_file_location('original_data',ROOT/'tests/macro_release06/data.py');raw=importlib.util.module_from_spec(spec);spec.loader.exec_module(raw);e=raw.Evidence()
+if os.name=='nt':old=lambda name:e.read('evidence/'+a.opt+'-initial006/'+name)
+else:
+ z=zipfile.ZipFile(io.BytesIO(e.read('evidence/ubuntu481-'+a.opt+'/artifact.zip')));old=lambda name:z.read('macro-release06-evidence/public-run/'+name)
+body=(a.output/'run/day-0001/native.bin').read_bytes();assert body==old('day-0001/native.bin');assert(a.output/'run/daily.csv').read_bytes().splitlines()==old('daily.csv').splitlines()[:2];result=json.loads((a.output/'run/RESULT.json').read_text());assert result['accepted_day']==1 and all(c['returncode']==0 and not c['censored']and c['seconds']<=c['limit_seconds']==20 for c in result['day_routes']);r.update(complete=True,original_default_native_and_history_prefix_exact=True,original_data=raw.DATA,native_sha256=hashlib.sha256(body).hexdigest());(a.output/'RESULT.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

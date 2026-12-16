@@ -1,0 +1,112 @@
+{
+  "parent": "c573eeb38c8effa5f06585199de8146b2f1e1dc2",
+  "original_path": "tests/nomacro_science82/read_persistent82.py",
+  "original_sha256": "9f7406f7b56cd0dd6e08f2c0a3654021693a487773e7199e94d0bcf0c6a6b66d",
+  "replacements": [
+    {
+      "old": "from tests.nomacro_science82.build_persistent82 import scope,R",
+      "new": "from tests.nomacro_science83.build_pilot83 import scope,R"
+    },
+    {
+      "old": "0x5335464D454C3832",
+      "new": "0x5335464558483833"
+    },
+    {
+      "old": "assert sg[23]==1 and skin[0]==0 and skin[1]>0 and skin[2]<=0",
+      "new": "assert (sg[23]==1 and skin[0]==0 and skin[1]>0 and skin[2]<=0) or (sg[23]==0 and skin==[F(0)]*3)"
+    },
+    {
+      "old": "[F(0),F(10),F(-1),F(1)]",
+      "new": "[F(0),F(.05),F(-1),F(1)]"
+    },
+    {
+      "old": "LOCAL82_PERSISTENT_MELT_FEEDBACK_EXECUTED_INDEPENDENT_READ_PENDING",
+      "new": "LOCAL83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_PILOT_EXECUTED_INDEPENDENT_READ_PENDING"
+    },
+    {
+      "old": "b['actual_model_processes']==2 and b['committed_intervals']==4",
+      "new": "b['actual_model_processes']==1 and b['committed_intervals']==1"
+    },
+    {
+      "old": "directory/'phase_delivery82.exe'",
+      "new": "directory/'phase_exhaustion83.exe'"
+    },
+    {
+      "old": "assert set(hot)=={1,2,3}",
+      "new": "assert set(hot)=={1}"
+    },
+    {
+      "old": "assert initial_skin==[F(0),F(10),F(-1)]",
+      "new": "assert initial_skin==[F(0),F(.05),F(-1)]"
+    },
+    {
+      "old": "for mode,steps in [('hot',[1,2,3]),('cold2',[2])]:",
+      "new": "for mode,steps in [('hot',[1])]:"
+    },
+    {
+      "old": "assert row('ACTUAL_EVAPORATED_MASS',1)==[-face[0]] # inherited label; signed top mass, no evaporation selected",
+      "new": "assert row('ACTUAL_NATIVE_TOP_MASS',1)==[face[0]]\n    assert r['ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE']==['1']"
+    },
+    {
+      "old": "assert bt==[F(0)]*6",
+      "new": "assert bt[0]==row('SKIN_T',1)[0] and bt[0]>0 and bt[1:]==[F(0)]*5"
+    },
+    {
+      "old": "assert flux[0]==0 # genuine nonzero melt mass at actual zero-C donor",
+      "new": "assert flux[0]>EL # actual nonzero sensible enthalpy in the warm phase donor"
+    },
+    {
+      "old": "assert rates==[F(400),F(310)]",
+      "new": "assert rates==[F(260),F(310)]"
+    },
+    {
+      "old": "assert r['SURFACE_T_AVAILABLE']==['T']",
+      "new": "assert r['SURFACE_T_AVAILABLE']==['F']"
+    },
+    {
+      "old": "     assert ss[0]==0 and ss[1]>0 and ss[2]<=0",
+      "new": "     assert (sg[23]==1 and ss[0]==0 and ss[1]>0 and ss[2]<=0) or (sg[23]==0 and ss==[F(0)]*3)"
+    },
+    {
+      "old": "assert ss==binary64([f'{v:016x}' for v in sg[24:27]]) and sg[23]==1",
+      "new": "assert ss==binary64([f'{v:016x}' for v in sg[24:27]])"
+    },
+    {
+      "old": "assert skin1[2]==skin",
+      "new": "assert skin1==[F(0)]*3 and skin>0 # absent accepted stock temperature is not the warm interval donor"
+    },
+    {
+      "old": "assert heated[0]>0 and heated[1]>0 and heated[2]==0 and skin1==[F(0),heated[1],F(0)]",
+      "new": "assert heated[0]>0 and heated[1]==0 and heated[2]>0 and skin1==[F(0)]*3"
+    },
+    {
+      "old": "assert exports[0]==heated[0]==pf[0] and exports[1]==0 and exports[2]==sublimation and exports[3]==mixed[2]",
+      "new": "assert exports[0]==heated[0]==pf[0] and exports[1]==heated[2]==bt[0] and exports[1]>0 and exports[2]==sublimation and exports[3]==mixed[2]"
+    },
+    {
+      "old": "assert skin==0 and skin0[2]<=0",
+      "new": "assert skin==exports[1]>0 and skin0[2]<0"
+    },
+    {
+      "old": "limit('independent_stored_ice_snow_vapor_skin_energy',surface1_energy-surface0_energy-snow_enthalpy+vapor-atmosphere+contact,EL)",
+      "new": "limit('independent_stored_ice_snow_vapor_skin_energy',surface1_energy-surface0_energy-snow_enthalpy+vapor+exports[0]*h(0,exports[1])-atmosphere+contact,EL)\n    limit('actual_internal_warm_melt_enthalpy_binding',exports[0]*h(0,exports[1])-flux[0],EL/1024)\n    assert abs(surface1_energy-surface0_energy-snow_enthalpy+vapor-atmosphere+contact)>EL"
+    },
+    {
+      "old": "dict(committed_intervals=4,local_cells=8,cold_native_image_pairs=2,actual_one_Newton_water_refusals=1,actual_outer_heat_refusals=1,actual_active_gas_donor_refusals=0,exact_direct_retry_images=1,stale_refusals=4,forged_refusals=12)",
+      "new": "dict(committed_intervals=1,local_cells=2,cold_native_image_pairs=0,actual_one_Newton_water_refusals=0,actual_outer_heat_refusals=0,actual_active_gas_donor_refusals=0,exact_direct_retry_images=0,stale_refusals=1,forged_refusals=3)"
+    },
+    {
+      "old": "BOUNDED82_PERSISTENT_MELT_DELIVERY_INDEPENDENT_LOCAL_GLOBAL_COLD_AND_REFUSAL_RETRY_READ_PASS",
+      "new": "BOUNDED83_ONE_INTERVAL_ACTUAL_ICE_EXHAUSTION_WARM_MELT_LOCAL_GLOBAL_READ_PASS"
+    },
+    {
+      "old": "bounded_own_accepted_state_refusal_retry_and_cold_qualified=True",
+      "new": "persistent_rollback_and_cold_qualified=False"
+    },
+    {
+      "old": "skin_temperature_C=float(skin),global_exterior_J_m2=float(exterior)",
+      "new": "skin_temperature_C=float(skin),actual_warm_melt_kg_m2=float(exports[0]),actual_warm_melt_donor_C=float(exports[1]),actual_internal_warm_melt_enthalpy_J_m2=float(flux[0]),accepted_surface_temperature_available=False,global_exterior_J_m2=float(exterior)"
+    }
+  ],
+  "new_sha256": "b40ba90ad65dbcccba2f7071900a4761d8dd6612946722ad6ecbd639cca6f689"
+}

@@ -1,0 +1,97 @@
+{
+  "source": "814cd0a1411fe803e672233a8e97b01da8e9b055",
+  "protocol_commit": "c0ee93cb3e",
+  "scope": "CORRECTED_RESEARCH_REFERENCE_NOT_PRODUCTION",
+  "cases": [
+    {
+      "label": "grass-g1-O0",
+      "status": "RETAINED_ACTUAL_EXECUTION_INDEPENDENTLY_MATCHES_EXISTING_REVISION_OFFSET_CONTRACT",
+      "actual_evidence_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\audit-response-spatial01\\block-F-v1\\grass-g1-O0",
+      "original_controller_status": "FAILED_OR_CENSORED_NOT_PROMOTED",
+      "original_controller_failure_retained": true,
+      "actual_source": "24b766238125e0150f2c1a61ea9afc6a47eb2bcc",
+      "original_result_sha256": "dac672a92f1a98baf901d440c7f8073f39f7dcd85af58a60ca90a8c655ebd8af",
+      "checkpoint_sha256": "712739c30dbf94df3d1f237430560ef7b02c34a0b80d5547765b6f3db864bc57",
+      "exact_original_process_revision": 31,
+      "exact_fresh_process_revision": 1,
+      "physical_fields_exact": true,
+      "new_model_executions": 0
+    },
+    {
+      "label": "grass-g2-O0",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\research\\nomacro-audit-response-spatial01\\execute_corrected_coupling_F.py",
+        "--child",
+        "grass-g2-O0"
+      ],
+      "status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "returncode": 0,
+      "seconds": 10.17966780019924,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "grass-g4-O0",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\research\\nomacro-audit-response-spatial01\\execute_corrected_coupling_F.py",
+        "--child",
+        "grass-g4-O0"
+      ],
+      "status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "returncode": 0,
+      "seconds": 11.237242700066417,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "grass-g1-O2",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\research\\nomacro-audit-response-spatial01\\execute_corrected_coupling_F.py",
+        "--child",
+        "grass-g1-O2"
+      ],
+      "status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "returncode": 0,
+      "seconds": 15.635604999959469,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "grass-g2-O2",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\research\\nomacro-audit-response-spatial01\\execute_corrected_coupling_F.py",
+        "--child",
+        "grass-g2-O2"
+      ],
+      "status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "returncode": 0,
+      "seconds": 16.06588969985023,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "grass-g4-O2",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\research\\nomacro-audit-response-spatial01\\execute_corrected_coupling_F.py",
+        "--child",
+        "grass-g4-O2"
+      ],
+      "status": "CORRECTED_REFERENCE_31_DAYS_AND_FRESH_DAY31_EXACT",
+      "returncode": 0,
+      "seconds": 16.450438300147653,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "SIX_CORRECTED_REFERENCE_ONSET_AND_COLD_CONTINUATIONS_EXECUTED"
+}

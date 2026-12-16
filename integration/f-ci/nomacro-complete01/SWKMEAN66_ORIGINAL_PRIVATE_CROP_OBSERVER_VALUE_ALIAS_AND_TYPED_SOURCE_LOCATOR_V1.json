@@ -1,0 +1,16 @@
+{
+  "status": "ORIGINAL_PRIVATE_CROP_CONTROL_OBSERVER_ABORT_PRESERVED_SOURCE_TYPED_ACTUAL_STATE_LOCATOR_REQUIRED",
+  "original_observer_source": "3ce11df13d578fbaa3f4a7cc296837e7ba6e5a9e",
+  "actual_error": "Original value-only locator found two WRT and LAI values, after one genuine initialization and before any mutant consumer was run.",
+  "source_explanation": "Native swapoutput serializes13 potential WOFOST state records followed by13 actual state records. In the stress-inactive groundwater case potential and actual WRT/LAI coincide. A raw-value unique locator is invalid in that domain.",
+  "new_control_locator": "Verify actual generated swapoutput SHA and exact potential/actual field order, typed scalar/leaf-array record shapes, and read-only authoritative actual WRT/LAI. Change only the selected actual-state payload; preserve record markers, receipt and coherent hashes.",
+  "old_primary_or_public_periods_to_be_replayed": 0,
+  "unchanged_completed_controls_to_inherit": [
+    "0-public",
+    "0-temperature",
+    "0-footer"
+  ],
+  "original_controller_and_stderr_preserved": true,
+  "no_physical_source_or_BUILD_changes": true,
+  "canonical_admission": false
+}

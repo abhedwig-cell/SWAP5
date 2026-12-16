@@ -1,0 +1,163 @@
+{
+  "schema": "SCIENCE89_PROSPECTIVE_COLD_LIQUID_ROOT_TO_WARM_DRY_LEAF_CONTRACT_V1",
+  "stage": "PROSPECTIVE_CONTRACT_NOT_EXECUTED_NOT_QUALIFIED",
+  "domain": "Manufactured rigid frozen/mixed N2 soil and stored liquid skin from unchanged actual SCIENCE87, plus separately forced warm dry massless leaf. Root transport is instantaneous liquid-only, prescribed by the actual Reference root packet; no biological uptake feedback, root/plant biomass heat inventory, interception or leaf freezing is selected.",
+  "reference_temperature_C": 0,
+  "leaf_temperature_range_C": [
+    0,
+    50
+  ],
+  "root_liquid_donor_temperature_range_C": [
+    -20,
+    20
+  ],
+  "new_entry": "Separate isolated module/request with explicit donor-phase-known flags and distinct donor/leaf caloric ranges. Every existing19/20/24 body, type and entry remains literal. Do not bypass the old warm-domain refusal, clamp a donor or alter original/default B1.",
+  "actual_sources": {
+    "original_soil_model": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+    "actual_corrected_host_readonly": "69cb8290d14f19854e458eb278897e7e2add7948",
+    "soil_admitted_code": "fd4d8fb4eff4258c9755ff6811e74c4c5bcd3f2e",
+    "soil_admitted_metadata": "3290bedb0d90ef961809f564623807ab9eb84444"
+  },
+  "selected_data": "Only six already accepted hot intervals per profile: frozen and mixed, steps1/2/3. Bind actual raw ACTUAL_ROOT_SINK_MASS and actual T1/CALORIC_T1, actual accepted phase/state bytes and independent87 physical report. Retain all original provenance, native inventory job failures and separate corrected read-only roles. Local O0/O2 first; select only justified actual native Windows/Ubuntu O0/O2 algebraic leaf contexts. No soil/skin/heat period replay.",
+  "leaf_forcing": {
+    "absorbed_net_radiation_J_cm2_per_interval": 0.1,
+    "air_contact_J_cm2_K_per_interval": 0.01,
+    "air_temperature_C": 15,
+    "note": "Explicit new manufactured leaf forcing, separate from unchanged soil/skin forcing. Step-integrated quantities, no extra dt multiplication. Not historical field observations or a physical radiation-partition/feedback claim."
+  },
+  "units": "Leaf retains literal19 J/cm2 and liquid withdrawals in cm. Exact rational checks bind actual root kg/m2 to cm by division10 and energy J/cm2 to J/m2 by multiplication1e4. Preserve actual binary64 caloric constants4.18 and1.819 from19 and4180 from87, with unchanged primitive binding gates; no fitted conversion or residual transfer.",
+  "caloric_equation": "0 = Qleaf + Hair*(Tair-Tleaf) + 4.18*sum(root_cm_i*Tdonor_i) - Ecm*(2501+1.819*Tleaf). Ecm equals the actual root mass sum after explicit unit binding. Publish binary64 leaf T before reconstructing residual independently at real128 and100 decimal digits.",
+  "internal_ports": "Actual soil root liquid mass and its signed endpoint enthalpy leave soil once and enter leaf once. In the combined control volume remove that root exterior from the retained soil ledger and add the actual leaf atmosphere/radiation/vapor terms. Do not add root energy again as an external source. No missing face/flux/donor inferred from closure.",
+  "inventories": "Unchanged87 soil liquid/ice/dry-gas and skin inventories retain the same fixed origins and accepted native bytes. The explicitly massless leaf has zero persistent heat/water inventory. Leaf temperature is an algebraic value, not invented persistent heat storage. Maintain independent interval and fixed-origin cumulative combined energy and water checks.",
+  "gates": {
+    "energy_J_m2": 1e-05,
+    "mass_kg_m2": 1e-12,
+    "primitive_energy_subgate": "EL/1024",
+    "mass_binding_subgate": "ML/16",
+    "physical_limits_unchanged": true
+  },
+  "controls": "Unknown/non-liquid phase, missing donors, NaN, wrong shape, donor or leaf range violation, mismatched root withdrawal/transpiration/soil ownership, missing anchor, duplicate root transfer, unsigned/clamped negative donor, forged raw locator and incorrect units must be refused. Refusals publish no partial candidate and preserve request bytes; direct valid retry is exact. Old warm-only entry must still refuse genuine cold donors within its original domain, and old warm entries remain literal.",
+  "retention": "Commit exact contract/source/selection before any execution, register source/reproducible output and freeze producers. Preserve every original raw byte and failed/censored attempt once centrally; reader repairs never replay unchanged soil periods. Scientific source/input/evidence is not discarded as reproducible.",
+  "new_heat_periods": 0,
+  "production_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "whole_crop_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_rollback_qualified": false,
+  "runtime_robustness_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "SWTILL1_with_SWBOTB9_excluded_including_negative_tests": true,
+  "root_task_active": true,
+  "actual_baseline": "15091233db0c439476bfcd9b9be4ce573044a903",
+  "actual_prior_code_admission": "5383ab4bf08fdd839f006d11935e672d08a3a728",
+  "unchanged_evidence": {
+    "code88": {
+      "data": "8af2fe4c8dbd003118485f93c81ddc639635db7f",
+      "ref": "refs/heads/codex/nomacro-science88-code-admission-data",
+      "path": "integration/nomacro-science88/AUDIT/SCIENCE88_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 739655,
+      "sha256": "b01b165a37c207316eea53d7eb25a5dca3f0ba5da847538439aa46dce311fc92",
+      "logical_files": 206,
+      "actual_code_M": "5383ab4bf08fdd839f006d11935e672d08a3a728",
+      "actual_C": "d35bf1da44bfed077d6db6c84e22801994c0077c",
+      "actual_S": "4502a2582cf2e097f1a95fd2f91eda5ca99706a2",
+      "hard_guard_observed_tool_chunk": "e390fc",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "metadata88": {
+      "data": "aa3177e366b8f8ed5e3a8f9175552ee3734a51c4",
+      "ref": "refs/heads/codex/nomacro-science88-metadata-scope-data",
+      "path": "integration/nomacro-science88/AUDIT/SCIENCE88_METADATA_SCOPE_V1.zip",
+      "bytes": 92722,
+      "sha256": "5ad3931c6ee8d880be6f45abd451b6fda3cda8f8d611eb3b1748ff094a32ebe1",
+      "logical_files": 36,
+      "actual_metadata_M": "15091233db0c439476bfcd9b9be4ce573044a903",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "local88": {
+      "data": "b3326ee0001cf974bc662b62fd26f4ef5b4b636a",
+      "ref": "refs/heads/codex/nomacro-science88-local-root-point-workspace-data",
+      "path": "integration/nomacro-science88/RAW/SCIENCE88_LOCAL_ROOT_DYNAMIC_POINT_SAME_WORKSPACE_RECONSTRUCTION_V1.zip",
+      "bytes": 778695,
+      "sha256": "173115315127c2c49eb470e73c7df6fa7902f86e28f9255c60de4de9aeb05d3b",
+      "logical_files": 328,
+      "actual_producer": "6bc5eaba82ae4febb322d4aae5996a5b322322a2",
+      "actual_current_reader": "20e183acb8de53cd94d7feb53321bd822ec92a18",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "native88": {
+      "data": "759bb2e1f7ee3f9cb960e8d671555e5a81f27f1a",
+      "ref": "refs/heads/codex/nomacro-science88-native-four-data",
+      "path": "integration/nomacro-science88/RAW/SCIENCE88_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_ROOT_WORKSPACE_READ_V1.zip",
+      "bytes": 6216541,
+      "sha256": "ed1aacecd6a6f1b982d72ebb91eeb3f8908c7d27478e04b3c6376a9cc242c744",
+      "logical_files": 90,
+      "actual_producer": "9ea8eec95400ccb374709105cf60d38c219a02ca",
+      "actual_independent_reader": "9ea8eec95400ccb374709105cf60d38c219a02ca",
+      "original_HTTP_members": 440,
+      "full_diagnostic_image_pair_comparisons": 36,
+      "exact_diagnostic_image_pair_comparisons": 24,
+      "all_actual_Git_and_original_nested_member_bytes_read_back": true,
+      "whole_SWAP_energy_qualified": false
+    },
+    "local87": {
+      "data": "aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c",
+      "ref": "refs/heads/codex/nomacro-science87-local-persistent-root-point-data",
+      "path": "integration/nomacro-science87/RAW/SCIENCE87_LOCAL_PERSISTENT_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_CHAINED_COLD_AND_REAL_REFUSAL_RETRY_V1.zip",
+      "bytes": 2469335,
+      "sha256": "4ac7741c18c35cbac11260f20b9eda188641ade100b49c0fbc9bd565fd090dc8",
+      "logical_files": 430,
+      "actual_producer": "224a1cb41eb62609701825f3498cd1a81f850871",
+      "actual_first_reader": "ec6422b5fe155422bd5331dd2ca8922733b83293",
+      "actual_current_reader": "ea2e4dcc3454e1e6ef8b4a04f44643a11c3bba5a",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "native87": {
+      "data": "3c593d55e16e8b10432d32bad1dc24d09ca04890",
+      "ref": "refs/heads/codex/nomacro-science87-native-four-qualified-data",
+      "path": "integration/nomacro-science87/RAW/SCIENCE87_FOUR_ORIGINAL_NATIVE_MODELS_AND_CORRECTED_READ_ONLY_HOST_QUALIFICATION_V1.zip",
+      "bytes": 175928,
+      "sha256": "106a64406295d2b3a30dbd4c7b1019b5501d1039c24d355fa92506a288249b7c",
+      "logical_files": 155,
+      "actual_original_model_source": "7c66ccd7c478dd05b52efdec02e3c267051b7370",
+      "actual_corrected_readonly_source": "69cb8290d14f19854e458eb278897e7e2add7948",
+      "original_native_jobs_remain_failure": true,
+      "corrected_host_readonly_jobs_terminal_success": 4,
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_nested_member_bytes_read_back": true
+    },
+    "code87": {
+      "data": "21be290c80f8869bf39c882a5c5e082a4f8ffd17",
+      "ref": "refs/heads/codex/nomacro-science87-code-admission-data",
+      "path": "integration/nomacro-science87/AUDIT/SCIENCE87_CODE_ADMISSION_RAW_V1.zip",
+      "bytes": 638429,
+      "sha256": "def4af32024be173042574adc3548ba55d3070ec15c311d2168e406d5a9fe585",
+      "logical_files": 257,
+      "actual_code_M": "fd4d8fb4eff4258c9755ff6811e74c4c5bcd3f2e",
+      "actual_C": "02685ad602d529ff6f47e854f1babd9f816b685c",
+      "actual_S": "8fe94172df89cfb2fbd81fa7779549b3bfc67ca1",
+      "hard_guard_observed_tool_chunk": "a10942",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    },
+    "metadata87": {
+      "data": "9a55299da50bf1748230d92ff87c77a3d7cdf19e",
+      "ref": "refs/heads/codex/nomacro-science87-metadata-scope-data",
+      "path": "integration/nomacro-science87/AUDIT/SCIENCE87_METADATA_SCOPE_V1.zip",
+      "bytes": 90687,
+      "sha256": "e0e29699c3156b039938b0d7f5b2c379ce657ea63011e8cd93f5fa5fcee47c17",
+      "logical_files": 35,
+      "actual_metadata_M": "3290bedb0d90ef961809f564623807ab9eb84444",
+      "whole_SWAP_energy_qualified": false,
+      "all_actual_Git_and_original_member_bytes_read_back": true
+    }
+  },
+  "warm_preservation": "The new entry validates its explicit phase and separate donor bounds first. For donors already inside the unchanged warm leaf interval, delegate to literal trial_dry_canopy19, requiring complete result bytes equal the direct old warm call. Cold donors use a separately declared scalar branch with the same signed reference and radiation/air/vapor equation; no legacy call with clamped/rewritten donors.",
+  "source_control": "All prior source/input/owner bytes retained; select one new isolated src/process module and bounded test/contract paths plus later explicit admission dispatch. Default application compile closure remains literal. Do not execute old sealed source/science owners at a changed HEAD; pure immutable data/parsers are reusable with fixed source and retained locators.",
+  "combined_independent_reader": "Reconstruct every selected retained soil/skin caloric cell, actual phase/root/surface ports, fixed origins and real exterior from raw original87 bits using unchanged published equations and100-digit phase checks. Independently solve the new leaf equation from raw signed donors, then form interval and fixed-origin soil+skin+leaf inventories and exterior. Root liquid mass/enthalpy is internal and cancels once. A qualified soil report is an immutable authority, not a substitute for missing new leaf inputs or an inferred boundary flux.",
+  "leaf_call_selection": "Six hot intervals per retained profile, frozen/mixed steps1/2/3. First local O0/O2 using matching retained local87 packets. Native Windows/Ubuntu O0/O2 only after local reader/control proof, each using its matching original87 packet. These are new leaf algebraic calls, with exactly0 new soil/skin/heat periods."
+}

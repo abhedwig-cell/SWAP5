@@ -1,0 +1,11 @@
+{
+  "original_failed_reader": "8bb68a67b5cd472deca078abb95a03f9be19fb84",
+  "actual_producer": "aaab629db070ff424302f84eed0c85f536205faf",
+  "original_error": "AssertionError: MELT_ITERATION_1",
+  "stage": "STRICT_PARSER_REFUSAL_BEFORE_PHYSICAL_READ",
+  "original_stderr_sha256": "ded3559269d23ad397b5f7d9245e6cfb3e4f760ee4607f51ca5d043d89aee4e4",
+  "correction": "Keep literal raw stdout and model outputs; bind exact direct-retry trace to distinct ACTUAL_RETRY keys, refusing changed/additional/out-of-context duplicates.",
+  "source_physical_operator_changes": 0,
+  "model_reruns": 0,
+  "original_reader_failure_still_failure": true
+}

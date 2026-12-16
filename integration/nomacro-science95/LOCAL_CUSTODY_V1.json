@@ -1,0 +1,32 @@
+{
+  "data": "2280586f59c59d03aa9c021cc74974d53853afa0",
+  "ref": "refs/heads/codex/nomacro-science95-local-water-heat-data",
+  "path": "integration/nomacro-science95/RAW/SCIENCE95_LOCAL_ORIGINAL_WATER_HEAT_DISCRIMINATOR_V1.zip",
+  "bytes": 8682368,
+  "sha256": "abbc07079b979f895fbd989422327c6354f9794cbfc267db58bb3fd22fec0a70",
+  "logical_files": 2138,
+  "counts": {
+    "actual_compiles": 434,
+    "actual_links": 4,
+    "actual_archive_calls": 2,
+    "actual_model_processes": 15,
+    "successful_model_processes": 12,
+    "failed_original_attempts": 3,
+    "actual_successful_original_project_days": 24,
+    "successful_thermal_callbacks": 684,
+    "additional_failed_annual_output_thermal_callbacks": 57,
+    "known_original_thermal_callbacks": 741,
+    "detailed_thermal_frames_read": 342,
+    "actual_cells_per_frame": 34,
+    "conduction_equation_pass_frames": 342,
+    "original_strict_inventory_energy_failure_frames": 244,
+    "robust_gradient_inventory_negative_frames": 228,
+    "uniform_water_error_bound_control_frames": 114,
+    "uniform_strict_inventory_failure_frames_included": 16,
+    "physical_reader_controls_refused": 16,
+    "exact_local_optimization_trace_pairs": 3
+  },
+  "native_four_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "all_actual_Git_and_original_member_bytes_read_back": true
+}

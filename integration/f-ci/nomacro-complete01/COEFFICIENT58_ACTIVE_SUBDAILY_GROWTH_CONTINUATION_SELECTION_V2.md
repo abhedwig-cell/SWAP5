@@ -1,0 +1,5 @@
+# Calendar58 targeted growth continuation V2, selected before execution
+
+A: unchanged original grass SWTSUM1 rule, positive-air-temperature sum200, identical input and compiled native objects. Read-only original-source/weather diagnosis predicts threshold day40; day35 sum172.9 explains absent growth. Preserve V1 failed growth claim and all27 accepted days.
+B: continue from real day35 checkpoint, only days36..45, exact original source25d7e04b445b51d55cef83d3f208307432c5941d and BUILD. No compiler, input mutation or replay1..35. Calendar NPRINTDAY4, active WOFOST uptake, temperature and AGE shared-state feedback require new evidence. Require growth beyond initialized700. Exact full-native/user-output cold windows enclose first real growth and peak uptake, bounded35..45.
+C: same representative closed AGE subdaily composition; no all-stress or PDE claim. Water daily and every-prefix1e-10 over all45 observations. AGE original own scaled policy unchanged. No tillage9 selection. Independent native-law reader separate. Original-controller and new-controller source identities retained literally. No canonical admission claim.

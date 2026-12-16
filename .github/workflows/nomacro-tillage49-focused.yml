@@ -1,0 +1,34 @@
+name: Original nonmacro tillage49 focused depth semantics and current native public seams
+on:
+  push:
+    branches: [codex/nomacro-tillage49-portable]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Fresh original provider and selected three-day native public seams
+        run: python -B tests/nomacro_drainage/active_tillage49_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/tillage49"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-tillage49-focused-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/tillage49

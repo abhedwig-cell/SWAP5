@@ -1,0 +1,43 @@
+{
+  "status": "ACTUAL_OPEN_PHASE_WARM_SOIL_COLD_NATIVE_AND_POST_SOIL_COMPOUND_REFUSAL_LOCAL_PASS",
+  "actual_reader_source": "5c1e953410dead594abb3b92526652c3a967cc79",
+  "actual_build_source": "665119065d1417025cee2a2f7f4b27d277a72028",
+  "new_primary_days": 2,
+  "primary_steps": 820,
+  "cold_cut_steps": {
+    "1": 313
+  },
+  "maximum_cell_J_cm2": "2.423438743796599976199488287778557488415113097829517081192090162517373660046926070815248027129E-13",
+  "maximum_full_origin_prefix_J_cm2": "9.119888628681880840973833794459153406877963362687562545366768882969930464826657620426308E-11",
+  "complete_result_end_and_macro_bin_hot_cold_and_clean_worker_retry_exact": true,
+  "cold_ice_temperature_availability_restored": true,
+  "actual_post_soil_owned_accepted_bytes_unchanged": true,
+  "actual_post_soil_refusals": {
+    "2": {
+      "error": {
+        "type": "RuntimeError",
+        "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1"
+      },
+      "actual_completed_thermal_steps": 313,
+      "owned_accepted_bytes_unchanged": true,
+      "accepted_bytes_sha256": "00fac1b71800964c33b623373e087da8ea64d01b82f6d3e6e750b27be3bf8bda",
+      "stderr_sha256": "8a7061900922a8d0ac4240e160300c937d65f1e565a87d5a8a79e0a31ff76dd1",
+      "new_public_native_opened": false
+    }
+  },
+  "pending_native_refusal": {
+    "error": {
+      "type": "RuntimeError",
+      "message": "Missing {'HYBRID_DAY_RETURN'}, process exited with 1"
+    },
+    "new_public_native_opened": false,
+    "actual_thermal_steps": 0
+  },
+  "universal_private_water_crop_rollback_qualified": false,
+  "portable_science_qualified": false,
+  "canonical_admitted": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "old_qualified_periods_repeated": 0,
+  "excluded_pair_actual_selections": 0
+}

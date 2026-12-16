@@ -1,0 +1,60 @@
+name: NOMACRO SCIENCE89 cold liquid root warm dry leaf complete energy
+on:
+  push:
+    branches: [codex/nomacro-science89-cold-root-warm-leaf]
+    paths: [tests/nomacro_science89/SELECT_NATIVE89.json]
+permissions:
+  contents: read
+concurrency:
+  group: science89-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  cold-root-warm-leaf:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science89.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science87/
+            /tests/nomacro_science89/
+            /integration/nomacro-science89/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Immutable accepted prior science and exact original root packets
+        run: git fetch --no-tags --filter=blob:none origin 15091233db0c439476bfcd9b9be4ce573044a903 798b51861010ede9ae25d8bab95299cccdbfdac0 8ebf90b0614bcb7e389e51774e17d2ac53570b93 b3326ee0001cf974bc662b62fd26f4ef5b4b636a aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c 3c593d55e16e8b10432d32bad1dc24d09ca04890
+      - name: Fresh current-host leaf-only compilation and actual algebraic trials
+        run: python -B -m tests.nomacro_science89.native_build89 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science89"
+      - name: Independent every soil cell phase skin leaf and full origin exterior energy
+        run: python -B -m tests.nomacro_science89.read_leaf89 --directory "${{ runner.temp }}/science89" --output "${{ runner.temp }}/science89/PRODUCER_INDEPENDENT_READ89.json"
+      - name: Thirty four coherent caloric and internal root port corruptions without models
+        run: python -B -m tests.nomacro_science89.control_leaf89 --directory "${{ runner.temp }}/science89" --output "${{ runner.temp }}/science89/PRODUCER_READER_CONTROLS89.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE89-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science89
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

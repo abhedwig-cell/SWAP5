@@ -1,0 +1,43 @@
+{
+  "status": "INDEPENDENT_LOCAL_O0_O2_118_PRIVATE_STATE_ATOMIC_REFUSAL_EXACT_COLD_AND_DECLARED_SENSIBLE_ENERGY_PASS",
+  "actual_reader_source": "0ef6bf9de97e086e46efdc7673eb9d0aabd64549",
+  "actual_producers": {
+    "O0": "636d5be0531c82216ad218e9825256fef4095cf8",
+    "O2": "636d5be0531c82216ad218e9825256fef4095cf8"
+  },
+  "local_counts": {
+    "positive_trials": 30,
+    "refused_trials": 22,
+    "accepted_commits": 28,
+    "refused_commits": 14,
+    "directed_cold_refusals": 30,
+    "directed_cold_accepted": 6,
+    "thermal_prefixes": 16
+  },
+  "source_compatibility": {
+    "status": "EXACT118_CRC_ONLY_SOURCE_INVERSE_ORIGINAL_O0_ALL_BYTES_AND_ORIGINAL_O2_PHYSICAL_FIELDS_PRESERVED",
+    "actual_reader_source": "f2e4366b5d81446efbcfaa4b2f6f694f4c390807",
+    "original_source": "8ff358bf286f638b56541dbfa4efdfac81dc28fa",
+    "original_failure_custody": {
+      "data": "74520c4ce12f97d7a8064bf91653223df88adeaf",
+      "path": "integration/nomacro-science118/RAW/SCIENCE118_ORIGINAL_PRE_FIX_INTEGRITY_FAILURE_AND_CAUSAL_DIAGNOSTIC_RAW_V1.zip",
+      "bytes": 284998,
+      "sha256": "9d42a4f3fdeab106e0b9be7eade354c7129e5cedec77f5853271f2d2b4697bf4"
+    },
+    "all256_table_entries_independently_match_original_polynomial": true,
+    "only_new_CRC_function_and_immutable_table_changed": true,
+    "original_O0_files_exact": 256,
+    "original_O2_physical_state_bodies_exact": 100,
+    "original_O2_other_files_exact": 60,
+    "original_O2_corrupt_integrity_role_preserved_unqualified": true,
+    "original_default_B1_or_admitted117_changed": false,
+    "compiler_flags_or_physical_equations_or_energy_limits_changed": false,
+    "original_failure_source_admitted": false,
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "whole_SWAP_energy_qualified": false
+  },
+  "application_native_publication_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "root_task_active": true
+}

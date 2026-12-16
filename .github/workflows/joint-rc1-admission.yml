@@ -1,0 +1,285 @@
+name: Joint RC1 actual composed-source admission
+on:
+  pull_request:
+    paths:
+      - 'tests/release_consolidation01/**'
+      - 'app/hybrid_water/source_identity.py'
+      - '.github/workflows/joint-rc1-admission.yml'
+      - '.github/workflows/fci-canonical.yml'
+      - 'tests/nomacro_drainage/frost_publication_scope.py'
+  push:
+    branches: [codex/release-consolidation01, integration/f-ci-canonical]
+    paths:
+      - 'tests/release_consolidation01/**'
+      - '.github/workflows/joint-rc1-admission.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: joint-rc1-admission-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/
+            /integration/release-consolidation01/
+            !/integration/release-consolidation01/raw/
+            /integration/nomacro-coverage01/*.json
+            /integration/f-ci/hupsel51-water-balance/WINDOWS.json
+            /integration/nomacro-science100/*.json
+            # ARCH-MOD01-BEGIN
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.csv
+            # ARCH-MOD01-END
+            /integration/nomacro-science124/*.json
+            /integration/nomacro-release-current123/
+            /integration/nomacro-science122/*.json
+            /integration/nomacro-science121/*.json
+            /integration/nomacro-science120/*.json
+            /integration/nomacro-science119/*.json
+            /integration/nomacro-science118/*.json
+            /integration/nomacro-science117/*.json
+            /integration/nomacro-science116/*.json
+            /integration/nomacro-science115/*.json
+            /integration/nomacro-science113/*.json
+            /integration/nomacro-science112/*.json
+            /integration/nomacro-science111/*.json
+            /integration/nomacro-science110/*.json
+            /integration/nomacro-science109/*.json
+            /integration/nomacro-science108/*.json
+            /integration/nomacro-science107/*.json
+            /integration/nomacro-science106/*.json
+            /integration/nomacro-science105/*.json
+            /integration/nomacro-science104/*.json
+            /integration/nomacro-science103/*.json
+            /integration/nomacro-science102/*.json
+            /reference/soil-energy08/oracle.py
+            /integration/nomacro-science101/*.json
+            /integration/nomacro-science99/*.json
+            /integration/nomacro-science98/*.json
+            /integration/nomacro-science96/*.json
+            /integration/nomacro-science94/*.json
+            /integration/nomacro-science92/*.json
+            /integration/nomacro-science91/*.json
+            /integration/nomacro-science90/*.json
+            /integration/nomacro-science89/*.json
+            /integration/nomacro-science88/*.json
+            /integration/nomacro-science87/*.json
+            /integration/nomacro-science86/*.json
+            /integration/nomacro-science85/*.json
+            /integration/nomacro-science84/*.json
+            /integration/nomacro-science83/*.json
+            /integration/nomacro-science82/*.json
+            /integration/nomacro-science81/*.json
+            /integration/nomacro-science80/*.json
+            /integration/nomacro-science79/*.json
+            /integration/nomacro-science78/*.json
+            /integration/nomacro-science77/*.json
+            /integration/nomacro-science76/*.json
+            /integration/nomacro-science75/*.json
+            /integration/nomacro-science74/*.json
+            /integration/nomacro-science73/*.json
+            /integration/nomacro-science72/*.json
+            /integration/nomacro-science70/*.json
+            /integration/nomacro-science69/*.json
+            /integration/nomacro-science68/*.json
+            /integration/nomacro-energy08/*.json
+            /integration/f-ci/nomacro-complete01/*.json
+            /integration/f-ci/nomacro-complete01/*D12*.txt
+            /integration/f-ci/nomacro-complete01/CANONICAL_LEGACY_FSI35_ORIGINAL_STUB_INTERFACE_V1.f90
+            /integration/audits/FCI93_NON_M1_COMPILE_DEPENDENCIES_20261011.json
+            !/reference/
+            !/testbank/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify actual current source and unchanged original scientific actors
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          out=Path(os.environ['RUNNER_TEMP'])/'rc1-admission';out.mkdir()
+          commands=[['tools/solute/test_release_source_identity.py'],['tests/release_consolidation01/test_source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/release_consolidation01/verify.py','--output',str(out/'RESULT.json')]]
+          # ARCH-MOD01-BEGIN
+          if Path('integration/architecture-modularity01/verify_scope.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['integration/architecture-modularity01/test_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['integration/architecture-modularity01/verify_scope.py','--output',str(out/'RESULT.json')]]
+              for index,args in enumerate(commands):
+                  q=subprocess.run([sys.executable,'-B',*args],capture_output=True)
+                  (out/(str(index)+'.stdout')).write_bytes(q.stdout);(out/(str(index)+'.stderr')).write_bytes(q.stderr)
+                  if q.returncode:print(q.stderr.decode(errors='replace'));raise SystemExit(q.returncode)
+              raise SystemExit(0)
+          # ARCH-MOD01-END
+          if Path('tests/nomacro_science124/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science124/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science124/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science122/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science122/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science122/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science121/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science121/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science121/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science120/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science120/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science120/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science119/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science119/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science119/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science118/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science118/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science118/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science117/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science117/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science117/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science116/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science116/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science116/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science115/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science115/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science115/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science113/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science113/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science113/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science112/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science112/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science112/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science111/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science111/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science111/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science110/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science110/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science110/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science109/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science109/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science109/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science108/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science108/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science108/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science107/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science107/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science107/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science106/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science106/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science106/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science105/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science105/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science105/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science104/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science104/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science104/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science103/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science103/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science103/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science102/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science102/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science102/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science101/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science101/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science101/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science99/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science99/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science99/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science98/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science98/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science98/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science96/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science96/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science96/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science94/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science94/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science94/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science92/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science92/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science92/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science91/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science91/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science91/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science90/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science90/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science90/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science89/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science89/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science89/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science88/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science88/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science88/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science87/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science87/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science87/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science86/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science86/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science86/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science85/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science85/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science85/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science84/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science84/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science84/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science83/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science83/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science83/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science82/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science82/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science82/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science81/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science81/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science81/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science80/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science80/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science80/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science79/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science79/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science79/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science78/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science78/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science78/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science77/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science77/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science77/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science76/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science76/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science76/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science75/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science75/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science75/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science74/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science74/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science74/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science73/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science73/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science73/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science72/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science72/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science72/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science70/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science70/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science70/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science69/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science69/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science69/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science68/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science68/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science68/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science67/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science67/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science67/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science66/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science66/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science66/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science65/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science65/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science65/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science64/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science64/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science64/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science63/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science63/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science63/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science62/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science62/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science62/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science61/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science61/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science61/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science60/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science60/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science60/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science59/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science59/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science59/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science58/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science58/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science58/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/macro_table12/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/macro_table12/source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/macro_table12/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science57/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science57/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science57/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science56/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science56/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science56/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science55/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science55/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science55/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/macro_phase11/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/macro_phase11/source.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/macro_phase11/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science54/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science54/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science54/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_science53/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science53/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science53/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy52/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy52/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy52/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy51/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy51/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy51/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy50/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy50/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy50/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy49/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy49/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy49/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy48/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy48/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy48/verify.py','--output',str(out/'RESULT.json')]]
+          elif Path('tests/nomacro_energy47/verify.py').is_file():
+              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_energy47/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_energy47/verify.py','--output',str(out/'RESULT.json')]]
+          for index,args in enumerate(commands):
+              q=subprocess.run([sys.executable,'-B',*args],capture_output=True)
+              (out/(str(index)+'.stdout')).write_bytes(q.stdout);(out/(str(index)+'.stderr')).write_bytes(q.stderr)
+              if q.returncode:print(q.stderr.decode(errors='replace'));raise SystemExit(q.returncode)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc1-current-source-${{ matrix.os }}
+          path: ${{ runner.temp }}/rc1-admission
+          retention-days: 30

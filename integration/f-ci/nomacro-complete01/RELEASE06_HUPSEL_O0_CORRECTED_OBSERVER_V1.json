@@ -1,0 +1,76 @@
+{
+  "status": "ORIGINAL_O0_HUPSEL_FULL1096_COLD_NATIVE_MONTHLY_OUTPUT_PUBLIC_TRANSACTIONS_PASS_CORRECT_OBSERVER",
+  "original_producer": "4c865b68cf64da26b1bcdd5675e9a0fe2aff07a3",
+  "actual_observer": "49c8cefe63ae40839dc1d91e3461c25285f41cb0",
+  "actual_BUILD_sha256": "eb039d6de51835211bc3bc44479d2565e85fd3d2c620eafad7c24cc9170d9f73",
+  "original_failure_role_preserved": true,
+  "full_periods_reexecuted": 0,
+  "compiler_executions": 0,
+  "actual_original_monthly_records": {
+    "result_output.csv": {
+      "exact": true,
+      "continuation_records": 36,
+      "kind": "original_ASCII"
+    }
+  },
+  "science": {
+    "water_daily_max_cm": "9.996955534E-11",
+    "water_prefix_max_cm": "2.667432399020000000000000000E-10",
+    "solute_daily_max_mg_cm2": "2.656039037E-13",
+    "prefix_bound_claimed": false,
+    "original_diagnostics": {
+      "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+      "files": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\kernel.stdout",
+          "sha256": "3235230fb76066d20e1dc7af9f9e1a6c401aabab332198e8fa8541dffe1b9af0"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\donor.stdout",
+          "sha256": "61181634c7b078b5da0751ca522cc83f0685466c76bda58277b3bb41443ec363"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\swap.log",
+          "sha256": "e797e6dcae573c4922a495684ca31f5cd086a60230e0d4aa2f94ef6ecd862605"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-full\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "unconverged_continuations": 0
+    }
+  },
+  "cold_science": {
+    "water_daily_max_cm": "9.996955534E-11",
+    "water_prefix_max_cm": "2.667222605020000000000000000E-10",
+    "solute_daily_max_mg_cm2": "2.656039037E-13",
+    "prefix_bound_claimed": false,
+    "original_diagnostics": {
+      "status": "ACTUAL_ORIGINAL_CONVERGENCE_DIAGNOSTICS_NO_FALLBACK",
+      "files": [
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-cold\\kernel.stdout",
+          "sha256": "0022978b726a2803f18c313a13377340a68486ac18d2922b150b40fcd6734a14"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-cold\\original\\donor.stdout",
+          "sha256": "7f26c5baab7647c8ed6e92cf9f282760262ff65a31dd39e14b1fbac417071161"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-cold\\original\\swap.log",
+          "sha256": "615a50965af41c64b47d7ae8cad115aca61f1cd7f19b9695555a6deb38f173cc"
+        },
+        {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-clean-matrix-Windows-O0-v1\\proof\\hupsel-cold\\original\\swap.wrn",
+          "sha256": "9c459b81e9e257af5dc14304bdd5e01546d54663f605d3f705370652cab6fc49"
+        }
+      ],
+      "unconverged_continuations": 0
+    }
+  },
+  "exact_complete_physical_and_native": true,
+  "public_discard_replay_recovery_exact": true,
+  "existing_source_canonical_admitted": false,
+  "general_release_qualified": false
+}

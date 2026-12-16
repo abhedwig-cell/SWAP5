@@ -1,0 +1,30 @@
+{
+  "role": "New independently executed native data reader, explicit actor/source/IO derivative of pure local data-verification function. Original local claims and actors retain their identities.",
+  "original_reader_source": "e2dc6220c52f01698c35ddd354912b3179329491",
+  "original_function": "read_variant",
+  "original_function_sha256": "81f157aee2fea1670f11c33c078da674888fe74a88cf4f88bd603cdef6594821",
+  "new_function": "read_native_variant",
+  "native_scientific_actor": "bc721bc4adc4bef70208f40f19e44bb08a5e9272",
+  "changes": [
+    {
+      "before": "def read_variant(directory,oldzip,mf):",
+      "after": "def read_native_variant(directory,oldzip,mf):"
+    },
+    {
+      "before": "    assert build['compiler_sha256']==producer['compiler_sha256']=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'",
+      "after": "    assert build['compiler_sha256']==producer['compiler_sha256']and build['compiler_sha256']in COMPILERS"
+    },
+    {
+      "before": "    for name,pin in build['source_sha256'].items():\n        path=Path(name);assert H(path.read_bytes())==pin\n        if path.is_relative_to(ROOT):\n            rel=path.relative_to(ROOT).as_posix();b=git('show',SCI+':'+rel)\n            assert pin in(H(b),H(b.replace(b'\\n',b'\\r\\n')))\n            assert git('show',INITIAL+':'+rel)==b,('Changed physical module',rel)\n",
+      "after": "    validate_native_sources(directory,build)\n"
+    },
+    {
+      "before": "    preserved=0;prefix=build['optimization']+'/'\n    for name,pin in mf['files'].items():\n        if name.startswith(prefix):\n            rel=name[len(prefix):]\n            if rel.endswith(('.bin','.txt'))and rel!='witness.txt'and not rel.endswith('/witness.txt'):\n                assert(directory/rel).read_bytes()==oldzip.read(pin['member']),rel\n                preserved+=1\n",
+      "after": "    preserved=compare_native_local_reference(directory,oldzip,mf,build['optimization'])\n"
+    }
+  ],
+  "inverse_derivation_exact": true,
+  "all_100_digit_physical_caloric_origin_root_and_within_host_refusal_cold_assertions_literal": true,
+  "old_closed_owner_executed": false,
+  "old_owner_HEAD_projected": false
+}

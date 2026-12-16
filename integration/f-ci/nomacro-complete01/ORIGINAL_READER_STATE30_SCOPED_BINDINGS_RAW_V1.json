@@ -1,0 +1,47 @@
+{
+  "status": "ORIGINAL293_LEXICALLY_SCOPED_LOCAL_DUMMY_AND_LOCAL_HOST_READER_SYMBOL_BINDINGS_RETAINED_VALID_REACHABILITY_STILL_OPEN",
+  "archive": "ORIGINAL_READER_STATE30_SCOPED_BINDINGS_RAW_V1.zip",
+  "bytes": 31103,
+  "sha256": "e20cad18e50215896a426d8befc6876f64168ba20a3521ea3145be392258ebfb",
+  "parts": [
+    {
+      "file": "ORIGINAL_READER_STATE30_SCOPED_BINDINGS_RAW_V1.zip",
+      "bytes": 31103,
+      "sha256": "e20cad18e50215896a426d8befc6876f64168ba20a3521ea3145be392258ebfb"
+    }
+  ],
+  "members": {
+    "original-source30-nested-reader-state-bindings-v1.py": {
+      "bytes": 6146,
+      "sha256": "db0a1d3f39aa68168410a2e2883823ba89d50d06c23962b00ce79ca9800ff925"
+    },
+    "original-source30-nested-reader-state-bindings-v2.py": {
+      "bytes": 6289,
+      "sha256": "cf76059603bb02a477fab3beece0a851eeb61e0b38e2f41c9bd3b0acbe6b4b83"
+    },
+    "original-source30-nested-reader-state-bindings-v3.py": {
+      "bytes": 7838,
+      "sha256": "342e94567b40df04ed143e653c58d8a9cb9c4961c639b90963314a7d49c61124"
+    },
+    "ORIGINAL_SOURCE_STATE30_NESTED_READER_STATE_BINDINGS_V2.json": {
+      "bytes": 171337,
+      "sha256": "4404ac3d19e5eb6fa33ecbc4f4830d88fdad86d8025b54d34784d41e3f396242"
+    },
+    "ORIGINAL_SOURCE_STATE30_NESTED_READER_STATE_BINDINGS_V3.json": {
+      "bytes": 171948,
+      "sha256": "8b097b3c3345ec043a6d6b876d1eff9a31080cceeaf9147ea78e6f61e8aa1321"
+    }
+  },
+  "actual_analysis_observer": "ec1e22e2f00e8f1f39a418b5f50c670fc2812330",
+  "prior_v1_failure": "Repeated compiler symbol kvapvariables in types namespace; stopped before result, no completeness claim",
+  "prior_v2_role": "292 symbol bindings and one explicitly unresolved HOST-ASSOC ownership; preserved unchanged",
+  "v3_role": "Original temperature_numeric local saved tsoiltb declaration line174 proves HOST-ASSOC flag alone does not mean inherited ancestor ownership",
+  "unique_local_or_host_symbols": 293,
+  "dummy_argument_actual_call_dataflow": "STILL_OPEN",
+  "valid_configuration_reachability": "STILL_OPEN",
+  "functional_completeness": "PARTIAL",
+  "global_family_counts": "UNKNOWN",
+  "global_gap_counts": "UNKNOWN",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

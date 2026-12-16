@@ -1,0 +1,20 @@
+{
+  "status": "SELECTED_BEFORE_FIRST_LOCAL_COMPILE_OR_PHYSICAL_EXECUTION",
+  "baseline": "bd4430d21d9cbb411c68ae9c4c892f8d8c69def4",
+  "selected": ["O0", "O2"],
+  "reason": "New staged surface/atmosphere plus literal59 physical model, with source-preserved31/33/39 parents and declared read-only E13/39 interfaces; original59 scientific evidence reused without model replay.",
+  "expected_compile_link_commands": 2,
+  "expected_component_processes": 4,
+  "expected_wall_seconds_per_variant_under": 90,
+  "fixed_mass_gate_kg_m2": "1e-12",
+  "fixed_energy_gate_J_m2": "1e-5",
+  "fixed_interface_gate_J_m2": "1e-5/64",
+  "additional_temperature_discriminator_C": "1e-10",
+  "numerical_targets_before_execution": "Use1e-5/1024 for outer interfaces and1e-5/16384 for bare scalar roots, stricter than physical gates, to resolve temperatures of low-capacity bare/cold-surface states.",
+  "actual_driver_control_scope": "Heated-empty genuine late soil and strict outer/inner refusals; separate bare late-soil/strict refusals in hot/cold; malformed coexistence and empty native frames; actual direct/retry counters serialized separately.",
+  "original_model_periods": 0,
+  "original_B1_default_change_selected": false,
+  "native_four_only_after_fresh_independent_local_read": true,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

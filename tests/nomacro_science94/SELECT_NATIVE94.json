@@ -1,0 +1,108 @@
+{
+  "schema": "SCIENCE94_ONE_SELECTED_FOUR_NATIVE_ORIGINAL_NEGATIVE_AND_UNCHANGED_CONSERVATIVE_COMPARISON_V1",
+  "baseline": "909abc7d6c17c81879e515c370cecd3eb2a07f15",
+  "qualified_parent": "3219ee987603605e62c1963132a214c255376f76",
+  "local_custody": {
+    "data": "fa03595a1123f086d19e7856c949c8b04c505fa9",
+    "ref": "refs/heads/codex/nomacro-science94-local-closed-data",
+    "path": "integration/nomacro-science94/RAW/SCIENCE94_LOCAL_CLOSED_ORIGINAL_NEGATIVES_AND_UNCHANGED_E08_FULL_ENERGY_V1.zip",
+    "bytes": 425770,
+    "sha256": "3185e9f3d3ad386d5854734a4df3f551b1e67591721c278da61f1dc4979b8b44",
+    "logical_files": 218,
+    "actual_original_model_producer": "d11cc1298e1dc827cdc09b6e2618dca89331186c",
+    "actual_E08_model_producer": "b9096bc66ea036b9ce4c178d8028e6b558a027a1",
+    "actual_retention_source": "61da34ca3766e954a9535fe90884b4aac1c22907",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "source_sha256": {
+    ".github/workflows/nomacro-science94.yml": "011b741fdf152ce22dcb257378917feb994f18b0823813abd871263c76ec8cd1",
+    "tests/nomacro_science94/CLOSED_COLUMN_PROSPECTIVE94_V1.json": "9f1fbb590bea9eeec4eff2fd385be13ee3c6cd37eff88fbac84e3fd301741494",
+    "tests/nomacro_science94/E08_COMPARISON_PROSPECTIVE94_V1.json": "951a025a9edcd041a07b32d9dcd1c223680fcc208c8d9e51e085bfd8b632e272",
+    "tests/nomacro_science94/ORIGINAL_E08_CHECKOUT_PREFLIGHT_REFUSAL94_V1.json": "1e5f877547377000108e499dd8278110a73e700c098e38ea39b8e4c13b74d383",
+    "tests/nomacro_science94/build_closed94.py": "d9fc1b6d542db81dce264eceea152cbf4650be374c69341ed85f8d3631a867f9",
+    "tests/nomacro_science94/build_e08_comparison94.py": "24e6e6aee830707a25103a78f55173f2ac282f50c081d73e51e1f30fc4cdb84f",
+    "tests/nomacro_science94/closed_column94.f90": "37ab2fa1bd6911ada6fb0b070dfcdd3e7e1916b319227c80ac9b1fc6219e67af",
+    "tests/nomacro_science94/compare_e08_closed94.f90": "10ede31e35b89007f4a1d53ca42ddbe6ad64cba733413223280c8b135a82b6c4",
+    "tests/nomacro_science94/control_e08_comparison94.py": "65697763e15f4122672d4b391bfad883f4dac7678cc2978eff82db3b11e2ef98",
+    "tests/nomacro_science94/native_build94.py": "d717ba54993477e488ffe54b438877cd4afd86665a604af35c2d3f969ae5e662",
+    "tests/nomacro_science94/native_control94.py": "3dde1928b66e16e45c4a0c8bebcfb104962c70e3c97b5f8bb7204a43a4080f6e",
+    "tests/nomacro_science94/native_read94.py": "a1fc3690450aed35342b3d5a15ed8012d8bbb725b8fecb3c865e5444abaf32b3",
+    "tests/nomacro_science94/native_scope94.py": "6a03a015809c640cb11047e5518a6d2d9c1105564b068bffd42ccac91db7a52b",
+    "tests/nomacro_science94/read_closed94.py": "e2d1f7c55cc994b5f5016fbecede4f6d9b77cdbe9d7235a4461a6f04610b3409",
+    "tests/nomacro_science94/read_e08_comparison94.py": "0056df5cfe67904b071d14a16a513fe20e6dfe1d7d955acd4e3a889e31f56bc4"
+  },
+  "native_unit_sha256": {
+    "original/arrays_selected.f90": "3e57ad503aee98f86384b41c5fe31facddfb9e11f61e4ce039f270864ffa72bd",
+    "original/variables.f90": "327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856",
+    "original/interface_atmosphere.f90": "4d902666dda8d9fe8fdc65e6751fb85b7948f68d7e3d9c78181a515a7e35124f",
+    "original/declarations.f90": "bdf3b752340e36fd527b0848060741f51a4a46c76476bb58ac3c95c3000e3f78",
+    "original/temperature.f90": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+    "original/tridag.f90": "87b9b1cd6de65e6ee1d7c1775cddff6093c12d4d0744ffcde70844f5f28c6e7a",
+    "original/afgen_2_literal.f90": "b64e548bcd62b3dffc04a4fa1284725ad788ea3f40c8ab46efcd8a606411f01f",
+    "original/panic_io_stubs.f90": "288682ca5ab477de138ef39d1bf976f6b81c732a3f8e6565dd2c06f1713244d9",
+    "original/driver94.f90": "37ab2fa1bd6911ada6fb0b070dfcdd3e7e1916b319227c80ac9b1fc6219e67af",
+    "e08/mod_linear_mixture_sensible_storage.f90": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
+    "e08/mod_reference_linear_solver.f90": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+    "e08/mod_soil_energy08.f90": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+    "e08/compare_e08_closed94.f90": "10ede31e35b89007f4a1d53ca42ddbe6ad64cba733413223280c8b135a82b6c4"
+  },
+  "flags": {
+    "original": {
+      "O0": [
+        "-O0",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fallow-argument-mismatch"
+      ],
+      "O2": [
+        "-O2",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fallow-argument-mismatch"
+      ]
+    },
+    "e08": {
+      "O0": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all"
+      ],
+      "O2": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all"
+      ]
+    }
+  },
+  "contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "fresh_source_units_per_context": 13,
+  "fresh_links_per_context": 2,
+  "component_processes_per_context": 2,
+  "original_thermal_steps_per_context": 4,
+  "E08_trials_per_context": 4,
+  "original_hydraulic_solves_per_context": 0,
+  "original_project_periods_per_context": 0,
+  "historical_compiler_product_ABI_reuse": false,
+  "original_closed_component_inventory_failures_to_preserve_per_context": 2,
+  "independent_arithmetic_body_reused_literally_except_explicit_caller_bound_source_identity_parameters": true,
+  "old_closed_source_or_science_owners_executed": false,
+  "full_original_project_admissibility_established": false,
+  "production_default_B1_heat_defect_established": false,
+  "B1_patch_selected": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

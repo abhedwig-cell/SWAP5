@@ -1,0 +1,56 @@
+{
+  "parent": "2880f45a1148637efe19ff65bdb57f54e7509b33",
+  "original_path": "src/adapter/mod_reference_water_energy_observer66.f90",
+  "original_sha256": "a05da107d8753b0a2c6e1871bb9e0a71f4b27efa0b21a94abff492c34231a56b",
+  "original_core_sha256": "652ed7311c799471996292fe6b665530fd64c9471e1a0d30357d4de6ce56e060",
+  "new_path": "src/adapter/mod_reference_root_energy_observer85.f90",
+  "new_sha256": "af40bb7ab95c2d0f05d8ec7a92cd19923021854a595ec1205c8a798aa1f6c597",
+  "core_replacements": [
+    {
+      "old": "observe_reference_water_energy70_core",
+      "new": "observe_reference_root_energy85_core",
+      "count": 1
+    },
+    {
+      "old": "  if(cold75.and.allow_ports)return",
+      "new": "  ! Only the new private composition can select this strict frozen root route.\n  if(.not.cold75.or..not.allow_ports.or.present(surface71))return\n  if(present(frozen_surface81))return",
+      "count": 1
+    },
+    {
+      "old": "if(n<1.or.n>256.or.q%physical%macropore_active.or.allocated(q%physical%matrix_area_fraction))return",
+      "new": "if(n/=2.or.q%physical%macropore_active.or.allocated(q%physical%matrix_area_fraction))return",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.allow_ports.and.associated(q%evaluation%root_sink))return",
+      "new": "  if(.not.associated(q%evaluation%root_sink))return",
+      "count": 1
+    },
+    {
+      "old": "   if(.not.associated(src%root_extraction_sink))return\n   if(any(src%root_extraction_sink/=0d0))return",
+      "new": "   if(.not.associated(src%root_extraction_sink))return\n   if(size(src%root_extraction_sink)/=n)return\n   if(any(.not.ieee_is_finite(src%root_extraction_sink)))return\n   if(any(src%root_extraction_sink/=0d0))return\n   if(.not.associated(src%subsurface_irrigation_source).or..not.associated(src%drainage_flux_by_level))return\n   if(size(src%subsurface_irrigation_source)/=n.or.size(src%drainage_flux_by_level,2)/=n)return\n   if(size(src%drainage_flux_by_level,1)/=src%drainage_levels.or.src%drainage_levels<1)return\n   if(any(.not.ieee_is_finite(src%subsurface_irrigation_source)).or. &\n      any(.not.ieee_is_finite(src%drainage_flux_by_level)))return\n   if(any(src%subsurface_irrigation_source/=0d0).or.any(src%drainage_flux_by_level/=0d0))return",
+      "count": 1
+    },
+    {
+      "old": "    if(any(root%root_extraction_sink<0d0))return",
+      "new": "    if(any(root%root_extraction_sink<0d0))return\n    if(.not.any(root%root_extraction_sink>0d0))return",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.allow_ports)then\n   if(cold75)then\n    allocate(theta75(n),k75(n),cap75(n),dk75(n))\n    call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)\n    if(any(.not.ieee_is_finite(theta75)))return\n    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &\n     real(q%base_state%water_content,real128)))>MASS_LIMIT/16))return\n    call q%evaluation%constitutive%evaluate(r%candidate_state%pressure_head,theta75,k75,cap75,dk75)\n    if(any(.not.ieee_is_finite(theta75)))return\n    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &\n     real(r%candidate_state%water_content,real128)))>MASS_LIMIT/16))return\n    ! Newton extensions are not admitted pore states. Never clip them.\n    if(any(q%base_state%water_content>=binding75%cofgen(2,:)).or. &\n       any(r%candidate_state%water_content>=binding75%cofgen(2,:)))return\n   endif\n",
+      "new": "   if(cold75)then\n    allocate(theta75(n),k75(n),cap75(n),dk75(n))\n    call q%evaluation%constitutive%evaluate(q%base_state%pressure_head,theta75,k75,cap75,dk75)\n    if(any(.not.ieee_is_finite(theta75)))return\n    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &\n     real(q%base_state%water_content,real128)))>MASS_LIMIT/16))return\n    call q%evaluation%constitutive%evaluate(r%candidate_state%pressure_head,theta75,k75,cap75,dk75)\n    if(any(.not.ieee_is_finite(theta75)))return\n    if(any(abs(10*real(q%parameters%dz,real128)*(real(theta75,real128)- &\n     real(r%candidate_state%water_content,real128)))>MASS_LIMIT/16))return\n    ! Newton extensions are not admitted pore states. Never clip them.\n    if(any(q%base_state%water_content>=binding75%cofgen(2,:)).or. &\n       any(r%candidate_state%water_content>=binding75%cofgen(2,:)))return\n   endif\n  if(.not.allow_ports)then\n",
+      "count": 1
+    },
+    {
+      "old": "   if(any(w%richards%source(1:n)<0d0).or.any(w%richards%sink(1:n)<0d0))return",
+      "new": "   ! This first85 scope admits the separate root port only, no ordinary sources.\n   if(any(w%richards%source(1:n)/=0d0).or.any(w%richards%sink(1:n)/=0d0))return",
+      "count": 1
+    }
+  ],
+  "exact_frozen_binding_block_moved_before_port_checks_sha256": "6875118653d28e4964d8de9db8ba7c10eb5584c0e48ebd994e701bde120c1c50",
+  "old_observer_modified": false,
+  "new_physical_law": false,
+  "implemented_uncompiled": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

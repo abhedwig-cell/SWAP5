@@ -1,0 +1,81 @@
+{
+  "status": "SOURCE_LOCATED_REMAINING_MEAN7_CROP_LOWER_BOUNDARY_COMPOSITION_PROSPECTIVE_NOT_RUNTIME_QUALIFIED",
+  "actual_current_canonical": "7a993d8b47bf85c3d9f865a53fed079d68c660ea",
+  "original_reader_sha256": "3ab42ae4ad9a76d96b01d90b173cf821a9add8514620a965bf31eaf874405cf2",
+  "original_mean7_reader_lines": {
+    "mean7_range_and_original_parameter_module_initialization": [
+      782,
+      783
+    ],
+    "forbidden_mean7_implicit_pair": 786
+  },
+  "current_Git_and_working_source_identities": {
+    "app/hybrid_water/mean7_table60.py": {
+      "actual_Git_blob_sha256": "37363c1a8ae097a20cad29351f858b25c71e4657d8750ed2c877e6ea75c68520",
+      "actual_working_bytes_sha256": "37363c1a8ae097a20cad29351f858b25c71e4657d8750ed2c877e6ea75c68520",
+      "indexed_bytes": 9129,
+      "working_bytes": 9129,
+      "guard_lines": [
+        {
+          "line": 49,
+          "text": "        raise ValueError('Outside bounded mean7 input byte domain')"
+        },
+        {
+          "line": 154,
+          "text": "    domain = dict(SWMACRO={0}, SWKIMPL={0}, SWTILL={0}, SWSOPHY={0},"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_crop63.py": {
+      "actual_Git_blob_sha256": "b1483fc2afcc58e5e9de39c4f533fee0f432b0a1faaf5f89b3500259bbbf3603",
+      "actual_working_bytes_sha256": "b1483fc2afcc58e5e9de39c4f533fee0f432b0a1faaf5f89b3500259bbbf3603",
+      "indexed_bytes": 6567,
+      "working_bytes": 6567,
+      "guard_lines": [
+        {
+          "line": 14,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWKMEAN={7},SWCROP={1},SWHEA={1},SWCALT={1,2},SWDRA={1},SWBOTB={6},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWIRFIX={0})"
+        },
+        {
+          "line": 15,
+          "text": " if original_output is False or any(selected.get(k,0 if k=='SWTILL' else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 crop63 composition')"
+        }
+      ]
+    },
+    "app/hybrid_water/mean7_thermal_boundary65.py": {
+      "actual_Git_blob_sha256": "1136788e293f5f78cf55f0a4bc40f1c382546b97cf1814a00b4496b3029bc532",
+      "actual_working_bytes_sha256": "1671f886478bea08d7553f8bb7a7dd9fb41948d59922c77314d3e4b15e1c9b0a",
+      "indexed_bytes": 2661,
+      "working_bytes": 2707,
+      "guard_lines": [
+        {
+          "line": 5,
+          "text": "PAIRS={(1,1),(1,2),(1,5),(1,8),(0,6)}"
+        },
+        {
+          "line": 16,
+          "text": " domain=dict(SWMACRO={0},SWTILL={0},SWKIMPL={0},SWSOPHY={0},SWSOLU={0,1,2},SWHYST={0},SWSNOW={0},SWFROST={0},SWHEA={1},SWCALT={1,2},SWCROP={0},SWMETDETAIL={0},SWBBCFILE={0},SWDISCRVERT={0},SWBR={0},SWIRFIX={0})"
+        },
+        {
+          "line": 17,
+          "text": " if original_output is False or any(s.get(k,0 if k in ('SWTILL','SWBR') else None) not in v for k,v in domain.items()):raise ValueError('Outside bounded mean7 thermal/lower-boundary65 composition')"
+        }
+      ]
+    }
+  },
+  "observed_frontend_gap": "crop63 is restricted to drained bottom6, while thermal boundary65 is restricted to SWCROP0. Their existing scientifically bounded components cannot currently compose for drained bottoms1/2/5/8 or undrained bottom6 with crop63 active.",
+  "prospective_scope": "Retain explicit original mean7 matrix and crop63 explicit original/corrected-reference identities; investigate composition of already bounded original crop/root heat and typed lower-boundary/native carry. Original native/oracle and complete state closure must be proven before runtime qualification.",
+  "no_current_runtime_qualification_claim": true,
+  "no_general_WOFOST_or_oxygen_claim": true,
+  "new_physical_inventory_allowed": false,
+  "old_primary_periods_to_be_replayed": 0,
+  "unchanged_numeric_or_thermal_component_A_replay_allowed": false,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "source_or_working_tree_mutations": 0,
+  "canonical65_admission_still_requires_final_receipt": true,
+  "next": "Finish65 real canonical CI custody and admission, then preregister finite crop/lower-boundary component/source/state dependencies before implementation or model calls",
+  "global_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "global_scientific_equivalence": "NOT_QUALIFIED"
+}

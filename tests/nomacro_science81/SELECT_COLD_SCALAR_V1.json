@@ -1,0 +1,71 @@
+{
+  "schema": "SCIENCE81_COLD_RECEIVER_POSITIVE_LIQUID_SKIN_SCALAR_SELECTION_V1",
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "A_reused": [
+    "Literal pure-water31/open-water71 stock and enthalpy laws",
+    "Literal atmosphere39 radiation and sensible exchange",
+    "Actual frozen surface mass packets from separately retained81 water seam"
+  ],
+  "B_new": [
+    "Positive liquid skin transfers heat to a cold receiving soil temperature within declared material range",
+    "Single actual infiltration/runoff/pond-vapor owner with explicit enthalpy donors",
+    "All old71 scalar warm outputs must remain exact"
+  ],
+  "C_selected": [
+    "Eight short actual81 frozen water packets, nodes2/4, cases1..4; no water replay",
+    "Same eight original71 warm packets as affected preservation, O0/O2"
+  ],
+  "source_delta": [
+    "src/process/mod_surface_port_energy71.f90"
+  ],
+  "new_scalar_soil_temperature_C": -0.02,
+  "positive_skin_and_export_temperature_required": true,
+  "phase_freezing_melt_in_skin_selected": false,
+  "soil_thermal_or_hydraulic_thermal_feedback_selected": false,
+  "energy_limit_J_m2": 1e-05,
+  "primitive_energy_limit_J_m2": 9.765625e-09,
+  "mass_limit_kg_m2": 1e-12,
+  "numerical_policy_changed": false,
+  "tolerances_changed": false,
+  "original_default_B1_heat_changed": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "source_sha256": {
+    "src/process/mod_phase_energy13.f90": "0fd6b84678fbf6c3205703a4e705e649851d8c26c3aa1d8ff9fa665ee88ea479",
+    "src/process/mod_pure_water_phase31.f90": "b960ad8c443e9e9ef368a905624c959901c1625b4768aca4c3538ed2f480fb00",
+    "src/process/mod_linear_mixture_sensible_storage.f90": "cff2eb4560f11bdd7e97107077eb51d1efd05a939e3271583cc69383ec231ebd",
+    "src/solver/mod_reference_linear_solver.f90": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+    "src/process/mod_soil_energy08.f90": "b36de0b9ed6d1ef8d2edf50ce72201939985067f4e40d5b4b0acaf35892cc334",
+    "src/process/mod_atmosphere_phase_soil39.f90": "3c2232cf86379da10fef05b4804226380e70c9e5809b5f52090727e8f12f9ad4",
+    "src/process/mod_open_water_phase33.f90": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05",
+    "src/process/mod_open_water_ports71.f90": "d3ed6e38d37cf88476834c3a58a88884f0cae1cd555a4cad96ecb5925c3b75b3",
+    "src/process/mod_surface_water_observation71.f90": "9ddbb7e50048566f50e214cb91349a8dbe90cfc3846b0eff6ebf515319d6f88d",
+    "src/process/mod_surface_port_energy71.f90": "fc544b179ab1c9576685bc5042259b4295ba97eb388ec2e5fd4aba6c50286cf4",
+    "tests/nomacro_science71/surface_energy_driver71.f90": "7c3bafc4e1baeb8800077d319ff80970854b0d910695fbf1817fa593b77e2742",
+    "tests/nomacro_science81/surface_energy_driver81.f90": "660e1bc0007783c15b47e913bf08cd492a84f7cebdbc0b2befcfa91e72fd1306"
+  },
+  "actual_compiles_per_opt": 3,
+  "reused_unchanged_objects_per_opt": 9,
+  "actual_links_per_opt": 2,
+  "actual_scalar_processes_per_opt": 2,
+  "new_water_model_executions": 0,
+  "additional_domain_component": {
+    "fixture": "tests/nomacro_science81/scalar_domain_guard81.f90",
+    "positive": "exact inclusive material minimum -20 C",
+    "negative": [
+      "next representable value below material minimum",
+      "NaN",
+      "positive infinity",
+      "negative infinity",
+      "old warm entry at material minimum"
+    ],
+    "same_material_policy": true,
+    "exact_direct_retry": true,
+    "per_opt_compiles": 1,
+    "per_opt_links": 1,
+    "per_opt_component_processes": 1,
+    "water_model_executions": 0,
+    "full_soil_heat_model_executions": 0
+  }
+}

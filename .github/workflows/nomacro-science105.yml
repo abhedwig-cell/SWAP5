@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE105 private B1 rollback
+on:
+  push:
+    branches: [codex/nomacro-science105-private-b1-rollback]
+    paths: [tests/nomacro_science105/SELECT_NATIVE105.json]
+permissions:
+  contents: read
+concurrency:
+  group: science105-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  private-b1-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science105.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science102/
+            /tests/nomacro_science104/
+            /tests/nomacro_science105/
+            /tests/nomacro_energy14/driver.f90
+            /tests/nomacro_energy08/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current host literal B1 private rollback and public full energy O0 O2
+        run: python -B -m tests.nomacro_science105.native105 --output "${{ runner.temp }}/science105"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE105-${{ matrix.os }}-O0-O2
+          path: ${{ runner.temp }}/science105
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

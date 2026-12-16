@@ -1,0 +1,70 @@
+{
+  "unchanged_science113_metadata_admission": {
+    "data": "3073b20b56d4d4a9ae771a2c58913d0f91b25050",
+    "ref": "refs/heads/codex/nomacro-science113-metadata-admission-data",
+    "path": "integration/nomacro-science113/AUDIT/SCIENCE113_METADATA_SCOPE_V1.zip",
+    "bytes": 755877,
+    "sha256": "0665d02bd5e28078e27f1f0c706c5231d0d8ec325e25243e9d2ce6539ff0d557",
+    "logical_files": 231,
+    "reused_prior_audit_members": 259,
+    "actual_metadata_M": "155689b1e5048f1caaa51b1c627f0b097a8a320a",
+    "actual_code_M": "273acbf7909b848cfd6c70ce94ea6a3488e0f792",
+    "hard_guard_observed_tool_chunk": "251af3",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "original_causal_diagnostics_and_unqualified_candidates115": {
+    "data": "08b7047f74a751ecea6dd0132d7776f8e7764bf4",
+    "ref": "refs/heads/codex/nomacro-science115-original-causal-data-v1",
+    "path": "integration/nomacro-science115/RAW/SCIENCE115_ORIGINAL_GARDNER_CAUSAL_DIAGNOSTICS_AND_UNQUALIFIED_NUMERIC_CANDIDATES_RAW_V1.zip",
+    "blob": "e81bdf06a8833d7c80863e842135aaa69285ac91",
+    "bytes": 10144351,
+    "sha256": "06a4acace361c64407460b64b21c4b518c949805c7f51c34fff70d83e4d43cba",
+    "logical_files": 159,
+    "unique_bodies": 101,
+    "actual_retention_source": "7d1015c068203860c9511ad4239d2e6a466f6d18",
+    "physical_mass_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "root_task_active": true,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "current_strict_censor_and_boundary_diagnostics115": {
+    "data": "fd8a02e34f6560ae6974c5cf5fb38b18796dfb7d",
+    "ref": "refs/heads/codex/nomacro-science115-current-strict-data-v1",
+    "path": "integration/nomacro-science115/RAW/SCIENCE115_CURRENT_STRICT_CENSOR_AND_PAIRED_BOUNDARY_DIAGNOSTICS_RAW_V1.zip",
+    "blob": "54078972dcf89fcac7ed3843e432784349953459",
+    "bytes": 2848946,
+    "sha256": "7e1525ea152367cdd3c235a2d298390e70b6124d5260ce2fa17e8cccfefbb45f",
+    "logical_files": 269,
+    "unique_bodies": 149,
+    "actual_retention_source": "a37e7a29e8950504334c68a00bdce6233e32aebe",
+    "physical_mass_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "root_task_active": true,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "command_counts_read_from_unchanged_original_reports": {
+      "strict": {
+        "compile": 25,
+        "link": 2,
+        "model": 1
+      },
+      "day9": {
+        "compile": 2,
+        "link": 1,
+        "model": 1
+      },
+      "bottom": {
+        "compile": 1,
+        "link": 1,
+        "model": 1
+      }
+    },
+    "manifest_count_erratum": {
+      "original_manifest_reported_compiler_calls": 29,
+      "actual_compiler_calls": 28,
+      "actual_links": 4,
+      "actual_model_children": 3,
+      "reason": "Manifest hardcoded compiler total was one too high. Actual per-command original logs/reports are retained unchanged and authoritative; no raw or manifest bytes rewritten."
+    }
+  }
+}

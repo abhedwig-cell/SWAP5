@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_RETAINED_ORIGINAL_MATERIAL_AND_ACCEPTED_REFERENCE_ENDPOINTS_RECOVERED",
+  "retained_archive": {
+    "data": "bcd1c39ba03bd14e0acd1221c634b548d2c3a98d",
+    "path": "integration/nomacro-science72/RAW/SCIENCE72_LOCAL_ORIGINAL34_ROBIN_ENERGY_V1.zip",
+    "sha256": "2555c92f32214c40f4d2f14595cc145bd3b7a1d32aba4ef8a758331ed295a6a6"
+  },
+  "actual_member_rows": {
+    "science72-original-profile513-O0-v2/compiled/original/hot/before.bin": {
+      "bytes": 3632,
+      "sha256": "31f602914063d4bce15c01b0c8d614e8e22226b6f381705d9f07d31375f534dd",
+      "member": "bodies/31f602914063d4bce15c01b0c8d614e8e22226b6f381705d9f07d31375f534dd"
+    },
+    "science72-original-profile513-O0-v2/compiled/original/hot/accepted.bin": {
+      "bytes": 3632,
+      "sha256": "0ed9defd21c192311fcb9d6bf74ed50d6662d080b083b6aeea196f0e068997b6",
+      "member": "bodies/0ed9defd21c192311fcb9d6bf74ed50d6662d080b083b6aeea196f0e068997b6"
+    }
+  },
+  "input_sha256": "63575bca2cfc693623dd37049cbda967e7d015207b97d193e39121648026f347",
+  "actual_dt_day": 0.006000000001222361,
+  "actual_before_clock_day": 37386.0,
+  "actual_accepted_clock_day": 37386.006,
+  "theta0_source": "science72-original-profile513-O0-v2/compiled/original/hot/before.bin:joint66 theta words49..82",
+  "theta1_source": "science72-original-profile513-O0-v2/compiled/original/hot/accepted.bin:joint66 theta words49..82",
+  "geometry_source": "24211f13f9ef14703ede1e90945b89115b7c2742:integration/nomacro-science66/ORIGINAL_MATERIAL_OBSERVATION_V1.json",
+  "distance_recipe": "Literal app/solute_column/link_context.f90 half-cell first and adjacent half-thickness sum",
+  "original_texture": "e4fb626fbdd7bdd5fcf98d3e25b515799bcf9f0ada783cc5e662303de80793d5",
+  "original_texture_decoder": {
+    "data": "9dfef5fb345f43b759eee590592b9006958d2dd8",
+    "path": "integration/nomacro-science66/RAW/SCIENCE66_LOCAL_ORIGINAL_INPUT_DECODER_V1.zip",
+    "sha256": "65bd34590e9457b24c4198c0c2f189c7b718dc16abd70591ceebf309129de4c6"
+  },
+  "no_new_field_dataset": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

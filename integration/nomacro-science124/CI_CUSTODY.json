@@ -1,0 +1,308 @@
+{
+  "stage": "ACTUAL_CODE_ADMISSION_ORIGINAL_HTTP_CUSTODY_RECORDED",
+  "actual_code_admission": {
+    "P": "da3c0dded0ac0d1be62be2b113cdb6706c2f3a36",
+    "C": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+    "tree": "dfbf09875b69197e4ff564ae5674447c40090299",
+    "branch": "codex/nomacro-science124-public-energy-route",
+    "seal": "197c19bf18f261fc80383936001e8dfbc0abf970",
+    "qualified_source": "40b9bc74411ae94665a41c82df438457fb10dc59",
+    "PR": 2116,
+    "S": "fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science124-genuine-S",
+    "M": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+    "hard_premerge_observed_exit0_chunk": "f2932c"
+  },
+  "central_code_audit": {
+    "data": "b351b4ca0b4f3436344effe59c7bfae8a0107511",
+    "ref": "refs/heads/codex/nomacro-science124-code-admission-data-v1",
+    "path": "integration/nomacro-science124/AUDIT/SCIENCE124_CODE_ADMISSION_SOURCE_AND_ORIGINAL_HTTP_RAW_V1.zip",
+    "blob": "420e1d3689c352c3aa17b83ae4a2f075aa28e408",
+    "bytes": 1205202,
+    "sha256": "e54fd340a57ba9b557f083f66b0d6c57a69cef61e54d84b6f5598675c90962ec",
+    "logical_files": 336,
+    "actual_code_M": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+    "actual_C": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+    "actual_genuine_S": "fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+    "actual_tree": "dfbf09875b69197e4ff564ae5674447c40090299",
+    "source_controls_per_actor": 545,
+    "selected_PR_terminal_success": 11,
+    "selected_canonical_terminal_success": 4,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "all_actual_Git_and_original_bytes_read_back": true
+  },
+  "original_PR_HTTP_artifacts": {
+    "phase": "PR",
+    "rows": [
+      {
+        "id": 16793538251,
+        "run": 49360760410,
+        "name": "current-native-admission-fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+        "bytes": 6904,
+        "sha256": "f6df1862c90780218be2b9ffddfb9e0551121b99936198a2bbada60a80e64c60",
+        "actual_API_head": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+        "actual_report_head": "fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+        "exact_report_members": [
+          "modular-feedback/nomacro-science124.json"
+        ],
+        "members": 1,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      },
+      {
+        "id": 16795087949,
+        "run": 49360760316,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "bytes": 14954,
+        "sha256": "ca89d7b1d889a9ec5fcbd9efa43f5be4d0ea4c6cf7263c416f6e656c877a11dd",
+        "actual_API_head": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+        "actual_report_head": "fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+        "exact_report_members": [
+          "RESULT.json"
+        ],
+        "members": 10,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      },
+      {
+        "id": 16793508199,
+        "run": 49360760316,
+        "name": "rc1-current-source-windows-2022",
+        "bytes": 15020,
+        "sha256": "e16c525297f35be3d0f7da6fcdb5275dcb42f037c026eaa5cde99ffa0a2b9d0c",
+        "actual_API_head": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+        "actual_report_head": "fd0e3d17b6b65bd3776857f87ae12f2408ab1545",
+        "exact_report_members": [
+          "RESULT.json"
+        ],
+        "members": 10,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      }
+    ],
+    "original_FCI96_jobs": [
+      {
+        "id": 151906910084,
+        "run_id": 49360760340,
+        "workflow_name": "F-CI96 F-ROSS12 postimage preservation",
+        "head_branch": "codex/nomacro-science124-public-energy-route",
+        "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49360760340",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUOUgWc8AAAAjXlt_hA",
+        "head_sha": "ee563529cbb8e088f8b148d0310c444b896ef58e",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/151906910084",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49360760340/job/151906910084",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T18:29:19Z",
+        "started_at": "2026-12-14T18:30:19Z",
+        "completed_at": "2026-12-14T18:31:57Z",
+        "name": "preserve-fross12-postimage",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-14T18:30:20Z",
+            "completed_at": "2026-12-14T18:30:21Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-14T18:30:21Z",
+            "completed_at": "2026-12-14T18:31:00Z"
+          },
+          {
+            "name": "Compiler identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-14T18:31:00Z",
+            "completed_at": "2026-12-14T18:31:00Z"
+          },
+          {
+            "name": "Reconcile exact postimage or qualified semantic successor",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-14T18:31:00Z",
+            "completed_at": "2026-12-14T18:31:55Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-14T18:31:55Z",
+            "completed_at": "2026-12-14T18:31:55Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-14T18:31:55Z",
+            "completed_at": "2026-12-14T18:31:55Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/151906910084",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000389735,
+        "runner_name": "GitHub Actions 1000389735",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "original_API_and_all_ZIP_member_bytes_read": true,
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "whole_SWAP_energy_qualified": false
+  },
+  "original_M_HTTP_artifacts": {
+    "phase": "M",
+    "rows": [
+      {
+        "id": 16795949017,
+        "run": 49362878615,
+        "name": "rc1-current-source-windows-2022",
+        "bytes": 15022,
+        "sha256": "547c25fdac8ce200d13e951782c0cffd20f545340a763941295d86ce2cbfe31d",
+        "actual_API_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "actual_report_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "exact_report_members": [
+          "RESULT.json"
+        ],
+        "members": 10,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      },
+      {
+        "id": 16795364171,
+        "run": 49362878615,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "bytes": 14957,
+        "sha256": "0a65a8fea9a54f854cc44f3bf79853a8a902aaff979179cf5948ec6398201f29",
+        "actual_API_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "actual_report_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "exact_report_members": [
+          "RESULT.json"
+        ],
+        "members": 10,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      },
+      {
+        "id": 16796630108,
+        "run": 49362878590,
+        "name": "current-native-admission-bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "bytes": 6904,
+        "sha256": "d3b1221c709b9f235d5f2a416290265a78889b75095fe357823677a5d81d718c",
+        "actual_API_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "actual_report_head": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "exact_report_members": [
+          "modular-feedback/nomacro-science124.json"
+        ],
+        "members": 1,
+        "original_role": "SOURCE_ONLY_EXACT_ACTUAL_ACTOR"
+      }
+    ],
+    "original_FCI96_jobs": [
+      {
+        "id": 151914517818,
+        "run_id": 49362878569,
+        "workflow_name": "F-CI96 F-ROSS12 postimage preservation",
+        "head_branch": "integration/f-ci-canonical",
+        "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49362878569",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOUOUgWc8AAAAjXs-VOg",
+        "head_sha": "bb7b3943d56b60273e2f53298b20b4fc1188b342",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/151914517818",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49362878569/job/151914517818",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T18:39:36Z",
+        "started_at": "2026-12-14T18:39:38Z",
+        "completed_at": "2026-12-14T18:41:10Z",
+        "name": "preserve-fross12-postimage",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-14T18:39:39Z",
+            "completed_at": "2026-12-14T18:39:40Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-14T18:39:40Z",
+            "completed_at": "2026-12-14T18:40:11Z"
+          },
+          {
+            "name": "Compiler identity",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-14T18:40:11Z",
+            "completed_at": "2026-12-14T18:40:11Z"
+          },
+          {
+            "name": "Reconcile exact postimage or qualified semantic successor",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-14T18:40:11Z",
+            "completed_at": "2026-12-14T18:41:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-14T18:41:07Z",
+            "completed_at": "2026-12-14T18:41:08Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-14T18:41:08Z",
+            "completed_at": "2026-12-14T18:41:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/151914517818",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000389745,
+        "runner_name": "GitHub Actions 1000389745",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ],
+    "original_API_and_all_ZIP_member_bytes_read": true,
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "whole_SWAP_energy_qualified": false
+  },
+  "selected_PR_terminal_success": 11,
+  "selected_canonical_terminal_success": 4,
+  "unselected_context_roles": "NOT_SELECTED_IMPACT; original failed/cancelled contexts retained in code audit, not scientific PASS. Canonical main preview is not selected.",
+  "retained_failures": [
+    "Windows2022 archival-native unequal",
+    "matching-Windows pre-model sparse-source refusal",
+    "old FCI58 source-blob guard",
+    "old macro-public08 ancestor guards"
+  ],
+  "metadata_science_selected": false,
+  "no_new_scientific_PASS_from_metadata": true,
+  "old_closed_owners_executed_at_metadata_HEAD": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_or_negative_model_selections": 0
+}

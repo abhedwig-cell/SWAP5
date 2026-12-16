@@ -1,0 +1,45 @@
+{
+  "actual_final_batch": {
+    "source_head": "1a94ddcd717dc0897b22ee0ebe3581fecfa55955",
+    "events": [
+      {
+        "script": "integration/architecture-modularity01/test_scope.py",
+        "script_sha256": "0789602a1b9c935298d69ac4f74bace4836b883b8002750c2122712b65df0068",
+        "returncode": 0,
+        "seconds": 172.1738811000032
+      },
+      {
+        "script": "integration/architecture-modularity01/verify_scope.py",
+        "script_sha256": "1762d77af0c8f307d2674bcded36f628565b219cac2f0c52fd8574d41e41bb48",
+        "returncode": 0,
+        "seconds": 95.22771310000098
+      },
+      {
+        "script": "integration/architecture-modularity01/select_native.py",
+        "script_sha256": "095b9869137aa6dfda0c73c1019221feebba548239d08d4f03259f4ca5b9c0ec",
+        "returncode": 0,
+        "seconds": 8.072165300000052
+      }
+    ],
+    "status": "ALL_PASS"
+  },
+  "raw_archive": "LOCAL07_SOURCE_CONTROLS_RAW.zip",
+  "sha256": "f3413392e6877d0b2d3bea9bcfc6721a7f91636f84e76192c4ee012ab2b340e9",
+  "members": {
+    "source-controls-final/SUPERSEDED.json": "9dc4f708bb02fee34ddf260e8a9c70464b520e0dd86c88918cad2ec28f8d0c7b",
+    "source-controls-final/test_scope.stderr": "fb3a85cd297aacb976a843a7a21df19eec92701e4e67a41d1a406e0498c7d307",
+    "source-controls-final/test_scope.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-controls-batch2/RESULT.json": "e57b288182cddad1995ff44f3d65b6653af4fcb874f334f00641c6bd538b7ec8",
+    "source-controls-batch2/SCOPE.json": "0cbf40c39a384ff4f9fe134fee94436c0d25f2e4fd4f6069a263d1cace4361de",
+    "source-controls-batch2/select_native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-controls-batch2/select_native.stdout": "ef0c2bb2c049f92f68b4e1faf57b72541be0c2893eb0fef99ac675b5ba67a55b",
+    "source-controls-batch2/test_scope.stderr": "08990ff8f810bb48e80790a7f7ad4edf294d65141961328f145a11567d2c523a",
+    "source-controls-batch2/test_scope.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-controls-batch2/verify_scope.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-controls-batch2/verify_scope.stdout": "2fb36760c16e3cf63fb68a2ab842cdb71529531a61542dbb4c77be9ffbf80e2f",
+    "ci/CI07_SELECTION.json": "6a655d5e3ad159d3967055c3ba4c273d90c5a20b7499630dd61d0bf03f26d7a2",
+    "ci/RC1_DISPATCH.json": "79f3f7ca100cd54c99ed3990eaeb27197f89559c1d92b8c140638d402878f371"
+  },
+  "all_readbacks": true,
+  "previous13_control_run": "Superseded and explicitly stopped after final15-control PASS; partial dots and actual nonzero process outcome retained; no completed PASS claim"
+}

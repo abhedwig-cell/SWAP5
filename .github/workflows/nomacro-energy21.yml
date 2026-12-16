@@ -1,0 +1,51 @@
+name: Nonmacro Energy21 original dry simple crop complete energy
+on:
+  push:
+    branches: [codex/nomacro-energy21-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy21-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact admitted source and compiler coherent original E20 evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 87bbaa08129b64f9c419c3180a654b6a07d45069 4881f3a5eb56626963c5e108d02fd968b4c7e4df 270ba9a29f8a2e01aee7e7b5a6f7811b6f806b97 bbbedeb4dff088f30931bf3e71029712f0ed28b9 3f3e5fc84a0ff6c46285146215299500bc6838e7
+      - name: New original crop external balance full native cold and checked B1 rollback
+        shell: bash
+        run: python tests/nomacro_energy21/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy21"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY21-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy21
+          compression-level: 9
+          if-no-files-found: error

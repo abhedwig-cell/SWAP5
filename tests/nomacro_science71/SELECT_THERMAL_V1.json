@@ -1,0 +1,22 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE71",
+  "baseline": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
+  "selection": "Real coupled thermal parent on 12 unmodified retained N2/N4 water points; full caloric surface/soil/gas/exterior ledgers; late thermal refusal, native-image rollback, direct retry, cold reconstruction and stale commit O0/O2",
+  "affected_invariants": [
+    3,
+    5,
+    7,
+    13,
+    21,
+    22,
+    23,
+    26
+  ],
+  "expected_native_seconds_less_than": 20,
+  "per_command_timeout_seconds": 60,
+  "unchanged_native_water_repetition": "NOT_SELECTED_IMPACT",
+  "retained_water_data": "aec3288487b246f50326fd9a215cd31c35a5a7a0",
+  "old_source_inverse": "SOURCE_DERIVATION_V1.json",
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

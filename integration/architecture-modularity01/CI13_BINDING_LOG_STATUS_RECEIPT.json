@@ -1,0 +1,40 @@
+{
+  "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+  "branch": "codex/architecture-normalized-macro-seasons13",
+  "event": "push",
+  "runs": [
+    {
+      "id": 49829743328,
+      "name": "ARCH-MOD13 complete normalized runtime binding",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49829743328",
+      "jobs": [
+        {
+          "id": 153534206276,
+          "name": "current-runtime-binding (O2)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T15:13:31Z",
+          "completed_at": "2026-12-16T15:14:19Z"
+        },
+        {
+          "id": 153534206648,
+          "name": "current-runtime-binding (O0)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T15:13:31Z",
+          "completed_at": "2026-12-16T15:14:24Z"
+        }
+      ],
+      "original_logs_sha256": "511d9284238984b9a70820ffba12e2f2470f5764e1e6c196190739545f7d8ff5"
+    }
+  ],
+  "artifacts": [],
+  "recovery": "Reconstructed metadata view from exact retained original log/API ZIP after artifact and log collectors used the same receipt filename. No original API/log/artifact bytes were lost or regenerated.",
+  "logs_archive": {
+    "path": "CI13_BINDING_LOGS.zip",
+    "bytes": 34838,
+    "sha256": "9f0f68a64100b7e1969811b0730eb70e806291b666ee0561a810810764027e9b"
+  }
+}

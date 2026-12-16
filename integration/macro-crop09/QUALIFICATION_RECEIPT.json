@@ -1,0 +1,296 @@
+{
+  "scope": "Current RC1-reconciled original first fixed-crop/root window only, Windows/Ubuntu O0/O2; no seasonal or second-field claim",
+  "data_commit": "0f33fc864bba6e7ead625ad5ca92651121376a24",
+  "archive": "integration/macro-crop09/RAW_002.zip",
+  "archive_sha256": "871c8182020fa1c765ea0bb186eaae72ebdaa723fc1ee5a60cc13bc8621d94a4",
+  "original_raw_roles": 241,
+  "actual_source_byte_roles": 1200,
+  "unique_retained_bodies": 824,
+  "actual_HTTP_artifacts": [
+    16309925551,
+    16309890422
+  ],
+  "contexts": [
+    {
+      "host": "Windows",
+      "optimization": "O0",
+      "producer": "18d65fa6a028dd2b676561f5f4fa8dafbced4231",
+      "source_proof": {
+        "actual_byte_images_retained_in": "0f33fc864bba6e7ead625ad5ca92651121376a24",
+        "all_original_compiler_host_hashes_verified": true,
+        "count": 300,
+        "explicit_EOL_differences": 298
+      },
+      "actual_root_uptake_cm": 4.366205457756374e-06,
+      "maximum_component_residual_cm": 1.1748008165238244e-15,
+      "own_native_and_cumulative_history_exact": true,
+      "original_constructor_physical_native_comparisons": [
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        }
+      ],
+      "ten_original_refusals_reread": true,
+      "routes": [
+        {
+          "mode": "hot",
+          "seconds": 0.7017658000113443,
+          "limit_seconds": 20
+        },
+        {
+          "mode": "cold",
+          "seconds": 0.17333469999721274,
+          "limit_seconds": 20
+        }
+      ],
+      "native_sha256": "6bc84079704b2ae1990bdbef31d3a71c998886463767265e479b30e98b4945ab",
+      "final_stocks_cm": [
+        153.08068778927247,
+        1.63134479834619,
+        0.0,
+        0.0
+      ],
+      "material_sha256": "024634a256bc3cea155e27b32671337bd7e26415f823ff1a1e6dd088f7bd10a9",
+      "complete": true,
+      "native_calls": 0,
+      "compiler_calls": 0
+    },
+    {
+      "host": "Windows",
+      "optimization": "O2",
+      "producer": "18d65fa6a028dd2b676561f5f4fa8dafbced4231",
+      "source_proof": {
+        "actual_byte_images_retained_in": "0f33fc864bba6e7ead625ad5ca92651121376a24",
+        "all_original_compiler_host_hashes_verified": true,
+        "count": 300,
+        "explicit_EOL_differences": 298
+      },
+      "actual_root_uptake_cm": 4.366205457756374e-06,
+      "maximum_component_residual_cm": 1.1748008165238244e-15,
+      "own_native_and_cumulative_history_exact": true,
+      "original_constructor_physical_native_comparisons": [
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        }
+      ],
+      "ten_original_refusals_reread": true,
+      "routes": [
+        {
+          "mode": "hot",
+          "seconds": 0.6703936999547295,
+          "limit_seconds": 20
+        },
+        {
+          "mode": "cold",
+          "seconds": 0.15882030001375824,
+          "limit_seconds": 20
+        }
+      ],
+      "native_sha256": "6bc84079704b2ae1990bdbef31d3a71c998886463767265e479b30e98b4945ab",
+      "final_stocks_cm": [
+        153.08068778927247,
+        1.63134479834619,
+        0.0,
+        0.0
+      ],
+      "material_sha256": "024634a256bc3cea155e27b32671337bd7e26415f823ff1a1e6dd088f7bd10a9",
+      "complete": true,
+      "native_calls": 0,
+      "compiler_calls": 0
+    },
+    {
+      "host": "Ubuntu",
+      "optimization": "O0",
+      "producer": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
+      "source_proof": {
+        "actual_source": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
+        "all_original_Git_compiler_host_hashes_verified": true,
+        "all_current_Git_sources_literal": true,
+        "count": 300,
+        "all_HTTP_members_read": 141,
+        "HTTP_artifact_sha256": "1fbf1214ec150fb5771a582eb1824552c493e849e68cb4cea65a1a6cd7dfa080"
+      },
+      "actual_root_uptake_cm": 4.366205457756374e-06,
+      "maximum_component_residual_cm": 1.1748008165238244e-15,
+      "own_native_and_cumulative_history_exact": true,
+      "original_constructor_physical_native_comparisons": [
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        }
+      ],
+      "ten_original_refusals_reread": true,
+      "routes": [
+        {
+          "mode": "hot",
+          "seconds": 0.13740982400000235,
+          "limit_seconds": 20
+        },
+        {
+          "mode": "cold",
+          "seconds": 0.08985258999999246,
+          "limit_seconds": 20
+        }
+      ],
+      "native_sha256": "6bc84079704b2ae1990bdbef31d3a71c998886463767265e479b30e98b4945ab",
+      "final_stocks_cm": [
+        153.08068778927247,
+        1.63134479834619,
+        0.0,
+        0.0
+      ],
+      "material_sha256": "024634a256bc3cea155e27b32671337bd7e26415f823ff1a1e6dd088f7bd10a9",
+      "complete": true,
+      "native_calls": 0,
+      "compiler_calls": 0
+    },
+    {
+      "host": "Ubuntu",
+      "optimization": "O2",
+      "producer": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
+      "source_proof": {
+        "actual_source": "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
+        "all_original_Git_compiler_host_hashes_verified": true,
+        "all_current_Git_sources_literal": true,
+        "count": 300,
+        "all_HTTP_members_read": 141,
+        "HTTP_artifact_sha256": "358ee62a479a8a4b5471521f15f59217c4c64287fa30c6483c7841a02268ed30"
+      },
+      "actual_root_uptake_cm": 4.366205457756374e-06,
+      "maximum_component_residual_cm": 1.1748008165238244e-15,
+      "own_native_and_cumulative_history_exact": true,
+      "original_constructor_physical_native_comparisons": [
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        },
+        {
+          "words": 3420,
+          "declared_identity_words": [
+            3,
+            3193,
+            3179
+          ],
+          "all_other_native_words_exact": true
+        }
+      ],
+      "ten_original_refusals_reread": true,
+      "routes": [
+        {
+          "mode": "hot",
+          "seconds": 0.12036534800000709,
+          "limit_seconds": 20
+        },
+        {
+          "mode": "cold",
+          "seconds": 0.05712114299998916,
+          "limit_seconds": 20
+        }
+      ],
+      "native_sha256": "6bc84079704b2ae1990bdbef31d3a71c998886463767265e479b30e98b4945ab",
+      "final_stocks_cm": [
+        153.08068778927247,
+        1.63134479834619,
+        0.0,
+        0.0
+      ],
+      "material_sha256": "024634a256bc3cea155e27b32671337bd7e26415f823ff1a1e6dd088f7bd10a9",
+      "complete": true,
+      "native_calls": 0,
+      "compiler_calls": 0
+    }
+  ],
+  "all_four_complete_native_images_exact": true,
+  "all_four_own_restart_histories_exact": true,
+  "all_four_actual_root_uptake_positive": true,
+  "maximum_component_residual_cm": 1.1748008165238244e-15,
+  "maximum_native_seconds": 0.7017658000113443,
+  "native_limit_seconds": 20,
+  "physics_changes": false,
+  "budget_changes": false,
+  "complete": true,
+  "full_seasonal_crop_mapping": false,
+  "second_authentic_field_qualified": false,
+  "native_calls": 0,
+  "compiler_calls": 0
+}

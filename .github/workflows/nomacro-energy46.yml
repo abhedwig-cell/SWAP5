@@ -1,0 +1,54 @@
+name: Nonmacro Energy46 retained water34 explicit bare full energy
+on:
+  push:
+    branches: [codex/nomacro-energy46-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy46-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy46/
+            /.github/workflows/nomacro-energy46.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Actual baseline and immutable accepted water and heat evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin ccfa5f31826ff35d645fac2b7c83089ca9a1a75c 3855c56fd53bc804511a314b3e849be69b36f145 9dd0cd23cf90d73781babdc4c97607f5c39ec5d4 bfbc097e450ef717e86bd18707116e056f74c236 fd1cb3b01c0b754f25a10cc3c88e151b490b3db8
+      - name: New retained-water thermal energy, genuine refusal and cold control
+        shell: bash
+        run: python tests/nomacro_energy46/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy46"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY46-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy46
+          compression-level: 9
+          if-no-files-found: error

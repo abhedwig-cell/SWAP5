@@ -1,0 +1,109 @@
+{
+  "status": "ALL_CURRENT_E51_SOURCE_ACTORS_RESOLVE_TO_REAL_COMMITS_AND_WRONG_ACTOR_NEGATIVE_REFUSED",
+  "checked_actor_fields": [
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_APPLICATION_ORIGIN_READER_REFUSAL_V1.json",
+      "field": "actual_first_reader_source",
+      "actual_commit": "7a785499e4bb0130971f65de6729096c7e9705ca"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_APPLICATION_ORIGIN_READER_REFUSAL_V1.json",
+      "field": "actual_build_and_execution_source",
+      "actual_commit": "78d9478f46443a7b656bb98f3f59611b39234230"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_CONTROL_EXECUTION_REFUSAL_V1.json",
+      "field": "actual_build_and_execution_source",
+      "actual_commit": "8df2fcd2b6851ec9cb0edf575feb9ec221f15fe8"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_CONTROL_REFUSAL_DIAGNOSIS_V1.json",
+      "field": "actual_diagnostic_build_and_execution_source",
+      "actual_commit": "cc3f5949506c5642e2b85f6f22de37330b100aeb"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_REFERENCE_ROUNDING_REFUSAL_V1.json",
+      "field": "actual_first_reader_source",
+      "actual_commit": "18910541c9888659503a7b84eeb5f4f5da1a72a7"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\FIRST_REFERENCE_ROUNDING_REFUSAL_V1.json",
+      "field": "actual_build_and_execution_source",
+      "actual_commit": "18910541c9888659503a7b84eeb5f4f5da1a72a7"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\RUNTIME_DERIVATION_V1.json",
+      "field": "literal_framework_source",
+      "actual_commit": "5476bb991ea392778a8204a0bfd1eeba378b5076"
+    },
+    {
+      "file": "tests\\nomacro_energy51\\RUNTIME_DERIVATION_V1.json",
+      "field": "source_before_derivation",
+      "actual_commit": "0694a4dc9204aa6bec29dbaa095701b9a56a1712"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\COMPONENT_GUARD_INHERITANCE_V1.json",
+      "field": "original_actual_component_source",
+      "actual_commit": "18910541c9888659503a7b84eeb5f4f5da1a72a7"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\COMPONENT_QUALIFICATION_V1.json",
+      "field": "actual_reader_source",
+      "actual_commit": "0ef474e4adf64c995e00111c7d0752df2452f5dd"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\COMPONENT_QUALIFICATION_V1.json",
+      "field": "original_actual_build_source",
+      "actual_commit": "18910541c9888659503a7b84eeb5f4f5da1a72a7"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\COMPONENT_QUALIFICATION_V1.json",
+      "field": "original_actual_execution_source",
+      "actual_commit": "18910541c9888659503a7b84eeb5f4f5da1a72a7"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\INHERITED_ORIGINAL_B1_V1.json",
+      "field": "actual_reader_source",
+      "actual_commit": "d801b39470802f5393faa5ba53b66505ae9c45f2"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\INHERITED_ORIGINAL_B1_V1.json",
+      "field": "actual_source",
+      "actual_commit": "d801b39470802f5393faa5ba53b66505ae9c45f2"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\OWNED_QUALIFICATION_V1.json",
+      "field": "actual_reader_source",
+      "actual_commit": "de11b152aa9dbbb2710fc9a96c72beefa1b0a83d"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\OWNED_QUALIFICATION_V1.json",
+      "field": "actual_build_source",
+      "actual_commit": "562fbe0eb3ac9810f197e55bad3df9e779a03255"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\OWNED_QUALIFICATION_V1.json",
+      "field": "actual_execution_source",
+      "actual_commit": "562fbe0eb3ac9810f197e55bad3df9e779a03255"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\STATUS.json",
+      "field": "actual_reader_source",
+      "actual_commit": "de11b152aa9dbbb2710fc9a96c72beefa1b0a83d"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\STATUS.json",
+      "field": "actual_build_source",
+      "actual_commit": "562fbe0eb3ac9810f197e55bad3df9e779a03255"
+    },
+    {
+      "file": "integration\\nomacro-energy51\\STATUS.json",
+      "field": "actual_execution_source",
+      "actual_commit": "562fbe0eb3ac9810f197e55bad3df9e779a03255"
+    }
+  ],
+  "negative_nonexistent_actor_refused": true,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "excluded_pair_actual_selections": 0
+}

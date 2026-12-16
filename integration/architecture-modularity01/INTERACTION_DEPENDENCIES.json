@@ -1,0 +1,190 @@
+{
+  "scope": "Dependency selection and current evidence; graph alone never inherits scientific PASS",
+  "classes": [
+    "independent",
+    "one_way",
+    "mutual",
+    "shared_dynamic_state",
+    "historically_invalid",
+    "not_qualified",
+    "deliberately_out_of_scope"
+  ],
+  "interactions": [
+    {
+      "processes": [
+        "hydraulics",
+        "root_stress"
+      ],
+      "class": "mutual",
+      "required": "Same-state sink/residual and accepted water ledger; full source seasonal crop mapping remains open"
+    },
+    {
+      "processes": [
+        "drainage",
+        "surface_water"
+      ],
+      "class": "mutual",
+      "required": "Integrated internal exchange and surface storage; source-derived six-operation successor plus native transactional cases"
+    },
+    {
+      "processes": [
+        "tillage",
+        "material",
+        "hydraulic_cache"
+      ],
+      "class": "shared_dynamic_state",
+      "required": "Event invalidation and owner-native recovery; public seven-event 35-day composition O0/O2 with independent mass and own cold endpoint"
+    },
+    {
+      "processes": [
+        "prescribed_weather",
+        "water"
+      ],
+      "class": "one_way",
+      "scope": "Registered prescribed-forcing water profile only; thermal/crop feedback cannot inherit this classification"
+    },
+    {
+      "processes": [
+        "metadata",
+        "unchanged_native_contract"
+      ],
+      "class": "independent",
+      "required": "Exact source/parameters/interfaces/dependent process identity and owner guard; select_native.py retains prior native evidence with NOT_SELECTED role"
+    },
+    {
+      "processes": [
+        "full_season_macro_crop",
+        "ordinary_project_route"
+      ],
+      "class": "not_qualified",
+      "required": "Actual source-bound crop/root processes and shared interfaces; prescribed two-crop water calendar is insufficient"
+    },
+    {
+      "processes": [
+        "SWTILL=1",
+        "SWBOTB=9"
+      ],
+      "class": "deliberately_out_of_scope",
+      "authority": "Explicit user scope; no claim of historical invalidity"
+    }
+  ],
+  "historically_invalid": {
+    "entries": [],
+    "reason": "No historical-invalid classification established by these experiments; unsupported selectors are not proof of invalid physics"
+  },
+  "proof_reuse": {
+    "requirements": [
+      "exact source",
+      "compiler and flags",
+      "parameter/input identity",
+      "interface characteristics and module images",
+      "dependent-process invariance",
+      "owning scientific and admission gates"
+    ],
+    "actual_final_interface_shared_objects_per_opt": 187,
+    "verified_reused_per_opt": 180,
+    "recompiled_per_opt": 7,
+    "actual_compile_seconds": {
+      "O0": 11.1347294,
+      "O2": 34.8470564
+    },
+    "native_selected_cases": "All nine selected drivers plus cold-write and seven cold/refusal checks per optimization rerun",
+    "counterfactual_wall_seconds_saved": "UNKNOWN; no portable performance claim"
+  },
+  "functional_end_criteria": [
+    {
+      "criterion": 1,
+      "state": "PASS_WITH_BOUNDED_ROUTES",
+      "reason": "Typed reference/FMR component contract and actual original typed Task2 receipt route pass; normal public opt-in35 O0/O2 and own cold pass. Distinct supported physical references; no numerical backend equivalence claim."
+    },
+    {
+      "criterion": 2,
+      "state": "PARTIAL",
+      "reason": "Eleven owner rows documented; complete legacy private-state ownership not yet implemented"
+    },
+    {
+      "criterion": 3,
+      "state": "PASS_WITH_EXPLICIT_COMPONENT_SCOPES",
+      "reason": "A separate-reference contracts; B same-worker supported closed macro off/on/off; C real hydraulic/drainage/tillage35-day seven-event composition; D real reject/immediate retry and own native cold pass within selected scopes. Complete legacy private-state coverage remains partial."
+    },
+    {
+      "criterion": 4,
+      "state": "PASS_WITH_SCOPE",
+      "reason": "Hydraulics/drainage/tillage combination uses existing physics, seven actual events, O0/O2 independent ledger"
+    },
+    {
+      "criterion": 5,
+      "state": "PARTIAL",
+      "reason": "Actual original O0/O2 rejection preserves observed physical state and1529476 private capsule bytes; immediate valid retry gives complete2-file native endpoint exact independent direct. Existing77-fixture and248-word component proof pass. All original SAVE/heap/root/crop/heat beyond selected capsules remains unproven;06 CI/admission pending."
+    },
+    {
+      "criterion": 6,
+      "state": "PARTIAL",
+      "reason": "Ordinary public opt-in typed-original-candidate-v1 builds and runs35 days plus own cold O0/O2. Current envelope BOT6/linear pond/tillage water; input SWHEA1 remains original owner. Full crop/thermal/transport and other bottom closure not complete."
+    },
+    {
+      "criterion": 7,
+      "state": "PARTIAL",
+      "reason": "Final shared source1a5e preserves all481 Andelst days and native bytes O0/O2; full O2 own cold and explicit O0 cold34 plus unchanged-outer reuse. Generic active root/season and real drainage/surface interactions not integrated."
+    },
+    {
+      "criterion": 8,
+      "state": "DOCUMENTED_LIMITATION",
+      "reason": "SECOND_FIELD_ASSESSMENT.json records registered inventory and lack of an identified second authentic site; manufactured normalized input is not a field"
+    },
+    {
+      "criterion": 9,
+      "state": "PASS_WITH_SCOPE",
+      "reason": "Actual source-gated native reuse and verified object/module reuse with measured costs; owner gates retained"
+    },
+    {
+      "criterion": 10,
+      "state": "PRESERVATION_QUALIFIED_THROUGH_PR2121",
+      "reason": "PR2118/2119/2120/2121 admitted with fresh selected CI. Actual final1a5e O0/O2 full481 Andelst physical/native release equality; O2 full cold, O0 actual cold34 plus explicit reuse. Immutable A sources and donor emission/flags preserved; fresh original35 composition. Public05 exact4cd source/canonical/Win+Ubuntu RC1 CI passed and admitted atb29085d; no new full registeredA period claim."
+    }
+  ],
+  "no_new_release_or_tag": true,
+  "normal_public05": {
+    "implementation": "64c5793f3f3def79ffeda2ad9a84b064ae82b9b5",
+    "CLI": "d8ba8b769aaa32e5464083cbe703e09571fae150",
+    "actual_build_seconds": {
+      "O0": 185.1838771,
+      "O2": 186.6606644
+    },
+    "verified_reused_native_modules_per_opt": 25,
+    "new_calls_for_these_25": 0,
+    "actual_copy_seconds": {
+      "O0": 0.3661832,
+      "O2": 0.3178109
+    },
+    "counterfactual_wall_seconds_saved": "UNKNOWN",
+    "core_native187_selection": "NOT_SELECTED only after exact core dependency proof from actual60d CI; no fresh native PASS claim",
+    "public_application_gates": "Actual O0/O2 builder and explicit CLI35/cold; default source/flag equality; bundle/source refusals; exact-head source/canonical/RC1 CI passed; PR2121 admitted",
+    "macro04_unique_bytes": 101038997,
+    "macro04_duplicate_payload_bytes_not_stored": 255377041,
+    "tolerances_weakened": false
+  },
+  "original_private06": {
+    "source": "d2d38b875a0502f04aa345ec3860b5cc75f59c28",
+    "new_authentic25_compiler_calls_per_opt": 2,
+    "unchanged_authentic25_compiles_avoided_per_opt": 23,
+    "macro_compiler_calls_per_opt": 1,
+    "verified_unchanged_macro_compiles_avoided_per_opt": 280,
+    "counterfactual_wall_seconds_saved": "UNKNOWN",
+    "all_tolerances_unchanged": true
+  },
+  "public_regional07": {
+    "source": "84c40b58b09e18ca74e44687cd926eedbd85cd98",
+    "actual_sources_and_model_gates": "PUBLIC_BOUNDARIES_STATUS07.json",
+    "actual_compiler_ops_per_opt": 8,
+    "verified_unchanged_ops_avoided_per_opt": 15,
+    "authentic25_closure_unchanged_and_verified": true,
+    "new_physical_formula": false,
+    "SRC_changes": false,
+    "qualification_source_witnesses": "one cat-file batch for archive; immutable fullSHA reads cached per validation process, fresh live checks and independent mappings",
+    "unique_raw_bytes": 107064305,
+    "duplicated_raw_bytes_not_stored": 120561392,
+    "BOT7": "actual failed original-legacy Newton at bottomcell113; tangent prototype rejected, final public guard refuses7",
+    "counterfactual_wall_seconds_saved": "UNKNOWN"
+  }
+}

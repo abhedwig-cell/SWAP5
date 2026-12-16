@@ -1,0 +1,16 @@
+{
+  "status": "BOUNDED_EXISTING_RETENTION_CRITERION_PASS_BITWISE_CROSS_HOST_FAIL_RETAINED",
+  "all_O0_O2_native_images_exact_within_each_host": true,
+  "cross_host_all_images_bitwise_exact": false,
+  "cross_host_wet_endpoints_exact": true,
+  "dry_theta_node": 42,
+  "word_index_zero_based": 179,
+  "absolute_difference": 1.1102230246251565e-16,
+  "representable_steps": 2,
+  "existing_pointwise_retention_bound": 1e-14,
+  "original_strict_observer": "FAILED_BITWISE_CROSS_HOST_COMPARISON_PRESERVED_NOT_PASS",
+  "interpretation": "Consistent with retention roundoff; compiler/libm cause not isolated. No physics or tolerance change.",
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+}

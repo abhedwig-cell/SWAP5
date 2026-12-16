@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL_TYPED_NATIVE_WORDS_IDENTIFIED",
+  "pressure_word251": "Actual pressure head cell22 first interval, original one-ULP difference",
+  "later_words": [
+    {
+      "step": 2,
+      "cell": 16,
+      "zero_based_low_word": 502,
+      "physical_field": "PG62 cell_exterior energy integral, IEEE binary128 low word",
+      "left_exact": "7637511737265461/35184372088832",
+      "right_exact": "15275023474530919/70368744177664",
+      "absolute_difference_exact": "3/70368744177664",
+      "absolute_difference_J_m2": 4.263256414560601e-14
+    },
+    {
+      "step": 2,
+      "cell": 18,
+      "zero_based_low_word": 520,
+      "physical_field": "PG62 cell_exterior energy integral, IEEE binary128 low word",
+      "left_exact": "10058747492444699/140737488355328",
+      "right_exact": "10058747492444703/140737488355328",
+      "absolute_difference_exact": "1/35184372088832",
+      "absolute_difference_J_m2": 2.842170943040401e-14
+    },
+    {
+      "step": 3,
+      "cell": 16,
+      "zero_based_low_word": 502,
+      "physical_field": "PG62 cell_exterior energy integral, IEEE binary128 low word",
+      "left_exact": "23021666689649781/70368744177664",
+      "right_exact": "11510833344824889/35184372088832",
+      "absolute_difference_exact": "3/70368744177664",
+      "absolute_difference_J_m2": 4.263256414560601e-14
+    },
+    {
+      "step": 3,
+      "cell": 18,
+      "zero_based_low_word": 520,
+      "physical_field": "PG62 cell_exterior energy integral, IEEE binary128 low word",
+      "left_exact": "7675022061199095/70368744177664",
+      "right_exact": "7675022061199097/70368744177664",
+      "absolute_difference_exact": "1/35184372088832",
+      "absolute_difference_J_m2": 2.842170943040401e-14
+    }
+  ],
+  "maximum_later_energy_integral_difference_J_m2": 4.263256414560601e-14,
+  "binary64_temperature_and_water_endpoints_equal_after_first_interval": true,
+  "full_native_cross_optimization_bitwise_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "source_layout_proof": [
+    "mod_joint_water_energy66 export_joint66 origin/header96",
+    "mod_surface_gas_energy63 export header27",
+    "mod_profile_gas_soil_energy62 export header25 and per-cell9, offsets3:8 are real128 cell_exterior"
+  ]
+}

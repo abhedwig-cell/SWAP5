@@ -1,0 +1,25 @@
+{
+  "baseline": "8602b57dcb9e57aca0f8bd36c67bcfce3b31f580",
+  "path": "src/process/mod_surface_gas_energy63.f90",
+  "original_sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd",
+  "new_sha256": "cec91b65bdc73498acc0ec3d8aafb1c1812470709ab64fb57de0a3c5587ad85a",
+  "inverse_exact": true,
+  "edits": [
+    {
+      "before": " public::observe_surface_gas63_child\n",
+      "after": " public::observe_surface_gas63_child\n public::trial_surface_gas63_with_guess\n"
+    },
+    {
+      "before": " subroutine trial_surface_gas63(c,s,interval,water,f,n,out)\n  type(surface_gas63_context_t),intent(in)::c\n  type(surface_gas63_state_t),intent(in)::s\n  type(surface_gas63_interval_t),intent(in)::interval\n  type(surface_gas63_water_t),intent(in)::water\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(surface_gas63_numerics_t),intent(in)::n\n  type(surface_gas63_trial_t),intent(out)::out\n",
+      "after": " subroutine trial_surface_gas63(c,s,interval,water,f,n,out)\n  type(surface_gas63_context_t),intent(in)::c\n  type(surface_gas63_state_t),intent(in)::s\n  type(surface_gas63_interval_t),intent(in)::interval\n  type(surface_gas63_water_t),intent(in)::water\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(surface_gas63_numerics_t),intent(in)::n\n  type(surface_gas63_trial_t),intent(out)::out\n  call trial_surface_gas63_impl(c,s,interval,water,f,n,out,.false.,0d0)\n end subroutine\n subroutine trial_surface_gas63_with_guess(c,s,interval,water,f,n,guess_C,out)\n  type(surface_gas63_context_t),intent(in)::c\n  type(surface_gas63_state_t),intent(in)::s\n  type(surface_gas63_interval_t),intent(in)::interval\n  type(surface_gas63_water_t),intent(in)::water\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(surface_gas63_numerics_t),intent(in)::n\n  type(surface_gas63_trial_t),intent(out)::out\n  real(real64),intent(in)::guess_C\n  call trial_surface_gas63_impl(c,s,interval,water,f,n,out,.true.,guess_C)\n end subroutine\n subroutine trial_surface_gas63_impl(c,s,interval,water,f,n,out,use_guess,guess_C)\n  type(surface_gas63_context_t),intent(in)::c\n  type(surface_gas63_state_t),intent(in)::s\n  type(surface_gas63_interval_t),intent(in)::interval\n  type(surface_gas63_water_t),intent(in)::water\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(surface_gas63_numerics_t),intent(in)::n\n  type(surface_gas63_trial_t),intent(out)::out\n  logical,intent(in)::use_guess\n  real(real64),intent(in)::guess_C\n"
+    },
+    {
+      "before": "  guess=t0;surface_guess=0;if(s%surface%temperature_available)surface_guess=s%surface%water%temperature\n",
+      "after": "  guess=t0;surface_guess=0;if(s%surface%temperature_available)surface_guess=s%surface%water%temperature\n  ! Execution policy only: an empty surface still has no physical temperature.\n  if(use_guess)then\n   if(.not.ieee_is_finite(guess_C))return\n   if(s%surface%temperature_available.or.s%surface%water%liquid/=0.or.s%surface%water%ice/=0.or.f%rain<=0)return\n   if(guess_C<c%p%surface%tmin.or.guess_C>c%p%surface%tmax)return\n   surface_guess=guess_C\n  endif\n"
+    },
+    {
+      "before": "   guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)\n",
+      "after": "   guess=guess+n%relaxation*(tnew-guess);surface_guess=surface_guess+n%relaxation*(used-surface_guess)\n   ! The explicit seed route damps only the low-inventory surface fixed point.\n   if(use_guess)guess=tnew\n"
+    }
+  ]
+}

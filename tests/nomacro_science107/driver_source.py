@@ -1,0 +1,23 @@
+"""Actual E24 callback, one reachable warm prefix, opaque observations only."""
+from tests.nomacro_energy24.render_rollback import render as previous
+from app.soil_energy24.render_original import transform
+
+def render():
+ original,parent=previous();pairs=[]
+ def add(a,b):pairs.append((a,b,1))
+ def block(s):return '#ifdef PRIVATE105\n'+s+'#endif\n'
+ add(' implicit none\n',block(' use iso_c_binding,only:c_int8_t\n use mod_soiltemperature,only:get_b1_private105,put_b1_private105\n')+' implicit none\n'+block(' integer(c_int8_t),allocatable,target::private_initial(:),private_now(:),private_direct(:),private_bad(:)\n integer::private_status\n'))
+ warm=" ! One reachable real accepted finite-canopy callback precedes the trial.\n call witness();task=2\n call energy24_try_temperature(task,status)\n if(status/=E14_OK)error stop 'finite canopy warm prefix refused'\n t1900=t1900+dt;thetm1=theta\n do i=1,numnod\n  theta(i)=thetm1(i)+dt*(-q(i)+q(i+1)-qrot(i))/dz(i)\n enddo\n save_theta=theta\n"
+ add(' save_tsoil=tsoil;save_heacon=heacon;save_heacap=heacap\n',warm+block(" call get_b1_private105(private_initial,private_status)\n if(private_status/=0)error stop 'private107 initial capture refused'\n")+' save_tsoil=tsoil;save_heacon=heacon;save_heacap=heacap\n')
+ add(" control=physical_bytes();call write_bytes('DIRECT_CONTROL_STATE.bin',control)\n"," control=physical_bytes();call write_bytes('DIRECT_CONTROL_STATE.bin',control)\n"+block(" call get_b1_private105(private_direct,private_status)\n if(private_status/=0)error stop 'private107 direct capture refused'\n call private_file('PRIVATE_DIRECT.bin')\n"))
+ add(" call pending_file('CANOPY_REFUSAL_BEFORE.bin')",block(" ! Test preparation establishes the direct-control initial private image.\n call put_b1_private105(private_initial,private_status)\n if(private_status/=0)error stop 'private107 pretrial setup refused'\n call private_file('PRIVATE_BEFORE.bin')\n")+" call pending_file('CANOPY_REFUSAL_BEFORE.bin')")
+ add(" if(physical_bytes()/=before)error stop 'test restoration differs from original initial state'",block(" call put_b1_private105(private_initial,private_status)\n if(private_status/=0)error stop 'private107 pretrial restoration refused'\n")+" if(physical_bytes()/=before)error stop 'test restoration differs from original initial state'")
+ add(" call pending_file('CANOPY_REFUSAL_AFTER.bin')"," call pending_file('CANOPY_REFUSAL_AFTER.bin')\n"+block(" ! No private/global restore occurs between this managed refusal and retry.\n call private_file('PRIVATE_AFTER_REFUSAL.bin')\n"))
+ add(" call heat_file('RETRY_CANOPY_HEAT.bin',.false.)"," call heat_file('RETRY_CANOPY_HEAT.bin',.false.)\n"+block(" call private_file('PRIVATE_RETRY.bin')\n if(any(private_now/=private_direct))error stop 'private107 direct/retry differs'\n private_bad=private_now;private_bad(size(private_bad))=ieor(private_bad(size(private_bad)),1_c_int8_t)\n call put_b1_private105(private_bad,private_status)\n if(private_status/=3)error stop 'private107 corrupt payload accepted'\n private_bad=private_now;private_bad(1)=ieor(private_bad(1),1_c_int8_t)\n call put_b1_private105(private_bad,private_status)\n if(private_status/=2)error stop 'private107 foreign header accepted'\n call get_b1_private105(private_bad,private_status)\n if(private_status/=0.or.any(private_bad/=private_now))error stop 'private107 invalid import mutated state'\n"))
+ add('contains\n','contains\n'+block(" subroutine private_file(name)\n  character(*),intent(in)::name\n  integer::unit\n  call get_b1_private105(private_now,private_status)\n  if(private_status/=0)error stop 'private107 observation failed'\n  open(newunit=unit,file=name,status='new',access='stream',form='unformatted')\n  write(unit)private_now;close(unit)\n end subroutine\n"))
+ # Record both actual inventory observations instead of silently omitting warm2.
+ add("  if(.not.exists)then\n   open(newunit=unit,file='energy24-inventory.txt',status='new')","  if(.not.exists)then\n   open(newunit=unit,file='energy24-inventory.txt',status='new')\n  else\n   open(newunit=unit,file='energy24-inventory.txt',status='old',position='append')\n  endif\n  block")
+ add('   close(unit)\n  endif\n end subroutine\n subroutine pending_file','   close(unit)\n  end block\n end subroutine\n subroutine pending_file')
+ body,inverse=transform(original,pairs,'One accepted prefix plus conditional opaque observations; no physical/private restore between managed refusal and valid retry')
+ inverse.update(parent_fixture=parent,accepted_prefix_callbacks=1,no_external_restore_between_managed_refusal_and_retry=True,hydrological_model_periods_executed=0)
+ return body,inverse

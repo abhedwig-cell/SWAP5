@@ -1,0 +1,40 @@
+{
+  "status": "ORIGINAL_PORTABLE_RUN_TWO_SUCCESS_JOBS_AND_EXACT_ARTIFACTS_RETAINED",
+  "actual_producer": "b5769544b2bec81e3a1018edba5b3d6af25aec30",
+  "run": 46605885118,
+  "logs": [
+    {
+      "id": 142498427688,
+      "name": "qualify (O0)",
+      "log": "INACTIVE_AQUIFER26_ORIGINAL_SUCCESS_PORTABLE_CI_V1_JOB142498427688_ORIGINAL_V1.log",
+      "bytes": 590228,
+      "sha256": "c2bb317d769710b267f494b68b58b28de126ae503f18165c4ae1c03d9616ad82",
+      "actual_producer": "b5769544b2bec81e3a1018edba5b3d6af25aec30"
+    },
+    {
+      "id": 142498428283,
+      "name": "qualify (O2)",
+      "log": "INACTIVE_AQUIFER26_ORIGINAL_SUCCESS_PORTABLE_CI_V1_JOB142498428283_ORIGINAL_V1.log",
+      "bytes": 590611,
+      "sha256": "4406bc1426fee281d24acfa42308aba9cc1f69ea9bbfe56442b98c29d5dc3d41",
+      "actual_producer": "b5769544b2bec81e3a1018edba5b3d6af25aec30"
+    }
+  ],
+  "artifacts": [
+    {
+      "optimization": "O0",
+      "artifact_id": 15466945224,
+      "bytes": 62754345,
+      "sha256": "581fd3b4b23e896941801e56ad00f879c636db8bb596fa2e106933b092fea4d5",
+      "members": 9903
+    },
+    {
+      "optimization": "O2",
+      "artifact_id": 15465613889,
+      "bytes": 62477968,
+      "sha256": "0f5f0525e9b3f8f12787d2ea49187573acdc5621cd5ffc030208b48dfa37dbc9",
+      "members": 9903
+    }
+  ],
+  "canonical_admission": false
+}

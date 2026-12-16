@@ -1,0 +1,147 @@
+{
+  "schema": "SCIENCE94_FOUR_INDEPENDENT_HOST_READONLY_RECOVERY_NO_MODEL_OR_COMPILER_EXECUTION_V1",
+  "qualified_parent": "b51c3bd97d67464f37cc0b4c9f590eda4cb803d7",
+  "actual_original_model_source": "9469707db73140863f1915f997ab0e22df5c1879",
+  "actual_original_run": 49051369448,
+  "original_native_custody": {
+    "data": "110170b787c704a45d860effe163adaad0145f47",
+    "ref": "refs/heads/codex/nomacro-science94-original-failed-native-data",
+    "path": "integration/nomacro-science94/RAW/SCIENCE94_FOUR_ORIGINAL_FAILED_NATIVE_HTTP_AND_NUMERICAL_SUBSETS_V1.zip",
+    "bytes": 1110125,
+    "sha256": "e83e64b1906af40d9df717fffc88abe9c01548bc740dcda62d82559f39b89c1d",
+    "logical_files": 36,
+    "original_HTTP_regular_members": 380,
+    "actual_original_model_source": "9469707db73140863f1915f997ab0e22df5c1879",
+    "original_jobs_terminal_failure": 4,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_nested_member_bytes_read_back": true
+  },
+  "source_sha256": {
+    ".github/workflows/nomacro-science94-readonly.yml": "512e4001a804bf88e45f2cfc0d1460913bde74683ebda08fcb7a1c875c585149",
+    "tests/nomacro_science94/ORIGINAL_NATIVE94_WRAPPER_RETURN_REFUSAL_V1.json": "b9772b324a5707fceb66af4de90da2d94812145827cfb91a4ba50be5648220c5",
+    "tests/nomacro_science94/readonly_native94.py": "aa863a90446932358db4657975b82ec56b5c9ac47097888bd2d7f58e2e4067e6",
+    "tests/nomacro_science94/readonly_scope94.py": "02ec04c8f8eec0e23c5fe766657cff4134093a0c27312df9e7e12fffd1b00a5d"
+  },
+  "original_artifacts": {
+    "native-windows-O2": {
+      "original_artifact": {
+        "id": 16650010043,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY1MDAxMDA0Mw==",
+        "name": "SCIENCE94-windows-latest-O2",
+        "size_in_bytes": 248585,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16650010043",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16650010043/zip",
+        "expired": false,
+        "digest": "sha256:250eb4b8cdfd09dbb9a985072306e1a9d5dafffdf54f3fb2a07085e38a6298b1",
+        "created_at": "2026-12-13T01:30:17Z",
+        "updated_at": "2026-12-13T01:30:17Z",
+        "expires_at": "2027-03-13T01:29:46Z",
+        "workflow_run": {
+          "id": 49051369448,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-science94-original-B1-energy-ports",
+          "head_sha": "9469707db73140863f1915f997ab0e22df5c1879"
+        }
+      },
+      "original_HTTP_regular_members": 95,
+      "original_HTTP_member_inventory_sha256": "f5036fb272cc4a0d08583c6e5cc546380da584cac88eb6d4cfa7141d58041422",
+      "original_job_role": "ORIGINAL_NATIVE_JOB_FAILURE_PRESERVED_WRAPPER_NONE_RETURN_AFTER_BOTH_NUMERICAL_READS_PASS",
+      "original_controls_step": "SKIPPED_NOT_PASS"
+    },
+    "native-windows-O0": {
+      "original_artifact": {
+        "id": 16649920220,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0OTkyMDIyMA==",
+        "name": "SCIENCE94-windows-latest-O0",
+        "size_in_bytes": 304663,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649920220",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649920220/zip",
+        "expired": false,
+        "digest": "sha256:ea2c5347b064ca2ef45828f2cb2f7a925dbc748d37ca5bff960b0388b2e99726",
+        "created_at": "2026-12-13T01:30:17Z",
+        "updated_at": "2026-12-13T01:30:17Z",
+        "expires_at": "2027-03-13T01:29:46Z",
+        "workflow_run": {
+          "id": 49051369448,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-science94-original-B1-energy-ports",
+          "head_sha": "9469707db73140863f1915f997ab0e22df5c1879"
+        }
+      },
+      "original_HTTP_regular_members": 95,
+      "original_HTTP_member_inventory_sha256": "1d760f650909586d5f5b9ac87bc7de250d5600a1f528e0b9dcaa923801c94174",
+      "original_job_role": "ORIGINAL_NATIVE_JOB_FAILURE_PRESERVED_WRAPPER_NONE_RETURN_AFTER_BOTH_NUMERICAL_READS_PASS",
+      "original_controls_step": "SKIPPED_NOT_PASS"
+    },
+    "native-ubuntu-O2": {
+      "original_artifact": {
+        "id": 16649532396,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0OTUzMjM5Ng==",
+        "name": "SCIENCE94-ubuntu-latest-O2",
+        "size_in_bytes": 225360,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649532396",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649532396/zip",
+        "expired": false,
+        "digest": "sha256:327d0a10145ceba446ca51b2be6f2ac5ba847e00e23212534f4080a4267a6197",
+        "created_at": "2026-12-13T01:30:02Z",
+        "updated_at": "2026-12-13T01:30:02Z",
+        "expires_at": "2027-03-13T01:29:46Z",
+        "workflow_run": {
+          "id": 49051369448,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-science94-original-B1-energy-ports",
+          "head_sha": "9469707db73140863f1915f997ab0e22df5c1879"
+        }
+      },
+      "original_HTTP_regular_members": 95,
+      "original_HTTP_member_inventory_sha256": "5e319c34c17dbff56dcc4c5b986415087b0ae636a75f78a5727594ad0f269c74",
+      "original_job_role": "ORIGINAL_NATIVE_JOB_FAILURE_PRESERVED_WRAPPER_NONE_RETURN_AFTER_BOTH_NUMERICAL_READS_PASS",
+      "original_controls_step": "SKIPPED_NOT_PASS"
+    },
+    "native-ubuntu-O0": {
+      "original_artifact": {
+        "id": 16649079599,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0OTA3OTU5OQ==",
+        "name": "SCIENCE94-ubuntu-latest-O0",
+        "size_in_bytes": 278068,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649079599",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16649079599/zip",
+        "expired": false,
+        "digest": "sha256:8ed26285c56b85110c0940cd9fd8a3ce80bb22e3f91070b4ff819d4e4d2305cb",
+        "created_at": "2026-12-13T01:30:00Z",
+        "updated_at": "2026-12-13T01:30:00Z",
+        "expires_at": "2027-03-13T01:29:46Z",
+        "workflow_run": {
+          "id": 49051369448,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-science94-original-B1-energy-ports",
+          "head_sha": "9469707db73140863f1915f997ab0e22df5c1879"
+        }
+      },
+      "original_HTTP_regular_members": 95,
+      "original_HTTP_member_inventory_sha256": "340cbfcab0ac52e9f7497349f76d4bd24fc4cdafc0e3da1bcbb90ef020b29779",
+      "original_job_role": "ORIGINAL_NATIVE_JOB_FAILURE_PRESERVED_WRAPPER_NONE_RETURN_AFTER_BOTH_NUMERICAL_READS_PASS",
+      "original_controls_step": "SKIPPED_NOT_PASS"
+    }
+  },
+  "original_failed_jobs_preserved": 4,
+  "original_numerical_reports_per_context": 2,
+  "original_controls_steps_skipped": 4,
+  "expected_fresh_controls_per_context": 8,
+  "correction": "Read actual produced JSON files instead of indexing the intentional None return. New owner only, old failed publisher and all old numerical/source files remain literal.",
+  "compiler_executions": 0,
+  "link_executions": 0,
+  "model_executions": 0,
+  "original_periods_reexecuted": 0,
+  "old_closed_source_owner_executions": 0,
+  "old_native_publisher_executions": 0,
+  "old_owner_HEAD_projected": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

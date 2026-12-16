@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_ORIGINAL_COMPILER_READER_RECONCILIATION_RAW_BYTES_SEALED",
+  "archive": "ORIGINAL_SOURCE_STATE21_READER_RECONCILIATION_RAW_V1.zip",
+  "bytes": 134235,
+  "sha256": "fc5b4268d8894a305ebfc1766345d22af1b10fbe1c74c7410a20213d92d08f3c",
+  "parts": [
+    {
+      "file": "ORIGINAL_SOURCE_STATE21_READER_RECONCILIATION_RAW_V1.zip",
+      "bytes": 134235,
+      "sha256": "fc5b4268d8894a305ebfc1766345d22af1b10fbe1c74c7410a20213d92d08f3c"
+    }
+  ],
+  "members": {
+    "observations/ORIGINAL_SOURCE_STATE21_COMPLETE_READER_SITE_RECONCILIATION_V1.json": {
+      "bytes": 2085599,
+      "sha256": "f4a75e463a1b52d263e3c85806f64e761672b2ef9a69dccc88892e89015bec84"
+    },
+    "external-controller/original-source21-reconcile-readers-v1.py": {
+      "bytes": 4981,
+      "sha256": "de36de5093f2f6afefaaa8e4cfb2cc15ea3bb669c9d2fe34c0a8eb15855b17d7"
+    }
+  },
+  "valid_reachability_complete": false,
+  "global_family_and_gap_counts": "UNKNOWN",
+  "original_source_graph_not_duplicated": true
+}

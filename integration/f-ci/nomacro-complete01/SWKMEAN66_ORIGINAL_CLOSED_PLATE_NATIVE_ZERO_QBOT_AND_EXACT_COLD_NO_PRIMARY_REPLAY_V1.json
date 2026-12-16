@@ -1,0 +1,29 @@
+{
+  "status": "ORIGINAL_CLOSED_SUCTION_PLATE_NATIVE_ZERO_QBOT_BELOW_PRESSURE_LIMIT_SOURCE_ACTIVITY_COUNTEREXAMPLE_CONFIRMED",
+  "original_model_producer": "e50c53aaab5a884734a284d4f48574d162116a8f",
+  "actual_readonly_native_observer": "e0e879eb5da44575785e9b00f60e5477bdef926d",
+  "observations": [
+    {
+      "day": 1,
+      "actual_bottom_pressure_head_cm": -6685.512728643597,
+      "actual_original_native_qbot_cm_day": 0.0,
+      "native_hydraulic_witness_sha256": "bfa0ccf3ee4bee50c8f45a27efedea3fa3dadd889d647ee9ff03f5b39d4b68c4"
+    },
+    {
+      "day": 2,
+      "actual_bottom_pressure_head_cm": -6288.186382863574,
+      "actual_original_native_qbot_cm_day": 0.0,
+      "native_hydraulic_witness_sha256": "04a514b8b724d75db31f3543f4886de77040846bba4b599e7067e09205ea1835"
+    },
+    {
+      "day": 4,
+      "actual_bottom_pressure_head_cm": -5959.911400582185,
+      "actual_original_native_qbot_cm_day": 0.0,
+      "native_hydraulic_witness_sha256": "e91209696e72791ee95bdf1df1164918a7011e4e2a4a66a18d022b63cbdf1bf4"
+    }
+  ],
+  "original_failed_primary_report_preserved": true,
+  "original_primary_days_reexecuted": 0,
+  "new_cold_windows": 1,
+  "canonical_admission": false
+}

@@ -1,0 +1,53 @@
+{
+  "qualification_actors_unchanged": true,
+  "source_groups": {
+    "CI_SOURCE": {
+      "actual_qualified_producer": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+      "groups": {
+        "app/": {
+          "files": 351,
+          "all_git_source_bytes_exact": true
+        },
+        "src/": {
+          "files": 602,
+          "all_git_source_bytes_exact": true
+        },
+        "reference/": {
+          "files": 212,
+          "all_git_source_bytes_exact": true
+        },
+        "tools/solute/run_": {
+          "files": 12,
+          "all_git_source_bytes_exact": true
+        }
+      }
+    },
+    "FIXED_EXAMPLE_SOURCE": {
+      "actual_qualified_producer": "169f8ea935bb27a1d27aa27547a732e0a5509250",
+      "groups": {
+        "app/": {
+          "files": 351,
+          "all_git_source_bytes_exact": true
+        },
+        "src/": {
+          "files": 602,
+          "all_git_source_bytes_exact": true
+        },
+        "reference/": {
+          "files": 212,
+          "all_git_source_bytes_exact": true
+        },
+        "tools/solute/run_": {
+          "files": 12,
+          "all_git_source_bytes_exact": true
+        }
+      }
+    }
+  },
+  "source_comparison": "Exact Git archive bytes, not Windows checkout line-ending view",
+  "later_changes": "Release records, documentation, package/orchestration and independent artifact readers only; no physical application/native/reference/run_* execution changes",
+  "new_equations": false,
+  "new_tolerances": false,
+  "completed_scientific_periods_replayed": false,
+  "compared_review_head": "d63df75f3e8da36a5c8b935c05fa95026c2f641e"
+}

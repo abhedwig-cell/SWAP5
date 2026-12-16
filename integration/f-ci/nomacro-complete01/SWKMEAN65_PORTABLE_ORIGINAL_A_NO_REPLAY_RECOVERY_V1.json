@@ -1,0 +1,30 @@
+{
+  "status": "EXACT_ORIGINAL_UBUNTU_NUMERIC_A_AND_PROVIDER_REUSE_AFTER_CONTROLLER_ONLY_SELECTION_PATH_FIX",
+  "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+  "actual_original_run": 47531999976,
+  "actual_retained_data": "25643f21b6a62ed98e0020f34b743a5dde41ff38",
+  "original_artifacts": {
+    "O0": {
+      "stem": "SWKMEAN65_UBUNTU_O0_ORIGINAL_PRE_MODEL_ARTIFACT_V1",
+      "sha256": "35ef4e2da1bd39512a6bf8d03b6047b7c444c162d53233e2ba61d42a63960575",
+      "manifest_sha256": "a74ac7053b98e7c7b948ce56f3436d3f0309311e3cf871e7e1499e2851a28247",
+      "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "original_numeric_A_report_sha256": "2722973829c021e2c9ce2c4cda38d17ab35d5234c54515a06010731d06958943"
+    },
+    "O2": {
+      "stem": "SWKMEAN65_UBUNTU_O2_ORIGINAL_PRE_MODEL_ARTIFACT_V1",
+      "sha256": "e27be5c44c4e4ec79b3d6253eba5593f2e5fffd929073a2f73b119a7cb9d8b98",
+      "manifest_sha256": "efb3990dda8e85ddeb4e1be06dc66411aa6b77cdd698e331daf08529b3c81f71",
+      "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "original_numeric_A_report_sha256": "51f490c87475e0578e6579877c0f630ffd3c7a6fc46ab1da9bb1274991e3a5c9"
+    }
+  },
+  "original_independent_numeric_report_sha256": "503a067551319cf53b5a0e3607bcb2806c17973851535634a4c7f1b837074538",
+  "cause": "Portable65 controller read literal old64 C selection, raising raw_inputs KeyError after original numeric A before any model.",
+  "production_source_delta": [],
+  "primary_model_periods_reexecuted": 0,
+  "numeric_A_replay_if_toolchain_unchanged": 0,
+  "changed_toolchain_action": "Fresh provider/numeric A only if actual compiler/library toolchain differs; retain original artifact and original source unchanged.",
+  "Windows_current_HEAD_and_runs_unchanged": true,
+  "canonical_admission": false
+}

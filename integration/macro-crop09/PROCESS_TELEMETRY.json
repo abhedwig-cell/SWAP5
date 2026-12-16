@@ -1,0 +1,43 @@
+{
+  "scope": "One active crop input capability; commit counts are process telemetry, not product qualification",
+  "implementation_and_harness_commits": 13,
+  "governance_evidence_admission_commits": 8,
+  "already_accepted_main_documentation_commits_reconciled": 9,
+  "implementation_and_harness_refs": [
+    "2b5f394cd2d5926a2235f0459ccb86d698715f5c",
+    "5dbb65121dab5c3926d92939689355928a46f1c3",
+    "0f684ae1f206c97640c4bbf05b1330eaffee0df2",
+    "9ac3fe38fb67df02e64ce69369105086d29bf72a",
+    "d2a7278ecf5a9fc77870688aa9150234886214fe",
+    "c77663d373fe0907f121e75b8065bef938546c39",
+    "e7eb1c2aaca232f206ce9b5ad13ced28a813c932",
+    "70db046702a5f98a1adf25a45feb331e173f4889",
+    "1bc841ead1041bfea6f731b4dd6d820906c5a24b",
+    "8c212a3e620032420be5cfaaf6e7cefcbbfa9115",
+    "25ac4d294c9b1c5efe012a917c93699ac27b767d",
+    "789d39af8b47f7f6d34435ec0bf347da2bb1afe5",
+    "ab73bf6c974a39810c2ff8bc89e2ce95aaed70eb"
+  ],
+  "metadata_refs": [
+    "b6002513d0d3700c5fa844f3c77fa86ff7f1b949",
+    "b66f2928bb6e9e568c33563aa22c0b99abe172a7",
+    "18d65fa6a028dd2b676561f5f4fa8dafbced4231",
+    "b2918b60f03346ee308900e30ba85ace26b8106e",
+    "4b001a2e7304139687f9af133f227ca7fcf128b7",
+    "057bff2cf0dad730a0dbd590cc2a6b68b83ce45f",
+    "84899bd756bc09f4b65172d0e7bcd3b21aff0401",
+    "af1f2fb9fdb445ebd02f1fa2bc64b6ee19679eb1"
+  ],
+  "actual_evidence_invalidations": [
+    "Added independent root/CDF/surface observation contract and same-day input envelope",
+    "Linux filtered-clone and module-name harness defects stopped before compilation",
+    "Accepted RC1 source_identity changed source binding metadata; only the same affected application rerun O0/O2 on both hosts"
+  ],
+  "no_new_model_contexts_or_parameter_search": true,
+  "reopened_physical_decisions": 0,
+  "other_active_capabilities_reconciled": [
+    "Accepted main documentation be481cfb",
+    "Joint RC1 PR1967 at458cfb and its metadata-only63ca closure"
+  ],
+  "unchanged_full_periods_reexecuted": 0
+}

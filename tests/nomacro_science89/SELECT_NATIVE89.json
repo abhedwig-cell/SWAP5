@@ -1,0 +1,47 @@
+{
+  "schema": "SCIENCE89_NATIVE_FOUR_LEAF_SOURCE_SELECTION_V1",
+  "baseline": "15091233db0c439476bfcd9b9be4ce573044a903",
+  "optimizations": [
+    "O0",
+    "O2"
+  ],
+  "source_sha256": {
+    "src/process/mod_dry_canopy_energy19.f90": "a9f6062b0fd67cb3c50c16fcafcdb60937bdb80ac45d9f0be17b38b425edf84a",
+    "src/process/mod_cold_root_warm_leaf89.f90": "7661a33badd6ea2e624e4eb912a91feda838f406093254cce0311df122609514",
+    "tests/nomacro_science89/cold_root_leaf_driver89.f90": "c6ca7911c31285f426b3370ec69d0f7480e445aafccf0b5c7b5f4fbee17ed5c5"
+  },
+  "input_bindings_path": "tests/nomacro_science89/ROOT_PACKET_BINDINGS_V1.json",
+  "input_contexts": [
+    "native-windows-O0",
+    "native-windows-O2",
+    "native-ubuntu-O0",
+    "native-ubuntu-O2"
+  ],
+  "selected_compiles_per_profile": 3,
+  "selected_links_per_profile": 1,
+  "selected_leaf_fixture_processes_per_profile": 1,
+  "selected_new_leaf_calls_per_profile": 73,
+  "selected_old_leaf_calls_per_profile": 7,
+  "selected_actual_retained_root_cases_per_profile": 6,
+  "selected_refusals_per_profile": 33,
+  "selected_exact_direct_retries_per_profile": 33,
+  "new_soil_skin_heat_periods": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "excluded_pair_actual_selections": 0,
+  "local_qualified_custody": {
+    "data": "8ebf90b0614bcb7e389e51774e17d2ac53570b93",
+    "ref": "refs/heads/codex/nomacro-science89-local-cold-root-leaf-data",
+    "path": "integration/nomacro-science89/RAW/SCIENCE89_LOCAL_COLD_ROOT_WARM_DRY_LEAF_COMPLETE_ENERGY_V1.zip",
+    "bytes": 285903,
+    "sha256": "aed6e420dd463cb968abbf0b5dc0c77c27efa8a484fa58b9da336ded5e93e464",
+    "logical_files": 439,
+    "actual_producer": "4690deb06c0070f77fee619174f739eb200b3064",
+    "actual_first_independent_reader": "2f471732ed73560e0e4b75d1e1e944d4324631e9",
+    "actual_current_control_reader": "f96c23205e70f743e1591ebb13cb13e062ce9521",
+    "whole_SWAP_energy_qualified": false,
+    "whole_crop_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "compiler_mode": "Fresh current native compiler for all3 units; unchanged local flags recipe, actual compiler/runtime identities retained; no old binary-product ABI reuse."
+}

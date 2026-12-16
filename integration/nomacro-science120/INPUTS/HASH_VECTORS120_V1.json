@@ -1,0 +1,193 @@
+{
+  "role": "Explicit manufactured byte-verification inputs; no original scientific field identity",
+  "format": "S5HV1201 + little-endian int64 count + repeated int64 length/body",
+  "sha256": "79a0ad4ccebcb51996151516d01bf60bf66c800145125bd97a776ecd86f11d51",
+  "bytes": 1076700,
+  "vectors": [
+    {
+      "name": "empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "abc",
+      "bytes": 3,
+      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "name": "standard56",
+      "bytes": 56,
+      "sha256": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    },
+    {
+      "name": "million-a",
+      "bytes": 1000000,
+      "sha256": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+    },
+    {
+      "name": "deterministic-boundary-1",
+      "bytes": 1,
+      "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2"
+    },
+    {
+      "name": "deterministic-boundary-2",
+      "bytes": 2,
+      "sha256": "c756bd104d1406ec2c380c268dbef88fd2082819c15a21c8644bcd8e8de4bc96"
+    },
+    {
+      "name": "deterministic-boundary-3",
+      "bytes": 3,
+      "sha256": "2b8c60738b844cd8716c5134363930fbc133c1f41cc0e568dfd0b4106a7b65e1"
+    },
+    {
+      "name": "deterministic-boundary-7",
+      "bytes": 7,
+      "sha256": "19acc868663d8651bf0541a8e7c5a2a78598b8de505d6c5daf62a0a40a017c9c"
+    },
+    {
+      "name": "deterministic-boundary-8",
+      "bytes": 8,
+      "sha256": "97b657fc33074744891f9d38e551dbb24af09f9f33e951d66cff70240cea2c0d"
+    },
+    {
+      "name": "deterministic-boundary-15",
+      "bytes": 15,
+      "sha256": "2bb8a575a90c1a0d5b26c0e52d134f1b8834638c5fafdb2db6297ec41183dc7e"
+    },
+    {
+      "name": "deterministic-boundary-16",
+      "bytes": 16,
+      "sha256": "3ba97212696509337e83b2e2be94593303a3ee893f5307c6808cf6b0a6f8e43d"
+    },
+    {
+      "name": "deterministic-boundary-31",
+      "bytes": 31,
+      "sha256": "82b8ee11ef598b195ced791dbc6953f08d6f9c410a21ec9332062b94c0ad4d82"
+    },
+    {
+      "name": "deterministic-boundary-32",
+      "bytes": 32,
+      "sha256": "06cb12ff8aad6c705204c8b6940ddc3689faef1ec68b7d12a82c1fd3d992d821"
+    },
+    {
+      "name": "deterministic-boundary-55",
+      "bytes": 55,
+      "sha256": "8c5c621bc11584f713ffbee30e5c42f0fcf158b969e9751fae05f9b33793d66c"
+    },
+    {
+      "name": "deterministic-boundary-56",
+      "bytes": 56,
+      "sha256": "1b347aed0d806623b371b1e752d79cac68afa69295a4c8bb339924328e612d17"
+    },
+    {
+      "name": "deterministic-boundary-57",
+      "bytes": 57,
+      "sha256": "72451813d1ddd48776cfca5fccec4ef018dfd50e81dba7973ac7a7f777bea9bb"
+    },
+    {
+      "name": "deterministic-boundary-63",
+      "bytes": 63,
+      "sha256": "6e4fee014a455502bee069c994f9c75aaf1131ca7d1dc4faac9800cb3f5e95d4"
+    },
+    {
+      "name": "deterministic-boundary-64",
+      "bytes": 64,
+      "sha256": "9ac04e0742bc8b69321551829f451b5dbfb0f1e29204a50fa542228ee0dbb04d"
+    },
+    {
+      "name": "deterministic-boundary-65",
+      "bytes": 65,
+      "sha256": "712a89ef36758f0fe951946906e754778328a760cd45d9e28cc2e434950130de"
+    },
+    {
+      "name": "deterministic-boundary-111",
+      "bytes": 111,
+      "sha256": "ef84d491fb584563019c79ae18bc0105f640c209e2ece8341873aee2044de0b3"
+    },
+    {
+      "name": "deterministic-boundary-112",
+      "bytes": 112,
+      "sha256": "462f9f0740a1d2cc1b1c9cee0b1ccfd48237b0295765acc5a53a3a28bab5b4e4"
+    },
+    {
+      "name": "deterministic-boundary-119",
+      "bytes": 119,
+      "sha256": "a0f145c09afe5cd3c20fd3ad8adddcd159a4e478c597aa1afd5cfe5d3114ef20"
+    },
+    {
+      "name": "deterministic-boundary-120",
+      "bytes": 120,
+      "sha256": "ebe4ddaf1962f583119e2dd19984ebcf11bf4b39395dc468914337da320724ae"
+    },
+    {
+      "name": "deterministic-boundary-127",
+      "bytes": 127,
+      "sha256": "6952646f9e63f7e20232643f38f9e14f8cb661ef3f34fe5eee4404bac26fdc55"
+    },
+    {
+      "name": "deterministic-boundary-128",
+      "bytes": 128,
+      "sha256": "83c2a59bf5d8fd5a1590ec7f915ba2a3c5754973569609ee3678664acf649b01"
+    },
+    {
+      "name": "deterministic-boundary-129",
+      "bytes": 129,
+      "sha256": "327699e82b1c2b9f8d5d2332f745fb99715df440fd515ee4551b008f9b41b500"
+    },
+    {
+      "name": "deterministic-boundary-255",
+      "bytes": 255,
+      "sha256": "4fc1018ab9fdb2f68c870cd6494efbb4a8f0c3d404c960dd7e376647700229b8"
+    },
+    {
+      "name": "deterministic-boundary-256",
+      "bytes": 256,
+      "sha256": "8c6b57129bad6a45a36e932bfabc2ebb014101b44e2be6308997349ca05deddf"
+    },
+    {
+      "name": "deterministic-boundary-257",
+      "bytes": 257,
+      "sha256": "131bdb07e43fa742e0306d9b32d88a319e11057d9dbfd6361a54cc24fccaf2f1"
+    },
+    {
+      "name": "deterministic-boundary-511",
+      "bytes": 511,
+      "sha256": "3ac1da05c0257f657ee17071be75929f158073d7152702f4eb0fd538a85c34c5"
+    },
+    {
+      "name": "deterministic-boundary-512",
+      "bytes": 512,
+      "sha256": "7554e57b29de8cf51d071304b39edbbb40214407218ecf4b26fc34311a865ad5"
+    },
+    {
+      "name": "deterministic-boundary-513",
+      "bytes": 513,
+      "sha256": "6d7f54eb79436918cd11390917f411357960c72ce73b6561a623d1960567f5a9"
+    },
+    {
+      "name": "deterministic-boundary-1023",
+      "bytes": 1023,
+      "sha256": "4afe1b515a93d50ccc0c473cc3923ae094234b6c271eef36c6d34695df4f2431"
+    },
+    {
+      "name": "deterministic-boundary-1024",
+      "bytes": 1024,
+      "sha256": "81555bb24735f0a2bd7d5739dd2ca53554e75ddf1d285dd124044580ee4af900"
+    },
+    {
+      "name": "deterministic-boundary-1025",
+      "bytes": 1025,
+      "sha256": "34c8b77e45a6f8702b6214c92d6f5962c4f73a49e112792e6c2da98bca285f98"
+    },
+    {
+      "name": "deterministic-boundary-4096",
+      "bytes": 4096,
+      "sha256": "6a2d3c6ebe9124e29793c5374acf56ecb5f16730b1d8977f248d57245af81fd3"
+    },
+    {
+      "name": "deterministic-boundary-65536",
+      "bytes": 65536,
+      "sha256": "9b20907c103bdd17580b66531e03ea1da8a8dc243f508b3d70c4c92323c6a383"
+    }
+  ]
+}

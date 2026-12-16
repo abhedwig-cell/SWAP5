@@ -1,0 +1,124 @@
+{
+  "base": "d56aaaaf513f9dc060477ff4697043370e2e30f0",
+  "implementation": "d8ba8b769aaa32e5464083cbe703e09571fae150",
+  "files": {
+    "app/hybrid_water/daily_host.py": {
+      "old_sha256": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9",
+      "new_sha256": "ab74a664ef7864eb1745041c97f81379ec807c1e00e47df6d3e2c392d638b71f",
+      "inverse_splices": [
+        {
+          "old_start": 144,
+          "old_end": 145,
+          "new_start": 144,
+          "new_end": 149,
+          "old": "def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt=\"O2\", project=ANDELST, donor_opt=\"O2\", source_only=False):\n",
+          "new": "def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt=\"O2\", project=ANDELST, donor_opt=\"O2\", source_only=False, hydraulic_interface=None, typed_reuse_record=None):\n    if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')\n    if hydraulic_interface is not None:\n        from original_typed_build import require_project as require_typed_original_project\n        require_typed_original_project(project,hydraulic_interface,budget_retry)\n"
+        },
+        {
+          "old_start": 1047,
+          "old_end": 1047,
+          "new_start": 1051,
+          "new_end": 1056,
+          "old": "",
+          "new": "    typed_original=None;typed_objects=[]\n    if hydraulic_interface is not None:\n        from original_typed_build import prepare_application as prepare_typed_original\n        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record)\n        if not source_only:common=[*common,'-I'+str(output/'typed-soil-water')]\n"
+        },
+        {
+          "old_start": 1063,
+          "old_end": 1063,
+          "new_start": 1072,
+          "new_end": 1073,
+          "old": "",
+          "new": "        if typed_original is not None and name in ('headcalc','hybrid_day_window'):continue\n"
+        },
+        {
+          "old_start": 1066,
+          "old_end": 1066,
+          "new_start": 1076,
+          "new_end": 1080,
+          "old": "",
+          "new": "    typed_extra=[]\n    if typed_original is not None:\n        replacements['headcalc.o']=next(p for p in typed_objects if p.name.endswith('-headcalc.o'))\n        typed_extra=[p for p in typed_objects if p!=replacements['headcalc.o']]\n"
+        },
+        {
+          "old_start": 1070,
+          "old_end": 1070,
+          "new_start": 1084,
+          "new_end": 1085,
+          "old": "",
+          "new": "                    *map(str,typed_extra),\n"
+        },
+        {
+          "old_start": 1156,
+          "old_end": 1156,
+          "new_start": 1171,
+          "new_end": 1172,
+          "old": "",
+          "new": "    if typed_original is not None:build_identity['original_typed_interface']=typed_original\n"
+        }
+      ]
+    },
+    "app/hybrid_water/daily_coupling.py": {
+      "old_sha256": "3cc5e865fd5b045d97d897138ab5365bf6d75619fffc56140c9188e893271e0a",
+      "new_sha256": "655b368ccc64cd63a5679a40525d7a0ba2edd7b71aca709347b3b46a058d6056",
+      "inverse_splices": [
+        {
+          "old_start": 147,
+          "old_end": 147,
+          "new_start": 147,
+          "new_end": 149,
+          "old": "",
+          "new": "    from original_typed_build import validate_application as validate_typed_original_application\n    validate_typed_original_application(bundle,reference,project,identity.get('original_typed_interface'))\n"
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "cb1755e677e6dc962e3e0750ebef68344a04ac9294f8b96c5f2916364bd325a1",
+      "new_sha256": "452202163647476d45cb911262d97050e21933e61d9c99aebe528fe6e66ac7e4",
+      "inverse_splices": [
+        {
+          "old_start": 208,
+          "old_end": 208,
+          "new_start": 208,
+          "new_end": 212,
+          "old": "",
+          "new": "    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1',),\n                        help='Explicit shared Task2 interface for the bounded original-project receipt profile')\n    parser.add_argument('--reuse-record',type=Path,\n                        help='Verified typed module build record; requires an explicit typed interface build')\n"
+        },
+        {
+          "old_start": 242,
+          "old_end": 243,
+          "new_start": 246,
+          "new_end": 247,
+          "old": "                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt))):\n",
+          "new": "                args.grass_build,args.hupsel_build,args.days,args.checkpoint_at,args.restart,args.restart_day,args.kernel_opt,args.experimental_project,args.experimental_time_step_policy,args.experimental_solute_step_policy,args.experimental_soil_table_policy,args.experimental_water_polish_policy,args.experimental_root_mass_reference,args.experimental_tillage_reference,args.donor_opt,args.experimental_hydraulic_interface,args.reuse_record))):\n"
+        },
+        {
+          "old_start": 253,
+          "old_end": 253,
+          "new_start": 257,
+          "new_end": 261,
+          "old": "",
+          "new": "    if args.experimental_hydraulic_interface is not None and not (experimental and args.original_output):\n        parser.error('--experimental-hydraulic-interface requires an explicit original-output project')\n    if args.reuse_record is not None and (args.experimental_hydraulic_interface is None or args.build_bundle is not None):\n        parser.error('--reuse-record requires a new explicit typed interface build')\n"
+        },
+        {
+          "old_start": 358,
+          "old_end": 358,
+          "new_start": 366,
+          "new_end": 369,
+          "old": "",
+          "new": "            if (args.experimental_hydraulic_interface is not None and\n                    meta['identity'].get('original_typed_interface',{}).get('interface')!=args.experimental_hydraulic_interface):\n                raise ValueError('Requested hydraulic interface differs from the verified build')\n"
+        },
+        {
+          "old_start": 380,
+          "old_end": 381,
+          "new_start": 391,
+          "new_end": 393,
+          "old": "            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt)\n",
+          "new": "            runtime_checkpoint=True,kernel_opt=args.kernel_opt,project=project,donor_opt=args.donor_opt,\n            hydraulic_interface=args.experimental_hydraulic_interface,typed_reuse_record=args.reuse_record)\n"
+        }
+      ]
+    }
+  },
+  "qualification_by_this_inverse": false,
+  "actual_default_O0_O2_emitted_sources_and_flags_literal": "DEFAULT_PUBLIC_SOURCE_O0/O2_COMPARISON.json",
+  "actual_new_public35_and_own_cold": "NORMAL_PUBLIC_TYPED_O0/O2_RAW.json",
+  "explicit_CLI_new_build_and_own_cold": "arch-mod05-normal-cli-O2"
+}

@@ -1,0 +1,106 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE71",
+  "baseline": "392723bf2973d6a72c8fe9c3d1bf4e4621d4551e",
+  "status": "PERSISTED_PROPOSED_PHYSICAL_CONTRACT_BEFORE_IMPLEMENTATION",
+  "source_pins": {
+    "src/process/mod_joint_water_energy66.f90": "70dbc01fb1eaf075b643f4072e06d37a25a314698bd2105afe702e6d8bc7dec3",
+    "src/adapter/mod_reference_water_energy_observer66.f90": "98f3e6f016463bd48ea6746db7e84ebec4f00216f6156fbb0512ca3b737cd91e",
+    "src/process/mod_surface_gas_energy63.f90": "cec91b65bdc73498acc0ec3d8aafb1c1812470709ab64fb57de0a3c5587ad85a",
+    "src/process/mod_open_water_phase33.f90": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05",
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "e622d52f8edd35cd50e1235226e52570c9be0e8e345c632b6b8f2e00a6fbcfcf",
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c"
+  },
+  "findings": [
+    {
+      "component": "joint66/70",
+      "finding": "Initial and accepted pond and surface liquid/ice must all be zero; warm soil only. Canonical physical inventory currently sums soil only."
+    },
+    {
+      "component": "observer66/70",
+      "finding": "Only explicit flux top/bottom2; actual native local water and sources observed. Dynamic top and surface stocks not yet part of packet."
+    },
+    {
+      "component": "surface63",
+      "finding": "Supports nonzero retained surface volume thermally but computes top liquid export through phase33 retention fraction; no independent actual Richards top-face input."
+    },
+    {
+      "component": "open_water33",
+      "finding": "Explicit rain/snow/heat/sublimation/retention stages, with ledgered liquid export. Actual infiltration/runoff and pond evaporation need an explicit physical port contract; must not silently backsolve retention fraction."
+    },
+    {
+      "component": "dynamic native water",
+      "finding": "Existing concrete provider and adapter expose actual top flux, candidate pond, bare/pond evaporation and runoff. Keep this existing water owner and its signs/units authoritative; inspect accepted workspace capture next."
+    }
+  ],
+  "proposed_domain": "Nonmacro warm liquid surface storage, actual dynamic Reference top, fixed-K0/mean1/bottom2 initially; no exfiltration/freezing/crop physiology admission in first composition.",
+  "proposed_conservation": {
+    "surface_mass": "Delta pond kg/m2 = liquid precipitation + explicit surface inputs - actual infiltration - actual runoff - actual pond evaporation; all terms from accepted native water authority.",
+    "shared_interface": "top downward liquid kg/m2 = -10 * actual_dt_day * actual native qtop_cm_day; contact heat and infiltration enthalpy cancel once between surface and soil.",
+    "energy": "Delta(surface + soil sensible inventory) equals complete exterior atmosphere, rain/input donor enthalpy, runoff donor enthalpy, actual vapor enthalpy, signed bottom heat/advection, distributed water and gas enthalpy and cell heat. Fixed EL=1e-5 J/m2 and ML=1e-12 kg/m2 unchanged."
+  },
+  "planned_design_boundaries": [
+    "Add explicit actual liquid-export and pond-vapor contract to open-water staged physics; keep old retention entry literal through a mechanically checked inverse. No drain or evaporation clipping to force mass closure.",
+    "Add an opt-in surface63 route that binds accepted native infiltration, runoff, evaporation and surface inventory; maintain actual accepted surface/soil donors and independent face ledgers.",
+    "Extend joint and read-only observer only through explicit new creation/trial route; old zero-surface 66/69/70 remains exact.",
+    "Shared water surface inventory and thermal representation must agree; count physical mass once. Own beforeimages, late thermal refusals, stale publication and full cold native continuation remain mandatory.",
+    "Use explicit separate native context/format identity if new surface domain is admitted; never reinterpret an old accepted zero-surface frame.",
+    "Reject unsupported exfiltration or cold-phase outputs transactionally; never silently remove warm guards or promote old cold component evidence to a new composition PASS."
+  ],
+  "next_safe_step": "Inspect actual native dynamic-top workspace observability and accepted custody. Then persist complete contract/implementation status in Git before any producer. No new model run selected by this audit.",
+  "implemented": false,
+  "tested": false,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "original_B1_heat_defect_established": false,
+  "SWTILL1_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "new_surface_kernel": "New opt-in mod_open_water_ports71: use existing pure-water material/state and phase13 ledger, leave old open_water33 retention kernel literal. Explicit prescribed liquid and vapor exports at actual accepted warm surface temperature.",
+  "actual_native_observer": "Existing workspace.converged_surface_result and captured gross surface sources provide actual accepted qtop, pond, bare/pond evaporation and runoff. Never re-evaluate requested forcing to claim native output.",
+  "initial_domain": "N2..N256, tested initially N2/N4; warm liquid only, actual concrete dynamic Reference top, fixed-K0 mean1 bottom2, nonmacro; no surface exfiltration or cold phase in this first composition. Preserve existing other routes and claims.",
+  "one_node_note": "SCI67 one-node water fix is explicitly flux-top only. Do not infer dynamic-top N1 qualification from it. First new composition requires N>=2 and refuses N1 creation before water; no old N1 owner is weakened or replayed.",
+  "surface_flux_accounting": "Native downward soil face = -10*actual_dt*qtop. Infiltration from surface equals this net soil face plus actual bare-soil evaporation. Surface mass change = 10*dt*(gross surface inputs - actual bare evaporation - actual pond evaporation + qtop) - 10*actual runoff_depth_cm. Distinguish bare vapor, which originates in soil, from pond vapor.",
+  "initial_surface_inputs": "Rain with known donor temperature; surface irrigation/runon/snowmelt zero in initial new route. Existing distributed irrigation/drainage/root ports retain science70 contract. Additional surface donors require explicit later contract.",
+  "surface_energy_law": "Warm liquid only: U0 + incoming rain enthalpy + heat = U1 + actual liquid export at accepted pool temperature + actual vapor export with h_v=2501000+1819*T. Require declared exports nonnegative and total exports <= actual available mass; refuse insufficient water or cold inverse, never clip. Liquid export splits into soil infiltration (internal) and runoff (exterior).",
+  "separate_native_context": "New joint surface-storage native identity must distinguish this route. Keep all old 66/69/70 frame identities and imported physical semantics unchanged.",
+  "first_selected_action": "Small actual new surface-port production driver with phase13 independent local ledger; bounded compile closure measured before coupled producer. Persist implementation before execution. Then actual native dynamic-water observation and coupled N2/N4 including refusals/cold; affected preservation only.",
+  "old_open_water33_implementation_unchanged": true,
+  "old_zero_surface_66_69_70_preservation_required": true,
+  "actual_surface_endpoint": "The surface port receives explicit known endpoint liquid mass from the actual native water authority. Check M1-M0-rain+liquid_export+vapor_export independently against fixed ML, with no clipping or redistribution. Use that actual endpoint inventory in the caloric solve and phase13 ledger, retaining floating-point mass residuals rather than silently inventing an endpoint.",
+  "native_dynamic_workspace_observability": {
+    "workspace": "reference_richards_legacy_workspace_t",
+    "accepted_top": "converged_surface_result assigned from final_top only after SW_SOLVE_CONVERGED",
+    "gross_sources": "gross_surface_sources_available plus captured precipitation/irrigation/snowmelt/runon rates",
+    "source_change_required_for_observation_capture": false
+  },
+  "scalar_surface_energy_closure": {
+    "physical_equation": "U1(pool) + (actual infiltration + runoff)*h_liquid(T) + actual pond vapor*h_vapor(T) - U0(pool) - actual rain*h_liquid(T_rain) - atmosphere(T) + contact(T,T_soil_guess) = 0",
+    "caloric_authorities": "Unchanged phase13 property queries and unchanged open_water_ports71 kernel. Actual stage heat is atmosphere minus contact; never adjust heat or endpoint water to force closure.",
+    "numerical_policy": "A separate bounded scalar warm-temperature bracket solve, default128 evaluations/iterations as declared in the new numerical control. Evaluate the actual caloric component and enforce the existing EL/1024 interface checks plus EL and ML. No physical tolerance is loosened.",
+    "warm_domain": "Positive pool/outgoing-water temperature up to the existing material maximum; bracket0 is a nonpublished boundary query. Cold/no-root returns a transactional refusal. Bare surfaces retain the existing bare skin operator.",
+    "first_mixed_origin_exclusion": "New wet/ponded route requires actual bare-soil vapor zero; bare route requires empty initial/end pool and zero infiltration/pond vapor. No silent cancellation of simultaneous gross rain infiltration and bare evaporation.",
+    "retention": "Explicit actual-water route requires retention0 and uses actual measured exports; old retention33 route remains literal.",
+    "diagnostics": "Keep old phase33 diagnostics unexecuted for the new wet route. Expose actual new surface-port/root results and actual water packet separately; no fabricated phase33 stages.",
+    "native_format": "Thermal/surface persistent state already has the required volume inventory. The future joint parent must use a separate explicit surface-storage identity/magic while old66/69/70 frames stay exact."
+  },
+  "joint_surface71_contract": {
+    "creation": "Explicit create_joint71 with warm native pond matched to thermal mass, known immutable ponding maximum/runoff resistance/exponent and N>=2. Old create66 context remains zero-surface.",
+    "forcing": "Explicit potential bare/pond evaporation; existing declared rain integrated mass, distributed irrigation/drainage/root70 and signed bottom69. Observe actual native rain and preserve requested/native residual before binding actual forcing.",
+    "ownership": "One joint candidate holds actual hydraulic heads/theta/pond and thermal native state; only common explicit commit publishes. Every failed water, observer, heat, caloric, balance, stale or import trial must leave committed complete own native words exact.",
+    "stocks": "Native pond water counted once as 10*pond_cm kg/m2; surface thermal mass must agree within ML and sensible energy within EL/64. Add pool sensible energy and water to joint canonical origin/stocks; do not double count infiltration/contact.",
+    "native": "Separate MAGIC71 0x53354A5745303731, same explicit version1 and unchanged native length; old magic66 frames refused by surface context and vice versa. A new context flag owns the physical route, never infer from nonzero pond.",
+    "preservation": "Mechanical inverse of every edited predecessor source; real current zero-surface preservation before admission, closed old owners never projected to new HEAD.",
+    "qualification": "New joint local O0/O2 coherent native trajectory and full local/exterior ledgers, complete rollback/direct retry/cold/stale/native-refusal evidence, followed by selected native four and new explicit composed source owner. No whole-SWAP/historical promotion from this bounded scope."
+  },
+  "selected_trajectory_next": {
+    "scope": "Explicit synthetic verification, not an original historical period. Same warm material/actual Reference dynamic top and budgets as qualified local joint71.",
+    "sequence": "Initially pond0=.2cm, immutable pondmax=.001cm/runoff resistance=.001day. Short initial rain/runoff then pond vapor and drain-to-bare. Later signed bottom flux/heat and distributed irrigation/drainage/root reuse69/70 physical ports in this changed surface composition.",
+    "cold": "Actual hot process retains committed joint state through the trajectory and writes full checkpoint at step2. A new OS process reconstructs exactly the same immutable context, imports that complete frame, and continues subsequent actual water+heat steps; no first-step replay in cold process. Compare all full native outputs after the cut.",
+    "rollback": "One actual late thermal refusal after earlier accepted generations, full joint beforeimage/direct retry and stale-commit evidence. Prior twelve independent local rollback/native-forgery cases remain retained at their original source, not replayed for unchanged code.",
+    "qualification": "Independent local cell and whole exterior calorics and water/gas budgets at every actual accepted step. Actual branch coverage required; incomplete coverage is a refusal, never inferred PASS.",
+    "cost": "Bounded short N2/N4 trajectories, 60second process ceiling initially. No historical season or broad standalone solver replay."
+  }
+}

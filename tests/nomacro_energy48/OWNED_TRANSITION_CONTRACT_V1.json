@@ -1,0 +1,44 @@
+{
+  "schema": "SWAP5_ENERGY48_PROSPECTIVE_SHARED_ORIGIN_OWNER_AND_CODEC_V1",
+  "source_before_owner_implementation": "49a87781c47f2abff118501fe1dd990755c7f7b2",
+  "qualified_component_reused": "cdc67c6ee0b7b0896d6f9638c8baf97fe8459ec1",
+  "local_component_reader": "45f3358db6e2fb589822fd229e1ae72c19e34cc2",
+  "component_original_raw": "107c7ab3b048ae9fb51b8f8049f4e3d78b1e4ed6",
+  "scope": "New manufactured offline phase-to-bare owner on the fixed two-cell material, not the original-water application transition",
+  "control_sequence": [
+    "Seed warm soil from the declared matrix and 0.001 kg/m2 ice at -5 C; owner clock 0, explicit external liquid receiver",
+    "Accept terminal melt/drain over dt 0.001 day using the unchanged predeclared component forcing",
+    "Continue the same current water/temperature through one bare interval of dt 0.001 day with the same atmosphere, zero actual rain/vapor/runoff/top water, soil contact 1e-5 J/cm2/K",
+    "After the accepted terminal interval, request a genuine bare parent refusal with shortwave 10000000 J/m2; preserve full owned state and retry the valid interval without restoring owned state"
+  ],
+  "ownership": {
+    "context": "Immutable material/dz, pure-water properties, explicit exterior receiver, and caller-supplied 64-hex profile identity bound by the input/build provenance",
+    "state": "Current water/soil temperature, explicit phase mass and temperature availability, total/phase/bare step counters and clock, combined real128 energy/water origin and exterior prefixes, complete last phase result/cache and its water snapshot, complete reused thermal47 bare substate/cache",
+    "phase_interface": "Only the separately available heated interface/export temperature drives contact and radiation. Empty bulk temperature is unavailable and canonical zero is only a serialization sentinel.",
+    "top_ports": "Phase entry has zero direct top water, gas and independent heat; phase contact is internal. Exported liquid goes outside this control volume, never silently to soil.",
+    "origin": "One combined soil-plus-phase energy and mass origin persists through the switch. Seeding the reused bare subowner may establish its local soil-only origin; it never resets or compensates the combined origin.",
+    "failure": "Inputs are immutable. Publish a candidate only after interval and full-origin physical gates; failure leaves the accepted state and all caches byte-exact. Diagnostic parent records may be appended."
+  },
+  "ledger": "Reuse the unchanged thermal47 fresh exterior function with explicitly zero skin mass ports for the phase's soil-plus-atmosphere part, then add actual phase input enthalpy and subtract vapor/liquid export once. No parent closing residual is an exterior source.",
+  "fixed_limits": {
+    "interval_and_full_origin_J_cm2": "1e-9",
+    "water_kg_m2": "1e-12",
+    "phase_nonlinear_J_m2": "1e-10",
+    "bare_nonlinear_J_m2": "1e-10",
+    "independent_digits": 100
+  },
+  "codec": "File-independent canonical int64 words, explicit version/context/clock/shape/availability checks; preserve every scalar, real128 prefix, array allocation/shape/value and both complete parent caches. Reuse thermal47's unchanged pure codec for its substate. No model or I/O in codec. Cold continuation and canonical re-encode must be exact; malformed input must publish no partial state.",
+  "required_evidence": [
+    "Continuous versus cold at terminal boundary and after the next bare interval, complete words and independent combined-origin budgets",
+    "Genuine real parent refusal after earlier accepted work, full before/after state/cache words exact, valid retry without an owned restore exact",
+    "Independent phase-cache word proof against the existing original GNU semantic record decoder, not only a same-implementation round trip",
+    "Typed format/context/clock/shape/nonfinite/unavailable-temperature/prefix/cache negatives with no model calls",
+    "Affected native host/optimization qualification at the integrated capability boundary; reuse unchanged accepted numerical products and original evidence"
+  ],
+  "actual_original_water_transition_qualified": false,
+  "native_four_contexts_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

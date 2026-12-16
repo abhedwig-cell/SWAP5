@@ -1,0 +1,60 @@
+{
+  "status": "FOUR_INVALID_OPTICAL_POLICY_VALUES_TYPED_INPUT_REFUSAL_NO_PARTIAL_OUTPUT_ZERO_NUMERICAL_PARENTS",
+  "actual_source": "53f5e69e8711fc5cc36bb62ae46fe8d04b150712",
+  "actual_E45_compilation_source": "566a43b78738c68e94cc05428dd137ab3a870106",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "optimization": "O0",
+  "actual_driver_sha256": "41479206960c97525e08264cdc6ef992e102729ddc6488a31ca0b9b155ab9924",
+  "actual_executable_sha256": "ab8d2f710c72276514adae053e86cc6bd5887daedcd3950becae5ea3ef33f19f",
+  "stdout_sha256": "f502678307b331202a47eedce30daad4661605d3c1d7db0b87224d786bcce9ac",
+  "compiler_executions": 2,
+  "model_executions": 0,
+  "numerical_parents": 0,
+  "invalid_policy_values": [
+    "zero",
+    "negative",
+    "looser-than-existing-default",
+    "quiet-NaN"
+  ],
+  "invocations": [
+    {
+      "argv": [
+        "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build",
+        "-JC:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-optical-policy-O0-v1\\build",
+        "-c",
+        "C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_energy47\\policy.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-optical-policy-O0-v1\\build\\policy47.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\0.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\1.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\2.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\3.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\4.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-typed-owner-optical-O0-v2\\build\\5.o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-optical-policy-O0-v1\\build\\policy47.o",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy47-optical-policy-O0-v1\\build\\policy47.exe"
+      ],
+      "returncode": 0
+    }
+  ]
+}

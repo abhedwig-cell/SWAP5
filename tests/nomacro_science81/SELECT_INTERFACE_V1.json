@@ -1,0 +1,78 @@
+{
+  "schema": "SCIENCE81_FROZEN_DYNAMIC_SURFACE_WATER_INTERFACE_SELECTION_V1",
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "purpose": "A prerequisite B-interface for a complete cold liquid-surface energy contract, not itself thermal qualification.",
+  "A_reused": [
+    "Literal frozen75 fixed-ice retention/conductivity law and bounded domains",
+    "Literal Reference Newton solver and dynamic top constitutive boundary",
+    "All old heat/default B1/source/app and native schemas unchanged"
+  ],
+  "B_new": [
+    "Actual frozen75 constitutive identity paired with dynamic top boundary",
+    "Exact accepted-start impedance-weighted conductivity supplied to top boundary",
+    "One actual native rain/infiltration/pond/evaporation/runoff owner",
+    "Local, pool and whole water closure; no internal source/root ports"
+  ],
+  "C_selected": [
+    "Six short dynamic boundary regimes, nodes2 and4, frozen ice .01 volumetric, unchanged literal warm71 fixture preservation, O0/O2"
+  ],
+  "negative_controls": [
+    "Original8 witness corruptions",
+    "Incorrect warm top K and changed top material",
+    "Old71 and old75 entries continue to refuse new composition",
+    "Nonfinite provider metadata and inconsistent accepted inventory"
+  ],
+  "source_delta": [
+    "src/adapter/mod_reference_water_energy_observer66.f90"
+  ],
+  "numerical_policy_changed": false,
+  "tolerances_changed": false,
+  "heat_law_changed": false,
+  "model_execution_selected_only_after_source_and_recipe_commit": true,
+  "native_restart_not_yet_selected_for_this_read_only_observer": true,
+  "private_rollback_claim": "No new solver rollback claim; observation read-only, real request/result fields checked bitwise unchanged.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "source_sha256": {
+    "src/solver/mod_soil_water_solver_contract.f90": "19efd6d5069696f5e24cb9a91d36f3ee45cfac8347cb9ff4d9e998409b206712",
+    "src/solver/mod_b110_default_mvg_provider.f90": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11",
+    "src/process/mod_restricted_surface_evaporation.f90": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475",
+    "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "e622d52f8edd35cd50e1235226e52570c9be0e8e345c632b6b8f2e00a6fbcfcf",
+    "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b",
+    "src/solver/mod_b110_source_sink_provider.f90": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+    "src/solver/mod_frozen_liquid_hydraulics75.f90": "8ee2c4e6208d0014a2dfef88f0d6f16db483dc2cbcae5e1ce98142a9adbc18d5",
+    "app/solute_column/link_context.f90": "418ab24436bc529eeafd4402d827935ccd6ee6a69426e60b99e9d1bda79bb811",
+    "src/solver/mod_soil_water_accepted_step_direction_contract.f90": "5aa7639b9205c14af72242900de4aa7ba9a83474dd783e2c07560f1f41abb810",
+    "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": "dbd8e777ed74724ae827c655ec3bc5e63aa6ff2f06e0186bfaae0a7190586e6f",
+    "src/runtime/mod_a23bu_worker_execution_context.f90": "3bba0d4c16685c6af91e84285d1c296c396c72fcf91978c412ca1ca1d6a8270f",
+    "src/solver/mod_b110_root_sink_provider.f90": "7679dec5f23ea59ceabd3f5a1f7de65b30728b4ca6999dc33d499665acd0cd2e",
+    "src/solver/mod_reference_linear_solver.f90": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+    "src/solver/mod_reference_richards_state_binding.f90": "11609ee59a2f1a888c408c611a54b773f931bb5e0b5c46bd3ebb4a016bcf32d2",
+    "src/solver/mod_b110_default_mvg_directional_provider.f90": "40ed0f09d7ab29007cb89008c9e95d9b8dee2be882972775a8385798ebffe55b",
+    "src/solver/mod_b110_direct_retention_core.f90": "6bdc5210911803a9b36e41b38aa706c92b8cab3e30ca797cc6d6be2586153336",
+    "src/solver/mod_b110_direct_retention_provider.f90": "fd2d6134778af5f20c5815fc7a6a6addb7fcf850ab73f48a32df714029cac0b9",
+    "src/solver/mod_fixed_flux_top_boundary_provider.f90": "83fac9a3f6bbae7f097b9f0d72d018b3d8d50553a8325f5a3f7b7f1d86f7e9e8",
+    "src/solver/mod_reference_richards_temporal_indicator.f90": "68b4956d9bf2f2e52ac2623b5f64ce2c0285e8ed7121ca6752212b79e0a72f2a",
+    "src/solver/mod_reference_richards_workspace.f90": "cb899e79f1cb667d852ea97342efaa4924b90cbb2a1529629819291012273f5e",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c",
+    "src/process/mod_surface_water_observation71.f90": "9ddbb7e50048566f50e214cb91349a8dbe90cfc3846b0eff6ebf515319d6f88d",
+    "src/process/mod_water_energy_observation66.f90": "be4540938bde6a9191b62e15688f49c63ecc98787e3e2293fbed1ac831d2affb",
+    "src/adapter/mod_reference_water_energy_observer66.f90": "cf12d71feca56b5aa92f82cdb9a9c0eb9c83ac2375fb6e22d9a9a568aa3a477d",
+    "src/legacy/b1_10_port/headcalc.f90": "dfcafb3c01c603f2d5c92e6e8d91a8b5de8fa5f84c9daa53f041058f29f61168",
+    "tests/nomacro_science81/water_driver81.f90": "e6209c0e6eae33c440a6e54aa3038806e59f9b213cabd897df89d859fcfb2de7"
+  },
+  "actual_compiles_per_opt": 3,
+  "actual_links_per_opt": 2,
+  "actual_model_processes_per_opt": 4,
+  "reused_unchanged_objects_per_opt": 24,
+  "affected_cold75_preservation": {
+    "fixture": "literal78 frozen/mixed hot3 and exact own coldstep2",
+    "actual_compiles_per_opt": 1,
+    "reused_unchanged_objects_per_opt": 39,
+    "actual_links_per_opt": 1,
+    "actual_model_processes_per_opt": 4,
+    "full_original_native_images_compared_per_opt": 16,
+    "limits_unchanged": true
+  }
+}

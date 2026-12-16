@@ -1,0 +1,95 @@
+{
+  "actual_PR_source": "9e73a7ae6577e26f93118fecd0caf4e864694925",
+  "actual_PR_execution_source": "8292d5afe0d358eb19674e709052ed11d4265833",
+  "actual_canonical_source": "3e01601bf3af7cc96db49d91876a5edc426bc7b0",
+  "PR_workflows": 15,
+  "canonical_workflows": 6,
+  "all_recorded_workflows_terminal_success": true,
+  "raw_data": {
+    "data_commit": "1e2dd364c5717bc7ea29fa18db890e32a69e75b0",
+    "data_ref": "refs/heads/codex/data-macro-integration05",
+    "tree": "c636258b2c575f3309d54d6d867897768e915bf2",
+    "manifest_path": "integration/macro-integration05/RAW_V2_MANIFEST.json",
+    "manifest_sha256": "45637ae6aa461f5904fbf9cd51cee14616e2f256d0fdb4e33e8367452aca9ade",
+    "archive_sha256": "1aeb8dcc24fb6191a1e311601764104e29979589470bef224dd2a66cc9f3e6fc",
+    "archive_bytes": 117472114,
+    "parts": [
+      {
+        "file": "INTEGRATION05_ACTUAL_C_S_M_NATIVE_CI_AND_REFUSAL_ROLES_RAW_V2.zip.part001",
+        "bytes": 50331648,
+        "sha256": "a776b22a5ab6db600bfb60edb85d248ebf63123cdca10228708fe06e5e695b85"
+      },
+      {
+        "file": "INTEGRATION05_ACTUAL_C_S_M_NATIVE_CI_AND_REFUSAL_ROLES_RAW_V2.zip.part002",
+        "bytes": 50331648,
+        "sha256": "eeb4c3db6675f84cb27e019191dc9655573e8dd8abb83a9b4b19b8d93c739c10"
+      },
+      {
+        "file": "INTEGRATION05_ACTUAL_C_S_M_NATIVE_CI_AND_REFUSAL_ROLES_RAW_V2.zip.part003",
+        "bytes": 16808818,
+        "sha256": "a0368a50d8d8c2ec1a8e3299492fa2dcf10e844740020ef462f8fe192c7d4e39"
+      }
+    ],
+    "all_actual_Git_bytes_read_back": true,
+    "all_1206_original_paths_verified": true,
+    "scope": "Storage and bounded integration evidence custody; not source or historical equivalence promotion"
+  },
+  "original_source_namespace_projected": false,
+  "selected_executions": {
+    "S4": {
+      "source": "8292d5afe0d358eb19674e709052ed11d4265833",
+      "compiled_native_run": 47784315110,
+      "source_admission_run": 47784315089,
+      "source_admission_artifact_id": 16045525290,
+      "source_admission_artifact_sha256": "36bb598736064463e1169926363c25829ccaea48d72ab225606473385dd98321",
+      "hosts": {
+        "ubuntu": {
+          "artifact_id": 16044357825,
+          "artifact_sha256": "1cacd17e5415eb6f0f3ce05474a94885b54ea82d3e871cb226f0dccb6fbf2167",
+          "compiler_sha256": "142861efc95f49e33705852027dae8c2e5382fd1155fcec6116ef973f25d8f84",
+          "actual_native_route_executions": 50,
+          "actual_compiled_source_and_fixture_units": 183,
+          "independent_reader_sha256": "e4f6471cf187ba94bd7a0a1c09ced332326582c0d422375090cfb3f4500e3023",
+          "O0_O2_complete_images_exact": true
+        },
+        "windows": {
+          "artifact_id": 16043179897,
+          "artifact_sha256": "68827f98e6db634060bedd80ff07e298d652c15b798abdf58abe49b56b89449e",
+          "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+          "actual_native_route_executions": 50,
+          "actual_compiled_source_and_fixture_units": 183,
+          "independent_reader_sha256": "1304da8ca0859b4d70bf81e2475b26b908f9a54582e45b2a3f75db538162e4f8",
+          "O0_O2_complete_images_exact": true
+        }
+      }
+    },
+    "M4": {
+      "source": "3e01601bf3af7cc96db49d91876a5edc426bc7b0",
+      "compiled_native_run": 47786489908,
+      "source_admission_run": 47786489921,
+      "source_admission_artifact_id": 16045895210,
+      "source_admission_artifact_sha256": "6dbe6c6f1905f04781b54c6fb2d0c07ff5b640cc33a6ac20034ba458ad4d28b6",
+      "hosts": {
+        "ubuntu": {
+          "artifact_id": 16044013196,
+          "artifact_sha256": "0dbd2fccd980a7382c604de0b90bc1bba547575d9c4c46f78fd4b2c7d7e57c83",
+          "compiler_sha256": "142861efc95f49e33705852027dae8c2e5382fd1155fcec6116ef973f25d8f84",
+          "actual_native_route_executions": 50,
+          "actual_compiled_source_and_fixture_units": 183,
+          "independent_reader_sha256": "eaaf22b745a4d54ccb886f070ae67210c2c880bc70883d2721238e79d0476e49",
+          "O0_O2_complete_images_exact": true
+        },
+        "windows": {
+          "artifact_id": 16044572213,
+          "artifact_sha256": "1a5ce9c0478f2fa1def17496813c9d05874e9c71f0e8895181232116d37c1a6d",
+          "compiler_sha256": "529504042a6630c71ba022c55258f6ee99af068800eb5bfb69979b247e43a5b4",
+          "actual_native_route_executions": 50,
+          "actual_compiled_source_and_fixture_units": 183,
+          "independent_reader_sha256": "4f2ef0884d595534123fe3c9dcc7e79730d038c52dfc2c8bdb555c23ba245712",
+          "O0_O2_complete_images_exact": true
+        }
+      }
+    }
+  },
+  "role": "Original selected source/admission and actual compiled native artifacts; unrelated automatic green jobs are not broader scientific qualification"
+}

@@ -1,0 +1,142 @@
+{
+  "baseline": "31bc40f0da80cd96aa3958c2dca007c3303b28da",
+  "candidate": "c6f0f519ceb61aaac0cd72cc4c247836c9229914",
+  "canonical_admissions": [
+    {
+      "name": "nonmacro-rc3",
+      "path": "integration/f-ci/nomacro-rc3-20261117/QUALIFICATION.json",
+      "authority_sha256": "5a09029d53dbfc6181ad2ef9af11ddf7be58a25a8153786940328f5547413373",
+      "recorded_refs": {},
+      "ancestors_of_release_baseline": {},
+      "authority": "ALL_FIXED_RC3_CLEAN_SOURCE_COHORTS_VERIFIED",
+      "raw_roles_not_rebound": true
+    },
+    {
+      "name": "nonmacro-release06",
+      "path": "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+      "authority_sha256": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8",
+      "recorded_refs": {
+        "actual_candidate": "bf8d8409baf128d8f88c1776ffcb2546af1ca7f6",
+        "actual_canonical_merge": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18"
+      },
+      "ancestors_of_release_baseline": {
+        "actual_candidate": true,
+        "actual_canonical_merge": true
+      },
+      "authority": "PRACTICAL_CORE_RELEASE_ADMITTED_WITH_EXPLICIT_LIMITS",
+      "raw_roles_not_rebound": true
+    },
+    {
+      "name": "macro-release06",
+      "path": "integration/macro-release06/CANONICAL_ADMISSION_RECEIPT.json",
+      "authority_sha256": "36483a8655da8692f39a75e8c5a162db771832663679d512589f7544b01641ab",
+      "recorded_refs": {
+        "canonical_parent": "ea434fb4c107e5c4c4556e8847ca5a7feaa212d2",
+        "candidate": "f7c67db25d19b12ea8c34473bfb8706e8cc406c0",
+        "genuine_synthetic": "ff34a46ba0b4df247b10a4bfc0cbfa2231846869",
+        "actual_canonical_merge": "876c2682797a145d4683c62c7bee2d4a3f835474"
+      },
+      "ancestors_of_release_baseline": {
+        "canonical_parent": true,
+        "candidate": true,
+        "genuine_synthetic": false,
+        "actual_canonical_merge": true
+      },
+      "authority": "Optional hydraulic-potential-wall-v5 water through the normal public run_water entry, registered original Andelst material/forcing with prescribed two-crop calendar, drainage, interception, component output and native4 complete-history restart. Shared Full Richards/FMR kernel; not arbitrary project mapping or general field applicability.",
+      "raw_roles_not_rebound": true
+    },
+    {
+      "name": "macro-general07",
+      "path": "integration/macro-general07/CANONICAL_ADMISSION_RECEIPT.json",
+      "authority_sha256": "86d2dc7f9d359c75397e5c46eefb208a3ba69e86459cebc87a6692b8ad0cffff",
+      "recorded_refs": {},
+      "ancestors_of_release_baseline": {},
+      "authority": "Bounded dimensioned normalized material, independent stock observer and one short manufactured production hot/cold case. No full-project/field admission.",
+      "raw_roles_not_rebound": true
+    },
+    {
+      "name": "macro-project08",
+      "path": "integration/macro-project08/CANONICAL_ADMISSION_RECEIPT.json",
+      "authority_sha256": "c98386f21ca67ee5a82c7e62adcc11327a8a25f64444fc8df7b4dfd7c1d399ad",
+      "recorded_refs": {},
+      "ancestors_of_release_baseline": {},
+      "authority": "Source-bound normalized prescribed-water project, explicit inactive roots and hydrostatic initial state; not arbitrary legacy input or field qualification",
+      "raw_roles_not_rebound": true
+    }
+  ],
+  "physical_substrate_comparisons": [
+    {
+      "parent": "c63ba7cda085a0e7d16fb6c720bab01fd19bfa18",
+      "paths": {
+        "src/kernel/mod_kernel_transactions.f90": {
+          "unchanged": true,
+          "current_git_sha256": "ae14f20d6582699f3a0f575a09c62c95e84e7a7b8048cfb9b188faf47b41e308"
+        },
+        "src/transaction/mod_transaction_reference.f90": {
+          "unchanged": true,
+          "current_git_sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed"
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "unchanged": true,
+          "current_git_sha256": "7dbc502f8216c45b58a8d53ac3a15bdc60305f6fc3de634f0aebc096daf98db2"
+        },
+        "reference/swap-4.3.1/source-archives/SWAP.ZIP": {
+          "unchanged": true,
+          "current_git_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151"
+        },
+        "reference/swap-4.3.1/source-archives/TTUTIL.ZIP": {
+          "unchanged": true,
+          "current_git_sha256": "ee40b4bc20b158163318a4a77a1294e0d9430f5cb73641fcf4a2f3c773d01193"
+        }
+      }
+    },
+    {
+      "parent": "876c2682797a145d4683c62c7bee2d4a3f835474",
+      "paths": {
+        "src/kernel/mod_kernel_transactions.f90": {
+          "unchanged": true,
+          "current_git_sha256": "ae14f20d6582699f3a0f575a09c62c95e84e7a7b8048cfb9b188faf47b41e308"
+        },
+        "src/transaction/mod_transaction_reference.f90": {
+          "unchanged": true,
+          "current_git_sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed"
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "unchanged": true,
+          "current_git_sha256": "7dbc502f8216c45b58a8d53ac3a15bdc60305f6fc3de634f0aebc096daf98db2"
+        },
+        "reference/swap-4.3.1/source-archives/SWAP.ZIP": {
+          "unchanged": true,
+          "current_git_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151"
+        },
+        "reference/swap-4.3.1/source-archives/TTUTIL.ZIP": {
+          "unchanged": true,
+          "current_git_sha256": "ee40b4bc20b158163318a4a77a1294e0d9430f5cb73641fcf4a2f3c773d01193"
+        }
+      }
+    }
+  ],
+  "actual_src_reference_delta_from_frozen_base": [],
+  "active_nonmacro_branch_excluded": "codex/nomacro-energy46-thermal-control",
+  "literal_old_evidence_labels_preserved": true,
+  "latest_macro_status_graph_checks": [
+    {
+      "work_unit": "macro-project08",
+      "actual_canonical_merge": "4e5937265988a64462b99734d8d0310acafc3754",
+      "ancestor_verified": true,
+      "implementation_PR": 1963,
+      "closure_PR": null,
+      "qualified": true,
+      "canonically_admitted": true
+    },
+    {
+      "work_unit": "macro-general07",
+      "actual_canonical_merge": "023f79a399fdfcf80c1151f284f952d428ad9b80",
+      "ancestor_verified": true,
+      "implementation_PR": 1959,
+      "closure_PR": 1961,
+      "qualified": true,
+      "canonically_admitted": true
+    }
+  ]
+}

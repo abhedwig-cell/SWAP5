@@ -1,0 +1,22 @@
+{
+  "candidate": "7b2c57d8371dfc7e81928f58015eb2fa50e91ffc",
+  "base": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+  "PR": 2125,
+  "source_implementation": "4cc17af3a53",
+  "all_selected_successful_runs": [
+    49600660483,
+    49600660498,
+    49600660972,
+    49601042400
+  ],
+  "native": "Fresh Linux O0/O2 actual187-source closure, seven drivers, native cold and receipt/rollback gates",
+  "local": "Actual Windows GNU16.2 O0/O2 public35/cold, missing/nonfinite/valid Newton2 faults and full native retry equality; default/v1 regression gates",
+  "source_controls": "15 local and CI negative/source controls passed",
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "qualification": "FREE_DRAINAGE_QUALIFICATION09.json",
+  "raw": "FREE_DRAINAGE09_RAW.json",
+  "failure_limits": "EXTRA_CORNER_BASELINE_CONTROL09.json; invalid MaxIt1 prototype and previous unsuccessful cases remain failed roles",
+  "no_release_or_tag": true
+}

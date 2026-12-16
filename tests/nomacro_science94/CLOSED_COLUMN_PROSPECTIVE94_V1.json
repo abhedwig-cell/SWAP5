@@ -1,0 +1,30 @@
+{
+  "stage": "PROSPECTIVE_ORIGINAL_TWO_CELL_CLOSED_SENSIBLE_ENERGY_COMPONENT_DISCRIMINATOR",
+  "baseline": "909abc7d6c17c81879e515c370cecd3eb2a07f15",
+  "purpose": "Discriminate actual original midpoint-capacity conduction from complete sensible inventory under a declared conservative internal water redistribution. No unknown exterior donor is set to zero: the component control volume explicitly has no exterior water/gas/source/root or heat transfers.",
+  "original_source_manifest_sha256": "5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e",
+  "original_temperature_and_tridag_whole_bytes_literal": true,
+  "original_afgen_2_subroutine_whole_body_literal": true,
+  "fixture": "Two 10cm cells, porosity0.5, original91 declared mineral/organic fractions, dt0.25day, original numerical thermal mode2, top prescribed zero heat-flux mode3 via literal original afgen_2 and constant-zero data table; bottom zero heat-flux mode1. SWMACRO0,SWTILL0. No soil freezing, crop, root, reaction, changing geometry or external mass.",
+  "prescribed_internal_water_redistribution": "theta0=[0.25,0.375] -> theta1=[0.3125,0.3125]; exact dyadic equal-depth column water and gas volume conservation. This is a declared component input, NOT an observed original SoilWater solve or proof of full original-project admissibility.",
+  "cases": [
+    {"id": 0, "name": "fixed_water_gradient", "theta_changes": false, "initial_T_C": [5,20]},
+    {"id": 1, "name": "redistributed_water_uniform_temperature", "theta_changes": true, "initial_T_C": [10,10]},
+    {"id": 2, "name": "redistributed_water_gradient", "theta_changes": true, "initial_T_C": [5,20]},
+    {"id": 3, "name": "redistributed_water_reverse_gradient", "theta_changes": true, "initial_T_C": [20,5]}
+  ],
+  "independent_reader": "Exact rational sensible inventory from actual literal-source solid fractions, source water/air heat capacities, actual theta0/theta1/T0/T1/dz; independently reconstruct original midpoint C*dT and every-cell conductive ports. Internal heat/mass transfer cancels in the whole-column inventory; no fitted exterior term or composition residual is declared a physical donor.",
+  "unchanged_energy_gate_J_cm2": "1e-9",
+  "limits": "Classify original component inventory failures as failures if observed. Preserve conduction controls and all raw bytes. Do not select any production/default B1 repair or general historical/full-project claim from this standalone manufactured case.",
+  "maximum_fresh_compiles": 18,
+  "maximum_links": 2,
+  "maximum_component_processes": 2,
+  "maximum_original_thermal_steps": 8,
+  "original_project_periods": 0,
+  "whole_SWAP_energy_qualified": false,
+  "production_B1_heat_defect_established": false,
+  "B1_patch_selected": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

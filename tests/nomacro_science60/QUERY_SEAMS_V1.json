@@ -1,0 +1,22 @@
+{
+  "baseline": "bd4430d21d9cbb411c68ae9c4c892f8d8c69def4",
+  "queries": {
+    "src/process/mod_phase_energy13.f90": {
+      "baseline_sha256": "23adb7faee8957c068c8c4867cb15e9fd152daeb40f4267185fe406646dc1c23",
+      "insertions": [
+        "  public :: observe_specific_enthalpy_phase_energy13, observe_outer_advective_phase_energy13\n",
+        "  subroutine observe_specific_enthalpy_phase_energy13(r,index,temperature,temperature_known,enthalpy,status)\n    type(phase_energy13_request_t),intent(in)::r\n    integer,intent(in)::index\n    real(real64),intent(in)::temperature\n    logical,intent(in)::temperature_known\n    real(real128),intent(out)::enthalpy\n    integer,intent(out)::status\n    type(phase_energy13_result_t)::v\n    real(real128)::value\n    enthalpy=0\n    call evaluate_phase_energy13(r,v);status=v%status\n    if(.not.v%admissible)return\n    status=PE_INPUT\n    if(index<1.or.index>size(r%phase).or..not.temperature_known)return\n    if(.not.ieee_is_finite(temperature))return\n    if(temperature<r%tmin.or.temperature>r%tmax)return\n    value=real(r%href(index),real128)+real(r%cp(index),real128)*(real(temperature,real128)-real(r%tref,real128))\n    status=PE_NUMERIC\n    if(.not.ieee_is_finite(value))return\n    enthalpy=value;status=PE_OK\n  end subroutine\n  subroutine observe_outer_advective_phase_energy13(r,top,bottom,status)\n    type(phase_energy13_request_t),intent(in)::r\n    real(real128),intent(out)::top,bottom\n    integer,intent(out)::status\n    type(phase_energy13_result_t)::v\n    real(real128)::a,b,t\n    integer::i,n\n    top=0;bottom=0\n    call evaluate_phase_energy13(r,v);status=v%status\n    if(.not.v%admissible)return\n    a=0;b=0;n=size(r%t1)\n    do i=1,size(r%phase)\n      if(r%face(i,1)/=0)then\n        t=real(merge(r%boundary_t(i,1),r%t1(1),r%face(i,1)>0),real128)\n        a=a+real(r%face(i,1),real128)*(real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128)))\n      endif\n      if(r%face(i,n+1)/=0)then\n        t=real(merge(r%t1(n),r%boundary_t(i,2),r%face(i,n+1)>0),real128)\n        b=b+real(r%face(i,n+1),real128)*(real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128)))\n      endif\n    enddo\n    status=PE_NUMERIC\n    if(any(.not.ieee_is_finite([a,b])))return\n    top=a;bottom=b;status=PE_OK\n  end subroutine\n"
+      ],
+      "old_complete_body_and_types_inverse_exact": true
+    },
+    "src/process/mod_atmosphere_phase_soil39.f90": {
+      "baseline_sha256": "4b801524546d0548b61028c938aa5ce9947e31ee2dc7089b82d366d0ef09a1c4",
+      "insertions": [
+        " public::query_atmosphere_heat39\n",
+        " subroutine query_atmosphere_heat39(forcing,temperature,temperature_known,energy,parts,status)\n  type(atmosphere39_forcing_t),intent(in)::forcing\n  real(real64),intent(in)::temperature\n  logical,intent(in)::temperature_known\n  real(real128),intent(out)::energy,parts(4)\n  integer,intent(out)::status\n  real(real128)::value,terms(4)\n  energy=0;parts=0;status=AP39_INPUT\n  if(.not.valid_forcing39(forcing).or..not.temperature_known)return\n  if(.not.ieee_is_finite(temperature).or.temperature<=-273.15d0)return\n  call atmosphere_heat39(forcing,temperature,value,terms)\n  status=AP39_NUMERIC\n  if(any(.not.ieee_is_finite([value,terms])))return\n  energy=value;parts=terms;status=AP39_OK\n end subroutine\n"
+      ],
+      "old_complete_body_and_types_inverse_exact": true
+    }
+  },
+  "role": "Stateless read-only observations only, no old type/layout/signature/body change and no state/origin mutation."
+}

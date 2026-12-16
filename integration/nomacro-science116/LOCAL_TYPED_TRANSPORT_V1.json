@@ -1,0 +1,212 @@
+{
+  "status": "ACTUAL_BOUND_TYPED_TRANSPORT_O0_O2_SAME_KERNEL_ABORT_AND_DIRECT_RETRY_PASS",
+  "actual_reader_source": "4ddcb3c6bd3879a7fea8b1ccac9d52e96001356e",
+  "controller_source_sha256": "18ecc1d4a597f2b50d7e431dbd3628eafb5d5054980426db90d57f884a62b42f",
+  "rows": [
+    {
+      "opt": "O0",
+      "actual_kernel_sha256": "a57f122f660585527525b3596a756d618d49635b9043561509e2a06602b307a5",
+      "kernel_pid": 23764,
+      "before": {
+        "column": 1,
+        "ticket": 0,
+        "revision": 0,
+        "words": [
+          "408F400000000000",
+          "4018000000000000",
+          "3FF0000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C024000000000000",
+          "C034000000000000",
+          "C03E000000000000"
+        ]
+      },
+      "after_abort": {
+        "column": 1,
+        "ticket": 0,
+        "revision": 0,
+        "words": [
+          "408F400000000000",
+          "4018000000000000",
+          "3FF0000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C024000000000000",
+          "C034000000000000",
+          "C03E000000000000"
+        ]
+      },
+      "after_retry": {
+        "column": 1,
+        "ticket": 1,
+        "revision": 1,
+        "words": [
+          "408F480000000000",
+          "401C000000000000",
+          "4000000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C026000000000000",
+          "C035000000000000",
+          "C03F000000000000"
+        ]
+      },
+      "abort": {
+        "column": 1,
+        "day": 1,
+        "committed": false,
+        "worker_trial_aborted": true,
+        "accepted_revision": 0,
+        "accepted_clock": 1000.0,
+        "kernel_pid": 23764
+      },
+      "invalid_client_commands_refused": [
+        "foreign-column",
+        "foreign-day",
+        "foreign-clock",
+        "Boolean-column",
+        "Boolean-revision",
+        "short-proposal",
+        "foreign-proposal-day",
+        "Boolean-proposal",
+        "nonfinite-proposal",
+        "abort-after-proposal",
+        "abort-after-commit"
+      ],
+      "same_actual_kernel_process": true,
+      "raw_transcript": {
+        "kernel.stdin": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O0\\kernel.stdin",
+          "bytes": 152,
+          "sha256": "bf41202d12907ddaf7dcff00a90fa10636b4a0d28f1272e9bbd03a54c0eba396"
+        },
+        "kernel.stdout": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O0\\kernel.stdout",
+          "bytes": 891,
+          "sha256": "2e5bfba5d02729894590dbccf376d7efb00b9b6ff8c2d3348a50475c1ae735ae"
+        },
+        "kernel.stderr": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O0\\kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "opt": "O2",
+      "actual_kernel_sha256": "c13b09fb6104543c6ae46b6ae77ccab06f9756234993ffa415f0b225e1946f75",
+      "kernel_pid": 26040,
+      "before": {
+        "column": 1,
+        "ticket": 0,
+        "revision": 0,
+        "words": [
+          "408F400000000000",
+          "4018000000000000",
+          "3FF0000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C024000000000000",
+          "C034000000000000",
+          "C03E000000000000"
+        ]
+      },
+      "after_abort": {
+        "column": 1,
+        "ticket": 0,
+        "revision": 0,
+        "words": [
+          "408F400000000000",
+          "4018000000000000",
+          "3FF0000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C024000000000000",
+          "C034000000000000",
+          "C03E000000000000"
+        ]
+      },
+      "after_retry": {
+        "column": 1,
+        "ticket": 1,
+        "revision": 1,
+        "words": [
+          "408F480000000000",
+          "401C000000000000",
+          "4000000000000000",
+          "4000000000000000",
+          "4008000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "C026000000000000",
+          "C035000000000000",
+          "C03F000000000000"
+        ]
+      },
+      "abort": {
+        "column": 1,
+        "day": 1,
+        "committed": false,
+        "worker_trial_aborted": true,
+        "accepted_revision": 0,
+        "accepted_clock": 1000.0,
+        "kernel_pid": 26040
+      },
+      "invalid_client_commands_refused": [
+        "foreign-column",
+        "foreign-day",
+        "foreign-clock",
+        "Boolean-column",
+        "Boolean-revision",
+        "short-proposal",
+        "foreign-proposal-day",
+        "Boolean-proposal",
+        "nonfinite-proposal",
+        "abort-after-proposal",
+        "abort-after-commit"
+      ],
+      "same_actual_kernel_process": true,
+      "raw_transcript": {
+        "kernel.stdin": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O2\\kernel.stdin",
+          "bytes": 152,
+          "sha256": "bf41202d12907ddaf7dcff00a90fa10636b4a0d28f1272e9bbd03a54c0eba396"
+        },
+        "kernel.stdout": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O2\\kernel.stdout",
+          "bytes": 891,
+          "sha256": "2e5bfba5d02729894590dbccf376d7efb00b9b6ff8c2d3348a50475c1ae735ae"
+        },
+        "kernel.stderr": {
+          "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science116-coupled-private-owner-v1\\transport-bound-O2\\kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "real_worker_replacement_qualified": false,
+  "whole_coupled_private_rollback_qualified": false,
+  "SWAP_model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}

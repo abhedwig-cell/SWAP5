@@ -1,0 +1,25 @@
+{
+  "classification": "SUCCESSOR_TEST_ORACLE_CORRECTION_ONLY_NO_PRODUCTION_MODEL_REPAIR",
+  "original_case": "tests/fpm/test_fpm08d7_transactional_runtime.f90",
+  "observed_input": "initialize_case explicitly prescribes stationary top_flux=bottom_flux=-k0, so both background external in/out are nonzero",
+  "observed_actual": {
+    "total_in_cm": 0.018814059840923807,
+    "total_out_cm": 0.013814059840923806,
+    "net_storage_cm": 0.0049999999999954525,
+    "irrigation_external_in_cm": 0.005,
+    "mass_residual_cm": -4.548444954011188e-15
+  },
+  "old_failure_reproduced_on_original_contract": true,
+  "successor_probe": "surface_composition_probe.f90",
+  "assertion_change": "Retain the independent prescribed background top/bottom streams in each gross ledger; still require internal drainage not to appear as external outflow. Supply/discharge positivity is tested above its own background.",
+  "not_changed": [
+    "All physical source and forcing",
+    "Original mass_gate1e-10",
+    "Original convergence and temporal policies",
+    "Original rollback/once-only/refusal assertions",
+    "Frozen old test bytes and actual failed evidence"
+  ],
+  "scope": "Hydraulics/drainage/surface-water composition. Required hydraulic/drainage/tillage triple remains separate and open.",
+  "second_oracle_issue": "Endpoint observation supply_rate belongs to the final substep; FullHalf first reaches target S90 and then supplies0 in the final half-step. It is not the whole-interval integrated supply.",
+  "stronger_successor_supply_oracle": "Source table has S=H+100; target H=weir0-dip10 gives S90. Capacity100 * dt0.25 exceeds the10cm initial deficit, so require final S90 and external supply exactly10cm above the independently prescribed boundary input, at unchanged mass_gate."
+}

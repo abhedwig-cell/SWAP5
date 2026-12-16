@@ -1,0 +1,15 @@
+{
+  "schema": "SWAP5_ENERGY50_FIRST_ORIGINAL_INPUT_TYPING_REFUSAL_V1",
+  "actual_compilation_source": "cf2c47819447b929ab77dcf6f3866ae68d8557c7",
+  "actual_execution_source": "90bc5c7d2bfdbe857329e8ae2d7c3537d87540b6",
+  "accepted_original_days": 0,
+  "HYBRID_READY_received": false,
+  "observed": "Original RDDATA refuses SNOWINCO=200: on data file variable is INTEGER but RDSDOR requests DOUBLE PRECISION.",
+  "cause": "New manufactured input generator omitted the real decimal point; original Snow/B1 physics did not execute a qualified interval.",
+  "correction": "Literal 200 -> 200.0 only, identical numerical value, every generated caller/object/executable byte reused. Original compiler input inventory and compile source remain literal in the binding.",
+  "compiler_executions_for_correction": 0,
+  "model_periods_repeated": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

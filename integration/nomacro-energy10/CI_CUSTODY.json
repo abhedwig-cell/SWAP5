@@ -1,0 +1,111 @@
+{
+  "original_scientific_source": "46a19d7db9cc8b4164894824e7464665a5b56ca6",
+  "original_scientific_run": 47893333342,
+  "raw_data": "03903ec227f442e5470773b23b6a6b733e4d70a4",
+  "raw_archive_sha256": "d9368358b8d63c6c7c4ea0f7a54be5abe7f4109dfd4729a775e927c57ad5f1c7",
+  "raw_archive_members": 642,
+  "admission_audit_data": "c80515ccd5bbea8edc17ec9d7b0bd237127c0baa",
+  "admission_archive_sha256": "0acae9d5234d67c64e6f483e3b30893cdf4461d6cc3146b64aa6543842c67cf8",
+  "admission_archive_members": 70,
+  "original_HTTP": {
+    "artifacts": [
+      {
+        "id": 16094285612,
+        "name": "energy10-windows-2022-O0-46a19d7db9cc8b4164894824e7464665a5b56ca6",
+        "size_in_bytes": 7850150,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16094285612",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16094285612/zip",
+        "expired": false,
+        "created_at": "2026-12-07T18:43:32Z",
+        "expires_at": "2027-01-06T18:43:28Z",
+        "updated_at": "2026-12-07T18:43:32Z",
+        "digest": "sha256:dcf9968958ae39a51e7e4c17143bf1c8c787bad1a39912cfde40cea5faabad9a",
+        "workflow_run": {
+          "id": 47893333342,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy10-science",
+          "head_sha": "46a19d7db9cc8b4164894824e7464665a5b56ca6"
+        }
+      },
+      {
+        "id": 16092836898,
+        "name": "energy10-ubuntu-26.04-O2-46a19d7db9cc8b4164894824e7464665a5b56ca6",
+        "size_in_bytes": 7608410,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16092836898",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16092836898/zip",
+        "expired": false,
+        "created_at": "2026-12-07T18:41:11Z",
+        "expires_at": "2027-01-06T18:41:09Z",
+        "updated_at": "2026-12-07T18:41:11Z",
+        "digest": "sha256:98de7c0194d7afac1222de341acaba2e6da8a96a4153c89673fc0c6a51fff52e",
+        "workflow_run": {
+          "id": 47893333342,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy10-science",
+          "head_sha": "46a19d7db9cc8b4164894824e7464665a5b56ca6"
+        }
+      },
+      {
+        "id": 16092274932,
+        "name": "energy10-windows-2022-O2-46a19d7db9cc8b4164894824e7464665a5b56ca6",
+        "size_in_bytes": 7800166,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16092274932",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16092274932/zip",
+        "expired": false,
+        "created_at": "2026-12-07T18:43:15Z",
+        "expires_at": "2027-01-06T18:43:13Z",
+        "updated_at": "2026-12-07T18:43:15Z",
+        "digest": "sha256:67fa1aa59fefc3820577ee20f87e3aa93680945f7736bf5c0d082567143e237b",
+        "workflow_run": {
+          "id": 47893333342,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy10-science",
+          "head_sha": "46a19d7db9cc8b4164894824e7464665a5b56ca6"
+        }
+      },
+      {
+        "id": 16091034241,
+        "name": "energy10-ubuntu-26.04-O0-46a19d7db9cc8b4164894824e7464665a5b56ca6",
+        "size_in_bytes": 7653259,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16091034241",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16091034241/zip",
+        "expired": false,
+        "created_at": "2026-12-07T18:41:15Z",
+        "expires_at": "2027-01-06T18:41:13Z",
+        "updated_at": "2026-12-07T18:41:15Z",
+        "digest": "sha256:2480ece5f063791909c9278c09a64a1b91b631e0509af959ef3c52e5c330942d",
+        "workflow_run": {
+          "id": 47893333342,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy10-science",
+          "head_sha": "46a19d7db9cc8b4164894824e7464665a5b56ca6"
+        }
+      }
+    ]
+  },
+  "actual_selected_PR_source_run": 47898682914,
+  "actual_selected_PR_S": "adcae0040919b9cf4a1cbf3461a4c428c2837082",
+  "actual_PR_S_HTTP": {
+    "id": 16096071317,
+    "sha256": "5f826c28d583685029cd7091421c51ec42f9e40cc0f2459aadaaebc43e13309f"
+  },
+  "canonical_source_witness": {
+    "actual_head": "8007c8bb6eaac6a4204fbe262a49d7a83bad2dda",
+    "tree": "73214ea9bb519ed9929ed085b9ecadff070785b3",
+    "run": 47900956954,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "relation_to_code_M": "Exactly STATUS.json selection request; actual selector C/S/M whole-tree identity and no-promotion proofs retained. Witness is not projected onto code-M.",
+    "artifact_id": 16096681828,
+    "sha256": "ea1cb2839c380f155e545dda42f677901f25144629fd468f2393d4e56effd8e6",
+    "all_raw_members_read_back": 641,
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "roles": "Actual CODE_C/CODE_M/SOURCE_M run snapshots, startup failures before jobs, skipped and cancelled unselected jobs retained. Those are not numerical PASS. Original logs unavailable through authenticated redirect returned HTTP401; selected original HTTP artifacts and actual job/step metadata are independently preserved. No claim of GitHub-wide outage.",
+  "source_projection": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "SCIENCE97_PROSPECTIVE_ORIGINAL_STRICT_WATER_PREFIX_BEFORE_CONSERVATIVE_HEAT_CALLER_V1",
+  "baseline": "75d24c20dec9e8325d25ca89fe6a9ac9d74e1cf0",
+  "status": "PROSPECTIVE_NOT_EXECUTED_NOT_QUALIFIED",
+  "source63_manifest_sha256": "5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e",
+  "original_headcalc_sha256": "db667598dd0a9dbc2cd651d63f0074d3051db748fa45ee460da9c61904c113f5",
+  "original95_custody": {
+    "data": "2280586f59c59d03aa9c021cc74974d53853afa0",
+    "path": "integration/nomacro-science95/RAW/SCIENCE95_LOCAL_ORIGINAL_WATER_HEAT_DISCRIMINATOR_V1.zip",
+    "sha256": "abbc07079b979f895fbd989422327c6354f9794cbfc267db58bb3fd22fec0a70"
+  },
+  "question": "Can the literal original Newton/constitutive path satisfy unchanged strict cell and fixed-origin mass limits with an additional stricter acceptance target, without changing stocks or fluxes? Existing original95 first failure at step6 and largest at9 select ten accepted callbacks only.",
+  "case": "Literal prepared/cases-v5/case1 inputs from accepted95 archive, N34 warm gradient, zero heat/water exterior, SWTILL0 SWMACRO0 SWBOTB6; no input coefficients or existing numerical input thresholds changed.",
+  "additional_numerical_policy": {
+    "name": "original97-closed-strict-water-prefix-v1",
+    "target_kg_m2": "1e-13",
+    "equations": "10*dt*max(abs(F)) and10*dt*abs(sum(F)); original F units cm/day. Additional original nonlinear iterations; no stock/flux reconstruction or fitted exterior port.",
+    "selection": "Only new explicit generated headcalc provider and bounded declared original domain",
+    "exhaustion": "Original normal rollback/reduction above DTMIN; at DTMIN strict nonconvergence refuses instead of original continue-with-warning. Nonfinite F refuses. No unbounded retry or relaxed water guard."
+  },
+  "accepted_callback_cap": 10,
+  "local_opts": [
+    "O0",
+    "O2"
+  ],
+  "local_original_model_processes_selected": 2,
+  "planned_new_compiles": 4,
+  "planned_links": 2,
+  "old217_unit_providers": "Reuse exact accepted local95 products only after original Git/member, compiler hash/version, module and object inventory and current runtime/link checks. No unproven archival or cross-host ABI inheritance.",
+  "bounded_completion": "Explicit STOP97 after tenth accepted callback, both diagnostic modes. This is a declared prefix endpoint; full CLI period is censored/not qualified and no calendar-day completion is inferred.",
+  "runtime_timeout_seconds_per_process": 20,
+  "expected_local_seconds": 60,
+  "source_owner_or_old_campaign_reexecution": false,
+  "old95_periods_reexecuted": 0,
+  "energy_limit_J_cm2": "1e-9",
+  "water_limit_kg_m2": "1e-12",
+  "full_origin_mass_limit_kg_m2": "1e-12",
+  "phase_A": "Strict water prefix only, retain old thermal inventory negatives; no claim that the original heat model is corrected.",
+  "phase_B": "Only after phaseA passes, specify a real original warm callback using the unchanged E08 stock/ports, explicit compensating gas and persistent corrected temperatures. Preserve genuine refusal/rollback roles; no default/public source change without owning admission.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "production_default_B1_patch_selected": false,
+  "excluded_pair_actual_selections": 0,
+  "SWTILL1_with_SWBOTB9_excluded": true
+}
