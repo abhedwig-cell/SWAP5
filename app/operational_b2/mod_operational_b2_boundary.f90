@@ -12,7 +12,7 @@ module mod_operational_b2_boundary
  private
  public::operational_b2_enabled,operational_result,operational_trial_ready,operational_trials
  public::operational_request,operational_pending,operational_correctors,operational_clock
- public::operational_dt
+ public::operational_dt,operational_snow_albedo
  public::root_query_head,root_query_theta,evaluate_operational_boundary
  public::operational_pool,operational_canopy_base,operational_canopy_candidate,operational_precipitation
  public::operational_ground_snapshot,operational_ground_candidate,operational_ground_information,operational_drain
@@ -32,6 +32,7 @@ module mod_operational_b2_boundary
  type(operational_snow_snapshot_t),save::operational_ground_snapshot
  type(b2_phase_pool_result_t),save::operational_ground_candidate
  type(operational_ground_closure_info_t),save::operational_ground_information
+ real(real64),save::operational_snow_albedo=.65d0
  real(real64),save::operational_drain=0
 contains
  subroutine evaluate_operational_boundary(r,y,available)
@@ -39,11 +40,16 @@ contains
   type(b2_surface_result_t),intent(out)::y
   logical,intent(out)::available
   integer::status
+  type(b2_surface_request_t)::current
   root_query_head=r%hydraulic%pressure_head;root_query_theta=r%hydraulic%water_content
   call observe_operational_snow(operational_ground_snapshot,status)
   available=.false.
   if(status/=0)return
-  call trial_operational_ground_closure(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,r,y, &
+  current=r
+  ! Radiation follows the real canonical snow-origin stock, not an old daily
+  ! native Snow2 switch or a temperature-based inferred phase.
+  if(operational_ground_snapshot%pool%snow_ice>0)current%ground_albedo=operational_snow_albedo
+  call trial_operational_ground_closure(operational_pool,operational_ground_snapshot%pool,operational_canopy_base,current,y, &
    operational_ground_candidate,operational_canopy_candidate,operational_drain,available, &
    input_forcing=operational_precipitation,information=operational_ground_information)
   operational_trials=operational_trials+1

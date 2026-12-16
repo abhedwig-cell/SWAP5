@@ -50,6 +50,7 @@ end subroutine
 
 subroutine operational_b2_apply_trial()
  use iso_fortran_env,only:real64
+ use, intrinsic::ieee_arithmetic,only:ieee_is_finite
  use mod_operational_b2_boundary
  use mod_b2_shared_surface_energy
  use mod_operational_b2_snow,only:initialize_operational_snow
@@ -74,8 +75,11 @@ subroutine operational_b2_apply_trial()
  real(real64)::clock,record(14),captured,evaporation,overflow,dtseconds,thermal_g,thermal_alpha,thermal_beta,capacity_cm_day
  real(real64)::initial_storage,initial_c,initial_spev,initial_saev,root_depth,capacity_lai,input_stomatal
  integer::case_nodes,case_hours,case_kind
- character(40)::magic,date
- real(real64)::unused_ground(4),unused_radiation(4)
+ character(128)::magic,date
+ character(64),save::case_identity,phase_identity
+ real(real64),save::phase_optics(4),phase_bonan(3),phase_bounds(2)
+ integer,save::phase_models(3)
+ real(real64)::unused_ground(4)
  interface
   subroutine operational_native_root_query(potential,sink,total,status)
    import real64
@@ -113,7 +117,8 @@ subroutine operational_b2_apply_trial()
   if(ios/=0)error stop 'operationalB2 missing declared physical parameters'
   read(u,'(a)')magic
   if(trim(magic)/='SWAP5_B2_VEGETATION_CASE_V1')error stop 'operationalB2 case schema'
-  read(u,'(a)')date
+  read(u,'(a)')case_identity
+  if(len_trim(case_identity)/=64)error stop 'operationalB2 case identity length'
   read(u,*)case_nodes,case_hours,case_kind
   if(case_nodes/=numnod.or.case_hours/=count)error stop 'operationalB2 source geometry/clock mismatch'
   read(u,*)initial_storage,initial_c,initial_spev,initial_saev
@@ -124,7 +129,9 @@ subroutine operational_b2_apply_trial()
   open(newunit=u,file='operational_b2_phase.in',status='old',action='read',iostat=ios)
   if(ios/=0)error stop 'operationalB2 missing declared PW31 properties'
   read(u,'(a)')magic
-  read(u,'(a)')date
+  if(trim(magic)/='SWAP5_B2_SEASONAL_PHASE_V5')error stop 'operationalB2 requires declared V5 phase packet'
+  read(u,'(a)')phase_identity
+  if(phase_identity/=case_identity)error stop 'operationalB2 case/phase identity mismatch'
   read(u,*)unused_ground
   call initialize_operational_snow(unused_ground(3),'EMPTY_INITIAL_STOCK',thermal_status)
   if(thermal_status/=0)error stop 'operationalB2 native snow initialization unavailable'
@@ -135,7 +142,25 @@ subroutine operational_b2_apply_trial()
    operational_pool%retention,operational_pool%pond_capacity
   read(u,*)operational_pool%snow_density,operational_pool%ice_density,operational_pool%water_density, &
    operational_pool%snow_k,operational_pool%ice_k,operational_pool%water_k
+  read(u,*)phase_optics
+  read(u,*)phase_bonan
+  read(u,*)phase_bounds
+  read(u,*)phase_models
   close(u)
+  if(.not.all(ieee_is_finite([phase_optics,phase_bonan,phase_bounds]))) &
+   error stop 'operationalB2 nonfinite declared phase interface'
+  if(phase_optics(1)<0.or.minval(phase_optics(2:3))<0.or.maxval(phase_optics(2:3))>1.or. &
+     phase_optics(4)<=0.or.phase_optics(4)>1)error stop 'operationalB2 declared optical domain'
+  if(phase_bonan(1)<=0.or.phase_bonan(2)<=0.or.phase_bonan(3)<phase_bonan(2)) &
+   error stop 'operationalB2 declared transfer domain'
+  if(phase_bounds(1)<-50.or.phase_bounds(1)>=0.or.phase_bounds(2)<=50.or.phase_bounds(2)>58.or. &
+     phase_bounds(1)/=operational_pool%phase%tmin.or.phase_bounds(2)/=operational_pool%phase%tmax) &
+   error stop 'operationalB2 declared V5 bounds mismatch'
+  if(any(phase_models/=[2,1,1]))error stop 'operationalB2 unsupported declared phase models'
+  operational_snow_albedo=phase_optics(2)
+  ! Retained original soil kernel has no PW31 ice-impedance law. Report this
+  ! declared parameter as unsupported soil physics, never apply a hidden law.
+  write(*,*)'OPERATIONAL_B2_RETAINED_SOIL_ICE_IMPEDANCE_NOT_APPLIED',phase_optics(1)
   operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
   open(newunit=u,file='operational_b2_boundary.csv',status='new',action='write')
   write(u,'(a)')'clock_s,seconds,Twet_C,Tdry_C,Tskin_C,Tnode_C,soil_mm,potential_transpiration_mm,actual_transpiration_mm,canopy_vapor_mm,canopy_end_mm,surface_energy_W_m2,node_water_W_m2'
@@ -171,6 +196,10 @@ subroutine operational_b2_apply_trial()
  r%canopy_phase_precip_mm=r%cover*(operational_precipitation%rain+operational_precipitation%snow)
  r%stomatal=0
  if(lai>0)r%stomatal=rsc/(lai/(.3d0*lai+1.2d0))
+ r%phase_temperature_bounds_c=phase_bounds
+ r%ground_albedo=phase_optics(3);r%ground_emissivity=phase_optics(4)
+ r%saturation_model=phase_models(1);r%air_condensate_export=phase_models(2)==1;r%dew_model=phase_models(3)
+ r%air_phase_parameters=operational_pool
  r%dynamic_transfer=.true.;r%prepare_transfer_geometry=.true.
  r%transfer_parameters%canopy_active=lai>0
  r%transfer_parameters%lai=lai;r%transfer_parameters%height_m=ch/100
@@ -179,7 +208,8 @@ subroutine operational_b2_apply_trial()
  r%transfer_parameters%wind_m_s=met(9,index);r%transfer_parameters%blh_m=met(11,index)
  r%transfer_parameters%leaf_width_m=boundary_width
  r%transfer_parameters%bonan_ground_and_beta=.true.
- r%transfer_parameters%ground_air_layer_reference_m=.25d0
+ r%transfer_parameters%ground_air_layer_reference_m=phase_bonan(1)
+ r%transfer_parameters%beta_lower=phase_bonan(2);r%transfer_parameters%beta_upper=phase_bonan(3)
  r%boesten_parameters%cofred=boundary_cofred
  r%boesten_state%spev=spev;r%boesten_state%saev=saev
  r%hydraulic%active_nodes=numnod;r%hydraulic%pressure_head=h(1:numnod)
