@@ -174,6 +174,7 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'{"schema":"OPERATIONAL_B2_MODE_V1",'
   write(u,'(a)')'"route":"ONE_NEWTON_NATIVE_WATER_HEAT",'
   write(u,'(a)')'"surface_seed_policy":"PREVIOUS_ACCEPTED_FIRST_FALLBACK_ORDINARY",'
+  write(u,'(a)')'"water_corrector_hint":"CURRENT_INTERVAL_PRODUCED_COORDINATES",'
   write(u,'(a)')'"case_identity":"'//trim(case_identity)//'",'
   write(u,'(a,es25.17e3,a)')'"boesten_cofred":',boundary_cofred,','
   write(u,'(a)')'"soil_thermal_scope":"ORIGINAL_CVBAR_CONDUCTION_NO_ADVECTIVE_FUSION",'
