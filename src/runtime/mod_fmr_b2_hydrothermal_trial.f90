@@ -1,6 +1,6 @@
 ! Experimental B2 joint hydrothermal candidate and atomic publication seam.
 ! Uses actual native water solve, heat solve, Rutter and Boesten state owners.
-! No production/default policy change; rain/ponding/frost and side terms deferred.
+! No production/default policy change; ponding/frost and side terms deferred.
 module mod_fmr_b2_hydrothermal_trial
  use iso_fortran_env,only:real64,int64
  use ieee_arithmetic,only:ieee_is_finite
@@ -22,7 +22,8 @@ module mod_fmr_b2_hydrothermal_trial
    B2_HYDROTHERMAL_HEAT=3,B2_HYDROTHERMAL_RETRY=4,B2_HYDROTHERMAL_UNSUPPORTED=5
  type,public::b2_hydrothermal_candidate_t
    private
-   logical::ready=.false.
+   logical::ready=.false.,canopy_heat_active=.false.
+   real(real64)::old_canopy_sensible=0,new_canopy_sensible=0
    integer(int64)::column=0,revision=-1
    type(soil_water_physical_state_t)::old_water,new_water
    type(soil_temperature_state_t)::old_heat,new_heat
@@ -32,7 +33,7 @@ module mod_fmr_b2_hydrothermal_trial
  type,public::b2_hydrothermal_diagnostics_t
    integer::status=B2_HYDROTHERMAL_INVALID,outer_iterations=0,total_water_iterations=0,water_status=0,heat_status=0
    real(real64)::heat_flux_mismatch_w_m2=0,profile_mismatch_c=0,combined_sensible_residual_j_cm2=0
-   real(real64)::soil_water_ledger_cm=0,canopy_water_ledger_cm=0
+   real(real64)::soil_water_ledger_cm=0,canopy_water_ledger_cm=0,canopy_sensible_change_j_cm2=0
    type(b2_coupled_water_result_t)::water
    type(b2_advective_heat_result_t)::heat
  end type
@@ -41,7 +42,7 @@ contains
  subroutine prepare_b2_hydrothermal_trial(f,window,canopy,endpoint,ct,bp,bs,capacity,rp,rq,geometry,hydraulics, &
     base_request,solver,workspace,ponding_max,runoff_resistance,runoff_exponent,flux_tol,water_tol,max_water_outer, &
     heat_parameters,heat_numerical,heat_forcing,heat_state,heat_workspace,heat_tol,temp_tol,max_heat_outer, &
-    column,revision,candidate,diagnostics)
+    column,revision,candidate,diagnostics,canopy_sensible_j_cm2)
    type(b2_surface_forcing_t),intent(in)::f
    type(interception_source_window_t),intent(in)::window
    type(rutter_source_state_t),intent(in)::canopy
@@ -69,6 +70,7 @@ contains
    integer(int64),intent(in)::column,revision
    type(b2_hydrothermal_candidate_t),intent(out)::candidate
    type(b2_hydrothermal_diagnostics_t),intent(out)::diagnostics
+   real(real64),optional,intent(in)::canopy_sensible_j_cm2
    type(b2_surface_forcing_t)::fs
    type(soil_temperature_forcing_t)::hf
    type(soil_temperature_state_t)::next_heat,perturbed
@@ -77,17 +79,21 @@ contains
    type(process_hydraulic_view_t)::start_view,end_view
    type(rutter_source_state_t)::next_canopy
    real(real64),allocatable::tbase(:),tend(:),faces(:)
-   real(real64)::t0,dt,gactual,geffect,teffect,root_heat,soil_water_heat,combined
+   real(real64)::t0,dt,gactual,geffect,teffect,root_heat,soil_water_heat,combined,canopy_change,rain_heat,wet_heat,gas_correction
    integer::i,j,n,status
    logical::ok
    candidate=b2_hydrothermal_candidate_t();diagnostics=b2_hydrothermal_diagnostics_t()
    if(column<=0.or.revision<0.or.revision==huge(revision))return
    if(.not.all(ieee_is_finite([heat_tol,temp_tol,endpoint])).or.heat_tol<=0.or.temp_tol<=0.or.max_heat_outer<=0)return
    if(.not.window%valid())return
-   ! Rain gross sensible energy, canopy-water heat storage and simultaneous
-   ! infiltration/evaporation need a separate mass-carried boundary route.
-   ! This first fully coupled branch admits a dry canopy and no gross rain.
-   if(window%aggregate_value()/=0.or.canopy%canopy_storage()/=0.or.ct%surface_irrigation_cm_per_day/=0.or. &
+   ! Wet process is opt-in through an explicit committed canopy heat stock.
+   ! No rain-temperature inference, ponding, side flux or phase change.
+   if(.not.present(canopy_sensible_j_cm2))then
+     if(window%aggregate_value()/=0.or.canopy%canopy_storage()/=0)then
+       diagnostics%status=B2_HYDROTHERMAL_UNSUPPORTED;return
+     end if
+   end if
+   if(ct%surface_irrigation_cm_per_day/=0.or. &
      base_request%boundary%bottom_flux/=0.or.heat_forcing%snow_water_storage_cm/=0.or.f%vegetation_storage_flux/=0)then
      diagnostics%status=B2_HYDROTHERMAL_UNSUPPORTED;return
    end if
@@ -106,6 +112,15 @@ contains
    if(t0<window%start_time().or.endpoint>window%end_time())return
    fs=f;fs%soil_t=tbase(1);fs%soil_water_temperature_c=tbase(1);fs%root_water_temperature_c=tbase
    fs%water_heat_capacity_j_cm3_k=B2_NET_WATER_HEAT_CAPACITY_J_CM3_K
+   fs%canopy_heat_active=present(canopy_sensible_j_cm2)
+   fs%canopy_sensible_start_j_cm2=0
+   if(present(canopy_sensible_j_cm2))then
+     fs%canopy_sensible_start_j_cm2=canopy_sensible_j_cm2
+     if(.not.ieee_is_finite(canopy_sensible_j_cm2))return
+     if(window%aggregate_value()>0.and..not.f%rain_temperature_available)then
+       diagnostics%status=B2_HYDROTHERMAL_UNSUPPORTED;return
+     end if
+   end if
    call b2_top_thermal_conductance(heat_parameters,start_view%water_content,start_view%water_content,fs%soil_conductance,status)
    if(status/=SOIL_TEMP_OK)return
    hf=heat_forcing;hf%top_boundary_mode=SOIL_TEMP_TOP_PRESCRIBED_TEMPERATURE
@@ -129,11 +144,11 @@ contains
      end do
      if(abs(faces(n+1)-water%water%bottom_flux)*dt>water_tol)return
      faces(n+1)=water%water%bottom_flux
-     if(faces(1)<-flux_tol)return
+     if(abs(faces(1)-(water%surface%soil_actual-water%surface%canopy%net_rain_cm_per_day))>flux_tol)return
      hf%prescribed_surface_temperature_c=water%surface%soil_t
      call trial_b2_advective_soil_temperature(heat_parameters,heat_numerical,hf,start_view,end_view,heat_state, &
-       t0,endpoint,faces,water%surface%root%root_extraction_sink,fs%soil_water_temperature_c,0d0,water_tol, &
-       heat_workspace,next_heat,heat)
+       t0,endpoint,faces,water%surface%root%root_extraction_sink,water%surface%net_rain_temperature_c,0d0,water_tol, &
+       heat_workspace,next_heat,heat,water%surface%canopy%net_rain_cm_per_day,water%surface%soil_actual)
      diagnostics%heat_status=heat%status
      if(heat%status/=SOIL_TEMP_OK)then
        diagnostics%status=B2_HYDROTHERMAL_HEAT;return
@@ -148,8 +163,17 @@ contains
        ! evaporating temperatures, not twice counted as latent heat.
        root_heat=B2_NET_WATER_HEAT_CAPACITY_J_CM3_K*water%surface%transpiration_actual*water%surface%dry_t
        soil_water_heat=B2_NET_WATER_HEAT_CAPACITY_J_CM3_K*water%surface%soil_actual*water%surface%soil_t
-       combined=heat%storage_change-dt*(8.64d0*(water%surface%rn-water%surface%h_up-water%surface%le_up) &
-           +heat%bottom_conductive_into+heat%bottom_advective_into-root_heat-soil_water_heat)
+       canopy_change=water%surface%canopy_sensible_end_j_cm2-fs%canopy_sensible_start_j_cm2
+       rain_heat=B2_CANOPY_WATER_HEAT_CAPACITY*water%surface%gross_rain_cm_day*fs%rain_temperature_c
+       wet_heat=B2_CANOPY_WATER_HEAT_CAPACITY*water%surface%interception_actual*water%surface%wet_t
+       ! Outside the wet-heat branch canopy is dry and these terms vanish.
+       ! Account explicitly for the effective displaced-gas correction where
+       ! free liquid (full cp) enters the soil (water-minus-air cp).
+       gas_correction=(B2_CANOPY_WATER_HEAT_CAPACITY-B2_NET_WATER_HEAT_CAPACITY_J_CM3_K)* &
+          water%surface%canopy%net_rain_cm_per_day*water%surface%net_rain_temperature_c
+       combined=heat%storage_change+canopy_change-dt*(8.64d0*(water%surface%rn-water%surface%h_up-water%surface%le_up) &
+           +heat%bottom_conductive_into+heat%bottom_advective_into-root_heat-soil_water_heat+rain_heat-wet_heat-gas_correction)
+       diagnostics%canopy_sensible_change_j_cm2=canopy_change
        diagnostics%combined_sensible_residual_j_cm2=combined
        if(abs(combined)>heat_numerical%energy_abs_tolerance_j_cm2+ &
           dt*8.64d0*(heat_tol+abs(water%surface%energy_residual))+ &
@@ -162,12 +186,15 @@ contains
        if(status/=RUTTER_WINDOW_OK)return
        diagnostics%soil_water_ledger_cm=water%soil_water_residual_cm
        diagnostics%canopy_water_ledger_cm=canopy%canopy_storage()-next_canopy%canopy_storage()- &
-          dt*(water%surface%interception_actual+water%surface%canopy%net_rain_cm_per_day)
+          dt*(water%surface%interception_actual+water%surface%canopy%net_rain_cm_per_day-water%surface%gross_rain_cm_day)
        if(abs(diagnostics%canopy_water_ledger_cm)>water_tol)return
        candidate%old_water=base_request%base_state;candidate%new_water=water%water%candidate_state
        candidate%old_heat=heat_state;candidate%new_heat=next_heat
        candidate%old_canopy=canopy;candidate%new_canopy=next_canopy
        candidate%old_boesten=bs;candidate%new_boesten=water%surface%boesten%candidate_state
+       candidate%canopy_heat_active=fs%canopy_heat_active
+       candidate%old_canopy_sensible=fs%canopy_sensible_start_j_cm2
+       candidate%new_canopy_sensible=water%surface%canopy_sensible_end_j_cm2
        candidate%column=column;candidate%revision=revision;candidate%ready=.true.
        diagnostics%water=water;diagnostics%heat=heat;diagnostics%status=B2_HYDROTHERMAL_OK
        return
@@ -177,8 +204,8 @@ contains
      ! Avoid slow, unstable iteration on a very thin first node.
      hf%prescribed_surface_temperature_c=hf%prescribed_surface_temperature_c+1d0
      call trial_b2_advective_soil_temperature(heat_parameters,heat_numerical,hf,start_view,end_view,heat_state, &
-       t0,endpoint,faces,water%surface%root%root_extraction_sink,fs%soil_water_temperature_c,0d0,water_tol, &
-       heat_workspace,perturbed,h2)
+       t0,endpoint,faces,water%surface%root%root_extraction_sink,water%surface%net_rain_temperature_c,0d0,water_tol, &
+       heat_workspace,perturbed,h2,water%surface%canopy%net_rain_cm_per_day,water%surface%soil_actual)
      if(h2%status/=SOIL_TEMP_OK)then
        diagnostics%status=B2_HYDROTHERMAL_HEAT;return
      end if
@@ -191,7 +218,7 @@ contains
    diagnostics%status=B2_HYDROTHERMAL_RETRY
  end subroutine
 
- subroutine commit_b2_hydrothermal_trial(candidate,column,revision,water,heat,canopy,boesten,ok)
+ subroutine commit_b2_hydrothermal_trial(candidate,column,revision,water,heat,canopy,boesten,ok,canopy_sensible_j_cm2)
    type(b2_hydrothermal_candidate_t),intent(inout)::candidate
    integer(int64),intent(in)::column
    integer(int64),intent(inout)::revision
@@ -200,6 +227,7 @@ contains
    type(rutter_source_state_t),intent(inout)::canopy
    type(boesten_evaporation_state_t),intent(inout)::boesten
    logical,intent(out)::ok
+   real(real64),optional,intent(inout)::canopy_sensible_j_cm2
    real(real64),allocatable::t1(:),t2(:)
    integer::s
    ok=.false.
@@ -217,9 +245,14 @@ contains
    if(s/=SOIL_TEMP_OK)return
    if(size(t1)/=size(t2))return
    if(any(t1/=t2))return
+   if(candidate%canopy_heat_active.neqv.present(canopy_sensible_j_cm2))return
+   if(present(canopy_sensible_j_cm2))then
+     if(canopy_sensible_j_cm2/=candidate%old_canopy_sensible)return
+   end if
    ! All checks before any accepted state assignment; value-type publication.
    water=candidate%new_water;heat=candidate%new_heat
    canopy=candidate%new_canopy;boesten=candidate%new_boesten
+   if(present(canopy_sensible_j_cm2))canopy_sensible_j_cm2=candidate%new_canopy_sensible
    revision=revision+1;candidate%ready=.false.;ok=.true.
  end subroutine
 end module
