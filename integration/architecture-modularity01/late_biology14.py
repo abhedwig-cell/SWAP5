@@ -8,7 +8,27 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--original-tsum-bundle',type=Path);p.add_argument('--original-tsum-audit',type=Path);p.add_argument('--current-prefix',type=Path);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
  with zipfile.ZipFile(a.run/'latest-accepted.zip')as z:base=json.loads(z.read('record.json'));assert base['rows']==rows
- selected={57,58,96,97,185,186,231,232,246,273,274,364,365,366,427,480};j=dict(status='RUNNING',events=[])
+ selected={57,58,96,97,185,186,231,232,246,273,274,364,365,366,427,480};control_days={57,96,185,366,427};phenology=[]
+ for day,(before,after)in enumerate(zip(rows,rows[1:]),2):
+  astate=before['biology'];bstate=after['biology']
+  if astate['crop']!=bstate['crop']:continue
+  for name,knot in(('anthesis',1.),('maturity',2.)):
+   if astate['dvs']<knot<=bstate['dvs']:
+    selected.update(d for d in(day-1,day)if 0<d<481);control_days.add(day-1);phenology.append(dict(crop=astate['crop'],event=name,day=day))
+ # Extra external host cold at first/middle/last actual source-table crossing
+ # per crop; every other knot already crosses a fresh native process daily.
+ import struct
+ from oracle_normalized13 import packet
+ crossings=[]
+ for ci in(1,2):
+  _,_,tables=packet((a.bundle/'input/native-input'/f'crop-{ci}.bin').read_bytes());group=[]
+  for knot in sorted({x for table in(tables[0],tables[2])for x,_ in table}):
+   for day,(before,after)in enumerate(zip(rows,rows[1:]),2):
+    if before['biology']['crop']==after['biology']['crop']==ci and before['biology']['dvs']<knot<=after['biology']['dvs']:group.append(dict(crop=ci,source_knot=knot,day=day));break
+  group.sort(key=lambda r:r['day']);crossings+=group
+  if group:
+   for point in(group[0],group[len(group)//2],group[-1]):selected.update(d for d in(point['day']-1,point['day'])if 0<d<481)
+ j=dict(status='RUNNING',events=[],selection='Deterministic actual anthesis/maturity and first/middle/last source crossings, plus fixed harvest/bare/rotation contexts; no favorable refusal outcome used for selection.',phenology=phenology,source_crossings=crossings,selected_days=sorted(selected))
  def save():(a.output/'LATE14.json').write_text(json.dumps(j,indent=2)+'\n')
  def folder(day):return(a.prefix if day<=2 else a.run)/f'day-{day:04d}'
  def run(label,start,origin,diagnostic=''):
@@ -33,7 +53,7 @@ def main():
    for name in('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):assert(cold/f'day-{start+1:04d}'/name).read_bytes()==(folder(start+1)/name).read_bytes()
    event['joint_native_and_entire_history_exact']=True;save()
    # Both active phases plus second occurrence. Inactive crop has no event to refuse.
-   if start not in (57,96,185,366,427)or not rows[start-1]['biology']['active']:continue
+   if start not in control_days or not rows[start-1]['biology']['active']:continue
    for diagnostic in('reject-solver','reject-crop'):
     refused,event=run(f'{diagnostic}-{start}',start,origin,diagnostic);v=json.loads((refused/'RESULT.json').read_bytes());assert event['returncode']!=0 and v['status']=='NATIVE_REFUSED'and v['accepted_day']==start
     work=refused/f'day-{start+1:04d}';text=(work/'stdout').read_text();assert 'BIOLOGY14_ROLLBACK'in text
