@@ -50,6 +50,7 @@ program macro_biology_season14
  character(64)::diagnostic
  type(rutter_source_state_t)::initial_canopy14
  real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14
+ real(real64)::caller_step14
  integer::biology_status14
  call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
  call get_command_argument(4,word);read(word,*,iostat=s)material_id;call require(s==0,'material identity')
@@ -59,6 +60,10 @@ program macro_biology_season14
  call require(s==0,'complete normalized source calendar and constructor')
  call load_biology14(trim(directory),material,biology_parameters)
  call get_command_argument(6,biology_input);call get_command_argument(7,diagnostic)
+ call get_command_argument(8,word);read(word,*,iostat=s)caller_step14
+ call require(s==0.and.ieee_is_finite(caller_step14),'explicit fixed caller step')
+ call require(caller_step14>=config%tiles(1)%parameters%min_step_duration.and. &
+  caller_step14<=material%values(3),'caller step within unchanged material and kernel limits')
  if(trim(diagnostic)=='reject-solver')then
   config%tiles(1)%parameters%max_iterations=1
   config%numerical%transaction%max_retries=0
@@ -106,7 +111,7 @@ program macro_biology_season14
  call report_biology14(biology_parameters,biology,'INITIAL')
  call publish(trim(output)//'-initial.bin');call inventory(stocks0)
  before=sum(stocks0);previous=before;previous_stocks=stocks0;components=0d0;max_child_residual=0d0
- ins=0d0;outs=0d0;start=t0;dt=material%values(3)
+ ins=0d0;outs=0d0;start=t0;dt=caller_step14
  call sources%propose(owner,forcing,until,s,biology_view);call require(s==0,'actual mutable biological source proposal')
  call report_forcing13()
  limit=ceiling((target-t0)/config%tiles(1)%parameters%min_step_duration)+1

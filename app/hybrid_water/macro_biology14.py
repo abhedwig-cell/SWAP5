@@ -17,13 +17,15 @@ TABLES=['DTSMTB','AMAXTB','TMPFTB','TMNFTB','RFSETB','FRTB','FLTB','FSTB','FOTB'
 
 def prepare(path):
  path=Path(path).absolute();d=json.loads(path.read_bytes())
- if set(d)!={'schema','profile','provenance','water_season','biology_source','root_policy','first_crop_calendar_extension_days'}or d['schema']!=SCHEMA:raise ValueError('Explicit complete biology schema required')
+ if set(d)!={'schema','profile','provenance','water_season','biology_source','root_policy','first_crop_calendar_extension_days','maximum_caller_interval_days'}or d['schema']!=SCHEMA:raise ValueError('Explicit complete biology schema required')
  if d['profile']not in ('classic-WOFOST-Andelst-DVS-roots','fixed-IDEV2-Andelst-DVS-roots'):raise ValueError('Unsupported biological profile')
  if d['root_policy']!='registered-Andelst-DVS-root-Feddes-no-oxygen':raise ValueError('Explicit bounded rooting policy required')
  if d['provenance']['role']!='manufactured-verification':raise ValueError('Transferred component composition is not authentic field evidence')
  water_path,_=bound_source(path.parent,d['water_season']);water=prepare_water(water_path)
  source,raw=bound_source(path.parent,d['biology_source']);text=raw.decode('cp1252')
  mode=1 if d['profile'].startswith('classic-')else 2
+ caller_step=d['maximum_caller_interval_days']
+ if type(caller_step)not in(int,float)or caller_step!=(.001 if mode==1 else .002):raise ValueError('Explicit qualified prospective fixed caller step required')
  extension=d['first_crop_calendar_extension_days']
  if type(extension)is not int or not 0<=extension<=92:raise ValueError('Explicit bounded verification calendar extension required')
  if extension:
@@ -67,14 +69,14 @@ def make_bundle(path,out,opt,reuse=None):
   target=out/'input/native-input'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
  from macro_biology14_build import build
  b=build(out/'native-build',opt,reuse);host={n:H((ROOT/n).read_bytes())for n in HOST}
- project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],native_input_files={n:H(v)for n,v in data['packets'].items()})
+ project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],maximum_caller_interval_days=data['document14']['maximum_caller_interval_days'],native_input_files={n:H(v)for n,v in data['packets'].items()})
  r=dict(schema=SCHEMA,manifest_name=data['manifest_name14'],material=data['material'],project=project,sources={n:H(v)for n,v in data['sources'].items()},host_sources=host,build=b,host_source_head=source_commit(ROOT),native_limit_seconds=20)
  r['binding']=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=host),sort_keys=True).encode());atomic_json(out/'APPLICATION.json',r);return r
 
 def verify_bundle(bundle):
  bundle=Path(bundle).resolve();r=json.loads((bundle/'APPLICATION.json').read_bytes());data=prepare(bundle/'source'/r['manifest_name']);b=r['build']
  if r['schema']!=SCHEMA or r['native_limit_seconds']!=20:raise ValueError('Unsupported biological bundle')
- project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],native_input_files={n:H(v)for n,v in data['packets'].items()})
+ project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],maximum_caller_interval_days=data['document14']['maximum_caller_interval_days'],native_input_files={n:H(v)for n,v in data['packets'].items()})
  if r['project']!=project or r['material']!=data['material']or r['sources']!={n:H(v)for n,v in data['sources'].items()}or set(r['host_sources'])!=set(HOST):raise ValueError('Changed biology source/calendar/material binding')
  for name,raw in data['packets'].items():
   if(bundle/'input/native-input'/name).read_bytes()!=raw:raise ValueError('Changed regenerated biology or water packet '+name)
@@ -162,7 +164,7 @@ def run_application14(meta,exe,bundle,output,days=None,restart=None,checkpoints=
  if native is not None:checkpoint(output/'latest-accepted.zip',native,record)
  persist()
  for day in range(record['day']+1,last+1):
-  work=output/('day-'+str(day).zfill(4));work.mkdir();target=work/'native.bin';argv=[str(exe),str(bundle/'input/native-input'),str(native)if native else'-',str(target),str(meta['project']['material_id']),str(day),str(biology)if biology else'-',diagnostic];start=time.monotonic()
+  work=output/('day-'+str(day).zfill(4));work.mkdir();target=work/'native.bin';argv=[str(exe),str(bundle/'input/native-input'),str(native)if native else'-',str(target),str(meta['project']['material_id']),str(day),str(biology)if biology else'-',diagnostic,format(meta['project']['maximum_caller_interval_days'],'.17g')];start=time.monotonic()
   p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,'PATH':str(exe.parent)+os.pathsep+'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')})
   try:stdout,stderr=p.communicate(timeout=max(0,20-(time.monotonic()-start)));c=dict(returncode=p.returncode,censored=False)
   except subprocess.TimeoutExpired:p.kill();stdout,stderr=p.communicate();c=dict(returncode=None,censored=True)
