@@ -6,9 +6,14 @@ from macro_biology14 import verify_bundle,joint_checkpoint
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
+ p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--original-tsum-bundle',type=Path);p.add_argument('--original-tsum-audit',type=Path);p.add_argument('--current-prefix',type=Path);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
  with zipfile.ZipFile(a.run/'latest-accepted.zip')as z:base=json.loads(z.read('record.json'));assert base['rows']==rows
  selected={57,58,96,97,185,186,231,232,246,273,274,364,365,366,427,480};j=dict(status='RUNNING',events=[])
+ if a.original_tsum_bundle:
+  from tsum_adapter_compat14 import verify_compat
+  assert a.original_tsum_audit and a.current_prefix
+  j['explicit_source_compatibility']=verify_compat(a.original_tsum_bundle,a.bundle,a.prefix,a.current_prefix,a.run,a.original_tsum_audit)
+ else:assert base['binding']==meta['binding']and not a.original_tsum_audit and not a.current_prefix
  def save():(a.output/'LATE14.json').write_text(json.dumps(j,indent=2)+'\n')
  def folder(day):return(a.prefix if day<=2 else a.run)/f'day-{day:04d}'
  def run(label,start,origin,diagnostic=''):
@@ -22,7 +27,7 @@ def main():
   for start in sorted(selected):
    selected_rows=rows[:start];tin=tout=0.
    for row in selected_rows:tin+=row['in_cm'];tout+=row['out_cm']
-   record=dict(base,day=start,rows=selected_rows,total_in_cm=tin,total_out_cm=tout);origin=a.output/f'origin-{start}.zip';joint_checkpoint(origin,folder(start)/'native.bin',folder(start)/'native.bin-crop.bin',record);origin_hash=H(origin.read_bytes())
+   record=dict(base,binding=meta['binding'],day=start,rows=selected_rows,total_in_cm=tin,total_out_cm=tout);origin=a.output/f'origin-{start}.zip';joint_checkpoint(origin,folder(start)/'native.bin',folder(start)/'native.bin-crop.bin',record);origin_hash=H(origin.read_bytes())
    cold,event=run(f'cold-{start}',start,origin);assert event['returncode']==0 and H(origin.read_bytes())==origin_hash
    assert[json.loads(s)for s in(cold/'daily.jsonl').read_text().splitlines()]==rows[:start+1]
    for name in('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):assert(cold/f'day-{start+1:04d}'/name).read_bytes()==(folder(start+1)/name).read_bytes()
