@@ -33,6 +33,7 @@ def main():
  owned.update(['actual_vapor_binding_patch.py','absent_canopy_jacobian_patch.py'])
  owned.add('initial_actual_port_probe_patch.py')
  owned.add('partitioned_actual_point_patch.py')
+ owned.add('operational_one_sided_fd_patch.py')
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -153,6 +154,9 @@ def main():
   "        ground_mixed.patch_shared(shared);wet_mixed.patch_shared(shared)\n"
   "        ground_mixed.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        wet_mixed.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
+  "        import operational_one_sided_fd_patch as full_one_sided_fd\n"
+  "        full_one_sided_fd.patch_shared(shared)\n"
+  "        full_one_sided_fd.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import exact_point_coordinate_patch;exact_point_coordinate_patch.patch_shared(shared)\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
