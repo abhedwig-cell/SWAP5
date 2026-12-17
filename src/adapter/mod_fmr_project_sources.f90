@@ -116,12 +116,15 @@ contains
   due=.false.;if(.not.self%ready)return
   due=any(time==self%ends-self%material%values(1)+1d0)
  end function
- subroutine propose_sources(self,owner,forcing,until,status)
+ subroutine propose_sources(self,owner,forcing,until,status,prepared_crop)
   class(fmr_project_sources_t),intent(in)::self
   type(kernel_committed_state_t),intent(in)::owner
   type(fmr_b110_physical_forcing_t),intent(out)::forcing
   real(real64),intent(out)::until
   integer,intent(out)::status
+  ! ARCH-MOD14-BEGIN: explicit mutable crop view; absent path stays literal.
+  type(prescribed_fixed_day_view_t),optional,intent(in)::prepared_crop
+  ! ARCH-MOD14-END
   type(fmr_b110_physical_forcing_t)::f
   type(rutter_source_restart_t)::history
   type(prescribed_fixed_day_view_t)::crop
@@ -148,6 +151,25 @@ contains
   m=self%material
   call self%plan%evaluate_day(m%values(1)+real(floor(time),real64),m%z-.5d0*m%dz,crop,s)
   if(s/=PRESCRIBED_FIXED_OK.or..not.crop%valid)return
+  ! ARCH-MOD14-BEGIN
+  if(present(prepared_crop))then
+   if(.not.prepared_crop%valid)return
+   if(prepared_crop%day/=crop%day.or.prepared_crop%crop_index/=crop%crop_index)return
+   if(prepared_crop%completed_crop_days/=crop%completed_crop_days)return
+   if(prepared_crop%crop_active.and..not.crop%crop_active)return
+   if(.not.prepared_crop%forcing%valid)return
+   if(prepared_crop%forcing%canopy%crop_emerged.neqv.prepared_crop%crop_active)return
+   if(prepared_crop%forcing%rooted_nodes<0.or.prepared_crop%forcing%rooted_nodes>size(m%z))return
+   if(.not.prepared_crop%crop_active.and.prepared_crop%forcing%rooted_nodes/=0)return
+   if(allocated(prepared_crop%forcing%cumulative_root_fraction))then
+    if(lbound(prepared_crop%forcing%cumulative_root_fraction,1)/=0)return
+    if(ubound(prepared_crop%forcing%cumulative_root_fraction,1)/=prepared_crop%forcing%rooted_nodes)return
+   else
+    if(prepared_crop%crop_active)return
+   endif
+   crop=prepared_crop
+  endif
+  ! ARCH-MOD14-END
   epoch=swap_weather_calendar_day(1899,12,31);ordinal=epoch+int(m%values(1))+floor(time)
   year=swap_weather_calendar_year(ordinal);month=1
   do while(month<12)
