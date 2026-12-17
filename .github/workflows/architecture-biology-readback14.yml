@@ -1,8 +1,5 @@
 name: ARCH-MOD14 retained seasons coherent requalification
 on:
-  push:
-    branches: [codex/architecture-wofost-tsum-macro-seasons14]
-    paths: ['.github/workflows/architecture-biology-readback14.yml']
   workflow_dispatch:
     inputs:
       opt:
@@ -14,13 +11,14 @@ on:
         required: true
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: arch-mod14-readback-${{ github.ref }}-${{ inputs.opt || 'O2' }}
   cancel-in-progress: false
 jobs:
   coherent-retained-season:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
@@ -51,6 +49,7 @@ jobs:
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/readback-source14.json"
       - name: Actual retained seasons with current controls
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUALIFIED_OPT14: ${{ inputs.opt || 'O2' }}
           RETAINED_RECEIPT14: ${{ inputs.receipt || 'CI14_CLOCK_WOFOST_O2_RECEIPT.json' }}
         run: |

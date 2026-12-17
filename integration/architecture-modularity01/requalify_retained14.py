@@ -3,7 +3,7 @@
 No replacement full trajectory is generated: the original API ZIP and original
 failed parent job remain authoritative, and every new native call is recorded.
 """
-import argparse,hashlib,io,json,os,subprocess,sys,time,traceback,zipfile
+import argparse,hashlib,io,json,os,subprocess,sys,time,traceback,zipfile,urllib.request,urllib.error
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -17,10 +17,23 @@ def main():
   j['events'].append(dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,seconds=time.monotonic()-tick));save();assert q.returncode==0,label
  save()
  try:
-  receipt_raw=blob('integration/architecture-modularity01/'+a.receipt);receipt=json.loads(receipt_raw);assert receipt['run']==50019478567 and receipt['head']=='e4425926f3deb5a2a555b76b5c3ee1b05fa075f0';item=next(x for x in receipt['artifacts']if x['descriptor']['name']=='arch-mod14-wofost-'+a.opt);parts=[]
-  for part in item['parts']:
-   raw=blob('integration/architecture-modularity01/'+part['path']);assert H(raw)==part['sha256']
-   with zipfile.ZipFile(io.BytesIO(raw))as z:payload=z.read('payload.bin');assert H(payload)==part['payload_sha256'];parts.append(payload)
+  if a.receipt=='API_CLOCK_O0':
+   assert a.opt=='O0'
+   from capture_artifacts14 import NoRedirect
+   def fetch(path):
+    q=urllib.request.Request('https://api.github.com/repos/abhedwig-cell/SWAP5/'+path,headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json'})
+    try:return urllib.request.build_opener(NoRedirect).open(q,timeout=60).read()
+    except urllib.error.HTTPError as e:
+     assert e.code in(301,302,303,307,308);return urllib.request.urlopen(e.headers['Location'],timeout=90).read()
+   api={name:fetch('actions/runs/50019478567'+suffix)for name,suffix in [('run.json',''),('jobs.json','/jobs?per_page=100'),('artifacts.json','/artifacts?per_page=100')]};run=json.loads(api['run.json']);assert run['head_sha']=='e4425926f3deb5a2a555b76b5c3ee1b05fa075f0';job=next(x for x in json.loads(api['jobs.json'])['jobs']if x['name']=='biology-macro-seasons (O0, wofost)');assert job['status']=='completed'and job['conclusion']in('success','failure');descriptor=next(x for x in json.loads(api['artifacts.json'])['artifacts']if x['name']=='arch-mod14-wofost-O0');raw=fetch('actions/artifacts/'+str(descriptor['id'])+'/zip');assert 'sha256:'+H(raw)==descriptor['digest'];receipt=dict(run=50019478567,head=run['head_sha'],selected_terminal_job=job,original_run_conclusion=run['conclusion'],artifacts=[dict(descriptor=descriptor,original_bytes=len(raw),original_sha256=H(raw),parts=[])]);receipt_raw=json.dumps(receipt,sort_keys=True).encode();(a.work/'ORIGINAL_RECEIPT14.json').write_bytes(receipt_raw)
+   with zipfile.ZipFile(a.work/'ORIGINAL_API14.zip','x',zipfile.ZIP_DEFLATED)as z:
+    for name,body in api.items():z.writestr(name,body)
+   item=receipt['artifacts'][0];parts=[raw]
+  else:
+   receipt_raw=blob('integration/architecture-modularity01/'+a.receipt);receipt=json.loads(receipt_raw);assert receipt['run']==50019478567 and receipt['head']=='e4425926f3deb5a2a555b76b5c3ee1b05fa075f0';item=next(x for x in receipt['artifacts']if x['descriptor']['name']=='arch-mod14-wofost-'+a.opt);parts=[]
+   for part in item['parts']:
+    raw=blob('integration/architecture-modularity01/'+part['path']);assert H(raw)==part['sha256']
+    with zipfile.ZipFile(io.BytesIO(raw))as z:payload=z.read('payload.bin');assert H(payload)==part['payload_sha256'];parts.append(payload)
   raw=b''.join(parts);assert len(raw)==item['original_bytes']and H(raw)==item['original_sha256'];archive=a.work/'actual-original-api-artifact.zip';archive.write_bytes(raw);extracted=a.work/'original'
   with zipfile.ZipFile(io.BytesIO(raw))as z:
    assert z.testzip()is None
