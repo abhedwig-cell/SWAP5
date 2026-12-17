@@ -241,6 +241,8 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"pond_small_runoff_policy":"ORIGINAL_ANALYTIC_RSRO1_ON_ALL_NONZERO_FLUXES",'
   write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
   write(u,'(a)')'"surface_vapor_ownership":"REVA_SOIL_EPD_SURFACE_LIQUID_ISUBL_ICE",'
+  write(u,'(a)')'"actual_vapor_binding":"INDEPENDENT_PE_AGREEMENT_REVA_EPD_CURRENT_ONLY",'
+  write(u,'(a)')'"strict_absent_canopy_chord_previous_jacobian":"ENABLED",'
   write(u,'(a)')'"same_point_certificate_seed":"ORIGINAL_CURRENT_ENCODED_POINT_FRESH_FULL",'
   write(u,'(a)')'"ground_temperature_receipt_policy":"EXACT_ZERO_END_FULL_GROSS_E13_ELSE_ABS_1E-8_C",'
   write(u,'(a)')'"daily_abi":"OPERATIONAL_B2_DAILY_GROUND_POND_V4",'
@@ -313,6 +315,7 @@ subroutine operational_b2_apply_trial()
  r%operational_constitutive_probes=.true.
  r%operational_chord_newton=.true.
  r%operational_previous_jacobian=.true.
+ r%operational_absent_canopy_jacobian=.true.
  r%operational_combined_pond=.true.
  r%transfer_parameters%canopy_active=lai>0
  r%transfer_parameters%lai=lai;r%transfer_parameters%height_m=ch/100

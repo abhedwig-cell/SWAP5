@@ -30,6 +30,7 @@ def main():
  owned.update(['ground_pond_patch.py','mod_operational_b2_ground_pond.f90'])
  owned.add('warm_unponded_interface_patch.py')
  owned.update(['ground_mixed_current_seed_patch.py','wet_mixed_current_seed_patch.py'])
+ owned.update(['actual_vapor_binding_patch.py','absent_canopy_jacobian_patch.py'])
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -116,10 +117,14 @@ def main():
   "        ground_pond.patch_shared(shared)\n"
   "        ground_pond.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        warm_interface.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
+  "        import actual_vapor_binding_patch as actual_vapor\n"
+  "        actual_vapor.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        ground_pond.patch_ground_wrapper(ground)\n"
+  "        actual_vapor.patch_wrapper(ground)\n"
   "        import quasi_newton_patch;quasi_newton_patch.patch_shared(shared)\n"
   "        import previous_jacobian_patch;previous_jacobian_patch.patch_shared(shared)\n"
   "        import previous_jacobian_carry_patch;previous_jacobian_carry_patch.patch_shared(shared)\n"
+  "        import absent_canopy_jacobian_patch;absent_canopy_jacobian_patch.patch_shared(shared)\n"
   "        import material_coordinate_hint_patch as material_hint\n"
   "        material_hint.patch_shared(shared);material_hint.patch_ground(ground)\n"
   "        import shared_transfer_cache_patch;shared_transfer_cache_patch.patch_shared(shared)\n"
@@ -130,6 +135,8 @@ def main():
   "        import ground_endpoint_chart_retry_patch;ground_endpoint_chart_retry_patch.patch_shared(shared)\n"
   "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
   "        warm_interface.patch_shared(shared)\n"
+  "        actual_vapor.patch_shared(shared)\n"
+  "        actual_vapor.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import ground_mixed_current_seed_patch as ground_mixed\n"
   "        import wet_mixed_current_seed_patch as wet_mixed\n"
   "        ground_mixed.patch_shared(shared);wet_mixed.patch_shared(shared)\n"
