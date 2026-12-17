@@ -8,12 +8,21 @@ It proves only that the fixed Tground=0 mixed interval cannot close that
 CURRENT ground row, not that the coupled system lacks another root.
 
 `ground_mixed_liquid_seed_patch.patch_shared(owned_copy)` adds a default-false
-request flag. `patch_boundary(owned_copy)` enables it only for an explicitly
-present, true `proposal_context`. This changes the request layout: every
+request flag. The corrected `patch_boundary(owned_copy)` enables it for INITIAL
+before observed water ports are ready, or an explicitly true NEXT
+`proposal_context`. Observed ACTUAL calls remain excluded. INITIAL/NEXT are
+unadmitted numerical proposals; the original fresh-water/Pond/root feedback
+and final physical gates still own acceptance. This changes the request layout: every
 dependent object must be rebuilt. Frozen production inputs and canonical
 native modules are not edited. Apply after the existing endpoint/mixed/phase
 hooks, before geometry memo; the warm double-sign flag is cleared in a child
 when that additive interface is present.
+
+The INITIAL binding correction adds no request fields or helper changes. Its
+separate `GROUND_MIXED_LIQUID_BINDING_CHECKS.json` preserves the earlier component
+receipt as historical evidence, proves identical generated Shared code, and
+tests the literal Boundary policy at O0/O2 through the unchanged native helper.
+It does not establish a chronological Helsinki crossing.
 
 After the existing depleted-endpoint retry fails, an actual zero ground
 Jacobian column may invoke the new helper. It requires a FULL constitutive

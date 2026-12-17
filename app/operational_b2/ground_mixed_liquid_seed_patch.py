@@ -39,8 +39,9 @@ def patch_shared(path):
 
 def patch_boundary(path):
     p = owned(path);s = p.read_text();a = '  current=r\n'
-    s = once(s, a, a + '''  current%operational_ground_mixed_liquid_retry=.false.
-  if(present(proposal_context))current%operational_ground_mixed_liquid_retry=proposal_context
+    s = once(s, a, a + '''  ! INITIAL has no observed water ports yet; explicit NEXT also remains
+  ! unadmitted. Observed ACTUAL never receives this numerical chart retry.
+  current%operational_ground_mixed_liquid_retry=(.not.actual_context).or.(.not.operational_actual_ports_ready)
 ''')
     p.write_text(s, newline='\n')
 
