@@ -17,7 +17,12 @@ def main():
   j['reference']=dict(retained_ref=ref,path=path,blob=subprocess.check_output(['git','rev-parse',ref+':'+path],cwd=R,text=True).strip(),sha256=H(body),recipe='Exact centrally retained original raw API ZIP bytes; registered reproducible cache.');save();del body
   bundle=a.output/'normalized-bundle';call('normal-current-default-build',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--build-only','--input',a.input/'season.json','--output',bundle,'--kernel-opt',a.opt,'--reuse-record',a.reuse_record])
   call('bounded-defaults',[sys.executable,'-B',D/'preserve_bounded13.py','--bundle',bundle,'--input',a.input/'crop1.json','--reference',a.input/'strict-reference-input/native-input','--output',a.output/'bounded'])
-  call('strict-original-default',[sys.executable,'-B',D/'preserve_original13.py','--normalized-bundle',bundle,'--input',a.input/'original','--reference-zip',reference,'--output',a.output/'strict'])
+  if os.name=='nt':
+   strict=a.output/'strict';strict.mkdir()
+   call('strict-normal-build',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-water','--build-only','--input',a.input/'original','--output',strict/'bundle','--kernel-opt',a.opt,'--reuse-record',bundle/'native-build/BUILD.json'])
+   call('strict-actual-two-days',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-water','--build-bundle',strict/'bundle','--days','2','--output',strict/'two-days'])
+   call('strict-own-platform-literal-readback',[sys.executable,'-B',D/'check_windows_original14.py','--opt',a.opt,'--run',strict/'two-days','--cache',a.reference_cache,'--output',a.output/'WINDOWS_ORIGINAL14.json'])
+  else:call('strict-original-default',[sys.executable,'-B',D/'preserve_original13.py','--normalized-bundle',bundle,'--input',a.input/'original','--reference-zip',reference,'--output',a.output/'strict'])
   j['status']='ACTUAL_CURRENT_STRICT_ORIGINAL_AND_BOUNDED_DEFAULTS_PASS'
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
  finally:save()
