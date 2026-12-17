@@ -75,3 +75,24 @@ heap payload. The320920 numerical scratch payload excludes transaction snapshot
 copies, allocator overhead and other modules.100000 thermal records were actually
 allocated; a100000 whole-model population and cumulative allocator calls were
 not measured. No thread-safety claim is made.
+
+## Admission follow-up
+
+The optional compact policy admits active SWHEA1, SWCALT1/2 and immutable
+SWTILL0 geometry only. Missing SWTILL retains its original source-defined zero
+default. Other input domains are refused before emission or compilation. The
+default and full-private policies retain their existing admission contracts.
+This input narrowing emits exactly the already qualified Fortran; its owning
+proof compares actual generated sources, flags, original objects/modules/library,
+compiler and kernel inputs, then performs a fresh public build and own cold run.
+The unchanged full annual periods are inherited rather than replayed.
+
+Two MC workflows still called the frozen RC1 fixed-HEAD source gate after
+canonical1..13 had advanced. Their current successor preserves the ten literal
+legacy data controls, tests six mutations of the actual current workflows and
+proves complete inverses of their unchanged original model/numerical commands.
+The frozen RC1 owner files are not changed or run against a projected HEAD.
+Every RC1 source/evidence Git entry stays literal to accepted canonical; actual
+packaged bytes, CRC/SHA256 and retained original success/failure roles are read
+back separately. This establishes preservation of the archived bounded package,
+not a new release or a claim that current donor/FMR physical routes are identical.
