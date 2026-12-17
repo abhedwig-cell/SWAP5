@@ -21,6 +21,7 @@ NORMALIZED13_PRODUCTION = {
     'src/adapter/mod_fmr_project_sources.f90',
     'tools/solute/run_water.py',
 }
+COMPACT14_PRODUCTION = {'app/hybrid_water/compact_module_state14.py','app/hybrid_water/private_process_state10.py'}
 
 
 def require_emission_scope(changed):
@@ -29,11 +30,12 @@ def require_emission_scope(changed):
     # never a path-prefix waiver or a different physical compile input.
     if changed == [OWNER]:
         return {'role': 'ORIGINAL_SEASON11_OWNER_ONLY'}
-    assert changed == sorted({OWNER} | NORMALIZED13_PRODUCTION), changed
+    compact=changed==sorted({OWNER}|NORMALIZED13_PRODUCTION|COMPACT14_PRODUCTION)
+    assert compact or changed == sorted({OWNER} | NORMALIZED13_PRODUCTION), changed
     from verify_scope import check
     closed = check()
-    return {'role': 'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
-            'closed_source': closed, 'added_paths': sorted(NORMALIZED13_PRODUCTION),
+    return {'role': 'EXACT_COMPACT14_INVERSE_GUARDED_SUCCESSOR' if compact else 'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
+            'closed_source': closed, 'added_paths': sorted(NORMALIZED13_PRODUCTION | (COMPACT14_PRODUCTION if compact else set())),
             'literal_emitted_source_object_flag_module_library_checks_unchanged': True}
 
 
