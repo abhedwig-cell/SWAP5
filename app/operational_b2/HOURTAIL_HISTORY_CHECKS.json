@@ -1,0 +1,71 @@
+{
+  "schema": "ACCEPTED_HOURTAIL_NATIVE_HISTORY_COMPONENT_V1",
+  "status": "PASS",
+  "scope": "PAIRED_NATIVE_CONTROLLER_NOT_FIELD_GO",
+  "source_files": {
+    "mod_operational_b2_hourtail_history.f90": "768c87db68614b6c61eb1f073407f1c221cb72aeebfa1aac9689a88b3a463437",
+    "hourtail_history_patch.py": "fd650758f3a33469eae067f72b276d86b632e1189cdc35c181792b6c54de791e",
+    "hourtail_history_driver.f90": "255f2c0afe668b4a3445ec3853851730be2a055783b1799a9cddd12b7288dd91",
+    "hourtail_history_run.py": "58f4f20b480051e2cb6ec2b58ea4de74af8e5445c30d77c5f0a2937b121da27d",
+    "HOURTAIL_HISTORY_INTERFACE.md": "e145c0ffc18f2836bf66565ab2bcd7356fe33c762c7aec1747fdd490fa258be9"
+  },
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-hourtail-history-component-O2\\RECEIPT.json",
+    "sha256": "9e61aecf496ccb24a15edde89238621ebd0f9cab1f0deebb5effcb53b19fa047"
+  },
+  "base_source_ref": "8b908d0104a900a2ee1932f9d467fc1f19c9477c",
+  "variants": {
+    "O0": {
+      "off_native_state_sha256": "5743c5ac7e036a20defc5d2f520a2508798af9de0a78a01389ea53b4a18acc51",
+      "off_byteexact": true,
+      "native_chain_stdout_sha256": "b03d11fc991d73d4207a39d49993becc478b9a724635beb9da37b1bb0f545442",
+      "generated_source_sha256": {
+        "driver.f90": "4e2a8fe1a64fbf11e88c7d99e03250a7d2606b103df4092127074d2ae3e46ca0",
+        "mod_operational_b2_hourtail_history.f90": "768c87db68614b6c61eb1f073407f1c221cb72aeebfa1aac9689a88b3a463437",
+        "native_dispatch.f90": "1650f728fd476ee1c8eea62c5d5dd949eea40b2f667b7417d78d0cfe17fcd26d",
+        "timecontrol.f90": "7b4a32cf6916f5d29fda6bfcc5cdb67daf81c0bc6b4377fd0f1d72318951434e"
+      },
+      "retained_native_objects_unchanged": 269
+    },
+    "O2": {
+      "off_native_state_sha256": "5743c5ac7e036a20defc5d2f520a2508798af9de0a78a01389ea53b4a18acc51",
+      "off_byteexact": true,
+      "native_chain_stdout_sha256": "b03d11fc991d73d4207a39d49993becc478b9a724635beb9da37b1bb0f545442",
+      "generated_source_sha256": {
+        "driver.f90": "4e2a8fe1a64fbf11e88c7d99e03250a7d2606b103df4092127074d2ae3e46ca0",
+        "mod_operational_b2_hourtail_history.f90": "768c87db68614b6c61eb1f073407f1c221cb72aeebfa1aac9689a88b3a463437",
+        "native_dispatch.f90": "1650f728fd476ee1c8eea62c5d5dd949eea40b2f667b7417d78d0cfe17fcd26d",
+        "timecontrol.f90": "7b4a32cf6916f5d29fda6bfcc5cdb67daf81c0bc6b4377fd0f1d72318951434e"
+      },
+      "retained_native_objects_unchanged": 269
+    }
+  },
+  "assertions": [
+    "actual generated native TimeControl and NativeDispatch compiled and linked O0/O2",
+    "OFF native state stream BYTEEXACT to original native TimeControl per optimization",
+    "normal growth/mid plateau/larger native adaptation/native hard shrink",
+    "TC5 blocked start cannot rearm under coincident DTMIN/re-cap",
+    "repeated same-S0 capture preserves first proposal; altered armed/unarmed observations blocked",
+    "accepted other cut and stale clock do not recover",
+    "one-shot history consumed before original native physical/day/event cap",
+    "literal generated genuine-hour Dispatch cap executed before and after recovery",
+    "no public request/result or native subroutine signature changes",
+    "no timestep parameters, physics or acceptance limits changed"
+  ],
+  "evidence": {
+    "O0": {
+      "stdout": " PASS native TC3/TC5 generated hourtail chain; no physical kernel called\n",
+      "stdout_sha256": "b03d11fc991d73d4207a39d49993becc478b9a724635beb9da37b1bb0f545442"
+    },
+    "O2": {
+      "stdout": " PASS native TC3/TC5 generated hourtail chain; no physical kernel called\n",
+      "stdout_sha256": "b03d11fc991d73d4207a39d49993becc478b9a724635beb9da37b1bb0f545442"
+    }
+  },
+  "limitations": [
+    "native controller/component only; no physical kernel or field run executed",
+    "ON timestep recipe can change chronology; full actual owner/root/energy/water gates remain mandatory",
+    "no runtime improvement or full-region qualification inferred",
+    "one real controlled Helsinki prefix belongs to the single subsequent coherent build, not a separate variant"
+  ]
+}
