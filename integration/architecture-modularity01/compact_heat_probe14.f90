@@ -55,6 +55,7 @@ module compact_heat_probe14
  open(newunit=u,status='scratch',access='stream',form='unformatted')
  call hps_mod_soiltemperature_write(u);inquire(unit=u,size=thermal_bytes);close(u)
  print *,'COMPACT14_ACTUAL_CODEC_BYTES',whole_bytes,thermal_bytes
+ print *,'COMPACT14_COMPILER_LAYOUT',storage_size(0)/8,storage_size(0d0)/8,storage_size(.false.)/8,macp,maho,mabbc
  old_dz=dz(1);dz(1)=old_dz*1.125_real64
  call hps_restore_column14(origin,context_accepted)
  dz(1)=old_dz
