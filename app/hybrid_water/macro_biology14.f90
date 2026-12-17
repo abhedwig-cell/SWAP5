@@ -59,6 +59,10 @@ program macro_biology_season14
  call require(s==0,'complete normalized source calendar and constructor')
  call load_biology14(trim(directory),material,biology_parameters)
  call get_command_argument(6,biology_input);call get_command_argument(7,diagnostic)
+ if(trim(diagnostic)=='reject-solver')then
+  config%tiles(1)%parameters%max_iterations=1
+  config%numerical%transaction%max_retries=0
+ endif
  column%column_id=PUBLIC08_COLUMN_ID;column%template_id=config%tiles(1)%template%template_id
  column%parameter_ref=1;column%state_handle=1;column%forcing_handle=1;column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
  if(trim(input)=='-')then
