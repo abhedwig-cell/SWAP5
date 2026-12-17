@@ -31,6 +31,7 @@ def main():
  owned.add('warm_unponded_interface_patch.py')
  owned.update(['ground_mixed_current_seed_patch.py','wet_mixed_current_seed_patch.py'])
  owned.update(['actual_vapor_binding_patch.py','absent_canopy_jacobian_patch.py'])
+ owned.add('initial_actual_port_probe_patch.py')
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -119,8 +120,11 @@ def main():
   "        warm_interface.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        import actual_vapor_binding_patch as actual_vapor\n"
   "        actual_vapor.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
+  "        import initial_actual_port_probe_patch as initial_port\n"
+  "        initial_port.patch_callback(root/'operational_sources/mod_operational_b2_ground_callback.f90')\n"
   "        ground_pond.patch_ground_wrapper(ground)\n"
   "        actual_vapor.patch_wrapper(ground)\n"
+  "        initial_port.patch_ground(ground)\n"
   "        import quasi_newton_patch;quasi_newton_patch.patch_shared(shared)\n"
   "        import previous_jacobian_patch;previous_jacobian_patch.patch_shared(shared)\n"
   "        import previous_jacobian_carry_patch;previous_jacobian_carry_patch.patch_shared(shared)\n"
@@ -136,7 +140,9 @@ def main():
   "        import dry_graph_material_patch;dry_graph_material_patch.patch_shared(shared)\n"
   "        warm_interface.patch_shared(shared)\n"
   "        actual_vapor.patch_shared(shared)\n"
+  "        initial_port.patch_shared(shared)\n"
   "        actual_vapor.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
+  "        initial_port.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import ground_mixed_current_seed_patch as ground_mixed\n"
   "        import wet_mixed_current_seed_patch as wet_mixed\n"
   "        ground_mixed.patch_shared(shared);wet_mixed.patch_shared(shared)\n"

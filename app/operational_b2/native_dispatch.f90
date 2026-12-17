@@ -242,6 +242,7 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"native_pond_view":"ALREADY_INCLUDED_IN_CANONICAL_GROUND_LIQUID",'
   write(u,'(a)')'"surface_vapor_ownership":"REVA_SOIL_EPD_SURFACE_LIQUID_ISUBL_ICE",'
   write(u,'(a)')'"actual_vapor_binding":"INDEPENDENT_PE_AGREEMENT_REVA_EPD_CURRENT_ONLY",'
+  write(u,'(a)')'"initial_actual_port_probe":"ONE_FRESH_CURRENT_FULL_POINT_TYPED_MISMATCH_NEXT",'
   write(u,'(a)')'"strict_absent_canopy_chord_previous_jacobian":"ENABLED",'
   write(u,'(a)')'"same_point_certificate_seed":"ORIGINAL_CURRENT_ENCODED_POINT_FRESH_FULL",'
   write(u,'(a)')'"ground_temperature_receipt_policy":"EXACT_ZERO_END_FULL_GROSS_E13_ELSE_ABS_1E-8_C",'
