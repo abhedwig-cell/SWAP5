@@ -48,7 +48,7 @@ jobs:
       - name: Source and native compact qualification
         run: |
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/source14.json"
-          python -B integration/architecture-modularity01/run_compact_platform14.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/compact14"
+          python -B integration/architecture-modularity01/run_compact_preflight_platform14.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/compact14"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
