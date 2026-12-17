@@ -34,6 +34,8 @@ def main():
  owned.add('initial_actual_port_probe_patch.py')
  owned.add('partitioned_actual_point_patch.py')
  owned.add('operational_one_sided_fd_patch.py')
+ owned.add('wet_dry_saturated_retry_patch.py')
+ owned.update(['hourtail_history_patch.py','mod_operational_b2_hourtail_history.f90'])
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -72,6 +74,9 @@ def main():
   "        sys.path.insert(0,str(root/'operational_sources'))\n"
   "        from patch import patch_original,patch_shared\n"
   "        patch_original(root/'source/SWAP')\n"
+  "        import hourtail_history_patch as hourtail\n"
+  "        hourtail.patch_dispatch(root/'operational_sources/native_dispatch.f90',enabled=True)\n"
+  "        hourtail.patch_timecontrol(root/'source/SWAP/timecontrol.f90')\n"
   "        import ground_pond_patch as ground_pond\n"
   "        ground_pond.patch_native(root/'source/SWAP')\n"
   "        import canopy_quadrature_patch\n"
@@ -157,6 +162,7 @@ def main():
   "        import operational_one_sided_fd_patch as full_one_sided_fd\n"
   "        full_one_sided_fd.patch_shared(shared)\n"
   "        full_one_sided_fd.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
+  "        import wet_dry_saturated_retry_patch;wet_dry_saturated_retry_patch.patch_shared(shared)\n"
   "        import exact_point_coordinate_patch;exact_point_coordinate_patch.patch_shared(shared)\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"

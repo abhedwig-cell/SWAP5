@@ -245,6 +245,8 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"initial_actual_port_probe":"ONE_FRESH_CURRENT_FULL_POINT_TYPED_MISMATCH_NEXT",'
   write(u,'(a)')'"actual_current_search_policy":"FIRST_SIX_POINT_NEXT_LAST_TWO_OR_FAILED_NEXT_ORIGINAL_FULL",'
   write(u,'(a)')'"finite_difference_policy":"FULL_SAME_GRAPH_ONE_SIDED_CLEAR_DRY1",'
+  write(u,'(a)')'"wet_dry_saturated_retry":"CURRENT_DRY2_CLEAR_SUPERSATURATION_ONE_FULL_SAT_CHILD",'
+  write(u,'(a)')'"pond_phase_capacity_enclosure":"MAX_SEPARATE_QUAD_GROSS_AND_NATIVE_GROUPED_GROSS",'
   write(u,'(a)')'"strict_absent_canopy_chord_previous_jacobian":"ENABLED",'
   write(u,'(a)')'"same_point_certificate_seed":"ORIGINAL_CURRENT_ENCODED_POINT_FRESH_FULL",'
   write(u,'(a)')'"ground_temperature_receipt_policy":"EXACT_ZERO_END_FULL_GROSS_E13_ELSE_ABS_1E-8_C",'
