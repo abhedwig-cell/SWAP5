@@ -41,7 +41,7 @@ program test_shared_surface_trial
  integer::i
  real(real64)::coeff(24,2),dt,heads(2),n,maxenergy=0d0,maxvapour=0d0,maxeq=0d0
  integer::status
- real(real64)::fm,fh,fm0,fh0,he,xc,ze,exact
+ real(real64)::fm,fh,fm0,fh0,he,xc,ze,exact,ueff,wstar,ra_test
  type(b2_surface_forcing_t)::tf
  logical::ok
  dt=1d0/24
@@ -73,6 +73,13 @@ program test_shared_surface_trial
  tf%blh=499.999d0
  call b2_transfer_integrals(tf,.4d0,fm,fh,ok)
  call require(ok.and.abs(fm-fm0)<1d-9.and.abs(fh-fh0)<1d-9,'continuous matching')
+ call b2_effective_wind(1.5d0,400d0,290d0,289d0,3d0,5d0,ueff,wstar)
+ call require(ueff==1.5d0.and.wstar==0,'no gustiness for nonpositive buoyancy')
+ call b2_effective_wind(1.5d0,400d0,290d0,293d0,3d0,5d0,ueff,wstar)
+ ra_test=3d0*5d0/(.4d0**2*ueff)
+ call require(ueff>1.5d0.and.abs(ueff**2-1.5d0**2-wstar**2)<1d-11,'effective wind closure')
+ call require(abs(wstar**3-400d0*9.81d0*3d0/(290d0*ra_test))<1d-11,'virtual buoyancy closure')
+ print *, 'PASS free convection positive solution and stable zero increment'
  print *, 'PASS finite-depth transfer analytic neutral, boundary continuity, strict gate and inversion rejection'
  f%sw=545.4949305555556d0;f%lw=341.89736111111114d0;f%soil_t=16.246728515625023d0
  f%fs=1-exp(-.4875d0*4);f%fl=1-exp(-.5d0*4)

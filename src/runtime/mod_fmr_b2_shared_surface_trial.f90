@@ -21,6 +21,7 @@ module mod_fmr_b2_shared_surface_trial
    real(real64) :: t=0,q=0,p=0,ps=0,wind=0,z=0,h=0,d=0,z0m=0,z0h=0,blh=0
    ! Opt-in local finite-depth K-profile diagnostic; strict MOST remains default.
    logical :: finite_depth_exchange=.false.
+   logical :: convective_gustiness=.false.
    real(real64) :: sw=0,lw=0,fs=0,fl=0,ac=.15d0,asoil=.15d0,ec=.98d0,es=.98d0
    real(real64) :: rb=0,rf=0,rstom=0,soil_t=0,soil_conductance=0
    ! Explicit mean heat flux into other vegetation storage from a coupled trial.
@@ -35,6 +36,7 @@ module mod_fmr_b2_shared_surface_trial
  type,public :: b2_surface_result_t
    integer :: status=B2_SHARED_INVALID,iterations=0
    real(real64) :: wet_t=0,dry_t=0,soil_t=0,node_t=0,node_q=0,zeta=0,ra=0
+   real(real64) :: effective_wind=0,convective_speed=0
    real(real64) :: reflected_shortwave_w_m2=0,effective_shortwave_albedo=0
    real(real64) :: rn=0,h_up=0,le_up=0,ground_heat=0,vegetation_storage_flux=0
    real(real64) :: le_wet=0,le_dry=0,le_soil=0,energy_residual=0,vapour_residual=0
@@ -50,7 +52,7 @@ module mod_fmr_b2_shared_surface_trial
    type(boesten_evaporation_result_t) :: boesten
    type(root_water_uptake_flux_result_t) :: root
  end type
- public :: solve_b2_surface_trial, b2_reference_admitted, b2_transfer_integrals
+ public :: solve_b2_surface_trial, b2_reference_admitted, b2_transfer_integrals, b2_effective_wind
 contains
  pure real(real64) function qsat(t,p)
    real(real64),intent(in)::t,p
@@ -154,10 +156,46 @@ contains
    lu=r*f%lw+t*ul+a*bc
    rn=f%sw-su+f%lw-lu
  end subroutine
- pure logical function valid_x(x)
+ ! Beljaars-type gustiness (ECMWF land formulation, beta=1).
+ ! Given fixed trial temperatures/humidity and transfer integrals, solve
+ ! Ueff^2=U^2+wstar^2, wstar^3=BLH*g*(Tvn-Tv)/(Tv*ra),
+ ! ra=fm*fh/(kappa^2*Ueff). The positive solution is unique for U>0.
+ ! No empirical wind floor or flux clipping; nonpositive buoyancy has wstar=0.
+ pure subroutine b2_effective_wind(wind,blh,tv,tvn,fm,fh,ueff,wstar)
+   real(real64),intent(in)::wind,blh,tv,tvn,fm,fh
+   real(real64),intent(out)::ueff,wstar
+   real(real64)::a,b,lo,hi,y
+   integer::i
+   ueff=wind;wstar=0
+   if(tvn<=tv)return
+   a=blh*g*(tvn-tv)*kappa*kappa/(tv*fm*fh)
+   b=a**(2d0/3d0)
+   lo=wind**(2d0/3d0)
+   hi=max((2*wind*wind)**(1d0/3d0),sqrt(2*b))
+   do i=1,48
+     y=(lo+hi)/2
+     if(y**3-b*y-wind*wind>0)then
+       hi=y
+     else
+       lo=y
+     end if
+   end do
+   ueff=((lo+hi)/2)**1.5d0
+   wstar=(a*ueff)**(1d0/3d0)
+ end subroutine
+ ! -100 is an explicit numerical continuation envelope, not a physical
+ ! qualification range. Stable bounds are unchanged.
+ pure logical function stability_allowed(zeta,gustiness,margin)
+   real(real64),intent(in)::zeta,margin
+   logical,intent(in)::gustiness
+   stability_allowed=zeta<1d0-margin.and.zeta>-1d0+margin
+   if(gustiness)stability_allowed=zeta<1d0-margin.and.zeta>-100d0+margin
+ end function
+ pure logical function valid_x(x,gustiness)
    real(real64),intent(in)::x(6)
+   logical,intent(in)::gustiness
    valid_x=all(ieee_is_finite(x)).and.all(x(1:4)>-35d0).and.all(x(1:4)<65d0).and. &
-       x(5)>0d0.and.x(5)<60d0.and.abs(x(6))<1d0
+       x(5)>0d0.and.x(5)<60d0.and.stability_allowed(x(6),gustiness,0d0)
  end function
  subroutine solve_b2_surface_trial(f,window,accepted_canopy,endpoint,canopy_template,boesten_params,accepted_boesten, &
       hydraulic,capacity_provider,root_params,root_template,result)
@@ -278,7 +316,7 @@ contains
    end if
    ! Condensation, ice and supersaturation have no qualified native water route.
    if(minval(x(1:4))<=0.or.x(5)/1000>qsat(x(4),f%ps)+1d-9.or. &
-      abs(x(6))>=.9999d0.or.qsat(x(1),f%ps)<x(5)/1000-1d-9.or. &
+       .not.stability_allowed(x(6),f%convective_gustiness,.0001d0).or.qsat(x(1),f%ps)<x(5)/1000-1d-9.or. &
       qsat(x(2),f%ps)<x(5)/1000-1d-9.or.qsat(x(3),f%ps)<x(5)/1000-1d-9)then
      result%status=B2_SHARED_UNSUPPORTED;return
    end if
@@ -290,7 +328,7 @@ contains
      real(real64),intent(out)::rr(6)
      type(b2_surface_result_t),intent(out)::a
      logical,intent(out)::valid
-     real(real64)::tw,td,ts,tn,qn,zeta,ze,pm,ph,pm0,ph0,fm,fh,ri,ra,ha,ea,tv,tvn
+     real(real64)::tw,td,ts,tn,qn,zeta,ze,pm,ph,pm0,ph0,fm,fh,ri,ra,ha,ea,tv,tvn,ueff,wstar
      real(real64)::rw,rdry,rs,rn,hw,hd,hs,ew,ed,ee,wet,dry,wd,sd,gheat,tref,eref,lo,hi
      real(real64)::rlo,rhi,rm,ref_rn,ref_w,ref_d,ref_s,dry_sensible,wet_sensible,captured,water_heat_input
      type(rutter_interval_input_t)::ct
@@ -300,16 +338,18 @@ contains
      type(root_water_uptake_diagnostics_t)::rootdiag
      integer::status,l,which
      valid=.false.;a=b2_surface_result_t();rr=huge(1d0)
-     if(.not.valid_x(xx))return
+     if(.not.valid_x(xx,f%convective_gustiness))return
      tw=xx(1);td=xx(2);ts=xx(3);tn=xx(4);qn=xx(5)/1000;zeta=xx(6)
      ze=f%z-f%d
      call b2_transfer_integrals(f,zeta,fm,fh,valid)
      if(.not.valid)return
      valid=.false.
-     ra=fm*fh/(kappa*kappa*f%wind)
-     ha=rho*cp*(tn-ta)/ra;ea=rho*(qn-f%q)/ra
      tv=(ta+273.15d0)*(1+virt*f%q);tvn=(tn+273.15d0)*(1+virt*qn)
-     ri=g*ze*(tv-tvn)/(tv*f%wind*f%wind)
+     ueff=f%wind;wstar=0
+     if(f%convective_gustiness)call b2_effective_wind(f%wind,f%blh,tv,tvn,fm,fh,ueff,wstar)
+     ra=fm*fh/(kappa*kappa*ueff)
+     ha=rho*cp*(tn-ta)/ra;ea=rho*(qn-f%q)/ra
+     ri=g*ze*(tv-tvn)/(tv*ueff*ueff)
      hw=rho*cp*(tw-tn)/f%rb;hd=rho*cp*(td-tn)/f%rb;hs=rho*cp*(ts-tn)/f%rf
      ew=max(0d0,rho*(qsat(tw,f%ps)-qn)/f%rb)
      ct=canopy_template
@@ -407,7 +447,7 @@ contains
      a%vapour_residual=(a%interception_actual+a%transpiration_actual+a%soil_actual)/conv-ea
      rr=[rw-hw-latent(tw)*ew-wet_sensible,rdry-hd-latent(td)*ed-dry_sensible,rs-hs-a%le_soil-gheat-a%soil_water_sensible_heating, &
        wet*hw+dry*hd+hs-f%vegetation_storage_flux-ha,a%vapour_residual*lvref,100*(zeta-ri*fm*fm/fh)]
-     a%wet_t=tw;a%dry_t=td;a%soil_t=ts;a%node_t=tn;a%node_q=qn;a%zeta=zeta;a%ra=ra
+     a%wet_t=tw;a%dry_t=td;a%soil_t=ts;a%node_t=tn;a%node_q=qn;a%zeta=zeta;a%ra=ra;a%effective_wind=ueff;a%convective_speed=wstar
      valid=all(ieee_is_finite(rr))
    end subroutine
    subroutine reference_residual(t,tw,td,ts,tn,qn,wet,which,resid,e)

@@ -33,7 +33,7 @@ program run_b2_kalmthout_event
  real(real64)::thickness,hyd(9),texture(4),rain,elapsed,endpoint,dt,tstart,tend,lai,cover,kdir,rsc,canopycap
  real(real64)::spev,saev,initial_water,storage,ledger,rain_t,interval_le_over_rn_j,accepted_et
  integer::unit,forcing_unit,out,profile_out,status,nlayers,ncells,layer,i,k,ix,nroot,nstate,nrecords,rec,hour,part,nhours
- integer::hydro_status,water_status,heat_status,surface_status
+ integer::hydro_status,water_status,heat_status,surface_status,atm_out
  integer(int64)::case_id
  character(len=256)::stem
  logical::ok
@@ -49,8 +49,10 @@ program run_b2_kalmthout_event
    stem="kalmthout"
  end if
  call get_command_argument(6,arg)
- if(len_trim(arg)>0.and.trim(arg)/='finite-depth')error stop 'unknown atmosphere mode'
- f%surface%finite_depth_exchange=trim(arg)=='finite-depth'
+ if(len_trim(arg)>0.and.trim(arg)/='finite-depth'.and.trim(arg)/='finite-depth-gustiness')error stop 'unknown atmosphere mode'
+ f%surface%finite_depth_exchange=trim(arg)=='finite-depth'.or.trim(arg)=='finite-depth-gustiness'
+ f%surface%convective_gustiness=trim(arg)=='finite-depth-gustiness'
+ if(f%surface%convective_gustiness)print *, 'EXPERIMENTAL convective gustiness beta=1; unstable search domain -100<zeta<1'
  if(f%surface%finite_depth_exchange)print *, 'EXPERIMENTAL finite-depth local K-profile; no nonlocal transport'
  if(rain_t<=0.or.rain_t>65)error stop 'invalid rain temperature scenario'
  if(trim(stem)=='kalmthout')then
@@ -128,6 +130,8 @@ program run_b2_kalmthout_event
   'rn_j_cm2,h_j_cm2,le_j_cm2,g_j_cm2,bottom_heat_j_cm2,reflected_sw_j_cm2,canopy_mm,water_stock_mm,water_residual_cm,'// &
   'terminal_wet_c,terminal_dry_c,terminal_skin_c,terminal_node_c,terminal_ra_s_m,terminal_le_interception_w_m2,'// &
   'terminal_albedo,accepted_substeps,temporal_rejections,max_energy_residual_j_cm2'
+ open(newunit=atm_out,file=trim(destination)//'_atmosphere.csv',status='replace',action='write')
+ write(atm_out,'(a)')'record,part,terminal_zeta,terminal_effective_wind_m_s,terminal_convective_speed_m_s'
  open(newunit=profile_out,file=trim(destination)//'_profiles.csv',status='replace',action='write')
  write(profile_out,'(a)')'record,part,node,z_cm,dz_cm,head_cm,theta,temp_c'
  do i=1,numnod
@@ -164,7 +168,7 @@ program run_b2_kalmthout_event
        call model%last_trial_status(hydro_status,water_status,heat_status,surface_status)
        print *, 'INCOMPLETE_NO_FILL',rec,part,' kernel/hydro/water/heat/surface',result%status,hydro_status,water_status,heat_status,surface_status, &
          'solver/temporal/mass rejects',kd%solver_rejections,kd%temporal_rejections,kd%mass_rejections
-       close(out);close(profile_out);stop 2
+       close(out);close(profile_out);close(atm_out);stop 2
      end if
      call executor%commit_candidate(committed,candidate,kd,ok)
      if(.not.ok)error stop 'kernel acceptance'
@@ -185,6 +189,7 @@ program run_b2_kalmthout_event
             r%g_j_cm2-old%g_j_cm2,r%bottom_sensible_j_cm2-old%bottom_sensible_j_cm2,r%reflected_sw_j_cm2-old%reflected_sw_j_cm2, &
             10*s%canopy%canopy_storage(),10*storage,ledger,x%wet_t,x%dry_t,x%skin_t,x%node_t,x%ra,x%le_interception,x%albedo, &
             kd%accepted_substeps,kd%temporal_rejections,r%max_abs_combined_residual_j_cm2
+         write(atm_out,'(i0,",",i0,3(",",es23.15e3))')rec,part,x%zeta,x%effective_wind,x%convective_speed
          old=r
        end associate
        call copy_soil_temperature_profile(s%heat,profile,status)
@@ -193,12 +198,12 @@ program run_b2_kalmthout_event
          write(profile_out,'(i0,2(",",i0),5(",",es23.15e3))')rec,part,i,z(i),dz(i),s%water%pressure_head(i),s%water%water_content(i),profile(i)
        end do
      end select
-     flush(out);flush(profile_out)
+     flush(out);flush(profile_out);flush(atm_out)
      elapsed=endpoint
    end do
    nhours=nhours+1
  end do
- close(out);close(profile_out);close(forcing_unit)
+ close(out);close(profile_out);close(atm_out);close(forcing_unit)
  if(nhours==nrecords)then
    print '(a,i0,a,f6.2)','PASS source-bound event hours ',nhours,' rain temperature C ',rain_t
  else

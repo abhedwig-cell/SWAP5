@@ -33,6 +33,7 @@ module mod_fmr_b2_kernel_application
  type,public::b2_terminal_surface_receipt_t
    real(real64)::wet_t=0,dry_t=0,skin_t=0,node_t=0,ra=0
    real(real64)::rn=0,h=0,le=0,g=0,le_interception=0,le_soil=0,le_transpiration=0,albedo=0
+   real(real64)::zeta=0,effective_wind=0,convective_speed=0
  end type
  type,extends(canonical_state_t),public::b2_kernel_state_t
    integer(int64)::parameter_set_id=0
@@ -260,7 +261,7 @@ contains
      end associate
      s=diag%water%surface
      state%terminal_surface=b2_terminal_surface_receipt_t(s%wet_t,s%dry_t,s%soil_t,s%node_t,s%ra, &
-        s%rn,s%h_up,s%le_up,s%ground_heat,s%le_wet,s%le_soil,s%le_dry,s%effective_shortwave_albedo)
+        s%rn,s%h_up,s%le_up,s%ground_heat,s%le_wet,s%le_soil,s%le_dry,s%effective_shortwave_albedo,s%zeta,s%effective_wind,s%convective_speed)
      outcome%mass_in=dt*s%gross_rain_cm_day
      outcome%mass_out=dt*(s%interception_actual+s%soil_actual+s%transpiration_actual-diag%water%water%bottom_flux)
      outcome%mass_accounting_complete=.true.;outcome%missing_mass_contribution_mask=TX_MASS_MISSING_NONE
