@@ -15,7 +15,6 @@
   "ci_clock_definition": "Raw GitHub run_started_at through terminal updated_at; includes setup and artifact upload",
   "thermal_reference_layout_bytes": 1320048,
   "thermal_compact_column_bytes": 2944,
-  "thermal_worker_workspace_bytes": 320920,
   "thermal_parameter_catalog_bytes": 6068,
   "population_allocated_thermal_columns": 100000,
   "population_payload_bytes": 294400000,
@@ -24,8 +23,11 @@
   "analytical_linux": "NOT_TESTED",
   "other_387_fields": "Retained exact complete bytes; detailed minimal ownership classification pending",
   "bounds": [
-    "Original Grass/Ruurlo first366days numeric and analytic on Windows, active150day native refusal/rollback/retry on numerical O0/O2, cold366-369 numerical O0/O2. Linux numeric full fresh same-host reference.",
+    "Original Grass/Ruurlo first366days numeric and analytic on Windows O0/O2, real active150day owner/engine refusal/rollback/retry and cold366-369 on both thermal methods. Linux numeric full fresh same-host reference O0/O2; analytical Linux NOT_TESTED.",
     "Numerical budgets and physical equations unchanged. Immutable RC1 retained. SWTILL1/SWBOTB9 excluded."
   ],
-  "no_release_or_tag": true
+  "no_release_or_tag": true,
+  "thermal_numeric_workspace_payload_bytes": 320920,
+  "thermal_worker_transaction_snapshots_and_allocator_overhead_bytes": "UNKNOWN: not included in the scoped numerical scratch measurement",
+  "total_allocator_call_count": "NOT_MEASURED: population allocation and current RSS were measured, cumulative runtime allocation calls were not instrumented"
 }

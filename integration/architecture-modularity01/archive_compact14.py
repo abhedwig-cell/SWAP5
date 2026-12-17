@@ -4,9 +4,15 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent
 H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',action='append',type=Path,required=True);p.add_argument('--name',required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--root',action='append',type=Path,required=True);p.add_argument('--name',required=True);p.add_argument('--base-index',type=Path);a=p.parse_args()
  assert a.name.replace('_','').isalnum()and not(D/(a.name+'.json')).exists()
  j=dict(actor_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),members={},objects={},parts={},scope='Exact existing file bytes including builds, native output, failures and negative controls. CAS is storage deduplication, not regenerated evidence.')
+ if a.base_index:
+  relative=a.base_index.resolve().relative_to(R).as_posix();ref=j['actor_head'];body=subprocess.check_output(['git','show',ref+':'+relative],cwd=R);base=json.loads(body)
+  assert a.base_index.read_bytes().replace(b'\r\n',b'\n')==body
+  for name,row in base['parts'].items():
+   retained=subprocess.check_output(['git','show',ref+':integration/architecture-modularity01/'+name],cwd=R);assert H(retained)==row['sha256'];assert retained==(D/name).read_bytes()
+  j.update(base_index=dict(ref=ref,path=relative,git_lf_sha256=H(body)),objects=dict(base['objects']),parts=dict(base['parts']))
  part=None;count=0
  def close():
   if part is not None:

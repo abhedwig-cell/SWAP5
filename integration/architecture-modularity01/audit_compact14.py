@@ -52,8 +52,8 @@ def main():
   for mode in ('numeric','analytic'):
    warm='numeric-native-warm04'if mode=='numeric'and opt=='O0'else'numeric-native03'if mode=='numeric'else'analytic-native-warm01';logical=f'arch-mod11-season-{opt}/{warm}/';ref=json.loads(retained(logical+'SEASON_ROWS.json'));water_logical=f'arch-mod11-season-{opt}/reference-numeric-native01/' if mode=='numeric' else logical;refwater=[json.loads(s)for s in retained(water_logical+'WATER_ROWS.jsonl').decode().splitlines()];path=root/(mode+'-annual-dirty-restore-v4');physical=json.loads((path/'SEASON_ROWS.json').read_bytes());assert physical['grid_cm']==ref['grid_cm']and physical['rows']==ref['rows'][:366];assert [json.loads(s)for s in(path/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[:366]
    row=compare_native((path/'actual/witness-day-366.bin').read_bytes(),retained(logical+'actual/witness-day-366.bin'));row['daily_rows_exact']=366;result['windows'][opt+'-'+mode]=row
-   if mode=='numeric':
-    cold=root/'numeric-cold-boundary-v4';assert json.loads((cold/'SEASON_ROWS.json').read_bytes())['rows']==ref['rows'][366:369];assert [json.loads(s)for s in(cold/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[366:369];row['cold_boundary_daily_rows_exact']=3
+   if mode in ('numeric','analytic'):
+    cold=root/(mode+'-cold-boundary-v4');assert json.loads((cold/'SEASON_ROWS.json').read_bytes())['rows']==ref['rows'][366:369];assert [json.loads(s)for s in(cold/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[366:369];row['cold_boundary_daily_rows_exact']=3
   descriptor=json.loads((D/'COMPACT14_CI_ARTIFACT_DESCRIPTORS.json').read_bytes());meta=next(x for x in descriptor['artifacts']if x['name']=='arch-compact14-'+opt);body=(a.work/'arch-state14-input-cache'/f'COMPACT_LINUX_{opt}_ORIGINAL.zip').read_bytes();assert H(body)==meta['digest'].split(':')[1]
   with zipfile.ZipFile(io.BytesIO(body))as z:
    assert z.testzip()is None;platform=json.loads(z.read('compact14/PLATFORM14.json'));assert platform['status']=='ACTUAL_COMPACT_ANNUAL_COLD_ROLLBACK_REFERENCE_AND_MEMORY_PASS'
