@@ -34,6 +34,10 @@ accepted-window root uptake/potential demand can drive one daily crop transactio
 Duplicate/stale/day-mismatched crop events refuse. Canopy capacity changes use
 the existing certified endpoint event and its complete water ledger.
 
+Fresh initial canopy capacity is constructed through the existing capacity-candidate
+operation on the unexposed configuration, requiring exactly zero initial water
+export. The live endpoint API remains certificate-gated and unchanged.
+
 Publication: one day is the declared external transaction. Native soil, complete
 crop owner/receipt/TSUM state and cumulative accepted history are jointly bound.
 Any hydraulic/crop/endpoint refusal publishes no new joint checkpoint. Actual

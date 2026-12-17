@@ -6,6 +6,7 @@ program macro_biology_season14
  use mod_crop_prescribed_fixed_calendar,only:prescribed_fixed_day_view_t
  use mod_swap_daily_weather_file_adapter,only:swap_daily_weather_record_t
  use mod_fmr_wofost_accepted_window_lineage
+ use mod_rutter_source_window_processor,only:rutter_source_state_t
  use mod_fmr_project_sources
  use mod_fmr_macropore_public_input08,only:PUBLIC08_COLUMN_ID
  use mod_fmr_macropore_v5_input_mapping
@@ -47,7 +48,8 @@ program macro_biology_season14
  type(fmr_wofost_accepted_interval_certificate_t)::crop_certificate
  character(2048)::biology_input
  character(64)::diagnostic
- real(real64)::root_amount14,potential_amount14,new_capacity14
+ type(rutter_source_state_t)::initial_canopy14
+ real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14
  integer::biology_status14
  call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
  call get_command_argument(4,word);read(word,*,iostat=s)material_id;call require(s==0,'material identity')
@@ -82,17 +84,16 @@ program macro_biology_season14
  call initialize_column_context(config%tiles(1)%parameters%dz)
  legacy_z=config%tiles(1)%parameters%z;legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
  if(trim(input)=='-')then
+  call config%tiles(1)%initial_state%rutter%capacity_candidate(biology_view%forcing%canopy_capacity_cm, &
+   initial_canopy14,initial_export14,s)
+  call require(s==0.and.initial_export14==0d0,'fresh biological canopy initialization without unaccounted water')
+  config%tiles(1)%initial_state%rutter=initial_canopy14
   call app%initialize(config,s)
  else
   call app%initialize(config,s,[owner])
  endif
  call require(s==0.and.app%ready(),'existing production application')
  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'actual initial owner')
- if(trim(input)=='-')then
-  call app%run_canopy_capacity_event(1,biology_view%forcing%canopy_capacity_cm,t0,event,s)
-  call require(s==0.and.event%completed,'initial biological canopy capacity')
-  call app%copy_committed_for_crop(1,owner,s);call require(s==0,'initial biological physical owner')
- endif
  day_origin=owner
  call owner%capture_checkpoint(day_checkpoint,ok);call require(ok,'complete daily physical checkpoint')
  call open_wofost_accepted_window(day_checkpoint,target,crop_window,s)
