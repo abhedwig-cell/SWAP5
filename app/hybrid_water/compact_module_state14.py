@@ -68,11 +68,11 @@ def render(fields,types):
   n=f['name']
   if n in TABLES:
    count='2*'+TABLES[n];pc='2*p%'+TABLES[n]
-   get += [f'if({count}<0.or.{count}>mabbc)return',f'p%{n}={n}(1:{count})']
+   get += [f'if({TABLES[n]}<0.or.{TABLES[n]}>mabbc/2)return',f'p%{n}={n}(1:{count})']
    put += [f'{n}=0d0',f'{n}(1:size(p%{n}))=p%{n}']
    equal += [f'if(size(a%{n})/=size(b%{n}))return',f'if(any(a%{n}/=b%{n}))return']
-   valid += [f'if(.not.allocated(p%{n}))return',f'if({pc}<0.or.{pc}>mabbc)return',f'if(size(p%{n})/={pc})return',f'if(.not.all(ieee_is_finite(p%{n})))return']
-   reads += [f'if({pc}<0.or.{pc}>mabbc)return',f'allocate(p%{n}({pc}),stat=ios)','if(ios/=0)return',f'read(unit,iostat=ios)p%{n}','if(ios/=0)return']
+   valid += [f'if(.not.allocated(p%{n}))return',f'if(p%{TABLES[n]}<0.or.p%{TABLES[n]}>mabbc/2)return',f'if(size(p%{n})/={pc})return',f'if(.not.all(ieee_is_finite(p%{n})))return']
+   reads += [f'if(p%{TABLES[n]}<0.or.p%{TABLES[n]}>mabbc/2)return',f'allocate(p%{n}({pc}),stat=ios)','if(ios/=0)return',f'read(unit,iostat=ios)p%{n}','if(ios/=0)return']
   else:
    get.append(f'p%{n}={n}');put.append(f'{n}=p%{n}')
    equal.append(f'if(any([a%{n}/=b%{n}]))return')
