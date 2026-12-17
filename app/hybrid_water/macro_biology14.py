@@ -7,10 +7,11 @@ from macro_v5_mapping import scalar,crop_table
 from macro_project import ROOT,new_output,check_components,atomic_json,COMPONENTS
 from native_inventory import read_native
 from source_identity import source_commit
+from biology_native14 import read_biology
 SCHEMA='macro-v5-biology-season/1'
 MODEL='SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14'
 H=lambda b:hashlib.sha256(b).hexdigest()
-HOST=tuple(dict.fromkeys((*WATER_HOST,'app/hybrid_water/macro_biology14.py','app/hybrid_water/macro_biology14_build.py')))
+HOST=tuple(dict.fromkeys((*WATER_HOST,'app/hybrid_water/macro_biology14.py','app/hybrid_water/macro_biology14_build.py','app/hybrid_water/biology_native14.py')))
 SCALARS=['IDSL','DLO','DLC','TSUMEA','TSUMAM','KDIF','EFF','CFRDM','RELMF','CVR','CVS','CVL','CVO','Q10','RMR','RML','RMS','TBASE','RMO','PERDL','RGRLAI']
 TABLES=['DTSMTB','AMAXTB','TMPFTB','TMNFTB','RFSETB','FRTB','FLTB','FSTB','FOTB','RDRRTB','RDRSTB','SLATB']
 
@@ -86,14 +87,8 @@ def verify_bundle(bundle):
  if r['binding']!=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=r['host_sources']),sort_keys=True).encode()):raise ValueError('Changed biological bundle binding')
  return r,exe
 
-def check_biology_header(payload,meta,day):
- if len(payload)<72:raise ValueError('Truncated complete biological state')
- magic,mid,mode,idx,active,clock=struct.unpack_from('<5qd',payload)
- if magic!=51414 or mid!=meta['project']['material_id']or mode!=meta['project']['mode']or not 1<=idx<=len(meta['project']['calendar'])or active not in (0,1)or clock!=day:raise ValueError('Biological native clock/identity/profile mismatch')
- if mode==2:
-  if len(payload)!=72:raise ValueError('Incomplete/extra TSUM state')
-  count,dvs,tsum=struct.unpack_from('<q2d',payload,48)
-  if not 0<=count<=day or not math.isfinite(dvs)or not 0<=dvs<=2 or not math.isfinite(tsum)or tsum<0:raise ValueError('Invalid physical TSUM native')
+def check_biology_header(payload,meta,day,expected=None):
+ return read_biology(payload,meta,day,expected)
 
 def read_biology_report(stdout):
  lines=re.findall(rb'BIOLOGY14_STATE\s+ACCEPTED\s+([^\r\n]+)',stdout)
@@ -105,7 +100,8 @@ def read_biology_report(stdout):
    values=re.findall(rb'BIOLOGY14_'+token.encode()+rb'\s+([^\r\n]+)',stdout)
    values=[v for v in values if float(v.split()[0])==r['day']]
    if len(values)!=1:raise ValueError('Complete accepted biological continuation receipt required')
-   r[token.lower()]=list(map(float,values[0].split()))[1:]
+   names={'COHORTS':'leaf_biomass','LEAF_AGE':'leaf_age','SLA':'specific_leaf_area','TMIN_HISTORY':'minimum_temperature_history','DEAD_RETAINED':'retained_dead_biomass'}
+   r[names[token]]=list(map(float,values[0].split()))[1:]
  return r
 
 def joint_checkpoint(path,native,biology,record,replace=False):
@@ -129,7 +125,7 @@ def run_application14(meta,exe,bundle,output,days=None,restart=None,checkpoints=
   if record['binding']!=meta['binding']or H(payload)!=record['native_sha256']or not 0<record['day']<last or len(record['rows'])!=record['day']:raise ValueError('Wrong restart input/build/day/history binding')
  material=(bundle/'input/native-input/material.bin').read_bytes()
  if biopayload is not None:
-  check_biology_header(biopayload,meta,record['day'])
+  check_biology_header(biopayload,meta,record['day'],record['rows'][-1]['biology'])
   if H(biopayload)!=record['biology_sha256'] or H(biopayload)!=record['rows'][-1]['biology_sha256']:raise ValueError('Wrong complete biological native/history binding')
  def checkpoint(path,native,record,replace=False):joint_checkpoint(path,native,biology,record,replace)
 
@@ -178,6 +174,7 @@ def run_application14(meta,exe,bundle,output,days=None,restart=None,checkpoints=
   if biology is not None and previous_biology!=biology.read_bytes():raise ValueError('Complete biological state changed at cold import')
   biology=next_biology
   biological=read_biology_report(stdout)
+  check_biology_header(biology.read_bytes(),meta,day,biological)
 
   if native is not None and old['sha256']!=H(native.read_bytes()):raise ValueError('Imported owner changed before the first solve')
   lines=re.findall(r'PROJECT_INVENTORY\s+([^\r\n]+)',stdout.decode());
