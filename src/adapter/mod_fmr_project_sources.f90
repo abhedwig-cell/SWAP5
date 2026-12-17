@@ -15,6 +15,9 @@ module mod_fmr_project_sources
  use mod_crop_prescribed_fixed_calendar
  use mod_crop_rotation_calendar
  use mod_crop_fixed_forcing_view,only:fixed_crop_forcing_parameters_t
+ ! ARCH-MOD14-BEGIN
+ use mod_crop_root_uptake_input_contract,only:crop_root_uptake_input_t,validate_crop_root_uptake_input,CROP_ROOT_INPUT_OK
+ ! ARCH-MOD14-END
  use mod_reference_et_demand_process
  implicit none
  private
@@ -127,6 +130,9 @@ contains
   ! ARCH-MOD14-END
   type(fmr_b110_physical_forcing_t)::f
   type(rutter_source_restart_t)::history
+  ! ARCH-MOD14-BEGIN
+  type(crop_root_uptake_input_t)::prepared_root14
+  ! ARCH-MOD14-END
   type(prescribed_fixed_day_view_t)::crop
   type(swap_daily_weather_record_t)::record
   type(daily_atmospheric_demand_parameters_t)::parameters
@@ -161,12 +167,13 @@ contains
    if(prepared_crop%forcing%canopy%crop_emerged.neqv.prepared_crop%crop_active)return
    if(prepared_crop%forcing%rooted_nodes<0.or.prepared_crop%forcing%rooted_nodes>size(m%z))return
    if(.not.prepared_crop%crop_active.and.prepared_crop%forcing%rooted_nodes/=0)return
-   if(allocated(prepared_crop%forcing%cumulative_root_fraction))then
-    if(lbound(prepared_crop%forcing%cumulative_root_fraction,1)/=0)return
-    if(ubound(prepared_crop%forcing%cumulative_root_fraction,1)/=prepared_crop%forcing%rooted_nodes)return
-   else
-    if(prepared_crop%crop_active)return
-   endif
+   prepared_root14%crop_emerged=prepared_crop%crop_active
+   prepared_root14%potential_transpiration=0d0
+   prepared_root14%rooted_nodes=prepared_crop%forcing%rooted_nodes
+   if(allocated(prepared_crop%forcing%cumulative_root_fraction)) &
+    prepared_root14%cumulative_root_fraction=prepared_crop%forcing%cumulative_root_fraction
+   call validate_crop_root_uptake_input(prepared_root14,size(m%z),s)
+   if(s/=CROP_ROOT_INPUT_OK)return
    crop=prepared_crop
   endif
   ! ARCH-MOD14-END
