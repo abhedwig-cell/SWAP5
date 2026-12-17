@@ -29,7 +29,7 @@ def prepare(path):
   calendar=[list(row)for row in water['calendar']]
   end=date.fromisoformat(calendar[0][1])+timedelta(days=extension)
   if len(calendar)>1 and end>=date.fromisoformat(calendar[1][0]):raise ValueError('Overlapping biological occurrence')
-  calendar[0][1]=end.isoformat();raw=water['packets']['project-calendar.bin'];header=raw[:32];bounds=list(struct.unpack('<'+str((len(raw)-36)//8)+'d',raw[32:-4]));bounds[1]+=extension
+  calendar[0][1]=end.isoformat();calendar_raw=water['packets']['project-calendar.bin'];header=calendar_raw[:32];bounds=list(struct.unpack('<'+str((len(calendar_raw)-36)//8)+'d',calendar_raw[32:-4]));bounds[1]+=extension
   packet=header+struct.pack('<'+str(len(bounds))+'d',*bounds)
   water['packets']['project-calendar.bin']=packet+struct.pack('<I',zlib.crc32(packet));water['calendar']=calendar
 
