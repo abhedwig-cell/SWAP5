@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent
 BASE='2dfc7795026ed71a220659a8d79c18513eedaf1d';H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();idx=json.loads((D/'SEASON11_RAW.json').read_bytes());parts={};origins={}
+ p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--five-years',action='store_true');p.add_argument('--mode',choices=('numeric','analytic'));a=p.parse_args();last=1827 if a.five_years else 366;idx=json.loads((D/'SEASON11_RAW.json').read_bytes());parts={};origins={}
  def retained(name):
   m=idx['members'][name];row=idx['objects'][m['sha256']];part=row['part']
   if part not in parts:
@@ -49,9 +49,12 @@ def main():
  result=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),scope='Windows O0/O2 numeric and analytic annual366, numeric boundary cold369; Linux O0/O2 fresh full-private reference annual366. Each native comparison is within one host; no cross-host native-byte claim.',windows={},linux={})
  for opt in ('O0','O2'):
   root=a.work/('arch-state14-'+opt)
-  for mode in ('numeric','analytic'):
-   warm='numeric-native-warm04'if mode=='numeric'and opt=='O0'else'numeric-native03'if mode=='numeric'else'analytic-native-warm01';logical=f'arch-mod11-season-{opt}/{warm}/';ref=json.loads(retained(logical+'SEASON_ROWS.json'));water_logical=f'arch-mod11-season-{opt}/reference-numeric-native01/' if mode=='numeric' else logical;refwater=[json.loads(s)for s in retained(water_logical+'WATER_ROWS.jsonl').decode().splitlines()];path=root/(mode+'-annual-dirty-restore-v4');physical=json.loads((path/'SEASON_ROWS.json').read_bytes());assert physical['grid_cm']==ref['grid_cm']and physical['rows']==ref['rows'][:366];assert [json.loads(s)for s in(path/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[:366]
-   row=compare_native((path/'actual/witness-day-366.bin').read_bytes(),retained(logical+'actual/witness-day-366.bin'));row['daily_rows_exact']=366;result['windows'][opt+'-'+mode]=row
+  for mode in ([a.mode]if a.mode else('numeric','analytic')):
+   warm='numeric-native-warm04'if mode=='numeric'and opt=='O0'else'numeric-native03'if mode=='numeric'else'analytic-native-warm01';logical=f'arch-mod11-season-{opt}/{warm}/';ref=json.loads(retained(logical+'SEASON_ROWS.json'));water_logical=f'arch-mod11-season-{opt}/reference-numeric-native01/' if mode=='numeric' else logical;refwater=[json.loads(s)for s in retained(water_logical+'WATER_ROWS.jsonl').decode().splitlines()];path=root/(mode+'-five-years-v6'if a.five_years else mode+'-annual-dirty-restore-v4');physical=json.loads((path/'SEASON_ROWS.json').read_bytes());assert physical['grid_cm']==ref['grid_cm']and physical['rows']==ref['rows'][:last];assert [json.loads(s)for s in(path/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[:last]
+   row=compare_native((path/'actual/witness-day-366.bin').read_bytes(),retained(logical+'actual/witness-day-366.bin'));row['daily_rows_exact']=last;row['all_annual_native_endpoints']={}
+   for endpoint in (366,731,1096,1461,1827):
+    if endpoint<=last:row['all_annual_native_endpoints'][str(endpoint)]=compare_native((path/f'actual/witness-day-{endpoint}.bin').read_bytes(),retained(logical+f'actual/witness-day-{endpoint}.bin'))
+   result['windows'][opt+'-'+mode]=row
    if mode in ('numeric','analytic'):
     cold=root/(mode+'-cold-boundary-v4');assert json.loads((cold/'SEASON_ROWS.json').read_bytes())['rows']==ref['rows'][366:369];assert [json.loads(s)for s in(cold/'WATER_ROWS.jsonl').read_text().splitlines()]==refwater[366:369];row['cold_boundary_daily_rows_exact']=3
   descriptor=json.loads((D/'COMPACT14_CI_ARTIFACT_DESCRIPTORS.json').read_bytes());meta=next(x for x in descriptor['artifacts']if x['name']=='arch-compact14-'+opt);body=(a.work/'arch-state14-input-cache'/f'COMPACT_LINUX_{opt}_ORIGINAL.zip').read_bytes();assert H(body)==meta['digest'].split(':')[1]
