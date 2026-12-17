@@ -7,6 +7,8 @@ module compact_heat_probe14
  use MOD_SoilTemperature,only:SoilTemperature,hps_column_state14_t,hps_capture_column14, &
   hps_restore_column14,hps_column_bytes14,hps_workspace_bytes14,hps_parameter_bytes14, &
   hps_poison_workspace14,heacap,heacon,tetop,swtopbhea,swbotbhea
+ use MOD_SoilTemperature,only:hps_mod_soiltemperature_write
+ use private_process_state10,only:private_write
  use variables,only:dt
  implicit none
 ! FULL_REFERENCE_DECLARATION14
@@ -43,11 +45,16 @@ module compact_heat_probe14
  type(full_thermal_reference14_t)::reference
  logical::ok,context_accepted
  real(real64)::old_dz,residual,top_flux
- integer::i,j,k,pass,order(3),population_count
+ integer::i,j,k,pass,order(3),population_count,u,whole_bytes,thermal_bytes
  integer(int64)::before_rss,after_rss,bytes
  character(40)::word
  if(window/=1)return
  call hps_capture_column14(origin,ok);call require14(ok,'capture real original column')
+ open(newunit=u,status='scratch',access='stream',form='unformatted')
+ call private_write(u);inquire(unit=u,size=whole_bytes);close(u)
+ open(newunit=u,status='scratch',access='stream',form='unformatted')
+ call hps_mod_soiltemperature_write(u);inquire(unit=u,size=thermal_bytes);close(u)
+ print *,'COMPACT14_ACTUAL_CODEC_BYTES',whole_bytes,thermal_bytes
  old_dz=dz(1);dz(1)=old_dz*1.125_real64
  call hps_restore_column14(origin,context_accepted)
  dz(1)=old_dz
