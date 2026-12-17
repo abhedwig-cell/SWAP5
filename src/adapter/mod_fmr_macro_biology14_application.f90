@@ -87,7 +87,7 @@ module mod_fmr_macro_biology14_application
    call require14(s==0.and.p%crops(i)%ready,'bound existing crop water profile')
    fp(i)=p%crops(i)%crop_parameters
   enddo
-  call construct_crop_calendar(bounds(1,:),bounds(2,:),calendar,s)
+  call initialize_crop_calendar(bounds(1,:),bounds(2,:),calendar,s)
   call require14(s==0,'source calendar owner')
   call construct_prescribed_fixed_calendar(calendar,fp,p%plan,s)
   call require14(s==0,'source metadata owner')
