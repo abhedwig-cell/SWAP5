@@ -2,6 +2,7 @@ program wet_mixed_component
  use iso_fortran_env,only:real64
  use mod_b2_shared_surface_energy
  use mod_b2_surface_phase_pool
+ use mod_b2_air_condensate_export,only:observe_b2_condensate_enthalpy
  use mod_operational_b2_wet_callback
  implicit none
  type(b2_surface_request_t)::r
@@ -9,8 +10,8 @@ program wet_mixed_component
  type(b2_phase_pool_parameters_t)::p
  type(b2_phase_pool_state_t)::base
  type(b2_phase_pool_forcing_t)::caught
- real(real64)::x(5),crossing(5)
- integer::status
+ real(real64)::x(5),crossing(5),hc,hv
+ integer::status,j
  p%phase%available=.true.;p%phase%owner='CONTROLLED_WET_MIXED_COMPONENT_NOT_FIELD'
  p%phase%ice_cp=2100;p%phase%tmin=-50;p%phase%tmax=58
  p%retention=.05d0;p%pond_capacity=2;p%snow_density=200;p%ice_density=917;p%water_density=1000
@@ -60,6 +61,45 @@ program wet_mixed_component
   error stop 'native mixed phase absent'
  if(operational_wet_mode(r%operational_wet_context)/=1.or..not.r%operational_current_wet_mixed_retry.or. &
   base%water%liquid/=.28650881997720040d0)error stop 'immutable origin mutated'
+ ! Additional manufactured native request: force the complementary dry graph
+ ! to be tested after a converged, strictly REFUSED dry1 mixed wet endpoint.
+ base=b2_phase_pool_state_t()
+ base%water%liquid=.0027602019231100236d0;base%water%ice=.000065995385129603197d0
+ r%seconds=2456.7978491894996d0;r%air_c=4.7950883833806301d0;r%air_q=.0035739445593208075d0
+ r%pressure_pa=100892.3203125d0;r%sw_down=0;r%lw_down=244.24637152777777d0
+ r%cover=.58038056968471863d0;r%lai=1.9297935483889210d0
+ r%canopy_capacity_mm=.96489677419446052d0;r%storage_mm=base%water%liquid+base%water%ice
+ r%canopy_water_temperature0_c=0;r%root_donor_c=7.5184105286552292d0
+ r%heat_intercept_c=7.1650971595652493d0
+ call prepare_operational_wet_context(p,base,r%canopy_capacity_mm,caught,r%operational_wet_context,status)
+ if(status/=0)error stop 'native mixed origin'
+ call select_operational_wet_mode(r%operational_wet_context,2)
+ r%operational_current_wet_mixed_retry=.false.
+ call observe_b2_condensate_enthalpy(p,0d0,.5d0,hc,hv,status)
+ if(status/=0)error stop "native mixed seed encoding"
+ x=[hc/4180d0,-1.7211981283899238d0,6.6559486258807876d0,-1.0782711761856345d0,3.5811186910796669d0]
+ do j=1,2
+ if(j==2)r%lw_down=220d0
+ call trial_b2_shared_surface(r,old,initial_guess=x,dry_condensation_branch=1,air_condensation_branch=1, &
+  reduced_search_enabled=.false.,clear_regime_retry=.false.,dry_complementarity_retry=.false., &
+  opposite_dry_branch_retry=.false.,saturated_regime_retry=.false.)
+ print *, 'NATIVE_DRY1_STRICT_REFUSAL',old%produced,old%status,old%solver_reason,old%solver_last_temperature, &
+  old%dry_potential_vapor_mm,old%mean_wet_fraction
+ if(old%produced.or.old%solver_reason/=7)error stop 'fixture needs real native dry1 sign refusal'
+ point=old;point%solver_reason=4
+ call retry_current_wet_dry_graph(r,point)
+ if(point%produced.or.point%solver_reason/=4)error stop 'non-sign failure retried'
+ point=old;point%mean_wet_fraction=1
+ call retry_current_wet_dry_graph(r,point)
+ if(point%produced.or.point%solver_reason/=7)error stop 'unrepresented dry area retried'
+ point=old;point%solver_last_temperature(2)=point%solver_last_temperature(2)+1
+ call retry_current_wet_dry_graph(r,point)
+ if(point%produced.or.point%solver_reason/=7)error stop 'inconsistent failed coordinates retried'
+ call retry_current_wet_dry_graph(r,old)
+ print *, 'NATIVE_DRY2_CURRENT_RESULT',old%produced,old%status,old%solver_reason,old%temperature,old%residual
+ if(.not.old%produced.or.old%dry_condensation_branch/=2)error stop 'complementary FULL dry2 not produced'
+ if(j==2.and.old%temperature(2)>=0)error stop 'cold dry enthalpy path not exercised'
+ enddo
  print *, 'PASS CURRENT-node mixed retry native wet'
 contains
  subroutine observe_point(request,coordinate,result)

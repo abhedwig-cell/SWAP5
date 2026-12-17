@@ -73,7 +73,21 @@ def main():
                 shutil.copyfile(names[name], src / name)
             shared = src / 'mod_b2_shared_surface_energy.f90'
             if enabled:
-                patch.patch_shared(shared)
+                if " subroutine retry_current_wet_mixed_chart(" in shared.read_text():
+                    patch.upgrade_shared(shared)
+                else:
+                    patch.patch_shared(shared)
+            if enabled:
+                # Visibility and observation assertions only, never physics.
+                text = shared.read_text()
+                at = text.index('contains\n', text.index('module mod_b2_shared_surface_energy\n'))
+                text = text[:at] + ' public::retry_current_wet_mixed_chart,retry_current_wet_dry_graph\n integer,public,save::test_mixed_children=0,test_dry_children=0\n' + text[at:]
+                marker = '  ! ONLY numerical coordinate1 changes.'
+                text = text.replace(marker, '  if(request%operational_current_wet_mixed_retry)error stop "child loopguard true"\n  test_mixed_children=test_mixed_children+1\n' + marker, 1)
+                marker='  call trial_b2_shared_surface(request,candidate,initial_guess=seed, &'
+                assert text.count(marker)==1
+                text=text.replace(marker,'  test_dry_children=test_dry_children+1\n'+marker,1)
+                shared.write_text(text)
             text = (app / 'tests/ground_one_newton_driver.f90').read_text()
             text = text.replace(" p%phase%available=.true.", " open(91,file='physical.dat',access='stream',form='unformatted',status='replace')\n p%phase%available=.true.", 1)
             lines = []
@@ -86,28 +100,24 @@ def main():
             driver = src / 'normal.f90'
             driver.write_text(text)
             flags = ['-' + opt, '-std=f2008', '-ffree-line-length-none', '-ffp-contract=off', '-fcheck=all', '-ffpe-trap=invalid,zero,overflow']
-            command = [str(compiler), *flags, *[str(src / n) for n in order], str(driver), '-o', str(d / 'normal.exe')]
+            command = [str(compiler), *flags, '-c', *[str(src / n) for n in order]]
             cp = subprocess.run(command, cwd=d, capture_output=True, timeout=300, env=env)
             (d / 'compile.stderr').write_bytes(cp.stderr)
             cp.check_returncode()
+            objects=[str(d/(Path(n).stem+'.o')) for n in order]
+            cp=subprocess.run([str(compiler),*flags,str(driver),*objects,'-o',str(d/'normal.exe')],cwd=d,capture_output=True,timeout=60,env=env)
+            (d/'link.stderr').write_bytes(cp.stderr);cp.check_returncode()
             cp = subprocess.run([str(d / 'normal.exe')], cwd=d, capture_output=True, timeout=90, env=env)
             (d / 'normal.stdout').write_bytes(cp.stdout)
             (d / 'normal.stderr').write_bytes(cp.stderr)
             cp.check_returncode()
             report['variants'][opt][label] = {'full_source_count': len(order), 'source_sha256': {n: sha(src / n) for n in order}, 'physical_sha256': sha(d / 'physical.dat')}
             if enabled:
-                # Visibility and observation assertions only, never physics.
-                text = shared.read_text()
-                at = text.index('contains\n', text.index('module mod_b2_shared_surface_energy\n'))
-                text = text[:at] + ' public::retry_current_wet_mixed_chart\n integer,public,save::test_mixed_children=0\n' + text[at:]
-                marker = '  ! ONLY numerical coordinate1 changes.'
-                text = text.replace(marker, '  if(request%operational_current_wet_mixed_retry)error stop "child loopguard true"\n  test_mixed_children=test_mixed_children+1\n' + marker, 1)
-                shared.write_text(text)
                 driver = src / 'wet_mixed_current_seed_driver.f90'
                 text = (app / driver.name).read_text()
-                text = text.replace(" print *, 'PASS CURRENT-node", " if(test_mixed_children/=1)error stop 'retry count not exactly one'\n print *, 'PASS CURRENT-node", 1)
+                text = text.replace(" print *, 'PASS CURRENT-node", " if(test_mixed_children/=1)error stop 'retry count not exactly one'\n if(test_dry_children/=2)error stop 'dry child count not exactly two'\n print *, 'PASS CURRENT-node", 1)
                 driver.write_text(text)
-                command = [str(compiler), *flags, *[str(src / n) for n in order], str(driver), '-o', str(d / 'actual.exe')]
+                command = [str(compiler), *flags, str(driver), *objects, '-o', str(d / 'actual.exe')]
                 cp = subprocess.run(command, cwd=d, capture_output=True, timeout=300, env=env)
                 (d / 'actual-compile.stderr').write_bytes(cp.stderr)
                 cp.check_returncode()

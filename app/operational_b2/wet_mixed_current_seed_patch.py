@@ -47,8 +47,30 @@ def patch_shared(path):
     else:
         helper=helper.replace('  ! CROSS_CHART_GUARD\n','')
     end = s.index('\nend module\n', s.index('module mod_b2_shared_surface_energy\n'))
-    s = s[:end] + '\n' + helper + s[end:]
+    s = s[:end] + '\n' + helper + DRY_HELPER.replace('  ! OPTIONAL_CLEAR_JACOBIAN\n', '  request%operational_jacobian_available=.false.\n' if 'operational_previous_jacobian=.false.' in s else '').replace('  ! CROSS_CHART_GUARD\n', '  request%operational_current_mixed_retry=.false.\n' if 'operational_current_mixed_retry=.false.' in s else '') + s[end:]
     p.write_text(s, newline='\n')
+
+
+def upgrade_shared(path):
+    """Replace only our committed a853 helper on an already-generated donor."""
+    p=owned(path);s=p.read_text()
+    if ' subroutine retry_current_wet_dry_graph(' in s:
+        raise ValueError('dry composition already present')
+    if s.count('  logical::operational_current_wet_mixed_retry=.false.')!=1:
+        raise ValueError('committed wet retry donor required')
+    start=s.index(' subroutine retry_current_wet_mixed_chart(')
+    end=s.index(' end subroutine',start)+len(' end subroutine')
+    old=s[start:end]
+    if old.count("'OPERATIONAL_CURRENT_MIXED_WET_RETRY'")!=1:
+        raise ValueError('old wet helper signature required')
+    helper=HELPER.replace('  ! OPTIONAL_CLEAR_JACOBIAN\n',
+        '  request%operational_jacobian_available=.false.\n' if 'operational_previous_jacobian=.false.' in s else '')
+    dry=DRY_HELPER.replace('  ! OPTIONAL_CLEAR_JACOBIAN\n',
+        '  request%operational_jacobian_available=.false.\n' if 'operational_previous_jacobian=.false.' in s else '')
+    guard='  request%operational_current_mixed_retry=.false.\n' if 'operational_current_mixed_retry=.false.' in s else ''
+    helper=helper.replace('  ! CROSS_CHART_GUARD\n',guard);dry=dry.replace('  ! CROSS_CHART_GUARD\n',guard)
+    s=s[:start]+helper+dry+s[end:]
+    p.write_text(s,newline='\n')
 
 
 def patch_boundary(path):
@@ -114,7 +136,49 @@ HELPER = ''' subroutine retry_current_wet_mixed_chart(r,coordinate,crossing,dry_
    dry_condensation_branch=dry_branch,air_condensation_branch=air_branch, &
    reduced_search_enabled=.false.,clear_regime_retry=.false.,dry_complementarity_retry=.false., &
    opposite_dry_branch_retry=.false.,saturated_regime_retry=.false.,diagnostics_unit=unit)
+  if(.not.y%produced)call retry_current_wet_dry_graph(request,y,unit)
   write(6,*)'OPERATIONAL_CURRENT_MIXED_WET_RETRY',y%produced,y%status,y%solver_reason, &
    y%temperature,y%node_q
  end subroutine
 '''
+
+
+DRY_HELPER = """ subroutine retry_current_wet_dry_graph(r,y,unit)
+  type(b2_surface_request_t),intent(in)::r
+  type(b2_surface_result_t),intent(inout)::y
+  integer,optional,intent(in)::unit
+  type(b2_surface_request_t)::request
+  type(b2_surface_result_t)::candidate
+  real(real64)::seed(5),hc,hv,td
+  integer::status
+  ! Only the converged FULL dry1 sign refusal from the wet mixed child.
+  if(y%produced.or.y%status/=B2_ENERGY_SOLVE.or.y%solver_reason/=7.or.y%solver_iterations<=0)return
+  if(y%dry_condensation_branch/=1.or.y%air_condensation_branch/=1)return
+  if(.not.ieee_is_finite(y%dry_potential_vapor_mm).or..not.ieee_is_finite(y%mean_wet_fraction))return
+  if(y%dry_potential_vapor_mm>=0.or.y%mean_wet_fraction>=1.or.y%mean_wet_fraction<0)return
+  if(.not.all(ieee_is_finite(y%solver_last_x)).or..not.all(ieee_is_finite(y%solver_last_temperature)).or. &
+   .not.all(ieee_is_finite(y%solver_last_residual)))return
+  if(maxval(abs(y%solver_last_residual))>=1d-5)return
+  if(.not.allocated(r%air_phase_parameters).or..not.allocated(r%operational_wet_context))return
+  if(operational_wet_mode(r%operational_wet_context)/=2)return
+  if(.not.y%operational_wet%available.or..not.y%operational_wet%canopy%phase%produced)return
+  if(.not.y%operational_wet%canopy%phase%ledger%admissible)return
+  td=y%solver_last_temperature(2)
+  if(td/=y%solver_last_x(2))return ! dry1's physical-T chart, not a stale public default.
+  call observe_b2_condensate_enthalpy(r%air_phase_parameters,td,merge(1d0,0d0,td<0),hc,hv,status)
+  if(status/=0)return
+  seed=y%solver_last_x;seed(2)=hc/B2_LIQUID_CP
+  request=r;request%operational_current_wet_mixed_retry=.false.
+  ! CROSS_CHART_GUARD
+  request%operational_material_coordinate_hint=.true.
+  ! OPTIONAL_CLEAR_JACOBIAN
+  call trial_b2_shared_surface(request,candidate,initial_guess=seed, &
+   dry_condensation_branch=2,air_condensation_branch=1, &
+   reduced_search_enabled=.false.,clear_regime_retry=.false.,dry_complementarity_retry=.false., &
+   opposite_dry_branch_retry=.false.,saturated_regime_retry=.false.,diagnostics_unit=unit)
+  write(6,*)'OPERATIONAL_CURRENT_WET_DRY2_RETRY',candidate%produced,candidate%status,candidate%solver_reason, &
+   candidate%temperature,candidate%dry_potential_vapor_mm
+  if(candidate%produced)y=candidate
+  ! Failed candidates are discarded: preserve the original refusal/fallback.
+ end subroutine
+"""
