@@ -103,7 +103,8 @@ def read_biology_report(stdout):
   r.update(lai=float(f[7]),root=float(f[8]),stem=float(f[9]),storage=float(f[10]),leaf=float(f[11]),cohorts=int(f[12]),anthesis=f[13]=='T')
   for token in ('COHORTS','LEAF_AGE','SLA','TMIN_HISTORY','DEAD_RETAINED'):
    values=re.findall(rb'BIOLOGY14_'+token.encode()+rb'\s+([^\r\n]+)',stdout)
-   if len(values)!=1:raise ValueError('Complete biological continuation receipt required')
+   values=[v for v in values if float(v.split()[0])==r['day']]
+   if len(values)!=1:raise ValueError('Complete accepted biological continuation receipt required')
    r[token.lower()]=list(map(float,values[0].split()))[1:]
  return r
 
@@ -169,7 +170,7 @@ def run_application14(meta,exe,bundle,output,days=None,restart=None,checkpoints=
   p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,'PATH':str(exe.parent)+os.pathsep+'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')})
   try:stdout,stderr=p.communicate(timeout=max(0,20-(time.monotonic()-start)));c=dict(returncode=p.returncode,censored=False)
   except subprocess.TimeoutExpired:p.kill();stdout,stderr=p.communicate();c=dict(returncode=None,censored=True)
-  c.update(seconds=time.monotonic()-start,day=day,deadline_includes_process_creation=True,limit_seconds=20);(work/'stdout').write_bytes(stdout);(work/'stderr').write_bytes(stderr);result['day_routes'].append(c)
+  c.update(seconds=time.monotonic()-start,day=day,deadline_includes_process_creation=True,limit_seconds=20);(work/'stdout').write_bytes(stdout);(work/'stderr').write_bytes(stderr);atomic_json(work/'NATIVE_EXECUTION14.json',dict(c,argv=argv,binding=meta['binding']));result['day_routes'].append(c)
   if c['censored']or c['returncode']!=0 or c['seconds']>20:result['status']='NATIVE_CENSORED'if c['censored']else'NATIVE_REFUSED';persist();return result
   old=read_native((work/'native.bin-initial.bin').read_bytes(),material);new=read_native(target.read_bytes(),material)
   previous_biology=(work/'native.bin-crop-initial.bin').read_bytes();next_biology=work/'native.bin-crop.bin'
@@ -214,6 +215,12 @@ def main(argv=None):
  if not a.build_bundle or a.input or a.reuse_record:raise ValueError('Verified complete biological bundle required')
  meta,exe=verify_bundle(a.build_bundle)
  if mode!=meta['project']['mode']:raise ValueError('Selected profile differs from bound bundle')
- r=run_application14(meta,exe,a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at,a.diagnostic)
+ existed=a.output.exists()
+ try:r=run_application14(meta,exe,a.build_bundle,a.output,a.days,a.restart,a.checkpoint_at,a.diagnostic)
+ except Exception as error:
+  report=a.output/'RESULT.json'
+  if not existed and report.is_file():
+   failed=json.loads(report.read_bytes());failed.update(status='PUBLIC_APPLICATION_REFUSED',failure_type=type(error).__name__,failure_message=str(error));atomic_json(report,failed)
+  raise
  return 0 if r['status']in ('FULL_ORIGINAL_PERIOD_COMPLETED','EXPLICIT_PREFIX_COMPLETED')else 1
 if __name__=='__main__':raise SystemExit(main())
