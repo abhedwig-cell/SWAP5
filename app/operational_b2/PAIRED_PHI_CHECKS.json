@@ -1,0 +1,191 @@
+{
+  "status": "PASS_NATIVE_COMPONENT_AND_ONE_HEALTHY_DAY_ONLY",
+  "actual_fullcell_GO": false,
+  "population_speed_claim": false,
+  "source_sha256": {
+    "paired_phi_patch.py": "8649c9f009feb1fad9ccb7e5a23b5f4a553938da1b1758b01e660e578e63fd9d",
+    "paired_phi_driver.f90": "79beeb3deb61bc676c5e302e5b9dda971c6ad7f98681fb5de3e4f50772291b1e",
+    "paired_phi_run.py": "393dc9189a07c6f53b840d66f0e65a2aa6d442058baace0566395cc39defb3e4",
+    "PAIRED_PHI_INTERFACE.md": "920764a7624064907a4c44c84b1334839be0d423a427ec94bfd9e0fb26aeb610",
+    "transfer_root_continuation_driver.f90": "9e9f94a0ff754f18230a482f49ecdad33ce36cac30cd0be4ba0c83c5d9b7a532"
+  },
+  "raw_component": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\paired-phi-proof\\COMPONENT.json",
+    "sha256": "b931ed6fc3dfe6ad56ccb864edc6abd826c8cb78f1e80736cac1ed6ba4c187ea"
+  },
+  "raw_field": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\paired-phi-proof\\FIELD.json",
+    "sha256": "93c559614e624b4c08e7ac3a261333ea338ba39b0e8f99981ad4371c707ba1de"
+  },
+  "component": {
+    "scope": "NATIVE_PAIRED_PHI_COMMON_SUBEXPRESSION_ONLY_NOT_FIELD_GO",
+    "source_ref": "55328281f8de484e53832a4357e8885cc6a1acc0",
+    "base_build_sha256": "7adf78dca871b54027006ecaefd674b571a192b205f7356bf51c15d03899df8f",
+    "original_source_sha256": "126875641b5325b6175311b4afd1bcb8d703450f9af3b7f7a4365d77047b4b3e",
+    "sources": {
+      "paired_phi_patch.py": "8649c9f009feb1fad9ccb7e5a23b5f4a553938da1b1758b01e660e578e63fd9d",
+      "paired_phi_driver.f90": "79beeb3deb61bc676c5e302e5b9dda971c6ad7f98681fb5de3e4f50772291b1e",
+      "paired_phi_run.py": "393dc9189a07c6f53b840d66f0e65a2aa6d442058baace0566395cc39defb3e4"
+    },
+    "runs": {
+      "O0": {
+        "old": {
+          "production_source_sha256": "126875641b5325b6175311b4afd1bcb8d703450f9af3b7f7a4365d77047b4b3e",
+          "module_sha256": "1788f6614fb143a9b5e4d89a96f3d683ed691ca61ef24b170ff33f85728ae889",
+          "payload_sha256": "8da15c20f35b0c3fe360c0c19469f26013cbe70ef414e23054c3567ad836e60f",
+          "payload_bytes": 22392,
+          "stdout": " PAIRED_NATIVE_LOG_INTEGRALS_20000_CPU_S   9.3750000000000000E-002   306434.59354778990     \r\n PASS native phi/quadrature/transfer words\r\n",
+          "root_stdout": " native_segment           1   0.0000000000000000        1.2459040207261811        1.2327834266156967     \r\n           1           1   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n           1           2   1.2327822634946559        170011.67801834506        2.2204460492503131E-016\r\n           1           3   1.2327826054680588        170011.71622011770       -6.9944050551384862E-014\r\n           1           4   1.2327842477635336        170011.89968064698       -7.0388139761234925E-014\r\n           1           5   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n native_segment           2   1.2459040698666342        3.9163575188399475        1.2592297418917564     \r\n           2           1   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n           2           2   1.2592309416573850        172980.87632749422        0.0000000000000000     \r\n           2           3   1.2592305889092994        172980.83653148598       -6.9722005946459831E-014\r\n           2           4   1.2592288948748287        172980.64541554023       -7.0166095156309893E-014\r\n           2           5   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n native_segment           3   3.9163575407952713        18736179159530.250        7.3824304734056732     \r\n           3           1   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n           3           2   7.3824303730139142        2040272.7455069262        5.3290705182007514E-015\r\n           3           3   7.3824304025336760        2040272.7617080351        3.5527136788005009E-015\r\n           3           4   7.3824305442777050        2040272.8395003525        5.3290705182007514E-015\r\n           3           5   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n ordinary_sparse_geometry_large_root_motion   1.9026964640318682E-003   2.5861529167753278E-002   1.7347234759768071E-017\r\n PASS actual root branches; exact repeat; original residual; invalid anchor refused\r\n"
+        },
+        "new": {
+          "production_source_sha256": "b351b8e48a9df2ca5d7ba2a898c2f56ed10271e7f9fe17efbdda84c3f19dd1ae",
+          "module_sha256": "1788f6614fb143a9b5e4d89a96f3d683ed691ca61ef24b170ff33f85728ae889",
+          "payload_sha256": "8da15c20f35b0c3fe360c0c19469f26013cbe70ef414e23054c3567ad836e60f",
+          "payload_bytes": 22392,
+          "stdout": " PAIRED_NATIVE_LOG_INTEGRALS_20000_CPU_S   6.2500000000000000E-002   306434.59354778990     \r\n PASS native phi/quadrature/transfer words\r\n",
+          "root_stdout": " native_segment           1   0.0000000000000000        1.2459040207261811        1.2327834266156967     \r\n           1           1   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n           1           2   1.2327822634946559        170011.67801834506        2.2204460492503131E-016\r\n           1           3   1.2327826054680588        170011.71622011770       -6.9944050551384862E-014\r\n           1           4   1.2327842477635336        170011.89968064698       -7.0388139761234925E-014\r\n           1           5   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n native_segment           2   1.2459040698666342        3.9163575188399475        1.2592297418917564     \r\n           2           1   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n           2           2   1.2592309416573850        172980.87632749422        0.0000000000000000     \r\n           2           3   1.2592305889092994        172980.83653148598       -6.9722005946459831E-014\r\n           2           4   1.2592288948748287        172980.64541554023       -7.0166095156309893E-014\r\n           2           5   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n native_segment           3   3.9163575407952713        18736179159530.250        7.3824304734056732     \r\n           3           1   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n           3           2   7.3824303730139142        2040272.7455069262        5.3290705182007514E-015\r\n           3           3   7.3824304025336760        2040272.7617080351        3.5527136788005009E-015\r\n           3           4   7.3824305442777050        2040272.8395003525        5.3290705182007514E-015\r\n           3           5   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n ordinary_sparse_geometry_large_root_motion   1.9026964640318682E-003   2.5861529167753278E-002   1.7347234759768071E-017\r\n PASS actual root branches; exact repeat; original residual; invalid anchor refused\r\n"
+        }
+      },
+      "O2": {
+        "old": {
+          "production_source_sha256": "126875641b5325b6175311b4afd1bcb8d703450f9af3b7f7a4365d77047b4b3e",
+          "module_sha256": "1788f6614fb143a9b5e4d89a96f3d683ed691ca61ef24b170ff33f85728ae889",
+          "payload_sha256": "8da15c20f35b0c3fe360c0c19469f26013cbe70ef414e23054c3567ad836e60f",
+          "payload_bytes": 22392,
+          "stdout": " PAIRED_NATIVE_LOG_INTEGRALS_20000_CPU_S   6.2500000000000000E-002   306434.59354778990     \r\n PASS native phi/quadrature/transfer words\r\n",
+          "root_stdout": " native_segment           1   0.0000000000000000        1.2459040207261811        1.2327834266156967     \r\n           1           1   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n           1           2   1.2327822634946559        170011.67801834506        2.2204460492503131E-016\r\n           1           3   1.2327826054680588        170011.71622011770       -6.9944050551384862E-014\r\n           1           4   1.2327842477635336        170011.89968064698       -7.0388139761234925E-014\r\n           1           5   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n native_segment           2   1.2459040698666342        3.9163575188399475        1.2592297418917564     \r\n           2           1   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n           2           2   1.2592309416573850        172980.87632749422        0.0000000000000000     \r\n           2           3   1.2592305889092994        172980.83653148598       -6.9722005946459831E-014\r\n           2           4   1.2592288948748287        172980.64541554023       -7.0166095156309893E-014\r\n           2           5   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n native_segment           3   3.9163575407952713        18736179159530.250        7.3824304734056732     \r\n           3           1   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n           3           2   7.3824303730139142        2040272.7455069262        5.3290705182007514E-015\r\n           3           3   7.3824304025336760        2040272.7617080351        3.5527136788005009E-015\r\n           3           4   7.3824305442777050        2040272.8395003525        5.3290705182007514E-015\r\n           3           5   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n ordinary_sparse_geometry_large_root_motion   1.9026964640318682E-003   2.5861529167753278E-002   1.7347234759768071E-017\r\n PASS actual root branches; exact repeat; original residual; invalid anchor refused\r\n"
+        },
+        "new": {
+          "production_source_sha256": "b351b8e48a9df2ca5d7ba2a898c2f56ed10271e7f9fe17efbdda84c3f19dd1ae",
+          "module_sha256": "1788f6614fb143a9b5e4d89a96f3d683ed691ca61ef24b170ff33f85728ae889",
+          "payload_sha256": "8da15c20f35b0c3fe360c0c19469f26013cbe70ef414e23054c3567ad836e60f",
+          "payload_bytes": 22392,
+          "stdout": " PAIRED_NATIVE_LOG_INTEGRALS_20000_CPU_S   3.1250000000000000E-002   306434.59354778990     \r\n PASS native phi/quadrature/transfer words\r\n",
+          "root_stdout": " native_segment           1   0.0000000000000000        1.2459040207261811        1.2327834266156967     \r\n           1           1   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n           1           2   1.2327822634946559        170011.67801834506        2.2204460492503131E-016\r\n           1           3   1.2327826054680588        170011.71622011770       -6.9944050551384862E-014\r\n           1           4   1.2327842477635336        170011.89968064698       -7.0388139761234925E-014\r\n           1           5   1.2327834266156967        170011.80795035712       -2.2204460492503131E-016\r\n native_segment           2   1.2459040698666342        3.9163575188399475        1.2592297418917564     \r\n           2           1   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n           2           2   1.2592309416573850        172980.87632749422        0.0000000000000000     \r\n           2           3   1.2592305889092994        172980.83653148598       -6.9722005946459831E-014\r\n           2           4   1.2592288948748287        172980.64541554023       -7.0166095156309893E-014\r\n           2           5   1.2592297418917564        172980.74097346328        8.8817841970012523E-016\r\n native_segment           3   3.9163575407952713        18736179159530.250        7.3824304734056732     \r\n           3           1   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n           3           2   7.3824303730139142        2040272.7455069262        5.3290705182007514E-015\r\n           3           3   7.3824304025336760        2040272.7617080351        3.5527136788005009E-015\r\n           3           4   7.3824305442777050        2040272.8395003525        5.3290705182007514E-015\r\n           3           5   7.3824304734056732        2040272.8006041842       -1.7763568394002505E-015\r\n ordinary_sparse_geometry_large_root_motion   1.9026964640318682E-003   2.5861529167753278E-002   1.7347234759768071E-017\r\n PASS actual root branches; exact repeat; original residual; invalid anchor refused\r\n"
+        }
+      }
+    },
+    "status": "PASS_COMPONENT_ONLY"
+  },
+  "field": {
+    "base_source_ref": "55328281f8de484e53832a4357e8885cc6a1acc0",
+    "base_executable_sha256": "5a6f047f625fc8c87bbae7bef67711360f9b3c343574bb08a0f8e30c4cbd358b",
+    "candidate_executable_sha256": "f429a64d8174c8b00b2cabe0ea2403a55226d6d1f8c31b88a90bed23976980ce",
+    "original_object_count": 274,
+    "unchanged_objects": 273,
+    "same_public_module": true,
+    "accepted_steps": 54,
+    "daily_sha256": "50b67084948f19391722227796d3b50016092c1e766140a4e0faea4cbaf561f5",
+    "boundary_sha256": "b4b184e70223901e8d48aafdd0f3f1ad05df843db77a4a1f5c6b526623e01c3b",
+    "both_equal_retained_full553_day1": true,
+    "original_and_MASTER_manifest_bytes_exact": true,
+    "runs": {
+      "old": {
+        "status": "CONTROLLED_HEALTH_PREFIX_NOT_NATIVE_NORMAL",
+        "returncode": 1,
+        "wall_seconds": 1.2491951999836601,
+        "native_day1_timing": {
+          "OPERATIONAL_B2_TIMING_ROOT": [
+            "0",
+            "0.0000000000000000"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_INCLUDES_ROOT": [
+            "163",
+            "0.21407499999999999"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_SUCCESS": [
+            "163",
+            "0.21407499999999999"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_FAILED": [
+            "0",
+            "0.0000000000000000"
+          ],
+          "OPERATIONAL_B2_TIMING_NATIVE_WATER": [
+            "109",
+            "5.1631999999999997E-003"
+          ],
+          "evaluate_inclusive": [
+            "1754",
+            "5.3064699999999999E-002"
+          ]
+        },
+        "executable_sha256": "5a6f047f625fc8c87bbae7bef67711360f9b3c343574bb08a0f8e30c4cbd358b",
+        "inputs_unchanged": true,
+        "input_sha256": {
+          "daily.met": "f71a9a0bfed904eb4efd1a6ceb889d146edded9fded1ca320127ae64a41660e1",
+          "swap.swp": "e71d207c3500aeaf4dfd9f43670bd6d6ccfd9068bef63d6e6fc3462ed2ef9aff",
+          "operational_b2_case.in": "4eeda70c2159631a376d2069e94e346330df06a767617196d6d4cfaba7611777",
+          "operational_b2_phase.in": "afe9471e27dca879de91859e93bdc376099e2c557745d32575a28d77561cdbd5",
+          "operational_b2_forcing.in": "2c21c019db5defad6ccff1ccf8f6fabc0359fce4f2854b4c08cc2f6b9615145c"
+        },
+        "daily_sha256": "50b67084948f19391722227796d3b50016092c1e766140a4e0faea4cbaf561f5",
+        "boundary_sha256": "b4b184e70223901e8d48aafdd0f3f1ad05df843db77a4a1f5c6b526623e01c3b",
+        "accepted_steps": 54
+      },
+      "new": {
+        "status": "CONTROLLED_HEALTH_PREFIX_NOT_NATIVE_NORMAL",
+        "returncode": 1,
+        "wall_seconds": 1.2800067999924067,
+        "native_day1_timing": {
+          "OPERATIONAL_B2_TIMING_ROOT": [
+            "0",
+            "0.0000000000000000"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_INCLUDES_ROOT": [
+            "163",
+            "0.20491429999999999"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_SUCCESS": [
+            "163",
+            "0.20491429999999999"
+          ],
+          "OPERATIONAL_B2_TIMING_LOCAL_FAILED": [
+            "0",
+            "0.0000000000000000"
+          ],
+          "OPERATIONAL_B2_TIMING_NATIVE_WATER": [
+            "109",
+            "5.3458999999999998E-003"
+          ],
+          "evaluate_inclusive": [
+            "1754",
+            "5.1395499999999997E-002"
+          ]
+        },
+        "executable_sha256": "f429a64d8174c8b00b2cabe0ea2403a55226d6d1f8c31b88a90bed23976980ce",
+        "inputs_unchanged": true,
+        "input_sha256": {
+          "daily.met": "f71a9a0bfed904eb4efd1a6ceb889d146edded9fded1ca320127ae64a41660e1",
+          "swap.swp": "e71d207c3500aeaf4dfd9f43670bd6d6ccfd9068bef63d6e6fc3462ed2ef9aff",
+          "operational_b2_case.in": "4eeda70c2159631a376d2069e94e346330df06a767617196d6d4cfaba7611777",
+          "operational_b2_phase.in": "afe9471e27dca879de91859e93bdc376099e2c557745d32575a28d77561cdbd5",
+          "operational_b2_forcing.in": "2c21c019db5defad6ccff1ccf8f6fabc0359fce4f2854b4c08cc2f6b9615145c"
+        },
+        "daily_sha256": "50b67084948f19391722227796d3b50016092c1e766140a4e0faea4cbaf561f5",
+        "boundary_sha256": "b4b184e70223901e8d48aafdd0f3f1ad05df843db77a4a1f5c6b526623e01c3b",
+        "accepted_steps": 54
+      }
+    },
+    "both_daily_native_component_gates_PASS": true,
+    "day1_local_seconds_old": 0.214075,
+    "day1_local_seconds_new": 0.2049143,
+    "day1_evaluate_seconds_old": 0.0530647,
+    "day1_evaluate_seconds_new": 0.0513955,
+    "one_pair_local_observed_change_percent": -4.2792012145276175,
+    "limit": "Single Bare winter day only; wall includes process launch/poll/stop and did not improve; no statistical or fullcell/population speed inference"
+  },
+  "initial_fixture_negative": "Original native bare guard refused nonzero height/LAI before candidate compile; fixture corrected to exact0 bare topology, native guards untouched",
+  "inspection": {
+    "actual553_O2_assembly_two_phi_calls": [
+      "log_integrals+0x246 absolute0x8f6",
+      "log_integrals+0x296 absolute0x946"
+    ],
+    "repeated_native_transcendental": [
+      "stable exp absolute0x60c",
+      "unstable pow absolute0x68c"
+    ]
+  },
+  "hook": "paired_phi_patch.patch_transfer(frozen_transfer,enabled=True) after existing sampled-transfer/memo generators; no build.py change",
+  "qualification": "EXPERIMENTAL_NQ retained; SAME root/grid/formulas/gates; optimization only"
+}
