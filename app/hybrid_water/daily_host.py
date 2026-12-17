@@ -148,6 +148,9 @@ def build(reference, output, trace_richards=False, checkpoint_day=None, budget_r
         if private_state_policy not in (POLICY,'compact-module-state-v1') or project.macro or not runtime_checkpoint:
             raise ValueError('Private process policy requires explicit nonmacro native application')
         require_private_project(project)
+        if private_state_policy=='compact-module-state-v1':
+            from compact_module_state14 import require_project as require_compact_project
+            require_compact_project(project)
     if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')
     if hydraulic_interface is not None:
         from original_typed_build import require_project as require_typed_original_project

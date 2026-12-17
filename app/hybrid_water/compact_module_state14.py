@@ -19,6 +19,21 @@ WORK=('GAir','GAirdry','hps_devries_fair','hps_temperature_numeric_tsoiltb',
  'hps_temperature_numeric_theave','hps_temperature_numeric_heacnd')
 TABLES={'tembottab':'ntembottab','temtoptab':'ntemtoptab','tgtoptab':'ntgtoptab'}
 
+def require_project(project):
+ """The first projection has active heat and an immutable geometry context."""
+ import re
+ from private_process_state10 import require_project as require_full_project
+ require_full_project(project)
+ control=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
+ def selector(name):
+  values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*([+-]?\d+)\b',control)
+  if len(values)!=1:raise ValueError('Compact thermal state requires one explicit '+name)
+  return int(values[0])
+ if selector('SWHEA')!=1 or selector('SWCALT')not in(1,2):
+  raise ValueError('Compact thermal state requires active SWHEA1 and SWCALT1 or SWCALT2')
+ if selector('SWTILL')!=0:
+  raise ValueError('Compact thermal state requires immutable geometry: SWTILL0')
+
 def render(fields,types):
  byname={f['name']:f for f in fields};state=set(PHYSICAL+MEMORY+DIAGNOSTICS);scratch=set(WORK)
  parameters=[f for f in fields if f['name']not in state|scratch]
