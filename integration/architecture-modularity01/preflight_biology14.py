@@ -41,6 +41,15 @@ def main():
     for name,raw in members.items():z.writestr(name,raw)
    refusal(label,copy,capsule)
   path=copy/'APPLICATION.json';original_application=path.read_bytes();altered=json.loads(original_application);altered['build']['compile']=[];path.write_text(json.dumps(altered));refusal('truncated-compiler-receipt',copy,a.origin);path.write_bytes(original_application)
+  for label,message in [('rehashed-empty-compiler-closure','Incomplete coherent compiler closure'),('rehashed-stale-import','Compiler consumed a different module interface'),('rehashed-legacy-cache','Complete coherent biology compiler receipt required')]:
+   altered=json.loads(original_application)
+   if label=='rehashed-empty-compiler-closure':altered['build']['compile']=[]
+   elif label=='rehashed-legacy-cache':altered['build']['coherent_module_cache14']=False
+   else:
+    row=next(row for row in altered['build']['compile']if row['module_inputs14']);name=next(iter(row['module_inputs14']));row['module_inputs14'][name]['sha256']='0'*64
+   altered['build_receipt_sha256']=H(json.dumps(altered['build'],sort_keys=True,allow_nan=False).encode())
+   altered['binding']=H(json.dumps(dict(project=altered['project'],sources=altered['sources'],executable=altered['build']['executable_sha256'],host=altered['host_sources'],build_receipt=altered['build_receipt_sha256']),sort_keys=True).encode())
+   path.write_text(json.dumps(altered));refusal(label,copy,a.origin);assert message in(a.output/(label+'.stderr')).read_text();path.write_bytes(original_application)
   j.update(status='ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS',actual_native_executions=0,actual_hydraulic_solver_work=0,scope='All malformed inputs refuse before output creation and native execution, including rehashed transaction truncation, impossible activity/future occurrence and truncated compiler provenance. Earlier failed controls remain retained; complete framing and semantic phase validation precede publication.')
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
  finally:save()

@@ -14,7 +14,8 @@ def execution_image(path):
    if name.startswith('.debug'):
     ignored.append(name);continue
    sections[name]=dict(address=address,virtual_size=size,raw_size=raw_size,attributes=attributes,sha256=H(b[raw_at:raw_at+raw_size]))
-  loader=dict(machine=machine,flags=flags,entry=struct.unpack_from('<I',b,at+16)[0],image_base=struct.unpack_from('<Q',b,at+24)[0],alignment=struct.unpack_from('<2I',b,at+32),subsystem=struct.unpack_from('<2H',b,at+68),stack_heap=struct.unpack_from('<4Q',b,at+72))
+  directories=[struct.unpack_from('<II',b,at+112+8*i)for i in range(struct.unpack_from('<I',b,at+108)[0])if i!=6]
+  loader=dict(data_directories_except_debug=directories,machine=machine,flags=flags,entry=struct.unpack_from('<I',b,at+16)[0],image_base=struct.unpack_from('<Q',b,at+24)[0],alignment=struct.unpack_from('<2I',b,at+32),subsystem=struct.unpack_from('<2H',b,at+68),stack_heap=struct.unpack_from('<4Q',b,at+72))
   kind='PE64';metadata='COFF timestamp/checksum/symbol/debug metadata excluded; every non-debug section, RVA, size, attributes, entry, stack/heap and loader flags literal. Original files retained.'
  elif b[:4]==b'\x7fELF':
   assert b[4:6]==b'\x02\x01';typ,machine,version,entry,phoff,shoff,flags,ehsize,phsize,phnum,shsize,shnum,shstrings=struct.unpack_from('<HHIQQQIHHHHHH',b,16)
@@ -24,7 +25,9 @@ def execution_image(path):
    if not attr&2:continue
    if name=='.note.gnu.build-id':ignored.append(name);continue
    sections[name]=dict(address=address,virtual_size=size,attributes=attr,type=st,alignment=align,entry_size=entsize,sha256=H(b''if st==8 else b[offset:offset+size]))
-  loader=dict(type=typ,machine=machine,version=version,entry=entry,flags=flags);kind='ELF64';metadata='Nonallocated debug and GNU build identifier excluded; every allocated code/data/import/relocation section and virtual address literal. Original files retained.'
+  assert typ in(2,3),'Executable ELF image required'
+  programs=[struct.unpack_from('<IIQQQQQQ',b,phoff+i*phsize)for i in range(phnum)]
+  loader=dict(program_headers=programs,type=typ,machine=machine,version=version,entry=entry,flags=flags);kind='ELF64';metadata='Nonallocated debug and GNU build identifier excluded; every allocated code/data/import/relocation section and virtual address literal. Original files retained.'
  else:raise ValueError('Unsupported native image for identity proof')
  return dict(format=kind,loader=loader,sections=sections,excluded_metadata=ignored,scope=metadata)
 def compare_images(previous,current):

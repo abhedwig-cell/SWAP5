@@ -12,7 +12,7 @@ def verify_compat(previous,current,previous_prefix,current_prefix,run,audit):
  old_doc=json.loads((Path(previous)/'source'/old['manifest_name']).read_bytes());new_doc=json.loads((Path(current)/'source'/new['manifest_name']).read_bytes());assert dict(old_doc,maximum_caller_interval_days=.002)==new_doc
  assert {k:v for k,v in old['sources'].items()if k!=old['manifest_name']}=={k:v for k,v in new['sources'].items()if k!=new['manifest_name']}
  material=(Path(previous)/'input/native-input/material.bin').read_bytes();assert material==(Path(current)/'input/native-input/material.bin').read_bytes();assert struct.unpack_from('<d',material,64)[0]==.002
- changed={p for p in old['host_sources']if old['host_sources'][p]!=new['host_sources'][p]};assert changed=={'app/hybrid_water/macro_biology14.py','app/hybrid_water/biology_native14.py'}and set(old['host_sources'])==set(new['host_sources'])
+ changed={p for p in old['host_sources']if old['host_sources'][p]!=new['host_sources'][p]};assert changed=={'app/hybrid_water/macro_biology14.py','app/hybrid_water/biology_native14.py','app/hybrid_water/macro_biology14_build.py'}and set(old['host_sources'])==set(new['host_sources'])
  source='app/hybrid_water/macro_biology14.f90'
  def body(ref,path):return subprocess.check_output(['git','show',ref+':'+path],cwd=R).decode().replace('\r\n','\n')
  prior=body(PIN,source);present=body(CURRENT,source);edits=[
@@ -33,26 +33,27 @@ def verify_compat(previous,current,previous_prefix,current_prefix,run,audit):
    if flag.startswith(('-I','-J')):assert Path(flag[2:]).resolve()in allowed,flag
   return[f for f in build['flags']if not f.startswith(('-I','-J'))]
  assert physical_flags(old['build'],previous)==physical_flags(new['build'],current)
- def modules(build):
-  recorded={}
-  for path,digest in build['reused_module_images'].items():
-   assert H(Path(path).read_bytes())==digest
-   recorded[str(Path(path).resolve())]=digest
-  # Resolve the actual main compiler's first-hit module search order. Earlier
-  # completed cache roots can retain an obsolete private module image; merely
-  # flattening all cache basenames falsely reports an effective ABI conflict.
-  main=next(r for r in build['compile']if r['source']==source);argv=main['command']['argv'];result={}
-  for flag in argv:
-   if not flag.startswith('-I')or len(flag)==2:continue
-   for path in sorted(Path(flag[2:]).glob('*.mod')):
-    name=path.name.lower()
-    if name not in result:
-     digest=H(path.read_bytes());assert str(path.resolve())in recorded and recorded[str(path.resolve())]==digest,('Unbound selected module image',path);result[name]=digest
-  return result
- assert modules(old['build'])==modules(new['build'])
+ # Reconstruct each actual legacy compilation's module lookup, including its
+ # own current directory. Every consumed imported interface must be a bound
+ # retained image and equal the fresh coherent provider. A stale ABI refuses.
+ from fortran_build import closure
+ _,imports=closure(source);providers=new['build']['module_providers14']
+ recorded={str(Path(path).resolve()):digest for path,digest in old['build']['reused_module_images'].items()}
+ consumed=[]
+ for row in old['build']['compile']:
+  path=R/row['source'];required=imports[path]&set(providers)
+  from fortran_build import MODULE
+  required-=set(m.lower()for m in MODULE.findall(path.read_text()))
+  dirs=[Path(row['object']).parent,*[Path(f[2:])for f in row['command']['argv']if f.startswith('-I')and len(f)>2]]
+  for name in sorted(required):
+   selected=next((d/(name+'.mod')for d in dirs if(d/(name+'.mod')).is_file()),None)
+   assert selected is not None,('Missing actual legacy interface',row['source'],name)
+   digest=H(selected.read_bytes());assert recorded.get(str(selected.resolve()))==digest,('Unbound selected legacy module',selected)
+   assert digest==providers[name]['sha256'],('Actual imported ABI differs from coherent provider',row['source'],name,selected)
+   consumed.append(dict(source=row['source'],module=name,selected_path=str(selected),sha256=digest))
  before={r['source']:r for r in old['build']['compile']};after={r['source']:r for r in new['build']['compile']};assert set(before)==set(after)
  for path in before:
-  if path!=source:assert before[path]['source_sha256']==after[path]['source_sha256']and before[path]['object_sha256']==after[path]['object_sha256'],path
+  if path!=source:assert before[path]['source_sha256']==after[path]['source_sha256'],path
  for folder,expected in [(previous_prefix,old['binding']),(current_prefix,new['binding'])]:
   result=json.loads((Path(folder)/'RESULT.json').read_bytes());assert result['status']=='EXPLICIT_PREFIX_COMPLETED'and result['accepted_day']==2 and result['binding']==expected
  assert (Path(previous_prefix)/'daily.jsonl').read_bytes()==(Path(current_prefix)/'daily.jsonl').read_bytes()
@@ -61,4 +62,4 @@ def verify_compat(previous,current,previous_prefix,current_prefix,run,audit):
  rows=[json.loads(line)for line in(Path(run)/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
  for day in range(1,482):
   folder=Path(previous_prefix if day<=2 else run)/f'day-{day:04d}';receipt=json.loads((folder/'NATIVE_EXECUTION14.json').read_bytes());assert receipt['binding']==old['binding']and receipt['argv'][-1]==''and len(receipt['argv'])==8 and receipt['returncode']==0 and not receipt['censored']and receipt['seconds']<=20
- return dict(role='EXPLICIT_TEST_ONLY_TSUM_SOURCE_COMPATIBILITY_NOT_NEW_FULL_MODEL_RUN',original_actor=authority,current_source_pin=CURRENT,previous_binding=old['binding'],current_binding=new['binding'],fixed_caller_argument_equals_original_material_step_exact=True,all_unchanged_compiled_physics_objects_exact=True,only_native_driver_edits=edits,current_first_two_whole_joint_days_and_history_exact=True,actual_original_full481_native_calls_validated=True,general_cross_build_checkpoint_portability_claim=False,public_wrong_build_refusal_must_remain=True,scope='Only this complete unchanged .002day TSUM physics. Current late cold/refusal test capsules are newly named and source-proved from retained old actors; original capsules/records remain untouched. No WOFOST refined trajectory inheritance, no fresh current481 model claim.')
+ return dict(role='EXPLICIT_TEST_ONLY_TSUM_SOURCE_COMPATIBILITY_NOT_NEW_FULL_MODEL_RUN',original_actor=authority,current_source_pin=CURRENT,previous_binding=old['binding'],current_binding=new['binding'],fixed_caller_argument_equals_original_material_step_exact=True,all_unchanged_compiled_physics_source_and_actual_imported_ABIs_exact=True,actual_legacy_imported_interfaces=consumed,object_byte_identity_claim=False,only_native_driver_edits=edits,current_first_two_whole_joint_days_and_history_exact=True,actual_original_full481_native_calls_validated=True,general_cross_build_checkpoint_portability_claim=False,public_wrong_build_refusal_must_remain=True,scope='Only this complete unchanged .002day TSUM physics. Current late cold/refusal test capsules are newly named and source-proved from retained old actors; original capsules/records remain untouched. No WOFOST refined trajectory inheritance, no fresh current481 model claim.')

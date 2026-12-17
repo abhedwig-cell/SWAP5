@@ -1,3 +1,62 @@
+# Current recovery checkpoint — coherent builds and source clock
+
+Supersedes historical live-session descriptions below. Canonical remains
+2dfc7795026ed71a220659a8d79c18513eedaf1d; B2 PR2122 open draft at d3238823acf388823fe7561923ea1eaefd5b9ada.
+No PR14, canonical admission, release or tag yet. Current source guard pin is
+f57e5f2b152 (resolve exact ID from verify_scope.py); runtime body/build fix a01d12c.
+Working branch codex/architecture-wofost-tsum-macro-seasons14, same owned checkout/task.
+
+Fresh local coherent-v12 O0/O2 builds:291 sources/305 providers, exactly one
+module directory. Old clock-v10 and fresh coherent-v12 have exact ALL loaded
+code/data sections and loader identity on BOTH optimizations. This does NOT
+admit the old cache or pretend a fresh full model run. coherent_actor14.py
+binds old source actor28380cb, all inputs, source bytes/compiler/flags and exact
+native execution image. Original files/bindings remain unchanged.
+
+Actual WOFOST O2 clock-v10 full481 COMPLETE. Current audit and independent
+literal full-owner donor plus negative control PASS; paths AUDIT_WOFOST_COHERENT14.json
+and donor-full-coherent-v13 under O2. Current fresh O2 focus-v12 and preflight-v12
+PASS. Fresh O0 focus-v12 censored under load, v13 crop refusal censored under
+concurrent readback; isolated focus-v14 PASS all six actual calls. Keep failures.
+
+Local O0 old clock-v10 censored day244, retained243. Source/image-proved explicit
+new test seed resumed with coherent-v12 to251, then censored252 during local
+source tests and Git packing. A SINGLE declared ordinary SAME-BUILD cold
+continuation full-wofost-coherent-v15 now running in session31177, day252 completed
+within20s, latest accepted day must be read live. Do not start local builds,
+other model gates, full-log audits, archive compression or Git packing while it
+runs. Do not automatically retry another censor. Read all INHERITED_SEGMENT14
+manifests recursively (trajectory14.py); no omitted earlier native images.
+Public wrong-build restart fence unchanged; distinct test seed provenance in
+full-wofost-coherent-v14.authority.json. Original capsules unchanged.
+
+Linux indexed-clock run50019478567 sourceE442: O2 complete481 and audit PASS,
+job later failed independent TTUTIL donor parameter comparison. Actual original
+API ZIP centrally committed as CI14_CLOCK_WOFOST_O2_* (42MB). Independent TTUTIL
+compile lacked -ffp-contract=off, causing13 source-word1ULP differences on Linux;
+current donor fixes only that build flag and retains parameter bytes on refusal.
+No tolerance or production physics changed. Owning current requalification
+run50029448067 at51cc3ab, new workflow architecture-biology-readback14.yml,
+fresh coherent compile + literal execution image identity + current focus,
+12 preflight controls, full readback/literal donor+inverse and late deterministic
+cold/real refusal/rollback/retry. Do not duplicate its whole481 trajectory.
+Linux original clock O0 job154188986125 still in progress at last read.
+
+Original TSUM full481 BOTH Windows O0/O2 PASS, audit PASS and1924 complete
+images/history exact (input-cache/TSUM_FULL_OPTIMIZATION14.json). Current adapter
+still needs coherent TSUM bundles from NEW coherent-v12 BUILD.json, own focus/
+preflight and late gates. tsum_adapter_compat14 now reconstructs each legacy
+compilation's actual imported module lookup and requires every bound header
+identical to a fresh coherent provider, plus literal reviewed TSUM main edits.
+Any unbound/mismatched ABI must refuse; no waiver. Do not claim compatibility
+passed before actual current bundles/controls. Old failed late-v9/v10/v11 remain.
+
+Current uncommitted continuation/source-compatibility helpers and journal need
+commit after local full run permits packing. Storage task active; raw14 NOT yet
+centrally archived. Do not release/delete any14 roots or finish task. Local
+raw custody, selected default preservation, source/native/RC1 review and controlled
+canonical admission/merge/postmerge remain outstanding. No release/tag.
+
 # ARCH-MOD14 recovery
 
 ## Latest live state (supersedes older sections)

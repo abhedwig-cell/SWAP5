@@ -6,7 +6,8 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k):return None
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run',type=int,required=True);p.add_argument('--head',required=True);p.add_argument('--name',required=True);p.add_argument('--artifact-name');p.add_argument('--completed-job');p.add_argument('--expected-conclusion',choices=('success','failure'),default='success');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run',type=int,required=True);p.add_argument('--head',required=True);p.add_argument('--name',required=True);p.add_argument('--artifact-name');p.add_argument('--original-cache',type=Path);p.add_argument('--completed-job');p.add_argument('--expected-conclusion',choices=('success','failure'),default='success');a=p.parse_args()
+    assert not a.original_cache or a.artifact_name,'Cached original bytes require one explicit artifact'
     c=dict(x.split('=',1) for x in subprocess.check_output(['git','credential','fill'],input=b'protocol=https\nhost=github.com\n\n').decode().splitlines() if '=' in x)
     def get(path):
         q=urllib.request.Request('https://api.github.com/repos/abhedwig-cell/SWAP5/'+path,headers={'Authorization':'Bearer '+c['password'],'Accept':'application/vnd.github+json'})
@@ -26,10 +27,10 @@ def main():
     for item in listing['artifacts']:
         if a.artifact_name and item['name']!=a.artifact_name:
             receipt['omitted_artifacts'].append({k:item[k]for k in('id','name','digest','size_in_bytes')});continue
-        body=get('actions/artifacts/'+str(item['id'])+'/zip');assert 'sha256:'+H(body)==item['digest']
+        body=a.original_cache.read_bytes()if a.original_cache else get('actions/artifacts/'+str(item['id'])+'/zip');assert 'sha256:'+H(body)==item['digest']
         with zipfile.ZipFile(io.BytesIO(body)) as z:
             assert z.testzip() is None
-            reports={n:json.loads(z.read(n)) for n in z.namelist() if n.endswith(('REPORT.json','REPORT12.json','PLATFORM_REPORT11.json','PLATFORM_REPORT12.json','REPORT13.json','PLATFORM13.json','AUDIT13.json','PLATFORM14.json','AUDIT14.json','FOCUS14.json','LATE14.json','PREFLIGHT14.json','DONOR14.json','RESULT.json'))}
+            reports={n:json.loads(z.read(n)) for n in z.namelist() if n.endswith(('REPORT.json','REPORT12.json','PLATFORM_REPORT11.json','PLATFORM_REPORT12.json','REPORT13.json','PLATFORM13.json','AUDIT13.json','PLATFORM14.json','REQUALIFY14.json','AUDIT14.json','FOCUS14.json','LATE14.json','PREFLIGHT14.json','DONOR14.json','RESULT.json'))}
         record=dict(descriptor=item,original_bytes=len(body),original_sha256=H(body),parts=[],reports=reports)
         for i,start in enumerate(range(0,len(body),32*1024*1024),1):
             chunk=body[start:start+32*1024*1024];target=P/(a.name+'_'+item['name']+'_'+str(i).zfill(3)+'.zip');assert not target.exists()

@@ -5,16 +5,16 @@
   "implemented": true,
   "persisted": true,
   "tested": true,
-  "tested_scope": "Actual focused controls, original TSUM O2 full481 and native/root/weather/mass audit; current refined WOFOST seasons pending. No completed full qualification inferred.",
+  "tested_scope": "Original TSUM Windows O0/O2 full481 independently audited and all1924 joint images exact; indexed-clock WOFOST O2 full481 with independent full mass/root/phenology audit and literal whole-owner donor/inverse control PASS. Fresh coherent O0/O2 builds and actual own-cold/refusal/rollback/retry PASS. Complete qualification and canonical admission still pending.",
   "qualified": false,
   "canonical_admitted": false,
   "no_release_or_tag": true,
-  "runtime_source_pin": "795874c548cd403d47fb2a11bc7a88c8fac624ff",
+  "runtime_source_pin": "a01d12c87a70702ab8e70e0587e3832127157c92",
   "refined_scientific_actor": "d48209ac7cf8740a058fd95984b30cb320df3a70",
   "actual_runs": {
     "O0-tsum": {
-      "status": "RUNNING",
-      "accepted_day": 345,
+      "status": "FULL_ORIGINAL_PERIOD_COMPLETED",
+      "accepted_day": 481,
       "binding": "7a7ee5aa62179aebfba05262c2c3e32c622ab7aa1b9c04318173c4124756d19f",
       "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-tsum-v7\\RESULT.json"
     },
@@ -47,12 +47,37 @@
       "accepted_day": 251,
       "binding": "6dc6ada2f5b3965bcbca4954fae37ff818c075ef28edbc017ade1f8eaf55edaf",
       "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O2\\full-wofost-refined-v9\\RESULT.json"
+    },
+    "O0-wofost-clock": {
+      "status": "NATIVE_CENSORED",
+      "accepted_day": 243,
+      "binding": "8f0dd0dd2bd0793202df7d038450c1be3534a876e09c6c07c86faac368174109",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-wofost-clock-v10\\RESULT.json"
+    },
+    "O2-wofost-clock": {
+      "status": "FULL_ORIGINAL_PERIOD_COMPLETED",
+      "accepted_day": 481,
+      "binding": "51a70b25368b20a44d90bcfda1de634db52acd9d3e18a88254179516d89e25f8",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O2\\full-wofost-clock-v10\\RESULT.json"
+    },
+    "O0-full-wofost-coherent-v14": {
+      "status": "NATIVE_CENSORED",
+      "accepted_day": 251,
+      "binding": "e79a4394c5e539db263ecc45ecfafec6e1e5c0f8b661e59e16247719818cca4f",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-wofost-coherent-v14\\RESULT.json"
+    },
+    "O0-full-wofost-coherent-v15": {
+      "status": "RUNNING",
+      "accepted_day": 267,
+      "binding": "e79a4394c5e539db263ecc45ecfafec6e1e5c0f8b661e59e16247719818cca4f",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-wofost-coherent-v15\\RESULT.json"
     }
   },
   "current_scope": {
-    "wofost": "Prospective fixed .001day caller, complete new trajectories from day0 mandatory; original .002day full profile NO-GO. Classic SWWOFOST1 only.",
+    "wofost": "Fixed .001day indexed-source-clock classic SWWOFOST1. Old .002 hydraulic refusal, old .001 repeated-addition clock refusal, old mixed module cache and native time censors remain genuine separate failures. Only exact loaded code/data identity plus complete source/input proof permits inherited scientific trajectory readback; public wrong-build checkpoints still refuse.",
     "tsum": "Fixed IDEV2 .002day caller original full actors; explicit current adapter/source compatibility and late cold/refusal gates remain mandatory.",
     "science": "Manufactured component composition, not authentic whole WOFOST field/WOFOST81/Soil-N/macro heat or chemistry."
   },
-  "next_action": "Finish live full seasons; full independent literal B1.11 donor (prefix201 already PASS), preserve old actual failures, exact source-adapter TSUM compatibility/current cold controls, both platform audits and raw custody, draft PR/review/source/native/RC1 admission and expected-head merge/postmerge."
+  "next_action": "Finish isolated ordinary O0 cold continuation and Linux actor/current retained-data requalification. Complete current TSUM actual-imported-ABI compatibility and focused/late gates, full same-host WOFOST comparison, local raw custody, exact draft PR/review/source/core/RC1 admission and expected-head integration. No release/tag.",
+  "coherent_source_scope_pin": "f57e5f2b152"
 }
