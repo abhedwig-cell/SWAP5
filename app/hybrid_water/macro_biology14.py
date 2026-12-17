@@ -1,6 +1,7 @@
 """Mutable WOFOST/TSUM composition over verified normalized macro water."""
 import argparse,csv,hashlib,json,math,os,re,struct,subprocess,sys,time,zipfile,zlib
 from pathlib import Path
+from datetime import date,timedelta
 from macro_season13 import prepare as prepare_water,HOST as WATER_HOST,bound_source
 from macro_v5_mapping import scalar,crop_table
 from macro_project import ROOT,new_output,check_components,atomic_json,COMPONENTS
@@ -15,13 +16,23 @@ TABLES=['DTSMTB','AMAXTB','TMPFTB','TMNFTB','RFSETB','FRTB','FLTB','FSTB','FOTB'
 
 def prepare(path):
  path=Path(path).absolute();d=json.loads(path.read_bytes())
- if set(d)!={'schema','profile','provenance','water_season','biology_source','root_policy'}or d['schema']!=SCHEMA:raise ValueError('Explicit complete biology schema required')
+ if set(d)!={'schema','profile','provenance','water_season','biology_source','root_policy','first_crop_calendar_extension_days'}or d['schema']!=SCHEMA:raise ValueError('Explicit complete biology schema required')
  if d['profile']not in ('classic-WOFOST-Andelst-DVS-roots','fixed-IDEV2-Andelst-DVS-roots'):raise ValueError('Unsupported biological profile')
  if d['root_policy']!='registered-Andelst-DVS-root-Feddes-no-oxygen':raise ValueError('Explicit bounded rooting policy required')
  if d['provenance']['role']!='manufactured-verification':raise ValueError('Transferred component composition is not authentic field evidence')
  water_path,_=bound_source(path.parent,d['water_season']);water=prepare_water(water_path)
  source,raw=bound_source(path.parent,d['biology_source']);text=raw.decode('cp1252')
  mode=1 if d['profile'].startswith('classic-')else 2
+ extension=d['first_crop_calendar_extension_days']
+ if type(extension)is not int or not 0<=extension<=92:raise ValueError('Explicit bounded verification calendar extension required')
+ if extension:
+  calendar=[list(row)for row in water['calendar']]
+  end=date.fromisoformat(calendar[0][1])+timedelta(days=extension)
+  if len(calendar)>1 and end>=date.fromisoformat(calendar[1][0]):raise ValueError('Overlapping biological occurrence')
+  calendar[0][1]=end.isoformat();raw=water['packets']['project-calendar.bin'];header=raw[:32];bounds=list(struct.unpack('<'+str((len(raw)-36)//8)+'d',raw[32:-4]));bounds[1]+=extension
+  packet=header+struct.pack('<'+str(len(bounds))+'d',*bounds)
+  water['packets']['project-calendar.bin']=packet+struct.pack('<I',zlib.crc32(packet));water['calendar']=calendar
+
  if mode==1 and scalar(text,'SWWOFOST')!=1:raise ValueError('Only existing classic SWWOFOST1 physiology is selected')
  if mode==2 and scalar(text,'IDEV')!=2:raise ValueError('Original IDEV2 parameter source required')
  sources=dict(water['sources']);sources[d['biology_source']['path']]=raw;sources[path.name]=path.read_bytes()

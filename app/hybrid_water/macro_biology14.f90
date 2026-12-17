@@ -2,7 +2,9 @@
 program macro_biology_season14
  use,intrinsic::iso_fortran_env,only:int64,real64
  use,intrinsic::ieee_arithmetic,only:ieee_is_finite
- use macro_biology14_owner
+ use mod_fmr_macro_biology14_application
+ use mod_crop_prescribed_fixed_calendar,only:prescribed_fixed_day_view_t
+ use mod_swap_daily_weather_file_adapter,only:swap_daily_weather_record_t
  use mod_fmr_wofost_accepted_window_lineage
  use mod_fmr_project_sources
  use mod_fmr_macropore_public_input08,only:PUBLIC08_COLUMN_ID

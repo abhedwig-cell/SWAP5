@@ -1,0 +1,19 @@
+{
+  "status": "PRE_NATIVE_PARAMETER_AND_CALENDAR_FINDING_NOT_MODEL_PASS",
+  "native_model_calls": 0,
+  "old_WOFOST_first_occurrence": {
+    "calendar_days": 232,
+    "temperature_only_anthesis_day": 58,
+    "temperature_only_maturity_day": null,
+    "DVS_at_harvest": 1.9204285714285718
+  },
+  "TSUM_first_occurrence": {
+    "temperature_only_anthesis_day": 97,
+    "temperature_only_maturity_day": 186
+  },
+  "decision": "Explicit manufactured WOFOST first-calendar extension41days within retained input coverage; unchanged biological parameters and all physical/numerical limits. Actual full model must independently reach maturity.",
+  "prototype_constructor_failures": [
+    "Initial reader import failed before any compilation or native model call.",
+    "Initial compiler closure refused application-local module outside existing src provider scan, before any compilation or native call. Adapter moved to normal src/adapter provider path."
+  ]
+}

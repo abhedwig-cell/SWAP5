@@ -11,13 +11,18 @@ WOFOST transaction/biomass/leaf-cohort/temperature-history owner and its native
 codec, never a fixed-LAI or prescribed-sink substitute. This is not a WOFOST81,
 Soil-N, macro heat/chemistry or arbitrary crop-profile admission.
 
-Registered Andelst soil/material/weather/rain/drainage and the two prescribed
-calendar occurrences remain the macro context. Biological parameters are explicitly
+Registered Andelst soil/material/weather/rain/drainage remain the macro context over481 source days. Two occurrences remain explicit.
+For classic WOFOST only, first calendar harvest is extended41days to1998-09-30
+within the existing authenticated weather/rain coverage, before any native model
+execution: a temperature-only source preflight gives DVS1.9204 at the old
+232day stop, so that stop cannot prove biological maturity. This is a declared
+manufactured calendar experiment, never a relabelled original field season. Biological parameters are explicitly
 transferred from retained original SWAP reference crop inputs. That composition
 is manufactured verification using authentic components, not a second authentic
 field, historical whole coupled4.3.1 reference, or field-accuracy claim. The
 bounded profile keeps Andelst's existing DVS-root tables, CFTB, Feddes/no-oxygen
-root policy and canopy-capacity coefficient; WOFOST supplies actual living LAI
+root policy and canopy-capacity coefficient; source biological KDIR/KDIF are
+shared with the ET canopy, and WOFOST supplies actual living LAI
 and mutable physiology. This root-profile policy must be explicit in inputs.
 
 Physical coupling: the existing source adapter may consume an explicit validated
