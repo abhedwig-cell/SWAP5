@@ -14,6 +14,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('provider','bundle','case','origin','trajectory','output'):p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--day',type=int,default=366)
+    p.add_argument('--compact',action='store_true')
     a=p.parse_args();a.output.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
@@ -45,6 +46,7 @@ def main():
     try:
         sys.argv=['private_external_transactions10.py',*[v for name in ('provider','bundle','case','origin','trajectory') for v in ('--'+name,str(getattr(a,name)))],
                   '--day',str(a.day),'--output',str(a.output/'actual')]
+        if a.compact:sys.argv+=['--compact']
         original.main()
         assert len(report['requests'])==4
         report['status']='ACTUAL_ANNUAL_PUBLIC_ROLLBACK_RETRY_REPEATED_COLD_PASS'
