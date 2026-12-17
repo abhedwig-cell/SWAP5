@@ -1,6 +1,6 @@
 {
   "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
-  "implementation": "038de95be313e296b4fabfeb79403c96ed329b4d",
+  "implementation": "9923e842e7e5ea72266d8b9e8d962216cb917997",
   "files": {
     "app/hybrid_water/daily_host.py": {
       "old_sha256": "be2068978b53e64f4a89decbbb5895836b4ab755f5c72afd5b6f9d0b1ba4e967",
@@ -47,6 +47,30 @@
           "new_end": 219,
           "new": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1','compact-module-state-v1'),\n",
           "old": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),\n"
+        }
+      ]
+    },
+    ".github/workflows/architecture-crop-heat-seasons11.yml": {
+      "old_sha256": "2890bf4c7a3f8806835477c2b6fa6bcda7ed25b021fe5378c33b30aee7957a7a",
+      "new_sha256": "233c412851b185ec20e53b93054e89a6531ff726b667b1c55f6c88bd2949ec43",
+      "inverse_splices": [
+        {
+          "new_start": 57,
+          "new_end": 61,
+          "new": "      - name: Select unchanged legacy periods by actual source emission\n        id: selection\n        run: |\n          python -B integration/architecture-modularity01/select_compact_regression14.py --provider \"$RUNNER_TEMP/provider\" --opt ${{ matrix.opt }} --output \"$RUNNER_TEMP/annual-selection14\"\n",
+          "old": ""
+        },
+        {
+          "new_start": 62,
+          "new_end": 63,
+          "new": "        if: steps.selection.outputs.full_legacy_seasons != 'false'\n",
+          "old": ""
+        },
+        {
+          "new_start": 72,
+          "new_end": 73,
+          "new": "            ${{ runner.temp }}/annual-selection14\n",
+          "old": ""
         }
       ]
     }

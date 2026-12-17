@@ -158,8 +158,8 @@ def validate(now, read):
     # before the unchanged thirteen-unit owner chain; never waive a prefix.
     inverse14=json.loads(read(PREFIX+'COMPACT_RUNTIME_INVERSE14.json'))
     assert inverse14['base']=='2dfc7795026ed71a220659a8d79c18513eedaf1d'
-    assert inverse14['implementation']=='038de95be313e296b4fabfeb79403c96ed329b4d'
-    assert set(inverse14['files'])=={'app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py'}
+    assert inverse14['implementation']=='9923e842e7e5ea72266d8b9e8d962216cb917997'
+    assert set(inverse14['files'])=={'.github/workflows/architecture-crop-heat-seasons11.yml','app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py'}
     assert set(inverse14['new_files'])=={'app/hybrid_water/compact_module_state14.py',PREFIX+'compact_rss14.c'}
     compact14=tree(inverse14['implementation']);parent14=tree(inverse14['base'])
     now=dict(now);restored14={}
