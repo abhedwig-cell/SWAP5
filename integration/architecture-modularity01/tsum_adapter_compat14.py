@@ -2,7 +2,7 @@
 import hashlib,json,struct,subprocess
 from pathlib import Path
 from prior_actor14 import verify_prior,PIN
-R=Path(__file__).resolve().parents[2];CURRENT='795874c548cd403d47fb2a11bc7a88c8fac624ff';H=lambda b:hashlib.sha256(b).hexdigest()
+R=Path(__file__).resolve().parents[2];CURRENT='fc6317e6df6249f2616dda726e1fc5bd5be1002d';H=lambda b:hashlib.sha256(b).hexdigest()
 
 def verify_compat(previous,current,previous_prefix,current_prefix,run,audit):
  from macro_biology14 import verify_bundle
@@ -16,14 +16,40 @@ def verify_compat(previous,current,previous_prefix,current_prefix,run,audit):
  source='app/hybrid_water/macro_biology14.f90'
  def body(ref,path):return subprocess.check_output(['git','show',ref+':'+path],cwd=R).decode().replace('\r\n','\n')
  prior=body(PIN,source);present=body(CURRENT,source);edits=[
- (' real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14\n',' real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14\n real(real64)::caller_step14\n'),
+ (' real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14\n',' real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14\n real(real64)::caller_step14\n real(real64)::source_anchor14\n integer(int64)::source_tick14\n'),
  (' call get_command_argument(6,biology_input);call get_command_argument(7,diagnostic)\n',' call get_command_argument(6,biology_input);call get_command_argument(7,diagnostic)\n call get_command_argument(8,word);read(word,*,iostat=s)caller_step14\n call require(s==0.and.ieee_is_finite(caller_step14),\'explicit fixed caller step\')\n call require(caller_step14>=config%tiles(1)%parameters%min_step_duration.and. &\n  caller_step14<=material%values(3),\'caller step within unchanged material and kernel limits\')\n'),
- (' ins=0d0;outs=0d0;start=t0;dt=material%values(3)\n',' ins=0d0;outs=0d0;start=t0;dt=caller_step14\n')]
+ (' ins=0d0;outs=0d0;start=t0;dt=material%values(3)\n',' ins=0d0;outs=0d0;start=t0;dt=caller_step14\n'),
+ (' call report_forcing13()\n limit=',' call report_forcing13()\n source_anchor14=t0;source_tick14=0_int64\n limit='),
+ ('   call report_forcing13()\n  endif\n  next_time=min(target,until,t0+dt)\n','   call report_forcing13()\n   source_anchor14=t0;source_tick14=0_int64\n  endif\n  if(biology%mode==1)then\n   ! An indexed grid limits clock error independently of the number of steps.\n   ! Repeated addition left a 5.8e-12 day fragment before an authentic rain\n   ! boundary at day304.642. Keep the existing snap and all kernel gates.\n   source_tick14=source_tick14+1_int64\n   next_time=min(target,until,source_anchor14+real(source_tick14,real64)*dt)\n  else\n   ! Preserve the complete qualified TSUM caller sequence literally.\n   next_time=min(target,until,t0+dt)\n  endif\n'),
+ ('  if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)\n','  if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)\n  call require(next_time>t0,\'positive planned source interval\')\n')]
  recovered=prior
  for before,after in edits:assert recovered.count(before)==1;recovered=recovered.replace(before,after)
  assert recovered==present,'Any unreviewed physical driver change refuses compatibility'
  assert (R/source).read_text().replace('\r\n','\n')==present
- assert old['build']['optimization']==new['build']['optimization']and old['build']['flags']==new['build']['flags']
+ assert old['build']['optimization']==new['build']['optimization']and old['build']['compiler_sha256']==new['build']['compiler_sha256']
+ def physical_flags(build,bundle):
+  allowed={Path(bundle,'native-build').resolve(),*[Path(r['object']).parent.resolve()for r in build['compile']],*[Path(p).parent.resolve()for p in build['reused_module_images']]}
+  for flag in build['flags']:
+   if flag.startswith(('-I','-J')):assert Path(flag[2:]).resolve()in allowed,flag
+  return[f for f in build['flags']if not f.startswith(('-I','-J'))]
+ assert physical_flags(old['build'],previous)==physical_flags(new['build'],current)
+ def modules(build):
+  recorded={}
+  for path,digest in build['reused_module_images'].items():
+   assert H(Path(path).read_bytes())==digest
+   recorded[str(Path(path).resolve())]=digest
+  # Resolve the actual main compiler's first-hit module search order. Earlier
+  # completed cache roots can retain an obsolete private module image; merely
+  # flattening all cache basenames falsely reports an effective ABI conflict.
+  main=next(r for r in build['compile']if r['source']==source);argv=main['command']['argv'];result={}
+  for flag in argv:
+   if not flag.startswith('-I')or len(flag)==2:continue
+   for path in sorted(Path(flag[2:]).glob('*.mod')):
+    name=path.name.lower()
+    if name not in result:
+     digest=H(path.read_bytes());assert str(path.resolve())in recorded and recorded[str(path.resolve())]==digest,('Unbound selected module image',path);result[name]=digest
+  return result
+ assert modules(old['build'])==modules(new['build'])
  before={r['source']:r for r in old['build']['compile']};after={r['source']:r for r in new['build']['compile']};assert set(before)==set(after)
  for path in before:
   if path!=source:assert before[path]['source_sha256']==after[path]['source_sha256']and before[path]['object_sha256']==after[path]['object_sha256'],path
