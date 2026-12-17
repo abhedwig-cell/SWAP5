@@ -31,9 +31,12 @@ def inspect_roots(text,day,expected):
   if not expected['crop']:assert v[2:]==[0.]*4
  return dict(source_windows=len(forcing),accepted_root_receipts=len(roots),actual_root_cm=math.fsum(v[2]for v in roots),maximum_CDF_difference=max(differences,default=0.))
 
-def audit(bundle,prefix,run,complete=True,original_tsum=False):
+def audit(bundle,prefix,run,complete=True,original_tsum=False,coherent_equivalent=None):
  authority=None
- if original_tsum:
+ if coherent_equivalent:
+  from coherent_actor14 import verify_equivalent
+  meta,authority=verify_equivalent(bundle,coherent_equivalent);prepared=prepare(bundle/'source'/meta['manifest_name']);params=prepared['biology_parameters'];doc=prepared['document14']
+ elif original_tsum:
   from prior_actor14 import verify_prior
   meta,authority=verify_prior(bundle);doc=json.loads((bundle/'source'/meta['manifest_name']).read_bytes());params=list(struct.unpack_from('<29d',(bundle/'input/native-input/biology14.bin').read_bytes(),32))
  else:meta,_=verify_bundle(bundle);prepared=prepare(bundle/'source'/meta['manifest_name']);params=prepared['biology_parameters'];doc=prepared['document14']
@@ -51,7 +54,8 @@ def audit(bundle,prefix,run,complete=True,original_tsum=False):
  thermal=list(zip(*[iter(crop_table(croptext,'DTSMTB'))]*2))if mode==1 else None
  tables={ci:packet((native/('crop-'+str(ci)+'.bin')).read_bytes())for ci in(1,2)};max_daily=max_period=0.;ins=[];outs=[];previous_soil=previous_crop=None;initial_stock=None;events=[];daily=[];routes=[];rootknots=[]
  for day,row in enumerate(rows,1):
-  folder=(prefix if day<=2 else run)/f'day-{day:04d}';soil0=(folder/'native.bin-initial.bin').read_bytes();soil1=(folder/'native.bin').read_bytes();crop0=(folder/'native.bin-crop-initial.bin').read_bytes();crop1=(folder/'native.bin-crop.bin').read_bytes()
+  from trajectory14 import folder as actual_folder
+  folder=actual_folder(prefix,run,day);soil0=(folder/'native.bin-initial.bin').read_bytes();soil1=(folder/'native.bin').read_bytes();crop0=(folder/'native.bin-crop-initial.bin').read_bytes();crop1=(folder/'native.bin-crop.bin').read_bytes()
   if previous_soil is not None:assert soil0==previous_soil and crop0==previous_crop
   previous_soil=soil1;previous_crop=crop1;a=read_biology(crop0,meta,day-1);b=read_biology(crop1,meta,day,row['biology']);s0=read_native(soil0,mat);s1=read_native(soil1,mat)
   assert s0['clock']==day-1 and s1['clock']==day and H(soil1)==row['native_sha256']and H(crop0)==row['biology_initial_sha256']and H(crop1)==row['biology_sha256'];assert s0['stocks_cm']==row['stocks_start_cm']and s1['stocks_cm']==row['stocks_end_cm'];check_components(row['components_cm'],s0['stocks_cm'],s1['stocks_cm'],row['maximum_child_component_residual_cm'])
@@ -83,8 +87,8 @@ def audit(bundle,prefix,run,complete=True,original_tsum=False):
  return dict(status='ACTUAL_FULL_JOINT_NATIVE_WEATHER_PHENOLOGY_ROOT_MASS_AUDIT_PASS'if complete else'ACTUAL_PREFIX_READBACK_PASS',original_actor_authority=authority,days=len(rows),phenology_events=events,source_knots=rootknots,daily=daily,maximum_daily_mass_cm=max_daily,maximum_original_initial_mass_cm=max_period,maximum_native_seconds=max(routes),model_calls=0,compiler_calls=0,second_occurrence_final_state=rows[-1]['biology'],scope='Independent TSUM/DVS, root-density and full water/native continuity; unchanged classic biomass component authority remains separately required, not an independent full crop donor result.')
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-only',action='store_true');p.add_argument('--original-tsum',action='store_true');a=p.parse_args()
- try:j=audit(a.bundle,a.prefix,a.run,not a.prefix_only,a.original_tsum)
+ p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-only',action='store_true');p.add_argument('--original-tsum',action='store_true');p.add_argument('--coherent-equivalent',type=Path);a=p.parse_args()
+ try:j=audit(a.bundle,a.prefix,a.run,not a.prefix_only,a.original_tsum,a.coherent_equivalent)
  except Exception as e:j=dict(status='ACTUAL_AUDIT_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());a.output.write_text(json.dumps(j,indent=2)+'\n');raise
  a.output.write_text(json.dumps(j,indent=2)+'\n');print(j['status'])
 if __name__=='__main__':main()

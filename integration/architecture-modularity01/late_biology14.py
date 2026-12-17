@@ -6,7 +6,7 @@ from macro_biology14 import verify_bundle,joint_checkpoint
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--original-tsum-bundle',type=Path);p.add_argument('--original-tsum-audit',type=Path);p.add_argument('--current-prefix',type=Path);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
+ p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--original-tsum-bundle',type=Path);p.add_argument('--original-tsum-audit',type=Path);p.add_argument('--current-prefix',type=Path);p.add_argument('--equivalent-clock-bundle',type=Path);p.add_argument('--original-clock-audit',type=Path);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
  with zipfile.ZipFile(a.run/'latest-accepted.zip')as z:base=json.loads(z.read('record.json'));assert base['rows']==rows
  selected={57,58,96,97,185,186,231,232,246,273,274,364,365,366,427,480};control_days={57,96,185,366,427};phenology=[]
  for day,(before,after)in enumerate(zip(rows,rows[1:]),2):
@@ -30,7 +30,9 @@ def main():
    for point in(group[0],group[len(group)//2],group[-1]):selected.update(d for d in(point['day']-1,point['day'])if 0<d<481)
  j=dict(status='RUNNING',events=[],selection='Deterministic actual anthesis/maturity and first/middle/last source crossings, plus fixed harvest/bare/rotation contexts; no favorable refusal outcome used for selection.',phenology=phenology,source_crossings=crossings,selected_days=sorted(selected))
  def save():(a.output/'LATE14.json').write_text(json.dumps(j,indent=2)+'\n')
- def folder(day):return(a.prefix if day<=2 else a.run)/f'day-{day:04d}'
+ def folder(day):
+  from trajectory14 import folder as actual_folder
+  return actual_folder(a.prefix,a.run,day)
  def run(label,start,origin,diagnostic=''):
   out=a.output/label;argv=[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--macro-biology',mode,'--build-bundle',a.bundle,'--restart',origin,'--days',str(start+1),'--output',out]
   if diagnostic:argv+=['--diagnostic',diagnostic]
@@ -39,7 +41,15 @@ def main():
   event=dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,seconds=time.monotonic()-tick);j['events'].append(event);save();return out,event
  save()
  try:
-  if a.original_tsum_bundle:
+  if a.equivalent_clock_bundle:
+   from coherent_actor14 import verify_equivalent
+   old,proof=verify_equivalent(a.equivalent_clock_bundle,a.bundle);assert mode=='wofost'and a.current_prefix and a.original_clock_audit and base['binding']==old['binding']
+   audited=json.loads(a.original_clock_audit.read_bytes());assert audited['status']=='ACTUAL_FULL_JOINT_NATIVE_WEATHER_PHENOLOGY_ROOT_MASS_AUDIT_PASS'and audited['days']==481 and audited['original_actor_authority']['original_actor']['actual_binding']==old['binding']
+   assert(a.prefix/'daily.jsonl').read_bytes()==(a.current_prefix/'daily.jsonl').read_bytes()
+   for day in(1,2):
+    for name in('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):assert(a.prefix/f'day-{day:04d}'/name).read_bytes()==(a.current_prefix/f'day-{day:04d}'/name).read_bytes()
+   j['explicit_exact_execution_image_test_bridge']=proof
+  elif a.original_tsum_bundle:
    from tsum_adapter_compat14 import verify_compat
    assert a.original_tsum_audit and a.current_prefix
    j['explicit_source_compatibility']=verify_compat(a.original_tsum_bundle,a.bundle,a.prefix,a.current_prefix,a.run,a.original_tsum_audit)
