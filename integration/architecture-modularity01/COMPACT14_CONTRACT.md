@@ -44,3 +44,34 @@ Affected invariants: 1,3,4,5,6,7,8,9,13,16,20,21,22,23,24,25,26,27,28,29,30.
 Important changes require an explicit dependency surface and owning qualification
 before expected-head canonical integration and exact postimage/preservation.
 Continue to the next structural problem after a qualified integration.
+
+## First implemented ownership boundary
+
+The original thermal process remains a serialized legacy worker behind the
+existing private-owner and transaction adapters. Its compact column record owns
+active-node Tsoil, accepted HeaCap/HeaCon, the three interpolation cursors and
+separate top/bottom temperature diagnostics. HeaCon is historical memory: the
+snow boundary reads the preceding accepted coefficient before updating it.
+The 22 parameter fields belong to an immutable worker catalog, addressed by an
+explicit positive ID; an ID collision with different parameters is refused.
+The twelve numerical intermediates belong to worker scratch. All other nine
+owners retain the complete conservative image. This is not yet a full compact
+SWAP column or a complete minimality proof for all429 fields.
+
+INITIALIZE uses original task1 and binds parameter identity. PREPARE checks the
+borrowed immutable mode, geometry, saturated water content and layer mapping and
+reconstructs the worker allocation. TRIAL executes the unchanged original
+routine; VALIDATE and COMMIT remain with the existing transaction engine and
+water accounting. ROLLBACK restores the accepted private-owner context.
+CHECKPOINT/RESTORE stages typed values and parameters, validates every owner and
+the borrowed context before applying any owner, and never serializes addresses
+or descriptors. The full S5PVT010 compatibility codec remains unchanged;
+S5PVT014 is the optional compact codec. The additional codec is transitional
+compatibility cost, not a reduction in codec count.
+
+Measured2944 bytes include the thermal column record and its three active-node
+allocations. Reference1320048 is the full thermal record layout excluding its
+heap payload. The320920 numerical scratch payload excludes transaction snapshot
+copies, allocator overhead and other modules.100000 thermal records were actually
+allocated; a100000 whole-model population and cumulative allocator calls were
+not measured. No thread-safety claim is made.
