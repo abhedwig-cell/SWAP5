@@ -112,7 +112,7 @@ use,intrinsic::ieee_arithmetic,only:ieee_is_finite
 type(hps_parameters14_t),intent(in)::p
 ok=.false.
 if(p%nodes<1.or.p%nodes>macp)return
-if(p%legacy_solution_mode/=0.and.p%legacy_solution_mode/=1)return
+if(p%legacy_solution_mode/=1.and.p%legacy_solution_mode/=2)return
 if(.not.allocated(p%bound_z))return
 if(.not.allocated(p%bound_dz))return
 if(.not.allocated(p%bound_distance))return
@@ -219,7 +219,7 @@ logical,intent(out)::ok
 integer::ios
 ok=.false.
 if(hps_nodes14<1.or.hps_nodes14>macp)return
-if(hps_mode14==0)then
+if(hps_mode14==2)then
  if(allocated(hps_devries_fair))then
   if(size(hps_devries_fair)/=hps_nodes14.or.lbound(hps_devries_fair,1)/=1)deallocate(hps_devries_fair)
  endif
