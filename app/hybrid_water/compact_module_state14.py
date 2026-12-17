@@ -50,7 +50,9 @@ def render(fields,types):
   type(hps_diagnostics14_t)::diagnostics
  end type
  type::hps_parameters14_t
-  integer::nodes=0
+  integer::nodes=0,legacy_solution_mode=0
+  real(8),allocatable::bound_z(:),bound_dz(:),bound_distance(:),bound_theta_sat(:)
+  integer,allocatable::bound_layer(:)
 '''+ '\n'.join('  '+x for x in pdecl)+'''
  end type
  type::hps_parameter_slot14_t
@@ -110,6 +112,15 @@ use,intrinsic::ieee_arithmetic,only:ieee_is_finite
 type(hps_parameters14_t),intent(in)::p
 ok=.false.
 if(p%nodes<1.or.p%nodes>macp)return
+if(p%legacy_solution_mode/=0.and.p%legacy_solution_mode/=1)return
+if(.not.allocated(p%bound_z))return
+if(.not.allocated(p%bound_dz))return
+if(.not.allocated(p%bound_distance))return
+if(.not.allocated(p%bound_theta_sat))return
+if(.not.allocated(p%bound_layer))return
+if(size(p%bound_z)/=p%nodes.or.size(p%bound_dz)/=p%nodes.or.size(p%bound_distance)/=p%nodes)return
+if(size(p%bound_theta_sat)/=p%nodes.or.size(p%bound_layer)/=p%nodes)return
+if(.not.all(ieee_is_finite([p%bound_z,p%bound_dz,p%bound_distance,p%bound_theta_sat])))return
 '''+ '\n'.join(valid)+'''
 ok=.true.
 end function
@@ -117,6 +128,11 @@ subroutine hps_get_parameters14(p,ok)
 type(hps_parameters14_t),intent(out)::p
 logical,intent(out)::ok
 ok=.false.;p%nodes=hps_nodes14
+if(p%nodes<1.or.p%nodes>macp)return
+p%legacy_solution_mode=hps_mode14
+p%bound_z=hps_z14(:p%nodes);p%bound_dz=hps_dz14(:p%nodes)
+p%bound_distance=hps_distance14(:p%nodes);p%bound_theta_sat=hps_theta_sat14(:p%nodes)
+p%bound_layer=hps_layer14(:p%nodes)
 '''+ '\n'.join(get)+'''
 ok=hps_parameters_valid14(p)
 end subroutine
@@ -127,9 +143,12 @@ end subroutine
 logical function hps_parameters_equal14(a,b)result(ok)
 type(hps_parameters14_t),intent(in)::a,b
 ok=.false.
-if(a%nodes/=b%nodes)return
+if(a%nodes/=b%nodes.or.a%legacy_solution_mode/=b%legacy_solution_mode)return
 if(.not.hps_parameters_valid14(a))return
 if(.not.hps_parameters_valid14(b))return
+if(any(a%bound_z/=b%bound_z).or.any(a%bound_dz/=b%bound_dz))return
+if(any(a%bound_distance/=b%bound_distance).or.any(a%bound_theta_sat/=b%bound_theta_sat))return
+if(any(a%bound_layer/=b%bound_layer))return
 '''+ '\n'.join(equal)+'''
 ok=.true.
 end function
@@ -185,6 +204,33 @@ image%memory%ipos_qtop=ipos_qtop;image%memory%ipos_tetop=ipos_tetop;image%memory
 image%diagnostics%tetop=tetop;image%diagnostics%tebot=tebot
 ok=hps_column_valid14(image)
 end subroutine
+logical function hps_outer_parameters_match14(p)result(ok)
+type(hps_parameters14_t),intent(in)::p
+ok=.false.
+if(.not.hps_parameters_valid14(p))return
+if(p%nodes/=hps_nodes14.or.p%legacy_solution_mode/=hps_mode14)return
+if(any(p%bound_z/=hps_z14(:p%nodes)).or.any(p%bound_dz/=hps_dz14(:p%nodes)))return
+if(any(p%bound_distance/=hps_distance14(:p%nodes)))return
+if(any(p%bound_theta_sat/=hps_theta_sat14(:p%nodes)).or.any(p%bound_layer/=hps_layer14(:p%nodes)))return
+ok=.true.
+end function
+subroutine hps_prepare_workspace14(ok)
+logical,intent(out)::ok
+integer::ios
+ok=.false.
+if(hps_nodes14<1.or.hps_nodes14>macp)return
+if(hps_mode14==0)then
+ if(allocated(hps_devries_fair))then
+  if(size(hps_devries_fair)/=hps_nodes14.or.lbound(hps_devries_fair,1)/=1)deallocate(hps_devries_fair)
+ endif
+ if(.not.allocated(hps_devries_fair))then
+  allocate(hps_devries_fair(hps_nodes14),stat=ios)
+  if(ios/=0)return
+  hps_devries_fair=0d0
+ endif
+endif
+ok=.true.
+end subroutine
 subroutine hps_restore_column14(image,ok)
 type(hps_column_state14_t),intent(in)::image
 logical,intent(out)::ok
@@ -193,7 +239,9 @@ ok=.false.
 if(.not.hps_column_valid14(image))return
 idx=hps_bank_index14(image%parameter_set_id)
 if(idx==0)return
-if(hps_parameter_bank14(idx)%values%nodes/=hps_nodes14)return
+if(.not.hps_outer_parameters_match14(hps_parameter_bank14(idx)%values))return
+call hps_prepare_workspace14(ok)
+if(.not.ok)return
 call hps_put_parameters14(hps_parameter_bank14(idx)%values)
 tsoil=0d0;heacap=0d0;heacon=0d0
 tsoil(1:hps_nodes14)=image%physical%tsoil
@@ -225,6 +273,7 @@ call hps_capture_column14(image,ok)
 if(.not.ok)error stop 'Compact thermal write refused'
 p=hps_parameter_bank14(hps_bank_index14(image%parameter_set_id))%values
 write(unit)image%parameter_set_id,p%nodes
+write(unit)p%legacy_solution_mode,p%bound_z,p%bound_dz,p%bound_distance,p%bound_theta_sat,p%bound_layer
 '''+ '\n'.join(writes)+'''
 write(unit)image%physical%tsoil,image%memory%heacap,image%memory%heacon
 write(unit)image%memory%ipos_qtop,image%memory%ipos_tetop,image%memory%ipos_tebot
@@ -240,6 +289,11 @@ ok=.false.;hps_has_pending14=.false.
 read(unit,iostat=ios)image%parameter_set_id,p%nodes
 if(ios/=0)return
 if(p%nodes<1.or.p%nodes>macp)return
+allocate(p%bound_z(p%nodes),p%bound_dz(p%nodes),p%bound_distance(p%nodes), &
+ p%bound_theta_sat(p%nodes),p%bound_layer(p%nodes),stat=ios)
+if(ios/=0)return
+read(unit,iostat=ios)p%legacy_solution_mode,p%bound_z,p%bound_dz,p%bound_distance,p%bound_theta_sat,p%bound_layer
+if(ios/=0)return
 '''+ '\n'.join(reads)+'''
 if(.not.hps_parameters_valid14(p))return
 allocate(image%physical%tsoil(p%nodes),image%memory%heacap(p%nodes),image%memory%heacon(p%nodes),stat=ios)
@@ -259,7 +313,7 @@ ok=.false.
 if(.not.hps_has_pending14)return
 if(.not.hps_column_valid14(hps_pending14))return
 if(.not.hps_parameters_valid14(hps_parameter_pending14))return
-if(hps_parameter_pending14%nodes/=hps_nodes14)return
+if(.not.hps_outer_parameters_match14(hps_parameter_pending14))return
 idx=hps_bank_index14(hps_pending14%parameter_set_id)
 if(idx>0)then
  if(.not.hps_parameters_equal14(hps_parameter_pending14,hps_parameter_bank14(idx)%values))return
@@ -295,6 +349,10 @@ do i=1,size(hps_parameter_bank14)
  n=n+int(storage_size(hps_parameter_bank14(i)),8)/8_8
  n=n+8_8*(size(hps_parameter_bank14(i)%values%tembottab)+ &
   size(hps_parameter_bank14(i)%values%temtoptab)+size(hps_parameter_bank14(i)%values%tgtoptab))
+ n=n+8_8*(size(hps_parameter_bank14(i)%values%bound_z)+size(hps_parameter_bank14(i)%values%bound_dz)+ &
+  size(hps_parameter_bank14(i)%values%bound_distance)+size(hps_parameter_bank14(i)%values%bound_theta_sat))
+ n=n+int(storage_size(hps_parameter_bank14(i)%values%bound_layer),8)/8_8* &
+  size(hps_parameter_bank14(i)%values%bound_layer)
 enddo
 end function
 subroutine hps_poison_workspace14()
@@ -304,11 +362,11 @@ poison=ieee_value(0d0,ieee_quiet_nan)
 '''+ '\n'.join((f'if(allocated({n})){n}=poison'if byname[n]['allocatable']else f'{n}=poison')for n in WORK)+'''
 end subroutine
 '''
- return header,body,dict(physical=list(PHYSICAL),process_memory=list(MEMORY),diagnostics=list(DIAGNOSTICS),worker_workspace=list(WORK),immutable_parameters=[f['name']for f in parameters],parameter_table_projection=TABLES,other_owners='Full conservative reference image retained; no minimality claim')
+ return header,body,dict(physical=list(PHYSICAL),process_memory=list(MEMORY),diagnostics=list(DIAGNOSTICS),worker_workspace=list(WORK),immutable_parameters=[f['name']for f in parameters],parameter_table_projection=TABLES,context_dependencies=['legacy SWCALT mode','node depths/thicknesses/distances','saturated water content','node-to-layer mapping'],schema_revision=2,other_owners='Full conservative reference image retained; no minimality claim')
 
 def apply_build(output,inventory):
  output=Path(output);result=copy.deepcopy(inventory);row=next(r for r in result['owners']if r['module']=='MOD_SoilTemperature');path=output/'temperature.f90';source=path.read_text(encoding='cp1252');types=original_types(source);oldheader,oldbody=codec(row['fields'],row['module'],types);header,body,roles=render(row['fields'],types)
  assert source.count(oldheader)==source.count(oldbody)==1
- source=source.replace('   use MOD_arrays, only: macp, maho, mabbc','   use MOD_arrays, only: macp, maho, mabbc\n   use MOD_grid,only:hps_nodes14=>numnod',1).replace(oldheader,header).replace(oldbody,body);path.write_text(source,encoding='cp1252');row.update(compact_roles=roles,generated_source_sha256=H(path.read_bytes()))
+ source=source.replace('   use MOD_arrays, only: macp, maho, mabbc','   use MOD_arrays, only: macp, maho, mabbc\n   use MOD_grid,only:hps_nodes14=>numnod,hps_z14=>z,hps_dz14=>dz, &\n    hps_distance14=>disnod,hps_layer14=>layer\n   use variables,only:hps_theta_sat14=>thetas\n   use MOD_swap_base,only:hps_mode14=>swcalt',1).replace(oldheader,header).replace(oldbody,body);path.write_text(source,encoding='cp1252');row.update(compact_roles=roles,generated_source_sha256=H(path.read_bytes()))
  schema=H(json.dumps(dict(original_schema=inventory['schema'],roles=roles),sort_keys=True).encode());coordinator=output/'private_process_state10.f90';text=coordinator.read_text();assert text.count(inventory['schema'])==2;text=text.replace(inventory['schema'],schema).replace('S5PVT010','S5PVT014');text=text.replace('implicit none\nprivate','use MOD_SoilTemperature,only:hps_pending_ready14\nimplicit none\nprivate',1);anchor="if(.not.staged)error stop 'Private process restore has no complete staged image'";assert text.count(anchor)==1;text=text.replace(anchor,anchor+"\nif(.not.hps_pending_ready14())error stop 'Invalid staged compact thermal state before any owner apply'");coordinator.write_text(text)
  result.update(policy=POLICY,schema=schema,full_reference_schema=inventory['schema'],compact_generator_sha256=H(Path(__file__).read_bytes()),qualified=False);(output/'PRIVATE_PROCESS_INVENTORY10.json').write_text(json.dumps(result,indent=2)+'\n');return result

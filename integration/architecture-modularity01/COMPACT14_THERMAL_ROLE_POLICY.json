@@ -58,9 +58,14 @@
       "temtoptab": "ntemtoptab",
       "tgtoptab": "ntgtoptab"
     },
+    "context_dependencies": [
+      "legacy SWCALT mode",
+      "node depths/thicknesses/distances",
+      "saturated water content",
+      "node-to-layer mapping"
+    ],
+    "schema_revision": 2,
     "other_owners": "Full conservative reference image retained; no minimality claim"
   },
-  "retained_previous_conductivity": "Original snow surface uses previous accepted heacon(1) before next DeVries; retained as memory. Existing donor_sources.py thermal_history owns the same requirement.",
-  "worker_only_arrays": "Thomas coefficients/output and old-temperature/mean-water buffers are assigned by the unchanged numerical step before physical use; native poison/continuation proof remains required.",
-  "remaining_owner_policy": "All387 fields retained conservatively; no complete minimality claim."
+  "context_gap": "Actual v2 probe accepted changed dz(1); v3 rejects mismatched borrowed immutable geometry, theta_sat, layer mapping and solution mode before touching any module state. Numeric scratch allocation is reconstructed per worker."
 }
