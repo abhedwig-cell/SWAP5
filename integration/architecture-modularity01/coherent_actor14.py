@@ -12,6 +12,8 @@ PINS={'28380cbdfbeed20431f4e87c23b0a4c07c2c4c40','e4425926f3deb5a2a555b76b5c3ee1
 
 def authenticate(bundle):
  bundle=Path(bundle);m=json.loads((bundle/'APPLICATION.json').read_bytes());pin=m['host_source_head'];assert pin in PINS
+ from verify_scope import require_commit
+ require_commit(pin)
  assert m['schema']=='macro-v5-biology-season/1'and m['project']['mode']==1 and m['project']['maximum_caller_interval_days']==.001 and m['project']['complete_days']==481 and m['native_limit_seconds']==20
  assert m['project']['calendar']==[['1998-01-01','1998-09-30','wintcer1','1'],['1999-01-01','1999-04-26','wintcer2','1']]
  for name,digest in m['sources'].items():assert H((bundle/'source'/name).read_bytes())==digest

@@ -3,6 +3,8 @@ import hashlib,json,subprocess
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];PIN='6cf789861deaacd1faee520187e839a3d921afc0';H=lambda b:hashlib.sha256(b).hexdigest()
 def verify_prior(bundle):
+ from verify_scope import require_commit
+ require_commit(PIN)
  bundle=Path(bundle);m=json.loads((bundle/'APPLICATION.json').read_bytes());assert m['schema']=='macro-v5-biology-season/1'and m['project']['mode']==2 and m['project']['profile']=='fixed-IDEV2-Andelst-DVS-roots'and m['project']['complete_days']==481 and m['native_limit_seconds']==20
  assert m['project']['calendar']==[['1998-01-01','1998-08-20','wintcer1','1'],['1999-01-01','1999-04-26','wintcer2','1']]
  for name,digest in m['sources'].items():assert H((bundle/'source'/name).read_bytes())==digest

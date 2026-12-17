@@ -13,7 +13,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: arch-mod14-readback-${{ github.ref }}-${{ inputs.opt || 'O2' }}
+  group: arch-mod14-readback-${{ github.ref }}-${{ inputs.receipt }}-${{ inputs.opt || 'O2' }}
   cancel-in-progress: false
 jobs:
   coherent-retained-season:
