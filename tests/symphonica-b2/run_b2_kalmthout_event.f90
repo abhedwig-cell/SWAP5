@@ -33,7 +33,7 @@ program run_b2_kalmthout_event
  real(real64)::thickness,hyd(9),texture(4),rain,elapsed,endpoint,dt,tstart,tend,lai,cover,kdir,rsc,canopycap
  real(real64)::spev,saev,initial_water,storage,ledger,rain_t,interval_le_over_rn_j,accepted_et
  integer::unit,forcing_unit,out,profile_out,status,nlayers,ncells,layer,i,k,ix,nroot,nstate,nrecords,rec,hour,part,nhours
- integer::hydro_status,water_status,heat_status,surface_status,atm_out
+ integer::hydro_status,water_status,heat_status,surface_status,atm_out,unsupported_mask
  integer(int64)::case_id
  character(len=256)::stem
  logical::ok
@@ -49,10 +49,12 @@ program run_b2_kalmthout_event
    stem="kalmthout"
  end if
  call get_command_argument(6,arg)
- if(len_trim(arg)>0.and.trim(arg)/='finite-depth'.and.trim(arg)/='finite-depth-gustiness')error stop 'unknown atmosphere mode'
- f%surface%finite_depth_exchange=trim(arg)=='finite-depth'.or.trim(arg)=='finite-depth-gustiness'
- f%surface%convective_gustiness=trim(arg)=='finite-depth-gustiness'
- if(f%surface%convective_gustiness)print *, 'EXPERIMENTAL convective gustiness beta=1; unstable search domain -100<zeta<1'
+ if(len_trim(arg)>0.and.trim(arg)/='finite-depth'.and.trim(arg)/='finite-depth-gustiness'.and.trim(arg)/='finite-depth-full-stability')error stop 'unknown atmosphere mode'
+ f%surface%finite_depth_exchange=trim(arg)=='finite-depth'.or.trim(arg)=='finite-depth-gustiness'.or.trim(arg)=='finite-depth-full-stability'
+ f%surface%convective_gustiness=trim(arg)=='finite-depth-gustiness'.or.trim(arg)=='finite-depth-full-stability'
+ f%surface%extended_stable_bh=trim(arg)=='finite-depth-full-stability'
+ if(f%surface%extended_stable_bh)print *, 'EXPERIMENTAL stable BH range 0 <= zeta < 10'
+ if(f%surface%convective_gustiness)print *, 'EXPERIMENTAL convective gustiness beta=1; unstable search domain -100<zeta; stable range as configured'
  if(f%surface%finite_depth_exchange)print *, 'EXPERIMENTAL finite-depth local K-profile; no nonlocal transport'
  if(rain_t<=0.or.rain_t>65)error stop 'invalid rain temperature scenario'
  if(trim(stem)=='kalmthout')then
@@ -165,9 +167,9 @@ program run_b2_kalmthout_event
      if(part==4)endpoint=tend
      call executor%advance_interval(p,committed,f,config,elapsed,endpoint,result,candidate,kd)
      if(.not.result%completed.or..not.result%mass%complete)then
-       call model%last_trial_status(hydro_status,water_status,heat_status,surface_status)
+       call model%last_trial_status(hydro_status,water_status,heat_status,surface_status,unsupported_mask)
        print *, 'INCOMPLETE_NO_FILL',rec,part,' kernel/hydro/water/heat/surface',result%status,hydro_status,water_status,heat_status,surface_status, &
-         'solver/temporal/mass rejects',kd%solver_rejections,kd%temporal_rejections,kd%mass_rejections
+         'unsupported_mask',unsupported_mask,'solver/temporal/mass rejects',kd%solver_rejections,kd%temporal_rejections,kd%mass_rejections
        close(out);close(profile_out);close(atm_out);stop 2
      end if
      call executor%commit_candidate(committed,candidate,kd,ok)

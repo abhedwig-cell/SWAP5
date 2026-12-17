@@ -81,7 +81,7 @@ module mod_fmr_b2_kernel_application
    type(b2_kernel_parameters_t)::parameters
    type(b2_kernel_forcing_t)::forcing
    logical::configured=.false.,forcing_ready=.false.
-   integer::last_hydro_status=-1,last_water_status=-1,last_heat_status=-1,last_surface_status=-1
+   integer::last_hydro_status=-1,last_water_status=-1,last_heat_status=-1,last_surface_status=-1,last_unsupported_mask=0
    type(reference_richards_legacy_solver_t)::solver
    type(reference_richards_legacy_workspace_t)::water_workspace
    type(soil_temperature_workspace_t)::heat_workspace
@@ -224,7 +224,7 @@ contains
    integer(int64)::local_revision
    logical::ok
    outcome=trial_outcome_t()
-   self%last_hydro_status=-1;self%last_water_status=-1;self%last_heat_status=-1;self%last_surface_status=-1
+   self%last_hydro_status=-1;self%last_water_status=-1;self%last_heat_status=-1;self%last_surface_status=-1;self%last_unsupported_mask=0
    if(.not.self%configured.or..not.self%forcing_ready)return
    if(.not.self%parameters%matches_physical_identity(state))return
    select type(state)
@@ -252,7 +252,7 @@ contains
          p%roots,f%roots,geometry,hydraulics,request,self%solver,self%water_workspace,1d0,1d0,1d0, &
          p%flux_tol,p%water_tol,p%max_water_outer,p%heat,p%heat_numerical,f%heat,state%heat,self%heat_workspace, &
          p%heat_tol,p%temp_tol,p%max_heat_outer,1_int64,local_revision,candidate,diag,state%canopy_sensible_j_cm2)
-       self%last_surface_status=diag%surface_status
+       self%last_surface_status=diag%surface_status;self%last_unsupported_mask=diag%unsupported_mask
        self%last_hydro_status=diag%status;self%last_water_status=diag%water_status;self%last_heat_status=diag%heat_status
        if(diag%status/=B2_HYDROTHERMAL_OK)return
        call commit_b2_hydrothermal_trial(candidate,1_int64,local_revision,state%water,state%heat,state%canopy,state%boesten, &
@@ -285,10 +285,11 @@ contains
      outcome%solver_ok=.true.
    end select
  end subroutine
- subroutine b2_last_trial_status(self,hydro,water,heat,surface)
+ subroutine b2_last_trial_status(self,hydro,water,heat,surface,unsupported_mask)
    class(b2_kernel_model_t),intent(in)::self
    integer,intent(out)::hydro,water,heat
-   integer,intent(out),optional::surface
+   integer,intent(out),optional::surface,unsupported_mask
+   if(present(unsupported_mask))unsupported_mask=self%last_unsupported_mask
    if(present(surface))surface=self%last_surface_status
    hydro=self%last_hydro_status;water=self%last_water_status;heat=self%last_heat_status
  end subroutine

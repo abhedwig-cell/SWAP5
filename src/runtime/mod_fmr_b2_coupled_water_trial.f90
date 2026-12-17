@@ -21,7 +21,7 @@ module mod_fmr_b2_coupled_water_trial
  private
  integer,parameter,public::B2_COUPLED_OK=0,B2_COUPLED_INVALID=1,B2_COUPLED_SURFACE=2,B2_COUPLED_WATER=3,B2_COUPLED_RETRY=4
  type,public::b2_coupled_water_result_t
-   integer::status=B2_COUPLED_INVALID,outer_iterations=0,water_status=0,surface_status=0
+   integer::status=B2_COUPLED_INVALID,outer_iterations=0,water_status=0,surface_status=0,unsupported_mask=0
    real(real64)::flux_discrepancy=0,soil_water_residual_cm=0
    type(soil_water_solve_result_t)::water
    type(b2_surface_result_t)::surface
@@ -85,7 +85,7 @@ contains
    do j=1,max_outer
      result%outer_iterations=j
      call solve_b2_surface_trial(f,window,canopy,endpoint,ct,bp,bs,guess,capacity,rp,rq,surface)
-     result%surface_status=surface%status
+     result%surface_status=surface%status;result%unsupported_mask=surface%unsupported_mask
      if(surface%status/=B2_SHARED_OK)then
        result%status=B2_COUPLED_SURFACE;return
      end if
@@ -99,7 +99,7 @@ contains
      end if
      call check_b2_water_trial(surface,top,root,water%candidate_state,request%boundary,flux_tol,ok,top_result)
      call solve_b2_surface_trial(f,window,canopy,endpoint,ct,bp,bs,water%candidate_state,capacity,rp,rq,check)
-     result%surface_status=check%status
+     result%surface_status=check%status;result%unsupported_mask=check%unsupported_mask
      if(check%status/=B2_SHARED_OK)then
        result%status=B2_COUPLED_SURFACE;return
      end if

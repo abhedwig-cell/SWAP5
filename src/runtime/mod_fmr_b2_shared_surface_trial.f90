@@ -22,6 +22,8 @@ module mod_fmr_b2_shared_surface_trial
    ! Opt-in local finite-depth K-profile diagnostic; strict MOST remains default.
    logical :: finite_depth_exchange=.false.
    logical :: convective_gustiness=.false.
+   ! Beljaars-Holtslag stable functions, literature domain 0 <= zeta < 10.
+   logical :: extended_stable_bh=.false.
    real(real64) :: sw=0,lw=0,fs=0,fl=0,ac=.15d0,asoil=.15d0,ec=.98d0,es=.98d0
    real(real64) :: rb=0,rf=0,rstom=0,soil_t=0,soil_conductance=0
    ! Explicit mean heat flux into other vegetation storage from a coupled trial.
@@ -34,7 +36,7 @@ module mod_fmr_b2_shared_surface_trial
    real(real64) :: canopy_sensible_start_j_cm2=0,rain_temperature_c=0
  end type
  type,public :: b2_surface_result_t
-   integer :: status=B2_SHARED_INVALID,iterations=0
+   integer :: status=B2_SHARED_INVALID,iterations=0,unsupported_mask=0
    real(real64) :: wet_t=0,dry_t=0,soil_t=0,node_t=0,node_q=0,zeta=0,ra=0
    real(real64) :: effective_wind=0,convective_speed=0
    real(real64) :: reflected_shortwave_w_m2=0,effective_shortwave_albedo=0
@@ -185,17 +187,20 @@ contains
  end subroutine
  ! -100 is an explicit numerical continuation envelope, not a physical
  ! qualification range. Stable bounds are unchanged.
- pure logical function stability_allowed(zeta,gustiness,margin)
+ pure logical function stability_allowed(zeta,gustiness,extended_stable,margin)
    real(real64),intent(in)::zeta,margin
-   logical,intent(in)::gustiness
-   stability_allowed=zeta<1d0-margin.and.zeta>-1d0+margin
-   if(gustiness)stability_allowed=zeta<1d0-margin.and.zeta>-100d0+margin
+   logical,intent(in)::gustiness,extended_stable
+   real(real64)::lower,upper
+   lower=-1;upper=1
+   if(gustiness)lower=-100
+   if(extended_stable)upper=10
+   stability_allowed=zeta<upper-margin.and.zeta>lower+margin
  end function
- pure logical function valid_x(x,gustiness)
+ pure logical function valid_x(x,gustiness,extended_stable)
    real(real64),intent(in)::x(6)
-   logical,intent(in)::gustiness
+   logical,intent(in)::gustiness,extended_stable
    valid_x=all(ieee_is_finite(x)).and.all(x(1:4)>-35d0).and.all(x(1:4)<65d0).and. &
-       x(5)>0d0.and.x(5)<60d0.and.stability_allowed(x(6),gustiness,0d0)
+       x(5)>0d0.and.x(5)<60d0.and.stability_allowed(x(6),gustiness,extended_stable,0d0)
  end function
  subroutine solve_b2_surface_trial(f,window,accepted_canopy,endpoint,canopy_template,boesten_params,accepted_boesten, &
       hydraulic,capacity_provider,root_params,root_template,result)
@@ -314,10 +319,17 @@ contains
    if(.not.solved)then
      result%status=B2_SHARED_NO_ROOT;return
    end if
-   ! Condensation, ice and supersaturation have no qualified native water route.
-   if(minval(x(1:4))<=0.or.x(5)/1000>qsat(x(4),f%ps)+1d-9.or. &
-       .not.stability_allowed(x(6),f%convective_gustiness,.0001d0).or.qsat(x(1),f%ps)<x(5)/1000-1d-9.or. &
-      qsat(x(2),f%ps)<x(5)/1000-1d-9.or.qsat(x(3),f%ps)<x(5)/1000-1d-9)then
+   ! Explicit diagnostic bits: 1 freezing, 2 node supersaturation,
+   ! 4 stability range, 8 wet dew, 16 dry dew, 32 soil dew.
+   ! No unsupported candidate is accepted or used as a water source.
+   if(minval(x(1:4))<=0)result%unsupported_mask=ior(result%unsupported_mask,1)
+   if(x(5)/1000>qsat(x(4),f%ps)+1d-9)result%unsupported_mask=ior(result%unsupported_mask,2)
+   if(.not.stability_allowed(x(6),f%convective_gustiness,f%extended_stable_bh,.0001d0)) &
+       result%unsupported_mask=ior(result%unsupported_mask,4)
+   if(qsat(x(1),f%ps)<x(5)/1000-1d-9)result%unsupported_mask=ior(result%unsupported_mask,8)
+   if(qsat(x(2),f%ps)<x(5)/1000-1d-9)result%unsupported_mask=ior(result%unsupported_mask,16)
+   if(qsat(x(3),f%ps)<x(5)/1000-1d-9)result%unsupported_mask=ior(result%unsupported_mask,32)
+   if(result%unsupported_mask/=0)then
      result%status=B2_SHARED_UNSUPPORTED;return
    end if
    r%status=B2_SHARED_OK;r%iterations=i;r%max_equation_residual=maxval(abs(res))
@@ -338,7 +350,7 @@ contains
      type(root_water_uptake_diagnostics_t)::rootdiag
      integer::status,l,which
      valid=.false.;a=b2_surface_result_t();rr=huge(1d0)
-     if(.not.valid_x(xx,f%convective_gustiness))return
+     if(.not.valid_x(xx,f%convective_gustiness,f%extended_stable_bh))return
      tw=xx(1);td=xx(2);ts=xx(3);tn=xx(4);qn=xx(5)/1000;zeta=xx(6)
      ze=f%z-f%d
      call b2_transfer_integrals(f,zeta,fm,fh,valid)

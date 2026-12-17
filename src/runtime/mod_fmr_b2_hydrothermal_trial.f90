@@ -31,7 +31,7 @@ module mod_fmr_b2_hydrothermal_trial
    type(boesten_evaporation_state_t)::old_boesten,new_boesten
  end type
  type,public::b2_hydrothermal_diagnostics_t
-   integer::status=B2_HYDROTHERMAL_INVALID,outer_iterations=0,total_water_iterations=0,water_status=0,heat_status=0,surface_status=-1
+   integer::status=B2_HYDROTHERMAL_INVALID,outer_iterations=0,total_water_iterations=0,water_status=0,heat_status=0,surface_status=-1,unsupported_mask=0
    real(real64)::heat_flux_mismatch_w_m2=0,profile_mismatch_c=0,combined_sensible_residual_j_cm2=0
    real(real64)::soil_water_ledger_cm=0,canopy_water_ledger_cm=0,canopy_sensible_change_j_cm2=0
    type(b2_coupled_water_result_t)::water
@@ -129,7 +129,7 @@ contains
      diagnostics%outer_iterations=j
      call solve_b2_coupled_water_trial(fs,window,canopy,endpoint,ct,bp,bs,capacity,rp,rq,geometry,hydraulics, &
        base_request,solver,workspace,ponding_max,runoff_resistance,runoff_exponent,flux_tol,water_tol,max_water_outer,water)
-     diagnostics%surface_status=water%surface_status
+     diagnostics%surface_status=water%surface_status;diagnostics%unsupported_mask=water%unsupported_mask
      diagnostics%water_status=water%status;diagnostics%total_water_iterations=diagnostics%total_water_iterations+water%outer_iterations
      if(water%status/=B2_COUPLED_OK)then
        diagnostics%status=B2_HYDROTHERMAL_WATER;return
