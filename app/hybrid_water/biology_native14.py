@@ -5,6 +5,7 @@ also checks all reachable biological owner fields against accepted public histor
 before a new native solve; remaining transaction payload is hash-bound in full.
 """
 import hashlib,math,struct
+from datetime import date
 H=lambda b:hashlib.sha256(b).hexdigest()
 
 def read_biology(payload,meta,day,expected=None):
@@ -76,6 +77,17 @@ def read_biology(payload,meta,day,expected=None):
   if dvs>=1 and not anthesis:raise ValueError('Missing accepted anthesis continuation')
   r.update(events=revision,dvs=dvs,tsum=tsum,root=root,stem=stem,storage=storage,cohorts=len(leaf),leaf_biomass=leaf,specific_leaf_area=sla,leaf_age=age,anthesis=anthesis,minimum_temperature_history=[float(count),*history],retained_dead_biomass=retained,owner_clock=owner_clock)
  if not math.isfinite(r['dvs'])or not 0<=r['dvs']<=2 or not math.isfinite(r['tsum'])or r['tsum']<0:raise ValueError('Invalid accepted development/temperature sum')
+ # Both bounded profiles initialize occurrence1 at model day0. Calendar,
+ # maturity and event count must describe a reachable accepted phase before
+ # an imported checkpoint can be published or passed to the native solver.
+ if type(day)is not int or not 0<=day<=meta['project']['complete_days']:raise ValueError('Invalid biological source day')
+ origin=date.fromisoformat(meta['project']['calendar'][0][0]);periods=[((date.fromisoformat(c[0])-origin).days,(date.fromisoformat(c[1])-origin).days+1)for c in meta['project']['calendar']]
+ occurrences=[i+1 for i,(start,stop)in enumerate(periods)if start<=day]
+ if not occurrences or idx!=occurrences[-1]:raise ValueError('Stale or future biological occurrence')
+ start,stop=periods[idx-1];age=min(day,stop)-start;expected_active=start<=day<stop and r['dvs']<2
+ if r['active']!=expected_active:raise ValueError('Biological activity contradicts source calendar or maturity')
+ if not 0<=r['events']<=age or(expected_active and r['events']!=day-start)or(r['dvs']<2 and day>=stop and r['events']!=stop-start):raise ValueError('Biological events contradict accepted source days')
+ if mode==1 and r['owner_clock']!=start+r['events']:raise ValueError('Crop committed clock contradicts occurrence event history')
  if expected is not None:
   for name in ['day','mode','crop','active','events','dvs','tsum']+([]if mode==2 else['root','stem','storage','cohorts','leaf_biomass','specific_leaf_area','leaf_age','anthesis','minimum_temperature_history','retained_dead_biomass']):
    if r[name]!=expected[name]:raise ValueError('Biological native/output history mismatch: '+name)
