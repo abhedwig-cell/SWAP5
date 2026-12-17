@@ -151,14 +151,14 @@ def headcalc_characteristics(body):
 
 def validate(now, read):
     compact_workflow='.github/workflows/architecture-compact-state14.yml'
-    compact_ci=tree('557b0dc52ad2fb04d1f52bbf16c32cbe60e7ad07')
+    compact_ci=tree('c9bcbd5fdc5270f365172f3433074262beb06069')
     assert now.get(compact_workflow)==compact_ci[compact_workflow]==entry(read(compact_workflow)), 'Changed compact qualification workflow'
     now=dict(now);del now[compact_workflow]
     # Exact optional compact state seam. Recover the accepted canonical bytes
     # before the unchanged thirteen-unit owner chain; never waive a prefix.
     inverse14=json.loads(read(PREFIX+'COMPACT_RUNTIME_INVERSE14.json'))
     assert inverse14['base']=='2dfc7795026ed71a220659a8d79c18513eedaf1d'
-    assert inverse14['implementation']=='9923e842e7e5ea72266d8b9e8d962216cb917997'
+    assert inverse14['implementation']=='c9bcbd5fdc5270f365172f3433074262beb06069'
     assert set(inverse14['files'])=={'.github/workflows/architecture-crop-heat-seasons11.yml','app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py'}
     assert set(inverse14['new_files'])=={'app/hybrid_water/compact_module_state14.py',PREFIX+'compact_rss14.c'}
     compact14=tree(inverse14['implementation']);parent14=tree(inverse14['base'])

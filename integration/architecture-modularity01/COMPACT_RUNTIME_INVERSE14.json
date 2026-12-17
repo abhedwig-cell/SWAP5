@@ -1,10 +1,10 @@
 {
   "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
-  "implementation": "9923e842e7e5ea72266d8b9e8d962216cb917997",
+  "implementation": "c9bcbd5fdc5270f365172f3433074262beb06069",
   "files": {
     "app/hybrid_water/daily_host.py": {
       "old_sha256": "be2068978b53e64f4a89decbbb5895836b4ab755f5c72afd5b6f9d0b1ba4e967",
-      "new_sha256": "8a50bad23188d63a937042acc30d59e261bb0d40616f7df80995587f7d52e2c5",
+      "new_sha256": "05fc322cbf8669971b8fb04732e1f7546a5183590656ad7f9e354489c1dd1d03",
       "inverse_splices": [
         {
           "new_start": 147,
@@ -13,14 +13,20 @@
           "old": "        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:\n"
         },
         {
-          "new_start": 1060,
-          "new_end": 1063,
+          "new_start": 150,
+          "new_end": 153,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            from compact_module_state14 import require_project as require_compact_project\n            require_compact_project(project)\n",
+          "old": ""
+        },
+        {
+          "new_start": 1063,
+          "new_end": 1066,
           "new": "        if private_state_policy=='compact-module-state-v1':\n            from compact_module_state14 import apply_build as compact_build\n            private_process=compact_build(output,private_process)\n",
           "old": ""
         },
         {
-          "new_start": 1189,
-          "new_end": 1191,
+          "new_start": 1192,
+          "new_end": 1194,
           "new": "        if private_state_policy=='compact-module-state-v1':\n            build_identity['private_process_state10']['compact_generator_sha256']=sha(APP/'compact_module_state14.py')\n",
           "old": ""
         }
@@ -76,7 +82,7 @@
     }
   },
   "new_files": {
-    "app/hybrid_water/compact_module_state14.py": "fe88fab864751b3ec1c53e04dc07cd3c2e3775ab4bfda3853a1aec91573188e9",
+    "app/hybrid_water/compact_module_state14.py": "d7427f03fe5b237d8bc2485304995baf591f3cc4e151949b527f582616f22777",
     "integration/architecture-modularity01/compact_rss14.c": "3ddc72741e75340e3dd5e9003829f8b43dd1f704ae4264957941b1f4c834dc61"
   }
 }
