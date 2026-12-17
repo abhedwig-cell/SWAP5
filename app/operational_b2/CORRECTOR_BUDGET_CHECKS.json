@@ -1,0 +1,197 @@
+{
+  "status": "PASS_COMPONENT_ONLY",
+  "actual_field_GO": false,
+  "scope": "NUMERICAL_WORK_CONTROL_ONLY_NO_PHYSICS_OR_FIELD_RUN",
+  "source_ref": "1b989b1bd212bede7d975d8871df5d8fdbd0a1ea",
+  "source_sha256": {
+    "mod_operational_b2_corrector_budget.f90": "7b2aaa792ba799566e58266f0c4cc55f72293ab55584fefaee5802e5e85cd117",
+    "corrector_budget_patch.py": "84894d629253e638f42bcc79959d24f517ce24d7c439934e347cc5e96ad04df1",
+    "corrector_budget_driver.f90": "21ea4970f3b4671fcb0466777ca8c80d223af868a4d9225ee8784e6e41b9cb0a",
+    "corrector_budget_run.py": "90005b1de631f0331d47bbbfa65a5b0a6e158f61219e5806ca369a79f17c6e50",
+    "CORRECTOR_BUDGET_INTERFACE.md": "977ed744c14e8ee8b9608df9e74e6a7458868bd3f1526afab65b9c5b47c72789"
+  },
+  "raw_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\native-corrector-work-budget-proof\\RECEIPT.json",
+  "raw_receipt_sha256": "b79169fdef08c5c720a3538ee942a2b127503d63726f0be974b5b7c807cc105a",
+  "work_policy": {
+    "base": 8,
+    "hard_max": 32,
+    "extension": "last2consecutive_valid_CURRENT+nativefeedback+strict_maxerror_decrease_everyextra",
+    "physical_acceptance_gate_unchanged_mm": 1e-08,
+    "first_six_cheap_policy_unchanged": true
+  },
+  "actual_trace_inputs": {
+    "bratislava_4840_2807": {
+      "clock": 14896799.999999791,
+      "rows": [
+        {
+          "count": 1,
+          "root": 0.0031853656324914853,
+          "water": 2.712570333594788e-06,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 2,
+          "root": 0.0005713986462109674,
+          "water": 7.190659647576814e-08,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 3,
+          "root": 9.984146603593536e-05,
+          "water": 8.465424819470435e-09,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 4,
+          "root": 1.6805965129491895e-05,
+          "water": 1.266995883208999e-09,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 5,
+          "root": 2.77184141318082e-06,
+          "water": 2.000381804645457e-10,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 6,
+          "root": 4.526791722095358e-07,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        },
+        {
+          "count": 7,
+          "root": 7.360248081844656e-08,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        },
+        {
+          "count": 8,
+          "root": 1.1943123358337804e-08,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        }
+      ],
+      "stdout_sha256": "fde7705c454d44bc41e1f5ac0188a4f6f10953dd0e91ccce13950c0e000b28f9"
+    },
+    "kalmthout_3912_3140": {
+      "clock": 15328799.999999791,
+      "rows": [
+        {
+          "count": 1,
+          "root": 0.007414859202704488,
+          "water": 1.356153666884699e-05,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 2,
+          "root": 0.0013407044500631515,
+          "water": 1.997868185193985e-07,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 3,
+          "root": 0.0002480034054594682,
+          "water": 1.5465304276790492e-08,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 4,
+          "root": 4.603345204953757e-05,
+          "water": 2.0472792350290092e-09,
+          "next": true,
+          "feedback": false
+        },
+        {
+          "count": 5,
+          "root": 8.54670688574255e-06,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        },
+        {
+          "count": 6,
+          "root": 1.5864973016421757e-06,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        },
+        {
+          "count": 7,
+          "root": 2.944884119893132e-07,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        },
+        {
+          "count": 8,
+          "root": 5.4669911764282375e-08,
+          "water": 0.0,
+          "next": false,
+          "feedback": true
+        }
+      ],
+      "stdout_sha256": "fde9081cca22c94b1de79b005f8817d94ef92af86e7b4e8d198dc230d6c028c9"
+    }
+  },
+  "checks": {
+    "O0": {
+      "default_source_byteexact": true,
+      "native_OFF_byteexact": true,
+      "native_OFF_sha256": "a13274b079cc9bbd9264eed7bbeb8ac7af81cc34c0999ed4c8e2a5344c049c93",
+      "stdout_sha256": "44f0726738c33546aa48204c12122106f9d654a6379a4e7ffa22a375e9001a35",
+      "generated_driver_sha256": "34dbb2acbafd35f0441514f40e6befcab243332d36a5eaa02286d68064f8eb55",
+      "generated_native_sha256": {
+        "timecontrol.f90": "c0ae35a3813d282be8cbb35a7ca63b28ca35a99366a2adf1058094dbebb59104",
+        "native_dispatch.f90": "f317b988e830f88ce8cbebc4837bd271e44aa625992ce3ef86ed0167ff7e6609"
+      },
+      "retained_objects_unchanged": 270,
+      "coverage": [
+        "realBrat+Kalmeligibility",
+        "hard32refusal",
+        "admittedcheck32successfirst",
+        "NEXT/unproduced/ports/Pondmismatch",
+        "strictdecrease/equal/rebound",
+        "staleclock/changeddt/countskip",
+        "NaN/negative",
+        "actualnativeTC5coincidentstamp",
+        "defaultold8"
+      ]
+    },
+    "O2": {
+      "default_source_byteexact": true,
+      "native_OFF_byteexact": true,
+      "native_OFF_sha256": "a13274b079cc9bbd9264eed7bbeb8ac7af81cc34c0999ed4c8e2a5344c049c93",
+      "stdout_sha256": "44f0726738c33546aa48204c12122106f9d654a6379a4e7ffa22a375e9001a35",
+      "generated_driver_sha256": "34dbb2acbafd35f0441514f40e6befcab243332d36a5eaa02286d68064f8eb55",
+      "generated_native_sha256": {
+        "timecontrol.f90": "c0ae35a3813d282be8cbb35a7ca63b28ca35a99366a2adf1058094dbebb59104",
+        "native_dispatch.f90": "f317b988e830f88ce8cbebc4837bd271e44aa625992ce3ef86ed0167ff7e6609"
+      },
+      "retained_objects_unchanged": 270,
+      "coverage": [
+        "realBrat+Kalmeligibility",
+        "hard32refusal",
+        "admittedcheck32successfirst",
+        "NEXT/unproduced/ports/Pondmismatch",
+        "strictdecrease/equal/rebound",
+        "staleclock/changeddt/countskip",
+        "NaN/negative",
+        "actualnativeTC5coincidentstamp",
+        "defaultold8"
+      ]
+    }
+  },
+  "initial_fixture_compile_negative": "native k symbol collision and missing ieee_is_finite import; test fixture corrected, no production policy change"
+}
