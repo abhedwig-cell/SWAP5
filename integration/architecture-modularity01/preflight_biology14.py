@@ -7,6 +7,10 @@ H=lambda b:hashlib.sha256(b).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--origin',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';copy=a.output/'bundle';copy.mkdir();shutil.copytree(a.bundle/'source',copy/'source');shutil.copytree(a.bundle/'input',copy/'input');(copy/'native-build').mkdir();exe=Path(meta['build']['executable']).name;shutil.copyfile(a.bundle/'native-build'/exe,copy/'native-build'/exe);shutil.copyfile(a.bundle/'APPLICATION.json',copy/'APPLICATION.json');verify_bundle(copy)
  with zipfile.ZipFile(a.origin)as z:original={n:z.read(n)for n in z.namelist()}
+ origin_record=json.loads(original['record.json']);assert origin_record['binding']==meta['binding'],'Positive source capsule must belong to this exact verified build'
+ from biology_native14 import read_biology
+ from native_inventory import read_native
+ read_biology(original['biology.bin'],meta,1,origin_record['rows'][-1]['biology']);state=read_native(original['native.bin'],(a.bundle/'input/native-input/material.bin').read_bytes());assert state['clock']==1 and state['sha256']==origin_record['native_sha256']
  j=dict(status='RUNNING',binding=meta['binding'],positive_verified_bundle=True,cases=[])
  def save():(a.output/'PREFLIGHT14.json').write_text(json.dumps(j,indent=2)+'\n')
  def refusal(label,bundle,capsule):
