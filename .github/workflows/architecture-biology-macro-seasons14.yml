@@ -1,0 +1,61 @@
+name: ARCH-MOD14 WOFOST TSUM active macro seasons
+on:
+  push:
+    branches: [codex/architecture-wofost-tsum-macro-seasons14]
+    paths: ['.github/workflows/architecture-biology-macro-seasons14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-mod14-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  biology-macro-seasons:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+        mode: [wofost, tsum]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual native compiler
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          gfortran --version
+      - name: Exact source and negative controls
+        run: |
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/biology-source14.json"
+      - name: Complete actual seasons and joint rollback cold
+        run: |
+          python -B integration/architecture-modularity01/qualify_biology_platform14.py --work "$RUNNER_TEMP/biology14" --opt ${{ matrix.opt }} --mode ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod14-${{ matrix.mode }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/biology-source14.json
+            ${{ runner.temp }}/biology14
+          retention-days: 30

@@ -1,0 +1,43 @@
+"""Selected actual full-season joint checkpoints, external cold and real refusal."""
+import argparse,hashlib,json,os,subprocess,sys,time,traceback,zipfile
+from pathlib import Path
+R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'app/hybrid_water'))
+from macro_biology14 import verify_bundle,joint_checkpoint
+H=lambda b:hashlib.sha256(b).hexdigest()
+
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);mode='wofost'if meta['project']['mode']==1 else'tsum';rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()];assert len(rows)==481
+ with zipfile.ZipFile(a.run/'latest-accepted.zip')as z:base=json.loads(z.read('record.json'));assert base['rows']==rows
+ selected={57,58,96,97,185,186,231,232,246,273,274,364,365,366,427,480};j=dict(status='RUNNING',events=[])
+ def save():(a.output/'LATE14.json').write_text(json.dumps(j,indent=2)+'\n')
+ def folder(day):return(a.prefix if day<=2 else a.run)/f'day-{day:04d}'
+ def run(label,start,origin,diagnostic=''):
+  out=a.output/label;argv=[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--macro-biology',mode,'--build-bundle',a.bundle,'--restart',origin,'--days',str(start+1),'--output',out]
+  if diagnostic:argv+=['--diagnostic',diagnostic]
+  tick=time.monotonic()
+  with(a.output/(label+'.stdout')).open('wb')as so,(a.output/(label+'.stderr')).open('wb')as se:q=subprocess.run(list(map(str,argv)),cwd=R,stdout=so,stderr=se,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+  event=dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,seconds=time.monotonic()-tick);j['events'].append(event);save();return out,event
+ save()
+ try:
+  for start in sorted(selected):
+   selected_rows=rows[:start];tin=tout=0.
+   for row in selected_rows:tin+=row['in_cm'];tout+=row['out_cm']
+   record=dict(base,day=start,rows=selected_rows,total_in_cm=tin,total_out_cm=tout);origin=a.output/f'origin-{start}.zip';joint_checkpoint(origin,folder(start)/'native.bin',folder(start)/'native.bin-crop.bin',record);origin_hash=H(origin.read_bytes())
+   cold,event=run(f'cold-{start}',start,origin);assert event['returncode']==0 and H(origin.read_bytes())==origin_hash
+   assert[json.loads(s)for s in(cold/'daily.jsonl').read_text().splitlines()]==rows[:start+1]
+   for name in('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):assert(cold/f'day-{start+1:04d}'/name).read_bytes()==(folder(start+1)/name).read_bytes()
+   event['joint_native_and_entire_history_exact']=True;save()
+   # Both active phases plus second occurrence. Inactive crop has no event to refuse.
+   if start not in (57,96,185,366,427)or not rows[start-1]['biology']['active']:continue
+   for diagnostic in('reject-solver','reject-crop'):
+    refused,event=run(f'{diagnostic}-{start}',start,origin,diagnostic);v=json.loads((refused/'RESULT.json').read_bytes());assert event['returncode']!=0 and v['status']=='NATIVE_REFUSED'and v['accepted_day']==start
+    work=refused/f'day-{start+1:04d}';text=(work/'stdout').read_text();assert 'BIOLOGY14_ROLLBACK'in text
+    assert(work/'native.bin-retained.bin').read_bytes()==(folder(start)/'native.bin').read_bytes();assert(work/'native.bin-crop-retained.bin').read_bytes()==(folder(start)/'native.bin-crop.bin').read_bytes();assert not(work/'native.bin').exists()
+    retry,e=run(f'retry-{diagnostic}-{start}',start,refused/'latest-accepted.zip');assert e['returncode']==0
+    for name in('native.bin','native.bin-crop.bin'):assert(retry/f'day-{start+1:04d}'/name).read_bytes()==(folder(start+1)/name).read_bytes()
+    event['full_joint_origin_retained_and_independent_retry_exact']=True;save()
+  j.update(status='ACTUAL_LATE_JOINT_COLD_REFUSAL_FULL_ROLLBACK_RETRY_PASS',selected_days=sorted(selected))
+ except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
+ finally:save()
+ print(j['status'])
+if __name__=='__main__':main()
