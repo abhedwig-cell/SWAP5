@@ -31,8 +31,13 @@ def inspect_roots(text,day,expected):
   if not expected['crop']:assert v[2:]==[0.]*4
  return dict(source_windows=len(forcing),accepted_root_receipts=len(roots),actual_root_cm=math.fsum(v[2]for v in roots),maximum_CDF_difference=max(differences,default=0.))
 
-def audit(bundle,prefix,run,complete=True):
- meta,_=verify_bundle(bundle);prepared=prepare(bundle/'source'/meta['manifest_name']);params=prepared['biology_parameters'];mode=meta['project']['mode'];rows=[json.loads(s)for s in(run/'daily.jsonl').read_text().splitlines()];result=json.loads((run/'RESULT.json').read_bytes())
+def audit(bundle,prefix,run,complete=True,original_tsum=False):
+ authority=None
+ if original_tsum:
+  from prior_actor14 import verify_prior
+  meta,authority=verify_prior(bundle);doc=json.loads((bundle/'source'/meta['manifest_name']).read_bytes());params=list(struct.unpack_from('<29d',(bundle/'input/native-input/biology14.bin').read_bytes(),32))
+ else:meta,_=verify_bundle(bundle);prepared=prepare(bundle/'source'/meta['manifest_name']);params=prepared['biology_parameters'];doc=prepared['document14']
+ mode=meta['project']['mode'];rows=[json.loads(s)for s in(run/'daily.jsonl').read_text().splitlines()];result=json.loads((run/'RESULT.json').read_bytes())
  if complete:assert result['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'and len(rows)==481
  native=bundle/'input/native-input';mat=(native/'material.bin').read_bytes();n=struct.unpack_from('<q',mat,8)[0];origin=struct.unpack_from('<d',mat,48)[0];dz=struct.unpack_from('<'+str(n)+'d',mat,48+16*8+n*8);bottom=[math.fsum(dz[:i+1])for i in range(n)]
  weather={}
@@ -41,7 +46,7 @@ def audit(bundle,prefix,run,complete=True):
    w=line.split()
    if w and w[0].startswith("'ANDE"):
     weather[(date(int(w[3]),int(w[2]),int(w[1]))-date(1899,12,31)).days-origin]=(float(w[5]),float(w[6]))
- croptext=(bundle/'source'/prepared['document14']['biology_source']['path']).read_text(encoding='cp1252')
+ croptext=(bundle/'source'/doc['biology_source']['path']).read_text(encoding='cp1252')
  from macro_v5_mapping import crop_table
  thermal=list(zip(*[iter(crop_table(croptext,'DTSMTB'))]*2))if mode==1 else None
  tables={ci:packet((native/('crop-'+str(ci)+'.bin')).read_bytes())for ci in(1,2)};max_daily=max_period=0.;ins=[];outs=[];previous_soil=previous_crop=None;initial_stock=None;events=[];daily=[];routes=[];rootknots=[]
@@ -75,11 +80,11 @@ def audit(bundle,prefix,run,complete=True):
    for name in ('dvs','tsum','events'):assert a[name]==b[name]
   else:assert b['crop']==2 and day==365 and b['events']==0 and b['dvs']==b['tsum']==0
  if complete:assert any(v['crop']==1 and v['event']=='maturity'for v in events)
- return dict(status='ACTUAL_FULL_JOINT_NATIVE_WEATHER_PHENOLOGY_ROOT_MASS_AUDIT_PASS'if complete else'ACTUAL_PREFIX_READBACK_PASS',days=len(rows),phenology_events=events,source_knots=rootknots,daily=daily,maximum_daily_mass_cm=max_daily,maximum_original_initial_mass_cm=max_period,maximum_native_seconds=max(routes),model_calls=0,compiler_calls=0,second_occurrence_final_state=rows[-1]['biology'],scope='Independent TSUM/DVS, root-density and full water/native continuity; unchanged classic biomass component authority remains separately required, not an independent full crop donor result.')
+ return dict(status='ACTUAL_FULL_JOINT_NATIVE_WEATHER_PHENOLOGY_ROOT_MASS_AUDIT_PASS'if complete else'ACTUAL_PREFIX_READBACK_PASS',original_actor_authority=authority,days=len(rows),phenology_events=events,source_knots=rootknots,daily=daily,maximum_daily_mass_cm=max_daily,maximum_original_initial_mass_cm=max_period,maximum_native_seconds=max(routes),model_calls=0,compiler_calls=0,second_occurrence_final_state=rows[-1]['biology'],scope='Independent TSUM/DVS, root-density and full water/native continuity; unchanged classic biomass component authority remains separately required, not an independent full crop donor result.')
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-only',action='store_true');a=p.parse_args()
- try:j=audit(a.bundle,a.prefix,a.run,not a.prefix_only)
+ p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-only',action='store_true');p.add_argument('--original-tsum',action='store_true');a=p.parse_args()
+ try:j=audit(a.bundle,a.prefix,a.run,not a.prefix_only,a.original_tsum)
  except Exception as e:j=dict(status='ACTUAL_AUDIT_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());a.output.write_text(json.dumps(j,indent=2)+'\n');raise
  a.output.write_text(json.dumps(j,indent=2)+'\n');print(j['status'])
 if __name__=='__main__':main()
