@@ -1,5 +1,8 @@
 name: ARCH-MOD14 retained seasons coherent requalification
 on:
+  push:
+    branches: [codex/architecture-wofost-tsum-macro-seasons14]
+    paths: ['.github/workflows/architecture-biology-readback14.yml']
   workflow_dispatch:
     inputs:
       opt:
@@ -12,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: arch-mod14-readback-${{ github.ref }}-${{ inputs.opt }}
+  group: arch-mod14-readback-${{ github.ref }}-${{ inputs.opt || 'O2' }}
   cancel-in-progress: false
 jobs:
   coherent-retained-season:
@@ -48,14 +51,14 @@ jobs:
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/readback-source14.json"
       - name: Actual retained seasons with current controls
         env:
-          QUALIFIED_OPT14: ${{ inputs.opt }}
-          RETAINED_RECEIPT14: ${{ inputs.receipt }}
+          QUALIFIED_OPT14: ${{ inputs.opt || 'O2' }}
+          RETAINED_RECEIPT14: ${{ inputs.receipt || 'CI14_CLOCK_WOFOST_O2_RECEIPT.json' }}
         run: |
           python -B integration/architecture-modularity01/requalify_retained14.py --receipt "$RETAINED_RECEIPT14" --opt "$QUALIFIED_OPT14" --work "$RUNNER_TEMP/readback14"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: arch-mod14-readback-${{ inputs.opt }}
+          name: arch-mod14-readback-${{ inputs.opt || 'O2' }}
           path: |
             ${{ runner.temp }}/readback-source14.json
             ${{ runner.temp }}/readback14
