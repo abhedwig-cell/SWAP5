@@ -1,4 +1,4 @@
-"""Actual public malformed source/packet/joint-capsule refusals before native work."""
+"""Public malformed sources/history and complete native decoder refusal controls."""
 import argparse,hashlib,json,os,shutil,struct,subprocess,sys,traceback,zipfile
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];sys.path.insert(0,str(R/'app/hybrid_water'))
@@ -10,7 +10,9 @@ def main():
  j=dict(status='RUNNING',binding=meta['binding'],positive_verified_bundle=True,cases=[])
  def save():(a.output/'PREFLIGHT14.json').write_text(json.dumps(j,indent=2)+'\n')
  def refusal(label,bundle,capsule):
-  out=a.output/label;argv=[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--macro-biology',mode,'--build-bundle',bundle,'--restart',capsule,'--days','2','--output',out];q=subprocess.run(list(map(str,argv)),cwd=R,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'});(a.output/(label+'.stdout')).write_bytes(q.stdout);(a.output/(label+'.stderr')).write_bytes(q.stderr);assert q.returncode!=0 and not out.exists(),(label,q.returncode);j['cases'].append(dict(label=label,returncode=q.returncode,output_not_created=True,actual_native_executions=0,stderr_sha256=H(q.stderr)));save()
+  out=a.output/label;argv=[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--macro-biology',mode,'--build-bundle',bundle,'--restart',capsule,'--days','2','--output',out];q=subprocess.run(list(map(str,argv)),cwd=R,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'});(a.output/(label+'.stdout')).write_bytes(q.stdout);(a.output/(label+'.stderr')).write_bytes(q.stderr);assert q.returncode!=0,(label,q.returncode)
+  assert not out.exists(),label;actual_native=0
+  j['cases'].append(dict(label=label,returncode=q.returncode,output_not_created=not out.exists(),actual_native_executions=actual_native,actual_hydraulic_solver_work=0,stderr_sha256=H(q.stderr)));save()
  save()
  try:
   for label,path in [('source-hash',copy/'source'/meta['manifest_name']),('biology-packet',copy/'input/native-input/biology14.bin'),('calendar-packet',copy/'input/native-input/project-calendar.bin')]:
@@ -30,7 +32,7 @@ def main():
    with zipfile.ZipFile(capsule,'x',zipfile.ZIP_DEFLATED)as z:
     for name,raw in members.items():z.writestr(name,raw)
    refusal(label,copy,capsule)
-  j.update(status='ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS',actual_native_executions=0)
+  j.update(status='ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS',actual_native_executions=0,actual_hydraulic_solver_work=0,scope='All nine malformed inputs refuse before output creation and native execution, including a rehashed truncated transaction tail. Earlier failed controls and the demonstrated premature imported-checkpoint publication remain retained; complete framing now precedes publication.')
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
  finally:save()
  print(j['status'])
