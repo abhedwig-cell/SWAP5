@@ -72,8 +72,8 @@ def patch_boundary(path):
 '''
  s=once(s,old,old+'''  current%operational_partitioned_actual_point=.false.
   if(r%operational_partitioned_actual_point)then
-   ! Counter is incremented AFTER a failed correction: 0..6 are first seven,
-   ! 7 is LAST. Override the older typed shortcut's independent enable above.
+   ! Counter increments AFTER failure: 0..5 are cheap; 6 and 7 reserve
+   ! two FULL corrections. Override the older typed shortcut enable above.
    current%operational_initial_actual_port_probe=.false.
    if(use_partitioned_actual_point(r%operational_partitioned_actual_point,r%operational_force_current_search, &
     actual_context,operational_actual_ports_ready,present(previous_surface),operational_actual_ports%observed, &
@@ -115,7 +115,7 @@ POLICY_HELPERS=''' pure logical function use_partitioned_actual_point(mode,force
   logical,intent(in)::mode,forced,actual,ready,explicit_hint,observed,water_admitted,seconds_match
   integer,intent(in)::prior_correctors
   use_point=mode.and..not.forced.and.actual.and.ready.and.explicit_hint.and.observed.and.water_admitted.and. &
-   seconds_match.and.prior_correctors>=0.and.prior_correctors<7
+   seconds_match.and.prior_correctors>=0.and.prior_correctors<6
  end function
  pure logical function use_original_current_backstop(point_declined,next_available,forced)result(use_full)
   logical,intent(in)::point_declined,next_available,forced

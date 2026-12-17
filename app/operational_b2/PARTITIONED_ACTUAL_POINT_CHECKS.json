@@ -1,182 +1,77 @@
 {
-  "schema": "PARTITIONED_CURRENT_POINT_COMPONENT_V1",
+  "schema": "PARTITIONED_CURRENT_LAST_TWO_POLICY_V1",
   "status": "PASS",
-  "scope": "NATIVE_COMPONENT_NOT_FIELD_GO",
-  "base_source_ref": "ea7693399a116d6d42d2988880068b32d065d0f5",
-  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "scope": "SELECTIVE_NUMERICAL_POLICY_PROOF_NOT_FIELD_CROSSING_GO",
   "source_sha256": {
-    "app/operational_b2/partitioned_actual_point_patch.py": "0ddc794c40f571d1910ebdb1ae67ff17a7df442d23ff1a8f95ddddbfa9827c31",
-    "app/operational_b2/tests/partitioned_actual_point_driver.f90": "e4ad6f54ae2c12cb0b068dbc7564d7d655faf9d469c998a0af9c94bd146afa87",
-    "app/operational_b2/tests/partitioned_actual_point_run.py": "48296a21f37efa6349525e7e4005edf136d63c20cd977e9dc54787eab3cd713f",
-    "app/operational_b2/PARTITIONED_ACTUAL_POINT_INTERFACE.md": "92fb9d2e096b366819a9319747f21a581af5e2e6801e967d362025366eb4978f"
+    "app\\operational_b2\\partitioned_actual_point_patch.py": "9f0f306ebeecf3b26a241b95920f4af348e2501633670fbc7beba70c3221283f",
+    "app\\operational_b2\\tests\\partitioned_actual_point_run.py": "39b4e080b5371d1d4ff99bf44ab56fbc82041400318a9628598aba3bfb9d9ef8",
+    "app\\operational_b2\\PARTITIONED_ACTUAL_POINT_INTERFACE.md": "71c6aae5530ce3a6fd9dc996bd99f087c11f59c014936a33de2da6ed466a05c4"
   },
-  "full_dependency_source_count": 52,
-  "receipt": {
-    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point\\r3\\RECEIPT.json",
-    "sha256": "e012607b2f953177e34ca834f4b7391bfa577ac1134a30807c071dea29394260"
+  "prior_full_native_component": {
+    "commit": "8636108f6d87d3f95ea7ed949f90cb03dd696cb2",
+    "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point\\r3\\RECEIPT.json",
+    "sha256": "e012607b2f953177e34ca834f4b7391bfa577ac1134a30807c071dea29394260",
+    "compact_preserved": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point\\PRIOR_FIRST7_COMPONENT_CHECKS.json",
+    "compact_sha256": "00caa740f5418d5ad5321e637986974f937c914ff28c50015551babab574e20a"
   },
-  "work_order": [
-    "FULL_evaluations",
-    "numerical_evaluations",
-    "private_point_declines",
-    "FD_builds"
-  ],
-  "results": {
-    "O0": {
-      "off": {
-        "work": [
-          541,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "enabled": {
-        "work": [
-          1,
-          0,
-          1,
-          0
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "last": {
-        "work": [
-          540,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "forced": {
-        "work": [
-          540,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      }
+  "generated_postimages": {
+    "mod_b2_shared_surface_energy.f90": {
+      "old_sha256": "c0133c2c03cb547e8fa889df21c5dc0e7d02ee8605a374be91ad7b2668fcda1f",
+      "new_sha256": "c0133c2c03cb547e8fa889df21c5dc0e7d02ee8605a374be91ad7b2668fcda1f",
+      "relation": "EXACT"
     },
-    "O2": {
-      "off": {
-        "work": [
-          541,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "enabled": {
-        "work": [
-          1,
-          0,
-          1,
-          0
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "last": {
-        "work": [
-          540,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      },
-      "forced": {
-        "work": [
-          540,
-          389,
-          0,
-          46
-        ],
-        "normal_physical_sha256": "17db10808a475d1ed8a4138a05205c5a675446b408ddf642d750137154cf8c4c",
-        "invalid_seed_controls": [
-          "INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74",
-          "FINITE_INVALID_SEED_ORDINARY_STATUS F           3         896         643           0          74"
-        ]
-      }
+    "mod_operational_b2_ground_closure.f90": {
+      "old_sha256": "684a6b4fac71d2869e47f40078451a2946cba72408e5400a8ad62c494ee12be8",
+      "new_sha256": "684a6b4fac71d2869e47f40078451a2946cba72408e5400a8ad62c494ee12be8",
+      "relation": "EXACT"
+    },
+    "mod_operational_b2_boundary.f90": {
+      "old_sha256": "200697b5206450d41a6ecccdaa063e0c364da8dd003f6dcb21d380b71e9f3611",
+      "new_sha256": "131ca523018facd9b52d97a64b108d0da94313a26580b81f32a22b7194f57e5c",
+      "relation": "ONLY threshold7_to6 plus matching comment"
     }
   },
-  "native_controls": [
-    "defaultOFF/no-mismatch ON complete normal physical bytes exact",
-    "locally FULL-admissible point discards inspection result and keeps old search",
-    "generic non-typed provider refusal uses exactly ONE fresh FULL/zero FD with no physical publication",
-    "CURRENT request/opaque origin/observed ports unchanged",
-    "poisoned old physical flux/rawpoint metadata not physical authority",
-    "missing-produced predictor and finite out-of-range q=1 seed retain old search/refusal/work",
-    "LAST and forced-original wrapper paths match baseline work/physical bytes"
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "policy_native_O0_O2": {
+    "O0": {
+      "source_sha256": "0e3ad7165dfe45d5995b05482b900392fa616afd8b541f39250e1f37128035af",
+      "stdout": "PASS FIRST6_LAST2_FULL_GLOBAL_PROPOSAL_FORCED_AND_ONE_FULL_BACKSTOP",
+      "executable_sha256": "2abb3233e1a9991d200fc68c7f5e7a0a00366fefc2e5e63147dd86588a1abf2b"
+    },
+    "O2": {
+      "source_sha256": "0e3ad7165dfe45d5995b05482b900392fa616afd8b541f39250e1f37128035af",
+      "stdout": "PASS FIRST6_LAST2_FULL_GLOBAL_PROPOSAL_FORCED_AND_ONE_FULL_BACKSTOP",
+      "executable_sha256": "fe6f59557afd7b9e3ccc5ba5142e93c3803a97ed97508edeb4ec2271a4118ce6"
+    }
+  },
+  "policy": "first6 cheap at pre-count0..5; fullCURRENT at6 and7; original max8 and all physical gates unchanged",
+  "controls": [
+    "default/globalhint/proposal/forced/invalidreceipt/seconds mismatch excluded",
+    "negative counter excluded; counts0..5 true and6/7/8 false",
+    "failedNEXT retains ONE forced full backstop; cannot recurseNEXT",
+    "prior full Shared/ground component proof reused because their generated bytes EXACT"
   ],
-  "production_policy_functions": {
-    "kind": "Exact private production Fortran helper text compiled O0/O2; numerical control unit, not a new native full-column integration run",
-    "stdout_O0": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point\\r3\\O0\\policy.stdout",
-    "stdout_O2": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point\\r3\\O2\\policy.stdout",
-    "controls": [
-      "precount0..6 only; LAST7 excluded",
-      "modeOFF/globalhint/proposal/missingports/seconds mismatch excluded",
-      "failedNEXT retains saved local decline and invokes ONE forced original backstop",
-      "forced backstop cannot inspect or re-enter NEXT"
-    ]
-  },
-  "boundary_source_regression": {
-    "saved_decline_before_NEXT_overwrite": true,
-    "forced_original_search_disables_BOTH_shortcuts": true,
-    "forced_original_search_suppresses_NEXT": true,
-    "nested_elapsed_not_double_counted": true,
-    "original_eight_corrector_and_native_commit_guards_literal": true,
-    "memo_public_signature_and_automatic_TARGET_preserved": true,
-    "pre_memo_composed_sha256": "ecb460a8a1e3714dfb7235e597cf645394288cc867e716418748f319d6efa53d"
-  },
-  "review": "regional_audit read-only corrected-source GO; finite-invalid-seed contract correction reviewed before field integration",
-  "integration": {
-    "API": [
-      "patch_shared",
-      "patch_ground",
-      "patch_boundary"
-    ],
-    "order": "after initial_actual_port_probe, before mixed/exact/memo; preserves existing profile layout",
-    "request_mode": "operational_partitioned_actual_point default FALSE; opt-in in operational dispatcher only",
-    "internal_force_flag": "operational_force_current_search default FALSE; forced rescue ONLY",
-    "full_request_result_dependent_rebuild": true
+  "Hels_actual_counterexample": {
+    "source_ref": "05d6dc9b2a9386082d98b7c0c18499cb837758e6",
+    "exe_sha256": "70fe889c9683c26f126b4140c64fc10e3599f6ea0589480b0fc6900c1d5f134d",
+    "native_seconds": 48.709088699979475,
+    "clock_s": 2509557.1175287943,
+    "dt_s": 11.519920080900192,
+    "raw_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-partitioned-current-six-controls\\helsinki_5146_4213\\ON\\run_receipt.json",
+    "raw_receipt_sha256": "0232233c8fd5b67e0f2ce436c8e2e3dc7e6a5f5358905e94ba9649820c734794",
+    "stdout_sha256": "f9cc62d9299d973842df59f9149b28cd555f0834484be0060dde835918447b40",
+    "stderr_sha256": "37f758ce811b20f18f63107c89ea4e4ab407954caff570753b9e357fd2f848cd",
+    "first7": "privatepointstatus3/reason30 then identical unadmittedNEXT; root0/water4.4408920985e-16",
+    "last8": "locally produced fullCURRENT; input/vapor0; phase/view feedback exceed PE; no native repetition remains",
+    "phase_feedback_error_mm": 1.1433298969035222e-11,
+    "view_feedback_error_mm": 1.1433520796799712e-11,
+    "unchanged_PE_mass_mm": 1e-12,
+    "interpretation": "Penultimate full solve needs one subsequent native-water update to test corrected RHS; two final full attempts are supported, actual crossing not yet proven."
   },
   "limitations": [
-    "Component and exact control-function proof only; connected Boundary/native-water/full-case integration remains the next gate.",
-    "Private failed point does not prove rootlessness.",
-    "No failed/native point physical objects are published.",
-    "All unchanged native FULL/sign/PE/owner/root/port/water/heat admission gates remain mandatory; no full-column/population runtime claim."
+    "No full native/field rerun. Whole-case correctness/performance remains the next full-six gate.",
+    "No claim that this fixes separate Wet/Brat/Kalm solve failures.",
+    "No extra water iteration, quota, physical equation or tolerance change."
   ],
-  "protected_raw_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point"
+  "protected_proof_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-partitioned-current-point"
 }

@@ -115,10 +115,10 @@ use tested_policy
 implicit none
 integer::k,i,next_calls,full_calls
 logical::eligible,flags(8),declined,next_available,forced
-! Exactly the first seven pre-increment counts. LAST is7, not8.
+! First six pre-increment counts are cheap. Counts6/7 are FULL.
 do k=-1,8
  eligible=use_partitioned_actual_point(.true.,.false.,.true.,.true.,.true.,.true.,.true.,.true.,k)
- if(eligible.neqv.(k>=0.and.k<7))error stop 'counter bound'
+ if(eligible.neqv.(k>=0.and.k<6))error stop 'counter bound'
 enddo
 ! Default, proposal, globalhint, missing/invalid receipt/seconds, forced full.
 do i=1,8
@@ -136,7 +136,7 @@ endif
 if(next_calls/=1.or.full_calls/=1)error stop 'missing original full backstop'
 if(use_original_current_backstop(.true.,.true.,.false.))error stop 'successful NEXT repeated'
 if(use_original_current_backstop(.false.,.false.,.false.))error stop 'ordinary failure changed'
-print *, 'PASS FIRST7_LAST8_GLOBAL_PROPOSAL_FORCED_AND_ONE_FULL_BACKSTOP'
+print *, 'PASS FIRST6_LAST2_FULL_GLOBAL_PROPOSAL_FORCED_AND_ONE_FULL_BACKSTOP'
 end program
 '''
 
