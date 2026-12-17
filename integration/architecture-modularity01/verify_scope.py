@@ -150,6 +150,10 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    compact_workflow='.github/workflows/architecture-compact-state14.yml'
+    compact_ci=tree('557b0dc52ad2fb04d1f52bbf16c32cbe60e7ad07')
+    assert now.get(compact_workflow)==compact_ci[compact_workflow]==entry(read(compact_workflow)), 'Changed compact qualification workflow'
+    now=dict(now);del now[compact_workflow]
     # Exact optional compact state seam. Recover the accepted canonical bytes
     # before the unchanged thirteen-unit owner chain; never waive a prefix.
     inverse14=json.loads(read(PREFIX+'COMPACT_RUNTIME_INVERSE14.json'))
