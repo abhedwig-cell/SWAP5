@@ -1,0 +1,121 @@
+{
+  "scope": "ADDITIVE_NATIVE_LOCAL_MATERIAL_COMPONENT_NOT_FIELD_SPEED",
+  "within_opt_full_native_receipt_and_real128_enthalpy_words_exact": true,
+  "controls": "warm/cold/mixed/endpoints/tiny1e-310 fraction+coordinates/invalidsameoldstatus; allpriorfactoryandnegativeledgerchecks",
+  "runs": {
+    "O0": {
+      "scope": "NATIVE_PREPARED_MATERIAL_COMPONENT_NOT_FIELD_PERFORMANCE",
+      "opt": "O0",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src/adapter/mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src/process/mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+        "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "app/operational_b2/mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+        "app/operational_b2/tests/caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6"
+      },
+      "runs": {
+        "original": {
+          "stdout": " FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS  0.65625000000000000     \n",
+          "physical_words_sha256": "cbd80f52ca6f9aace749ca5078653e012c9d8325542a85faef156c3d58a20647",
+          "bytes": 6608,
+          "build_and_run_wall_s": 3.205669000017224,
+          "actual_source_sha256": {
+            "caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6",
+            "caloric_observer_patch.py": "f038b664795a21823085660e46da40aa0b39f69368d5aed9f61835e834a11be0",
+            "mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+            "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+            "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+            "mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+            "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+            "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+            "mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+            "mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+            "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+          }
+        },
+        "prepared": {
+          "stdout": " FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS  0.12500000000000000     \n",
+          "physical_words_sha256": "cbd80f52ca6f9aace749ca5078653e012c9d8325542a85faef156c3d58a20647",
+          "bytes": 6608,
+          "build_and_run_wall_s": 2.3793341999989934,
+          "actual_source_sha256": {
+            "caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6",
+            "caloric_observer_patch.py": "f038b664795a21823085660e46da40aa0b39f69368d5aed9f61835e834a11be0",
+            "mod_b2_air_condensate_export.f90": "790de210e25c8d5cb06922f1fa74ad95b073239981745c4d698130ecc15346fc",
+            "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+            "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+            "mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+            "mod_b2_phase_trial_bounds.f90": "d6ca01ab12aa7a0fc5f7d46beef97a0dc3f751077104dc5758126c697529fb3f",
+            "mod_b2_surface_phase_pool.f90": "bd7b75135bc92a372bc19eb502c25633064c41e7e481ea5553b66794a1105ae9",
+            "mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+            "mod_phase_energy13.f90": "ed73011734dded875c4ddb3828b119970c85ae51f9f6ba6fec60fc8d40fc833a",
+            "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+          }
+        }
+      },
+      "full_native_words_exact": true
+    },
+    "O2": {
+      "scope": "NATIVE_PREPARED_MATERIAL_COMPONENT_NOT_FIELD_PERFORMANCE",
+      "opt": "O2",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src/adapter/mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src/process/mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+        "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "app/operational_b2/mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+        "app/operational_b2/tests/caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6"
+      },
+      "runs": {
+        "original": {
+          "stdout": " FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS  0.48437500000000000     \n",
+          "physical_words_sha256": "33afd411898f0ad682c307188538cce5bbe7a7a01251975044a96b8938ca4fa0",
+          "bytes": 6608,
+          "build_and_run_wall_s": 4.741665000008652,
+          "actual_source_sha256": {
+            "caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6",
+            "caloric_observer_patch.py": "f038b664795a21823085660e46da40aa0b39f69368d5aed9f61835e834a11be0",
+            "mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+            "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+            "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+            "mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+            "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+            "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+            "mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+            "mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+            "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+          }
+        },
+        "prepared": {
+          "stdout": " FIVE_FULL_NATIVE_WET_RECEIPTS_WITH_1E310; CALLBACK_2000_CPU_SECONDS  0.10937500000000000     \n",
+          "physical_words_sha256": "33afd411898f0ad682c307188538cce5bbe7a7a01251975044a96b8938ca4fa0",
+          "bytes": 6608,
+          "build_and_run_wall_s": 4.778038900025422,
+          "actual_source_sha256": {
+            "caloric_observer_driver.f90": "a49a81eb1cd9361a5b2ff48612ac3e14905537ba94176d4405ff946ac0f4f0f6",
+            "caloric_observer_patch.py": "f038b664795a21823085660e46da40aa0b39f69368d5aed9f61835e834a11be0",
+            "mod_b2_air_condensate_export.f90": "790de210e25c8d5cb06922f1fa74ad95b073239981745c4d698130ecc15346fc",
+            "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+            "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+            "mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+            "mod_b2_phase_trial_bounds.f90": "d6ca01ab12aa7a0fc5f7d46beef97a0dc3f751077104dc5758126c697529fb3f",
+            "mod_b2_surface_phase_pool.f90": "bd7b75135bc92a372bc19eb502c25633064c41e7e481ea5553b66794a1105ae9",
+            "mod_operational_b2_wet_callback.f90": "528c1b744b74d5cf4d81cbe75b824ef43a2fe1351306663927c3c9b4013362cc",
+            "mod_phase_energy13.f90": "ed73011734dded875c4ddb3828b119970c85ae51f9f6ba6fec60fc8d40fc833a",
+            "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+          }
+        }
+      },
+      "full_native_words_exact": true
+    }
+  }
+}

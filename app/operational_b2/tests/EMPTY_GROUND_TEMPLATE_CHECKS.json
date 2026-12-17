@@ -1,0 +1,73 @@
+{
+  "scope": "EMPTY_NATIVE_COMPONENT_NOT_FIELD_PERFORMANCE",
+  "word_parity": "all32 full native receipt streams exact WITHIN each optimization",
+  "cross_optimization_note": "Native E13 zero sign differences retained; no cross-optimization complete IEEE word claim",
+  "runs": {
+    "O0": {
+      "scope": "EMPTY_NATIVE_COMPONENT_NOT_FIELD_PERFORMANCE",
+      "opt": "O0",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src/adapter/mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src/adapter/mod_b2_zero_end_phase_throughflow.f90": "40f93cefb20f2ddd0f9e9e11329d0b27ca77ecab441259d44b9e40176077f44e",
+        "src/process/mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+        "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "src/process/mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+        "app/operational_b2/mod_operational_b2_ground_callback.f90": "6213a4e612e25328eb17850efd6a721ae2ca45e17711ca79de2ed5346f6f8622",
+        "app/operational_b2/tests/empty_ground_template_driver.f90": "b0c4cb0e151de2fe8d47a3346aeeee98b2ab60d350693ab51a5d25ec06e6e003"
+      },
+      "runs": {
+        "native": {
+          "stdout": " EXACT_EMPTY_NATIVE_OWNER_WORDS          32 CALLBACK_2000_CPU_SECONDS  0.29687500000000000     \n",
+          "receipt_words_sha256": "22e7784918d3222afdfd1159b681f2bb1e807a9751e63537cc3fe22f8431434b",
+          "receipt_bytes": 33664,
+          "build_and_run_wall_s": 2.633220599993365
+        },
+        "template": {
+          "stdout": " EXACT_EMPTY_NATIVE_OWNER_WORDS          32 CALLBACK_2000_CPU_SECONDS   7.8125000000000000E-002\n",
+          "receipt_words_sha256": "22e7784918d3222afdfd1159b681f2bb1e807a9751e63537cc3fe22f8431434b",
+          "receipt_bytes": 33664,
+          "build_and_run_wall_s": 2.379302399989683
+        }
+      },
+      "all_32_native_receipts_word_exact": true
+    },
+    "O2": {
+      "scope": "EMPTY_NATIVE_COMPONENT_NOT_FIELD_PERFORMANCE",
+      "opt": "O2",
+      "source_sha256": {
+        "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src/adapter/mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src/adapter/mod_b2_zero_end_phase_throughflow.f90": "40f93cefb20f2ddd0f9e9e11329d0b27ca77ecab441259d44b9e40176077f44e",
+        "src/process/mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+        "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "src/process/mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+        "app/operational_b2/mod_operational_b2_ground_callback.f90": "6213a4e612e25328eb17850efd6a721ae2ca45e17711ca79de2ed5346f6f8622",
+        "app/operational_b2/tests/empty_ground_template_driver.f90": "b0c4cb0e151de2fe8d47a3346aeeee98b2ab60d350693ab51a5d25ec06e6e003"
+      },
+      "runs": {
+        "native": {
+          "stdout": " EXACT_EMPTY_NATIVE_OWNER_WORDS          32 CALLBACK_2000_CPU_SECONDS  0.23437500000000000     \n",
+          "receipt_words_sha256": "090b41f33adbe5439f8e6f3a369a8a44b8d467ecf9d916d05d12241b77d3cf88",
+          "receipt_bytes": 33664,
+          "build_and_run_wall_s": 5.4128640000126325
+        },
+        "template": {
+          "stdout": " EXACT_EMPTY_NATIVE_OWNER_WORDS          32 CALLBACK_2000_CPU_SECONDS   6.2500000000000000E-002\n",
+          "receipt_words_sha256": "090b41f33adbe5439f8e6f3a369a8a44b8d467ecf9d916d05d12241b77d3cf88",
+          "receipt_bytes": 33664,
+          "build_and_run_wall_s": 5.409789299999829
+        }
+      },
+      "all_32_native_receipts_word_exact": true
+    }
+  }
+}

@@ -56,6 +56,9 @@ module mod_wofost_one_day_structural_evolution
   end type wofost_one_day_update_parameters_t
 
   type, public :: wofost_one_day_rate_packet_t
+    ! Read-only native physiology receipts; never part of biomass/heat stocks.
+    logical :: prepared_pgass_available=.false., actual_gass_available=.false., physiology_disabled=.false.
+    real(real64) :: prepared_pgass_kg_ch2o_ha_day=0.0_real64, actual_gass_kg_ch2o_ha_day=0.0_real64
     real(real64) :: temperature_sum_increment = 0.0_real64
     real(real64) :: development_rate = 0.0_real64
     real(real64) :: root_net_growth_rate = 0.0_real64

@@ -1,0 +1,81 @@
+{
+  "schema": "PROPOSAL_WARM_DOUBLE_SIGN_NATIVE_COMPONENT_V1",
+  "status": "PASS",
+  "scope": "MANUFACTURED_FIXED_TRANSFER_PUBLIC_ROOT_COMPONENT_NOT_ACTUAL_BRAT_OR_FIELD_GO",
+  "base_source_ref": "75251765453ffcb4e8cb7d9921934d876ffdc88a",
+  "base_receipt_sha256": "9cf06fcd90d0241a2f58b350527917ae37f78cafa696686b7f6b0666fdd3f8b3",
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\warm-double-sign-component-proof\\RECEIPT.json",
+    "sha256": "c7b7b166ab13a8ba29d6e3cb5cce1ddf3e1c0af0def0b8020c87b4713b819b6f"
+  },
+  "source_sha256": {
+    "warm_double_sign_retry_run.py": "d8ec22778aa0593ce40f38081d0a7609343d5450a72d11783ff446f5a75897b3",
+    "warm_double_sign_retry_patch.py": "524053245c545b466da6c5c27b2036e60c866213a727a3fba81d02bd9940dcc5",
+    "warm_double_sign_retry_driver.f90": "eba350254f5680ce3fe8539de2d5444e723e6ff5759f3f4898e0cf66e465ac05"
+  },
+  "runs": {
+    "O0": {
+      "normal_words_byteexact": true,
+      "normal_bytes": 8888,
+      "normal_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "production_shared_sha256": "c2ba02d1b6bfd178716a8f623350801f818480c353a6f10ac2f41bc8c87c6bc0",
+      "source_count": 53,
+      "typed_dependents_recompiled": 10,
+      "dual_stdout_sha256": "ad7d428678042232de1e31d217c275e1466432589e54e7ef2b343bf100f720a8",
+      "boundary_postimage_sha256": "7e72533c69e7a80053f1e2fef056821676a09a7840ddd2888040d2f04647cbad",
+      "helper_exe_sha256": "bea8899bdec1ec1b16ca4d5665c3f0cdcda151a401e49f71a9b89388cf26ccc8"
+    },
+    "O2": {
+      "normal_words_byteexact": true,
+      "normal_bytes": 8888,
+      "normal_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+      "production_shared_sha256": "c2ba02d1b6bfd178716a8f623350801f818480c353a6f10ac2f41bc8c87c6bc0",
+      "source_count": 53,
+      "typed_dependents_recompiled": 10,
+      "dual_stdout_sha256": "ad7d428678042232de1e31d217c275e1466432589e54e7ef2b343bf100f720a8",
+      "boundary_postimage_sha256": "7e72533c69e7a80053f1e2fef056821676a09a7840ddd2888040d2f04647cbad",
+      "helper_exe_sha256": "80d53a35c65499a97e4a75b3e9d799d73ad09570b2bd4d9846a312590dc00d6e"
+    }
+  },
+  "manufactured_positive": {
+    "old_dry_branch": 2,
+    "old_air_branch": 2,
+    "old_reason": 7,
+    "old_dry_potential_mm": 0.11545964340380423,
+    "old_condensate_air_mm": -0.07309211573162336,
+    "new_dry_branch": 1,
+    "new_air_branch": 1,
+    "new_produced": true,
+    "new_max_abs_residual": 2.197929006491718e-11,
+    "native_wet_and_ground_PW_E13_admissible": true,
+    "S0_contexts_unchanged": true
+  },
+  "negative_guards": [
+    "default flag false",
+    "actual ports",
+    "observed pair",
+    "nonfinite seed",
+    "stale current phase target",
+    "Cair not negative",
+    "dry potential not positive",
+    "inconsistent ice receipt",
+    "missing context",
+    "nonconverged residual",
+    "topology",
+    "reference",
+    "frozen",
+    "point-only",
+    "non-FULL frame",
+    "fresh child cannot solve extreme energy: original refusal retained"
+  ],
+  "default_normal_scope": "per-opt reference/candidate byteexact; no cross-opt normal equality claim",
+  "positive_O0_O2_stdout_byteexact": true,
+  "production_generator_changed_during_component": false,
+  "fixture_scaffold_notes": [
+    "first constructor omitted ground_phase_active; refused before solver",
+    "initial skin=node on exact empty interface was an unavailable zero-vapor gauge; legal positive-gradient numerical seed used",
+    "no production input parameter or physics changed to create the fixture"
+  ],
+  "actual_Brat_crossing_claimed": false,
+  "population_GO": false
+}

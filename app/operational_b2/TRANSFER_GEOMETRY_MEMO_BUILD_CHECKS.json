@@ -1,0 +1,25 @@
+{
+  "status": "PASS_GENERATION_ONLY_NO_COMPILER_NO_MODEL",
+  "source_ref": "9ee08e7668f1ae8ca880082f823be6201acfa1c8",
+  "source_sha256": {
+    "build.py": "1252126f4dbfab4131f1e2650e3201cb615c7bb6ccd8f7544b752aaf742300f5",
+    "transfer_geometry_memo_patch.py": "7d65f2e4749322426b94859e615ddd03258c559270ec7779773c3733372bd235"
+  },
+  "recipe_sha256": "5314b632c0096ca7a511114e1be4c8b4018e787032a9fccdc90ffd457368b9a2",
+  "frozen_driver_sha256": "78b143f54a7c6d9b464777f3272e3404c53367d000352dca05de41c6fc353a86",
+  "all_generators_executed": true,
+  "frozen_memo_is_identity_input": true,
+  "same_82_boundary_postimage_as_9ee": true,
+  "transfer_and_shared_generation_AST_unchanged": true,
+  "unknown_nonrecursive_binding_refused": true,
+  "recursive_proposal_call_unchanged": true,
+  "workspace_inside_LOCAL_timer": true,
+  "b2_source_count": 41,
+  "generated_shared_sha256": "06a5a66147dd115b49c122e05119c0620750462fb94a3fa478187d4163572a99",
+  "generated_boundary_sha256": "70b0bb10eec8b1ec052a2905576e89f4912de977b821dc33bad226d1cc509c3d",
+  "evidence_root": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-transfer-memo-build-generation",
+  "receipt_sha256": "85cf8c4de9e14fb866e461ae6722d4659345e25ceb6215817541dd5336ef8367",
+  "previous_component_proof": "TRANSFER_GEOMETRY_MEMO_CHECKS.json at 9ee08e7668f1ae8ca880082f823be6201acfa1c8",
+  "change_scope": "Build hook integration plus fail-closed recursive Binding guard; all generated memo native postimages unchanged versus component-GO generator.",
+  "production_requirement": "Full dependent recompile; no field image launched; existing82a image/runs unchanged."
+}

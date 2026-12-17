@@ -1,0 +1,42 @@
+{
+  "scope": "WARM_COORDINATE_COMPILE_ONLY_NOT_NATIVE_POINT_RECOVERY",
+  "original_source_sha256": "d891ffa4adbd6a816acf5c5f9b8285773efdbf2e583657901e019308073f3a49",
+  "patched_source_sha256": "9f7ed37a72fc9d1f8f0ef68609b025bc14f24a1cb9a9f33767a0c6a07d2a0d1b",
+  "generator_sha256": "3db9bb0d8d37479cabb039ef09771350ee8b08dfea588b145d31098d6d2da25f",
+  "variants": [
+    {
+      "optimization": "O0",
+      "returncode": 0,
+      "stderr": "",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O0",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-current-trial-hint-O2\\gnu",
+        "-JC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2",
+        "-c",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm_coordinate_shared.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm-O0.o"
+      ]
+    },
+    {
+      "optimization": "O2",
+      "returncode": 0,
+      "stderr": "",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O2",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-b2-current-trial-hint-O2\\gnu",
+        "-JC:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2",
+        "-c",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm_coordinate_shared.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-warm-dry-retry-O2\\warm-O2.o"
+      ]
+    }
+  ]
+}

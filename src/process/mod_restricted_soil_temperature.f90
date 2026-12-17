@@ -56,6 +56,7 @@ module mod_restricted_soil_temperature
   public :: initialize_soil_temperature_parameters, initialize_soil_temperature_state
   public :: initialize_soil_temperature_from_texture
   public :: evaluate_soil_temperature_material
+  public :: evaluate_soil_phase_material
   public :: trial_restricted_soil_temperature, commit_soil_temperature_state, build_soil_temperature_field_view
   public :: copy_soil_temperature_profile, soil_temperature_at_node, export_soil_temperature_restart
   public :: reconstruct_soil_temperature_restart
@@ -467,13 +468,48 @@ contains
     heat_capacity=capacity_work; conductivity=conductivity_work
   end subroutine evaluate_soil_temperature_material
 
-  subroutine evaluate_devries(parameters,theta,heat_capacity,conductivity,status)
+  ! Additive rigid-pore SF57 material route. theta_ice is water-equivalent pore
+  ! volume (rho=1000, no expansion), not an additional inventory or latent Cp.
+  ! Ice is a DeVries inclusion in the incumbent water/air reference mixture.
+  ! Exact zero ice delegates the incumbent public API, preserving its bits.
+  subroutine evaluate_soil_phase_material(parameters,theta,theta_ice,ice_lambda,ice_shape,ice_cp, &
+       heat_capacity,conductivity,status)
+    type(soil_temperature_parameters_t),intent(in)::parameters
+    real(real64),intent(in)::theta(:),theta_ice(:),ice_lambda,ice_shape,ice_cp
+    real(real64),intent(out)::heat_capacity(:),conductivity(:)
+    integer,intent(out)::status
+    real(real64)::capacity_work(size(theta)),conductivity_work(size(theta))
+    heat_capacity=0;conductivity=0;status=SOIL_TEMP_INVALID_PARAMETERS
+    if(size(theta_ice)/=size(theta))return
+    if(any(.not.ieee_is_finite(theta_ice)))return
+    if(any(theta_ice<0).or.any(theta_ice>theta))return
+    if(.not.all(ieee_is_finite([ice_lambda,ice_shape,ice_cp])))return
+    if(ice_lambda<=0.or.ice_cp<=0.or.ice_shape<=0.or.ice_shape>=.5d0)return
+    ! This validates every cached solid coefficient before the phase extension.
+    call evaluate_soil_temperature_material(parameters,theta,capacity_work,conductivity_work,status)
+    if(status/=SOIL_TEMP_OK)return
+    if(any(theta_ice>0))then
+      call evaluate_devries(parameters,theta,capacity_work,conductivity_work,status,theta_ice,ice_lambda,ice_shape,ice_cp)
+      if(status/=SOIL_TEMP_OK)return
+    endif
+    heat_capacity=capacity_work;conductivity=conductivity_work
+  end subroutine evaluate_soil_phase_material
+
+  pure real(real64) function ice_devries_weight(lambda,reference,shape)result(weight)
+    real(real64),intent(in)::lambda,reference,shape
+    ! Exact axis weights normalize identical inclusion/reference conductivity.
+    weight=(2d0/3)/(1+(lambda/reference-1)*shape)+(1d0/3)/(1+(lambda/reference-1)*(1-2*shape))
+  end function
+
+  subroutine evaluate_devries(parameters,theta,heat_capacity,conductivity,status,theta_ice,ice_lambda,ice_shape,ice_cp)
     type(soil_temperature_parameters_t), intent(in) :: parameters
     real(real64), intent(in) :: theta(:)
     real(real64), intent(out) :: heat_capacity(:),conductivity(:)
     integer, intent(out) :: status
+    real(real64),intent(in),optional::theta_ice(:),ice_lambda,ice_shape,ice_cp
     integer :: i,n
     real(real64) :: f_air,g_air,g_air_dry,k_aw,numerator,denominator,conductivity_dry,conductivity_wet
+    real(real64)::ice,liquid,ice_fraction,k_ia,k_iw,dry_n,dry_d,wet_n,wet_d,end_dry_n,end_dry_d,end_wet_n,end_wet_d
     status=SOIL_TEMP_INVALID_HYDRAULIC_VIEW; n=parameters%active_nodes
     if (size(theta)/=n .or. size(heat_capacity)/=n .or. size(conductivity)/=n) return
     do i=1,n
@@ -481,6 +517,24 @@ contains
       f_air=max(0.0_real64,parameters%theta_sat(i)-theta(i))
       heat_capacity(i)=(parameters%f_quartz(i)*CD_QUARTZ+parameters%f_clay(i)*CD_CLAY+ &
            parameters%f_organic(i)*CD_ORGANIC+theta(i)*CD_WATER+f_air*CD_AIR)*1.0e-6_real64
+      ! Incumbent expression grouping is retained exactly on the warm route.
+      dry_n=theta(i)*(K_WA*K_WATER);dry_d=theta(i)*K_WA
+      wet_n=theta(i)*(K_WW*K_WATER);wet_d=theta(i)*K_WW
+      end_dry_n=THETA_DRY*(K_WA*K_WATER);end_dry_d=THETA_DRY*K_WA
+      end_wet_n=THETA_WET*(K_WW*K_WATER);end_wet_d=THETA_WET*K_WW
+      if(present(theta_ice))then
+        ice=theta_ice(i);liquid=theta(i)-ice;ice_fraction=0
+        if(theta(i)>0)ice_fraction=ice/theta(i)
+        k_ia=ice_devries_weight(ice_lambda,K_AIR,ice_shape)
+        k_iw=ice_devries_weight(ice_lambda,K_WATER,ice_shape)
+        heat_capacity(i)=heat_capacity(i)-ice*(CD_WATER-RHO_WATER*ice_cp)*1d-6
+        dry_n=liquid*(K_WA*K_WATER)+ice*k_ia*ice_lambda;dry_d=liquid*K_WA+ice*k_ia
+        wet_n=liquid*(K_WW*K_WATER)+ice*k_iw*ice_lambda;wet_d=liquid*K_WW+ice*k_iw
+        end_dry_n=THETA_DRY*((1-ice_fraction)*(K_WA*K_WATER)+ice_fraction*k_ia*ice_lambda)
+        end_dry_d=THETA_DRY*((1-ice_fraction)*K_WA+ice_fraction*k_ia)
+        end_wet_n=THETA_WET*((1-ice_fraction)*(K_WW*K_WATER)+ice_fraction*k_iw*ice_lambda)
+        end_wet_d=THETA_WET*((1-ice_fraction)*K_WW+ice_fraction*k_iw)
+      endif
       if (theta(i)>THETA_DRY) then
         g_air=0.333_real64-f_air/parameters%theta_sat(i)*0.298_real64
       else
@@ -490,22 +544,22 @@ contains
       k_aw=0.66_real64/(1.0_real64+(K_AIR_DIV_K_WATER-1.0_real64)*g_air)+ &
            0.33_real64/(1.0_real64+(K_AIR_DIV_K_WATER-1.0_real64)*(1.0_real64-2.0_real64*g_air))
       if (theta(i)<=THETA_DRY) then
-        numerator=parameters%fkk_qco_dry(i)+f_air*(K_AA*K_AIR)+theta(i)*(K_WA*K_WATER)
-        denominator=parameters%fk_qco_dry(i)+f_air*K_AA+theta(i)*K_WA
+        numerator=parameters%fkk_qco_dry(i)+f_air*(K_AA*K_AIR)+dry_n
+        denominator=parameters%fk_qco_dry(i)+f_air*K_AA+dry_d
         if (denominator<=0.0_real64) return
         conductivity(i)=numerator/denominator*1.25_real64*864.0_real64
       else if (theta(i)>=THETA_WET) then
-        numerator=parameters%fkk_qco_wet(i)+f_air*k_aw*K_AIR+theta(i)*(K_WW*K_WATER)
-        denominator=parameters%fk_qco_wet(i)+f_air*k_aw+theta(i)*K_WW
+        numerator=parameters%fkk_qco_wet(i)+f_air*k_aw*K_AIR+wet_n
+        denominator=parameters%fk_qco_wet(i)+f_air*k_aw+wet_d
         if (denominator<=0.0_real64) return
         conductivity(i)=numerator/denominator*864.0_real64
       else
-        numerator=parameters%fkk_qco_dry(i)+f_air*(K_AA*K_AIR)+THETA_DRY*(K_WA*K_WATER)
-        denominator=parameters%fk_qco_dry(i)+f_air*K_AA+THETA_DRY*K_WA
+        numerator=parameters%fkk_qco_dry(i)+f_air*(K_AA*K_AIR)+end_dry_n
+        denominator=parameters%fk_qco_dry(i)+f_air*K_AA+end_dry_d
         if (denominator<=0.0_real64) return
         conductivity_dry=numerator/denominator*1.25_real64
-        numerator=parameters%fkk_qco_wet(i)+f_air*k_aw*K_AIR+THETA_WET*(K_WW*K_WATER)
-        denominator=parameters%fk_qco_wet(i)+f_air*k_aw+THETA_WET*K_WW
+        numerator=parameters%fkk_qco_wet(i)+f_air*k_aw*K_AIR+end_wet_n
+        denominator=parameters%fk_qco_wet(i)+f_air*k_aw+end_wet_d
         if (denominator<=0.0_real64) return
         conductivity_wet=numerator/denominator
         conductivity(i)=(conductivity_dry+(theta(i)-THETA_DRY)*(conductivity_wet-conductivity_dry)/(THETA_WET-THETA_DRY))*864.0_real64

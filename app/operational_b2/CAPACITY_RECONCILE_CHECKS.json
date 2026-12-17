@@ -1,0 +1,38 @@
+{
+  "scope": "NATIVE_ACCEPTED_CLOCK_CAPACITY_EVENT_COMPONENT_NOT_FULL_FIELD",
+  "status": "PASS_O0_O2",
+  "placement": "AFTER accepted TimeControl(3) and native daily clock; BEFORE next interval S0 snapshots and later crop/harvest hook",
+  "target": "LAST operational_request canopy_capacity_mm; existing crop/harvest hook retains native current crop target",
+  "action": "Exact represented L+I>C invokes existing PW31/E13 stock-only event once; no elapsed time, exterior rain, evap or mass floor",
+  "actual_packet": {
+    "liquid_mm": 0.26259947914506143,
+    "ice_mm": 0.12645385418827568,
+    "temperature_c": 0,
+    "snow_ice_mm": 0.11747862618949104,
+    "capacity_mm": 0.3890533333333371
+  },
+  "checks": [
+    "actual mixed +1ULP packet: liquid release 5.5511151231257827e-17 mm; ice/tracer unchanged",
+    "native Pond and ISINTC receive exactly once",
+    "duplicate and no-release preserve stock/carry words",
+    "next-day native daily stock lineage exact; two daily rows O0/O2 byte exact",
+    "original daily mapping succeeds and duplicate acceptance still refuses O0/O2"
+  ],
+  "source_sha256": {
+    "native_dispatch.f90": "240eaa384ddea5369ac56b442a1ccdcd24dc648d7a863be365d36d2f8f0a1c4d",
+    "patch.py": "c721d01225d22ff5f869060afde71e43a32f4b03a7306ef64d90a3060bf2bc57",
+    "tests/capacity_reconcile_driver.f90": "5c8507767aefb6c6d0612f732087f5d35699852a50568012a2748d991541ac76",
+    "tests/capacity_reconcile_run.py": "d6fa3e5709bea1366952cc839d52346bdff6bcb0e1bfdeab6f46f55e2a122d36"
+  },
+  "receipts": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O0\\capacity-reconcile-native-clock\\receipt.json",
+      "sha256": "ddf6dd9db8bb5f6d4718a6f613968267ac583c6e9cf30653c8db6e2d5148e10a"
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-operational-ground-one-newton-O0\\capacity-reconcile-original-daily-control\\NATIVE_DAILY_TEST.json",
+      "sha256": "d13f48e41a45d13ba23517856281a1c246be98aad9e35925683f188ccc6b12a2"
+    }
+  ],
+  "daily_csv_sha256": "66792ec6f93088b2b4259e3d29e011b3c886b8f8ea8b10966830b68343e0cabc"
+}

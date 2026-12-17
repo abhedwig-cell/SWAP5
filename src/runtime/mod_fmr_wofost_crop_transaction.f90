@@ -170,6 +170,8 @@ module mod_fmr_wofost_crop_transaction
     type(fmr_wofost_crop_event_forcing_t) :: event_forcing
     logical :: interval_ready = .false.
     integer :: last_status = FMR_WOF38_OK
+    type(wofost_one_day_rate_packet_t)::last_rates
+    logical::last_rates_available=.false.
   contains
     procedure :: configure_parameters => fmr_wofost_crop_configure_parameters
     procedure :: execution_admitted => fmr_wofost_crop_execution_admitted
@@ -179,6 +181,7 @@ module mod_fmr_wofost_crop_transaction
     procedure :: temporal_error => fmr_wofost_crop_temporal_error
     procedure :: storage_accounting_status => fmr_wofost_crop_storage_accounting_status
     procedure, public :: last_status_code => fmr_wofost_crop_last_status_code
+    procedure, public :: last_rate_packet => fmr_wofost_last_rate_packet
   end type fmr_wofost_crop_transaction_model_t
 
   public :: initialize_fmr_wofost_crop_transaction_state
@@ -894,6 +897,7 @@ contains
     class(kernel_parameters_t), intent(in) :: parameters
 
     self%parameters_ready = .false.
+    self%last_rates_available=.false.
     if(allocated(self%root_depth_parameters)) deallocate(self%root_depth_parameters)
     if(allocated(self%root_profile_configuration))deallocate(self%root_profile_configuration)
     if(allocated(self%grass_parameters))deallocate(self%grass_parameters)
@@ -1207,11 +1211,20 @@ contains
       outcome%temporal_certificate_available = .true.
       outcome%temporal_indicator = 0.0_real64
       self%last_status = FMR_WOF38_OK
+      self%last_rates=rates;self%last_rates_available=.true.
     class default
       self%last_status = FMR_WOF38_INVALID_TRANSACTION_STATE
       return
     end select
   end subroutine fmr_wofost_crop_advance
+
+  subroutine fmr_wofost_last_rate_packet(self,rates,available)
+    class(fmr_wofost_crop_transaction_model_t),intent(in)::self
+    type(wofost_one_day_rate_packet_t),intent(out)::rates
+    logical,intent(out)::available
+    rates=wofost_one_day_rate_packet_t();available=self%last_rates_available
+    if(available)rates=self%last_rates
+  end subroutine
 
   subroutine evaluate_managed_grass_transaction(self,base,t0,t1,owner,rates,potential_result,growth,management,status)
     class(fmr_wofost_crop_transaction_model_t),intent(in)::self

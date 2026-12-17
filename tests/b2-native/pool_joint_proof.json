@@ -1,0 +1,930 @@
+{
+  "qualification": "EXPERIMENTAL_NOT_QUALIFIED",
+  "status": "PASS_BOUNDED_POOL_JOINT_O0_O2",
+  "runtime_commit": "e7c2985b07a",
+  "driver_commit": "76fbcb74bb4",
+  "review_scope": "Independent readonly35953b7+e7c: NEXT-onlymode2/exactnativeendpoint/graph/isolation/workbounds/rawroot/fullgates.",
+  "scope": "Eight4-node full-native labcontrols inclpositive roots/nativeSUPPLY refusal/mixedice exclusion. Original52nodeCatforestOct26 crossing remains required.",
+  "variants": {
+    "O0": {
+      "source_sha256": {
+        "src\\solver\\mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+        "src\\solver\\mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+        "src\\solver\\mod_surface_evaporation_capacity_contract.f90": "bf0c9c58d7186e52ce0634d5e4e58d3f8971a921062506ddc2895af416f411ce",
+        "src\\solver\\mod_b110_surface_evaporation_capacity_provider.f90": "b61e730b96abd7451f41253ce4b58016a73ae474d6991d605adb5a21ccaa5911",
+        "app\\b2_native\\legacy_abi.f90": "e3ba4007c24224d7231ab0c40e5639fc0cf45d411c2d7dfda0f2eeb97476fae4",
+        "src\\process\\mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+        "src\\solver\\mod_b110_dynamic_top_boundary_provider.f90": "4984de54d7471c3b2044a7a44652793bd4ca161b60b7500220bc44500b89cb94",
+        "src\\adapter\\mod_b110_dynamic_top_boundary_solver_adapter.f90": "0066d4a4f2d35ddaaa160f29da56cec819458f11d559e702da82f8caf04e21bf",
+        "src\\solver\\mod_soil_water_accepted_step_direction_contract.f90": "cd20b8a00801cca6d66829ada5f1b531417c06b47641e9832d0917e67632cf6f",
+        "src\\transaction\\mod_accepted_trajectory_directional_sensitivity.f90": "bf03ee9c9a7b0b9ed64a066a5f16667417048f29df0f489a6152f1499c592393",
+        "src\\runtime\\mod_a23bu_worker_execution_context.f90": "97893c3d9a62e408ca9328fe086248b01d341e10fa93daede7222545ea11845e",
+        "src\\solver\\mod_b110_root_sink_provider.f90": "0bd93e68aa6123bb793df6822b414ce0e8ba17d1dd2abe8d7a7473949a462934",
+        "src\\solver\\mod_b110_source_sink_provider.f90": "be874aa56110f5de621d84cdc048198c0e76905ce0ee7d36d2d32dea879e918c",
+        "src\\solver\\mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+        "src\\solver\\mod_reference_richards_state_binding.f90": "5a1e4dfa67ed7252067394a2b78871566ca03050f9e1f59b03b9569d506cea6c",
+        "src\\solver\\mod_b110_default_mvg_directional_provider.f90": "8932e7542119c6bbe8bce9ad6de3104edffb92ae95fb974d3047cda37fa097f2",
+        "src\\solver\\mod_b110_direct_retention_core.f90": "124df58909982800e57ceefad5368fa26dd87413c32097dc106fdc3f0ce1d2c5",
+        "src\\solver\\mod_b110_direct_retention_provider.f90": "d54a35c2ac1f7c9c696e416173b44c39fac7a0fb9d86d98aadc548c4af9461ff",
+        "src\\solver\\mod_fixed_flux_top_boundary_provider.f90": "ec2cacf6a78604798ad2fa7583b8b22b106cab5e8766423190a2d2f815c19b02",
+        "src\\solver\\mod_reference_richards_temporal_indicator.f90": "b87af1528c0123121a94c3447e88ebc3c1716cb7873ea00cc5524ae4d41545b9",
+        "src\\solver\\mod_reference_richards_workspace.f90": "f481b68bb1e3bbca3bdc0191bd8eb9d9d31ab6c0accfe6eaabeb5fa6fcb8cdb9",
+        "src\\adapter\\mod_reference_richards_legacy_binding.f90": "3d72767be81656815883669299e0e0219e43c484fa3c2d15737e2daec92f4797",
+        "src\\legacy\\b1_10_port\\headcalc.f90": "9cfdf546a2711f65ffafdae5d972070d0248304cd990cacfa744770221879067",
+        "src\\process\\mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+        "src\\process\\mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+        "src\\adapter\\mod_b2_soil_heat_response.f90": "a14729b0d5325d57bbaefc60a7da73c36fe2afad8195435c2e2a4e72ef66cbad",
+        "src\\process\\mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src\\process\\mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+        "src\\process\\mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+        "src\\process\\mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+        "src\\adapter\\mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+        "src\\adapter\\mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+        "src\\process\\mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src\\process\\mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src\\process\\mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src\\process\\mod_b2_atmospheric_transfer.f90": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+        "src\\process\\mod_b2_canopy_interval.f90": "9d00af881b66aa82a1fe812da943c7941118a4f08e9bbb1499f85c4226929726",
+        "src\\process\\mod_b2_saturation_vapor.f90": "a719440bb0b0bbfad608f5f37f163bae5d3c81e4062ddb7210d7153de36e8d70",
+        "src\\physics\\oxygen\\mod_bartholomeus_micro.f90": "c66e782e0d416b86701cdf652a7cd970da0a3d865b30adcf4a8c29b15488d36f",
+        "src\\physics\\oxygen\\mod_bartholomeus_microbial.f90": "6520230700a68de8b8371a0a3ab526fc07493284d5e141d23cac343ed1a08e68",
+        "src\\physics\\oxygen\\mod_bartholomeus_soil_diffusivity.f90": "3dd13ebae28f371094021788753d4ea4ff76e6538d15749fc347c04184f7f105",
+        "src\\physics\\oxygen\\mod_bartholomeus_parameter_contract.f90": "0d7ab3b915e5ef15a1b334502034a91417b86fde0e63f122a28ddd2d4f881f6b",
+        "src\\physics\\oxygen\\mod_bartholomeus_temperature.f90": "7afc0e6df26f93160a3b79b10007493a44ca9166e4325974d0bfa40060226b0d",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm.f90": "a4efee774c596782fb2a3ed5281f8cd097fab6d24d10ac0923a8188a43da0986",
+        "src\\transaction\\mod_transaction_reference.f90": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27",
+        "src\\process\\mod_soil_temperature_contract.f90": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74",
+        "src\\solver\\mod_process_hydraulic_view.f90": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e",
+        "src\\process\\mod_bartholomeus_runtime_input.f90": "10aef5ceb4286bb487f6ddffd36d2bb993189d5d28ae1f025fa316c1c7fc2925",
+        "src\\physics\\oxygen\\mod_bartholomeus_no_stress_gate.f90": "8f85be1ca4463f0c359cbee384f3fdf3165e8e6342ff5bddc5c574a9b3fed6c4",
+        "src\\physics\\oxygen\\mod_oxygen_macro_zero_depth.f90": "be8b0e6177fc3250eb57afbc05b177b8da52d8a7419bfbd973c127caeff33e22",
+        "src\\physics\\oxygen\\mod_bartholomeus_macro.f90": "972243a4458d2ccf0af744cf1528de88f6636cbc7bbc219f1aa5e25db630b1a5",
+        "src\\physics\\oxygen\\mod_oxygen_scalar_bracket.f90": "605d88261f891788c501a517a734576347eecfe93fd2149ee9f94c8582c31da9",
+        "src\\physics\\oxygen\\mod_bartholomeus_response.f90": "96795171b95083553a6ef7f4ccec95daa31e98c870fc449607264e56c29dd878",
+        "src\\physics\\oxygen\\mod_bartholomeus_profile_response.f90": "28e3e54431c6fd893130c0911cd8d4e0421882b96317705ede2ad946337d7508",
+        "src\\physics\\oxygen\\mod_bartholomeus_response_assembly.f90": "63bf8f2a4e1035c11e77d0a3ebf6fe0464313304f3fb2b54192b4101c60c8345",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm_independent.f90": "504be079f29605e9253c3a94fc7f366721968d76374394c089a6cc66d8b57e9b",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm_provider.f90": "2185688f4436cae62ecc23a5700065d6daa4f1a8996699045d43b322b503188c",
+        "src\\physics\\oxygen\\mod_bartholomeus_factor_provider.f90": "f751585ab275954ad2f3424d769d5a165c0cad9a64f6a9a92e2426e9371cbe4f",
+        "src\\process\\mod_root_water_uptake_process.f90": "4a2a89214e8d7aa247f58426ad57b0f947afbc5f0dc422ce984b34af14038069",
+        "src\\process\\mod_root_frost_stress.f90": "391eefc49ab3a2a0539b66bf071a32cbd304c1e51f2d17f24afb0420c68e31a0",
+        "src\\process\\mod_root_micro_matric_flux_table.f90": "d5d7c6f31cbfeeff017c0cf7d03117a4ee43ec88238335feef2d1a56758b3bed",
+        "src\\process\\mod_root_micro_de_willigen_process.f90": "460f91030d9e78c7b509f6bfc8be7f53faf4890b654f9af22a2a1004c56c325a",
+        "src\\process\\mod_b2_vegetation_root_composition.f90": "eafe3cec9292d6439d8631b1b3d5319d53875e2163833dd4bff68567ab9b3226",
+        "src\\process\\mod_b2_shared_surface_energy.f90": "a93ff301b9b27a9fefe015d5eddc72d9f3a351999c3a6138ce5631bcae4bb3b0",
+        "src\\runtime\\mod_b2_coupled_interval.f90": "afb703f619d8ce9c5a965cc400e830847b7a8319f10740f3b4b223460aa64610",
+        "src\\process\\mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "src\\adapter\\mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+        "src\\adapter\\mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src\\adapter\\mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src\\adapter\\mod_b2_root_fixed_point.f90": "e989aeeb335783dc018668b440b02112438be6b76942ea4aa8f520c5d2d6b9a3",
+        "src\\adapter\\mod_b2_surface_newton_trace.f90": "46b8a79c102b3593c29f5deb81d36ee4df9cbc706c86593ff840bea0badb477a",
+        "src\\adapter\\mod_b2_two_coordinate_step.f90": "40c5d0c8ba833a22c3e3f7b7166cf96615a230b066a5fa06bcbd47bb6524d7f8",
+        "src\\process\\mod_b2_canopy_capacity_release.f90": "2b51851e2fa99a75b45d8f713f66c491ace02b515e923386d2e343e943b2f49f",
+        "src\\process\\mod_restricted_soil_temperature.f90": "6ff6581b828f79e705864d0084415e4115999a408880a4fc74491180f85701ac",
+        "src\\runtime\\mod_b2_interval_state.f90": "6adb94a211dffd2c3cc4e6ef565e7a4d7956c79bdd6df0b1ae6ddba6e0b9eafa",
+        "src\\runtime\\mod_b2_winter_state.f90": "e7bd6366babee35e85ec721968a945d6b15c280584ffc08bcee880571d7f1df0",
+        "src\\solver\\mod_frozen_liquid_hydraulics75.f90": "8cbe2914640fd75643e0e27e01ddafd0b8f3e48b6e1ea4316486102064345fad",
+        "src\\solver\\mod_b2_frozen_pore_hydraulics.f90": "4180e0d9b35bbc410525c60321497937f2f9af11cd61ff30d53ae2f0a7fc0467",
+        "src\\runtime\\mod_b2_seasonal_coupled_interval.f90": "0ff8d2ac3bf26b5098a1bb3b828a1d52be072843961c433fc32f615ee96fccb9",
+        "src\\solver\\mod_b2_trial_root_sink_provider.f90": "d3d1c66c40c851bbf121692ce4d85d516240793dc7594e1603ff0ed17f2b8cf6",
+        "app\\b2_native\\seasonal_probe.f90": "b56e1809980a82e8385b917af08a22623e5855fca98a93c2eb207df5bebb7b3b"
+      },
+      "mechanism_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\pool_joint_1797396305554400200.json",
+      "mechanism_receipt_sha256": "0d0a96e2db391df91307bc6cc0e150f729fe6cbdbe6d801196852dedb947b66a",
+      "controls": {
+        "joint-pool-warm/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-warm",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 1.7860592000070028,
+          "native_s": 0.6054818999982672,
+          "returncode": 0,
+          "scientific_stdout_sha256": "214412c42bf451d901674fdcc45ed72317d28db29ee07ac71648fa73a04d5dc6",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          10           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -1.1102230246251565E-016   2.1980633355269674E-003           0  0.75577786435231087        14.724673213849201"
+          ]
+        },
+        "joint-pool-warm/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-warm",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.1306555000046501,
+          "returncode": 0,
+          "scientific_stdout_sha256": "4683e740fdd01f9171473b830d39d005110897159fc50c53d2d8d1010a687a31",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           7   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           7           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           1           1           4           1           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL   1.1102230246251565E-016  -2.1280384862620849E-003           5  0.75577786518005341        14.724673115445670"
+          ]
+        },
+        "joint-pool-flow/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-flow",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.11557650000031572,
+          "returncode": 0,
+          "scientific_stdout_sha256": "75b4024440da160295e8d343c5a74e773d00762b0a753a3d6e151b45fa84d071",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          10           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -3.6782799028856061E-012   3.0823511406197213E-003           0   5.4191140463899501E-010   14.724257706634017"
+          ]
+        },
+        "joint-pool-flow/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-flow",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.13104209999437444,
+          "returncode": 0,
+          "scientific_stdout_sha256": "adf419ecc52c63521952cbe500754e867ec610cb70f1de32cb20a4068b89a367",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           6   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           1           1           5           1           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL  -3.6798342151200814E-012   1.1823473285403452E-002           6   7.2205839085626167E-009   14.724257875651190"
+          ]
+        },
+        "joint-pool-partial/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-partial",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.11909409999498166,
+          "returncode": 0,
+          "scientific_stdout_sha256": "9786ef5e481b64cb0973f8e477f5a3edccb2dcb89e92a495582ded9d6a6f208e",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          13           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -1.6875389974302379E-013   1.1711389779520687E-003           0   1.9809298645867557E-010   20.013808141185454"
+          ]
+        },
+        "joint-pool-partial/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-partial",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.1433210999966832,
+          "returncode": 0,
+          "scientific_stdout_sha256": "b2ccb004191daea8c75b76124aea0fcaf1299b59d99012d408bbb24f7c7674a2",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           8   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           8           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           2           2           9           2           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL  -1.5221157667610896E-013  -8.6060104513308033E-004          11   6.5233229928907122E-010   20.013808099008237"
+          ]
+        },
+        "joint-pool-cold/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-cold",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.08458700000483077,
+          "returncode": 0,
+          "scientific_stdout_sha256": "9bb0a4d3e517391b3a7794f8541b42a7e3c00ffa9d4d7b8c26f873f40970b7f3",
+          "native_summary": [
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "INDEPENDENT_JOINT_COLD_POOL  -3.6785019474905312E-012  -1.3023186766076833E-003   19.500427899657705"
+          ]
+        },
+        "joint-pool-cold/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\seasonal_probe_675d48548f810ae1.exe",
+            "900",
+            "joint-pool-cold",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "675d48548f810ae120e1f885479e7cc7d64f30ac5cad05129b2d0e3620614a61",
+          "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\sources_675d48548f810ae1.zip",
+          "source_archive_sha256": "98fbe941427cb63e31fdccbbfadc59d505e1f365ec46d28783f892e785df7483",
+          "compile_s": 0,
+          "native_s": 0.08088139999017585,
+          "returncode": 0,
+          "scientific_stdout_sha256": "c69ba96a74df78d813062cd7b66436fc39e5e107f00495a292ff7e1fd01d4617",
+          "native_summary": [
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           0           0           0           0           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_COLD_POOL  -3.6785019474905312E-012  -1.3023186766076833E-003   19.500427899657705"
+          ]
+        }
+      },
+      "preservation_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O0\\pool-joint-preservation\\pre_pool_preservation_1797396592293581300.json",
+      "preservation_receipt_sha256": "3e43ddf15232e26c3feaec3522a6842b06d99c22f723e4e9e81d90e85d64daa8",
+      "preservation": {
+        "fog": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 13.238911500011454
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 13.53792840000824
+          }
+        },
+        "root-positive": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.09758200000214856
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.10350090000429191
+          }
+        },
+        "root-negative": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.5227923000056762
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.5396179999952437
+          }
+        },
+        "capacity": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.20190710001043044
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.24195440000039525
+          }
+        },
+        "micro": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.06909239999367855
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.0818857999984175
+          }
+        },
+        "hot-positive": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.04775040000095032
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.04504779999842867
+          }
+        },
+        "hot-negative": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.06638969999039546
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.06827319999865722
+          }
+        },
+        "supply": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.17575169999327045
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.1543355000030715
+          }
+        },
+        "bare-joint": {
+          "before": {
+            "source_image": "8885a9b46a94fd4173692ff9d0a574d79df327ef417d03fc7ce7e0b607157c74",
+            "exe_sha256": "8e5092b4fd12a9feb0f2e93ca4837b7a250ff833f4b509c70f3a9320daa8b3c8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.09941589999652933
+          },
+          "after": {
+            "source_image": "055d3c4da8df0adba95cd6261af094d011fe188ff71ebcbdd1014fdd0a5301e9",
+            "exe_sha256": "0d468545d0f709d8417cedc031f9f9bc5c2655fc5d7f96dc782762db3f9aef09",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.10032589999900665
+          }
+        }
+      }
+    },
+    "O2": {
+      "source_sha256": {
+        "src\\solver\\mod_soil_water_solver_contract.f90": "44cb18d7c8d18546e46a45c7843e5ca3853ef7b018f9d28a56504ccd2aca3196",
+        "src\\solver\\mod_b110_default_mvg_provider.f90": "4c4319bf1e351f69c3ced285ef806b9eb4d229ed00a0a26072938d2c1260a2ae",
+        "src\\solver\\mod_surface_evaporation_capacity_contract.f90": "bf0c9c58d7186e52ce0634d5e4e58d3f8971a921062506ddc2895af416f411ce",
+        "src\\solver\\mod_b110_surface_evaporation_capacity_provider.f90": "b61e730b96abd7451f41253ce4b58016a73ae474d6991d605adb5a21ccaa5911",
+        "app\\b2_native\\legacy_abi.f90": "e3ba4007c24224d7231ab0c40e5639fc0cf45d411c2d7dfda0f2eeb97476fae4",
+        "src\\process\\mod_restricted_surface_evaporation.f90": "e415c1155e865cde8f85d92e723507f271600afe4e28de30c1261712844cfd7a",
+        "src\\solver\\mod_b110_dynamic_top_boundary_provider.f90": "4984de54d7471c3b2044a7a44652793bd4ca161b60b7500220bc44500b89cb94",
+        "src\\adapter\\mod_b110_dynamic_top_boundary_solver_adapter.f90": "0066d4a4f2d35ddaaa160f29da56cec819458f11d559e702da82f8caf04e21bf",
+        "src\\solver\\mod_soil_water_accepted_step_direction_contract.f90": "cd20b8a00801cca6d66829ada5f1b531417c06b47641e9832d0917e67632cf6f",
+        "src\\transaction\\mod_accepted_trajectory_directional_sensitivity.f90": "bf03ee9c9a7b0b9ed64a066a5f16667417048f29df0f489a6152f1499c592393",
+        "src\\runtime\\mod_a23bu_worker_execution_context.f90": "97893c3d9a62e408ca9328fe086248b01d341e10fa93daede7222545ea11845e",
+        "src\\solver\\mod_b110_root_sink_provider.f90": "0bd93e68aa6123bb793df6822b414ce0e8ba17d1dd2abe8d7a7473949a462934",
+        "src\\solver\\mod_b110_source_sink_provider.f90": "be874aa56110f5de621d84cdc048198c0e76905ce0ee7d36d2d32dea879e918c",
+        "src\\solver\\mod_reference_linear_solver.f90": "df14ec3c5724ffcc7e1a1bed64f2438ef0ef7dc0cc684002fc57198c75b75f44",
+        "src\\solver\\mod_reference_richards_state_binding.f90": "5a1e4dfa67ed7252067394a2b78871566ca03050f9e1f59b03b9569d506cea6c",
+        "src\\solver\\mod_b110_default_mvg_directional_provider.f90": "8932e7542119c6bbe8bce9ad6de3104edffb92ae95fb974d3047cda37fa097f2",
+        "src\\solver\\mod_b110_direct_retention_core.f90": "124df58909982800e57ceefad5368fa26dd87413c32097dc106fdc3f0ce1d2c5",
+        "src\\solver\\mod_b110_direct_retention_provider.f90": "d54a35c2ac1f7c9c696e416173b44c39fac7a0fb9d86d98aadc548c4af9461ff",
+        "src\\solver\\mod_fixed_flux_top_boundary_provider.f90": "ec2cacf6a78604798ad2fa7583b8b22b106cab5e8766423190a2d2f815c19b02",
+        "src\\solver\\mod_reference_richards_temporal_indicator.f90": "b87af1528c0123121a94c3447e88ebc3c1716cb7873ea00cc5524ae4d41545b9",
+        "src\\solver\\mod_reference_richards_workspace.f90": "f481b68bb1e3bbca3bdc0191bd8eb9d9d31ab6c0accfe6eaabeb5fa6fcb8cdb9",
+        "src\\adapter\\mod_reference_richards_legacy_binding.f90": "3d72767be81656815883669299e0e0219e43c484fa3c2d15737e2daec92f4797",
+        "src\\legacy\\b1_10_port\\headcalc.f90": "9cfdf546a2711f65ffafdae5d972070d0248304cd990cacfa744770221879067",
+        "src\\process\\mod_linear_mixture_sensible_storage.f90": "5c22b5ab61e17e405622ca44c60c1a366b7adce9b5d20f0d9c924765b504f2cc",
+        "src\\process\\mod_soil_energy08.f90": "24f64c199c15592c7b9eb3086c1a38bc967f9486507b8a6c009d7256b160cfd4",
+        "src\\adapter\\mod_b2_soil_heat_response.f90": "a14729b0d5325d57bbaefc60a7da73c36fe2afad8195435c2e2a4e72ef66cbad",
+        "src\\process\\mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+        "src\\process\\mod_soil_phase_inventory_binding56.f90": "29c6307d03e20fbda38feec087928ff2a567244ba465429507aa9be38d34e6a5",
+        "src\\process\\mod_closed_soil_freezing57.f90": "c45e3b8591075fde845bf7fb32e4947b4d07cb38352602450131f06beb403888",
+        "src\\process\\mod_profile_gas_soil_energy62.f90": "929c0a764abb27e5f2a4cd17fdaa47742b1cb11673ad83e4a8d85aacd27d8aef",
+        "src\\adapter\\mod_b2_newton_phase_heat.f90": "69ca514ad061583ad2f899562ba9168b0d50752cd35febdd8865373ee28c1eba",
+        "src\\adapter\\mod_b2_winter_heat.f90": "0369dbc72ebc2f2afac533df36a4878ad02e42c901a550d329c8662977b4e8ca",
+        "src\\process\\mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+        "src\\process\\mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+        "src\\process\\mod_b2_air_condensate_export.f90": "26887dfb6992bef6f2cff82faef6d8e2602278f651b95c538e42628978dbcb3a",
+        "src\\process\\mod_b2_atmospheric_transfer.f90": "2d32a062d0a9adb79850ef833f87892b81b7fb598364f4fbcec7507c3be791c4",
+        "src\\process\\mod_b2_canopy_interval.f90": "9d00af881b66aa82a1fe812da943c7941118a4f08e9bbb1499f85c4226929726",
+        "src\\process\\mod_b2_saturation_vapor.f90": "a719440bb0b0bbfad608f5f37f163bae5d3c81e4062ddb7210d7153de36e8d70",
+        "src\\physics\\oxygen\\mod_bartholomeus_micro.f90": "c66e782e0d416b86701cdf652a7cd970da0a3d865b30adcf4a8c29b15488d36f",
+        "src\\physics\\oxygen\\mod_bartholomeus_microbial.f90": "6520230700a68de8b8371a0a3ab526fc07493284d5e141d23cac343ed1a08e68",
+        "src\\physics\\oxygen\\mod_bartholomeus_soil_diffusivity.f90": "3dd13ebae28f371094021788753d4ea4ff76e6538d15749fc347c04184f7f105",
+        "src\\physics\\oxygen\\mod_bartholomeus_parameter_contract.f90": "0d7ab3b915e5ef15a1b334502034a91417b86fde0e63f122a28ddd2d4f881f6b",
+        "src\\physics\\oxygen\\mod_bartholomeus_temperature.f90": "7afc0e6df26f93160a3b79b10007493a44ca9166e4325974d0bfa40060226b0d",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm.f90": "a4efee774c596782fb2a3ed5281f8cd097fab6d24d10ac0923a8188a43da0986",
+        "src\\transaction\\mod_transaction_reference.f90": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27",
+        "src\\process\\mod_soil_temperature_contract.f90": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74",
+        "src\\solver\\mod_process_hydraulic_view.f90": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e",
+        "src\\process\\mod_bartholomeus_runtime_input.f90": "10aef5ceb4286bb487f6ddffd36d2bb993189d5d28ae1f025fa316c1c7fc2925",
+        "src\\physics\\oxygen\\mod_bartholomeus_no_stress_gate.f90": "8f85be1ca4463f0c359cbee384f3fdf3165e8e6342ff5bddc5c574a9b3fed6c4",
+        "src\\physics\\oxygen\\mod_oxygen_macro_zero_depth.f90": "be8b0e6177fc3250eb57afbc05b177b8da52d8a7419bfbd973c127caeff33e22",
+        "src\\physics\\oxygen\\mod_bartholomeus_macro.f90": "972243a4458d2ccf0af744cf1528de88f6636cbc7bbc219f1aa5e25db630b1a5",
+        "src\\physics\\oxygen\\mod_oxygen_scalar_bracket.f90": "605d88261f891788c501a517a734576347eecfe93fd2149ee9f94c8582c31da9",
+        "src\\physics\\oxygen\\mod_bartholomeus_response.f90": "96795171b95083553a6ef7f4ccec95daa31e98c870fc449607264e56c29dd878",
+        "src\\physics\\oxygen\\mod_bartholomeus_profile_response.f90": "28e3e54431c6fd893130c0911cd8d4e0421882b96317705ede2ad946337d7508",
+        "src\\physics\\oxygen\\mod_bartholomeus_response_assembly.f90": "63bf8f2a4e1035c11e77d0a3ebf6fe0464313304f3fb2b54192b4101c60c8345",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm_independent.f90": "504be079f29605e9253c3a94fc7f366721968d76374394c089a6cc66d8b57e9b",
+        "src\\physics\\oxygen\\mod_bartholomeus_waterfilm_provider.f90": "2185688f4436cae62ecc23a5700065d6daa4f1a8996699045d43b322b503188c",
+        "src\\physics\\oxygen\\mod_bartholomeus_factor_provider.f90": "f751585ab275954ad2f3424d769d5a165c0cad9a64f6a9a92e2426e9371cbe4f",
+        "src\\process\\mod_root_water_uptake_process.f90": "4a2a89214e8d7aa247f58426ad57b0f947afbc5f0dc422ce984b34af14038069",
+        "src\\process\\mod_root_frost_stress.f90": "391eefc49ab3a2a0539b66bf071a32cbd304c1e51f2d17f24afb0420c68e31a0",
+        "src\\process\\mod_root_micro_matric_flux_table.f90": "d5d7c6f31cbfeeff017c0cf7d03117a4ee43ec88238335feef2d1a56758b3bed",
+        "src\\process\\mod_root_micro_de_willigen_process.f90": "460f91030d9e78c7b509f6bfc8be7f53faf4890b654f9af22a2a1004c56c325a",
+        "src\\process\\mod_b2_vegetation_root_composition.f90": "eafe3cec9292d6439d8631b1b3d5319d53875e2163833dd4bff68567ab9b3226",
+        "src\\process\\mod_b2_shared_surface_energy.f90": "a93ff301b9b27a9fefe015d5eddc72d9f3a351999c3a6138ce5631bcae4bb3b0",
+        "src\\runtime\\mod_b2_coupled_interval.f90": "afb703f619d8ce9c5a965cc400e830847b7a8319f10740f3b4b223460aa64610",
+        "src\\process\\mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+        "src\\adapter\\mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+        "src\\adapter\\mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+        "src\\adapter\\mod_b2_phase_coordinate.f90": "f462a3b9a1ef4b8080f7ab78802fa77d14bb04052efeba176c9e0882148316dd",
+        "src\\adapter\\mod_b2_root_fixed_point.f90": "e989aeeb335783dc018668b440b02112438be6b76942ea4aa8f520c5d2d6b9a3",
+        "src\\adapter\\mod_b2_surface_newton_trace.f90": "46b8a79c102b3593c29f5deb81d36ee4df9cbc706c86593ff840bea0badb477a",
+        "src\\adapter\\mod_b2_two_coordinate_step.f90": "40c5d0c8ba833a22c3e3f7b7166cf96615a230b066a5fa06bcbd47bb6524d7f8",
+        "src\\process\\mod_b2_canopy_capacity_release.f90": "2b51851e2fa99a75b45d8f713f66c491ace02b515e923386d2e343e943b2f49f",
+        "src\\process\\mod_restricted_soil_temperature.f90": "6ff6581b828f79e705864d0084415e4115999a408880a4fc74491180f85701ac",
+        "src\\runtime\\mod_b2_interval_state.f90": "6adb94a211dffd2c3cc4e6ef565e7a4d7956c79bdd6df0b1ae6ddba6e0b9eafa",
+        "src\\runtime\\mod_b2_winter_state.f90": "e7bd6366babee35e85ec721968a945d6b15c280584ffc08bcee880571d7f1df0",
+        "src\\solver\\mod_frozen_liquid_hydraulics75.f90": "8cbe2914640fd75643e0e27e01ddafd0b8f3e48b6e1ea4316486102064345fad",
+        "src\\solver\\mod_b2_frozen_pore_hydraulics.f90": "4180e0d9b35bbc410525c60321497937f2f9af11cd61ff30d53ae2f0a7fc0467",
+        "src\\runtime\\mod_b2_seasonal_coupled_interval.f90": "0ff8d2ac3bf26b5098a1bb3b828a1d52be072843961c433fc32f615ee96fccb9",
+        "src\\solver\\mod_b2_trial_root_sink_provider.f90": "d3d1c66c40c851bbf121692ce4d85d516240793dc7594e1603ff0ed17f2b8cf6",
+        "app\\b2_native\\seasonal_probe.f90": "b56e1809980a82e8385b917af08a22623e5855fca98a93c2eb207df5bebb7b3b"
+      },
+      "mechanism_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\pool_joint_1797396350681806300.json",
+      "mechanism_receipt_sha256": "a82ceff6c7ce7ce76939b4ac60c16f699ea8485db13a51e6b460de90e75aed2e",
+      "controls": {
+        "joint-pool-warm/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-warm",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 11.451155200003996,
+          "native_s": 0.5715430999989621,
+          "returncode": 0,
+          "scientific_stdout_sha256": "214412c42bf451d901674fdcc45ed72317d28db29ee07ac71648fa73a04d5dc6",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          10           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -1.1102230246251565E-016   2.1980633355269674E-003           0  0.75577786435231087        14.724673213849201"
+          ]
+        },
+        "joint-pool-warm/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-warm",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.08721649998915382,
+          "returncode": 0,
+          "scientific_stdout_sha256": "4683e740fdd01f9171473b830d39d005110897159fc50c53d2d8d1010a687a31",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           7   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           7           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           1           1           4           1           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL   1.1102230246251565E-016  -2.1280384862620849E-003           5  0.75577786518005341        14.724673115445670"
+          ]
+        },
+        "joint-pool-flow/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-flow",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.08425629998964723,
+          "returncode": 0,
+          "scientific_stdout_sha256": "75b4024440da160295e8d343c5a74e773d00762b0a753a3d6e151b45fa84d071",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          10           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -3.6782799028856061E-012   3.0823511406197213E-003           0   5.4191140463899501E-010   14.724257706634017"
+          ]
+        },
+        "joint-pool-flow/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-flow",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.09077960001013707,
+          "returncode": 0,
+          "scientific_stdout_sha256": "adf419ecc52c63521952cbe500754e867ec610cb70f1de32cb20a4068b89a367",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           6   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           1           1           5           1           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL  -3.6798342151200814E-012   1.1823473285403452E-002           6   7.2205839085626167E-009   14.724257875651190"
+          ]
+        },
+        "joint-pool-partial/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-partial",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.10271589999319986,
+          "returncode": 0,
+          "scientific_stdout_sha256": "9786ef5e481b64cb0973f8e477f5a3edccb2dcb89e92a495582ded9d6a6f208e",
+          "native_summary": [
+            "SEASONAL_RESULT T           0          13           1           0           0           0           0",
+            "INDEPENDENT_JOINT_POOL  -1.6875389974302379E-013   1.1711389779520687E-003           0   1.9809298645867557E-010   20.013808141185454"
+          ]
+        },
+        "joint-pool-partial/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-partial",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.1352714999957243,
+          "returncode": 0,
+          "scientific_stdout_sha256": "b2ccb004191daea8c75b76124aea0fcaf1299b59d99012d408bbb24f7c7674a2",
+          "native_summary": [
+            "SEASONAL_ROOT_ENDPOINT           8   0.0000000000000000      T",
+            "SEASONAL_RESULT T           0           8           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           2           2           9           2           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_POOL  -1.5221157667610896E-013  -8.6060104513308033E-004          11   6.5233229928907122E-010   20.013808099008237"
+          ]
+        },
+        "joint-pool-cold/reference-surface-step": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-cold",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "reference-surface-step"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.07000330000300892,
+          "returncode": 0,
+          "scientific_stdout_sha256": "9bb0a4d3e517391b3a7794f8541b42a7e3c00ffa9d4d7b8c26f873f40970b7f3",
+          "native_summary": [
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "INDEPENDENT_JOINT_COLD_POOL  -3.6785019474905312E-012  -1.3023186766076833E-003   19.500427899657705"
+          ]
+        },
+        "joint-pool-cold/joint-surface": {
+          "argv": [
+            "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\seasonal_probe_27f728fc91f6b44c.exe",
+            "900",
+            "joint-pool-cold",
+            "cached-origin",
+            "reference-surface",
+            "previous-heat",
+            "relaxed-hydraulic",
+            "reference-capacity",
+            "source-exchange",
+            "source-surface",
+            "joint-surface"
+          ],
+          "source_image": "27f728fc91f6b44cb40231768cee7bc1960583f950240dc413bc86eeb7b5fd74",
+          "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+          "source_archive": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\sources_27f728fc91f6b44c.zip",
+          "source_archive_sha256": "df576b35ba4176e46403acd0f6a47764c54386d5c4b1e1557a40407a76d021d6",
+          "compile_s": 0,
+          "native_s": 0.08571020000090357,
+          "returncode": 0,
+          "scientific_stdout_sha256": "c69ba96a74df78d813062cd7b66436fc39e5e107f00495a292ff7e1fd01d4617",
+          "native_summary": [
+            "SEASONAL_RESULT T           0           6           1           0           0           0           0",
+            "JOINT_SURFACE_METRICS           0           0           0           0           0   0.0000000000000000",
+            "INDEPENDENT_JOINT_COLD_POOL  -3.6785019474905312E-012  -1.3023186766076833E-003   19.500427899657705"
+          ]
+        }
+      },
+      "preservation_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\b2-winter-native-O2\\pool-joint-preservation\\pre_pool_preservation_1797396468126073100.json",
+      "preservation_receipt_sha256": "780dbc12f45d63de7e2f4af71a873845025aff1d900bd19fc2dfd55051e0eb4b",
+      "preservation": {
+        "fog": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 176.30369449999125,
+            "native_s": 11.00524719999521
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 108.18818400001328,
+            "native_s": 9.819805200007977
+          }
+        },
+        "root-positive": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.089478699999745
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.08006589999422431
+          }
+        },
+        "root-negative": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.478331900012563
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.44493519999377895
+          }
+        },
+        "capacity": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.18504870000469964
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.16315469999972265
+          }
+        },
+        "micro": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.07772870000917464
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.05543520000355784
+          }
+        },
+        "hot-positive": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.04362930000934284
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.04102269999566488
+          }
+        },
+        "hot-negative": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.07970340001338627
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 1,
+            "compile_s": 0,
+            "native_s": 0.05725680000614375
+          }
+        },
+        "supply": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.13741349999327213
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.11544179999327753
+          }
+        },
+        "bare-joint": {
+          "before": {
+            "source_image": "138a0fb8f99f0ffef14892113cea3d292ea337a724b3900a7756707f52159462",
+            "exe_sha256": "c889123b83254791c821edaca6bd86c28f053d4c3bbf6cc259430609dec929d8",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.09009759999753442
+          },
+          "after": {
+            "source_image": "2c49643a5200641b7df912f1caf7fea56ecb1267aae6dcb4ffd920f992533eba",
+            "exe_sha256": "0fae3bcc7ec3670ce7ea8f1d86498a85776417c863c3181d22c98ff803414581",
+            "returncode": 0,
+            "compile_s": 0,
+            "native_s": 0.07400760000746232
+          }
+        }
+      }
+    }
+  }
+}

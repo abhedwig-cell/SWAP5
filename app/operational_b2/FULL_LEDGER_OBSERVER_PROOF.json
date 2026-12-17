@@ -1,0 +1,424 @@
+{
+  "scope": "NATIVE_FULL_LEDGER_OBSERVER_COMPONENT_NOT_FIELD_PERFORMANCE",
+  "original_sources": {
+    "src/process/mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+    "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+    "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+    "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+    "src/process/mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+    "src/adapter/mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+    "src/adapter/mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+    "tests/b2-native/canopy_comparison_driver.f90": "208f1db420c1e47e5851fc1689dc204db72a3fe16864d4840fed43dcfb7caa77"
+  },
+  "generators": {
+    "caloric_observer_patch": "f038b664795a21823085660e46da40aa0b39f69368d5aed9f61835e834a11be0",
+    "full_ledger_observer_patch": "eece104c2d24eaf93aa95018017fcae698e47a9ddaa2af1a9cd3795dcdd8b263"
+  },
+  "runs": {
+    "O0": {
+      "canonical": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 2.1077680999878794,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "8e2cdc7e672b5e72bd25e17a05cb92eaf3663e6fa6f86e4c6b57a81df498e888",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "82414588e6c6530aec09aadc197381da9329b5ee02bfa34b85be448e8bc67314",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "original": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 2.0104395000089426,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "2b50b4373f89438e2d55f40cdc2f9add33b60d18a7e686b8ccf1be3031da62ea",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "ec294c161e84f38e3a8a2c8dcf946c7f0e504521aecdd519f74d8ffc52dbbffc",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "factored": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 2.2047552000149153,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "a7952095a0c208acc8768af95d5d9ddca4736bd8c2c8e95bf849f8efeca79a04",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "e09df52cb777ac98bc8fc8deee0f2a803ba2f3aa7a871805413da41465a53d76",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "prepared": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 2.244557600002736,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            45
+          ],
+          [
+            2,
+            46
+          ],
+          [
+            3,
+            46
+          ],
+          [
+            4,
+            46
+          ],
+          [
+            5,
+            46
+          ],
+          [
+            6,
+            48
+          ],
+          [
+            7,
+            46
+          ]
+        ],
+        "exe_sha256": "46f9c36e3c49c5d23b9f01508f27bf2d9849429dfb9a5eaf97493aede035b3d8",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "602292120b258ab6b43727a645f6364026cd884e52539fe251a8374d87022a3e",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "e09df52cb777ac98bc8fc8deee0f2a803ba2f3aa7a871805413da41465a53d76",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      }
+    },
+    "O2": {
+      "canonical": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 4.507947700010845,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "691a363a2fa9e62caebf9cfe403128d7617015544c9fec6c49e5ce63227e2e86",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "82414588e6c6530aec09aadc197381da9329b5ee02bfa34b85be448e8bc67314",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "original": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 4.764966699993238,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "14942d05416069d012ce99e96076bd14d172fef0b48d9aaf470f5d36c28ba7eb",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "ec294c161e84f38e3a8a2c8dcf946c7f0e504521aecdd519f74d8ffc52dbbffc",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "factored": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 5.610952799994266,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            69
+          ],
+          [
+            2,
+            70
+          ],
+          [
+            3,
+            70
+          ],
+          [
+            4,
+            70
+          ],
+          [
+            5,
+            70
+          ],
+          [
+            6,
+            72
+          ],
+          [
+            7,
+            70
+          ]
+        ],
+        "exe_sha256": "cad6336f9e3ed14cbd39c02cd1de0616d0ff846cfe1682471269172215901412",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "02d0f60e61aa110e00f86431aa77fc4f8c43d2b80774c68f8b975372e94a4248",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "e09df52cb777ac98bc8fc8deee0f2a803ba2f3aa7a871805413da41465a53d76",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      },
+      "prepared": {
+        "channels_sha256": "0c2bd6e7707ca02be15a003e65297f7fee81898f29502b6a441c3c7212f7e9ba",
+        "bytes": 8344,
+        "compile_and_run_s": 5.736729199998081,
+        "comparison_full_e13_calls": [
+          [
+            1,
+            45
+          ],
+          [
+            2,
+            46
+          ],
+          [
+            3,
+            46
+          ],
+          [
+            4,
+            46
+          ],
+          [
+            5,
+            46
+          ],
+          [
+            6,
+            48
+          ],
+          [
+            7,
+            46
+          ]
+        ],
+        "exe_sha256": "6b8a20c2a8e270a4487c9eebcf81cb81822d8861abd0a95270e5b8fb69dd2b38",
+        "compiled_sources": {
+          "canopy_comparison_driver.f90": "7bfa2658a3658573388adee79b25cb8fd9d8105c8aed6076652bf7887551275c",
+          "mod_b2_canopy_demand_comparison.f90": "602292120b258ab6b43727a645f6364026cd884e52539fe251a8374d87022a3e",
+          "mod_b2_canopy_interval.f90": "97323f8178380f2992d6f1d59d65d5fbc54d6f8986ea83ff3f3c8d99ba1eb735",
+          "mod_b2_phase_canopy.f90": "777496276645260626d05e502e68dd25ba01642defd74e15b91884981d334057",
+          "mod_b2_phase_trial_bounds.f90": "94c650ebd9d897118a1dfa301a5ec5b658fc61547ee2c69307d8f8b6c5c5c58a",
+          "mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+          "mod_phase_energy13.f90": "e09df52cb777ac98bc8fc8deee0f2a803ba2f3aa7a871805413da41465a53d76",
+          "mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220"
+        }
+      }
+    }
+  },
+  "proof_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-full-ledger-observer-proof\\r2",
+  "receipt_sha256": "517819f1c1288a29cbb71bee24b37f2a82e46adf429afc85a87ed77742dc706d",
+  "harness_sha256": "cc841394fc0f368fcf15be62dec06dc9904ae868324e9abfc389bf07b92c0d3f",
+  "checks": {
+    "all_eight_channel_files_byteexact": true,
+    "channel_bytes_per_file": 8344,
+    "energy_channels": 19,
+    "water_channels": 11,
+    "native_positive_cases": 7,
+    "FULL_E13_calls_saved_per_two_ledger_comparison": 24,
+    "material_factory_literal_body_unchanged": true,
+    "public_specific_observer_literal_body_unchanged": true,
+    "public_exterior_FULL_validation_prefix_unchanged": true,
+    "deep_copy_query_after_source_mutation": true,
+    "actual_variable_source_cold_request": true,
+    "retained_positive_subnormal_inventory": true,
+    "invalid_variable_ledger_properties_donor_NaN_missing_handle_query_refused": true,
+    "whole_model_performance_claim": false
+  },
+  "case_labels": [
+    "retained_actual_microstore",
+    "warm_evaporation",
+    "rain_overflow",
+    "controlled_cold_snow",
+    "identity_warm",
+    "retained_actual_cold_dry_ice_condensation",
+    "positive_subnormal_inventory"
+  ],
+  "limitations": [
+    "Local native component only, not a coupled trajectory or independent field validation.",
+    "No population/performance forecast follows from saved E13 call counts.",
+    "No current production source, original observer public admission route or material-only factory was weakened."
+  ]
+}

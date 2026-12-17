@@ -1,0 +1,80 @@
+{
+  "scope": "CONTROLLED_NATIVE_COMPONENT_NOT_FIELD_OR_POPULATION_GO",
+  "status": "PASS",
+  "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\wet-current-mixed-component\\final-r2\\RECEIPT.json",
+  "receipt_sha256": "a68bc80262d529d0f71e74669059b273f852261cb1e358926e943910e5602bd0",
+  "base_source_ref": "83272170f0b91d966cd4540039b817eef730f327",
+  "source_inputs": {
+    "wet_mixed_current_seed_run.py": "9f7f625fc3b1d1c858fa5a5da932e9a343fe20b313aa8cf3a366670fa890d930",
+    "wet_mixed_current_seed_patch.py": "75335ed4f30d6e17fd31cfc2e32686df63c9eebdc36dcae7bb982840c438624d",
+    "wet_mixed_current_seed_driver.f90": "5c01b847d5046d2190c1d63b810368d7e3a4d0bdefbbc966d227ad4113f6cd79"
+  },
+  "controls": {
+    "O0": {
+      "ordinary_default_reference_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "ordinary_default_candidate_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "ordinary_physical_bytes": 8888,
+      "native_component_stdout_sha256": "0dbde8c5a5343cd74fc4b8c6b7d35f54ce7ebc4cf9551a77cf376ca1f9518845",
+      "same_point_and_SAT_refusals": true,
+      "exactly_one_mixed_child": true,
+      "native_retained_mixed_endpoint_and_full_energy_gates": true,
+      "immutable_origin_unchanged": true
+    },
+    "O2": {
+      "ordinary_default_reference_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+      "ordinary_default_candidate_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+      "ordinary_physical_bytes": 8888,
+      "native_component_stdout_sha256": "0dbde8c5a5343cd74fc4b8c6b7d35f54ce7ebc4cf9551a77cf376ca1f9518845",
+      "same_point_and_SAT_refusals": true,
+      "exactly_one_mixed_child": true,
+      "native_retained_mixed_endpoint_and_full_energy_gates": true,
+      "immutable_origin_unchanged": true
+    }
+  },
+  "limitation": "Actual finite Wet stock and current coordinates; manufactured fixed transfer/heat forcing, not an exact full-field request receipt.",
+  "paired_loopguard": {
+    "status": "PASS_BOTH_CHILD_TREES_FLAGS_FALSE",
+    "sha256": "1b2b1ec6b1ad691bbfdfab875c474a13d64abbaf3d38090854b893891d990652"
+  },
+  "dry1_to_dry2_composition": {
+    "scope": "CONTROLLED_NATIVE_COMPONENT_NOT_ACTUAL_HELS_REQUEST_OR_FIELD_GO",
+    "status": "PASS",
+    "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\wet-current-mixed-component\\dry2-final-r3\\RECEIPT.json",
+    "receipt_sha256": "57c356c1fc1915d23805abe3f12022452602eb90032106f6e3d597face136b2f",
+    "base_source_ref": "71cf6ca82e9e6a2a519396d45d7e22c86590ba97",
+    "source_inputs": {
+      "wet_mixed_current_seed_run.py": "f4e7fe22cae457dfc1f18fc1be9828ee7ca2c373a645d37e06817ffdafed59b1",
+      "wet_mixed_current_seed_patch.py": "4606625a4082d6580416e5b4e4b7751100b869a8dd888ef230656b7755c53d85",
+      "wet_mixed_current_seed_driver.f90": "20363636fc6b4ff459f032d149d8dc5dc6189b08eb087e32349c3d40e5f2e32f"
+    },
+    "controls": {
+      "O0": {
+        "ordinary_physical_bytes": 8888,
+        "reference_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "candidate_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "stdout_sha256": "8101ebed8414cd460c7c8001a603e2a441d679243d20f39da6b122a58910ba98",
+        "native_warm_and_cold_dry1_reason7_then_FULL_dry2_produced": true,
+        "exactly_two_children_for_two_independent_cases": true,
+        "reason4_fullwet_and_inconsistent_coordinates_refused": true,
+        "both_current_chart_guards_false": true
+      },
+      "O2": {
+        "ordinary_physical_bytes": 8888,
+        "reference_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "candidate_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "stdout_sha256": "8101ebed8414cd460c7c8001a603e2a441d679243d20f39da6b122a58910ba98",
+        "native_warm_and_cold_dry1_reason7_then_FULL_dry2_produced": true,
+        "exactly_two_children_for_two_independent_cases": true,
+        "reason4_fullwet_and_inconsistent_coordinates_refused": true,
+        "both_current_chart_guards_false": true
+      }
+    },
+    "actual_Hels_scalars_used": "S0L/I,T0,C,cover,LAI,duration,airT/q/P,zeroSW/LW244.246",
+    "manufactured_inputs": "fixedtransfer100/50/150, one-nodehydraulics, thermal10/intercept7.165; companionLW220",
+    "cold_dry1_temperature_c": -0.9741811989306874,
+    "cold_dry2_temperature_c": -0.5433932432091041,
+    "cold_FULL_max_energy_residual_W_m2": 8.430555420435581e-10,
+    "old_positive_mixed_root_preserved": true,
+    "no_new_request_fields": true
+  }
+}
