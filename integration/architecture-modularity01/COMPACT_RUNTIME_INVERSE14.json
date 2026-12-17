@@ -1,6 +1,6 @@
 {
   "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
-  "implementation": "c9bcbd5fdc5270f365172f3433074262beb06069",
+  "implementation": "5b1c7ee41c94a601e97e7241475bf73557e6050c",
   "files": {
     "app/hybrid_water/daily_host.py": {
       "old_sha256": "be2068978b53e64f4a89decbbb5895836b4ab755f5c72afd5b6f9d0b1ba4e967",
@@ -79,10 +79,47 @@
           "old": ""
         }
       ]
+    },
+    ".github/workflows/mc-sol01-column-input.yml": {
+      "old_sha256": "e15c05d83ff07c90baf94ae2186e330efadeba6749f552586197cd6934626e03",
+      "new_sha256": "bdb1630b83be018cb324b703b382a318eb1f91211f32fb0bedf99fe52123a4e3",
+      "inverse_splices": [
+        {
+          "new_start": 60,
+          "new_end": 62,
+          "new": "            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n",
+          "old": ""
+        },
+        {
+          "new_start": 113,
+          "new_end": 116,
+          "new": "          if [[ -f integration/architecture-modularity01/mc_successor14.py ]]; then\n            python -B integration/architecture-modularity01/mc_successor14.py --report \"$RUNNER_TEMP/solute-column/qualification/rc1-controls.json\" --rc1-report \"$RUNNER_TEMP/solute-column/qualification/rc1-admission.json\"\n          elif [[ -f tests/release_consolidation01/verify.py ]]; then\n",
+          "old": "          if [[ -f tests/release_consolidation01/verify.py ]]; then\n"
+        }
+      ]
+    },
+    ".github/workflows/mc-sol01-swp-reader.yml": {
+      "old_sha256": "454a7f85198c6542d65e6accafeb938912dee618e8b841f9f135fe7a7240b9db",
+      "new_sha256": "2766701c7abcdd099883c32f9b07d792d16f11c6dd7f40f5012b5a7ccc3b4bc2",
+      "inverse_splices": [
+        {
+          "new_start": 44,
+          "new_end": 46,
+          "new": "            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n",
+          "old": ""
+        },
+        {
+          "new_start": 116,
+          "new_end": 119,
+          "new": "          if [[ -f integration/architecture-modularity01/mc_successor14.py ]]; then\n            python -B integration/architecture-modularity01/mc_successor14.py --report \"$RUNNER_TEMP/swp-reader/column/rc1-controls.json\" --rc1-report \"$RUNNER_TEMP/swp-reader/column/rc1-admission.json\"\n          elif [[ -f tests/release_consolidation01/verify.py ]]; then\n",
+          "old": "          if [[ -f tests/release_consolidation01/verify.py ]]; then\n"
+        }
+      ]
     }
   },
   "new_files": {
     "app/hybrid_water/compact_module_state14.py": "d7427f03fe5b237d8bc2485304995baf591f3cc4e151949b527f582616f22777",
-    "integration/architecture-modularity01/compact_rss14.c": "3ddc72741e75340e3dd5e9003829f8b43dd1f704ae4264957941b1f4c834dc61"
+    "integration/architecture-modularity01/compact_rss14.c": "3ddc72741e75340e3dd5e9003829f8b43dd1f704ae4264957941b1f4c834dc61",
+    "integration/architecture-modularity01/mc_successor14.py": "501e3b92bd4c88ffc4cc0eb62ec1c9a794970e1b1911fac3d32f5092589910f9"
   }
 }
