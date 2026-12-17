@@ -23,6 +23,9 @@ MACRO12_NEW = {'.github/workflows/architecture-active-macro-seasons12.yml'}
 NORMALIZED13_IMPLEMENTATION = 'a0547b898d05d58d9e022cd828116ecd70c21d35'
 NORMALIZED13_PATHS = {'src/adapter/mod_fmr_project_sources.f90', 'tools/solute/run_water.py', 'app/hybrid_water/macro_project.py'}
 NORMALIZED13_NEW = {'app/hybrid_water/macro_season13.py', 'app/hybrid_water/macro_season13_build.py', 'app/hybrid_water/macro_season13.f90', '.github/workflows/architecture-normalized-macro-seasons13.yml', '.github/workflows/architecture-normalized-binding13.yml'}
+BIOLOGY14_IMPLEMENTATION = '6cf789861deaacd1faee520187e839a3d921afc0'
+BIOLOGY14_PATHS = {'src/adapter/mod_fmr_project_sources.f90','tools/solute/run_water.py'}
+BIOLOGY14_NEW = {'src/adapter/mod_fmr_macro_biology14_application.f90','app/hybrid_water/macro_biology14.f90','app/hybrid_water/macro_biology14.py','app/hybrid_water/macro_biology14_build.py','app/hybrid_water/biology_native14.py','.github/workflows/architecture-biology-macro-seasons14.yml'}
 PUBLIC_BUILD_PATHS={'app/hybrid_water/daily_host.py','app/hybrid_water/daily_coupling.py','tools/solute/run_water.py'}
 PUBLIC_NEW_PATHS={'app/hybrid_water/original_typed_build.py'}
 SHARED_INTERFACE_PATHS = {
@@ -150,6 +153,32 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    biology14=tree(BIOLOGY14_IMPLEMENTATION)
+    inverse14=json.loads(read(PREFIX+'BIOLOGY_RUNTIME_INVERSE14.json'))
+    assert inverse14['implementation']==BIOLOGY14_IMPLEMENTATION
+    assert inverse14['base']=='2dfc7795026ed71a220659a8d79c18513eedaf1d'
+    assert set(inverse14['files'])==BIOLOGY14_PATHS
+    assert set(inverse14['new_files'])==BIOLOGY14_NEW
+    parent14=tree(inverse14['base']);now=dict(now);restored14={}
+    for path in BIOLOGY14_NEW:
+        body=read(path)
+        assert now.get(path)==biology14[path]==entry(body),('Changed bounded biological actor',path)
+        assert hashlib.sha256(body).hexdigest()==inverse14['new_files'][path]
+        del now[path]
+    for path,proof in inverse14['files'].items():
+        body=read(path)
+        assert now.get(path)==biology14[path]==entry(body),('Changed explicit biology seam',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        lines=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+            lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        restored14[path]=''.join(lines).encode()
+        assert entry(restored14[path])==parent14[path]
+        assert hashlib.sha256(restored14[path]).hexdigest()==proof['old_sha256']
+        now[path]=entry(restored14[path])
+    original_read14=read
+    read=lambda p:restored14[p] if p in restored14 else original_read14(p)
     # Optional normalized seasonal adapter: exact current bytes, exact old
     # source reconstruction, then the existing closed owner chain unchanged.
     normalized13=tree(NORMALIZED13_IMPLEMENTATION)

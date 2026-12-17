@@ -21,6 +21,13 @@ NORMALIZED13_PRODUCTION = {
     'src/adapter/mod_fmr_project_sources.f90',
     'tools/solute/run_water.py',
 }
+BIOLOGY14_PRODUCTION = {
+    'src/adapter/mod_fmr_macro_biology14_application.f90',
+    'app/hybrid_water/macro_biology14.f90',
+    'app/hybrid_water/macro_biology14.py',
+    'app/hybrid_water/macro_biology14_build.py',
+    'app/hybrid_water/biology_native14.py',
+}
 
 
 def require_emission_scope(changed):
@@ -29,11 +36,13 @@ def require_emission_scope(changed):
     # never a path-prefix waiver or a different physical compile input.
     if changed == [OWNER]:
         return {'role': 'ORIGINAL_SEASON11_OWNER_ONLY'}
-    assert changed == sorted({OWNER} | NORMALIZED13_PRODUCTION), changed
+    expected13=sorted({OWNER} | NORMALIZED13_PRODUCTION)
+    expected14=sorted({OWNER} | NORMALIZED13_PRODUCTION | BIOLOGY14_PRODUCTION)
+    assert changed in (expected13,expected14), changed
     from verify_scope import check
     closed = check()
-    return {'role': 'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
-            'closed_source': closed, 'added_paths': sorted(NORMALIZED13_PRODUCTION),
+    return {'role': 'EXACT_BIOLOGY14_INVERSE_GUARDED_SUCCESSOR'if changed==expected14 else'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
+            'closed_source': closed, 'added_paths': sorted(set(changed)-{OWNER}),
             'literal_emitted_source_object_flag_module_library_checks_unchanged': True}
 
 

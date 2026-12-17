@@ -1,0 +1,62 @@
+{
+  "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "implementation": "6cf789861deaacd1faee520187e839a3d921afc0",
+  "files": {
+    "src/adapter/mod_fmr_project_sources.f90": {
+      "old_sha256": "3b8551035fb5ab3972a6881194d9a914495464f06e83299a96c36555fa0f6cab",
+      "new_sha256": "2fe342be1ce90b3f1eccc13c7fd8e1aa5a78d1842fa6f6d31a6a35796fe95797",
+      "inverse_splices": [
+        {
+          "new_start": 17,
+          "new_end": 20,
+          "new": " ! ARCH-MOD14-BEGIN\n use mod_crop_root_uptake_input_contract,only:crop_root_uptake_input_t,validate_crop_root_uptake_input,CROP_ROOT_INPUT_OK\n ! ARCH-MOD14-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 121,
+          "new_end": 122,
+          "new": " subroutine propose_sources(self,owner,forcing,until,status,prepared_crop)\n",
+          "old": " subroutine propose_sources(self,owner,forcing,until,status)\n"
+        },
+        {
+          "new_start": 127,
+          "new_end": 130,
+          "new": "  ! ARCH-MOD14-BEGIN: explicit mutable crop view; absent path stays literal.\n  type(prescribed_fixed_day_view_t),optional,intent(in)::prepared_crop\n  ! ARCH-MOD14-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 132,
+          "new_end": 135,
+          "new": "  ! ARCH-MOD14-BEGIN\n  type(crop_root_uptake_input_t)::prepared_root14\n  ! ARCH-MOD14-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 159,
+          "new_end": 179,
+          "new": "  ! ARCH-MOD14-BEGIN\n  if(present(prepared_crop))then\n   if(.not.prepared_crop%valid)return\n   if(prepared_crop%day/=crop%day.or.prepared_crop%crop_index/=crop%crop_index)return\n   if(prepared_crop%completed_crop_days/=crop%completed_crop_days)return\n   if(prepared_crop%crop_active.and..not.crop%crop_active)return\n   if(.not.prepared_crop%forcing%valid)return\n   if(prepared_crop%forcing%canopy%crop_emerged.neqv.prepared_crop%crop_active)return\n   if(prepared_crop%forcing%rooted_nodes<0.or.prepared_crop%forcing%rooted_nodes>size(m%z))return\n   if(.not.prepared_crop%crop_active.and.prepared_crop%forcing%rooted_nodes/=0)return\n   prepared_root14%crop_emerged=prepared_crop%crop_active\n   prepared_root14%potential_transpiration=0d0\n   prepared_root14%rooted_nodes=prepared_crop%forcing%rooted_nodes\n   if(allocated(prepared_crop%forcing%cumulative_root_fraction)) &\n    prepared_root14%cumulative_root_fraction=prepared_crop%forcing%cumulative_root_fraction\n   call validate_crop_root_uptake_input(prepared_root14,size(m%z),s)\n   if(s/=CROP_ROOT_INPUT_OK)return\n   crop=prepared_crop\n  endif\n  ! ARCH-MOD14-END\n",
+          "old": ""
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "bc82d6982a364bac996b860036924647989d43e17b3a9d8b176dc40e3981cea8",
+      "new_sha256": "7b0943f81076ca04f0b8dd66b988c1f7104a7ea69825fbe07a9d5a6fef3a7aad",
+      "inverse_splices": [
+        {
+          "new_start": 19,
+          "new_end": 24,
+          "new": "# ARCH-MOD14-BEGIN: explicitly selected mutable biological seasonal composition.\nif __name__ == '__main__' and '--macro-biology' in sys.argv:\n    from macro_biology14 import main as macro_biology14_main\n    raise SystemExit(macro_biology14_main(sys.argv[1:]))\n# ARCH-MOD14-END\n",
+          "old": ""
+        }
+      ]
+    }
+  },
+  "new_files": {
+    ".github/workflows/architecture-biology-macro-seasons14.yml": "d86a04726da0385e856a1674d844b06d7ebded715bed687ae063b675798c3806",
+    "app/hybrid_water/biology_native14.py": "daa92577c85257e1d9d3b44a240cdbbe55c59e7529dde10a1cac9929ebfcddd3",
+    "app/hybrid_water/macro_biology14.f90": "79e199706f3eb7008364e95036a0baebc618557bbe7d7b0db57ee6a81dc91f9e",
+    "app/hybrid_water/macro_biology14.py": "2a39a0e6daa6762ba078752e4dc08fa7e3ec8f22d16d10f24197047773ac11a9",
+    "app/hybrid_water/macro_biology14_build.py": "f4d979cbaefa2ffb64ce2af1d70ff7ac2e93ef7638385af80cbde25755704b52",
+    "src/adapter/mod_fmr_macro_biology14_application.f90": "7366dce086e005d127a717e75685283896161a827e51658cf2dd33516a2df533"
+  }
+}

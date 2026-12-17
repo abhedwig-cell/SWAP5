@@ -15,6 +15,13 @@ class Scope(unittest.TestCase):
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 
+    def test_every_biological_actor_and_optional_seam_is_closed(self):
+        for path in sorted(s.BIOLOGY14_NEW|s.BIOLOGY14_PATHS):
+            with self.subTest(path=path):
+                forged=dict(self.now);body=self.read(path)+b'\n! changed biological continuation\n';forged[path]=s.entry(body)
+                with self.assertRaises(AssertionError):
+                    s.validate(forged,lambda p:body if p==path else self.read(p))
+
     def test_full_active_macro_workflow_cannot_be_replaced(self):
         self.now['.github/workflows/architecture-active-macro-seasons12.yml'] = s.entry(b'skipped full active macro seasons')
         with self.assertRaises(AssertionError):
