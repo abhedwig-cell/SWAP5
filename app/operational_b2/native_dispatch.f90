@@ -274,6 +274,7 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"soil_thermal_scope":"ORIGINAL_CVBAR_CONDUCTION_NO_ADVECTIVE_FUSION",'
   write(u,'(a)')'"soil_ice_impedance":"DECLARED_NOT_APPLIED_RETAINED_NATIVE_KERNEL",'
   write(u,'(a)')'"legacy_mfp_endpoints":"DEFINED_NATIVE_DRY_ENDPOINTS",'
+  write(u,'(a)')'"rwu_endpoint_state":"ON_SELECTED_XP_FRESH_NATIVE_MYFUN/OFF_ORIGINAL",'
   write(u,'(a)')'"whole_caloric_qualified":false}'
   close(u)
   call open_operational_step_output('operational_b2_boundary.csv', &

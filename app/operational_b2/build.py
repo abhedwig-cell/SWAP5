@@ -36,6 +36,7 @@ def main():
  owned.add('operational_one_sided_fd_patch.py')
  owned.add('wet_dry_saturated_retry_patch.py')
  owned.update(['hourtail_history_patch.py','mod_operational_b2_hourtail_history.f90'])
+ owned.add('rwu_endpoint_refresh_patch.py')
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -74,6 +75,8 @@ def main():
   "        sys.path.insert(0,str(root/'operational_sources'))\n"
   "        from patch import patch_original,patch_shared\n"
   "        patch_original(root/'source/SWAP')\n"
+  "        import rwu_endpoint_refresh_patch\n"
+  "        rwu_endpoint_refresh_patch.patch_rwu(root/'source/SWAP/RWU_micro.f90')\n"
   "        import hourtail_history_patch as hourtail\n"
   "        hourtail.patch_dispatch(root/'operational_sources/native_dispatch.f90',enabled=True)\n"
   "        hourtail.patch_timecontrol(root/'source/SWAP/timecontrol.f90')\n"
