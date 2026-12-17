@@ -13,8 +13,15 @@ def verify_prior(bundle):
  stream=io.BytesIO(raw);bodies={}
  for path in paths:
   header=stream.readline().split();assert len(header)==3 and header[1]==b'blob';body=stream.read(int(header[2]));assert stream.read(1)==b'\n';bodies[path]=body
- for name,digest in m['host_sources'].items():assert H(bodies[name])==digest
- for row in m['build']['compile']:assert H(bodies[row['source']])==row['source_sha256']
+ recipes={}
+ def exact_checkout(path,digest):
+  raw=bodies[path]
+  if H(raw)==digest:recipes[path]='Exact Git blob bytes';return
+  crlf=raw.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
+  assert H(crlf)==digest,('Actual source bytes differ beyond explicit Windows checkout EOL recipe',path)
+  recipes[path]='Exact Git LF blob with Windows CRLF checkout conversion'
+ for name,digest in m['host_sources'].items():exact_checkout(name,digest)
+ for row in m['build']['compile']:exact_checkout(row['source'],row['source_sha256'])
  exe=bundle/'native-build'/Path(m['build']['executable']).name;assert m['build']['build_complete']and H(exe.read_bytes())==m['build']['executable_sha256']
  assert m['binding']==H(json.dumps(dict(project=m['project'],sources=m['sources'],executable=m['build']['executable_sha256'],host=m['host_sources']),sort_keys=True).encode())
- return m,dict(role='AUTHENTICATED_ACTUAL_ORIGINAL_TSUM_ACTOR_NOT_CURRENT_MODEL_PASS',source_pin=PIN,actual_binding=m['binding'],compiled_sources=len(m['build']['compile']),all_original_host_source_and_executable_bytes_bound=True)
+ return m,dict(role='AUTHENTICATED_ACTUAL_ORIGINAL_TSUM_ACTOR_NOT_CURRENT_MODEL_PASS',source_pin=PIN,actual_binding=m['binding'],compiled_sources=len(m['build']['compile']),all_original_host_source_and_executable_bytes_bound=True,exact_checkout_recipes=recipes)
