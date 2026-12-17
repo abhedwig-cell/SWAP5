@@ -51,6 +51,8 @@ program macro_biology_season14
  type(rutter_source_state_t)::initial_canopy14
  real(real64)::root_amount14,potential_amount14,new_capacity14,initial_export14
  real(real64)::caller_step14
+ real(real64)::source_anchor14
+ integer(int64)::source_tick14
  integer::biology_status14
  call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
  call get_command_argument(4,word);read(word,*,iostat=s)material_id;call require(s==0,'material identity')
@@ -114,14 +116,26 @@ program macro_biology_season14
  ins=0d0;outs=0d0;start=t0;dt=caller_step14
  call sources%propose(owner,forcing,until,s,biology_view);call require(s==0,'actual mutable biological source proposal')
  call report_forcing13()
+ source_anchor14=t0;source_tick14=0_int64
  limit=ceiling((target-t0)/config%tiles(1)%parameters%min_step_duration)+1
  do j=1,limit
   if(t0==until)then
    call sources%propose(owner,forcing,until,s,biology_view);call require(s==0,'next original source window')
    call report_forcing13()
+   source_anchor14=t0;source_tick14=0_int64
   endif
-  next_time=min(target,until,t0+dt)
+  if(biology%mode==1)then
+   ! An indexed grid limits clock error independently of the number of steps.
+   ! Repeated addition left a 5.8e-12 day fragment before an authentic rain
+   ! boundary at day304.642. Keep the existing snap and all kernel gates.
+   source_tick14=source_tick14+1_int64
+   next_time=min(target,until,source_anchor14+real(source_tick14,real64)*dt)
+  else
+   ! Preserve the complete qualified TSUM caller sequence literally.
+   next_time=min(target,until,t0+dt)
+  endif
   if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)
+  call require(next_time>t0,'positive planned source interval')
   call owner%capture_checkpoint(interval_checkpoint,ok);call require(ok,'real biological interval origin')
   call begin_wofost_trial_contribution(interval_checkpoint,next_time,crop_trial,s)
   call require(s==0,'real biological interval contribution')
