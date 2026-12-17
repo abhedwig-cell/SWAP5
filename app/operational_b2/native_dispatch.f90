@@ -226,6 +226,7 @@ subroutine operational_b2_apply_trial()
   ! declared parameter as unsupported soil physics, never apply a hidden law.
   write(*,*)'OPERATIONAL_B2_RETAINED_SOIL_ICE_IMPEDANCE_NOT_APPLIED',phase_optics(1)
   operational_pool%phase%available=.true.;operational_pool%phase%owner='OPERATIONAL_B2_DECLARED_PW31'
+  operational_pool%numerical_pure_branch_retry=.true.
   if(swmacro/=0)error stop 'operationalB2 combined Pond macropore ports not yet supplied'
   call initialize_empty_ground_pond(operational_pond_owner,operational_pool,case_identity,swinco, &
    pond,ssnow,slw,thermal_status,empty_temperature_c=unused_ground(3))
@@ -275,6 +276,9 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"soil_ice_impedance":"DECLARED_NOT_APPLIED_RETAINED_NATIVE_KERNEL",'
   write(u,'(a)')'"legacy_mfp_endpoints":"DEFINED_NATIVE_DRY_ENDPOINTS",'
   write(u,'(a)')'"rwu_endpoint_state":"ON_SELECTED_XP_FRESH_NATIVE_MYFUN/OFF_ORIGINAL",'
+  write(u,'(a)')'"rwu_flow_precision":"ON_NATIVE_RWU_EFFECTIVE_TOL2_CAP_1E-10/OFF_ORIGINAL_TOL2",'
+  write(u,'(a)')'"phase_pure_energy_policy":"ORIGINAL_FULL_ENERGY_REFUSAL_ONE_NATIVE_PURE_PRODUCT_RETRY",'
+  write(u,'(a)')'"ground_inverse_chart_retry":"NEXT_MIXED_SAME_SIGN_ENDPOINTS_ONE_CURRENT_LIQUID_CHART",'
   write(u,'(a)')'"proposal_warm_graph_composition":"ONE_FULL_WARM_DUAL_SIGN_DRY1_CLEAR_TRIAL",'
   write(u,'(a)')'"scalar_hint_work_policy":"DETACHED_HINT_ONLY_20000_AGGREGATE_UNITS",'
   write(u,'(a)')'"scalar_hint_work_cap":20000,'
