@@ -17,6 +17,9 @@ def main():
   call('public-malformed-inputs',[sys.executable,'-B',D/'preflight_biology14.py','--bundle',bundle,'--origin',focus/'two-days/accepted-day-1.zip','--output',a.work/'preflight'])
   call('full481',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-phase','--full-seasons','--macro-biology',a.mode,'--build-bundle',bundle,'--restart',focus/'two-days/latest-accepted.zip','--output',full])
   call('independent-readback',[sys.executable,'-B',D/'audit_biology14.py','--bundle',bundle,'--prefix',focus/'two-days','--run',full,'--output',a.work/'AUDIT14.json'])
+  if a.mode=='wofost':
+   call('literal-donor-source',[sys.executable,'-B',D/'prepare_donor14.py','--output',a.work/'donor-source-cache'])
+   call('full-independent-literal-donor',[sys.executable,'-B',D/'donor_biology14.py','--bundle',bundle,'--prefix',focus/'two-days','--run',full,'--source-cache',a.work/'donor-source-cache','--output',a.work/'independent-donor'])
   call('late-cold-and-real-refusals',[sys.executable,'-B',D/'late_biology14.py','--bundle',bundle,'--prefix',focus/'two-days','--run',full,'--output',a.work/'late'])
   j['status']='ACTUAL_FULL_BIOLOGY_MACRO_PLATFORM_PASS'
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
