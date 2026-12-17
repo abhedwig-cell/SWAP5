@@ -171,14 +171,29 @@ contains
   type(b2_phase_pool_forcing_t),intent(in)::f
   type(b2_phase_pool_parameters_t),intent(out)::effective
   integer,intent(out)::status
-  real(real128)::bound
-  real(real64)::upper
+  real(real128)::bound,native_bound
+  real(real64)::upper,native_liquid,deposit
   effective=p;status=GP_INPUT
   if(.not.all(ieee_is_finite([base%water%liquid,base%water%ice,f%rain,f%snow,f%material_liquid_in, &
    f%material_ice_in,f%exfiltration,f%vapor_export])))return
   if(min(base%water%liquid,base%water%ice,f%rain,f%snow,f%material_liquid_in,f%material_ice_in,f%exfiltration)<0)return
   bound=real(base%water%liquid,real128)+base%water%ice+real(f%rain,real128)+f%snow+ &
    f%material_liquid_in+f%material_ice_in+f%exfiltration+max(0d0,-f%vapor_export)
+  ! Reject overflow in quad before executing the native real64 grouping.
+  if(.not.ieee_is_finite(bound).or.bound>real(huge(0d0),real128))return
+  ! Also enclose the represented gross mass in the native pool's literal
+  ! liquid grouping/order. Its real64 liquid sum can round above the separate
+  ! real128-channel bound; that is not a physical overflow to discard.
+  native_liquid=f%rain+f%exfiltration
+  if(f%material_liquid_in>0)then
+   if(real(native_liquid,real128)+f%material_liquid_in>real(huge(0d0),real128))return
+   native_liquid=native_liquid+f%material_liquid_in
+  endif
+  deposit=max(0d0,-f%vapor_export)
+  native_bound=real(base%water%liquid,real128)+base%water%ice+native_liquid+f%snow+deposit
+  if(f%material_ice_in>0)native_bound=native_bound+f%material_ice_in
+  if(.not.ieee_is_finite(native_bound))return
+  bound=max(bound,native_bound)
   if(.not.ieee_is_finite(bound).or.bound>real(huge(0d0),real128))return
   upper=real(bound,real64)
   if(real(upper,real128)<bound)upper=nearest(upper,1d0)
