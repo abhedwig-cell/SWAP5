@@ -16,6 +16,7 @@ module mod_fmr_macro_biology14_application
  use mod_wofost_emergence_initialization
  use mod_wofost_one_day_structural_evolution
  use mod_fmr_wofost_crop_transaction
+ use mod_fmr_wofost_crop_event_lifecycle,only:reconcile_committed_crop_event_receipt
  use mod_fmr_wofost_accepted_window_lineage
  use mod_wofost_crop_native_codec
  use mod_kernel_transactions
@@ -88,7 +89,7 @@ module mod_fmr_macro_biology14_application
   enddo
   call construct_crop_calendar(bounds(1,:),bounds(2,:),calendar,s)
   call require14(s==0,'source calendar owner')
-  call construct_prescribed_fixed_calendar(calendar,bounds(1,:),bounds(2,:),fp,p%plan,s)
+  call construct_prescribed_fixed_calendar(calendar,fp,p%plan,s)
   call require14(s==0,'source metadata owner')
   filename=trim(directory)//'/biology14.bin'
   call require14(mapping_packet_integrity(trim(filename)),'biology source CRC')
@@ -271,7 +272,7 @@ module mod_fmr_macro_biology14_application
   type(biology14_parameters_t),intent(in)::p
   type(biology14_t),intent(in)::base
   type(swap_daily_weather_record_t),intent(in)::record
-  type(fmr_wofost_accepted_window_t),intent(in)::window
+  type(fmr_wofost_accepted_window_t),intent(inout)::window
   real(real64),intent(in)::target
   type(biology14_t),intent(out)::candidate
   integer,intent(out)::status
@@ -283,11 +284,13 @@ module mod_fmr_macro_biology14_application
   type(fmr_wofost_crop_transaction_model_t),target::model
   type(kernel_executor_t)::executor
   type(kernel_result_t)::result
+  type(kernel_candidate_state_t)::proposal
+  type(kernel_diagnostics_t)::diagnostics
   type(wofost_crop_owner_state_t)::owner
   type(prescribed_fixed_day_view_t)::cal
   real(real64)::day,tmin,tmax,rain,et,solar(6),mean,dvs
   integer::s
-  logical::ok
+  logical::ok,committed,retired
   candidate=base;status=1
   if(target/=base%day+1d0.or..not.window%ready())return
   if(base%active)then
@@ -312,11 +315,15 @@ module mod_fmr_macro_biology14_application
     call executor%bind_model(model)
     if(reject)then
      ! Actual rejected event interval, not a bypass or mocked biological result.
-     call executor%advance_interval(p%transaction,candidate%crop,event,config,base%day,target-1d0,result)
+     call executor%advance_interval(p%transaction,candidate%crop,event,config,base%day,target-1d0,result,proposal,diagnostics)
     else
-     call executor%advance_interval(p%transaction,candidate%crop,event,config,base%day,target,result)
+     call executor%advance_interval(p%transaction,candidate%crop,event,config,base%day,target,result,proposal,diagnostics)
     endif
-    if(.not.result%completed.or..not.result%committed)return
+    if(.not.result%completed.or..not.proposal%ready())return
+    call executor%commit_candidate(candidate%crop,proposal,diagnostics,committed,s)
+    if(.not.committed)return
+    call reconcile_committed_crop_event_receipt(window,candidate%crop,retired,s)
+    if(s/=0.or..not.retired)return
     call owner14(candidate,owner);dvs=owner%development_stage
    endif
    if(dvs>=2d0)then
