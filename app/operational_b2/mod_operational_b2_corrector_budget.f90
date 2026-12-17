@@ -51,6 +51,10 @@ contains
   endif
   improving=.false.
   if(valid.and.previous_valid)improving=error<previous_error
+  ! First matched CURRENT at check8 may fund exactly one bootstrap check9.
+  ! NEXT check7 is not promoted; check9 must establish the second CURRENT and
+  ! strict decline. A valid but stagnant/rebounding check7->8 still refuses.
+  if(count==ORIGINAL_CORRECTOR_CAP.and.valid.and..not.previous_valid)improving=.true.
   if(count>=ORIGINAL_CORRECTOR_CAP)again=count<EXTENDED_CORRECTOR_CAP.and.improving
   previous_count=count;previous_valid=valid;previous_error=error
  end function

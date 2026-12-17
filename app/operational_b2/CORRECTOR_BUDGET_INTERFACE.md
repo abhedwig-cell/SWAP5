@@ -4,14 +4,20 @@ This changes only an ON numerical work budget. The original root/water1e-8 mm
 success predicate and every native water, phase, energy, sign, root and owner
 gate remain unchanged. No flux/state is extrapolated, blended or repaired.
 
-Base work remains eight actual water-feedback checks. After failed check8,
-additional work is allowed only if checks7 and8 are consecutive, finite,
-produced CURRENT results (not NEXT), with admitted observed actual ports and
-exact seconds, native Pond match and all four original input/vapor/source/view
-feedback errors within the unchanged native PE mass bound. The combined error
-`max(error_root,error_water)` must strictly decrease. Every additional failed
-check must preserve all these facts and strictly improve on its immediate
-predecessor. Equality, rebound, invalidity or lineage loss refuses immediately.
+Base work remains eight actual water-feedback checks. The usual extension
+requires consecutive valid CURRENT checks7 and8, admitted observed actual ports
+and exact seconds, native Pond match and all four original input/vapor/source/view
+feedback errors within the unchanged native PE mass bound, finite nonnegative
+errors and strictly decreasing `max(error_root,error_water)`.
+
+One narrowly bounded bootstrap exception applies at failed check8: if check8
+is valid CURRENT with all these port/feedback/error facts but check7 was not
+valid CURRENT, check8 may fund exactly one check9. Check7/NEXT is never promoted
+to physical CURRENT. Check9 must establish the second consecutive valid CURRENT
+and strictly reduce the combined error versus check8. Otherwise it refuses.
+When check7 was already valid, equal/increasing check8 still refuses exactly as
+before. Every later failed check needs the original two-CURRENT strict-decrease
+rule; equality, rebound, invalidity or lineage loss refuses immediately.
 Failed check32 always refuses. An actual admitted pass on check32 can finish
 because the original success predicate still executes first.
 
@@ -45,7 +51,7 @@ mismatch invalidates extension eligibility until an explicit new-interval reset.
 The old pending-publication block remains after the work decision. The helper
 cannot admit a failed result or advance any native state/time.
 
-Mode metadata declares `BASE8_CONSECUTIVE_CURRENT_CONTRACTING_MAX32`; the search
+Mode metadata declares `BASE8_ONE_CURRENT_BOOTSTRAP9_THEN_CONSECUTIVE_CONTRACTING_MAX32`; the search
 label becomes first-six point/NEXT, then FULL. No threshold in the existing
 partitioned-current generator is changed. Runtime OFF returns before budget
 work; inactive TC5 bookkeeping changes no native fields.
@@ -71,3 +77,14 @@ The first harness compilation rejected a test variable named `k`, conflicting
 with the native hydraulic array, and a missing intrinsic import. The fixture
 was corrected; no production policy/native source arithmetic changed.
 One coherent full native build and actual chronology remain the next gate.
+
+## Source553 bootstrap counterexample
+
+At Brat clock15091199.999999791/dt3456s, failed check7 was an unadmitted NEXT
+with unmatched sentinel feedback. Check8 was the first matched CURRENT, all four
+feedback errors zero, root error3.7046182043585715e-6mm and water error0. The
+previous two-CURRENT policy correctly identified missing history but stopped
+before a second CURRENT could be established. This revision funds one ninth
+attempt only, without predicting its physical outcome. The captured eight-check
+trace is source/hash bound; ninth-check tests are explicitly control-only
+hypothetical declines/refusals, not field evidence. No live553 files are edited.

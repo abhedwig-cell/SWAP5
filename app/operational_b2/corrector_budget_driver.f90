@@ -45,6 +45,34 @@ program corrector_work_native_binding
   if(j<32.and..not.repeat_test)error stop 'hardcap fixture stopped early'
   if(j==32.and.(.not.failed_test.or.repeat_test.or.accepted_test))error stop 'hard32 exceeded'
  enddo
+ ! Bootstrap: seven unadmitted NEXT proposals cannot authorize extra work.
+ ! Only the eighth CURRENT may fund one ninth check; the ninth must itself
+ ! be CURRENT and strictly improve on8, otherwise the old refusal is kept.
+ do test_case=1,10
+  call reset_corrector_budget(.true.,100d0,.04d0)
+  do j=1,7
+   again=continue_corrector_budget(.true.,100d0,.04d0,j,1d0/real(j,real64),0d0,.false.,.true.,.false.)
+  enddo
+  call generated_step(7,.05d0,0d0,.true.,.false.,.true.,.true.,100d0,.04d0, &
+   repeat_test,failed_test,accepted_test)
+  if(.not.repeat_test.or.failed_test.or.accepted_test)error stop 'bootstrap8 missing'
+  if(test_case==7)then
+   call native_origin();call TimeControl(5)
+  endif
+  nan=ieee_value(0d0,ieee_quiet_nan)
+  er=.025d0
+  if(test_case==2)er=.05d0
+  if(test_case==3)er=.06d0
+  if(test_case==4)er=nan
+  call generated_step(merge(9,8,test_case==9),er,merge(.01d0,0d0,test_case==4),test_case/=5,test_case==5,.true.,test_case/=6, &
+   merge(101d0,100d0,test_case==8),merge(.02d0,.04d0,test_case==10), &
+   repeat_test,failed_test,accepted_test)
+  if(test_case==1)then
+   if(.not.repeat_test.or.failed_test.or.accepted_test)error stop 'bootstrap9 decline rejected'
+  else
+   if(.not.failed_test.or.repeat_test.or.accepted_test)error stop 'bootstrap9 invalid repeated'
+  endif
+ enddo
  ! Each extension eligibility fact is independently fail-closed at8.
  do test_case=1,6
   call prime_seven()

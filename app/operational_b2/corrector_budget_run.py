@@ -62,6 +62,20 @@ def traces(work):
   assert len(rows)==8 and [r['count'] for r in rows]==list(range(1,9))
   assert all(r['feedback'] and not r['next'] for r in rows[-2:])
   result[cell]={'clock':clock,'rows':rows,'stdout_sha256':sha(case/'stdout.txt')}
+ # Source553 actual failure: check7 was NEXT; check8 is first matched CURRENT.
+ case=work/'operational-b2-current-seed-adaptive-budget-six-controls'/'bratislava_4840_2807'/'ON'
+ clock=15091199.999999791;rows=[];next_flag=False;selected=False
+ for line in (case/'stdout.txt').open():
+  if 'OPERATIONAL_SAME_S0_UNADMITTED_NEXT_BOUNDARY' in line:next_flag=True
+  if 'OPERATIONAL_B2_PREDICT_CORRECT' in line:
+   w=line.split();selected=float(w[1])==clock
+   if selected:rows.append(dict(count=int(w[2]),root=float(w[3]),water=float(w[4]),next=next_flag))
+   next_flag=False
+  if selected and rows and 'OPERATIONAL_POND_FEEDBACK' in line:
+   w=line.split();rows[-1]['feedback']=w[-1]=='T' and all(abs(float(z))<=1e-12 for z in w[-5:-1])
+ assert len(rows)==8 and rows[6]['next'] and not rows[6]['feedback']
+ assert not rows[7]['next'] and rows[7]['feedback']
+ result['bratislava_553_bootstrap']={'clock':clock,'rows':rows,'stdout_sha256':sha(case/'stdout.txt')}
  return result
 
 def main():

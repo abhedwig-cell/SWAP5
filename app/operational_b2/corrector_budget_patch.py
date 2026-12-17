@@ -43,7 +43,7 @@ def patch_dispatch(path,enabled=False):
 '''
  part=once(part,a,replacement);s=s[:start]+part+s[end:]
  a='  write(u,\'(a)\')\'"whole_caloric_qualified":false}\'\n'
- s=once(s,a,'  write(u,\'(a)\')\'"native_corrector_work_policy":"BASE8_CONSECUTIVE_CURRENT_CONTRACTING_MAX32",\'\n'+a)
+ s=once(s,a,'  write(u,\'(a)\')\'"native_corrector_work_policy":"BASE8_ONE_CURRENT_BOOTSTRAP9_THEN_CONSECUTIVE_CONTRACTING_MAX32",\'\n'+a)
  old='FIRST_SIX_POINT_NEXT_LAST_TWO_OR_FAILED_NEXT_ORIGINAL_FULL'
  s=once(s,old,'FIRST_SIX_POINT_NEXT_THEN_FULL_OR_FAILED_NEXT_ORIGINAL_FULL')
  p.write_bytes(s.replace('\n',nl).encode())
