@@ -5,6 +5,24 @@ from pathlib import Path
 from fortran_build import closure,MODULE
 ROOT=Path(__file__).resolve().parents[2];H=lambda b:hashlib.sha256(b).hexdigest()
 
+def verify_receipt14(build):
+ """Verify complete compiler/interface provenance without runtime object dependencies."""
+ if not build.get('coherent_module_cache14')or not build['build_complete']:raise ValueError('Complete coherent biology compiler receipt required')
+ sources,imports=closure('app/hybrid_water/macro_biology14.f90');names=[p.relative_to(ROOT).as_posix()for p in sources]
+ if [r['source']for r in build['compile']]!=names:raise ValueError('Incomplete coherent compiler closure')
+ expected={m.lower():p.relative_to(ROOT).as_posix()for p in sources for m in MODULE.findall(p.read_text())}
+ providers=build['module_providers14'];rows={r['source']:r for r in build['compile']}
+ if set(providers)!=set(expected):raise ValueError('Incomplete coherent module provider set')
+ for name,source in expected.items():
+  proof=providers[name];row=rows[source]
+  if proof['source']!=source or proof['source_sha256']!=row['source_sha256']or proof['object_sha256']!=row['object_sha256']:raise ValueError('Wrong source/object module provider')
+ for path in sources:
+  row=rows[path.relative_to(ROOT).as_posix()];required=imports[path]&set(expected);inputs=row['module_inputs14']
+  if set(inputs)!=required or any(inputs[m]['sha256']!=providers[m]['sha256']for m in required):raise ValueError('Compiler consumed a different module interface')
+  directory=Path(row['object']).parent;search=[f for f in row['command']['argv']if f.startswith('-I')]
+  if search!=['-I'+str(directory)]or '-J'+str(directory)not in row['command']['argv']:raise ValueError('Compiler module search was not coherent')
+ return True
+
 def build(output,opt,reuse=None):
  output=Path(output).resolve();output.mkdir(parents=True,exist_ok=False)
  fc=Path(shutil.which('gfortran')or'C:/msys64/ucrt64/bin/gfortran.exe')

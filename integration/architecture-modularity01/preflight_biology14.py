@@ -21,7 +21,7 @@ def main():
  try:
   for label,path in [('source-hash',copy/'source'/meta['manifest_name']),('biology-packet',copy/'input/native-input/biology14.bin'),('calendar-packet',copy/'input/native-input/project-calendar.bin')]:
    raw=path.read_bytes();path.write_bytes(raw+b'!');refusal(label,copy,a.origin);path.write_bytes(raw);verify_bundle(copy)
-  for label in('wrong-binding','biology-clock-rehashed','truncated-biology-rehashed','crop-history','stock-history','native-hash'):
+  for label in('wrong-binding','biology-clock-rehashed','truncated-biology-rehashed','wrong-activity-rehashed','future-crop-rehashed','crop-history','stock-history','native-hash'):
    members=dict(original);record=json.loads(members['record.json'])
    if label=='wrong-binding':record['binding']='0'*64
    elif label=='native-hash':record['native_sha256']='0'*64
@@ -30,13 +30,18 @@ def main():
    else:
     raw=bytearray(members['biology.bin'])
     if label=='biology-clock-rehashed':struct.pack_into('<d',raw,40,2.)
+    elif label=='wrong-activity-rehashed':struct.pack_into('<q',raw,32,0);record['rows'][-1]['biology']['active']=False
+    elif label=='future-crop-rehashed':
+     struct.pack_into('<q',raw,24,2);record['rows'][-1]['biology']['crop']=2
+     if mode=='wofost':struct.pack_into('<q',raw,48,14002)
     else:raw=raw[:-17]
     members['biology.bin']=bytes(raw);record['biology_sha256']=record['rows'][-1]['biology_sha256']=H(raw)
    members['record.json']=json.dumps(record).encode();capsule=a.output/(label+'.zip')
    with zipfile.ZipFile(capsule,'x',zipfile.ZIP_DEFLATED)as z:
     for name,raw in members.items():z.writestr(name,raw)
    refusal(label,copy,capsule)
-  j.update(status='ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS',actual_native_executions=0,actual_hydraulic_solver_work=0,scope='All nine malformed inputs refuse before output creation and native execution, including a rehashed truncated transaction tail. Earlier failed controls and the demonstrated premature imported-checkpoint publication remain retained; complete framing now precedes publication.')
+  path=copy/'APPLICATION.json';original_application=path.read_bytes();altered=json.loads(original_application);altered['build']['compile']=[];path.write_text(json.dumps(altered));refusal('truncated-compiler-receipt',copy,a.origin);path.write_bytes(original_application)
+  j.update(status='ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS',actual_native_executions=0,actual_hydraulic_solver_work=0,scope='All malformed inputs refuse before output creation and native execution, including rehashed transaction truncation, impossible activity/future occurrence and truncated compiler provenance. Earlier failed controls remain retained; complete framing and semantic phase validation precede publication.')
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
  finally:save()
  print(j['status'])

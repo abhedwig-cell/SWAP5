@@ -71,10 +71,14 @@ def make_bundle(path,out,opt,reuse=None):
  b=build(out/'native-build',opt,reuse);host={n:H((ROOT/n).read_bytes())for n in HOST}
  project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],maximum_caller_interval_days=data['document14']['maximum_caller_interval_days'],native_input_files={n:H(v)for n,v in data['packets'].items()})
  r=dict(schema=SCHEMA,manifest_name=data['manifest_name14'],material=data['material'],project=project,sources={n:H(v)for n,v in data['sources'].items()},host_sources=host,build=b,host_source_head=source_commit(ROOT),native_limit_seconds=20)
- r['binding']=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=host),sort_keys=True).encode());atomic_json(out/'APPLICATION.json',r);return r
+ r['build_receipt_sha256']=H(json.dumps(b,sort_keys=True,allow_nan=False).encode())
+ r['binding']=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=host,build_receipt=r['build_receipt_sha256']),sort_keys=True).encode());atomic_json(out/'APPLICATION.json',r);return r
 
 def verify_bundle(bundle):
  bundle=Path(bundle).resolve();r=json.loads((bundle/'APPLICATION.json').read_bytes());data=prepare(bundle/'source'/r['manifest_name']);b=r['build']
+ from macro_biology14_build import verify_receipt14
+ if r.get('build_receipt_sha256')!=H(json.dumps(b,sort_keys=True,allow_nan=False).encode()):raise ValueError('Changed coherent compiler receipt')
+ verify_receipt14(b)
  if r['schema']!=SCHEMA or r['native_limit_seconds']!=20:raise ValueError('Unsupported biological bundle')
  project=dict(schema=SCHEMA,material_id=data['material']['material_id'],complete_days=data['complete_days'],calendar=data['calendar'],profile=data['document14']['profile'],mode=data['mode14'],maximum_caller_interval_days=data['document14']['maximum_caller_interval_days'],native_input_files={n:H(v)for n,v in data['packets'].items()})
  if r['project']!=project or r['material']!=data['material']or r['sources']!={n:H(v)for n,v in data['sources'].items()}or set(r['host_sources'])!=set(HOST):raise ValueError('Changed biology source/calendar/material binding')
@@ -86,7 +90,7 @@ def verify_bundle(bundle):
   if H((ROOT/row['source']).read_bytes())!=row['source_sha256']:raise ValueError('Changed compiled biology source '+row['source'])
  exe=bundle/'native-build'/Path(b['executable']).name
  if not b['build_complete']or H(exe.read_bytes())!=b['executable_sha256']:raise ValueError('Changed/incomplete biological executable')
- if r['binding']!=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=r['host_sources']),sort_keys=True).encode()):raise ValueError('Changed biological bundle binding')
+ if r['binding']!=H(json.dumps(dict(project=project,sources=r['sources'],executable=b['executable_sha256'],host=r['host_sources'],build_receipt=r['build_receipt_sha256']),sort_keys=True).encode()):raise ValueError('Changed biological bundle binding')
  return r,exe
 
 def check_biology_header(payload,meta,day,expected=None):
