@@ -1,14 +1,58 @@
 {
   "work_unit": "ARCH-MOD14 mutable WOFOST TSUM macro seasons",
   "baseline": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
-  "predecessor_evidence": "5b31ca689948cc5be3031ffbfa65a0e8104785c3",
   "branch": "codex/architecture-wofost-tsum-macro-seasons14",
   "implemented": true,
   "persisted": true,
-  "tested": false,
+  "tested": true,
+  "tested_scope": "Actual focused controls, original TSUM O2 full481 and native/root/weather/mass audit; current refined WOFOST seasons pending. No completed full qualification inferred.",
   "qualified": false,
   "canonical_admitted": false,
-  "contract": "BIOLOGY_SEASON_CONTRACT14.md",
   "no_release_or_tag": true,
-  "next_action": "Persist initial typed biology/joint-native prototype then actual O2 coherent compilation and focused real-owner/cold checks before any full trajectory."
+  "runtime_source_pin": "795874c548cd403d47fb2a11bc7a88c8fac624ff",
+  "refined_scientific_actor": "d48209ac7cf8740a058fd95984b30cb320df3a70",
+  "actual_runs": {
+    "O0-tsum": {
+      "status": "RUNNING",
+      "accepted_day": 345,
+      "binding": "7a7ee5aa62179aebfba05262c2c3e32c622ab7aa1b9c04318173c4124756d19f",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-tsum-v7\\RESULT.json"
+    },
+    "O0-wofost": {
+      "status": "EXTERNALLY_STOPPED_SUPERSEDED_ORIGINAL_RESOLUTION_NO_FULL_PASS",
+      "accepted_day": 183,
+      "binding": "9fd022cce30668da6b2e6dd5f1e46c6db30436d08781f20fd0a9fc9547cc2cbd",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-wofost-v7\\RESULT.json"
+    },
+    "O0-wofost-refined": {
+      "status": "RUNNING",
+      "accepted_day": 108,
+      "binding": "fa18b8279f4b4d2a7941473015b12b4bc09c1b5bb70d97e75d47198bd064be78",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O0\\full-wofost-refined-v9\\RESULT.json"
+    },
+    "O2-tsum": {
+      "status": "FULL_ORIGINAL_PERIOD_COMPLETED",
+      "accepted_day": 481,
+      "binding": "7c2cbda74e466ca04b261b4e378ef5700656a899a15a36539a39c2c6dc687bb9",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O2\\full-tsum-v7\\RESULT.json"
+    },
+    "O2-wofost": {
+      "status": "NATIVE_REFUSED",
+      "accepted_day": 229,
+      "binding": "25990c5315bb0cd1b7f006f29e98d13398a52ce15e3e049f87624b41ef2ef4a5",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O2\\full-wofost-v7\\RESULT.json"
+    },
+    "O2-wofost-refined": {
+      "status": "RUNNING",
+      "accepted_day": 251,
+      "binding": "6dc6ada2f5b3965bcbca4954fae37ff818c075ef28edbc017ade1f8eaf55edaf",
+      "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod14-O2\\full-wofost-refined-v9\\RESULT.json"
+    }
+  },
+  "current_scope": {
+    "wofost": "Prospective fixed .001day caller, complete new trajectories from day0 mandatory; original .002day full profile NO-GO. Classic SWWOFOST1 only.",
+    "tsum": "Fixed IDEV2 .002day caller original full actors; explicit current adapter/source compatibility and late cold/refusal gates remain mandatory.",
+    "science": "Manufactured component composition, not authentic whole WOFOST field/WOFOST81/Soil-N/macro heat or chemistry."
+  },
+  "next_action": "Finish live full seasons; full independent literal B1.11 donor (prefix201 already PASS), preserve old actual failures, exact source-adapter TSUM compatibility/current cold controls, both platform audits and raw custody, draft PR/review/source/native/RC1 admission and expected-head merge/postmerge."
 }

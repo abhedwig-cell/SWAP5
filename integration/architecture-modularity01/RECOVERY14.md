@@ -1,5 +1,116 @@
 # ARCH-MOD14 recovery
 
+## Latest live state (supersedes older sections)
+
+Current head before this journal update6a7e7625876; runtime source inverse14 pins
+795874c548cd403d47fb2a11bc7a88c8fac624ff. New physical source main now explicitly
+reads source-bound caller maximum argv8: WOFOST .001day and TSUM .002day. Contract
+CALLER_STEP_REFINEMENT14.md records the prospective distinct numerical resolution.
+No tolerance/retry/minstep/mass/native20s change; no adaptive retries were added.
+The original .002day WOFOST full is genuine NO-GO: Windows O2 accepted229,
+day230 hydraulic temporal refusal at229.404→229.406,96 actual headcalc calls,
+16 temporal rejections,1.8352s, exact whole soil/crop day-origin rollback.
+Independent ordinary repeat refused2.0244s. One declared .001 diagnostic from old
+day229 passed day2308.3102s, not itself a full/profile PASS. New .001 WOFOST full
+trajectories start from day0, never reuse the old WOFOST accepted prefix.
+
+LIVE local sessions:23746=refined WOFOST O0,78302=refined WOFOST O2,
+65708=original TSUM O0. At last read refined WOFOST O2=244,O0=104;
+original TSUM O0=338. Read live RESULTs; no full refined WOFOST PASS yet.
+Paths W/arch-mod14-OPT/wofost-refined-v9 and focus-wofost-refined-v9,
+preflight-wofost-refined-v9,full-wofost-refined-v9. Both current .001 focused
+ordinary/crossalias own-cold/real solver+crop refusal/full rollback+retry and
+all9 exact-positive-binding malformed-input controls PASS. Do not edit runtime
+HOST/native source while these actors run. New normal TSUM current bundles
+W/arch-mod14-OPT/tsum-current-v9 built at current typed caller code but not
+yet focused/late-qualified. Input-cache/refined14 fresh source manifests explicitly
+have maximum_caller_interval_days .001/.002. No .001/.002 source ambiguity.
+
+Original Windows TSUM O2 full481 COMPLETE, first anthesis97/maturity186, second
+anthesis464 but second ends before maturity (report honestly). Full independent
+readback AUDIT_TSUM_ORIGINAL14.json PASS: max original-initial mass3.3197e-11cm,
+max native6.2771s, all481 complete joint native/root/phenology/weather histories.
+Full producer at3f1e87800539d3a6ba8657b45d55f74ece63090f; exact old body source
+6cf789861deaacd1faee520187e839a3d921afc0. prior_actor14.py authenticates original
+host+compiled bytes against immutable source (explicit exact Windows CRLF checkout
+recipe per file, since Git LF hashes differ). audit_biology14 --original-tsum
+reads this actual source actor without relabelling it current. Current TSUM
+adapter needs explicit exact source/parameter/step compatibility proof and actual
+current-head focused+late cold controls, not another unchanged full trajectory.
+Old TSUM full capsules retain old binding and cannot be passed directly to new
+bundle; do not silently edit/rebind them. Need a separately declared, source-
+proved test-only compatibility capsule/readback as discussed, retaining origin
+identity. Public wrong-build fence must continue to refuse.
+
+Original Windows WOFOST O0 deliberately stopped at accepted183, uniquely owned
+python2128 after profile obsolete and refined O0 elapsed near20s under5 concurrent
+jobs. STOP_ORIGINAL_WOFOST_O0_14.json, RESULT_BEFORE_EXTERNAL_STOP14.json and explicit
+EXTERNALLY_STOPPED... RESULT retain truth. No full O0 original PASS/failure claim.
+Only this obsolete owned local actor stopped. Native children checked; none left.
+After removing load .001 O0 generally11–15s; max observed accepted19.469s before
+load reduction, no censored accepted native. Do not raise20s.
+
+Linux original science run50008539876 at d31f700cb4ef4e278d6f344739c380ba3c7155f0:
+WOFOST O0/O2 actual terminal failure, TSUM O2 actual terminal success, TSUM O0
+still running at latest API read. Thus full run is NOT blanket success. Actual
+selected terminal job original API ZIP bytes now in central integration files:
+CI14_ORIGINAL_TSUM_O2 (37501402bytes,2parts),
+CI14_ORIGINAL_WOFOST_O0_REFUSED (30897510bytes),
+CI14_ORIGINAL_WOFOST_O2_REFUSED (23708454bytes), API ZIP + receipts each.
+capture_artifacts14.py validates selected job success OR actual expected failure,
+without labelling in-progress parent run successful. Still must commit these.
+New refined Linux2-cell run50010980916 at d48209ac7cf8740a058fd95984b30cb320df3a70
+is running on codex/architecture-biology14-refined-science. Exact same source
+branch avoids old ongoing four-cell concurrency lock. Owned pending duplicate
+50010555434 was validated exacthead/ref/path and cancelled before any scientific
+work. REFINED_CI_DISPATCH14.json records it; old full run untouched.
+
+Donor science: new donor_biology14.py + donor_biology14.f90 independently compile
+literal authenticated B1.11 initialize, assimilation, AFGEN, astronomy, phenology,
+growth/death/cohort routines. No SWAP5 crop kernels linked. Input original CRP
+parameters independently parsed by actual original TTUTIL RDDECD native parser,
+not shared production Python number() (nearest Python float is1ULP different).
+Sourced materializations under registered input-cache/biology-donor from original
+retained AUTH988b46... B111 archive and TTUTIL.ZIP at5b31ca...; exact hashes and
+member/decoding recipes recorded. Prefix201 ACTUAL_CLASSIC_SOURCE_DONOR_PREFIX_PASS
+under O2/donor-prefix-v11:55542 owner/cohort/minT comparisons, max relative
+3.8881e-13 vs unchanged classic1e-10. Failed adapter prototypes v9 (absent SSPA
+table assumption) andv10 (nearest-float vs TTUTIL mismatch) retained, no physics
+changed and no tolerance widened. Current donor helper adds real source-Tmin
+inverse control; this addition not yet run (run at final full). Need final full
+WOFOST donor O0/O2, and independent Linux validation/readback without replaying
+the unchanged full models. Generated source and actual binaries/logs must be
+retained once centrally. These donor scripts are read-only to models.
+
+Defaults O0: W/arch-mod14-O0/default-preservation-v10 DEFAULTS14 PASS including
+ZERO10/PHASE11 and original strict two days, exact4 Windows authority images.
+Defaults O2: default-preservation-v9 bounded REPORT13 PASS, actual strict two
+days completed, initial helper failed only because we accidentally selected the
+Linux byte archive. Correct no-rerun check_windows_original14.py compared4 actual
+images against retained WINDOWS CAS and PASS in WINDOWS_ORIGINAL14.json. Preserve
+original wrong-platform failed test; no cross-platform byte identity claimed.
+O2 high-level DEFAULTS14 stays failure historically; reconcile with exact positive
+current Windows readback rather than rewriting the old receipt. Future wrapper
+now selects Windows authority on nt, Linux authority otherwise.
+
+The old13 binding builds no longer a dependency: all current291 object records
+point only into owned14 O0 prototype/O2 prototype-v3 + v5/v7 + refinedv9. Removed
+only our old13 protections then preview/apply shared cleanup: exactly old13-binding
+O0/O2 deleted, net+46886912bytes, no blocks. Raw already retained by complete13
+central custody at5b31ca. STORAGE_OLD13_CLEANUP14.json preserves report.14 resources
+and all other old active unknown resources untouched. Free115GiB. Never finish
+wider architecture task or delete raw14 before actual central archive custody.
+
+Still no PR14, no canonical integration, no release/tag. Live canonical/B2 last
+read2dfc7795 and open draft2122d3238823... Must re-read before admission.
+Next: finish live positive trajectories, late controls/current TSUM compatibility,
+read-only O0/O2 exact comparisons, final independent donor/negative, physics/caller
+coverage and default reconciliation, preserve ALL actual raw once in Git, select
+exact current candidate source/core-native/RC1 and review (no blanket FCI claim),
+draft PR then expected-head controlled merge/parents/fulltree/postmerge and cleanup.
+Runtime contract includes fixed step refinement and framing blocker repair; don't
+forget precise remaining wider criteria. User asks work, not permission.
+
 ## Live continuation2026-12-17
 
 Current requested work remains incomplete and not admitted. No release/tag.

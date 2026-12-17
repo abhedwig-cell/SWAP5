@@ -1,0 +1,2371 @@
+{
+  "head": "d31f700cb4ef4e278d6f344739c380ba3c7155f0",
+  "run": 50008539876,
+  "original_api_archive": {
+    "path": "CI14_ORIGINAL_WOFOST_O0_REFUSED_API.zip",
+    "sha256": "89a2b5f9cf345e7b692e36ac4cab32ee79db47e8b54651f6351018904f43e0fb"
+  },
+  "artifacts": [
+    {
+      "descriptor": {
+        "id": 17096701459,
+        "node_id": "MDg6QXJ0aWZhY3QxNzA5NjcwMTQ1OQ==",
+        "name": "arch-mod14-wofost-O0",
+        "size_in_bytes": 30897510,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17096701459",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17096701459/zip",
+        "expired": false,
+        "digest": "sha256:5de450780bd7cfc0ab37d054c69f87c29231828ae6c522f9a056437e8d9538b6",
+        "created_at": "2026-12-17T08:43:16Z",
+        "updated_at": "2026-12-17T08:43:16Z",
+        "expires_at": "2027-01-16T08:43:11Z",
+        "workflow_run": {
+          "id": 50008539876,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-wofost-tsum-macro-seasons14",
+          "head_sha": "d31f700cb4ef4e278d6f344739c380ba3c7155f0"
+        }
+      },
+      "original_bytes": 30897510,
+      "original_sha256": "5de450780bd7cfc0ab37d054c69f87c29231828ae6c522f9a056437e8d9538b6",
+      "parts": [
+        {
+          "path": "CI14_ORIGINAL_WOFOST_O0_REFUSED_arch-mod14-wofost-O0_001.zip",
+          "sha256": "7ac3f11c1ecec8747bfbab7d97fe756de11860fddf0c1ea9c2fdf70f3fb0f47a",
+          "payload_sha256": "5de450780bd7cfc0ab37d054c69f87c29231828ae6c522f9a056437e8d9538b6",
+          "payload_bytes": 30897510
+        }
+      ],
+      "reports": {
+        "biology14/PLATFORM14.json": {
+          "status": "ACTUAL_FAILURE_RETAINED",
+          "opt": "O0",
+          "mode": "wofost",
+          "head": "d31f700cb4ef4e278d6f344739c380ba3c7155f0",
+          "events": [
+            {
+              "label": "source-materialization",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/prepare_biology_case14.py",
+                "--output",
+                "/home/runner/work/_temp/biology14/source-cache"
+              ],
+              "returncode": 0,
+              "seconds": 0.5163982310000392
+            },
+            {
+              "label": "coherent-normal-build",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-only",
+                "--input",
+                "/home/runner/work/_temp/biology14/source-cache/water/wofost.json",
+                "--output",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--kernel-opt",
+                "O0"
+              ],
+              "returncode": 0,
+              "seconds": 50.81054527200001
+            },
+            {
+              "label": "real-focused-controls",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/focus_biology14.py",
+                "--bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus"
+              ],
+              "returncode": 0,
+              "seconds": 44.478501588000086
+            },
+            {
+              "label": "full481",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-phase",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/two-days/latest-accepted.zip",
+                "--output",
+                "/home/runner/work/_temp/biology14/full481"
+              ],
+              "returncode": 1,
+              "seconds": 1432.560059472
+            }
+          ],
+          "error": "AssertionError('full481')",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/qualify_biology_platform14.py\", line 17, in main\n    call('full481',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-phase','--full-seasons','--macro-biology',a.mode,'--build-bundle',bundle,'--restart',focus/'two-days/latest-accepted.zip','--output',full])\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/qualify_biology_platform14.py\", line 11, in call\n    j['events'].append(dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,seconds=time.monotonic()-tick));save();assert q.returncode==0,label\n                                                                                                                                       ^^^^^^^^^^^^^^^\nAssertionError: full481\n"
+        },
+        "biology14/focus/FOCUS14.json": {
+          "status": "ACTUAL_JOINT_COLD_AND_REAL_REFUSAL_ROLLBACK_RETRY_PASS",
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "events": [
+            {
+              "label": "two-days",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/two-days",
+                "--days",
+                "2",
+                "--checkpoint-at",
+                "1"
+              ],
+              "returncode": 0,
+              "seconds": 13.25401568999996
+            },
+            {
+              "label": "cold-one-two",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-phase",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/cold-one-two",
+                "--days",
+                "2",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/two-days/accepted-day-1.zip"
+              ],
+              "returncode": 0,
+              "seconds": 7.5936069660000385
+            },
+            {
+              "label": "reject-crop",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/reject-crop",
+                "--days",
+                "2",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/two-days/accepted-day-1.zip",
+                "--diagnostic",
+                "reject-crop"
+              ],
+              "returncode": 1,
+              "seconds": 7.644159338999998
+            },
+            {
+              "label": "reject-crop-ordinary-retry",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/reject-crop-ordinary-retry",
+                "--days",
+                "2",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/reject-crop/latest-accepted.zip"
+              ],
+              "returncode": 0,
+              "seconds": 7.5501833499999975
+            },
+            {
+              "label": "reject-solver",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/reject-solver",
+                "--days",
+                "2",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/two-days/accepted-day-1.zip",
+                "--diagnostic",
+                "reject-solver"
+              ],
+              "returncode": 1,
+              "seconds": 0.8181742190000705
+            },
+            {
+              "label": "reject-solver-ordinary-retry",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--macro-biology",
+                "wofost",
+                "--build-bundle",
+                "/home/runner/work/_temp/biology14/bundle",
+                "--output",
+                "/home/runner/work/_temp/biology14/focus/reject-solver-ordinary-retry",
+                "--days",
+                "2",
+                "--restart",
+                "/home/runner/work/_temp/biology14/focus/reject-solver/latest-accepted.zip"
+              ],
+              "returncode": 0,
+              "seconds": 7.560087291999935
+            }
+          ],
+          "controls": [
+            {
+              "kind": "reject-crop",
+              "retained_soil_sha256": "3ce83f2cdd7fd12d84505c17e9ed79e63bb44e954a6f84d9f4300ba12e34e787",
+              "retained_crop_sha256": "57f26ee4662eadace78e0db11d1d3bff894ede0e38c23cb8c150cf2e21ab503d",
+              "actual_headcalc_calls": 1743,
+              "full_origin_rollback_exact": true,
+              "independent_ordinary_retry_exact": true
+            },
+            {
+              "kind": "reject-solver",
+              "retained_soil_sha256": "3ce83f2cdd7fd12d84505c17e9ed79e63bb44e954a6f84d9f4300ba12e34e787",
+              "retained_crop_sha256": "57f26ee4662eadace78e0db11d1d3bff894ede0e38c23cb8c150cf2e21ab503d",
+              "actual_headcalc_calls": 1,
+              "full_origin_rollback_exact": true,
+              "independent_ordinary_retry_exact": true
+            }
+          ],
+          "cold_capsule_all_members_exact": true
+        },
+        "biology14/focus/cold-one-two/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "EXPLICIT_PREFIX_COMPLETED",
+          "requested_days": 2,
+          "accepted_day": 2,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.368173359000025,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ],
+          "maximum_day_residual_cm": 8.455736111301349e-14,
+          "maximum_cumulative_residual_cm": 8.455736111301349e-14,
+          "final_native_sha256": "4ebf6956186114d84e51d4a911138e24a0a90a6cfe712c0eac7e8d14cde25675"
+        },
+        "biology14/focus/reject-crop/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "NATIVE_REFUSED",
+          "requested_days": 2,
+          "accepted_day": 1,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 14,
+              "censored": false,
+              "seconds": 7.4293606180000324,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ]
+        },
+        "biology14/focus/reject-crop-ordinary-retry/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "EXPLICIT_PREFIX_COMPLETED",
+          "requested_days": 2,
+          "accepted_day": 2,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.333578544000034,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ],
+          "maximum_day_residual_cm": 8.455736111301349e-14,
+          "maximum_cumulative_residual_cm": 8.455736111301349e-14,
+          "final_native_sha256": "4ebf6956186114d84e51d4a911138e24a0a90a6cfe712c0eac7e8d14cde25675"
+        },
+        "biology14/focus/reject-solver/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "NATIVE_REFUSED",
+          "requested_days": 2,
+          "accepted_day": 1,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 14,
+              "censored": false,
+              "seconds": 0.6058294159998923,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ]
+        },
+        "biology14/focus/reject-solver-ordinary-retry/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "EXPLICIT_PREFIX_COMPLETED",
+          "requested_days": 2,
+          "accepted_day": 2,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.343473741999901,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ],
+          "maximum_day_residual_cm": 8.455736111301349e-14,
+          "maximum_cumulative_residual_cm": 8.455736111301349e-14,
+          "final_native_sha256": "4ebf6956186114d84e51d4a911138e24a0a90a6cfe712c0eac7e8d14cde25675"
+        },
+        "biology14/focus/two-days/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "EXPLICIT_PREFIX_COMPLETED",
+          "requested_days": 2,
+          "accepted_day": 2,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.644549855000037,
+              "day": 1,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.391319660000022,
+              "day": 2,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ],
+          "maximum_day_residual_cm": 8.455736111301349e-14,
+          "maximum_cumulative_residual_cm": 8.455736111301349e-14,
+          "final_native_sha256": "4ebf6956186114d84e51d4a911138e24a0a90a6cfe712c0eac7e8d14cde25675"
+        },
+        "biology14/full481/RESULT.json": {
+          "model": "SOURCE_BOUND_MUTABLE_MACRO_BIOLOGY14",
+          "status": "NATIVE_REFUSED",
+          "requested_days": 481,
+          "accepted_day": 229,
+          "binding": "6ed6361c1a0e0d48e07d4e0a7a2906385cd932059014f0f850cab8a83f4f4b38",
+          "native_limit_seconds": 20,
+          "day_routes": [
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.0028158200000235,
+              "day": 3,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.739919645999976,
+              "day": 4,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.970223139999916,
+              "day": 5,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.284243253,
+              "day": 6,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.1022030590000895,
+              "day": 7,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.338298903000009,
+              "day": 8,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.063854184000093,
+              "day": 9,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.0058226699999295,
+              "day": 10,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.907438437999986,
+              "day": 11,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.779001250999954,
+              "day": 12,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.782850847000077,
+              "day": 13,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.268681904999994,
+              "day": 14,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.936728128999903,
+              "day": 15,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.389372137000009,
+              "day": 16,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.197039318999941,
+              "day": 17,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.062207355999931,
+              "day": 18,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.493841234000001,
+              "day": 19,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.52675555899998,
+              "day": 20,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.19850979499995,
+              "day": 21,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.03775715900008,
+              "day": 22,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.734406564999972,
+              "day": 23,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.956337222999991,
+              "day": 24,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.835690423000074,
+              "day": 25,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.122654680999972,
+              "day": 26,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.253166172000078,
+              "day": 27,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.7903188619999355,
+              "day": 28,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.330858803000069,
+              "day": 29,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.202200078000033,
+              "day": 30,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.410575088000087,
+              "day": 31,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.104748879999988,
+              "day": 32,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.838450008999985,
+              "day": 33,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.121560370999987,
+              "day": 34,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.227973099999986,
+              "day": 35,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.160387743999991,
+              "day": 36,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.151583589999973,
+              "day": 37,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.552366039999924,
+              "day": 38,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.991611037999974,
+              "day": 39,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.01410049399999,
+              "day": 40,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.063571389000003,
+              "day": 41,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1322529320000285,
+              "day": 42,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.2753467869999895,
+              "day": 43,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.09719376399994,
+              "day": 44,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.15525133999995,
+              "day": 45,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.980660616000023,
+              "day": 46,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.247058066999898,
+              "day": 47,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.0335847619999186,
+              "day": 48,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.95342056100003,
+              "day": 49,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.560904348000122,
+              "day": 50,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.184339244000057,
+              "day": 51,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.281978592000087,
+              "day": 52,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.129349376000164,
+              "day": 53,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.625074723999887,
+              "day": 54,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.1953946450000785,
+              "day": 55,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.142983202000096,
+              "day": 56,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.475357483999915,
+              "day": 57,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.204389336000077,
+              "day": 58,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.9570032090000495,
+              "day": 59,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.070278744999996,
+              "day": 60,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.3982450080000035,
+              "day": 61,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.64481749499987,
+              "day": 62,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.110600178999903,
+              "day": 63,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.1518750889999865,
+              "day": 64,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 8.47454615200013,
+              "day": 65,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.183251070000097,
+              "day": 66,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.351111377000052,
+              "day": 67,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.213547064000068,
+              "day": 68,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.134445792000179,
+              "day": 69,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.854565841000067,
+              "day": 70,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.257279725999979,
+              "day": 71,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.409017794999954,
+              "day": 72,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.5938178979999975,
+              "day": 73,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.12164551800015,
+              "day": 74,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.0972611830000005,
+              "day": 75,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.085093069999857,
+              "day": 76,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.0787906749999365,
+              "day": 77,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.138080660000014,
+              "day": 78,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.080694585999936,
+              "day": 79,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.125707160000047,
+              "day": 80,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.787721127000168,
+              "day": 81,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.114281570000003,
+              "day": 82,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.043301240000119,
+              "day": 83,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.137014729999919,
+              "day": 84,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.458029871000008,
+              "day": 85,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.153905342000144,
+              "day": 86,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.2001584539998476,
+              "day": 87,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.577386191999949,
+              "day": 88,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.351276265000024,
+              "day": 89,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.207533263999949,
+              "day": 90,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.977641547000076,
+              "day": 91,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.483788688999994,
+              "day": 92,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.371481425999946,
+              "day": 93,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.6585181989999,
+              "day": 94,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.319754745999944,
+              "day": 95,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.8228111470000385,
+              "day": 96,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.642628335000154,
+              "day": 97,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.0937829050001255,
+              "day": 98,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.909239829999933,
+              "day": 99,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.021328367000024,
+              "day": 100,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.149784838999949,
+              "day": 101,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.72757895299992,
+              "day": 102,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.864601429999993,
+              "day": 103,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.3725611799998205,
+              "day": 104,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.328447566000023,
+              "day": 105,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.738350555999887,
+              "day": 106,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.185339640999928,
+              "day": 107,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.5693303489999835,
+              "day": 108,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.332584166000061,
+              "day": 109,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.126886341000045,
+              "day": 110,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1113777139999,
+              "day": 111,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.151039715000024,
+              "day": 112,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.169039225000006,
+              "day": 113,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.070685434000097,
+              "day": 114,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.49717593299988,
+              "day": 115,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.288457060000155,
+              "day": 116,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.9728438639999695,
+              "day": 117,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.167087261000006,
+              "day": 118,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.14542322300008,
+              "day": 119,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.061970891999863,
+              "day": 120,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.906633327999998,
+              "day": 121,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.656272187000013,
+              "day": 122,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.931942014000015,
+              "day": 123,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.174899243000027,
+              "day": 124,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.261800557000015,
+              "day": 125,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.022245609000038,
+              "day": 126,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.775879239000005,
+              "day": 127,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.264098104999903,
+              "day": 128,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.236937305000083,
+              "day": 129,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.212339252999982,
+              "day": 130,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1577095489999465,
+              "day": 131,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.173185198999818,
+              "day": 132,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.192603524000106,
+              "day": 133,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.231504476000055,
+              "day": 134,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.186226543999965,
+              "day": 135,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.160912230999884,
+              "day": 136,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.204790469000045,
+              "day": 137,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.96657167599983,
+              "day": 138,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.911018736999949,
+              "day": 139,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.90917720099992,
+              "day": 140,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.935052162000147,
+              "day": 141,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.616042550999964,
+              "day": 142,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.970004601000028,
+              "day": 143,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.540053175000139,
+              "day": 144,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.890489393000053,
+              "day": 145,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 9.327494866000052,
+              "day": 146,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.345327399000098,
+              "day": 147,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.056826450000017,
+              "day": 148,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 8.011668418999989,
+              "day": 149,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.213810462000083,
+              "day": 150,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.375902223999901,
+              "day": 151,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.464647827999897,
+              "day": 152,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.09897408300003,
+              "day": 153,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.720380880999983,
+              "day": 154,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1059056990000045,
+              "day": 155,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.092690250000032,
+              "day": 156,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.715003597000077,
+              "day": 157,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.316230753000127,
+              "day": 158,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.131484911000143,
+              "day": 159,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.106543963000149,
+              "day": 160,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.100607779000029,
+              "day": 161,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.195063603000108,
+              "day": 162,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.9969984990000285,
+              "day": 163,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.089393081000026,
+              "day": 164,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.7843154069998945,
+              "day": 165,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.305678315000023,
+              "day": 166,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.196099069999946,
+              "day": 167,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.140531590999899,
+              "day": 168,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.272060368999973,
+              "day": 169,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.132357175999914,
+              "day": 170,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.162745646000076,
+              "day": 171,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.275406735999923,
+              "day": 172,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.2364649060000374,
+              "day": 173,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.352601132000018,
+              "day": 174,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.142746980999846,
+              "day": 175,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.342354390000082,
+              "day": 176,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.258742675999883,
+              "day": 177,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.315133944999843,
+              "day": 178,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.241091517000086,
+              "day": 179,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.319449823000014,
+              "day": 180,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.30643643999997,
+              "day": 181,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.263561696000124,
+              "day": 182,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.995931841000129,
+              "day": 183,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.9516733380000915,
+              "day": 184,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.916104286000063,
+              "day": 185,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.274312065000004,
+              "day": 186,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.8880653569999595,
+              "day": 187,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.721259090000103,
+              "day": 188,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.752923399999872,
+              "day": 189,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.891799307999918,
+              "day": 190,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.174661990000004,
+              "day": 191,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.537882689000071,
+              "day": 192,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 8.45559286599996,
+              "day": 193,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.0114729340000395,
+              "day": 194,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1410150100000465,
+              "day": 195,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.836262121000118,
+              "day": 196,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.394277224000007,
+              "day": 197,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.527323783999918,
+              "day": 198,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.205079955999963,
+              "day": 199,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.265198500999986,
+              "day": 200,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.228625671999907,
+              "day": 201,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.61909625699991,
+              "day": 202,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.309173050000027,
+              "day": 203,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.169209707999926,
+              "day": 204,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.721625489999951,
+              "day": 205,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.992279614999916,
+              "day": 206,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.908472805000201,
+              "day": 207,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.1025831189999735,
+              "day": 208,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.094402802999866,
+              "day": 209,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.597309982999832,
+              "day": 210,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 7.000680318999912,
+              "day": 211,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.626867215999937,
+              "day": 212,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.901911343999927,
+              "day": 213,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.9297409799996785,
+              "day": 214,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.7826298089999,
+              "day": 215,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.2477481229998375,
+              "day": 216,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.9305452530002185,
+              "day": 217,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.94300239300037,
+              "day": 218,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.667336238999724,
+              "day": 219,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.9589867170002435,
+              "day": 220,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.005195619999995,
+              "day": 221,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 6.006378873999893,
+              "day": 222,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.959720966000077,
+              "day": 223,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.9332046669997,
+              "day": 224,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.637123423000048,
+              "day": 225,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.459307721999721,
+              "day": 226,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.179666260999966,
+              "day": 227,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.197309042000143,
+              "day": 228,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.174036689999866,
+              "day": 229,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            },
+            {
+              "returncode": 14,
+              "censored": false,
+              "seconds": 3.0764569369998753,
+              "day": 230,
+              "deadline_includes_process_creation": true,
+              "limit_seconds": 20
+            }
+          ],
+          "maximum_day_residual_cm": 6.084369119641053e-13,
+          "maximum_cumulative_residual_cm": 2.0172308268229244e-11,
+          "final_native_sha256": "9ee59fd5209101616d6a8392222d7cb13188ccda63181e3bdb1f4cbcdcb9a0f9"
+        }
+      }
+    }
+  ],
+  "selected_terminal_job": {
+    "id": 154151985186,
+    "run_id": 50008539876,
+    "workflow_name": "ARCH-MOD14 WOFOST TSUM active macro seasons",
+    "head_branch": "codex/architecture-wofost-tsum-macro-seasons14",
+    "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50008539876",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOUOUgWc8AAAAj5CygIg",
+    "head_sha": "d31f700cb4ef4e278d6f344739c380ba3c7155f0",
+    "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/154151985186",
+    "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/50008539876/job/154151985186",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-17T08:17:17Z",
+    "started_at": "2026-12-17T08:17:19Z",
+    "completed_at": "2026-12-17T08:43:19Z",
+    "name": "biology-macro-seasons (O0, wofost)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-17T08:17:20Z",
+        "completed_at": "2026-12-17T08:17:21Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-17T08:17:21Z",
+        "completed_at": "2026-12-17T08:17:29Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-17T08:17:29Z",
+        "completed_at": "2026-12-17T08:17:29Z"
+      },
+      {
+        "name": "Actual native compiler",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-17T08:17:29Z",
+        "completed_at": "2026-12-17T08:17:29Z"
+      },
+      {
+        "name": "Exact source and negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-17T08:17:29Z",
+        "completed_at": "2026-12-17T08:17:42Z"
+      },
+      {
+        "name": "Complete actual seasons and joint rollback cold",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6,
+        "started_at": "2026-12-17T08:17:42Z",
+        "completed_at": "2026-12-17T08:43:10Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-17T08:43:10Z",
+        "completed_at": "2026-12-17T08:43:16Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 13,
+        "started_at": "2026-12-17T08:43:16Z",
+        "completed_at": "2026-12-17T08:43:16Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-17T08:43:16Z",
+        "completed_at": "2026-12-17T08:43:17Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-17T08:43:17Z",
+        "completed_at": "2026-12-17T08:43:17Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/154151985186",
+    "labels": [
+      "ubuntu-26.04"
+    ],
+    "runner_id": 1000391671,
+    "runner_name": "GitHub Actions 1000391671",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "full_run_terminal_success": false,
+  "omitted_artifacts": [
+    {
+      "id": 17096721335,
+      "name": "arch-mod14-tsum-O2",
+      "digest": "sha256:4bbbc894d6639ccf92d4e4353ad26f6a242ac7617faee699d70905b5ed0d209b",
+      "size_in_bytes": 37501402
+    },
+    {
+      "id": 17095675113,
+      "name": "arch-mod14-wofost-O2",
+      "digest": "sha256:d1c2536589bb0997b36dd49821d2e883183e8c31f5638f33f30181c79b4af004",
+      "size_in_bytes": 23708454
+    }
+  ],
+  "decoding": "For each artifact concatenate payload.bin from numbered containers in recorded order. These are exact original API ZIP bytes, not a regenerated archive."
+}
