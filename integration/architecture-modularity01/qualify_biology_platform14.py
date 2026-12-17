@@ -14,6 +14,7 @@ def main():
   call('source-materialization',[sys.executable,'-B',D/'prepare_biology_case14.py','--output',a.work/'source-cache']);bundle=a.work/'bundle';focus=a.work/'focus';full=a.work/'full481'
   call('coherent-normal-build',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-project','--full-seasons','--macro-biology',a.mode,'--build-only','--input',a.work/'source-cache/water'/f'{a.mode}.json','--output',bundle,'--kernel-opt',a.opt])
   call('real-focused-controls',[sys.executable,'-B',D/'focus_biology14.py','--bundle',bundle,'--output',focus])
+  call('public-malformed-inputs',[sys.executable,'-B',D/'preflight_biology14.py','--bundle',bundle,'--origin',focus/'two-days/accepted-day-1.zip','--output',a.work/'preflight'])
   call('full481',[sys.executable,'-B',R/'tools/solute/run_water.py','--macro-v5-crop-phase','--full-seasons','--macro-biology',a.mode,'--build-bundle',bundle,'--restart',focus/'two-days/latest-accepted.zip','--output',full])
   call('independent-readback',[sys.executable,'-B',D/'audit_biology14.py','--bundle',bundle,'--prefix',focus/'two-days','--run',full,'--output',a.work/'AUDIT14.json'])
   call('late-cold-and-real-refusals',[sys.executable,'-B',D/'late_biology14.py','--bundle',bundle,'--prefix',focus/'two-days','--run',full,'--output',a.work/'late'])

@@ -17,7 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         opt: [O0, O2]
-        mode: [wofost, tsum]
+        # Original TSUM full actors stay separately identified; this successor
+        # selects only the prospectively refined WOFOST profile for new seasons.
+        mode: [wofost]
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
