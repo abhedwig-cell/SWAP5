@@ -366,6 +366,8 @@ module mod_fmr_macro_biology14_application
    end select
    call weather_native_crop_view(u,.false.,v,s)
    call require14(s==0,'existing WOFOST native codec')
+   ! New14 framing closes an explicit field absent from the historical codec.
+   write(u)v%owner%biomass%retained_dead_biomass
   endif
   close(u)
  end subroutine
@@ -398,6 +400,9 @@ module mod_fmr_macro_biology14_application
   else
    read(u,iostat=s)lineage,revision,clock;call require14(s==0.and.clock<=time,'crop committed native provenance')
    call weather_native_crop_view(u,.true.,v,s);call require14(s==0,'complete native WOFOST decode')
+   call require14(allocated(v%owner%biomass),'reachable classic biological heap')
+   read(u,iostat=s)v%owner%biomass%retained_dead_biomass
+   call require14(s==0,'complete retained dead material native field')
    call reconstruct_fmr_wofost_crop_transaction_from_persistence(v,crop,ok,s)
    call require14(ok.and.s==0,'existing WOFOST state validation')
    allocate(fmr_wofost_crop_transaction_state_t::physical)
@@ -429,6 +434,7 @@ module mod_fmr_macro_biology14_application
     state%crop%current_revision(),owner%development_stage,owner%evolution_continuation%temperature_sum,lai, &
     owner%biomass%root_biomass,owner%biomass%stem_biomass,owner%biomass%storage_biomass, &
     owner%biomass%living_leaf_biomass(),owner%biomass%active_leaf_cohort_count(),owner%evolution_continuation%anthesis_reached
+   print *,'BIOLOGY14_DEAD_RETAINED',state%day,owner%biomass%retained_dead_biomass
    print *,'BIOLOGY14_COHORTS',state%day,owner%biomass%leaf_biomass
    print *,'BIOLOGY14_LEAF_AGE',state%day,owner%biomass%leaf_age
    print *,'BIOLOGY14_SLA',state%day,owner%biomass%specific_leaf_area

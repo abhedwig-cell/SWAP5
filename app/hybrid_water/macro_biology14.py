@@ -101,7 +101,7 @@ def read_biology_report(stdout):
  f=lines[0].decode().split();r=dict(day=int(float(f[0])),mode=int(f[1]),crop=int(f[2]),active=f[3]=='T',events=int(f[4]),dvs=float(f[5]),tsum=float(f[6]))
  if r['mode']==1:
   r.update(lai=float(f[7]),root=float(f[8]),stem=float(f[9]),storage=float(f[10]),leaf=float(f[11]),cohorts=int(f[12]),anthesis=f[13]=='T')
-  for token in ('COHORTS','LEAF_AGE','SLA','TMIN_HISTORY'):
+  for token in ('COHORTS','LEAF_AGE','SLA','TMIN_HISTORY','DEAD_RETAINED'):
    values=re.findall(rb'BIOLOGY14_'+token.encode()+rb'\s+([^\r\n]+)',stdout)
    if len(values)!=1:raise ValueError('Complete biological continuation receipt required')
    r[token.lower()]=list(map(float,values[0].split()))[1:]

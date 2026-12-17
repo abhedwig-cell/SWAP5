@@ -1,0 +1,28 @@
+{
+  "status": "PRE_FULL_SEASON_STATE_INVENTORY_REVIEW",
+  "fixed_IDEV2": [
+    "initialized",
+    "completed_days",
+    "development_stage",
+    "temperature_sum_degree_days"
+  ],
+  "WOFOST_owner": [
+    "crop_emerged",
+    "development_stage",
+    "all living organ biomass",
+    "all leaf cohorts, specific area and ages",
+    "exponential LAI",
+    "cumulative dead root/stem/leaf",
+    "retained_dead_biomass(2)",
+    "temperature sum, anthesis flag and7-day minimum-temperature history",
+    "optional saturated-LAI carryover"
+  ],
+  "transaction_owner": [
+    "all existing persistence-view fields and optional-presence flags",
+    "last consumed accepted-window event identity",
+    "kernel lineage/revision/bound time"
+  ],
+  "finding": "Existing generic WOFOST codec carries cumulative dead diagnostics but omits retained_dead_biomass. The new14 joint schema must explicitly append/validate this physical field without changing historical codec bytes, before any full native seasonal run.",
+  "qualification": false,
+  "private_scope": "Only reachable explicit classic SWWOFOST1/DVS-root profile. No WOFOST81, grass-management, adaptive-root or soil-N admission."
+}
