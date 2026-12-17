@@ -1,0 +1,46 @@
+{
+  "work_unit": "SWAP5-ARCH-MODULARITY14 compact module state and scalable workers",
+  "baseline": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "branch": "codex/architecture-compact-module-state14",
+  "phase": "RECONCILE_AND_CLASSIFY_STATE",
+  "implemented": false,
+  "persisted": false,
+  "tested": false,
+  "qualified": false,
+  "canonical_admitted": false,
+  "no_release_or_tag": true,
+  "contract": "COMPACT14_CONTRACT.md",
+  "baseline_authorities": [
+    "CANONICAL_ADMISSION03.json", "CANONICAL_ADMISSION04.json",
+    "CANONICAL_ADMISSION05.json", "CANONICAL_ADMISSION06.json",
+    "CANONICAL_ADMISSION07.json", "CANONICAL_ADMISSION09.json",
+    "CANONICAL_ADMISSION10.json", "CANONICAL_ADMISSION11.json",
+    "CANONICAL_ADMISSION12.json", "CANONICAL_ADMISSION13.json"
+  ],
+  "old_scientific_producer_dependency": {
+    "checkout": "C:/Users/Veldh012/.codex/worktrees/architecture-closure02/SWAP5",
+    "branch": "codex/architecture-wofost-tsum-macro-seasons14",
+    "role": "Live source-bound producer/validator; preserve unchanged until terminal and raw custody",
+    "canonical_admission": false
+  },
+  "active_overlap": {
+    "B2_PR": 2122,
+    "head": "d3238823acf388823fe7561923ea1eaefd5b9ada",
+    "status": "Open draft; shared interface overlap must be reconciled before edits",
+    "other_active_storage_tasks": "Observed and protected; no leases released"
+  },
+  "criteria": {
+    "1_state_workspace_separation": "PARTIAL",
+    "2_explicit_module_ownership": "PARTIAL",
+    "3_compact_physical_continuation": "NOT_TESTED",
+    "4_common_hydraulic_backend_contract": "PARTIAL",
+    "5_shared_macro_nonmacro_transactions": "PARTIAL",
+    "6_composition_without_specific_physical_routes": "PARTIAL",
+    "7_independent_reproducible_multicolumn_execution": "PARTIAL",
+    "8_worker_isolation_and_claimed_thread_safety": "PARTIAL",
+    "9_measured_memory_and_qualification_cost_improvement": "NOT_TESTED",
+    "10_existing_relevant_functionality_preserved": "PARTIAL"
+  },
+  "current_limits": "Existing admitted functionality is baseline evidence, not proof of the new compact candidate. No compact implementation or new batching/thread-safety result yet.",
+  "next_action": "Reconstruct authenticated429-field inventory, investigate actual read/write/restart dependencies and implement the first proven compact state/worker separation; complete real O0/O2 continuation/rollback/cold and controlled integration, then batching."
+}
