@@ -1,0 +1,58 @@
+{
+  "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "implementation": "038de95be313e296b4fabfeb79403c96ed329b4d",
+  "files": {
+    "app/hybrid_water/daily_host.py": {
+      "old_sha256": "be2068978b53e64f4a89decbbb5895836b4ab755f5c72afd5b6f9d0b1ba4e967",
+      "new_sha256": "8a50bad23188d63a937042acc30d59e261bb0d40616f7df80995587f7d52e2c5",
+      "inverse_splices": [
+        {
+          "new_start": 147,
+          "new_end": 148,
+          "new": "        if private_state_policy not in (POLICY,'compact-module-state-v1') or project.macro or not runtime_checkpoint:\n",
+          "old": "        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:\n"
+        },
+        {
+          "new_start": 1060,
+          "new_end": 1063,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            from compact_module_state14 import apply_build as compact_build\n            private_process=compact_build(output,private_process)\n",
+          "old": ""
+        },
+        {
+          "new_start": 1189,
+          "new_end": 1191,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            build_identity['private_process_state10']['compact_generator_sha256']=sha(APP/'compact_module_state14.py')\n",
+          "old": ""
+        }
+      ]
+    },
+    "app/hybrid_water/private_process_state10.py": {
+      "old_sha256": "cd0a7c85e762c0a709a8419a75f99613eabf5da9a0a0482f76895abbf4f026ea",
+      "new_sha256": "002741f58a770a6a36b20b341cff3bc897c62149396968dcaf40b61117454a0b",
+      "inverse_splices": [
+        {
+          "new_start": 528,
+          "new_end": 532,
+          "new": "    if metadata.get('policy') not in (POLICY,'compact-module-state-v1'):raise ValueError('Unknown private process policy')\n    if metadata.get('policy')=='compact-module-state-v1':\n        expected_compact=hashlib.sha256(Path(__file__).with_name('compact_module_state14.py').read_bytes()).hexdigest()\n        if metadata.get('compact_generator_sha256')!=expected_compact:raise ValueError('Compact owner generator changed; rebuild')\n",
+          "old": "    if metadata.get('policy')!=POLICY:raise ValueError('Unknown private process policy')\n"
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "bc82d6982a364bac996b860036924647989d43e17b3a9d8b176dc40e3981cea8",
+      "new_sha256": "f31c65117a73819b2f08863732fcc8710832d0c32d1dda72dbf490f6280df258",
+      "inverse_splices": [
+        {
+          "new_start": 218,
+          "new_end": 219,
+          "new": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1','compact-module-state-v1'),\n",
+          "old": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),\n"
+        }
+      ]
+    }
+  },
+  "new_files": {
+    "app/hybrid_water/compact_module_state14.py": "fe88fab864751b3ec1c53e04dc07cd3c2e3775ab4bfda3853a1aec91573188e9",
+    "integration/architecture-modularity01/compact_rss14.c": "3ddc72741e75340e3dd5e9003829f8b43dd1f704ae4264957941b1f4c834dc61"
+  }
+}
