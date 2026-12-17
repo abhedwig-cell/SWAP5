@@ -1,0 +1,31 @@
+{
+  "status": "ACTUAL_WINDOWS_O0_O2_NUMERIC_ANALYTIC_AND_LINUX_O0_O2_NUMERIC_COMPACT_THERMAL_PASS_NOT_ADMITTED",
+  "source_actor": "d15496be120dc4e1d16a5304333145dd83a1dcab",
+  "source_identity_to_linux_actor": {
+    "app/hybrid_water/compact_module_state14.py": "fe88fab864751b3ec1c53e04dc07cd3c2e3775ab4bfda3853a1aec91573188e9",
+    "app/hybrid_water/daily_host.py": "8a50bad23188d63a937042acc30d59e261bb0d40616f7df80995587f7d52e2c5",
+    "app/hybrid_water/private_process_state10.py": "002741f58a770a6a36b20b341cff3bc897c62149396968dcaf40b61117454a0b",
+    "tools/solute/run_water.py": "f31c65117a73819b2f08863732fcc8710832d0c32d1dda72dbf490f6280df258"
+  },
+  "all_src_tree_literal": true,
+  "linux_actor": "0fa5033536705c4b456194a575e739e9a94316b3",
+  "linux_run": 50049697593,
+  "linux_conclusion": "success",
+  "ci_elapsed_start_to_terminal_update_seconds": 98.0,
+  "ci_clock_definition": "Raw GitHub run_started_at through terminal updated_at; includes setup and artifact upload",
+  "thermal_reference_layout_bytes": 1320048,
+  "thermal_compact_column_bytes": 2944,
+  "thermal_worker_workspace_bytes": 320920,
+  "thermal_parameter_catalog_bytes": 6068,
+  "population_allocated_thermal_columns": 100000,
+  "population_payload_bytes": 294400000,
+  "whole_model_native_private_image_bytes": 957644,
+  "scope_limit": "Memory counts concern the thermal module only. The full macro native payload still retains the remaining nine full owners and standard native body; no 100000 full-SWAP-column throughput or thread-safety claim.",
+  "analytical_linux": "NOT_TESTED",
+  "other_387_fields": "Retained exact complete bytes; detailed minimal ownership classification pending",
+  "bounds": [
+    "Original Grass/Ruurlo first366days numeric and analytic on Windows, active150day native refusal/rollback/retry on numerical O0/O2, cold366-369 numerical O0/O2. Linux numeric full fresh same-host reference.",
+    "Numerical budgets and physical equations unchanged. Immutable RC1 retained. SWTILL1/SWBOTB9 excluded."
+  ],
+  "no_release_or_tag": true
+}
