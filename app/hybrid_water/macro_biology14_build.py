@@ -17,7 +17,7 @@ def verify_receipt14(build):
   proof=providers[name];row=rows[source]
   if proof['source']!=source or proof['source_sha256']!=row['source_sha256']or proof['object_sha256']!=row['object_sha256']:raise ValueError('Wrong source/object module provider')
  for path in sources:
-  row=rows[path.relative_to(ROOT).as_posix()];required=imports[path]&set(expected);inputs=row['module_inputs14']
+  source=path.relative_to(ROOT).as_posix();row=rows[source];required={m for m in imports[path]&set(expected)if expected[m]!=source};inputs=row['module_inputs14']
   if set(inputs)!=required or any(inputs[m]['sha256']!=providers[m]['sha256']for m in required):raise ValueError('Compiler consumed a different module interface')
   directory=Path(row['object']).parent;search=[f for f in row['command']['argv']if f.startswith('-I')]
   if search!=['-I'+str(directory)]or '-J'+str(directory)not in row['command']['argv']:raise ValueError('Compiler module search was not coherent')
@@ -59,7 +59,7 @@ def build(output,opt,reuse=None):
   c.update(argv=list(map(str,argv)),seconds=time.monotonic()-start,limit_seconds=limit);return c
  changed=set();objects=[];persist()
  for i,path in enumerate(sources):
-  name=path.relative_to(ROOT).as_posix();digest=H(path.read_bytes());required=imports[path]&local_modules
+  name=path.relative_to(ROOT).as_posix();digest=H(path.read_bytes());required=(imports[path]&local_modules)-definitions[path]
   assert required<=set(providers),('Missing coherent dependency module',name,required-set(providers))
   consumed={m:dict(path=providers[m]['path'],sha256=providers[m]['sha256'])for m in sorted(required)}
   for proof in consumed.values():assert H(Path(proof['path']).read_bytes())==proof['sha256']
