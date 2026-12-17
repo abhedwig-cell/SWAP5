@@ -2,20 +2,25 @@
   "work_unit": "SWAP5-ARCH-MODULARITY14 compact module state and scalable workers",
   "baseline": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
   "branch": "codex/architecture-compact-module-state14",
-  "phase": "RECONCILE_AND_CLASSIFY_STATE",
-  "implemented": false,
-  "persisted": false,
+  "phase": "FIRST_COMPACT_THERMAL_OWNER_IMPLEMENTED_NOT_QUALIFIED",
+  "implemented": true,
+  "persisted": true,
   "tested": false,
   "qualified": false,
   "canonical_admitted": false,
   "no_release_or_tag": true,
   "contract": "COMPACT14_CONTRACT.md",
   "baseline_authorities": [
-    "CANONICAL_ADMISSION03.json", "CANONICAL_ADMISSION04.json",
-    "CANONICAL_ADMISSION05.json", "CANONICAL_ADMISSION06.json",
-    "CANONICAL_ADMISSION07.json", "CANONICAL_ADMISSION09.json",
-    "CANONICAL_ADMISSION10.json", "CANONICAL_ADMISSION11.json",
-    "CANONICAL_ADMISSION12.json", "CANONICAL_ADMISSION13.json"
+    "CANONICAL_ADMISSION03.json",
+    "CANONICAL_ADMISSION04.json",
+    "CANONICAL_ADMISSION05.json",
+    "CANONICAL_ADMISSION06.json",
+    "CANONICAL_ADMISSION07.json",
+    "CANONICAL_ADMISSION09.json",
+    "CANONICAL_ADMISSION10.json",
+    "CANONICAL_ADMISSION11.json",
+    "CANONICAL_ADMISSION12.json",
+    "CANONICAL_ADMISSION13.json"
   ],
   "old_scientific_producer_dependency": {
     "checkout": "C:/Users/Veldh012/.codex/worktrees/architecture-closure02/SWAP5",
@@ -42,5 +47,11 @@
     "10_existing_relevant_functionality_preserved": "PARTIAL"
   },
   "current_limits": "Existing admitted functionality is baseline evidence, not proof of the new compact candidate. No compact implementation or new batching/thread-safety result yet.",
-  "next_action": "Reconstruct authenticated429-field inventory, investigate actual read/write/restart dependencies and implement the first proven compact state/worker separation; complete real O0/O2 continuation/rollback/cold and controlled integration, then batching."
+  "next_action": "Compile the actual original compact owner, prove full/default emission identity, execute original annual crop/heat O0/O2 continuation plus genuine rollback, cold and malformed-state controls; measure per-column and worker memory, then complete remaining classifications and batching.",
+  "first_candidate": "Same original physical routines. Thermal parameters are shared worker catalog entries; column state holds active-node temperature, accepted coefficient/cursor memory and separate diagnostics. Twelve scratch fields stay worker-only. Other owners remain conservative.",
+  "classification": {
+    "original_fields": 429,
+    "thermal_fields_with_explicit_roles": 42,
+    "other_fields_pending_detailed_classification": 387
+  }
 }

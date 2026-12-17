@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_DEPENDENCY_CANDIDATE_NOT_QUALIFICATION",
+  "roles": {
+    "physical": [
+      "tsoil"
+    ],
+    "process_memory": [
+      "heacap",
+      "heacon",
+      "ipos_qtop",
+      "ipos_tetop",
+      "ipos_tebot"
+    ],
+    "diagnostics": [
+      "tetop",
+      "tebot"
+    ],
+    "worker_workspace": [
+      "GAir",
+      "GAirdry",
+      "hps_devries_fair",
+      "hps_temperature_numeric_tsoiltb",
+      "hps_temperature_numeric_tmpold",
+      "hps_temperature_numeric_thoma",
+      "hps_temperature_numeric_thomb",
+      "hps_temperature_numeric_thomc",
+      "hps_temperature_numeric_thomf",
+      "hps_temperature_numeric_thomx",
+      "hps_temperature_numeric_theave",
+      "hps_temperature_numeric_heacnd"
+    ],
+    "immutable_parameters": [
+      "ntembottab",
+      "ntemtoptab",
+      "ntgtoptab",
+      "swbotbhea",
+      "swtopbhea",
+      "nheat",
+      "tembottab",
+      "temtoptab",
+      "tgtoptab",
+      "fclay",
+      "forg",
+      "fquartz",
+      "fkk_QCO_dry",
+      "fk_QCO_dry",
+      "fkk_QCO_wet",
+      "fk_QCO_wet",
+      "hps_temperature_analytic_halfpi",
+      "hps_temperature_analytic_omega",
+      "hps_temperature_analytic_ddamp",
+      "hps_temperature_analytic_tampli",
+      "hps_temperature_analytic_timref",
+      "hps_temperature_analytic_tmean"
+    ],
+    "parameter_table_projection": {
+      "tembottab": "ntembottab",
+      "temtoptab": "ntemtoptab",
+      "tgtoptab": "ntgtoptab"
+    },
+    "other_owners": "Full conservative reference image retained; no minimality claim"
+  },
+  "retained_previous_conductivity": "Original snow surface uses previous accepted heacon(1) before next DeVries; retained as memory. Existing donor_sources.py thermal_history owns the same requirement.",
+  "worker_only_arrays": "Thomas coefficients/output and old-temperature/mean-water buffers are assigned by the unchanged numerical step before physical use; native poison/continuation proof remains required.",
+  "remaining_owner_policy": "All387 fields retained conservatively; no complete minimality claim."
+}
