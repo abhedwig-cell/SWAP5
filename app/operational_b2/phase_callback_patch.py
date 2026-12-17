@@ -225,8 +225,8 @@ def patch_canopy(path):
    real(real64),intent(in)::tolerance
    type(operational_canopy_closure_info_t),intent(inout)::info
 ''')
-    certificate = once(certificate, '   local=request;local%canopy_temperature_c=pool%phase%candidate%water%temperature\n',
-        '''   local=request;local%canopy_temperature_c=pool%phase%candidate%water%temperature
+    certificate = once(certificate, '   local=request;local%canopy_temperature_c=surface%temperature(1)\n',
+        '''   local=request;local%canopy_temperature_c=surface%temperature(1)
    if(allocated(local%operational_wet_context))deallocate(local%operational_wet_context)
 ''')
     text = text[:start] + text[end:]

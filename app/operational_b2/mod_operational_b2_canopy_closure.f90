@@ -269,7 +269,7 @@ contains
    real(real64)::mass_error,energy_error
    valid=.false.
    if(info%evaluations>=64)return
-   local=request;local%canopy_temperature_c=pool%phase%candidate%water%temperature
+   local=request;local%canopy_temperature_c=surface%temperature(1)
    local%canopy_ice=pool%phase%candidate%water%ice>0.or.local%canopy_temperature_c<0
    info%evaluations=info%evaluations+1
    call trial_b2_shared_surface_from_previous(local,surface,fresh)

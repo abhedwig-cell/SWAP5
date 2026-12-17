@@ -1,0 +1,101 @@
+{
+  "scope": "ONE_SCALAR_CERTIFICATE_RADIATIVE_COORDINATE_NO_NATIVE_PHYSICS_OR_GATES_CHANGED",
+  "status": "PASS",
+  "canonical_source_sha256": {
+    "mod_operational_b2_canopy_closure.f90": "fb74fcfe9bcc9cecf88c6d1036f8826c6d1a3bd598119fd02d03c0cf7b37e2ec",
+    "phase_callback_patch.py": "64ccf69c2c1095d76141f3df68cccd69ce20edfdcf4d2db4f8037814451ba002"
+  },
+  "generated_postimage_has_exactly_one_assignment_delta": true,
+  "generated_postimage_sha256": "580269e9a637a60c92c9e349c3ea4d9f6c15d69dde6206f34f264d6b0f216064",
+  "actual_helper_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\brat74a8-scalar-shadow-native\\RECEIPT.json",
+  "actual_helper_receipt_sha256": "6113e128029385643925a324ae0d54150959465743e75b589d0eb98b0d280e2d",
+  "normal_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\brat74a8-scalar-shadow-native\\NORMAL_CHECKS.json",
+  "normal_receipt_sha256": "c8f0313bc7eefa78c5a1b605c80296d2538e85b94c80513f2e327f66e644cb91",
+  "actual": {
+    "scope": "O0_O2_HELPER_AT_REAL_CURRENT_REQUEST_NO_CANDIDATE_PUBLICATION",
+    "runs": {
+      "O0": {
+        "returncode": 1,
+        "seconds": 33.18028119998053,
+        "exe_sha256": "8dfef6e033abdb8923e044debc37caa405bb3733848ff9e1a6a970278967e898",
+        "accepted_prefix_byteexact": {
+          "operational_b2_boundary.csv": true,
+          "operational_b2_daily.csv": true
+        },
+        "inputs_unchanged": true,
+        "original_outputs_unchanged": true,
+        "shadow_pass": true,
+        "all272_dependency_objects_unchanged": true
+      },
+      "O2": {
+        "returncode": 1,
+        "seconds": 31.874501799989957,
+        "exe_sha256": "a378cbd226ef4f2a1f67d2699692094c969f338f5f84dedb75a2366f9f5b0f7e",
+        "accepted_prefix_byteexact": {
+          "operational_b2_boundary.csv": true,
+          "operational_b2_daily.csv": true
+        },
+        "inputs_unchanged": true,
+        "original_outputs_unchanged": true,
+        "shadow_pass": true,
+        "all272_dependency_objects_unchanged": true
+      }
+    },
+    "status": "PASS",
+    "candidate_never_admitted": true
+  },
+  "normal": {
+    "scope": "O0_O2_WRAPPER_NORMAL_COMPONENT_271_RETAINED_O2_DEPENDENCIES_NO_HEADCALC_OR_FIELD",
+    "runs": {
+      "O0-reference": {
+        "exe_sha256": "226a10ca108e3eb58cfd6b088a8a8706f59e2bceb533559ebad1e25cdeef1f09",
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "bytes": 8888,
+        "wrapper_source_sha256": "a106e20fbf9a71af9b4e2b46f51c92d2d1b9bb6931e295f21e6b41ccba8af624",
+        "returncode": 0
+      },
+      "O0-candidate": {
+        "exe_sha256": "06a1398c968711a0b224451930cdb52f06b539d9c80402295c4831a2064fb7d6",
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "bytes": 8888,
+        "wrapper_source_sha256": "580269e9a637a60c92c9e349c3ea4d9f6c15d69dde6206f34f264d6b0f216064",
+        "returncode": 0
+      },
+      "O2-reference": {
+        "exe_sha256": "c18fc9a5c9039ad396dc3143b5103cb5e8335f04546fa253eb7d0b934b2876e2",
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "bytes": 8888,
+        "wrapper_source_sha256": "a106e20fbf9a71af9b4e2b46f51c92d2d1b9bb6931e295f21e6b41ccba8af624",
+        "returncode": 0
+      },
+      "O2-candidate": {
+        "exe_sha256": "ff1b5547f761dff690c6fbba099478246e4e596dd157025e2aaca6a9da25705c",
+        "physical_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "bytes": 8888,
+        "wrapper_source_sha256": "580269e9a637a60c92c9e349c3ea4d9f6c15d69dde6206f34f264d6b0f216064",
+        "returncode": 0
+      }
+    },
+    "status": "PASS",
+    "per_opt_normal_words_byteexact": true
+  },
+  "reproduction_source_sha256": {
+    "compile_shadow.py": "42ed9b87f7c582d9c14099faa55265716ad6b74554a0ebf0276e1e407ee098ad",
+    "run_shadow.py": "0948a9e7c512cdfcbb06e40236c30d0fe3d351549c8946dfc8ba84e87f4e5ea6",
+    "normal_controls.py": "e73a0763f1c66166516afba5938e26ed2e41f978baf18bf356427c864fe7712c"
+  },
+  "paired_actual_current_packet": {
+    "seconds": 3456,
+    "S0_liquid_mm": 0.0006899320364737586,
+    "radiative_C": 14.018632680048142,
+    "caloric_C": 14.018633060189904,
+    "old_mass_error_mm": 9.095817848914223e-12,
+    "candidate_mass_error_mm": 0,
+    "candidate_energy_error_J_m2": 0,
+    "fresh_native_phase_E13_admissible": true,
+    "stale_rain_and_out_of_domain_refuse": true
+  },
+  "candidate_never_admitted": true,
+  "actual_PRIMARY_CURRENT_crossing_claimed": false,
+  "population_GO": false
+}
