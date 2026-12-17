@@ -37,6 +37,7 @@ def main():
  owned.add('wet_dry_saturated_retry_patch.py')
  owned.update(['hourtail_history_patch.py','mod_operational_b2_hourtail_history.f90'])
  owned.add('rwu_endpoint_refresh_patch.py')
+ owned.update(['warm_double_sign_retry_patch.py','scalar_hint_budget_patch.py'])
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -166,6 +167,12 @@ def main():
   "        full_one_sided_fd.patch_shared(shared)\n"
   "        full_one_sided_fd.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import wet_dry_saturated_retry_patch;wet_dry_saturated_retry_patch.patch_shared(shared)\n"
+  "        import warm_double_sign_retry_patch as warm_double\n"
+  "        warm_double.patch_shared(shared)\n"
+  "        warm_double.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
+  "        import scalar_hint_budget_patch as scalar_budget\n"
+  "        scalar_budget.patch_shared(shared);scalar_budget.patch_ground(ground);scalar_budget.patch_canopy(canopy)\n"
+  "        scalar_budget.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90',work_cap=20000)\n"
   "        import exact_point_coordinate_patch;exact_point_coordinate_patch.patch_shared(shared)\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"

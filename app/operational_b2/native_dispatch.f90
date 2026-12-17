@@ -275,6 +275,9 @@ subroutine operational_b2_apply_trial()
   write(u,'(a)')'"soil_ice_impedance":"DECLARED_NOT_APPLIED_RETAINED_NATIVE_KERNEL",'
   write(u,'(a)')'"legacy_mfp_endpoints":"DEFINED_NATIVE_DRY_ENDPOINTS",'
   write(u,'(a)')'"rwu_endpoint_state":"ON_SELECTED_XP_FRESH_NATIVE_MYFUN/OFF_ORIGINAL",'
+  write(u,'(a)')'"proposal_warm_graph_composition":"ONE_FULL_WARM_DUAL_SIGN_DRY1_CLEAR_TRIAL",'
+  write(u,'(a)')'"scalar_hint_work_policy":"DETACHED_HINT_ONLY_20000_AGGREGATE_UNITS",'
+  write(u,'(a)')'"scalar_hint_work_cap":20000,'
   write(u,'(a)')'"whole_caloric_qualified":false}'
   close(u)
   call open_operational_step_output('operational_b2_boundary.csv', &
