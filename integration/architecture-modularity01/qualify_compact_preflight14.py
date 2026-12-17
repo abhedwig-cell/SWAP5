@@ -1,5 +1,6 @@
 """Qualify the stricter input gate without replaying unchanged original seasons."""
 import argparse,hashlib,json,os,re,shutil,subprocess,sys,time,traceback
+from dataclasses import replace
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -20,14 +21,20 @@ def main():
  try:
   require_project(project)
   for name,value,why in [('SWHEA',0,'active SWHEA1'),('SWCALT',0,'SWCALT1 or SWCALT2'),('SWTILL',1,'SWTILL0')]:
-   case=a.output/('refuse-'+name);shutil.copytree(a.case,case);control=case/'swap.swp';source=control.read_text(encoding='cp1252');source,count=re.subn(r'(?mi)^(\s*'+name+r'\s*=\s*)[+-]?\d+\b',lambda m:m[1]+str(value),source);assert count==1;control.write_text(source,encoding='cp1252');candidate=load(case,original_output=True)
+   case=a.output/('refuse-'+name);shutil.copytree(a.case,case);control=case/'swap.swp';source=control.read_text(encoding='cp1252');source,count=re.subn(r'(?mi)^(\s*'+name+r'\s*=\s*)[+-]?\d+\b',lambda m:m[1]+str(value),source)
+   if name=='SWTILL'and count==0:source+='\nSWTILL = 1\n'
+   else:assert count==1
+   control.write_text(source,encoding='cp1252')
+   # Deliberately malformed internal input descriptor: exercise the owning
+   # builder guard even if the outer input parser would already reject it.
+   candidate=replace(project,input_directory=str(case))
    full_project(candidate) # The stricter refusal belongs only to compact state.
    target=a.output/('refused-output-'+name);target.mkdir()
    try:host.build(a.provider,target,budget_retry=True,runtime_checkpoint=True,project=candidate,kernel_opt=a.opt,donor_opt=a.opt,source_only=True,private_state_policy='compact-module-state-v1')
    except ValueError as e:assert why in str(e);message=str(e)
    else:raise AssertionError('Unsupported compact input passed '+name)
    assert not list(target.iterdir()),'Refusal must precede all emission/compilation'
-   j['negative_controls'].append(dict(selector=name,value=value,message=message,default_full_profile_not_restricted=True,files_emitted=0,compiler_executions=0,model_executions=0));save()
+   j['negative_controls'].append(dict(selector=name,value=value,message=message,manufactured_invalid_internal_input_descriptor=True,default_full_owner_guard_not_restricted=True,files_emitted=0,compiler_executions=0,model_executions=0));save()
   emitted=a.output/'source-only';emitted.mkdir();retry=project.solute or project.age or enabled(project) or inspect(project.input_directory)['boundary']['SWBOTB']!=1
   source=host.build(a.provider,emitted,budget_retry=retry,runtime_checkpoint=True,project=project,kernel_opt=a.opt,donor_opt=a.opt,source_only=True,private_state_policy='compact-module-state-v1')
   mapping={'generated':'donor_generated','donor_flags':'donor_flags','unchanged_donor_objects':'donor_objects','donor_modules':'donor_modules','ttutil_modules':'ttutil_modules','ttutil_library':'ttutil_library'}

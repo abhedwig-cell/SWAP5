@@ -25,13 +25,15 @@ def require_project(project):
  from private_process_state10 import require_project as require_full_project
  require_full_project(project)
  control=(Path(project.input_directory)/'swap.swp').read_text(encoding='cp1252')
- def selector(name):
+ def selector(name,default=None):
   values=re.findall(r'(?mi)^\s*'+name+r'\s*=\s*([+-]?\d+)\b',control)
+  if not values and default is not None:return default
   if len(values)!=1:raise ValueError('Compact thermal state requires one explicit '+name)
   return int(values[0])
  if selector('SWHEA')!=1 or selector('SWCALT')not in(1,2):
   raise ValueError('Compact thermal state requires active SWHEA1 and SWCALT1 or SWCALT2')
- if selector('SWTILL')!=0:
+ # Original MOD_swap_base initializes SWTILL=0 and reads it only if present.
+ if selector('SWTILL',0)!=0:
   raise ValueError('Compact thermal state requires immutable geometry: SWTILL0')
 
 def render(fields,types):
