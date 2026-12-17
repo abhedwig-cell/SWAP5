@@ -1,25 +1,27 @@
 """Independent literal B1.11 classic donor on actual full-season accepted water."""
-import argparse,hashlib,importlib.util,io,json,math,os,re,struct,subprocess,sys,time,traceback
+import argparse,hashlib,importlib.util,io,json,math,os,re,struct,subprocess,sys,time,traceback,zipfile
 from datetime import date,timedelta
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=R/'integration/architecture-modularity01';sys.path.insert(0,str(R/'app/hybrid_water'))
 from macro_biology14 import verify_bundle
 from biology_native14 import read_biology
 H=lambda b:hashlib.sha256(b).hexdigest()
+NUM=lambda word:float(word.replace('D','E').replace('d','e'))
 
 def scalar(text,name):
  for line in text.splitlines():
   w=line.split('!',1)[0].split('=',1)
-  if len(w)==2 and w[0].strip().upper()==name:return float(w[1].strip().replace('D','E').replace('d','e'))
+  if len(w)==2 and w[0].strip().upper()==name:return NUM(w[1].strip())
  raise ValueError(name)
 def table(text,name):
  lines=text.splitlines();start=next(i for i,s in enumerate(lines)if s.split('=',1)[0].strip().upper()==name and '='in s);vals=[]
  for line in [lines[start].split('=',1)[1],*lines[start+1:]]:
   if line.lstrip().startswith('*'):break
-  vals.extend(float(x.replace('D','E').replace('d','e'))for x in line.split('!',1)[0].split())
+  vals.extend(NUM(x)for x in line.split('!',1)[0].split())
  assert vals and len(vals)%2==0;return vals
 
 def main():
+ global NUM
  p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--prefix',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--source-cache',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--prefix-only',action='store_true');a=p.parse_args();a.output.mkdir();meta,_=verify_bundle(a.bundle);assert meta['project']['mode']==1;opt=meta['build']['optimization'];rows=[json.loads(s)for s in(a.run/'daily.jsonl').read_text().splitlines()]
  if not a.prefix_only:assert len(rows)==481 and json.loads((a.run/'RESULT.json').read_bytes())['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'
  j=dict(status='RUNNING',binding=meta['binding'],opt=opt,events=[],scope='Literal independently compiled authenticated B1.11 initialize/assimilation/AFGEN/astronomy/phenology/growth/death/cohort routines on original crop parameters, immutable actual weather and independently summed actual accepted root/potential integrals. No SWAP5 crop kernels linked, no historical whole soil-field equivalence claimed.')
@@ -41,7 +43,48 @@ def main():
   meteo_module='module variables\n integer::daynr\nend module\nmodule MOD_meteo\n use atmosphere_interface,only:rad\n real(8)::tmn,tavd,lat\ncontains\n'+astro+'\nend module\n'
   oracle=stubs+meteo_module+head+'\ncontains\n'+'\n'.join(pieces)+boundary.SUPPORT+'\nend module\n'+boundary.EXTERNAL+'\n'+afgen+'\n';oracle_path=a.output/'authenticated_oracle14.f90';oracle_path.write_text(oracle);j.update(source_authority=provenance,source_routines={n:H(b.encode())for n,b in zip(names,pieces)},literal_astro_sha256=H(astro.encode()),literal_afgen_sha256=H(afgen.encode()),generated_boundary_sha256=H(oracle_path.read_bytes()),compiled_source_donor_links_no_SWAP5_crop_kernels=True);save()
   manifest=json.loads((a.bundle/'source'/meta['manifest_name']).read_bytes());crop=(a.bundle/'source'/manifest['biology_source']['path']).read_text(encoding='cp1252');water=json.loads((a.bundle/'source'/manifest['water_season']['path']).read_bytes());watercrop=json.loads((a.bundle/'source'/water['crop_projects'][0]['path']).read_bytes());watertext=(a.bundle/'source'/watercrop['inputs']['crop']['path']).read_text(encoding='cp1252');soiltext=(a.bundle/'source'/watercrop['inputs']['soil_controls']['path']).read_text(encoding='cp1252')
-  scalar_names=['IDSL','DLO','DLC','TSUMEA','TSUMAM','KDIF','EFF','CFRDM','RELMF','CVR','CVS','CVL','CVO','Q10','RMR','RML','RMS','TBASE','RMO','PERDL','RGRLAI'];v=[0. if n in('DLO','DLC')and scalar(crop,'IDSL')==0 else scalar(crop,n)for n in scalar_names];storage=scalar(crop,'SSPA')if re.search(r'(?mi)^\s*SSPA\s*=',crop)else 0.;assert storage==0 and not any(table(crop,'SSPATB')[1::2]);v +=[scalar(crop,'TDWI'),scalar(crop,'SPAN'),scalar(crop,'SSA'),storage,scalar(watertext,'SICCAPLAI'),scalar(crop,'KDIR'),scalar(crop,'KDIF'),scalar(soiltext,'LAT')]
+  # Independent source parser: execute literal authenticated TTUTIL RDDECD,
+  # whose decimal-place summation differs from Python nearest conversion by
+  # an ULP for several authentic words. No production Python parser is reused.
+  compiler=meta['build']['compile'][0]['command']['argv'][0];ttref='5b31ca689948cc5be3031ffbfa65a0e8104785c3';ttpath='reference/swap-4.3.1/source-archives/TTUTIL.ZIP';ttbody=subprocess.check_output(['git','cat-file','blob',ttref+':'+ttpath],cwd=R);tz=zipfile.ZipFile(io.BytesIO(ttbody));lex=tz.read('TTUTIL/rdlex.for').decode().replace('\r','');start=lex.index('      SUBROUTINE RDDECD (');stop=lex.index('      SUBROUTINE RDDECI (',start);rdd=lex[start:stop];(a.output/'literal_rddecd14.for').write_text(rdd)
+  for name in('rdrecinf.inc','rddecinf.inc'):(a.output/name).write_text(tz.read('TTUTIL/'+name).decode().replace('\r',''))
+  parser_driver='''      PROGRAM PARSER14
+      IMPLICIT NONE
+      INCLUDE 'rdrecinf.inc'
+      INCLUDE 'rddecinf.inc'
+      INTEGER U14,V14,I14,S14
+      CHARACTER*2048 PATH14
+      CALL GET_COMMAND_ARGUMENT(1,PATH14)
+      OPEN(NEWUNIT=U14,FILE=TRIM(PATH14),STATUS='OLD')
+      CALL GET_COMMAND_ARGUMENT(2,PATH14)
+      OPEN(NEWUNIT=V14,FILE=TRIM(PATH14),STATUS='NEW',
+     & ACCESS='STREAM',FORM='UNFORMATTED')
+      DO
+         READ(U14,'(A)',IOSTAT=S14)STBUF
+         IF(S14.NE.0)EXIT
+         STBLEN=LEN_TRIM(STBUF)
+         DO I14=1,STBLEN
+            ASCII(I14)=ICHAR(STBUF2(I14))
+         END DO
+         CALL RDDECD(1,STBLEN)
+         WRITE(V14)VFLOAT
+      END DO
+      CLOSE(U14)
+      CLOSE(V14)
+      END
+      SUBROUTINE FATALERR(A,B)
+      CHARACTER*(*) A,B
+      PRINT *,A,B
+      STOP 14
+      END
+      SUBROUTINE RDERR(I,A)
+      INTEGER I
+      CHARACTER*(*) A
+      PRINT *,I,A
+      STOP 14
+      END
+''';(a.output/'parser_driver14.for').write_text(parser_driver);words=sorted({word for text in(crop,watertext,soiltext)for line in text.splitlines()if not line.lstrip().startswith('*')for word in line.split('!',1)[0].replace('=',' ').split()if re.fullmatch(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][+-]?\d{1,2})?',word)});tokens=a.output/'original_numeric_words14.txt';tokens.write_text('\n'.join(word if any(c in word for c in'.eEdD')else word+'.0'for word in words)+'\n');parser=a.output/('parser14.exe'if os.name=='nt'else'parser14');run('compile-link-independent-TTUTIL',[compiler,'-'+opt,'-ffixed-line-length-none','-I'+str(a.output),a.output/'literal_rddecd14.for',a.output/'parser_driver14.for','-o',parser]);run('independent-TTUTIL-source-decoding',[parser,tokens,a.output/'decoded14.bin']);decoded=struct.unpack('<'+str(len(words))+'d',(a.output/'decoded14.bin').read_bytes());numbers=dict(zip(words,decoded));NUM=lambda word:numbers[word];j['independent_TTUTIL']=dict(retained_ref=ttref,path=ttpath,archive_sha256=H(ttbody),member='TTUTIL/rdlex.for',literal_routine_sha256=H(rdd.encode()),numeric_words=len(words),integer_boundary='Integer tokens rendered as exact integer.0 for the real decoder; original numeric value preserved.',scope='Original RDDECD independently compiled; no shared production Python number routine. Initial nearest-float source-packet mismatch retained, no tolerance widened.');save()
+  scalar_names=['IDSL','DLO','DLC','TSUMEA','TSUMAM','KDIF','EFF','CFRDM','RELMF','CVR','CVS','CVL','CVO','Q10','RMR','RML','RMS','TBASE','RMO','PERDL','RGRLAI'];v=[0. if n in('DLO','DLC')and scalar(crop,'IDSL')==0 else scalar(crop,n)for n in scalar_names];storage=scalar(crop,'SSPA')if re.search(r'(?mi)^\s*SSPA\s*=',crop)else 0.;assert storage==0 and(not re.search(r'(?mi)^\s*SSPATB\s*=',crop)or not any(table(crop,'SSPATB')[1::2]));v +=[scalar(crop,'TDWI'),scalar(crop,'SPAN'),scalar(crop,'SSA'),storage,scalar(watertext,'SICCAPLAI'),scalar(crop,'KDIR'),scalar(crop,'KDIF'),scalar(soiltext,'LAT')]
   parameter=struct.pack('<4q29d',51401,meta['project']['material_id'],1,12,*v)
   for name in['DTSMTB','AMAXTB','TMPFTB','TMNFTB','RFSETB','FRTB','FLTB','FSTB','FOTB','RDRRTB','RDRSTB','SLATB']:
    tab=table(crop,name);parameter+=struct.pack('<q',len(tab)//2)+struct.pack('<'+str(len(tab))+'d',*tab[::2],*tab[1::2])
@@ -70,7 +113,14 @@ def main():
    assert len(values)==len(expected)
    for left,right in zip(values,expected):check(left,right)
    for left,right in zip([*leaf,*sla,*age,*history],[*state['leaf_biomass'],*state['specific_leaf_area'],*state['leaf_age'],*state['minimum_temperature_history'][1:]]):check(left,right)
-  assert pos==len(raw);j.update(status='ACTUAL_FULL_CLASSIC_SOURCE_DONOR_ALL_OWNER_FIELDS_PASS'if not a.prefix_only else'ACTUAL_CLASSIC_SOURCE_DONOR_PREFIX_PASS',days=len(rows),owner_comparisons=comparisons,maximum_relative_source_error=maximum,unchanged_classic_source_tolerance=1e-10,accepted_water=accepted,full_source_parameter_packet_sha256=H(parameter),driver_sha256=H(driver.read_bytes()))
+  assert pos==len(raw)
+  # Genuine inverse control: perturb only first source Tmin, execute the same
+  # independent donor, and require the very same comparison gate to reject.
+  changed=list(inputs);fields=changed[1].split();fields[1]=str(float(fields[1])+.2);changed[1]=' '.join(fields);negative=a.output/'negative_weather14.txt';negative.write_text('\n'.join(changed)+'\n');run('negative-source-weather',[exe,parameters,negative,a.output/'negative_donor14.bin']);negative_raw=(a.output/'negative_donor14.bin').read_bytes();initial_n=struct.unpack_from('<q',raw,112)[0];first_offset=136+(3*initial_n+7)*8+24;reference=struct.unpack_from('<d',raw,first_offset)[0];altered=struct.unpack_from('<d',negative_raw,first_offset)[0];positive_maximum=maximum;positive_comparisons=comparisons;detected=False
+  try:check(altered,reference)
+  except AssertionError:detected=True
+  assert detected,'Independent donor source perturbation was not discriminated';maximum=positive_maximum;comparisons=positive_comparisons
+  j.update(status='ACTUAL_FULL_CLASSIC_SOURCE_DONOR_ALL_OWNER_FIELDS_PASS'if not a.prefix_only else'ACTUAL_CLASSIC_SOURCE_DONOR_PREFIX_PASS',days=len(rows),owner_comparisons=comparisons,maximum_relative_source_error=maximum,unchanged_classic_source_tolerance=1e-10,accepted_water=accepted,full_source_parameter_packet_sha256=H(parameter),driver_sha256=H(driver.read_bytes()),actual_negative_source_control=dict(first_Tmin_increment_c=.2,first_donor_DVS=reference,altered_donor_DVS=altered,same_owner_comparison_gate_refused=True,physical_trajectory_replayed=False))
  except Exception as e:j.update(status='ACTUAL_FAILURE_RETAINED',error=repr(e),traceback=traceback.format_exc());raise
  finally:save()
  print(j['status'])
