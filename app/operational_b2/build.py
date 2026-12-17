@@ -39,6 +39,7 @@ def main():
  owned.add('rwu_endpoint_refresh_patch.py')
  owned.update(['warm_double_sign_retry_patch.py','scalar_hint_budget_patch.py'])
  owned.update(['ground_mixed_liquid_seed_patch.py','pure_branch_energy_retry_patch.py','rwu_flow_precision_patch.py'])
+ owned.update(['corrector_budget_patch.py','mod_operational_b2_corrector_budget.f90','current_wet_supply_seed_patch.py'])
  owned.update(['exact_point_coordinate_patch.py','mod_operational_b2_zero_end_comparison.f90'])
  owned.update(['mod_operational_b2_capacity_event.f90','mod_operational_b2_daily_output.f90','native_daily_dispatch.f90'])
  owned.add('mod_operational_b2_step_output.f90')
@@ -84,6 +85,9 @@ def main():
   "        import hourtail_history_patch as hourtail\n"
   "        hourtail.patch_dispatch(root/'operational_sources/native_dispatch.f90',enabled=True)\n"
   "        hourtail.patch_timecontrol(root/'source/SWAP/timecontrol.f90')\n"
+  "        import corrector_budget_patch as corrector_budget\n"
+  "        corrector_budget.patch_dispatch(root/'operational_sources/native_dispatch.f90',enabled=True)\n"
+  "        corrector_budget.patch_timecontrol(root/'source/SWAP/timecontrol.f90',enabled=True)\n"
   "        import ground_pond_patch as ground_pond\n"
   "        ground_pond.patch_native(root/'source/SWAP')\n"
   "        import canopy_quadrature_patch\n"
@@ -182,6 +186,10 @@ def main():
   "        ground_liquid.patch_shared(shared)\n"
   "        ground_liquid.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        import exact_point_coordinate_patch;exact_point_coordinate_patch.patch_shared(shared)\n"
+  "        import current_wet_supply_seed_patch as wet_supply_seed\n"
+  "        wet_supply_seed.patch_shared(shared)\n"
+  "        wet_supply_seed.patch_ground(ground)\n"
+  "        wet_supply_seed.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        geometry_memo.patch_shared(shared)\n"
   "        geometry_memo.patch_boundary(root/'operational_sources/mod_operational_b2_boundary.f90')\n"
   "        out=root/'gnu';out.mkdir(exist_ok=True);src=out/'source';src.mkdir(exist_ok=True)")
