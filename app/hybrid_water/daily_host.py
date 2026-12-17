@@ -145,9 +145,12 @@ def verify_source(distribution):
 def build(reference, output, trace_richards=False, checkpoint_day=None, budget_retry=False, trace_day=15, shared_pond_transfer=False, refresh_macro_final=False, *, runtime_checkpoint=False, kernel_opt="O2", project=ANDELST, donor_opt="O2", source_only=False, hydraulic_interface=None, typed_reuse_record=None, private_state_policy=None):
     if private_state_policy is not None:
         from private_process_state10 import POLICY,require_project as require_private_project
-        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:
+        if private_state_policy not in (POLICY,'compact-module-state-v1') or project.macro or not runtime_checkpoint:
             raise ValueError('Private process policy requires explicit nonmacro native application')
         require_private_project(project)
+        if private_state_policy=='compact-module-state-v1':
+            from compact_module_state14 import require_project as require_compact_project
+            require_compact_project(project)
     if typed_reuse_record is not None and hydraulic_interface is None:raise ValueError('Typed reuse requires explicit typed interface selection')
     if hydraulic_interface is not None:
         from original_typed_build import require_project as require_typed_original_project
@@ -1058,6 +1061,9 @@ end module plant_interface""")
     if private_state_policy is not None:
         from private_process_state10 import apply_build as private_build,native_adapter
         private_process=private_build(output,donor_build/'swap-selected',patched)
+        if private_state_policy=='compact-module-state-v1':
+            from compact_module_state14 import apply_build as compact_build
+            private_process=compact_build(output,private_process)
         native_adapter(output)
     typed_original=None;typed_objects=[]
     if hydraulic_interface is not None:
@@ -1184,6 +1190,8 @@ end module plant_interface""")
     if private_process is not None:
         build_identity['private_process_state10']=dict(policy=private_state_policy,schema=private_process['schema'],
             generator_sha256=sha(APP/'private_process_state10.py'),inventory_sha256=sha(output/'PRIVATE_PROCESS_INVENTORY10.json'))
+        if private_state_policy=='compact-module-state-v1':
+            build_identity['private_process_state10']['compact_generator_sha256']=sha(APP/'compact_module_state14.py')
     if direct_kernel is not None:build_identity['direct_day_kernel']=direct_kernel
     from model7_capacity import metadata as model7_capacity_metadata
     model7_policy=model7_capacity_metadata(project)

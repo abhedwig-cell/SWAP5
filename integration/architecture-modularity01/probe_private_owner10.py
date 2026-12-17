@@ -18,13 +18,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('bundle','provider','case','output'):p.add_argument('--'+n,required=True,type=Path)
     p.add_argument('--day',type=int,default=150)
+    p.add_argument('--compact',action='store_true',help='Use compact thermal owner; manufacture only heaps still owned by persistent codecs')
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     from daily_coupling import validate_bundle
     from experimental_project import load
     from private_process_state10 import POLICY,module_region
     meta,_=validate_bundle(a.bundle,a.provider,load(a.case,original_output=True));identity=meta['identity']
-    assert identity['private_process_state10']['policy']==POLICY
+    assert identity['private_process_state10']['policy']==('compact-module-state-v1' if a.compact else POLICY)
     assert H(shutil.which('gfortran'))==identity['compiler_sha256']
     flags=identity['donor_flags'];report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
         BUILD_sha256=H(a.bundle/'BUILD.json'),original_owner_objects={p.name:H(p) for p in a.bundle.glob('*.o')},
@@ -32,13 +33,19 @@ def main():
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     def compile(label,argv):
         row=dict(label=label,argv=list(map(str,argv)));report['events'].append(row);save()
-        q=subprocess.run(argv,cwd=out,capture_output=True,timeout=60)
+        tick=time.monotonic()
+        q=subprocess.run(argv,cwd=out,capture_output=True,timeout=20 if a.compact else 60)
         (out/(label+'.stdout')).write_bytes(q.stdout);(out/(label+'.stderr')).write_bytes(q.stderr)
-        row['returncode']=q.returncode;save()
+        row['returncode']=q.returncode;row['seconds']=time.monotonic()-tick;save()
+        if a.compact:assert row['seconds']<=20
         if q.returncode:raise RuntimeError((label,q.stderr.decode(errors='replace')[-2500:]))
     save()
     try:
         includes=['-I'+str(out),'-I'+str(a.bundle),'-I'+str(a.provider/'build/swap-obj'),'-I'+str(a.provider/'build/ttutil-obj')]
+        if a.compact:
+            for directory in(a.provider/'build/ttutil-obj',a.provider/'build/swap-obj',a.bundle):
+                for module in directory.glob('*.mod'):shutil.copyfile(module,out/module.name)
+            includes=['-I'+str(out),'-J'+str(out)]
         common=['gfortran',*flags,'-fcheck=all',*includes]
         # Manufactured storage control ONLY: expose a diagnostic heap mutator
         # within each owner. Original procedures and production codecs remain
@@ -51,6 +58,9 @@ def main():
         heap_objects={};imports=[];calls=[];heap_count=0
         for owner in inventory['owners']:
             fields=[f for f in owner['fields'] if f['allocatable']]
+            if a.compact:
+                scratch=set(owner.get('compact_roles',{}).get('worker_workspace',[]))
+                fields=[f for f in fields if f['name']not in scratch]
             if not fields:continue
             module=owner['module'];filename=filenames[module];name='hps_heap_'+module.lower()
             source=(a.bundle/(filename+'.f90')).read_text(encoding='cp1252')

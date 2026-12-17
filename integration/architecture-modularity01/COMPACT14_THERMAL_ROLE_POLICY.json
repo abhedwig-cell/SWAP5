@@ -1,0 +1,71 @@
+{
+  "status": "SOURCE_DEPENDENCY_CANDIDATE_NOT_QUALIFICATION",
+  "roles": {
+    "physical": [
+      "tsoil"
+    ],
+    "process_memory": [
+      "heacap",
+      "heacon",
+      "ipos_qtop",
+      "ipos_tetop",
+      "ipos_tebot"
+    ],
+    "diagnostics": [
+      "tetop",
+      "tebot"
+    ],
+    "worker_workspace": [
+      "GAir",
+      "GAirdry",
+      "hps_devries_fair",
+      "hps_temperature_numeric_tsoiltb",
+      "hps_temperature_numeric_tmpold",
+      "hps_temperature_numeric_thoma",
+      "hps_temperature_numeric_thomb",
+      "hps_temperature_numeric_thomc",
+      "hps_temperature_numeric_thomf",
+      "hps_temperature_numeric_thomx",
+      "hps_temperature_numeric_theave",
+      "hps_temperature_numeric_heacnd"
+    ],
+    "immutable_parameters": [
+      "ntembottab",
+      "ntemtoptab",
+      "ntgtoptab",
+      "swbotbhea",
+      "swtopbhea",
+      "nheat",
+      "tembottab",
+      "temtoptab",
+      "tgtoptab",
+      "fclay",
+      "forg",
+      "fquartz",
+      "fkk_QCO_dry",
+      "fk_QCO_dry",
+      "fkk_QCO_wet",
+      "fk_QCO_wet",
+      "hps_temperature_analytic_halfpi",
+      "hps_temperature_analytic_omega",
+      "hps_temperature_analytic_ddamp",
+      "hps_temperature_analytic_tampli",
+      "hps_temperature_analytic_timref",
+      "hps_temperature_analytic_tmean"
+    ],
+    "parameter_table_projection": {
+      "tembottab": "ntembottab",
+      "temtoptab": "ntemtoptab",
+      "tgtoptab": "ntgtoptab"
+    },
+    "context_dependencies": [
+      "legacy SWCALT mode",
+      "node depths/thicknesses/distances",
+      "saturated water content",
+      "node-to-layer mapping"
+    ],
+    "schema_revision": 2,
+    "other_owners": "Full conservative reference image retained; no minimality claim"
+  },
+  "context_gap": "Actual v2 probe accepted changed dz(1); v3 rejects mismatched borrowed immutable geometry, theta_sat, layer mapping and solution mode before touching any module state. Numeric scratch allocation is reconstructed per worker."
+}

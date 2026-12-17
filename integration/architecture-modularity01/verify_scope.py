@@ -150,6 +150,38 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    compact_workflow='.github/workflows/architecture-compact-state14.yml'
+    compact_ci=tree('c9bcbd5fdc5270f365172f3433074262beb06069')
+    assert now.get(compact_workflow)==compact_ci[compact_workflow]==entry(read(compact_workflow)), 'Changed compact qualification workflow'
+    now=dict(now);del now[compact_workflow]
+    # Exact optional compact state seam. Recover the accepted canonical bytes
+    # before the unchanged thirteen-unit owner chain; never waive a prefix.
+    inverse14=json.loads(read(PREFIX+'COMPACT_RUNTIME_INVERSE14.json'))
+    assert inverse14['base']=='2dfc7795026ed71a220659a8d79c18513eedaf1d'
+    assert inverse14['implementation']=='5b1c7ee41c94a601e97e7241475bf73557e6050c'
+    assert set(inverse14['files'])=={'.github/workflows/mc-sol01-column-input.yml','.github/workflows/mc-sol01-swp-reader.yml','.github/workflows/architecture-crop-heat-seasons11.yml','app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py'}
+    assert set(inverse14['new_files'])=={'app/hybrid_water/compact_module_state14.py',PREFIX+'compact_rss14.c',PREFIX+'mc_successor14.py'}
+    compact14=tree(inverse14['implementation']);parent14=tree(inverse14['base'])
+    now=dict(now);restored14={}
+    for path,sha in inverse14['new_files'].items():
+        body=read(path)
+        assert now.get(path)==compact14[path]==entry(body),('Changed compact state implementation',path)
+        assert hashlib.sha256(body).hexdigest()==sha
+        del now[path]
+    for path,proof in inverse14['files'].items():
+        body=read(path)
+        assert now.get(path)==compact14[path]==entry(body),('Changed compact optional seam',path)
+        assert hashlib.sha256(body).hexdigest()==proof['new_sha256']
+        lines=body.decode().splitlines(keepends=True)
+        for edit in reversed(proof['inverse_splices']):
+            assert ''.join(lines[edit['new_start']:edit['new_end']])==edit['new']
+            lines[edit['new_start']:edit['new_end']]=edit['old'].splitlines(keepends=True)
+        restored14[path]=''.join(lines).encode()
+        assert entry(restored14[path])==parent14[path]
+        assert hashlib.sha256(restored14[path]).hexdigest()==proof['old_sha256']
+        now[path]=entry(restored14[path])
+    original_read14=read
+    read=lambda p:restored14[p] if p in restored14 else original_read14(p)
     # Optional normalized seasonal adapter: exact current bytes, exact old
     # source reconstruction, then the existing closed owner chain unchanged.
     normalized13=tree(NORMALIZED13_IMPLEMENTATION)

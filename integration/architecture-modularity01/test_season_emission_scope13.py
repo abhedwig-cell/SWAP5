@@ -9,11 +9,11 @@ class EmissionScope13(unittest.TestCase):
     def test_exact_current_successor(self):
         changed=subprocess.check_output(['git','diff','--name-only',emission.BASE,'HEAD','--','app/','src/','tools/solute/run_water.py'],cwd=emission.R,text=True).splitlines()
         proof=emission.require_emission_scope(changed)
-        self.assertEqual(proof['role'],'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR')
+        self.assertEqual(proof['role'],'EXACT_COMPACT14_INVERSE_GUARDED_SUCCESSOR')
         self.assertTrue(proof['literal_emitted_source_object_flag_module_library_checks_unchanged'])
 
     def test_extra_missing_and_duplicate_paths_refused(self):
-        paths=sorted({emission.OWNER}|emission.NORMALIZED13_PRODUCTION)
+        paths=sorted({emission.OWNER}|emission.NORMALIZED13_PRODUCTION|emission.COMPACT14_PRODUCTION)
         for bad in [sorted(paths+['src/solver/unknown.f90']),paths[:-1],sorted(paths+[paths[0]])]:
             with self.assertRaises(AssertionError):emission.require_emission_scope(bad)
 

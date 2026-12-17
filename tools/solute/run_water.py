@@ -216,7 +216,7 @@ def main():
                         help='Explicit shared Task2 interface for the bounded original-project receipt profile')
     parser.add_argument('--reuse-record',type=Path,
                         help='Verified typed module build record; requires an explicit typed interface build')
-    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),
+    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1','compact-module-state-v1'),
                         help='Explicit original crop/root/heat owner rollback and native state policy')
     parser.add_argument('--experimental-solute-step-policy',choices=host_module.SOLUTE_STEP_POLICIES,
                         help='Explicit experimental chemical execution policy; no automatic fallback')
