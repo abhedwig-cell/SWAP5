@@ -35,7 +35,6 @@ Each claim classifies what the manuscript is allowed to assert before submission
 | ST-C26 | current status | Reference Richards, committed-boundary restart and serialized real-physics MultiSWAP are qualified current production capabilities | current canonical PPA/capability authority | P1/P2 only if expanded into evidence/results | GREEN as status fact |
 | ST-C27 | current status | A bounded live SWAP5-MODFLOW 6 production-oriented coupling chain is qualified, while actual iMOD Coupler product-driver integration remains separate | post-Status-A groundwater authority / PPA audit | PUB-GC | GREEN/AMBER: status only, no coupling science |
 | ST-C28 | current status | Several advanced legacy process/input families are not yet broad normal SWAP5 production routes | current canonical PPA audit | TRACE / future migration lines | GREEN as scope limitation |
-
 | ST-C29 | Waarom een opvolger van MetaSWAP? | MetaSWAP gebruikt een vereenvoudigde beschrijving van de bodemwaterhuishouding en een database van SWAP-berekeningen voor grootschalige toepassingen | publicly available MetaSWAP V9 theory and model implementation (Van Walsum et al., 2026), Deltares publication page, 18 December 2026 | none; no new SWAP5 performance/comparison | GREEN |
 
 ## Prohibited claim forms before international publication
