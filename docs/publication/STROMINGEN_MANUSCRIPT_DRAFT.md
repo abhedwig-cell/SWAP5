@@ -2,162 +2,110 @@
 
 ## Werkstatus
 
-Interne werkversie, op 16 oktober 2026 gereconcilieerd met canonical `a86da5b6931b15ef8a5432fd03adc30a72491b65` en de publicatie-firewall. Opname in de repository is geen indiening of goedkeuring door coauteurs. Niet voor indiening.
+Interne redactionele werkversie van 18 december 2026, gebaseerd op de op 16 oktober gereconcilieerde tekst (canonical `a86da5b6931b15ef8a5432fd03adc30a72491b65`). De redactie volgt de publicatieafbakening voor Stromingen. Niet voor indiening. De canonieke status van 16 december (`2dfc7795026ed71a220659a8d79c18513eedaf1d`) is geraadpleegd om veroudering te signaleren; kader 1 blijft een expliciet gedateerde, historische momentopname en is geen actuele modelstatus.
 
-**Voorlopige penvoerder:** Ab Veldhuizen. **Coauteurs:** vast te stellen op basis van inhoudelijke bijdrage en goedkeuring van de uiteindelijke scope. De hieronder genoemde publieke NHI- en NHV-bronnen zijn opnieuw gelezen op 16 oktober 2026. De projectterminologie en capabilitystatus moeten vlak voor indiening opnieuw worden gecontroleerd.
+**Voorlopige penvoerder:** Ab Veldhuizen. **Coauteurs:** vast te stellen op basis van inhoudelijke bijdrage en goedkeuring van de uiteindelijke scope. De openbare bronnen [1] tot en met [4], [6] en [8] zijn op 18 december opnieuw geraadpleegd. Voor de MultiSWAP-terminologie is aanvullend de publieke webinar-aankondiging [5] geraadpleegd. De projectterminologie, kwalificaties en bronactualiteit moeten vóór indiening opnieuw worden gecontroleerd.
 
-# SWAP in een veranderend hydrologisch instrumentarium
+# Van MetaSWAP naar MultiSWAP
 
-## Modernisering van de onverzadigde zone naast MODFLOW 6 en Ribasim
+## De modernisering van SWAP naast MODFLOW 6 en Ribasim
 
-## Waarom het instrumentarium verandert
+Een verandering van de grondwaterstand kan gevolgen hebben voor het bodemvocht en de gewasverdamping. Omgekeerd bepaalt de waterhuishouding van de onverzadigde zone mede hoeveel water het grondwater bereikt. Ook het oppervlaktewatersysteem speelt daarin een rol. Wie de waterhuishouding van een gebied wil berekenen, heeft daarom niet alleen een beschrijving van elk afzonderlijk deel van het watersysteem nodig, maar ook van hun onderlinge wisselwerking.
 
-Een regionaal hydrologisch model is steeds minder één programma dat van invoer naar uitvoer rekent. Neerslag en verdamping werken door in bodemvocht en gewasverdamping, de onverzadigde zone wisselt water uit met het grondwater, en grondwater staat weer in verbinding met oppervlaktewater en waterverdeling. Wie het watersysteem als geheel wil beschrijven, moet daarom steeds vaker verschillende gespecialiseerde modellen tijdens dezelfde berekening laten samenwerken.
+In Nederland zijn voor die deelsystemen verschillende modelcodes ontwikkeld. Voor de onverzadigde zone komt met MultiSWAP een opvolger van MetaSWAP in beeld, gebaseerd op SWAP [4,5]. Tegelijkertijd vinden ontwikkelingen plaats rond MODFLOW 6 en Ribasim. Dit artikel plaatst de modernisering van de SWAP-modelbasis (SWAP5) in die context. Wat verandert er aan de manier waarop de onverzadigde zone in regionale en landelijke modellen kan worden opgenomen? En wat vraagt dat van de modelbouwer?
 
-Die modellen zijn historisch niet als één systeem ontstaan. Voor de onverzadigde zone, het grondwater en het oppervlaktewater zijn afzonderlijke modelcodes ontwikkeld, met ieder hun eigen numerieke aanpak, ruimtelijke schematisatie en toepassingsgeschiedenis. Dat heeft veel hydrologische kennis en bruikbare software opgeleverd. Tegelijk verschuift een deel van de modelvraag naar de grenzen tussen die onderdelen: welke informatie wisselen ze uit, op welke schaal gebeurt dat en hoe weet je dat de combinatie nog de hydrologie beschrijft die je denkt te berekenen?
+## Een instrumentarium in ontwikkeling
 
-Juist daar verandert het Nederlandse hydrologische instrumentarium op dit moment zichtbaar. Binnen het NHI zijn eind 2025 stabiele releases opgeleverd van iMOD Python voor de opbouw van MODFLOW 6-modellen en van de iMOD Coupler voor de koppeling tussen MODFLOW 6 en MetaSWAP. Ook voor Ribasim kwam een stabiele release beschikbaar. Het NHI positioneert Ribasim als basis voor de verdere vervanging van oudere oppervlaktewatermodules als MOZART, DM en SIMRES. Regionale waterbeheerders passen Ribasim inmiddels ook samen met MODFLOW 6 toe [1].
+De modellen voor onverzadigde en verzadigde grondwaterstroming en het oppervlaktewater hebben ieder hun eigen numerieke aanpak, ruimtelijke schematisatie en toepassingsgeschiedenis. Figuur 1 laat zien op welke delen van het watersysteem de modelcodes zich richten.
 
-Het beeld dat daarbij ontstaat is niet dat één nieuw model alle hydrologie overneemt. Eerder worden gespecialiseerde modelcomponenten duidelijker afgebakend en vervolgens expliciet met elkaar verbonden. MODFLOW 6 beschrijft het grondwater. Ribasim richt zich op waterbalans, netwerk en waterverdeling in het oppervlaktewatersysteem [2]. Voor de onverzadigde zone bestaat in Nederland een lange traditie rond SWAP en MetaSWAP. Ook daar vindt nu een overgang plaats.
+Binnen het Nederlands Hydrologisch Instrumentarium (NHI) zijn eind 2025 stabiele versies beschikbaar gekomen van iMOD Python, voor de opbouw van MODFLOW 6-modellen, en van de iMOD Coupler, voor de koppeling met MetaSWAP [1]. De overstap naar MODFLOW 6 in regionale toepassingen is daarmee een aandachtspunt geworden. Ook van Ribasim verscheen eind 2025 een stabiele versie. Die biedt volgens het NHI een basis voor het vervangen van MOZART, DM en SIMRES. Regionale waterbeheerders gebruiken Ribasim al samen met MODFLOW 6; de landelijke schematisatie moet nog worden aangescherpt [1].
 
-Dit artikel beschrijft die ontwikkeling vanuit SWAP, niet om nieuwe onderzoeksresultaten vooruit te lopen, maar om te laten zien waarom de SWAP-modelbasis wordt gemoderniseerd, hoe dat past bij MODFLOW 6 en Ribasim en welke nieuwe eisen ontstaan wanneer afzonderlijke hydrologische modellen onderdelen worden van één gekoppeld instrumentarium.
+MODFLOW 6 beschrijft de stroming in het grondwater; Ribasim berekent de waterbalans en waterverdeling in een netwerk van oppervlaktewateren [2]. De verschillende ontwikkelingen wijzen in de richting van een instrumentarium waarin gespecialiseerde modellen een deel van het watersysteem beschrijven en gegevens met elkaar uitwisselen. Dit zegt nog niets over de geschiktheid van iedere afzonderlijke combinatie.
 
 ![Figuur 1. Eén watersysteem, verschillende modeldomeinen.](figures/stromingen/FIG1_HYDROLOGICAL_DOMAINS.svg)
 
-*Figuur 1. De hydrologische domeinen die in een gekoppeld instrumentarium samenkomen. SWAP/SWAP5 beschrijft de onverzadigde zone en vegetatiewaterhuishouding, MODFLOW 6 het grondwater en Ribasim het oppervlaktewatersysteem en de waterverdeling. De figuur is conceptueel; de feitelijke koppeling en ruimtelijke discretisatie verschillen per toepassing.*
+*Figuur 1. De hydrologische domeinen in een gekoppeld instrumentarium. SWAP/SWAP5 beschrijft de onverzadigde zone en de waterhuishouding van de vegetatie, MODFLOW 6 het grondwater en Ribasim het oppervlaktewatersysteem en de waterverdeling. De figuur is conceptueel; de schematisatie en feitelijke koppeling verschillen per toepassing.*
 
-## Vijftig jaar SWAP, maar een andere modelomgeving
+## Waarom een opvolger van MetaSWAP?
 
-SWAP kent een lange ontwikkeling. De oorsprong van Soil Water Atmosphere Plant ligt in onderzoek uit de jaren zeventig. In 2024 werd het vijftigjarig bestaan van het model gevierd. In Stromingen is daar in 2025 uitgebreid op teruggeblikt [3]. In die halve eeuw ontwikkelde SWAP zich tot een procesgebaseerd model voor verticale waterbeweging in de onverzadigde zone, in samenhang met onder meer verdamping, gewasontwikkeling, wortelwateropname, drainage en interactie met grondwater.
+In 2024 bestond SWAP vijftig jaar. In Stromingen is daar in 2025 uitgebreid op teruggeblikt [3]. In die halve eeuw ontwikkelde SWAP (Soil Water Atmosphere Plant) zich tot een procesgebaseerd model voor de verticale waterbeweging in de bodem, in samenhang met verdamping, gewasontwikkeling, wortelwateropname, drainage en interactie met het grondwater.
 
-Die lange geschiedenis is een kracht. Veel processen zijn in de loop van tientallen jaren ontwikkeld, beschreven, getest en in uiteenlopende toepassingen gebruikt. Maar de omgeving waarin hydrologische modellen moeten functioneren is in dezelfde periode sterk veranderd.
+Bij de toepassing van deze kennis in gebiedsmodellen ontstond behoefte aan een snellere beschrijving van de onverzadigde zone. MetaSWAP maakt daarvoor gebruik van een vereenvoudigde beschrijving van de bodemwaterhuishouding en een database met SWAP-berekeningen. Het is ontwikkeld voor grootschalige toepassingen, waarin veel bodemprofielen worden doorgerekend [8].
 
-Een model was lange tijd vooral een zelfstandig programma: invoer gereedmaken, berekening starten en uitvoer analyseren. Voor veel huidige toepassingen is dat niet meer genoeg. Een model moet onderdeel kunnen worden van een grotere modelketen. Berekeningen moeten reproduceerbaar zijn. Onderdelen moeten afzonderlijk getest kunnen worden. Een simulatie moet kunnen worden hervat. En wanneer twee modellen tijdens dezelfde simulatie informatie uitwisselen, moet duidelijk zijn welke grootheden worden uitgewisseld en welke versie en configuratie van de componenten daarbij zijn gebruikt.
+Het NHI maakte in 2025 bekend dat WENR en Deltares aan een opvolger voor MetaSWAP werken. SWAP vormt de basis. De nieuwe opzet moet ruimte bieden om, afhankelijk van de toepassing, meer procesdetail te behouden of een snellere rekenroute te gebruiken [4]. In de publieke communicatie over een NHI-webinar in april 2026 wordt MultiSWAP als opvolger van MetaSWAP aangeduid [5]. MetaSWAP zelf blijft tijdens de overgang relevant, zoals ook blijkt uit de combinatie met MODFLOW 6 waarvoor eind 2025 een stabiele koppeling beschikbaar kwam [1].
 
-Dat is de achtergrond van SWAP5. Het gaat niet in de eerste plaats om het toevoegen van één nieuw hydrologisch proces. De bestaande procesmatige modelbasis wordt zo georganiseerd dat de wetenschappelijke rekenkern minder afhankelijk is van de historische manier waarop invoer, uitvoering en uitvoer in één programma zijn samengebracht.
+Daarmee zijn drie namen in omloop. SWAP is het model met de lange wetenschappelijke geschiedenis; SWAP5 duidt in dit artikel op de modernisering van de SWAP-modelbasis. MultiSWAP is de naam die het NHI voor de ontwikkeling van de opvolger van MetaSWAP gebruikt. De ontwikkelingen zijn met elkaar verbonden, maar de exacte productinbedding en beschikbare functionaliteit zijn niet zonder meer uit die namen af te leiden.
 
-Dat klinkt softwarematig, maar het hydrologische belang wordt zichtbaar zodra SWAP onderdeel wordt van een gekoppelde berekening. Dan moet een grondwatermodel een bodemkolom kunnen beïnvloeden zonder de interne opbouw van SWAP te hoeven kennen. Omgekeerd moet de reactie van de onverzadigde zone op een eenduidige manier beschikbaar kunnen komen voor de andere componenten. Hetzelfde geldt voor herstart, reproduceerbaarheid en diagnose van een berekening.
+## Van zelfstandig modelprogramma naar modelcomponent
+
+Een traditionele SWAP-berekening is in beginsel overzichtelijk. Voor een locatie worden de meteorologische gegevens, de eigenschappen van bodem en gewas en de onderrandvoorwaarden vastgelegd. SWAP voert de simulatie uit en de resultaten kunnen worden geanalyseerd. De uitvoering ligt binnen één modelprogramma.
+
+In een gekoppelde berekening kan de onderrandvoorwaarde van het bodemprofiel mede worden bepaald door een grondwatermodel dat tijdens dezelfde simulatie rekent. Dat model moet op zijn beurt informatie krijgen over de wateruitwisseling met de onverzadigde zone. De twee componenten moeten deze hydrologische wisselwerking kunnen beschrijven zonder elkaars interne softwareopbouw te hoeven kennen.
+
+SWAP5 wordt daarom zo opgebouwd dat de wetenschappelijke rekenkern duidelijker te onderscheiden is van de verwerking van gegevens, de uitvoering van het model en de koppeling met andere modellen. Figuur 2 schetst die verandering. De afzonderlijke onderdelen kunnen dan gerichter worden aangestuurd en getoetst, terwijl het model ook zelfstandig bruikbaar moet blijven. Het doel is de bestaande proceskennis in verschillende modelomgevingen inzetbaar te maken.
 
 ![Figuur 2. Van zelfstandig modelprogramma naar modulaire modelomgeving.](figures/stromingen/FIG2_STANDALONE_TO_MODULAR.svg)
 
-*Figuur 2. Schematische verschuiving van een zelfstandige modeluitvoering naar een modulaire modelomgeving. De modernisering maakt de SWAP-modelbasis beter afzonderlijk aanstuurbaar en koppelbaar, zonder dat deze figuur een specifieke productiearchitectuur voorschrijft.*
+*Figuur 2. Schematische overgang van een zelfstandige modeluitvoering naar een omgeving met afzonderlijke onderdelen voor berekening, gegevensafhandeling en koppeling. De figuur schrijft geen specifieke productiearchitectuur voor.*
 
-De Nederlandse ontwikkeling rond de opvolging van MetaSWAP past in die bredere verandering. Het NHI meldde in 2025 dat WENR en Deltares werken aan een nieuwe onverzadigde-zonemodule op basis van SWAP, waarbij zowel procesdetail als rekentijd voor grootschalige toepassingen een rol spelen [4]. In 2026 wordt MultiSWAP in de publieke NHI-communicatie expliciet aangeduid als opvolger van MetaSWAP [5]. Tegelijk blijft MetaSWAP onderdeel van bestaande en actuele gekoppelde toepassingen. De overgang is dus geen simpele naamswijziging en SWAP5, MultiSWAP en MetaSWAP zijn niet zonder nadere context als synoniemen te gebruiken.
-
-## Van modelprogramma naar modelcomponent
-
-De belangrijkste verandering is misschien het best te begrijpen door niet naar de code te kijken, maar naar de rol die SWAP in een berekening kan krijgen.
-
-In een zelfstandige SWAP-berekening ligt de gehele uitvoering binnen één modelprogramma. Atmosferische randvoorwaarden, bodem- en gewaseigenschappen en onderrandvoorwaarden worden ingevoerd, het model doorloopt de simulatie en de resultaten worden vervolgens uitgelezen. In een gekoppelde toepassing kan een deel van die omgeving tijdens de berekening zelf veranderen. Een grondwatercomponent kan bijvoorbeeld informatie leveren over de toestand aan de onderzijde van het bodemprofiel, waarna de onverzadigde-zonecomponent daarop reageert en relevante waterfluxen teruggeeft.
-
-Hydrologisch is die wisselwerking vanzelfsprekend. Een veranderende grondwaterstand beïnvloedt de vochttoestand en de verticale fluxen in het bodemprofiel. Omgekeerd beïnvloeden infiltratie, verdamping, drainage en bodemwaterstroming de hoeveelheid water die het grondwatersysteem bereikt of verlaat. De moeilijkheid zit er niet in dat deze relaties bestaan, maar in het zorgvuldig representeren ervan wanneer twee zelfstandig rekenende modelcomponenten informatie moeten uitwisselen.
-
-SWAP5 wordt daarom zo opgebouwd dat de wetenschappelijke rekenkern, gegevensafhandeling, modeluitvoering en koppeling duidelijker van elkaar zijn te onderscheiden. De precieze numerieke en wetenschappelijke uitwerking van de koppeling valt buiten dit overzicht. Voor de gebruiker is vooral van belang dat de SWAP-modelbasis niet meer uitsluitend verbonden hoeft te zijn aan één vaste uitvoeringsvorm.
-
-Dat sluit aan bij MODFLOW 6. Binnen het huidige NHI-traject wordt MODFLOW 6 steeds nadrukkelijker de grondwaterrekenkern en ondersteunt iMOD Python de opbouw van die modellen. De iMOD Coupler maakt koppeling met andere modelcodes mogelijk [1,6]. Ribasim vult weer een ander deel van het systeem in en beschrijft oppervlaktewater, berging en waterverdeling in een netwerk [2].
+Die opzet sluit aan bij de ontwikkeling rond MODFLOW 6. iMOD Python ondersteunt de voorbereiding van grondwatermodellen; de iMOD Coupler voorziet in de uitwisseling met andere modellen [1,6]. Ribasim heeft een eigen rol bij de berekening van oppervlaktewater en waterverdeling. Figuur 3 plaatst deze modelnamen in de context van de huidige overgang. Het schema maakt geen aanspraak op een formeel vastgestelde NHI-architectuur.
 
 ![Figuur 3. Terminologie tijdens de overgang.](figures/stromingen/FIG3_TERMINOLOGY_TRANSITION.svg)
 
-*Figuur 3. Context van enkele modelnamen tijdens de huidige overgang. MetaSWAP blijft onderdeel van bestaande gekoppelde toepassingen, terwijl MultiSWAP publiek als opvolger wordt ontwikkeld. SWAP5 verwijst in dit artikel naar de modernisering van de SWAP-modelbasis. De precieze product- en projectinbedding moet bij publicatie worden afgestemd op de dan actuele officiële projectdocumentatie.*
+*Figuur 3. Positie van de modelnamen tijdens de overgang. MetaSWAP blijft onderdeel van bestaande toepassingen; MultiSWAP wordt publiek als opvolger gepositioneerd. SWAP5 verwijst hier naar de modernisering van de SWAP-modelbasis. De precieze product- en projectinbedding moet bij publicatie worden afgestemd op actuele officiële documentatie.*
 
-Samen vormen deze ontwikkelingen de bouwstenen voor een instrumentarium waarin verschillende delen van het watersysteem met gespecialiseerde componenten kunnen worden beschreven. Dat betekent niet dat iedere denkbare combinatie al productierijp is. De technische mogelijkheid om componenten met elkaar te verbinden is slechts het begin. De hydrologische betekenis van die verbinding moet voor de betreffende toepassing ook voldoende zijn onderbouwd.
+## Verschillende modellen, één waterhuishouding
 
-## Koppelen is meer dan pijlen tussen modellen
+Het verbinden van modelcomponenten roept hydrologische vragen op die een technisch werkende koppeling op zichzelf niet beantwoordt. Een eerste vraag is wat de uitgewisselde informatie voor ieder model betekent. In het voorbeeld van de bodemkolom moet het onverzadigde-zonemodel kunnen reageren op de door het grondwatermodel geleverde informatie; de resulterende wateruitwisseling moet ook hydrologisch passend in de grondwaterberekening worden verwerkt. Hetzelfde geldt voor de uitwisseling met oppervlaktewater.
 
-Een architectuurschema met drie blokken en enkele pijlen is snel getekend. In de praktijk zijn die pijlen precies de plekken waar nieuwe modelvragen ontstaan.
+Daarbij speelt de schaal van de beschrijving een rol. Een SWAP-profiel beschrijft verticale processen voor een locatie of een representatieve landeenheid. MODFLOW 6 beschrijft het grondwatersysteem in ruimtelijke elementen. Bij Ribasim vormt een netwerk het uitgangspunt. De schematisaties hoeven niet dezelfde ruimtelijke resolutie te hebben, zolang de gekozen modelopzet past bij de toepassing.
 
-De eerste vraag is welke informatie tussen componenten wordt uitgewisseld. Een grondwatermodel en een onverzadigde-zonemodel beschrijven niet noodzakelijk dezelfde toestandsvariabelen, tijdstappen of ruimtelijke eenheden. Hetzelfde geldt voor een oppervlaktewatermodel. Een koppeling moet daarom niet alleen technisch gegevens kunnen overdragen, maar ook duidelijk maken wat die gegevens hydrologisch betekenen.
+Ook in de tijd kunnen verschillen optreden. De veranderingen in bodemvocht tijdens een regenbui, veranderingen in het grondwater en ingrepen in het oppervlaktewaterbeheer hoeven niet op dezelfde tijdschaal te verlopen. De keuze van de tijdstappen en de wijze waarop de modellen tussentijds informatie uitwisselen, zijn daardoor onderdeel van de hydrologische schematisatie.
 
-Een tweede vraag is schaal. Een SWAP-profiel beschrijft verticale processen voor een locatie of representatieve landeenheid. Een grondwatermodel verdeelt het gebied in ruimtelijke elementen. Ribasim gebruikt een netwerkrepresentatie voor het oppervlaktewatersysteem. Die drie beschrijvingen hoeven niet op dezelfde schaal te werken. Dat hoeft op zichzelf geen probleem te zijn, maar de gekozen schematisatie moet passen bij het doel van de toepassing.
+Het is dus van belang twee vragen uit elkaar te houden. Kunnen de componenten samen een berekening uitvoeren? En is de resulterende beschrijving van het watersysteem voldoende onderbouwd voor het beoogde gebruik? Een positief antwoord op de eerste vraag volstaat niet voor de tweede. De ruimtelijke schaal, de processen die voor de onderzoeksvraag bepalend zijn en de beschikbare gegevens spelen alle een rol in de beoordeling.
 
-Een derde vraag is tijd. Snelle veranderingen aan het maaiveld, tragere veranderingen in het grondwater en operationele veranderingen in het oppervlaktewatersysteem hoeven niet op dezelfde karakteristieke tijdschaal te verlopen. Een modulair instrumentarium maakt het mogelijk deze verschillen expliciet te behandelen, maar neemt de hydrologische vraag naar een passende koppelingsstrategie niet weg.
+## Van werkende software naar gekwalificeerd gebruik
 
-Daarom is het nuttig onderscheid te maken tussen koppelbaarheid en geldigheid. Koppelbaarheid betekent dat softwarecomponenten informatie kunnen uitwisselen en gezamenlijk een berekening kunnen uitvoeren. Geldigheid gaat over de vraag of de gekozen representatie voor de beoogde toepassing voldoende is onderbouwd. De eerste is een voorwaarde voor de tweede, maar geen bewijs ervan.
+Voor een onderzoeker of waterbeheerder is het relevant te weten welke functionaliteit een model betrouwbaar kan bieden. Een nieuwe rekenroute kan technisch functioneren voordat voldoende is aangetoond voor welke toepassingen die route geschikt is. Binnen de ontwikkeling van SWAP5 wordt daarom onderscheid gemaakt tussen implementatie en kwalificatie.
 
-Voor NHI-achtige toepassingen is dat onderscheid relevant. Een flexibel instrumentarium kan verschillende modelopzetten mogelijk maken. Welke opzet passend is, hangt vervolgens af van de onderzoeksvraag, het schaalniveau, beschikbare gegevens, gewenste rekentijd en de processen die voor de toepassing bepalend zijn.
-
-## Implementeren is nog niet kwalificeren
-
-Bij softwareontwikkeling is het verleidelijk om voortgang af te meten aan wat al in de code aanwezig is. Voor een wetenschappelijk model is dat een te eenvoudige maat.
-
-Een nieuwe modelroute kan technisch uitvoerbaar zijn terwijl nog niet voldoende is aangetoond dat zij geschikt is voor de toepassing waarvoor zij bedoeld is. Daarom wordt in de SWAP5-ontwikkeling bewust onderscheid gemaakt tussen implementatie en kwalificatie.
-
-Die kwalificatie kan verschillende vormen aannemen. Geautomatiseerde tests controleren afzonderlijke onderdelen. Referentiecases helpen veranderingen in modelgedrag zichtbaar te maken. Waterbalansen geven informatie over de interne consistentie van een berekening. Gedocumenteerd modelgedrag vormt een aanvullende basis voor vergelijking. Welke combinatie nodig is, hangt af van het onderdeel dat wordt ontwikkeld.
+Geautomatiseerde tests, referentieberekeningen, controles van de waterbalans en vergelijking met gedocumenteerd modelgedrag kunnen bij die kwalificatie verschillende functies vervullen. Ook de koppeling vraagt een beoordeling: een modelcomponent die zelfstandig is gekwalificeerd, is daarmee nog niet gekwalificeerd voor iedere toepassing met andere componenten.
 
 ![Figuur 4. Van technische implementatie naar gekwalificeerd gebruik.](figures/stromingen/FIG4_QUALIFICATION_PATH.svg)
 
-*Figuur 4. In dit artikel wordt onderscheid gemaakt tussen technische implementatie, lopende kwalificatie en gekwalificeerd gebruik. Onderzoek en toekomstige opties vormen een aparte categorie. De actuele positie van afzonderlijke SWAP5-capabilities moet worden ontleend aan de geldende kwalificatiebasis op het moment van publicatie.*
+*Figuur 4. De route van implementatie via kwalificatie naar gekwalificeerd en beheerd gebruik. Onderzoek staat daar afzonderlijk naast. De positie van een afzonderlijke functie volgt uit de kwalificatiebasis die bij publicatie van toepassing is.*
 
-Het onderscheid klinkt administratief, maar voorkomt een wezenlijk misverstand. Een functie die in een ontwikkelbranch aanwezig is, is daarmee nog geen productiemogelijkheid. En een modelcomponent die zelfstandig goed rekent, is niet automatisch gekwalificeerd voor iedere gekoppelde toepassing.
+De ontwikkeling verloopt daarom in stappen. Voor sommige functies is een afgebakende toepassing al gekwalificeerd; voor andere loopt de kwalificatie nog of is verder ontwikkelwerk nodig. De langdurige ontwikkeling van SWAP biedt daarbij een waardevolle basis voor de modernisering. Wel moet telkens duidelijk zijn wat voor de nieuwe modelomgeving is getoetst en waar de toepassingsgrenzen liggen.
 
-Juist bij een model met een lange geschiedenis is die terughoudendheid nuttig. De bedoeling is niet om de bestaande SWAP-kennis terzijde te schuiven en opnieuw te beginnen. De modernisering moet die kennis bruikbaar maken in een nieuwe softwareomgeving zonder sneller wetenschappelijke zekerheid te claimen dan de beschikbare controles toelaten.
+## Detail en rekentijd
 
-Dat is ook relevant voor de communicatie over SWAP5. In dit artikel wordt daarom onderscheid gemaakt tussen functionaliteit die gekwalificeerd beschikbaar is, functionaliteit waarvan de kwalificatie nog loopt, actieve ontwikkeling en onderzoek dat nog geen productiestatus heeft. De precieze invulling van die vier categorieën moet vlak voor publicatie worden geactualiseerd, omdat de ontwikkeling momenteel snel gaat.
+Een regionale of landelijke toepassing vergt vaak berekeningen voor veel bodemprofielen en perioden of scenario's. De keuze voor een bepaalde beschrijving van de bodemwaterhuishouding heeft daardoor niet alleen hydrologische gevolgen, maar beïnvloedt ook de rekentijd. De mogelijkheid om rekenroutes met verschillende eisen aan detail en snelheid te gebruiken is dan ook expliciet genoemd in de NHI-ontwikkeling rond MultiSWAP [4].
 
-## Detail, rekentijd en toepassing
+Meer detail is van waarde als het bijdraagt aan de beantwoording van de onderzoeksvraag. Een snellere route kan aantrekkelijk zijn wanneer veel berekeningen nodig zijn, mits deze voor het beoogde gebruik is gevalideerd. Die afweging kan per toepassing verschillen.
 
-Voor regionale en landelijke modellering speelt naast procesbeschrijving ook rekentijd een rol. Een gedetailleerde onverzadigde-zoneberekening kan in een grote schematisatie zeer vaak moeten worden uitgevoerd. De publieke NHI-communicatie over de opvolging van MetaSWAP noemt daarom expliciet de behoefte aan verschillende rekenroutes voor toepassingen met uiteenlopende eisen aan detail en snelheid [4].
+Een modulaire modelbasis kan helpen om de keuze voor hydrologische processen, de wijze van numeriek rekenen en de uitvoering van een gebiedstoepassing afzonderlijk vast te leggen. Dat is ook praktisch: bij een onverwachte uitkomst is het van belang te kunnen achterhalen welke modelversies en instellingen zijn gebruikt en of het verschil te maken heeft met een rekenkern, de schematisatie of de uitwisseling tussen modellen. Reproduceerbaarheid vergt daarom naast de rekenkernen ook toegankelijk versiebeheer, passende documentatie, herstartmogelijkheden, modelgegevens en tests.
 
-Daarbij is het weinig zinvol om de discussie terug te brengen tot de tegenstelling 'nauwkeurig' versus 'snel'. Een modelroute moet worden beoordeeld op het doel waarvoor zij wordt gebruikt. Voor sommige toepassingen is veel procesdetail nodig. Voor andere toepassingen kan de ruimtelijke omvang of het aantal scenario's een grotere rol spelen. Een snellere aanpak moet voor het beoogde gebruik worden gevalideerd, terwijl extra detail alleen waarde heeft wanneer het iets bijdraagt aan de vraag die met het model wordt onderzocht.
+## De stand van de ontwikkeling
 
-Een modulaire modelbasis helpt om zulke keuzes explicieter te maken. De hydrologische processen die een model beschrijft, de numerieke route waarmee de berekening wordt uitgevoerd en de manier waarop het model in een grotere toepassing wordt ingezet, hoeven dan minder sterk in één vaste softwarevorm te zijn opgesloten.
+### Kader 1. Een momentopname van SWAP5 op 16 oktober 2026
 
-Voor gebruikers is dat uiteindelijk belangrijker dan de interne softwarearchitectuur. Het wordt eenvoudiger om vast te leggen welke modelcomponenten en versies zijn gebruikt, onderdelen afzonderlijk te testen en een onverwacht resultaat terug te voeren op een specifieke component of koppeling. Ook wordt beter zichtbaar dat niet iedere toepassing dezelfde combinatie van detail, ruimtelijke schaal en rekentijd vraagt.
+Dit kader beschrijft de situatie op commit `a86da5b6` [7]. Het maakt geen aanspraak op actualiteit na die datum. De bevroren Status-A-basis en later toegelaten uitbreidingen hebben ieder hun eigen toepassingsgrenzen.
 
-Daar hoort ook een minder zichtbaar deel van modelontwikkeling bij. Een bruikbaar nationaal of regionaal instrumentarium bestaat niet alleen uit rekenkernen. Documentatie, referentiecases, versiebeheer, modeldata, testprocedures en afspraken over interfaces zijn minstens zo bepalend voor de vraag of een instrumentarium duurzaam gebruikt kan worden.
+- **Bodemwaterberekening:** de referentieoplosser voor de vergelijking van Richards, herstart vanaf een vastgelegde toestand en uitvoering van meerdere bodemkolommen waren voor afgebakende configuraties gekwalificeerd.
+- **Aanvullende processen:** er waren begrensde uitbreidingen voor onder meer meteorologische invoer, gewasontwikkeling (met oogst en opvolgend gewas), wortelopname, macroporiën, vorst en verschillende routes voor stoftransport en stikstof. Daarmee waren niet alle historische SWAP-keuzes overgenomen.
+- **Grondwaterkoppeling:** er waren technische koppeltrajecten en begrensde kwalificatiebewijzen voor SWAP5 en MODFLOW 6. Die kwalificatie gold niet automatisch voor een algemene grondwaterkoppeling, een volledige iMOD Coupler-productdriver of landelijke toepassing.
+- **Nog te beoordelen of verder te ontwikkelen op die datum:** onder meer dagelijkse adaptieve worteldichtheid, bredere irrigatie-integratie, persistente bron- en oppervlaktewatermassa voor stoffen, hysterese, delen van de historische invoer en uitvoer, faseovergangen en nog niet toegelaten combinaties.
 
-## Waar staat SWAP5 nu?
+Het verschil tussen een beschikbare functie en een gekwalificeerde toepassing is bijvoorbeeld zichtbaar bij gewasrotatie en stoftransport. Dat er op deze peildatum routes bestonden voor oogst, braak en een opvolgend gewas betekende nog niet dat iedere historische kalenderconfiguratie was toegelaten. Bij stoftransport gold evenmin dat een gekwalificeerde configuratie zonder nadere beoordeling kon worden uitgebreid met andere bronnen, bergingen of randvoorwaarden.
 
-### Kader 1. Begrensde beschikbaarheid, 16 oktober 2026
+*Redactioneel: dit kader moet worden vervangen door een opnieuw uit de geldende canonieke kwalificatiebasis afgeleide momentopname vlak voor indiening. Er zijn sinds 16 oktober nieuwe toelatingen. Deze historische opsomming is geen overzicht van wat in december 2026 ontbreekt.*
 
-Deze momentopname volgt de canonieke ontwikkellijn op commit `a86da5b6` [7].
-De bevroren Status-A-basis en later toegelaten uitbreidingen hebben ieder hun
-vastgelegde toepassingsgrenzen. Broncode die aanwezig is, is daarmee nog niet
-voor iedere combinatie als productieroute gekwalificeerd.
+## Wat betekent dit voor de hydrologische praktijk?
 
-- **Beschikbare kern:** Reference-Richards bodemwaterberekening, herstart vanaf
-  een vastgelegde toestand en uitvoering van meerdere bodemkolommen binnen
-  gekwalificeerde configuraties.
-- **Latere begrensde uitbreidingen:** onder meer meteorologische invoer,
-  gewasontwikkeling met oogst en opvolgend gewas, wortelopname, macroporiën,
-  vorst en verschillende routes voor stoftransport en stikstof. Elke toelating
-  geldt voor de beschreven configuratie; dit is geen volledige overname van
-  alle historische SWAP-keuzes.
-- **Koppeling en toepassing:** er zijn technische koppeltrajecten en begrensde
-  kwalificatiebewijzen voor SWAP5 en MODFLOW 6. Die maken een algemene
-  grondwaterkoppeling, een volledige iMOD Coupler-productdriver of landelijke
-  toepassing nog niet automatisch gevalideerd.
-- **Open ontwikkelwerk:** onder meer dagelijkse adaptieve worteldichtheid,
-  bredere irrigatie-integratie, persistente bron- en oppervlaktewatermassa voor
-  stoffen, hysterese en delen van de historische invoer- en uitvoerfamilie.
-  Faseovergangen en andere niet-toegelaten combinaties blijven apart te beoordelen.
+Met MultiSWAP wordt gewerkt aan een opvolger voor MetaSWAP, op een moment waarop ook de modellen voor grondwater en oppervlaktewater in ontwikkeling zijn. Voor de modelbouwer biedt een modulaire inrichting de mogelijkheid om modelcomponenten en hun onderlinge uitwisseling gerichter te beschrijven en te onderzoeken. Dat schept ruimte voor verschillende toepassingen, maar de geschikte modelopzet moet per toepassing worden onderbouwd.
 
-De voortgang laat zich dus niet goed samenvatten met een lijst processen die
-wel of niet in de code staan. Voor een toepassing moet bekend zijn welke
-combinatie van processen, invoer en uitvoering daadwerkelijk is gekwalificeerd.
-Zo bestaan er inmiddels routes voor oogst, braakperiode en een opvolgend gewas,
-terwijl dat geen algemene toelating van iedere historische rotatie- of
-kalenderconfiguratie betekent. Hetzelfde onderscheid geldt voor stoftransport:
-een gekwalificeerde configuratie kan niet zonder beoordeling worden uitgebreid
-met andere bronnen, bergingen of randvoorwaarden.
+Voor verder onderzoek liggen er nog vragen rond de koppeling tussen modellen, ruimtelijke en temporele schaal, numerieke robuustheid, rekentijd en de wisselwerking tussen bodem, vegetatie, grondwater en oppervlaktewater. Met een nieuwe softwareomgeving zijn die vragen niet beantwoord. Zij kan wel helpen de berekeningen waarmee ze worden onderzocht afzonderlijk te organiseren en reproduceerbaar te maken.
 
-Deze beperkingen zijn onderdeel van de toepassingsbeschrijving. Het overzicht
-presenteert geen algemene vervanging van SWAP 4.3.1 of een formeel vastgesteld
-NHI-product. Voor de precieze actuele beschikbaarheid verwijst het naar de
-capability-autoriteiten in de repository; de interne audit is geen nieuwe
-wetenschappelijke bewijsvoering in dit artikel.
-
-## Waar gaat het instrumentarium heen?
-
-Voor het bredere Nederlandse instrumentarium is dezelfde geleidelijke overgang zichtbaar. Het NHI meldde in juni 2026 stabiele releases van iMOD Python en de iMOD Coupler voor MODFLOW 6 en MetaSWAP, en een stabiele release van Ribasim [1]. MultiSWAP wordt publiek gepositioneerd als opvolger van MetaSWAP [5]. Verschillende onderdelen bewegen dus in hun eigen tempo van bestaande praktijk, via ontwikkeling en kwalificatie, naar nieuwe toepassingen.
-
-De interessantste verandering zit niet in een lijst met modelnamen. Belangrijker is dat de onverzadigde zone, het grondwater en het oppervlaktewater steeds duidelijker als afzonderlijke modelcomponenten kunnen worden ontwikkeld en getoetst, terwijl hun onderlinge samenhang expliciet onderdeel wordt van de modelopzet.
-
-Dat levert ook een onderzoeksagenda op. Koppeling, ruimtelijke en temporele schaal, numerieke robuustheid, rekentijd en toepassingen waarin bodem, vegetatie, grondwater en oppervlaktewater sterk op elkaar terugwerken, worden beter afzonderlijk onderzoekbaar. De technische architectuur geeft daar geen antwoorden op. Zij maakt het wel mogelijk om de vragen scherper en reproduceerbaarder te stellen.
-
-Voor de Nederlandse hydrologische praktijk is dat waarschijnlijk de meest relevante verschuiving. Niet dat één model plaatsmaakt voor een ander, maar dat modelkeuzes, componentgrenzen en koppelingen explicieter worden. Daardoor kan ook duidelijker worden aangegeven wat een model voor een bepaalde toepassing wel kan, wat nog moet worden gekwalificeerd en waar verder onderzoek nodig is.
-
-SWAP5 moet in dat verband niet worden gezien als een losstaand softwareproject. Het is onderdeel van een bredere vernieuwing waarin bestaande hydrologische kennis geschikt wordt gemaakt voor een gekoppelde en beter reproduceerbare modelomgeving. Het succes daarvan zal uiteindelijk niet alleen worden bepaald door de vraag of de componenten technisch met elkaar kunnen rekenen, maar vooral door de mate waarin hun gezamenlijke gedrag voor de beoogde toepassingen hydrologisch te onderbouwen is.
+Daarmee krijgt de modernisering van SWAP een bredere betekenis dan die van een nieuwe versie van een bestaand model. Voor de dagelijkse praktijk zal uiteindelijk bepalend zijn of de gekozen combinatie van modellen een onderbouwde beschrijving van de waterhuishouding oplevert, of de berekening navolgbaar is en of duidelijk is binnen welke toepassingsgrenzen de uitkomsten kunnen worden gebruikt.
 
 ## Bronnen voor deze werkversie
 
@@ -169,18 +117,21 @@ SWAP5 moet in dat verband niet worden gezien als een losstaand softwareproject. 
 
 [4] NHI (2025). Nieuwe module voor onverzadigde zone, 18 juni 2025. https://nhi.nu/nieuwsoverzicht/nieuwe-module-voor-onverzadigde-zone/
 
-[5] NHI (2026). NHI-webinar #4: MultiSWAP: opvolger van MetaSWAP, 18 maart 2026, vermeld in het NHI-nieuwsoverzicht. https://nhi.nu/nieuwsoverzicht/
+[5] Het Waterschapshuis (2026). NHI-webinar #4: MultiSWAP: opvolger van MetaSWAP, webinar van 15 april 2026. https://www.hetwaterschapshuis.nl/nhi-webinar-4-multiswap-opvolger-van-metaswap
 
 [6] NHI. iMOD5 en iMOD Suite. https://nhi.nu/tooling/imod-5-en-imod-suite/
 
-[7] SWAP5 repository. Post-Status-A current canonical state, commit a86da5b6931b15ef8a5432fd03adc30a72491b65, geraadpleegd 16 oktober 2026. https://github.com/abhedwig-cell/SWAP5/blob/a86da5b6931b15ef8a5432fd03adc30a72491b65/docs/status-a/POST_STATUS_A_CURRENT_STATE.md
+[7] SWAP5 repository. Post-Status-A current canonical state, historische momentopname op commit a86da5b6931b15ef8a5432fd03adc30a72491b65, geraadpleegd 16 oktober 2026. https://github.com/abhedwig-cell/SWAP5/blob/a86da5b6931b15ef8a5432fd03adc30a72491b65/docs/status-a/POST_STATUS_A_CURRENT_STATE.md
+
+[8] Van Walsum, P.E.V., Kok, H. en Leander, R. (2026). MetaSWAP V9: theory and model implementation. Deltares, 1 maart 2026. https://www.deltares.nl/expertise/publicaties/metaswap-v9-theory-and-model-implementation
 
 ## Redactionele notities voor indiening
 
-1. De terminologie SWAP5, MultiSWAP en MetaSWAP moet vlak voor indiening worden gereconcilieerd met de actuele project- en publieke authority.
-2. De actuele SWAP5-status moet worden ingevuld vanuit de dan geldende canonical kwalificatiebasis.
+1. De terminologie SWAP5, MultiSWAP en MetaSWAP moet vlak voor indiening worden gereconcilieerd met de actuele project- en publieke autoriteit. De titel legt de nadruk op MultiSWAP als publiek benoemde opvolger, niet op een formele identiteit van MultiSWAP en SWAP5.
+2. Kader 1 is bewust historisch gebleven. Herbouw het vanuit de dan geldende canonieke kwalificatiebasis; de werkversie van oktober beschrijft niet de stand van december. De huidige Status-A-documentatie bevat na oktober tal van begrensde toelatingen. Een afzonderlijke actualisatie moet de eigenaar, scope en relevante bron per claim verifiëren.
 3. De tekst mag niet worden uitgebreid met P1-resultaten over de transactionele moderniseringsmethodiek.
 4. De tekst mag niet worden uitgebreid met PUB-GC-resultaten over koppelsemantiek, response-identiteit, convergentie of whole-window exchange.
 5. De schaalparagrafen mogen niet worden uitgebreid met PUB-SG-resultaten over equivalente kolommen of transferability.
 6. De paragraaf over rekentijd mag geen P2-, DIFFICULTY- of ROM-resultaten bevatten.
-7. Voor indiening moeten alle externe bronnen opnieuw op actualiteit worden gecontroleerd.
+7. Voor indiening moeten alle externe bronnen opnieuw op actualiteit worden gecontroleerd. De oorspronkelijke NHI-nieuwsoverzichtpagina (eerdere bron 5) kon bij deze herlezing niet worden geopend; de officiële webinar-aankondiging van Het Waterschapshuis is een directe aanvullende terminologiebron.
+8. De vier conceptuele figuren zijn ongewijzigd. Controleer hun labels en bijschriften bij de uiteindelijke status- en terminologieactualisatie. Maak daarna de Word-versie met het auteursjabloon van Stromingen (https://nhv.nu/auteursinstructies/) en laat de coauteurs tekst, figuren en publicatieafbakening goedkeuren.
