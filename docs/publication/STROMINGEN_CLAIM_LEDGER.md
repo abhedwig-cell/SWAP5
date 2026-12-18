@@ -36,6 +36,8 @@ Each claim classifies what the manuscript is allowed to assert before submission
 | ST-C27 | current status | A bounded live SWAP5-MODFLOW 6 production-oriented coupling chain is qualified, while actual iMOD Coupler product-driver integration remains separate | post-Status-A groundwater authority / PPA audit | PUB-GC | GREEN/AMBER: status only, no coupling science |
 | ST-C28 | current status | Several advanced legacy process/input families are not yet broad normal SWAP5 production routes | current canonical PPA audit | TRACE / future migration lines | GREEN as scope limitation |
 
+| ST-C29 | Waarom een opvolger van MetaSWAP? | MetaSWAP gebruikt een vereenvoudigde beschrijving van de bodemwaterhuishouding en een database van SWAP-berekeningen voor grootschalige toepassingen | publicly available MetaSWAP V9 theory and model implementation (Van Walsum et al., 2026), Deltares publication page, 18 December 2026 | none; no new SWAP5 performance/comparison | GREEN |
+
 ## Prohibited claim forms before international publication
 
 Do not add claims of the form:
@@ -66,6 +68,12 @@ Public facts about NHI, iMOD, MODFLOW 6, Ribasim and published SWAP history requ
 Statements about current SWAP5 capability require exact current repository qualification authority.
 
 Statements classified AMBER should remain qualitative. If the manuscript needs a quantitative statement to make an AMBER claim persuasive, that is a signal that the claim probably belongs in the owning international paper instead.
+
+## Editorial revision 18 December 2026
+
+R0-R5 on separate review branch, based on canonical `2dfc7795026ed71a220659a8d79c18513eedaf1d`. The opening, title and sequence have been edited for a Dutch professional audience. The public terminology source is supplemented with the announcement for the NHI webinar of 15 April 2026, published by Het Waterschapshuis. Public MetaSWAP V9 context ST-C29 explains the modelling motivation, not a result of SWAP5. The 16 October capability box is explicitly historical; ST-C23 remains mandatory for submission. No research results, ownership changes or readiness promotions are authorized by this revision. Figure files are unchanged.
+
+Claim mapping for the revised sections: opening ST-C01/03/06/07/13; instrumentarium ST-C01/02/03/14/15; MetaSWAP successor ST-C04/06/16/19/29; model component ST-C05/07/10/11/14/15/16/21; waterhuishouding ST-C10/11/12/13; qualification ST-C08/09/17/18/22; detail ST-C19/20/21; status ST-C22/23/26/27/28 (historical snapshot only); practice ST-C03/21/24/25.
 
 ## Change-control rule
 
