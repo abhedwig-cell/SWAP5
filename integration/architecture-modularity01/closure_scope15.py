@@ -5,7 +5,7 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '32c8f792f36a645e64b854def17f93f01dff505e'
+IMPLEMENTATION = '148a9e306ac058c45fc93248d4003514e7a2fb94'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
@@ -19,6 +19,8 @@ MODIFIED = {
     'tests/fpe/run_fpe_multi01_p0_scaling.sh',
     PREFIX + 'archive_compact14.py',
     PREFIX + 'audit_compact14.py',
+    PREFIX + 'verify_season_emission11.py',
+    PREFIX + 'test_season_emission_scope13.py',
 }
 NEW = {
     'src/runtime/mod_fmr_parallel_pool_publication.f90',
