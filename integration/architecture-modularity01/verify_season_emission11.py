@@ -22,20 +22,30 @@ NORMALIZED13_PRODUCTION = {
     'tools/solute/run_water.py',
 }
 COMPACT14_PRODUCTION = {'app/hybrid_water/compact_module_state14.py','app/hybrid_water/private_process_state10.py'}
+ARCH15_PRODUCTION = {
+    'src/runtime/mod_fmr_parallel_worker_pool.f90',
+    'src/runtime/mod_fmr_parallel_root_uptake_pool.f90',
+    'src/runtime/mod_fmr_parallel_pool_publication.f90',
+    'src/adapter/mod_wofost_crop_native_codec.f90',
+    'src/adapter/mod_crop_soil_n_joint_restart_file.f90',
+}
 
 
 def require_emission_scope(changed):
     # The original M8 emission comparison below remains literal on the actual
-    # provider. This successor admits only the already closed normalized13 seam,
-    # never a path-prefix waiver or a different physical compile input.
+    # provider. Only this finite ARCH15 successor is added; the live flat guard
+    # binds every literal canonical entry and exact reviewed exception body.
     if changed == [OWNER]:
         return {'role': 'ORIGINAL_SEASON11_OWNER_ONLY'}
-    compact=changed==sorted({OWNER}|NORMALIZED13_PRODUCTION|COMPACT14_PRODUCTION)
-    assert compact or changed == sorted({OWNER} | NORMALIZED13_PRODUCTION), changed
+    expected={OWNER}|NORMALIZED13_PRODUCTION|COMPACT14_PRODUCTION|ARCH15_PRODUCTION
+    assert changed==sorted(expected),changed
     from verify_scope import check
     closed = check()
-    return {'role': 'EXACT_COMPACT14_INVERSE_GUARDED_SUCCESSOR' if compact else 'EXACT_NORMALIZED13_INVERSE_GUARDED_SUCCESSOR',
-            'closed_source': closed, 'added_paths': sorted(NORMALIZED13_PRODUCTION | (COMPACT14_PRODUCTION if compact else set())),
+    assert closed['proof_method']=='literal_canonical_tree_plus_exact15_postimage'
+    assert closed['historical_inverse_reexecuted'] is False
+    return {'role': 'EXACT_ARCH15_LITERAL_GUARDED_SUCCESSOR',
+            'closed_source': closed, 'added_paths': sorted(expected-{OWNER}),
+            'historical_inverse_reexecuted': False,
             'literal_emitted_source_object_flag_module_library_checks_unchanged': True}
 
 
