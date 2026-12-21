@@ -24,10 +24,12 @@ subroutine rollback16()
  call hps_mod_re_global_capture()
 end subroutine
  subroutine seed_gate16()
- use private_process_state10,only:private_apply,private_write
+ use private_process_state10,only:private_apply,private_write,private_capture,private_rollback,private_read
  use plant_interface,only:hps_plant_interface_write
  integer::u,n,m,plant_bytes,root_bytes
  integer(int8),allocatable::actual(:),expected(:)
+ character(40)::mode
+ logical::ok
  ! Test-only explicit boundary: task1 stages the original native owners. Apply
  ! once here, then terminate in observe16 before any future SWAP TimeControl.
  call private_apply(.true.)
@@ -37,6 +39,44 @@ end subroutine
  inquire(unit=u,size=m);allocate(expected(m));read(u)expected;close(u)
  call require16(n==m,'native staged full private image length')
  call require16(all(actual==expected),'entire retained private image restored before any probe physics')
+ call private_capture()
+ fl_cropemergence=.not.fl_cropemergence;alpwetnoddrz=alpwetnoddrz+0.125d0
+ call private_rollback()
+ open(newunit=u,status='scratch',access='stream',form='unformatted')
+ call private_write(u);inquire(unit=u,size=m)
+ call require16(m==size(expected),'global rollback fullprivate size exact')
+ read(u,pos=1)actual;close(u)
+ call require16(all(actual==expected),'global capture dirty plant root rollback fullprivate exact')
+ print *,'SHARED_SLICE16_GLOBAL_CAPTURE_DIRTY_ROLLBACK_EXACT_PASS'
+ call get_environment_variable('SHARED_SLICE16_CONTEXT_MODE',mode)
+ if(trim(mode)=='apply'.or.trim(mode)=='rollback')then
+  if(trim(mode)=='apply')then
+   open(newunit=u,file='seed-private16.bin',status='old',access='stream',form='unformatted')
+   call private_read(u,ok);close(u);call require16(ok,'real complete global staged read')
+  else
+   call private_capture()
+  endif
+  fl_cropemergence=.not.fl_cropemergence;alpwetnoddrz=alpwetnoddrz+0.25d0
+#ifdef SHARED_SLICE16
+  ! Keep real geometry and thermal context valid: only the root snapshot's
+  ! diagnostic extent metadata is malformed, so its specific guard must fire.
+  if(trim(mode)=='apply')then
+   hps_pending%hps_extent=numnod-1
+  else
+   hps_origin%hps_extent=numnod-1
+  endif
+  call require16(hps_mod_re_global_live_ready(),'live root geometry/tails remain valid for metadata refusal')
+#else
+  error stop 'projected metadata control not applicable to old reference'
+#endif
+  print *,'SHARED_SLICE16_NEGATIVE_BEGIN ',trim(mode)
+  if(trim(mode)=='apply')then
+   call private_apply(.true.)
+  else
+   call private_rollback()
+  endif
+  error stop 'invalid root snapshot extent reached end instead of production refusal'
+ endif
  open(newunit=u,status='scratch',access='stream',form='unformatted')
  call hps_plant_interface_write(u);inquire(unit=u,size=plant_bytes);close(u)
  open(newunit=u,status='scratch',access='stream',form='unformatted')
@@ -78,17 +118,23 @@ end subroutine
  write(u)allocated(value)
  if(allocated(value))write(u)lbound(value),ubound(value),value
  end subroutine
- subroutine consumers16(label,zero_history,answer,keep_stress)
+ subroutine consumers16(label,zero_history,answer,keep_stress,zero_component)
  character(*),intent(in)::label
  logical,intent(in)::zero_history
  real(real64),intent(out)::answer(3)
  logical,intent(in),optional::keep_stress
+ integer,intent(in),optional::zero_component
  logical::preserve_stress
  preserve_stress=.false.
  if(present(keep_stress))preserve_stress=keep_stress
  if(zero_history)then
   if(.not.preserve_stress)then
-   alpwetnoddrz=0d0;alpdrynodrtz=0d0
+   if(present(zero_component))then
+    if(zero_component==1)alpwetnoddrz=0d0
+    if(zero_component==2)alpdrynodrtz=0d0
+   else
+    alpwetnoddrz=0d0;alpdrynodrtz=0d0
+   endif
   endif
   qredwet=0d0;qreddry=0d0;qredsol=0d0;qredfrs=0d0
  endif
@@ -116,10 +162,10 @@ end subroutine
  call image16(origin)
  call hps_mod_re_global_capture()
  ! Manufactured drought forcing, evaluated by the genuine original owner.
- h(:numnod)=-12000d0;ptra=max(demand,0.2d0)
+ h(:numnod)=-2500d0;ptra=max(demand,0.2d0)
  call RootExtraction(2)
  stress=[alpwetnoddrz,alpdrynodrtz]
- call require16(any(stress/=0d0),'real stressed history discriminator')
+ call require16(all(stress>0d0).and.stress(1)/=stress(2),'both actual histories positive and unequal')
  call image16(a);call hps_mod_re_global_capture()
  population_count=128;call get_environment_variable('SHARED_SLICE16_POPULATION',word)
  if(len_trim(word)>0)read(word,*)population_count
@@ -139,6 +185,12 @@ end subroutine
  ptra=0d0;call RootExtraction(2)
  call require16(all([alpwetnoddrz,alpdrynodrtz]==stress),'zero demand retains both stress histories')
  call consumers16('zero-demand-retained',.false.,answer)
+ call consumers16('zero-demand-only-wet-zero',.true.,negative,zero_component=1)
+ call require16(answer(1)/=negative(1).and.answer(2)==negative(2),'wet history independent actual integral discriminator')
+ call rollback16();ptra=0d0;call RootExtraction(2)
+ call consumers16('zero-demand-only-dry-zero',.true.,negative,zero_component=2)
+ call require16(answer(2)/=negative(2).and.answer(1)==negative(1),'dry history independent actual integral discriminator')
+ call rollback16();ptra=0d0;call RootExtraction(2)
  call consumers16('zero-demand-zeroed-negative',.true.,negative)
  call require16(any(answer/=negative),'zero reconstructed stress must change actual integral')
  call rollback16()

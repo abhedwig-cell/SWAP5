@@ -4,7 +4,7 @@ accepted-files is an independently retained archive/source/compiled-object map,
 not a permission to manufacture new hashes for an old bundle. No model run is
 inherited. The observer stops after its process-only alternatives.
 """
-import argparse,hashlib,json,os,shutil,subprocess,time,sys,zipfile
+import argparse,hashlib,json,os,shutil,subprocess,time,sys,zipfile,re
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -13,6 +13,7 @@ def main():
  for key in ('provider','bundle','case','output','accepted-files'):p.add_argument('--'+key,type=Path,required=True)
  p.add_argument('--projected',action='store_true');p.add_argument('--day',type=int,default=150)
  p.add_argument('--native-seed',type=Path,required=True,help='independently accepted native ZIP, or explicitly authorized representation-only v2 seed')
+ p.add_argument('--global-context-controls',action='store_true')
  a=p.parse_args();a.output=a.output.resolve();a.output.mkdir()
  accepted=json.loads(a.accepted_files.read_text());bindings=accepted['files']
  def authenticate(path):
@@ -50,16 +51,33 @@ def main():
  for name,module in module_providers.items():authenticate(module);shutil.copyfile(module,a.output/name)
  report=dict(status='RUNNING',source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),accepted_manifest_sha256=H(a.accepted_files),authority=accepted.get('authority'),BUILD_sha256=H(a.bundle/'BUILD.json'),objects={str(p):H(p)for p in objects},modules={name:dict(path=str(p),sha256=H(p))for name,p in module_providers.items()},events=[],scope='Actual original root/integral processes on evolved original Grass state. Manufactured drought alternatives; no new whole-model physical/profile admission.')
  def save():(a.output/'PROBE16.json').write_text(json.dumps(report,indent=2)+'\n')
- def run(label,argv,cwd,stdin=None,native=False,expected=None):
+ def run(label,argv,cwd,stdin=None,native=False,expected=None,environment=None):
   start=time.monotonic();limit=20 if native else 60;censored=False
-  try:q=subprocess.run(list(map(str,argv)),cwd=cwd,input=stdin,capture_output=True,timeout=limit)
+  try:q=subprocess.run(list(map(str,argv)),cwd=cwd,input=stdin,capture_output=True,timeout=limit,env=environment)
   except subprocess.TimeoutExpired as e:q=subprocess.CompletedProcess(argv,124,e.stdout or b'',e.stderr or b'');censored=True
   (a.output/(label+'.stdout')).write_bytes(q.stdout);(a.output/(label+'.stderr')).write_bytes(q.stderr)
   report['events'].append(dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,censored=censored,seconds=time.monotonic()-start,limit_seconds=limit));save()
   assert not censored and q.returncode==((100 if native else 0)if expected is None else expected),label
+  return q
  flags=[str(compiler),*identity['donor_flags'],'-I'+str(a.output),'-J'+str(a.output)]
  if a.projected:flags+=['-DSHARED_SLICE16']
  save()
+ plant_override=None
+ if a.global_context_controls:
+  assert a.projected,'global negative preflight is a v2 admission gate'
+  coordinator=(a.bundle/'private_process_state10.f90').read_text()
+  for operation in ('apply','rollback'):
+   body=coordinator.split('subroutine private_'+operation+'(',1)[1].split('end subroutine',1)[0]
+   calls=re.findall(r'(?im)^\s*call\s+(hps_\w+)\s*\(',body)
+   assert calls and calls[0]=='hps_plant_interface_'+operation,('instrumented owner is not first',operation,calls)
+  original=a.bundle/'interface_plant.f90';source=original.read_text(encoding='cp1252')
+  for operation in ('apply','rollback'):
+   anchor='subroutine hps_plant_interface_'+operation+'()\n';assert source.count(anchor)==1
+   source=source.replace(anchor,anchor+"print *,'SHARED_SLICE16_PLANT_"+operation.upper()+"_ENTRY'\n")
+  local=a.output/'interface_plant.f90';local.write_text(source,encoding='cp1252')
+  plant_override=a.output/'plant-observed.o'
+  run('plant-entry-observer',[*flags,'-c',local,'-o',plant_override],a.output)
+  report['test_only_plant_entry_hook']=dict(original_sha256=H(original),observed_sha256=H(local),object_sha256=H(plant_override),role='entry print only; original procedure bodies and public interface retained')
  observer=R/'integration/architecture-modularity01/shared_slice16_probe.f90'
  run('observer',[*flags,'-c',observer,'-o',a.output/'observer.o'],a.output)
  source=(a.bundle/'swap_main.f90').read_text(encoding='cp1252')
@@ -74,6 +92,7 @@ def main():
  run('rss',[ccompiler,'-O2','-c',rss_source,'-o',a.output/'rss.o'],a.output)
  report['rss_support']=dict(source_sha256=H(rss_source),compiler_sha256=H(ccompiler),object_sha256=H(a.output/'rss.o'))
  objects=[a.output/'swap_main.o'if p.name=='swap_main.o'else p for p in objects]
+ if plant_override:objects=[plant_override if p.name=='interface_plant.o'else p for p in objects]
  exe=a.output/('shared_slice16.exe'if os.name=='nt'else'shared_slice16')
  response=a.output/'link.rsp';response.write_text('\n'.join('"'+str(v).replace('\\','/')+'"'for v in [*objects,a.output/'observer.o',a.output/'rss.o',library,*(['-lpsapi']if os.name=='nt'else[]),'-o',exe]))
  run('link',[compiler,'@'+str(response)],a.output)
@@ -92,6 +111,14 @@ def main():
  run('native',[exe],work,stdin=b'',native=True)
  text=(a.output/'native.stdout').read_text(errors='replace')
  assert 'SHARED_SLICE16_REAL_ROOT_HISTORY_ROLLBACK_CONSUMERS_PASS'in text
+ assert 'SHARED_SLICE16_GLOBAL_CAPTURE_DIRTY_ROLLBACK_EXACT_PASS'in text
+ if a.global_context_controls:
+  for mode in ('apply','rollback'):
+   q=run('global-root-extent-'+mode,[exe],work,stdin=b'',native=True,expected=1,environment={**os.environ,'SHARED_SLICE16_CONTEXT_MODE':mode})
+   phase=q.stdout.decode(errors='replace').split('SHARED_SLICE16_NEGATIVE_BEGIN',1)
+   assert len(phase)==2 and 'SHARED_SLICE16_PLANT_'not in phase[1],('earlier owner entered before refusal',mode)
+   reason='Invalid projected pending before any apply'if mode=='apply'else'Invalid projected origin before any rollback'
+   assert reason in q.stderr.decode(errors='replace'),('not the specific root metadata production preflight refusal',mode)
  cold_source=R/'integration/architecture-modularity01/shared_slice16_probe_cold.f90'
  run('cold-compile',[*flags,'-c',cold_source,'-o',a.output/'cold.o'],a.output)
  cold=a.output/('cold16.exe'if os.name=='nt'else'cold16')
