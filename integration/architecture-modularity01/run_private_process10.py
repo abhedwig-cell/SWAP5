@@ -24,6 +24,8 @@ def main():
     p.add_argument('--days',type=int,default=3)
     p.add_argument('--cut',type=int,default=2)
     p.add_argument('--build',type=Path)
+    p.add_argument('--policy',choices=('original-private-crop-root-heat-v1',
+                                      'compact-module-state-v1','compact-module-state-v2'))
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     case=a.case_path or a.provider/'distribution/SWAP_4.3.1/cases'/a.case
     sys.path.insert(0,str(R/'app/hybrid_water'))
@@ -31,11 +33,12 @@ def main():
     from private_process_state10 import POLICY
     from experimental_project import load
     project=load(case,original_output=True)
+    policy=a.policy or POLICY
     command=[sys.executable,'-B',str(R/'tools/solute/run_water.py'),'--model',project.model,
-             '--experimental-project',str(case),'--original-output','--private-state-policy',POLICY,
+             '--experimental-project',str(case),'--original-output','--private-state-policy',policy,
              '--reference-work',str(a.provider),'--kernel-opt',a.opt,'--donor-opt',a.opt]
     report=dict(status='RUNNING',head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),
-                opt=a.opt,case=a.case,days=a.days,cut=a.cut,events=[])
+                opt=a.opt,case=a.case,days=a.days,cut=a.cut,policy=policy,events=[])
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     def run(label,extra):
         tick=time.monotonic();argv=[*command,*map(str,extra),'--output',str(out/label)]

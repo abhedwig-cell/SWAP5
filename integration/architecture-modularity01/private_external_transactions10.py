@@ -13,17 +13,21 @@ H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('bundle','provider','case','origin','output','trajectory'):p.add_argument('--'+n,required=True,type=Path)
-    p.add_argument('--day',type=int,default=150);p.add_argument('--compact',action='store_true');a=p.parse_args();out=a.output.resolve();out.mkdir()
+    p.add_argument('--day',type=int,default=150);p.add_argument('--compact',action='store_true')
+    p.add_argument('--policy',choices=('original-private-crop-root-heat-v1','compact-module-state-v1','compact-module-state-v2'))
+    a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
     import daily_host as host
     from daily_coupling import CoupledDailyColumn
     from experimental_project import load
     project=load(a.case,original_output=True);original=H(a.origin);build=H(a.bundle/'BUILD.json')
-    if a.compact:
+    if a.compact and a.policy not in (None,'compact-module-state-v1'):raise ValueError('Conflicting private state selections')
+    policy=a.policy or ('compact-module-state-v1' if a.compact else 'original-private-crop-root-heat-v1')
+    if a.compact or a.policy:
         from daily_coupling import validate_bundle
         meta,_=validate_bundle(a.bundle,a.provider,project)
-        assert meta['identity']['private_process_state10']['policy']=='compact-module-state-v1'
-    report=dict(status='RUNNING',origin_sha256=original,BUILD_sha256=build)
+        assert meta['identity']['private_process_state10']['policy']==policy
+    report=dict(status='RUNNING',origin_sha256=original,BUILD_sha256=build,policy=policy)
     def save():(out/'REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
     def images(path):
         with zipfile.ZipFile(path) as z:return {n:z.read(n) for n in host.CHECKPOINT_FILES}
@@ -49,7 +53,7 @@ def main():
     assert H(a.origin)==original and H(a.bundle/'BUILD.json')==build
     report.update(status='ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS',
                   origin_day=a.day,immediate_retry_complete_native_exact=True,disk_recovery_complete_native_exact=True,
-                  actual_warm_physical_receipts_exact=True,private_bytes=len(first_native['macro.bin'])-first_native['macro.bin'].index(b'S5PVT014' if a.compact else b'S5PVT010'),
+                  actual_warm_physical_receipts_exact=True,private_bytes=len(first_native['macro.bin'])-first_native['macro.bin'].index({'original-private-crop-root-heat-v1':b'S5PVT010','compact-module-state-v1':b'S5PVT014','compact-module-state-v2':b'S5PVT016'}[policy]),
                   complete_native={n:dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest()) for n,b in cold_native.items()})
     save();print(report['status'])
 
