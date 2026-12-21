@@ -526,7 +526,10 @@ def native_adapter(output):
 
 def validate_bundle(bundle, metadata):
     if metadata is None:return
-    if metadata.get('policy')!=POLICY:raise ValueError('Unknown private process policy')
+    if metadata.get('policy') not in (POLICY,'compact-module-state-v1'):raise ValueError('Unknown private process policy')
+    if metadata.get('policy')=='compact-module-state-v1':
+        expected_compact=hashlib.sha256(Path(__file__).with_name('compact_module_state14.py').read_bytes()).hexdigest()
+        if metadata.get('compact_generator_sha256')!=expected_compact:raise ValueError('Compact owner generator changed; rebuild')
     expected=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if metadata.get('generator_sha256')!=expected:raise ValueError('Private owner generator changed; rebuild')
     inv=Path(bundle)/'PRIVATE_PROCESS_INVENTORY10.json'

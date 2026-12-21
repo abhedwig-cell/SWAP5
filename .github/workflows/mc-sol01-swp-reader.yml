@@ -42,6 +42,8 @@ jobs:
             /examples/
             /.github/
             /integration/audits/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
             /integration/nomacro-coverage01/*.json
             /integration/f-ci/hupsel51-water-balance/WINDOWS.json
             /integration/f-ci/saltfarm-guard-cost05/
@@ -112,7 +114,9 @@ jobs:
           python -B tests/nut-sol/qualify_swp_etref.py --reader-O0 "$root/daily-O0/swap5_read_daily" --reader-O2 "$root/daily-O2/swap5_read_daily" --column-O0 "$root/O0/swap5_solute_column" --column-O2 "$root/O2/swap5_solute_column" --output "$root/etref"
       - name: Source bound admission and negative controls
         run: |
-          if [[ -f tests/release_consolidation01/verify.py ]]; then
+          if [[ -f integration/architecture-modularity01/mc_successor14.py ]]; then
+            python -B integration/architecture-modularity01/mc_successor14.py --report "$RUNNER_TEMP/swp-reader/column/rc1-controls.json" --rc1-report "$RUNNER_TEMP/swp-reader/column/rc1-admission.json"
+          elif [[ -f tests/release_consolidation01/verify.py ]]; then
             python -B tests/release_consolidation01/mc_controls.py --report "$RUNNER_TEMP/swp-reader/column/rc1-controls.json"
             python -B tests/release_consolidation01/verify.py --output "$RUNNER_TEMP/swp-reader/column/rc1-admission.json"
           elif [[ -f tests/nomacro_release06/verify.py ]]; then

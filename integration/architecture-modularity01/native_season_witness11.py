@@ -43,6 +43,7 @@ def main():
     p.add_argument('--last',type=int,default=1827)
     p.add_argument('--origin',type=Path)
     p.add_argument('--annual-warm',action='store_true',help='Five bounded annual requests on one continuous warm worker; no whole1827 speed claim')
+    p.add_argument('--compact-daily-restore',action='store_true',help='Actual compact private-owner rollback and poisoned thermal workspace after every accepted original day')
     p.add_argument('--original-temperature-opt',choices=('O0','O2'),help='Diagnostic only: recompile literal original temperature owner at explicit matched flags; never rebind BUILD')
     a=p.parse_args();out=a.output.resolve();out.mkdir()
     sys.path.insert(0,str(R/'app/hybrid_water'))
@@ -63,6 +64,21 @@ def main():
     try:
         flags=meta['identity']['donor_flags'];include=['-I'+str(out),'-I'+str(a.bundle),'-I'+str(a.provider/'build/swap-obj'),'-I'+str(a.provider/'build/ttutil-obj')]
         witness=R/'integration/architecture-modularity01/season_witness11.f90'
+        if a.compact_daily_restore:
+            assert meta['identity']['private_process_state10']['policy']=='compact-module-state-v1'
+            # One selected provider per module, generated owners override their
+            # literal source preimages. The unchanged historical gate keeps its
+            # old compilation route and the new witness is opt-in only.
+            for directory in (a.provider/'build/ttutil-obj',a.provider/'build/swap-obj',a.bundle):
+                for module in directory.glob('*.mod'):shutil.copyfile(module,out/module.name)
+            include=['-I'+str(out),'-J'+str(out)]
+            source=witness.read_text()
+            source=source.replace(' use iso_fortran_env,only:int8',' use iso_fortran_env,only:int8\n use private_process_state10,only:private_capture,private_rollback\n use MOD_SoilTemperature,only:hps_poison_workspace14')
+            anchor=' if(any(window==[366,731,1096,1461,1827]))then'
+            assert source.count(anchor)==1
+            source=source.replace(anchor,' call private_capture()\n call hps_poison_workspace14()\n call private_rollback()\n'+anchor)
+            witness=out/'season_witness11.f90';witness.write_text(source)
+            report['compact_daily_restore']=dict(days=a.last-a.first,witness_sha256=H(witness),scope='All ten private owners capture/rollback; thermal worker scratch poisoned each accepted day, physical continuation by unchanged original solver')
         command('observer',['gfortran',*flags,*include,'-c',witness])
         main=(a.bundle/'swap_main.f90').read_text(encoding='cp1252')
         anchor='use hybrid_day_window, only: return_at_day_end';assert main.count(anchor)==1
