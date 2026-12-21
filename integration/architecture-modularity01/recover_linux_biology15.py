@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -108,7 +109,16 @@ def main():
         assert old_meta['build']['optimization'] == 'O0'
         report['original_actor_authority'] = authority
         save()
-        bundle = args.work / 'coherent-O0'
+        # gfortran embeds compile/output-directory details in loaded ELF
+        # sections under the retained debug/check flags. Rebuild at the exact
+        # authenticated original output path so a byte-identical loaded image
+        # is a meaningful recovery prerequisite, then retain an exact copy in
+        # this run's artifact directory.
+        retained_executable = Path(old_meta['build']['executable']).resolve()
+        bundle = retained_executable.parent.parent
+        runner_temp = Path(os.environ['RUNNER_TEMP']).resolve()
+        assert bundle.is_relative_to(runner_temp), 'Authenticated build path outside runner temp'
+        assert not bundle.exists(), 'Original build path already occupied; no overwrite'
         call('normal-coherent-O0-build', [sys.executable, '-B',
              args.producer / 'tools/solute/run_water.py', '--macro-v5-crop-project',
              '--full-seasons', '--macro-biology', 'wofost', '--build-only',
@@ -116,6 +126,11 @@ def main():
              '--output', bundle, '--kernel-opt', 'O0'])
         _, proof = verify_equivalent(old_bundle, bundle)
         report['exact_source_input_compiler_flags_and_loaded_image'] = proof
+        retained_bundle = args.work / 'coherent-O0'
+        shutil.copytree(bundle, retained_bundle)
+        bundle = retained_bundle
+        report['identity_build_path'] = str(retained_executable.parent.parent)
+        report['retained_audit_copy'] = str(bundle)
         save()
         focus = args.work / 'focus'
         prefix = focus / 'two-days'
