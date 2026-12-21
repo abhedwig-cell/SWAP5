@@ -1,0 +1,36 @@
+{
+  "work_unit": "SWAP5-ARCH-CLOSURE15",
+  "source_candidate": "427adbc6404fa700d66db03654869ef0a59f44ca",
+  "baseline": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "primary_PR": 2131,
+  "phase": "EXACT_THERMAL_CANDIDATE_READY_FOR_EXPECTED_HEAD_MERGE",
+  "implemented": true,
+  "tested": true,
+  "qualified": true,
+  "integrated": false,
+  "evidence_branch": "codex/architecture-compact-module-state14-evidence",
+  "no_release_or_tag": true,
+  "qualification_custody": "CLOSURE15_ADMISSION_RAW.json",
+  "retained_original_thermal_science": {
+    "run": 50049697593,
+    "head": "0fa5033536705c4b456194a575e739e9a94316b3",
+    "status": "success"
+  },
+  "strict_preflight_successor": {
+    "run": 50055849319,
+    "head": "96224febe8f4d8ece65c8b1b9725b9d21e060668",
+    "status": "success",
+    "full_unchanged_season_days_reexecuted": 0
+  },
+  "scope_limits": [
+    "Thermal record only; no full-SWAP population memory or thread-safety claim",
+    "Numerical Linux and numerical/analytic Windows annual366/cold/rollback; all five numerical Windows years additionally executed and audited",
+    "Other387 fields remain conservative; analytic Linux not qualified"
+  ],
+  "next_blocks": [
+    "Generic crop codec: retained dead biomass and atomic reused-target read",
+    "Shared existing worker publication/diagnostic implementation: net deletion; profile guards remain literal",
+    "Authenticated cancelled Linux WOFOST472 prefix and one473..481 suffix"
+  ],
+  "B2_not_automatically_integrated": true
+}
