@@ -174,7 +174,7 @@ OWNER16=PREFIX+'closure_scope16.py'
 TEST16=PREFIX+'test_literal_scope16.py'
 # Root pins these independently after committing the reviewed owner and tests.
 OWNER16_COMMIT='1552961f62dfdd3cf0ae7fd4b3b8d501db51668f'
-OWNER16_ENTRY='100644 blob d3fec6317fb3cb040b64207634f321ba8c59b4e6'
+OWNER16_ENTRY='100644 blob c9debf405572c33c92a57c96d9054d62b0ab8eb2'
 OWNER16_SHA256='086e1b687296c4228374d60310b707d9361614aed205c41db3b38dd4c52578dc'
 TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
 
