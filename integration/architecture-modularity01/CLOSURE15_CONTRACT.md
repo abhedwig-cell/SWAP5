@@ -29,6 +29,19 @@ members, stale legacy retained biomass, truncated-read atomicity, and existing
 legacy clipped/grass byte fixtures. B2's modified transaction owner is an
 explicit external dependency; do not merge B2 or alter its interfaces.
 
+The existing generic weather/irrigation joint file is the production adoption
+point: preserve its public ABI and S5WI0001 bytes when actual and potential
+retained biomass are zero. Valid nonzero retained biomass selects S5WI0002 and
+the complete existing crop codec before opening the destination. Readers accept
+both explicit tags. No S5NC crop/soil-N envelope or bounded Hupsel app format is
+changed. Qualify through the authentic existing TCS6 rooted weather/heat/
+irrigation driver: manufactured retained state at accepted day8, actual fresh
+process restart followed by physical days9..10, continuous/cold equality,
+allocation refusal and rollback, CRC/config/schema refusals and legacy byte
+identity. A valid live continuation requires its owning bootstrap and oracle
+closure (335 modules, estimated85 recompiles with authenticated local reuse);
+this impact selects the bounded end-to-end gate rather than a season replay.
+
 ## Retained biological qualification
 
 The authenticated cancelled original Linux WOFOST O0 artifact remains immutable.
