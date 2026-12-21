@@ -9,6 +9,7 @@ module shared_slice16_probe
  use MOD_integral,only:integral
  use MOD_integral_global,only:ialpwet_day,ialpdry_day,inqredrot_day
  use MOD_meteo,only:ptra
+ use MOD_cropdevelopment,only:swdmi2rd
  use plant_interface,only:fl_cropemergence,rd,noddrz,sw_drought
  use variables,only:h,qrot,dt
  implicit none
@@ -150,15 +151,22 @@ end subroutine
  real(real64)::demand,depth,stress(2),answer(3),negative(3),old_tail
  integer::u,n,saved_n
  integer::i,population_count
+ integer::original_swdmi2rd
  integer(int64)::rss_before,rss_after,owner_bytes
  character(40)::word
  logical::emerged,ok
  call require16(fl_cropemergence.and.rd>0d0.and.sw_drought==1,'actual evolved Feddes crop required')
  heads=h;public_root=qrot;demand=ptra;depth=rd;emerged=fl_cropemergence
+ original_swdmi2rd=swdmi2rd
+ call require16(original_swdmi2rd/=2,'actual original Grass diagnostic crop gate is disabled')
  ! The native task1 boundary precedes TimeControl. Supply an explicit common
  ! process-observer integration duration; this is not an accepted water step.
  dt=1d0/64d0
  print *,'SHARED_SLICE16_MANUFACTURED_PROCESS_DURATION',dt
+ ! The actual Grass input leaves this diagnostic crop-consumer gate disabled.
+ ! Select it only inside this process experiment, after retained-state equality.
+ swdmi2rd=2
+ print *,'SHARED_SLICE16_MANUFACTURED_CROP_HISTORY_GATE',original_swdmi2rd,swdmi2rd
  call image16(origin)
  call hps_mod_re_global_capture()
  ! Manufactured drought forcing, evaluated by the genuine original owner.
@@ -254,6 +262,8 @@ end subroutine
  call save16('root-owner16.bin')
  ! A real next root evaluation after rollback, with the original input fields.
  h=heads;ptra=demand;rd=depth;fl_cropemergence=emerged;qrot=public_root
+ swdmi2rd=original_swdmi2rd
+ print *,'SHARED_SLICE16_RESTORED_ORIGINAL_CROP_HISTORY_GATE',swdmi2rd
  call RootExtraction(2);call consumers16('next-original-root-process',.false.,answer)
  call save16('root-next16.bin')
  print *,'SHARED_SLICE16_REAL_ROOT_HISTORY_ROLLBACK_CONSUMERS_PASS'

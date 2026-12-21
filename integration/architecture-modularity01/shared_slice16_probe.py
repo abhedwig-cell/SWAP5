@@ -57,7 +57,11 @@ def main():
   except subprocess.TimeoutExpired as e:q=subprocess.CompletedProcess(argv,124,e.stdout or b'',e.stderr or b'');censored=True
   (a.output/(label+'.stdout')).write_bytes(q.stdout);(a.output/(label+'.stderr')).write_bytes(q.stderr)
   report['events'].append(dict(label=label,argv=list(map(str,argv)),returncode=q.returncode,censored=censored,seconds=time.monotonic()-start,limit_seconds=limit));save()
-  assert not censored and q.returncode==((100 if native else 0)if expected is None else expected),label
+  wanted=(100 if native else 0)if expected is None else expected
+  success=not censored and q.returncode==wanted and report['events'][-1]['seconds']<=limit
+  if not success:
+   report.update(status='ACTUAL_FAILURE_RETAINED',failed_label=label,expected_returncode=wanted);save()
+  assert success,label
   return q
  flags=[str(compiler),*identity['donor_flags'],'-I'+str(a.output),'-J'+str(a.output)]
  if a.projected:flags+=['-DSHARED_SLICE16']
