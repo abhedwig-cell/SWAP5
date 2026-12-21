@@ -173,11 +173,12 @@ FROZEN15_SHA256='52c7ecf651a51de45344e9f31f74af10c45c04c3d1a6b9b30adc74da53288aa
 OWNER16=PREFIX+'closure_scope16.py'
 TEST16=PREFIX+'test_literal_scope16.py'
 # Root pins these independently after committing the reviewed owner and tests.
-OWNER16_COMMIT='d52a79d7bb25ed829babed5f8c8e9bbf36ba2064'
-OWNER16_ENTRY='100644 blob 77db33227cdb2ccf621ce7ad45f497ac01289702'
-OWNER16_SHA256='16f4d92e0655ea8785d2b581c40b3f8fddfe89c67575a04859729e8ddcd73ff2'
-TEST16_ENTRY='100644 blob 483bbeb9faffdffbf73477cf73f189c6a97b93b3'
+OWNER16_COMMIT='1552961f62dfdd3cf0ae7fd4b3b8d501db51668f'
+OWNER16_ENTRY='100644 blob d3fec6317fb3cb040b64207634f321ba8c59b4e6'
+OWNER16_SHA256='086e1b687296c4228374d60310b707d9361614aed205c41db3b38dd4c52578dc'
+TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
 
+@lru_cache(maxsize=1)
 def load_frozen15():
     require_commit(DEPENDENCY16)
     body=git('show',DEPENDENCY16+':'+PREFIX+'verify_scope.py')
@@ -202,10 +203,20 @@ def load_exception_owner16(read):
 def validate16(now,read):
     owner=load_exception_owner16(read)
     legacy=load_frozen15()
+    old_owner=legacy.load_exception_owner(lambda p:git('show',DEPENDENCY16+':'+p))
+    operational=old_owner.MODIFIED|old_owner.NEW|old_owner.QUALIFICATION|{
+        legacy.OWNER,legacy.CONTROL_TEST,PREFIX+'STATUS.json',
+        'src/legacy/b1_10_port/headcalc.f90',
+        'src/adapter/mod_reference_richards_legacy_binding.f90',
+        'src/adapter/mod_b110_production_soil_water_task2.f90'}
     return owner.validate(now,read,tree,entry,git,
-                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate)
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
 
-check15=check
+# Explicit historical API. Its check reads the real current HEAD, so calling it
+# on a16 tree correctly refuses; actual immutable15 controls use its validate.
+validate15=validate
+def check15():
+    return load_frozen15().check()
 
 def check16():
     assert not git('status','--porcelain'),'Dirty source checkout'
@@ -217,6 +228,7 @@ def check16():
 # Current live entrypoint; validate/check15 remain available for explicit actual
 # immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
 check=check16
+validate=validate16
 
 def publication_dependencies_preserved():
     check()
