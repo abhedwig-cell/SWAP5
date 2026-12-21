@@ -54,6 +54,10 @@ reinstates positive-zero tails even when the live workspace is dirty.
   public macro prefix, plant, all logical root values and every remaining owner
   including heat match authenticated retained references. All four daily rows
   match the corresponding retained annual run exactly.
+- The normal public CLI refuses the authenticated old-format/source checkpoint
+  before native execution or accepted output. A subsequent own-v2 cold restart
+  succeeds and matches the complete day-3 native files. Origins/builds remain
+  unchanged; no checkpoint identity is rewritten.
 - External discard, stale acceptance refusal, retry, acceptance and subsequent
   disk recovery pass for both heat routes. All 16 corrected prepares install a
   20-second watchdog including process launch; maximum observed time is 13.352s.
@@ -85,7 +89,7 @@ The severe-drought v1 observers pass, but dry history was zero because the actua
 crop gate was disabled. The moderate-only v2 observers correctly fail the new
 both-positive assertion on all four old/new O0/O2 executions; no physics failure
 or completion is inferred. The corrected v3 observers activate and restore the
-original gate explicitly and pass. Every attempt remains in raw custody.
+original gate explicitly and pass. All native attempts and logs remain in raw custody.
 
 The first external v1 tests passed their physical assertions but lacked an
 installed watchdog. They are not deadline-qualified. Corrected external-v2 runs
