@@ -168,6 +168,56 @@ def check():
     return {**validate(now, lambda p: git('show', head + ':' + p)),
             'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
+DEPENDENCY16='8b0b7d6b206d07ecf74a454172b323158cdc7408'
+FROZEN15_SHA256='52c7ecf651a51de45344e9f31f74af10c45c04c3d1a6b9b30adc74da53288aa6'
+OWNER16=PREFIX+'closure_scope16.py'
+TEST16=PREFIX+'test_literal_scope16.py'
+# Root pins these independently after committing the reviewed owner and tests.
+OWNER16_COMMIT='d52a79d7bb25ed829babed5f8c8e9bbf36ba2064'
+OWNER16_ENTRY='100644 blob 77db33227cdb2ccf621ce7ad45f497ac01289702'
+OWNER16_SHA256='16f4d92e0655ea8785d2b581c40b3f8fddfe89c67575a04859729e8ddcd73ff2'
+TEST16_ENTRY='100644 blob 483bbeb9faffdffbf73477cf73f189c6a97b93b3'
+
+def load_frozen15():
+    require_commit(DEPENDENCY16)
+    body=git('show',DEPENDENCY16+':'+PREFIX+'verify_scope.py')
+    assert hashlib.sha256(body).hexdigest()==FROZEN15_SHA256,'Changed frozen15 guard'
+    module=types.ModuleType('actual_frozen15_guard')
+    module.__file__=str(R/PREFIX/'verify_scope.py')
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def load_exception_owner16(read):
+    assert re.fullmatch(r'[0-9a-f]{40}',OWNER16_COMMIT),'Unpinned16 owner'
+    require_commit(OWNER16_COMMIT)
+    body=git('show',OWNER16_COMMIT+':'+OWNER16)
+    assert hashlib.sha256(body).hexdigest()==OWNER16_SHA256,'Changed pinned16 owner bytes'
+    assert entry(body)==OWNER16_ENTRY,'Changed pinned16 owner object'
+    assert entry(read(OWNER16))==OWNER16_ENTRY,'Unreviewed current16 owner'
+    module=types.ModuleType('independently_pinned16_owner')
+    module.__file__=str(R/OWNER16)
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def validate16(now,read):
+    owner=load_exception_owner16(read)
+    legacy=load_frozen15()
+    return owner.validate(now,read,tree,entry,git,
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate)
+
+check15=check
+
+def check16():
+    assert not git('status','--porcelain'),'Dirty source checkout'
+    assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
+    head=git('rev-parse','HEAD').decode().strip()
+    proof=validate16(tree(head),lambda p:git('show',head+':'+p))
+    return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
+
+# Current live entrypoint; validate/check15 remain available for explicit actual
+# immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
+check=check16
+
 def publication_dependencies_preserved():
     check()
     return True
