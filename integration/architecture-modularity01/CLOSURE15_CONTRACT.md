@@ -56,3 +56,31 @@ The remaining387 conservative fields, generic composition, heterogeneous worker
 reuse, whole-column population memory/throughput and broader functionality stay
 open until separately implemented and qualified. This contract does not claim
 the ten final criteria complete.
+
+## Consolidate the source-preservation proof
+
+After the physical repairs, replace repeated reconstruction of thirteen accepted
+historical inverse stages by literal inheritance from the complete accepted
+canonical tree2478f7a770519604740b775ba6b7552ca31294d7. Its verified merge tree is
+0aa69f9ef0afbdd4a66823c86ad47121e198273f and equals the qualified PR2131 candidate.
+The recorded17 CI successes refer to candidate427adbc, not a fictional direct
+execution at2478. Historical inverse code and original receipts remain immutable
+Git evidence. No physical gate or model limit is changed by this consolidation.
+
+Compare every baseline mode/type/blob, including all existing integration
+drivers, proof receipts, workflows and attributes. Allow only a finite declared
+ARCH15 delta pinned to immutable postimage(s); do not allow arbitrary new
+executable or data extensions/prefixes. Explicitly include the two changed
+nonphysical archival/audit helpers. Protect operational manifests and scripts
+as source. Guard implementation is the explicitly reviewed trusted entrypoint;
+do not pretend it cryptographically pins itself. Its exception-owner module
+must be pinned independently before loading its declarations.
+
+Keep the live public guard APIs, dirty/replacement-ref refusal, fresh HEAD/tree
+queries, HeadCalc argument/characteristic checks and duplicate-interface check.
+Report literal canonical inheritance and historical_inverse_reexecuted=false;
+do not return inverse-execution/recovered-by-inverse booleans as current facts.
+Run the retained25+5 mutation tests and add actual altered-map controls for
+formerly permitted integration drivers/receipts, unknown additions, source
+exception mutation, deletion, mode and symlink substitution. Measure source
+deletion and check costs. Admission and physical qualification remain separate.
