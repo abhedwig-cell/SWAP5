@@ -20,7 +20,7 @@ def main():
  finally:sys.argv=argv
  common=re.search(r'(?m)^COMMON=\(([^\n]+)\)',shell)[1].split();sources=re.search(r'(?ms)^MODULE_SRC=\(\n(.*?)^\)',shell)[1].split()
  # Existing dependency completion understands the newly extracted module.
- ordered=subprocess.check_output([sys.executable,'-B',str(R/'tests/support/augment_bartholomeus_backend_sources.py'),*sources],cwd=R,text=True).splitlines()
+ ordered=subprocess.check_output([sys.executable,'-B',str(R/'tests/support/augment_bartholomeus_backend_sources.py'),'--all',*sources],cwd=R,text=True).splitlines()
  baseline={}
  for name in ('mod_fmr_parallel_worker_pool.f90','mod_fmr_parallel_root_uptake_pool.f90'):
   relative='src/runtime/'+name;body=subprocess.check_output(['git','show',BASE+':'+relative],cwd=R);destination=a.output/('baseline-'+name);destination.write_bytes(body);baseline[relative]=dict(path=str(destination),sha256=H(body),ref=BASE)
