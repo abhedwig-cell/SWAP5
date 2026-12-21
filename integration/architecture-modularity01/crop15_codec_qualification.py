@@ -12,12 +12,11 @@ H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 USES=re.compile(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?(\w+)',re.M|re.I)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
- p.add_argument('--cache-build',type=Path,required=True);p.add_argument('--opt',choices=['O0','O2'],required=True)
+ mode=p.add_mutually_exclusive_group(required=True)
+ mode.add_argument('--cache-build',type=Path);mode.add_argument('--fresh',action='store_true',help='compile the exact production dependency closure once in output/cache')
+ p.add_argument('--opt',choices=['O0','O2'],required=True)
  p.add_argument('--run-budget',type=int,default=30,help='codec/compile process budget, not the physical native deadline')
  a=p.parse_args();a.output.mkdir(exist_ok=True)
- cache=json.loads((a.cache_build/'BUILD.json').read_text());assert cache['optimization']==a.opt
- compiler=Path(cache['compiler']);assert H(compiler)==cache['compiler_sha256']
- os.environ['PATH']=str(compiler.parent)+os.pathsep+os.environ['PATH']
  events=[]
  def run(args,cwd,label):
   start=time.monotonic();timed_out=False
@@ -31,6 +30,36 @@ def main():
   return q.stdout
  ordered=run([sys.executable,'-B',R/'tests/support/augment_bartholomeus_backend_sources.py','--all',CODEC],R,'closure').decode().splitlines()
  assert ordered[-1]==CODEC
+ if a.fresh:
+  # Build only the codec's real dependencies; each variant still recompiles its
+  # own codec and driver below through the same authenticated cache pathway.
+  a.cache_build=a.output/'cache';a.cache_build.mkdir()
+  compiler=Path(shutil.which('gfortran')).resolve()
+  flags=['-'+a.opt,'-std=f2008','-ffree-line-length-none','-ffp-contract=off']
+  if a.opt=='O0':flags+=['-g','-fcheck=all','-ffpe-trap=invalid,zero,overflow']
+  flags+=['-I'+str(a.cache_build),'-J'+str(a.cache_build)]
+  fresh=dict(compiler=str(compiler),compiler_sha256=H(compiler),optimization=a.opt,flags=flags,build_complete=False,compile=[],module_providers14={},source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),closure=ordered[:-1])
+  def save_build():(a.cache_build/'BUILD.json').write_text(json.dumps(fresh,indent=2)+'\n')
+  save_build()
+  for i,relative in enumerate(ordered[:-1]):
+   source=R/relative;source_sha=H(source);obj=a.cache_build/f'{i:03d}-{source.stem}.o'
+   argv=[str(compiler),*flags,'-c',str(source),'-o',str(obj)]
+   run(argv,a.cache_build,'fresh-provider')
+   assert H(source)==source_sha,relative
+   object_sha=H(obj)
+   fresh['compile'].append(dict(source=relative,source_sha256=source_sha,object=str(obj),object_sha256=object_sha,command=dict(argv=argv,returncode=events[-1]['returncode'],seconds=events[-1]['seconds'],censored=events[-1]['timed_out'],limit_seconds=a.run_budget)))
+   for name in re.findall(r'^\s*module\s+(\w+)\s*$',source.read_text(),re.M|re.I):
+    mod=a.cache_build/(name.lower()+'.mod');assert mod.is_file(),name
+    fresh['module_providers14'][name.lower()]=dict(source=relative,source_sha256=source_sha,object_sha256=object_sha,path=str(mod),sha256=H(mod))
+   save_build()
+  assert H(compiler)==fresh['compiler_sha256']
+  for row in fresh['compile']:
+   assert H(R/row['source'])==row['source_sha256'] and H(Path(row['object']))==row['object_sha256']
+  for provider in fresh['module_providers14'].values():assert H(Path(provider['path']))==provider['sha256']
+  fresh['build_complete']=True;save_build()
+ cache=json.loads((a.cache_build/'BUILD.json').read_text());assert cache['optimization']==a.opt
+ compiler=Path(cache['compiler']);assert H(compiler)==cache['compiler_sha256']
+ os.environ['PATH']=str(compiler.parent)+os.pathsep+os.environ['PATH']
  entries={x['source']:x for x in cache['compile']}
  assert cache['build_complete']
  module_inputs={}
