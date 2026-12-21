@@ -15,6 +15,7 @@ H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
  p.add_argument('--input-cache',type=Path,required=True);p.add_argument('--cache-build',type=Path,required=True)
+ p.add_argument('--reuse-common',type=Path,help='explicit sealed successful compiler prefix; never inherits model execution')
  p.add_argument('--opt',choices=['O0','O2'],required=True);a=p.parse_args()
  a.output=a.output.resolve();a.output.mkdir(exist_ok=True)
  driver,fixture=prepare(a.output/'prepared',a.input_cache.resolve())
@@ -23,7 +24,9 @@ def main():
  os.environ['PATH']=str(compiler.parent)+os.pathsep+os.environ['PATH'];os.environ['OMP_NUM_THREADS']='1'
  events=[];write_timings={}
  def run(args,cwd,label,native=False):
-  budget=20 if native else 60;start=time.monotonic();timed_out=False
+  # Only the authentic large driver compiler gets the selected expanded budget.
+  # The v1 O2 driver was censored at60s without executing a model.
+  budget=20 if native else (180 if label=='driver'else 60);start=time.monotonic();timed_out=False
   try:q=subprocess.run(list(map(str,args)),cwd=cwd,capture_output=True,timeout=budget)
   except subprocess.TimeoutExpired as e:
    timed_out=True;q=subprocess.CompletedProcess(args,124,e.stdout or b'',e.stderr or b'')
@@ -44,13 +47,25 @@ def main():
   for module in re.findall(r'^\s*module\s+(\w+)\s*$',(R/relative).read_text(),re.M|re.I):
    assert module.lower()not in providers;providers[module.lower()]=relative
  common=a.output/'common';common.mkdir()
+ prefix=None;prefix_records={}
+ if a.reuse_common:
+  prefix=json.loads(a.reuse_common.read_text())
+  assert prefix['optimization']==a.opt and prefix['compiler_sha256']==H(compiler)
+  assert prefix['flags']==[f for f in cache['flags']if not f.startswith(('-I','-J'))]
+  prefix_records={row['key']:row for row in prefix['providers']}
+  for row in prefix_records.values():
+   assert H(Path(row['source']))==row['source_sha256']
+   assert H(Path(row['object']))==row['object_sha256']
+  for name,digest in prefix['module_images'].items():
+   assert H(Path(name))==digest;shutil.copy2(name,common/Path(name).name)
  module_inputs={}
  for module,provider in cache['module_providers14'].items():
   if provider['source']not in ordered:continue
   entry=entries[provider['source']]
   assert provider['source_sha256']==entry['source_sha256']and provider['object_sha256']==entry['object_sha256']
   assert H(Path(provider['path']))==provider['sha256']
-  shutil.copy2(provider['path'],common/Path(provider['path']).name);module_inputs[module]=provider
+  if prefix is None:shutil.copy2(provider['path'],common/Path(provider['path']).name)
+  module_inputs[module]=provider
  flags=[f for f in cache['flags']if not f.startswith(('-I','-J'))]
  def local_flags(out):return flags+['-I'+str(out),'-J'+str(out)]
  objects=[];changed=set();records=[]
@@ -62,18 +77,36 @@ def main():
   if old is not None:assert old['command']['argv'][1:1+len(cache['flags'])]==cache['flags']
   reuse=old is not None and not(dependencies&changed)and old['source_sha256']==H(source)
   reuse=reuse and Path(old['object']).exists()and H(Path(old['object']))==old['object_sha256']
-  if reuse:obj=Path(old['object'])
+  if prefix is not None:
+   inherited=prefix_records[relative];assert inherited['source_sha256']==H(source)
+   obj=Path(inherited['object']);reuse=True
+  elif reuse:obj=Path(old['object'])
   else:
    changed.add(relative);obj=common/f'{index:03d}-{source.stem}.o'
    run([compiler,*local_flags(common),'-c',source,'-o',obj],common,'provider')
-  records.append(dict(source=relative,actual_source=str(source),source_sha256=H(source),object=str(obj),object_sha256=H(obj),cached=bool(reuse)))
+  records.append(dict(key=relative,source=str(source),source_sha256=H(source),object=str(obj),object_sha256=H(obj),cached=bool(reuse),prefix_reused=prefix is not None))
   objects.append(obj)
  # Compile the same authoritative original HeadCalc and independent oracles
  # used by the retained driver. No translated replacement solver is supplied.
  externals=[R/'src/legacy/b1_10_port/headcalc.f90']+[fixture/(name+'_oracle.f90')for name in ('astro','daily_meteo','crop_germination','initial_owner','task2','preparation','sowing','oxygen','co2')]
  for index,source in enumerate(externals):
-  obj=common/f'external-{index}.o';run([compiler,*local_flags(common),'-c',source,'-o',obj],common,'oracle')
-  objects.append(obj);records.append(dict(source=str(source),source_sha256=H(source),object=str(obj),object_sha256=H(obj),cached=False))
+  key='external/'+source.name
+  if prefix is not None:
+   inherited=prefix_records[key];assert inherited['source_sha256']==H(source);obj=Path(inherited['object'])
+  else:
+   obj=common/f'external-{index}.o';run([compiler,*local_flags(common),'-c',source,'-o',obj],common,'oracle')
+  objects.append(obj);records.append(dict(key=key,source=str(source),source_sha256=H(source),object=str(obj),object_sha256=H(obj),cached=False,prefix_reused=prefix is not None))
+ # The production age adapter imports an external C filesystem publisher; USE
+ # analysis cannot discover this real link dependency. Supply its actual source.
+ ccompiler=compiler.with_name('gcc'+compiler.suffix);assert ccompiler.exists()
+ csource=R/'app/support/restart_publish.c';cobj=common/'restart_publish.o'
+ cflags=['-'+a.opt,'-std=c11']
+ cversion=run([ccompiler,'--version'],common,'c-compiler-version').splitlines()[0]
+ run([ccompiler,*cflags,'-c',csource,'-o',cobj],common,'c-publisher');objects.append(cobj)
+ cprovider=dict(key='external/restart_publish.c',source=str(csource),source_sha256=H(csource),object=str(cobj),object_sha256=H(cobj),compiler=str(ccompiler),compiler_sha256=H(ccompiler),compiler_version=cversion,flags=cflags,cached=False)
+ records.append(cprovider)
+ common_manifest=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),optimization=a.opt,compiler_sha256=H(compiler),flags=flags,providers=records,module_images={str(p):H(p)for p in common.glob('*.mod')},prefix_manifest=str(a.reuse_common)if prefix else None,prefix_manifest_sha256=H(a.reuse_common)if prefix else None,scope='Authenticated common production compiler closure; no inherited native execution')
+ (a.output/'COMMON_BUILD.json').write_text(json.dumps(common_manifest,indent=2)+'\n')
  executables={};variants={}
  for variant in ('baseline','candidate'):
   out=a.output/variant;out.mkdir()
@@ -88,7 +121,7 @@ def main():
   rsp=out/'link.rsp';rsp.write_text('\n'.join('"'+v.replace('\\','/')+'"'for v in linkargs)+'\n')
   run([compiler,'@'+str(rsp)],out,'link');executables[variant]=exe
   variants[variant]=dict(adapter_source_sha256=H(source),object_sha256=H(obj),executable_sha256=H(exe),flags=local_flags(out))
- (a.output/'BUILD.json').write_text(json.dumps(dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),compiler=str(compiler),compiler_sha256=H(compiler),cache_build=str(a.cache_build),cache_manifest_sha256=H(a.cache_build/'BUILD.json'),common_providers=records,common_recompiled=len(changed),module_inputs=module_inputs,variants=variants),indent=2)+'\n')
+ (a.output/'BUILD.json').write_text(json.dumps(dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),compiler=str(compiler),compiler_sha256=H(compiler),cache_build=str(a.cache_build),cache_manifest_sha256=H(a.cache_build/'BUILD.json'),common_providers=records,common_recompiled=len(changed),module_inputs=module_inputs,variants=variants,common_manifest_sha256=H(a.output/'COMMON_BUILD.json'),reused_prefix_manifest_sha256=H(a.reuse_common)if prefix else None),indent=2)+'\n')
  weather=[fixture/name for name in ('weather.999','altered.999','bad.999','backup.999')]
  def execute(variant,mode,stocks,checkpoint='unused'):
   return run([executables[variant],*weather,mode,'neutral',checkpoint,stocks],executables[variant].parent,variant+'-'+stocks+'-'+mode,native=True)
