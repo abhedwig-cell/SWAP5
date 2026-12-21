@@ -196,10 +196,14 @@ def promote(s, module, filename):
     return s, promoted, records
 
 
-def copy_fields(fields, destination, origin):
+def copy_fields(fields, destination, origin, active_extents=None):
     result = []
     for f in fields:
         a = destination + f['name']; b = origin + f['name']
+        if active_extents and f['name'] in active_extents:
+            n = active_extents[f['name']]
+            result.append(f'{a}={b}(1:{n})' if not origin else f'{a}=0d0\n{a}(1:{n})={b}')
+            continue
         if f['allocatable']:
             bounds = ','.join(f'lbound({b},{i}):ubound({b},{i})' for i in range(1, f['rank']+1))
             result += [f'if(allocated({a}))deallocate({a})', f'if(allocated({b}))then',
@@ -234,7 +238,9 @@ def original_types(source):
         r'(?ims)^\s*type\s+(\w+)\s*\n(.*?)^\s*end\s*type\s+\1\b',source)}
 
 
-def codec(fields, module, types):
+def codec(fields, module, types, active_extents=None):
+    if active_extents:
+        return projected_codec(fields, module, types, active_extents)
     prefix = 'hps_' + module.lower()
     decl = '\n'.join('  '+f['declaration'] for f in fields)
     header = f'''\n  public :: {prefix}_capture,{prefix}_rollback,{prefix}_write,{prefix}_read,{prefix}_apply,{prefix}_initialize
@@ -526,8 +532,8 @@ def native_adapter(output):
 
 def validate_bundle(bundle, metadata):
     if metadata is None:return
-    if metadata.get('policy') not in (POLICY,'compact-module-state-v1'):raise ValueError('Unknown private process policy')
-    if metadata.get('policy')=='compact-module-state-v1':
+    if metadata.get('policy') not in (POLICY,'compact-module-state-v1','compact-module-state-v2'):raise ValueError('Unknown private process policy')
+    if metadata.get('policy') in ('compact-module-state-v1','compact-module-state-v2'):
         expected_compact=hashlib.sha256(Path(__file__).with_name('compact_module_state14.py').read_bytes()).hexdigest()
         if metadata.get('compact_generator_sha256')!=expected_compact:raise ValueError('Compact owner generator changed; rebuild')
     expected=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -535,3 +541,133 @@ def validate_bundle(bundle, metadata):
     inv=Path(bundle)/'PRIVATE_PROCESS_INVENTORY10.json'
     if hashlib.sha256(inv.read_bytes()).hexdigest()!=metadata['inventory_sha256']:
         raise ValueError('Private owner inventory differs from build')
+
+
+ROOT_ACTIVE_EXTENTS16 = {name: 'numnod' for name in (
+    'hroot', 'mflux', 'mroot', 'qpotrot', 'qredwet', 'qreddry', 'qredsol', 'qredfrs', 'qredrwu')}
+
+
+def projected_codec(fields, module, types, extents):
+    """Use the same typed codec with explicit fixed-array slice metadata."""
+    import copy
+    selected = {f['name']: f for f in fields if f['name'] in extents}
+    if set(selected) != set(extents) or len(set(extents.values())) != 1:
+        raise ValueError('Projection requires one explicit shared active extent')
+    n = next(iter(extents.values()))
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', n):
+        raise ValueError('Active extent must be an explicit Fortran identifier')
+    projected = copy.deepcopy(fields)
+    for f in projected:
+        if f['name'] in extents:
+            if f['allocatable'] or f['rank'] != 1 or not re.fullmatch(r'real\(8\),\s*dimension\(macp\)\s*::\s*'+f['name'], f['declaration'], re.I):
+                raise ValueError('Unsupported projected fixed-array declaration')
+            f.update(declaration='real(8), allocatable :: '+f['name']+'(:)', allocatable=True)
+    header, body = codec(projected, module, types)
+    prefix = 'hps_' + module.lower()
+    header = header.replace('type :: hps_state_t', 'type :: hps_state_t\n  integer :: hps_extent=0')
+    header += f'\n public::{prefix}_live_ready,{prefix}_origin_ready,{prefix}_pending_ready,{prefix}_payload_bytes\n'
+    # Initialization belongs to the real original declarations, not snapshots.
+    body = body.replace('\n'.join(initialization(projected, types)), '\n'.join(initialization(fields, types)), 1)
+    for dest, origin in [('hps_origin%', ''), ('', 'hps_origin%'), ('', 'hps_pending%')]:
+        body = body.replace(copy_fields(projected, dest, origin), copy_fields(fields, dest, origin, extents), 1)
+    body = body.replace(f'subroutine {prefix}_capture()\n', f'subroutine {prefix}_capture()\nif(.not.{prefix}_live_ready())error stop "Invalid projected live state"\nhps_origin%hps_extent={n}\n')
+    body = body.replace("if(.not.hps_has_origin)error stop 'No private owner origin'", f'if(.not.{prefix}_origin_ready())error stop "Invalid projected origin"')
+    body = body.replace("if(.not.hps_has_pending)error stop 'No staged private owner'", f'if(.not.{prefix}_pending_ready())error stop "Invalid projected pending"')
+    body = body.replace('integer,intent(in)::unit\n', f'integer,intent(in)::unit\nif(.not.{prefix}_live_ready())error stop "Invalid projected live write"\nwrite(unit){n}\n', 1)
+    body = body.replace('ok=.false.;hps_has_pending=.false.\n', f'ok=.false.;hps_has_pending=.false.\nread(unit,iostat=ios)candidate%hps_extent\nif(ios/=0)return\nif(candidate%hps_extent/={n}.or.{n}<1.or.{n}>macp)return\n', 1)
+    for name in extents:
+        old = f'write(unit)allocated({name})\nif(allocated({name}))then\nwrite(unit)lbound({name}),ubound({name})\nwrite(unit){name}\nend if'
+        assert old in body
+        body = body.replace(old, f'write(unit).true.\nwrite(unit)1,{n}\nwrite(unit){name}(1:{n})')
+        anchor = f'allocate(candidate%{name}(lower(1):upper(1)),stat=ios)'
+        assert anchor in body
+        body = body.replace(anchor, f'if(lower(1)/=1.or.upper(1)/=candidate%hps_extent)return\n'+anchor)
+    body = body.replace('hps_pending=candidate', f'if(.not.{prefix}_image_ready(candidate))return\nhps_pending=candidate')
+    shape = '\n'.join(f'if(.not.allocated(image%{name}))return\nif(lbound(image%{name},1)/=1.or.size(image%{name})/={n})return' for name in extents)
+    tails = '\n'.join(f'do i={n}+1,macp\nif(transfer({name}(i),0_8)/=0_8)return\nenddo' for name in extents)
+    body += f'''
+logical function {prefix}_live_ready()result(ok)
+integer::i
+ok=.false.
+if({n}<1.or.{n}>macp)return
+{tails}
+ok=.true.
+end function
+logical function {prefix}_image_ready(image)result(ok)
+type(hps_state_t),intent(in)::image
+ok=.false.
+if({n}<1.or.{n}>macp.or.image%hps_extent/={n})return
+{shape}
+ok=.true.
+end function
+logical function {prefix}_origin_ready()result(ok)
+ok=.false.
+if(.not.hps_has_origin)return
+ok={prefix}_image_ready(hps_origin)
+end function
+logical function {prefix}_pending_ready()result(ok)
+ok=.false.
+if(.not.hps_has_pending)return
+ok={prefix}_image_ready(hps_pending)
+end function
+integer(8) function {prefix}_payload_bytes()result(bytes)
+bytes=int(storage_size(hps_origin),8)/8_8
+{chr(10).join('if(allocated(hps_origin%'+f['name']+'))bytes=bytes+8_8*size(hps_origin%'+f['name']+')' for f in projected if f['allocatable'])}
+end function
+'''
+    return header, body
+
+
+def apply_active_projection(output, inventory, specifications):
+    """Project declared owners through the existing codec and coordinator."""
+    import copy
+    output=Path(output); result=copy.deepcopy(inventory); checks=[]; origins=[]; roles={}
+    for module, spec in specifications.items():
+        row=next(r for r in result['owners'] if r['module']==module)
+        path=output/(spec['filename']+'.f90'); source=path.read_text(encoding='cp1252')
+        types=original_types(source); oldheader,oldbody=codec(row['fields'],module,types)
+        header,body=codec(row['fields'],module,types,spec['extents'])
+        assert source.count(oldheader)==source.count(oldbody)==1
+        source=source.replace(oldheader,header).replace(oldbody,body)
+        if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', module):
+            raise ValueError('Invalid projected owner module identifier')
+        # The first proven context is the existing immutable MOD_grid extent.
+        # Additional bindings require an explicit qualified specification.
+        if set(spec['extents'].values()) != {'numnod'}:
+            raise ValueError('Unqualified active extent binding')
+        start,end=module_region(source,module)
+        owner=source[start:end]
+        declaration=re.compile(r'(?im)^(\s*module[ \t]+'+re.escape(module)+r'[ \t]*\n)')
+        assert len(declaration.findall(owner))==1, 'Ambiguous projected owner declaration'
+        owner=declaration.sub(lambda m:m[0]+'   use MOD_grid, only: numnod\n',owner,count=1)
+        source=source[:start]+owner+source[end:]
+        path.write_text(source,encoding='cp1252'); row['active_extents']=spec['extents'];row['generated_source_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        prefix='hps_'+module.lower(); checks.append(prefix+'_pending_ready');origins.append(prefix+'_origin_ready');roles[module]=spec['extents']
+    # Keep compact14 renderer literal; add only v2's thermal origin preflight.
+    path=output/'temperature.f90'; source=path.read_text(encoding='cp1252')
+    extra='''
+logical function hps_origin_ready16()result(ok)
+integer::idx
+ok=.false.
+if(.not.hps_has_origin14)return
+if(.not.hps_column_valid14(hps_origin14))return
+idx=hps_bank_index14(hps_origin14%parameter_set_id)
+if(idx==0)return
+ok=hps_outer_parameters_match14(hps_parameter_bank14(idx)%values)
+end function
+'''
+    pos=source.lower().index('end module mod_soiltemperature');source=source[:pos]+extra+source[pos:]
+    source=source.replace(' public::hps_column_state14_t', ' public::hps_origin_ready16\n public::hps_column_state14_t',1);path.write_text(source,encoding='cp1252')
+    next(r for r in result['owners'] if r['module']=='MOD_SoilTemperature')['generated_source_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+    coordinator=output/'private_process_state10.f90';text=coordinator.read_text()
+    imports='\n'.join('use '+m+',only:hps_'+m.lower()+'_pending_ready,hps_'+m.lower()+'_origin_ready' for m in specifications)
+    text=text.replace('implicit none\nprivate', imports+'\nuse MOD_SoilTemperature,only:hps_origin_ready16\nimplicit none\nprivate',1)
+    anchor="if(.not.staged)error stop 'Private process restore has no complete staged image'"
+    text=text.replace(anchor,anchor+'\n'+'\n'.join(f'if(.not.{c}())error stop "Invalid projected pending before any apply"' for c in checks))
+    anchor='subroutine private_rollback()'
+    begin=text.index(anchor); pos=text.index('call ',begin)
+    text=text[:pos]+'if(.not.hps_origin_ready16())error stop "Invalid thermal origin before any rollback"\n'+'\n'.join(f'if(.not.{c}())error stop "Invalid projected origin before any rollback"' for c in origins)+'\n'+text[pos:]
+    schema=hashlib.sha256(json.dumps(dict(parent=result['schema'],active_extents=roles),sort_keys=True).encode()).hexdigest()
+    text=text.replace(result['schema'],schema).replace('S5PVT014','S5PVT016');coordinator.write_text(text)
+    result.update(policy='compact-module-state-v2',schema=schema,active_extent_projection=roles)
+    (output/'PRIVATE_PROCESS_INVENTORY10.json').write_text(json.dumps(result,indent=2)+'\n');return result
