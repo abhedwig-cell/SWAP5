@@ -22,6 +22,18 @@ def main():
   return path
  authenticate(a.bundle/'BUILD.json');meta=json.loads((a.bundle/'BUILD.json').read_text());identity=meta['identity']
  authenticate(a.native_seed)
+ if a.projected:
+  transformation=a.native_seed.with_suffix('.TRANSFORM16.json');authenticate(transformation)
+  proof=json.loads(transformation.read_text())
+  assert proof['role']=='MANUFACTURED_TEST_ONLY_LOSSLESS_ROOT_REPRESENTATION_SEED_NOT_PUBLIC_RESTART'
+  assert proof['output_sha256']==H(a.native_seed)
+  assert proof['new_BUILD_sha256']==H(a.bundle/'BUILD.json')
+  assert proof['BUILD_or_input_identity_rewritten']is False and proof['public_restart_admission']is False
+  assert proof['checkpoint_json_literal']is True and proof['all_other_zip_members_literal']is True
+  lineage=accepted['representation_seed_lineage']
+  authenticate(Path(lineage['old_bindings']));authenticate(Path(lineage['old_probe']))
+  assert proof['old_bindings_sha256']==H(lineage['old_bindings'])
+  assert proof['old_probe_sha256']==H(lineage['old_probe'])
  for name,digest in meta['inputs'].items():
   assert H(a.case/name)==digest,('Actual case differs from accepted original input',name)
  compiler=Path(shutil.which('gfortran'));assert H(compiler)==identity['compiler_sha256']
