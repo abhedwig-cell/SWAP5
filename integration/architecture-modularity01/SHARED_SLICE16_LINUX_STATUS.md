@@ -72,14 +72,15 @@ PR2132, biological recovery, B2 PR2122 and external PR58 were not mutated.
 
 ## Exact next admission procedure
 
-1. Complete/review PR2132's selected exact-head CI and biological recovery.
-   Integrate the dependency only when its own gates pass.
+1. Complete/review PR2132's selected exact-head CI. Integrate the dependency
+   only when its own gates pass. Monitor/classify biological recovery separately;
+   this bounded root block does not grant broader biological admission.
 2. Complete/review the current PR2133 Linux O0/O2 and selected existing CI gates.
    Preserve actual artifacts and classify any failures without weakening guards,
    identities, physical budgets or time limits.
 3. Reconcile canonical/dependency trees and external review findings. Retarget
    PR2133 to integration/f-ci-canonical; do not merge it into its current stacked
-   codex/architecture-generic-closure15 base, which would alter the frozen producer.
+   codex/architecture-generic-closure15 base, which would alter the frozen dependency.
 4. Perform controlled admission only with expected head/base and retained
    merge-parent/tree checks. No release or tag is permitted.
 
