@@ -1,0 +1,701 @@
+{
+  "observed_utc": "2026-12-21 14:18:53 UTC",
+  "source_candidate": "d3d1634ba775dd747df5e54226f60569e7ce8b6a",
+  "canonical_verified_via_git_ls_remote": "2478f7a770519604740b775ba6b7552ca31294d7",
+  "integration_order": [
+    2132,
+    2133
+  ],
+  "admission": "BLOCKED_REQUIRED_CI_QUEUED",
+  "canonical_mutated": false,
+  "release_or_tag_created": false,
+  "unchanged_source_controls_inherited": {
+    "tests": 51,
+    "status": "PASS",
+    "new_execution_this_recheck": false
+  },
+  "observations": {
+    "pr2132": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "url": "https://github.com/abhedwig-cell/SWAP5/pull/2132",
+        "number": 2132,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": true,
+        "body": "Generic weather/irrigation restarts could lose actual/potential retained dead biomass; reused/truncated crop decoding could leave stale or partial state. The existing codec now stages reads and carries complete biomass under the existing versioned interface. The existing joint file preserves S5WI0001 bytes for zero stocks and selects S5WI0002 for nonzero stocks; its authoritative codec preflight protects existing destinations. S5NC and all physical equations/budgets remain unchanged.\n\nSix duplicated publication/diagnostic helpers now have one implementation in the existing worker runtime: 170 production lines removed, unchanged public entrypoints, profile guards and OpenMP execution. Source preservation now compares all 26,362 accepted canonical tree entries plus finite independently pinned exceptions; it removes 173 implementation lines and protects old integration drivers/evidence formerly covered by a broad prefix rule. Historical inverse evidence remains in Git; no old owner or HEAD is projected.\n\nLocal qualification: Windows O0/O2 genuine pool baseline/current and cross-opt bytes exact with real concurrency/mass checks; crop complete/reuse/660 truncated-prefix controls and eight legacy fixtures pass; actual rooted weather/water/heat/irrigation cold days9–10, full-state rollback, CRC/config/schema refusals and destination preservation pass. Joint checkpoints/endpoints are cross-opt exact, longest native request2.672s under unchanged20s limit. M8 source-only checks verify22 generated files,45 donor objects, flags,60 donor modules,4 TTUTIL modules/library literally unchanged; no unchanged seasonal replay. Old25+old5+new7 source controls, compact14 controls, current MC/RC1 preservation and independent bounded review pass.\n\nDraft pending selected Linux/CI. Local raw custody is complete. This does not admit the old macro prototype: Linux WOFOST O0 authenticated472 prefix/one473–481 recovery remains queued in run50778421759, with full audit/donor/late gates still required. Remaining original fields stay conservative; full-column population memory/throughput, heterogeneous composition and all ten end criteria remain open. PR2122/B2 and the published release/tag remain untouched. No release or tag.\n\nCanonical baseline2478f7a770519604740b775ba6b7552ca31294d7 is the verified PR2131 merge. Candidate8b0b7d6b206d07ecf74a454172b323158cdc7408. Contract/status: integration/architecture-modularity01/CLOSURE15_CONTRACT.md and CLOSURE15_STATUS.json. Raw pool/codec bytes: CLOSURE15_NATIVE_RAW.json; joint native states, all failed prefixes, final source/emission receipts and recovery are retained at [immutable evidence d85c6354f49](https://github.com/abhedwig-cell/SWAP5/tree/d85c6354f49ba8a1a6ee0f6dfe5d195aabccc381/integration/architecture-modularity01), indexed by CLOSURE15_FINAL_RAW.json with actual Git-byte CRC/SHA readback. CLOSURE15_FINAL_STATUS.json distinguishes local qualification, pending Linux/CI and remaining end criteria.",
+        "title": "ARCH-CLOSURE15: complete generic crop restarts and consolidate existing worker/runtime proof",
+        "base": "integration/f-ci-canonical",
+        "base_sha": "2478f7a770519604740b775ba6b7552ca31294d7",
+        "head": "codex/architecture-generic-closure15",
+        "head_sha": "8b0b7d6b206d07ecf74a454172b323158cdc7408",
+        "head_repo_id": 1357193305,
+        "head_repo_full_name": "abhedwig-cell/SWAP5",
+        "merge_commit_sha": "28e199fb3d2002c3e0dc6cd8a92caa9c8a5cf184",
+        "user": {
+          "login": "abhedwig-cell",
+          "name": "abhedwig-cell",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "id": 324926644
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-21T11:14:30Z",
+        "updated_at": "2026-12-21T11:27:49Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 29,
+        "changed_files": 40,
+        "additions": 52869,
+        "deletions": 706,
+        "display_url": "https://github.com/abhedwig-cell/SWAP5/pull/2132",
+        "display_title": "ARCH-CLOSURE15: complete generic crop restarts and consolidate existing worker/runtime proof"
+      },
+      "isError": false
+    },
+    "pr2133": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "url": "https://github.com/abhedwig-cell/SWAP5/pull/2133",
+        "number": 2133,
+        "state": "open",
+        "merged": false,
+        "mergeable": true,
+        "draft": true,
+        "body": "The existing root owner stored nine 5,000-node arrays in every private image. The explicit compact-module-state-v2 policy stores validated active slices through the existing typed codec while preserving all 21 fields, early-exit stress history and allocation semantics. Measured owner storage at 113 nodes falls from 360,376 to 9,096 bytes; default/full-private and compact-v1 emitted Fortran remains literal.\n\nWindows O0/O2 tests pass for actual root/integral consumers, both stress histories, full rollback, fresh cold state, malformed extents/tails, numeric/analytic public cold runs and watched external discard/retry. All 51 current and unchanged prior source controls pass at d3d1634ba775dd747df5e54226f60569e7ce8b6a, including live-validator compatibility and prior operational reader checks. Actual Windows evidence and incomplete attempts are retained in SHARED_SLICE16_RAW.json with verified Git custody.\n\nThe Linux O0/O2 workflow authenticates retained Linux source/toolchain/native input and executes fresh root-state and numeric/analytic public gates. Candidate execution is still required: run 50809256918 is queued. A Windows toolchain is explicitly refused before any compile/model call; that negative control is not Linux qualification.\n\nStacked on frozen PR #2132 (8b0b7d6b206d07ecf74a454172b323158cdc7408). Its required CI and existing biological recovery remain pending. Do not merge this draft into its current stacked base. Merge #2132 first, reconcile and retarget this PR to integration/f-ci-canonical, and integrate only after exact-head Linux/source/regression gates and review pass. No release or tag; no automatic B2 integration. See SHARED_SLICE16_STATUS.md and SHARED_SLICE16_LINUX_CONTRACT.md in integration/architecture-modularity01/.\n\nCurrent source/queue observations, actual control logs, verified Git custody and recovery procedure are preserved separately on the [evidence branch](https://github.com/abhedwig-cell/SWAP5/blob/codex/architecture-shared-slice16-evidence/integration/architecture-modularity01/SHARED_SLICE16_LINUX_STATUS.md). That metadata branch is not presented as a qualified operational source tree.",
+        "title": "Compact original root state through the shared typed codec",
+        "base": "codex/architecture-generic-closure15",
+        "base_sha": "8b0b7d6b206d07ecf74a454172b323158cdc7408",
+        "head": "codex/architecture-shared-slice16",
+        "head_sha": "d3d1634ba775dd747df5e54226f60569e7ce8b6a",
+        "head_repo_id": 1357193305,
+        "head_repo_full_name": "abhedwig-cell/SWAP5",
+        "merge_commit_sha": "b320fecfac2c1ea5beeefaea4182f6324f052cd7",
+        "user": {
+          "login": "abhedwig-cell",
+          "name": "abhedwig-cell",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "id": 324926644
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-21T13:07:41Z",
+        "updated_at": "2026-12-21T13:25:53Z",
+        "closed_at": null,
+        "merged_at": null,
+        "commits": 18,
+        "changed_files": 23,
+        "additions": 21278,
+        "deletions": 21,
+        "display_url": "https://github.com/abhedwig-cell/SWAP5/pull/2133",
+        "display_title": "Compact original root state through the shared typed codec"
+      },
+      "isError": false
+    },
+    "ci2132": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 50788251053,
+            "name": "PUB-P2E09 Reference-only threshold freeze",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2677,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251053/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251053/logs",
+            "workflow_id": 360945222
+          },
+          {
+            "id": 50788250609,
+            "name": "PUB-P1E02 post-solver rollback",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2588,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250609/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250609/logs",
+            "workflow_id": 360819422
+          },
+          {
+            "id": 50788251179,
+            "name": "F-CI canonical qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 9362,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251179/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251179/logs",
+            "workflow_id": 351968455
+          },
+          {
+            "id": 50788250585,
+            "name": "PUB-ME D3 origin authority",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 3722,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250585/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250585/logs",
+            "workflow_id": 360941245
+          },
+          {
+            "id": 50788250935,
+            "name": "PUB-P2E02 Reference uncertainty",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2590,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250935/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250935/logs",
+            "workflow_id": 360820711
+          },
+          {
+            "id": 50788251022,
+            "name": "F-MIG431-INT12-D Gash qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2303,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251022/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251022/logs",
+            "workflow_id": 374030810
+          },
+          {
+            "id": 50788250951,
+            "name": "PUB-P2E06 Reference local-balance scaling",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2677,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250951/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250951/logs",
+            "workflow_id": 360870488
+          },
+          {
+            "id": 50788251362,
+            "name": "ARCH-CLOSURE15 generic state and existing worker pools",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251362/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251362/logs",
+            "workflow_id": 462391997
+          },
+          {
+            "id": 50788250592,
+            "name": "SWAP5-PERF01 exact implementation admission",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 496,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250592/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250592/logs",
+            "workflow_id": 390988677
+          },
+          {
+            "id": 50788250709,
+            "name": "F-CI110 reconstructed performance admission",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 4785,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250709/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250709/logs",
+            "workflow_id": 367350343
+          },
+          {
+            "id": 50788251058,
+            "name": "SWAP431 empirical root oxygen qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1709,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251058/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251058/logs",
+            "workflow_id": 377534434
+          },
+          {
+            "id": 50788250602,
+            "name": "PUB-P2E04 Reference failure census",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2597,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250602/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250602/logs",
+            "workflow_id": 360832909
+          },
+          {
+            "id": 50788251278,
+            "name": "F-PERF-CANON01 B1 recomposition",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2462,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251278/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251278/logs",
+            "workflow_id": 367302279
+          },
+          {
+            "id": 50788250906,
+            "name": "ARCH-MOD01 explicit hydraulic isolation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 41,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250906/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250906/logs",
+            "workflow_id": 454778177
+          },
+          {
+            "id": 50788250953,
+            "name": "ARCH-MOD11 complete annual crop and heat seasons",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 16,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250953/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250953/logs",
+            "workflow_id": 456397466
+          },
+          {
+            "id": 50788250655,
+            "name": "PUB-P2E04 Reference B/C sweeps",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2592,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250655/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250655/logs",
+            "workflow_id": 360835414
+          },
+          {
+            "id": 50788250952,
+            "name": "F-PERF-CANON01 D AHL50",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2431,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250952/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250952/logs",
+            "workflow_id": 367340071
+          },
+          {
+            "id": 50788250631,
+            "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 3057,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250631/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250631/logs",
+            "workflow_id": 369778710
+          },
+          {
+            "id": 50788251180,
+            "name": "F-MIG431 LOW08-A qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2480,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251180/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251180/logs",
+            "workflow_id": 373048667
+          },
+          {
+            "id": 50788250767,
+            "name": "F-PE-MULTI01 current-canonical scaling",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 178,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250767/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250767/logs",
+            "workflow_id": 368200985
+          },
+          {
+            "id": 50788250728,
+            "name": "F-MIG431-INT12-E detailed interception qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2284,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250728/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250728/logs",
+            "workflow_id": 374169088
+          },
+          {
+            "id": 50788250665,
+            "name": "PUB-P2E10 broad E0 paired matrix",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2665,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250665/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250665/logs",
+            "workflow_id": 360950713
+          },
+          {
+            "id": 50788250989,
+            "name": "F-PE-MULTI06 mode7 generated worker pool",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 4,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250989/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250989/logs",
+            "workflow_id": 371427738
+          },
+          {
+            "id": 50788251012,
+            "name": "F-MIG431-INT12-P0 qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2576,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251012/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251012/logs",
+            "workflow_id": 372453937
+          },
+          {
+            "id": 50788251111,
+            "name": "PUB-P2E07 Reference cancellation floor",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2670,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251111/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251111/logs",
+            "workflow_id": 360931626
+          },
+          {
+            "id": 50788250570,
+            "name": "Hupsel production native crop logical successor",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 47,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250570/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250570/logs",
+            "workflow_id": 408036196
+          },
+          {
+            "id": 50788250686,
+            "name": "PUB-P2E08 Reference valid calibration domain",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2667,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250686/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250686/logs",
+            "workflow_id": 360940299
+          },
+          {
+            "id": 50788250776,
+            "name": "F-GC42 live whole-window service",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 5861,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250776/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250776/logs",
+            "workflow_id": 361291030
+          },
+          {
+            "id": 50788250693,
+            "name": "PUB-ME D1 transition authority",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 3727,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250693/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250693/logs",
+            "workflow_id": 360931329
+          },
+          {
+            "id": 50788251061,
+            "name": "PUB-P2E01 E0 paired pilot",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 3506,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251061/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251061/logs",
+            "workflow_id": 360804071
+          },
+          {
+            "id": 50788250928,
+            "name": "SWAP431 crop CO2 response qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1556,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250928/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250928/logs",
+            "workflow_id": 377452065
+          },
+          {
+            "id": 50788250599,
+            "name": "SWAP431 crop rootgrow DVS qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1638,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250599/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788250599/logs",
+            "workflow_id": 377436526
+          },
+          {
+            "id": 50788251107,
+            "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 5270,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251107/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251107/logs",
+            "workflow_id": 366506117
+          },
+          {
+            "id": 50788251060,
+            "name": "SWAP431 root constant LRV qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 1706,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251060/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50788251060/logs",
+            "workflow_id": 377461752
+          }
+        ]
+      },
+      "isError": false
+    },
+    "ci2133": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "workflow_runs": [
+          {
+            "id": 50809259053,
+            "name": "ARCH-MOD11 complete annual crop and heat seasons",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 18,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809259053/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809259053/logs",
+            "workflow_id": 456397466
+          },
+          {
+            "id": 50809256856,
+            "name": "ARCH-MOD10 original crop root heat private state",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 17,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256856/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256856/logs",
+            "workflow_id": 456198753
+          },
+          {
+            "id": 50809256880,
+            "name": "MC-SOL01 file-driven Reference column",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 507,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256880/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256880/logs",
+            "workflow_id": 390809132
+          },
+          {
+            "id": 50809256840,
+            "name": "ARCH-MOD01 explicit hydraulic isolation",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 43,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256840/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256840/logs",
+            "workflow_id": 454778177
+          },
+          {
+            "id": 50809256918,
+            "name": "Shared active-slice original owner qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 2,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256918/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256918/logs",
+            "workflow_id": 462510811
+          },
+          {
+            "id": 50809256838,
+            "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 5272,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256838/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256838/logs",
+            "workflow_id": 366506117
+          },
+          {
+            "id": 50809256878,
+            "name": "F-CI110 reconstructed performance admission",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 4787,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256878/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256878/logs",
+            "workflow_id": 367350343
+          },
+          {
+            "id": 50809256832,
+            "name": "F-CI canonical qualification",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 9364,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256832/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256832/logs",
+            "workflow_id": 351968455
+          },
+          {
+            "id": 50809256842,
+            "name": "MC-SOL01 original SWP chemistry",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 434,
+            "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256842/jobs",
+            "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/50809256842/logs",
+            "workflow_id": 391575466
+          }
+        ]
+      },
+      "isError": false
+    },
+    "bio": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 156698296607,
+            "name": "recovered-wofost-O0",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50778421759,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "reviews2132": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "reviews": []
+      },
+      "isError": false
+    },
+    "threads2132": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "review_threads": []
+      },
+      "isError": false
+    },
+    "reviews2133": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "reviews": []
+      },
+      "isError": false
+    },
+    "threads2133": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "review_threads": []
+      },
+      "isError": false
+    },
+    "Linux_current": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 156803415316,
+            "name": "actual-linux (O0)",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50809256918,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 156803416016,
+            "name": "actual-linux (O2)",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50809256918,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "generic_dependency": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 156731678306,
+            "name": "real-existing-contracts (O0)",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50788251362,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 156731678490,
+            "name": "real-existing-contracts (O2)",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 50788251362,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+}
