@@ -1,0 +1,68 @@
+name: Shared active-slice original owner qualification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'app/hybrid_water/private_process_state10.py'
+      - 'app/hybrid_water/daily_host.py'
+      - 'tools/solute/run_water.py'
+      - 'integration/architecture-modularity01/shared_slice16*'
+      - 'integration/architecture-modularity01/closure_scope16.py'
+      - '.github/workflows/architecture-shared-slice16.yml'
+permissions:
+  contents: read
+concurrency:
+  group: shared-slice16-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-linux:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: app/hybrid_water
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.c
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare actual original Linux provider
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran gcc; fi
+          python -B -c "import os;from pathlib import Path;from user_prepare import prepare;prepare(Path(os.environ['RUNNER_TEMP'])/'provider')"
+      - name: Literal source preservation
+        run: |
+          python -B integration/architecture-modularity01/test_literal_scope16.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/source16.json"
+      - name: Actual retained-seed and fresh public qualification
+        run: python -B integration/architecture-modularity01/shared_slice16_platform.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/shared-slice16"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-slice16-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/shared-slice16
+            ${{ runner.temp }}/source16.json
+            ${{ runner.temp }}/provider/PREPARED.json
+            ${{ runner.temp }}/provider/compile.log
+          retention-days: 30

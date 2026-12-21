@@ -35,8 +35,8 @@ def compare(old,new):
  cold=(new/'cold-native.stdout').read_text(errors='replace');assert'SHARED_SLICE16_FRESH_PROCESS_ROOT_CODEC_EXACT_PASS'in cold
  return dict(status='ACTUAL_ALL21_ROOT_FIELDS_CONSUMERS_ROLLBACK_COLD_AND_STORAGE_COMPARISON_PASS',old_report_sha256=H(old/'PROBE16.json'),new_report_sha256=H(new/'PROBE16.json'),logical=logical,original_consumers_hex=a,old=previous,new=current,observed_owner_byte_reduction=previous['owner_bytes']-current['owner_bytes'],observed_wire_byte_reduction=previous['root_wire_bytes']-current['root_wire_bytes'],scope='Root-owner records and actual process-only experiments. Manufactured fixed integrationduration and stress alternatives; fresh rootcodec process only. No ordinary public restart waiver, warm150 replay, whole-column population throughput or thread-safety claim.',controller_sha256=H(__file__))
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--suffix',default='v1',choices=('v1','v2','v3'));a=p.parse_args();results=[]
- for opt in ('O0','O2'):
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--work',type=Path,required=True);p.add_argument('--suffix',default='v1',choices=('v1','v2','v3'));p.add_argument('--opt',choices=('O0','O2'));a=p.parse_args();results=[];opts=(a.opt,)if a.opt else('O0','O2')
+ for opt in opts:
   root=a.work/('shared-slice16-'+opt);result=compare(root/('reference-'+a.suffix),root/('projected-'+a.suffix));result['optimization']=opt;results.append(result)
   if a.suffix in ('v2','v3'):
    for label in ('reference-'+a.suffix,'projected-'+a.suffix):
@@ -60,10 +60,11 @@ def main():
      gates.append(original)
     assert gates[0]==gates[1]
     result['manufactured_process_crop_history_gate']=dict(original=gates[0],experiment=2,restored_before_next_process=True,input_identity_changed=False,new_profile_admission=False)
- assert results[0]['logical']==results[1]['logical'],'cross-opt logical state differs'
- assert results[0]['original_consumers_hex']==results[1]['original_consumers_hex'],'cross-opt original consumers differ'
- for opt,result in zip(('O0','O2'),results):
-  out=a.work/('shared-slice16-'+opt)/('projected-'+a.suffix);result['cross_opt_all21_logical_and_consumer_exact']=True
+ if len(results)==2:
+  assert results[0]['logical']==results[1]['logical'],'cross-opt logical state differs'
+  assert results[0]['original_consumers_hex']==results[1]['original_consumers_hex'],'cross-opt original consumers differ'
+ for opt,result in zip(opts,results):
+  out=a.work/('shared-slice16-'+opt)/('projected-'+a.suffix);result['cross_opt_all21_logical_and_consumer_exact']=len(results)==2
   (out/'COMPARISON16.json').write_text(json.dumps(result,indent=2)+'\n');shutil.copyfile(__file__,out/'shared_slice16_compare.py')
   print(opt,result['status'],result['old']['owner_bytes'],result['new']['owner_bytes'])
 if __name__=='__main__':main()
