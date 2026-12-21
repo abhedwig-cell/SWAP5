@@ -19,6 +19,9 @@ class LiteralScope16(unittest.TestCase):
   self.assertEqual(proof['dependency_candidate'],s.DEPENDENCY16)
   self.assertFalse(proof['dependency_canonical_admission_claim'])
   self.assertFalse(proof['historical_inverse_reexecuted']);self.assertFalse(proof['HEAD_projected'])
+ def test_live_generic_validate_dispatches16(self):
+  proof=s.validate(dict(self.now),self.read)
+  self.assertEqual(proof['proof_method'],'literal_candidate15_tree_plus_exact16_postimage')
  def test_actual_immutable15_guard_and_literal_tree(self):
   legacy=s.load_frozen15();baseline=s.tree(s.DEPENDENCY16)
   proof=legacy.validate(baseline,lambda p:s.git('show',s.DEPENDENCY16+':'+p))
@@ -46,6 +49,12 @@ class LiteralScope16(unittest.TestCase):
   path='app/hybrid_water/private_process_state10.py'
   with self.assertRaises(AssertionError):
    s.validate16(dict(self.now),lambda p:self.read(p)+b'\n# reader drift\n'if p==path else self.read(p))
+ def test_inherited15_operational_reader_drift_refused(self):
+  for path in ('src/runtime/mod_fmr_parallel_worker_pool.f90',
+               'src/legacy/b1_10_port/headcalc.f90',
+               'integration/architecture-modularity01/crop15_joint_prepare.py'):
+   with self.subTest(path=path),self.assertRaises(AssertionError):
+    s.validate(dict(self.now),lambda p:self.read(p)+b'\n! old reader drift\n'if p==path else self.read(p))
  def test_trusted_entrypoint_mode_and_type_remain_literal(self):
   path=s.PREFIX+'verify_scope.py';blob=self.now[path].split()[-1]
   for mode in ('100755','120000'):
