@@ -1,0 +1,34 @@
+{
+  "candidate": "8b0b7d6b206d07ecf74a454172b323158cdc7408",
+  "PR": 2132,
+  "draft": true,
+  "implemented": true,
+  "persisted": true,
+  "windows_O0_O2_native_qualified": true,
+  "selected_CI_and_Linux_complete": false,
+  "integrated": false,
+  "canonical": "2478f7a770519604740b775ba6b7552ca31294d7",
+  "physical_production_and_joint_driver_source_exact_to_tested": "6685ceab4b66743ce5004ec55871ab855bc1dafa",
+  "native_data": "CLOSURE15_NATIVE_RAW.json and CLOSURE15_JOINT_RAW.json",
+  "source_controls": "old25+old5+new7 and compact14 pass; final finite2 expansion old5+new7+clean check pass; current3 emission controls and actualM8 O0/O2 literal; currentMC16/RC1 and FSI registration pass",
+  "source_preservation": "all26362 canonical entries protected except finite immutable pinned source delta; no prefix waiver or inverse reexecution",
+  "net_source_deletion": {
+    "existing_runtime_production": 170,
+    "guard_and_owner_implementation": 173,
+    "guard_and_owner_including_newtests": 106
+  },
+  "independent_review": "biology_reconcile reviewed actual final guard/owner/emission/FSI and joint format; no bounded blocker for draft; remote Linux and full closure remain required",
+  "biology_Linux_O0": {
+    "run": 50778421759,
+    "head": "08db25ce3e534222f9e3782a70397e16995700ed",
+    "status": "QUEUED_NO_NATIVE_REQUESTS",
+    "retained_prefix": 472,
+    "remaining_single_suffix": [
+      473,
+      481
+    ]
+  },
+  "external_PR58_untouched": true,
+  "all_ten_end_criteria_completed": false,
+  "no_release_or_tag": true
+}
