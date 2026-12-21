@@ -1,6 +1,10 @@
 name: ARCH-CLOSURE15 retained Linux O0 biology recovery
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/architecture-generic-closure15]
+    paths:
+      - '.github/workflows/architecture-biology-recovery15.yml'
 permissions:
   contents: read
 concurrency:
