@@ -19,7 +19,7 @@ NEW={P+n for n in (
 NEW.add('.github/workflows/architecture-shared-slice16.yml')
 # Workflow and final evidence paths are added explicitly by the reviewing root;
 # this list never permits an arbitrary filename, extension or directory prefix.
-def validate(now,read,tree,entry,git,controls,legacy_validate):
+def validate(now,read,tree,entry,git,controls,legacy_validate,legacy_operational):
  assert len(IMPLEMENTATION)==40,'Unpinned16 implementation'
  assert git('rev-parse',BASE+'^{tree}').decode().strip()==BASE_TREE
  baseline=tree(BASE)
@@ -36,6 +36,10 @@ def validate(now,read,tree,entry,git,controls,legacy_validate):
  for path,prior in expected.items():
   if path==ENTRY:assert now[path].startswith('100644 blob '),'Invalid trusted16 entrypoint'
   else:assert now[path]==prior,('Changed literal15 dependency or pinned16 postimage',path)
- for path in sorted(MODIFIED|NEW|set(controls)):
+ # Tree inheritance alone must not replace the original operational reader
+ # contract: validate the live reader for every authenticated15 operational
+ # entry as well, including those unchanged by16.
+ assert set(legacy_operational)<=baseline.keys()
+ for path in sorted(MODIFIED|NEW|set(controls)|set(legacy_operational)|{ENTRY}):
   assert entry(read(path))==now[path],('Reader/tree16 mismatch',path)
  return dict(status='LITERAL_DEPENDENCY15_AND_FINITE_REVIEWED16_SOURCE_BOUND',proof_method='literal_candidate15_tree_plus_exact16_postimage',dependency_candidate=BASE,dependency_tree=BASE_TREE,dependency_canonical_admission_claim=False,inherited15_proof=inherited,literal_baseline_entries=len(baseline),exact16_postimage=IMPLEMENTATION,changed16_paths=sorted(MODIFIED),new16_paths=sorted(NEW),historical_inverse_reexecuted=False,HEAD_projected=False,compiler_calls_by_source_guard=0,model_calls_by_source_guard=0,canonical_admission_granted_by_this_source_guard=False)
