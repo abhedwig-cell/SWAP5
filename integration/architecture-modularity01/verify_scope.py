@@ -150,6 +150,10 @@ def headcalc_characteristics(body):
 
 
 def validate(now, read):
+    # Exact ARCH-CLOSURE15 postimage, then the unchanged accepted owner chain.
+    # The source guard itself grants no scientific qualification/admission.
+    from closure_scope15 import inverse as inverse_closure15
+    now, read = inverse_closure15(now, read, tree, entry, git)
     compact_workflow='.github/workflows/architecture-compact-state14.yml'
     compact_ci=tree('c9bcbd5fdc5270f365172f3433074262beb06069')
     assert now.get(compact_workflow)==compact_ci[compact_workflow]==entry(read(compact_workflow)), 'Changed compact qualification workflow'
