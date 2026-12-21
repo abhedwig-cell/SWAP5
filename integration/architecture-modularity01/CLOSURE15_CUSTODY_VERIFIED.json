@@ -1,0 +1,38 @@
+{
+  "status": "ACTUAL_RETAINED_GIT_PARTS_CRC_AND_EVERY_NEW_OBJECT_SHA_READBACK_PASS",
+  "evidence_ref": "7a16eefeabe17b69b27c0ae5257efbd5a3e8dcc9",
+  "candidate": "8b0b7d6b206d07ecf74a454172b323158cdc7408",
+  "source_core_diff": [],
+  "parts": [
+    {
+      "part": "CLOSURE15_JOINT_RAW_001.zip",
+      "sha256": "ef6df736158142dbfe9d342cc79ef5e9485ab6a70c4f9d44fe433da36051c615",
+      "bytes": 27897936,
+      "actual_CRC_SHA_objects_read": 277,
+      "git_blob": "1e6013f320ccc4789cb78883eb415f099873e686"
+    },
+    {
+      "part": "CLOSURE15_JOINT_RAW_002.zip",
+      "sha256": "c452c257a21d13337a0211e07f413b5e518fae7b4685410503a56782022d1f89",
+      "bytes": 27428784,
+      "actual_CRC_SHA_objects_read": 168,
+      "git_blob": "85b01ea5dbb353e3deabe7467f0721b737e11965"
+    },
+    {
+      "part": "CLOSURE15_JOINT_RAW_003.zip",
+      "sha256": "c19fe7477a03352698b10ef97d8da3e347ece1e1f373971527e02388e0727126",
+      "bytes": 406863,
+      "actual_CRC_SHA_objects_read": 5,
+      "git_blob": "358b847db53ec64feb1d13c653cc952765fa86f4"
+    },
+    {
+      "part": "CLOSURE15_FINAL_RAW_001.zip",
+      "sha256": "7d4e1175df35e6eccb2c20d57340db8bf0dcc7fa933633a0d9fdc2da049c0dd2",
+      "bytes": 157193,
+      "actual_CRC_SHA_objects_read": 52,
+      "git_blob": "5d6cd42c80ff2157f67dd4617aab9ff3c6979ea9"
+    }
+  ],
+  "all_original_failure_roles_preserved": true,
+  "no_new_model_or_compiler_execution": true
+}
