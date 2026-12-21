@@ -122,6 +122,7 @@ HELPERS='''  subroutine crop15_manufacture_retained(committed)
       call require(.false.,'crop15 preopen crop type')
     end select
     do mode=1,2
+      committed=kernel_committed_state_t()
       v=source
       if(mode==1)then
         v%grass_management_present=.true.

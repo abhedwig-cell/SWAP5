@@ -12,6 +12,36 @@ R=Path(__file__).resolve().parents[2]
 SOURCE='src/adapter/mod_crop_soil_n_joint_restart_file.f90'
 BASE='2478f7a770519604740b775ba6b7552ca31294d7'
 H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def public_weather_api(source):
+ """The two actual plain public procedures used by the shared driver.
+
+ Bind each formal argument's exact declaration, rather than assuming matching
+ procedure names alone prove the same ABI. All derived type providers are the
+ same authenticated common module images in both adapter builds.
+ """
+ statements=[];continued=''
+ for line in source.splitlines():
+  line=line.split('!',1)[0].strip().lower()
+  if not line:continue
+  continued+=line.lstrip('&').strip()
+  if continued.endswith('&'):continued=continued[:-1];continue
+  statements.append(re.sub(r'\s+','',continued));continued=''
+ result={}
+ for name in ('write_weather_irrigation_joint_restart_file','read_weather_irrigation_joint_restart_file'):
+  assert any(s.startswith('public::')and name in s[8:].split(',')for s in statements),name+' must remain public'
+  header=next(s for s in statements if s.startswith('subroutine'+name+'('))
+  args=header.split('(',1)[1][:-1].split(',');start=statements.index(header)
+  body=statements[start+1:];body=body[:next(i for i,s in enumerate(body)if s.startswith('endsubroutine'))]
+  declarations={}
+  for statement in body:
+   if '::'not in statement:continue
+   attributes,names=statement.split('::',1)
+   if 'intent('not in attributes:continue
+   for arg in args:
+    if arg in names.split(','):declarations[arg]=attributes
+  assert set(declarations)==set(args),(name,args,declarations)
+  result[name]=dict(arguments=args,declarations=declarations)
+ return result
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
  p.add_argument('--input-cache',type=Path,required=True);p.add_argument('--cache-build',type=Path,required=True)
@@ -107,21 +137,27 @@ def main():
  records.append(cprovider)
  common_manifest=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),optimization=a.opt,compiler_sha256=H(compiler),flags=flags,providers=records,module_images={str(p):H(p)for p in common.glob('*.mod')},prefix_manifest=str(a.reuse_common)if prefix else None,prefix_manifest_sha256=H(a.reuse_common)if prefix else None,scope='Authenticated common production compiler closure; no inherited native execution')
  (a.output/'COMMON_BUILD.json').write_text(json.dumps(common_manifest,indent=2)+'\n')
- executables={};variants={}
+ baseline_source=subprocess.check_output(['git','show',BASE+':'+SOURCE],cwd=R)
+ public_api=public_weather_api(baseline_source.decode())
+ assert public_api==public_weather_api((R/SOURCE).read_text()),'shared driver requires exact unchanged public API'
+ executables={};variants={};dobj=None;driver_binding=None
  for variant in ('baseline','candidate'):
   out=a.output/variant;out.mkdir()
   for mod in common.glob('*.mod'):shutil.copy2(mod,out/mod.name)
   source=R/SOURCE
   if variant=='baseline':
-   source=out/'baseline-joint.f90';source.write_bytes(subprocess.check_output(['git','show',BASE+':'+SOURCE],cwd=R))
+   source=out/'baseline-joint.f90';source.write_bytes(baseline_source)
   obj=out/'adapter.o';run([compiler,*local_flags(out),'-c',source,'-o',obj],out,'adapter')
-  dobj=out/'driver.o';run([compiler,*local_flags(out),'-c',driver,'-o',dobj],out,'driver')
+  if dobj is None:
+   dobj=common/'shared-driver.o';run([compiler,*local_flags(out),'-c',driver,'-o',dobj],out,'driver')
+   driver_binding=dict(source=str(driver),source_sha256=H(driver),object=str(dobj),object_sha256=H(dobj),flags=local_flags(out),module_interface='baseline adapter; exact public formal declarations independently matched to candidate',public_api=public_api)
+  assert H(dobj)==driver_binding['object_sha256']
   exe=out/('crop15_joint.exe'if os.name=='nt'else'crop15_joint')
   linkargs=[*local_flags(out)]+(['-Wl,--stack,16777216']if os.name=='nt'else[])+[str(dobj),str(obj),*map(str,objects),'-o',str(exe)]
   rsp=out/'link.rsp';rsp.write_text('\n'.join('"'+v.replace('\\','/')+'"'for v in linkargs)+'\n')
   run([compiler,'@'+str(rsp)],out,'link');executables[variant]=exe
   variants[variant]=dict(adapter_source_sha256=H(source),object_sha256=H(obj),executable_sha256=H(exe),flags=local_flags(out))
- (a.output/'BUILD.json').write_text(json.dumps(dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),compiler=str(compiler),compiler_sha256=H(compiler),cache_build=str(a.cache_build),cache_manifest_sha256=H(a.cache_build/'BUILD.json'),common_providers=records,common_recompiled=len(changed),module_inputs=module_inputs,variants=variants,common_manifest_sha256=H(a.output/'COMMON_BUILD.json'),reused_prefix_manifest_sha256=H(a.reuse_common)if prefix else None),indent=2)+'\n')
+ (a.output/'BUILD.json').write_text(json.dumps(dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip(),compiler=str(compiler),compiler_sha256=H(compiler),cache_build=str(a.cache_build),cache_manifest_sha256=H(a.cache_build/'BUILD.json'),common_providers=records,common_recompiled=len(changed),module_inputs=module_inputs,variants=variants,shared_driver=driver_binding,common_manifest_sha256=H(a.output/'COMMON_BUILD.json'),reused_prefix_manifest_sha256=H(a.reuse_common)if prefix else None),indent=2)+'\n')
  weather=[fixture/name for name in ('weather.999','altered.999','bad.999','backup.999')]
  def execute(variant,mode,stocks,checkpoint='unused'):
   return run([executables[variant],*weather,mode,'neutral',checkpoint,stocks],executables[variant].parent,variant+'-'+stocks+'-'+mode,native=True)
