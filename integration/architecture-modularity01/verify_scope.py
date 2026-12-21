@@ -359,7 +359,12 @@ def validate(now, read):
             'all_original_private_SAVE_heap_claim': False,
             'full_functional_or_second_field_promotion': False,
             'compiler_calls_by_source_guard': 0, 'model_calls_by_source_guard': 0,
-            'canonical_admission_granted_by_this_source_guard': False}
+            'canonical_admission_granted_by_this_source_guard': False,
+            'closure15_exact_postimage': __import__('closure_scope15').IMPLEMENTATION,
+            'closure15_changed_source': sorted(__import__('closure_scope15').MODIFIED),
+            'closure15_new_paths': sorted(__import__('closure_scope15').NEW),
+            'closure15_qualification_recipes_pinned': sorted(__import__('closure_scope15').QUALIFICATION),
+            'closure15_all_other_owners_checked_by_unchanged_chain': True}
 
 
 def check():

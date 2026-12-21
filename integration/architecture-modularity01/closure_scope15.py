@@ -6,17 +6,19 @@ other source/input/evidence. Physical qualification remains separate.
 """
 
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
-IMPLEMENTATION = 'e9669845c621ee9023c996675a819064e58f7ac4'
+IMPLEMENTATION = '8418047fdd6d272e7c98a1318c8a6a913ddfd27c'
 MODIFIED = {
     'src/runtime/mod_fmr_parallel_worker_pool.f90',
     'src/runtime/mod_fmr_parallel_root_uptake_pool.f90',
     'src/adapter/mod_wofost_crop_native_codec.f90',
+    'src/adapter/mod_crop_soil_n_joint_restart_file.f90',
     'tests/support/augment_bartholomeus_backend_sources.py',
     'tests/fpe/run_fpe_multi01_p0_scaling.sh',
 }
 NEW = {
     'src/runtime/mod_fmr_parallel_pool_publication.f90',
     '.github/workflows/architecture-biology-recovery15.yml',
+    '.github/workflows/architecture-generic-closure15.yml',
     'integration/architecture-modularity01/crop15_codec_driver.F90',
 }
 # Filled with the actual retained production drivers and recovery recipe before
@@ -25,6 +27,8 @@ QUALIFICATION = {
     'integration/architecture-modularity01/worker15_prepare.py',
     'integration/architecture-modularity01/worker15_run.py',
     'integration/architecture-modularity01/crop15_codec_qualification.py',
+    'integration/architecture-modularity01/crop15_joint_prepare.py',
+    'integration/architecture-modularity01/crop15_joint_qualification.py',
     'integration/architecture-modularity01/recover_linux_biology15.py',
     'integration/architecture-modularity01/recover_cancelled_biology15.py',
     'integration/architecture-modularity01/test_recover_cancelled_biology15.py',
