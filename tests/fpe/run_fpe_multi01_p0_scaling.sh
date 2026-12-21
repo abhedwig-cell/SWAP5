@@ -120,6 +120,7 @@ for line in s[a:b].splitlines():
 PY
 )
 MODULE_SRC+=(src/runtime/mod_fmr_parallel_physical_scheduler.f90)
+MODULE_SRC+=(src/runtime/mod_fmr_parallel_pool_publication.f90)
 MODULE_SRC+=(src/runtime/mod_fmr_parallel_worker_pool.f90)
 objects=()
 for src in "${MODULE_SRC[@]}"; do
