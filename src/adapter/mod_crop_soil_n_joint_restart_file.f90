@@ -3,6 +3,7 @@ module mod_crop_soil_n_joint_restart_file
   use iso_fortran_env,only:real64,int64,int32,int8,iostat_end
   use mod_age_joint_restart_file,only:crc32
   use mod_wofost_crop_native_codec,only:weather_native_event,weather_native_biomass,weather_native_owner,weather_native_crop_view
+  use mod_wofost_crop_native_codec,only:serialize_wofost_crop_view,WOFOST_CROP_NATIVE_LEGACY,WOFOST_CROP_NATIVE_COMPLETE
   use ieee_arithmetic,only:ieee_is_finite
   use mod_transaction_reference,only:transaction_state_t
   use mod_kernel_transactions,only:kernel_committed_state_t,kernel_parameter_identity_t, &
@@ -384,16 +385,20 @@ contains
     type(fmr_weather_crop_native_view_t)::v
     type(fmr_weather_crop_application_continuation_t)::checked
     type(swap_daily_weather_record_t)::record,previous
-    integer::u,io,st
+    integer::u,io,st,crop_schema
+    character(8)::tag
     status=1
     call export_weather_crop_native_view(bundle,v,st);if(st/=FMR_APP_BOOT_OK)return
     call reconstruct_weather_crop_native_view(v,checked,st);if(st/=FMR_APP_BOOT_OK)return
     if(.not.weather_native_profile(v%configuration))return
+    call weather_crop_codec_schema(v%crop,crop_schema,io);if(io/=0)return
+    tag='S5WI0001'
+    if(crop_schema==WOFOST_CROP_NATIVE_COMPLETE)tag='S5WI0002'
     record=v%record;previous=v%previous_record
     open(newunit=u,file=path,access='stream',form='unformatted',status='replace',iostat=io)
     if(io/=0)return
-    write(u,iostat=io)'S5WI0001'
-    if(io==0)call weather_native_payload(u,.false.,v,record,previous,io)
+    write(u,iostat=io)tag
+    if(io==0)call weather_native_payload(u,.false.,v,record,previous,io,crop_schema)
     close(u)
     if(io/=0)return
     call append_crc(path,status)
@@ -409,16 +414,19 @@ contains
     character(8)::tag
     integer(int32)::checksum
     integer(int8)::extra
-    integer::u,io
+    integer::u,io,crop_schema
     bundle=fmr_weather_crop_application_continuation_t();status=1
     if(.not.weather_native_profile(configuration))return
     call check_crc(path,io);if(io/=0)return
     v%configuration=configuration;v%record=record;v%previous_record=previous
     open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=io)
     if(io/=0)return
-    read(u,iostat=io)tag
-    if(io==0.and.tag=='S5WI0001')then
-      call weather_native_payload(u,.true.,v,record,previous,io)
+    tag='';read(u,iostat=io)tag
+    crop_schema=-1
+    if(tag=='S5WI0001')crop_schema=WOFOST_CROP_NATIVE_LEGACY
+    if(tag=='S5WI0002')crop_schema=WOFOST_CROP_NATIVE_COMPLETE
+    if(io==0.and.crop_schema>=0)then
+      call weather_native_payload(u,.true.,v,record,previous,io,crop_schema)
       if(io==0)read(u,iostat=io)checksum
       if(io==0)then
         read(u,iostat=io)extra
@@ -461,12 +469,13 @@ contains
     ok=.true.
   end function
 
-  subroutine weather_native_payload(u,reading,v,record,previous,io)
+  subroutine weather_native_payload(u,reading,v,record,previous,io,crop_schema)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(fmr_weather_crop_native_view_t),intent(inout)::v
     type(swap_daily_weather_record_t),intent(in)::record,previous
     integer,intent(out)::io
+    integer,intent(in)::crop_schema
     type(fmr_wofost_window_persistence_t)::current,prior
     integer(int64)::source,epoch,revision
     real(real64)::day,tmin,tmax
@@ -492,7 +501,7 @@ contains
     end if
     if(io/=0)return
     call weather_native_soil(u,reading,v%soil,v%configuration,io);if(io/=0)return
-    call weather_native_crop(u,reading,v%crop,io);if(io/=0)return
+    call weather_native_crop(u,reading,v%crop,io,crop_schema);if(io/=0)return
     if(.not.reading)then
       call export_wofost_window_persistence(v%current_window,current,st);if(st/=0)then;io=1;return;end if
       call export_wofost_window_persistence(v%previous_window,prior,st);if(st/=0)then;io=1;return;end if
@@ -704,11 +713,45 @@ contains
     end if
   end subroutine
 
-  subroutine weather_native_crop(u,reading,snapshot,io)
+  ! Validate the physical view and select the enclosing format before opening
+  ! its destination. Zero retained stocks retain every established v1 byte.
+  subroutine weather_crop_codec_schema(snapshot,crop_schema,io)
+    type(kernel_persistence_snapshot_t),intent(in)::snapshot
+    integer,intent(out)::crop_schema,io
+    class(transaction_state_t),allocatable::physical
+    type(fmr_wofost_crop_transaction_persistence_t)::v
+    logical::ok
+    integer::st,scratch,close_status
+    io=1;crop_schema=WOFOST_CROP_NATIVE_LEGACY
+    call snapshot%snapshot_physical(physical,ok);if(.not.ok)return
+    select type(physical)
+    type is(fmr_wofost_crop_transaction_state_t)
+      call export_fmr_wofost_crop_transaction_persistence(physical,v,ok,st)
+      if(.not.ok.or.st/=0)return
+    class default
+      return
+    end select
+    if(allocated(v%owner%biomass))then
+      if(any(v%owner%biomass%retained_dead_biomass/=0d0))crop_schema=WOFOST_CROP_NATIVE_COMPLETE
+    end if
+    if(allocated(v%potential_shadow%biomass))then
+      if(any(v%potential_shadow%biomass%retained_dead_biomass/=0d0))crop_schema=WOFOST_CROP_NATIVE_COMPLETE
+    end if
+    ! Exercise the authoritative codec's existing framing refusals (including
+    ! grass/clipped opt-ins and bounded arrays) before touching the destination.
+    open(newunit=scratch,status='scratch',access='stream',form='unformatted',iostat=io)
+    if(io/=0)return
+    call serialize_wofost_crop_view(scratch,.false.,v,io,crop_schema)
+    close(scratch,iostat=close_status)
+    if(close_status/=0)io=close_status
+  end subroutine
+
+  subroutine weather_native_crop(u,reading,snapshot,io,crop_schema)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(kernel_persistence_snapshot_t),intent(inout)::snapshot
     integer,intent(out)::io
+    integer,intent(in)::crop_schema
     type(fmr_wofost_crop_transaction_persistence_t)::v
     type(fmr_wofost_crop_transaction_state_t)::crop
     class(transaction_state_t),allocatable::physical
@@ -734,7 +777,7 @@ contains
       read(u,iostat=io)layout,lineage,revision,time,bound
     end if
     if(io/=0)return
-    call weather_native_crop_view(u,reading,v,io);if(io/=0)return
+    call serialize_wofost_crop_view(u,reading,v,io,crop_schema);if(io/=0)return
     if(reading)then
       io=1;if(layout/=904001_int64)return
       call reconstruct_fmr_wofost_crop_transaction_from_persistence(v,crop,ok,st);if(.not.ok.or.st/=0)return

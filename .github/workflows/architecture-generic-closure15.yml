@@ -1,0 +1,65 @@
+name: ARCH-CLOSURE15 generic state and existing worker pools
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/runtime/mod_fmr_parallel*pool*.f90'
+      - 'src/adapter/mod_wofost_crop_native_codec.f90'
+      - 'src/adapter/mod_crop_soil_n_joint_restart_file.f90'
+      - 'tests/support/augment_bartholomeus_backend_sources.py'
+      - 'integration/architecture-modularity01/worker15_*.py'
+      - 'integration/architecture-modularity01/crop15_*'
+      - '.github/workflows/architecture-generic-closure15.yml'
+permissions:
+  contents: read
+concurrency:
+  group: arch-closure15-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  real-existing-contracts:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.F90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compiler and exact source with real negative controls
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          gfortran --version
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/test_closure_scope15.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/closure15-source.json"
+      - name: Genuine pool baseline and changed output, real concurrent physics
+        run: python -B integration/architecture-modularity01/worker15_run.py --opt ${{ matrix.opt }} --output "$RUNNER_TEMP/worker15"
+      - name: Complete native crop codec and original legacy failure controls
+        run: python -B integration/architecture-modularity01/crop15_codec_qualification.py --fresh --opt ${{ matrix.opt }} --output "$RUNNER_TEMP/crop15"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-closure15-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/closure15-source.json
+            ${{ runner.temp }}/worker15
+            ${{ runner.temp }}/crop15
+          retention-days: 30
