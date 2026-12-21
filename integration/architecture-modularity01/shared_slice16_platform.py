@@ -57,6 +57,14 @@ def main():
   script('projected-root-probe','shared_slice16_probe.py','--provider',a.provider,'--bundle',bundle,'--case',case,'--accepted-files',candidate,'--native-seed',projected_seed,'--day',150,'--projected','--global-context-controls','--output',root/'projected-v3')
   script('all21-comparison','shared_slice16_compare.py','--work',a.work,'--opt',a.opt,'--suffix','v3')
   analytic=root/'analytic-input';shutil.copytree(case,analytic);control=analytic/'swap.swp';text=control.read_text(encoding='cp1252');text,count=re.subn(r'(?mi)^(\s*SWCALT\s*=\s*)[+-]?\d+\b',lambda m:m[1]+'1',text);assert count==1;control.write_text(text,encoding='cp1252')
+  # Analytical soil heat is an admitted profile only with the original
+  # oxygen-stress consumers disabled on every crop, as in the existing
+  # process-option qualification. Do not silently relax the model guard.
+  for crop in analytic.glob('*.crp'):
+   text=crop.read_text(encoding='cp1252')
+   for selector in ('SWOXYGEN','SWWRTNONOX'):
+    text,count=re.subn(r'(?mi)^(\s*'+selector+r'\s*=\s*)[+-]?\d+\b',lambda m:m[1]+'0',text);assert count==1,(crop.name,selector,count)
+   crop.write_text(text,encoding='cp1252')
   for mode,current_case in (('numeric',case),('analytic',analytic)):
    v1=reference if mode=='numeric'else root/'analytic-reference-bundle'
    v2=bundle if mode=='numeric'else root/'analytic-bundle'
