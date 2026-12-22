@@ -1,0 +1,1288 @@
+﻿2026-12-22T15:14:26.6874993Z Current runner version: '2.338.2'
+2026-12-22T15:14:26.6898528Z ##[group]Runner Image Provisioner
+2026-12-22T15:14:26.6899426Z Hosted Compute Agent
+2026-12-22T15:14:26.6900012Z Version: 20261111.635
+2026-12-22T15:14:26.6900863Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T15:14:26.6901598Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T15:14:26.6902228Z Worker ID: {112ef5a8-f4e8-43c8-a8bc-3a317cff77b4}
+2026-12-22T15:14:26.6902857Z Region: westus
+2026-12-22T15:14:26.6903451Z Cloud: Azure
+2026-12-22T15:14:26.6903942Z ##[endgroup]
+2026-12-22T15:14:26.6905403Z ##[group]Operating System
+2026-12-22T15:14:26.6905993Z Ubuntu
+2026-12-22T15:14:26.6906458Z 24.04.5
+2026-12-22T15:14:26.6907000Z LTS
+2026-12-22T15:14:26.6907470Z ##[endgroup]
+2026-12-22T15:14:26.6907981Z ##[group]Runner Image
+2026-12-22T15:14:26.6908531Z Image: ubuntu-24.04
+2026-12-22T15:14:26.6909060Z Version: 20261129.29.1
+2026-12-22T15:14:26.6910252Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T15:14:26.6911851Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T15:14:26.6912720Z ##[endgroup]
+2026-12-22T15:14:26.6913854Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T15:14:26.6915773Z Contents: read
+2026-12-22T15:14:26.6916307Z Metadata: read
+2026-12-22T15:14:26.6916886Z Packages: read
+2026-12-22T15:14:26.6917401Z ##[endgroup]
+2026-12-22T15:14:26.6919471Z Secret source: Actions
+2026-12-22T15:14:26.6920347Z Cache mode: write
+2026-12-22T15:14:26.6921258Z Prepare workflow directory
+2026-12-22T15:14:26.7314607Z Prepare all required actions
+2026-12-22T15:14:26.7398256Z Getting action download info
+2026-12-22T15:14:27.1675764Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T15:14:27.3804000Z Complete job name: reference-uncertainty-gate
+2026-12-22T15:14:27.4674401Z ##[group]Run actions/checkout@v4
+2026-12-22T15:14:27.4675347Z with:
+2026-12-22T15:14:27.4675862Z   filter: blob:none
+2026-12-22T15:14:27.4676403Z   sparse-checkout-cone-mode: false
+2026-12-22T15:14:27.4677259Z   sparse-checkout: /src/
+/tests/
+/app/
+/tools/
+/reference/
+/docs/publication/
+
+2026-12-22T15:14:27.4678065Z   repository: abhedwig-cell/SWAP5
+2026-12-22T15:14:27.4681773Z   token: ***
+2026-12-22T15:14:27.4682279Z   ssh-strict: true
+2026-12-22T15:14:27.4682760Z   ssh-user: git
+2026-12-22T15:14:27.4683307Z   persist-credentials: true
+2026-12-22T15:14:27.4683851Z   clean: true
+2026-12-22T15:14:27.4684319Z   fetch-depth: 1
+2026-12-22T15:14:27.4684814Z   fetch-tags: false
+2026-12-22T15:14:27.4685291Z   show-progress: true
+2026-12-22T15:14:27.4685800Z   lfs: false
+2026-12-22T15:14:27.4686257Z   submodules: false
+2026-12-22T15:14:27.4686727Z   set-safe-directory: true
+2026-12-22T15:14:27.4687324Z   allow-unsafe-pr-checkout: false
+2026-12-22T15:14:27.4688180Z env:
+2026-12-22T15:14:27.4688780Z   FC: /usr/bin/gfortran-13
+2026-12-22T15:14:27.4689288Z ##[endgroup]
+2026-12-22T15:14:27.7952260Z Syncing repository: abhedwig-cell/SWAP5
+2026-12-22T15:14:27.7955521Z ##[group]Getting Git version info
+2026-12-22T15:14:27.7956698Z Working directory is '/home/runner/work/SWAP5/SWAP5'
+2026-12-22T15:14:27.7977557Z [command]/usr/bin/git version
+2026-12-22T15:14:27.8159947Z git version 2.56.1
+2026-12-22T15:14:27.8185042Z ##[endgroup]
+2026-12-22T15:14:27.8205511Z Temporarily overriding HOME='/home/runner/work/_temp/df8683c3-4d6a-4862-bed0-d18eb81a74cb' before making global git config changes
+2026-12-22T15:14:27.8208259Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T15:14:27.8212801Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-22T15:14:27.8296706Z Deleting the contents of '/home/runner/work/SWAP5/SWAP5'
+2026-12-22T15:14:27.8305613Z ##[group]Initializing the repository
+2026-12-22T15:14:27.8310790Z [command]/usr/bin/git init /home/runner/work/SWAP5/SWAP5
+2026-12-22T15:14:27.8437402Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T15:14:27.8439410Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T15:14:27.8441717Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T15:14:27.8443184Z hint: call:
+2026-12-22T15:14:27.8444021Z hint:
+2026-12-22T15:14:27.8445034Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T15:14:27.8445979Z hint:
+2026-12-22T15:14:27.8448651Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T15:14:27.8455663Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T15:14:27.8456424Z hint:
+2026-12-22T15:14:27.8456857Z hint: 	git branch -m <name>
+2026-12-22T15:14:27.8457305Z hint:
+2026-12-22T15:14:27.8457896Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T15:14:27.8458820Z Initialized empty Git repository in /home/runner/work/SWAP5/SWAP5/.git/
+2026-12-22T15:14:27.8482693Z [command]/usr/bin/git remote add origin https://github.com/abhedwig-cell/SWAP5
+2026-12-22T15:14:27.8553353Z ##[endgroup]
+2026-12-22T15:14:27.8554878Z ##[group]Disabling automatic garbage collection
+2026-12-22T15:14:27.8558433Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T15:14:27.8601660Z ##[endgroup]
+2026-12-22T15:14:27.8603473Z ##[group]Setting up auth
+2026-12-22T15:14:27.8610945Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T15:14:27.8648709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T15:14:27.9156373Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T15:14:27.9218717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T15:14:27.9523088Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T15:14:27.9552321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T15:14:27.9777050Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T15:14:27.9821126Z ##[endgroup]
+2026-12-22T15:14:27.9822406Z ##[group]Fetching the repository
+2026-12-22T15:14:27.9836401Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +1c7a451d0f0da92d43957156132c71b9ac11e954:refs/remotes/pull/2132/merge
+2026-12-22T15:14:28.4832117Z From https://github.com/abhedwig-cell/SWAP5
+2026-12-22T15:14:28.4833526Z  * [new ref]         1c7a451d0f0da92d43957156132c71b9ac11e954 -> pull/2132/merge
+2026-12-22T15:14:28.4836690Z ##[endgroup]
+2026-12-22T15:14:28.4838000Z ##[group]Determining the checkout info
+2026-12-22T15:14:28.4839418Z ##[endgroup]
+2026-12-22T15:14:28.4840816Z ##[group]Setting up sparse checkout
+2026-12-22T15:14:28.4843420Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-22T15:14:28.4888307Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-22T15:14:28.4912470Z .git/info/sparse-checkout
+2026-12-22T15:14:28.4921405Z ##[endgroup]
+2026-12-22T15:14:28.4922805Z ##[group]Checking out the ref
+2026-12-22T15:14:28.4925312Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2132/merge
+2026-12-22T15:14:32.0062336Z Updating files:   0% (1/9194)
+2026-12-22T15:14:32.0108530Z Updating files:   1% (92/9194)
+2026-12-22T15:14:32.0156426Z Updating files:   2% (184/9194)
+2026-12-22T15:14:32.0213771Z Updating files:   3% (276/9194)
+2026-12-22T15:14:32.0276756Z Updating files:   4% (368/9194)
+2026-12-22T15:14:32.0330274Z Updating files:   5% (460/9194)
+2026-12-22T15:14:32.0390958Z Updating files:   6% (552/9194)
+2026-12-22T15:14:32.0428228Z Updating files:   7% (644/9194)
+2026-12-22T15:14:32.0491192Z Updating files:   8% (736/9194)
+2026-12-22T15:14:32.0555629Z Updating files:   9% (828/9194)
+2026-12-22T15:14:32.0604658Z Updating files:  10% (920/9194)
+2026-12-22T15:14:32.0648718Z Updating files:  11% (1012/9194)
+2026-12-22T15:14:32.0696869Z Updating files:  12% (1104/9194)
+2026-12-22T15:14:32.0757769Z Updating files:  13% (1196/9194)
+2026-12-22T15:14:32.0810618Z Updating files:  14% (1288/9194)
+2026-12-22T15:14:32.0880774Z Updating files:  15% (1380/9194)
+2026-12-22T15:14:32.0941663Z Updating files:  16% (1472/9194)
+2026-12-22T15:14:32.0985343Z Updating files:  17% (1563/9194)
+2026-12-22T15:14:32.1029728Z Updating files:  18% (1655/9194)
+2026-12-22T15:14:32.1076419Z Updating files:  19% (1747/9194)
+2026-12-22T15:14:32.1124000Z Updating files:  20% (1839/9194)
+2026-12-22T15:14:32.1168851Z Updating files:  21% (1931/9194)
+2026-12-22T15:14:32.1223666Z Updating files:  22% (2023/9194)
+2026-12-22T15:14:32.1270218Z Updating files:  23% (2115/9194)
+2026-12-22T15:14:32.1325509Z Updating files:  24% (2207/9194)
+2026-12-22T15:14:32.1375643Z Updating files:  25% (2299/9194)
+2026-12-22T15:14:32.1412322Z Updating files:  26% (2391/9194)
+2026-12-22T15:14:32.1455385Z Updating files:  27% (2483/9194)
+2026-12-22T15:14:32.1499510Z Updating files:  28% (2575/9194)
+2026-12-22T15:14:32.1546874Z Updating files:  29% (2667/9194)
+2026-12-22T15:14:32.1586149Z Updating files:  30% (2759/9194)
+2026-12-22T15:14:32.1622421Z Updating files:  31% (2851/9194)
+2026-12-22T15:14:32.1663731Z Updating files:  32% (2943/9194)
+2026-12-22T15:14:32.1693328Z Updating files:  33% (3035/9194)
+2026-12-22T15:14:32.1743605Z Updating files:  34% (3126/9194)
+2026-12-22T15:14:32.1778496Z Updating files:  35% (3218/9194)
+2026-12-22T15:14:32.1830992Z Updating files:  36% (3310/9194)
+2026-12-22T15:14:32.1874836Z Updating files:  37% (3402/9194)
+2026-12-22T15:14:32.1915599Z Updating files:  38% (3494/9194)
+2026-12-22T15:14:32.1960708Z Updating files:  39% (3586/9194)
+2026-12-22T15:14:32.2009951Z Updating files:  40% (3678/9194)
+2026-12-22T15:14:32.2060079Z Updating files:  41% (3770/9194)
+2026-12-22T15:14:32.2101278Z Updating files:  42% (3862/9194)
+2026-12-22T15:14:32.2147802Z Updating files:  43% (3954/9194)
+2026-12-22T15:14:32.2205451Z Updating files:  44% (4046/9194)
+2026-12-22T15:14:32.2278427Z Updating files:  45% (4138/9194)
+2026-12-22T15:14:32.2342307Z Updating files:  46% (4230/9194)
+2026-12-22T15:14:32.2391376Z Updating files:  47% (4322/9194)
+2026-12-22T15:14:32.2440954Z Updating files:  48% (4414/9194)
+2026-12-22T15:14:32.2491793Z Updating files:  49% (4506/9194)
+2026-12-22T15:14:32.2538598Z Updating files:  50% (4597/9194)
+2026-12-22T15:14:32.2583868Z Updating files:  51% (4689/9194)
+2026-12-22T15:14:32.2631237Z Updating files:  52% (4781/9194)
+2026-12-22T15:14:32.2674506Z Updating files:  53% (4873/9194)
+2026-12-22T15:14:32.2719916Z Updating files:  54% (4965/9194)
+2026-12-22T15:14:32.2773078Z Updating files:  55% (5057/9194)
+2026-12-22T15:14:32.2812864Z Updating files:  56% (5149/9194)
+2026-12-22T15:14:32.2868285Z Updating files:  57% (5241/9194)
+2026-12-22T15:14:32.2919889Z Updating files:  58% (5333/9194)
+2026-12-22T15:14:32.2966612Z Updating files:  59% (5425/9194)
+2026-12-22T15:14:32.3009508Z Updating files:  60% (5517/9194)
+2026-12-22T15:14:32.3049941Z Updating files:  61% (5609/9194)
+2026-12-22T15:14:32.3095579Z Updating files:  62% (5701/9194)
+2026-12-22T15:14:32.3140764Z Updating files:  63% (5793/9194)
+2026-12-22T15:14:32.3186802Z Updating files:  64% (5885/9194)
+2026-12-22T15:14:32.3226621Z Updating files:  65% (5977/9194)
+2026-12-22T15:14:32.3264331Z Updating files:  66% (6069/9194)
+2026-12-22T15:14:32.3304140Z Updating files:  67% (6160/9194)
+2026-12-22T15:14:32.3346260Z Updating files:  68% (6252/9194)
+2026-12-22T15:14:32.3398215Z Updating files:  69% (6344/9194)
+2026-12-22T15:14:32.3431599Z Updating files:  70% (6436/9194)
+2026-12-22T15:14:32.3482324Z Updating files:  71% (6528/9194)
+2026-12-22T15:14:32.3535213Z Updating files:  72% (6620/9194)
+2026-12-22T15:14:32.3592257Z Updating files:  73% (6712/9194)
+2026-12-22T15:14:32.3640733Z Updating files:  74% (6804/9194)
+2026-12-22T15:14:32.3702959Z Updating files:  75% (6896/9194)
+2026-12-22T15:14:32.3744332Z Updating files:  76% (6988/9194)
+2026-12-22T15:14:32.3789012Z Updating files:  77% (7080/9194)
+2026-12-22T15:14:32.3835792Z Updating files:  78% (7172/9194)
+2026-12-22T15:14:32.3878482Z Updating files:  79% (7264/9194)
+2026-12-22T15:14:32.3920559Z Updating files:  80% (7356/9194)
+2026-12-22T15:14:32.3961533Z Updating files:  81% (7448/9194)
+2026-12-22T15:14:32.4005773Z Updating files:  82% (7540/9194)
+2026-12-22T15:14:32.4051026Z Updating files:  83% (7632/9194)
+2026-12-22T15:14:32.4103878Z Updating files:  84% (7723/9194)
+2026-12-22T15:14:32.4148613Z Updating files:  85% (7815/9194)
+2026-12-22T15:14:32.4197617Z Updating files:  86% (7907/9194)
+2026-12-22T15:14:32.4234528Z Updating files:  87% (7999/9194)
+2026-12-22T15:14:32.4281111Z Updating files:  88% (8091/9194)
+2026-12-22T15:14:32.4331300Z Updating files:  89% (8183/9194)
+2026-12-22T15:14:32.4371167Z Updating files:  90% (8275/9194)
+2026-12-22T15:14:32.4417586Z Updating files:  91% (8367/9194)
+2026-12-22T15:14:32.4471426Z Updating files:  92% (8459/9194)
+2026-12-22T15:14:32.4515063Z Updating files:  93% (8551/9194)
+2026-12-22T15:14:32.4553230Z Updating files:  94% (8643/9194)
+2026-12-22T15:14:32.4611544Z Updating files:  95% (8735/9194)
+2026-12-22T15:14:32.4664046Z Updating files:  96% (8827/9194)
+2026-12-22T15:14:32.4706572Z Updating files:  97% (8919/9194)
+2026-12-22T15:14:32.4751130Z Updating files:  98% (9011/9194)
+2026-12-22T15:14:32.4791902Z Updating files:  99% (9103/9194)
+2026-12-22T15:14:32.4792475Z Updating files: 100% (9194/9194)
+2026-12-22T15:14:32.4793032Z Updating files: 100% (9194/9194), done.
+2026-12-22T15:14:32.5043566Z Note: switching to 'refs/remotes/pull/2132/merge'.
+2026-12-22T15:14:32.5044136Z 
+2026-12-22T15:14:32.5045174Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T15:14:32.5046040Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T15:14:32.5046920Z state without impacting any branches by switching back to a branch.
+2026-12-22T15:14:32.5047392Z 
+2026-12-22T15:14:32.5047905Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T15:14:32.5048443Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T15:14:32.5048728Z 
+2026-12-22T15:14:32.5048851Z   git switch -c <new-branch-name>
+2026-12-22T15:14:32.5049052Z 
+2026-12-22T15:14:32.5049160Z Or undo this operation with:
+2026-12-22T15:14:32.5049339Z 
+2026-12-22T15:14:32.5049481Z   git switch -
+2026-12-22T15:14:32.5049619Z 
+2026-12-22T15:14:32.5049860Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T15:14:32.5050181Z 
+2026-12-22T15:14:32.5050914Z HEAD is now at 1c7a451 Merge 4ed9117842fb1d2ace6b8ef6d26e33c24fbea86f into 2478f7a770519604740b775ba6b7552ca31294d7
+2026-12-22T15:14:32.5077396Z ##[endgroup]
+2026-12-22T15:14:32.5124834Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T15:14:32.5148457Z 1c7a451d0f0da92d43957156132c71b9ac11e954
+2026-12-22T15:14:32.5354803Z ##[group]Run sudo apt-get update && sudo apt-get install -y gfortran-13
+2026-12-22T15:14:32.5355418Z [36;1msudo apt-get update && sudo apt-get install -y gfortran-13[0m
+2026-12-22T15:14:32.5385066Z shell: /usr/bin/bash -e {0}
+2026-12-22T15:14:32.5385321Z env:
+2026-12-22T15:14:32.5385525Z   FC: /usr/bin/gfortran-13
+2026-12-22T15:14:32.5385745Z ##[endgroup]
+2026-12-22T15:14:32.6115210Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-22T15:14:32.6400164Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-22T15:14:32.6404323Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-22T15:14:32.6411418Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-22T15:14:32.6471455Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-22T15:14:32.6485954Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-22T15:14:32.7481063Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-22T15:14:32.7573513Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [939 kB]
+2026-12-22T15:14:32.7659073Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1017 kB]
+2026-12-22T15:14:32.7895870Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+2026-12-22T15:14:32.7972454Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2026-12-22T15:14:32.7993713Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+2026-12-22T15:14:32.8077634Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+2026-12-22T15:14:32.8105272Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2151 kB]
+2026-12-22T15:14:32.8210966Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2026-12-22T15:14:32.8242416Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-22T15:14:32.8253291Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2026-12-22T15:14:32.8458063Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2026-12-22T15:14:32.8471291Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2026-12-22T15:14:32.9501739Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+2026-12-22T15:14:32.9572809Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+2026-12-22T15:14:32.9589980Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+2026-12-22T15:14:32.9644302Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+2026-12-22T15:14:32.9681900Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-22T15:14:32.9747912Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-22T15:14:32.9771589Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-22T15:14:32.9779656Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-22T15:14:38.1252637Z Fetched 14.9 MB in 1s (10.2 MB/s)
+2026-12-22T15:14:39.7638050Z Reading package lists...
+2026-12-22T15:14:39.8015565Z Reading package lists...
+2026-12-22T15:14:40.1336463Z Building dependency tree...
+2026-12-22T15:14:40.1343094Z Reading state information...
+2026-12-22T15:14:40.2906990Z The following additional packages will be installed:
+2026-12-22T15:14:40.2907685Z   cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+2026-12-22T15:14:40.2909267Z   gcc-13-base gcc-13-x86-64-linux-gnu gfortran-13-x86-64-linux-gnu
+2026-12-22T15:14:40.2918197Z   libgcc-13-dev libgfortran-13-dev libobjc-13-dev libstdc++-13-dev
+2026-12-22T15:14:40.2926081Z Suggested packages:
+2026-12-22T15:14:40.2926617Z   gcc-13-locales cpp-13-doc g++-13-multilib gcc-13-doc gcc-13-multilib
+2026-12-22T15:14:40.2927259Z   gfortran-13-multilib gfortran-13-doc libcoarrays-dev libstdc++-13-doc
+2026-12-22T15:14:40.3169940Z The following packages will be upgraded:
+2026-12-22T15:14:40.3170728Z   cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+2026-12-22T15:14:40.3171373Z   gcc-13-base gcc-13-x86-64-linux-gnu gfortran-13 gfortran-13-x86-64-linux-gnu
+2026-12-22T15:14:40.3177003Z   libgcc-13-dev libgfortran-13-dev libobjc-13-dev libstdc++-13-dev
+2026-12-22T15:14:40.3346217Z 13 upgraded, 0 newly installed, 0 to remove and 240 not upgraded.
+2026-12-22T15:14:40.3346762Z Need to get 62.2 MB of archives.
+2026-12-22T15:14:40.3347355Z After this operation, 0 B of additional disk space will be used.
+2026-12-22T15:14:40.3347757Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-22T15:14:40.3506688Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [11.4 MB]
+2026-12-22T15:14:40.4286078Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13 amd64 13.3.0-6ubuntu2~24.04.2 [13.9 kB]
+2026-12-22T15:14:40.4296817Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgfortran-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [928 kB]
+2026-12-22T15:14:40.4364596Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [12.2 MB]
+2026-12-22T15:14:40.7254592Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2 [16.1 kB]
+2026-12-22T15:14:40.7264467Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [21.1 MB]
+2026-12-22T15:14:41.2763108Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2 [494 kB]
+2026-12-22T15:14:41.2803700Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.2 [1042 B]
+2026-12-22T15:14:41.2821669Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [10.7 MB]
+2026-12-22T15:14:41.3446558Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libobjc-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [194 kB]
+2026-12-22T15:14:41.3469747Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2420 kB]
+2026-12-22T15:14:41.3626644Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2681 kB]
+2026-12-22T15:14:41.3802805Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.2 [51.8 kB]
+2026-12-22T15:14:41.6419052Z Fetched 62.2 MB in 1s (58.9 MB/s)
+2026-12-22T15:14:41.6866178Z (Reading database ... 
+2026-12-22T15:14:41.6866466Z (Reading database ... 5%
+2026-12-22T15:14:41.6866692Z (Reading database ... 10%
+2026-12-22T15:14:41.6866911Z (Reading database ... 15%
+2026-12-22T15:14:41.6867154Z (Reading database ... 20%
+2026-12-22T15:14:41.6867361Z (Reading database ... 25%
+2026-12-22T15:14:41.6867567Z (Reading database ... 30%
+2026-12-22T15:14:41.6867775Z (Reading database ... 35%
+2026-12-22T15:14:41.6867977Z (Reading database ... 40%
+2026-12-22T15:14:41.6868176Z (Reading database ... 45%
+2026-12-22T15:14:41.6868382Z (Reading database ... 50%
+2026-12-22T15:14:41.6933828Z (Reading database ... 55%
+2026-12-22T15:14:41.8073156Z (Reading database ... 60%
+2026-12-22T15:14:41.9022516Z (Reading database ... 65%
+2026-12-22T15:14:42.0152748Z (Reading database ... 70%
+2026-12-22T15:14:42.2067407Z (Reading database ... 75%
+2026-12-22T15:14:42.3556792Z (Reading database ... 80%
+2026-12-22T15:14:42.5495067Z (Reading database ... 85%
+2026-12-22T15:14:42.7103874Z (Reading database ... 90%
+2026-12-22T15:14:42.8640085Z (Reading database ... 95%
+2026-12-22T15:14:42.8640752Z (Reading database ... 100%
+2026-12-22T15:14:42.8641430Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-22T15:14:42.8687615Z Preparing to unpack .../00-gfortran-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:42.8722658Z Unpacking gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.0365896Z Preparing to unpack .../01-gfortran-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.0391265Z Unpacking gfortran-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.0730389Z Preparing to unpack .../02-libgfortran-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.0756501Z Unpacking libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.1281057Z Preparing to unpack .../03-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.1305881Z Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.2982507Z Preparing to unpack .../04-g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.3002071Z Unpacking g++-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.3301697Z Preparing to unpack .../05-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.3320942Z Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.6049629Z Preparing to unpack .../06-gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.6083327Z Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.6462160Z Preparing to unpack .../07-cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.6488019Z Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.6797416Z Preparing to unpack .../08-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.6820918Z Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.8341310Z Preparing to unpack .../09-libobjc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.8364060Z Unpacking libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:43.8710851Z Preparing to unpack .../10-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:43.8738411Z Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:44.0865790Z Preparing to unpack .../11-libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:44.0882619Z Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:44.1826853Z Preparing to unpack .../12-gcc-13-base_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:14:44.1854550Z Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:14:44.2248635Z Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2272743Z Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2288852Z Setting up libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2304143Z Setting up libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2319488Z Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2333903Z Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2347798Z Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2361305Z Setting up gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2378495Z Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2395009Z Setting up cpp-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2409317Z Setting up gcc-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2424837Z Setting up g++-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2439083Z Setting up gfortran-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:14:44.2460079Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-22T15:14:44.2480787Z Not building database; man-db/auto-update is not 'true'.
+2026-12-22T15:14:44.8543857Z 
+2026-12-22T15:14:44.8544440Z Running kernel seems to be up-to-date.
+2026-12-22T15:14:44.8544780Z 
+2026-12-22T15:14:44.8544903Z No services need to be restarted.
+2026-12-22T15:14:44.8545085Z 
+2026-12-22T15:14:44.8545180Z No containers need to be restarted.
+2026-12-22T15:14:44.8545351Z 
+2026-12-22T15:14:44.8545467Z No user sessions are running outdated binaries.
+2026-12-22T15:14:44.8545981Z 
+2026-12-22T15:14:44.8546177Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-22T15:14:46.0652776Z ##[group]Run bash tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh
+2026-12-22T15:14:46.0653317Z [36;1mbash tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh[0m
+2026-12-22T15:14:46.0681327Z shell: /usr/bin/bash -e {0}
+2026-12-22T15:14:46.0681575Z env:
+2026-12-22T15:14:46.0681772Z   FC: /usr/bin/gfortran-13
+2026-12-22T15:14:46.0681988Z ##[endgroup]
+2026-12-22T15:14:46.3045074Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:353:52:
+2026-12-22T15:14:46.3045736Z 
+2026-12-22T15:14:46.3046062Z   353 |               token%step_t0 == state%issued_t0 .and. token%step_t1 == state%issued_t1
+2026-12-22T15:14:46.3046484Z       |                                                    1
+2026-12-22T15:14:46.3046887Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.3047331Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:352:64:
+2026-12-22T15:14:46.3047646Z 
+2026-12-22T15:14:46.3047854Z   352 |               token%step_sequence == state%issued_sequence .and. &
+2026-12-22T15:14:46.3048195Z       |                                                                1
+2026-12-22T15:14:46.3048553Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.3048985Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:182:8:
+2026-12-22T15:14:46.3049265Z 
+2026-12-22T15:14:46.3049373Z   182 |     if (step_t0 /= state%current_t1) then
+2026-12-22T15:14:46.3049627Z       |        1
+2026-12-22T15:14:46.3049901Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.5842061Z src/runtime/mod_canonical_interval_runtime.f90:181:58:
+2026-12-22T15:14:46.5842517Z 
+2026-12-22T15:14:46.5842912Z   181 |           (.not. config%retain_accepted_step_proposal .or. cursor == interval%t1)) then
+2026-12-22T15:14:46.5843693Z       |                                                          1
+2026-12-22T15:14:46.5844444Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.5845137Z src/runtime/mod_canonical_interval_runtime.f90:201:74:
+2026-12-22T15:14:46.5845547Z 
+2026-12-22T15:14:46.5846042Z   201 |                result%interface_sensitivity%origin_t0 == interval%t0 .and. &
+2026-12-22T15:14:46.5846822Z       |                                                                          1
+2026-12-22T15:14:46.5847554Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.5848259Z src/runtime/mod_canonical_interval_runtime.f90:200:64:
+2026-12-22T15:14:46.5848652Z 
+2026-12-22T15:14:46.5848942Z   200 |                result%mass%accepted_transaction_count == 1 .and. &
+2026-12-22T15:14:46.5849611Z       |                                                                1
+2026-12-22T15:14:46.5850324Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.6454518Z src/kernel/mod_kernel_transactions.f90:723:15:
+2026-12-22T15:14:46.6454965Z 
+2026-12-22T15:14:46.6455350Z   723 |       is_ready=self%origin_t1==self%origin_t0.and.self%mass%complete
+2026-12-22T15:14:46.6455980Z       |               1
+2026-12-22T15:14:46.6456528Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.6464114Z src/kernel/mod_kernel_transactions.f90:468:36:
+2026-12-22T15:14:46.6464694Z 
+2026-12-22T15:14:46.6465023Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:14:46.6465852Z       |                                    1
+2026-12-22T15:14:46.6466647Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.6467379Z src/kernel/mod_kernel_transactions.f90:468:11:
+2026-12-22T15:14:46.6467780Z 
+2026-12-22T15:14:46.6468013Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:14:46.6468517Z       |           1
+2026-12-22T15:14:46.6468999Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.6470136Z src/kernel/mod_kernel_transactions.f90:341:7:
+2026-12-22T15:14:46.6470680Z 
+2026-12-22T15:14:46.6471192Z   341 |     if(time/=committed_state%committed_time_value)then
+2026-12-22T15:14:46.6471677Z       |       1
+2026-12-22T15:14:46.6472126Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:46.8491675Z src/runtime/mod_fmr_runtime_core.f90:259:50:
+2026-12-22T15:14:46.8492098Z 
+2026-12-22T15:14:46.8492244Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:46.8492707Z       |                           2                       
+2026-12-22T15:14:46.8493199Z ......
+2026-12-22T15:14:46.8493753Z   259 |         if (templates(i)%template_id <= templates(i-1)%template_id) return
+2026-12-22T15:14:46.8494477Z       |                                                  1
+2026-12-22T15:14:46.8495254Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:46.8496096Z src/runtime/mod_fmr_runtime_core.f90:260:44:
+2026-12-22T15:14:46.8496493Z 
+2026-12-22T15:14:46.8496662Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:46.8497146Z       |                           2                 
+2026-12-22T15:14:46.8497603Z ......
+2026-12-22T15:14:46.8498055Z   260 |         if (columns(i)%column_id <= columns(i-1)%column_id) return
+2026-12-22T15:14:46.8498686Z       |                                            1
+2026-12-22T15:14:46.8499485Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:46.8500279Z src/runtime/mod_fmr_runtime_core.f90:261:47:
+2026-12-22T15:14:46.8500786Z 
+2026-12-22T15:14:46.8500953Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:46.8501426Z       |                           2                    
+2026-12-22T15:14:46.8501899Z ......
+2026-12-22T15:14:46.8502427Z   261 |         if (columns(i)%state_handle <= columns(i-1)%state_handle) return
+2026-12-22T15:14:46.8503119Z       |                                               1
+2026-12-22T15:14:46.8503895Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:47.0110131Z src/solver/mod_soil_water_solver_contract.f90:569:11:
+2026-12-22T15:14:47.0110766Z 
+2026-12-22T15:14:47.0111137Z   569 |        if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
+2026-12-22T15:14:47.0111763Z       |           1
+2026-12-22T15:14:47.0112293Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.0112912Z src/solver/mod_soil_water_solver_contract.f90:554:11:
+2026-12-22T15:14:47.0113263Z 
+2026-12-22T15:14:47.0113627Z   554 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:14:47.0114334Z       |           1
+2026-12-22T15:14:47.0114866Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.0181707Z src/solver/mod_soil_water_solver_contract.f90:578:68:
+2026-12-22T15:14:47.0182166Z 
+2026-12-22T15:14:47.0182911Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:47.0183983Z       |                                                                    1
+2026-12-22T15:14:47.0185079Z Warning: Unused dummy argument ‘request’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0185838Z src/solver/mod_soil_water_solver_contract.f90:578:59:
+2026-12-22T15:14:47.0186237Z 
+2026-12-22T15:14:47.0186958Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:47.0188058Z       |                                                           1
+2026-12-22T15:14:47.0188997Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0189717Z src/solver/mod_soil_water_solver_contract.f90:578:82:
+2026-12-22T15:14:47.0190067Z 
+2026-12-22T15:14:47.0190951Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:47.0192537Z       |                                                                                  1
+2026-12-22T15:14:47.0193569Z Warning: Unused dummy argument ‘solve_result’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0194382Z src/solver/mod_soil_water_solver_contract.f90:578:112:
+2026-12-22T15:14:47.0194789Z 
+2026-12-22T15:14:47.0195498Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:47.0196654Z       |                                                                                                                1
+2026-12-22T15:14:47.0197626Z Warning: Unused dummy argument ‘workspace’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0201002Z src/solver/mod_soil_water_solver_contract.f90:423:57:
+2026-12-22T15:14:47.0201549Z 
+2026-12-22T15:14:47.0202463Z   423 |   logical function default_macropore_source_freezing(self) result(permitted)
+2026-12-22T15:14:47.0203329Z       |                                                         1
+2026-12-22T15:14:47.0204485Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0205827Z src/solver/mod_soil_water_solver_contract.f90:418:59:
+2026-12-22T15:14:47.0206367Z 
+2026-12-22T15:14:47.0206832Z   418 |   real(real64) function default_candidate_pond_lateral(self) result(amount_cm)
+2026-12-22T15:14:47.0207696Z       |                                                           1
+2026-12-22T15:14:47.0208638Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0209267Z src/solver/mod_soil_water_solver_contract.f90:413:63:
+2026-12-22T15:14:47.0209637Z 
+2026-12-22T15:14:47.0210385Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:14:47.0211128Z       |                                                               1
+2026-12-22T15:14:47.0211917Z Warning: Unused dummy argument ‘amount_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0212612Z src/solver/mod_soil_water_solver_contract.f90:413:52:
+2026-12-22T15:14:47.0212981Z 
+2026-12-22T15:14:47.0213248Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:14:47.0213869Z       |                                                    1
+2026-12-22T15:14:47.0214651Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0215376Z src/solver/mod_soil_water_solver_contract.f90:408:78:
+2026-12-22T15:14:47.0215773Z 
+2026-12-22T15:14:47.0216174Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:47.0216916Z       |                                                                              1
+2026-12-22T15:14:47.0217833Z Warning: Unused dummy argument ‘ddepth_dhead_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0218600Z src/solver/mod_soil_water_solver_contract.f90:408:60:
+2026-12-22T15:14:47.0219077Z 
+2026-12-22T15:14:47.0219455Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:47.0220216Z       |                                                            1
+2026-12-22T15:14:47.0221292Z Warning: Unused dummy argument ‘depth_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.0222037Z src/solver/mod_soil_water_solver_contract.f90:408:50:
+2026-12-22T15:14:47.0222419Z 
+2026-12-22T15:14:47.0222836Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:47.0223581Z       |                                                  1
+2026-12-22T15:14:47.0224358Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:47.5363694Z src/process/mod_drainage_dramet3_response.f90:174:9:
+2026-12-22T15:14:47.5363964Z 
+2026-12-22T15:14:47.5364154Z   174 |       if(parameters%infiltration_resistance_day==0.0_real64) return
+2026-12-22T15:14:47.5364778Z       |         1
+2026-12-22T15:14:47.5365061Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.8226587Z src/process/mod_restricted_soil_temperature.f90:456:12:
+2026-12-22T15:14:47.8227160Z 
+2026-12-22T15:14:47.8227515Z   456 |     if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return
+2026-12-22T15:14:47.8228150Z       |            1
+2026-12-22T15:14:47.8228689Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.8229402Z src/process/mod_restricted_soil_temperature.f90:457:12:
+2026-12-22T15:14:47.8229791Z 
+2026-12-22T15:14:47.8230084Z   457 |     if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return
+2026-12-22T15:14:47.8230896Z       |            1
+2026-12-22T15:14:47.8231432Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.8232105Z src/process/mod_restricted_soil_temperature.f90:458:12:
+2026-12-22T15:14:47.8232477Z 
+2026-12-22T15:14:47.8232741Z   458 |     if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return
+2026-12-22T15:14:47.8233309Z       |            1
+2026-12-22T15:14:47.8233812Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.8234538Z src/process/mod_restricted_soil_temperature.f90:459:12:
+2026-12-22T15:14:47.8234886Z 
+2026-12-22T15:14:47.8235144Z   459 |     if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return
+2026-12-22T15:14:47.8235688Z       |            1
+2026-12-22T15:14:47.8236184Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:47.8236939Z src/process/mod_restricted_soil_temperature.f90:460:12:
+2026-12-22T15:14:47.8237364Z 
+2026-12-22T15:14:47.8237669Z   460 |     if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return
+2026-12-22T15:14:47.8238240Z       |            1
+2026-12-22T15:14:47.8238757Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.4148362Z src/solver/mod_b110_default_mvg_provider.f90:429:8:
+2026-12-22T15:14:48.4148909Z 
+2026-12-22T15:14:48.4149091Z   429 |     if (head_new == head_old) then
+2026-12-22T15:14:48.4149603Z       |        1
+2026-12-22T15:14:48.4150126Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8022976Z src/solver/mod_b110_default_mvg_directional_provider.f90:303:13:
+2026-12-22T15:14:48.8023547Z 
+2026-12-22T15:14:48.8023739Z   303 |     else if (head == 0.0_real64) then
+2026-12-22T15:14:48.8024247Z       |             1
+2026-12-22T15:14:48.8024851Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8025606Z src/solver/mod_b110_default_mvg_directional_provider.f90:311:19:
+2026-12-22T15:14:48.8026046Z 
+2026-12-22T15:14:48.8026223Z   311 |           else if (raw_theta == c(2)) then
+2026-12-22T15:14:48.8026672Z       |                   1
+2026-12-22T15:14:48.8027239Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8027860Z src/solver/mod_b110_default_mvg_directional_provider.f90:317:16:
+2026-12-22T15:14:48.8028303Z 
+2026-12-22T15:14:48.8028468Z   317 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:14:48.8028981Z       |                1
+2026-12-22T15:14:48.8029536Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8030281Z src/solver/mod_b110_default_mvg_directional_provider.f90:330:16:
+2026-12-22T15:14:48.8030860Z 
+2026-12-22T15:14:48.8031031Z   330 |        else if (head == h105) then
+2026-12-22T15:14:48.8031488Z       |                1
+2026-12-22T15:14:48.8032025Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8032814Z src/solver/mod_b110_default_mvg_directional_provider.f90:349:16:
+2026-12-22T15:14:48.8033303Z 
+2026-12-22T15:14:48.8033529Z   349 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:14:48.8034056Z       |                1
+2026-12-22T15:14:48.8034591Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8035387Z src/solver/mod_b110_default_mvg_directional_provider.f90:358:16:
+2026-12-22T15:14:48.8036187Z 
+2026-12-22T15:14:48.8036541Z   358 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:14:48.8037062Z       |                1
+2026-12-22T15:14:48.8037617Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8038419Z src/solver/mod_b110_default_mvg_directional_provider.f90:378:16:
+2026-12-22T15:14:48.8038891Z 
+2026-12-22T15:14:48.8039059Z   378 |        else if (head == c(9)) then
+2026-12-22T15:14:48.8039532Z       |                1
+2026-12-22T15:14:48.8040093Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8041028Z src/solver/mod_b110_default_mvg_directional_provider.f90:396:11:
+2026-12-22T15:14:48.8041496Z 
+2026-12-22T15:14:48.8041683Z   396 |        if (denom == 0.0_real64) return
+2026-12-22T15:14:48.8042168Z       |           1
+2026-12-22T15:14:48.8042696Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8043490Z src/solver/mod_b110_default_mvg_directional_provider.f90:196:13:
+2026-12-22T15:14:48.8043982Z 
+2026-12-22T15:14:48.8044169Z   196 |     else if (head == 0.0_real64) then
+2026-12-22T15:14:48.8044660Z       |             1
+2026-12-22T15:14:48.8045198Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8045996Z src/solver/mod_b110_default_mvg_directional_provider.f90:204:19:
+2026-12-22T15:14:48.8046469Z 
+2026-12-22T15:14:48.8046663Z   204 |           else if (raw_theta == c(2)) then
+2026-12-22T15:14:48.8047144Z       |                   1
+2026-12-22T15:14:48.8047718Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8048493Z src/solver/mod_b110_default_mvg_directional_provider.f90:210:16:
+2026-12-22T15:14:48.8048957Z 
+2026-12-22T15:14:48.8049138Z   210 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:14:48.8049621Z       |                1
+2026-12-22T15:14:48.8050165Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8051359Z src/solver/mod_b110_default_mvg_directional_provider.f90:223:16:
+2026-12-22T15:14:48.8051826Z 
+2026-12-22T15:14:48.8052011Z   223 |        else if (head == h105) then
+2026-12-22T15:14:48.8052496Z       |                1
+2026-12-22T15:14:48.8053018Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8053818Z src/solver/mod_b110_default_mvg_directional_provider.f90:240:16:
+2026-12-22T15:14:48.8054299Z 
+2026-12-22T15:14:48.8054529Z   240 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:14:48.8055068Z       |                1
+2026-12-22T15:14:48.8055616Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8056372Z src/solver/mod_b110_default_mvg_directional_provider.f90:248:16:
+2026-12-22T15:14:48.8056843Z 
+2026-12-22T15:14:48.8057064Z   248 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:14:48.8057591Z       |                1
+2026-12-22T15:14:48.8058131Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8058916Z src/solver/mod_b110_default_mvg_directional_provider.f90:260:16:
+2026-12-22T15:14:48.8059381Z 
+2026-12-22T15:14:48.8059550Z   260 |        else if (head == c(9)) then
+2026-12-22T15:14:48.8060014Z       |                1
+2026-12-22T15:14:48.8060709Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.8061506Z src/solver/mod_b110_default_mvg_directional_provider.f90:273:11:
+2026-12-22T15:14:48.8061980Z 
+2026-12-22T15:14:48.8062166Z   273 |        if (denom == 0.0_real64) return
+2026-12-22T15:14:48.8062635Z       |           1
+2026-12-22T15:14:48.8063161Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:48.9114291Z src/solver/mod_b110_direct_retention_core.f90:62:13:
+2026-12-22T15:14:48.9114652Z 
+2026-12-22T15:14:48.9114824Z    62 |       if(any(parameters%cofgen(:,2:parameters%active_nodes)/= &
+2026-12-22T15:14:48.9115158Z       |             1
+2026-12-22T15:14:48.9115753Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.0997973Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:41:
+2026-12-22T15:14:49.0998801Z 
+2026-12-22T15:14:49.0999354Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:14:49.1000140Z       |                                         1
+2026-12-22T15:14:49.1001375Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:49.1002022Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:79:
+2026-12-22T15:14:49.1002380Z 
+2026-12-22T15:14:49.1002785Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:14:49.1003524Z       |                                                                               1
+2026-12-22T15:14:49.1004384Z Warning: Unused dummy argument ‘water_content_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:49.1613054Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:551:13:
+2026-12-22T15:14:49.1613651Z 
+2026-12-22T15:14:49.1613930Z   551 |     else if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:14:49.1614463Z       |             1
+2026-12-22T15:14:49.1614971Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1615679Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:20:
+2026-12-22T15:14:49.1616103Z 
+2026-12-22T15:14:49.1616268Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:14:49.1616695Z       |                    1
+2026-12-22T15:14:49.1617225Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1617894Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:9:
+2026-12-22T15:14:49.1618340Z 
+2026-12-22T15:14:49.1618482Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:14:49.1618834Z       |         1
+2026-12-22T15:14:49.1619247Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1619966Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:160:10:
+2026-12-22T15:14:49.1620367Z 
+2026-12-22T15:14:49.1620942Z   160 |       if (request%potential_bare_soil_evaporation_cm_per_day /= 0.0_real64 .or. &
+2026-12-22T15:14:49.1621682Z       |          1
+2026-12-22T15:14:49.1622222Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1622984Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:371:10:
+2026-12-22T15:14:49.1623434Z 
+2026-12-22T15:14:49.1623665Z   371 |       if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:14:49.1624218Z       |          1
+2026-12-22T15:14:49.1624752Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1625531Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:413:8:
+2026-12-22T15:14:49.1625972Z 
+2026-12-22T15:14:49.1626200Z   413 |     if (result%runoff_depth_cm == 0.0_real64) then
+2026-12-22T15:14:49.1626744Z       |        1
+2026-12-22T15:14:49.1627265Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.1628036Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:415:12:
+2026-12-22T15:14:49.1628473Z 
+2026-12-22T15:14:49.1628706Z   415 |     else if(request%runoff_exponent/=1.0_real64)then
+2026-12-22T15:14:49.1629235Z       |            1
+2026-12-22T15:14:49.1629788Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.2324431Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:71:
+2026-12-22T15:14:49.2324825Z 
+2026-12-22T15:14:49.2325251Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:14:49.2325644Z       |                                                                       1
+2026-12-22T15:14:49.2326018Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.2326443Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:10:
+2026-12-22T15:14:49.2326700Z 
+2026-12-22T15:14:49.2326877Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:14:49.2327557Z       |          1
+2026-12-22T15:14:49.2327954Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.2328375Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:231:28:
+2026-12-22T15:14:49.2328620Z 
+2026-12-22T15:14:49.2328953Z   231 |        constant_evaporation=b110_result%bare_soil_evaporation_cm_per_day==self%potential_bare_soil_evaporation.or. &
+2026-12-22T15:14:49.2329437Z       |                            1
+2026-12-22T15:14:49.2329741Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.5086987Z src/legacy/b1_10_port/headcalc.f90:475:31:
+2026-12-22T15:14:49.5087373Z 
+2026-12-22T15:14:49.5087593Z   475 |         warm_probe_pending=any(state%h/=state%hm1)
+2026-12-22T15:14:49.5087998Z       |                               1
+2026-12-22T15:14:49.5088340Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.5088712Z src/legacy/b1_10_port/headcalc.f90:545:59:
+2026-12-22T15:14:49.5088924Z 
+2026-12-22T15:14:49.5089199Z   545 |            ieee_is_finite(saturated_flux_target) .and. all(state%theta(1:NN) == state%thetm1(1:NN))
+2026-12-22T15:14:49.5089632Z       |                                                           1
+2026-12-22T15:14:49.5089980Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:49.5184286Z src/legacy/b1_10_port/headcalc.f90:33:7:
+2026-12-22T15:14:49.5184655Z 
+2026-12-22T15:14:49.5184846Z    33 |    use MOD_params,         only: nihil
+2026-12-22T15:14:49.5185209Z       |       1
+2026-12-22T15:14:49.5185930Z Warning: Unused parameter ‘nihil’ which has been explicitly imported at (1) [-Wunused-parameter]
+2026-12-22T15:14:50.1194856Z src/adapter/mod_reference_richards_legacy_binding.f90:625:66:
+2026-12-22T15:14:50.1195320Z 
+2026-12-22T15:14:50.1195755Z   625 |        if (.not. ieee_is_finite(request%boundary%bottom_flux) .or. request%boundary%bottom_flux /= 0.0_real64) return
+2026-12-22T15:14:50.1196298Z       |                                                                  1
+2026-12-22T15:14:50.1196690Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.1197114Z src/adapter/mod_reference_richards_legacy_binding.f90:626:11:
+2026-12-22T15:14:50.1197537Z 
+2026-12-22T15:14:50.1197876Z   626 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:14:50.1198412Z       |           1
+2026-12-22T15:14:50.1198690Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.1199089Z src/adapter/mod_reference_richards_legacy_binding.f90:259:46:
+2026-12-22T15:14:50.1199465Z 
+2026-12-22T15:14:50.1199888Z   259 |              if(same_forcing)same_forcing=all(ws%trial_origin_key(2*n+3:)==origin_key(2*n+3:))
+2026-12-22T15:14:50.1200379Z       |                                              1
+2026-12-22T15:14:50.1200960Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.1201358Z src/adapter/mod_reference_richards_legacy_binding.f90:261:32:
+2026-12-22T15:14:50.1201588Z 
+2026-12-22T15:14:50.1201768Z   261 |                 same_origin=all(ws%trial_origin_key(:2*n+2)==origin_key(:2*n+2))
+2026-12-22T15:14:50.1202119Z       |                                1
+2026-12-22T15:14:50.1202431Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.1202871Z src/adapter/mod_reference_richards_legacy_binding.f90:264:38:
+2026-12-22T15:14:50.1203090Z 
+2026-12-22T15:14:50.1203270Z   264 |                      continuation=all(ws%trial_endpoint_key==origin_key(:2*n+2))
+2026-12-22T15:14:50.1203620Z       |                                      1
+2026-12-22T15:14:50.1203939Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.1204328Z src/adapter/mod_reference_richards_legacy_binding.f90:354:52:
+2026-12-22T15:14:50.1204556Z 
+2026-12-22T15:14:50.1204778Z   354 |           if (request%boundary%bottom_mode == 5 .or. ws%state_binding%qbot /= 0.0_real64) then
+2026-12-22T15:14:50.1205475Z       |                                                    1
+2026-12-22T15:14:50.1205913Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3724336Z src/runtime/mod_rossfast_d3r_model_binding.f90:457:49:
+2026-12-22T15:14:50.3724791Z 
+2026-12-22T15:14:50.3724989Z   457 |          material%lambda == expected%lambda .and. &
+2026-12-22T15:14:50.3725473Z       |                                                 1
+2026-12-22T15:14:50.3725996Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3726546Z src/runtime/mod_rossfast_d3r_model_binding.f90:456:73:
+2026-12-22T15:14:50.3726827Z 
+2026-12-22T15:14:50.3727112Z   456 |          material%ksatexm_cm_per_day == expected%ksatexm_cm_per_day .and. &
+2026-12-22T15:14:50.3727729Z       |                                                                         1
+2026-12-22T15:14:50.3728299Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3728903Z src/runtime/mod_rossfast_d3r_model_binding.f90:455:73:
+2026-12-22T15:14:50.3729279Z 
+2026-12-22T15:14:50.3729617Z   455 |          material%ksatfit_cm_per_day == expected%ksatfit_cm_per_day .and. &
+2026-12-22T15:14:50.3730523Z       |                                                                         1
+2026-12-22T15:14:50.3731183Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3731682Z src/runtime/mod_rossfast_d3r_model_binding.f90:454:39:
+2026-12-22T15:14:50.3731878Z 
+2026-12-22T15:14:50.3731990Z   454 |          material%n == expected%n .and. &
+2026-12-22T15:14:50.3732256Z       |                                       1
+2026-12-22T15:14:50.3732583Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3732938Z src/runtime/mod_rossfast_d3r_model_binding.f90:453:61:
+2026-12-22T15:14:50.3733140Z 
+2026-12-22T15:14:50.3733284Z   453 |          material%alpha_per_cm == expected%alpha_per_cm .and. &
+2026-12-22T15:14:50.3733634Z       |                                                             1
+2026-12-22T15:14:50.3733986Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3734343Z src/runtime/mod_rossfast_d3r_model_binding.f90:452:51:
+2026-12-22T15:14:50.3734538Z 
+2026-12-22T15:14:50.3734667Z   452 |          material%theta_s == expected%theta_s .and. &
+2026-12-22T15:14:50.3734971Z       |                                                   1
+2026-12-22T15:14:50.3735301Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3735653Z src/runtime/mod_rossfast_d3r_model_binding.f90:451:51:
+2026-12-22T15:14:50.3735854Z 
+2026-12-22T15:14:50.3735976Z   451 |          material%theta_r == expected%theta_r .and. &
+2026-12-22T15:14:50.3736281Z       |                                                   1
+2026-12-22T15:14:50.3736609Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3736959Z src/runtime/mod_rossfast_d3r_model_binding.f90:450:51:
+2026-12-22T15:14:50.3737163Z 
+2026-12-22T15:14:50.3737302Z   450 |     rossfast_d3r_material_is_admitted = found .and. &
+2026-12-22T15:14:50.3737605Z       |                                                   1
+2026-12-22T15:14:50.3737934Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3738316Z src/runtime/mod_rossfast_d3r_model_binding.f90:179:8:
+2026-12-22T15:14:50.3738524Z 
+2026-12-22T15:14:50.3738717Z   179 |     if (config%transaction%retry_scale /= ROSSFAST_D3R_RETRY_SCALE) return
+2026-12-22T15:14:50.3739062Z       |        1
+2026-12-22T15:14:50.3739336Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.3739701Z src/runtime/mod_rossfast_d3r_model_binding.f90:157:12:
+2026-12-22T15:14:50.3739897Z 
+2026-12-22T15:14:50.3740046Z   157 |     if (any(cell_thickness_cm /= ROSSFAST_D3R_DZ_CM)) return
+2026-12-22T15:14:50.3740339Z       |            1
+2026-12-22T15:14:50.3740835Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:50.6819400Z PUB_P2E02_COARSE_MASS_RESIDUAL= -9.39591286719387853E-015
+2026-12-22T15:14:50.6820354Z PUB_P2E02_HALF1_MASS_RESIDUAL= -2.51979643747790583E-013
+2026-12-22T15:14:50.6820903Z PUB_P2E02_HALF2_MASS_RESIDUAL= -8.11915638887494850E-015
+2026-12-22T15:14:50.6821207Z PUB_P2E02_U_H_INF_CM=  9.74676855491907190E-006
+2026-12-22T15:14:50.6821485Z PUB_P2E02_U_H_RMS_CM=  4.22328932603880036E-006
+2026-12-22T15:14:50.6821770Z PUB_P2E02_U_THETA_INF=  1.17382850384206705E-008
+2026-12-22T15:14:50.6822133Z PUB_P2E02_U_THETA_RMS=  5.08527119730982266E-009
+2026-12-22T15:14:50.6822475Z PUB_P2E02_U_STORAGE_CM=  7.10542735760100186E-015
+2026-12-22T15:14:50.6822834Z PUB_P2E02_ROSSFAST_NOT_EXECUTED=TRUE
+2026-12-22T15:14:50.6823117Z PUB_P2E02_THRESHOLD_NOT_CALIBRATED_FROM_PILOT=TRUE
+2026-12-22T15:14:50.6823423Z PUB_P2E02_REFERENCE_UNCERTAINTY_EXTRACTION=PASS
+2026-12-22T15:14:50.6823689Z PUB_P2E02_O0=PASS
+2026-12-22T15:14:51.1130057Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:353:52:
+2026-12-22T15:14:51.1130958Z 
+2026-12-22T15:14:51.1131434Z   353 |               token%step_t0 == state%issued_t0 .and. token%step_t1 == state%issued_t1
+2026-12-22T15:14:51.1132130Z       |                                                    1
+2026-12-22T15:14:51.1132636Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.1133086Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:352:64:
+2026-12-22T15:14:51.1133365Z 
+2026-12-22T15:14:51.1133516Z   352 |               token%step_sequence == state%issued_sequence .and. &
+2026-12-22T15:14:51.1133851Z       |                                                                1
+2026-12-22T15:14:51.1134199Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.1134623Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:182:8:
+2026-12-22T15:14:51.1134900Z 
+2026-12-22T15:14:51.1135010Z   182 |     if (step_t0 /= state%current_t1) then
+2026-12-22T15:14:51.1135274Z       |        1
+2026-12-22T15:14:51.1135548Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.7681638Z src/runtime/mod_canonical_interval_runtime.f90:181:58:
+2026-12-22T15:14:51.7682221Z 
+2026-12-22T15:14:51.7682502Z   181 |           (.not. config%retain_accepted_step_proposal .or. cursor == interval%t1)) then
+2026-12-22T15:14:51.7682959Z       |                                                          1
+2026-12-22T15:14:51.7683328Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.7683698Z src/runtime/mod_canonical_interval_runtime.f90:201:74:
+2026-12-22T15:14:51.7683908Z 
+2026-12-22T15:14:51.7684080Z   201 |                result%interface_sensitivity%origin_t0 == interval%t0 .and. &
+2026-12-22T15:14:51.7684450Z       |                                                                          1
+2026-12-22T15:14:51.7684818Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.7767002Z src/runtime/mod_canonical_interval_runtime.f90:200:64:
+2026-12-22T15:14:51.7767275Z 
+2026-12-22T15:14:51.7767482Z   200 |                result%mass%accepted_transaction_count == 1 .and. &
+2026-12-22T15:14:51.7767985Z       |                                                                1
+2026-12-22T15:14:51.7768445Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.9122686Z src/kernel/mod_kernel_transactions.f90:723:15:
+2026-12-22T15:14:51.9123101Z 
+2026-12-22T15:14:51.9123400Z   723 |       is_ready=self%origin_t1==self%origin_t0.and.self%mass%complete
+2026-12-22T15:14:51.9123803Z       |               1
+2026-12-22T15:14:51.9124111Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.9131511Z src/kernel/mod_kernel_transactions.f90:468:36:
+2026-12-22T15:14:51.9131919Z 
+2026-12-22T15:14:51.9132161Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:14:51.9132550Z       |                                    1
+2026-12-22T15:14:51.9133385Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.9133907Z src/kernel/mod_kernel_transactions.f90:468:11:
+2026-12-22T15:14:51.9134146Z 
+2026-12-22T15:14:51.9134279Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:14:51.9134699Z       |           1
+2026-12-22T15:14:51.9135182Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:51.9135607Z src/kernel/mod_kernel_transactions.f90:341:7:
+2026-12-22T15:14:51.9135787Z 
+2026-12-22T15:14:51.9135920Z   341 |     if(time/=committed_state%committed_time_value)then
+2026-12-22T15:14:51.9136200Z       |       1
+2026-12-22T15:14:51.9136473Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:52.5979382Z src/runtime/mod_fmr_runtime_core.f90:259:50:
+2026-12-22T15:14:52.5979673Z 
+2026-12-22T15:14:52.5979769Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:52.5980039Z       |                           2                       
+2026-12-22T15:14:52.5980330Z ......
+2026-12-22T15:14:52.5980857Z   259 |         if (templates(i)%template_id <= templates(i-1)%template_id) return
+2026-12-22T15:14:52.5981229Z       |                                                  1
+2026-12-22T15:14:52.5981647Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:52.5982092Z src/runtime/mod_fmr_runtime_core.f90:260:44:
+2026-12-22T15:14:52.5982278Z 
+2026-12-22T15:14:52.5982364Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:52.5982661Z       |                           2                 
+2026-12-22T15:14:52.5982901Z ......
+2026-12-22T15:14:52.5983156Z   260 |         if (columns(i)%column_id <= columns(i-1)%column_id) return
+2026-12-22T15:14:52.5983502Z       |                                            1
+2026-12-22T15:14:52.5983900Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:52.5984307Z src/runtime/mod_fmr_runtime_core.f90:261:47:
+2026-12-22T15:14:52.5984489Z 
+2026-12-22T15:14:52.5984583Z   253 |     do i = 1, size(columns)
+2026-12-22T15:14:52.5984833Z       |                           2                    
+2026-12-22T15:14:52.5985077Z ......
+2026-12-22T15:14:52.5985339Z   261 |         if (columns(i)%state_handle <= columns(i-1)%state_handle) return
+2026-12-22T15:14:52.5985689Z       |                                               1
+2026-12-22T15:14:52.5986087Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:14:52.9724416Z src/solver/mod_soil_water_solver_contract.f90:569:11:
+2026-12-22T15:14:52.9724920Z 
+2026-12-22T15:14:52.9725295Z   569 |        if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
+2026-12-22T15:14:52.9725950Z       |           1
+2026-12-22T15:14:52.9726455Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:52.9727178Z src/solver/mod_soil_water_solver_contract.f90:554:11:
+2026-12-22T15:14:52.9727641Z 
+2026-12-22T15:14:52.9728049Z   554 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:14:52.9728758Z       |           1
+2026-12-22T15:14:52.9729273Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:52.9798947Z src/solver/mod_soil_water_solver_contract.f90:578:68:
+2026-12-22T15:14:52.9799404Z 
+2026-12-22T15:14:52.9800103Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:52.9801310Z       |                                                                    1
+2026-12-22T15:14:52.9802349Z Warning: Unused dummy argument ‘request’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9803102Z src/solver/mod_soil_water_solver_contract.f90:578:59:
+2026-12-22T15:14:52.9803505Z 
+2026-12-22T15:14:52.9804233Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:52.9805622Z       |                                                           1
+2026-12-22T15:14:52.9806573Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9807262Z src/solver/mod_soil_water_solver_contract.f90:578:82:
+2026-12-22T15:14:52.9807658Z 
+2026-12-22T15:14:52.9808325Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:52.9809469Z       |                                                                                  1
+2026-12-22T15:14:52.9810565Z Warning: Unused dummy argument ‘solve_result’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9811345Z src/solver/mod_soil_water_solver_contract.f90:578:112:
+2026-12-22T15:14:52.9811732Z 
+2026-12-22T15:14:52.9812473Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:14:52.9813682Z       |                                                                                                                1
+2026-12-22T15:14:52.9814664Z Warning: Unused dummy argument ‘workspace’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9817071Z src/solver/mod_soil_water_solver_contract.f90:423:57:
+2026-12-22T15:14:52.9817903Z 
+2026-12-22T15:14:52.9818541Z   423 |   logical function default_macropore_source_freezing(self) result(permitted)
+2026-12-22T15:14:52.9819387Z       |                                                         1
+2026-12-22T15:14:52.9820357Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9821845Z src/solver/mod_soil_water_solver_contract.f90:418:59:
+2026-12-22T15:14:52.9822751Z 
+2026-12-22T15:14:52.9823156Z   418 |   real(real64) function default_candidate_pond_lateral(self) result(amount_cm)
+2026-12-22T15:14:52.9823608Z       |                                                           1
+2026-12-22T15:14:52.9824165Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9824586Z src/solver/mod_soil_water_solver_contract.f90:413:63:
+2026-12-22T15:14:52.9824795Z 
+2026-12-22T15:14:52.9824975Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:14:52.9825345Z       |                                                               1
+2026-12-22T15:14:52.9826504Z Warning: Unused dummy argument ‘amount_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9826932Z src/solver/mod_soil_water_solver_contract.f90:413:52:
+2026-12-22T15:14:52.9827150Z 
+2026-12-22T15:14:52.9827321Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:14:52.9827692Z       |                                                    1
+2026-12-22T15:14:52.9828121Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9828949Z src/solver/mod_soil_water_solver_contract.f90:408:78:
+2026-12-22T15:14:52.9829149Z 
+2026-12-22T15:14:52.9829381Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:52.9830013Z       |                                                                              1
+2026-12-22T15:14:52.9831088Z Warning: Unused dummy argument ‘ddepth_dhead_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9831519Z src/solver/mod_soil_water_solver_contract.f90:408:60:
+2026-12-22T15:14:52.9832126Z 
+2026-12-22T15:14:52.9832339Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:52.9833098Z       |                                                            1
+2026-12-22T15:14:52.9833752Z Warning: Unused dummy argument ‘depth_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:52.9834144Z src/solver/mod_soil_water_solver_contract.f90:408:50:
+2026-12-22T15:14:52.9834339Z 
+2026-12-22T15:14:52.9834550Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:14:52.9836346Z       |                                                  1
+2026-12-22T15:14:52.9836876Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:53.9345384Z src/process/mod_drainage_dramet3_response.f90:174:9:
+2026-12-22T15:14:53.9345810Z 
+2026-12-22T15:14:53.9346052Z   174 |       if(parameters%infiltration_resistance_day==0.0_real64) return
+2026-12-22T15:14:53.9346387Z       |         1
+2026-12-22T15:14:53.9346668Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:54.6467364Z src/process/mod_restricted_soil_temperature.f90:456:12:
+2026-12-22T15:14:54.6467789Z 
+2026-12-22T15:14:54.6468107Z   456 |     if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return
+2026-12-22T15:14:54.6468639Z       |            1
+2026-12-22T15:14:54.6468933Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:54.6469346Z src/process/mod_restricted_soil_temperature.f90:457:12:
+2026-12-22T15:14:54.6469855Z 
+2026-12-22T15:14:54.6470054Z   457 |     if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return
+2026-12-22T15:14:54.6470380Z       |            1
+2026-12-22T15:14:54.6470909Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:54.6471294Z src/process/mod_restricted_soil_temperature.f90:458:12:
+2026-12-22T15:14:54.6471502Z 
+2026-12-22T15:14:54.6471662Z   458 |     if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return
+2026-12-22T15:14:54.6471976Z       |            1
+2026-12-22T15:14:54.6472254Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:54.6472633Z src/process/mod_restricted_soil_temperature.f90:459:12:
+2026-12-22T15:14:54.6472848Z 
+2026-12-22T15:14:54.6473000Z   459 |     if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return
+2026-12-22T15:14:54.6473313Z       |            1
+2026-12-22T15:14:54.6473584Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:54.6473951Z src/process/mod_restricted_soil_temperature.f90:460:12:
+2026-12-22T15:14:54.6474172Z 
+2026-12-22T15:14:54.6474567Z   460 |     if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return
+2026-12-22T15:14:54.6474884Z       |            1
+2026-12-22T15:14:54.6475154Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:56.4520308Z src/solver/mod_b110_default_mvg_provider.f90:429:8:
+2026-12-22T15:14:56.4520847Z 
+2026-12-22T15:14:56.4520956Z   429 |     if (head_new == head_old) then
+2026-12-22T15:14:56.4521218Z       |        1
+2026-12-22T15:14:56.4521691Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2542261Z src/solver/mod_b110_default_mvg_directional_provider.f90:303:13:
+2026-12-22T15:14:57.2542800Z 
+2026-12-22T15:14:57.2542988Z   303 |     else if (head == 0.0_real64) then
+2026-12-22T15:14:57.2543422Z       |             1
+2026-12-22T15:14:57.2543918Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2544643Z src/solver/mod_b110_default_mvg_directional_provider.f90:311:19:
+2026-12-22T15:14:57.2545132Z 
+2026-12-22T15:14:57.2545333Z   311 |           else if (raw_theta == c(2)) then
+2026-12-22T15:14:57.2545797Z       |                   1
+2026-12-22T15:14:57.2546312Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2546817Z src/solver/mod_b110_default_mvg_directional_provider.f90:317:16:
+2026-12-22T15:14:57.2547054Z 
+2026-12-22T15:14:57.2547160Z   317 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:14:57.2547410Z       |                1
+2026-12-22T15:14:57.2547690Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2548068Z src/solver/mod_b110_default_mvg_directional_provider.f90:330:16:
+2026-12-22T15:14:57.2548293Z 
+2026-12-22T15:14:57.2548389Z   330 |        else if (head == h105) then
+2026-12-22T15:14:57.2548624Z       |                1
+2026-12-22T15:14:57.2548888Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2549669Z src/solver/mod_b110_default_mvg_directional_provider.f90:349:16:
+2026-12-22T15:14:57.2549907Z 
+2026-12-22T15:14:57.2550251Z   349 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:14:57.2550752Z       |                1
+2026-12-22T15:14:57.2551136Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2551717Z src/solver/mod_b110_default_mvg_directional_provider.f90:358:16:
+2026-12-22T15:14:57.2552078Z 
+2026-12-22T15:14:57.2552267Z   358 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:14:57.2552668Z       |                1
+2026-12-22T15:14:57.2553109Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2553707Z src/solver/mod_b110_default_mvg_directional_provider.f90:378:16:
+2026-12-22T15:14:57.2554095Z 
+2026-12-22T15:14:57.2554228Z   378 |        else if (head == c(9)) then
+2026-12-22T15:14:57.2554607Z       |                1
+2026-12-22T15:14:57.2555029Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2555649Z src/solver/mod_b110_default_mvg_directional_provider.f90:396:11:
+2026-12-22T15:14:57.2555896Z 
+2026-12-22T15:14:57.2556001Z   396 |        if (denom == 0.0_real64) return
+2026-12-22T15:14:57.2556251Z       |           1
+2026-12-22T15:14:57.2556512Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2556894Z src/solver/mod_b110_default_mvg_directional_provider.f90:196:13:
+2026-12-22T15:14:57.2557125Z 
+2026-12-22T15:14:57.2557220Z   196 |     else if (head == 0.0_real64) then
+2026-12-22T15:14:57.2557462Z       |             1
+2026-12-22T15:14:57.2557739Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2558122Z src/solver/mod_b110_default_mvg_directional_provider.f90:204:19:
+2026-12-22T15:14:57.2558375Z 
+2026-12-22T15:14:57.2558481Z   204 |           else if (raw_theta == c(2)) then
+2026-12-22T15:14:57.2558738Z       |                   1
+2026-12-22T15:14:57.2559012Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2559401Z src/solver/mod_b110_default_mvg_directional_provider.f90:210:16:
+2026-12-22T15:14:57.2559639Z 
+2026-12-22T15:14:57.2559741Z   210 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:14:57.2559998Z       |                1
+2026-12-22T15:14:57.2560277Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2560930Z src/solver/mod_b110_default_mvg_directional_provider.f90:223:16:
+2026-12-22T15:14:57.2561158Z 
+2026-12-22T15:14:57.2561258Z   223 |        else if (head == h105) then
+2026-12-22T15:14:57.2561501Z       |                1
+2026-12-22T15:14:57.2561773Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2562151Z src/solver/mod_b110_default_mvg_directional_provider.f90:240:16:
+2026-12-22T15:14:57.2562388Z 
+2026-12-22T15:14:57.2562505Z   240 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:14:57.2562781Z       |                1
+2026-12-22T15:14:57.2563064Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2563442Z src/solver/mod_b110_default_mvg_directional_provider.f90:248:16:
+2026-12-22T15:14:57.2563666Z 
+2026-12-22T15:14:57.2563793Z   248 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:14:57.2564059Z       |                1
+2026-12-22T15:14:57.2564326Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2564704Z src/solver/mod_b110_default_mvg_directional_provider.f90:260:16:
+2026-12-22T15:14:57.2564934Z 
+2026-12-22T15:14:57.2565020Z   260 |        else if (head == c(9)) then
+2026-12-22T15:14:57.2565251Z       |                1
+2026-12-22T15:14:57.2565525Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.2565904Z src/solver/mod_b110_default_mvg_directional_provider.f90:273:11:
+2026-12-22T15:14:57.2566128Z 
+2026-12-22T15:14:57.2566228Z   273 |        if (denom == 0.0_real64) return
+2026-12-22T15:14:57.2566468Z       |           1
+2026-12-22T15:14:57.2566928Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.5166702Z src/solver/mod_b110_direct_retention_core.f90:62:13:
+2026-12-22T15:14:57.5166992Z 
+2026-12-22T15:14:57.5167178Z    62 |       if(any(parameters%cofgen(:,2:parameters%active_nodes)/= &
+2026-12-22T15:14:57.9012632Z       |             1
+2026-12-22T15:14:57.9013564Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9014745Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:41:
+2026-12-22T15:14:57.9015143Z 
+2026-12-22T15:14:57.9015576Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:14:57.9016483Z       |                                         1
+2026-12-22T15:14:57.9017389Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:57.9018036Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:79:
+2026-12-22T15:14:57.9018396Z 
+2026-12-22T15:14:57.9018855Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:14:57.9019629Z       |                                                                               1
+2026-12-22T15:14:57.9020626Z Warning: Unused dummy argument ‘water_content_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:14:57.9889506Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:551:13:
+2026-12-22T15:14:57.9890021Z 
+2026-12-22T15:14:57.9890276Z   551 |     else if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:14:57.9891426Z       |             1
+2026-12-22T15:14:57.9891953Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9892664Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:20:
+2026-12-22T15:14:57.9893396Z 
+2026-12-22T15:14:57.9893564Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:14:57.9893987Z       |                    1
+2026-12-22T15:14:57.9894516Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9895264Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:9:
+2026-12-22T15:14:57.9895694Z 
+2026-12-22T15:14:57.9895846Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:14:57.9896261Z       |         1
+2026-12-22T15:14:57.9896729Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9897316Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:160:10:
+2026-12-22T15:14:57.9897546Z 
+2026-12-22T15:14:57.9898585Z   160 |       if (request%potential_bare_soil_evaporation_cm_per_day /= 0.0_real64 .or. &
+2026-12-22T15:14:57.9898965Z       |          1
+2026-12-22T15:14:57.9899242Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9899625Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:371:10:
+2026-12-22T15:14:57.9899847Z 
+2026-12-22T15:14:57.9899966Z   371 |       if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:14:57.9900230Z       |          1
+2026-12-22T15:14:57.9900778Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9901159Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:413:8:
+2026-12-22T15:14:57.9901383Z 
+2026-12-22T15:14:57.9901515Z   413 |     if (result%runoff_depth_cm == 0.0_real64) then
+2026-12-22T15:14:57.9901783Z       |        1
+2026-12-22T15:14:57.9902041Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:57.9902414Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:415:12:
+2026-12-22T15:14:57.9902627Z 
+2026-12-22T15:14:57.9903066Z   415 |     else if(request%runoff_exponent/=1.0_real64)then
+2026-12-22T15:14:57.9903350Z       |            1
+2026-12-22T15:14:57.9903625Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.1671531Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:71:
+2026-12-22T15:14:58.1672010Z 
+2026-12-22T15:14:58.1672294Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:14:58.1673640Z       |                                                                       1
+2026-12-22T15:14:58.1674567Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.1675380Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:10:
+2026-12-22T15:14:58.1675858Z 
+2026-12-22T15:14:58.1676156Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:14:58.1676716Z       |          1
+2026-12-22T15:14:58.1677168Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.1677879Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:231:28:
+2026-12-22T15:14:58.1678342Z 
+2026-12-22T15:14:58.1678944Z   231 |        constant_evaporation=b110_result%bare_soil_evaporation_cm_per_day==self%potential_bare_soil_evaporation.or. &
+2026-12-22T15:14:58.1679822Z       |                            1
+2026-12-22T15:14:58.1680378Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.7970974Z src/legacy/b1_10_port/headcalc.f90:475:31:
+2026-12-22T15:14:58.7971365Z 
+2026-12-22T15:14:58.7971563Z   475 |         warm_probe_pending=any(state%h/=state%hm1)
+2026-12-22T15:14:58.7971902Z       |                               1
+2026-12-22T15:14:58.7972239Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.7972601Z src/legacy/b1_10_port/headcalc.f90:545:59:
+2026-12-22T15:14:58.7972789Z 
+2026-12-22T15:14:58.7973043Z   545 |            ieee_is_finite(saturated_flux_target) .and. all(state%theta(1:NN) == state%thetm1(1:NN))
+2026-12-22T15:14:58.7973477Z       |                                                           1
+2026-12-22T15:14:58.7973827Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:14:58.8082618Z src/legacy/b1_10_port/headcalc.f90:33:7:
+2026-12-22T15:14:58.8082902Z 
+2026-12-22T15:14:58.8083105Z    33 |    use MOD_params,         only: nihil
+2026-12-22T15:14:58.8083361Z       |       1
+2026-12-22T15:14:58.8084141Z Warning: Unused parameter ‘nihil’ which has been explicitly imported at (1) [-Wunused-parameter]
+2026-12-22T15:14:59.9262707Z src/legacy/b1_10_port/headcalc.f90:1989:6:
+2026-12-22T15:14:59.9263263Z 
+2026-12-22T15:14:59.9263534Z  1989 |       function dkmean(swkmean,kmain,ksub,dzmain,dzsub)
+2026-12-22T15:14:59.9264034Z       |      ^
+2026-12-22T15:14:59.9264860Z Warning: ‘__result_dkmean’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:15:00.7819653Z src/legacy/b1_10_port/headcalc.f90:568:9:
+2026-12-22T15:15:00.7820117Z 
+2026-12-22T15:15:00.7820351Z   568 |       if(warm_probe_norm<0.01d0*sumold)then
+2026-12-22T15:15:00.7821070Z       |         ^
+2026-12-22T15:15:00.7821991Z Warning: ‘warm_probe_norm’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:15:00.7822767Z src/legacy/b1_10_port/headcalc.f90:73:29:
+2026-12-22T15:15:00.7823120Z 
+2026-12-22T15:15:00.7830626Z    73 |    real(8) :: warm_probe_norm
+2026-12-22T15:15:00.7831208Z       |                             ^
+2026-12-22T15:15:00.7832115Z note: ‘warm_probe_norm’ was declared here
+2026-12-22T15:15:00.7832687Z src/legacy/b1_10_port/headcalc.f90:824:59:
+2026-12-22T15:15:00.7833011Z 
+2026-12-22T15:15:00.7833427Z   824 |             if (itry > MaxBackTr .and. sump >= sumold .and. Fmax >= CritDevBalCp) exit
+2026-12-22T15:15:00.7834124Z       |                                                           ^
+2026-12-22T15:15:00.7834914Z Warning: ‘fmax’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:15:00.7835522Z src/legacy/b1_10_port/headcalc.f90:129:51:
+2026-12-22T15:15:00.7835824Z 
+2026-12-22T15:15:00.7836085Z   129 |    real(8)                          :: factor, Fmax
+2026-12-22T15:15:00.7836616Z       |                                                   ^
+2026-12-22T15:15:00.7837197Z note: ‘fmax’ was declared here
+2026-12-22T15:15:00.7837629Z src/legacy/b1_10_port/headcalc.f90:860:18:
+2026-12-22T15:15:00.7837961Z 
+2026-12-22T15:15:00.7838224Z   860 |          if (.not.ieee_is_finite(sum1)) flnonconv = .true.
+2026-12-22T15:15:00.7839232Z       |                  ^
+2026-12-22T15:15:00.7840066Z Warning: ‘sum1’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:15:00.7840873Z src/legacy/b1_10_port/headcalc.f90:135:68:
+2026-12-22T15:15:00.7841189Z 
+2026-12-22T15:15:00.7841539Z   135 |    real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1
+2026-12-22T15:15:00.7842189Z       |                                                                    ^
+2026-12-22T15:15:00.7842775Z note: ‘sum1’ was declared here
+2026-12-22T15:15:02.3488347Z src/adapter/mod_reference_richards_legacy_binding.f90:625:66:
+2026-12-22T15:15:02.3488872Z 
+2026-12-22T15:15:02.3489453Z   625 |        if (.not. ieee_is_finite(request%boundary%bottom_flux) .or. request%boundary%bottom_flux /= 0.0_real64) return
+2026-12-22T15:15:02.3490388Z       |                                                                  1
+2026-12-22T15:15:02.3491241Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:02.3492021Z src/adapter/mod_reference_richards_legacy_binding.f90:626:11:
+2026-12-22T15:15:02.3492441Z 
+2026-12-22T15:15:02.3492809Z   626 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:15:02.3493440Z       |           1
+2026-12-22T15:15:02.3493957Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:02.3494704Z src/adapter/mod_reference_richards_legacy_binding.f90:259:46:
+2026-12-22T15:15:02.3495115Z 
+2026-12-22T15:15:02.3495520Z   259 |              if(same_forcing)same_forcing=all(ws%trial_origin_key(2*n+3:)==origin_key(2*n+3:))
+2026-12-22T15:15:02.3496264Z       |                                              1
+2026-12-22T15:15:02.3496893Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:02.3497652Z src/adapter/mod_reference_richards_legacy_binding.f90:261:32:
+2026-12-22T15:15:02.3498098Z 
+2026-12-22T15:15:02.3498432Z   261 |                 same_origin=all(ws%trial_origin_key(:2*n+2)==origin_key(:2*n+2))
+2026-12-22T15:15:02.3499078Z       |                                1
+2026-12-22T15:15:02.3499658Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:02.3500367Z src/adapter/mod_reference_richards_legacy_binding.f90:264:38:
+2026-12-22T15:15:02.3500953Z 
+2026-12-22T15:15:02.3501277Z   264 |                      continuation=all(ws%trial_endpoint_key==origin_key(:2*n+2))
+2026-12-22T15:15:02.3501920Z       |                                      1
+2026-12-22T15:15:02.3502439Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:02.3503074Z src/adapter/mod_reference_richards_legacy_binding.f90:354:52:
+2026-12-22T15:15:02.3503478Z 
+2026-12-22T15:15:02.3503905Z   354 |           if (request%boundary%bottom_mode == 5 .or. ws%state_binding%qbot /= 0.0_real64) then
+2026-12-22T15:15:02.3504724Z       |                                                    1
+2026-12-22T15:15:02.3505405Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1386557Z src/runtime/mod_rossfast_d3r_model_binding.f90:457:49:
+2026-12-22T15:15:03.1387063Z 
+2026-12-22T15:15:03.1387321Z   457 |          material%lambda == expected%lambda .and. &
+2026-12-22T15:15:03.1388223Z       |                                                 1
+2026-12-22T15:15:03.1388835Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1389517Z src/runtime/mod_rossfast_d3r_model_binding.f90:456:73:
+2026-12-22T15:15:03.1389905Z 
+2026-12-22T15:15:03.1390230Z   456 |          material%ksatexm_cm_per_day == expected%ksatexm_cm_per_day .and. &
+2026-12-22T15:15:03.1391117Z       |                                                                         1
+2026-12-22T15:15:03.1391771Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1392434Z src/runtime/mod_rossfast_d3r_model_binding.f90:455:73:
+2026-12-22T15:15:03.1392803Z 
+2026-12-22T15:15:03.1393141Z   455 |          material%ksatfit_cm_per_day == expected%ksatfit_cm_per_day .and. &
+2026-12-22T15:15:03.1394286Z       |                                                                         1
+2026-12-22T15:15:03.1394918Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1395613Z src/runtime/mod_rossfast_d3r_model_binding.f90:454:39:
+2026-12-22T15:15:03.1396036Z 
+2026-12-22T15:15:03.1396228Z   454 |          material%n == expected%n .and. &
+2026-12-22T15:15:03.1396758Z       |                                       1
+2026-12-22T15:15:03.1397391Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1398103Z src/runtime/mod_rossfast_d3r_model_binding.f90:453:61:
+2026-12-22T15:15:03.1398505Z 
+2026-12-22T15:15:03.1398791Z   453 |          material%alpha_per_cm == expected%alpha_per_cm .and. &
+2026-12-22T15:15:03.1399304Z       |                                                             1
+2026-12-22T15:15:03.1399894Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1400764Z src/runtime/mod_rossfast_d3r_model_binding.f90:452:51:
+2026-12-22T15:15:03.1401182Z 
+2026-12-22T15:15:03.1401435Z   452 |          material%theta_s == expected%theta_s .and. &
+2026-12-22T15:15:03.1402030Z       |                                                   1
+2026-12-22T15:15:03.1402657Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1403350Z src/runtime/mod_rossfast_d3r_model_binding.f90:451:51:
+2026-12-22T15:15:03.1403755Z 
+2026-12-22T15:15:03.1404004Z   451 |          material%theta_r == expected%theta_r .and. &
+2026-12-22T15:15:03.1404593Z       |                                                   1
+2026-12-22T15:15:03.1405261Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1405963Z src/runtime/mod_rossfast_d3r_model_binding.f90:450:51:
+2026-12-22T15:15:03.1406363Z 
+2026-12-22T15:15:03.1406612Z   450 |     rossfast_d3r_material_is_admitted = found .and. &
+2026-12-22T15:15:03.1407236Z       |                                                   1
+2026-12-22T15:15:03.1407918Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1408664Z src/runtime/mod_rossfast_d3r_model_binding.f90:179:8:
+2026-12-22T15:15:03.1409054Z 
+2026-12-22T15:15:03.1409415Z   179 |     if (config%transaction%retry_scale /= ROSSFAST_D3R_RETRY_SCALE) return
+2026-12-22T15:15:03.1410118Z       |        1
+2026-12-22T15:15:03.1410781Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:03.1411518Z src/runtime/mod_rossfast_d3r_model_binding.f90:157:12:
+2026-12-22T15:15:03.1411921Z 
+2026-12-22T15:15:03.1412191Z   157 |     if (any(cell_thickness_cm /= ROSSFAST_D3R_DZ_CM)) return
+2026-12-22T15:15:03.1412798Z       |            1
+2026-12-22T15:15:03.1413354Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:15:04.1315273Z PUB_P2E02_COARSE_MASS_RESIDUAL= -9.39591286719387853E-015
+2026-12-22T15:15:04.1315870Z PUB_P2E02_HALF1_MASS_RESIDUAL= -2.51979643747790583E-013
+2026-12-22T15:15:04.1316247Z PUB_P2E02_HALF2_MASS_RESIDUAL= -8.11915638887494850E-015
+2026-12-22T15:15:04.1316563Z PUB_P2E02_U_H_INF_CM=  9.74676855491907190E-006
+2026-12-22T15:15:04.1316837Z PUB_P2E02_U_H_RMS_CM=  4.22328932603880036E-006
+2026-12-22T15:15:04.1317165Z PUB_P2E02_U_THETA_INF=  1.17382850384206705E-008
+2026-12-22T15:15:04.1317530Z PUB_P2E02_U_THETA_RMS=  5.08527119730982266E-009
+2026-12-22T15:15:04.1317883Z PUB_P2E02_U_STORAGE_CM=  7.10542735760100186E-015
+2026-12-22T15:15:04.1318240Z PUB_P2E02_ROSSFAST_NOT_EXECUTED=TRUE
+2026-12-22T15:15:04.1318541Z PUB_P2E02_THRESHOLD_NOT_CALIBRATED_FROM_PILOT=TRUE
+2026-12-22T15:15:04.1319083Z PUB_P2E02_REFERENCE_UNCERTAINTY_EXTRACTION=PASS
+2026-12-22T15:15:04.1319515Z PUB_P2E02_O2=PASS
+2026-12-22T15:15:04.1357822Z PUB_P2E02_O0_O2_SHA256=06e90eeb45647bde3133e3bff2efb382805739be5fb6f2f595daee1d8dd765a0
+2026-12-22T15:15:04.1358761Z PUB_P2E02_REFERENCE_UNCERTAINTY_GATE=PASS
+2026-12-22T15:15:04.1529087Z Post job cleanup.
+2026-12-22T15:15:04.2403135Z [command]/usr/bin/git version
+2026-12-22T15:15:04.2445586Z git version 2.56.1
+2026-12-22T15:15:04.2483500Z Temporarily overriding HOME='/home/runner/work/_temp/cccb49e7-9b35-44ee-aa72-18aac23d8fe6' before making global git config changes
+2026-12-22T15:15:04.2485178Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T15:15:04.2489611Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-22T15:15:04.2530026Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T15:15:04.2565178Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T15:15:04.2825457Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T15:15:04.2854154Z http.https://github.com/.extraheader
+2026-12-22T15:15:04.2866956Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T15:15:04.2911743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T15:15:04.3182906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T15:15:04.3219074Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T15:15:04.3629575Z Cleaning up orphan processes
+2026-12-22T15:15:04.4005278Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
