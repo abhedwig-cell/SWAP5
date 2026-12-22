@@ -12,7 +12,8 @@ TEST=tests/publication/test_pub_p2e02_reference_uncertainty_pilot.f90
 git diff --check -- "$TEST" tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh || fail 'diff check'
 [[ -z "$(git diff --name-only -- src reference)" ]] || fail 'production/reference source dirty before uncertainty pilot'
 
-COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
+# Compare unrounded output under the same floating-point contraction policy.
+COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
 MODULE_SRC=(
   tests/fsi/fsi04_real_headcalc_stubs.f90
   src/transaction/mod_transaction_reference.f90

@@ -197,7 +197,11 @@ def current(out, compiler, opt, evidence):
     assert left['original_inputs'] == right['original_inputs']
     assert set(left['sources']) == set(right['sources'])
     changed_providers = {path for path in left['sources'] if left['sources'][path] != right['sources'][path]}
-    assert {CODEC, JOINT} <= changed_providers <= PRODUCTION
+    save(out / 'PROVIDERS.json', dict(compiled_changes=sorted(changed_providers),
+                                     joint_codec_linked=JOINT in right['sources']))
+    # The standalone Hupsel route links the WOFOST codec. The joint crop/N
+    # restart adapter has its separate ARCH15 execution gate.
+    assert changed_providers == {CODEC} and JOINT not in right['sources']
     assert native['canonical'] == native['current']
     save(out / 'RESULT.json', dict(status='CURRENT_HUPSEL_NATIVE_AND_HISTORICAL_AUTHORITIES_PASS',
         head=head, tree=proof['actual_tree'], canonical=CANONICAL, optimization=opt,

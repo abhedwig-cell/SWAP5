@@ -11,7 +11,8 @@ MANIFEST=docs/publication/P2E04_REFERENCE_BALANCE_ADJUDICATION_PREREGISTRATION.j
 [[ -f "$MANIFEST" ]] || fail 'missing preregistration'
 grep -Fq '"domain": "exact 162 P2E03 material x Se x forcing x dt cases"' "$MANIFEST" || fail 'census domain not frozen'
 grep -Fq '"rossfast_numerical_solver_execution_allowed": false' "$MANIFEST" || fail 'RossFast firewall missing'
-COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
+# Compare unrounded output under the same floating-point contraction policy.
+COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
 MODULE_SRC=(
   tests/fsi/fsi04_real_headcalc_stubs.f90
   src/transaction/mod_transaction_reference.f90
@@ -61,12 +62,18 @@ MODULE_SRC=(
   src/runtime/mod_rossfast_d3r_execution_policy.f90
   src/runtime/mod_rossfast_d3r_model_binding.f90
 )
+# These flags normally exist only during the macro iteration policy.
+# Observe the same native predicates in a private Reference test build.
+python3 -B tests/publication/observe_reference_convergence15.py \
+  src/legacy/b1_10_port/headcalc.f90 "$BUILD/headcalc_observed.f90"
 for opt in 0 2; do
   OUT="$BUILD/o$opt"; objects=()
   for source in "${MODULE_SRC[@]}"; do
     obj="$OUT/$(basename "${source%.*}").o"; extra=()
     [[ "$source" == "src/solver/mod_soil_water_solver_contract.f90" ]] && extra=(-Wno-error=unused-dummy-argument)
-    gfortran "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$source" -o "$obj"
+    compile_source="$source"
+    [[ "$source" != "src/legacy/b1_10_port/headcalc.f90" ]] || compile_source="$BUILD/headcalc_observed.f90"
+    gfortran "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$compile_source" -o "$obj"
     objects+=("$obj")
   done
   gfortran "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"

@@ -59,6 +59,25 @@ input inventories against the finite ARCH15 production delta. Retain the current
 builds, outputs and both historical audit results. This is a bounded native
 Hupsel proof; it does not qualify a new rotation or broader Hupsel science.
 
+## PERF01 historical boundary and Reference diagnostics
+
+The original PERF01 entry and its self-test run on the historical DATAQUAL12
+admission commit 5b03f3587d. Verify that exact source and its original
+120-day evidence there. In the live candidate, independently bind the
+compiled and declared DATAQUAL12 inputs, the evidence capsule and the
+PERF01 owners to the actual canonical predecessor by Git mode and blob.
+The finite ARCH15 source guard still checks the complete live tree.
+This is source preservation, not a new Hupsel120 execution.
+
+The Reference uncertainty and B/C tests compare unrounded streams at O0/O2
+using the same explicit floating-point contraction policy. The census and
+B/C probes observe the existing local convergence predicates in a private
+HeadCalc build: the same assignments that normally feed the macro iteration
+policy are also performed for the diagnostic Reference route. This removes
+reads of undefined flags without changing the branch that uses those flags,
+the physical expressions, the preregistered matrix or any tolerance.
+Production HeadCalc remains byte-identical.
+
 ## Retained biological qualification
 
 The authenticated cancelled original Linux WOFOST O0 artifact remains immutable.
