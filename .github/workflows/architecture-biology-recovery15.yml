@@ -42,6 +42,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: qualification
+          persist-credentials: false
           filter: blob:none
           fetch-depth: 1
           sparse-checkout-cone-mode: false
@@ -52,6 +53,10 @@ jobs:
             /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json
             /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip
             /integration/architecture-modularity01/CLOSURE15_CONTRACT.md
+      # Checkout paths are relative to GITHUB_WORKSPACE. Move the orchestrator
+      # out before validating the producer's untracked-file status.
+      - name: Move orchestrator outside frozen producer
+        run: mv -T -- "$GITHUB_WORKSPACE/qualification" "$RUNNER_TEMP/qualification15"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -59,10 +64,15 @@ jobs:
         run: |
           if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
           gfortran --version
-          python -B qualification/integration/architecture-modularity01/test_recover_cancelled_biology15.py
+          python -B "$RUNNER_TEMP/qualification15/integration/architecture-modularity01/test_recover_cancelled_biology15.py"
       - name: One authenticated nine-day suffix and all current gates
         run: |
-          python -B qualification/integration/architecture-modularity01/recover_linux_biology15.py --producer "$GITHUB_WORKSPACE" --archive "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip" --receipt "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json" --work "$RUNNER_TEMP/biology-recovery15"
+          qualification="$RUNNER_TEMP/qualification15/integration/architecture-modularity01"
+          python -B "$qualification/recover_linux_biology15.py" \
+            --producer "$GITHUB_WORKSPACE" \
+            --archive "$qualification/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip" \
+            --receipt "$qualification/BIOLOGY14_CANCELLED_O0_API.json" \
+            --work "$RUNNER_TEMP/biology-recovery15"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
