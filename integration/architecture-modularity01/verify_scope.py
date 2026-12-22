@@ -173,9 +173,9 @@ FROZEN15_SHA256='203a01aaeab126729be49a7a97ea9ba0e54ac3ccd5911ecbf4aa8dc1eca53d2
 OWNER16=PREFIX+'closure_scope16.py'
 TEST16=PREFIX+'test_literal_scope16.py'
 # Root pins these independently after committing the reviewed owner and tests.
-OWNER16_COMMIT='05a0f15e860e13caf62bd9149586d7aba6067f6a'
-OWNER16_ENTRY='100644 blob 286373693d8ade66cdc4da6ac41d70ded760cdcd'
-OWNER16_SHA256='d348c7c5d4ce7814efb6c024eddfaf688a4436a542dcd0d2ae4f9b74b82b09fe'
+OWNER16_COMMIT='790903440a6787bbd7a9bd77bf49ad4fa5c25a94'
+OWNER16_ENTRY='100644 blob c9d1a54502559bcc33cb04ca25182b240aae7956'
+OWNER16_SHA256='f23d43b0c6ec06ed17948df329fe52de796ada5ddbd0dff26a183f85449c88bc'
 TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
 
 @lru_cache(maxsize=1)
