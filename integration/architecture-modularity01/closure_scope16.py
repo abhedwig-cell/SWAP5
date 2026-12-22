@@ -4,7 +4,7 @@ This verifies source custody, not canonical admission of either candidate.
 """
 BASE='8b0b7d6b206d07ecf74a454172b323158cdc7408'
 BASE_TREE='6c95315f85989622a8a512385c550056cc374bd4'
-IMPLEMENTATION='ac6cfbf2c7570dbc8e6fa150f080417d6cbfe6fe'
+IMPLEMENTATION='5e0017bc66fdb6c1aea7e591082bf1fc1e7b3efe'
 P='integration/architecture-modularity01/'
 ENTRY=P+'verify_scope.py';OWNER=P+'closure_scope16.py';TEST=P+'test_literal_scope16.py'
 MODIFIED={
