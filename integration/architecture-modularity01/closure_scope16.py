@@ -2,9 +2,9 @@
 
 This verifies source custody, not canonical admission of either candidate.
 """
-BASE='8b0b7d6b206d07ecf74a454172b323158cdc7408'
-BASE_TREE='6c95315f85989622a8a512385c550056cc374bd4'
-IMPLEMENTATION='5e0017bc66fdb6c1aea7e591082bf1fc1e7b3efe'
+BASE='1044cafa8d56ac2dd0e96581fde7c144c550ce79'
+BASE_TREE='3339f3dd00e1bc970839f1f9032450da3325b10c'
+IMPLEMENTATION='31a9b8d9f87c95c1368120bae9a787d87fd77e25'
 P='integration/architecture-modularity01/'
 ENTRY=P+'verify_scope.py';OWNER=P+'closure_scope16.py';TEST=P+'test_literal_scope16.py'
 MODIFIED={
