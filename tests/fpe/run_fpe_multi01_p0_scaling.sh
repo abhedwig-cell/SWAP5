@@ -122,6 +122,8 @@ PY
 MODULE_SRC+=(src/runtime/mod_fmr_parallel_physical_scheduler.f90)
 MODULE_SRC+=(src/runtime/mod_fmr_parallel_pool_publication.f90)
 MODULE_SRC+=(src/runtime/mod_fmr_parallel_worker_pool.f90)
+python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$BUILD/module-sources.txt"
+mapfile -t MODULE_SRC < "$BUILD/module-sources.txt"
 objects=()
 for src in "${MODULE_SRC[@]}"; do
   obj="$BUILD/$(basename "${src%.*}").o"
