@@ -1,0 +1,97 @@
+{
+  "head": "4ed9117842fb1d2ace6b8ef6d26e33c24fbea86f",
+  "tree": "a3b25095a7153e2277fbccc4934ce19d5fed0c7c",
+  "evidence": [
+    {
+      "name": "HUPSEL15_51087699587_PASS",
+      "sha256": "06827b4e26af0a56af0df1f9723d27d078b58acae05b79741d8a89f74697d219",
+      "bytes": 60903709,
+      "parts": [
+        {
+          "path": "integration/architecture-modularity01/HUPSEL15_51087699587_PASS.zip.part01",
+          "bytes": 33554432,
+          "sha256": "8aa0c80fd6333effe98f345dc8b931f1523becf9365ada646498105cb7efd37a",
+          "git_blob": "3a4abfee0aa47fa1376f0692086784eae846d8d2"
+        },
+        {
+          "path": "integration/architecture-modularity01/HUPSEL15_51087699587_PASS.zip.part02",
+          "bytes": 27349277,
+          "sha256": "31149884b9a60f6b409dcfa969ac58e4a36ca89bbdca62951bb85e91d5765882",
+          "git_blob": "2d966135b98fcc0362a0942aad068c8d3389e5d2"
+        }
+      ],
+      "run": 51087699587,
+      "job": 157749168399,
+      "artifact": 17558594514,
+      "results": {
+        "O0": {
+          "member": "hupsel-current-O0/RESULT.json",
+          "actual_execution_commit": "1c7a451d0f0da92d43957156132c71b9ac11e954",
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        },
+        "O2": {
+          "member": "hupsel-current-O2/RESULT.json",
+          "actual_execution_commit": "1c7a451d0f0da92d43957156132c71b9ac11e954",
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        }
+      }
+    },
+    {
+      "name": "REFERENCE15_51087700100_HISTORY_PASS",
+      "sha256": "875ad13433319ac68336d1f83a012a554247dc2bc6ef2ee56dfb4cea29053222",
+      "bytes": 1444430,
+      "parts": [
+        {
+          "path": "integration/architecture-modularity01/REFERENCE15_51087700100_HISTORY_PASS.zip",
+          "bytes": 1444430,
+          "sha256": "875ad13433319ac68336d1f83a012a554247dc2bc6ef2ee56dfb4cea29053222",
+          "git_blob": "a121642113dec8e1d7c27568807a5c6a78d0befb"
+        }
+      ],
+      "run": 51087700100,
+      "job": 157749169689,
+      "artifact": 17559994566,
+      "results": {
+        "build_repaired": true,
+        "actual_provider_compiles": 94,
+        "unchanged_original_driver_compiles": 2,
+        "original_executions": 2,
+        "original_gates_pass": true,
+        "numerical_failures_retained": false,
+        "production_admission": false,
+        "whole_scientific_admission": false,
+        "evidence_corruption_refusals": 6
+      }
+    },
+    {
+      "name": "REFERENCE15_51087700019_BC.log",
+      "sha256": "65938ed23d8877f1534fc4ff1ca574764b5db6d96ca0b0c1620f54ae262c41e2",
+      "bytes": 144210,
+      "parts": [
+        {
+          "path": "integration/architecture-modularity01/REFERENCE15_51087700019_BC.log",
+          "bytes": 144210,
+          "sha256": "65938ed23d8877f1534fc4ff1ca574764b5db6d96ca0b0c1620f54ae262c41e2",
+          "git_blob": "b8c97124853ec15b2119e0ad1bbf62bb36dc76fe"
+        }
+      ],
+      "run": 51087700019,
+      "job": 157749169657
+    },
+    {
+      "name": "REFERENCE15_51087700116_CENSUS.log",
+      "sha256": "8c153e9d3764c067d3ef3bbff6921390e50f694bf16e1ab96fe9b5bca22c3809",
+      "bytes": 155973,
+      "parts": [
+        {
+          "path": "integration/architecture-modularity01/REFERENCE15_51087700116_CENSUS.log",
+          "bytes": 155973,
+          "sha256": "8c153e9d3764c067d3ef3bbff6921390e50f694bf16e1ab96fe9b5bca22c3809",
+          "git_blob": "ee0baecf45e88ac0cf0675549a00e95483ea77b5"
+        }
+      ],
+      "run": 51087700116,
+      "job": 157749170721
+    }
+  ]
+}

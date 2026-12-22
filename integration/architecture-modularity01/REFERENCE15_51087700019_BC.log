@@ -1,0 +1,1417 @@
+﻿2026-12-22T14:59:45.5057825Z Current runner version: '2.338.2'
+2026-12-22T14:59:45.5077434Z ##[group]Runner Image Provisioner
+2026-12-22T14:59:45.5078098Z Hosted Compute Agent
+2026-12-22T14:59:45.5078492Z Version: 20261111.635
+2026-12-22T14:59:45.5078967Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T14:59:45.5079505Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T14:59:45.5080014Z Worker ID: {43f620fb-7887-468d-99e7-3d3c1f0d492b}
+2026-12-22T14:59:45.5080794Z Region: us-east-1
+2026-12-22T14:59:45.5081226Z Cloud: AWS
+2026-12-22T14:59:45.5081673Z ##[endgroup]
+2026-12-22T14:59:45.5082721Z ##[group]Operating System
+2026-12-22T14:59:45.5083161Z Ubuntu
+2026-12-22T14:59:45.5083565Z 24.04.5
+2026-12-22T14:59:45.5083909Z LTS
+2026-12-22T14:59:45.5084300Z ##[endgroup]
+2026-12-22T14:59:45.5084699Z ##[group]Runner Image
+2026-12-22T14:59:45.5085126Z Image: ubuntu-24.04
+2026-12-22T14:59:45.5085546Z Version: 20261129.29.1
+2026-12-22T14:59:45.5086482Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T14:59:45.5087611Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T14:59:45.5088313Z ##[endgroup]
+2026-12-22T14:59:45.5089276Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T14:59:45.5091252Z Contents: read
+2026-12-22T14:59:45.5091682Z Metadata: read
+2026-12-22T14:59:45.5092117Z Packages: read
+2026-12-22T14:59:45.5092542Z ##[endgroup]
+2026-12-22T14:59:45.5094339Z Secret source: Actions
+2026-12-22T14:59:45.5094987Z Cache mode: write
+2026-12-22T14:59:45.5095500Z Prepare workflow directory
+2026-12-22T14:59:45.5360765Z Prepare all required actions
+2026-12-22T14:59:45.5414623Z Getting action download info
+2026-12-22T14:59:45.8144666Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T14:59:47.6579896Z Complete job name: reference-bc-sweeps
+2026-12-22T14:59:47.7205827Z ##[group]Run actions/checkout@v4
+2026-12-22T14:59:47.7206681Z with:
+2026-12-22T14:59:47.7207100Z   filter: blob:none
+2026-12-22T14:59:47.7207602Z   sparse-checkout-cone-mode: false
+2026-12-22T14:59:47.7208316Z   sparse-checkout: /src/
+/tests/
+/app/
+/tools/
+/reference/
+/docs/publication/
+
+2026-12-22T14:59:47.7209052Z   repository: abhedwig-cell/SWAP5
+2026-12-22T14:59:47.7212938Z   token: ***
+2026-12-22T14:59:47.7213376Z   ssh-strict: true
+2026-12-22T14:59:47.7213810Z   ssh-user: git
+2026-12-22T14:59:47.7214260Z   persist-credentials: true
+2026-12-22T14:59:47.7214729Z   clean: true
+2026-12-22T14:59:47.7215176Z   fetch-depth: 1
+2026-12-22T14:59:47.7215599Z   fetch-tags: false
+2026-12-22T14:59:47.7216124Z   show-progress: true
+2026-12-22T14:59:47.7216601Z   lfs: false
+2026-12-22T14:59:47.7217017Z   submodules: false
+2026-12-22T14:59:47.7217460Z   set-safe-directory: true
+2026-12-22T14:59:47.7218003Z   allow-unsafe-pr-checkout: false
+2026-12-22T14:59:47.7218663Z env:
+2026-12-22T14:59:47.7219181Z   FC: /usr/bin/gfortran-13
+2026-12-22T14:59:47.7219620Z ##[endgroup]
+2026-12-22T14:59:50.1987129Z Syncing repository: abhedwig-cell/SWAP5
+2026-12-22T14:59:50.1989000Z ##[group]Getting Git version info
+2026-12-22T14:59:50.1989481Z Working directory is '/home/runner/work/SWAP5/SWAP5'
+2026-12-22T14:59:50.1990092Z [command]/usr/bin/git version
+2026-12-22T14:59:50.4650162Z git version 2.56.1
+2026-12-22T14:59:50.4663494Z ##[endgroup]
+2026-12-22T14:59:50.4675759Z Temporarily overriding HOME='/home/runner/work/_temp/1b694b5b-30e5-4ff3-b7f3-18b13e4ce547' before making global git config changes
+2026-12-22T14:59:50.4676797Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T14:59:50.4680379Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-22T14:59:50.5020370Z Deleting the contents of '/home/runner/work/SWAP5/SWAP5'
+2026-12-22T14:59:50.5026369Z ##[group]Initializing the repository
+2026-12-22T14:59:50.5029758Z [command]/usr/bin/git init /home/runner/work/SWAP5/SWAP5
+2026-12-22T14:59:50.6339439Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T14:59:50.6341208Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T14:59:50.6341850Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T14:59:50.6342579Z hint: call:
+2026-12-22T14:59:50.6343704Z hint:
+2026-12-22T14:59:50.6344265Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T14:59:50.6344817Z hint:
+2026-12-22T14:59:50.6345233Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T14:59:50.6345828Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T14:59:50.6346344Z hint:
+2026-12-22T14:59:50.6346649Z hint: 	git branch -m <name>
+2026-12-22T14:59:50.6347005Z hint:
+2026-12-22T14:59:50.6347462Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T14:59:50.6348175Z Initialized empty Git repository in /home/runner/work/SWAP5/SWAP5/.git/
+2026-12-22T14:59:50.6355513Z [command]/usr/bin/git remote add origin https://github.com/abhedwig-cell/SWAP5
+2026-12-22T14:59:50.6413190Z ##[endgroup]
+2026-12-22T14:59:50.6413920Z ##[group]Disabling automatic garbage collection
+2026-12-22T14:59:50.6416585Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T14:59:50.6442759Z ##[endgroup]
+2026-12-22T14:59:50.6443366Z ##[group]Setting up auth
+2026-12-22T14:59:50.6448401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T14:59:50.6475226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T14:59:51.0168027Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T14:59:51.0193719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T14:59:51.0341503Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T14:59:51.0365070Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T14:59:51.0511405Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T14:59:51.0535619Z ##[endgroup]
+2026-12-22T14:59:51.0536184Z ##[group]Fetching the repository
+2026-12-22T14:59:51.0547714Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +1c7a451d0f0da92d43957156132c71b9ac11e954:refs/remotes/pull/2132/merge
+2026-12-22T14:59:51.4152549Z From https://github.com/abhedwig-cell/SWAP5
+2026-12-22T14:59:51.4153554Z  * [new ref]         1c7a451d0f0da92d43957156132c71b9ac11e954 -> pull/2132/merge
+2026-12-22T14:59:51.4157046Z ##[endgroup]
+2026-12-22T14:59:51.4157532Z ##[group]Determining the checkout info
+2026-12-22T14:59:51.4158284Z ##[endgroup]
+2026-12-22T14:59:51.4158789Z ##[group]Setting up sparse checkout
+2026-12-22T14:59:51.4170798Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-22T14:59:51.4197846Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-22T14:59:51.4215251Z .git/info/sparse-checkout
+2026-12-22T14:59:51.4220213Z ##[endgroup]
+2026-12-22T14:59:51.4221181Z ##[group]Checking out the ref
+2026-12-22T14:59:51.4223087Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2132/merge
+2026-12-22T14:59:54.2941695Z Updating files:   0% (1/9194)
+2026-12-22T14:59:54.2977159Z Updating files:   1% (92/9194)
+2026-12-22T14:59:54.3014367Z Updating files:   2% (184/9194)
+2026-12-22T14:59:54.3059899Z Updating files:   3% (276/9194)
+2026-12-22T14:59:54.3110244Z Updating files:   4% (368/9194)
+2026-12-22T14:59:54.3153758Z Updating files:   5% (460/9194)
+2026-12-22T14:59:54.3201674Z Updating files:   6% (552/9194)
+2026-12-22T14:59:54.3228719Z Updating files:   7% (644/9194)
+2026-12-22T14:59:54.3277124Z Updating files:   8% (736/9194)
+2026-12-22T14:59:54.3331837Z Updating files:   9% (828/9194)
+2026-12-22T14:59:54.3369187Z Updating files:  10% (920/9194)
+2026-12-22T14:59:54.3403432Z Updating files:  11% (1012/9194)
+2026-12-22T14:59:54.3441857Z Updating files:  12% (1104/9194)
+2026-12-22T14:59:54.3492019Z Updating files:  13% (1196/9194)
+2026-12-22T14:59:54.3532260Z Updating files:  14% (1288/9194)
+2026-12-22T14:59:54.3589040Z Updating files:  15% (1380/9194)
+2026-12-22T14:59:54.3637199Z Updating files:  16% (1472/9194)
+2026-12-22T14:59:54.3671487Z Updating files:  17% (1563/9194)
+2026-12-22T14:59:54.3706097Z Updating files:  18% (1655/9194)
+2026-12-22T14:59:54.3743377Z Updating files:  19% (1747/9194)
+2026-12-22T14:59:54.3781362Z Updating files:  20% (1839/9194)
+2026-12-22T14:59:54.3814518Z Updating files:  21% (1931/9194)
+2026-12-22T14:59:54.3858880Z Updating files:  22% (2023/9194)
+2026-12-22T14:59:54.3896400Z Updating files:  23% (2115/9194)
+2026-12-22T14:59:54.3938942Z Updating files:  24% (2207/9194)
+2026-12-22T14:59:54.3980206Z Updating files:  25% (2299/9194)
+2026-12-22T14:59:54.4008042Z Updating files:  26% (2391/9194)
+2026-12-22T14:59:54.4042119Z Updating files:  27% (2483/9194)
+2026-12-22T14:59:54.4076972Z Updating files:  28% (2575/9194)
+2026-12-22T14:59:54.4113331Z Updating files:  29% (2667/9194)
+2026-12-22T14:59:54.4142499Z Updating files:  30% (2759/9194)
+2026-12-22T14:59:54.4168317Z Updating files:  31% (2851/9194)
+2026-12-22T14:59:54.4199704Z Updating files:  32% (2943/9194)
+2026-12-22T14:59:54.4220952Z Updating files:  33% (3035/9194)
+2026-12-22T14:59:54.4260920Z Updating files:  34% (3126/9194)
+2026-12-22T14:59:54.4285245Z Updating files:  35% (3218/9194)
+2026-12-22T14:59:54.4326701Z Updating files:  36% (3310/9194)
+2026-12-22T14:59:54.4359656Z Updating files:  37% (3402/9194)
+2026-12-22T14:59:54.4389585Z Updating files:  38% (3494/9194)
+2026-12-22T14:59:54.4426195Z Updating files:  39% (3586/9194)
+2026-12-22T14:59:54.4465567Z Updating files:  40% (3678/9194)
+2026-12-22T14:59:54.4505261Z Updating files:  41% (3770/9194)
+2026-12-22T14:59:54.4537345Z Updating files:  42% (3862/9194)
+2026-12-22T14:59:54.4574279Z Updating files:  43% (3954/9194)
+2026-12-22T14:59:54.4607521Z Updating files:  44% (4046/9194)
+2026-12-22T14:59:54.4645024Z Updating files:  45% (4138/9194)
+2026-12-22T14:59:54.4684514Z Updating files:  46% (4230/9194)
+2026-12-22T14:59:54.4722243Z Updating files:  47% (4322/9194)
+2026-12-22T14:59:54.4759687Z Updating files:  48% (4414/9194)
+2026-12-22T14:59:54.4798338Z Updating files:  49% (4506/9194)
+2026-12-22T14:59:54.4836327Z Updating files:  50% (4597/9194)
+2026-12-22T14:59:54.4879796Z Updating files:  51% (4689/9194)
+2026-12-22T14:59:54.4908216Z Updating files:  52% (4781/9194)
+2026-12-22T14:59:54.4930973Z Updating files:  53% (4873/9194)
+2026-12-22T14:59:54.4942762Z Updating files:  53% (4931/9194)
+2026-12-22T14:59:54.4978506Z Updating files:  54% (4965/9194)
+2026-12-22T14:59:54.5018492Z Updating files:  55% (5057/9194)
+2026-12-22T14:59:54.5048603Z Updating files:  56% (5149/9194)
+2026-12-22T14:59:54.5092866Z Updating files:  57% (5241/9194)
+2026-12-22T14:59:54.5132349Z Updating files:  58% (5333/9194)
+2026-12-22T14:59:54.5166848Z Updating files:  59% (5425/9194)
+2026-12-22T14:59:54.5200153Z Updating files:  60% (5517/9194)
+2026-12-22T14:59:54.5229955Z Updating files:  61% (5609/9194)
+2026-12-22T14:59:54.5266513Z Updating files:  62% (5701/9194)
+2026-12-22T14:59:54.5300765Z Updating files:  63% (5793/9194)
+2026-12-22T14:59:54.5335193Z Updating files:  64% (5885/9194)
+2026-12-22T14:59:54.5365075Z Updating files:  65% (5977/9194)
+2026-12-22T14:59:54.5393713Z Updating files:  66% (6069/9194)
+2026-12-22T14:59:54.5424407Z Updating files:  67% (6160/9194)
+2026-12-22T14:59:54.5457054Z Updating files:  68% (6252/9194)
+2026-12-22T14:59:54.5487893Z Updating files:  69% (6344/9194)
+2026-12-22T14:59:54.5521271Z Updating files:  70% (6436/9194)
+2026-12-22T14:59:54.5559327Z Updating files:  71% (6528/9194)
+2026-12-22T14:59:54.5601698Z Updating files:  72% (6620/9194)
+2026-12-22T14:59:54.5645954Z Updating files:  73% (6712/9194)
+2026-12-22T14:59:54.5680784Z Updating files:  74% (6804/9194)
+2026-12-22T14:59:54.5728253Z Updating files:  75% (6896/9194)
+2026-12-22T14:59:54.5762242Z Updating files:  76% (6988/9194)
+2026-12-22T14:59:54.5796503Z Updating files:  77% (7080/9194)
+2026-12-22T14:59:54.5827617Z Updating files:  78% (7172/9194)
+2026-12-22T14:59:54.5861982Z Updating files:  79% (7264/9194)
+2026-12-22T14:59:54.5894477Z Updating files:  80% (7356/9194)
+2026-12-22T14:59:54.5925083Z Updating files:  81% (7448/9194)
+2026-12-22T14:59:54.5958153Z Updating files:  82% (7540/9194)
+2026-12-22T14:59:54.5991148Z Updating files:  83% (7632/9194)
+2026-12-22T14:59:54.6031765Z Updating files:  84% (7723/9194)
+2026-12-22T14:59:54.6070082Z Updating files:  85% (7815/9194)
+2026-12-22T14:59:54.6106283Z Updating files:  86% (7907/9194)
+2026-12-22T14:59:54.6134649Z Updating files:  87% (7999/9194)
+2026-12-22T14:59:54.6166673Z Updating files:  88% (8091/9194)
+2026-12-22T14:59:54.6198620Z Updating files:  89% (8183/9194)
+2026-12-22T14:59:54.6234829Z Updating files:  90% (8275/9194)
+2026-12-22T14:59:54.6271598Z Updating files:  91% (8367/9194)
+2026-12-22T14:59:54.6317647Z Updating files:  92% (8459/9194)
+2026-12-22T14:59:54.6349636Z Updating files:  93% (8551/9194)
+2026-12-22T14:59:54.6378878Z Updating files:  94% (8643/9194)
+2026-12-22T14:59:54.6427578Z Updating files:  95% (8735/9194)
+2026-12-22T14:59:54.6468360Z Updating files:  96% (8827/9194)
+2026-12-22T14:59:54.6502506Z Updating files:  97% (8919/9194)
+2026-12-22T14:59:54.6537871Z Updating files:  98% (9011/9194)
+2026-12-22T14:59:54.6570964Z Updating files:  99% (9103/9194)
+2026-12-22T14:59:54.6571534Z Updating files: 100% (9194/9194)
+2026-12-22T14:59:54.6571939Z Updating files: 100% (9194/9194), done.
+2026-12-22T14:59:54.6751165Z Note: switching to 'refs/remotes/pull/2132/merge'.
+2026-12-22T14:59:54.6751508Z 
+2026-12-22T14:59:54.6751812Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T14:59:54.6752334Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T14:59:54.6752884Z state without impacting any branches by switching back to a branch.
+2026-12-22T14:59:54.6753170Z 
+2026-12-22T14:59:54.6753388Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T14:59:54.6753883Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T14:59:54.6754165Z 
+2026-12-22T14:59:54.6754294Z   git switch -c <new-branch-name>
+2026-12-22T14:59:54.6754514Z 
+2026-12-22T14:59:54.6754639Z Or undo this operation with:
+2026-12-22T14:59:54.6754829Z 
+2026-12-22T14:59:54.6754971Z   git switch -
+2026-12-22T14:59:54.6755119Z 
+2026-12-22T14:59:54.6755332Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T14:59:54.6755582Z 
+2026-12-22T14:59:54.6755868Z HEAD is now at 1c7a451 Merge 4ed9117842fb1d2ace6b8ef6d26e33c24fbea86f into 2478f7a770519604740b775ba6b7552ca31294d7
+2026-12-22T14:59:54.6771488Z ##[endgroup]
+2026-12-22T14:59:54.6811406Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T14:59:54.6829836Z 1c7a451d0f0da92d43957156132c71b9ac11e954
+2026-12-22T14:59:54.6991454Z ##[group]Run sudo apt-get update && sudo apt-get install -y gfortran-13
+2026-12-22T14:59:54.6992065Z [36;1msudo apt-get update && sudo apt-get install -y gfortran-13[0m
+2026-12-22T14:59:55.4426079Z shell: /usr/bin/bash -e {0}
+2026-12-22T14:59:55.4426625Z env:
+2026-12-22T14:59:55.4426867Z   FC: /usr/bin/gfortran-13
+2026-12-22T14:59:55.4427098Z ##[endgroup]
+2026-12-22T14:59:55.5830796Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-22T14:59:55.6016129Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-22T14:59:55.6040703Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-22T14:59:55.6086424Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-22T14:59:55.6568544Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-22T14:59:55.6578614Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-22T14:59:55.7569512Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+2026-12-22T14:59:55.7787706Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2026-12-22T14:59:55.7847379Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1760 kB]
+2026-12-22T14:59:55.7983056Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+2026-12-22T14:59:55.8028851Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2151 kB]
+2026-12-22T14:59:55.8207889Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2026-12-22T14:59:55.8276480Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-22T14:59:55.8300770Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2026-12-22T14:59:55.8315627Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2026-12-22T14:59:55.8341402Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2026-12-22T14:59:55.8378723Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+2026-12-22T14:59:55.8469368Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+2026-12-22T14:59:55.8510115Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+2026-12-22T14:59:55.8599890Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+2026-12-22T14:59:55.8638592Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-22T14:59:55.8639705Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [939 kB]
+2026-12-22T14:59:55.8769677Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-22T14:59:55.8823856Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-22T14:59:55.8841451Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1017 kB]
+2026-12-22T14:59:55.8844666Z Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-22T14:59:55.8916268Z Get:27 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-22T15:00:09.2292721Z Fetched 14.9 MB in 1s (11.8 MB/s)
+2026-12-22T15:00:10.5404040Z Reading package lists...
+2026-12-22T15:00:10.5688662Z Reading package lists...
+2026-12-22T15:00:10.8666546Z Building dependency tree...
+2026-12-22T15:00:10.8673233Z Reading state information...
+2026-12-22T15:00:11.0126375Z The following additional packages will be installed:
+2026-12-22T15:00:11.0127002Z   cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+2026-12-22T15:00:11.0127654Z   gcc-13-base gcc-13-x86-64-linux-gnu gfortran-13-x86-64-linux-gnu
+2026-12-22T15:00:11.0134611Z   libgcc-13-dev libgfortran-13-dev libobjc-13-dev libstdc++-13-dev
+2026-12-22T15:00:11.0141226Z Suggested packages:
+2026-12-22T15:00:11.0141620Z   gcc-13-locales cpp-13-doc g++-13-multilib gcc-13-doc gcc-13-multilib
+2026-12-22T15:00:11.0142113Z   gfortran-13-multilib gfortran-13-doc libcoarrays-dev libstdc++-13-doc
+2026-12-22T15:00:11.0722022Z The following packages will be upgraded:
+2026-12-22T15:00:11.0722724Z   cpp-13 cpp-13-x86-64-linux-gnu g++-13 g++-13-x86-64-linux-gnu gcc-13
+2026-12-22T15:00:11.0723193Z   gcc-13-base gcc-13-x86-64-linux-gnu gfortran-13 gfortran-13-x86-64-linux-gnu
+2026-12-22T15:00:11.0726656Z   libgcc-13-dev libgfortran-13-dev libobjc-13-dev libstdc++-13-dev
+2026-12-22T15:00:11.0876121Z 13 upgraded, 0 newly installed, 0 to remove and 237 not upgraded.
+2026-12-22T15:00:11.0876624Z Need to get 62.2 MB of archives.
+2026-12-22T15:00:11.0877070Z After this operation, 0 B of additional disk space will be used.
+2026-12-22T15:00:11.0877510Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-22T15:00:11.0993226Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [11.4 MB]
+2026-12-22T15:00:11.1700242Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gfortran-13 amd64 13.3.0-6ubuntu2~24.04.2 [13.9 kB]
+2026-12-22T15:00:11.1716970Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgfortran-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [928 kB]
+2026-12-22T15:00:11.1786465Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [12.2 MB]
+2026-12-22T15:00:11.3256584Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.2 [16.1 kB]
+2026-12-22T15:00:11.3281668Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [21.1 MB]
+2026-12-22T15:00:11.4652061Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.2 [494 kB]
+2026-12-22T15:00:11.4708246Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.2 [1042 B]
+2026-12-22T15:00:11.4731155Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.2 [10.7 MB]
+2026-12-22T15:00:11.5771831Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libobjc-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [194 kB]
+2026-12-22T15:00:11.5800728Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2420 kB]
+2026-12-22T15:00:11.5945228Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.2 [2681 kB]
+2026-12-22T15:00:11.6104972Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.2 [51.8 kB]
+2026-12-22T15:00:12.6531333Z Fetched 62.2 MB in 1s (117 MB/s)
+2026-12-22T15:00:13.0066169Z (Reading database ... 
+2026-12-22T15:00:13.0066908Z (Reading database ... 5%
+2026-12-22T15:00:13.0067160Z (Reading database ... 10%
+2026-12-22T15:00:13.0067428Z (Reading database ... 15%
+2026-12-22T15:00:13.0067738Z (Reading database ... 20%
+2026-12-22T15:00:13.0068041Z (Reading database ... 25%
+2026-12-22T15:00:13.0068327Z (Reading database ... 30%
+2026-12-22T15:00:13.0068554Z (Reading database ... 35%
+2026-12-22T15:00:13.0068779Z (Reading database ... 40%
+2026-12-22T15:00:13.0069037Z (Reading database ... 45%
+2026-12-22T15:00:13.0069276Z (Reading database ... 50%
+2026-12-22T15:00:13.1105762Z (Reading database ... 55%
+2026-12-22T15:00:13.6241147Z (Reading database ... 60%
+2026-12-22T15:00:13.8599739Z (Reading database ... 65%
+2026-12-22T15:00:14.1537233Z (Reading database ... 70%
+2026-12-22T15:00:14.2349211Z (Reading database ... 75%
+2026-12-22T15:00:14.7687511Z (Reading database ... 80%
+2026-12-22T15:00:15.9008198Z (Reading database ... 85%
+2026-12-22T15:00:17.5939724Z (Reading database ... 90%
+2026-12-22T15:00:18.8030635Z (Reading database ... 95%
+2026-12-22T15:00:18.8031093Z (Reading database ... 100%
+2026-12-22T15:00:18.8031807Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-22T15:00:18.8073361Z Preparing to unpack .../00-gfortran-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:18.8102154Z Unpacking gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:18.9917812Z Preparing to unpack .../01-gfortran-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:18.9928127Z Unpacking gfortran-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.0573017Z Preparing to unpack .../02-libgfortran-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.0585184Z Unpacking libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.1004743Z Preparing to unpack .../03-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.1018569Z Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.2442895Z Preparing to unpack .../04-g++-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.2454235Z Unpacking g++-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.3091937Z Preparing to unpack .../05-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.3103679Z Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.6117649Z Preparing to unpack .../06-gcc-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.6126967Z Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.6829157Z Preparing to unpack .../07-cpp-13_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.6839614Z Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.7090345Z Preparing to unpack .../08-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.7100748Z Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.8434429Z Preparing to unpack .../09-libobjc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.8444557Z Unpacking libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:19.8756387Z Preparing to unpack .../10-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:19.8765839Z Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:20.1037019Z Preparing to unpack .../11-libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:20.1049435Z Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:20.1828918Z Preparing to unpack .../12-gcc-13-base_13.3.0-6ubuntu2~24.04.2_amd64.deb ...
+2026-12-22T15:00:20.1839581Z Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) over (13.3.0-6ubuntu2~24.04.1) ...
+2026-12-22T15:00:20.2097519Z Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2108929Z Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2121158Z Setting up libgfortran-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2134330Z Setting up libobjc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2144925Z Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2155739Z Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2166650Z Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2177596Z Setting up gfortran-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2188260Z Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2198946Z Setting up cpp-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2209395Z Setting up gcc-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2219772Z Setting up g++-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2231594Z Setting up gfortran-13 (13.3.0-6ubuntu2~24.04.2) ...
+2026-12-22T15:00:20.2246079Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-22T15:00:20.2266122Z Not building database; man-db/auto-update is not 'true'.
+2026-12-22T15:00:21.0796396Z 
+2026-12-22T15:00:21.0797656Z Running kernel seems to be up-to-date.
+2026-12-22T15:00:21.0797907Z 
+2026-12-22T15:00:21.0798033Z No services need to be restarted.
+2026-12-22T15:00:21.0798202Z 
+2026-12-22T15:00:21.0798319Z No containers need to be restarted.
+2026-12-22T15:00:21.0798532Z 
+2026-12-22T15:00:21.0798648Z No user sessions are running outdated binaries.
+2026-12-22T15:00:21.0798902Z 
+2026-12-22T15:00:21.0799065Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-22T15:00:22.1004353Z ##[group]Run bash tests/publication/run_pub_p2e04_reference_bc_sweeps.sh
+2026-12-22T15:00:22.1004824Z [36;1mbash tests/publication/run_pub_p2e04_reference_bc_sweeps.sh[0m
+2026-12-22T15:00:22.1032719Z shell: /usr/bin/bash -e {0}
+2026-12-22T15:00:22.1033070Z env:
+2026-12-22T15:00:22.1033291Z   FC: /usr/bin/gfortran-13
+2026-12-22T15:00:22.1033528Z ##[endgroup]
+2026-12-22T15:00:22.4702028Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:353:52:
+2026-12-22T15:00:22.4702610Z 
+2026-12-22T15:00:22.4702931Z   353 |               token%step_t0 == state%issued_t0 .and. token%step_t1 == state%issued_t1
+2026-12-22T15:00:22.4703378Z       |                                                    1
+2026-12-22T15:00:22.4703802Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.4704350Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:352:64:
+2026-12-22T15:00:22.4704681Z 
+2026-12-22T15:00:22.4705100Z   352 |               token%step_sequence == state%issued_sequence .and. &
+2026-12-22T15:00:22.4705545Z       |                                                                1
+2026-12-22T15:00:22.4705996Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.4706575Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:182:8:
+2026-12-22T15:00:22.4706950Z 
+2026-12-22T15:00:22.4707096Z   182 |     if (step_t0 /= state%current_t1) then
+2026-12-22T15:00:22.4707454Z       |        1
+2026-12-22T15:00:22.4707844Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.6717655Z src/runtime/mod_canonical_interval_runtime.f90:181:58:
+2026-12-22T15:00:22.6717991Z 
+2026-12-22T15:00:22.6718216Z   181 |           (.not. config%retain_accepted_step_proposal .or. cursor == interval%t1)) then
+2026-12-22T15:00:22.6718821Z       |                                                          1
+2026-12-22T15:00:22.6719308Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.6719813Z src/runtime/mod_canonical_interval_runtime.f90:201:74:
+2026-12-22T15:00:22.6720036Z 
+2026-12-22T15:00:22.6720283Z   201 |                result%interface_sensitivity%origin_t0 == interval%t0 .and. &
+2026-12-22T15:00:22.6721017Z       |                                                                          1
+2026-12-22T15:00:22.6721361Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.6721698Z src/runtime/mod_canonical_interval_runtime.f90:200:64:
+2026-12-22T15:00:22.6721904Z 
+2026-12-22T15:00:22.6722041Z   200 |                result%mass%accepted_transaction_count == 1 .and. &
+2026-12-22T15:00:22.6722376Z       |                                                                1
+2026-12-22T15:00:22.6722732Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.7176644Z src/kernel/mod_kernel_transactions.f90:723:15:
+2026-12-22T15:00:22.7176893Z 
+2026-12-22T15:00:22.7177112Z   723 |       is_ready=self%origin_t1==self%origin_t0.and.self%mass%complete
+2026-12-22T15:00:22.7177526Z       |               1
+2026-12-22T15:00:22.7177813Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.7181601Z src/kernel/mod_kernel_transactions.f90:468:36:
+2026-12-22T15:00:22.7181877Z 
+2026-12-22T15:00:22.7182098Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:00:22.7182426Z       |                                    1
+2026-12-22T15:00:22.7182743Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.7183357Z src/kernel/mod_kernel_transactions.f90:468:11:
+2026-12-22T15:00:22.7183556Z 
+2026-12-22T15:00:22.7183739Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:00:22.7184102Z       |           1
+2026-12-22T15:00:22.7184376Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.7184717Z src/kernel/mod_kernel_transactions.f90:341:7:
+2026-12-22T15:00:22.7184907Z 
+2026-12-22T15:00:22.7185154Z   341 |     if(time/=committed_state%committed_time_value)then
+2026-12-22T15:00:22.7185447Z       |       1
+2026-12-22T15:00:22.7185742Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:22.8803654Z src/runtime/mod_fmr_runtime_core.f90:259:50:
+2026-12-22T15:00:22.8804020Z 
+2026-12-22T15:00:22.8804185Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:22.8804466Z       |                           2                       
+2026-12-22T15:00:22.8804777Z ......
+2026-12-22T15:00:22.8805089Z   259 |         if (templates(i)%template_id <= templates(i-1)%template_id) return
+2026-12-22T15:00:22.8805483Z       |                                                  1
+2026-12-22T15:00:22.8805907Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:22.8806301Z src/runtime/mod_fmr_runtime_core.f90:260:44:
+2026-12-22T15:00:22.8806492Z 
+2026-12-22T15:00:22.8806572Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:22.8806863Z       |                           2                 
+2026-12-22T15:00:22.8807113Z ......
+2026-12-22T15:00:22.8807421Z   260 |         if (columns(i)%column_id <= columns(i-1)%column_id) return
+2026-12-22T15:00:22.8807732Z       |                                            1
+2026-12-22T15:00:22.8808087Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:22.8808491Z src/runtime/mod_fmr_runtime_core.f90:261:47:
+2026-12-22T15:00:22.8808649Z 
+2026-12-22T15:00:22.8808765Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:22.8809370Z       |                           2                    
+2026-12-22T15:00:22.8809633Z ......
+2026-12-22T15:00:22.8809951Z   261 |         if (columns(i)%state_handle <= columns(i-1)%state_handle) return
+2026-12-22T15:00:22.8810326Z       |                                               1
+2026-12-22T15:00:22.8810894Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:23.0084746Z src/solver/mod_soil_water_solver_contract.f90:569:11:
+2026-12-22T15:00:23.0085067Z 
+2026-12-22T15:00:23.0085252Z   569 |        if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
+2026-12-22T15:00:23.0085616Z       |           1
+2026-12-22T15:00:23.0085924Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.0086291Z src/solver/mod_soil_water_solver_contract.f90:554:11:
+2026-12-22T15:00:23.0086522Z 
+2026-12-22T15:00:23.0086722Z   554 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:00:23.0087085Z       |           1
+2026-12-22T15:00:23.0087364Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.0135086Z src/solver/mod_soil_water_solver_contract.f90:578:68:
+2026-12-22T15:00:23.0135354Z 
+2026-12-22T15:00:23.0135764Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:23.0136268Z       |                                                                    1
+2026-12-22T15:00:23.0136961Z Warning: Unused dummy argument ‘request’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0137378Z src/solver/mod_soil_water_solver_contract.f90:578:59:
+2026-12-22T15:00:23.0137559Z 
+2026-12-22T15:00:23.0137896Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:23.0138409Z       |                                                           1
+2026-12-22T15:00:23.0139014Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0139392Z src/solver/mod_soil_water_solver_contract.f90:578:82:
+2026-12-22T15:00:23.0139596Z 
+2026-12-22T15:00:23.0139910Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:23.0140655Z       |                                                                                  1
+2026-12-22T15:00:23.0141215Z Warning: Unused dummy argument ‘solve_result’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0141613Z src/solver/mod_soil_water_solver_contract.f90:578:112:
+2026-12-22T15:00:23.0141822Z 
+2026-12-22T15:00:23.0142116Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:23.0142637Z       |                                                                                                                1
+2026-12-22T15:00:23.0143109Z Warning: Unused dummy argument ‘workspace’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0145920Z src/solver/mod_soil_water_solver_contract.f90:423:57:
+2026-12-22T15:00:23.0146106Z 
+2026-12-22T15:00:23.0146315Z   423 |   logical function default_macropore_source_freezing(self) result(permitted)
+2026-12-22T15:00:23.0146704Z       |                                                         1
+2026-12-22T15:00:23.0147103Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0147569Z src/solver/mod_soil_water_solver_contract.f90:418:59:
+2026-12-22T15:00:23.0147802Z 
+2026-12-22T15:00:23.0148135Z   418 |   real(real64) function default_candidate_pond_lateral(self) result(amount_cm)
+2026-12-22T15:00:23.0148505Z       |                                                           1
+2026-12-22T15:00:23.0148899Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0149321Z src/solver/mod_soil_water_solver_contract.f90:413:63:
+2026-12-22T15:00:23.0149535Z 
+2026-12-22T15:00:23.0149849Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:00:23.0150189Z       |                                                               1
+2026-12-22T15:00:23.0150793Z Warning: Unused dummy argument ‘amount_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0151299Z src/solver/mod_soil_water_solver_contract.f90:413:52:
+2026-12-22T15:00:23.0151548Z 
+2026-12-22T15:00:23.0151952Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:00:23.0152525Z       |                                                    1
+2026-12-22T15:00:23.0153002Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0153443Z src/solver/mod_soil_water_solver_contract.f90:408:78:
+2026-12-22T15:00:23.0153719Z 
+2026-12-22T15:00:23.0153983Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:23.0154426Z       |                                                                              1
+2026-12-22T15:00:23.0155003Z Warning: Unused dummy argument ‘ddepth_dhead_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0155496Z src/solver/mod_soil_water_solver_contract.f90:408:60:
+2026-12-22T15:00:23.0155761Z 
+2026-12-22T15:00:23.0156024Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:23.0156513Z       |                                                            1
+2026-12-22T15:00:23.0156989Z Warning: Unused dummy argument ‘depth_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.0157433Z src/solver/mod_soil_water_solver_contract.f90:408:50:
+2026-12-22T15:00:23.0157698Z 
+2026-12-22T15:00:23.0157942Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:23.0158391Z       |                                                  1
+2026-12-22T15:00:23.0158934Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:23.4004744Z src/process/mod_drainage_dramet3_response.f90:174:9:
+2026-12-22T15:00:23.4005263Z 
+2026-12-22T15:00:23.4005556Z   174 |       if(parameters%infiltration_resistance_day==0.0_real64) return
+2026-12-22T15:00:23.4006047Z       |         1
+2026-12-22T15:00:23.4006477Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.6202834Z src/process/mod_restricted_soil_temperature.f90:456:12:
+2026-12-22T15:00:23.6203215Z 
+2026-12-22T15:00:23.6203426Z   456 |     if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return
+2026-12-22T15:00:23.6203766Z       |            1
+2026-12-22T15:00:23.6204070Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.6204440Z src/process/mod_restricted_soil_temperature.f90:457:12:
+2026-12-22T15:00:23.6204719Z 
+2026-12-22T15:00:23.6204864Z   457 |     if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return
+2026-12-22T15:00:23.6205228Z       |            1
+2026-12-22T15:00:23.6205507Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.6205869Z src/process/mod_restricted_soil_temperature.f90:458:12:
+2026-12-22T15:00:23.6206057Z 
+2026-12-22T15:00:23.6206221Z   458 |     if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return
+2026-12-22T15:00:23.6206541Z       |            1
+2026-12-22T15:00:23.6206834Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.6207178Z src/process/mod_restricted_soil_temperature.f90:459:12:
+2026-12-22T15:00:23.6207379Z 
+2026-12-22T15:00:23.6207545Z   459 |     if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return
+2026-12-22T15:00:23.6207855Z       |            1
+2026-12-22T15:00:23.6208151Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:23.6208523Z src/process/mod_restricted_soil_temperature.f90:460:12:
+2026-12-22T15:00:23.6208698Z 
+2026-12-22T15:00:23.6208859Z   460 |     if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return
+2026-12-22T15:00:23.6209147Z       |            1
+2026-12-22T15:00:23.6209448Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.0662428Z src/solver/mod_b110_default_mvg_provider.f90:429:8:
+2026-12-22T15:00:24.0662812Z 
+2026-12-22T15:00:24.0663029Z   429 |     if (head_new == head_old) then
+2026-12-22T15:00:24.0663369Z       |        1
+2026-12-22T15:00:24.0663862Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3526577Z src/solver/mod_b110_default_mvg_directional_provider.f90:303:13:
+2026-12-22T15:00:24.3526871Z 
+2026-12-22T15:00:24.3527011Z   303 |     else if (head == 0.0_real64) then
+2026-12-22T15:00:24.3527294Z       |             1
+2026-12-22T15:00:24.3527606Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3528021Z src/solver/mod_b110_default_mvg_directional_provider.f90:311:19:
+2026-12-22T15:00:24.3528254Z 
+2026-12-22T15:00:24.3528410Z   311 |           else if (raw_theta == c(2)) then
+2026-12-22T15:00:24.3528715Z       |                   1
+2026-12-22T15:00:24.3529013Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3529426Z src/solver/mod_b110_default_mvg_directional_provider.f90:317:16:
+2026-12-22T15:00:24.3529688Z 
+2026-12-22T15:00:24.3529790Z   317 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:00:24.3530084Z       |                1
+2026-12-22T15:00:24.3530369Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3530915Z src/solver/mod_b110_default_mvg_directional_provider.f90:330:16:
+2026-12-22T15:00:24.3531124Z 
+2026-12-22T15:00:24.3531247Z   330 |        else if (head == h105) then
+2026-12-22T15:00:24.3531517Z       |                1
+2026-12-22T15:00:24.3531813Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3532169Z src/solver/mod_b110_default_mvg_directional_provider.f90:349:16:
+2026-12-22T15:00:24.3532589Z 
+2026-12-22T15:00:24.3532698Z   349 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:00:24.3533023Z       |                1
+2026-12-22T15:00:24.3533305Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3533701Z src/solver/mod_b110_default_mvg_directional_provider.f90:358:16:
+2026-12-22T15:00:24.3533893Z 
+2026-12-22T15:00:24.3534029Z   358 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:00:24.3534359Z       |                1
+2026-12-22T15:00:24.3534691Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3535062Z src/solver/mod_b110_default_mvg_directional_provider.f90:378:16:
+2026-12-22T15:00:24.3535278Z 
+2026-12-22T15:00:24.3535388Z   378 |        else if (head == c(9)) then
+2026-12-22T15:00:24.3535668Z       |                1
+2026-12-22T15:00:24.3535979Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3536374Z src/solver/mod_b110_default_mvg_directional_provider.f90:396:11:
+2026-12-22T15:00:24.3536568Z 
+2026-12-22T15:00:24.3536697Z   396 |        if (denom == 0.0_real64) return
+2026-12-22T15:00:24.3536956Z       |           1
+2026-12-22T15:00:24.3537235Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3537595Z src/solver/mod_b110_default_mvg_directional_provider.f90:196:13:
+2026-12-22T15:00:24.3537830Z 
+2026-12-22T15:00:24.3537941Z   196 |     else if (head == 0.0_real64) then
+2026-12-22T15:00:24.3538197Z       |             1
+2026-12-22T15:00:24.3538506Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3538867Z src/solver/mod_b110_default_mvg_directional_provider.f90:204:19:
+2026-12-22T15:00:24.3539055Z 
+2026-12-22T15:00:24.3539182Z   204 |           else if (raw_theta == c(2)) then
+2026-12-22T15:00:24.3539470Z       |                   1
+2026-12-22T15:00:24.3539752Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3540092Z src/solver/mod_b110_default_mvg_directional_provider.f90:210:16:
+2026-12-22T15:00:24.3540379Z 
+2026-12-22T15:00:24.3540614Z   210 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:00:24.3540880Z       |                1
+2026-12-22T15:00:24.3541220Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3541571Z src/solver/mod_b110_default_mvg_directional_provider.f90:223:16:
+2026-12-22T15:00:24.3541760Z 
+2026-12-22T15:00:24.3541875Z   223 |        else if (head == h105) then
+2026-12-22T15:00:24.3542143Z       |                1
+2026-12-22T15:00:24.3542420Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3542787Z src/solver/mod_b110_default_mvg_directional_provider.f90:240:16:
+2026-12-22T15:00:24.3543013Z 
+2026-12-22T15:00:24.3543125Z   240 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:00:24.3543400Z       |                1
+2026-12-22T15:00:24.3543715Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3544071Z src/solver/mod_b110_default_mvg_directional_provider.f90:248:16:
+2026-12-22T15:00:24.3544281Z 
+2026-12-22T15:00:24.3544419Z   248 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:00:24.3544695Z       |                1
+2026-12-22T15:00:24.3544972Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3545331Z src/solver/mod_b110_default_mvg_directional_provider.f90:260:16:
+2026-12-22T15:00:24.3545551Z 
+2026-12-22T15:00:24.3545642Z   260 |        else if (head == c(9)) then
+2026-12-22T15:00:24.3545927Z       |                1
+2026-12-22T15:00:24.3546210Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.3546561Z src/solver/mod_b110_default_mvg_directional_provider.f90:273:11:
+2026-12-22T15:00:24.3546737Z 
+2026-12-22T15:00:24.3546883Z   273 |        if (denom == 0.0_real64) return
+2026-12-22T15:00:24.3547144Z       |           1
+2026-12-22T15:00:24.3547416Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.4326854Z src/solver/mod_b110_direct_retention_core.f90:62:13:
+2026-12-22T15:00:24.4327128Z 
+2026-12-22T15:00:24.4327316Z    62 |       if(any(parameters%cofgen(:,2:parameters%active_nodes)/= &
+2026-12-22T15:00:24.4327737Z       |             1
+2026-12-22T15:00:24.4328077Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.5762412Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:41:
+2026-12-22T15:00:24.5762923Z 
+2026-12-22T15:00:24.5763574Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:00:24.5763999Z       |                                         1
+2026-12-22T15:00:24.5764603Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:24.5764993Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:79:
+2026-12-22T15:00:24.5765208Z 
+2026-12-22T15:00:24.5765417Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:00:24.5765846Z       |                                                                               1
+2026-12-22T15:00:24.5766340Z Warning: Unused dummy argument ‘water_content_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:24.6216963Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:551:13:
+2026-12-22T15:00:24.6217373Z 
+2026-12-22T15:00:24.6217606Z   551 |     else if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:00:24.6217933Z       |             1
+2026-12-22T15:00:24.6218307Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6218691Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:20:
+2026-12-22T15:00:24.6218914Z 
+2026-12-22T15:00:24.6219011Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:00:24.6219308Z       |                    1
+2026-12-22T15:00:24.6219626Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6219988Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:9:
+2026-12-22T15:00:24.6220230Z 
+2026-12-22T15:00:24.6220318Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:00:24.6220759Z       |         1
+2026-12-22T15:00:24.6221056Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6221414Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:160:10:
+2026-12-22T15:00:24.6221651Z 
+2026-12-22T15:00:24.6221865Z   160 |       if (request%potential_bare_soil_evaporation_cm_per_day /= 0.0_real64 .or. &
+2026-12-22T15:00:24.6222223Z       |          1
+2026-12-22T15:00:24.6222509Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6222884Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:371:10:
+2026-12-22T15:00:24.6223094Z 
+2026-12-22T15:00:24.6223226Z   371 |       if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:00:24.6223482Z       |          1
+2026-12-22T15:00:24.6223770Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6224125Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:413:8:
+2026-12-22T15:00:24.6224324Z 
+2026-12-22T15:00:24.6224485Z   413 |     if (result%runoff_depth_cm == 0.0_real64) then
+2026-12-22T15:00:24.6224771Z       |        1
+2026-12-22T15:00:24.6225026Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6225393Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:415:12:
+2026-12-22T15:00:24.6225602Z 
+2026-12-22T15:00:24.6225725Z   415 |     else if(request%runoff_exponent/=1.0_real64)then
+2026-12-22T15:00:24.6225998Z       |            1
+2026-12-22T15:00:24.6226306Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6764773Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:71:
+2026-12-22T15:00:24.6765187Z 
+2026-12-22T15:00:24.6765404Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:00:24.6765773Z       |                                                                       1
+2026-12-22T15:00:24.6766328Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6766754Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:10:
+2026-12-22T15:00:24.6766990Z 
+2026-12-22T15:00:24.6767143Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:00:24.6767469Z       |          1
+2026-12-22T15:00:24.6767847Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.6768217Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:231:28:
+2026-12-22T15:00:24.6768452Z 
+2026-12-22T15:00:24.6768741Z   231 |        constant_evaporation=b110_result%bare_soil_evaporation_cm_per_day==self%potential_bare_soil_evaporation.or. &
+2026-12-22T15:00:24.6769169Z       |                            1
+2026-12-22T15:00:24.6769482Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.8998026Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:475:31:
+2026-12-22T15:00:24.8998490Z 
+2026-12-22T15:00:24.8998618Z   475 |         warm_probe_pending=any(state%h/=state%hm1)
+2026-12-22T15:00:24.8999097Z       |                               1
+2026-12-22T15:00:24.8999431Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.8999864Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:545:59:
+2026-12-22T15:00:24.9000139Z 
+2026-12-22T15:00:24.9000610Z   545 |            ieee_is_finite(saturated_flux_target) .and. all(state%theta(1:NN) == state%thetm1(1:NN))
+2026-12-22T15:00:24.9001031Z       |                                                           1
+2026-12-22T15:00:24.9001370Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:24.9065947Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:33:7:
+2026-12-22T15:00:24.9066380Z 
+2026-12-22T15:00:24.9066532Z    33 |    use MOD_params,         only: nihil
+2026-12-22T15:00:24.9066944Z       |       1
+2026-12-22T15:00:24.9067627Z Warning: Unused parameter ‘nihil’ which has been explicitly imported at (1) [-Wunused-parameter]
+2026-12-22T15:00:25.3671751Z src/adapter/mod_reference_richards_legacy_binding.f90:625:66:
+2026-12-22T15:00:25.3672220Z 
+2026-12-22T15:00:25.3672631Z   625 |        if (.not. ieee_is_finite(request%boundary%bottom_flux) .or. request%boundary%bottom_flux /= 0.0_real64) return
+2026-12-22T15:00:25.3673574Z       |                                                                  1
+2026-12-22T15:00:25.3674083Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.3674668Z src/adapter/mod_reference_richards_legacy_binding.f90:626:11:
+2026-12-22T15:00:25.3675025Z 
+2026-12-22T15:00:25.3675327Z   626 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:00:25.3675830Z       |           1
+2026-12-22T15:00:25.3676264Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.3676834Z src/adapter/mod_reference_richards_legacy_binding.f90:259:46:
+2026-12-22T15:00:25.3677165Z 
+2026-12-22T15:00:25.3677488Z   259 |              if(same_forcing)same_forcing=all(ws%trial_origin_key(2*n+3:)==origin_key(2*n+3:))
+2026-12-22T15:00:25.3678047Z       |                                              1
+2026-12-22T15:00:25.3678520Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.3679129Z src/adapter/mod_reference_richards_legacy_binding.f90:261:32:
+2026-12-22T15:00:25.3679454Z 
+2026-12-22T15:00:25.3679659Z   261 |                 same_origin=all(ws%trial_origin_key(:2*n+2)==origin_key(:2*n+2))
+2026-12-22T15:00:25.3680065Z       |                                1
+2026-12-22T15:00:25.3680812Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.3681391Z src/adapter/mod_reference_richards_legacy_binding.f90:264:38:
+2026-12-22T15:00:25.3691075Z 
+2026-12-22T15:00:25.3691826Z   264 |                      continuation=all(ws%trial_endpoint_key==origin_key(:2*n+2))
+2026-12-22T15:00:25.3692703Z       |                                      1
+2026-12-22T15:00:25.3693388Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.3693785Z src/adapter/mod_reference_richards_legacy_binding.f90:354:52:
+2026-12-22T15:00:25.3694039Z 
+2026-12-22T15:00:25.3694319Z   354 |           if (request%boundary%bottom_mode == 5 .or. ws%state_binding%qbot /= 0.0_real64) then
+2026-12-22T15:00:25.3694760Z       |                                                    1
+2026-12-22T15:00:25.3695106Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5597679Z src/runtime/mod_rossfast_d3r_model_binding.f90:457:49:
+2026-12-22T15:00:25.5598015Z 
+2026-12-22T15:00:25.5598258Z   457 |          material%lambda == expected%lambda .and. &
+2026-12-22T15:00:25.5598668Z       |                                                 1
+2026-12-22T15:00:25.5599097Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5599565Z src/runtime/mod_rossfast_d3r_model_binding.f90:456:73:
+2026-12-22T15:00:25.5599791Z 
+2026-12-22T15:00:25.5599960Z   456 |          material%ksatexm_cm_per_day == expected%ksatexm_cm_per_day .and. &
+2026-12-22T15:00:25.5600368Z       |                                                                         1
+2026-12-22T15:00:25.5600941Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5601394Z src/runtime/mod_rossfast_d3r_model_binding.f90:455:73:
+2026-12-22T15:00:25.5601559Z 
+2026-12-22T15:00:25.5601766Z   455 |          material%ksatfit_cm_per_day == expected%ksatfit_cm_per_day .and. &
+2026-12-22T15:00:25.5602147Z       |                                                                         1
+2026-12-22T15:00:25.5602477Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5602838Z src/runtime/mod_rossfast_d3r_model_binding.f90:454:39:
+2026-12-22T15:00:25.5603037Z 
+2026-12-22T15:00:25.5603146Z   454 |          material%n == expected%n .and. &
+2026-12-22T15:00:25.5603476Z       |                                       1
+2026-12-22T15:00:25.5603793Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5604123Z src/runtime/mod_rossfast_d3r_model_binding.f90:453:61:
+2026-12-22T15:00:25.5604303Z 
+2026-12-22T15:00:25.5604478Z   453 |          material%alpha_per_cm == expected%alpha_per_cm .and. &
+2026-12-22T15:00:25.5604802Z       |                                                             1
+2026-12-22T15:00:25.5605130Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5605495Z src/runtime/mod_rossfast_d3r_model_binding.f90:452:51:
+2026-12-22T15:00:25.5605698Z 
+2026-12-22T15:00:25.5605820Z   452 |          material%theta_s == expected%theta_s .and. &
+2026-12-22T15:00:25.5606155Z       |                                                   1
+2026-12-22T15:00:25.5606480Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5606820Z src/runtime/mod_rossfast_d3r_model_binding.f90:451:51:
+2026-12-22T15:00:25.5607021Z 
+2026-12-22T15:00:25.5607166Z   451 |          material%theta_r == expected%theta_r .and. &
+2026-12-22T15:00:25.5607469Z       |                                                   1
+2026-12-22T15:00:25.5607801Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5608144Z src/runtime/mod_rossfast_d3r_model_binding.f90:450:51:
+2026-12-22T15:00:25.5608344Z 
+2026-12-22T15:00:25.5608506Z   450 |     rossfast_d3r_material_is_admitted = found .and. &
+2026-12-22T15:00:25.5608813Z       |                                                   1
+2026-12-22T15:00:25.5609130Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5609478Z src/runtime/mod_rossfast_d3r_model_binding.f90:179:8:
+2026-12-22T15:00:25.5609678Z 
+2026-12-22T15:00:25.5609845Z   179 |     if (config%transaction%retry_scale /= ROSSFAST_D3R_RETRY_SCALE) return
+2026-12-22T15:00:25.5610346Z       |        1
+2026-12-22T15:00:25.5610794Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.5611147Z src/runtime/mod_rossfast_d3r_model_binding.f90:157:12:
+2026-12-22T15:00:25.5611335Z 
+2026-12-22T15:00:25.5611527Z   157 |     if (any(cell_thickness_cm /= ROSSFAST_D3R_DZ_CM)) return
+2026-12-22T15:00:25.5611825Z       |            1
+2026-12-22T15:00:25.5612193Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:25.9520321Z PUB_P2E04_TARGET_BEGIN=F1_B01_NOMINAL_COARSE
+2026-12-22T15:00:25.9521548Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9522834Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9524080Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9525270Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9526067Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F1_B01_NOMINAL_COARSE|VALUE=F
+2026-12-22T15:00:25.9527130Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9528816Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9530618Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9532384Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9534043Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9535706Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9537656Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9538651Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F1_B01_NOMINAL_COARSE|VALUE=T
+2026-12-22T15:00:25.9538988Z PUB_P2E04_TARGET_BEGIN=F2_B01_DRYING_HALF1
+2026-12-22T15:00:25.9539695Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9541291Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9542458Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9543583Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9544370Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F2_B01_DRYING_HALF1|VALUE=F
+2026-12-22T15:00:25.9545409Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9547085Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9548699Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9550356Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9552176Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9553980Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9555647Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9556639Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F2_B01_DRYING_HALF1|VALUE=T
+2026-12-22T15:00:25.9557074Z PUB_P2E04_FIXED_PRECURSOR|TARGET=F3_O18_NOMINAL_HALF2|MASS= -1.71030724305243353E-013
+2026-12-22T15:00:25.9557462Z PUB_P2E04_TARGET_BEGIN=F3_O18_NOMINAL_HALF2
+2026-12-22T15:00:25.9558354Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9559545Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9560903Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9562190Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9562991Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F3_O18_NOMINAL_HALF2|VALUE=F
+2026-12-22T15:00:25.9564044Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9565666Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9567260Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9568937Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9570787Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9572397Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9574068Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9575051Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F3_O18_NOMINAL_HALF2|VALUE=T
+2026-12-22T15:00:25.9575436Z PUB_P2E04_TARGET_BEGIN=C1_B12_WETTING_COARSE
+2026-12-22T15:00:25.9576156Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:25.9577336Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:25.9578476Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:25.9579623Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:25.9580523Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=C1_B12_WETTING_COARSE|VALUE=F
+2026-12-22T15:00:25.9581589Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9583209Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9584824Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9586499Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9588232Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9589906Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9591870Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9592908Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=C1_B12_WETTING_COARSE|VALUE=T
+2026-12-22T15:00:25.9593254Z PUB_P2E04_TARGET_BEGIN=C2_B01_NOMINAL_COARSE
+2026-12-22T15:00:25.9593988Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9595126Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9596306Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9597465Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:25.9598255Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=C2_B01_NOMINAL_COARSE|VALUE=F
+2026-12-22T15:00:25.9599308Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9601031Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9602668Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9604493Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9606144Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9607812Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9609453Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:25.9610611Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=C2_B01_NOMINAL_COARSE|VALUE=T
+2026-12-22T15:00:25.9610977Z PUB_P2E04_ROSSFAST_SOLVER_EXECUTED=FALSE
+2026-12-22T15:00:25.9611294Z PUB_P2E04_PRODUCTION_TOLERANCE_CHANGED=FALSE
+2026-12-22T15:00:25.9611626Z PUB_P2E04_ROSSFAST_THRESHOLD_FROZEN=FALSE
+2026-12-22T15:00:25.9611939Z PUB_P2E04_STAGE_BC_SWEEPS=PASS
+2026-12-22T15:00:25.9612216Z PUB_P2E04_BC_O0=PASS
+2026-12-22T15:00:26.2877427Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:353:52:
+2026-12-22T15:00:26.2877843Z 
+2026-12-22T15:00:26.2878095Z   353 |               token%step_t0 == state%issued_t0 .and. token%step_t1 == state%issued_t1
+2026-12-22T15:00:26.2878462Z       |                                                    1
+2026-12-22T15:00:26.2878802Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.2879214Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:352:64:
+2026-12-22T15:00:26.2879489Z 
+2026-12-22T15:00:26.2879624Z   352 |               token%step_sequence == state%issued_sequence .and. &
+2026-12-22T15:00:26.2879962Z       |                                                                1
+2026-12-22T15:00:26.2880310Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.2880926Z src/transaction/mod_accepted_trajectory_directional_sensitivity.f90:182:8:
+2026-12-22T15:00:26.2881164Z 
+2026-12-22T15:00:26.2881317Z   182 |     if (step_t0 /= state%current_t1) then
+2026-12-22T15:00:26.2881589Z       |        1
+2026-12-22T15:00:26.2881892Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.7944695Z src/runtime/mod_canonical_interval_runtime.f90:181:58:
+2026-12-22T15:00:26.7945204Z 
+2026-12-22T15:00:26.7945531Z   181 |           (.not. config%retain_accepted_step_proposal .or. cursor == interval%t1)) then
+2026-12-22T15:00:26.7946099Z       |                                                          1
+2026-12-22T15:00:26.7946631Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.7947160Z src/runtime/mod_canonical_interval_runtime.f90:201:74:
+2026-12-22T15:00:26.7947698Z 
+2026-12-22T15:00:26.7947988Z   201 |                result%interface_sensitivity%origin_t0 == interval%t0 .and. &
+2026-12-22T15:00:26.7948521Z       |                                                                          1
+2026-12-22T15:00:26.7949027Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.7949551Z src/runtime/mod_canonical_interval_runtime.f90:200:64:
+2026-12-22T15:00:26.7949843Z 
+2026-12-22T15:00:26.7950132Z   200 |                result%mass%accepted_transaction_count == 1 .and. &
+2026-12-22T15:00:26.7950827Z       |                                                                1
+2026-12-22T15:00:26.7951442Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.9064432Z src/kernel/mod_kernel_transactions.f90:723:15:
+2026-12-22T15:00:26.9064809Z 
+2026-12-22T15:00:26.9065087Z   723 |       is_ready=self%origin_t1==self%origin_t0.and.self%mass%complete
+2026-12-22T15:00:26.9065624Z       |               1
+2026-12-22T15:00:26.9066150Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.9070725Z src/kernel/mod_kernel_transactions.f90:468:36:
+2026-12-22T15:00:26.9071035Z 
+2026-12-22T15:00:26.9071353Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:00:26.9071867Z       |                                    1
+2026-12-22T15:00:26.9072352Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.9072910Z src/kernel/mod_kernel_transactions.f90:468:11:
+2026-12-22T15:00:26.9073168Z 
+2026-12-22T15:00:26.9073389Z   468 |     ok=all(self%z==other%z).and.all(self%dz==other%dz)
+2026-12-22T15:00:26.9073816Z       |           1
+2026-12-22T15:00:26.9074241Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:26.9074759Z src/kernel/mod_kernel_transactions.f90:341:7:
+2026-12-22T15:00:26.9075027Z 
+2026-12-22T15:00:26.9075233Z   341 |     if(time/=committed_state%committed_time_value)then
+2026-12-22T15:00:26.9075617Z       |       1
+2026-12-22T15:00:26.9076005Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:27.4383021Z src/runtime/mod_fmr_runtime_core.f90:259:50:
+2026-12-22T15:00:27.4383380Z 
+2026-12-22T15:00:27.4383553Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:27.4383837Z       |                           2                       
+2026-12-22T15:00:27.4384151Z ......
+2026-12-22T15:00:27.4384488Z   259 |         if (templates(i)%template_id <= templates(i-1)%template_id) return
+2026-12-22T15:00:27.4384853Z       |                                                  1
+2026-12-22T15:00:27.4385297Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:27.4385687Z src/runtime/mod_fmr_runtime_core.f90:260:44:
+2026-12-22T15:00:27.4385850Z 
+2026-12-22T15:00:27.4385967Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:27.4386236Z       |                           2                 
+2026-12-22T15:00:27.4386491Z ......
+2026-12-22T15:00:27.4386786Z   260 |         if (columns(i)%column_id <= columns(i-1)%column_id) return
+2026-12-22T15:00:27.4387109Z       |                                            1
+2026-12-22T15:00:27.4387504Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:27.4387905Z src/runtime/mod_fmr_runtime_core.f90:261:47:
+2026-12-22T15:00:27.4388064Z 
+2026-12-22T15:00:27.4388183Z   253 |     do i = 1, size(columns)
+2026-12-22T15:00:27.4388470Z       |                           2                    
+2026-12-22T15:00:27.4388723Z ......
+2026-12-22T15:00:27.4388983Z   261 |         if (columns(i)%state_handle <= columns(i-1)%state_handle) return
+2026-12-22T15:00:27.4389337Z       |                                               1
+2026-12-22T15:00:27.4389697Z Warning: Array reference at (1) out of bounds (0 < 1) in loop beginning at (2) [-Wdo-subscript]
+2026-12-22T15:00:27.7242809Z src/solver/mod_soil_water_solver_contract.f90:569:11:
+2026-12-22T15:00:27.7243453Z 
+2026-12-22T15:00:27.7243654Z   569 |        if (numerical%physical_trial_receipt_tolerance_cm /= 0.0_real64) return
+2026-12-22T15:00:27.7244145Z       |           1
+2026-12-22T15:00:27.7244485Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:27.7244850Z src/solver/mod_soil_water_solver_contract.f90:554:11:
+2026-12-22T15:00:27.7245047Z 
+2026-12-22T15:00:27.7245357Z   554 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:00:27.7245724Z       |           1
+2026-12-22T15:00:27.7246012Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:27.7295545Z src/solver/mod_soil_water_solver_contract.f90:578:68:
+2026-12-22T15:00:27.7295824Z 
+2026-12-22T15:00:27.7296221Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:27.7296785Z       |                                                                    1
+2026-12-22T15:00:27.7297435Z Warning: Unused dummy argument ‘request’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7297805Z src/solver/mod_soil_water_solver_contract.f90:578:59:
+2026-12-22T15:00:27.7298017Z 
+2026-12-22T15:00:27.7298310Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:27.7298832Z       |                                                           1
+2026-12-22T15:00:27.7299257Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7299632Z src/solver/mod_soil_water_solver_contract.f90:578:82:
+2026-12-22T15:00:27.7299810Z 
+2026-12-22T15:00:27.7300143Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:27.7300818Z       |                                                                                  1
+2026-12-22T15:00:27.7301288Z Warning: Unused dummy argument ‘solve_result’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7301699Z src/solver/mod_soil_water_solver_contract.f90:578:112:
+2026-12-22T15:00:27.7301924Z 
+2026-12-22T15:00:27.7302229Z   578 |   subroutine soil_water_temporal_indicator_unavailable(self, request, solve_result, indicator_request, workspace, indicator_result)
+2026-12-22T15:00:27.7302806Z       |                                                                                                                1
+2026-12-22T15:00:27.7303265Z Warning: Unused dummy argument ‘workspace’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7303736Z src/solver/mod_soil_water_solver_contract.f90:423:57:
+2026-12-22T15:00:27.7304026Z 
+2026-12-22T15:00:27.7304247Z   423 |   logical function default_macropore_source_freezing(self) result(permitted)
+2026-12-22T15:00:27.7304694Z       |                                                         1
+2026-12-22T15:00:27.7305093Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7305517Z src/solver/mod_soil_water_solver_contract.f90:418:59:
+2026-12-22T15:00:27.7305694Z 
+2026-12-22T15:00:27.7305886Z   418 |   real(real64) function default_candidate_pond_lateral(self) result(amount_cm)
+2026-12-22T15:00:27.7306284Z       |                                                           1
+2026-12-22T15:00:27.7306685Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7307055Z src/solver/mod_soil_water_solver_contract.f90:413:63:
+2026-12-22T15:00:27.7307272Z 
+2026-12-22T15:00:27.7307419Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:00:27.7307784Z       |                                                               1
+2026-12-22T15:00:27.7308208Z Warning: Unused dummy argument ‘amount_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7308595Z src/solver/mod_soil_water_solver_contract.f90:413:52:
+2026-12-22T15:00:27.7308773Z 
+2026-12-22T15:00:27.7308952Z   413 |   subroutine default_set_candidate_pond_lateral(self, amount_cm)
+2026-12-22T15:00:27.7309398Z       |                                                    1
+2026-12-22T15:00:27.7309785Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7310171Z src/solver/mod_soil_water_solver_contract.f90:408:78:
+2026-12-22T15:00:27.7310369Z 
+2026-12-22T15:00:27.7310801Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:27.7311592Z       |                                                                              1
+2026-12-22T15:00:27.7312067Z Warning: Unused dummy argument ‘ddepth_dhead_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7312455Z src/solver/mod_soil_water_solver_contract.f90:408:60:
+2026-12-22T15:00:27.7312675Z 
+2026-12-22T15:00:27.7312867Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:27.7313242Z       |                                                            1
+2026-12-22T15:00:27.7313637Z Warning: Unused dummy argument ‘depth_cm’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:27.7314045Z src/solver/mod_soil_water_solver_contract.f90:408:50:
+2026-12-22T15:00:27.7314216Z 
+2026-12-22T15:00:27.7314420Z   408 |   subroutine default_set_candidate_pond_state(self, depth_cm, ddepth_dhead_top)
+2026-12-22T15:00:27.7314814Z       |                                                  1
+2026-12-22T15:00:27.7315200Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:28.4634226Z src/process/mod_drainage_dramet3_response.f90:174:9:
+2026-12-22T15:00:28.4634506Z 
+2026-12-22T15:00:28.4634820Z   174 |       if(parameters%infiltration_resistance_day==0.0_real64) return
+2026-12-22T15:00:28.4635174Z       |         1
+2026-12-22T15:00:28.4635492Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:29.0009056Z src/process/mod_restricted_soil_temperature.f90:456:12:
+2026-12-22T15:00:29.0009520Z 
+2026-12-22T15:00:29.0009783Z   456 |     if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return
+2026-12-22T15:00:29.0010199Z       |            1
+2026-12-22T15:00:29.0010668Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:29.0011068Z src/process/mod_restricted_soil_temperature.f90:457:12:
+2026-12-22T15:00:29.0011255Z 
+2026-12-22T15:00:29.0011432Z   457 |     if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return
+2026-12-22T15:00:29.0011765Z       |            1
+2026-12-22T15:00:29.0012048Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:29.0012392Z src/process/mod_restricted_soil_temperature.f90:458:12:
+2026-12-22T15:00:29.0012614Z 
+2026-12-22T15:00:29.0012768Z   458 |     if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return
+2026-12-22T15:00:29.0013075Z       |            1
+2026-12-22T15:00:29.0013397Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:29.0013747Z src/process/mod_restricted_soil_temperature.f90:459:12:
+2026-12-22T15:00:29.0013926Z 
+2026-12-22T15:00:29.0014083Z   459 |     if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return
+2026-12-22T15:00:29.0014424Z       |            1
+2026-12-22T15:00:29.0014706Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:29.0015054Z src/process/mod_restricted_soil_temperature.f90:460:12:
+2026-12-22T15:00:29.0015270Z 
+2026-12-22T15:00:29.0015457Z   460 |     if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return
+2026-12-22T15:00:29.0015778Z       |            1
+2026-12-22T15:00:29.0016093Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.3700813Z src/solver/mod_b110_default_mvg_provider.f90:429:8:
+2026-12-22T15:00:30.3701181Z 
+2026-12-22T15:00:30.3701312Z   429 |     if (head_new == head_old) then
+2026-12-22T15:00:30.3701695Z       |        1
+2026-12-22T15:00:30.3702019Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9752763Z src/solver/mod_b110_default_mvg_directional_provider.f90:303:13:
+2026-12-22T15:00:30.9753225Z 
+2026-12-22T15:00:30.9753560Z   303 |     else if (head == 0.0_real64) then
+2026-12-22T15:00:30.9753899Z       |             1
+2026-12-22T15:00:30.9754473Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9756183Z src/solver/mod_b110_default_mvg_directional_provider.f90:311:19:
+2026-12-22T15:00:30.9756490Z 
+2026-12-22T15:00:30.9756891Z   311 |           else if (raw_theta == c(2)) then
+2026-12-22T15:00:30.9757172Z       |                   1
+2026-12-22T15:00:30.9757547Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9757940Z src/solver/mod_b110_default_mvg_directional_provider.f90:317:16:
+2026-12-22T15:00:30.9758140Z 
+2026-12-22T15:00:30.9758270Z   317 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:00:30.9758573Z       |                1
+2026-12-22T15:00:30.9758867Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9759245Z src/solver/mod_b110_default_mvg_directional_provider.f90:330:16:
+2026-12-22T15:00:30.9759462Z 
+2026-12-22T15:00:30.9759556Z   330 |        else if (head == h105) then
+2026-12-22T15:00:30.9759801Z       |                1
+2026-12-22T15:00:30.9760127Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9760722Z src/solver/mod_b110_default_mvg_directional_provider.f90:349:16:
+2026-12-22T15:00:30.9760915Z 
+2026-12-22T15:00:30.9761095Z   349 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:00:30.9761382Z       |                1
+2026-12-22T15:00:30.9761652Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9762054Z src/solver/mod_b110_default_mvg_directional_provider.f90:358:16:
+2026-12-22T15:00:30.9762268Z 
+2026-12-22T15:00:30.9762383Z   358 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:00:30.9762655Z       |                1
+2026-12-22T15:00:30.9762980Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9763333Z src/solver/mod_b110_default_mvg_directional_provider.f90:378:16:
+2026-12-22T15:00:30.9763534Z 
+2026-12-22T15:00:30.9763682Z   378 |        else if (head == c(9)) then
+2026-12-22T15:00:30.9763936Z       |                1
+2026-12-22T15:00:30.9764213Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9764577Z src/solver/mod_b110_default_mvg_directional_provider.f90:396:11:
+2026-12-22T15:00:30.9764796Z 
+2026-12-22T15:00:30.9764896Z   396 |        if (denom == 0.0_real64) return
+2026-12-22T15:00:30.9765179Z       |           1
+2026-12-22T15:00:30.9765487Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9765843Z src/solver/mod_b110_default_mvg_directional_provider.f90:196:13:
+2026-12-22T15:00:30.9766045Z 
+2026-12-22T15:00:30.9766167Z   196 |     else if (head == 0.0_real64) then
+2026-12-22T15:00:30.9766431Z       |             1
+2026-12-22T15:00:30.9766780Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9767139Z src/solver/mod_b110_default_mvg_directional_provider.f90:204:19:
+2026-12-22T15:00:30.9767355Z 
+2026-12-22T15:00:30.9767449Z   204 |           else if (raw_theta == c(2)) then
+2026-12-22T15:00:30.9767737Z       |                   1
+2026-12-22T15:00:30.9768052Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9768431Z src/solver/mod_b110_default_mvg_directional_provider.f90:210:16:
+2026-12-22T15:00:30.9768620Z 
+2026-12-22T15:00:30.9768747Z   210 |        else if (head == B110_H_CRIT) then
+2026-12-22T15:00:30.9768995Z       |                1
+2026-12-22T15:00:30.9769294Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9769643Z src/solver/mod_b110_default_mvg_directional_provider.f90:223:16:
+2026-12-22T15:00:30.9769862Z 
+2026-12-22T15:00:30.9769966Z   223 |        else if (head == h105) then
+2026-12-22T15:00:30.9770229Z       |                1
+2026-12-22T15:00:30.9770993Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9771438Z src/solver/mod_b110_default_mvg_directional_provider.f90:240:16:
+2026-12-22T15:00:30.9771631Z 
+2026-12-22T15:00:30.9771798Z   240 |        else if (head == B110_EXTREME_DRY_HEAD) then
+2026-12-22T15:00:30.9772079Z       |                1
+2026-12-22T15:00:30.9772366Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9772788Z src/solver/mod_b110_default_mvg_directional_provider.f90:248:16:
+2026-12-22T15:00:30.9773007Z 
+2026-12-22T15:00:30.9773130Z   248 |        else if (relsat == B110_SAT_K_SWITCH) then
+2026-12-22T15:00:30.9773446Z       |                1
+2026-12-22T15:00:30.9773723Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9774089Z src/solver/mod_b110_default_mvg_directional_provider.f90:260:16:
+2026-12-22T15:00:30.9774279Z 
+2026-12-22T15:00:30.9774396Z   260 |        else if (head == c(9)) then
+2026-12-22T15:00:30.9774660Z       |                1
+2026-12-22T15:00:30.9774952Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:30.9775294Z src/solver/mod_b110_default_mvg_directional_provider.f90:273:11:
+2026-12-22T15:00:30.9775535Z 
+2026-12-22T15:00:30.9775632Z   273 |        if (denom == 0.0_real64) return
+2026-12-22T15:00:30.9775944Z       |           1
+2026-12-22T15:00:30.9776225Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.1742778Z src/solver/mod_b110_direct_retention_core.f90:62:13:
+2026-12-22T15:00:31.1743113Z 
+2026-12-22T15:00:31.1743310Z    62 |       if(any(parameters%cofgen(:,2:parameters%active_nodes)/= &
+2026-12-22T15:00:31.1743681Z       |             1
+2026-12-22T15:00:31.1744097Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.4721616Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:41:
+2026-12-22T15:00:31.4721948Z 
+2026-12-22T15:00:31.4722273Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:00:31.4722804Z       |                                         1
+2026-12-22T15:00:31.4723476Z Warning: Unused dummy argument ‘self’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:31.4723863Z src/solver/mod_fixed_flux_top_boundary_provider.f90:14:79:
+2026-12-22T15:00:31.4724072Z 
+2026-12-22T15:00:31.4724354Z    14 |   subroutine fixed_flux_top_evaluate(self, pressure_head_top, water_content_top, requested, &
+2026-12-22T15:00:31.4724770Z       |                                                                               1
+2026-12-22T15:00:31.4725204Z Warning: Unused dummy argument ‘water_content_top’ at (1) [-Wunused-dummy-argument]
+2026-12-22T15:00:31.5394853Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:551:13:
+2026-12-22T15:00:31.5395269Z 
+2026-12-22T15:00:31.5395472Z   551 |     else if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:00:31.5396010Z       |             1
+2026-12-22T15:00:31.5396446Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5397110Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:20:
+2026-12-22T15:00:31.5397445Z 
+2026-12-22T15:00:31.5397621Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:00:31.5397986Z       |                    1
+2026-12-22T15:00:31.5398416Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5398974Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:526:9:
+2026-12-22T15:00:31.5399262Z 
+2026-12-22T15:00:31.5399406Z   526 |       if(mid==lo.or.mid==hi)exit
+2026-12-22T15:00:31.5399760Z       |         1
+2026-12-22T15:00:31.5400146Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5400924Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:160:10:
+2026-12-22T15:00:31.5401217Z 
+2026-12-22T15:00:31.5401515Z   160 |       if (request%potential_bare_soil_evaporation_cm_per_day /= 0.0_real64 .or. &
+2026-12-22T15:00:31.5402043Z       |          1
+2026-12-22T15:00:31.5402684Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5403220Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:371:10:
+2026-12-22T15:00:31.5403544Z 
+2026-12-22T15:00:31.5403696Z   371 |       if (request%runoff_exponent == 1.0_real64) then
+2026-12-22T15:00:31.5404162Z       |          1
+2026-12-22T15:00:31.5404578Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5405205Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:413:8:
+2026-12-22T15:00:31.5420766Z 
+2026-12-22T15:00:31.5441890Z   413 |     if (result%runoff_depth_cm == 0.0_real64) then
+2026-12-22T15:00:31.5442322Z       |        1
+2026-12-22T15:00:31.5442748Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.5443141Z src/solver/mod_b110_dynamic_top_boundary_provider.f90:415:12:
+2026-12-22T15:00:31.5443359Z 
+2026-12-22T15:00:31.5443561Z   415 |     else if(request%runoff_exponent/=1.0_real64)then
+2026-12-22T15:00:31.5443876Z       |            1
+2026-12-22T15:00:31.5444159Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.6773092Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:71:
+2026-12-22T15:00:31.6773637Z 
+2026-12-22T15:00:31.6773889Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:00:31.6774386Z       |                                                                       1
+2026-12-22T15:00:31.6774874Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.6775262Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:232:10:
+2026-12-22T15:00:31.6775524Z 
+2026-12-22T15:00:31.6775668Z   232 |          (b110_result%bare_soil_evaporation_cm_per_day==0.0_real64.and. &
+2026-12-22T15:00:31.6776012Z       |          1
+2026-12-22T15:00:31.6776289Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:31.6776725Z src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90:231:28:
+2026-12-22T15:00:31.6776941Z 
+2026-12-22T15:00:31.6777233Z   231 |        constant_evaporation=b110_result%bare_soil_evaporation_cm_per_day==self%potential_bare_soil_evaporation.or. &
+2026-12-22T15:00:31.6777638Z       |                            1
+2026-12-22T15:00:31.6778319Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:32.1600073Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:475:31:
+2026-12-22T15:00:32.1600614Z 
+2026-12-22T15:00:32.1600749Z   475 |         warm_probe_pending=any(state%h/=state%hm1)
+2026-12-22T15:00:32.1601065Z       |                               1
+2026-12-22T15:00:32.1601424Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:32.1601926Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:545:59:
+2026-12-22T15:00:32.1602191Z 
+2026-12-22T15:00:32.1602431Z   545 |            ieee_is_finite(saturated_flux_target) .and. all(state%theta(1:NN) == state%thetm1(1:NN))
+2026-12-22T15:00:32.1602858Z       |                                                           1
+2026-12-22T15:00:32.1603200Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:32.1678513Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:33:7:
+2026-12-22T15:00:32.1678900Z 
+2026-12-22T15:00:32.1679043Z    33 |    use MOD_params,         only: nihil
+2026-12-22T15:00:32.1679450Z       |       1
+2026-12-22T15:00:32.1680139Z Warning: Unused parameter ‘nihil’ which has been explicitly imported at (1) [-Wunused-parameter]
+2026-12-22T15:00:33.0095702Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:1987:6:
+2026-12-22T15:00:33.0096129Z 
+2026-12-22T15:00:33.0096304Z  1987 |       function dkmean(swkmean,kmain,ksub,dzmain,dzsub)
+2026-12-22T15:00:33.0096597Z       |      ^
+2026-12-22T15:00:33.0097249Z Warning: ‘__result_dkmean’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:00:33.6360770Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:568:9:
+2026-12-22T15:00:33.6361488Z 
+2026-12-22T15:00:33.6361706Z   568 |       if(warm_probe_norm<0.01d0*sumold)then
+2026-12-22T15:00:33.6362135Z       |         ^
+2026-12-22T15:00:33.6363054Z Warning: ‘warm_probe_norm’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:00:33.6364259Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:73:29:
+2026-12-22T15:00:33.6364696Z 
+2026-12-22T15:00:33.6372149Z    73 |    real(8) :: warm_probe_norm
+2026-12-22T15:00:33.6372676Z       |                             ^
+2026-12-22T15:00:33.6373247Z note: ‘warm_probe_norm’ was declared here
+2026-12-22T15:00:33.6373879Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:824:59:
+2026-12-22T15:00:33.6374286Z 
+2026-12-22T15:00:33.6374594Z   824 |             if (itry > MaxBackTr .and. sump >= sumold .and. Fmax >= CritDevBalCp) exit
+2026-12-22T15:00:33.6375174Z       |                                                           ^
+2026-12-22T15:00:33.6375779Z Warning: ‘fmax’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:00:33.6376399Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:129:51:
+2026-12-22T15:00:33.6376831Z 
+2026-12-22T15:00:33.6377033Z   129 |    real(8)                          :: factor, Fmax
+2026-12-22T15:00:33.6377454Z       |                                                   ^
+2026-12-22T15:00:33.6377918Z note: ‘fmax’ was declared here
+2026-12-22T15:00:33.6378451Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:860:18:
+2026-12-22T15:00:33.6378833Z 
+2026-12-22T15:00:33.6379043Z   860 |          if (.not.ieee_is_finite(sum1)) flnonconv = .true.
+2026-12-22T15:00:33.6379473Z       |                  ^
+2026-12-22T15:00:33.6379956Z Warning: ‘sum1’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-22T15:00:33.6380774Z /home/runner/work/_temp/swap5-pub-p2e04-bc-51087700019-2645/headcalc_observed.f90:135:68:
+2026-12-22T15:00:33.6381290Z 
+2026-12-22T15:00:33.6381525Z   135 |    real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1
+2026-12-22T15:00:33.6382052Z       |                                                                    ^
+2026-12-22T15:00:33.6382530Z note: ‘sum1’ was declared here
+2026-12-22T15:00:34.8869300Z src/adapter/mod_reference_richards_legacy_binding.f90:625:66:
+2026-12-22T15:00:34.8869775Z 
+2026-12-22T15:00:34.8870215Z   625 |        if (.not. ieee_is_finite(request%boundary%bottom_flux) .or. request%boundary%bottom_flux /= 0.0_real64) return
+2026-12-22T15:00:34.8871139Z       |                                                                  1
+2026-12-22T15:00:34.8871787Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:34.8872361Z src/adapter/mod_reference_richards_legacy_binding.f90:626:11:
+2026-12-22T15:00:34.8872699Z 
+2026-12-22T15:00:34.8872971Z   626 |        if (request%boundary%bottom_external_resistance_days /= 0.0_real64) return
+2026-12-22T15:00:34.8873524Z       |           1
+2026-12-22T15:00:34.8873903Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:34.8874486Z src/adapter/mod_reference_richards_legacy_binding.f90:259:46:
+2026-12-22T15:00:34.8874796Z 
+2026-12-22T15:00:34.8875132Z   259 |              if(same_forcing)same_forcing=all(ws%trial_origin_key(2*n+3:)==origin_key(2*n+3:))
+2026-12-22T15:00:34.8875741Z       |                                              1
+2026-12-22T15:00:34.8876236Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:34.8876773Z src/adapter/mod_reference_richards_legacy_binding.f90:261:32:
+2026-12-22T15:00:34.8877108Z 
+2026-12-22T15:00:34.8877395Z   261 |                 same_origin=all(ws%trial_origin_key(:2*n+2)==origin_key(:2*n+2))
+2026-12-22T15:00:34.8877886Z       |                                1
+2026-12-22T15:00:34.8878368Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:34.8879214Z src/adapter/mod_reference_richards_legacy_binding.f90:264:38:
+2026-12-22T15:00:34.8879499Z 
+2026-12-22T15:00:34.8879729Z   264 |                      continuation=all(ws%trial_endpoint_key==origin_key(:2*n+2))
+2026-12-22T15:00:34.8880237Z       |                                      1
+2026-12-22T15:00:34.8880982Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:34.8881740Z src/adapter/mod_reference_richards_legacy_binding.f90:354:52:
+2026-12-22T15:00:34.8882065Z 
+2026-12-22T15:00:34.8882408Z   354 |           if (request%boundary%bottom_mode == 5 .or. ws%state_binding%qbot /= 0.0_real64) then
+2026-12-22T15:00:34.8883009Z       |                                                    1
+2026-12-22T15:00:34.8883531Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4869209Z src/runtime/mod_rossfast_d3r_model_binding.f90:457:49:
+2026-12-22T15:00:35.4869622Z 
+2026-12-22T15:00:35.4869797Z   457 |          material%lambda == expected%lambda .and. &
+2026-12-22T15:00:35.4870289Z       |                                                 1
+2026-12-22T15:00:35.4871103Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4871746Z src/runtime/mod_rossfast_d3r_model_binding.f90:456:73:
+2026-12-22T15:00:35.4872013Z 
+2026-12-22T15:00:35.4872285Z   456 |          material%ksatexm_cm_per_day == expected%ksatexm_cm_per_day .and. &
+2026-12-22T15:00:35.4872879Z       |                                                                         1
+2026-12-22T15:00:35.4873382Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4873876Z src/runtime/mod_rossfast_d3r_model_binding.f90:455:73:
+2026-12-22T15:00:35.4874185Z 
+2026-12-22T15:00:35.4874446Z   455 |          material%ksatfit_cm_per_day == expected%ksatfit_cm_per_day .and. &
+2026-12-22T15:00:35.4874990Z       |                                                                         1
+2026-12-22T15:00:35.4875525Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4876050Z src/runtime/mod_rossfast_d3r_model_binding.f90:454:39:
+2026-12-22T15:00:35.4876356Z 
+2026-12-22T15:00:35.4876513Z   454 |          material%n == expected%n .and. &
+2026-12-22T15:00:35.4876935Z       |                                       1
+2026-12-22T15:00:35.4877373Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4877863Z src/runtime/mod_rossfast_d3r_model_binding.f90:453:61:
+2026-12-22T15:00:35.4878141Z 
+2026-12-22T15:00:35.4878371Z   453 |          material%alpha_per_cm == expected%alpha_per_cm .and. &
+2026-12-22T15:00:35.4878869Z       |                                                             1
+2026-12-22T15:00:35.4879383Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4879873Z src/runtime/mod_rossfast_d3r_model_binding.f90:452:51:
+2026-12-22T15:00:35.4880207Z 
+2026-12-22T15:00:35.4880377Z   452 |          material%theta_s == expected%theta_s .and. &
+2026-12-22T15:00:35.4881021Z       |                                                   1
+2026-12-22T15:00:35.4881583Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4882094Z src/runtime/mod_rossfast_d3r_model_binding.f90:451:51:
+2026-12-22T15:00:35.4882361Z 
+2026-12-22T15:00:35.4882554Z   451 |          material%theta_r == expected%theta_r .and. &
+2026-12-22T15:00:35.4883030Z       |                                                   1
+2026-12-22T15:00:35.4883501Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4884010Z src/runtime/mod_rossfast_d3r_model_binding.f90:450:51:
+2026-12-22T15:00:35.4884350Z 
+2026-12-22T15:00:35.4884535Z   450 |     rossfast_d3r_material_is_admitted = found .and. &
+2026-12-22T15:00:35.4884979Z       |                                                   1
+2026-12-22T15:00:35.4885496Z Warning: Equality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4885990Z src/runtime/mod_rossfast_d3r_model_binding.f90:179:8:
+2026-12-22T15:00:35.4886481Z 
+2026-12-22T15:00:35.4886789Z   179 |     if (config%transaction%retry_scale /= ROSSFAST_D3R_RETRY_SCALE) return
+2026-12-22T15:00:35.4887289Z       |        1
+2026-12-22T15:00:35.4887685Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:35.4888225Z src/runtime/mod_rossfast_d3r_model_binding.f90:157:12:
+2026-12-22T15:00:35.4888523Z 
+2026-12-22T15:00:35.4888789Z   157 |     if (any(cell_thickness_cm /= ROSSFAST_D3R_DZ_CM)) return
+2026-12-22T15:00:35.4889267Z       |            1
+2026-12-22T15:00:35.4889707Z Warning: Inequality comparison for REAL(8) at (1) [-Wcompare-reals]
+2026-12-22T15:00:36.1730556Z PUB_P2E04_TARGET_BEGIN=F1_B01_NOMINAL_COARSE
+2026-12-22T15:00:36.1731804Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1733568Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1734829Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1735996Z PUB_P2E04_STAGE_B|TARGET=F1_B01_NOMINAL_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1736813Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F1_B01_NOMINAL_COARSE|VALUE=F
+2026-12-22T15:00:36.1737891Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1739584Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1741492Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1743537Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1745251Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1747067Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1748799Z PUB_P2E04_STAGE_C|TARGET=F1_B01_NOMINAL_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD= -2.29108398919208867E-013|SUM_REV= -2.29108398919208867E-013|SUM_HP= -2.29108398919208867E-013|MAXABS=  3.40394379350072995E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1749853Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F1_B01_NOMINAL_COARSE|VALUE=T
+2026-12-22T15:00:36.1750197Z PUB_P2E04_TARGET_BEGIN=F2_B01_DRYING_HALF1
+2026-12-22T15:00:36.1751102Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1752351Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1753527Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1754656Z PUB_P2E04_STAGE_B|TARGET=F2_B01_DRYING_HALF1|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1755427Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F2_B01_DRYING_HALF1|VALUE=F
+2026-12-22T15:00:36.1756466Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1758104Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1759735Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1761616Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1763780Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1765879Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1767567Z PUB_P2E04_STAGE_C|TARGET=F2_B01_DRYING_HALF1|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  2.62830122249591014E-013|SUM_REV=  2.62830122249591014E-013|SUM_HP=  2.62830122249591014E-013|MAXABS=  1.67865721323323669E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1768607Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F2_B01_DRYING_HALF1|VALUE=T
+2026-12-22T15:00:36.1769018Z PUB_P2E04_FIXED_PRECURSOR|TARGET=F3_O18_NOMINAL_HALF2|MASS= -1.71030724305243353E-013
+2026-12-22T15:00:36.1769431Z PUB_P2E04_TARGET_BEGIN=F3_O18_NOMINAL_HALF2
+2026-12-22T15:00:36.1770137Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1771590Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1772789Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1773950Z PUB_P2E04_STAGE_B|TARGET=F3_O18_NOMINAL_HALF2|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1774746Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=F3_O18_NOMINAL_HALF2|VALUE=F
+2026-12-22T15:00:36.1775744Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1777406Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1779038Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1780811Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1782550Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1784150Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1785797Z PUB_P2E04_STAGE_C|TARGET=F3_O18_NOMINAL_HALF2|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.90790959420095163E-013|SUM_REV=  1.90790959420095163E-013|SUM_HP=  1.90790959420095163E-013|MAXABS=  1.48959837520390437E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1786856Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=F3_O18_NOMINAL_HALF2|VALUE=T
+2026-12-22T15:00:36.1787175Z PUB_P2E04_TARGET_BEGIN=C1_B12_WETTING_COARSE
+2026-12-22T15:00:36.1787906Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:36.1789046Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:36.1790648Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:36.1791908Z PUB_P2E04_STAGE_B|TARGET=C1_B12_WETTING_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|BACKTRACK=2
+2026-12-22T15:00:36.1792669Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=C1_B12_WETTING_COARSE|VALUE=F
+2026-12-22T15:00:36.1793724Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1795395Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1797264Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1799557Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1801576Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1803212Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1804902Z PUB_P2E04_STAGE_C|TARGET=C1_B12_WETTING_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  9.07487564414596780E-014|SUM_REV=  9.07487564414596780E-014|SUM_HP=  9.07487564414596780E-014|MAXABS=  2.81091953539651124E-014|BAL=0|HEAD=0|ITER=2|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1805905Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=C1_B12_WETTING_COARSE|VALUE=T
+2026-12-22T15:00:36.1806235Z PUB_P2E04_TARGET_BEGIN=C2_B01_NOMINAL_COARSE
+2026-12-22T15:00:36.1806962Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=8|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1808113Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=16|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1809293Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=32|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1810574Z PUB_P2E04_STAGE_B|TARGET=C2_B01_NOMINAL_COARSE|MAXIT=64|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|BACKTRACK=3
+2026-12-22T15:00:36.1811590Z PUB_P2E04_STAGE_B_ITERATION_RESOLVABLE|TARGET=C2_B01_NOMINAL_COARSE|VALUE=F
+2026-12-22T15:00:36.1812645Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  9.99999999999999980E-013|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1814238Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.24999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1815973Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.50000000000000007E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1817659Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.99999999999999996E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1819278Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  3.99999999999999992E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1821016Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  7.99999999999999984E-012|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1822673Z PUB_P2E04_STAGE_C|TARGET=C2_B01_NOMINAL_COARSE|TOTAL_TOL=  1.59999999999999997E-011|STATUS=1|ROUTE=legacy-reference-bound|SUM_FWD=  1.42229977795338414E-013|SUM_REV=  1.42229977795338414E-013|SUM_HP=  1.42229977795338414E-013|MAXABS=  1.37057032389975575E-013|BAL=0|HEAD=0|ITER=3|D_H_INF=  0.00000000000000000E+000|D_THETA_INF=  0.00000000000000000E+000|D_STORAGE=  0.00000000000000000E+000
+2026-12-22T15:00:36.1823700Z PUB_P2E04_STAGE_C_ANY_ACCEPTED|TARGET=C2_B01_NOMINAL_COARSE|VALUE=T
+2026-12-22T15:00:36.1824032Z PUB_P2E04_ROSSFAST_SOLVER_EXECUTED=FALSE
+2026-12-22T15:00:36.1824326Z PUB_P2E04_PRODUCTION_TOLERANCE_CHANGED=FALSE
+2026-12-22T15:00:36.1824616Z PUB_P2E04_ROSSFAST_THRESHOLD_FROZEN=FALSE
+2026-12-22T15:00:36.1824934Z PUB_P2E04_STAGE_BC_SWEEPS=PASS
+2026-12-22T15:00:36.1825191Z PUB_P2E04_BC_O2=PASS
+2026-12-22T15:00:36.1825574Z PUB_P2E04_BC_O0_O2_SHA256=0c9d3ddc7bf87d4ebc6e282aa3d481ca4b2c27de0db7034bf70238d37dd34812
+2026-12-22T15:00:36.1825978Z PUB_P2E04_REFERENCE_BC_GATE=PASS
+2026-12-22T15:00:36.1922405Z Post job cleanup.
+2026-12-22T15:00:36.2598911Z [command]/usr/bin/git version
+2026-12-22T15:00:36.2632502Z git version 2.56.1
+2026-12-22T15:00:36.2662478Z Temporarily overriding HOME='/home/runner/work/_temp/06a35cab-6620-420f-8afb-1cad27889679' before making global git config changes
+2026-12-22T15:00:36.2663154Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T15:00:36.2667087Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SWAP5/SWAP5
+2026-12-22T15:00:36.2699786Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T15:00:36.2726842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T15:00:36.2927886Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T15:00:36.2952220Z http.https://github.com/.extraheader
+2026-12-22T15:00:36.2969377Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T15:00:36.2996001Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T15:00:36.3204513Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T15:00:36.3232062Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T15:00:36.3554439Z Cleaning up orphan processes
+2026-12-22T15:00:36.3823001Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
