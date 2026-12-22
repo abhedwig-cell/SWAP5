@@ -119,6 +119,7 @@ def main():
         runner_temp = Path(os.environ['RUNNER_TEMP']).resolve()
         assert bundle.is_relative_to(runner_temp), 'Authenticated build path outside runner temp'
         assert not bundle.exists(), 'Original build path already occupied; no overwrite'
+        bundle.parent.mkdir(parents=True, exist_ok=True)
         call('normal-coherent-O0-build', [sys.executable, '-B',
              args.producer / 'tools/solute/run_water.py', '--macro-v5-crop-project',
              '--full-seasons', '--macro-biology', 'wofost', '--build-only',
