@@ -168,8 +168,8 @@ def check():
     return {**validate(now, lambda p: git('show', head + ':' + p)),
             'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
-DEPENDENCY16='8b0b7d6b206d07ecf74a454172b323158cdc7408'
-FROZEN15_SHA256='52c7ecf651a51de45344e9f31f74af10c45c04c3d1a6b9b30adc74da53288aa6'
+DEPENDENCY16='1044cafa8d56ac2dd0e96581fde7c144c550ce79'
+FROZEN15_SHA256='203a01aaeab126729be49a7a97ea9ba0e54ac3ccd5911ecbf4aa8dc1eca53d29'
 OWNER16=PREFIX+'closure_scope16.py'
 TEST16=PREFIX+'test_literal_scope16.py'
 # Root pins these independently after committing the reviewed owner and tests.
