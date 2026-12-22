@@ -33,20 +33,28 @@ class RecoveryRefusals(unittest.TestCase):
 
     def boundary(self):
         soil, crop = b'receipt-test-soil', b'receipt-test-crop'
-        rows = [dict(day=day) for day in range(1, 473)]
-        rows[-1].update(native_sha256=recovery.H(soil), biology_sha256=recovery.H(crop))
-        record = dict(day=472, binding='exact-test-binding', rows=copy.deepcopy(rows),
-                      native_sha256=recovery.H(soil), biology_sha256=recovery.H(crop))
+        prior_soil, prior_crop = b'journal-soil', b'journal-crop'
+        rows = [dict(day=day, in_cm=1.0, out_cm=0.5) for day in range(1, 472)]
+        rows[-1].update(native_sha256=recovery.H(prior_soil), biology_sha256=recovery.H(prior_crop))
+        next_row = dict(day=472, in_cm=2.0, out_cm=1.0, native_sha256=recovery.H(soil),
+                        biology_sha256=recovery.H(crop), biology_initial_sha256=recovery.H(prior_crop))
+        record = dict(day=472, binding='exact-test-binding', rows=copy.deepcopy(rows) + [next_row],
+                      native_sha256=recovery.H(soil), biology_sha256=recovery.H(crop),
+                      origin_stock_cm=100.0, total_in_cm=473.0, total_out_cm=236.5)
+        route = dict(day=471, returncode=0, censored=False, seconds=11, limit_seconds=20,
+                     deadline_includes_process_creation=True)
         journal = dict(status='RUNNING', requested_days=481, accepted_day=471,
-                       binding=record['binding'])
-        execution = dict(day=472, binding=record['binding'], returncode=0,
-                         censored=False, seconds=11, limit_seconds=20,
-                         deadline_includes_process_creation=True)
-        files = {'native.bin': soil, 'native.bin-crop.bin': crop}
-        return [journal, record, rows, soil, crop, execution, Directory(files)]
+                       binding=record['binding'], final_native_sha256=recovery.H(prior_soil),
+                       day_routes=[route])
+        execution = dict(route, binding=record['binding'])
+        files = {'native.bin': prior_soil, 'native.bin-crop.bin': prior_crop}
+        interrupted = {'native.bin-initial.bin': prior_soil, 'native.bin-crop-initial.bin': prior_crop}
+        return [journal, record, rows, soil, crop, execution, Directory(files), Directory(interrupted)]
 
     def test_exact_observed_boundary_only(self):
-        recovery.validate_boundary(*self.boundary())
+        seed = recovery.validate_boundary(*self.boundary())
+        self.assertEqual((seed['day'], len(seed['rows'])), (471, 471))
+        self.assertEqual((seed['total_in_cm'], seed['total_out_cm']), (471.0, 235.5))
         for component, key, value in ((0, 'accepted_day', 470), (1, 'day', 473),
                                       (1, 'binding', 'other'), (0, 'status', 'NATIVE_REFUSED')):
             data = self.boundary()
@@ -55,7 +63,7 @@ class RecoveryRefusals(unittest.TestCase):
                 recovery.validate_boundary(*data)
 
     def test_changed_history_or_native_refused(self):
-        for mutation in ('history', 'soil', 'crop', 'directory'):
+        for mutation in ('history', 'soil', 'crop', 'directory', 'interrupted', 'totals'):
             data = self.boundary()
             if mutation == 'history':
                 data[2][17]['day'] = 999
@@ -63,13 +71,17 @@ class RecoveryRefusals(unittest.TestCase):
                 data[3] = b'changed-soil'
             elif mutation == 'crop':
                 data[4] = b'changed-crop'
-            else:
+            elif mutation == 'directory':
                 data[6].files['native.bin'] = b'other-accepted-image'
+            elif mutation == 'interrupted':
+                data[7].files['native.bin-crop-initial.bin'] = b'other-initial-image'
+            else:
+                data[1]['total_in_cm'] += 1
             with self.subTest(mutation=mutation), self.assertRaises(AssertionError):
                 recovery.validate_boundary(*data)
 
     def test_changed_execution_refused(self):
-        for key, value in (('day', 471), ('binding', 'other'), ('returncode', 1),
+        for key, value in (('day', 472), ('binding', 'other'), ('returncode', 1),
                            ('censored', True), ('seconds', 20.001),
                            ('limit_seconds', 21), ('deadline_includes_process_creation', False)):
             data = self.boundary()

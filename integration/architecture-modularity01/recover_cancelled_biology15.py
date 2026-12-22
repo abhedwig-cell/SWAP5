@@ -38,23 +38,44 @@ def authenticate_receipt(receipt):
     return artifact
 
 
-def validate_boundary(journal, record, rows, soil, crop, execution, last):
-    # This is intentionally a single observed publication race, not a generic
-    # permission to advance a failed or incomplete journal.
+def validate_boundary(journal, record, rows, soil, crop, execution, last, interrupted):
+    """Authenticate day 471 and return the restart record for that journal day."""
     assert journal['status'] == 'RUNNING' and journal['requested_days'] == 481
-    assert journal['accepted_day'] == 471 and record['day'] == 472
-    assert record['day'] == journal['accepted_day'] + 1
-    assert journal['binding'] == record['binding']
-    assert len(record['rows']) == record['day'] and rows == record['rows']
-    assert [row['day'] for row in rows] == list(range(1, 473))
-    assert H(soil) == record['native_sha256'] == rows[-1]['native_sha256']
-    assert H(crop) == record['biology_sha256'] == rows[-1]['biology_sha256']
-    assert soil == (last / 'native.bin').read_bytes()
-    assert crop == (last / 'native.bin-crop.bin').read_bytes()
-    assert execution['day'] == 472 and execution['binding'] == record['binding']
+    day = journal['accepted_day']
+    assert day == 471 and record['day'] == day + 1
+    assert journal['binding'] == record['binding'] == execution['binding']
+    assert len(record['rows']) == day + 1 and rows == record['rows'][:-1]
+    assert [row['day'] for row in record['rows']] == list(range(1, day + 2))
+    assert H(soil) == record['native_sha256'] == record['rows'][-1]['native_sha256']
+    assert H(crop) == record['biology_sha256'] == record['rows'][-1]['biology_sha256']
+
+    prior_soil = (last / 'native.bin').read_bytes()
+    prior_crop = (last / 'native.bin-crop.bin').read_bytes()
+    assert H(prior_soil) == rows[-1]['native_sha256'] == journal['final_native_sha256']
+    assert H(prior_crop) == rows[-1]['biology_sha256']
+    assert (interrupted / 'native.bin-initial.bin').read_bytes() == prior_soil
+    assert (interrupted / 'native.bin-crop-initial.bin').read_bytes() == prior_crop
+    assert record['rows'][-1]['biology_initial_sha256'] == H(prior_crop)
+    assert execution['day'] == day
     assert execution['returncode'] == 0 and execution['censored'] is False
-    assert execution['seconds'] <= execution['limit_seconds'] == 20
+    assert 0 < execution['seconds'] <= execution['limit_seconds'] == 20
     assert execution['deadline_includes_process_creation'] is True
+    assert journal['day_routes'][-1] == {
+        key: execution[key] for key in
+        ('day', 'returncode', 'censored', 'seconds', 'limit_seconds',
+         'deadline_includes_process_creation')
+    }
+
+    # Accumulate in the producer's order and rounding, including on Python 3.13.
+    total_in = total_out = 0.0
+    for row in rows:
+        total_in += row['in_cm']
+        total_out += row['out_cm']
+    assert total_in + record['rows'][-1]['in_cm'] == record['total_in_cm']
+    assert total_out + record['rows'][-1]['out_cm'] == record['total_out_cm']
+    return dict(binding=record['binding'], day=day, rows=rows,
+                origin_stock_cm=record['origin_stock_cm'],
+                total_in_cm=total_in, total_out_cm=total_out)
 
 
 def main():
@@ -114,9 +135,10 @@ def main():
             record = json.loads(checkpoint.read('record.json'))
             soil, crop = checkpoint.read('native.bin'), checkpoint.read('biology.bin')
         rows = [json.loads(line) for line in (run / 'daily.jsonl').read_text().splitlines()]
-        last = run / 'day-0472'
+        last = run / 'day-0471'
         execution = json.loads((last / 'NATIVE_EXECUTION14.json').read_bytes())
-        validate_boundary(journal, record, rows, soil, crop, execution, last)
+        restart_record = validate_boundary(journal, record, rows, soil, crop, execution,
+                                           last, run / 'day-0472')
         assert record['binding'] == old_meta['binding']
         for day in (1, 2):
             for name in ('native.bin', 'native.bin-initial.bin', 'native.bin-crop.bin',
@@ -125,26 +147,27 @@ def main():
                     args.current_prefix / f'day-{day:04d}' / name).read_bytes()
         assert (prefix / 'daily.jsonl').read_bytes() == (args.current_prefix / 'daily.jsonl').read_bytes()
         audited = audit(previous, prefix, run, False, False, args.current)
-        assert audited['status'] == 'ACTUAL_PREFIX_READBACK_PASS' and audited['days'] == 472
-        seed = args.output / 'distinct-source-image-proved-seed-472.zip'
+        assert audited['status'] == 'ACTUAL_PREFIX_READBACK_PASS' and audited['days'] == 471
+        seed = args.output / 'distinct-source-image-proved-seed-471.zip'
         joint_checkpoint(seed, last / 'native.bin', last / 'native.bin-crop.bin',
-                         dict(record, binding=current_meta['binding']))
+                         dict(restart_record, binding=current_meta['binding']))
         inherited = dict(role='EXACT_IMAGE_TEST_ONLY_WOFOST_RESUMPTION_NOT_NEW_FULL_RUN',
-                         through_day=472, previous_run=str(run.resolve()),
+                         through_day=471, previous_run=str(run.resolve()),
                          previous_prefix=str(prefix.resolve()), original_outer_cancelled=True,
                          original_running_journal_accepted_day=471,
                          original_journal_sha256=original_journal_hash,
                          source_and_execution_image_authority=proof,
                          all_accepted_prior_days_readback=audited,
                          original_capsule_sha256=H(capsule.read_bytes()),
+                         original_capsule_day=472,
                          distinct_test_seed_sha256=H(seed.read_bytes()),
                          public_wrong_build_fence_unchanged=True)
-        report.update(status='AUTHENTICATED_CANCELLED_PREFIX472_AUDITED_SEED_PREPARED',
-                      inherited_authority=inherited, remaining_days=list(range(473, 482)),
+        report.update(status='AUTHENTICATED_CANCELLED_PREFIX471_AUDITED_SEED_PREPARED',
+                      inherited_authority=inherited, remaining_days=list(range(472, 482)),
                       receipt_sha256=H(args.receipt.read_bytes()), native_requests_executed=0)
         save()
         if args.execute:
-            suffix = args.output / 'suffix473-481'
+            suffix = args.output / 'suffix472-481'
             command = [sys.executable, '-B', args.producer / 'tools/solute/run_water.py',
                        '--macro-v5-crop-project', '--full-seasons', '--macro-biology', 'wofost',
                        '--build-bundle', args.current, '--restart', seed, '--output', suffix]
@@ -160,14 +183,20 @@ def main():
             assert result.returncode == 0, 'Suffix failed; do not retry automatically'
             final = json.loads((suffix / 'RESULT.json').read_bytes())
             assert final['status'] == 'FULL_ORIGINAL_PERIOD_COMPLETED' and final['accepted_day'] == 481
-            assert [row['day'] for row in final['day_routes']] == list(range(473, 482))
+            assert [row['day'] for row in final['day_routes']] == list(range(472, 482))
             assert all(row['seconds'] <= row['limit_seconds'] == 20 and not row['censored']
                        and row['returncode'] == 0 and row['deadline_includes_process_creation']
                        for row in final['day_routes'])
+            replay = suffix / 'day-0472'
+            assert (replay / 'native.bin').read_bytes() == soil
+            assert (replay / 'native.bin-crop.bin').read_bytes() == crop
+            replay_rows = [json.loads(line) for line in (suffix / 'daily.jsonl').read_text().splitlines()]
+            assert replay_rows[:472] == record['rows']
             full_audit = audit(args.current, args.current_prefix, suffix)
             assert full_audit['days'] == 481
-            report.update(status='ACTUAL_RECOVERED_PREFIX472_AND_SINGLE_SUFFIX_TO481_AUDIT_PASS',
-                          native_requests_executed=9, full_audit=full_audit,
+            report.update(status='ACTUAL_RECOVERED_PREFIX471_AND_SINGLE_SUFFIX_TO481_AUDIT_PASS',
+                          native_requests_executed=10, full_audit=full_audit,
+                          replayed_day472_matches_original_capsule=True,
                           independent_donor_and_late_current_gates='STILL_REQUIRED')
         assert H(args.archive.read_bytes()) == DIGEST
         assert H((run / 'RESULT.json').read_bytes()) == original_journal_hash

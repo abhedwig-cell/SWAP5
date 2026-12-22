@@ -1,7 +1,7 @@
 """One Linux O0 recovery campaign using retained Git evidence and frozen owners.
 
 This qualifies the manufactured WOFOST composition only. It neither admits its
-prototype wrapper into canonical nor regenerates the first472 accepted days.
+prototype wrapper into canonical nor regenerates the first 471 fully evidenced days.
 All mutable materializations and logs belong under a new --work directory.
 """
 import argparse
@@ -38,7 +38,7 @@ def main():
     assert not args.work.is_relative_to(args.producer)
     args.work.mkdir(parents=True)
     report = dict(status='RUNNING', events=[], automatic_retries=0,
-                  original_prefix_days_reexecuted=0, suffix_days=list(range(473, 482)),
+                  original_prefix_days_reexecuted=0, suffix_days=list(range(472, 482)),
                   original_negative_role='CANCELLED_OUTER_JOB_RUNNING471_JOURNAL_NOT_FULL_PASS',
                   scope='Manufactured WOFOST active macro composition; no new canonical profile admission')
 
@@ -144,14 +144,15 @@ def main():
         checked_json(args.work / 'preflight/PREFLIGHT14.json',
                      'ACTUAL_PUBLIC_SOURCE_PACKET_JOINT_HISTORY_PREFLIGHT_REFUSALS_PASS')
         recovered = args.work / 'recovered'
-        call('single-prefix472-suffix473-481', [sys.executable, '-B',
+        call('single-prefix471-suffix472-481', [sys.executable, '-B',
              D / 'recover_cancelled_biology15.py', '--archive', args.archive,
              '--receipt', args.receipt, '--producer', args.producer,
              '--current', bundle, '--current-prefix', prefix, '--output', recovered, '--execute'])
         recovery = checked_json(recovered / 'RECOVERY15.json',
-                     'ACTUAL_RECOVERED_PREFIX472_AND_SINGLE_SUFFIX_TO481_AUDIT_PASS')
-        assert recovery['native_requests_executed'] == 9
-        full = recovered / 'suffix473-481'
+                     'ACTUAL_RECOVERED_PREFIX471_AND_SINGLE_SUFFIX_TO481_AUDIT_PASS')
+        assert recovery['native_requests_executed'] == 10
+        assert recovery['replayed_day472_matches_original_capsule'] is True
+        full = recovered / 'suffix472-481'
         audit_path = args.work / 'AUDIT15.json'
         call('current-full-inherited-readback', script('audit_biology14.py',
              '--bundle', bundle, '--prefix', prefix, '--run', full, '--output', audit_path))
@@ -174,8 +175,8 @@ def main():
         assert H(args.archive.read_bytes()) == DIGEST
         assert H(args.receipt.read_bytes()) == receipt_hash
         assert git('rev-parse', 'HEAD') == PRODUCER and not git('status', '--porcelain')
-        report.update(status='ACTUAL_LINUX_O0_CANCELLED_PREFIX472_SINGLE_SUFFIX481_ALL_GATES_PASS',
-                      accepted_days=481, recovered_native_requests=9,
+        report.update(status='ACTUAL_LINUX_O0_CANCELLED_PREFIX471_SINGLE_SUFFIX481_ALL_GATES_PASS',
+                      accepted_days=481, recovered_native_requests=10,
                       full_joint_readback=audited['status'], independent_donor=donor['status'],
                       late_cold_refusal_rollback_retry=late['status'],
                       late_native_requests=len(late['events']),
