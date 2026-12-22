@@ -5,7 +5,7 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '38d9257fb6b689baafa475230051481bee46e389'
+IMPLEMENTATION = '2887edc5e29bb58276151b64acb01ecfb977ffd5'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
@@ -13,6 +13,8 @@ CONTROL_TEST = PREFIX + 'test_literal_scope15.py'
 MODIFIED = {
     '.github/workflows/f-pe-multi01.yml',
     '.github/workflows/pub-p1e02-postsolver-rollback.yml',
+    '.github/workflows/pub-p2e02-reference-uncertainty.yml',
+    '.github/workflows/pub-p2e04-reference-bc-sweeps.yml',
     '.github/workflows/pub-p2e04-reference-failure-census.yml',
     '.github/workflows/swap431-crop-co2.yml',
     '.github/workflows/swap5-perf01.yml',
