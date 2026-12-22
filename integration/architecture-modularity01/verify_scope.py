@@ -168,14 +168,14 @@ def check():
     return {**validate(now, lambda p: git('show', head + ':' + p)),
             'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
-DEPENDENCY16='fc06dfc9c22e02c31a821918e05e2f6305cc5114'
-FROZEN15_SHA256='1219c5ed6f92c2d96bf06b652144f5a341dd4db6422868255576642e48ab1516'
+DEPENDENCY16='5f8f53b3806eb91e7b89c942fdc39b3a42555258'
+FROZEN15_SHA256='e0464d1c7b55a36eb5a2850973271e708d18129ed8bf2e4bb2ddcd631d8a9f14'
 OWNER16=PREFIX+'closure_scope16.py'
 TEST16=PREFIX+'test_literal_scope16.py'
 # Root pins these independently after committing the reviewed owner and tests.
-OWNER16_COMMIT='67323186f941665fd7c6d342991ef772ca8cbd26'
-OWNER16_ENTRY='100644 blob dc540b060f04c623408e5e60cc594368b7479271'
-OWNER16_SHA256='8f1a005930f0589098f93fb127b67c8e542aea30fd1fbcbb2400fc27169d5a06'
+OWNER16_COMMIT='83555fb251b663b0d86751a6597db5988deba461'
+OWNER16_ENTRY='100644 blob 2b47ed8a6677eb1badee7c2f0678eb4f03b8d5db'
+OWNER16_SHA256='edcf1db13a2dbf89201051c2507388fe7e746766cf47cc8104100a699ca03c56'
 TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
 
 @lru_cache(maxsize=1)
