@@ -22,12 +22,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9][0-9][0-9]
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Recover exact historical evidence owners
         run: |
-          git fetch origin 82d9938976fd92ff3230e7739539e467c3243225
-          git fetch origin 1da854e4dd2d45fe388ee2a1ef3bd67c76d3d73f
+          git fetch --filter=blob:none origin 82d9938976fd92ff3230e7739539e467c3243225
+          git fetch --filter=blob:none origin 1da854e4dd2d45fe388ee2a1ef3bd67c76d3d73f
       - name: Validate native evidence and unchanged original predecessor authority
         env:
           PYTHONDONTWRITEBYTECODE: '1'
