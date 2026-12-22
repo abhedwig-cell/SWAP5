@@ -1,0 +1,216 @@
+{
+  "hupsel": {
+    "run": 51082649380,
+    "job": 157731573774,
+    "commit": "56ca8495e87ef308ca2e4854ccde0738d051e60c",
+    "artifact": 17557547110,
+    "path": "integration/architecture-modularity01/HUPSEL15_51082649380_FAILED_O0.zip",
+    "sha256": "b8b5740dabbbb9f8ba4ac2175c7f3485cde837bec85186f582d7af4921c10cab",
+    "history": {
+      "status": "EXACT_HISTORICAL_HUPSEL_AUTHORITIES_PASS",
+      "evidence": {
+        "logical": {
+          "commit": "c5614ec899f4be76a129ecbd565aeb319f024130",
+          "tree": "957c528471467300714b30e2fbbe1a92330c42f4",
+          "result": "ORIGINAL_LOGICAL_REFUSALS_AND_RETAINED_WINDOWS_POSIX_EVIDENCE_PASS"
+        },
+        "writer": {
+          "commit": "81e12363af9d72991126b10cca60fc0f838d9e0d",
+          "tree": "26df5c96c6a42358743acaca5cac8a765b0311cb",
+          "result": "EXACT_CURRENT_PHASE_DEPLOYED_WRITERS_AND_COMPLETE_PRIOR_ADMISSION_PASS"
+        }
+      }
+    },
+    "actual_O0_current_against_canonical": {
+      "day1/checkpoint.bin": "106d649720cdaf7dd265b0f5248689431c282a94a4d032bdc7c6e964de8605ad",
+      "day1/budget.csv": "32fa97829933afad3e0633aad93b0d366483aa98f5f161ecd39b8ac354b8ff32",
+      "day1/crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d",
+      "direct2/checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+      "direct2/budget.csv": "08d73497a9303d5f0e68c4e2f098e1d221f2ba56ddd36040d12c97bd02ad0e39",
+      "direct2/crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d",
+      "cold2/checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+      "cold2/budget.csv": "29c0b8a90dff59bda0c445b035952db0754ea59654173688c476090050f046e3",
+      "cold2/crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+    },
+    "refusals_each": 11,
+    "verdict": "Workflow failed the linked-provider assertion; O2 did not execute"
+  },
+  "reference": {
+    "commit": "6754594e20a94bc71204499607e6c35c79bc4d8f",
+    "compiler": "GNU Fortran (Rev4, Built by MSYS2 project) 16.2.0",
+    "platform": "Windows",
+    "path": "integration/architecture-modularity01/REFERENCE15_LOCAL_O0_O2_RECEIPTS.zip",
+    "sha256": "9f29cdfe33eb013a66b7f54e0d84c52ec7567bbb0287634b5509c7bec8b36b5c",
+    "members": {
+      "candidate-bc-O0/compile.log": {
+        "sha256": "1aa29235a12ae7ce999b0761ba89e8ae0b2f49c4fb271cabd5c6044a7a22a9fb",
+        "bytes": 18430
+      },
+      "candidate-bc-O0/raw.stdout": {
+        "sha256": "b32de70b47a976d627efc26fb7cea2253050a5e36db9877f4cc2e61c32a63ffa",
+        "bytes": 20183
+      },
+      "candidate-bc-O0/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate-bc-O2/compile.log": {
+        "sha256": "f88ee2dcd50540379bdc2a5d49000a15aff7faaae0ac3b204a1ad2f09586afae",
+        "bytes": 20020
+      },
+      "candidate-bc-O2/raw.stdout": {
+        "sha256": "b32de70b47a976d627efc26fb7cea2253050a5e36db9877f4cc2e61c32a63ffa",
+        "bytes": 20183
+      },
+      "candidate-bc-O2/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate-census-O0/compile.log": {
+        "sha256": "2be6bf4c31b238c2f9c1f66d3f4796d1f8f95daf71ba0fefd68b40808ec62765",
+        "bytes": 18757
+      },
+      "candidate-census-O0/raw.stdout": {
+        "sha256": "378f9eea17f697371d42343b0f725029ae521c537ecf7fd4da7c943fcb2c994b",
+        "bytes": 22298
+      },
+      "candidate-census-O0/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate-census-O2/compile.log": {
+        "sha256": "b70d5907fae499b133bf06ba8aa3669a3f290111c30d84992c12ad07cda49e95",
+        "bytes": 20347
+      },
+      "candidate-census-O2/raw.stdout": {
+        "sha256": "378f9eea17f697371d42343b0f725029ae521c537ecf7fd4da7c943fcb2c994b",
+        "bytes": 22298
+      },
+      "candidate-census-O2/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate-uncertainty-O0/compile.log": {
+        "sha256": "306262b5a1eea672ddfd2815c0eab3945d5fee5c6beb1ab8a68ee3d33d895418",
+        "bytes": 18148
+      },
+      "candidate-uncertainty-O0/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "candidate-uncertainty-O0/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "candidate-uncertainty-O2/compile.log": {
+        "sha256": "afb57dc80e52ef582dc98af08aea9054e537ddf04d18f0e0d88aab871cf0c347",
+        "bytes": 19268
+      },
+      "candidate-uncertainty-O2/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "candidate-uncertainty-O2/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-bc-O0-existing/compile.log": {
+        "sha256": "306262b5a1eea672ddfd2815c0eab3945d5fee5c6beb1ab8a68ee3d33d895418",
+        "bytes": 18148
+      },
+      "probe2-bc-O0-existing/raw.stdout": {
+        "sha256": "eb7068029fdff5bbebf6baa963428080e387679c7fb97a79a01dc9d951a8b53e",
+        "bytes": 20282
+      },
+      "probe2-bc-O0-existing/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-bc-O0-fp-contract-off/compile.log": {
+        "sha256": "306262b5a1eea672ddfd2815c0eab3945d5fee5c6beb1ab8a68ee3d33d895418",
+        "bytes": 18148
+      },
+      "probe2-bc-O0-fp-contract-off/raw.stdout": {
+        "sha256": "8bcc624bfc6213e70d03ecda1b61e4287ec137f98b91920b9d1fecf352d72e7c",
+        "bytes": 20282
+      },
+      "probe2-bc-O0-fp-contract-off/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-bc-O2-existing/compile.log": {
+        "sha256": "afb57dc80e52ef582dc98af08aea9054e537ddf04d18f0e0d88aab871cf0c347",
+        "bytes": 19268
+      },
+      "probe2-bc-O2-existing/raw.stdout": {
+        "sha256": "1496a009a0fb011ca931443583c45cacd5c553cfc347c0a4aebf85f1986c24cf",
+        "bytes": 21019
+      },
+      "probe2-bc-O2-existing/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-bc-O2-fp-contract-off/compile.log": {
+        "sha256": "afb57dc80e52ef582dc98af08aea9054e537ddf04d18f0e0d88aab871cf0c347",
+        "bytes": 19268
+      },
+      "probe2-bc-O2-fp-contract-off/raw.stdout": {
+        "sha256": "86a6767010b855521af55656533bba17795138a61b77a28371621eae9cc19a25",
+        "bytes": 20678
+      },
+      "probe2-bc-O2-fp-contract-off/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-uncertainty-O0-existing/compile.log": {
+        "sha256": "306262b5a1eea672ddfd2815c0eab3945d5fee5c6beb1ab8a68ee3d33d895418",
+        "bytes": 18148
+      },
+      "probe2-uncertainty-O0-existing/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "probe2-uncertainty-O0-existing/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-uncertainty-O0-fp-contract-off/compile.log": {
+        "sha256": "306262b5a1eea672ddfd2815c0eab3945d5fee5c6beb1ab8a68ee3d33d895418",
+        "bytes": 18148
+      },
+      "probe2-uncertainty-O0-fp-contract-off/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "probe2-uncertainty-O0-fp-contract-off/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-uncertainty-O2-existing/compile.log": {
+        "sha256": "afb57dc80e52ef582dc98af08aea9054e537ddf04d18f0e0d88aab871cf0c347",
+        "bytes": 19268
+      },
+      "probe2-uncertainty-O2-existing/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "probe2-uncertainty-O2-existing/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "probe2-uncertainty-O2-fp-contract-off/compile.log": {
+        "sha256": "afb57dc80e52ef582dc98af08aea9054e537ddf04d18f0e0d88aab871cf0c347",
+        "bytes": 19268
+      },
+      "probe2-uncertainty-O2-fp-contract-off/raw.stdout": {
+        "sha256": "5711f2101cce5276bc4ce156ad4293e47fcfa0b9ca895f0880d0622d94d115bc",
+        "bytes": 563
+      },
+      "probe2-uncertainty-O2-fp-contract-off/raw.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "recipe": "Exact MODULE_SRC, TEST and COMMON from the committed runners, projected HeadCalc in Stage A/B/C, no changes to thresholds"
+  }
+}
