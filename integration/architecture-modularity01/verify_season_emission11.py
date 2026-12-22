@@ -47,7 +47,7 @@ def require_emission_scope(changed):
     assert closed['historical_inverse_reexecuted'] is False
     if method=='literal_candidate15_tree_plus_exact16_postimage':
         assert ARCH16_PRODUCTION<=set(closed['changed16_paths'])
-        assert closed['dependency_candidate']=='ba03a538df840add4d155756d1859e7643aac553'
+        assert closed['dependency_candidate']=='4ed9117842fb1d2ace6b8ef6d26e33c24fbea86f'
         assert closed['dependency_canonical_admission_claim']is False
     return {'role': 'EXACT_ARCH16_LITERAL_GUARDED_SUCCESSOR'if method=='literal_candidate15_tree_plus_exact16_postimage'else'EXACT_ARCH15_LITERAL_GUARDED_SUCCESSOR',
             'closed_source': closed, 'added_paths': sorted(expected-{OWNER}),
