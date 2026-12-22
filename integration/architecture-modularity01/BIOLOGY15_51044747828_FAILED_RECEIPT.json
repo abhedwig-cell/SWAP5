@@ -1,0 +1,30 @@
+{
+  "run": 51044747828,
+  "job": 157601564387,
+  "head": "5f8f53b3806eb91e7b89c942fdc39b3a42555258",
+  "artifact": 17544705447,
+  "archive_sha256": "ffcc2fb8664ceb9c0e53cfbf57d57a8e6e849652e58c8ce86db60f934f809b84",
+  "archive_bytes": 101289524,
+  "failure": "FileNotFoundError(2, 'No such file or directory')",
+  "role": "Retained failed run; no native suffix executed",
+  "parts": [
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51044747828_FAILED.zip.part01",
+      "bytes": 41943040,
+      "sha256": "99f209ba2527b3b253b9b7a0efdc4dab3369c1e52319c1bbd15800030f6ea620",
+      "git_blob": "a223e59c697ccaa16d10e8ddfb20d7c74aa94aaf"
+    },
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51044747828_FAILED.zip.part02",
+      "bytes": 41943040,
+      "sha256": "9741eb132b6dc4c867907948bcb39d7f1aa24df5d6401fb946b08a6e5712adbb",
+      "git_blob": "14b6e0588d1b1ab2ee9623ec1493af4d25eb5e92"
+    },
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51044747828_FAILED.zip.part03",
+      "bytes": 17403444,
+      "sha256": "9ef6818aa44369d559298451432d398bc2ee3ab3aad7ec8aa93690a368655393",
+      "git_blob": "8f926e6ea78be0961bc8d8d5e01f251623e95242"
+    }
+  ]
+}
