@@ -1,0 +1,54 @@
+{
+  "run": 51068366962,
+  "job": 157682255696,
+  "head": "ba03a538df840add4d155756d1859e7643aac553",
+  "artifact": 17551543510,
+  "archive_sha256": "dbe7e41dab21d1e6a0cf8333a8a1566e8702d23619410c4a03c2c6de76507150",
+  "archive_bytes": 128532527,
+  "status": "ACTUAL_LINUX_O0_CANCELLED_PREFIX471_SINGLE_SUFFIX481_ALL_GATES_PASS",
+  "fully_evidenced_retained_days": 471,
+  "replayed_days": [
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481
+  ],
+  "replayed_day_472_exact": true,
+  "all_gates": {
+    "full_joint_readback": "ACTUAL_FULL_JOINT_NATIVE_WEATHER_PHENOLOGY_ROOT_MASS_AUDIT_PASS",
+    "independent_donor": "ACTUAL_FULL_CLASSIC_SOURCE_DONOR_ALL_OWNER_FIELDS_PASS",
+    "late_cold_refusal_rollback_retry": "ACTUAL_LATE_JOINT_COLD_REFUSAL_FULL_ROLLBACK_RETRY_PASS"
+  },
+  "parts": [
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51068366962_PASS.zip.part01",
+      "bytes": 41943040,
+      "sha256": "b947df74ff0c9d1a2535f70e1676c7a0c8938fd69e0518785c223d81b7202a8b",
+      "git_blob": "cd9736e47eda3ed4747722a9277cdd5a55e5788f"
+    },
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51068366962_PASS.zip.part02",
+      "bytes": 41943040,
+      "sha256": "44fcc6a7b6cb33bff8c3bd760aa3f4bdca1ac0aec834e2cf8342414a7789fffb",
+      "git_blob": "b1cae9812c8455deeee71bc6c70b7fbd13748502"
+    },
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51068366962_PASS.zip.part03",
+      "bytes": 41943040,
+      "sha256": "26fb5b2bb374c8cf7f8c247e34460227204eb2af1bbd4364dd3cfe0b4294deac",
+      "git_blob": "ce311053f40704fd77ca5b74d2fba92e3157f8ee"
+    },
+    {
+      "path": "integration/architecture-modularity01/BIOLOGY15_51068366962_PASS.zip.part04",
+      "bytes": 2703407,
+      "sha256": "e814d1fd4e5da7ea463d4b333c02e5787afd18b204e1619ed9dbbbc46e090ab5",
+      "git_blob": "6b68625f110b2ecd98984f3431bec3789cc2ca63"
+    }
+  ]
+}
