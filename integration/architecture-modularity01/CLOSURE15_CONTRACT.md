@@ -42,6 +42,42 @@ identity. A valid live continuation requires its owning bootstrap and oracle
 closure (335 modules, estimated85 recompiles with authenticated local reuse);
 this impact selects the bounded end-to-end gate rather than a season replay.
 
+## Bind historical Hupsel evidence to the current native route
+
+The historical logical codec and subsequent writer guards require exactly
+their own source trees. Execute the unmodified logical codec tests and evidence
+audit at c5614ec899f and the complete unmodified current-at-that-time native
+writer entry at 81e12363af9. Authenticate both commit trees and their ancestry
+in canonical2478f7a. History proves its original scope only.
+
+Separately verify the live ARCH15 literal scope. Fresh canonical and candidate
+Hupsel builds on the same host and compiler at O0 and O2 use the retained
+pressure diagnostic input. Compare initial and direct Day 2 results, each build's
+own cold Day 2 continuation, budget/crop CSVs and native bytes, and run every
+existing application refusal against both builds. Check the actual compiler
+input inventories against the finite ARCH15 production delta. Retain the current
+builds, outputs and both historical audit results. This is a bounded native
+Hupsel proof; it does not qualify a new rotation or broader Hupsel science.
+
+## PERF01 historical boundary and Reference diagnostics
+
+The original PERF01 entry and its self-test run on the historical DATAQUAL12
+admission commit 5b03f3587d. Verify that exact source and its original
+120-day evidence there. In the live candidate, independently bind the
+compiled and declared DATAQUAL12 inputs, the evidence capsule and the
+PERF01 owners to the actual canonical predecessor by Git mode and blob.
+The finite ARCH15 source guard still checks the complete live tree.
+This is source preservation, not a new Hupsel120 execution.
+
+The Reference uncertainty and B/C tests compare unrounded streams at O0/O2
+using the same explicit floating-point contraction policy. The census and
+B/C probes observe the existing local convergence predicates in a private
+HeadCalc build: the same assignments that normally feed the macro iteration
+policy are also performed for the diagnostic Reference route. This removes
+reads of undefined flags without changing the branch that uses those flags,
+the physical expressions, the preregistered matrix or any tolerance.
+Production HeadCalc remains byte-identical.
+
 ## Retained biological qualification
 
 The authenticated cancelled original Linux WOFOST O0 artifact remains immutable.

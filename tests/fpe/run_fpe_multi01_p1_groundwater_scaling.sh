@@ -21,6 +21,8 @@ for line in s[a:b].splitlines():
 PY
 )
 
+python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$BUILD/module-sources.txt"
+mapfile -t MODULE_SRC < "$BUILD/module-sources.txt"
 objects=()
 for src in "${MODULE_SRC[@]}"; do
   obj="$BUILD/mod/$(basename "${src%.*}").o"

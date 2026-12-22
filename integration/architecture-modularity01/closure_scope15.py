@@ -5,24 +5,40 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '77f628f4ba490ebb87d2b09a4d861b69f35d8b86'
+IMPLEMENTATION = '871d9a3a96f2f85a67be734a46b4d97a0cfb6b84'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
 CONTROL_TEST = PREFIX + 'test_literal_scope15.py'
 MODIFIED = {
+    'tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh',
+    'tests/publication/run_pub_p2e04_reference_bc_sweeps.sh',
+    'tests/publication/run_pub_p2e04_reference_failure_census.sh',
+    '.github/workflows/f-pe-multi01.yml',
+    '.github/workflows/pub-p1e02-postsolver-rollback.yml',
+    '.github/workflows/pub-p2e02-reference-uncertainty.yml',
+    '.github/workflows/pub-p2e04-reference-bc-sweeps.yml',
+    '.github/workflows/pub-p2e04-reference-failure-census.yml',
+    '.github/workflows/swap431-crop-co2.yml',
+    '.github/workflows/swap5-perf01.yml',
+    '.github/workflows/reference-uncertainty-build.yml',
     'src/runtime/mod_fmr_parallel_worker_pool.f90',
     'src/runtime/mod_fmr_parallel_root_uptake_pool.f90',
     'src/adapter/mod_wofost_crop_native_codec.f90',
     'src/adapter/mod_crop_soil_n_joint_restart_file.f90',
     'tests/support/augment_bartholomeus_backend_sources.py',
     'tests/fpe/run_fpe_multi01_p0_scaling.sh',
+    'tests/fpe/run_fpe_multi01_p1_groundwater_scaling.sh',
+    '.github/workflows/hupsel-production-crop-logical.yml',
     PREFIX + 'archive_compact14.py',
     PREFIX + 'audit_compact14.py',
     PREFIX + 'verify_season_emission11.py',
     PREFIX + 'test_season_emission_scope13.py',
 }
 NEW = {
+    'tests/performance/perf01_canonical_bridge15.py',
+    'tests/publication/observe_reference_convergence15.py',
+    'tests/dataqual15_hupsel/hupsel_canonical_bridge15.py',
     'src/runtime/mod_fmr_parallel_pool_publication.f90',
     '.github/workflows/architecture-biology-recovery15.yml',
     '.github/workflows/architecture-generic-closure15.yml',

@@ -22,15 +22,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Recover exact historical evidence owners
         run: |
-          git fetch origin 82d9938976fd92ff3230e7739539e467c3243225
-          git fetch origin 1da854e4dd2d45fe388ee2a1ef3bd67c76d3d73f
-      - name: Validate native evidence and unchanged original predecessor authority
+          git fetch --filter=blob:none origin 82d9938976fd92ff3230e7739539e467c3243225
+          git fetch --filter=blob:none origin 1da854e4dd2d45fe388ee2a1ef3bd67c76d3d73f
+      - name: Verify the exact historical owner and the literal current dependency scope
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          python -B integration/performance/authority.py
-          python -B integration/performance/authority.py --self-test
+          history="$RUNNER_TEMP/perf01-dataqual12"
+          git worktree add --detach "$history" 5b03f3587d983606f854596b84edc767ea853b5b
+          trap 'git worktree remove "$history"' EXIT
+          python -B tests/performance/perf01_canonical_bridge15.py \
+            --historical-worktree "$history" --output "$RUNNER_TEMP/perf01-bridge"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf01-historical-and-current-source
+          path: ${{ runner.temp }}/perf01-bridge

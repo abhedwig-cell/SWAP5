@@ -16,12 +16,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
-      - name: Execute unchanged complete original uncertainty pilot at O0 O2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tests/publication/
+            /integration/architecture-modularity01/*.py
+      - name: Materialize exact original build authority
+        run: |
+          history="$RUNNER_TEMP/reference-uncertainty-history"
+          source=c1d44907b204f907aaaac984e34030e6d1e99286
+          test "$(git rev-parse "$source^{tree}")" = 12d7c079c4424deba74cbd73736e85de5d51ffac
+          git merge-base --is-ancestor "$source" HEAD
+          git worktree add --detach --no-checkout "$history" "$source"
+          git -C "$history" sparse-checkout set --no-cone /src/ /app/ /reference/ /tests/publication/ /tests/fsi/
+          git -C "$history" read-tree --reset -u HEAD
+          test -z "$(git -C "$history" status --porcelain)"
+      - name: Execute unchanged complete historical uncertainty pilot at O0 O2
+        working-directory: ${{ runner.temp }}/reference-uncertainty-history
         run: python -B tests/publication/reference_uncertainty_build.py --compiler /usr/bin/gfortran-13 --output "$RUNNER_TEMP/reference-uncertainty-build"
       - name: Independent complete source object command and outcome audit
         if: always()
+        working-directory: ${{ runner.temp }}/reference-uncertainty-history
         run: python -B tests/publication/reference_uncertainty_evidence.py --output "$RUNNER_TEMP/reference-uncertainty-build" --stem "$RUNNER_TEMP/REFERENCE_UNCERTAINTY_BUILD_POSIX_20261107"
+      - name: Verify the literal current qualification source
+        run: python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/reference-current-source.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
