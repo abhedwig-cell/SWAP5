@@ -57,6 +57,11 @@ def main():
   script('projected-root-probe','shared_slice16_probe.py','--provider',a.provider,'--bundle',bundle,'--case',case,'--accepted-files',candidate,'--native-seed',projected_seed,'--day',150,'--projected','--global-context-controls','--output',root/'projected-v3')
   script('all21-comparison','shared_slice16_compare.py','--work',a.work,'--opt',a.opt,'--suffix','v3')
   analytic=root/'analytic-input';shutil.copytree(case,analytic);control=analytic/'swap.swp';text=control.read_text(encoding='cp1252');text,count=re.subn(r'(?mi)^(\s*SWCALT\s*=\s*)[+-]?\d+\b',lambda m:m[1]+'1',text);assert count==1;control.write_text(text,encoding='cp1252')
+  text=control.read_text(encoding='cp1252')
+  for parameter,value in (('TAMPLI','10.0'),('TMEAN','9.0'),('TIMREF','180.0'),('DDAMP','150.0')):
+   assert not re.search(r'(?mi)^\s*'+parameter+r'\s*=',text),parameter
+   text+='\n'+parameter+' = '+value+'\n'
+  control.write_text(text,encoding='cp1252')
   # Analytical soil heat is an admitted profile only with the original
   # oxygen-stress consumers disabled on every crop, as in the existing
   # process-option qualification. Do not silently relax the model guard.
