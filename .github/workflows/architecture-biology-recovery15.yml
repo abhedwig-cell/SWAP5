@@ -65,7 +65,7 @@ jobs:
           if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
           gfortran --version
           python -B "$RUNNER_TEMP/qualification15/integration/architecture-modularity01/test_recover_cancelled_biology15.py"
-      - name: One authenticated nine-day suffix and all current gates
+      - name: One authenticated ten-day suffix and all current gates
         run: |
           qualification="$RUNNER_TEMP/qualification15/integration/architecture-modularity01"
           python -B "$qualification/recover_linux_biology15.py" \

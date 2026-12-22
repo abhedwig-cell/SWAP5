@@ -45,10 +45,15 @@ this impact selects the bounded end-to-end gate rather than a season replay.
 ## Retained biological qualification
 
 The authenticated cancelled original Linux WOFOST O0 artifact remains immutable.
-Its RUNNING471 journal is not a full-period PASS. Authenticate the independently
-published actual day472 capsule, native soil/crop images and execution receipt;
-fresh coherent Linux O0 source/input/loaded-image equivalence and current first
-two days precede one suffix473..481. Public restart fences and the20s native
+The retained journal ends at day 471. The day 472 capsule contains the two
+ending state images, but the original job archive lacks the day 472 execution
+receipt, standalone ending state images and published daily row. Verify and
+audit the original day 1–471 chain, then construct a distinct test seed from
+the evidenced day 471 native files and history. Require coherent O0 execution
+image equivalence and exact current first-two-day results before one suffix
+from day 472 through 481. Require the freshly executed day 472 native states
+and row to match the preserved capsule exactly.
+Public restart fences and the20s native
 deadline remain unchanged. Full audit, donor and late cold/refusal/rollback/retry
 are separate required gates. No prototype macro wrapper is admitted by recovery.
 
