@@ -5,7 +5,7 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '42f622cdc0c2279f1a731db1c3b8356843a4e20a'
+IMPLEMENTATION = '77f628f4ba490ebb87d2b09a4d861b69f35d8b86'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
