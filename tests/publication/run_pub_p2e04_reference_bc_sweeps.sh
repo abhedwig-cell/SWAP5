@@ -14,6 +14,7 @@ grep -Fq '"max_iterations": [8, 16, 32, 64]' "$PREREG" || fail 'iteration ladder
 grep -Fq '"total_balance_tolerance_cm": [1e-12, 1.25e-12, 1.5e-12, 2e-12, 4e-12, 8e-12, 1.6e-11]' "$PREREG" || fail 'total tolerance ladder changed'
 grep -Fq '"scope_boundary": "The Stage-A census result is not used to choose or alter these targets.' "$TARGETS" || fail 'post-census target firewall missing'
 [[ -z "$(git diff --name-only -- src reference)" ]] || fail 'production/reference source dirty'
+FC="${FC:-gfortran}"
 # Compare unrounded output under the same floating-point contraction policy.
 COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
 MODULE_SRC=(
@@ -79,11 +80,11 @@ for opt in 0 2; do
     [[ "$source" == "src/solver/mod_soil_water_solver_contract.f90" ]] && extra=(-Wno-error=unused-dummy-argument)
     compile_source="$source"
     [[ "$source" != "src/legacy/b1_10_port/headcalc.f90" ]] || compile_source="$BUILD/headcalc_observed.f90"
-    gfortran "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$compile_source" -o "$obj"
+    "$FC" "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$compile_source" -o "$obj"
     objects+=("$obj")
   done
-  gfortran "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
-  gfortran -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
+  "$FC" "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
+  "$FC" -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
   "$OUT/test" > "$OUT/output.txt"
   for marker in 'PUB_P2E04_ROSSFAST_SOLVER_EXECUTED=FALSE' 'PUB_P2E04_PRODUCTION_TOLERANCE_CHANGED=FALSE' 'PUB_P2E04_ROSSFAST_THRESHOLD_FROZEN=FALSE' 'PUB_P2E04_STAGE_BC_SWEEPS=PASS'; do
     grep -Fq "$marker" "$OUT/output.txt" || { cat "$OUT/output.txt" >&2; fail "missing O$opt marker $marker"; }

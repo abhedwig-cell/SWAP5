@@ -11,6 +11,7 @@ MANIFEST=docs/publication/P2E04_REFERENCE_BALANCE_ADJUDICATION_PREREGISTRATION.j
 [[ -f "$MANIFEST" ]] || fail 'missing preregistration'
 grep -Fq '"domain": "exact 162 P2E03 material x Se x forcing x dt cases"' "$MANIFEST" || fail 'census domain not frozen'
 grep -Fq '"rossfast_numerical_solver_execution_allowed": false' "$MANIFEST" || fail 'RossFast firewall missing'
+FC="${FC:-gfortran}"
 # Compare unrounded output under the same floating-point contraction policy.
 COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
 MODULE_SRC=(
@@ -73,11 +74,11 @@ for opt in 0 2; do
     [[ "$source" == "src/solver/mod_soil_water_solver_contract.f90" ]] && extra=(-Wno-error=unused-dummy-argument)
     compile_source="$source"
     [[ "$source" != "src/legacy/b1_10_port/headcalc.f90" ]] || compile_source="$BUILD/headcalc_observed.f90"
-    gfortran "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$compile_source" -o "$obj"
+    "$FC" "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$compile_source" -o "$obj"
     objects+=("$obj")
   done
-  gfortran "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
-  gfortran -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
+  "$FC" "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
+  "$FC" -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
   "$OUT/test" > "$OUT/output.txt"
   grep -Fq 'PUB_P2E04_CASE_COUNT=162' "$OUT/output.txt" || fail "O$opt case count"
   grep -Fq 'PUB_P2E04_ROSSFAST_SOLVER_EXECUTED=FALSE' "$OUT/output.txt" || fail "O$opt firewall marker"

@@ -12,6 +12,7 @@ TEST=tests/publication/test_pub_p2e02_reference_uncertainty_pilot.f90
 git diff --check -- "$TEST" tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh || fail 'diff check'
 [[ -z "$(git diff --name-only -- src reference)" ]] || fail 'production/reference source dirty before uncertainty pilot'
 
+FC="${FC:-gfortran}"
 # Compare unrounded output under the same floating-point contraction policy.
 COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace -fopenmp -ffpe-trap=invalid,zero,overflow)
 MODULE_SRC=(
@@ -72,11 +73,11 @@ for opt in 0 2; do
     obj="$OUT/$(basename "${source%.*}").o"
     extra=()
     [[ "$source" == "src/solver/mod_soil_water_solver_contract.f90" ]] && extra=(-Wno-error=unused-dummy-argument)
-    gfortran "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$source" -o "$obj"
+    "$FC" "${COMMON[@]}" "${extra[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$source" -o "$obj"
     objects+=("$obj")
   done
-  gfortran "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
-  gfortran -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
+  "$FC" "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c "$TEST" -o "$OUT/test.o"
+  "$FC" -fopenmp -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
 
   if ! "$OUT/test" > "$OUT/output.txt" 2>&1; then
     cat "$OUT/output.txt" >&2

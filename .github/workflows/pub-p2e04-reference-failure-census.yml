@@ -15,8 +15,10 @@ on:
 
 jobs:
   reference-failure-census:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      FC: /usr/bin/gfortran-13
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +32,6 @@ jobs:
             /reference/
             /docs/publication/
       - name: Install gfortran
-        run: sudo apt-get update && sudo apt-get install -y gfortran
+        run: sudo apt-get update && sudo apt-get install -y gfortran-13
       - name: Census exact P2E03 Reference failure classes
         run: bash tests/publication/run_pub_p2e04_reference_failure_census.sh
