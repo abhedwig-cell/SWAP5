@@ -5,7 +5,7 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '2c2d3fba8827cdf1e6a556a9e71c2ab41ec79beb'
+IMPLEMENTATION = '871d9a3a96f2f85a67be734a46b4d97a0cfb6b84'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
@@ -21,6 +21,7 @@ MODIFIED = {
     '.github/workflows/pub-p2e04-reference-failure-census.yml',
     '.github/workflows/swap431-crop-co2.yml',
     '.github/workflows/swap5-perf01.yml',
+    '.github/workflows/reference-uncertainty-build.yml',
     'src/runtime/mod_fmr_parallel_worker_pool.f90',
     'src/runtime/mod_fmr_parallel_root_uptake_pool.f90',
     'src/adapter/mod_wofost_crop_native_codec.f90',
