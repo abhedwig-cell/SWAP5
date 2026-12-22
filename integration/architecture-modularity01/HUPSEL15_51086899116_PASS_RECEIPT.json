@@ -1,0 +1,84 @@
+{
+  "run": 51086899116,
+  "job": 157746381095,
+  "head": "6754594e20a94bc71204499607e6c35c79bc4d8f",
+  "tree": "88d5895bddb08490e1b5c969b4b02082f1cacaa7",
+  "artifact": 17560135840,
+  "archive_sha256": "487b0f287a789f26aad6c9a01d47e174f66f5075107560bf98e6d87d156919d2",
+  "archive_bytes": 60903615,
+  "historical": {
+    "status": "EXACT_HISTORICAL_HUPSEL_AUTHORITIES_PASS",
+    "evidence": {
+      "logical": {
+        "commit": "c5614ec899f4be76a129ecbd565aeb319f024130",
+        "tree": "957c528471467300714b30e2fbbe1a92330c42f4",
+        "result": "ORIGINAL_LOGICAL_REFUSALS_AND_RETAINED_WINDOWS_POSIX_EVIDENCE_PASS"
+      },
+      "writer": {
+        "commit": "81e12363af9d72991126b10cca60fc0f838d9e0d",
+        "tree": "26df5c96c6a42358743acaca5cac8a765b0311cb",
+        "result": "EXACT_CURRENT_PHASE_DEPLOYED_WRITERS_AND_COMPLETE_PRIOR_ADMISSION_PASS"
+      }
+    }
+  },
+  "current": {
+    "O0": {
+      "member": "hupsel-current-O0/RESULT.json",
+      "actual_execution_commit": "bf4fe41fc243ade7f43647b65c15be95d485e124",
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "native": {
+        "day1": {
+          "checkpoint.bin": "106d649720cdaf7dd265b0f5248689431c282a94a4d032bdc7c6e964de8605ad",
+          "budget.csv": "32fa97829933afad3e0633aad93b0d366483aa98f5f161ecd39b8ac354b8ff32",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        },
+        "direct2": {
+          "checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+          "budget.csv": "08d73497a9303d5f0e68c4e2f098e1d221f2ba56ddd36040d12c97bd02ad0e39",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        },
+        "cold2": {
+          "checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+          "budget.csv": "29c0b8a90dff59bda0c445b035952db0754ea59654173688c476090050f046e3",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        }
+      }
+    },
+    "O2": {
+      "member": "hupsel-current-O2/RESULT.json",
+      "actual_execution_commit": "bf4fe41fc243ade7f43647b65c15be95d485e124",
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "native": {
+        "day1": {
+          "checkpoint.bin": "106d649720cdaf7dd265b0f5248689431c282a94a4d032bdc7c6e964de8605ad",
+          "budget.csv": "32fa97829933afad3e0633aad93b0d366483aa98f5f161ecd39b8ac354b8ff32",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        },
+        "direct2": {
+          "checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+          "budget.csv": "08d73497a9303d5f0e68c4e2f098e1d221f2ba56ddd36040d12c97bd02ad0e39",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        },
+        "cold2": {
+          "checkpoint.bin": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+          "budget.csv": "29c0b8a90dff59bda0c445b035952db0754ea59654173688c476090050f046e3",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d"
+        }
+      }
+    }
+  },
+  "parts": [
+    {
+      "path": "integration/architecture-modularity01/HUPSEL15_51086899116_PASS.zip.part01",
+      "bytes": 33554432,
+      "sha256": "c929f362c70118ba24167f6b717c3a7abe5b95c944045dc437d3972e5b9c41dc",
+      "git_blob": "5be62aaf1db95ef1db69925b3b44625b89bdfae2"
+    },
+    {
+      "path": "integration/architecture-modularity01/HUPSEL15_51086899116_PASS.zip.part02",
+      "bytes": 27349183,
+      "sha256": "a6ebb1c92b0bd9f7db0c1c65864c2d6c6e052329e0d7766648013d3f379482ea",
+      "git_blob": "cf100f5f06863c210bd13d2ff9b43bf1ca5e8360"
+    }
+  ]
+}
