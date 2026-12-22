@@ -19,6 +19,25 @@ jobs:
       PYTHONUTF8: '1'
       OMP_NUM_THREADS: '1'
     steps:
+      # Rebuild at the original checkout root. gfortran embeds source paths in
+      # allocated ELF data under the retained debug/check flags; nesting this
+      # immutable producer under /producer changes the loaded image.
+      - name: Immutable scientific producer at original source path
+        uses: actions/checkout@v4
+        with:
+          ref: 62e3a784ca69ed59e0b6297a7d3cb31aa8aa2fef
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.json
       - name: Current orchestrator and centrally retained original evidence
         uses: actions/checkout@v4
         with:
@@ -33,23 +52,6 @@ jobs:
             /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json
             /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip
             /integration/architecture-modularity01/CLOSURE15_CONTRACT.md
-      - name: Immutable scientific producer, separate from canonical
-        uses: actions/checkout@v4
-        with:
-          path: producer
-          ref: 62e3a784ca69ed59e0b6297a7d3cb31aa8aa2fef
-          filter: blob:none
-          fetch-depth: 32
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /app/
-            /src/
-            /tests/
-            /tools/
-            /reference/swap-4.3.1/projects/
-            /integration/architecture-modularity01/*.py
-            /integration/architecture-modularity01/*.f90
-            /integration/architecture-modularity01/*.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -60,7 +62,7 @@ jobs:
           python -B qualification/integration/architecture-modularity01/test_recover_cancelled_biology15.py
       - name: One authenticated nine-day suffix and all current gates
         run: |
-          python -B qualification/integration/architecture-modularity01/recover_linux_biology15.py --producer "$GITHUB_WORKSPACE/producer" --archive "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip" --receipt "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json" --work "$RUNNER_TEMP/biology-recovery15"
+          python -B qualification/integration/architecture-modularity01/recover_linux_biology15.py --producer "$GITHUB_WORKSPACE" --archive "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip" --receipt "$GITHUB_WORKSPACE/qualification/integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json" --work "$RUNNER_TEMP/biology-recovery15"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
