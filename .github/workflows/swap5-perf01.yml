@@ -28,7 +28,7 @@ jobs:
           sparse-checkout: |
             /*
             !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9][0-9][0-9]
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Recover exact historical evidence owners
         run: |
