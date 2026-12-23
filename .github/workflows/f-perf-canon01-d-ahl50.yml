@@ -35,6 +35,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/ahl/test_fahl47_matrix_timing.f90
             /src/
             /tests/
             /app/
