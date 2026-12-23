@@ -23,10 +23,14 @@ jobs:
     env:
       MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
       HARNESS_SHA: 9e8ca85095f9d870a272d7d51879ec8ee50955a2
-      WITNESS: ${{ runner.temp }}/biology-fullseason
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
     steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/biology-fullseason" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/biology-fullseason"
       - uses: actions/checkout@v4
         with:
           ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
