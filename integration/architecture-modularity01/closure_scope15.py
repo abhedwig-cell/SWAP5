@@ -5,12 +5,17 @@ or filename extension grants permission; old inverse code/receipts stay in Git.
 """
 BASE = '2478f7a770519604740b775ba6b7552ca31294d7'
 BASE_TREE = '0aa69f9ef0afbdd4a66823c86ad47121e198273f'
-IMPLEMENTATION = '871d9a3a96f2f85a67be734a46b4d97a0cfb6b84'
+IMPLEMENTATION = '680b1705f2320eb7898cc13a92598df7ca273521'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRYPOINT = PREFIX + 'verify_scope.py'
 OWNER = PREFIX + 'closure_scope15.py'
 CONTROL_TEST = PREFIX + 'test_literal_scope15.py'
 MODIFIED = {
+    '.github/workflows/f-pe-multi06.yml',
+    '.github/workflows/f-perf-canon01-b1.yml',
+    '.github/workflows/f-perf-canon01-d-ahl50.yml',
+    '.github/workflows/pub-p2e01-e0-paired-pilot.yml',
+    '.github/workflows/reference-drainage-build.yml',
     'tests/publication/run_pub_p2e02_reference_uncertainty_pilot.sh',
     'tests/publication/run_pub_p2e04_reference_bc_sweeps.sh',
     'tests/publication/run_pub_p2e04_reference_failure_census.sh',
