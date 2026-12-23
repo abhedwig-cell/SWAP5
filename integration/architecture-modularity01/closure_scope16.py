@@ -4,10 +4,11 @@ This verifies source custody, not canonical admission of either candidate.
 """
 BASE='4bbb3962eca3918bc0ace509a92831c52436ee42'
 BASE_TREE='5980aa3b3d9fda45c6a2fcf8664faef9303da8d7'
-IMPLEMENTATION='5ddda723fec62c4afbd8a0fa7096ef7394fb0370'
+IMPLEMENTATION='e3a183d79ffcb05d7e7eaeee12cda7f31a801eb6'
 P='integration/architecture-modularity01/'
 ENTRY=P+'verify_scope.py';OWNER=P+'closure_scope16.py';TEST=P+'test_literal_scope16.py'
 MODIFIED={
+ '.github/workflows/joint-rc1-admission.yml',
  'app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py',
  P+'private_external_transactions10.py',P+'run_private_process10.py',P+'verify_season_emission11.py',
  P+'test_season_emission_scope13.py',
