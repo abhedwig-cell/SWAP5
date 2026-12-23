@@ -1,0 +1,52 @@
+name: DATAQUAL15 direct current Andelst contact owner
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-current-contact-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/current-contact" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/current-contact"
+      - uses: actions/checkout@v4
+        with:
+          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90
+            /src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90
+            /tests/dataqual15/andelst_contact_driver.f90
+            /tests/dataqual15/qualify_andelst_contact.py
+      - name: Run existing actual contact owner without historical checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$MODEL_SHA"
+          gfortran --version
+          python -B tests/dataqual15/qualify_andelst_contact.py --output "$WITNESS/contact" | tee "$WITNESS/SUMMARY.json"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataqual15-current-contact-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
