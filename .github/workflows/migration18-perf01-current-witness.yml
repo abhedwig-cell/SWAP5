@@ -1,0 +1,123 @@
+name: PERF01 current Hupsel dependency-drift witness
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-perf01-current-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hupsel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/perf01-current" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/perf01-current"
+      - uses: actions/checkout@v4
+        with:
+          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Rebuild current Reference project and repeat original seven Hupsel cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$MODEL_SHA"
+          command -v gfortran || { sudo apt-get update && sudo apt-get install -y gfortran; }
+          { git rev-parse HEAD HEAD^{tree}; gfortran --version; python --version; uname -a; } > "$WITNESS/IDENTITY.txt"
+          cd "$GITHUB_WORKSPACE"
+          swp=reference/swap-4.3.1/projects/1.hupselbrook/swap.swp
+          for opt in O0 O2; do
+            python -B tools/solute/build_project.py --fallow-reader --optimization "$opt" --output "$WITNESS/build-$opt"
+          done
+          run_case() {
+            local opt="$1" label="$2" day="$3"
+            shift 3
+            python -B tools/solute/run_fallow_project.py "$swp" --bundle "$WITNESS/build-$opt" --prepare-days 120 --stop-at-day "$day" --output "$WITNESS/$label" "$@" > "$WITNESS/$label.log" 2>&1
+          }
+          run_case O0 O0-5 5
+          run_case O2 O2-5 5
+          run_case O2 O2-30 30
+          run_case O2 O2-restart30 30 --restart "$WITNESS/O2-5/restart.bin"
+          run_case O2 O2-120 120 --restart "$WITNESS/O2-restart30/restart.bin"
+          run_case O2 O2-full120 120
+          run_case O0 O0-120 120
+          git diff --exit-code HEAD
+      - name: Read current evidence independently and compare historical physical outputs
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv, hashlib, json, math, os, tarfile
+          from pathlib import Path
+          root = Path.cwd()
+          w = Path(os.environ["WITNESS"])
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          roles = ("O0-5", "O2-5", "O2-30", "O2-restart30", "O2-120", "O2-full120", "O0-120")
+          result = {"source": os.environ["MODEL_SHA"], "status": "RUNNING", "cases": {}, "historical_physical_file_equality": {}}
+          def save():
+              (w/"CURRENT_HUPSEL.json").write_text(json.dumps(result, indent=2)+"\n")
+          save()
+          try:
+              archive = root/"integration/dataqual12/EVIDENCE.tar.xz"
+              status = json.loads((root/"integration/dataqual12/STATUS.json").read_text())
+              assert sha(archive.read_bytes()) == status["evidence_sha256"]
+              with tarfile.open(archive, "r:xz") as t:
+                  for role in roles:
+                      p = w/role
+                      m = json.loads((p/"manifest.json").read_bytes())
+                      assert m["status"] == "COMPLETE" and m["returncode"] == 0, role
+                      for name,h in m["files"].items():
+                          assert sha((p/name).read_bytes()) == h, (role,name)
+                      for name,h in m["build_input_sha256"].items():
+                          assert sha((root/name).read_bytes()) == h, (role,name)
+                      with (p/"budget.csv").open() as f:
+                          rows = list(csv.DictReader(f))
+                      assert rows and all(math.isfinite(float(v)) for row in rows for v in row.values()), role
+                      water = max(abs(float(r["water_residual_cm"])) for r in rows)
+                      solute = max(abs(float(r["solute_residual_mg_cm2"])) for r in rows)
+                      result["cases"][role] = {"water_residual_cm":water,"solute_residual_mg_cm2":solute}
+                      assert water < 1e-10 and solute < 1e-10, role
+                      for name in ("state.csv", "temperature.csv", "endpoint.csv"):
+                          old = t.extractfile(f"model/{role}/{name}").read()
+                          result["historical_physical_file_equality"][role+"/"+name] = old == (p/name).read_bytes()
+                      save()
+              for a,b in (("O0-5","O2-5"),("O2-30","O2-restart30"),("O2-full120","O2-120"),("O2-full120","O0-120")):
+                  for name in ("state.csv","temperature.csv","endpoint.csv","restart.bin"):
+                      assert (w/a/name).read_bytes() == (w/b/name).read_bytes(), (a,b,name)
+              result["status"] = "CURRENT_NATIVE_HUPSEL_BALANCE_RESTART_OPTIMIZATION_PASS"
+          except BaseException as e:
+              result.update(status="FAILURE_RETAINED", error=repr(e))
+              raise
+          finally:
+              save()
+          print(json.dumps(result,indent=2))
+          PY
+      - name: Retain current evidence and all failed attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf01-current-hupsel-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
