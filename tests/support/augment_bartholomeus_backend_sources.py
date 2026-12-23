@@ -5,7 +5,7 @@ import pathlib, re, sys
 # Strict opt-in analysis API. The incumbent CLI below retains its provider
 # override semantics; local modular tests never silently override providers.
 MODULE_RE = re.compile(r"^\s*module\s+(?!procedure\b|function\b|subroutine\b)([a-z]\w*)", re.I | re.M)
-USE_RE = re.compile(r"^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?([a-z]\w*)", re.I | re.M)
+USE_RE = re.compile(r"^\s*use\b\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?([a-z]\w*)", re.I | re.M)
 INTRINSICS = {"iso_fortran_env", "iso_c_binding", "ieee_arithmetic", "ieee_exceptions", "ieee_features", "omp_lib"}
 
 def strict_closure(root, targets, extra_sources=()):

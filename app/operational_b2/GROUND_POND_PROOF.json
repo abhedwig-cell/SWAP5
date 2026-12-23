@@ -1,0 +1,71 @@
+{
+  "scope": "CONTROLLED_NATIVE_PW31_OWNER_NOT_HEADCALC_OR_FIELD_GO",
+  "source_sha256": {
+    "src/process/mod_phase_energy13.f90": "b4a7f3024ce519aded374428487ca5fc97e8f3cd164679e1ab427f328066db74",
+    "src/process/mod_pure_water_phase31.f90": "591a01588a0fd690e3cdf28d4b3766e36322bc4d37933f0601a093396c65c220",
+    "src/process/mod_b2_surface_phase_pool.f90": "ba95493f667e111a83533a8068183a63e98f4c950d1a975dc7505163494e03a2",
+    "app/operational_b2/mod_operational_b2_ground_pond.f90": "1c6d5ee862c9a37542e3871c3a23995018a268ad32d6b8eae2833badbbe339ec",
+    "app/operational_b2/tests/ground_pond_driver.f90": "225cc294f15e10dbf3f2f3812561192012f93e40dc65e9f9c79dfdd5159ed7af"
+  },
+  "runs": {
+    "O0": {
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\source\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\source\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\source\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\source\\mod_operational_b2_ground_pond.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\source\\ground_pond_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O0\\owner-r2\\ground_pond.exe"
+      ],
+      "exe_sha256": "4b517a71ef7dd8be7d8b28fc71e48f5ee35792f68485a708d5f8f5fac18b494f",
+      "words_sha256": "1ed5d46e4bd7869e826aac598bad50100acc0e7f27fb0139a1ad4acc23bc7eca",
+      "bytes": 3200,
+      "compile_and_run_seconds": 1.5209405999921728,
+      "stdout": " CASEcontrolled8mmfill   8.1464461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        15.000000000000000        0.0000000000000000        0.0000000000000000        2.7583269002207089E-011\r\n CASEfreeze   3.6820962405627902        4.4643498680647848       0.44643498680647847        0.0000000000000000        0.0000000000000000       -4.4643498680647848       -4.4408920985006262E-016   1.7462298274040222E-010\r\n CASEnativeLiquidPorts   2.3820962405627908        4.4643498680647848       0.44643498680647847        0.0000000000000000        0.0000000000000000        0.0000000000000000        6.1062266354383610E-016   0.0000000000000000     \r\n CASEthaw   6.8464461086275756        0.0000000000000000        0.0000000000000000        0.0000000000000000        17.848193017312589        4.4643498680647848        0.0000000000000000       -1.7462298274040222E-010\r\n CASEsoilDonorPondEvap   6.9664461086275757        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.158047913732428        0.0000000000000000        9.7144514654701197E-017   5.4571599556038819E-011\r\n CASEsignedDeposition   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.990094494888460        0.0000000000000000       -2.1337098754514727E-016  -5.1744502779782486E-011\r\n CASEnoop   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.990094494888460        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnow   0.0000000000000000        2.0000000000000000       0.20000000000000001        0.0000000000000000       -5.0000000000000000        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnowRetainedPlusPond  0.43257839198992748        1.9689729600095929       0.20674216080100724        9.8448648000479637E-003   0.0000000000000000       -6.7421608010072520E-002   0.0000000000000000        0.0000000000000000     \r\n CASEsubnormal   9.9999999999999694E-311   0.0000000000000000        0.0000000000000000        0.0000000000000000        17.000000000000000        0.0000000000000000        0.0000000000000000        1.7786363250284876E-322\r\n GROUND_POND_NATIVE_COMPONENT=PASS          10\r\n"
+    },
+    "O2": {
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\source\\mod_phase_energy13.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\source\\mod_pure_water_phase31.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\source\\mod_b2_surface_phase_pool.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\source\\mod_operational_b2_ground_pond.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\source\\ground_pond_driver.f90",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-ground-pond-owner-O2\\owner-r2\\ground_pond.exe"
+      ],
+      "exe_sha256": "cfa6cad064afd7b90e86b200fa7641d1336435a2e938927f0e854ddc9491b852",
+      "words_sha256": "ab0aa4ab81e951c7b883e9e9a87b46f384c6e8c8cc6f517803559e00792fcf7e",
+      "bytes": 3200,
+      "compile_and_run_seconds": 4.09983099999954,
+      "stdout": " CASEcontrolled8mmfill   8.1464461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        15.000000000000000        0.0000000000000000        0.0000000000000000        2.7583269002207089E-011\r\n CASEfreeze   3.6820962405627902        4.4643498680647848       0.44643498680647847        0.0000000000000000        0.0000000000000000       -4.4643498680647848       -4.4408920985006262E-016   1.7462298274040222E-010\r\n CASEnativeLiquidPorts   2.3820962405627908        4.4643498680647848       0.44643498680647847        0.0000000000000000        0.0000000000000000        0.0000000000000000        6.1062266354383610E-016   0.0000000000000000     \r\n CASEthaw   6.8464461086275756        0.0000000000000000        0.0000000000000000        0.0000000000000000        17.848193017312589        4.4643498680647848        0.0000000000000000       -1.7462298274040222E-010\r\n CASEsoilDonorPondEvap   6.9664461086275757        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.158047913732428        0.0000000000000000        9.7144514654701197E-017   5.4571599556038819E-011\r\n CASEsignedDeposition   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.990094494888460        0.0000000000000000       -2.1337098754514727E-016  -5.1744502779782486E-011\r\n CASEnoop   6.9764461086275755        0.0000000000000000        0.0000000000000000        0.0000000000000000        19.990094494888460        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnow   0.0000000000000000        2.0000000000000000       0.20000000000000001        0.0000000000000000       -5.0000000000000000        0.0000000000000000        0.0000000000000000        0.0000000000000000     \r\n CASEsnowRetainedPlusPond  0.43257839198992748        1.9689729600095929       0.20674216080100724        9.8448648000479637E-003   0.0000000000000000       -6.7421608010072520E-002   0.0000000000000000        0.0000000000000000     \r\n CASEsubnormal   9.9999999999999694E-311   0.0000000000000000        0.0000000000000000        0.0000000000000000        17.000000000000000        0.0000000000000000        0.0000000000000000        1.7786363250284876E-322\r\n GROUND_POND_NATIVE_COMPONENT=PASS          10\r\n"
+    }
+  },
+  "O0_O2_native_words_byteexact": false,
+  "O0_O2_nonzero_words_exact": true,
+  "O0_O2_native_signed_zero_byte_differences": 16,
+  "protected_proof": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-helsinki-cold-pond-forensic\\owner-r2",
+  "receipt_sha256": "1228204a272610ab989edd73fc0f5991927389b8eaa292f7c8a50b31f1f641ee",
+  "harness_sha256": "0040751e153fa1e4db17d4b15acd819040548d0df461dddeaab0a68e94d4a8d1",
+  "independent_max_water_mm": 6.106226635438361e-16,
+  "independent_max_energy_J_m2": 1.7462298274040222e-10,
+  "field_blocker_fixed_claim": false,
+  "native_water_ports_in_tests": "CONTROLLED_EMULATION_NOT_ACTUAL_HEADCALC",
+  "new_owner_initialization": "ONLY_SWINCO1_ALL_THREE_ORIGINAL_STORES_EXACT_ZERO",
+  "alias_mass_limit_source": "UNCHANGED_NATIVE_PE_MASS_LIMIT",
+  "known_remaining_binding": "HeadCalc phase RHS + ground provider + capacity event + Snow/Daily projection, actual fresh Helsinki/six gates required"
+}

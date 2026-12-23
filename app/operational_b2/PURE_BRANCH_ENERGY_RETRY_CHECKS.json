@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "scope": "CAPTURED_PUBLIC_NATIVE_BRAT_FD_COMPONENT_NOT_FIELD_GO",
+  "source_files": {
+    "pure_branch_energy_retry_patch.py": "578219aee32a53713b0a876ccfcb3f970f1fe9de75aed3a54c1d792fb043409d",
+    "pure_branch_energy_retry_driver.f90": "d437c0759dad48ea449bb70bc2cd6f1b6f7bcd0ab5c8fd1dee7b7ee7ec3942fb",
+    "pure_branch_energy_retry_run.py": "686574d65c1be73409a6bac0c6604495a8e96a9019cdfcf1faa1ccb146a73c4b",
+    "PURE_BRANCH_ENERGY_RETRY_INTERFACE.md": "2f682b301983e28e1a74908dad695b9f8e6eecb247a16e15922e563a0c663903"
+  },
+  "actual_witness_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\brat12ed-callback-observer-r2-native\\RECEIPT.json",
+  "actual_witness_receipt_sha256": "b0347a59d51f9e3293b752728a68060e13ce50bcaf8e5f385c17cf9953d830dc",
+  "actual_witness_stdout_sha256": "3f6e8270b0f9abe84ec490def69f3b9e7c4d6383821bf5c09c7d83021c9a4879",
+  "original_native_E13_error_J": [
+    -1.0193444358658663e-05,
+    2.0772326632074656e-05
+  ],
+  "new_native_E13_error_J": [
+    1.9306543075542144e-15,
+    3.6276838931366205e-15
+  ],
+  "native_PW_status": [
+    0,
+    0
+  ],
+  "positive_native_retained_mm": [
+    1.4923957695577685e-14,
+    1.4902217960349298e-14
+  ],
+  "checks": [
+    "original exact q5-side ENERGY refusals reproduced",
+    "one fresh native PW+FULL E13 retry admitted",
+    "pre-drain pool L/I and m0/m1/source_in/source_out/source_t/transfer/heat wordexact",
+    "external materialized heat and wet vapor unchanged",
+    "canonical retained stock equals original analytic allocation",
+    "mixed/empty/cold/positive1e-310 original valid states unchanged",
+    "genuine oversupply/NaN/out-of-domain energy refuse unchanged",
+    "defaultFALSE and normal optin 8888 physical bytes wordexact per opt",
+    "paired captured stdout exact"
+  ],
+  "runs": {
+    "O0": {
+      "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\pure-branch-energy-retry-component-O0\\RECEIPT.json",
+      "sha256": "e60d09c6298090ef2c62691641cf31ee0b5b8b63913ad6cbb0e3139a5949ad90",
+      "source_count": 53,
+      "all_typed_recompiled": 48,
+      "normal_word_bytes": 8888,
+      "normal_sha256": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+      "captured_stdout_sha256": "e3c691d49c96cfb67781b4212656b17a57824287c4be7d56231813c194b2b79a",
+      "captured_exe_sha256": "82525120d51a3454581d35cba03148052007c2de8fc8970b6b48b7c1eb185357",
+      "candidate_pool_sha256": "999b5ed10ee9ad728f66db1d59c683e2914f68d037a65bab2f93064d1cab2a84",
+      "default_and_optin_normal_wordexact": true
+    },
+    "O2": {
+      "receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\pure-branch-energy-retry-component-O2\\RECEIPT.json",
+      "sha256": "605b1aebc23ef005699aea9b2496ea295297e1e1531d6f37fdd07812524d9ce0",
+      "source_count": 53,
+      "all_typed_recompiled": 48,
+      "normal_word_bytes": 8888,
+      "normal_sha256": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+      "captured_stdout_sha256": "e3c691d49c96cfb67781b4212656b17a57824287c4be7d56231813c194b2b79a",
+      "captured_exe_sha256": "81a6599cbedf69942555160e2f8faad0cb36e6ed1c83db1bbb1de4d82a997609",
+      "candidate_pool_sha256": "999b5ed10ee9ad728f66db1d59c683e2914f68d037a65bab2f93064d1cab2a84",
+      "default_and_optin_normal_wordexact": true
+    }
+  },
+  "production_generator_changed_during_comparison": false,
+  "fixture_correction": "Initial assertion compared failed pre-canopy-assignment pool stock to successful canonical analytic stock; corrected to same-stage pool comparison plus unchanged analytic retained owner. First failed logs retained. No production source changed.",
+  "actual_field_GO": false
+}

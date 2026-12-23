@@ -46,7 +46,7 @@ module mod_b110_dynamic_top_boundary_solver_adapter
   integer,parameter,public::POINT81_OK=0,POINT81_INPUT=8101
   type,extends(b110_dynamic_top_boundary_solver_provider_t),public::point_law_dynamic_top81_provider_t
      private
-     logical::point81_available=.false.
+     logical::point81_available=.false.,point81_instantaneous_overflow=.false.
      real(real64)::point81_atmospheric_K=0,point81_saturated_K=0
    contains
      procedure::evaluate=>b110_point_law_top_evaluate81
@@ -99,7 +99,7 @@ contains
   subroutine bind_point_law_dynamic_top81(provider,geometry,hydraulics,constitutive,accepted_theta_top, &
        conductivity_mean_method,previous_ponding_depth,step_duration,precipitation_rate,irrigation_rate, &
        snowmelt_rate,runon_rate,potential_bare_soil_evaporation,potential_pond_evaporation, &
-       ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity,status)
+       ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity,status,instantaneous_overflow)
     type(point_law_dynamic_top81_provider_t),intent(out)::provider
     type(soil_water_parameter_set_t),target,intent(in)::geometry
     type(b110_default_mvg_parameters_t),target,intent(in)::hydraulics
@@ -109,8 +109,14 @@ contains
       ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity
     integer,intent(in)::conductivity_mean_method
     integer,intent(out)::status
+    logical,intent(in),optional::instantaneous_overflow
     logical::ok
     status=POINT81_INPUT
+    if(present(instantaneous_overflow))then
+      if(instantaneous_overflow)then
+        if(runoff_resistance/=0d0.or.runoff_exponent/=1d0)return
+      endif
+    endif
     if(conductivity_mean_method/=1)return
     if(any(.not.ieee_is_finite([accepted_theta_top,fixed_top_node_conductivity])))return
     if(fixed_top_node_conductivity<0)return
@@ -126,12 +132,15 @@ contains
       geometry,hydraulics,conductivity_mean_method,previous_ponding_depth,step_duration,precipitation_rate, &
       irrigation_rate,snowmelt_rate,runon_rate,potential_bare_soil_evaporation,potential_pond_evaporation, &
       ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity)
+    if(present(instantaneous_overflow))provider%point81_instantaneous_overflow=instantaneous_overflow
     provider%point81_available=.true.;status=POINT81_OK
   end subroutine
-  subroutine inspect_point_law_dynamic_top81(provider,ready,atmospheric,saturated)
+  subroutine inspect_point_law_dynamic_top81(provider,ready,atmospheric,saturated,instantaneous_overflow)
     type(point_law_dynamic_top81_provider_t),intent(in)::provider
     logical,intent(out)::ready
     real(real64),intent(out)::atmospheric,saturated
+    logical,intent(out),optional::instantaneous_overflow
+    if(present(instantaneous_overflow))instantaneous_overflow=provider%point81_instantaneous_overflow
     ready=provider%point81_available;atmospheric=provider%point81_atmospheric_K;saturated=provider%point81_saturated_K
   end subroutine
 
@@ -142,7 +151,7 @@ contains
     type(soil_water_boundary_conditions_t), intent(in) :: requested
     type(soil_water_top_boundary_result_t), intent(out) :: result
     call b110_dynamic_solver_top_evaluate_core(self,pressure_head_top,water_content_top,candidate_ponding_depth, &
-      requested,result,.false.,0d0,0d0)
+      requested,result,.false.,0d0,0d0,.false.)
   end subroutine b110_dynamic_solver_top_evaluate
 
   subroutine b110_point_law_top_evaluate81(self, pressure_head_top, water_content_top, &
@@ -157,16 +166,16 @@ contains
       result%status=SW_TOP_BOUNDARY_UNAVAILABLE;result%route='point81-unbound-or-unsupported';return
     endif
     call b110_dynamic_solver_top_evaluate_core(self,pressure_head_top,water_content_top,candidate_ponding_depth, &
-      requested,result,.true.,self%point81_atmospheric_K,self%point81_saturated_K)
+      requested,result,.true.,self%point81_atmospheric_K,self%point81_saturated_K,self%point81_instantaneous_overflow)
   end subroutine b110_point_law_top_evaluate81
 
   subroutine b110_dynamic_solver_top_evaluate_core(self, pressure_head_top, water_content_top, &
-       candidate_ponding_depth, requested, result,point81,point_atmospheric,point_saturated)
+       candidate_ponding_depth, requested, result,point81,point_atmospheric,point_saturated,instantaneous_overflow)
     class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self
     real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth
     type(soil_water_boundary_conditions_t), intent(in) :: requested
     type(soil_water_top_boundary_result_t), intent(out) :: result
-    logical,intent(in)::point81
+    logical,intent(in)::point81,instantaneous_overflow
     real(real64),intent(in)::point_atmospheric,point_saturated
     type(b110_dynamic_top_boundary_request_t) :: b110_request
     type(b110_dynamic_top_boundary_result_t) :: b110_result,plus,minus
@@ -182,6 +191,7 @@ contains
     end if
 
     b110_request%conductivity_mean_method = self%conductivity_mean_method
+    b110_request%instantaneous_overflow=instantaneous_overflow
     b110_request%pressure_head_top_cm = pressure_head_top
     b110_request%water_content_top = water_content_top
     b110_request%candidate_ponding_depth_cm = candidate_ponding_depth

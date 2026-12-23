@@ -1,0 +1,122 @@
+{
+  "qualification": "EXPERIMENTAL_NOT_QUALIFIED",
+  "owned_source_commit": "b699bf80e8b",
+  "variants": {
+    "O0": {
+      "joint-pool-warm/reference-surface-step": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.08615529999951832,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-warm/joint-surface": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.07544410000264179,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-flow/reference-surface-step": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.07958360000338871,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-flow/joint-surface": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.09575839999888558,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-partial/reference-surface-step": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.10214630000700708,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-partial/joint-surface": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.11754320000181906,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-cold/reference-surface-step": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.06547810000483878,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-cold/joint-surface": {
+        "exe_sha256": "26dd1ca2be61706fdb17f384615159a0d1d026a18bb4a11ee3218b933b0cd183",
+        "native_s": 0.053757200003019534,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      }
+    },
+    "O2": {
+      "joint-pool-warm/reference-surface-step": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.07040150000830181,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-warm/joint-surface": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.05941519999760203,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-flow/reference-surface-step": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.05994999999529682,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-flow/joint-surface": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.062031599998590536,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-partial/reference-surface-step": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.06987500000104774,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-partial/joint-surface": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.09374440000101458,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-cold/reference-surface-step": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.07245469999907073,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      },
+      "joint-pool-cold/joint-surface": {
+        "exe_sha256": "04935f315a63058f41b11f7c42213bcdca07d3f68bbdd0c65ccaa44e5570fbfe",
+        "native_s": 0.04699899999832269,
+        "returncode": 0,
+        "scientific_words_exact": true,
+        "owned_compiled_content_matches_git": true
+      }
+    }
+  }
+}

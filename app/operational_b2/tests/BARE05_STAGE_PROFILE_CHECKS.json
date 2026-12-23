@@ -1,0 +1,212 @@
+{
+  "schema": "BARE05_ONE_DAY_STAGE_PROFILE_V1",
+  "status": "PASS",
+  "scope": "CONTROLLED_IO_ONLY_PREFIX_NOT_FULL_CASE_OR_PRODUCTION_GO",
+  "base_source_ref": "05d6dc9b2a9386082d98b7c0c18499cb837758e6",
+  "base_executable_sha256": "70fe889c9683c26f126b4140c64fc10e3599f6ea0589480b0fc6900c1d5f134d",
+  "observer_executable_sha256": "6aca9b01d94f3ef3084162bb8ba04f23704ab36aecf19d840f86f8c876d1e5c8",
+  "source_sha256": {
+    "app/operational_b2/tests/bare05_stage_profile.py": "64704a2da872f324d5ff4949b2f1dad7417c15b4ce821787097a10a3952aeda6",
+    "app/operational_b2/tests/bare05_profile_observer.f90": "742fedf54034a78e34f305ae2ed697ac857b4b5201f0fbf57a09e3b3ee0b85f6"
+  },
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare05-stage-profile-r2-native\\RECEIPT.json",
+    "sha256": "af204876035b85b4ee7abd25c32362cb23ade51b3068b1b4e529b10ead4b75d8"
+  },
+  "raw": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-bare05-stage-profile-r2-native",
+  "unaffected_objects_byteexact": true,
+  "unaffected_objects": 263,
+  "old_IO_only_recompiled_objects": 9,
+  "new_observer_objects": 1,
+  "native_flags": "Identical original frozen05 per-file flags; only observer declarations/calls and daily profile printing added. No expression/parameter/flow edits.",
+  "native_elapsed_seconds": 1.8181093000166584,
+  "native_normal_completion": false,
+  "accepted_prefix_proofs": {
+    "operational_b2_daily.csv": {
+      "complete_lines": 3,
+      "complete_prefix_sha256": "48160af12ff57d368d09ac3bc1d8f62ddb49c62f947c1713b326b86f473ebd71",
+      "all_complete_prefix_bytes_exact": true,
+      "raw_sha256": "48160af12ff57d368d09ac3bc1d8f62ddb49c62f947c1713b326b86f473ebd71"
+    },
+    "operational_b2_boundary.csv": {
+      "complete_lines": 102,
+      "complete_prefix_sha256": "8ecba7c9e6f01f0ff6c3532c47f9509bbc5ff3207dda833d45c8a842e9551a16",
+      "all_complete_prefix_bytes_exact": true,
+      "raw_sha256": "8ecba7c9e6f01f0ff6c3532c47f9509bbc5ff3207dda833d45c8a842e9551a16"
+    }
+  },
+  "inputs_unchanged": true,
+  "day1": {
+    "LOCAL_union_s": 0.4632758,
+    "evaluate_union_s": 0.107413,
+    "LOCAL_outside_evaluate_s": 0.3558628,
+    "stage_data": {
+      "geometry_memo": {
+        "calls": 811,
+        "inclusive_s": 0.223195,
+        "self_s": 0.00031,
+        "self_LOCAL_outside_evaluate_s": 0.00031
+      },
+      "geometry_native_prepare": {
+        "calls": 101,
+        "inclusive_s": 0.222885,
+        "self_s": 0.000459,
+        "self_LOCAL_outside_evaluate_s": 0.000459
+      },
+      "ground_context": {
+        "calls": 406,
+        "inclusive_s": 0.01276,
+        "self_s": 0.0012422,
+        "self_LOCAL_outside_evaluate_s": 0.0012422
+      },
+      "material_factory": {
+        "calls": 406,
+        "inclusive_s": 0.0030152,
+        "self_s": 0.0006126,
+        "self_LOCAL_outside_evaluate_s": 0.0006126
+      },
+      "FULL_point_certificate": {
+        "calls": 304,
+        "inclusive_s": 0.0346518,
+        "self_s": 0.0044908,
+        "self_LOCAL_outside_evaluate_s": 0.0044908
+      },
+      "boundary_Pond_stage": {
+        "calls": 304,
+        "inclusive_s": 0.0120445,
+        "self_s": 0.0013466,
+        "self_LOCAL_outside_evaluate_s": 0.0013466
+      },
+      "native_Pond_trial": {
+        "calls": 304,
+        "inclusive_s": 0.0106979,
+        "self_s": 0.0013578,
+        "self_LOCAL_outside_evaluate_s": 0.0013578
+      },
+      "FULL_E13": {
+        "calls": 14224,
+        "inclusive_s": 0.0858466,
+        "self_s": 0.0858466,
+        "self_LOCAL_outside_evaluate_s": 0.0663943
+      },
+      "Shared_trial_recursive": {
+        "calls": 814,
+        "inclusive_s": 0.3601927,
+        "self_s": 0.0197962,
+        "self_LOCAL_outside_evaluate_s": 0.0197962
+      },
+      "ground_wrapper": {
+        "calls": 406,
+        "inclusive_s": 0.4455986,
+        "self_s": 0.0219887,
+        "self_LOCAL_outside_evaluate_s": 0.0219887
+      },
+      "pool_impl": {
+        "calls": 3808,
+        "inclusive_s": 0.0440133,
+        "self_s": 0.020932,
+        "self_LOCAL_outside_evaluate_s": 0.0065579
+      },
+      "native_evaluate": {
+        "calls": 2777,
+        "inclusive_s": 0.107413,
+        "self_s": 0.0744196,
+        "self_LOCAL_outside_evaluate_s": 0.0
+      },
+      "sampled_segment_prepare": {
+        "calls": 100,
+        "inclusive_s": 0.222426,
+        "self_s": 0.222426,
+        "self_LOCAL_outside_evaluate_s": 0.222426
+      },
+      "ground_seed": {
+        "calls": 407,
+        "inclusive_s": 1.63e-05,
+        "self_s": 1.63e-05,
+        "self_LOCAL_outside_evaluate_s": 1.63e-05
+      },
+      "CURRENT_point_inspector": {
+        "calls": 203,
+        "inclusive_s": 0.0235132,
+        "self_s": 0.0032317,
+        "self_LOCAL_outside_evaluate_s": 0.0032317
+      },
+      "LOCAL_recursive": {
+        "calls": 406,
+        "inclusive_s": 0.5234658,
+        "self_s": 0.0056327,
+        "self_LOCAL_outside_evaluate_s": 0.0056327
+      }
+    },
+    "disjoint_outside_SELF_sum_matches_union_difference": true,
+    "sampled_segment_percent_of_outside": 62.50330183430245,
+    "FULL_E13_percent_of_outside": 18.657274657536558,
+    "memo_columns": [
+      "context1initial2actual3proposal",
+      "role1trial2inspector3certificate",
+      "hits",
+      "misses"
+    ],
+    "memo": [
+      [
+        1,
+        1,
+        0,
+        101
+      ],
+      [
+        1,
+        3,
+        101,
+        0
+      ],
+      [
+        2,
+        1,
+        101,
+        0
+      ],
+      [
+        2,
+        2,
+        203,
+        0
+      ],
+      [
+        2,
+        3,
+        101,
+        0
+      ],
+      [
+        3,
+        1,
+        102,
+        0
+      ],
+      [
+        3,
+        3,
+        102,
+        0
+      ]
+    ]
+  },
+  "timing_semantics": [
+    "Inclusive routine timers overlap/nest and MUST NOT be summed.",
+    "Self timers subtract instrumented child durations; SELF_LOCAL_outside_evaluate is disjoint and excludes daily-only E13 work plus every native evaluate descendant.",
+    "LOCAL/evaluate union totals count nested windows once. Observation overhead remains included."
+  ],
+  "memo_static_audit": [
+    "One automatic TARGET per Boundary invocation. CURRENT/FromPrevious/point-certificate clones synchronously borrow its pointer; produced result memo is VALUE, no pointer escapes.",
+    "Recursive NEXT gets original r and initializes a SEPARATE automatic memo from previous produced VALUE. It does not directly share the updated outer TARGET.",
+    "Native complete key checks15 constitutive parameters, canopy/Bonan flags, continuation flag, exact anchor bits, paired quadrature; accepted anchor is frozen within interval.",
+    "Observed all101 misses onlyINITIALnewinterval. All CURRENT inspector/main/certificate and NEXT main/certificate hits; no missing sibling cache demonstrated."
+  ],
+  "interpretation": "Day1 fresh sampled-segment preparation100 calls is62.50% of outside-evaluate; FULL-E13 selfwork there18.66%. No full1035 timing-mix extrapolation.",
+  "limitations": [
+    "ONE controlled prefix only, ORIGINAL1035 inputs untouched.",
+    "No physical/numerical/root/grid/interpolation/neutral/tolerance policy changed.",
+    "No full-population speed or science admission from profiling."
+  ]
+}

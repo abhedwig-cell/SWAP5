@@ -1,0 +1,66 @@
+{
+  "schema": "INITIAL_NEXT_INVERSE_GROUND_BINDING_V1",
+  "status": "PASS_COMPONENT_ONLY",
+  "source_sha256": {
+    "ground_mixed_liquid_seed_patch.py": "3836d4310d00742e3d9a35c85c4728852b1071688ee8e2b1ed8a1fc13c071f96",
+    "ground_mixed_liquid_binding_run.py": "388f2015ea80043f31464567921ac11568e06fd39d236c3262c5e3ccce32373b",
+    "GROUND_MIXED_LIQUID_SEED.md": "cc944b765c840adda77488637276267f89065048da33548dcb342d3230ab51d0"
+  },
+  "prior_component_checks_sha256": "25ced11bb200988362d7d0f6a6e47760b0610ce8d36f36f9cfeec36ab02a9ee5",
+  "raw_receipt": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\hels-initial-chart-binding\\RECEIPT.json",
+  "raw_receipt_sha256": "5d06cd8fc80121d9a3b8b5130ae2ac7e29100aeeeded4316f43e7d2d0b3f76e7",
+  "source_path_witness": {
+    "NativeDispatch": "clock/dt change resets correctors0 then begin_ground; initial evaluate has absent proposal_context",
+    "Boundary_begin": "actual ports emptied and ready FALSE",
+    "Boundary_evaluate": "actual_context TRUE when proposal_context absent; current actual ground ports=actual_context AND ready",
+    "HeadCalc_feedback": "observed/native-admitted actual ports become ready TRUE before subsequent boundary"
+  },
+  "policy": "retry=(NOT actual_context) OR (NOT actual_ports_ready)",
+  "truth_table_controls": [
+    "INITIAL absent argument/unready enabled",
+    "INITIAL explicit false/unready enabled",
+    "NEXT explicit true/ready enabled; actual flag FALSE",
+    "NEXT explicit true/unready enabled",
+    "ACTUAL absent argument/ready disabled",
+    "ACTUAL explicit false/ready disabled"
+  ],
+  "shared_helper_generated_postimage_wordexact": true,
+  "generated_shared_sha256": "d11eef2bc6e4a285d3712ff09c8929514be7a8ffca4f1d48bfd1fe84c32781a9",
+  "native_component_controls": [
+    "default disabled singular-ground reference refuses",
+    "INITIAL-bound flag gives ONE FULL native liquid chart solution",
+    "NEXT-bound repeat gives same solution",
+    "ACTUAL-bound flag disabled; no child",
+    "observed pair/Pond/native runoff remain excluded",
+    "same-S0 originals unchanged"
+  ],
+  "normal_default_and_optin_bytes": 8888,
+  "runs": {
+    "O0": {
+      "native_objects_unchanged": 53,
+      "component_stdout_sha256": "8ff0ab8d6209884e5d0632a4a39afcd9b7f6f58a5be7f1dd4d469e3a4f54c16e",
+      "normal_sha256": {
+        "normal": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1",
+        "normal-on": "0da481d30c9d110baa27a93ceef19cc44744dd235cf1f18e91d492bb599216f1"
+      },
+      "exe_sha256": "475f81925682783ba9f0cf429e835f090c335a60777653d2fc13f60be780df9c"
+    },
+    "O2": {
+      "native_objects_unchanged": 53,
+      "component_stdout_sha256": "8ff0ab8d6209884e5d0632a4a39afcd9b7f6f58a5be7f1dd4d469e3a4f54c16e",
+      "normal_sha256": {
+        "normal": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546",
+        "normal-on": "328ef59ac2904ba680461da1c0ba89422cfe9d9e1178fe28a8a62421508d1546"
+      },
+      "exe_sha256": "9b4716eb5d52f12f437d8c2ef02940156896ad0a17afed1b364bf188eaa05274"
+    }
+  },
+  "actual_field_GO": false,
+  "main_or_frozen_image_mutated": false,
+  "new_request_layout_change": false,
+  "limits": [
+    "binding fragment tested using exact production code; not full Boundary compilation",
+    "same helper native component source retains prior manufactured coupled fixture scope",
+    "later common full typed build and actual Helsinki chronology remain required"
+  ]
+}

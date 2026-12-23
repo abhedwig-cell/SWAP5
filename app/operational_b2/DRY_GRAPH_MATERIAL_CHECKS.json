@@ -1,0 +1,46 @@
+{
+  "scope": "ACTUAL_NATIVE_WET_O0_O2_AND_SHARED_DEFAULT_OWNER_PARITY",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "source_sha256": {
+    "mod_phase_energy13.f90": "ed73011734dded875c4ddb3828b119970c85ae51f9f6ba6fec60fc8d40fc833a",
+    "mod_pure_water_phase31.f90": "a454311826cdd3ba9a1d5e4fcf4518176b730cc56a380b563078911d6baf6e55",
+    "mod_b2_surface_phase_pool.f90": "2ddcb6d05ffb6103e07801e5c8d84b04c24fb42a6bc43450460faad2c61c1828",
+    "mod_b2_phase_trial_bounds.f90": "b53c7ee109728f5502fc687ff58244098fead2c3a63349e51b0dea936adb3ad3",
+    "mod_b2_phase_coordinate.f90": "a1b1c2d88f663a3b7453220982ab51bb81f2b347b4f6c1cbe75f56bae44dab27",
+    "mod_b2_canopy_interval.f90": "9f5d1418c10a5c25b8b57d95fd2db1717b3a031c8ef4689f278536acb6f871e1",
+    "mod_b2_phase_canopy.f90": "e27f749a07c5f73c22f3b62f115db5eb8a15e464fe98601b823fd0e3e05b0f45",
+    "mod_b2_air_condensate_export.f90": "0fc878a5fecc5c85416ef2a67a22345b8b5add4748d393cad206ffc8f6a8b5a6",
+    "mod_operational_b2_wet_callback.f90": "0e6b397fe922730777dbeebce5d5e32446ccd700f1316d420a6bab89bfe5b9d7",
+    "mod_b2_saturation_vapor.f90": "a719440bb0b0bbfad608f5f37f163bae5d3c81e4062ddb7210d7153de36e8d70"
+  },
+  "generator_sha256": "392a9ac23206b2e350f3cacd0c5fd09cf2603981bc92c18c469de2af9b85f9cf",
+  "driver_sha256": "3f3a77868c01dea38ebd2a588afc9a01b058d1eb48f2deb75a37a4dca3480540",
+  "variants": {
+    "O0": {
+      "status": "PASS",
+      "native_phase_source_count": 10,
+      "native_stdout_sha256": "f24437dcbbb997ef2d851a24a3301c24ef1b802f1487aa6af0b042aa40676108",
+      "default_shared_stdout_exact": true,
+      "default_shared_stdout_sha256": "dfbe7c93dbd7d358f34725ed590a9f41a889b846b8ec6f9d8fa147226a463ec2",
+      "expected_internal_allocation_zero_signs_only": [
+        "dry_condensation_mm",
+        "dew_mm"
+      ],
+      "final_test_label_only_rerun": true
+    },
+    "O2": {
+      "status": "PASS",
+      "native_phase_source_count": 10,
+      "native_stdout_sha256": "217391b527c871394af4084cc2bd9763f89b404a1ef2183700d57561700e43ed",
+      "default_shared_stdout_exact": true,
+      "default_shared_stdout_sha256": "dfbe7c93dbd7d358f34725ed590a9f41a889b846b8ec6f9d8fa147226a463ec2",
+      "expected_internal_allocation_zero_signs_only": [
+        "dry_condensation_mm",
+        "dew_mm"
+      ],
+      "final_test_label_only_rerun": true
+    }
+  },
+  "status": "PASS",
+  "patched_shared_sha256": "62d54d2486fa8a6b01b35e95ee1c6cd80ed49671ae2ec0008897d8a94bed51f3"
+}

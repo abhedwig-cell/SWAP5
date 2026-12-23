@@ -1,0 +1,81 @@
+{
+  "schema": "ON_NATIVE_RWU_SELECTED_ENDPOINT_REFRESH_COMPONENT_V1",
+  "status": "PASS",
+  "scope": "NATIVE_INIT_ONLY_CAPTURED_WORKING_STATE_NOT_FIELD_OR_POPULATION_GO",
+  "source_files": {
+    "rwu_endpoint_refresh_patch.py": "0658fe5c750f49c4afcdcdcec15a61f642e30f6a636b3233102909e456ccd354",
+    "rwu_endpoint_refresh_driver.f90": "d9b91f9fe0113f932f71ae256018ee96c92fe3d6b7fe4d2469c8e71b467af1ab",
+    "rwu_endpoint_refresh_run.py": "84973c110cc68955666d015114d8e6a928eed04617f3b06a67094e08e6d51c12",
+    "RWU_ENDPOINT_REFRESH_INTERFACE.md": "71e4f744cf53b2c1b92b49a9c034466e5697aa4cd34997fbe502fff59f3605ee"
+  },
+  "receipt": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a27a0c-edd8-7c51-aa55-d41b0ef63f68-065da384\\operational-rwu-endpoint-refresh-component-O2\\r3\\RECEIPT.json",
+    "sha256": "4aaabb0758ecbe5f52fe6d4ee9ca1eea2b631dd9a50de0661303ee2ae4096371"
+  },
+  "base_source_ref": "74a8e24b184749cfc612d2742fbb96e895d75eb4",
+  "captured_state_sha256": "eece31b79a5d9abc2123a26056e2c2eba518a62f3bdf413620bdcbd52bfa5552",
+  "witness_receipt_sha256": "1c7293c0df85451015829f2e99c892380036d4ea16f662e0e8e51e4fd61e3ece",
+  "variants": {
+    "O0": {
+      "reference-OFF": {
+        "physical_sha256": "defdbf71f2527e8cea1c751e6e3e392e1146ca90582fd27f7ca71093abdb8c14",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278850E-002  0.12050974880909229                1   244.26611875005878        232.83005660749231                0 T T F\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n PAIR_HEAT_DELTA_W  -5.2289031097031979E-003\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "31d122f8948e3933787f4712a7e9abe6963be1555ec9b1b35772c2a71c3155e5"
+      },
+      "candidate-OFF": {
+        "physical_sha256": "defdbf71f2527e8cea1c751e6e3e392e1146ca90582fd27f7ca71093abdb8c14",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278850E-002  0.12050974880909229                1   244.26611875005878        232.83005660749231                0 T T F\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n PAIR_HEAT_DELTA_W  -5.2289031097031979E-003\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "df5d44e6e7ed5e77668a1e7018af7cf738c273b16843c0cf798ba02704227d7c"
+      },
+      "candidate-ON": {
+        "physical_sha256": "9abc250a3120e6ff7e694ebb78ac9966387fbcaa6b9e5a857a35682a3dbaf48d",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278843E-002  0.12573906004792584                1   244.26611875005878        244.26611875005878                1 T T T\n PAIR_HEAT_DELTA_W   4.0812913035259690E-007\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "df5d44e6e7ed5e77668a1e7018af7cf738c273b16843c0cf798ba02704227d7c"
+      },
+      "getter_negative_guards": "PASS absent/0/1/bad/truncated-char32; repeated-call stable"
+    },
+    "O2": {
+      "reference-OFF": {
+        "physical_sha256": "defdbf71f2527e8cea1c751e6e3e392e1146ca90582fd27f7ca71093abdb8c14",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278850E-002  0.12050974880909229                1   244.26611875005878        232.83005660749231                0 T T F\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n PAIR_HEAT_DELTA_W  -5.2289031097031979E-003\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "31d122f8948e3933787f4712a7e9abe6963be1555ec9b1b35772c2a71c3155e5"
+      },
+      "candidate-OFF": {
+        "physical_sha256": "defdbf71f2527e8cea1c751e6e3e392e1146ca90582fd27f7ca71093abdb8c14",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278850E-002  0.12050974880909229                1   244.26611875005878        232.83005660749231                0 T T F\n CAPTURED_SINK_MAXDIFF   0.0000000000000000     \n PAIR_HEAT_DELTA_W  -5.2289031097031979E-003\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "df5d44e6e7ed5e77668a1e7018af7cf738c273b16843c0cf798ba02704227d7c"
+      },
+      "candidate-ON": {
+        "physical_sha256": "9abc250a3120e6ff7e694ebb78ac9966387fbcaa6b9e5a857a35682a3dbaf48d",
+        "stdout": "\n  running swap ....\n ACTUAL_PAIR           1   4.4976816158940211E-002   4.4976606621599524E-002  0.12573865191879549                3   244.26584993013191        244.26584993013191                0 T T T\n ACTUAL_PAIR           2   4.4976816159278850E-002   4.4976816159278843E-002  0.12573906004792584                1   244.26611875005878        244.26611875005878                1 T T T\n PAIR_HEAT_DELTA_W   4.0812913035259690E-007\n PASS native init-only captured root component; zero dynamic model tasks\n",
+        "production_source_sha256": "df5d44e6e7ed5e77668a1e7018af7cf738c273b16843c0cf798ba02704227d7c"
+      },
+      "getter_negative_guards": "PASS absent/0/1/bad/truncated-char32; repeated-call stable"
+    }
+  },
+  "assertions": [
+    "original native initialization task1 and crop preparation only; zero dynamic task2 calls",
+    "original OFF reproduces BOTH actual captured native sink vectors WORD_EXACT before ON tests, O0/O2",
+    "patched OFF full numerical payload BYTEEXACT original OFF per optimization",
+    "both native endpoint assignments preserved then ON same myFun(selectedxp) before unchanged convergence/uptake/normalization",
+    "actual ON endpoint selectedxp equals last myFun argument, native check flags TTT versus original TTF",
+    "private getter exact char32/status/trim cached launch policy; absent/0/1/bad/truncation controls pass",
+    "nonendpoint tiny demand does not invoke refresh",
+    "same native kernel serves operational queries and real HeadCalc; no NativeState dependency cycle/public layout change",
+    "native root equations, signed convergence check, Tol2, MYTOLX, alpha and all physical acceptance gates unchanged"
+  ],
+  "measured_pair": {
+    "old_heat_jump_W_m2": -0.005228903109703198,
+    "corrected_heat_difference_W_m2": 4.081291303525969e-07,
+    "corrected_base_heat_W_m2": 0.1257386519187955,
+    "corrected_line_heat_W_m2": 0.12573906004792584,
+    "remaining_total_uptake_difference_cm_day": 2.0953767931874978e-07
+  },
+  "coverage_limits": [
+    "actual captured witness is iMicro1/endpoint1; both endpoint sites and both native myFun model bodies reviewed, no manufactured second-PFT claim",
+    "component heat continuity is observational, not a new cross-root physical acceptance tolerance",
+    "native Alpha unchanged, so tiny total uptake discontinuity remains; actual full atmospheric/root field solve must still qualify",
+    "no full field jobs or normal-completion/admission markers generated",
+    "historic B0/B1 source archives, binaries and outputs untouched"
+  ]
+}
