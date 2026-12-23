@@ -15,6 +15,9 @@ module mod_fmr_project_sources
  use mod_crop_prescribed_fixed_calendar
  use mod_crop_rotation_calendar
  use mod_crop_fixed_forcing_view,only:fixed_crop_forcing_parameters_t
+ ! ARCH-MOD14-BEGIN
+ use mod_crop_root_uptake_input_contract,only:crop_root_uptake_input_t,validate_crop_root_uptake_input,CROP_ROOT_INPUT_OK
+ ! ARCH-MOD14-END
  use mod_reference_et_demand_process
  implicit none
  private
@@ -116,14 +119,20 @@ contains
   due=.false.;if(.not.self%ready)return
   due=any(time==self%ends-self%material%values(1)+1d0)
  end function
- subroutine propose_sources(self,owner,forcing,until,status)
+ subroutine propose_sources(self,owner,forcing,until,status,prepared_crop)
   class(fmr_project_sources_t),intent(in)::self
   type(kernel_committed_state_t),intent(in)::owner
   type(fmr_b110_physical_forcing_t),intent(out)::forcing
   real(real64),intent(out)::until
   integer,intent(out)::status
+  ! ARCH-MOD14-BEGIN: explicit mutable crop view; absent path stays literal.
+  type(prescribed_fixed_day_view_t),optional,intent(in)::prepared_crop
+  ! ARCH-MOD14-END
   type(fmr_b110_physical_forcing_t)::f
   type(rutter_source_restart_t)::history
+  ! ARCH-MOD14-BEGIN
+  type(crop_root_uptake_input_t)::prepared_root14
+  ! ARCH-MOD14-END
   type(prescribed_fixed_day_view_t)::crop
   type(swap_daily_weather_record_t)::record
   type(daily_atmospheric_demand_parameters_t)::parameters
@@ -148,6 +157,26 @@ contains
   m=self%material
   call self%plan%evaluate_day(m%values(1)+real(floor(time),real64),m%z-.5d0*m%dz,crop,s)
   if(s/=PRESCRIBED_FIXED_OK.or..not.crop%valid)return
+  ! ARCH-MOD14-BEGIN
+  if(present(prepared_crop))then
+   if(.not.prepared_crop%valid)return
+   if(prepared_crop%day/=crop%day.or.prepared_crop%crop_index/=crop%crop_index)return
+   if(prepared_crop%completed_crop_days/=crop%completed_crop_days)return
+   if(prepared_crop%crop_active.and..not.crop%crop_active)return
+   if(.not.prepared_crop%forcing%valid)return
+   if(prepared_crop%forcing%canopy%crop_emerged.neqv.prepared_crop%crop_active)return
+   if(prepared_crop%forcing%rooted_nodes<0.or.prepared_crop%forcing%rooted_nodes>size(m%z))return
+   if(.not.prepared_crop%crop_active.and.prepared_crop%forcing%rooted_nodes/=0)return
+   prepared_root14%crop_emerged=prepared_crop%crop_active
+   prepared_root14%potential_transpiration=0d0
+   prepared_root14%rooted_nodes=prepared_crop%forcing%rooted_nodes
+   if(allocated(prepared_crop%forcing%cumulative_root_fraction)) &
+    prepared_root14%cumulative_root_fraction=prepared_crop%forcing%cumulative_root_fraction
+   call validate_crop_root_uptake_input(prepared_root14,size(m%z),s)
+   if(s/=CROP_ROOT_INPUT_OK)return
+   crop=prepared_crop
+  endif
+  ! ARCH-MOD14-END
   epoch=swap_weather_calendar_day(1899,12,31);ordinal=epoch+int(m%values(1))+floor(time)
   year=swap_weather_calendar_year(ordinal);month=1
   do while(month<12)
