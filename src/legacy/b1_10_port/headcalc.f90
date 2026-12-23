@@ -1301,31 +1301,89 @@ end function
 
 subroutine seed_saturation_contact(ok)
    logical,intent(out)::ok
-   real(8)::stock_change(numnod),flux,face_k
-   integer::node
+   real(8)::stock_change(numnod),deficit,left,right,middle,imbalance
+   integer::node,iteration
    ok=.false.
    state%h(1:NN)=0d0
+   call contact_stock_change(stock_change)
+   if (.not.all(ieee_is_finite(stock_change))) return
+   deficit= contact_imbalance(stock_change)
+   if (abs(deficit)<=CritDevBalTot) then
+      call contact_pressure_profile(stock_change,1,0d0,ok)
+      if (ok) state%h(1:NN)=state%h(1:NN)-minval(state%h(1:NN))
+      return
+   end if
+   ! Within the near-saturation domain, conserve the remaining pore deficit.
+   ! The weakest contact from the saturated Darcy profile is the single
+   ! unsaturated node. The same residual gates verify this candidate below.
+   if (deficit<0d0.or.deficit>sqrt(epsilon(1d0))*maxval(parameter_set%dz(1:NN))) return
+   call contact_pressure_profile(stock_change,1,0d0,ok)
+   if (.not.ok) return
+   ok=.false.
+   node=minloc(state%h(1:NN),dim=1)
+   state%h(1:NN)=0d0
+   left=-1d0
+   right=0d0
+   state%h(node)=left
+   call contact_stock_change(stock_change)
+   imbalance=contact_imbalance(stock_change)
+   if (.not.ieee_is_finite(imbalance).or.imbalance>=0d0) return
+   do iteration=1,56
+      middle=(left+right)/2d0
+      state%h(node)=middle
+      call contact_stock_change(stock_change)
+      imbalance=contact_imbalance(stock_change)
+      if (.not.ieee_is_finite(imbalance)) return
+      if (imbalance>0d0) then
+         right=middle
+      else
+         left=middle
+      end if
+   end do
+   if (abs(imbalance)>CritDevBalTot) return
+   call contact_pressure_profile(stock_change,node,middle,ok)
+   if (ok) ok=all(state%h(1:node-1)>=0d0).and.all(state%h(node+1:NN)>=0d0)
+end subroutine
+
+subroutine contact_stock_change(change)
+   real(8),intent(out)::change(:)
+   integer::node
+   ctx%diagnostics%constitutive_evaluations=ctx%diagnostics%constitutive_evaluations+1
    call evaluation_context%constitutive%evaluate(state%h(1:numnod),fsi_ws%provider_theta, &
         fsi_ws%provider_k,fsi_ws%provider_capacity,fsi_ws%provider_dkdh)
-   if (.not.all(ieee_is_finite(fsi_ws%provider_k(1:NN))) .or. any(fsi_ws%provider_k(1:NN)<=0d0)) return
    state%theta(1:NN)=fsi_ws%provider_theta(1:NN)
    call evaluation_context%constitutive%evaluate_water_content_increment(state%h(1:numnod),state%hm1(1:numnod), &
         state%theta(1:numnod),state%thetm1(1:numnod),fsi_ws%provider_water_content_increment(1:numnod))
    do node=1,NN
-      stock_change(node)=grid_dz(node)*fsi_ws%provider_water_content_increment(node) + &
+      change(node)=grid_dz(node)*fsi_ws%provider_water_content_increment(node) + &
            dt*(fsi_ws%sink(node)-fsi_ws%source(node)+root_sink_term(node))
    end do
-   if (.not.all(ieee_is_finite(stock_change))) return
-   if (abs(sum(stock_change)+dt*(state%qtop-state%qbot))>CritDevBalTot) return
+end subroutine
+
+real(8) function contact_imbalance(change)
+   real(8),intent(in)::change(:)
+   contact_imbalance=sum(change)+dt*(state%qtop-state%qbot)
+end function
+
+subroutine contact_pressure_profile(change,anchor,anchor_head,ok)
+   real(8),intent(in)::change(:),anchor_head
+   integer,intent(in)::anchor
+   logical,intent(out)::ok
+   real(8)::flux,face_k
+   integer::node
+   ok=.false.
+   if (.not.all(ieee_is_finite(fsi_ws%provider_k(1:NN))).or.any(fsi_ws%provider_k(1:NN)<=0d0)) return
    flux=state%qtop
+   state%h(1)=0d0
    do node=2,NN
-      flux=flux+stock_change(node-1)/dt
+      flux=flux+change(node-1)/dt
       face_k=hcomean(swkmean,fsi_ws%provider_k(node-1),fsi_ws%provider_k(node), &
            grid_dz(node-1),grid_dz(node),node,0d0,0d0)
       if (.not.ieee_is_finite(face_k).or.face_k<=0d0) return
       state%h(node)=state%h(node-1)+grid_disnod(node)*(1d0+flux/face_k)
    end do
-   state%h(1:NN)=state%h(1:NN)-minval(state%h(1:NN))
+   state%h(1:NN)=state%h(1:NN)+(anchor_head-state%h(anchor))
+   state%h(anchor)=anchor_head
    ok=all(ieee_is_finite(state%h(1:NN)))
 end subroutine
 
