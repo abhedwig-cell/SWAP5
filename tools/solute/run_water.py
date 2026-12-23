@@ -17,6 +17,11 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/hybrid_water"))
+# ARCH-MOD14-BEGIN: explicitly selected mutable biological seasonal composition.
+if __name__ == '__main__' and '--macro-biology' in sys.argv:
+    from macro_biology14 import main as macro_biology14_main
+    raise SystemExit(macro_biology14_main(sys.argv[1:]))
+# ARCH-MOD14-END
 # ARCH-MOD13-BEGIN: explicit shared seasonal extension; old bounded flags unchanged.
 if __name__ == '__main__' and '--full-seasons' in sys.argv and any(
         flag in sys.argv for flag in ('--macro-v5-crop-project', '--macro-v5-crop-phase')):
