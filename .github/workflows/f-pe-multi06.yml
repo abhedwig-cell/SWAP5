@@ -38,9 +38,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
+            /reference/
+            /docs/publication/
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
       - name: Fetch canonical authority
-        run: git fetch origin integration/f-ci-canonical
+        run: git fetch --filter=blob:none origin integration/f-ci-canonical
       - name: Download frozen PDOK BRO Bodemkaart GeoPackage
         uses: actions/download-artifact@v4
         with:
