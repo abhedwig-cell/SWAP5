@@ -5,7 +5,7 @@ module mod_macropore_hydraulic_wall_rates
     evaluate_hydraulic_wall_exchange,hydraulic_unsaturated_wall_fraction
   use mod_ppa_wu05a6_unsat_absorption_rate,only:unsat_absorption_request_t,unsat_absorption_result_t
   use mod_ppa_wu05a6_sorptivity_rate,only:sorptivity_rate_request_t,sorptivity_rate_result_t, &
-    evaluate_sorptivity_rate,evaluate_sorptivity_theta_tangent
+    evaluate_sorptivity_rate_and_tangent
   use mod_ppa_wu05a6_saturated_exchange_rate,only:saturated_exchange_request_t,saturated_dry_wall_conductance
   use mod_ppa_wu05a6_saturated_sources,only:saturated_sources_result_t
   implicit none
@@ -40,8 +40,7 @@ contains
     ! Obtain the full-wall source law once. The reconstructed unsaturated
     ! contact fraction weights every cell, not only the top macro water cell.
     sorp_request%wet_fraction=1d0
-    call evaluate_sorptivity_rate(sorp_request,sorp)
-    call evaluate_sorptivity_theta_tangent(sorp_request,sorp,ds_dtheta,ok)
+    call evaluate_sorptivity_rate_and_tangent(sorp_request,sorp,ds_dtheta,ok)
     if(.not.ok)return
     allocate(upper%sorptivity_amount_cm(nd,n),upper%darcy_amount_cm(nd,n),upper%selected_amount_cm(nd,n), &
       upper%selected_rate_cm_per_day(nd,n),upper%selected_by_sorptivity(nd,n),upper%end_event(nd,n))
