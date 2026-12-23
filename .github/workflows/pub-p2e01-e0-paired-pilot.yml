@@ -23,7 +23,8 @@ permissions:
 
 jobs:
   paired-e0-pilot:
-    runs-on: ubuntu-latest
+    # The admitted byte-exact O0/O2 pilot used GNU Fortran 13 (run 42317905643).
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,9 +41,13 @@ jobs:
             /docs/publication/
             /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
             /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
-      - name: Install gfortran
+      - name: Select the original GNU Fortran major version
         run: |
           sudo apt-get update
-          sudo apt-get install -y gfortran
+          sudo apt-get install -y gfortran-13
+          mkdir -p "$RUNNER_TEMP/paired-e0-compiler"
+          ln -s /usr/bin/gfortran-13 "$RUNNER_TEMP/paired-e0-compiler/gfortran"
+          echo "$RUNNER_TEMP/paired-e0-compiler" >> "$GITHUB_PATH"
+          /usr/bin/gfortran-13 --version
       - name: Run paired extraction pilot
         run: bash tests/publication/run_pub_p2e01_e0_paired_pilot.sh
