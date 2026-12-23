@@ -1,0 +1,76 @@
+name: Migration18 independently compiled wall and sorptivity equivalence
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-wall-sorptivity-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  module-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_SHA: a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5
+      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      DRIVER_SHA: baf7119065286c979e799097f4d4e9bb182654e1
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/wall-sorptivity" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/wall-sorptivity"
+      - uses: actions/checkout@v4
+        with:
+          ref: baf7119065286c979e799097f4d4e9bb182654e1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/compare_wall_sorptivity_witness.f90
+      - name: Compile real modules in isolation at O0 and O2
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$DRIVER_SHA"
+          command -v gfortran || { sudo apt-get update && sudo apt-get install -y gfortran; }
+          { printf 'BASE=%s\nMODEL=%s\nDRIVER=%s\n' "$BASE_SHA" "$MODEL_SHA" "$DRIVER_SHA"; gfortran --version; } > "$WITNESS/IDENTITY.txt"
+          git fetch --filter=blob:none --depth=1 origin "$BASE_SHA" "$MODEL_SHA"
+          src=src/process/macropore
+          for name in mod_ppa_wu05a6_sorptivity_rate mod_macropore_hydraulic_wall_exchange; do
+            git show "$BASE_SHA:$src/$name.f90" > "$WITNESS/base-$name.f90"
+            git show "$MODEL_SHA:$src/$name.f90" > "$WITNESS/$name.f90"
+            test "$(git hash-object "$WITNESS/base-$name.f90")" = "$(git rev-parse "$BASE_SHA:$src/$name.f90")"
+            test "$(git hash-object "$WITNESS/$name.f90")" = "$(git rev-parse "$MODEL_SHA:$src/$name.f90")"
+          done
+          # Only identifier changes to link two real, otherwise identical source owners.
+          sed 's/mod_ppa_wu05a6_sorptivity_rate/baseline_sorptivity/g' "$WITNESS/base-mod_ppa_wu05a6_sorptivity_rate.f90" > "$WITNESS/baseline_sorptivity.f90"
+          sed 's/mod_macropore_hydraulic_wall_exchange/baseline_wall/g' "$WITNESS/base-mod_macropore_hydraulic_wall_exchange.f90" > "$WITNESS/baseline_wall.f90"
+          cp integration/architecture-modularity01/compare_wall_sorptivity_witness.f90 "$WITNESS/driver.f90"
+          (cd "$WITNESS" && sha256sum *.f90 >> IDENTITY.txt)
+          for opt in O0 O2; do
+            mkdir "$WITNESS/$opt"
+            (
+              cd "$WITNESS/$opt"
+              { time gfortran -"$opt" -ffree-line-length-none -ffp-contract=off -fcheck=all -ffpe-trap=invalid,zero,overflow \
+                ../baseline_sorptivity.f90 ../baseline_wall.f90 \
+                ../mod_ppa_wu05a6_sorptivity_rate.f90 ../mod_macropore_hydraulic_wall_exchange.f90 \
+                ../driver.f90 -o witness; } > compile.log 2>&1
+              { time ./witness; } > native.log 2>&1
+              cat native.log
+              grep -Fx 'BITWISE_PINNED_BASELINE_WALL_SORPTIVITY=PASS' native.log
+            )
+          done
+          git diff --exit-code HEAD
+      - name: Retain exact sources, driver, compilation and execution logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wall-sorptivity-baseline-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
