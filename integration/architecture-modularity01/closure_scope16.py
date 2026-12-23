@@ -4,12 +4,13 @@ This verifies source custody, not canonical admission of either candidate.
 """
 BASE='a181abf600d94a0721c76e63dc93177f81a17dc8'
 BASE_TREE='613dfdc7c6e5e0a4927d700a07ed83abc8d17a08'
-IMPLEMENTATION='1a1094e22ec00dfad3da7acad9c9cc6b44a846e0'
+IMPLEMENTATION='91a2096bd99eb1b67a38e63cf4e2ec0e010e49fd'
 P='integration/architecture-modularity01/'
 ENTRY=P+'verify_scope.py';OWNER=P+'closure_scope16.py';TEST=P+'test_literal_scope16.py'
 MODIFIED={
  'app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py',
  P+'private_external_transactions10.py',P+'run_private_process10.py',P+'verify_season_emission11.py',
+ P+'test_season_emission_scope13.py',
 }
 NEW={P+n for n in (
  'SHARED_SLICE16_CONTRACT.md','SHARED_SLICE16_LINUX_CONTRACT.md','SHARED_SLICE16_CUSTODY.json','SHARED_SLICE16_RAW.json','SHARED_SLICE16_RAW_001.zip','SHARED_SLICE16_STATUS.md',
