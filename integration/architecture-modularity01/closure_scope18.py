@@ -1,7 +1,9 @@
 """Verify the finite biology postimage over the qualified canonical root state."""
 
-BASE = '9dbb1e2017298863bbcc00a9d0ffd8da3cb7be1f'
-BASE_TREE = '86dfccda248c9f320defcbf5b404c579abbf46f1'
+# Integration requires PR #2134's actual canonical merge tree to equal
+# this exact candidate tree. This validator checks source scope only.
+BASE = 'd7b2fe405220ad534052190e7ce8ab37e7433474'
+BASE_TREE = 'b63f6928d78b9df6a4939fab7758e600b0ea8117'
 IMPLEMENTATION = '87725e1614e49b9e264f29e4c7e96f6e86e72f8d'
 PREFIX = 'integration/architecture-modularity01/'
 ENTRY = PREFIX + 'verify_scope.py'
