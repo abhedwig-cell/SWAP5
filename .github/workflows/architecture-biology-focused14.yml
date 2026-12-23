@@ -4,6 +4,8 @@ on:
     branches: [codex/migration18-biology14-canonical]
     paths:
       - '.github/workflows/architecture-biology-focused14.yml'
+      - 'src/runtime/mod_macropore_single_column_runtime.f90'
+      - 'src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90'
   workflow_dispatch:
 permissions:
   contents: read

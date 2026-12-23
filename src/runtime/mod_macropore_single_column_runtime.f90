@@ -22,7 +22,7 @@ module mod_macropore_single_column_runtime
        apply_sorptivity_history_update
   use mod_ppa_wu05a6_vertical_flux_reconstruction, only: vertical_flux_reconstruction_request_t, &
        vertical_flux_reconstruction_result_t, reconstruct_vertical_flux
-  use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t
+  use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t, inner_macropore_rate_workspace_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
   use mod_macropore_hydraulic_wall_exchange,only:hydraulic_unsaturated_wall_fraction
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
@@ -129,6 +129,7 @@ contains
     type(soil_water_solve_result_t)::predictor,corrector
     type(macropore_exchange_overlay_provider_t),target::overlay
     type(ppa_wu05a16_inner_macropore_provider_t),target::inner_provider
+    type(inner_macropore_rate_workspace_t),target::inner_rate_workspace
     type(macropore_geometry_result_t)::geometry
     type(macropore_rate_bundle_request_t)::rate_request,rate_template_step,rate_template_attempt
     type(macropore_rate_bundle_result_t)::current_rates,raw_rates
@@ -315,7 +316,7 @@ contains
              base_request%parameters%dz,dt,base_request%base_state%ponding_depth, &
              base_request%base_state%groundwater_level,ok,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
              geometry_config,shrinkage_config,base_request%base_state%water_content,matrix_area_fraction,top_input_local, &
-             base_request%boundary%bottom_mode,policy%perched_jacobian_enabled)
+             base_request%boundary%bottom_mode,policy%perched_jacobian_enabled,inner_rate_workspace)
         if(.not.ok)then
           result%status=MACRO_RUNTIME_FAILED
           return
