@@ -1,0 +1,1563 @@
+{
+  "stage": "ORIGINAL_CODE_ADMISSION_CI_CUSTODY",
+  "qualified_code_M": "c18e41821c69154976b0726ca382fa2e3164951d",
+  "code_admission_custody": {
+    "data": "8c857f281d244b939554c4c1194b9b9b976e58c9",
+    "ref": "refs/heads/codex/nomacro-science103-code-admission-data",
+    "path": "integration/nomacro-science103/AUDIT/SCIENCE103_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 1172207,
+    "sha256": "b98a1b1eb0b4bf04c419dd75b5297f3cd0cd27ce3b63961116c12c79bc05d515"
+  },
+  "actual_code_actors": {
+    "P": "be4eb8dd0beb8acf436974ef876ff854835d732d",
+    "C": "e06e9d8502256bc4b87e0267903f34a5dffcb2df",
+    "S": "d48bdf11c051d21ff2151eaf2a6e8485521a1ed4",
+    "M": "c18e41821c69154976b0726ca382fa2e3164951d",
+    "actual_tree": "1cfe5163efa2b6c63a4269050a7608c8179bf5b6",
+    "PR": 2076,
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science103-pr2076-genuine-s",
+    "hard_guard_observed_tool_chunk": "f311ea"
+  },
+  "PR_selected_terminal_success": 11,
+  "canonical_selected_terminal_success": 4,
+  "original_source_HTTP_custody": {
+    "PR": {
+      "data": "a66d23777cb27ee94684bf2c5dcd38ee0850972c",
+      "ref": "refs/heads/codex/nomacro-science103-pr-source-http-v2-data",
+      "path": "integration/nomacro-science103/AUDIT/SCIENCE103_PR_SOURCE_HTTP_V2.zip",
+      "bytes": 232517,
+      "sha256": "97625bef5b9e2e3319dfb7a098205f64a101a16a56a3abf37a3c9384dc8d402c",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "PR",
+      "original_role_preserved": true
+    },
+    "M": {
+      "data": "9aa2a51f63b7dacdbc5c695b9823e9d7e6a75d83",
+      "ref": "refs/heads/codex/nomacro-science103-m-source-http-v2-data",
+      "path": "integration/nomacro-science103/AUDIT/SCIENCE103_M_SOURCE_HTTP_V2.zip",
+      "bytes": 232296,
+      "sha256": "19cecb2a965d8f5009c0eac2080927c20d4f4a02fe7a36030bf05c956778189d",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "M",
+      "original_role_preserved": true
+    }
+  },
+  "original_PR_HTTP_reports_equal_actual_genuine_S": true,
+  "original_canonical_HTTP_reports_equal_actual_M": true,
+  "original_FCI96_full_decoded_checkout_and_owner_markers_preserved": true,
+  "FCI96_full_payload_not_published_by_original_workflow": true,
+  "original_unselected_PR_contexts": {
+    "actual_head": "e06e9d8502256bc4b87e0267903f34a5dffcb2df",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [],
+    "unselected": [
+      {
+        "id": 49112139519,
+        "name": "F-GC42 live whole-window service",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139464,
+        "name": "SWAP431 empirical root oxygen qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139461,
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139503,
+        "name": "F-CI107 RossFast transform cache admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139544,
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139509,
+        "name": "SWAP431 crop rootgrow DVS qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139524,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139572,
+        "name": "SWAP431 crop CO2 response qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139499,
+        "name": "F-CI110 reconstructed performance admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139477,
+        "name": "F-MIG431 LOW08-A qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139489,
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139505,
+        "name": "F-MIG431-INT12-P0 qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      },
+      {
+        "id": 49112139522,
+        "name": "SWAP431 root constant LRV qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "e06e9d8502256bc4b87e0267903f34a5dffcb2df"
+      }
+    ]
+  },
+  "original_unselected_canonical_contexts": {
+    "actual_head": "c18e41821c69154976b0726ca382fa2e3164951d",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [
+      {
+        "run": 49113250149,
+        "job": 151077636662,
+        "file": "M_UNSELECTED_JOB151077636662_ORIGINAL_FULL_DECODED103.log",
+        "bytes": 750186
+      }
+    ],
+    "unselected": [
+      {
+        "id": 49113250149,
+        "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "failure",
+        "event": "push",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d"
+      },
+      {
+        "id": 49113250138,
+        "name": "F-GC fixed-interface groundwater closeout",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "push",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d"
+      }
+    ]
+  },
+  "original_code_main_preview_roles": {
+    "actual_head": "c18e41821c69154976b0726ca382fa2e3164951d",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [
+      {
+        "run": 49113270782,
+        "job": 151077704003,
+        "file": "PREVIEW_UNSELECTED_JOB151077704003_ORIGINAL_FULL_DECODED103.log",
+        "bytes": 16240
+      },
+      {
+        "run": 49113270782,
+        "job": 151077704247,
+        "file": "PREVIEW_UNSELECTED_JOB151077704247_ORIGINAL_FULL_DECODED103.log",
+        "bytes": 20219
+      }
+    ],
+    "unselected": [
+      {
+        "id": 49113270754,
+        "name": "Exact deployed current native writer publication and immutable authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270767,
+        "name": "F-CI74 EB-I24 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270768,
+        "name": "F-CI73 F-GC25 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270781,
+        "name": "F-PE-TEMPORAL02 corrector temporal frontier",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270782,
+        "name": "Bounded macro daily forcing11",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "failure",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270786,
+        "name": "F-APP07 Hupsel TCS1 DCS2 irrigation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270787,
+        "name": "Bounded macro source window09",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270792,
+        "name": "F-APP06 Hupsel SWINTER0 identity",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270800,
+        "name": "F-APP05 Rutter typed envelope",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270807,
+        "name": "Current complete joint native and occupied target qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270827,
+        "name": "Unmodified original pond thermal build qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270845,
+        "name": "F-CI110 reconstructed performance admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270872,
+        "name": "F-PE-TEMPORAL10 demand-directed temporal constitutive evaluation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270889,
+        "name": "F-PE-APPROX04 response surrogate research",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270964,
+        "name": "DATAQUAL15 bounded joint contact contracts",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270966,
+        "name": "PPA-WU04-A Black evaporation admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270972,
+        "name": "SW431 crop accepted hydraulic provenance qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270976,
+        "name": "F-CI71 F-SI37 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270977,
+        "name": "MC-NUT01 focused native qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270980,
+        "name": "F-PE-APPROX03 temporal effort research",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270981,
+        "name": "F-PERF-CANON01 B1 recomposition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270984,
+        "name": "F-SI39 B1.11 KSATEXM preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270988,
+        "name": "F-PE-MULTI02 worker-local groundwater research",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270994,
+        "name": "F-CI79 EB-I25 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113270998,
+        "name": "F-PE-TEMPORAL05 blinded temporal Pareto frontier",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271004,
+        "name": "PUB-ME D5 workspace authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271007,
+        "name": "F-PE-DIR01 active repair qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271008,
+        "name": "Exact deployed three joint native readers and immutable history",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271009,
+        "name": "MC-NUT01 historical actual B112 project startup",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271010,
+        "name": "PUB-ME D6 rejected publication",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271012,
+        "name": "F-PE-ZERO-WASTE01 paired runtime",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271013,
+        "name": "F-PE-BALTOL01 Reference balance tolerance qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271014,
+        "name": "MC-NUT01 historical activation focused",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271015,
+        "name": "PPA-WU05-A macropore authority review",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271018,
+        "name": "F-PE-APPROX02 A2C production qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271019,
+        "name": "PPA-WU05 advanced water-process triage",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271021,
+        "name": "F-PE-TEMPORAL08 production c0.65 admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271023,
+        "name": "F-PE-ELASTIC05 production typed elastic storage",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271027,
+        "name": "Bounded macro full wet day12",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271028,
+        "name": "DATAQUAL15 contact action memory and macro liquid temperature",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271029,
+        "name": "Exact PR1605 cold335 writer dependency research",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271031,
+        "name": "Private three-codec native writer publication",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271033,
+        "name": "F-PE-ORCH01 hot-loop orchestration decomposition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271034,
+        "name": "F-PE-BALTOL02 scaled Reference balance-floor admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271035,
+        "name": "MC-CROP01 file weather production",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271038,
+        "name": "F-PE-BASE01 base q-state decomposition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271042,
+        "name": "PPA-LOW02-TIME legacy prescribed-qbot application",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271043,
+        "name": "SW431 crop B1.11 sowing temperature node qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271048,
+        "name": "F-PE-TEMPORAL06 production-shaped coupling qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271050,
+        "name": "F-CI canonical qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271064,
+        "name": "Private complete age and native N logical reader qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271066,
+        "name": "PUB-P2E01 E0 paired pilot",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271068,
+        "name": "SW431 crop atomic accepted hydrothermal snapshot qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271079,
+        "name": "Current Reference drainage build qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271080,
+        "name": "F-PERF-CANON01 D AHL50",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271087,
+        "name": "F-PE-TEMPORAL04 oracle-based temporal policy qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271091,
+        "name": "Joint RC1 actual composed-source admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271098,
+        "name": "F-PE-REPRO02 difficult-origin admissibility",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271112,
+        "name": "SW431 crop B110 grid sowing preflight qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271135,
+        "name": "Performance measurement tools",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271148,
+        "name": "Documentation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271152,
+        "name": "SWAP431 nutrient fixation qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271175,
+        "name": "MC-SOL01 file-driven Reference column",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113271192,
+        "name": "MC-SOL01 nonlinear persistent pond",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272129,
+        "name": "MC-NUT01 source field inventory",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272130,
+        "name": "F-PE-TEMPORAL07 c0.65 coupling admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272291,
+        "name": "Exact current phase writer publication and immutable authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272452,
+        "name": "F-PERF-CANON01 C PLANVALID01",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272453,
+        "name": "F-PE-MULTI01 current-canonical scaling",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272501,
+        "name": "SW431 crop B1.11 pressure-head average qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272507,
+        "name": "Private complete pond thermal writer qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272548,
+        "name": "SW431 crop F-KT immutable B110 parameter identity qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272559,
+        "name": "DATAQUAL15 native coupled heat feedback and acceptance",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272564,
+        "name": "F-PE-PHYS01 physical backend decomposition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272598,
+        "name": "DATAQUAL15 contact constraint and conservative physical heat research",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272618,
+        "name": "Cold current limiter graph native writer publication",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272629,
+        "name": "F-PE-PROFILE05R2 post-repair practical stack",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272634,
+        "name": "F-CI67P RossFast D3R policy preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272649,
+        "name": "Private pond thermal native logical qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272656,
+        "name": "F-CI96 F-ROSS12 postimage preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272657,
+        "name": "MC-SOL01 original SWP chemistry",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272674,
+        "name": "MC-NUT01 source ages B1.12 owner",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272680,
+        "name": "F-CI109R1 F-APP09 current canonical admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272707,
+        "name": "Bounded macro public bootstrap08",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272756,
+        "name": "MC-SOL01 dynamic accepted temperature decay",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272768,
+        "name": "F-PE-TEMPORAL09 temporal service decomposition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272776,
+        "name": "F-PE-SHORTSTEP01 Reference Richards short-duration pathology",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272777,
+        "name": "Cold current event graph native writer publication",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272784,
+        "name": "F-PE-LIVE01 required live-trial rebaseline",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272788,
+        "name": "F-PE-TEMPORAL11 production admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272792,
+        "name": "F-PE-SETUP04 scalable bootstrap production admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272795,
+        "name": "F-PE-ELASTIC08 runtime materialization",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272800,
+        "name": "DATAQUAL15 full-column contact and transport donor evidence",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272801,
+        "name": "MC-SOL01 dynamic thermal pond and file application",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272806,
+        "name": "SW431 crop accepted physical soil temperature",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272811,
+        "name": "PUB-ME D4 speculative restart",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272821,
+        "name": "F-PE-TANGENT01 accepted-trajectory tangent authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272823,
+        "name": "Bounded macro source mapping07",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272828,
+        "name": "PPA-WU04-B Boesten evaporation admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272836,
+        "name": "F-PE-PROFILE04 end-to-end rebaseline",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272837,
+        "name": "SW431 crop F-KT B110 shared-owner scientific successor",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272858,
+        "name": "F-CI73 F-GC25 current-canonical admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272871,
+        "name": "Private standalone pond thermal native layouts",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272872,
+        "name": "Complete joint occupied target atomic refusal",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272878,
+        "name": "Current Reference uncertainty build qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272881,
+        "name": "PPA-WU03 common forcing adapter",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272899,
+        "name": "F-CI70 EB-I22 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272907,
+        "name": "PUB-ME D3 origin authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272908,
+        "name": "SW431 crop accepted F-KT head depth binding",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272914,
+        "name": "F-PE-REPRO01 exact coupled nondeterminism",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272916,
+        "name": "F-GC50 iMOD Coupler product integration reconcile",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272921,
+        "name": "F-PE-ELASTIC09 application bootstrap",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272925,
+        "name": "F-PE-PROFILE06 difficult Richards characterization",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272927,
+        "name": "DATAQUAL15 nonlinear contact and accepted thermal process data",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272944,
+        "name": "F-TB13 legacy analytical reference preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272951,
+        "name": "F-APP08 Rutter output typed composition",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272968,
+        "name": "PPA-WU01 production application bootstrap",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272984,
+        "name": "TRACE research integrity",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113272987,
+        "name": "F-CI72 EB-I23 moving preservation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273009,
+        "name": "F-VQ89 F-SI37 independent qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273018,
+        "name": "F-PERF-CANON01 B2 large-N",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273021,
+        "name": "F-PE-REPAIR01 root-sink qbot ownership",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273029,
+        "name": "VQ reference qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273030,
+        "name": "MC-SOL01 SURFACE-AGE01 isolated native process",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273066,
+        "name": "PPA-WU04 stateful ET interception scientific review",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273073,
+        "name": "DATAQUAL15 current contact and energy diagnostics",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273075,
+        "name": "F-PE-MULTI03 deterministic load-balanced groundwater scheduling",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273086,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273376,
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273511,
+        "name": "PUB-ME D1 transition authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273622,
+        "name": "F-PE-MULTI04 production groundwater parallel admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273652,
+        "name": "F-PE-PROFILE05 practical-stack rebaseline",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273872,
+        "name": "Selected current optional macro integration05",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273884,
+        "name": "SWAP431 unified root-growth transaction qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273899,
+        "name": "F-PE-APPROX01 A1 production qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273905,
+        "name": "F-PE-ENDPOINT01 dynamic endpoint authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273912,
+        "name": "F-CI73P F-GC25 canonical postimage reconciliation",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273927,
+        "name": "PPA-WU02 lower-boundary prescribed-qbot admission",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273959,
+        "name": "SW431 crop certified daily preflight O0 O2",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273961,
+        "name": "F-VQ87 F-GC25 MultiSWAP independent qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273977,
+        "name": "F-PE-TEMPORAL03 dynamic-history oracle qualification",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113273980,
+        "name": "F-PE-SETUP05 post-admission setup reprofile",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49113274144,
+        "name": "PPA-WU05-C oxygen authority",
+        "head_sha": "c18e41821c69154976b0726ca382fa2e3164951d",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      }
+    ]
+  },
+  "code_M_main_preview": {
+    "contexts": 143,
+    "terminal_conclusions": {
+      "cancelled": 142,
+      "failure": 1,
+      "success": 0
+    },
+    "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS",
+    "actual_model_executions": "NOT_INFERRED"
+  },
+  "original_storage_path_attempt_preserved": {
+    "status": "ORIGINAL_UNPUBLISHED_STORAGE_PATH_ATTEMPT_RETAINED",
+    "retained_commit": "e4b56ac8d58d9fccd12406c9d6a29b62ed7c4ffe",
+    "retained_local_ref": "refs/heads/codex/nomacro-science103-pr-source-http-data",
+    "actual_path": "integration/nomacro-science102/AUDIT/SCIENCE103_PR_SOURCE_HTTP_V1.zip",
+    "attempted_wrong_readback_path": "integration/nomacro-science103/AUDIT/SCIENCE103_PR_SOURCE_HTTP_V1.zip",
+    "bytes": 232466,
+    "sha256": "8c0248bcccddd13044d3cd41d654de1f40bc079d0902c09152f3077d607fba62",
+    "original_helper_sha256": "1c1aa049858dab03f21f38d5980993fc11eb17ff3b9ae914eabd6e9ff5dcbddb",
+    "all_original_source_HTTP_bodies_intact": true,
+    "scientific_qualification_changed": false,
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "native_run": 49109469749,
+  "original_HTTP_regular_members_read": 2892,
+  "producer_control_observations": 36,
+  "independent_native_control_rechecks": 24,
+  "native_selected_pairs": 30,
+  "native_exact_pairs": 14,
+  "native_unequal_pairs": 16,
+  "selected_frame_pairs": 5600,
+  "exact_frame_pairs": 2704,
+  "unequal_frame_pairs": 2896,
+  "unpaired_frames": 400,
+  "unequal_source_level_cause": "NOT_ESTABLISHED",
+  "unchanged102_actual_internal_thermal_rollback_words": 15250,
+  "no_new_private_root_or_coupled_water_rollback_promotion": true,
+  "metadata_proof_contract": "Pure actual C/genuineS/M four-file scope and separate coherent corruption controls; no closed owner at a new HEAD.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}

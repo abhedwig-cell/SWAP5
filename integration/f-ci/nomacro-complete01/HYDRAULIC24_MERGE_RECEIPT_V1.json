@@ -1,0 +1,220 @@
+{
+  "status": "ACTUAL_CANONICAL1740_BOUNDED_ORIGINAL_ACTIVE_RIA_EXACT_ZERO_MEAN_LIMITS_ADMISSION_VERIFIED",
+  "PR": 1822,
+  "actual_packaging_observer": "0805908fc55c5c74951053a4803a6e6134311523",
+  "actual_merge": "0805908fc55c5c74951053a4803a6e6134311523",
+  "previous_canonical": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+  "ordered_parents": [
+    "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+    "97e889e888f84b895c00fff4ab8098ee9298fb0d"
+  ],
+  "qualified_candidate": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+  "synthetic_merge": "4cb09207a493069e5b3b78b7375f05a1aa48b2dc",
+  "whole_tree": "a6add9d654ac921b9269e6a3691fae45eed0693f",
+  "actual_public_observations": {
+    "HYDRAULIC24_CANDIDATE2_PUBLIC_V1": {
+      "actual_head": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+      "seconds": 267.3565885000862,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 2946470,
+          "sha256": "10cfaa3ccb9e373fce4e77c7f9ddde2d7bb483fa669838c15d64d04142b2d41e"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HYDRAULIC24_CANDIDATE2_PUBLICATION_V1": {
+      "actual_head": "97e889e888f84b895c00fff4ab8098ee9298fb0d",
+      "seconds": 109.83265420002863,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HYDRAULIC24_ACTUAL_MERGE1_PUBLIC_V1": {
+      "actual_head": "0805908fc55c5c74951053a4803a6e6134311523",
+      "seconds": 238.09260830003768,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 2946470,
+          "sha256": "2d410966c39127315956c8ee6410f6cf1f2796ae59d13798896f054771868436"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HYDRAULIC24_ACTUAL_MERGE1_PUBLICATION_V1": {
+      "actual_head": "0805908fc55c5c74951053a4803a6e6134311523",
+      "seconds": 49.13673990033567,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "successful_PR_workflows": 24,
+  "successful_PR_checks": 39,
+  "skipped_PR_checks": 17,
+  "canonical_push_workflows_success": 4,
+  "original_terminal_PR_logs": 39,
+  "original_terminal_canonical_logs": 5,
+  "actual_committed_pushed_negatives": 4,
+  "actual_negative_baseline": "6797b9fd6764b4911e415efe9fda4f0aa22a2418",
+  "actual_negative_guard_whole_body_equal_except_literal_source_anchor": true,
+  "final_candidate_positive_reexecuted": true,
+  "coadmission": {
+    "contexts": 1740,
+    "short35_contexts": 1630,
+    "year367_contexts": 2,
+    "new_short_calendar_contexts": 12,
+    "new_frost_calendar_state_contexts": 28,
+    "new_frost_boundary_contexts": 24,
+    "new_frost_boundary_state_calendar_contexts": 44,
+    "reopened_parent_plate_contexts": 8,
+    "native_calendar_samples": 7122,
+    "exact_cold_windows": 5160,
+    "compiled_initialization_postimages": 375,
+    "current_unselected_dense_compiled_postimages": 4,
+    "current_bottom5_generated_compiled_postimages": 16,
+    "current_bottom5_object_comparisons": 432,
+    "previous_canonical": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+    "new_frost_implicit_plate_contexts": 32,
+    "new_frost_implicit_plate_current_postimages": 16,
+    "new_frost_implicit_plate_object_comparisons": 468,
+    "new_frost_implicit_hys2_contexts": 48,
+    "requalified_implicit5_contexts": 16,
+    "new_frost_implicit_hys2_current_postimages": 32,
+    "new_frost_implicit_hys2_object_comparisons": 916,
+    "new_frost_undrained_contexts": 64,
+    "new_frost_undrained_year12_contexts": 16,
+    "new_frost_undrained_unchanged_drained_postimages": 32,
+    "new_frost_undrained_whole_object_comparisons": 932,
+    "new_frost_analytical_contexts": 48,
+    "new_frost_analytical_year12_contexts": 16,
+    "new_frost_analytical_model1_postimages": 32,
+    "new_frost_analytical_whole_object_comparisons": 848,
+    "new_frost_analytical_boundary_contexts": 64,
+    "new_frost_analytical_boundary_year12_contexts": 16,
+    "new_frost_analytical_boundary_unaffected_postimages": 32,
+    "new_frost_analytical_boundary_whole_object_comparisons": 808,
+    "new_implicit_analytical_hydraulic_state_contexts": 56,
+    "new_implicit_analytical_hydraulic_state_primary_days": 1960,
+    "new_implicit_analytical_hydraulic_state_compiled_refusals": 320,
+    "new_implicit_analytical_hydraulic_state_external_transactions": 56,
+    "new_implicit_analytical_hydraulic_state_unaffected_objects": 648,
+    "new_implicit_analytical_hydraulic_state_original_parent_postimages": 16,
+    "new_closed_gardner_state_contexts": 68,
+    "new_closed_gardner_state_primary_days": 2380,
+    "new_closed_gardner_state_compiled_refusals": 1140,
+    "new_closed_gardner_state_external_transactions": 68,
+    "new_closed_implicit_state_contexts": 56,
+    "new_closed_implicit_state_primary_days": 1960,
+    "new_closed_implicit_state_compiled_refusals": 1608,
+    "new_closed_implicit_state_external_transactions": 56,
+    "new_closed_default_calendar_contexts": 20,
+    "new_closed_default_calendar_primary_days": 700,
+    "new_closed_default_calendar_compiled_refusals": 584,
+    "new_closed_default_calendar_external_transactions": 20,
+    "new_closed_initialization_contexts": 20,
+    "new_closed_initialization_primary_days": 700,
+    "new_closed_initialization_compiled_refusals": 584,
+    "new_closed_initialization_external_transactions": 20,
+    "new_closed_joint_history_contexts": 24,
+    "new_closed_joint_history_primary_days": 840,
+    "new_closed_joint_history_compiled_refusals": 744,
+    "new_closed_joint_history_external_transactions": 24,
+    "new_corrected_original_TSPACK_contexts": 8,
+    "new_corrected_original_TSPACK_primary_days": 8768,
+    "new_corrected_original_TSPACK_cold_windows": 32,
+    "new_implicit_tabular_contexts": 8,
+    "new_implicit_tabular_primary_days": 8768,
+    "new_implicit_tabular_exact_cold_windows": 32,
+    "new_implicit_RIA12_contexts": 16,
+    "new_implicit_RIA12_primary_days": 560,
+    "new_implicit_RIA12_exact_cold_windows": 48,
+    "new_implicit_RIA12_native_positives": 16,
+    "new_implicit_RIA12_compiled_native_refusals": 320,
+    "new_implicit_RIA12_transactions": 16,
+    "new_implicit_RIA12_NoHeat_contexts": 64,
+    "new_implicit_RIA12_NoHeat_primary_days": 2240,
+    "new_implicit_RIA12_NoHeat_exact_cold_windows": 192,
+    "new_implicit_RIA12_NoHeat_native_positives": 64,
+    "new_implicit_RIA12_NoHeat_compiled_native_refusals": 1280,
+    "new_implicit_RIA12_NoHeat_transactions": 64,
+    "new_implicit_RIA12_means_contexts": 240,
+    "new_implicit_RIA12_means_primary_days": 8400,
+    "new_implicit_RIA12_means_exact_cold_windows": 720,
+    "new_implicit_RIA12_means_native_positives": 240,
+    "new_implicit_RIA12_means_compiled_native_refusals": 4800,
+    "new_implicit_RIA12_means_transactions": 240,
+    "new_implicit_RIA12_means_native_samples": 2640,
+    "new_active_RIA12_contexts": 240,
+    "new_active_RIA12_primary_days": 8400,
+    "new_active_RIA12_exact_cold_windows": 720,
+    "new_active_RIA12_native_positives": 240,
+    "new_active_RIA12_compiled_native_refusals": 7008,
+    "new_active_RIA12_transactions": 240,
+    "new_active_RIA12_native_samples": 2640,
+    "new_active_ria_mean_representative_contexts": 96,
+    "requalified_existing_active_ria_mean6_contexts": 120
+  },
+  "physically_executed_current_contexts": 216,
+  "affected_existing_requalified_contexts": 120,
+  "actually_new_contexts": 96,
+  "physically_executed_primary_days": 7560,
+  "physically_executed_exact_cold_windows": 648,
+  "new_scope_primary_days": 3360,
+  "new_scope_exact_cold_windows": 288,
+  "new_scope_native_own_positives": 96,
+  "new_scope_compiled_native_refusals": 2832,
+  "new_scope_public_transactions": 96,
+  "unchanged_original_mean2_contexts_inherited_without_model_replay": 120,
+  "scope": "Thirty affected original mean6 cases and24 new representative mean1/3/4/5 cases per Windows/Ubuntu O0/O2; original35 dates, original NoHeat and numerical heat/Snow water/CDE processes and active RIA flags; exact cold/native/transaction checks.",
+  "reference_correction": "NOMACRO-RIA12-EXACT-ZERO-MEAN-LIMITS-01",
+  "positive_original_component_rows_per_platform_optimization": 48,
+  "original_controlled_zero_operator_refusals_per_platform_optimization": 5,
+  "corrected_finite_zero_mean_and_composite_head_derivatives_per_platform_optimization": 5,
+  "undefined_nonzero_bare_geometric_tangent_still_refused": true,
+  "positive_K_expressions_and_multiplication_order_unchanged": true,
+  "actual_K_or_pressure_state_or_inputs_normalized": false,
+  "family_specific_water_CDE_limits_unchanged": true,
+  "thermal_global_water_limit_not_invented": true,
+  "all_legacy_diagnostic_failure_and_PASS_roles_preserved": true,
+  "automatic_fallback": false,
+  "old_BUILD_or_scientific_identities_rebound": false,
+  "canonical_admission": true,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_counts": "UNKNOWN",
+  "global_gap_counts": "UNKNOWN",
+  "fixed_RC3_changed": false,
+  "macro_work_touched": false,
+  "admission_archive": {
+    "file": "HYDRAULIC24_ADMISSION_RAW_V1.zip",
+    "bytes": 8606453,
+    "sha256": "f8912637589c0f040074d48ac3674307d77f6a4f4e3ea0d5767d17ca32601ad2"
+  },
+  "next_functional_batch": "Reconcile original analytical temperature and temperature-dependent RIA composition against actual reader/dispatch/native/cache dependencies. Missing original coefficient/mean7/tillage inputs remain explicit data gaps; do not fabricate historical fixtures.",
+  "candidate_coadmission_previous_canonical_is_inherited_historical_metadata": true,
+  "historical_previous_canonical_field": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "actual_previous_canonical_verified_from_original_API_and_ordered_merge_parents": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+  "first_seal_attempt_metadata_assertion_failed_after_archive_validation_no_model_failure": true,
+  "sealed_archive_reused_without_byte_or_manifest_changes": true
+}

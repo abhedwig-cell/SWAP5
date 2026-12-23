@@ -1,0 +1,55 @@
+name: NOMACRO SCIENCE102 public energy acceptance and actual callback rollback
+on:
+  push:
+    branches: [codex/nomacro-science102-public-energy-acceptance]
+    paths: [tests/nomacro_science102/SELECT_NATIVE102.json]
+permissions:
+  contents: read
+concurrency:
+  group: science102-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-energy-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science102.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science101/PROSPECTIVE_PRESCRIBED_HEAT101_V1.json
+            /tests/nomacro_science102/
+            /tests/nomacro_energy08/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current host provider and public O0 O2 energy native and rollback gates
+        run: python -B -m tests.nomacro_science102.native102 --resume-original-ubuntu --output "${{ runner.temp }}/science102" --export "${{ runner.temp }}/science102-current"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE102-${{ matrix.os }}-O0-O2
+          path: ${{ runner.temp }}/science102-current
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

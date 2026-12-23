@@ -1,0 +1,71 @@
+name: Nonmacro Energy50 conservative persistent phase actual water full energy cold refusal
+on:
+  push:
+    branches: [codex/nomacro-energy50-persistent-phase]
+    paths: [tests/nomacro_energy50/SELECT_NATIVE50.json]
+permissions:
+  contents: read
+concurrency:
+  group: energy50-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy50/
+            /.github/workflows/nomacro-energy50.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact original products provider and actual source actors
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 53e0f6b2f871a3cdbf2961ebefab2ea743e64009 b0723e759cd7ce0b08be4061aa015a1caace2ab3 2213abea6633fb591f7e2745def1695195586879 87ae2ecb690497088b19fc9ff2b67ad4a9599ed4 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Affected current component owner actual water full origin and original native cold proof
+        shell: bash
+        run: python -B tests/nomacro_energy50/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy50"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY50-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy50/SOURCE.json
+            ${{ runner.temp }}/energy50/RESULT.json
+            ${{ runner.temp }}/energy50/retained/PRODUCT_CUSTODY.json
+            ${{ runner.temp }}/energy50/physics
+            ${{ runner.temp }}/energy50/component
+            ${{ runner.temp }}/energy50/COMPONENT_INDEPENDENT.json
+            ${{ runner.temp }}/energy50/owned
+            ${{ runner.temp }}/energy50/OWNED_INDEPENDENT.json
+            ${{ runner.temp }}/energy50/recovered-provider/REUSED.json
+            ${{ runner.temp }}/energy50/scenario
+            ${{ runner.temp }}/energy50/application-build
+            ${{ runner.temp }}/energy50/full
+            ${{ runner.temp }}/energy50/cold
+            ${{ runner.temp }}/energy50/FULL_INDEPENDENT.json
+            ${{ runner.temp }}/energy50/FULL_INDEPENDENT_PARENT_WITNESS.jsonl
+            ${{ runner.temp }}/energy50/FULL_COLD_REFUSAL.json
+          compression-level: 9
+          if-no-files-found: error

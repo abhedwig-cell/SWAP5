@@ -1,0 +1,80 @@
+name: Original active RIA constant and analytical temperature compositions Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-temperature-composition25, codex/nomacro-temperature-composition25-portable01]
+    paths: ['.github/workflows/nomacro-temperature-composition25-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nomacro-temperature-composition25-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/STATUS.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original GNU build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Capture actual source and restore exact accepted platform provider
+        run: |
+          proof="$RUNNER_TEMP/proof25"
+          mkdir -p "$proof"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection temperature_routes25_portable > "$proof/actual-test-selection.json"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-temperature-composition25-ubuntu.yml "$proof/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-temperature-composition25-ubuntu.yml > "$proof/actual-workflow-git-blob.txt"
+          gfortran --version > "$proof/actual-compiler.txt"
+          sha256sum "$(command -v gfortran)" > "$proof/actual-compiler-sha256.txt"
+          python3 -B tests/nomacro_drainage/ria12_temperature_routes_portable_bootstrap.py --optimization '${{ matrix.optimization }}' --admission-source 5a139aea8d4ec3ead69edf22b14dd936aa47fcff --output "$proof/original-reuse"
+      - name: Actual original and current analytical temperature component
+        run: |
+          proof="$RUNNER_TEMP/proof25"
+          opt='${{ matrix.optimization }}'
+          mkdir "$proof/compiled-component"
+          python3 -B tests/nomacro_drainage/ria12_temperature_routes_component.py --optimization "$opt" --reference-work "$RUNNER_TEMP/provider" --input "$RUNNER_TEMP/proof24/inputs/noheat-water-d1-b6-mean1-i1-h0-v1/swap.swp" --build-root "$proof/compiled-component" --output "$proof/component"
+      - name: Short original admitted-route native and physical preservation
+        run: |
+          proof="$RUNNER_TEMP/proof25"
+          opt='${{ matrix.optimization }}'
+          mkdir "$proof/compiled-parent"
+          python3 -B tests/nomacro_drainage/ria12_temperature_routes_parent_feedback.py --optimization "$opt" --reference-work "$RUNNER_TEMP/provider" --prior-batch "$RUNNER_TEMP/proof24/runtime/BATCH.json" --build-root "$proof/compiled-parent" --output "$proof/parent-native-preservation" --oracle "$RUNNER_TEMP/proof/reader"
+      - name: Forty actual new original35 temperature compositions
+        run: |
+          proof="$RUNNER_TEMP/proof25"
+          opt='${{ matrix.optimization }}'
+          mkdir "$proof/compiled-runtime"
+          python3 -B tests/nomacro_drainage/ria12_temperature_routes_inputs.py --output "$proof/inputs"
+          python3 -B tests/nomacro_drainage/ria12_temperature_routes_batch.py --optimization "$opt" --reference-work "$RUNNER_TEMP/provider" --input-root "$proof/inputs" --build-root "$proof/compiled-runtime" --output "$proof/runtime" --oracle "$RUNNER_TEMP/proof/reader"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: temperature-composition25-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/proof25
+          compression-level: 6
+          retention-days: 30

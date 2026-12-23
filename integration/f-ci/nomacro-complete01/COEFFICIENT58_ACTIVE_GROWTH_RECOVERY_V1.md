@@ -1,0 +1,5 @@
+# Actual original grass growth transition, calendar58
+
+Original source rule and unchanged weather explain absent growth at day35: SWTSUM1 requires200 positive-air-temperature degree-days, reached on day40 after172.9 on day35. The original controller failure remains a failed active-growth claim, with27 accepted new days retained. A separately selected continuation runs only36..45 from the real35 checkpoint, with unchanged source25d7e04b445b51d55cef83d3f208307432c5941d, input, BUILD and binaries. No compiler or primary replay1..35.
+
+New actual biomass changes on day41, reaching758.724105228459 kg/ha by45. Exact full-native/user-output cold windows enclose growth transition and uptake. Water daily3.437789e-12 cm, every-prefix1.41604725005e-11 cm over45 literal observations; original AGE scaled policy unchanged. Numerical soil temperature changes are observed; no full heat-energy/PDE equivalence, all-stress or internal donor-substep rollback claim. Native constituent readers are separately selected, with genuine method custody. Functional58 scope remains bounded; no canonical admission or global qualification claim. SWTILL1/SWBOTB9 excluded.

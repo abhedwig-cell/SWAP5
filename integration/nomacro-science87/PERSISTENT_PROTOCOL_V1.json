@@ -1,0 +1,36 @@
+{
+  "stage": "PROSPECTIVE_PERSISTENT_LOCAL_O0_O2_ROOT_POINT_PROTOCOL",
+  "source_factory": "Literal pilot87 physical constants and isolated read-only observer; last=3 and optional six same-actual-solve binding negatives only.",
+  "scenarios": [
+    "frozen",
+    "mixed"
+  ],
+  "dt_days": 0.001,
+  "hot_steps": [
+    1,
+    2,
+    3
+  ],
+  "cold_chain": [
+    {
+      "step": 2,
+      "from_frame": "hot/step2-before.bin"
+    },
+    {
+      "step": 3,
+      "from_frame": "cold2/step2-accepted.bin"
+    }
+  ],
+  "selected_model_processes_per_optimization": 6,
+  "selected_committed_intervals_per_optimization": 10,
+  "selected_native_cold_before_and_accepted_image_pairs_per_optimization": 8,
+  "original_pilot_O0_before_and_accepted_images_must_match": true,
+  "same_actual_solve_observer_binding_controls_per_hot_step2": 6,
+  "extra_solver_or_heat_calls_for_observer_controls": 0,
+  "O0_reuse_exact_retained_pilot_observer": true,
+  "O2_observer_requires_matching_compiler_flags_compile": true,
+  "old_energy_periods_to_repeat": 0,
+  "all_original_energy_and_mass_limits_unchanged": true,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

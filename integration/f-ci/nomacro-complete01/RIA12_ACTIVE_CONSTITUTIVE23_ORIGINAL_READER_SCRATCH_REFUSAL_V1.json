@@ -1,0 +1,22 @@
+{
+  "status": "TWO_ORIGINAL_READER_SCRATCH_COLLISIONS_BEFORE_ORIGINAL_READER_EXECUTION_OR_NATIVE_MUTANTS",
+  "original_roles_preserved": true,
+  "new_model_periods_required": false,
+  "app_source_changed": false,
+  "original_completed_periods": 2,
+  "exact_cold_windows": 6,
+  "records": [
+    {
+      "optimization": "O0",
+      "batch_sha256": "fe7f97a68a15ddf69e61f589bf86d50b38e993cff49d785e47623ffd89c78ece",
+      "stderr_sha256": "3d4bd9b032c999c1870581662fa94147d07e8ade1036d04c6f2f30bee0220d92",
+      "actual_original_runtime": "aee587dc0c7422af0658b02c532a3caef9f5e5ec"
+    },
+    {
+      "optimization": "O2",
+      "batch_sha256": "a0724b137215ce8a50c0ac9f23b897d2712f73d42c08db4e73d26781a2476152",
+      "stderr_sha256": "aed5f09262252f3c8193ff674c8f715be96e32269dad8d6ce45b2c31058e1788",
+      "actual_original_runtime": "aee587dc0c7422af0658b02c532a3caef9f5e5ec"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "baseline": "1e7dba5121f4b2b24d7e341402865d9930c9755c",
+  "scope": "Only new science57 physical module, its verification/contract/evidence metadata and native workflow, with three inverse-exact shared dispatch insertions. Every old implementation, scientific owner and admitted evidence entry literal. No prior closed source/science owner executed at new HEAD.",
+  "shared_inverse_insertions": {
+    ".github/workflows/fci-canonical.yml": [
+      "if [[ -f tests/nomacro_science57/verify.py ]]; then\n            mkdir -p \"$RUNNER_TEMP/modular-feedback\"\n            python3 -B tests/nomacro_science57/verify.py --output \"$RUNNER_TEMP/modular-feedback/nomacro-science57.json\"\n          el",
+      "            ${{ runner.temp }}/modular-feedback/nomacro-science57.json\n"
+    ],
+    "tests/nomacro_drainage/frost_publication_scope.py": [
+      "    if (Path(__file__).resolve().parents[2]/'tests/nomacro_science57/verify.py').exists():\n        import importlib.util\n        path=Path(__file__).resolve().parents[2]/'tests/nomacro_science57/verify.py'\n        spec=importlib.util.spec_from_file_location('science57_actual_current_scope',path)\n        owner=importlib.util.module_from_spec(spec);spec.loader.exec_module(owner)\n        return owner.publication_dependencies_unchanged()\n"
+    ],
+    ".github/workflows/joint-rc1-admission.yml": [
+      "if Path('tests/nomacro_science57/verify.py').is_file():\n              commands=[['tools/solute/test_release_source_identity.py'],['tests/nomacro_science57/test_current_scope.py'],['tests/release_consolidation01/mc_controls.py','--report',str(out/'MC_CONTROLS.json')],['tests/nomacro_science57/verify.py','--output',str(out/'RESULT.json')]]\n          el"
+    ]
+  },
+  "immutable_native_scientific_actor": "bc721bc4adc4bef70208f40f19e44bb08a5e9272",
+  "immutable_native_independent_reader": "2b2577aa217d6ccd42f2e25bc98bbe2e461d631f",
+  "native_mutable_metadata_exceptions": [
+    "integration/nomacro-science57/STATUS.json",
+    "integration/nomacro-science57/RECOVERY.json"
+  ],
+  "metadata_exception_reason": "All original snapshot bytes still compared with actual SCI; two evolving status/navigation records do not define compiled arithmetic, forcing, interfaces, tolerance or evidence acceptance.",
+  "architecture_invariants": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "original_B1_default_change_selected": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

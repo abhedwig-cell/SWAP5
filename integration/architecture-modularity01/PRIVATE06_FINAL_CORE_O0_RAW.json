@@ -1,0 +1,18 @@
+{
+  "archive": "PRIVATE06_FINAL_CORE_O0_RAW.zip",
+  "sha256": "e78a24d4820470cd1e836dd4be2e74da1ab68b5da4dd6cb71fd3e628e88108b5",
+  "bytes": 22122677,
+  "all_member_CRC_and_SHA256_readbacks": true,
+  "central_base": {
+    "retained_ref": "bc9d3442b8ef2aacca8dffcc38d487bbbe75e20c",
+    "receipt": "integration/architecture-modularity01/GENERIC_RECEIPT_EXTENDED_O0_RAW.json",
+    "receipt_sha256": "06103b7676cf863981290669a8282736a9bdea7915e4084cf13a906e3b80cb66",
+    "archive": "integration/architecture-modularity01/GENERIC_RECEIPT_EXTENDED_O0_RAW.zip",
+    "sha256": "938171e995c48022221fc28003a3ed256a1deb9c565130b5f940a83a2e3eb846",
+    "nested_base_recovery": "Follow the retained receipt central_base chain; every actual baseline source/object was hash checked before linking these new actors."
+  },
+  "actual_body_recompiles": 2,
+  "unchanged_compiles_avoided": 185,
+  "actual_result": "ALL_PASS; nine drivers plus real legacy refusal/retry and native cold/refusals",
+  "no_new_fullperiod_or_full187_compile_claim": true
+}

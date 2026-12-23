@@ -1,0 +1,63 @@
+name: NOMACRO SCIENCE76 frozen temporal energy
+on:
+  push:
+    branches: [codex/nomacro-science76-temporal-frozen-energy]
+    paths: [tests/nomacro_science76/SELECT_NATIVE76.json]
+permissions:
+  contents: read
+concurrency:
+  group: science76-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  frozen-temporal-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science76.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science76/
+            /integration/nomacro-science76/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted baseline and original native75 compiler custody
+        run: git fetch --no-tags --filter=blob:none origin 0ccff7047ca3b18ddb2175db93c94b21e1fa036a 7c49fad64bc4fd12e902ced263f71179b1aa2b20
+      - name: New short refinements and active incoming gas with retained coarse75
+        run: |
+          python -c "from pathlib import Path; Path(r'${{ runner.temp }}/science76').mkdir()"
+          python -B -m tests.nomacro_science76.build76 --optimization ${{ matrix.opt }} --native-original-cache --output "${{ runner.temp }}/science76/short"
+      - name: Independent short full balances and preserved unresolved ice diagnostic
+        run: python -B -m tests.nomacro_science76.read76 --directory "${{ runner.temp }}/science76/short" --output "${{ runner.temp }}/science76/short/PRODUCER_INDEPENDENT_READ76.json"
+      - name: Longer physical duration with identical material rates and criteria
+        run: python -B -m tests.nomacro_science76.build76 --optimization ${{ matrix.opt }} --native-original-cache --long-duration --output "${{ runner.temp }}/science76/long"
+      - name: Independent complete balances and resolved endpoint temporal trend
+        run: python -B -m tests.nomacro_science76.read76 --directory "${{ runner.temp }}/science76/long" --output "${{ runner.temp }}/science76/long/PRODUCER_INDEPENDENT_READ76.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE76-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science76
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

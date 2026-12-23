@@ -1,0 +1,58 @@
+{
+  "parent": "713c17771070fbfe753d1f683942e3f79a8207d6",
+  "original_path": "tests/nomacro_science81/read_coupled81.py",
+  "original_sha256": "62b89c333f9b3aac4c5efc196639f76897fc0f453e054d73e72acb2c69365c03",
+  "original_100_digit_physical_function_literal": true,
+  "new_native_frame_magic": "5335465347323837",
+  "body_replacements": [
+    {
+      "old": "for scenario in ['frozen','mixed']:",
+      "new": "for scenario in ['frozen']:",
+      "count": 1
+    },
+    {
+      "old": "assert set(hot)=={1,2,3}",
+      "new": "assert set(hot)=={1}",
+      "count": 1
+    },
+    {
+      "old": "[('hot',[1,2,3]),('cold2',[2])]",
+      "new": "[('hot',[1])]",
+      "count": 1
+    },
+    {
+      "old": "    local=qrow('LOCAL_WATER',2)",
+      "new": "    roots=row('NATIVE_ROOT_PROVIDER_RATE',2);root_mass=row('ACTUAL_ROOT_SINK_MASS',2)\n    assert roots==row('ROOT_REQUEST_RATE',2)==list(map(F,[.001,.002])) and all(v>0 for v in root_mass)\n    assert r['ACTUAL_CLOSED81_85_COMBINED_REFUSALS']==['6601','6601']\n    for j in range(2):limit('actual_root_provider_mass_receipt',root_mass[j]-10*native_dt*roots[j],ML/16)\n    local=qrow('LOCAL_WATER',2)",
+      "count": 1
+    },
+    {
+      "old": "res=100*(wt1[j]-th0[j])-face[j]+face[j+1]",
+      "new": "res=100*(wt1[j]-th0[j])-face[j]+face[j+1]+root_mass[j]",
+      "count": 1
+    },
+    {
+      "old": "face[j]-face[j+1],origin_water[j]",
+      "new": "face[j]-face[j+1]-root_mass[j],origin_water[j]",
+      "count": 1
+    },
+    {
+      "old": "assert sin[a]==sin[a+1]==sout[a]==sout[a+1]==0 and st[a+2]==F(-.02)",
+      "new": "assert sin[a]==sin[a+1]==sout[a+1]==0 and st[a+2]==F(-.02)\n     limit('actual_root_liquid_caloric_port',sout[a]-root_mass[j],ML/16)",
+      "count": 1
+    },
+    {
+      "old": "assert increments[1]==rain-pond_evap-runoff",
+      "new": "assert increments[1]==rain-pond_evap-runoff-sum(root_mass)",
+      "count": 1
+    },
+    {
+      "old": "actual_interior_liquid_face_kg_m2=float(face[1])",
+      "new": "actual_root_sink_kg_m2=list(map(float,root_mass)),actual_root_rates_cm_day=list(map(float,roots)),outgoing_root_liquid_enthalpy_J_m2=[float(root_mass[j]*h(0,t1[j])) for j in range(2)],old81_and85_same_actual_combined_request_refused=True,actual_interior_liquid_face_kg_m2=float(face[1])",
+      "count": 1
+    }
+  ],
+  "new_sha256": "d552ff25d57e4bca5987dc6b226e662b4bf3dbd9eb77306f5083084a962c0455",
+  "new_header_role": "Exact41 source/39 qualified85 objects, modules, executable and original events; pilot1interval only, no old closed owner executed.",
+  "new_tail_role": "No persistent/cold/Newton/heat/gas/native promotion from one-interval pilot.",
+  "all_original_energy_and_mass_limits_unchanged": true
+}

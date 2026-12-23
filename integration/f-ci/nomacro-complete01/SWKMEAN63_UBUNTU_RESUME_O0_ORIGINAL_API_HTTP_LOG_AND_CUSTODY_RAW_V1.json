@@ -1,0 +1,45 @@
+{
+  "archive": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+  "bytes": 155292,
+  "sha256": "212c8ec91b0b63531b5cf72a8cb0af6d44ae336fda786563fee9f4cb0c2b1863",
+  "parts": [
+    {
+      "file": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+      "bytes": 155292,
+      "sha256": "212c8ec91b0b63531b5cf72a8cb0af6d44ae336fda786563fee9f4cb0c2b1863"
+    }
+  ],
+  "members": {
+    "SWKMEAN63_UBUNTU_RESUME_O0_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 756,
+      "sha256": "b5fe789d0bff48a24706b4607c715419f590901d1c167b95d2177d1b5a341c9c"
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O0_JOB_145627031903_ORIGINAL_API_V1.json": {
+      "bytes": 2206,
+      "sha256": "416c5070c86467f6cdd26d7545f5b4ba0fa4f21e6169b7f01cf6d9eddc7df884"
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O0_JOB_145627031903_ORIGINAL_HTTP_V1.log": {
+      "bytes": 620870,
+      "sha256": "010f5f140360a59f595b743d28dcbb9bab35ebe1993c9794b25e07cdca59fc14"
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_HTTP_CUSTODY_V1.json": {
+      "bytes": 697415,
+      "sha256": "62c4fbffb278a555e7c68851c0e1214518c77fe95d8e9fdb55baf57f0697273b"
+    },
+    "actual-controllers/mean7-crop63-original-ubuntu-resumed-custody-v1.py": {
+      "bytes": 4754,
+      "sha256": "8910906522c066636fe5fab81f10355283f2143cd951dd58a2bda0eac4f4ac13"
+    },
+    "actual-controllers/mean7-crop63-retain-resumed-ubuntu-v1.py": {
+      "bytes": 4391,
+      "sha256": "8f53c592e69aff39afb903d0686376b1ca5449e9ba2392dd2da786d2cd3d39fb"
+    }
+  },
+  "roles": {
+    "actual_source": "954b90cac05e0e6b9e7a5035034553fe8df3dddc",
+    "original_run": 47504955596,
+    "original_HTTP_bytes_not_normalized": true,
+    "original_artifact_separately_retained": true
+  },
+  "canonical_admission": false
+}

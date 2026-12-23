@@ -1,0 +1,53 @@
+name: NOMACRO SCIENCE108 public finite-canopy private rollback
+on:
+  push:
+    branches: [codex/nomacro-science108-public-canopy-private]
+    paths: [tests/nomacro_science108/SELECT_NATIVE108.json]
+permissions:
+  contents: read
+concurrency:
+  group: science108-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-finite-canopy-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science108.yml
+            /.github/workflows/fci-canonical.yml
+            /integration/nomacro-science108/CONTRACT.md
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current paired public full cold energy and34-node private rollback O0 O2
+        run: python -B -m tests.nomacro_science108.native108 --output "${{ runner.temp }}/science108"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE108-${{ matrix.os }}-O0-O2
+          path: ${{ runner.temp }}/science108
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,41 @@
+{
+  "head": "8ea879ac00336aa86c0a974bfa110f652af7e56d",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-private-owner06",
+  "runs": [
+    {
+      "id": 49568247939,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49568247939",
+      "jobs": [
+        {
+          "id": 152626348077,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T14:53:54Z",
+          "completed_at": "2026-12-15T14:55:23Z"
+        },
+        {
+          "id": 152626348772,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T14:54:04Z",
+          "completed_at": "2026-12-15T14:55:15Z"
+        }
+      ],
+      "original_logs_sha256": "2d327b74f325976e59d88218ef6fdc1ccf5a7fbd7e60be0c11f3a439b2d376f6"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI06_RC1_RECOVERY_QUALIFIED_LOGS.zip",
+    "bytes": 42209,
+    "sha256": "cafb9339706c60e815559e71bfc8ee5768b59cac6b8cc1a6a03c2a67436c3516"
+  }
+}

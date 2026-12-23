@@ -1,0 +1,248 @@
+"""Literal canonical inheritance and finite pinned ARCH15 source exceptions.
+
+The entrypoint is the explicitly reviewed trust boundary. Its exception owner is
+independently authenticated before code execution; historical inverse facts are
+retained in Git, not re-executed or presented as current inverse operations.
+"""
+import argparse
+from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import types
+
+R = Path(__file__).resolve().parents[2]
+# Live compatibility constants used by the existing FSI35 successor.
+BASE = 'd56aaaaf513f9dc060477ff4697043370e2e30f0'
+IMPLEMENTATION = '0155d659b9afc81500f3dfbd2bafbe328cf33843'
+INTERFACE_IMPLEMENTATION = '4cc17af3a53d37d15c0a2fcec6f12b632b085fba'
+PREFIX = 'integration/architecture-modularity01/'
+SHARED_INTERFACE_PATHS = {
+    'src/legacy/b1_10_port/headcalc.f90',
+    'src/adapter/mod_reference_richards_legacy_binding.f90',
+    'src/adapter/mod_b110_production_soil_water_task2.f90',
+    'src/solver/mod_soil_water_solver_contract.f90',
+    'src/solver/mod_reference_richards_workspace.f90',
+}
+PRODUCTION = SHARED_INTERFACE_PATHS | {'src/runtime/mod_fmr_serialized_reference_backend.f90'}
+OWNER = PREFIX + 'closure_scope15.py'
+CONTROL_TEST = PREFIX + 'test_literal_scope15.py'
+OWNER_COMMIT = '2d00b6083b35526c200c933b5164c7ec6b510a98'
+OWNER_ENTRY = '100644 blob 63f73d165c04854d5c79c310ba235d8402278a73'
+CONTROL_TEST_ENTRY = '100644 blob c4db9ee3f08dc5818f5ad49bf744d1fe88922dc4'
+OWNER_SHA256 = 'fdadf806eeb46b3529d95c889e1ed379493f92fa653b4006ad9d6a585795b4cd'
+
+
+def git(*args):
+    # Only immutable full-SHA tree/blob reads are reusable in this process.
+    # HEAD, status, replace refs and every other live query remain fresh.
+    if (args[0] == 'show' and re.fullmatch(r'[0-9a-f]{40}:.+', args[1])) or (
+            args[:3] == ('ls-tree', '-r', '-z') and re.fullmatch(r'[0-9a-f]{40}', args[3])):
+        return immutable_read(*args)
+    return subprocess.check_output(['git', *args], cwd=R)
+
+@lru_cache(maxsize=256)
+def immutable_read(*args):
+    return subprocess.check_output(['git', *args], cwd=R)
+
+@lru_cache(maxsize=32)
+def require_commit(ref):
+    # Dispatch checkouts can be shallower than the architecture ancestry.
+    # Resolve only the exact pinned commit, never a moving branch/tag or a
+    # shortened object name whose meaning depends on local object inventory.
+    assert re.fullmatch(r'[0-9a-f]{40}', ref), ('Unresolved source authority', ref)
+    present = subprocess.run(['git','cat-file','-e',ref+'^{commit}'],cwd=R,
+                             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    if present.returncode:
+        subprocess.run(['git','fetch','--filter=blob:none','--depth=1','origin',ref],cwd=R,check=True)
+
+def tree(ref):
+    require_commit(ref)
+    # New mutable mapping on every call: negative controls never mutate a
+    # cached reference tree or one another's candidate mapping.
+    return {path.decode(): entry.decode() for row in git('ls-tree', '-r', '-z', ref).split(b'\0')
+            if row for entry, path in [row.split(b'\t', 1)]}
+
+def entry(body):
+    return '100644 blob ' + hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
+
+def qualified_ref(path):
+    return INTERFACE_IMPLEMENTATION if path in SHARED_INTERFACE_PATHS else IMPLEMENTATION
+
+def headcalc_arguments(body):
+    match = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\((.*?)\)', body, re.S)
+    assert match, 'Missing HeadCalc interface header'
+    return [word.strip().lower() for word in match[1].replace(b'&', b'').replace(b'\n', b'').split(b',')]
+
+def headcalc_characteristics(body):
+    start = re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', body)
+    assert start
+    end = re.search(rb'(?mi)^\s*end\s+subroutine\s+headcalc', body[start.end():])
+    assert end
+    body = body[start.start():start.end() + end.start()]
+    names = headcalc_arguments(body)
+    result = {}
+    for match in re.finditer(rb'(?mi)^[ \t]*(type\([^\n]+?\)|real\(\d+\))([^\n]*?)::([^\n!]+)', body):
+        dtype, attributes, declared = match.groups()
+        for word in declared.split(b','):
+            name = word.strip().lower()
+            if name not in names:
+                continue
+            item = (re.sub(rb'\s+', b'', dtype).lower(),
+                    tuple(sorted(re.sub(rb'\s+', b'', attributes).lower().strip(b',').split(b','))))
+            assert name not in result, ('Ambiguous HeadCalc dummy declaration', name)
+            result[name] = item
+    assert set(result) == set(names), 'Unparsed/missing HeadCalc dummy characteristic'
+    return result
+
+def load_exception_owner(read):
+    require_commit(OWNER_COMMIT)
+    body = git('show', OWNER_COMMIT + ':' + OWNER)
+    assert hashlib.sha256(body).hexdigest() == OWNER_SHA256, 'Changed pinned exception owner bytes'
+    assert entry(body) == OWNER_ENTRY, 'Changed pinned exception owner object'
+    assert entry(read(OWNER)) == OWNER_ENTRY, 'Unreviewed current exception owner'
+    owner = types.ModuleType('independently_pinned_arch15_exception_owner')
+    owner.__file__ = str(R / OWNER)
+    exec(compile(body, owner.__file__, 'exec'), owner.__dict__)
+    return owner
+
+
+def validate(now, read):
+    owner = load_exception_owner(read)
+    proof = owner.validate(now, read, tree, entry, git,
+                           {OWNER: OWNER_ENTRY, CONTROL_TEST: CONTROL_TEST_ENTRY})
+    actual_path = 'src/legacy/b1_10_port/headcalc.f90'
+    bound_path = 'src/adapter/mod_reference_richards_legacy_binding.f90'
+    task_path = 'src/adapter/mod_b110_production_soil_water_task2.f90'
+    actual, bound, task2 = (read(p) for p in (actual_path, bound_path, task_path))
+    for path, body in ((actual_path, actual), (bound_path, bound), (task_path, task2)):
+        assert entry(body) == now[path], ('HeadCalc ABI reader/tree mismatch', path)
+    assert headcalc_arguments(actual) == headcalc_arguments(bound), 'HeadCalc external ABI drift'
+    assert headcalc_characteristics(actual) == headcalc_characteristics(bound), 'HeadCalc dummy characteristic drift'
+    assert not re.search(rb'(?mi)^\s*subroutine\s+headcalc\s*\(', task2), 'Duplicate HeadCalc interface'
+    assert b'reference_richards_legacy_workspace_t, headcalc' in task2
+    status = json.loads(read(PREFIX + 'STATUS.json'))
+    assert status['no_new_release_or_tag'] is True and status['canonical_base'] == BASE
+    assert status['canonical_successors_reconciled'] == 128
+    return {
+        'status': 'LITERAL_CANONICAL_INHERITANCE_AND_EXACT_ARCH15_SOURCE_BOUND',
+        'proof_method': 'literal_canonical_tree_plus_exact15_postimage',
+        'baseline': proof['canonical_baseline'], 'baseline_tree': proof['canonical_tree'],
+        'canonical_baseline_entries_literal': proof['canonical_entries'],
+        'historical_inverse_reexecuted': False,
+        'inherited_baseline_acceptance': {
+            'receipt': proof['baseline_acceptance_receipt'],
+            'candidate': proof['accepted_candidate'],
+            'candidate_ci_successes': proof['accepted_candidate_ci_successes'],
+            'candidate_and_merge_tree_equal': True,
+            'direct_canonical_merge_execution_claim': False},
+        'qualified_implementation': IMPLEMENTATION,
+        'shared_interface_implementation': INTERFACE_IMPLEMENTATION,
+        'production_changes': sorted(PRODUCTION),
+        'shared_complete_HeadCalc_ABI': True,
+        'all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal': True,
+        'immutable_RC1_distribution_and_original_failure_roles_literal': True,
+        'old_closed_owner_executed_or_HEAD_projected': False,
+        'public_original_donor_unified_solver_claim': False,
+        'new_generic_receipt_full_default_application_qualification_claim': False,
+        'all_original_private_SAVE_heap_claim': False,
+        'full_functional_or_second_field_promotion': False,
+        'compiler_calls_by_source_guard': 0, 'model_calls_by_source_guard': 0,
+        'canonical_admission_granted_by_this_source_guard': False,
+        'closure15_exact_postimage': proof['exact_postimage'],
+        'closure15_changed_source': proof['changed_source'],
+        'closure15_new_paths': proof['new_paths'],
+        'closure15_qualification_recipes_pinned': proof['qualification_recipes_pinned'],
+        'independent_exception_owner_commit': OWNER_COMMIT,
+        'independent_exception_owner_entry': OWNER_ENTRY,
+        'trusted_reviewed_entrypoint': proof['trusted_entrypoint']}
+
+
+def check():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    now = tree(head)
+    return {**validate(now, lambda p: git('show', head + ':' + p)),
+            'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+DEPENDENCY16='4bbb3962eca3918bc0ace509a92831c52436ee42'
+FROZEN15_SHA256='2aa2b42cc7cb33ea9777c9284f82c2120c769d862ddab893611b0d7e162121d4'
+OWNER16=PREFIX+'closure_scope16.py'
+TEST16=PREFIX+'test_literal_scope16.py'
+# Root pins these independently after committing the reviewed owner and tests.
+OWNER16_COMMIT='2a33e4cd1a9f3fa15d91b2e27a534e55eee5b528'
+OWNER16_ENTRY='100644 blob 8c7b4805ada0e72244eba1bf086dd81fdb332e89'
+OWNER16_SHA256='14ba5407dc960ecd0f091500c211ab079b62e909e7c207c621163973a4490cc1'
+TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
+
+@lru_cache(maxsize=1)
+def load_frozen15():
+    require_commit(DEPENDENCY16)
+    body=git('show',DEPENDENCY16+':'+PREFIX+'verify_scope.py')
+    assert hashlib.sha256(body).hexdigest()==FROZEN15_SHA256,'Changed frozen15 guard'
+    module=types.ModuleType('actual_frozen15_guard')
+    module.__file__=str(R/PREFIX/'verify_scope.py')
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def load_exception_owner16(read):
+    assert re.fullmatch(r'[0-9a-f]{40}',OWNER16_COMMIT),'Unpinned16 owner'
+    require_commit(OWNER16_COMMIT)
+    body=git('show',OWNER16_COMMIT+':'+OWNER16)
+    assert hashlib.sha256(body).hexdigest()==OWNER16_SHA256,'Changed pinned16 owner bytes'
+    assert entry(body)==OWNER16_ENTRY,'Changed pinned16 owner object'
+    assert entry(read(OWNER16))==OWNER16_ENTRY,'Unreviewed current16 owner'
+    module=types.ModuleType('independently_pinned16_owner')
+    module.__file__=str(R/OWNER16)
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def validate16(now,read):
+    owner=load_exception_owner16(read)
+    legacy=load_frozen15()
+    old_owner=legacy.load_exception_owner(lambda p:git('show',DEPENDENCY16+':'+p))
+    operational=old_owner.MODIFIED|old_owner.NEW|old_owner.QUALIFICATION|{
+        legacy.OWNER,legacy.CONTROL_TEST,PREFIX+'STATUS.json',
+        'src/legacy/b1_10_port/headcalc.f90',
+        'src/adapter/mod_reference_richards_legacy_binding.f90',
+        'src/adapter/mod_b110_production_soil_water_task2.f90'}
+    return owner.validate(now,read,tree,entry,git,
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
+
+# Explicit historical API. Its check reads the real current HEAD, so calling it
+# on a16 tree correctly refuses; actual immutable15 controls use its validate.
+validate15=validate
+def check15():
+    return load_frozen15().check()
+
+def check16():
+    assert not git('status','--porcelain'),'Dirty source checkout'
+    assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
+    head=git('rev-parse','HEAD').decode().strip()
+    proof=validate16(tree(head),lambda p:git('show',head+':'+p))
+    return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
+
+# Current live entrypoint; validate/check15 remain available for explicit actual
+# immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
+check=check16
+validate=validate16
+
+def publication_dependencies_preserved():
+    check()
+    return True
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    result = check()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(result['status'])
+
+
+if __name__ == '__main__':
+    main()

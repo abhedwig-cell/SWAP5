@@ -1,0 +1,41 @@
+{
+  "head": "1a94ddcd717dc0897b22ee0ebe3581fecfa55955",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-public-boundaries07",
+  "runs": [
+    {
+      "id": 49579597574,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49579597574",
+      "jobs": [
+        {
+          "id": 152667032837,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T15:43:16Z",
+          "completed_at": "2026-12-15T15:44:28Z"
+        },
+        {
+          "id": 152667033130,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T15:43:16Z",
+          "completed_at": "2026-12-15T15:44:26Z"
+        }
+      ],
+      "original_logs_sha256": "15b4ab92bbc8865e17cc881822d96b610ffcbd34f76403a48534bd04d3c57e8e"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI07_RC1_QUALIFIED_LOGS.zip",
+    "bytes": 41885,
+    "sha256": "8e726c2037796e827693701d88e92da86fbab2e19d68f8514a2885e6bf4ab3bd"
+  }
+}

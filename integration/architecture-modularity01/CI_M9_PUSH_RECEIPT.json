@@ -1,0 +1,227 @@
+{
+  "head": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "event": "push",
+  "branch": "integration/f-ci-canonical",
+  "runs": [
+    {
+      "id": 49786572923,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49786572923",
+      "jobs": [
+        {
+          "id": 153383059038,
+          "name": "fsi35-permanent-preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T11:31:41Z",
+          "completed_at": "2026-12-16T11:32:32Z"
+        },
+        {
+          "id": 153383062048,
+          "name": "fci58p-postimage-reconciliation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:31:39Z",
+          "completed_at": "2026-12-16T11:31:39Z"
+        }
+      ],
+      "original_logs_sha256": "0089a4964c0099a913ef3f665558446a7e3b21cdc735a29fce0f6f46e7ea86b7"
+    },
+    {
+      "id": 49786572861,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49786572861",
+      "jobs": [
+        {
+          "id": 153383059167,
+          "name": "closeout",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T11:31:41Z",
+          "completed_at": "2026-12-16T11:32:56Z"
+        }
+      ],
+      "original_logs_sha256": "6c00cf9d4dd892efa0f95ceaea6655a21f939bd5b568e5d081f1ecc2b22d1efe"
+    },
+    {
+      "id": 49786572806,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49786572806",
+      "jobs": [
+        {
+          "id": 153383063801,
+          "name": "preserve-qualified-wof43a",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T11:31:42Z",
+          "completed_at": "2026-12-16T11:32:54Z"
+        }
+      ],
+      "original_logs_sha256": "afd6725c5794bb1a63db1e404502eb583f965c5a0d76903f87db5a400a3d1567"
+    },
+    {
+      "id": 49786572802,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49786572802",
+      "jobs": [
+        {
+          "id": 153383059807,
+          "name": "selection-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T11:31:41Z",
+          "completed_at": "2026-12-16T11:32:23Z"
+        },
+        {
+          "id": 153383514068,
+          "name": "modular-feedback",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T11:34:57Z",
+          "completed_at": "2026-12-16T11:35:59Z"
+        },
+        {
+          "id": 153383516799,
+          "name": "frozen-fci27-reference-et-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517221,
+          "name": "frozen-fci24-reference-et-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517310,
+          "name": "frozen-fci19-source-lineage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517412,
+          "name": "frozen-fci19-candidate-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517531,
+          "name": "frozen-fci39-surface-evaporation-capacity-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517697,
+          "name": "frozen-fci37-parallel-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383517909,
+          "name": "frozen-fci34-root-attribution-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518111,
+          "name": "frozen-fci40-effective-forcing-executor-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518177,
+          "name": "frozen-fci30-restricted-parallel-v1-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518312,
+          "name": "frozen-fci28-restart-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518448,
+          "name": "historical-fci03-through-fci18",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518457,
+          "name": "frozen-fci36-divdra-active-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518531,
+          "name": "frozen-fci31-reference-et-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383518583,
+          "name": "frozen-fci29-ptra-ownership-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        },
+        {
+          "id": 153383520905,
+          "name": "current-restricted-canonical-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T11:32:24Z",
+          "completed_at": "2026-12-16T11:32:24Z"
+        }
+      ],
+      "original_logs_sha256": "591cc0bab898e4712792179e0404261dedfdffae8362c113c46c8a775dadb9a4"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI_M9_PUSH_LOGS.zip",
+    "bytes": 955306,
+    "sha256": "f01cb2b21e7a76f0e44f9e42e9365ea5664a340f39ddc999a49a910b64acc92b"
+  },
+  "artifacts_api_response": {
+    "total_count": 0,
+    "artifacts": []
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE69",
+  "baseline": "6d1a6327af3a0cd1ecd2f6ab9989e13990345f1a",
+  "implemented": true,
+  "persisted": true,
+  "tested": true,
+  "qualified": true,
+  "canonical_admitted": true,
+  "root_task_active": true,
+  "next_safe_step": "Implement and qualify coherent explicit distributed water/heat ports using actual native irrigation/drainage/root observations and existing surface evaporation laws. Keep F-SI10 root argument zero and use separate admitted F-SI11 root provider. Preserve old zero-source and signed-bottom paths, unchanged evidence, original physical budgets and SWTILL1/SWBOTB9 exclusion. Continue root autonomously.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "status": "SEALED_HISTORICAL_CANDIDATE_ACTUAL_CODE_M_ADMITTED_BOUNDED_LOWER_ENERGY",
+  "local_O0_O2_qualified": true,
+  "native_four_qualified": true,
+  "local_custody": {
+    "data": "40d19efc9ede0d23108e6c7fe70444c57f059b77",
+    "ref": "refs/heads/codex/nomacro-science69-local-energy-data",
+    "path": "integration/nomacro-science69/RAW/SCIENCE69_LOCAL_LOWER_BOUNDARY_ENERGY_V1.zip",
+    "bytes": 4625167,
+    "sha256": "24acaac1c2fb35b3b2994929edd7dd4c0f685b87619ee721652b82cb75e55aab",
+    "logical_files": 3040,
+    "unique_bodies": 562,
+    "all_actual_Git_and_member_bytes_read_back": true,
+    "local_O0_O2_qualified": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "local_model_producers": [
+    "b47c859ebeca4a5e0309f24d9801c5cc7e445a7d",
+    "42e86bdd0fa66537e8cac40ee41baa1810abd3bd"
+  ],
+  "qualification_scope": "Explicit selected N1/N2 warm signed lower water and heat ports, whole selected warm column plus local residuals and full own rollback/cold only; no whole-SWAP/historical promotion.",
+  "original_B1_heat_defect_established": false,
+  "current_composed_owner_tests_passed": true,
+  "current_composed_owner_checks_actual_source": "057074d3a0252005761e80acd2d2c5debf8787e3",
+  "actual_code_M": "b4ee348f4341231591acd617d60ec321ed6a5610",
+  "actual_code_PR": 2018,
+  "actual_code_admission_custody": {
+    "data": "951bea3dd45676bf3a950d8d60466e3fdc5ed70f",
+    "ref": "refs/heads/codex/nomacro-science69-code-admission-data",
+    "path": "integration/nomacro-science69/AUDIT/SCIENCE69_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 1154421,
+    "sha256": "7e590ad5e4c9d5f27f0e7f863c12bd79194226380bace5eed5950dea270d7df0",
+    "logical_files": 186,
+    "unique_bodies": 158,
+    "all_actual_Git_and_member_bytes_read_back": true,
+    "actual_code_M": "b4ee348f4341231591acd617d60ec321ed6a5610",
+    "selected_PR_terminal_success": 11,
+    "selected_M_terminal_success": 4,
+    "whole_SWAP_energy_qualified": false
+  },
+  "universal_private_rollback_qualified": false,
+  "separate_judgements": {
+    "local_residues": "QUALIFIED_NATIVE_FOUR_BOUNDED_N1_N2_ACTUAL_WATER_AND_THERMAL_CELL_LEDGERS",
+    "full_energy": "QUALIFIED_SELECTED_WARM_SURFACE_SOIL_RAIN_GAS_AND_SIGNED_BOTTOM_WATER_HEAT_WHOLE_SWAP_NOT_QUALIFIED",
+    "internal_rollback": "QUALIFIED_OWN_FULL_WATER_THERMAL_NATIVE_REFUSED_STALE_AND_COLD_ONLY"
+  },
+  "canonical_admission_receipt": "CANONICAL_ADMISSION_RECEIPT.json",
+  "CI_custody": "CI_CUSTODY.json"
+}

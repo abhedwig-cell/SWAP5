@@ -1,0 +1,10 @@
+{
+  "role": "CALLER_EXPECTATION_ASSERTION_REFUSAL_NOT_PHYSICAL_OR_ROLLBACK_FAILURE",
+  "actual_source": "ede1bb0073f302530e1e1984fa2132b8bbabbd04",
+  "output": "science54-micro-oxygen-retry-O0-v1",
+  "error": "ERROR STOP544",
+  "reason": "Original TimeControl5 uses the literal Hupsel FACT_DT_FLDECT=3, not assumed2. Assertion544 expecting .005 rejected after real refusal/revalidation, before either successful retry solve. Correct only assertion to .01/3; do not modify original timecontrol factor, tolerances or physical inputs.",
+  "actual_selected_Newton_calls": 1,
+  "accepted_model_intervals": 0,
+  "new_compile_link_commands": 2
+}

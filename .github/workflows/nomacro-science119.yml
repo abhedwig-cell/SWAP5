@@ -1,0 +1,58 @@
+name: NOMACRO SCIENCE119 coupled soil skin tissue full sensible balance
+on:
+  push:
+    branches: [codex/nomacro-science119-coupled-tissue-energy]
+    paths: [tests/nomacro_science119/SELECT_NATIVE119.json]
+permissions:
+  contents: read
+concurrency:
+  group: science119-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  coupled-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science119.yml
+            /integration/nomacro-science119/*.md
+            /integration/nomacro-science119/*.json
+            /integration/nomacro-science118/*.json
+            /integration/nomacro-science117/*.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual coupled cell skin tissue full balance and late refusal O0 O2
+        run: python -B -m tests.nomacro_science119.native119 --output "${{ runner.temp }}/science119"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE119-${{ matrix.os }}-coupled-energy-O0-O2
+          path: |
+            ${{ runner.temp }}/science119
+            !${{ runner.temp }}/science119/work/science119-retained-soil-tissue-inputs-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

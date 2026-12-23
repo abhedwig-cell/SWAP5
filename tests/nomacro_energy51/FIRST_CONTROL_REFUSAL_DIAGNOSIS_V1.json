@@ -1,0 +1,17 @@
+{
+  "role": "NEW_MANUFACTURED_DRIVER_INPUT_ERROR_CORRECTLY_REFUSED_BY_COMPONENT",
+  "actual_diagnostic_build_and_execution_source": "cc3f5949506c5642e2b85f6f22de37330b100aeb",
+  "actual_proposal_status": 0,
+  "actual_complete_status": 5104,
+  "actual_soil_parent_calls": 0,
+  "actual_request_water_cp": 0.001212,
+  "actual_request_gas_cp": 4.18,
+  "prospective_water_cp": 4.18,
+  "prospective_gas_cp": 0.001212,
+  "cause": "Positional heat-capacity arguments were inverted in the new manufactured driver. The E51 reference-capacity receiver guard refused before a soil call.",
+  "correction": "Use explicit argument names in the new driver. Keep the numerical component, original B1, retained E08/E33 objects, prospective physical parameters and gates literal.",
+  "first_execution_roles_unchanged": true,
+  "original_B1_defect": false,
+  "qualified_from_failed_executions": false,
+  "excluded_pair_actual_selections": 0
+}

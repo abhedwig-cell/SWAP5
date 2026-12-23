@@ -1,0 +1,43 @@
+{
+  "role": "Pure initial-guess/bracket cost optimization only; final simultaneous full evaluate and all physical/mass/energy/root gates remain literal",
+  "original_method_sha256": "eef5cdf7cc85fe9933dde42ac76e52f7fa527e9bed72f7ae9d6efdd7a108b9a1",
+  "original_method_source": "4e0b419dba0b1e0ecaf8b308598fb4a911c562fe",
+  "original_N34_attempt": "CENSORED_UNKNOWN_NOT_PASS",
+  "original_completed_shapes_preserved": [
+    1,
+    2,
+    4
+  ],
+  "original_process_custody": {
+    "status": "CENSORED_ORIGINAL_PURE_N34_FEASIBILITY_NOT_PASS_NOT_PHYSICAL_FAILURE",
+    "original_source": "4e0b419dba0b1e0ecaf8b308598fb4a911c562fe",
+    "original_operator_sha256": "1ad621ac53f2a3ebb72f3a1e28e93db9448726a3ea59d81c107228a20f0b972e",
+    "completed_shapes": [
+      1,
+      2,
+      4
+    ],
+    "completed_progress_sha256": "1f4bde8be6585b256f399fdee82efbd3f93bcd40f2ec8de169e7906c88a07985",
+    "original_process": {
+      "ProcessId": 3060,
+      "ParentProcessId": 19712,
+      "CommandLine": "\"C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" C:/Users/Veldh012/SWAP5-work/01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600/science63-surface-gas-energy-contract-v1/SOLVE_PROSPECTIVE63.py",
+      "CreationDate": "2026-12-11T01:22:14.593317+01:00",
+      "UserModeTime": 6948125000,
+      "KernelModeTime": 21093750
+    },
+    "reason": "Pure initial brackets repeatedly reevaluate every unrelated cell across all five intervals. Replace only initial-guess bracket evaluation, retaining full N34/five-step physical function and all original residual/mass/tolerance gates. No case/forcing/budget reduction.",
+    "censored_N34_final_science": "UNKNOWN",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "whole_SWAP_energy_qualified": false,
+    "root_task_active": true,
+    "stop_requested_at": "2026-12-11T00:33:57.396098+00:00"
+  },
+  "old": "   def scalar(t):\n    tt=list(tsoil);tt[j]=t;return evaluate(xguess,*tt)[0][j+1]\n",
+  "new": "   # With fixed surface unknown xguess and fixed face signs, the\n   # local heat/advective/conductive/gas net is affine in this cell T.\n   # Evaluate actual full packets at both endpoints once, then avoid\n   # recomputing every other cell's phase law at each scalar bracket.\n   low_vector=list(tsoil);low_vector[j]=lo\n   high_vector=list(tsoil);high_vector[j]=hi\n   low_result=evaluate(xguess,*low_vector);high_result=evaluate(xguess,*high_vector)\n   fixed_mass=low_result[6][j];assert fixed_mass==high_result[6][j]\n   anchor=lo;net_low=low_result[5][j];slope=(high_result[5][j]-net_low)/(hi-lo)\n   def scalar(t):return stock(fixed_mass,t,j)-origins[j]-soil_cumulative[j]-net_low-slope*(t-anchor)\n   midpoint=(lo+hi)/2;mid_vector=list(tsoil);mid_vector[j]=midpoint\n   assert abs(scalar(midpoint)-evaluate(xguess,*mid_vector)[0][j+1])<mp.mpf('1e-80')\n",
+  "full_original_body_inverse_exact": true,
+  "physics_changed": false,
+  "tolerances_changed": false,
+  "no_Fortran_or_model_execution": true
+}

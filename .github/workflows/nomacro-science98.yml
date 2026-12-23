@@ -1,0 +1,59 @@
+name: NOMACRO SCIENCE98 original conservative warm callback and scoped late refusal retry
+on:
+  push:
+    branches: [codex/nomacro-science97-conservative-water-prefix]
+    paths: [tests/nomacro_science98/SELECT_NATIVE98.json]
+permissions:
+  contents: read
+concurrency:
+  group: science98-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-original-water-heat:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science98.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science95/read_actual95.py
+            /tests/nomacro_science96/read_actual96.py
+            /tests/nomacro_science96/make_requests96.py
+            /tests/nomacro_science97/prefix97.py
+            /tests/nomacro_science98/
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+            /tools/vq/b0_source_runner.py
+            /tools/vq/reference_identity.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact baseline and accepted local source-input-raw capsule
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 75d24c20dec9e8325d25ca89fe6a9ac9d74e1cf0 2280586f59c59d03aa9c021cc74974d53853afa0 c882945850459a98cece33ad29129f5b0f08edff 20ceb67b57c3a37603d55e86490bfce40c3b9fd2 68259efeda17cee06d9924415d616ffd4484d6b8 658499a377f3026ec484f5b26c3540e67084c931
+      - name: Fresh original conservative warm prefix, every-cell and fixed-origin energy, late refusal and direct retry
+        run: python -B -m tests.nomacro_science98.native98 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science98"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE98-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science98
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,395 @@
+{
+  "status": "ACTUAL_CANONICAL_BOUNDED_EXPLICIT_MEAN7_CROP63_ADMISSION_VERIFIED_FROM_GENUINE_C_S_M_EXECUTIONS",
+  "actual_PR": 1859,
+  "qualified_candidate": "4a6834a92663e467901bb49b892428b4673c5632",
+  "synthetic_merge": "e555861186cf5b50d6f6faecd85d0e44dab507d6",
+  "actual_merge": "c7e5719066ca7464698085d5a21199be94c4bd61",
+  "actual_parent_canonical": "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
+  "ordered_parents": [
+    "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
+    "4a6834a92663e467901bb49b892428b4673c5632"
+  ],
+  "whole_tree": "e646b4d6f23d7571e9decabd6b0dfb5c2b1fef62",
+  "actual_source_anchor": "9ef9b0f2a993eff342cde7ddf03cac5509571898",
+  "qualified_science_data": "ef54b0f8cad59c04504809dc6c699a9db21203a8",
+  "actual_premerge_data": "7be794a3e8c53aed0efab26a3a32533d6cb77180",
+  "canonical_admission": true,
+  "actual_commands": {
+    "ACTUAL_C2_PUBLIC": {
+      "record": "SWKMEAN63_ACTUAL_C2_PUBLIC_V1.json",
+      "record_sha256": "2ae0dcfe142f73ee3adc4f7dce088af2c68eebb964a37b5206f5ac53f8aa7e25",
+      "stdout_sha256": "92c55b93b6c4780a3b6d1d805c7acc9476d81f91e1eb82bd92498bd5b50358f5",
+      "seconds": 58.60920340009034,
+      "actual_HEAD": "4a6834a92663e467901bb49b892428b4673c5632"
+    },
+    "ACTUAL_C2_PUBLICATION": {
+      "record": "SWKMEAN63_ACTUAL_C2_PUBLICATION_V1.json",
+      "record_sha256": "874e83b9e919ff5b56f5dee051f69b04bc806f3a2867fe8f4508b753db7fe548",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 58.829944600351155,
+      "actual_HEAD": "4a6834a92663e467901bb49b892428b4673c5632"
+    },
+    "ACTUAL_S2_PUBLIC": {
+      "record": "SWKMEAN63_ACTUAL_S2_PUBLIC_V1.json",
+      "record_sha256": "45a6ce75e1bf740c3512fcb3e429a57b360d9f73b18bd5c812168394f44c50a3",
+      "stdout_sha256": "ca578567bfc687df512385d1e29b1033b3ef6bd187dc20bc041d98d56f8db241",
+      "seconds": 57.34261169983074,
+      "actual_HEAD": "e555861186cf5b50d6f6faecd85d0e44dab507d6"
+    },
+    "ACTUAL_S2_PUBLICATION": {
+      "record": "SWKMEAN63_ACTUAL_S2_PUBLICATION_V1.json",
+      "record_sha256": "b1b5f797253bf3bcf7ca30aa78d48aa4cb0cf4721e7bd5e1a5429955a0cb8889",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 57.34012829978019,
+      "actual_HEAD": "e555861186cf5b50d6f6faecd85d0e44dab507d6"
+    },
+    "ACTUAL_MERGE2_PUBLIC": {
+      "record": "SWKMEAN63_ACTUAL_MERGE2_PUBLIC_V1.json",
+      "record_sha256": "4c2b35158d1d163e15feb4d956fb09859f8e84adb162ba1a04fb2da771fedaf9",
+      "stdout_sha256": "baebc77622eebca57160233715f578ced0d1fe6d917456bbf7e8893d907ba818",
+      "seconds": 488.8903572000563,
+      "actual_HEAD": "c7e5719066ca7464698085d5a21199be94c4bd61"
+    },
+    "ACTUAL_MERGE2_PUBLICATION": {
+      "record": "SWKMEAN63_ACTUAL_MERGE2_PUBLICATION_V1.json",
+      "record_sha256": "143efe900bc53110ff32b925017a06375c42f08a74550cb87dd8a86d571cf330",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 488.91937150014564,
+      "actual_HEAD": "c7e5719066ca7464698085d5a21199be94c4bd61"
+    }
+  },
+  "actual_PR_CI": {
+    "successful_original_HTTP_logs": 32,
+    "skipped_jobs": 17,
+    "workflow_count": 17
+  },
+  "actual_canonical_CI": {
+    "successful_original_HTTP_logs": 6,
+    "skipped_jobs": 16,
+    "workflow_count": 5
+  },
+  "qualified_raw_records": {
+    "SWKMEAN63_ACTUAL_WINDOWS_AND_ORIGINAL_UBUNTU_PREFIX_FAILURE_CUSTODY_RAW_V4": {
+      "sha256": "6b802a83ca11ce1a85bea925833044abdd349ad741f2175b2dc096a5d1fdf74a",
+      "bytes": 9344745,
+      "manifest_sha256": "a7f6d3ef73c63346775e7423ddedbb296f1934d7ecedf10e0883a1843010e1fc",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ACTUAL_WINDOWS_AND_ORIGINAL_UBUNTU_PREFIX_FAILURE_CUSTODY_RAW_V4.zip",
+          "bytes": 9344745,
+          "sha256": "6b802a83ca11ce1a85bea925833044abdd349ad741f2175b2dc096a5d1fdf74a"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_COMPLETE_CURRENT_WINDOWS_NATIVE_COLD_PUBLIC_PROVIDER_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5": {
+      "sha256": "5f0f664795b6693b2c120260b357d3c858c5c6a8b4578e0317e05f6f1878378c",
+      "bytes": 199019396,
+      "manifest_sha256": "204be07518a6d2dc2dc2d81c622d465331e6329d4d08db6ee9754643fd9c26ce",
+      "parts": [
+        {
+          "file": "SWKMEAN63_COMPLETE_CURRENT_WINDOWS_NATIVE_COLD_PUBLIC_PROVIDER_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5.zip.part001",
+          "bytes": 50331648,
+          "sha256": "77001f31c95ad6a9df81faa38a393cc1476516b441e35fa3e8a49d6971c0f55d"
+        },
+        {
+          "file": "SWKMEAN63_COMPLETE_CURRENT_WINDOWS_NATIVE_COLD_PUBLIC_PROVIDER_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5.zip.part002",
+          "bytes": 50331648,
+          "sha256": "7d60599613748fa1c5868bf7ac93db3b0ef1bc1a4423fe401d2d3b3cf226b03c"
+        },
+        {
+          "file": "SWKMEAN63_COMPLETE_CURRENT_WINDOWS_NATIVE_COLD_PUBLIC_PROVIDER_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5.zip.part003",
+          "bytes": 50331648,
+          "sha256": "2e9e4bb811ec0a88b7197384f4790917dde3d5d4c2376b310940011d82994aa7"
+        },
+        {
+          "file": "SWKMEAN63_COMPLETE_CURRENT_WINDOWS_NATIVE_COLD_PUBLIC_PROVIDER_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5.zip.part004",
+          "bytes": 48024452,
+          "sha256": "b0b08892abbeb766f8c2ccc2920173996d96df271a2ab27ee9b2bd45c05fdd07"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_ORIGINAL_INPUTS_SOURCE_REFUSALS_AND_FIRST_ACTIVE_CROP_ROOT_NATIVE_PUBLIC_PROTOTYPES_RAW_V1": {
+      "sha256": "722c1cd687b63d8c311f3244e8438052da152da13b6af64308235acd338115d4",
+      "bytes": 52819219,
+      "manifest_sha256": "2de0bfe1c2f14d4cb5f2937d3e978f04e45d0c60bac0fdede981bd33a43f9fb2",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ORIGINAL_INPUTS_SOURCE_REFUSALS_AND_FIRST_ACTIVE_CROP_ROOT_NATIVE_PUBLIC_PROTOTYPES_RAW_V1.zip.part001",
+          "bytes": 50331648,
+          "sha256": "88c6feaa4bc5c61b0811d929932abab15c78159985358f06e4a8242bdc58ef17"
+        },
+        {
+          "file": "SWKMEAN63_ORIGINAL_INPUTS_SOURCE_REFUSALS_AND_FIRST_ACTIVE_CROP_ROOT_NATIVE_PUBLIC_PROTOTYPES_RAW_V1.zip.part002",
+          "bytes": 2487571,
+          "sha256": "e8850bdd97d5804cb73492cc5386b99e2bc0c8b15ab7e25ef9a715800df7858c"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_ORIGINAL_NONFINITE_CROP_NATIVE_GAP_CURRENT_READONLY_GUARD_EXACT_COLD_AND_MODULE_INHERITANCE_RAW_V2": {
+      "sha256": "a385c3e674a445a5a04d821e5189fb220e08ae94330dd5f529b9f806f411f776",
+      "bytes": 7147674,
+      "manifest_sha256": "17ed6b8698d3d3aaca02b742802aa06e918372cc47f46d7ba8efef4da5b808ff",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ORIGINAL_NONFINITE_CROP_NATIVE_GAP_CURRENT_READONLY_GUARD_EXACT_COLD_AND_MODULE_INHERITANCE_RAW_V2.zip",
+          "bytes": 7147674,
+          "sha256": "a385c3e674a445a5a04d821e5189fb220e08ae94330dd5f529b9f806f411f776"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3": {
+      "sha256": "b2a0e1feeddbf194faa2817ea9868ca2bcdd40198f7e8a057d227c4cf46c5a52",
+      "bytes": 2531020,
+      "manifest_sha256": "b7a5e5c783cd21e4d18b4975824e045ec1c3c81dbc7fd7736bb9a405cc2a7bd1",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3.zip",
+          "bytes": 2531020,
+          "sha256": "b2a0e1feeddbf194faa2817ea9868ca2bcdd40198f7e8a057d227c4cf46c5a52"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_O0_ORIGINAL_PREFIX_ARTIFACT_V1": {
+      "sha256": "60771ff2fe488c75756dfd9678c916208fc3aabedb326e8367a1f0334656ff38",
+      "bytes": 37290064,
+      "manifest_sha256": "cf601411b46db5dcdf595ef51371c6b09594d5ad612566fb9b40c54f55ec4989",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_O0_ORIGINAL_PREFIX_ARTIFACT_V1.zip",
+          "bytes": 37290064,
+          "sha256": "60771ff2fe488c75756dfd9678c916208fc3aabedb326e8367a1f0334656ff38"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_O2_ORIGINAL_PREFIX_ARTIFACT_V1": {
+      "sha256": "ce3a135a5dad89ecb7f60267e6bc51bc4941527a7d33bdf5b48161c017cdec96",
+      "bytes": 37334465,
+      "manifest_sha256": "cd8bca27077b0c308436981f54b5009d4e0a5c2de0d902e1c699997e85d58f49",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_O2_ORIGINAL_PREFIX_ARTIFACT_V1.zip",
+          "bytes": 37334465,
+          "sha256": "ce3a135a5dad89ecb7f60267e6bc51bc4941527a7d33bdf5b48161c017cdec96"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1": {
+      "sha256": "212c8ec91b0b63531b5cf72a8cb0af6d44ae336fda786563fee9f4cb0c2b1863",
+      "bytes": 155292,
+      "manifest_sha256": "e4c6f696ff6f5c9c7c1828d3e11c6e5faa4df160ab386051c53388b05a899982",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+          "bytes": 155292,
+          "sha256": "212c8ec91b0b63531b5cf72a8cb0af6d44ae336fda786563fee9f4cb0c2b1863"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_ARTIFACT_V1": {
+      "sha256": "1844b7e12caf8ab44464b18698b236eb9d37a4b07910d59f08cc0d331f9c9b97",
+      "bytes": 133138961,
+      "manifest_sha256": "2f353f92dfbce0c9a5d0cce510728968f3518799c68869cd303ed0146d7b9c7f",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_ARTIFACT_V1.zip.part001",
+          "bytes": 50331648,
+          "sha256": "2ab0d8a2216e26701da3a7ed32c978d1b09296573ee77a000a942290bba01a8c"
+        },
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_ARTIFACT_V1.zip.part002",
+          "bytes": 50331648,
+          "sha256": "8a8d98c10cae4816534fc7c38c2f1569c5bb8cd5c2109061e9a4b7c052f9524e"
+        },
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O0_ORIGINAL_ARTIFACT_V1.zip.part003",
+          "bytes": 32475665,
+          "sha256": "415f909b84e469f8613bccdb69587e9d86e7e6361a17d605ed164a300ae73446"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1": {
+      "sha256": "ef8fb87b072be9627572ec35b437a1cfca317f830485172df671b4e2fc251b98",
+      "bytes": 155467,
+      "manifest_sha256": "e5b145239aba50914da876e0902e5f5c8374ecc89775cdce44a4a2d6e01bddfa",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+          "bytes": 155467,
+          "sha256": "ef8fb87b072be9627572ec35b437a1cfca317f830485172df671b4e2fc251b98"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_ARTIFACT_V1": {
+      "sha256": "dbfec360f925ecfca4b371e308c131025774d438b82d52c4edabea05c7556a15",
+      "bytes": 133458971,
+      "manifest_sha256": "79d7a8f96dcd53d8b6e0daf19d3f4d911926eb600423a65bbebeb9234211eeeb",
+      "parts": [
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_ARTIFACT_V1.zip.part001",
+          "bytes": 50331648,
+          "sha256": "0a66973ba3dbc7f2356c8133b2c58de0a167d8f2514ad1ed0d1e35ed909cb54d"
+        },
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_ARTIFACT_V1.zip.part002",
+          "bytes": 50331648,
+          "sha256": "e5a092e13360e6f7c6624f6208a386915850d7327989a00d7b07bde3fb42b6ed"
+        },
+        {
+          "file": "SWKMEAN63_UBUNTU_RESUME_O2_ORIGINAL_ARTIFACT_V1.zip.part003",
+          "bytes": 32795675,
+          "sha256": "0a025103433dc9359d30f19acd2c27fe7022fab8fafe217662149ec4572e3c6b"
+        }
+      ],
+      "original_members_and_roles_unchanged": true
+    },
+    "SWKMEAN63_QUALIFIED_FOUR_HOST_INDEPENDENT_NATIVE_GROWTH_STRESS_COLD_PUBLIC_SOURCE_AND_ORIGINAL_OBSERVER_ROLES_RAW_V6": {
+      "manifest_sha256": "b719f9695e77eb69db8836a4c85877607295b4e17bbd7f3ca9c27e7240117163",
+      "bytes": 135372,
+      "sha256": "3fe0e6b952e30d130e0b424531682606db5bf261d5d2419a4ac1ec2ce2cb9e6f",
+      "parts": [
+        {
+          "file": "SWKMEAN63_QUALIFIED_FOUR_HOST_INDEPENDENT_NATIVE_GROWTH_STRESS_COLD_PUBLIC_SOURCE_AND_ORIGINAL_OBSERVER_ROLES_RAW_V6.zip",
+          "bytes": 135372,
+          "sha256": "3fe0e6b952e30d130e0b424531682606db5bf261d5d2419a4ac1ec2ce2cb9e6f"
+        }
+      ]
+    },
+    "SWKMEAN63_ACTUAL_C2_S2_FOUR_GENUINE_SAME_BODY_NEGATIVES_AND_ORIGINAL_LOCAL_ADMISSION_FAILURE_ROLES_RAW_V7": {
+      "manifest_sha256": "97a01fcdd7b28f3cc3e0ef70c091090c3988547b0289a06ec79bb9c27b1a72ee",
+      "bytes": 237825,
+      "sha256": "82358a4b35da7d72f0f964f5e2dceb349cca59ba770390214e36d2df5139b90e",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ACTUAL_C2_S2_FOUR_GENUINE_SAME_BODY_NEGATIVES_AND_ORIGINAL_LOCAL_ADMISSION_FAILURE_ROLES_RAW_V7.zip",
+          "bytes": 237825,
+          "sha256": "82358a4b35da7d72f0f964f5e2dceb349cca59ba770390214e36d2df5139b90e"
+        }
+      ]
+    },
+    "SWKMEAN63_ACTUAL_C2_S2_TERMINAL_ORIGINAL_PR_CI_ARTIFACT_AND_SOURCE_CUSTODY_RAW_V8": {
+      "manifest_sha256": "0cc310002849dfd2ef06d32376ea414eed1070c0fc072294ec213d2c1b6e619a",
+      "bytes": 25239268,
+      "sha256": "e75d6b96c5e09ba4c67024d7850eaba1fa768a3a1666d104f42ed3864cdca7da",
+      "parts": [
+        {
+          "file": "SWKMEAN63_ACTUAL_C2_S2_TERMINAL_ORIGINAL_PR_CI_ARTIFACT_AND_SOURCE_CUSTODY_RAW_V8.zip",
+          "bytes": 25239268,
+          "sha256": "e75d6b96c5e09ba4c67024d7850eaba1fa768a3a1666d104f42ed3864cdca7da"
+        }
+      ]
+    }
+  },
+  "original_scientific_receipt_sha256": "427926b2dd2da8a9d19f150277a0fb40747689aaaf00c5511f78a9358fdcb6ff",
+  "flat_Git_scientific_receipt_sha256": "2e61f2ffb1cb573291891059a4322ca63b06aed9267c531e3b6ee2bd4ec40c45",
+  "original_scientific_receipt": {
+    "status": "BOUNDED_EXPLICIT_MEAN7_CROP_ROOT_HEAT_WATER_CDE_AGE_INDEPENDENT_FOUR_HOST_SCIENCE_QUALIFIED_CANONICAL_ADMISSION_PENDING",
+    "actual_science_observer_HEAD": "fcfa08777fff888ff337accb3519db028911d8a0",
+    "actual_reviewed_production_source": "4ef62f267b2b37be99aa9403f7cb84342202d55e",
+    "actual_primary_producer_sources": [
+      "4ef62f267b2b37be99aa9403f7cb84342202d55e",
+      "954b90cac05e0e6b9e7a5035034553fe8df3dddc",
+      "e717c8621a0416bcd9dbd01837ede46ec8990a6d"
+    ],
+    "actual_parent_canonical": "b55c81c0e1f9a23c02f519f166abfbf492c02b8f",
+    "scope": "Four labelled joint crop/table/heat/moisture corners: simple maize ordinary/analytical/dry and log81/numerical/wet; WOFOST grass ordinary/numerical/wet and log81/numerical/dry; water/reactive CDE/AGE at all corners and two conservative CDE corners. 34nodes2layers, four days2002-04-30..2002-05-03, cold2to4 crossing harvest. Original soil/weather/crop coefficients, labelled immediate emergence and dry GWLI=-7000; explicit original simple or accepted corrected root-mass concentration reference.",
+    "historical_field_calibration": false,
+    "actual_contexts": 56,
+    "actual_primary_days": 224,
+    "exact_full_native_and_original_output_cold_windows": 56,
+    "actual_restored_native_pointwise_nodes": 5712,
+    "WOFOST_positive_biomass_growth_contexts": 28,
+    "simple_active_phenology_and_root_extension_contexts": 28,
+    "minimum_measured_positive_WOFOST_root_growth_kg_ha": "2.447960018304939922018093057",
+    "maximum_daily_water_cm": "7.734528E-11",
+    "maximum_every_prefix_water_cm": "7.734528E-11",
+    "maximum_daily_CDE_mg_cm2": "4.6519406E-13",
+    "maximum_every_prefix_CDE_mg_cm2": "4.6519406E-13",
+    "maximum_daily_AGE_moment_cm_day": "7.84095011141516806674189865589141845703125E-14",
+    "maximum_additional_cumulative_AGE_moment_cm_day": "8.167078124898807800491340458393096923828125E-14",
+    "AGE_owning_policy": "Unchanged daily8192*binary64epsilon*max(1,actual previous/current stocks and measured interval fluxes)",
+    "AGE_additional_cumulative_metric_is_owning_gate": false,
+    "water_and_CDE_owning_absolute_limits": "1e-10",
+    "public_contexts": 14,
+    "public_native_endpoints": 112,
+    "public_one_day_trials_separate": 56,
+    "coherent_nonfinite_WOFOST_native_refusals": 8,
+    "genuine_current_native_controls": 4,
+    "early_source_refusals": 6,
+    "original_nonfinite_WOFOST_states_reaching_READY_retained": 2,
+    "original_stress_inactive_counterexample_primary_days_separate": 4,
+    "original_stress_inactive_counterexample_cold_windows_separate": 1,
+    "additional_current_readonly_guard_cold_windows_separate": 2,
+    "additional_current_readonly_guard_cold_days_separate": 4,
+    "valid_original_prefixes_reused_without_primary_reexecution": true,
+    "old_primary_periods_reexecuted": 0,
+    "original_dry_CDE_zero_export_observer_failures_retained": "All four host/optimization prefixes: water and CDE balances passed; wet-only positive-export test refused. New crop driver retains positive export requirement whenever water export is active; zero export remains physical when water export is zero. Actual primary bytes were reused and only missing cold/science completed.",
+    "source_BUILD_native_and_failure_identities_rewritten": false,
+    "new_physical_inventory": false,
+    "native_layout_changed": false,
+    "full_heat_energy_PDE_equivalence_claimed": false,
+    "whole_WOFOST_or_oxygen_physiology_qualified": false,
+    "universal_inner_donor_substep_rollback_claimed": false,
+    "chemically_active_plant_uptake_or_new_plant_chemical_store_claimed": false,
+    "Hupsel1096_daily_cm": "9.99765498e-11",
+    "Hupsel1096_stronger_prefix_failure_cm": "2.6692277665e-10",
+    "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+    "exact_independent_reports": {
+      "WINDOWS O0": {
+        "file": "SWKMEAN63_WINDOWS_O0_INDEPENDENT_RETAINED_ARCHIVE_SCIENCE_V1.json",
+        "sha256": "88d9391bedcf61c9c86f1ec7974192ee7f9da53813ccf8e9f953e80d182dc9c6",
+        "archive_data": "fcfa08777fff888ff337accb3519db028911d8a0"
+      },
+      "WINDOWS O2": {
+        "file": "SWKMEAN63_WINDOWS_O2_INDEPENDENT_RETAINED_ARCHIVE_SCIENCE_V1.json",
+        "sha256": "b40a3fd9d132db06e1407c4033ddf3bf27a2ecf2f2a1675ba8f926e4542ad9f4",
+        "archive_data": "fcfa08777fff888ff337accb3519db028911d8a0"
+      },
+      "UBUNTU O0": {
+        "file": "SWKMEAN63_UBUNTU_O0_INDEPENDENT_RETAINED_ARCHIVE_SCIENCE_V2.json",
+        "sha256": "c817040f05a74130fe94b3592f55e58db810588af58c8f812f9634e1d1888fab",
+        "archive_data": "34e8f93c8c72d048903310b3474b7139a923cd71"
+      },
+      "UBUNTU O2": {
+        "file": "SWKMEAN63_UBUNTU_O2_INDEPENDENT_RETAINED_ARCHIVE_SCIENCE_V2.json",
+        "sha256": "4fb650d42259d91bdaf51b193f07dc98613f3a7ffd71de3cdef5a2f34f8b63bd",
+        "archive_data": "34e8f93c8c72d048903310b3474b7139a923cd71"
+      }
+    },
+    "coherent_native_guard_report_sha256": "3b79e6e57351eea2dbf6143e497ce2946a06698b464056ce8e77c318140bde5e",
+    "early_source_control_report_sha256": "b1720ddf54396282f502c6b125fe56181069d50d634b223740206a99ba8a2521",
+    "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+    "functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+    "whole_scientific_equivalence": "NOT_QUALIFIED",
+    "canonical_admission": false,
+    "goal_remains_active": true,
+    "compiler_executions_this_rollup": 0,
+    "model_executions_this_rollup": 0
+  },
+  "original_science_receipt_canonical_admission_false_role_unchanged": true,
+  "source_or_HEAD_projected": false,
+  "old_SOURCE_BUILD_native_or_reader_identities_rewritten": false,
+  "original_failure_and_negative_roles_preserved": true,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "Hupsel1096_daily_cm": "9.99765498e-11",
+  "Hupsel1096_stronger_prefix_failure_cm": "2.6692277665e-10",
+  "historical_field_calibration": false,
+  "full_heat_energy_PDE_equivalence_claimed": false,
+  "whole_WOFOST_or_oxygen_physiology_qualified": false,
+  "universal_inner_donor_substep_rollback_claimed": false,
+  "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3",
+  "functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "whole_scientific_equivalence": "NOT_QUALIFIED",
+  "goal_remains_active": true,
+  "compiler_executions_this_admission": 0,
+  "model_executions_this_admission": 0
+}

@@ -1,0 +1,748 @@
+{
+  "status": "REPAIRED_NORMALIZED_PUBLIC_SOURCE_COLD_NEGATIVES_AND_MEASURED_SENSITIVITY_PASS",
+  "source_commit": "169f8ea935bb27a1d27aa27547a732e0a5509250",
+  "optimization": "O2",
+  "events": [
+    {
+      "label": "build",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-only",
+        "--input",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\integration\\release-consolidation01\\examples\\macro-normalized\\project.json",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build",
+        "--kernel-opt",
+        "O2",
+        "--reuse-record",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\B\\macro-release06-O2\\build006\\native-build\\BUILD.json"
+      ],
+      "returncode": 0,
+      "seconds": 18.556000899989158
+    },
+    {
+      "label": "hot",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\hot"
+      ],
+      "returncode": 0,
+      "seconds": 0.7939329000073485
+    },
+    {
+      "label": "cold",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build",
+        "--restart",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\hot\\accepted-interval-1.zip",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\cold"
+      ],
+      "returncode": 0,
+      "seconds": 0.4445580000174232
+    },
+    {
+      "label": "build-refine-2",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-only",
+        "--input",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\subdivision-2\\project.json",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build-2",
+        "--kernel-opt",
+        "O2",
+        "--reuse-record",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build\\native-build\\BUILD.json"
+      ],
+      "returncode": 0,
+      "seconds": 5.914620399998967
+    },
+    {
+      "label": "run-refine-2",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build-2",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\refine-2"
+      ],
+      "returncode": 0,
+      "seconds": 0.8875432999921031
+    },
+    {
+      "label": "build-refine-4",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-only",
+        "--input",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\subdivision-4\\project.json",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build-4",
+        "--kernel-opt",
+        "O2",
+        "--reuse-record",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build\\native-build\\BUILD.json"
+      ],
+      "returncode": 0,
+      "seconds": 5.932835099985823
+    },
+    {
+      "label": "run-refine-4",
+      "command": [
+        "C:\\Users\\Veldh012\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-B",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-work\\source-v2\\tools\\solute\\run_water.py",
+        "--macro-v5-project",
+        "--build-bundle",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\build-4",
+        "--output",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\consolidation-O2\\normalized-v2\\refine-4"
+      ],
+      "returncode": 0,
+      "seconds": 1.3663972000358626
+    }
+  ],
+  "old_primary_periods_reexecuted": 0,
+  "histories": {
+    "1": {
+      "intervals": 2,
+      "inventory": {
+        "sha256": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+        "bytes": 804,
+        "clock": 0.002,
+        "revision": 2,
+        "lineage": 607071,
+        "material_id": 5718708169109694756,
+        "stocks_cm": [
+          38.911573488611786,
+          0.9487168010217902,
+          0.0,
+          0.0
+        ],
+        "stock_cm": 39.860290289633575,
+        "groundwater_cm": -50.03506434797265,
+        "nodes": 5,
+        "domains": 2,
+        "native_version": 2,
+        "native_geometry_certified": false,
+        "material_source_sha256": "23ed115010ec58b4c9ec482517c7c6062f92ecfc12afd63be5a22edb976323d4",
+        "restart_imported": false,
+        "solver_convergence_verified": false
+      },
+      "maximum_independent_interval_water_cm": 4.8729466642361e-15,
+      "rows": [
+        {
+          "components_cm": [
+            0.009599403205215747,
+            -0.000442511239116955,
+            -5.967947826439378e-07,
+            5.967947826439378e-07,
+            0.009600000000000003,
+            0.0,
+            0.0,
+            0.0003999999999999999,
+            1.5849967648484404e-16,
+            0.000843108033899515
+          ],
+          "cumulative_residual_cm": -4.498354813642358e-16,
+          "in_cm": 0.009999999999999998,
+          "interval": 1,
+          "maximum_child_component_residual_cm": 2.3852296155931204e-15,
+          "native_sha256": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+          "out_cm": 0.000843108033899515,
+          "stocks_end_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90197572486943,
+            0.95,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0,
+          "t1_day": 0.001
+        },
+        {
+          "components_cm": [
+            -1.6394628612415026e-06,
+            -0.0008406877390927381,
+            -1.639462860603061e-06,
+            1.639462860603061e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.5962020099353553e-16,
+            0.0008423272019535531
+          ],
+          "cumulative_residual_cm": -5.3227821456003355e-15,
+          "in_cm": 0.0,
+          "interval": 2,
+          "maximum_child_component_residual_cm": 2.9240260590404417e-15,
+          "native_sha256": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+          "out_cm": 0.0008423272019535531,
+          "stocks_end_cm": [
+            38.911573488611786,
+            0.9487168010217902,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.001,
+          "t1_day": 0.002
+        }
+      ]
+    },
+    "2": {
+      "intervals": 4,
+      "inventory": {
+        "sha256": "89fc3ed16ddefd8666b10d3834efcd610b3e4d9a1c4d57f06fcb129442532430",
+        "bytes": 804,
+        "clock": 0.002,
+        "revision": 4,
+        "lineage": 607071,
+        "material_id": 5718708169109694756,
+        "stocks_cm": [
+          38.911573474594356,
+          0.9487168147270509,
+          0.0,
+          0.0
+        ],
+        "stock_cm": 39.860290289321405,
+        "groundwater_cm": -50.03553088803978,
+        "nodes": 5,
+        "domains": 2,
+        "native_version": 2,
+        "native_geometry_certified": false,
+        "material_source_sha256": "23ed115010ec58b4c9ec482517c7c6062f92ecfc12afd63be5a22edb976323d4",
+        "restart_imported": false,
+        "solver_convergence_verified": false
+      },
+      "maximum_independent_interval_water_cm": 7.034032644542831e-15,
+      "rows": [
+        {
+          "components_cm": [
+            0.004799770646393764,
+            -0.00022139857336403446,
+            -2.2935360524930104e-07,
+            2.2935360524930104e-07,
+            0.0048,
+            0.0,
+            0.0,
+            0.0002,
+            8.825611682444773e-17,
+            0.0004216279269691823
+          ],
+          "cumulative_residual_cm": 3.314622881722684e-15,
+          "in_cm": 0.004999999999999999,
+          "interval": 1,
+          "maximum_child_component_residual_cm": 1.2597305767573592e-15,
+          "native_sha256": "b50f690de3527fe3623c1ec770d3d891da7c1f528aa0c1cded1e64b1dc47d617",
+          "out_cm": 0.00042162792696918234,
+          "stocks_end_cm": [
+            38.90677549551583,
+            0.9497786014266358,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90197572486943,
+            0.95,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0,
+          "t1_day": 0.0005
+        },
+        {
+          "components_cm": [
+            0.004799635591883,
+            -0.00022111816451589328,
+            -3.6440811526109093e-07,
+            3.6440811526109093e-07,
+            0.0048,
+            0.0,
+            0.0,
+            0.00019999999999999998,
+            4.9608656348424833e-17,
+            0.00042148257263114843
+          ],
+          "cumulative_residual_cm": -3.7194639729287715e-15,
+          "in_cm": 0.004999999999999999,
+          "interval": 2,
+          "maximum_child_component_residual_cm": 2.519919222976893e-15,
+          "native_sha256": "71c7ca6d6f14e2e7e00aaffe69ab5a1a816f5e05d14c2553abb8bc3c3b0d2041",
+          "out_cm": 0.00042148257263114843,
+          "stocks_end_cm": [
+            38.91157513110771,
+            0.94955748326212,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90677549551583,
+            0.9497786014266358,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0005,
+          "t1_day": 0.001
+        },
+        {
+          "components_cm": [
+            -6.996392046099142e-07,
+            -0.0004205946744844369,
+            -6.996392056813248e-07,
+            6.996392056813248e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.4912447362028243e-16,
+            0.00042129431368998903
+          ],
+          "cumulative_residual_cm": -2.9325500361387924e-15,
+          "in_cm": 0.0,
+          "interval": 3,
+          "maximum_child_component_residual_cm": 2.930761777533571e-15,
+          "native_sha256": "7d403735849c9252188431172c024c146d277f0c1a1c68017ec6eff168e97294",
+          "out_cm": 0.00042129431368998903,
+          "stocks_end_cm": [
+            38.9115744314685,
+            0.9491368885876356,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157513110771,
+            0.94955748326212,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.001,
+          "t1_day": 0.0015
+        },
+        {
+          "components_cm": [
+            -9.568741519416781e-07,
+            -0.00042007386058462437,
+            -9.5687415347689e-07,
+            9.5687415347689e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -5.944102665861411e-17,
+            0.0004210307347381605
+          ],
+          "cumulative_residual_cm": 2.439454888092385e-16,
+          "in_cm": 0.0,
+          "interval": 4,
+          "maximum_child_component_residual_cm": 1.690761069733435e-15,
+          "native_sha256": "89fc3ed16ddefd8666b10d3834efcd610b3e4d9a1c4d57f06fcb129442532430",
+          "out_cm": 0.0004210307347381605,
+          "stocks_end_cm": [
+            38.911573474594356,
+            0.9487168147270509,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.9115744314685,
+            0.9491368885876356,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0015,
+          "t1_day": 0.002
+        }
+      ]
+    },
+    "4": {
+      "intervals": 8,
+      "inventory": {
+        "sha256": "d8409b579ec56282cc71200ba494571f79b2ed7777786ebc5f63b4da4628b832",
+        "bytes": 804,
+        "clock": 0.002,
+        "revision": 8,
+        "lineage": 607071,
+        "material_id": 5718708169109694756,
+        "stocks_cm": [
+          38.91157348315832,
+          0.9487168095908974,
+          0.0,
+          0.0
+        ],
+        "stock_cm": 39.86029029274922,
+        "groundwater_cm": -50.035161605506566,
+        "nodes": 5,
+        "domains": 2,
+        "native_version": 2,
+        "native_geometry_certified": false,
+        "material_source_sha256": "23ed115010ec58b4c9ec482517c7c6062f92ecfc12afd63be5a22edb976323d4",
+        "restart_imported": false,
+        "solver_convergence_verified": false
+      },
+      "maximum_independent_interval_water_cm": 5.405832032012725e-15,
+      "rows": [
+        {
+          "components_cm": [
+            0.002399919403062789,
+            -0.0001107530778600152,
+            -8.059693524214637e-08,
+            8.059693524214637e-08,
+            0.0024,
+            0.0,
+            0.0,
+            0.0001,
+            1.595546611499188e-16,
+            0.00021083367479507933
+          ],
+          "cumulative_residual_cm": 4.515159947315883e-16,
+          "in_cm": 0.0024999999999999996,
+          "interval": 1,
+          "maximum_child_component_residual_cm": 1.2589200522536205e-15,
+          "native_sha256": "eb269c7005b561ebaa88054f828e1c3be24c7e60c0131fce0d9821e416c4e896",
+          "out_cm": 0.00021083367479507936,
+          "stocks_end_cm": [
+            38.9043756442725,
+            0.9498892469221399,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90197572486943,
+            0.95,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0,
+          "t1_day": 0.00025
+        },
+        {
+          "components_cm": [
+            0.0023998655084347177,
+            -0.00011065956111480646,
+            -1.344915671030386e-07,
+            1.344915671030386e-07,
+            0.0024,
+            0.0,
+            0.0,
+            0.0001,
+            -3.478120569333498e-18,
+            0.0002107940526819026
+          ],
+          "cumulative_residual_cm": -4.012632240368852e-15,
+          "in_cm": 0.0024999999999999996,
+          "interval": 2,
+          "maximum_child_component_residual_cm": 2.9370342947360057e-15,
+          "native_sha256": "38cc73c515033c2698a227f51699247cde76660c2d0ad5ba7adab95e389ef1c0",
+          "out_cm": 0.00021079405268190264,
+          "stocks_end_cm": [
+            38.90677550978093,
+            0.9497785873610252,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.9043756442725,
+            0.9498892469221399,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.00025,
+          "t1_day": 0.0005
+        },
+        {
+          "components_cm": [
+            0.0023998151452016944,
+            -0.00011057270555805965,
+            -1.8485479874156708e-07,
+            1.8485479874156708e-07,
+            0.0024,
+            0.0,
+            0.0,
+            0.00010000000000000002,
+            -2.362867388729089e-16,
+            0.00021075756035707723
+          ],
+          "cumulative_residual_cm": -2.368331225577336e-15,
+          "in_cm": 0.0025,
+          "interval": 3,
+          "maximum_child_component_residual_cm": 1.8624203499249627e-15,
+          "native_sha256": "5c2d18208045ca2edd6f6bb27ac2e0fe4f4c629340ab483e6de147210b5178f0",
+          "out_cm": 0.0002107575603570772,
+          "stocks_end_cm": [
+            38.90917532492613,
+            0.949668014655467,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90677550978093,
+            0.9497785873610252,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0005,
+          "t1_day": 0.00075
+        },
+        {
+          "components_cm": [
+            0.0023998018882714686,
+            -0.00011052531323646475,
+            -1.9811172767167421e-07,
+            1.9811172767167421e-07,
+            0.0024,
+            0.0,
+            0.0,
+            0.0001,
+            1.2626259358796583e-16,
+            0.00021072342496410634
+          ],
+          "cumulative_residual_cm": 3.0383681681733776e-15,
+          "in_cm": 0.0024999999999999996,
+          "interval": 4,
+          "maximum_child_component_residual_cm": 1.3605755136608184e-15,
+          "native_sha256": "8e8bb86ab4d2ab9d293b6ce63370f061e99fe062753e17fda67dbdae3941bf13",
+          "out_cm": 0.00021072342496410634,
+          "stocks_end_cm": [
+            38.911575126814405,
+            0.9495574893422306,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90917532492613,
+            0.949668014655467,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.00075,
+          "t1_day": 0.001
+        },
+        {
+          "components_cm": [
+            -3.2301161222436643e-07,
+            -0.00021035367186442167,
+            -3.230116111858933e-07,
+            3.230116111858933e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.6072087117599074e-17,
+            0.00021067668347556092
+          ],
+          "cumulative_residual_cm": -1.360673726469308e-15,
+          "in_cm": 0.0,
+          "interval": 5,
+          "maximum_child_component_residual_cm": 3.0470547557452665e-15,
+          "native_sha256": "6ed0e7ef1a1751a19dcb3293447fe2c539abd219fb838dff1f31ed219489e257",
+          "out_cm": 0.00021067668347556092,
+          "stocks_end_cm": [
+            38.91157480380279,
+            0.9493471356703662,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.911575126814405,
+            0.9495574893422306,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.001,
+          "t1_day": 0.00125
+        },
+        {
+          "components_cm": [
+            -3.835082800440758e-07,
+            -0.0002102300614664765,
+            -3.8350827998698267e-07,
+            3.8350827998698267e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -8.830002701243328e-17,
+            0.00021061356974654054
+          ],
+          "cumulative_residual_cm": 3.4555691641457997e-15,
+          "in_cm": 0.0,
+          "interval": 6,
+          "maximum_child_component_residual_cm": 1.3780158922662824e-15,
+          "native_sha256": "61cce7ccb5ab7b2f7d97e94d6bad3765c4bc6092d9eba0c4b5d0f1c7d0cc9a1b",
+          "out_cm": 0.00021061356974654057,
+          "stocks_end_cm": [
+            38.911574420294514,
+            0.9491369056088996,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157480380279,
+            0.9493471356703662,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.00125,
+          "t1_day": 0.0015
+        },
+        {
+          "components_cm": [
+            -4.4819446271548977e-07,
+            -0.00021009874226932124,
+            -4.4819446225616116e-07,
+            4.4819446225616116e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.23836813199774e-16,
+            0.00021054693673166718
+          ],
+          "cumulative_residual_cm": 6.635317295611287e-17,
+          "in_cm": 0.0,
+          "interval": 7,
+          "maximum_child_component_residual_cm": 1.859302726048585e-15,
+          "native_sha256": "0fe82f14254e60143d4f223cfef0afd5ffec2866f71d4a624615de442219d3cd",
+          "out_cm": 0.0002105469367316672,
+          "stocks_end_cm": [
+            38.91157397210005,
+            0.9489268068666303,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.911574420294514,
+            0.9491369056088996,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0015,
+          "t1_day": 0.00175
+        },
+        {
+          "components_cm": [
+            -4.889417259401618e-07,
+            -0.0002099972757329538,
+            -4.889417275096563e-07,
+            4.889417275096563e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0473739930905169e-16,
+            0.0002104862174603493
+          ],
+          "cumulative_residual_cm": -1.4758159971872686e-15,
+          "in_cm": 0.0,
+          "interval": 8,
+          "maximum_child_component_residual_cm": 2.2993305452654613e-15,
+          "native_sha256": "d8409b579ec56282cc71200ba494571f79b2ed7777786ebc5f63b4da4628b832",
+          "out_cm": 0.00021048621746034933,
+          "stocks_end_cm": [
+            38.91157348315832,
+            0.9487168095908974,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157397210005,
+            0.9489268068666303,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.00175,
+          "t1_day": 0.002
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "stock_end_cm": {
+      "1": [
+        38.911573488611786,
+        0.9487168010217902,
+        0.0,
+        0.0
+      ],
+      "2": [
+        38.911573474594356,
+        0.9487168147270509,
+        0.0,
+        0.0
+      ],
+      "4": [
+        38.91157348315832,
+        0.9487168095908974,
+        0.0,
+        0.0
+      ]
+    },
+    "max_stock_delta_1_to_2_cm": 1.401743077167339e-08,
+    "max_stock_delta_2_to_4_cm": 8.563965536723117e-09,
+    "scope": "Measured fixed-forcing interval sensitivity, no universal temporal order or field uncertainty claim"
+  },
+  "negatives": [
+    {
+      "label": "wrong-binding",
+      "refused": true,
+      "error": "Restart belongs to another complete source/build binding",
+      "output_created": false
+    },
+    {
+      "label": "wrong-clock",
+      "refused": true,
+      "error": "Invalid accepted source clock or inventory",
+      "output_created": false
+    },
+    {
+      "label": "false-cumulative-water",
+      "refused": true,
+      "error": "Native and cumulative history differ",
+      "output_created": false
+    }
+  ],
+  "original_fixture_bytes": {
+    "project.json": "53f4c02985f69459976255ac912dc9c14c0efeabff30d744ed771320fa4eb5a9",
+    "material.json": "769fa49b65e34270a02681821ed12813e56c23cb50fa12f2bc631c5cbdd0aed5",
+    "initial.json": "6447c4554cefc646640771bfd387d91e5a20e115ae7bccbd53fd8b1d08eb28ff",
+    "boundary.json": "f747cc7ea29d424acab167fb7a03f610ea959c001a5ed0eadd09c80d42f1c5c8",
+    "forcing.json": "2a281eab34e346ad93c68aa95c34e4f029dfcbd1b25f1dbba06221e609b8ae2b"
+  },
+  "field_qualification": false
+}

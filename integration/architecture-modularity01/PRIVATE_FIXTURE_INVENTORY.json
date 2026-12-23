@@ -1,0 +1,390 @@
+{
+  "scope": "Every scalar/array declared by the existing focused legacy bridge fixture; immutable constants included. Not all original compiled donor SAVE state.",
+  "fields": [
+    {
+      "module": "MOD_swap_base",
+      "field": "swmacro",
+      "alias": "g0_swmacro"
+    },
+    {
+      "module": "MOD_swap_base",
+      "field": "i_instance",
+      "alias": "g0_i_instance"
+    },
+    {
+      "module": "MOD_arrays",
+      "field": "macp",
+      "alias": "g1_macp"
+    },
+    {
+      "module": "MOD_arrays",
+      "field": "mabbc",
+      "alias": "g1_mabbc"
+    },
+    {
+      "module": "MOD_params",
+      "field": "nihil",
+      "alias": "g2_nihil"
+    },
+    {
+      "module": "MOD_grid",
+      "field": "numnod",
+      "alias": "g3_numnod"
+    },
+    {
+      "module": "MOD_grid",
+      "field": "z",
+      "alias": "g3_z"
+    },
+    {
+      "module": "MOD_grid",
+      "field": "dz",
+      "alias": "g3_dz"
+    },
+    {
+      "module": "MOD_grid",
+      "field": "disnod",
+      "alias": "g3_disnod"
+    },
+    {
+      "module": "variables",
+      "field": "fldaystart",
+      "alias": "g4_fldaystart"
+    },
+    {
+      "module": "variables",
+      "field": "swbotb",
+      "alias": "g4_swbotb"
+    },
+    {
+      "module": "variables",
+      "field": "runon",
+      "alias": "g4_runon"
+    },
+    {
+      "module": "variables",
+      "field": "epd",
+      "alias": "g4_epd"
+    },
+    {
+      "module": "variables",
+      "field": "reva",
+      "alias": "g4_reva"
+    },
+    {
+      "module": "variables",
+      "field": "pondm1",
+      "alias": "g4_pondm1"
+    },
+    {
+      "module": "variables",
+      "field": "dt",
+      "alias": "g4_dt"
+    },
+    {
+      "module": "variables",
+      "field": "runots",
+      "alias": "g4_runots"
+    },
+    {
+      "module": "variables",
+      "field": "t1900",
+      "alias": "g4_t1900"
+    },
+    {
+      "module": "variables",
+      "field": "thetm1",
+      "alias": "g4_thetm1"
+    },
+    {
+      "module": "variables",
+      "field": "qrot",
+      "alias": "g4_qrot"
+    },
+    {
+      "module": "variables",
+      "field": "swkimpl",
+      "alias": "g4_swkimpl"
+    },
+    {
+      "module": "variables",
+      "field": "swkmean",
+      "alias": "g4_swkmean"
+    },
+    {
+      "module": "variables",
+      "field": "hplate",
+      "alias": "g4_hplate"
+    },
+    {
+      "module": "variables",
+      "field": "swbotb3impl",
+      "alias": "g4_swbotb3impl"
+    },
+    {
+      "module": "variables",
+      "field": "swbotb3resvert",
+      "alias": "g4_swbotb3resvert"
+    },
+    {
+      "module": "variables",
+      "field": "deepgw",
+      "alias": "g4_deepgw"
+    },
+    {
+      "module": "variables",
+      "field": "rimlay",
+      "alias": "g4_rimlay"
+    },
+    {
+      "module": "variables",
+      "field": "sw4",
+      "alias": "g4_sw4"
+    },
+    {
+      "module": "variables",
+      "field": "qbotab",
+      "alias": "g4_qbotab"
+    },
+    {
+      "module": "variables",
+      "field": "fldtmin",
+      "alias": "g4_fldtmin"
+    },
+    {
+      "module": "variables",
+      "field": "maxit",
+      "alias": "g4_maxit"
+    },
+    {
+      "module": "variables",
+      "field": "maxbacktr",
+      "alias": "g4_maxbacktr"
+    },
+    {
+      "module": "variables",
+      "field": "critdevh2cp",
+      "alias": "g4_critdevh2cp"
+    },
+    {
+      "module": "variables",
+      "field": "critdevh1cp",
+      "alias": "g4_critdevh1cp"
+    },
+    {
+      "module": "variables",
+      "field": "critdevponddt",
+      "alias": "g4_critdevponddt"
+    },
+    {
+      "module": "variables",
+      "field": "dtmin",
+      "alias": "g4_dtmin"
+    },
+    {
+      "module": "variables",
+      "field": "nodgwl",
+      "alias": "g4_nodgwl"
+    },
+    {
+      "module": "variables",
+      "field": "gwlm1",
+      "alias": "g4_gwlm1"
+    },
+    {
+      "module": "variables",
+      "field": "hm1",
+      "alias": "g4_hm1"
+    },
+    {
+      "module": "variables",
+      "field": "CritDevBalCp",
+      "alias": "g4_CritDevBalCp"
+    },
+    {
+      "module": "variables",
+      "field": "CritDevBalTot",
+      "alias": "g4_CritDevBalTot"
+    },
+    {
+      "module": "variables",
+      "field": "h",
+      "alias": "g4_h"
+    },
+    {
+      "module": "variables",
+      "field": "theta",
+      "alias": "g4_theta"
+    },
+    {
+      "module": "variables",
+      "field": "kmean",
+      "alias": "g4_kmean"
+    },
+    {
+      "module": "variables",
+      "field": "gwlinp",
+      "alias": "g4_gwlinp"
+    },
+    {
+      "module": "variables",
+      "field": "pond",
+      "alias": "g4_pond"
+    },
+    {
+      "module": "variables",
+      "field": "dtold",
+      "alias": "g4_dtold"
+    },
+    {
+      "module": "variables",
+      "field": "qtop",
+      "alias": "g4_qtop"
+    },
+    {
+      "module": "variables",
+      "field": "qbot",
+      "alias": "g4_qbot"
+    },
+    {
+      "module": "variables",
+      "field": "hbot",
+      "alias": "g4_hbot"
+    },
+    {
+      "module": "variables",
+      "field": "itnumb",
+      "alias": "g4_itnumb"
+    },
+    {
+      "module": "variables",
+      "field": "fllowgwl",
+      "alias": "g4_fllowgwl"
+    },
+    {
+      "module": "variables",
+      "field": "k",
+      "alias": "g4_k"
+    },
+    {
+      "module": "variables",
+      "field": "dimoca",
+      "alias": "g4_dimoca"
+    },
+    {
+      "module": "variables",
+      "field": "numbit",
+      "alias": "g4_numbit"
+    },
+    {
+      "module": "variables",
+      "field": "fldecdt",
+      "alias": "g4_fldecdt"
+    },
+    {
+      "module": "variables",
+      "field": "gwl",
+      "alias": "g4_gwl"
+    },
+    {
+      "module": "MOD_top",
+      "field": "q0",
+      "alias": "g6_q0"
+    },
+    {
+      "module": "MOD_top",
+      "field": "flrunoff",
+      "alias": "g6_flrunoff"
+    },
+    {
+      "module": "MOD_top",
+      "field": "ftoph",
+      "alias": "g6_ftoph"
+    },
+    {
+      "module": "MOD_top",
+      "field": "hsurf",
+      "alias": "g6_hsurf"
+    },
+    {
+      "module": "MOD_meteo",
+      "field": "nraidt",
+      "alias": "g7_nraidt"
+    },
+    {
+      "module": "MOD_snow",
+      "field": "melt",
+      "alias": "g10_melt"
+    },
+    {
+      "module": "MOD_frost",
+      "field": "rfcp",
+      "alias": "g11_rfcp"
+    },
+    {
+      "module": "MOD_drain",
+      "field": "nrlevs",
+      "alias": "g12_nrlevs"
+    },
+    {
+      "module": "MOD_drain",
+      "field": "qdra",
+      "alias": "g12_qdra"
+    },
+    {
+      "module": "MOD_irrigation",
+      "field": "qssdi",
+      "alias": "g13_qssdi"
+    },
+    {
+      "module": "MOD_irrigation",
+      "field": "nird",
+      "alias": "g13_nird"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "armpss",
+      "alias": "g14_armpss"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "frarmtrx",
+      "alias": "g14_frarmtrx"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "qexcmpmtx",
+      "alias": "g14_qexcmpmtx"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "dfdhmp",
+      "alias": "g14_dfdhmp"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "ictopmp",
+      "alias": "g14_ictopmp"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "qmplatss",
+      "alias": "g14_qmplatss"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "idecmprat",
+      "alias": "g14_idecmprat"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "fldecmprat",
+      "alias": "g14_fldecmprat"
+    },
+    {
+      "module": "MOD_swap_mp",
+      "field": "fldecMPmbf",
+      "alias": "g14_fldecMPmbf"
+    }
+  ]
+}

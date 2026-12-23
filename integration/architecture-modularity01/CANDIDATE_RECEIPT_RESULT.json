@@ -1,0 +1,87 @@
+{
+  "status": "CAUSAL_EXPERIMENT_PASS_NOT_GENERIC_INTERFACE_OR_PUBLIC_ADMISSION",
+  "production_source_changed": false,
+  "public_original_donor_unification_qualified": false,
+  "paired_control": {
+    "status": "ACTUAL_NATIVE_REFUSAL_RETAINED",
+    "day": 1,
+    "accepted_days": 0,
+    "independent_residual_cm": -8.466951747015342e-07
+  },
+  "candidate_strict": {
+    "status": "EXPERIMENT_NATIVE_COMPLETED",
+    "accepted_days": 2,
+    "maximum_accepted_kernel_residual_cm": 3.5284275501368256e-13,
+    "native_seconds": 1.8475416000001132,
+    "native_20_second_cap_reached": false,
+    "same_original_provider_and_kernel": true,
+    "existing_elapsed_window_guard_cm": "1e-10*(elapsed+dt)",
+    "additional_existing_absolute_Newton_target_cm": "1e-12",
+    "full_v48_pond_Jacobian_restored": false
+  },
+  "central_raw": [
+    "CANDIDATE_RECEIPT_DIAGNOSTIC_RAW.json",
+    "CANDIDATE_RECEIPT_STRICT_RAW.json"
+  ],
+  "remaining": [
+    "Abstract actual-candidate receipt contract in existing soil_water_solver_t evaluation context",
+    "Preserve all original required numerical policies with source identity",
+    "Two-backend contract cases including required/unavailable/nonfinite receipt refusal",
+    "Actual rejection/private rollback/retry and own native restart",
+    "Public project adapter qualification; no old BUILD identity rebound"
+  ],
+  "five_day_without_pond_tangent": {
+    "status": "ACTUAL_CANDIDATE_COLD_FAILURE_RETAINED",
+    "experimental_public_admission": false,
+    "events": [
+      {
+        "label": "direct",
+        "error": "RuntimeError(\"Missing {'HYBRID_DAY_RETURN'}, process exited with 1\")",
+        "seconds": 20.021738800001913,
+        "native_20_second_cap_reached": true
+      }
+    ],
+    "original_actor_receipt_sha256": "75831a804ce7071999a98d37e53b9763c335b50b7130d7d818873f61d745ad8d",
+    "executable_sha256": "20c8224c5b8e8ce5b7388feab84d7dab5a696385c26e1249a2bc2a2746625d22",
+    "source_actor": "4fd37da3dfd86fc56e07ef80b27fecde152cb981",
+    "error": "RuntimeError(\"Missing {'HYBRID_DAY_RETURN'}, process exited with 1\")",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\.codex\\worktrees\\architecture-closure02\\SWAP5\\integration\\architecture-modularity01\\candidate_receipt_restart.py\", line 96, in main\n    direct = run('direct')\n  File \"C:\\Users\\Veldh012\\.codex\\worktrees\\architecture-closure02\\SWAP5\\integration\\architecture-modularity01\\candidate_receipt_restart.py\", line 63, in run\n    actual = host.run(exe, host.executable(base, 'day_kernel'), cache / 'independent-water',\n        target, 5, runtime=True, publish_day=5, checkpoint_binding=binding,\n        project=project, model=project.model, **kwargs)\n  File \"C:\\Users\\Veldh012\\.codex\\worktrees\\architecture-closure02\\SWAP5\\app\\hybrid_water\\daily_host.py\", line 1899, in run\n    budget = host.step(column, checkpoint=day == publish_day)\n  File \"C:\\Users\\Veldh012\\.codex\\worktrees\\architecture-closure02\\SWAP5\\app\\hybrid_water\\daily_host.py\", line 1756, in step\n    _, response = receive(current.worker, current.transcript, {\"HYBRID_DAY_RETURN\"})\n                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Veldh012\\.codex\\worktrees\\architecture-closure02\\SWAP5\\app\\hybrid_water\\daily_host.py\", line 1423, in receive\n    raise RuntimeError(f\"Missing {prefixes}, process exited with {process.wait()}\")\nRuntimeError: Missing {'HYBRID_DAY_RETURN'}, process exited with 1\n"
+  },
+  "five_day_with_existing_pond_tangent": {
+    "status": "FIVE_DAY_EXPERIMENT_AND_OWN_COLD_PASS",
+    "experimental_public_admission": false,
+    "events": [
+      {
+        "label": "direct",
+        "actual": {
+          "committed_days": 5,
+          "maximum_accepted_residual_cm": 3.5284275501368256e-13,
+          "first_refusal": null
+        },
+        "seconds": 0.8869622999991407,
+        "native_20_second_cap_reached": false
+      },
+      {
+        "label": "cold",
+        "actual": {
+          "committed_days": 3,
+          "maximum_accepted_residual_cm": 3.0375701953744283e-13,
+          "first_refusal": null
+        },
+        "seconds": 0.8495646999981545,
+        "native_20_second_cap_reached": false
+      }
+    ],
+    "original_actor_receipt_sha256": "8dcbfd28669354ae751efc2f4b8cadbb2d3c7517e11f53d3f406b07d847c5b9d",
+    "executable_sha256": "1eefcea9295f5bc4d62e75d07348dc6f768343769d4650ed12bcf66f003a999c",
+    "source_actor": "8cbfe8549a11d1c69de97a290f52eb22a27cabc2",
+    "direct_independent_decimal_daily_max_cm": "3.519797E-13",
+    "cold_independent_decimal_daily_max_cm": "3.03039623E-13",
+    "complete_native_byte_exact": true,
+    "physical_receipts_exact": true,
+    "origin_preserved": true,
+    "original_v48_complete_numerical_policy_qualification": false
+  },
+  "five_day_original_incomplete_cap_role": "candidate-five-cold: actual exception retained; cap UNKNOWN because original harness lost latch",
+  "next_interface_proposal": "CANDIDATE_RECEIPT_INTERFACE_PROPOSAL.md; not yet generic production implementation"
+}

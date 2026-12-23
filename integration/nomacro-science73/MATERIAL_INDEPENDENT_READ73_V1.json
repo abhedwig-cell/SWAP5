@@ -1,0 +1,69 @@
+{
+  "status": "LOCAL_O0_O2_MATERIAL_INTERFACE_INDEPENDENTLY_READ",
+  "actual_reader": "058d141af5bcd97954a547f857351924a48c1ff3",
+  "routes": [
+    {
+      "actual_source": "058d141af5bcd97954a547f857351924a48c1ff3",
+      "optimization": "O0",
+      "raw_stdout_sha256": "0045175bfb807a689781daa7ad2fb6f72bfc70f34a9464764e7497a0b15193c7",
+      "material_queries": 18,
+      "actual_processes": 2,
+      "source_law_delegation_exact": true,
+      "all_34_original_dry_solids_exact": true,
+      "independent_DeVries_max_ULP_difference": 4.0,
+      "independent_caloric_capacity_max_error_J_cm3_K": 5.827689619763987e-16,
+      "capacity_rounding_column_energy_bounds_J_m2_at_abs_T_40C": {
+        "0": 3.4663480916557635e-08,
+        "1": 5.042350671079054e-09,
+        "2": 4.961030469395444e-09,
+        "3": 4.8797102677118344e-09,
+        "4": 5.6918384102251364e-09,
+        "5": 1.4248610269072647e-08,
+        "6": 3.421325101747419e-09,
+        "7": 5.045581386774023e-09,
+        "8": 4.33196402127578e-08
+      },
+      "all_interior_and_bottom_dimensional_conversions_correctly_rounded": true,
+      "invalid_refusals_per_process": 6,
+      "query_retry_exact": true,
+      "process_reconstruction_stdout_exact": true,
+      "richards_calls": 0,
+      "heat_solve_calls": 0
+    },
+    {
+      "actual_source": "058d141af5bcd97954a547f857351924a48c1ff3",
+      "optimization": "O2",
+      "raw_stdout_sha256": "0045175bfb807a689781daa7ad2fb6f72bfc70f34a9464764e7497a0b15193c7",
+      "material_queries": 18,
+      "actual_processes": 2,
+      "source_law_delegation_exact": true,
+      "all_34_original_dry_solids_exact": true,
+      "independent_DeVries_max_ULP_difference": 4.0,
+      "independent_caloric_capacity_max_error_J_cm3_K": 5.827689619763987e-16,
+      "capacity_rounding_column_energy_bounds_J_m2_at_abs_T_40C": {
+        "0": 3.4663480916557635e-08,
+        "1": 5.042350671079054e-09,
+        "2": 4.961030469395444e-09,
+        "3": 4.8797102677118344e-09,
+        "4": 5.6918384102251364e-09,
+        "5": 1.4248610269072647e-08,
+        "6": 3.421325101747419e-09,
+        "7": 5.045581386774023e-09,
+        "8": 4.33196402127578e-08
+      },
+      "all_interior_and_bottom_dimensional_conversions_correctly_rounded": true,
+      "invalid_refusals_per_process": 6,
+      "query_retry_exact": true,
+      "process_reconstruction_stdout_exact": true,
+      "richards_calls": 0,
+      "heat_solve_calls": 0
+    }
+  ],
+  "local_O0_O2_entire_stdout_exact": true,
+  "original_input_sha256": "63575bca2cfc693623dd37049cbda967e7d015207b97d193e39121648026f347",
+  "only_material_interface_qualified_locally": true,
+  "coupled_energy_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

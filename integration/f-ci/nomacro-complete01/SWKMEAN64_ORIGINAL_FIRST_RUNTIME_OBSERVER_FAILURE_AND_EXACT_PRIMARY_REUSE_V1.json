@@ -1,0 +1,17 @@
+{
+  "status": "ORIGINAL_FOURDAY_GROUNDWATER_CDE_PRIMARY_RETAINED_READER_MAPPING_CORRECTION_ONLY_NO_PRODUCTION_CHANGE",
+  "original_producer": "09dd589937d6d937158abf89536519fdc535de9a",
+  "original_profile": "mean64-gwcde-O0-prototype-v1",
+  "actual_original_BUILD_sha256": "66d3a980e4e79395d51f2dc37f432ec4ac1e63e259b9d26f225c7e8f1d8e336b",
+  "actual_original_daily_water_max_cm": "7.781504594183437E-15",
+  "actual_original_every_prefix_water_max_cm": "1.283989061167455286E-14",
+  "actual_original_daily_CDE_max_mg_cm2": "8.178E-16",
+  "actual_original_every_prefix_CDE_max_mg_cm2": "4.707931572420181E-16",
+  "original_observer_failure": "Copied thermal/drained test asserted positive slot5 for any outward water. Slot5 is lateral drainage only; original signed bottom slot4 is negative for actual bottom export. Current groundwater run has nonzero signed bottom export, zero lateral drain and zero noheat decay.",
+  "original_noheat_law": "Original solute.f90 sets ftemp=0 when SWHEA0; existing constituent61 driver explicitly requires zero decomposition even with SWDC1. Do not claim active decay.",
+  "current_reader_correction": "Positive chemical export remains required for actual outward water, using the original signed bottom and lateral-drain terms; every water/CDE/AGE/convergence/native criterion is unchanged. Read-only correction; app/src/tools/reference unchanged.",
+  "next": "Reuse exact original4day primary, original BUILD/native identities and completed ledgers; run only missing exact cold2to4 and remaining interface checks. Continue other five independent selected prototypes.",
+  "primary_reexecution_selected": false,
+  "original_failure_role_retained": true,
+  "canonical_admission": false
+}

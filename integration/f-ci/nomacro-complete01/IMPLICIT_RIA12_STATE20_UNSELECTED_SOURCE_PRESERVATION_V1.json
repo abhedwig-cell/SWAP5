@@ -1,0 +1,120 @@
+{
+  "status": "TWELVE_ACTUAL_CURRENT_GENERATED_FORTRAN_AND_SDK_CLOSURES_EXACT_TO_REAL_CANONICAL_M19",
+  "admitted_parent": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+  "actual_current_source": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+  "phases": [
+    {
+      "phase": "M19",
+      "actual_head": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+      "returncode": 0
+    },
+    {
+      "phase": "CURRENT",
+      "actual_head": "be314a2e7ec0aca5bdb33d00d9e554d93b45df30",
+      "returncode": 0
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "extra_checkouts_created": 0,
+  "HEAD_or_source_namespaces_projected": false,
+  "contexts": [
+    {
+      "family": "explicit-ria12",
+      "case": "water-snow0",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 15
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "water-snow0",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 15
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "water-snow1",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 18
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "water-snow1",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 18
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "cde-snow0",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 18
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "cde-snow0",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 18
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "cde-snow1",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 21
+    },
+    {
+      "family": "explicit-ria12",
+      "case": "cde-snow1",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 21
+    },
+    {
+      "family": "implicit-table",
+      "case": "soil-tables",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 26
+    },
+    {
+      "family": "implicit-table",
+      "case": "soil-tables",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 26
+    },
+    {
+      "family": "implicit-table",
+      "case": "water-soil-tables",
+      "optimization": "O0",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 21
+    },
+    {
+      "family": "implicit-table",
+      "case": "water-soil-tables",
+      "optimization": "O2",
+      "entire_generated_Fortran_exact": true,
+      "original_SDK_objects_modules_flags_and_library_exact": true,
+      "generated_file_count": 21
+    }
+  ],
+  "old_BUILD_or_scientific_identities_rewritten": false
+}

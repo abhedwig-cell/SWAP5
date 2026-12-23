@@ -1,0 +1,84 @@
+{
+  "status": "BOUNDED_OFFLINE_FROZEN_WATER34_TRUE_FULL_ENERGY_THERMAL_COLD_INTERNAL_REFUSAL_PASS",
+  "actual_reader_source": "85a53a567ed783f06e27e279a54315d0df7f526e",
+  "actual_reader_sha256": "d4e8d115ff06fb33dd62624f42d783798df6794151388600ac570b8482d3988b",
+  "actual_execution_source": "d79893344e357baaa70535e1257000a8fab8e1cb",
+  "actual_build_source": "d79893344e357baaa70535e1257000a8fab8e1cb",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "optimization": "O0",
+  "model_binding": "f981727353dcd9fcd307e380ff295d5a8c1ae69eaa4a713837625812eec11cb5",
+  "cold_all_29_owned_states_exact": true,
+  "refusal_owned_state_all_bytes_exact": true,
+  "valid_retry_without_owned_restore_exact": true,
+  "wrong_model_binding_refused_before_frame": true,
+  "retained_numeric_objects": 6,
+  "new_compile_link_invocations": 2,
+  "whole_new_public_runtime_qualified": false,
+  "whole_application_empty_warm_ice_transition_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "old_original_periods_executed": 0,
+  "excluded_pair_actual_selections": 0,
+  "independent": {
+    "full": {
+      "status": "INDEPENDENT_100_DIGIT_34_CELL_ALL_ACTUAL_PARENTS_TRUE_EXTERIOR_FULL_ORIGIN_PASS",
+      "frames": 81,
+      "actual_parents": 3138,
+      "parent_roles": {
+        "0_produced": 3138
+      },
+      "max_cell_J_cm2": "9.23753714339132968218144514465863567938077207881349401128420764906782715755912314957945744528E-13",
+      "max_interval_J_cm2": "6.281897412895866394776383852615056431021909835860219589671653136012178785290659768870985E-11",
+      "max_full_origin_J_cm2": "3.980506787955919704049012074796475015819357616302897334442104189481602729447500655046754E-10",
+      "refusal_seen": false,
+      "refusal_parents": [],
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "old_original_periods_executed": 0,
+      "excluded_pair_actual_selections": 0
+    },
+    "cold": {
+      "status": "INDEPENDENT_100_DIGIT_34_CELL_ALL_ACTUAL_PARENTS_TRUE_EXTERIOR_FULL_ORIGIN_PASS",
+      "frames": 29,
+      "actual_parents": 1173,
+      "parent_roles": {
+        "0_produced": 1173
+      },
+      "max_cell_J_cm2": "8.819120233806764968787574646409612066311640622698457925355688336922098665684784826358223980713E-13",
+      "max_interval_J_cm2": "6.281897412895866394776383852615056431021909835860219589671653136012178785290659768870985E-11",
+      "max_full_origin_J_cm2": "3.980506787955919704039865765457000244047640383878352339541938711343663178360145839400882E-10",
+      "refusal_seen": false,
+      "refusal_parents": [],
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "old_original_periods_executed": 0,
+      "excluded_pair_actual_selections": 0
+    },
+    "refusal": {
+      "status": "INDEPENDENT_100_DIGIT_34_CELL_ALL_ACTUAL_PARENTS_TRUE_EXTERIOR_FULL_ORIGIN_PASS",
+      "frames": 2,
+      "actual_parents": 81,
+      "parent_roles": {
+        "0_produced": 81
+      },
+      "max_cell_J_cm2": "9.68062173101588855142022255904100875174952001155293655872383937573611240249052983006328988043E-13",
+      "max_interval_J_cm2": "6.037465103390070725365924242418559315200998209855018213829553245960855237931757882213819E-11",
+      "max_full_origin_J_cm2": "6.598477876488003129873415612850718951196474444483206816246863041325139693666395271129350E-11",
+      "refusal_seen": true,
+      "refusal_parents": [
+        {
+          "trial_skin_C": "0",
+          "returned_skin_C": "78.2113077137528165394542156718671321868896484375"
+        },
+        {
+          "trial_skin_C": "50",
+          "returned_skin_C": "70.4516071773429075619787909090518951416015625"
+        }
+      ],
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "old_original_periods_executed": 0,
+      "excluded_pair_actual_selections": 0
+    }
+  }
+}

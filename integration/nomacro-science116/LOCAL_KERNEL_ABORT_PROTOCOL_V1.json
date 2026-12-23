@@ -1,0 +1,138 @@
+{
+  "status": "INDEPENDENT_REAL_KERNEL_O0_O2_TYPED_ABORT_STATE_AND_DIRECT_RETRY_PROTOCOL_PROOF_READ",
+  "actual_reader_source": "ebf652c30ed94f90f5e7d00ab90217732d73d2d1",
+  "actual_producer_source": "be06f52fdbf4689edbd786310597ec664da42751",
+  "profiles": {
+    "O0": {
+      "clean": {
+        "snapshots": 6,
+        "accepted": 2,
+        "aborted": 0,
+        "refused": 0
+      },
+      "abort-retry": {
+        "snapshots": 12,
+        "accepted": 2,
+        "aborted": 3,
+        "refused": 0
+      },
+      "foreign-column": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "foreign-day": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "foreign-kind": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "extra-token": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "short-control": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "physical-mass-refusal": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "oversized-control": {
+        "snapshots": 2,
+        "accepted": 0,
+        "aborted": 0,
+        "refused": 0
+      }
+    },
+    "O2": {
+      "clean": {
+        "snapshots": 6,
+        "accepted": 2,
+        "aborted": 0,
+        "refused": 0
+      },
+      "abort-retry": {
+        "snapshots": 12,
+        "accepted": 2,
+        "aborted": 3,
+        "refused": 0
+      },
+      "foreign-column": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "foreign-day": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "foreign-kind": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "extra-token": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "short-control": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "physical-mass-refusal": {
+        "snapshots": 6,
+        "accepted": 1,
+        "aborted": 0,
+        "refused": 1
+      },
+      "oversized-control": {
+        "snapshots": 2,
+        "accepted": 0,
+        "aborted": 0,
+        "refused": 0
+      }
+    }
+  },
+  "all_committed_state_IEEE_words_equal_to_independent_oracle": true,
+  "repeated_abort_keeps_clock_ticket_revision_and_full_exposed_state": true,
+  "unchanged_other_column_and_direct_retry_match_clean_control": true,
+  "genuine_physical_mass_refusal_keeps_committed_state": true,
+  "malformed_control_is_not_a_physical_reply": true,
+  "all_O0_O2_protocol_records_exact": true,
+  "semantic_reader_controls_refused": [
+    "changed-committed-pressure-word",
+    "omitted-abort-receipt",
+    "physical-mass-failure-promoted"
+  ],
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "qualification_scope": "Local actual transactional-kernel protocol with manufactured replies only; no SWAP trajectory or legacy-worker recovery is qualified",
+  "real_worker_replacement_qualified": false,
+  "whole_coupled_private_rollback_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true
+}

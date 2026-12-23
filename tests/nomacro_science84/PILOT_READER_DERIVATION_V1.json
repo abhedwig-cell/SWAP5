@@ -1,0 +1,70 @@
+{
+  "parent": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "original_path": "tests/nomacro_science82/read_pilot82.py",
+  "original_sha256": "732b24d16206948bdd29f75d29368c869924e5911bb069e6a8884671dc828e42",
+  "replacements": [
+    {
+      "old": "Independent exact local/atmosphere balances and complete native77/SG63 read.",
+      "new": "Independent exact mixed liquid/ice stock, retention, local and fixed-origin energy read.",
+      "count": 1
+    },
+    {
+      "old": "from tests.nomacro_science82.build_pilot82 import scope,R",
+      "new": "from tests.nomacro_science84.build_pilot84 import scope,R",
+      "count": 1
+    },
+    {
+      "old": "0x5335464D454C3832",
+      "new": "0x5335464D49583834",
+      "count": 1
+    },
+    {
+      "old": " assert sg[23]==1 and skin[0]==0 and skin[1]>0 and skin[2]<=0",
+      "new": " assert sg[23]==1 and skin[0]>=0 and skin[1]>0 and skin[2]<=0\n assert skin[0]==0 or skin[2]==0\n assert binary64([f'{image[-13]:016x}'])==[F(.001)]",
+      "count": 1
+    },
+    {
+      "old": " assert b['status']=='BUILDING_PILOT82'\n assert producer=='1ffdc7f5716ba5db75b6c0871c72178b4910a022'\n refusal=json.loads((R/'integration/nomacro-science82/PILOT_V2_POSTPROCESS_REFUSAL_V1.json').read_bytes())\n assert H((directory/'BUILD.json').read_bytes())==refusal['original_BUILD_sha256']\n assert refusal['actual_model_returncode']==0 and refusal['committed_intervals']==1 and refusal['compiler_or_model_reruns']==0\n",
+      "new": " assert b['status']=='LOCAL84_ONE_INTERVAL_MIXED_PHASE_RETENTION_EXPORT_PILOT_EXECUTED_INDEPENDENT_READ_PENDING'\n assert producer=='2cea116c8d8fd3187ac68675eeb4d4473b6c2378'\n",
+      "count": 1
+    },
+    {
+      "old": "phase_delivery82.exe",
+      "new": "phase_mixed84.exe",
+      "count": 1
+    },
+    {
+      "old": "     assert ss[0]==0 and ss[1]>0 and ss[2]<=0",
+      "new": "     assert ss[0]>=0 and ss[1]>0 and ss[2]<=0\n     assert ss[0]==0 or ss[2]==0",
+      "count": 1
+    },
+    {
+      "old": "assert heated[0]>0 and heated[1]>0 and heated[2]==0 and skin1==[F(0),heated[1],F(0)]",
+      "new": "assert heated[0]>0 and heated[1]>0 and heated[2]==0 and skin1[0]>0 and skin1[1:]==[heated[1],F(0)]\n    limit('independent_existing_retention_law',skin1[0]-F(.001)*heated[1],ML/16)\n    limit('independent_phase_drain_mass',heated[0]-skin1[0]-exports[0],ML/16)\n    limit('independent_phase_drain_energy',surface_stock(skin1)-surface_stock(heated)+exports[0]*h(0,exports[1]),EL)\n    assert r['ACTUAL_MIXED_PHASE_RETENTION_EXPORT']==['1']",
+      "count": 1
+    },
+    {
+      "old": "assert exports[0]==heated[0]==pf[0] and exports[1]==0 and exports[2]==sublimation and exports[3]==mixed[2]",
+      "new": "assert 0<exports[0]<heated[0] and exports[0]==pf[0] and exports[1]==0 and exports[2]==sublimation and exports[3]==mixed[2]",
+      "count": 1
+    },
+    {
+      "old": "+skin1[1]-origins[1]-actual_ext[1]",
+      "new": "+sum(skin1[:2])-origins[1]-actual_ext[1]",
+      "count": 1
+    },
+    {
+      "old": "stored_surface_ice_kg_m2=float(skin1[1]),",
+      "new": "stored_surface_liquid_kg_m2=float(skin1[0]),stored_surface_ice_kg_m2=float(skin1[1]),actual_liquid_export_kg_m2=float(exports[0]),existing_retention_ratio=.001,",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED82_ONE_INTERVAL_MELT_DELIVERY_INDEPENDENT_LOCAL_AND_GLOBAL_READ_PASS",
+      "new": "BOUNDED84_ONE_INTERVAL_MIXED_PHASE_RETENTION_EXPORT_INDEPENDENT_LOCAL_AND_GLOBAL_READ_PASS",
+      "count": 1
+    }
+  ],
+  "new_sha256": "ef887484dcde00fab1ef27a8dc542001d86021f244117a3b92720cdc5eb99217",
+  "compiler_executions": 0,
+  "model_executions": 0
+}

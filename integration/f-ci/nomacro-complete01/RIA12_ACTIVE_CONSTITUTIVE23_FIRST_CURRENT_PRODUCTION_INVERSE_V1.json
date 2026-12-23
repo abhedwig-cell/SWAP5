@@ -1,0 +1,81 @@
+{
+  "status": "WHOLE_ACTIVE_RIA_PRODUCTION_AND_CI_TRANSPORT_INVERSE_TO_M22_PASS",
+  "actual_head": "d598230082a483de2c9e488f2dbff64530a95e91",
+  "admitted_parent": "3f06c8bacc5c9bc6d5710cf98fb415b72c19c5d1",
+  "production_files": {
+    "app/hybrid_water/daily_coupling.py": {
+      "actual_git_sha256": "fb1a31d4818a756d826db3a4419ec670f2b01d9f099bd8b95649462e8955774b",
+      "actual_working_sha256": "fb1a31d4818a756d826db3a4419ec670f2b01d9f099bd8b95649462e8955774b",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/daily_host.py": {
+      "actual_git_sha256": "bb365584cc21fded15250bcaeec4efa2df47f4d56b62fe06cc639f89f3f15167",
+      "actual_working_sha256": "bb365584cc21fded15250bcaeec4efa2df47f4d56b62fe06cc639f89f3f15167",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/implicit_ria12_noheat_state.py": {
+      "actual_git_sha256": "a8ad5d3cb21a44666699a0b0a86b77908c3b55e18d16a5741abdd9b367d6dd32",
+      "actual_working_sha256": "6ec62aaf34402442c88050b833cddfdcb6d1112a2948ef92213901ad3bcbd4ff",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/implicit_ria12_state.py": {
+      "actual_git_sha256": "061f7779f621b35ef1d4013aa620cdb6dd04cb1b5eeec271530195a3d6cbcb5f",
+      "actual_working_sha256": "9fd9c8cd0ce7f691b446c683247d715e8c237e1268a53850d6aabb51d60e7649",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/ordinary_pond_source_guard.py": {
+      "actual_git_sha256": "7420e0a9efb00d3b5e300e0bf4514ca8806622bdfaf7f9100ca0ba959f939ced",
+      "actual_working_sha256": "cd1cd41d3672cf03537e65da2a3d9f7e54659a2e06b5524a061902f050f09c3e",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/original_output.py": {
+      "actual_git_sha256": "94dd440f7bc35a8f70b7647121774b38e1a5d73b3f5ddf70f979d0eb86322904",
+      "actual_working_sha256": "1ef39df7a220df3d55f4160a65f657097cf947bc4be19c3819198d31d90a269d",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/original_ria12_corrected.py": {
+      "actual_git_sha256": "35ad7cb6b81e1270b89e89ab6e0d2a58091e24f4ef03de583e6a8b6314cfc438",
+      "actual_working_sha256": "06509b759f91bf6f3a1ddec3f91d73badff476cf11a31c91de03b5a48f8a61e1",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/original_ria12_thermal.py": {
+      "actual_git_sha256": "52c0580a6f06b4286bfdba2ef69eafd84611ab279cd086cc4bb839120e1ff8b4",
+      "actual_working_sha256": "315f04b37aec4fce40b26ca8be2a710699b87536f8528163ae17ef8123862441",
+      "role": "complete_literal_parent_inverse"
+    },
+    "app/hybrid_water/ria12_active_native.f90": {
+      "actual_git_sha256": "150821e334df47a27af2737ac37cc4caaa740cd132d4200a06cb965ade56d211",
+      "actual_working_sha256": "150821e334df47a27af2737ac37cc4caaa740cd132d4200a06cb965ade56d211",
+      "role": "explicit_new_source"
+    },
+    "app/hybrid_water/ria12_active_state.py": {
+      "actual_git_sha256": "d059c80d099c00b0f4e05f84a0bdda752ed782410e4144766a22d7bf7ff44091",
+      "actual_working_sha256": "d059c80d099c00b0f4e05f84a0bdda752ed782410e4144766a22d7bf7ff44091",
+      "role": "explicit_new_source"
+    },
+    "app/hybrid_water/ria12_event_closure.py": {
+      "actual_git_sha256": "9c1831e1eaed30e1aabd67178ea7e5628faafe12c806b6b6bf6691081384d1a2",
+      "actual_working_sha256": "cc3e0170ccc3cd4006f4fae1cca401abc2f35ca7d4aec7efbf07fb42c0c67b23",
+      "role": "complete_literal_parent_inverse"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/manifest.json": {
+      "actual_git_sha256": "8d6922e8b5e9e1b6ae9ecc19874702c74a841fede951e72fb62b6858de51ce25",
+      "actual_working_sha256": "8d6922e8b5e9e1b6ae9ecc19874702c74a841fede951e72fb62b6858de51ce25",
+      "role": "explicit_new_source"
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-RIA12-ACTIVE-CONSTITUTIVE-01/source.py": {
+      "actual_git_sha256": "a07c81b673e390758afddc93c00cdbf32a21d52bc41ef0931dbe30e9ae0144c7",
+      "actual_working_sha256": "45505c555b49d1ea53694af200825e2798fd0293ce5ea8a901b89fc4b05f96cf",
+      "role": "explicit_new_source"
+    }
+  },
+  "consistent_original_equations_unchanged": true,
+  "declared_reference_correction": "NOMACRO-RIA12-SIGNED-PHYSICAL-PRESSURE-VAPOR-01",
+  "pressure_state_or_inputs_normalized": false,
+  "mass_or_nonlinear_limits_relaxed": false,
+  "native_semantic_version": 2,
+  "whole_CI_authority_and_component_commands_unchanged": true,
+  "source_or_HEAD_projected": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

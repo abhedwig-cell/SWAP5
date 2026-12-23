@@ -1,0 +1,9 @@
+{
+  "source": "d4847567bc2",
+  "role": "Qualification observer setup refusal, not model failure",
+  "failure": "Observer assumed at least six independent native files; actual original fixture emits five named files",
+  "original_files": ["hot-initial.bin", "hot-checkpoint.bin", "hot-final.bin", "cold-initial.bin", "cold-final.bin"],
+  "repair": "Require the exact five original names and every original hash; no source/physics/state/input mutation or criterion relaxation",
+  "compiler_calls": 0,
+  "native_calls": 0
+}

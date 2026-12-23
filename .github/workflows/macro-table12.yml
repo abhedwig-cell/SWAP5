@@ -1,0 +1,62 @@
+name: First source-bound macro crop root table crossing
+on:
+  push:
+    branches: [codex/macro-table12]
+    paths: ['integration/macro-table12/CI_SELECTION.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macro-table12-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: app/hybrid_water
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 256
+          filter: blob:none
+          sparse-checkout: |
+            src
+            app
+            tools/solute
+            tests/macro_table12
+            tests/macro_phase11
+            tests/macro_zero10
+            tests/macro_crop09
+            tests/macro_project08
+            tests/macro_general07
+            tests/macro_release06
+            tests/macro_core
+            tests/macro_integration05
+            tests/support
+            integration/macro-table12
+            reference/swap-4.3.1/projects/3.macroporeflow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Literal production and source guard
+        run: python3 -B tests/macro_table12/source.py
+      - name: One original table crossing and own cold continuation
+        run: python3 -B tests/macro_table12/qualify.py --build "$RUNNER_TEMP/table-build" --output "$RUNNER_TEMP/table-evidence" --cache "$RUNNER_TEMP/table-cache" --opt ${{ matrix.opt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-table12-${{ matrix.opt }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/table-evidence/**
+            ${{ runner.temp }}/table-build/**/BUILD.json
+            ${{ runner.temp }}/table-build/**/link.rsp
+            ${{ runner.temp }}/table-build/**/table_case
+            ${{ runner.temp }}/table-build/**/project_window
+            ${{ runner.temp }}/table-cache/FIXTURE_CUSTODY.json

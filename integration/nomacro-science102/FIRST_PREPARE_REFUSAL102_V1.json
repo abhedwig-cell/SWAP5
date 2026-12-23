@@ -1,0 +1,12 @@
+{
+  "status": "ORIGINAL_SETUP_FAILURE_OBSERVED_BEFORE_COMPILER_OR_MODEL",
+  "tool_chunk": "245830",
+  "exception": "FileNotFoundError",
+  "cause": "Qualification input materializer invoked the public preflight before writing its separately declared forcing file.",
+  "correction": "Write the explicit forcing before any public preflight. Use a fresh registered cache; retain the partial original cache and original failure role.",
+  "physical_or_acceptance_guard_changed": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "raw_stderr_location": "Original tool output chunk245830; this JSON is an observation record, not a reconstructed raw stderr file.",
+  "excluded_pair_actual_selections": 0
+}

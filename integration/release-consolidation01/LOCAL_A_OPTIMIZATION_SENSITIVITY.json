@@ -1,0 +1,55 @@
+{
+  "status": "MEASURED",
+  "contexts": "Windows GNU16.2 O0/O2 kernel and generated donor, immutable original provider O2",
+  "checks": [
+    {
+      "application": "grass",
+      "days": 1827,
+      "all_physical_daily_records_exact": true,
+      "difference_count": 0,
+      "first_differences": [],
+      "max_head_difference_cm": 0.0,
+      "native_endpoint_exact": {
+        "macro.bin": true,
+        "result.end": true
+      }
+    },
+    {
+      "application": "hupsel",
+      "days": 1096,
+      "all_physical_daily_records_exact": true,
+      "difference_count": 0,
+      "first_differences": [],
+      "max_head_difference_cm": 0.0,
+      "native_endpoint_exact": {
+        "macro.bin": true,
+        "result.end": true
+      }
+    },
+    {
+      "application": "saltfarm",
+      "days": 1461,
+      "all_physical_daily_records_exact": true,
+      "difference_count": 0,
+      "first_differences": [],
+      "max_head_difference_cm": 0.0,
+      "native_endpoint_exact": {
+        "macro.bin": true,
+        "result.end": true
+      }
+    },
+    {
+      "application": "independent",
+      "days": 35,
+      "all_physical_daily_records_exact": true,
+      "difference_count": 0,
+      "first_differences": [],
+      "max_head_difference_cm": 0.0,
+      "native_endpoint_exact": {
+        "macro.bin": true,
+        "result.end": true
+      }
+    }
+  ],
+  "no_time_refinement_claim": true
+}

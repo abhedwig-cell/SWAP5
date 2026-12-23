@@ -1,0 +1,163 @@
+{
+  "schema": "SCIENCE90_ACTUAL_JOINT_DRIVER_DERIVATION_V1",
+  "parent": "1c6ff128b0cf727ae92f213d8ca2632baba3be72",
+  "original_path": "tests/nomacro_science87/root_point_persistent87.f90",
+  "original_whole_file_sha256": "4d593e3d9785c212473ef6557080278867f588f274431cbcc4541024dee9db0d",
+  "original_program_extraction": "Suffix beginning newline program coupled_surface_driver87",
+  "new_path": "tests/nomacro_science90/persistent_joint_driver90.f90",
+  "new_sha256": "f1036454eb98911b21411cf9d2390a7fcc5b81faa447ea70ef134353dea03c4f",
+  "replacements": [
+    {
+      "old": "program coupled_surface_driver87",
+      "new": "program coupled_surface_driver90",
+      "count": 1
+    },
+    {
+      "old": " use fixture_frozen_surface87",
+      "new": " use fixture_frozen_surface87\n use fixture_joint_soil_leaf90\n use mod_cold_root_warm_leaf89\n use mod_dry_canopy_energy19",
+      "count": 1
+    },
+    {
+      "old": "type(frozen_surface87_context_t)",
+      "new": "type(joint90_context_t)",
+      "count": 1
+    },
+    {
+      "old": "type(frozen_surface87_state_t)",
+      "new": "type(joint90_state_t)",
+      "count": 1
+    },
+    {
+      "old": "type(frozen_surface87_trial_t)",
+      "new": "type(joint90_trial_t)",
+      "count": 1
+    },
+    {
+      "old": " type(frozen_surface87_observation_t)::o,bado,ro",
+      "new": " type(frozen_surface87_observation_t)::o,bado,ro\n type(joint90_observation_t)::jo,jbad,jretry",
+      "count": 1
+    },
+    {
+      "old": " real(real128)::actual_seconds",
+      "new": " integer(int64),parameter::REQUEST_MAGIC=int(z'5335435251303839',int64),RESULT_MAGIC=int(z'5335435253303839',int64)\n integer::trial_calls=0,leaf_refusals=0,exact_retries=0\n real(real128)::book90(4),combined90(3),stock90(3)\n real(real128)::actual_seconds",
+      "count": 1
+    },
+    {
+      "old": "inspect_trial_frozen_surface87",
+      "new": "inspect_trial_joint90",
+      "count": 8
+    },
+    {
+      "old": "create_frozen_surface87",
+      "new": "create_joint90",
+      "count": 1
+    },
+    {
+      "old": "seed_frozen_surface87",
+      "new": "seed_joint90",
+      "count": 1
+    },
+    {
+      "old": "trial_frozen_surface87",
+      "new": "trial_joint90",
+      "count": 8
+    },
+    {
+      "old": "commit_frozen_surface87",
+      "new": "commit_joint90",
+      "count": 8
+    },
+    {
+      "old": "export_frozen_surface87",
+      "new": "export_joint90",
+      "count": 16
+    },
+    {
+      "old": "import_frozen_surface87",
+      "new": "import_joint90",
+      "count": 3
+    },
+    {
+      "old": "inspect_frozen_surface87",
+      "new": "inspect_joint90",
+      "count": 2
+    },
+    {
+      "old": " if(trim(mode)=='reject-old')then\n  inquire(file=trim(checkpoint),size=file_bytes)\n  if(file_bytes<=0.or.mod(file_bytes,8)/=0)error stop 'invalid old policy fixture bytes'\n  allocate(old_policy_frame(file_bytes/8))\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)old_policy_frame;close(u)\n  call export_joint90(c,s,before,status);if(status/=FS87_OK)error stop 'policy initial export'\n  call import_joint90(c,old_policy_frame,s,status);if(status==FS87_OK)error stop 'old warm ghost policy accepted'\n  call export_joint90(c,s,after,status);if(status/=FS87_OK.or.any(before/=after))error stop 'old policy mutated state'\n  write(*,*)'OLD_POLICY_FRAME_REFUSED_WITHOUT_MODEL',file_bytes/8,size(before),0\n  goto 999\n endif\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "  if(trim(mode)=='hot'.and.step==2)then\n   ! Independent malformed mass-owner/rate probes never enter a physical solve.\n   badf=f;badf%evaporation=.001d0\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),badf,wp,hp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FS87_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'duplicate evaporation owner accepted'\n   call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'duplicate owner committed'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'duplicate owner mutated state'\n   call trial_joint90(c,s,dt,-rain(step),pond_evap(step),f,wp,hp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FS87_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'negative evaporation accepted'\n   call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'negative rate committed'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'negative rate mutated state'\n   call trial_joint90(c,s,dt,ieee_value(dt,ieee_quiet_nan),pond_evap(step),f,wp,hp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FS87_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'nonfinite evaporation accepted'\n   call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'nonfinite rate committed'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'nonfinite rate mutated state'\n   write(*,*)'DUPLICATE_OWNER_NEGATIVE_NONFINITE_RATE_REFUSALS',3\n   badwp=wp;badwp%max_iterations=1\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,badwp,hp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)\n   if(.not.bado%available)then\n    if(bado%status/=FS87_WATER.or.bado%water_status==SW_SOLVE_CONVERGED)error stop 'unexpected single Newton outcome'\n    call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'water refusal committed'\n   endif\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'single Newton probe mutated state'\n   badhp=hp;badhp%max_iterations=1\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,badhp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FS87_HEAT.or.bado%water_status/=SW_SOLVE_CONVERGED)error stop 'outer heat refusal absent'\n   call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'heat refusal committed'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'heat refusal mutated state'\n   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations\n   if(maxval(o%surface%active_soil%source_in(2,:))>0)then\n   badf=f;badf%gas_source_known=.false.\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),badf,wp,hp,badtrial)\n   call inspect_trial_joint90(badtrial,bado,refused)\n   if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=FS87_HEAT.or. &\n    bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n   call commit_joint90(c,s,badtrial,status);if(status==FS87_OK)error stop 'gas refusal committed'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n   write(*,*)'ACTUAL_ACTIVE_GAS_DONOR_REFUSAL',bado%status,bado%heat_status,bado%surface%soil_status\n   else\n    write(*,*)'INCOMING_GAS_DONOR_PROBE_NOT_SELECTED_NO_ACTIVE_INCOMING_GAS'\n   endif\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,retry)\n   call inspect_trial_joint90(retry,ro,pristine);if(.not.ro%available)error stop 'direct retry refused'\n   call export_joint90(c,pristine,direct,status)\n   call export_joint90(c,candidate,accepted,status);if(any(direct/=accepted))error stop 'retry differs'\n   write(*,*)'EXACT_DIRECT_RETRY_AFTER_SELECTED_REFUSALS',bado%status,bado%heat_status,bado%surface%soil_status\n  endif\n",
+      "new": "  if(trim(mode)=='hot'.and.step==1)then\n   trial_calls=trial_calls+1;write(*,*)'ACTUAL90_JOINT_TRIAL_START',trial_calls,'POST_SOIL_LEAF_REFUSAL'\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,badtrial,radiation=10d0)\n   call inspect_trial_joint90(badtrial,jbad,refused)\n   if(jbad%available.or.jbad%status/=J90_LEAF.or.jbad%leaf_status/=CL89_DOMAIN)error stop 'true late leaf refusal absent'\n   if(.not.jbad%soil_trial_succeeded.or..not.jbad%leaf_trial_attempted.or.jbad%soil_status/=FS87_OK)error stop 'soil did not succeed before leaf refusal'\n   if(jbad%leaf%produced.or.allocated(jbad%soil%native_root_rate))error stop 'partial joint candidate published'\n   call export_joint90(c,refused,damaged,status);if(status==J90_OK)error stop 'rejected candidate observable'\n   call commit_joint90(c,s,badtrial,status);if(status==J90_OK)error stop 'late leaf refusal committed soil'\n   call export_joint90(c,s,after,status);if(any(after/=before))error stop 'late leaf refusal mutated full joint state'\n   call save(trim(stem)//'-leaf-refusal-state.bin',after)\n   write(*,*)'ACTUAL90_POST_SOIL_LEAF_REFUSAL',jbad%status,jbad%soil_status,jbad%leaf_status,merge(1,0,jbad%soil_trial_succeeded),merge(1,0,jbad%leaf_trial_attempted),merge(1,0,jbad%available)\n   leaf_refusals=leaf_refusals+1\n   trial_calls=trial_calls+1;write(*,*)'ACTUAL90_JOINT_TRIAL_START',trial_calls,'DIRECT_RETRY'\n   call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,retry)\n   call inspect_trial_joint90(retry,jretry,pristine);if(.not.jretry%available)error stop 'joint direct retry refused'\n   call export_joint90(c,pristine,direct,status);if(status/=J90_OK)error stop 'joint retry export'\n   call export_joint90(c,candidate,accepted,status);if(status/=J90_OK.or.any(direct/=accepted))error stop 'joint direct retry changed complete image'\n   call save(trim(stem)//'-direct-retry.bin',direct);exact_retries=exact_retries+1\n   write(*,*)'ACTUAL90_EXACT_DIRECT_RETRY_AFTER_LEAF_REFUSAL',1\n  endif\n",
+      "count": 1
+    },
+    {
+      "old": "  call inspect_trial_joint90(trial,o,candidate)",
+      "new": "  call inspect_trial_joint90(trial,jo,candidate);o=jo%soil\n  if(.not.jo%available.or.jo%status/=J90_OK)error stop 'joint candidate absent'",
+      "count": 1
+    },
+    {
+      "old": "  call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,trial,check_binding=",
+      "new": "  trial_calls=trial_calls+1;write(*,*)'ACTUAL90_JOINT_TRIAL_START',trial_calls,'BASELINE'\n  call trial_joint90(c,s,dt,rain(step),pond_evap(step),f,wp,hp,trial,check_binding=",
+      "count": 1
+    },
+    {
+      "old": "  call save(trim(stem)//'-before.bin',before)",
+      "new": "  call save(trim(stem)//'-before.bin',before)\n  call export_joint90_soil(c,s,after,status);if(status/=J90_OK)error stop 'soil before export'\n  call save(trim(stem)//'-soil-before.bin',after)",
+      "count": 1
+    },
+    {
+      "old": "surface,origins,exterior)",
+      "new": "surface,origins,exterior,book=book90,combined=combined90,stocks=stock90)",
+      "count": 2
+    },
+    {
+      "old": "  call bits('T0',t);call bits('THETA0',theta);call quads('GLOBAL_ORIGINS',origins);call quads('GLOBAL_EXTERIOR0',exterior)",
+      "new": "  call bits('T0',t);call bits('THETA0',theta);call quads('GLOBAL_ORIGINS',origins);call quads('GLOBAL_EXTERIOR0',exterior)\n  call quads('JOINT_BOOK0',book90);call quads('JOINT_EXTERIOR0',combined90);call quads('JOINT_STOCK0',stock90)",
+      "count": 1
+    },
+    {
+      "old": "  call bits('WATER_HEAD1',o%water%head_end_cm)",
+      "new": "  call save(trim(stem)//'-leaf-request.bin',request_words(jo%leaf_request))\n  call save(trim(stem)//'-leaf-result.bin',result_words(jo%leaf))\n  call quads('JOINT_INCREMENT',jo%increment);call quads('JOINT_NATIVE_COMBINED_RESIDUAL',jo%combined_residual)\n  call bits('WATER_HEAD1',o%water%head_end_cm)",
+      "count": 1
+    },
+    {
+      "old": "  call export_joint90(c,s,accepted,status);call save(trim(stem)//'-accepted.bin',accepted)",
+      "new": "  call export_joint90(c,s,accepted,status);if(status/=J90_OK)error stop 'joint accepted export'\n  call save(trim(stem)//'-accepted.bin',accepted)\n  call export_joint90_soil(c,s,after,status);if(status/=J90_OK)error stop 'soil accepted export'\n  call save(trim(stem)//'-soil-accepted.bin',after)",
+      "count": 1
+    },
+    {
+      "old": "  do j=1,3\n   damaged=accepted",
+      "new": "  do j=1,4\n   damaged=accepted",
+      "count": 1
+    },
+    {
+      "old": "   damaged(at)=ieor(damaged(at),shiftl(1_int64,50))",
+      "new": "   if(j<=3)then\n    damaged(at)=ieor(damaged(at),shiftl(1_int64,50))\n   else\n    ! Coherent checksum: generation>0 may not be relabelled as no leaf history.\n    damaged(4:13)=0;damaged(size(damaged))=reseal_words90(damaged(:size(damaged)-1))\n   endif\n   write(arg,'(i0)')j;call save(trim(stem)//'-forged'//trim(arg)//'-request.bin',damaged)",
+      "count": 1
+    },
+    {
+      "old": "  call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,3",
+      "new": "  call quads('GLOBAL_EXTERIOR1',exterior);write(*,*)'STALE_AND_FORGED_REFUSALS',1,4\n  call quads('JOINT_BOOK1',book90);call quads('JOINT_EXTERIOR1',combined90);call quads('JOINT_STOCK1',stock90)",
+      "count": 1
+    },
+    {
+      "old": "999 continue",
+      "new": "999 continue\n write(*,*)'ACTUAL90_PROCESS_COUNTS',trial_calls,leaf_refusals,exact_retries,last-first+1\n write(*,*)'BOUNDED90_JOINT_TRANSACTION_NO_WHOLE_CROP_OR_SWAP_CLAIM'",
+      "count": 1
+    },
+    {
+      "old": "\ncontains\n",
+      "new": "\ncontains\n function request_words(q)result(w)\n  type(cold_root_leaf89_request_t),intent(in)::q\n  integer(int64),allocatable::w(:)\n  integer(int64)::sizes(4)\n  sizes=-1\n  if(allocated(q%leaf%root_withdrawal))sizes(1)=size(q%leaf%root_withdrawal)\n  if(allocated(q%leaf%soil_withdrawal))sizes(2)=size(q%leaf%soil_withdrawal)\n  if(allocated(q%leaf%donor_temperature))sizes(3)=size(q%leaf%donor_temperature)\n  if(allocated(q%donor_liquid_known))sizes(4)=size(q%donor_liquid_known)\n  w=[REQUEST_MAGIC,1_int64,2_int64,0_int64, &\n   int(merge(1,0,q%leaf%forcing_available),int64),int(merge(1,0,q%leaf%actual_water_owned),int64), &\n   int(merge(1,0,q%leaf%donors_available),int64),int(merge(1,0,q%leaf%caloric_range_available),int64), &\n   int(merge(1,0,q%leaf%dry_massless_warm_leaf_declared),int64),int(merge(1,0,q%leaf%other_heat_or_storage_active),int64), &\n   int(merge(1,0,q%instantaneous_liquid_root_transport_declared),int64),sizes, &\n   transfer([q%leaf%radiation,q%leaf%air_contact,q%leaf%air_temperature,q%leaf%transpiration,q%leaf%temperature_range,q%donor_temperature_range_C],[0_int64])]\n  if(allocated(q%leaf%root_withdrawal))w=[w,transfer(q%leaf%root_withdrawal,[0_int64])]\n  if(allocated(q%leaf%soil_withdrawal))w=[w,transfer(q%leaf%soil_withdrawal,[0_int64])]\n  if(allocated(q%leaf%donor_temperature))w=[w,transfer(q%leaf%donor_temperature,[0_int64])]\n  if(allocated(q%donor_liquid_known))w=[w,int(merge(1,0,q%donor_liquid_known),int64)]\n  w(4)=size(w)-4\n end function\n function old_words(v)result(w)\n  type(dry_canopy19_result_t),intent(in)::v\n  integer(int64),allocatable::w(:)\n  w=[int(v%status,int64),int(merge(1,0,v%produced),int64),int(merge(1,0,v%complete_for_declared_leaf),int64), &\n   int(merge(1,0,v%whole_crop_energy_complete),int64),int(merge(1,0,v%full_swap_energy_complete),int64), &\n   transfer([v%leaf_temperature,v%root_energy,v%air_energy,v%vapor_energy,v%mass_residual,v%energy_residual],[0_int64])]\n end function\n function result_words(v)result(w)\n  type(cold_root_leaf89_result_t),intent(in)::v\n  integer(int64),allocatable::w(:)\n  w=[RESULT_MAGIC,1_int64,2_int64,18_int64,int(v%status,int64),int(v%parent_status,int64), &\n   int(merge(1,0,v%produced),int64),int(merge(1,0,v%complete_for_declared_cold_root_warm_leaf),int64), &\n   int(merge(1,0,v%legacy_warm_entry_reused),int64),int(merge(1,0,v%whole_crop_energy_complete),int64), &\n   int(merge(1,0,v%full_swap_energy_complete),int64),old_words(v%leaf)]\n end function\n function reseal_words90(w)result(v)\n  integer(int64),intent(in)::w(:)\n  integer(int64)::v\n  integer::i\n  v=int(z'53354A4F494E5439',int64)\n  do i=1,size(w)\n   v=ieor(ishftc(v,7),w(i))\n  enddo\n end function\n",
+      "count": 1
+    }
+  ],
+  "leaf_serializer_source": "tests/nomacro_science89/cold_root_leaf_driver89.f90",
+  "leaf_serializer_whole_source_sha256": "c6ca7911c31285f426b3370ec69d0f7480e445aafccf0b5c7b5f4fbee17ed5c5",
+  "leaf_serializer_exact_prefix_sha256": "9dcdc2aaa33401979a937ea49c6f6a146443031954f9e241d619d2b957b0f0d4",
+  "old_selected_refusals_reused_not_replayed": true,
+  "new_joint_late_leaf_refusals_and_direct_retries_selected": true,
+  "new_joint_native_corruptions_per_committed_step": 4,
+  "gravity_9_81_and_original_cof23_default_real_literal_preserved": true
+}

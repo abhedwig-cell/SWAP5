@@ -1,0 +1,22 @@
+{
+ "schema":"SCIENCE91_SELECTED_FOUR_NATIVE_NEUTRAL_THERMAL_CHECKPOINT_CONTEXTS_V1",
+ "optimizations":["O0","O2"],
+ "contexts":["Windows O0","Windows O2","Ubuntu O0","Ubuntu O2"],
+ "local_gate_custody":{
+  "data":"6314f863d47e86a7b3611957b2194bfb07e7ffca",
+  "path":"integration/nomacro-science91/RAW/SCIENCE91_LOCAL_THERMAL_CHECKPOINT_DOMAIN_ALIGNMENT_V1.zip",
+  "bytes":115689,
+  "sha256":"512a4fb9f61cec9a629ab3edc705bf4bfa71e543946329adc4b84e9955438c1b"
+ },
+ "fresh_compiles_per_context":6,
+ "links_per_context":2,
+ "neutral_gate_programs_per_context":8,
+ "actual_physical_model_steps_per_context":0,
+ "original_project_periods_per_context":0,
+ "historical_compiler_product_ABI_reuse":false,
+ "B1_patch_selected":false,
+ "production_B1_heat_defect_established":false,
+ "whole_SWAP_energy_qualified":false,
+ "historical_scientific_equivalence":"NOT_QUALIFIED",
+ "excluded_pair_actual_selections":0
+}

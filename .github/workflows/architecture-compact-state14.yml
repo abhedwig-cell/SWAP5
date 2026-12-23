@@ -1,0 +1,61 @@
+name: ARCH-MOD14 compact original state
+on:
+  push:
+    branches: [codex/architecture-compact-module-state14]
+    paths: ['.github/workflows/architecture-compact-state14.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-compact14-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compact-original:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: app/hybrid_water
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.c
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual original provider
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran gcc; fi
+          python -B -c "import os;from pathlib import Path;from user_prepare import prepare;prepare(Path(os.environ['RUNNER_TEMP'])/'provider')"
+      - name: Source and native compact qualification
+        run: |
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/source14.json"
+          python -B integration/architecture-modularity01/run_compact_preflight_platform14.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/compact14"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-compact14-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/compact14
+            ${{ runner.temp }}/source14.json
+            ${{ runner.temp }}/provider/PREPARED.json
+            ${{ runner.temp }}/provider/compile.log
+          retention-days: 30

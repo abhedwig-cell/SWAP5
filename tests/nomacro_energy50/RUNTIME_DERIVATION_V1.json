@@ -1,0 +1,354 @@
+{
+  "schema": "SWAP5_ENERGY50_PROSPECTIVE_PERSISTENT_ORIGINAL_WATER_RUNTIME_DERIVATION_V1",
+  "baseline": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "original_path": "app/soil_energy49/runtime.f90",
+  "original_sha256": "8569364003e1e03a303c63828d38cc59a914c8c1afcbe26addd2f913f7a6f892",
+  "source_before_derivation": "1053e961fd426e5f572dea595cb8798ed0c969f4",
+  "result_path": "app/soil_energy50/runtime.f90",
+  "result_sha256": "3b02ca8d5ce1525697b4897fef50f64cac06230b225b05f58833ed150b58d803",
+  "ordered_transformations": [
+    {
+      "old": "mod_internal_receiver_energy49",
+      "new": "mod_persistent_phase_energy50",
+      "count": 1
+    },
+    {
+      "old": "phase_bare_owner49",
+      "new": "phase_storage_owner50",
+      "count": 1
+    },
+    {
+      "old": "phase_bare49",
+      "new": "phase_storage50",
+      "count": 26
+    },
+    {
+      "old": "phase_soil49_policy_t",
+      "new": "phase_storage50_policy_t",
+      "count": 2
+    },
+    {
+      "old": "terminal_liquid_soil49",
+      "new": "persistent_phase_soil50",
+      "count": 1
+    },
+    {
+      "old": "TLS49_SOIL_TOP_LIQUID",
+      "new": "PS50_NO_LIQUID_EXPORT",
+      "count": 1
+    },
+    {
+      "old": "O49",
+      "new": "O50",
+      "count": 6
+    },
+    {
+      "old": "C49",
+      "new": "C50",
+      "count": 10
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "ACTUAL_ORIGINAL_GROSS_TOP_WATER49",
+      "new": "ACTUAL_ORIGINAL_GROSS_TOP_WATER50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "ACTUAL_ORIGINAL_PEVA_AND_DT49",
+      "new": "ACTUAL_ORIGINAL_PEVA_AND_DT50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "ATMOS49",
+      "new": "ATMOS50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "DAY49",
+      "new": "DAY50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "E49",
+      "new": "E50",
+      "count": 70
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "ORIGIN49",
+      "new": "ORIGIN50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "PARENT49",
+      "new": "PARENT50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "PHASE_FORCING49",
+      "new": "PHASE_FORCING50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "PHASE_PARENT49",
+      "new": "PHASE_PARENT50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "PORTS49",
+      "new": "PORTS50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "STEP49",
+      "new": "STEP50",
+      "count": 1
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "attempt49",
+      "new": "attempt50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "configure49",
+      "new": "configure50",
+      "count": 5
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "contact49",
+      "new": "contact50",
+      "count": 6
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "context_request49",
+      "new": "context_request50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "day_path49",
+      "new": "day_path50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "energy49",
+      "new": "energy50",
+      "count": 12
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "file_bytes49",
+      "new": "file_bytes50",
+      "count": 3
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "finish49",
+      "new": "finish50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "native49",
+      "new": "native50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "observe49",
+      "new": "observe50",
+      "count": 3
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "observe_phase49",
+      "new": "observe_phase50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "pending_native_probe49",
+      "new": "pending_native_probe50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "precheck_native49",
+      "new": "precheck_native50",
+      "count": 3
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "route49",
+      "new": "route50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "save_initial49",
+      "new": "save_initial50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "save_phase49",
+      "new": "save_phase50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "seed49",
+      "new": "seed50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "skin49",
+      "new": "skin50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "snapshot49",
+      "new": "snapshot50",
+      "count": 3
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "snow49",
+      "new": "snow50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "solve49",
+      "new": "solve50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "step49",
+      "new": "step50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "top_donor49",
+      "new": "top_donor50",
+      "count": 2
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "trial_bare49",
+      "new": "trial_bare50",
+      "count": 3
+    },
+    {
+      "kind": "whole_identifier",
+      "old": "trial_phase49",
+      "new": "trial_phase50",
+      "count": 1
+    },
+    {
+      "old": "ENERGY49_ACTUAL_WATER_INTERNAL_LIQUID_SOIL_V1",
+      "new": "ENERGY50_ACTUAL_WATER_PERSISTENT_PHASE_V1",
+      "count": 1
+    },
+    {
+      "old": "SWAP5_ENERGY49",
+      "new": "SWAP5_ENERGY50",
+      "count": 4
+    },
+    {
+      "old": "initial_ice/=.01d0",
+      "new": "initial_ice/=2000d0",
+      "count": 1
+    },
+    {
+      "old": "first_dt/=.001d0",
+      "new": "first_dt/=.015625d0",
+      "count": 1
+    },
+    {
+      "old": "PS50_NO_LIQUID_EXPORT,'ACTUAL_ORIGINAL_GROSS_TOP_WATER50'",
+      "new": "PS50_NO_LIQUID_EXPORT,'ACTUAL_ZERO_TOP_WATER_PERSISTENT50'",
+      "count": 1
+    },
+    {
+      "old": " integer,save::phase_parent_serial=0,phase_soil_serial=0,phase_trace=0",
+      "new": " integer,save::phase_parent_serial=0,phase_soil_serial=0,phase_initial_serial=0,phase_trace=0",
+      "count": 1
+    },
+    {
+      "old": "! Explicit warm bare application adapter. Original water/B1/default bodies literal.",
+      "new": "! Explicit persistent positive-ice application adapter; original B1/default literal.",
+      "count": 1
+    },
+    {
+      "old": " subroutine route50()\n  use mod_snow,only:ssnow,slw,gsnow,snrai,swsublim\n  use mod_meteo,only:nraidt,peva,empreva,epond\n  use variables,only:dt\n  if(.not.pending)error stop 'E50 interval outside pending day'\n  if(any([gsnow,snrai,nraidt]/=0d0).or.swsublim/=0)error stop 'E50 unsupported precipitation route'\n  if(any(.not.ieee_is_finite([peva,empreva,epond])).or.min(peva,empreva,epond)<0d0)error stop 'E50 original interval demands'\n  if(.not.working%bare_ready)then\n   ! Preserve the real original potential before selecting the phase route.\n   ! Its actual dt-integrated sublimation is owned by open33, not by SoilWater.\n   dt=min(dt,first_dt);peva=0d0;empreva=0d0;epond=0d0\n  elseif(any([ssnow,slw]/=0d0))then\n   error stop 'E50 bare original phase join'\n  endif\n end subroutine\n",
+      "new": " subroutine route50()\n  use mod_snow,only:gsnow,snrai,swsublim\n  use mod_meteo,only:nraidt,peva,empreva,epond\n  use variables,only:dt\n  if(.not.pending.or.working%bare_ready.or.working%phase%water%ice<=0d0)error stop 'E50 persistent interval required'\n  if(any([gsnow,snrai,nraidt]/=0d0).or.swsublim/=0)error stop 'E50 unsupported precipitation route'\n  if(any(.not.ieee_is_finite([peva,empreva,epond])).or.min(peva,empreva,epond)<0d0)error stop 'E50 original demand domain'\n  ! Saved real original PEVA remains the phase demand, not a second soil export.\n  dt=min(dt,first_dt);peva=0d0;empreva=0d0;epond=0d0\n end subroutine\n",
+      "count": 1
+    },
+    {
+      "old": " subroutine attempt50()\n  use variables,only:dt,pond,runon\n  use mod_snow,only:melt,subl\n  use mod_meteo,only:nraidt\n  use mod_irrigation,only:nird\n  if(.not.pending.or..not.ieee_is_finite(dt).or.dt<=0d0)error stop 'E50 invalid hydraulic attempt'\n  if(working%bare_ready)then\n   melt=0d0;subl=0d0;attempt_dt=dt;attempt_liquid=0d0;attempt_vapor=0d0;return\n  endif\n  if(dt>first_dt.or.any([pond,runon,nraidt,nird]/=0d0))error stop 'E50 first receiver unowned water route'\n  attempt_dt=dt;attempt_vapor=10d0*saved_peva*dt\n  attempt_liquid=working%phase%water%liquid+working%phase%water%ice-attempt_vapor\n  if(.not.ieee_is_finite(attempt_liquid).or.attempt_liquid<=0d0)error stop 'E50 unsupported exhausted phase before heat'\n  ! MELT and SUBL are original rates in cm/day. Recompute on every real retry.\n  melt=attempt_liquid/(10d0*dt);subl=attempt_vapor/(10d0*dt)\n end subroutine\n",
+      "new": " subroutine attempt50()\n  use variables,only:dt,pond,runon\n  use mod_snow,only:melt,subl\n  use mod_meteo,only:nraidt\n  use mod_irrigation,only:nird\n  if(.not.pending.or..not.ieee_is_finite(dt).or.dt<=0d0.or.dt>first_dt)error stop 'E50 actual hydraulic interval'\n  if(working%bare_ready.or.any([pond,runon,nraidt,nird]/=0d0))error stop 'E50 unowned hydraulic route'\n  attempt_dt=dt;attempt_vapor=10d0*saved_peva*dt;attempt_liquid=0d0\n  if(.not.ieee_is_finite(attempt_vapor).or.attempt_vapor<0d0.or. &\n   attempt_vapor>=working%phase%water%ice)error stop 'E50 unavailable actual ice for sublimation'\n  melt=0d0;subl=attempt_vapor/(10d0*dt)\n end subroutine\n",
+      "count": 1
+    },
+    {
+      "old": " subroutine solve50(r,result,dt)\n  use variables,only:t1900,reva,runots,qtop,pond,runon\n  use atmosphere_interface,only:tav\n  type(soil_energy08_request_t),intent(inout)::r\n  type(soil_energy08_result_t),intent(out)::result\n  real(real64),intent(in)::dt\n  type(bare_surface15_forcing_t)::f\n  type(open_water33_forcing_t)::of\n  type(atmosphere39_forcing_t)::a,bad_atmos\n  type(phase_storage50_trial_t)::direct,bad\n  integer(int64),allocatable::direct_words(:),retry_words(:),discard(:)\n  integer::status,u\n  result=soil_energy08_result_t();result%status=O50_PREFIX;prospective=phase_storage50_trial_t()\n  if(.not.pending.or..not.working%ready)return\n  if(any(.not.ieee_is_finite([t1900,dt,reva,runots,qtop,tav])).or.dt<=0d0.or.min(reva,runots)<0d0)return\n  if(tav/=required_air.or.dt/=attempt_dt)return\n  if(r%heat_into(1)/=0d0.or.r%gas_face(1)/=0d0)return\n  r%water_face(1)=-qtop*dt;r%contact(1)=0d0;r%contact_t(1)=0d0;r%water_boundary_t(1)=0d0\n  r%contact_available(1)=.false.;r%water_boundary_available(1)=.false.\n  f=bare_surface15_forcing_t();f%rain=0d0;f%rain_temperature=15d0;f%evaporation=reva*dt;f%runoff=runots;f%soil_contact=contact50(dt)\n  f%forcing_available=.true.;f%rain_temperature_available=.true.;f%actual_water_fluxes=.true.;f%bare_massless_domain_declared=.true.\n  a=daily_atmosphere;a%shortwave_j_m2=a%shortwave_j_m2*dt;a%longwave_down_j_m2=a%longwave_down_j_m2*dt\n  a%duration_seconds=86400d0*dt;a%air_contact_j_m2_K=a%air_contact_j_m2_K*dt;a%air_temperature_c=tav\n  current_water=f;observed_atmosphere=a;observed_clock=t1900;observed_dt=dt;stage=0\n  if(.not.working%bare_ready)then\n   if(any([reva,runots,pond,runon]/=0d0))return\n   if(abs(10d0*r%water_face(1)-attempt_liquid)>1d-12)return\n   of=open_water33_forcing_t(0d0,0d0,initial_phase_t,15d0,0d0,attempt_vapor,0d0,.true.,.true.,.true.,'ACTUAL_ORIGINAL_PEVA_AND_DT50')\n   call trial_phase50(context,working,r,of,a,contact50(dt),t1900,dt,prospective,observe_phase50)\n  else\n   if(working%steps+1==probe_step)then\n    if(working%steps<=day_start_steps)error stop 'E50 probe requires earlier accepted interval'\n    call trial_bare50(context,working,r,f,a,t1900,dt,direct)\n    if(.not.direct%produced)error stop 'E50 clean direct probe unavailable'\n    call snapshot50('energy50-probe-before.bin')\n    bad_atmos=a;bad_atmos%shortwave_j_m2=10000000d0;observed_atmosphere=bad_atmos;stage=1\n    call trial_bare50(context,working,r,f,bad_atmos,t1900,dt,bad,observe50)\n    if(bad%produced.or.bad%status/=O50_PARENT.or.bad%parent_status/=4704.or.bad%parent_calls/=2)error stop 'E50 real hot refusal role'\n    call encode_phase_storage50(context,bad%candidate,discard,status)\n    if(status==C50_OK.or.size(discard)/=0)error stop 'E50 rejected probe partial candidate'\n    call snapshot50('energy50-probe-after.bin')\n    if(file_bytes50('energy50-probe-before.bin')/=file_bytes50('energy50-probe-after.bin'))error stop 'E50 published pending state mutated'\n    stage=0;observed_atmosphere=a\n   endif\n   call trial_bare50(context,working,r,f,a,t1900,dt,prospective,observe50)\n   if(working%steps+1==probe_step.and.prospective%produced)then\n    call encode_phase_storage50(context,direct%candidate,direct_words,status)\n    if(status/=C50_OK)error stop 'E50 direct encoding'\n    call encode_phase_storage50(context,prospective%candidate,retry_words,status)\n    if(status/=C50_OK.or.size(direct_words)/=size(retry_words))error stop 'E50 retry shape'\n    if(any(direct_words/=retry_words))error stop 'E50 retry differs without owned restore'\n    open(newunit=u,file='energy50-probe-result.txt',status='new',action='write')\n    write(u,'(a,4(1x,i0))')'REAL_REFUSAL_AND_NO_RESTORE_RETRY_EXACT',working%steps+1,bad%status,bad%parent_status,bad%parent_calls;close(u)\n   endif\n  endif\n  if(.not.prospective%produced)then\n   write(*,'(a,4(1x,i0),2(1x,es26.17e3))')'E49_ACTUAL_INTERVAL_REFUSAL',prospective%status,prospective%parent_status,prospective%physical_parent_status,prospective%parent_calls,t1900,dt\n   result%status=prospective%status;return\n  endif\n  if(prospective%candidate%last_kind==1)then\n   result=prospective%candidate%last_phase%soil\n   r%contact(1)=contact50(dt);r%contact_t(1)=prospective%candidate%last_phase%interface_temperature_c\n  else\n   result=prospective%candidate%bare%last%bare%soil\n   r%contact(1)=f%soil_contact;r%contact_t(1)=prospective%candidate%bare%last%bare%surface_temperature\n  endif\n  r%water_boundary_t(1)=r%contact_t(1);r%contact_available(1)=.true.;r%water_boundary_available(1)=.true.\n end subroutine\n",
+      "new": " subroutine solve50(r,result,dt)\n  use variables,only:t1900,reva,runots,qtop,pond,runon\n  use atmosphere_interface,only:tav\n  type(soil_energy08_request_t),intent(inout)::r\n  type(soil_energy08_result_t),intent(out)::result\n  real(real64),intent(in)::dt\n  type(open_water33_forcing_t)::of\n  type(atmosphere39_forcing_t)::a,bad_atmos\n  type(phase_storage50_trial_t)::direct,bad\n  integer(int64),allocatable::direct_words(:),retry_words(:),discard(:)\n  integer::status,u\n  result=soil_energy08_result_t();result%status=O50_PREFIX;prospective=phase_storage50_trial_t()\n  if(.not.pending.or..not.working%ready.or.working%bare_ready)return\n  if(any(.not.ieee_is_finite([t1900,dt,reva,runots,qtop,tav])).or.dt<=0d0.or.dt/=attempt_dt)return\n  if(tav/=required_air.or.any([reva,runots,qtop,pond,runon]/=0d0))return\n  if(r%heat_into(1)/=0d0.or.r%gas_face(1)/=0d0)return\n  r%water_face(1)=-qtop*dt;r%contact(1)=0d0;r%contact_t(1)=0d0;r%water_boundary_t(1)=0d0\n  r%contact_available(1)=.false.;r%water_boundary_available(1)=.false.\n  current_water=bare_surface15_forcing_t();current_water%soil_contact=contact50(dt)\n  a=daily_atmosphere;a%shortwave_j_m2=a%shortwave_j_m2*dt;a%longwave_down_j_m2=a%longwave_down_j_m2*dt\n  a%duration_seconds=86400d0*dt;a%air_contact_j_m2_K=a%air_contact_j_m2_K*dt;a%air_temperature_c=tav\n  observed_atmosphere=a;observed_clock=t1900;observed_dt=dt;stage=0\n  of=open_water33_forcing_t(0d0,0d0,initial_phase_t,15d0,0d0,attempt_vapor,7d0/93d0,.true.,.true.,.true.,'ACTUAL_ORIGINAL_PEVA_AND_DT50')\n  if(working%steps+1==probe_step)then\n   if(working%steps<=day_start_steps)error stop 'E50 probe requires earlier acceptance'\n   stage=1\n   call trial_storage50(context,working,r,of,a,contact50(dt),t1900,dt,direct,observe_phase50)\n   if(.not.direct%produced)error stop 'E50 direct valid phase probe unavailable'\n   call snapshot50('energy50-probe-before.bin')\n   bad_atmos=a;bad_atmos%shortwave_j_m2=1000000000d0;observed_atmosphere=bad_atmos;stage=2\n   call trial_storage50(context,working,r,of,bad_atmos,contact50(dt),t1900,dt,bad,observe_phase50)\n   if(bad%produced.or.bad%status/=O50_PARENT.or.bad%parent_status/=PS50_NUMERIC.or.bad%parent_calls<1)error stop 'E50 genuine persistent heat refusal'\n   call encode_phase_storage50(context,bad%candidate,discard,status)\n   if(status==C50_OK.or.size(discard)/=0)error stop 'E50 refused probe partial candidate'\n   call snapshot50('energy50-probe-after.bin')\n   if(file_bytes50('energy50-probe-before.bin')/=file_bytes50('energy50-probe-after.bin'))error stop 'E50 accepted or pending bytes mutated'\n   stage=3;observed_atmosphere=a\n  endif\n  call trial_storage50(context,working,r,of,a,contact50(dt),t1900,dt,prospective,observe_phase50)\n  if(working%steps+1==probe_step.and.prospective%produced)then\n   call encode_phase_storage50(context,direct%candidate,direct_words,status)\n   if(status/=C50_OK)error stop 'E50 direct encoding'\n   call encode_phase_storage50(context,prospective%candidate,retry_words,status)\n   if(status/=C50_OK.or.size(direct_words)/=size(retry_words))error stop 'E50 retry shape'\n   if(any(direct_words/=retry_words))error stop 'E50 direct retry differs without restore'\n   open(newunit=u,file='energy50-probe-result.txt',status='new',action='write')\n   write(u,'(a,4(1x,i0))')'REAL_REFUSAL_AND_NO_RESTORE_RETRY_EXACT',working%steps+1,bad%status,bad%parent_status,bad%parent_calls;close(u)\n  endif\n  if(.not.prospective%produced)then\n   write(*,'(a,4(1x,i0),2(1x,es26.17e3))')'E50_ACTUAL_INTERVAL_REFUSAL',prospective%status,prospective%parent_status,prospective%physical_parent_status,prospective%parent_calls,t1900,dt\n   result%status=prospective%status;return\n  endif\n  result=prospective%candidate%last_phase%soil\n  r%contact(1)=contact50(dt);r%contact_t(1)=prospective%candidate%last_phase%interface_temperature_c\n  r%water_boundary_t(1)=0d0;r%water_boundary_available(1)=.false.;r%contact_available(1)=.true.\n end subroutine\n",
+      "count": 1
+    },
+    {
+      "old": "  if(r%contact(1)/=contact50(dt).or.r%water_boundary_t(1)/=r%contact_t(1))return",
+      "new": "  if(r%contact(1)/=contact50(dt).or.r%water_boundary_t(1)/=0d0.or.r%water_boundary_available(1))return",
+      "count": 1
+    },
+    {
+      "old": "   ! Restore the previously recorded alternative bare demands only after the\n   ! accepted endpoint. The original Integral sees the same accepted SSNOW/MELT.\n   peva=saved_peva;empreva=saved_empreva;epond=saved_epond;restored_bare_demands=.true.",
+      "new": "   ! The persistent phase still owns PEVA. Alternative bare/pond demands stay\n   ! inactive. Original Integral receives this same accepted SSNOW/SLW/SUBL.\n   if(working%bare_ready.or.working%phase%water%ice<=0d0)error stop 'E50 persistent phase lost'\n   peva=0d0;empreva=0d0;epond=0d0;restored_bare_demands=.false.",
+      "count": 1
+    },
+    {
+      "old": "  if(closed%bare_ready)closed%bare%clock=clock",
+      "new": "  if(closed%bare_ready)error stop 'E50 unowned bare daily endpoint'",
+      "count": 1
+    },
+    {
+      "old": " subroutine observe50(x,r,f,p)\n  real(real64),intent(in)::x\n  type(soil_energy08_request_t),intent(in)::r\n  type(bare_surface15_forcing_t),intent(in)::f\n  type(bare_surface15_result_t),intent(in)::p\n  type(soil_energy08_request_t)::actual\n  if(parent_unit==0)open(newunit=parent_unit,file='energy50-parents.txt',status='new',action='write')\n  parent_serial=parent_serial+1\n  write(parent_unit,'(a,4(1x,i0),1x,l1,3(1x,es26.17e3))')'PARENT50',working%steps+1,stage,parent_serial,p%status,p%produced,x,observed_clock,observed_dt\n  write(parent_unit,'(a,8(1x,es26.17e3))')'ATMOS46',observed_atmosphere%shortwave_j_m2,observed_atmosphere%longwave_down_j_m2, &\n   observed_atmosphere%duration_seconds,observed_atmosphere%albedo,observed_atmosphere%emissivity,observed_atmosphere%sigma_j_m2_s_K4,observed_atmosphere%air_contact_j_m2_K,observed_atmosphere%air_temperature_c\n  write(parent_unit,'(a,8(1x,es26.17e3),4(1x,l1))')'FORCING',f%radiation,f%air_contact,f%air_temperature,f%soil_contact, &\n   f%rain,f%rain_temperature,f%evaporation,f%runoff,f%forcing_available,f%rain_temperature_available,f%actual_water_fluxes,f%bare_massless_domain_declared\n  call write_energy08_request(parent_unit,r)\n  if(p%produced)then\n   write(parent_unit,'(a,8(1x,es26.17e3))')'BARE',p%surface_temperature,p%air_energy,p%rain_energy,p%vapor_energy,p%runoff_energy,p%surface_mass_residual,p%surface_energy_residual,p%combined_energy_residual\n   actual=r;actual%contact(1)=f%soil_contact;actual%contact_t(1)=p%surface_temperature;actual%contact_available(1)=.true.\n   actual%water_boundary_t(1)=p%surface_temperature;actual%water_boundary_available(1)=.true.\n   call write_energy08_request(parent_unit,actual);call write_energy08_result(parent_unit,p%soil)\n  endif\n  flush(parent_unit)\n end subroutine\n",
+      "new": "\n",
+      "count": 1
+    },
+    {
+      "old": " subroutine observe_phase50(stage,r,soil,p,prior,f,initial,phase)\n  integer,intent(in)::stage\n  type(soil_energy08_request_t),intent(in)::r\n  type(soil_energy08_result_t),intent(in)::soil\n  type(pure_water31_properties_t),intent(in)::p\n  type(open_water33_state_t),intent(in)::prior\n  type(open_water33_forcing_t),intent(in)::f\n  type(pure_water31_result_t),intent(in)::initial\n  type(open_water33_result_t),intent(in)::phase\n  character(100)::path\n  integer::unit\n  if(phase_trace==0)open(newunit=phase_trace,file='energy50-phase-parents.txt',status='new',action='write')\n  if(stage==1)phase_soil_serial=phase_soil_serial+1\n  if(stage>=2)phase_parent_serial=phase_parent_serial+1\n  write(phase_trace,'(a,6(1x,i0),3(1x,l1))')'PHASE_PARENT50',stage,phase_soil_serial,phase_parent_serial,initial%status,soil%status,phase%status, &\n   initial%candidate_available,soil%produced,phase%candidate_available\n  write(phase_trace,'(a,10(1x,es26.17e3))')'PHASE_FORCING50',f%snow,f%rain,f%snow_t,f%rain_t,f%heat,f%sublimation,f%retention,prior%water%liquid,prior%water%ice,prior%water%temperature\n  if(stage==0)then\n   open(newunit=unit,file='energy50-initial-phase.bin',status='new',access='stream',form='unformatted')\n   call save_initial50(unit,initial);close(unit)\n  endif\n  if(stage>=2)then\n   write(path,'(a,i0,a)')'energy50-phase-parent-',phase_parent_serial,'.bin';call save_phase50(path,phase)\n  endif\n  if(stage==1)then\n   call write_energy08_request(phase_trace,r);call write_energy08_result(phase_trace,soil)\n  endif\n  flush(phase_trace)\n end subroutine\n",
+      "new": " subroutine observe_phase50(phase_stage,r,soil,p,prior,f,initial,phase)\n  integer,intent(in)::phase_stage\n  type(soil_energy08_request_t),intent(in)::r\n  type(soil_energy08_result_t),intent(in)::soil\n  type(pure_water31_properties_t),intent(in)::p\n  type(open_water33_state_t),intent(in)::prior\n  type(open_water33_forcing_t),intent(in)::f\n  type(pure_water31_result_t),intent(in)::initial\n  type(open_water33_result_t),intent(in)::phase\n  character(100)::path\n  integer::unit\n  if(phase_trace==0)open(newunit=phase_trace,file='energy50-phase-parents.txt',status='new',action='write')\n  if(phase_stage==0)phase_initial_serial=phase_initial_serial+1\n  if(phase_stage==1)phase_soil_serial=phase_soil_serial+1\n  if(phase_stage>=2)phase_parent_serial=phase_parent_serial+1\n  write(phase_trace,'(a,9(1x,i0),3(1x,l1))')'PHASE_PARENT50',phase_stage,phase_soil_serial,phase_parent_serial,phase_initial_serial, &\n   initial%status,soil%status,phase%status,working%steps+1,stage,initial%candidate_available,soil%produced,phase%candidate_available\n  write(phase_trace,'(a,11(1x,es26.17e3))')'PHASE_CONTEXT50',observed_clock,observed_dt,contact50(observed_dt), &\n   observed_atmosphere%shortwave_j_m2,observed_atmosphere%longwave_down_j_m2,observed_atmosphere%duration_seconds, &\n   observed_atmosphere%albedo,observed_atmosphere%emissivity,observed_atmosphere%sigma_j_m2_s_K4, &\n   observed_atmosphere%air_contact_j_m2_K,observed_atmosphere%air_temperature_c\n  write(phase_trace,'(a,10(1x,es26.17e3))')'PHASE_FORCING50',f%snow,f%rain,f%snow_t,f%rain_t,f%heat,f%sublimation,f%retention,prior%water%liquid,prior%water%ice,prior%water%temperature\n  if(phase_stage==0)then\n   write(path,'(a,i0,a)')'energy50-initial-phase-',phase_initial_serial,'.bin'\n   open(newunit=unit,file=path,status='new',access='stream',form='unformatted');call save_initial50(unit,initial);close(unit)\n  endif\n  if(phase_stage>=2)then\n   write(path,'(a,i0,a)')'energy50-phase-parent-',phase_parent_serial,'.bin';call save_phase50(path,phase)\n  endif\n  if(phase_stage==1)then\n   call write_energy08_request(phase_trace,r);call write_energy08_result(phase_trace,soil)\n  endif\n  flush(phase_trace)\n end subroutine\n",
+      "count": 1
+    },
+    {
+      "old": " real(real64) function skin50()result(t)\n  if(.not.pending.or.working%steps<=day_start_steps)error stop 'E50 no accepted interval skin'\n  if(working%last_kind==1)then\n   t=working%last_phase%interface_temperature_c\n  else\n   t=working%bare%last%bare%surface_temperature\n  endif\n end function",
+      "new": " real(real64) function skin50()result(t)\n  if(.not.pending.or.working%steps<=day_start_steps.or.working%last_kind/=1)error stop 'E50 no accepted persistent interval'\n  t=working%last_phase%interface_temperature_c\n end function",
+      "count": 1
+    }
+  ],
+  "no_bare_trial_entry": true,
+  "all_initial_and_soil_and_phase_parent_roles_explicit": true,
+  "original_water_B1_equations_modified": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

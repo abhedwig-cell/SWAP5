@@ -1,0 +1,67 @@
+name: Nonmacro nodal material and bottom temperature qualification
+on:
+  push:
+    branches: [codex/nomacro-energy11-science]
+    paths:
+      - '.github/workflows/nomacro-energy11.yml'
+      - 'app/soil_energy08/**'
+      - 'src/process/mod_restricted_soil_temperature.f90'
+      - 'tests/nomacro_energy11/**'
+      - 'integration/nomacro-energy11/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy11-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  boundary:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+            /integration/nomacro-energy11/
+            /CMakeLists.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact admitted predecessor for source inverse
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 89a1069f4df86b2d0503237491eb17c3a93d7ab7
+      - name: Exact source inverses and independent changed boundary
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy11" -ErrorAction Stop
+          python -B tests/nomacro_energy11/source.py --output "$env:RUNNER_TEMP/energy11/SOURCE_A.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy11/portable.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy11/qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy11-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy11
+          retention-days: 30

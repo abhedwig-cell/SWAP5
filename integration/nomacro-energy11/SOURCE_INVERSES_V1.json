@@ -1,0 +1,159 @@
+{
+  "baseline": "89a1069f4df86b2d0503237491eb17c3a93d7ab7",
+  "files": {
+    "src/process/mod_restricted_soil_temperature.f90": {
+      "original_sha256": "74c7e098896637be38faa24a3e685ea79640be5b37ada80721fb42156794dd4a",
+      "target_sha256": "fa2ae92c82fd7db30e3dc2938885df29edb5677ac580199f66257a003ac9422c",
+      "edits": [
+        {
+          "old_start": 57,
+          "old_end": 57,
+          "new_start": 57,
+          "new_end": 58,
+          "old": "",
+          "new": "  public :: evaluate_soil_temperature_material\n"
+        },
+        {
+          "old_start": 436,
+          "old_end": 436,
+          "new_start": 437,
+          "new_end": 469,
+          "old": "",
+          "new": "  ! Read-only nodal properties, independent of a thermal trial or legacy scratch.\n  ! Derived caches are checked against the existing canonical constructor.\n  subroutine evaluate_soil_temperature_material(parameters,theta,heat_capacity,conductivity,status)\n    type(soil_temperature_parameters_t), intent(in) :: parameters\n    real(real64), intent(in) :: theta(:)\n    real(real64), intent(out) :: heat_capacity(:),conductivity(:)\n    integer, intent(out) :: status\n    type(soil_temperature_parameters_t) :: canonical\n    real(real64) :: capacity_work(size(theta)),conductivity_work(size(theta))\n    integer :: material_status\n    heat_capacity=0.0_real64; conductivity=0.0_real64\n    status=SOIL_TEMP_INVALID_PARAMETERS\n    ! ready() assumes node_depth is allocated when checking its size.\n    if (.not. allocated(parameters%node_depth_cm)) return\n    if (.not. parameters%ready()) return\n    call initialize_soil_temperature_parameters(parameters%dz_cm,parameters%distance_above_cm, &\n         parameters%theta_sat,parameters%f_quartz,parameters%f_clay,parameters%f_organic,canonical,material_status)\n    if (material_status/=SOIL_TEMP_OK) return\n    if (any(parameters%node_depth_cm/=canonical%node_depth_cm)) return\n    if (any(parameters%fkk_qco_dry/=canonical%fkk_qco_dry)) return\n    if (any(parameters%fk_qco_dry/=canonical%fk_qco_dry)) return\n    if (any(parameters%fkk_qco_wet/=canonical%fkk_qco_wet)) return\n    if (any(parameters%fk_qco_wet/=canonical%fk_qco_wet)) return\n    status=SOIL_TEMP_INVALID_HYDRAULIC_VIEW\n    if (size(theta)/=parameters%active_nodes) return\n    if (size(heat_capacity)/=size(theta).or.size(conductivity)/=size(theta)) return\n    call evaluate_devries(canonical,theta,capacity_work,conductivity_work,material_status)\n    status=material_status\n    if (status/=SOIL_TEMP_OK) return\n    heat_capacity=capacity_work; conductivity=conductivity_work\n  end subroutine evaluate_soil_temperature_material\n\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_project.py": {
+      "original_sha256": "3af3bea24510f3182de0b30482e4c8d1426cb659d761ab16a8f981d2bf173e82",
+      "target_sha256": "c86edb87d4b72642992e140743b1a99bd3d73bf58b5c976f624ebed6ea4bdc1d",
+      "edits": [
+        {
+          "old_start": 11,
+          "old_end": 12,
+          "new_start": 11,
+          "new_end": 12,
+          "old": "SOURCE_PATHS=['src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']\n",
+          "new": "SOURCE_PATHS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']\n"
+        },
+        {
+          "old_start": 34,
+          "old_end": 35,
+          "new_start": 34,
+          "new_end": 36,
+          "old": " if inputs.one(text,'SWBOTBHEA',r'[+-]?\\d+')!='1':raise ValueError('Original bridge currently requires zero bottom conductive heat flux; the generic energy kernel supports explicit bottom contacts')\n",
+          "new": " bottom=int(inputs.one(text,'SWBOTBHEA',r'[+-]?\\d+'))\n if bottom not in (1,2):raise ValueError('Original bridge requires zero bottom flux1 or prescribed bottom temperature2')\n"
+        },
+        {
+          "old_start": 37,
+          "old_end": 38,
+          "new_start": 38,
+          "new_end": 39,
+          "old": " if top==3 and forcing is not None:\n",
+          "new": " if (top==3 or bottom==2) and forcing is not None:\n"
+        },
+        {
+          "old_start": 40,
+          "old_end": 42,
+          "new_start": 41,
+          "new_end": 43,
+          "old": "  except (IndexError,ValueError):raise ValueError('Prescribed heat flux requires explicit boundary mode0') from None\n  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux requires explicit boundary mode0; reservoir override is incompatible')\n",
+          "new": "  except (IndexError,ValueError):raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0') from None\n  if not lines or lines[0].rstrip()!='ENERGY08_LOCAL_DISPLACEMENT_V1' or mode!=0:raise ValueError('Prescribed heat flux/bottom temperature requires explicit boundary mode0; reservoir override is incompatible')\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_temperature.f90": {
+      "original_sha256": "38d90076dec325fcbaa896632df383b1ae55c746962546a521add7c6f0ddf4a5",
+      "target_sha256": "b459b0cbddb15992a1c3c985a8940f88516a4ecdb3fca16a075a2902deb79322",
+      "edits": [
+        {
+          "old_start": 8,
+          "old_end": 8,
+          "new_start": 8,
+          "new_end": 9,
+          "old": "",
+          "new": " use mod_soiltemperature,only:tembottab,ntembottab,ipos_tebot\n"
+        },
+        {
+          "old_start": 18,
+          "old_end": 18,
+          "new_start": 19,
+          "new_end": 21,
+          "old": "",
+          "new": " use mod_restricted_soil_temperature,only:soil_temperature_parameters_t, &\n  initialize_soil_temperature_parameters,evaluate_soil_temperature_material,SOIL_TEMP_OK\n"
+        },
+        {
+          "old_start": 22,
+          "old_end": 22,
+          "new_start": 25,
+          "new_end": 26,
+          "old": "",
+          "new": " type(soil_temperature_parameters_t)::thermal_material\n"
+        },
+        {
+          "old_start": 24,
+          "old_end": 24,
+          "new_start": 28,
+          "new_end": 29,
+          "old": "",
+          "new": " real(real64)::material_cp(numnod),material_k(numnod),bottom_temperature\n"
+        },
+        {
+          "old_start": 27,
+          "old_end": 27,
+          "new_start": 32,
+          "new_end": 33,
+          "old": "",
+          "new": " integer,save::bottom_trace=0\n"
+        },
+        {
+          "old_start": 30,
+          "old_end": 30,
+          "new_start": 36,
+          "new_end": 37,
+          "old": "",
+          "new": " integer::bottom_cursor\n"
+        },
+        {
+          "old_start": 61,
+          "old_end": 62,
+          "new_start": 68,
+          "new_end": 69,
+          "old": "  old=tsoil(1:numnod);heat_cursor=ipos_qtop\n",
+          "new": "  old=tsoil(1:numnod);heat_cursor=ipos_qtop;bottom_cursor=ipos_tebot\n"
+        },
+        {
+          "old_start": 65,
+          "old_end": 65,
+          "new_start": 72,
+          "new_end": 73,
+          "old": "",
+          "new": " if(swbotbhea==2.and.boundary_mode/=0)error stop 'Prescribed bottom temperature requires source boundary mode0'\n"
+        },
+        {
+          "old_start": 71,
+          "old_end": 72,
+          "new_start": 79,
+          "new_end": 80,
+          "old": " if((swtopbhea<1.or.swtopbhea>3).or.swbotbhea/=1) &\n",
+          "new": " if((swtopbhea<1.or.swtopbhea>3).or.(swbotbhea/=1.and.swbotbhea/=2)) &\n"
+        },
+        {
+          "old_start": 85,
+          "old_end": 85,
+          "new_start": 93,
+          "new_end": 109,
+          "old": "",
+          "new": " if(swbotbhea==2)then\n  call initialize_soil_temperature_parameters(dz(1:numnod),disnod(1:numnod),thetas(1:numnod), &\n   fquartz(layer(1:numnod)),fclay(layer(1:numnod)),forg(layer(1:numnod)),thermal_material,status)\n  if(status/=SOIL_TEMP_OK)error stop 'Invalid original nodal material profile'\n  call evaluate_soil_temperature_material(thermal_material,0.5d0*(theta(1:numnod)+thetm1(1:numnod)), &\n   material_cp,material_k,status)\n  if(status/=SOIL_TEMP_OK)error stop 'Original nodal material query refused'\n  if(maxval(abs(material_cp-heacap(1:numnod)))>1d-10.or.abs(material_k(1)-heacon(1))>1d-10) &\n   error stop 'Original nodal material capacity/top identity differs'\n  if(maxval(abs(0.5d0*(material_k(2:numnod)+material_k(1:numnod-1))-heacon(2:numnod)))>1d-10) &\n   error stop 'Original nodal material face identity differs'\n  call afgen_2(tembottab,2*ntembottab,t1900+dt,bottom_temperature,bottom_cursor)\n  if(bottom_cursor/=ipos_tebot.or..not.ieee_is_finite(bottom_temperature).or.bottom_temperature/=tebot) &\n   error stop 'Original bottom end-time table/cursor differs'\n  r%contact(2)=dt*material_k(numnod)/(0.5d0*dz(numnod));r%contact_t(2)=bottom_temperature\n end if\n"
+        },
+        {
+          "old_start": 112,
+          "old_end": 112,
+          "new_start": 136,
+          "new_end": 143,
+          "old": "",
+          "new": " if(swbotbhea==2)then\n  if(bottom_trace==0)open(newunit=bottom_trace,file='energy11-bottom.txt',status='new',action='write')\n  write(bottom_trace,'(a,6(1x,es26.17e3),1x,i0)')'ENERGY11_BOTTOM', &\n   t1900,dt,material_k(numnod),dz(numnod),tsoil(numnod),tebot,ipos_tebot\n  write(bottom_trace,'(*(es26.17e3,1x))')heacon(1:numnod)\n  flush(bottom_trace)\n end if\n"
+        }
+      ]
+    }
+  }
+}

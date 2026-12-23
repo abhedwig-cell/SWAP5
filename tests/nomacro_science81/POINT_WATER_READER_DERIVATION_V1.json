@@ -1,0 +1,79 @@
+{
+  "base": "9469bcf870e257db970032d103ef999004bd7b3a",
+  "original_path": "tests/nomacro_science81/read_interface81.py",
+  "new_path": "tests/nomacro_science81/read_point_water81.py",
+  "original_sha256": "cf5bd5ed0ba721018ccab0a67c1144eda2787bc952db05723385ab4cd4a243be",
+  "new_sha256": "61b94d983ad4084376b6f127d8c76ec665b135010798f1da6cdf142ad7ed3cc7",
+  "replacements": [
+    {
+      "old": "b['status']=='INTERFACE81_ACTUAL_FROZEN_AND_WARM_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "new": "b['status']=='CORRECTED_POINT_FAMILY_WATER81_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "count": 1
+    },
+    {
+      "old": "b['actual_compiles']==3",
+      "new": "b['actual_compiles']==6",
+      "count": 1
+    },
+    {
+      "old": "{**b['source_sha256'],**b['fixture_sha256']}",
+      "new": "b['source_sha256']",
+      "count": 1
+    },
+    {
+      "old": "RetainedArchive(b['retained_provider'])",
+      "new": "RetainedArchive(b['retained_local78_pin'])",
+      "count": 1
+    },
+    {
+      "old": "kind+'81.exe'",
+      "new": "kind+'_point_water81.exe'",
+      "count": 1
+    },
+    {
+      "old": "            coeff=row('HYDRAULIC',7);dz=row('DZ',n);distance=row('DISTANCE',n)",
+      "new": "            point_atmospheric,point_saturated=row('BOUNDARY_POINT_K',2)\n            words=next(lines).split();assert words[0]=='SURFACE_REGIME' and len(words)==2;regime=int(words[1]);assert regime in [1,2]\n            coeff=row('HYDRAULIC',7);dz=row('DZ',n);distance=row('DISTANCE',n)",
+      "count": 1
+    },
+    {
+      "old": "['local_water','pool_water','whole_water','Darcy_face_water','constitutive_water']",
+      "new": "['local_water','pool_water','whole_water','Darcy_face_water','constitutive_water','point_family_boundary_Darcy_water']",
+      "count": 1
+    },
+    {
+      "old": "reports=[];calls=0;negative=0;K_relative_diagnostic=[]",
+      "new": "reports=[];calls=0;negative=0;K_relative_diagnostic=[];ghost_beta_ULP=[];head_regimes=0",
+      "count": 1
+    },
+    {
+      "old": "                K_relative_diagnostic.append(float(abs(m(top_k)-liquid_k*beta)/(liquid_k*beta)))",
+      "new": "                K_relative_diagnostic.append(float(abs(m(top_k)-liquid_k*beta)/(liquid_k*beta)))\n                # Reuse the unchanged parent MvG A law. This new B check binds\n                # its saturated point to the independently computed ice factor.\n                actual_beta=point_saturated/coeff[2]\n                beta_error=abs(actual_beta-F(str(beta)))/F(math.ulp(float(beta)))\n                assert beta_error<=16;ghost_beta_ULP.append(float(beta_error))\n                assert 0<point_atmospheric<point_saturated<coeff[2]\n                if regime==2:\n                    # The declared arithmetic mean must use the SAME frozen\n                    # family at the saturated point, not the old warm ghost.\n                    wanted=(m(coeff[2])*beta+liquid_k*beta)/2\n                    gradient_top=(m(pond1)-m(h1[0]))/m(distance[0])+1\n                    predicted=10*m(dt)*wanted*gradient_top\n                    error=abs(face[0]-F(str(predicted)));assert error<=ML/16\n                    maximum['point_family_boundary_Darcy_water']=max(maximum['point_family_boundary_Darcy_water'],error);head_regimes+=1",
+      "count": 1
+    },
+    {
+      "old": "[6601,6601,6601,6602,6602,6602,6603,6602,6601,6601,6601,6602]",
+      "new": "[6601,6601,6601,6602,6602,6602,6603,6602,6601,6601,6601,6602,6601,6601]",
+      "count": 1
+    },
+    {
+      "old": "['COMPLETE','6','72']",
+      "new": "['COMPLETE','6','84']",
+      "count": 1
+    },
+    {
+      "old": "status='ACTUAL_FROZEN_DYNAMIC_REFERENCE_LOCAL_SOIL_POOL_AND_EXTERIOR_WATER_INDEPENDENTLY_READ'",
+      "new": "status='CORRECTED_FROZEN_POINT_FAMILY_REFERENCE_LOCAL_POOL_AND_BOUNDARY_DARCY_INDEPENDENTLY_READ'",
+      "count": 1
+    },
+    {
+      "old": "actual_compiles=3",
+      "new": "actual_compiles=6",
+      "count": 1
+    },
+    {
+      "old": "conductivity_acceptance_exact_actual75_provider=True",
+      "new": "conductivity_acceptance_exact_actual75_provider=True,all_three_point_values_exact_actual_provider_in_original_observer=True,wrong_point_family_with_correct_node_K_refused=12,old_warm_callback_at_new_cold_entry_refused=12,saturated_point_ice_factor_max_ULP=max(ghost_beta_ULP),independent_head_regimes_checked=head_regimes",
+      "count": 1
+    }
+  ]
+}

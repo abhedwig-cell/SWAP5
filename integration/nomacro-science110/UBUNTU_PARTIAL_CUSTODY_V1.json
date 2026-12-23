@@ -1,0 +1,25 @@
+{
+  "data": "455b3f755c4034992195c39d614548c04e267304",
+  "ref": "refs/heads/codex/nomacro-science110-ubuntu-original-partial-data",
+  "manifest_path": "integration/nomacro-science110/AUDIT/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_CUSTODY_V1.json",
+  "sha256": "aef4043add46b2abfddc918a9cd4240fe380f09a1bfaf2334aa4f18582596f95",
+  "bytes": 55250799,
+  "parts": [
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part000",
+      "bytes": 33554432,
+      "sha256": "d6607fcdfec32135981fa12b6aa89b138415d513292350303863eda0912ebbab",
+      "blob": "bb8b051a4828f0857c52fa4e89f031f8bdca05c5"
+    },
+    {
+      "path": "integration/nomacro-science110/RAW/SCIENCE110_UBUNTU_ORIGINAL_PARTIAL_HTTP_V1.zip.part001",
+      "bytes": 21696367,
+      "sha256": "cc1b9ce3ffdf1b0e9d447202494eaef55e6d9e3f7dbccbbf3f890b4025f07a7b",
+      "blob": "bda12cb5e832364d4f9843c30ac96f0157a71b0b"
+    }
+  ],
+  "all_actual_git_parts_and_ZIP_members_readback": true,
+  "original_source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+  "original_HTTP_artifact": 16698586742,
+  "regular_members": 2309
+}

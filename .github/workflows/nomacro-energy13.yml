@@ -1,0 +1,66 @@
+name: Nonmacro explicit phase mass and enthalpy residual qualification
+on:
+  push:
+    branches: [codex/nomacro-energy13-science]
+    paths:
+      - '.github/workflows/nomacro-energy13.yml'
+      - 'src/process/mod_phase_energy13.f90'
+      - 'tests/nomacro_energy13/**'
+      - 'integration/nomacro-energy13/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy13-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  component:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/process/mod_phase_energy13.f90
+            /tests/nomacro_energy13/
+            /app/soil_energy08/protocol.py
+            /integration/nomacro-energy13/
+            /.github/workflows/nomacro-energy13.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact admitted predecessor and immutable prior raw evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 7d8363ca1340fddb7942b82f28127fee7cc0f2db f8fbe82c8df0cee9f5de513f69e6e169a108428a
+      - name: Exact source and new component; reuse original thermal trajectories
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy13" -ErrorAction Stop
+          python -B tests/nomacro_energy13/source.py --output "$env:RUNNER_TEMP/energy13/SOURCE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy13/run.py --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy13/component"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy13/reuse.py --build "$env:RUNNER_TEMP/energy13/component" --output "$env:RUNNER_TEMP/energy13/reuse"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy13-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy13
+          retention-days: 30

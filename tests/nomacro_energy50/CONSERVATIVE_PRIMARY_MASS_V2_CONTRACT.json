@@ -1,0 +1,27 @@
+{
+  "schema": "SWAP5_ENERGY50_PROSPECTIVE_CONSERVATIVE_PRIMARY_PHASE_MASS_V2",
+  "source_before_representation_implementation": "4d083104d7e847fdf3f803a41549db4f3b724a59",
+  "observed_failure": "Actual original-water V1 accepts 50 intervals, then correctly refuses O50_WATER=5026 at step51. Independent 100-digit combined mass gap is 1.004751585505223097742610871563329055788926780223846435546875e-12 kg/m2; phase gap 1.02772925261208902814047405627206899225711822509765625e-12 dominates.",
+  "old_V1_roles": "Retain every original positive component/owner control and failed application-prefix source, actual parent, compiler, input and refusal byte. Never relabel V1 native as qualified.",
+  "new_representation": "Separate V2 owner/runtime/codec namespace. Store primary total surface-water mass as real128. Advance this conserved variable only by actual snow+rain-vapor-liquid-export. Actual no-export domain keeps liquid export zero. Primary liquid is the actual binary64 caloric candidate liquid; primary ice is total primary mass minus liquid in real128.",
+  "caloric_proxy": "Retain the complete unchanged E33/E31 binary64 caloric parent record as a proxy. Before every new parent, round the primary ice mass to binary64 at the actual current temperature/liquid inventory; do not repeatedly subtract small vapor from an accumulated stale binary64 ice word. The full actual proxy input is recorded. Proxy versus primary inventory difference is an explicitly measured representation error, not a physical water or heat source.",
+  "energy": "Full phase stock uses primary ice times (-fusion+cp_ice*T) plus actual liquid sensible stock. Independently reconstruct this real128 inventory and every exterior term. Do not insert any measured residual as water, heat or exterior source. Original energy origin/prefix remain unchanged across intervals. The unchanged caloric parent still keeps its own fixed budget gate and the atmospheric scalar root still closes at 1e-10 J/m2.",
+  "mass": "Whole combined soil plus primary phase mass keeps the exact same 1e-12 kg/m2 gate. No tolerance relaxation, originating mass reset, artificial source, changed actual sublimation or clamping.",
+  "representation_check": "Require finite positive primary mass/derived ice and consistency of the actual proxy inventory within a conservative binary64 rounding envelope 64*epsilon64*max(1,total_mass). This is only a typed representation consistency check; the physical combined mass gate remains 1e-12 kg/m2.",
+  "original_Snow_join": "Map original SSNOW from correctly rounded primary total/10, SLW from actual liquid/10; compare legacy double stocks with primary quantities in real128 at the unchanged fixed join gate. Source readswap/integral/Snow numerical bodies remain literal.",
+  "cache": "One additional real128 primary phase mass word pair in a new S5PS5002 version2 owner format; retain the literal S5PC5001 complete caloric cache. Separate S5EW5002 native outer record and distinct forcing/binding identity; never reinterpret an S5PS5001 V1 state.",
+  "required_tests": [
+    "Repeat only affected V2 owner control: three stored intervals, real excessive-heat refusal and direct valid retry without restore, complete cold words, new primary-mass format mutation",
+    "Independent 100-digit primary mass/enthalpy, every actual normalized caloric proxy and soil parent, complete cache field proof",
+    "Reuse literal unchanged four-positive/twelve-negative component evidence and physical numerical compiler products; no component or historical-period replay for unchanged sources",
+    "Same declared actual original-water input/forcing/convergence, with V1 failure preserved; qualify actual two-day primary-mass native cold continuation and thermal snapshot refusal",
+    "Four native contexts at the final affected V2 runtime boundary, followed by genuine current C/S/M admission"
+  ],
+  "implemented": false,
+  "qualified": false,
+  "actual_original_B1_numerical_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

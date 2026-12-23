@@ -1,0 +1,49 @@
+{
+  "parent": "09f76c76a4f35a82e93fc9d5602d495ff51d55a2",
+  "original_path": "tests/nomacro_science87/root_point_pilot87.f90",
+  "original_sha256": "2ae5af15139327e3fac1cb741cc04eff402c567bfa279db0915448676bfda9ed",
+  "new_path": "tests/nomacro_science87/root_point_persistent87.f90",
+  "new_sha256": "4d593e3d9785c212473ef6557080278867f588f274431cbcc4541024dee9db0d",
+  "replacements": [
+    {
+      "old": " first=1;last=1 ! Prospectively selected one-interval pilot only",
+      "new": " first=1;last=3 ! Prospectively contracted persistent continuation",
+      "count": 1
+    },
+    {
+      "old": "subroutine trial_frozen_surface87(c,s,dt,rain_rate,pond_evaporation_rate,thermal_forcing,water_policy,heat_policy,out)",
+      "new": "subroutine trial_frozen_surface87(c,s,dt,rain_rate,pond_evaporation_rate,thermal_forcing,water_policy,heat_policy,out,check_binding)",
+      "count": 1
+    },
+    {
+      "old": "  type(b110_root_sink_provider_t),target::root_port",
+      "new": "  type(b110_root_sink_provider_t),target::root_port,bad_root87\n  type(point_law_dynamic_top81_provider_t),target::bad_top87\n  type(soil_water_solve_request_t)::bad_q87\n  type(soil_water_solve_result_t)::bad_r87\n  logical,optional,intent(in)::check_binding\n  real(real64),target::bad_rates87(2)",
+      "count": 1
+    },
+    {
+      "old": "  integer::closed81_root_status=-1,closed85_surface_status=-1",
+      "new": "  integer::closed81_root_status=-1,closed85_surface_status=-1\n  integer::same_solve_binding_refusals=0,binding_refusal_statuses(6)=0",
+      "count": 1
+    },
+    {
+      "old": "  if(k/=WE66_OK)return\n  f=thermal_forcing",
+      "new": "  if(k/=WE66_OK)return\n  if(present(check_binding))then\n   if(check_binding)then\n    bad_q87=q;nullify(bad_q87%evaluation%root_sink)\n    call observe_reference_root_surface_energy87(bad_q87,r,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(1)=k\n    if(k/=WE66_ROUTE.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'missing root binding accepted'\n    bad_rates87=root_rates87;bad_rates87(1)=2*root_rates87(1);call bind_b110_root_sink_provider(bad_root87,bad_rates87)\n    bad_q87=q;bad_q87%evaluation%root_sink=>bad_root87\n    call observe_reference_root_surface_energy87(bad_q87,r,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(2)=k\n    if(k/=WE66_BINDING.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'changed root binding accepted'\n    bad_r87=r;bad_r87%candidate_state%water_content(1)=bad_r87%candidate_state%water_content(1)+1d-8\n    call observe_reference_root_surface_energy87(q,bad_r87,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(3)=k\n    if(k/=WE66_BINDING.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'changed result binding accepted'\n    bad_q87=q;bad_q87%base_state%pressure_head(1)=bad_q87%base_state%pressure_head(1)+1d-8\n    call observe_reference_root_surface_energy87(bad_q87,r,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(4)=k\n    if(k/=WE66_ROUTE.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'changed point starting-head binding accepted'\n    bad_top87=top;bad_top87%precipitation_rate=bad_top87%precipitation_rate+.1d0\n    bad_q87=q;bad_q87%evaluation%dynamic_top_boundary=>bad_top87\n    call observe_reference_root_surface_energy87(bad_q87,r,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(5)=k\n    if(k/=WE66_ROUTE.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'changed actual surface forcing binding accepted'\n    bad_top87=top;bad_top87%fixed_top_node_conductivity=1.1d0*bad_top87%fixed_top_node_conductivity\n    bad_q87=q;bad_q87%evaluation%dynamic_top_boundary=>bad_top87\n    call observe_reference_root_surface_energy87(bad_q87,r,workspace,closed_packet87,closed_surface87,k)\n    out%observation%binding_refusal_statuses(6)=k\n    if(k/=WE66_ROUTE.or.closed_packet87%ready.or.closed_surface87%ready)error stop 'changed frozen point conductivity accepted'\n    call observe_reference_root_surface_energy87(q,r,workspace,closed_packet87,closed_surface87,k)\n    if(k/=WE66_OK.or..not.closed_packet87%ready.or..not.closed_surface87%ready)error stop 'original observer receipt lost after negatives'\n    if(any(closed_packet87%root_sink_kg_m2/=out%observation%water%root_sink_kg_m2).or. &\n       any(closed_packet87%face_kg_m2/=out%observation%water%face_kg_m2).or. &\n       closed_surface87%qtop_cm_day/=out%observation%actual_surface%qtop_cm_day.or. &\n       closed_surface87%rain_kg_m2/=out%observation%actual_surface%rain_kg_m2)error stop 'observer negatives mutated actual receipt'\n    out%observation%same_solve_binding_refusals=6\n   endif\n  endif\n  f=thermal_forcing",
+      "count": 1
+    },
+    {
+      "old": "call trial_frozen_surface87(c,s,dt,rain(step),pond_evap(step),f,wp,hp,trial)",
+      "new": "call trial_frozen_surface87(c,s,dt,rain(step),pond_evap(step),f,wp,hp,trial,check_binding=trim(mode)=='hot'.and.step==2)",
+      "count": 1
+    },
+    {
+      "old": "  call bits('ROOT_REQUEST_RATE',o%requested_root_rate)",
+      "new": "  write(*,*)'ACTUAL_SAME_SOLVE_ROOT_POINT_BINDING_REFUSALS',o%same_solve_binding_refusals\n  write(*,*)'ACTUAL_SAME_SOLVE_BINDING_STATUSES',o%binding_refusal_statuses\n  call bits('ROOT_REQUEST_RATE',o%requested_root_rate)",
+      "count": 1
+    }
+  ],
+  "all_original_physical_constants_unchanged": true,
+  "old_closed_observers_literal": true,
+  "new_read_only_observer_source_unchanged": true,
+  "additional_solver_calls_for_binding_negatives": 0,
+  "additional_heat_calls_for_binding_negatives": 0
+}

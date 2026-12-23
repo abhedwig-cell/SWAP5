@@ -1,0 +1,107 @@
+{
+  "role": "Preserve all original byte identities and receipts; some inherited E30 labels identify an earlier link receipt rather than evidence of fresh compilation of those units. New E42 selects actual recorded E32 compiler outputs with exact byte equality, not a projected borrower label.",
+  "actual_E32_BUILD_sha256": "22b1240e1cdcb7aabf8dbc68119e6f14baf576571537110473672d2d6e591da9",
+  "actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+  "pairs": [
+    {
+      "object": "mod_linear_mixture_sensible_storage.o",
+      "sha256": "0d48972177e045706f7d76664289f5c2b7d42f5a68e58986871ceaddc4046394",
+      "selected_independently_compiled_equal_E32_object": "0.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "37def659a04e24a4d6b454270e4dd12fc0155c64",
+      "old_label_not_used_to_infer_original_compilation": true
+    },
+    {
+      "object": "mod_reference_linear_solver.o",
+      "sha256": "2c9f5beeaffad9ec7d8bf6a04c86804cfe6d3ca134bb47a26b8c75f15828498c",
+      "selected_independently_compiled_equal_E32_object": "1.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "37def659a04e24a4d6b454270e4dd12fc0155c64",
+      "old_label_not_used_to_infer_original_compilation": true
+    },
+    {
+      "object": "mod_soil_energy08.o",
+      "sha256": "590dbe45a922fa7256d0090d43405d2324e578849d7dd0162e49c938be69e358",
+      "selected_independently_compiled_equal_E32_object": "2.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "37def659a04e24a4d6b454270e4dd12fc0155c64",
+      "old_label_not_used_to_infer_original_compilation": true
+    },
+    {
+      "object": "packet.o",
+      "sha256": "5494e379b43b555b15e36c92c3b62d09ffdcd8231c9f0d60139d0e6c049c2451",
+      "selected_independently_compiled_equal_E32_object": "3.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "37def659a04e24a4d6b454270e4dd12fc0155c64",
+      "old_label_not_used_to_infer_original_compilation": true
+    },
+    {
+      "object": "mod_phase_energy13.o",
+      "sha256": "f1ce66425827fbc251464c97d346b60a3630ea9ac0d5bd2c6d15db5fcf77d666",
+      "selected_independently_compiled_equal_E32_object": "4.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "37def659a04e24a4d6b454270e4dd12fc0155c64",
+      "old_label_not_used_to_infer_original_compilation": true
+    },
+    {
+      "object": "pure_water31.o",
+      "sha256": "6b499fb0133a38cfe526827c65738bfa8decbc648e989906d0b84f76abeeec14",
+      "selected_independently_compiled_equal_E32_object": "5.o",
+      "selected_actual_compilation_source": "08e51cccfae9307e8da66ee5be1942a189de8999",
+      "selected_actual_compilation_flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fcheck=all",
+        "-fno-fast-math",
+        "-ffpe-trap=zero,overflow"
+      ],
+      "old_B40_original_actual_compiled_source_label": "4dfa6d00ab1b16f6b82f6d3768ae7b7e2ddc79f2",
+      "old_label_not_used_to_infer_original_compilation": true
+    }
+  ],
+  "new_compiler_executions": 0,
+  "new_model_executions": 0,
+  "original_older_records_unchanged": true,
+  "scientific_qualification_not_inferred_from_metadata_label": true
+}

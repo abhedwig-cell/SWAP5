@@ -1,0 +1,101 @@
+{
+  "status": "SELECTED_BEFORE_EXECUTION_ONLY_NEW_JOINT_SNOW_LOWER_BOUNDARY_CROP_B_C_WITH_UNCHANGED_LIMITS",
+  "actual_source_candidate": "fba41d4fc8e9a3a425be3d8fae6eb28f0531ff8a",
+  "actual_parent_canonical": "557eddb496e9b65b2a21b3debafa440a703fbfdc",
+  "actual_parent_admission": "c39268fd418374f920bf0f495e561c75bbf1fdf7",
+  "actual_source_A_data": "14b0e37710cb382c9dbb4cc85265d1922ad95aaf",
+  "input_manifest_sha256": "61156bb5f756200930b647b2e3cca0608ce2594f6ae20d116e5b58960cb938cf",
+  "source_A_report_sha256": "da942682b4697a2598d5ee15af1320ef207f23f39f8673803de8e2dcfa3abffd",
+  "whole_production_app_SRC_tools_reference_equal_to_source_A": true,
+  "changed_contract": "First mean7 plus complete original drainage-off Snow/native/cache and active simple/WOFOST crop/root/harvest at original pressure5, closed6 and plate8 boundaries; conservative CDE where selected. No equation or schema change.",
+  "A": {
+    "new_physical_model_runs_selected": false,
+    "source_only_twelve_original_parents_and_postimages_and_complete_inverses": true,
+    "scope": "Original matrix lookup, Snow, lower-boundary, crop and CDE laws; numeric A inheritance is conditional on exact actual source/generated/object/input/compiler/policy comparisons, not a blanket PASS."
+  },
+  "B": {
+    "selected": true,
+    "hosts": [
+      "Windows"
+    ],
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "cases": [
+      "water-ordinary-pressure5-numerical-simple-snow-boundary-event",
+      "water-ordinary-pressure5-numerical-wofost-snow-boundary-event",
+      "water-ordinary-plate8-numerical-simple-snow-boundary-event",
+      "water-ordinary-plate8-numerical-wofost-snow-boundary-event",
+      "water-ordinary-undrained6-numerical-simple-snow-boundary-event",
+      "water-ordinary-undrained6-numerical-wofost-snow-boundary-event",
+      "conservative-cde-ordinary-pressure5-numerical-simple-snow-boundary-event",
+      "conservative-cde-ordinary-pressure5-numerical-wofost-snow-boundary-event",
+      "conservative-cde-ordinary-plate8-numerical-simple-snow-boundary-event",
+      "conservative-cde-ordinary-plate8-numerical-wofost-snow-boundary-event",
+      "conservative-cde-ordinary-undrained6-numerical-simple-snow-boundary-event",
+      "conservative-cde-ordinary-undrained6-numerical-wofost-snow-boundary-event"
+    ],
+    "new_contexts": 24,
+    "new_primary_days": 96,
+    "own_cold_windows": 24,
+    "cold_from_day": 2,
+    "cold_to_day": 4,
+    "required_native_observation_days": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "warm_active_growth_day": 3,
+    "first_focused_O0_indices": [
+      0,
+      6
+    ],
+    "required": [
+      "unchanged daily and every prefix water/CDE 1e-10 guards",
+      "actual accumulation then melt after cold boundary",
+      "actual warm growth and uptake; applicable stress and WOFOST root dimensional law",
+      "full immutable matrix bits, temperature and CDE native pointwise laws",
+      "complete previous accepted Snow thermal coefficients and original drainage-off root trailers",
+      "own cold2to4 crossing melt/growth/harvest plus actual future prescribed boundary knot where applicable",
+      "29 compiled and public early footer refusals per context",
+      "compiled Snow cache and both water/CDE root-domain/rate refusals",
+      "WOFOST private-field native refusals",
+      "public discard/exact replay/accept/disk cold recovery on O0 representative cases"
+    ],
+    "expected_seconds_per_context": "UNKNOWN new composition; initial estimate60-240s primary compile/ledger/cold; independent readiness and negatives measured separately",
+    "expensive_total_reason": "Three distinct existing lower-boundary owners and two crop mechanisms share evolving Snow, heat, root uptake and CDE state. Joint short windows discriminate the uncovered coupling; old Snow68 groundwater and nonsnow boundary66 cannot establish it.",
+    "acceptance_unchanged": true
+  },
+  "C": {
+    "selected": true,
+    "hosts": [
+      "Ubuntu"
+    ],
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "same_twelve_new_cases": true,
+    "new_contexts": 24,
+    "new_primary_days": 96,
+    "own_cold_windows": 24,
+    "execution_precondition": "Only after focused Windows B and independent exact Git-archive interface evidence pass on the same relevant physical postimage. No Ubuntu execution selected before this prerequisite.",
+    "Windows_B_receipt_sha256": "48e31f578fc740d93444d8994ef2aa52bf537be1e5a2de946b52d1a4dc388736",
+    "Windows_B_independent_actual_Git_readback_pass": true,
+    "raw_inputs": {
+      "data": "c625af9b2706426d45f7b0114ec2b0530abb0945",
+      "stem": "SWKMEAN69_ORIGINAL_WINDOWS_B_JOINT_SNOW_LOWER_BOUNDARY_CROP_EVENT_NATIVE_CACHE_PUBLIC_AND_SOURCE_ROLES_RAW_V2",
+      "sha256": "9d0714de0e02507117aaf14b500f568206b21fa31caa61cb6d6e477fae96deea"
+    }
+  },
+  "metadata_role_note": "Initial source-only event factory status retains a legacy GROUNDWATER label; all12 exact case records, SWBOTB5/6/8 input bytes and actual original DATE5/plate/closed tables define the selected lower-boundary scope. No groundwater1 test is claimed.",
+  "compiler_executions_so_far": 0,
+  "model_executions_so_far": 0,
+  "old_qualified_periods_reexecuted": 0,
+  "new_physical_inventory": false,
+  "whole_heat_PDE_WOFOST_oxygen_or_universal_inner_rollback_claimed": false,
+  "excluded_SWTILL1_SWBOTB9_model_or_negative_selections": 0,
+  "canonical_admission": false
+}

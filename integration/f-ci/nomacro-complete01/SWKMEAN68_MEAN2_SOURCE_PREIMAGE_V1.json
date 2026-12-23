@@ -1,0 +1,63 @@
+{
+  "status": "ACTUAL_SELECTED_BOUNDARY_SOURCE_INTERFACE_OUTCOMES_RETAINED_NOT_RUNTIME_QUALIFIED",
+  "actual_source": "d2e7acfbd3bf60da8047beaf1f193017061cc3db",
+  "actual_manifest_sha256": "bc3212ae895ca24df3669cdca1e88ed7e70fcca6b2b1242e14e2a8d01d26314c",
+  "source_only_mean2_baseline": true,
+  "selected_source_contexts": 4,
+  "contexts": [
+    {
+      "name": "water-ordinary-groundwater1-numerical-simple-snow-source",
+      "bottom": 1,
+      "kind": "water",
+      "crop": "simple",
+      "crop_type": 1,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Crop process/state combination is not implemented: maize.crp",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 323, in inspect\n    raise ValueError('Crop process/state combination is not implemented: '+path.name)\nValueError: Crop process/state combination is not implemented: maize.crp\n",
+      "seconds": 0.3428222998045385
+    },
+    {
+      "name": "water-ordinary-groundwater1-numerical-wofost-snow-source",
+      "bottom": 1,
+      "kind": "water",
+      "crop": "wofost",
+      "crop_type": 2,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Crop process/state combination is not implemented: grass.crp",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 323, in inspect\n    raise ValueError('Crop process/state combination is not implemented: '+path.name)\nValueError: Crop process/state combination is not implemented: grass.crp\n",
+      "seconds": 0.018233100418001413
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-simple-snow-source",
+      "bottom": 1,
+      "kind": "conservative-cde",
+      "crop": "simple",
+      "crop_type": 1,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Crop process/state combination is not implemented: maize.crp",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 323, in inspect\n    raise ValueError('Crop process/state combination is not implemented: '+path.name)\nValueError: Crop process/state combination is not implemented: maize.crp\n",
+      "seconds": 0.048113399650901556
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-numerical-wofost-snow-source",
+      "bottom": 1,
+      "kind": "conservative-cde",
+      "crop": "wofost",
+      "crop_type": 2,
+      "status": "ACTUAL_BOUNDARY_SOURCE_REFUSAL_BEFORE_COMPILER_NOT_RUNTIME_QUALIFIED",
+      "error_type": "ValueError",
+      "reason": "Crop process/state combination is not implemented: grass.crp",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_drainage\\mean7_snow_crop68_source_interfaces.py\", line 27, in main\n    project=load(source,original_output=True,soil_table_policy='original-tspack-v1',water_polish_policy='strict-water-always-polish-v1')\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 404, in load\n    report = inspect(directory,original_output=original_output)\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\app\\hybrid_water\\experimental_project.py\", line 323, in inspect\n    raise ValueError('Crop process/state combination is not implemented: '+path.name)\nValueError: Crop process/state combination is not implemented: grass.crp\n",
+      "seconds": 0.01861840020865202
+    }
+  ],
+  "blocked_calls": [],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false,
+  "emitted": 0,
+  "refused": 4
+}

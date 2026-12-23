@@ -1,0 +1,41 @@
+name: Original same-horizon multi-type tillage44 host cohort
+on:
+  push:
+    branches: [codex/nomacro-active-tillage44-portable]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Record actual source and prepare original source-only provider
+        run: python -B tests/nomacro_drainage/active_tillage44_portable_provider.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/tillage44"
+      - name: Materialize explicitly synthetic multi-type inputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/tillage44/inputs"
+          python -B tests/nomacro_drainage/active_tillage44_inputs.py --output "$RUNNER_TEMP/tillage44/inputs"
+      - name: Actual host35 periods and all type-transition cold windows
+        run: |
+          mkdir -p "$RUNNER_TEMP/tillage44/builds"
+          python -B tests/nomacro_drainage/active_tillage44_batch.py --reference-work "$RUNNER_TEMP/tillage44-original-provider" --input-root "$RUNNER_TEMP/tillage44/inputs" --build-root "$RUNNER_TEMP/tillage44/builds" --output "$RUNNER_TEMP/tillage44/observations" --optimization ${{ matrix.optimization }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-active-tillage44-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/tillage44

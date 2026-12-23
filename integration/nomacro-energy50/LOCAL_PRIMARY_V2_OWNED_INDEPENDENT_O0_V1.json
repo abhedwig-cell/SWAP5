@@ -1,0 +1,138 @@
+{
+  "status": "INDEPENDENT_100_DIGIT_CONSERVATIVE_PRIMARY_MASS_V2_PHASE_ORIGIN_ALL_PARENTS_FULL_CACHE_COLD_REAL_REFUSAL_AND_RETRY_PASS",
+  "actual_reader_source": "c518b37bb6a55cb1893ae7225bb03adbecc415ba",
+  "actual_execution_source": "2ede9b27be9c9412ebdfd8a81ef75f450bfe375e",
+  "actual_build_source": "2ede9b27be9c9412ebdfd8a81ef75f450bfe375e",
+  "primary_mass_advanced_by_actual_ports_only": true,
+  "full_energy_includes_primary_ice_enthalpy": true,
+  "maximum_cell_J_cm2": "7.512982236345077982684834014004827450370797551592532972075113521098765900774196779818926324844400E-14",
+  "maximum_combined_full_origin_J_cm2": "1.04144480552552457471207860956238314700699064199806195244032905800010008571541148444450E-13",
+  "maximum_interval_J_cm2": "7.0394649373282037122722231908628957869124015749614078301451420899233918741253474468115E-14",
+  "parent_counts": {
+    "continuous": {
+      "soil_parents": 241,
+      "phase_parents": 311,
+      "initial_parents": 5,
+      "no_root_bound": {
+        "maximum_admissible_liquid_kg_m2": "0.7000000000000000576413916597573472003552090154053438121273262771475422332927087255133011314855928190",
+        "maximum_admissible_phase_heat_J_m2": "223548.514302657004830736792166945648601084789518544410626777249530877138181781776656726991440964053",
+        "upper_domain_source_residual_J_m2": "-8281608.971393349906503478222468512427657216127175970385147859713751774142466601285948314919013517877",
+        "monotone": "Derivative of caloric stock minus atmosphere/contact is nonnegative for soil response slope in [0,1]; even the maximum retained-liquid endpoint has insufficient caloric capacity for the forcing.",
+        "no_root_in_declared_domain": true,
+        "dense_solves": 2
+      }
+    },
+    "resume": {
+      "soil_parents": 103,
+      "phase_parents": 123,
+      "initial_parents": 2,
+      "no_root_bound": null
+    }
+  },
+  "typed_codec_negatives": [
+    {
+      "case": 1,
+      "status": 5051
+    },
+    {
+      "case": 2,
+      "status": 5051
+    },
+    {
+      "case": 3,
+      "status": 5052
+    },
+    {
+      "case": 4,
+      "status": 5051
+    },
+    {
+      "case": 5,
+      "status": 5053
+    },
+    {
+      "case": 6,
+      "status": 5052
+    },
+    {
+      "case": 7,
+      "status": 5053
+    },
+    {
+      "case": 8,
+      "status": 5053
+    },
+    {
+      "case": 9,
+      "status": 5053
+    },
+    {
+      "case": 10,
+      "status": 5053
+    },
+    {
+      "case": 11,
+      "status": 5052
+    },
+    {
+      "case": 12,
+      "status": 5051
+    },
+    {
+      "case": 13,
+      "status": 5051
+    },
+    {
+      "case": 14,
+      "status": 5051
+    },
+    {
+      "case": 15,
+      "status": 5051
+    },
+    {
+      "case": 16,
+      "status": 5051
+    },
+    {
+      "case": 17,
+      "status": 5053
+    },
+    {
+      "case": 18,
+      "status": 5053
+    },
+    {
+      "case": 19,
+      "status": 5053
+    },
+    {
+      "case": 20,
+      "status": 5053
+    }
+  ],
+  "complete_phase_cache_exact_to_actual_GNU_records": true,
+  "every_soil_cache_field_exact_to_actual_cells": true,
+  "genuine_post_acceptance_refusal": true,
+  "valid_retry_without_owned_restore_exact": true,
+  "fresh_worker_complete_words_exact": true,
+  "fresh_final_codec_words": 870,
+  "fresh_final_worker_model_calls": 0,
+  "compiler_calls": 0,
+  "model_calls": 0,
+  "original_periods_repeated": 0,
+  "native_four_contexts_qualified": false,
+  "actual_original_water_runtime_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "complete_original_report": {
+    "data_commit": "4a50ee3f850adaaf63262e2caffb024d3f2af86f",
+    "index_path": "integration/nomacro-energy50/RAW/ENERGY50_PRIMARY_MASS_V2_LOCAL_RAW_V1.zip.parts.json",
+    "original_path": "energy50-persistent-phase-contract-v1/OWNED_PRIMARY_V2_100DIGIT_O0_V1.json",
+    "bytes": 1783443,
+    "sha256": "ee8ea2bd5801ce54181d6dfc7280125150a298f46ce7ab9da21e10d2cd109a0c",
+    "actual_original_payload_member": "payload/ee8ea2bd5801ce54181d6dfc7280125150a298f46ce7ab9da21e10d2cd109a0c",
+    "complete_actual_Git_body_recovered_and_compared": true
+  }
+}

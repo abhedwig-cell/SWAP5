@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE116 coupled thermal abort and native recovery
+on:
+  push:
+    branches: [codex/nomacro-science116-coupled-private-owner]
+    paths: [tests/nomacro_science116/SELECT_NATIVE116.json]
+permissions:
+  contents: read
+concurrency:
+  group: science116-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  coupled-recovery-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science116.yml
+            /integration/nomacro-science116/*.md
+            /integration/nomacro-science116/*.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Affected coupled warm CDE refusal recovery O0 O2
+        run: python -B -m tests.nomacro_science116.native116 --output "${{ runner.temp }}/science116"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE116-${{ matrix.os }}-coupled-O0-O2
+          path: |
+            ${{ runner.temp }}/science116
+            !${{ runner.temp }}/science116/work/science116-retained-energy112-cache-v1/**
+            !${{ runner.temp }}/science116/work/science102-public-provider-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,75 @@
+{
+  "work_unit": "SWAP5-MACRO-WINDOW09",
+  "code_PR": 1876,
+  "canonically_admitted": true,
+  "actual_C": "218e102efe9758ee2d34e9e907be30c8ea45ac87",
+  "actual_S": "37a696de428505821beaa6844741d27b693e3cb9",
+  "actual_M": "5a46c5d9e056cd467305304fe8ceb376f647e5ed",
+  "trees": {
+    "218e102efe9758ee2d34e9e907be30c8ea45ac87": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+    "37a696de428505821beaa6844741d27b693e3cb9": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+    "5a46c5d9e056cd467305304fe8ceb376f647e5ed": "587cebc339dc489af9d3b68015b835a40fb43fc2"
+  },
+  "whole_C_S_M_trees_equal": true,
+  "scope": "One authentic dry source boundary0.002->0.8665 and first genuine wet interval to0.8685, with exact local producer-clock correction; before daily crop/weather boundary",
+  "actual_source_owners": {
+    "218e102efe9758ee2d34e9e907be30c8ea45ac87": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "218e102efe9758ee2d34e9e907be30c8ea45ac87",
+      "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+      "all_raw_members_verified": 281,
+      "producer_whole_inverse_exact": true,
+      "all_other_predecessor_bodies_literal": true,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "37a696de428505821beaa6844741d27b693e3cb9": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "37a696de428505821beaa6844741d27b693e3cb9",
+      "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+      "all_raw_members_verified": 281,
+      "producer_whole_inverse_exact": true,
+      "all_other_predecessor_bodies_literal": true,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    },
+    "5a46c5d9e056cd467305304fe8ceb376f647e5ed": {
+      "status": "WINDOW09_CURRENT_SOURCE_AND_ORIGINAL_EVIDENCE_PASS",
+      "actual_head": "5a46c5d9e056cd467305304fe8ceb376f647e5ed",
+      "actual_tree": "587cebc339dc489af9d3b68015b835a40fb43fc2",
+      "all_raw_members_verified": 281,
+      "producer_whole_inverse_exact": true,
+      "all_other_predecessor_bodies_literal": true,
+      "source_or_HEAD_projected": false,
+      "compiler_executions": 0,
+      "native_executions": 0
+    }
+  },
+  "CI_custody": "CI_CUSTODY.json",
+  "all_selected_PR_and_actual_M_CI_success": true,
+  "all_O0_O2_native_images_exact_within_each_host": true,
+  "Ubuntu_S_M_full_native_images_exact": true,
+  "cross_host_all_images_bitwise_exact": false,
+  "cross_host_wet_endpoints_exact": true,
+  "portability": "PORTABILITY_CLASSIFICATION.json",
+  "original_checkpoint_immutable_and_explicitly_refused": true,
+  "producer_native_changed_words_zero_based": [
+    3181
+  ],
+  "producer_other_words_exact": true,
+  "rollback_full_native_exact": true,
+  "retry_direct_full_native_exact": true,
+  "own_hot_cold_full_native_exact": true,
+  "retry_semantics": "Normal production runtime reconstructed from the entire retained compound owner; no same-solver-instance scratch reuse claim",
+  "independent_maximum_mass_residual_cm": 1.252747905411411e-13,
+  "maximum_completed_native_seconds": 4.352704443999997,
+  "native_limit_seconds": 20,
+  "physics_and_budget_owners_changed": false,
+  "predecessor_production_source_files_literal": 582,
+  "MACRO_EXTENDED_READY": false,
+  "MACRO_HISTORICAL_COMPLETE": false,
+  "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED",
+  "metadata_selection": "Five metadata-only files; actual production/compiler/test/owner/docs/workflow/archive bodies literal. No numerical replay. Actual metadata C/S/M source owners and actual Git archive readback required."
+}

@@ -1,0 +1,68 @@
+name: Corrected original root concentration reference Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-root-density-reference28]
+    paths: ['.github/workflows/nomacro-root-concentration28-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nomacro-root-concentration28-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/ROOT_CONCENTRATION28_CONTRACT.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original compiler prerequisite
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Capture actual source and restore authentic original provider and inputs
+        run: |
+          proof="$RUNNER_TEMP/root28"
+          mkdir -p "$proof"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection root_concentration28 > "$proof/actual-selection.json"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-root-concentration28-ubuntu.yml "$proof/actual-workflow.yml"
+          python3 -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.optimization }} --output "$proof/original-reuse"
+          python3 -B tests/nomacro_drainage/root_mass_reference28_inputs.py --output "$proof/inputs"
+      - name: Three full corrected-reference trajectories and real public native transactions
+        run: |
+          proof="$RUNNER_TEMP/root28"
+          mkdir -p "$proof/builds"
+          for factor in 1 2 4; do
+            python3 -B tests/nomacro_drainage/root_mass_reference28_local.py --optimization ${{ matrix.optimization }} --reference-work "$RUNNER_TEMP/provider" --input "$proof/inputs/grid$factor" --build-root "$proof/builds/grid$factor" --output "$proof/grid$factor" --days 400
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: root-concentration28-${{ matrix.optimization }}
+          path: |
+            ${{ runner.temp }}/root28
+            !${{ runner.temp }}/root28/builds/**/*.o
+            !${{ runner.temp }}/root28/builds/**/*.mod
+          if-no-files-found: error
+          retention-days: 14

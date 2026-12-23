@@ -1,0 +1,141 @@
+{
+  "parent": "c573eeb38c8effa5f06585199de8146b2f1e1dc2",
+  "original_path": "tests/nomacro_science82/phase_delivery_persistent82.f90",
+  "original_sha256": "51b3035733d025fa8513e5d94acdb690b3985b5d414de61d59773966a79a6e4b",
+  "replacements": [
+    {
+      "old": "mod_frozen_phase_delivery82",
+      "new": "mod_phase_exhaustion_energy83",
+      "count": 2
+    },
+    {
+      "old": "frozen_phase82",
+      "new": "exhausted_phase83",
+      "count": 97
+    },
+    {
+      "old": "melting_ice_surface82",
+      "new": "exhaustion_surface83",
+      "count": 3
+    },
+    {
+      "old": "derive_heads82",
+      "new": "derive_heads83",
+      "count": 4
+    },
+    {
+      "old": "valid82",
+      "new": "valid83",
+      "count": 6
+    },
+    {
+      "old": "FP82_",
+      "new": "EX83_",
+      "count": 57
+    },
+    {
+      "old": "program phase_delivery_persistent82",
+      "new": "program phase_exhaustion_driver83",
+      "count": 1
+    },
+    {
+      "old": "EX83_INPUT=8211",
+      "new": "EX83_INPUT=8311",
+      "count": 1
+    },
+    {
+      "old": "EX83_STATE=8212",
+      "new": "EX83_STATE=8312",
+      "count": 1
+    },
+    {
+      "old": "EX83_WATER=8213",
+      "new": "EX83_WATER=8313",
+      "count": 1
+    },
+    {
+      "old": "EX83_HEAT=8214",
+      "new": "EX83_HEAT=8314",
+      "count": 1
+    },
+    {
+      "old": "EX83_BINDING=8215",
+      "new": "EX83_BINDING=8315",
+      "count": 1
+    },
+    {
+      "old": "EX83_NATIVE=8216",
+      "new": "EX83_NATIVE=8316",
+      "count": 1
+    },
+    {
+      "old": "EX83_COUPLING=8217",
+      "new": "EX83_COUPLING=8317",
+      "count": 1
+    },
+    {
+      "old": "5335464D454C3832",
+      "new": "5335464558483833",
+      "count": 1
+    },
+    {
+      "old": "8211821182118211821182118211821182118211821182118211821182118211",
+      "new": "8311831183118311831183118311831183118311831183118311831183118311",
+      "count": 1
+    },
+    {
+      "old": "8255825582558255825582558255825582558255825582558255825582558255",
+      "new": "8355835583558355835583558355835583558355835583558355835583558355",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL_REFERENCE_FROZEN_PHASE_DELIVERY82",
+      "new": "ACTUAL_REFERENCE_PHASE_EXHAUSTION83",
+      "count": 1
+    },
+    {
+      "old": "DECLARED_MELT_DELIVERY_FROZEN_REFERENCE82",
+      "new": "DECLARED_WARM_MELT_ICE_EXHAUSTION83",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.s%temperature_available)return\n  if(any(.not.ieee_is_finite([s%water%liquid,s%water%ice,s%water%temperature])))return\n  if(s%water%liquid/=0.or.s%water%ice<=0.or.s%water%temperature>0)return",
+      "new": "  if(any(.not.ieee_is_finite([s%water%liquid,s%water%ice,s%water%temperature])))return\n  if(min(s%water%liquid,s%water%ice)<0.or.s%water%liquid/=0)return\n  if(s%water%ice==0)then\n   if(s%temperature_available.or.s%water%temperature/=0)return\n  else\n   if(.not.s%temperature_available.or.s%water%temperature>0)return\n  endif",
+      "count": 1
+    },
+    {
+      "old": "sw(3)=[400d0,400d0,400d0]",
+      "new": "sw(3)=[260d0,260d0,260d0]",
+      "count": 1
+    },
+    {
+      "old": "si%surface%water%ice=10",
+      "new": "si%surface%water%ice=.05d0",
+      "count": 1
+    },
+    {
+      "old": "hp%max_iterations=128;hp%max_bare_iterations=128;hp%relaxation=.5d0",
+      "new": "hp%max_iterations=128;hp%max_bare_iterations=128;hp%relaxation=.125d0",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=3\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  if(first/=2)error stop 'unselected cold interval'\n  call export_exhausted_phase83(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_exhausted_phase83(c,before,s,status);if(status/=EX83_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif\n",
+      "new": " first=1;last=1\n if(trim(mode)/='hot')error stop 'unselected pilot process mode'\n",
+      "count": 1
+    },
+    {
+      "old": "  if(o%surface%surface_temperature_used/=0)error stop 'melt donor is not coexistence zero'",
+      "new": "  if(o%surface%surface_temperature_used<=0.or.o%surface%phase%liquid_export_t<=0)error stop 'warm melt donor absent'\n  if(o%surface%phase%heated%ice/=0.or.o%surface%phase%heated%liquid<=0)error stop 'actual complete surface melt absent'\n  if(o%surface%phase%candidate%water%liquid/=0.or.o%surface%phase%candidate%water%ice/=0.or. &\n    o%surface%phase%candidate%water%temperature/=0.or.o%surface%phase%candidate%temperature_available)error stop 'empty surface convention absent'\n  write(*,*)'ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE',1",
+      "count": 1
+    },
+    {
+      "old": "call bits('ACTUAL_EVAPORATED_MASS',[-o%water%face_kg_m2(1)])",
+      "new": "call bits('ACTUAL_NATIVE_TOP_MASS',[o%water%face_kg_m2(1)])",
+      "count": 1
+    }
+  ],
+  "new_path": "tests/nomacro_science83/phase_exhaustion_driver83.f90",
+  "new_sha256": "21ef443bac0a201417878cecfa6418fdb287cc17f5f97aefe97da36311d0dd49",
+  "production_changes": false,
+  "only_test_state_domain_identity_forcing_and_declared_numerical_policy_changed": true
+}

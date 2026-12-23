@@ -1,0 +1,59 @@
+name: NOMACRO SCIENCE101 original prescribed heat full energy and verified original products
+on:
+  push:
+    branches: [codex/nomacro-science100-full-original-profiles]
+    paths: [tests/nomacro_science101/SELECT_NATIVE101.json]
+permissions:
+  contents: read
+concurrency:
+  group: science101-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-new-profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science101.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science95/read_actual95.py
+            /tests/nomacro_science96/read_actual96.py
+            /tests/nomacro_science96/make_requests96.py
+            /tests/nomacro_science98/read_callback98.py
+            /tests/nomacro_science99/read_full99.py
+            /tests/nomacro_science100/common100.py
+            /tests/nomacro_science100/PROSPECTIVE_ORIGINAL_FULL_PROFILES100_V1.json
+            /tests/nomacro_science101/
+            /app/hybrid_water/experimental_project.py
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify original native products and execute only new prescribed heat inputs
+        run: python -B -m tests.nomacro_science101.native101 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science101"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE101-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science101
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

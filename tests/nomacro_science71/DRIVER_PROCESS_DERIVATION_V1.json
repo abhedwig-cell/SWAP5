@@ -1,0 +1,20 @@
+{
+  "original_source": "f7edc3a57520fa72fddea52e07304cf976aabae3",
+  "original_driver_sha256": "2c81edd85b3bcd6f1f3ac6a9867234cb086c6b860125b1e02ff11001e5abfa7d",
+  "replacements": [
+    {
+      "before": " nan=ieee_value(0d0,ieee_quiet_nan)",
+      "after": " character(16)::grid_arg\n call get_command_argument(1,grid_arg);read(grid_arg,*)n\n if(.not.any(n==[2,4]))error stop 'undeclared immutable grid'\n nan=ieee_value(0d0,ieee_quiet_nan)"
+    },
+    {
+      "before": " do grid=1,2\n  n=2*grid\n",
+      "after": ""
+    },
+    {
+      "before": "  deallocate(coeff,depth,head,theta,k,cap,dk,drain,irrigation,root)\n enddo\n",
+      "after": "  deallocate(coeff,depth,head,theta,k,cap,dk,drain,irrigation,root)\n"
+    }
+  ],
+  "physical_case_bodies_literal": true,
+  "reason": "Existing initializer permits one immutable grid per OS process; use an explicit N2/N4 argument and two processes."
+}

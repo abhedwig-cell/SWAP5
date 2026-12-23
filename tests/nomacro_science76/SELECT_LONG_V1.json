@@ -1,0 +1,34 @@
+{
+  "stage": "STRONGER_TEMPORAL_SIGNAL_NEW_DURATION_SELECTED",
+  "baseline": "0ccff7047ca3b18ddb2175db93c94b21e1fa036a",
+  "actual_reused_physical_objects_per_opt": 30,
+  "actual_new_compiles_per_opt": 1,
+  "actual_links_per_opt": 1,
+  "actual_model_processes_per_opt": 7,
+  "main_new_hot_intervals_per_opt": 42,
+  "targeted_cold_replay_intervals_per_opt": 1,
+  "actual_Reference_attempts_per_opt_including_four_donor_refusals_and_four_retries": 51,
+  "coarse_infiltration_model_periods_repeated": 0,
+  "coarse_infiltration_from_retained75": true,
+  "scenarios": {
+    "infiltration": [
+      1,
+      2,
+      4
+    ],
+    "extraction": [
+      1,
+      2,
+      4
+    ]
+  },
+  "new_active_incoming_gas_donor_negative_controls_per_opt": 4,
+  "process_limit_seconds": 120,
+  "production_model_source_changes": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "duration_scale": 10,
+  "reason": "Short duration complete balances pass but ice differences remain below the same conservative diagnostic floor. Increase physical duration and integrated heat/contact by10 at the same declared nominal flux/heat/contact rates; preserve short NOT_RESOLVED and unchanged budgets/window/floors.",
+  "binary64_duration": "The decimal duration0.001day and power-of-two substeps are represented explicitly in binary64; independent reader audits exact recorded clocks, dt and integrated forcing, including standard representation rounding. No exact cross-resolution native clock/image equality claim."
+}

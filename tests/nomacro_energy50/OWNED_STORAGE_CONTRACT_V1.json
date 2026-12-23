@@ -1,0 +1,28 @@
+{
+  "schema": "SWAP5_ENERGY50_PROSPECTIVE_PERSISTENT_PHASE_OWNER_AND_COMPLETE_COLD_V1",
+  "declared_before_new_owner_implementation": true,
+  "qualified_local_component_source": "c72325137f5f7c958bafc5415465fc5f9bc56c9a",
+  "independent_component_reader": "8380c8cd7b908e256f4a52579efef6dfe3016cc4",
+  "control": "Same labelled two warm soil cells and zero top hydraulic transport. Seed pure ice 10 kg/m2 at -0.5 C, actual liquid zero. Accept three consecutive 0.001 day intervals with the declared 18000/25920 J/m2 shortwave/longwave and 86.4 second interval, 7/93 liquid-per-ice retention and no sublimation/donors in this first owner control. Positive retained ice and liquid across all intervals.",
+  "origin": "One combined soil plus actual retained liquid/ice real128 energy/mass origin and true exterior prefixes; no resetting between phase steps.",
+  "context": "Immutable geometry/material, declared pure water properties, explicit zero-export policy, 64-hex provenance identity; accepted requests must match actual current water and temperature exactly.",
+  "cache": "Every last new phase/soil result scalar, flag, allocation, shape, full caloric and three phase ledgers must be owned and preserved. Reuse unchanged state-free words48 helpers only. New complete owner/cache version magic. Reserved old bare fields, if retained for layout reuse, must remain canonical defaults and never admit a bare branch.",
+  "failure": "After accepted step1 request actual excessive-heat physical refusal, compare every accepted/cache canonical word, then valid step2 without any owned restore. Compare complete direct candidate and retry. No partial candidate on failure.",
+  "cold": "Fresh worker resumes after actual phase step1 and executes steps2/3 with literal inputs. Complete owner/cache words and original phase records must equal the hot suffix. Additional fresh final codec-only roundtrip; no model replay to test a pure final codec.",
+  "negatives": "Typed magic, version, context, clock, shape, availability, nonfinite, energy/mass origin and cache mutations; no model calls during decode. Rejected import must publish no partial state.",
+  "fixed_limits": {
+    "interval_and_origin_J_cm2": "1e-9",
+    "mass_kg_m2": "1e-12",
+    "nonlinear_J_m2": "1e-10",
+    "independent_digits": 100
+  },
+  "scientific_role": "Manufactured explicit phase control, not an original degree-day Snow calibration.",
+  "owner_implemented": false,
+  "owner_qualified": false,
+  "actual_original_water_runtime_qualified": false,
+  "native_four_contexts_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

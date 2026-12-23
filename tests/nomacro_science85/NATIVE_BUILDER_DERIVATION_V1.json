@@ -1,0 +1,79 @@
+{
+  "parent": "2880f45a1148637efe19ff65bdb57f54e7509b33",
+  "original_path": "tests/nomacro_science84/native_build84.py",
+  "original_sha256": "d12f33716112563891b18c048d13195cd1b0ffbe6ba97bca453f4277e1bff299",
+  "replacements": [
+    {
+      "old": "nomacro_science84",
+      "new": "nomacro_science85",
+      "count": 2
+    },
+    {
+      "old": "build_persistent84",
+      "new": "build_persistent85",
+      "count": 1
+    },
+    {
+      "old": "R,TARGET,SHARED,scope",
+      "new": "R,TARGET,ADAPTER,SHARED,scope",
+      "count": 1
+    },
+    {
+      "old": "SELECT_NATIVE84",
+      "new": "SELECT_NATIVE85",
+      "count": 1
+    },
+    {
+      "old": "len(paths)==39",
+      "new": "len(paths)==40",
+      "count": 1
+    },
+    {
+      "old": "if path==TARGET:continue",
+      "new": "if path in [TARGET,ADAPTER]:continue",
+      "count": 1
+    },
+    {
+      "old": "EXACT84_PERSISTENT39",
+      "new": "EXACT85_PERSISTENT40",
+      "count": 1
+    },
+    {
+      "old": "new_compiles=1",
+      "new": "new_compiles=2",
+      "count": 1
+    },
+    {
+      "old": "PERSISTENT84",
+      "new": "PERSISTENT85",
+      "count": 1
+    },
+    {
+      "old": "fixture84.o",
+      "new": "fixture85.o",
+      "count": 1
+    },
+    {
+      "old": "phase_mixed84.exe",
+      "new": "phase_root85.exe",
+      "count": 1
+    },
+    {
+      "old": "COMPILER_INPUT_CUSTODY84",
+      "new": "COMPILER_INPUT_CUSTODY85",
+      "count": 1
+    },
+    {
+      "old": "LOCAL84_PERSISTENT_MIXED_RETENTION_AND_COOLING",
+      "new": "LOCAL85_PERSISTENT_FROZEN_ROOT_RETENTION_AND_COOLING",
+      "count": 1
+    },
+    {
+      "old": " obj=output/'fixture85.o';report['actual_compiles']=1;",
+      "new": " adapter_obj=output/'observer85.o';report['actual_compiles']=1;run([fc,*old['flags'],'-J'+str(output),'-I'+str(output),'-c',R/ADAPTER,'-o',adapter_obj],'compile_observer',output);objects.append(adapter_obj)\n obj=output/'fixture85.o';report['actual_compiles']=2;",
+      "count": 1
+    }
+  ],
+  "new_sha256": "00b43c0e287e32587ce9efbd0429f89153175cc51a1ab4aa3b8b02d4694c5464",
+  "same_host_cache_helper": "tests/nomacro_science82/native_cache82.py"
+}

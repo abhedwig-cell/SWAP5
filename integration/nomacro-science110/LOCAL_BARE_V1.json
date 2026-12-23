@@ -1,0 +1,366 @@
+{
+  "status": "LOCAL_BARE_O0_O2_DECLARED_ENERGY_PRIVATE_AND_NATIVE_COLD_PASS_WITH_LITERAL104_INHERITED_NOT_ADMITTED",
+  "contexts": {
+    "O0": {
+      "public_status": "CURRENT_SELECTED_BARE_PRIVATE110_FULL_DECLARED_ENERGY_OWN_NATIVE_COLD_AND_LITERAL104_RAW_EXACT_PASS",
+      "selected_books": {
+        "full": {
+          "status": "PASS",
+          "frames": 409,
+          "max_cell_J_cm2": "1.765909617580556672733769953864664606908781721283326394742932154019870349110366035958749769079E-13",
+          "max_column_J_cm2": "9.4016928838697216406004021793770115318777663633422519523654760174587012992126830389509403195248000E-13",
+          "max_skin_J_cm2": "1.0293623055516037783934711956293553475808817101204473821716742651737291595006273412930847E-13",
+          "max_system_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_surface_mass_kg_m2": "0",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14",
+          "max_temperature_C": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "initial_stock_J_cm2": "5971.559303971704192298340250317423370781840925296817327251218123678521001367947615715592690777990580",
+          "final_stock_J_cm2": "6784.819898705876224614825388052976422062376047630065116786342157970900056049975332044592106706335982",
+          "external_energy_J_cm2": "813.2605947341268047719875424198781551974205955073753307343159004229824003824621083518682445749118303",
+          "external_ports_J_cm2": {
+            "radiation": "1862.467109317538036084016539462027139961719512939453125",
+            "air": "-211.7631543894650635798148096429630289347442196445476758881060462433266675108534116134251235052943230",
+            "rain": "0E-47",
+            "vapor": "-837.4469595819390739684492440056279544993594328483955673113576294404612675106675154951911616415191134",
+            "runoff": "0E-96",
+            "bottom_heat": "0E-49",
+            "bottom_water": "0E-96",
+            "bottom_gas": "0E-110",
+            "distributed_water": "0E-96",
+            "distributed_gas": "0.003599387992906236235056606441998669804735060865448933779576106770335403983035460484529721725266426810"
+          },
+          "final_system_prefix_J_cm2": "4.52275444975953156748960831145268258724588008081338693966542995656079771311713534335717E-11"
+        },
+        "cold": {
+          "status": "PASS",
+          "frames": 200,
+          "max_cell_J_cm2": "1.765909617580556672733769953864664606908781721283326394742932154019870349110366035958749769079E-13",
+          "max_column_J_cm2": "7.0271686095027146244578476704495253901149922468437179563550271825300360147422254167133113674922000E-13",
+          "max_skin_J_cm2": "8.504494311083894234844467290363947362819875626640812729221371452576546523558192564340877E-14",
+          "max_system_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_surface_mass_kg_m2": "0",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14",
+          "max_temperature_C": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "initial_stock_J_cm2": "6362.713769003186036448662565048904614250901185770094912813291061839306635871176777646883540852596380",
+          "final_stock_J_cm2": "6784.819898705876224614825388052976422062376047630065116786342157970900056049975332044592106706335982",
+          "external_energy_J_cm2": "422.1061297026616798626903589730026506183746577758633503894313553606884963592679162618544763313650575",
+          "external_ports_J_cm2": {
+            "radiation": "931.23355465876796088764422165695577859878540039062500",
+            "air": "-140.7712741057195620177235486945042279384468080608670479970550876592377820273327415634412318468093874",
+            "rain": "0E-47",
+            "vapor": "-368.3577322349251469899762838292348744744640620498320991343194944605014107691195200240223118020992308",
+            "runoff": "0E-95",
+            "bottom_heat": "0E-49",
+            "bottom_water": "0E-96",
+            "bottom_gas": "0E-110",
+            "distributed_water": "0E-96",
+            "distributed_gas": "0.001581384538427982745969839785974432500127495937497520805937480427689155720177849318019980273675173524"
+          },
+          "final_system_prefix_J_cm2": "2.85083034724640310691571931002040841068535836197407709049238195306381358540895223745445E-11"
+        }
+      },
+      "allocated_table_private_snapshots": {
+        "refuse-surface-mass": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        },
+        "refuse-air": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        },
+        "refuse-water": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        }
+      },
+      "full_cold_original104_native_exact": {
+        "full/result.end": {
+          "bytes": 1032,
+          "sha256": "b7f52d90078793c37317ba53d557583d0922c702a7361281bc1cf19c63a486e7",
+          "old_checkpoint_locator": {
+            "member": "bodies/64158e4889e6d59dfce9db75b5e05cfd494db882723993ac426f063f20132e78",
+            "bytes": 1526978,
+            "sha256": "64158e4889e6d59dfce9db75b5e05cfd494db882723993ac426f063f20132e78"
+          }
+        },
+        "full/macro.bin": {
+          "bytes": 1466352,
+          "sha256": "d9ec032ba2f3c3cef54e6745eb321d3698085895added85b2d243b8c7a843ea3",
+          "old_checkpoint_locator": {
+            "member": "bodies/64158e4889e6d59dfce9db75b5e05cfd494db882723993ac426f063f20132e78",
+            "bytes": 1526978,
+            "sha256": "64158e4889e6d59dfce9db75b5e05cfd494db882723993ac426f063f20132e78"
+          }
+        },
+        "cold/result.end": {
+          "bytes": 1032,
+          "sha256": "b7f52d90078793c37317ba53d557583d0922c702a7361281bc1cf19c63a486e7",
+          "old_checkpoint_locator": {
+            "member": "bodies/639f3a1dbdc349f4019cf69ee9e749997612a2b558060ff8e5354475aa0f7a67",
+            "bytes": 1526978,
+            "sha256": "639f3a1dbdc349f4019cf69ee9e749997612a2b558060ff8e5354475aa0f7a67"
+          }
+        },
+        "cold/macro.bin": {
+          "bytes": 1466352,
+          "sha256": "d9ec032ba2f3c3cef54e6745eb321d3698085895added85b2d243b8c7a843ea3",
+          "old_checkpoint_locator": {
+            "member": "bodies/639f3a1dbdc349f4019cf69ee9e749997612a2b558060ff8e5354475aa0f7a67",
+            "bytes": 1526978,
+            "sha256": "639f3a1dbdc349f4019cf69ee9e749997612a2b558060ff8e5354475aa0f7a67"
+          }
+        }
+      },
+      "old_literal_periods_reexecuted": 0,
+      "parent_compiles": 0,
+      "new_selected_build_compiles": 16,
+      "new_selected_build_links": 1
+    },
+    "O2": {
+      "public_status": "CURRENT_SELECTED_BARE_PRIVATE110_FULL_DECLARED_ENERGY_OWN_NATIVE_COLD_AND_LITERAL104_RAW_EXACT_PASS",
+      "selected_books": {
+        "full": {
+          "status": "PASS",
+          "frames": 409,
+          "max_cell_J_cm2": "1.765909617580556672733769953864664606908781721283326394742932154019870349110366035958749769079E-13",
+          "max_column_J_cm2": "9.4016928838697216406004021793770115318777663633422519523654760174587012992126830389509403195248000E-13",
+          "max_skin_J_cm2": "1.0293623055516037783934711956293553475808817101204473821716742651737291595006273412930847E-13",
+          "max_system_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_surface_mass_kg_m2": "0",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14",
+          "max_temperature_C": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "initial_stock_J_cm2": "5971.559303971704192298340250317423370781840925296817327251218123678521001367947615715592690777990580",
+          "final_stock_J_cm2": "6784.819898705876224614825388052976422062376047630065116786342157970900056049975332044592106706335982",
+          "external_energy_J_cm2": "813.2605947341268047719875424198781551974205955073753307343159004229824003824621083518682445749118303",
+          "external_ports_J_cm2": {
+            "radiation": "1862.467109317538036084016539462027139961719512939453125",
+            "air": "-211.7631543894650635798148096429630289347442196445476758881060462433266675108534116134251235052943230",
+            "rain": "0E-47",
+            "vapor": "-837.4469595819390739684492440056279544993594328483955673113576294404612675106675154951911616415191134",
+            "runoff": "0E-96",
+            "bottom_heat": "0E-49",
+            "bottom_water": "0E-96",
+            "bottom_gas": "0E-110",
+            "distributed_water": "0E-96",
+            "distributed_gas": "0.003599387992906236235056606441998669804735060865448933779576106770335403983035460484529721725266426810"
+          },
+          "final_system_prefix_J_cm2": "4.52275444975953156748960831145268258724588008081338693966542995656079771311713534335717E-11"
+        },
+        "cold": {
+          "status": "PASS",
+          "frames": 200,
+          "max_cell_J_cm2": "1.765909617580556672733769953864664606908781721283326394742932154019870349110366035958749769079E-13",
+          "max_column_J_cm2": "7.0271686095027146244578476704495253901149922468437179563550271825300360147422254167133113674922000E-13",
+          "max_skin_J_cm2": "8.504494311083894234844467290363947362819875626640812729221371452576546523558192564340877E-14",
+          "max_system_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_surface_mass_kg_m2": "0",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14",
+          "max_temperature_C": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "initial_stock_J_cm2": "6362.713769003186036448662565048904614250901185770094912813291061839306635871176777646883540852596380",
+          "final_stock_J_cm2": "6784.819898705876224614825388052976422062376047630065116786342157970900056049975332044592106706335982",
+          "external_energy_J_cm2": "422.1061297026616798626903589730026506183746577758633503894313553606884963592679162618544763313650575",
+          "external_ports_J_cm2": {
+            "radiation": "931.23355465876796088764422165695577859878540039062500",
+            "air": "-140.7712741057195620177235486945042279384468080608670479970550876592377820273327415634412318468093874",
+            "rain": "0E-47",
+            "vapor": "-368.3577322349251469899762838292348744744640620498320991343194944605014107691195200240223118020992308",
+            "runoff": "0E-95",
+            "bottom_heat": "0E-49",
+            "bottom_water": "0E-96",
+            "bottom_gas": "0E-110",
+            "distributed_water": "0E-96",
+            "distributed_gas": "0.001581384538427982745969839785974432500127495937497520805937480427689155720177849318019980273675173524"
+          },
+          "final_system_prefix_J_cm2": "2.85083034724640310691571931002040841068535836197407709049238195306381358540895223745445E-11"
+        }
+      },
+      "allocated_table_private_snapshots": {
+        "refuse-surface-mass": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        },
+        "refuse-air": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        },
+        "refuse-water": {
+          "complete_private_snapshot_bytes": 320208,
+          "private_header": [
+            4769681794709991733,
+            2,
+            5000,
+            3,
+            8,
+            3,
+            -7871274922427701748,
+            -127394945596625239,
+            4081733843720380026,
+            -2188118464985836744,
+            8,
+            8,
+            5328451795564633805
+          ],
+          "dynamic_fAir_count": 3,
+          "allocated_TSOILTB_count": 8,
+          "original_table_case": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science110-original-warm-input-cache-v1\\bare\\case",
+          "managed_refusal_private_changed_bytes": 0,
+          "private_direct_retry_exact": true,
+          "invalid_header_and_payload_import_controls": 2,
+          "no_external_restore_between_managed_refusal_and_retry": true
+        }
+      },
+      "full_cold_original104_native_exact": {
+        "full/result.end": {
+          "bytes": 1032,
+          "sha256": "b7f52d90078793c37317ba53d557583d0922c702a7361281bc1cf19c63a486e7",
+          "old_checkpoint_locator": {
+            "member": "bodies/f2b4b84f2aa42604e0e4e343099bb0dd08d5be56bad9e841ae80fe750b7a6392",
+            "bytes": 1526978,
+            "sha256": "f2b4b84f2aa42604e0e4e343099bb0dd08d5be56bad9e841ae80fe750b7a6392"
+          }
+        },
+        "full/macro.bin": {
+          "bytes": 1466352,
+          "sha256": "d9ec032ba2f3c3cef54e6745eb321d3698085895added85b2d243b8c7a843ea3",
+          "old_checkpoint_locator": {
+            "member": "bodies/f2b4b84f2aa42604e0e4e343099bb0dd08d5be56bad9e841ae80fe750b7a6392",
+            "bytes": 1526978,
+            "sha256": "f2b4b84f2aa42604e0e4e343099bb0dd08d5be56bad9e841ae80fe750b7a6392"
+          }
+        },
+        "cold/result.end": {
+          "bytes": 1032,
+          "sha256": "b7f52d90078793c37317ba53d557583d0922c702a7361281bc1cf19c63a486e7",
+          "old_checkpoint_locator": {
+            "member": "bodies/6ba4c75a97d7d215cc26e052b53352e2111aea531c2bd66b4225fef9214ad8e7",
+            "bytes": 1526978,
+            "sha256": "6ba4c75a97d7d215cc26e052b53352e2111aea531c2bd66b4225fef9214ad8e7"
+          }
+        },
+        "cold/macro.bin": {
+          "bytes": 1466352,
+          "sha256": "d9ec032ba2f3c3cef54e6745eb321d3698085895added85b2d243b8c7a843ea3",
+          "old_checkpoint_locator": {
+            "member": "bodies/6ba4c75a97d7d215cc26e052b53352e2111aea531c2bd66b4225fef9214ad8e7",
+            "bytes": 1526978,
+            "sha256": "6ba4c75a97d7d215cc26e052b53352e2111aea531c2bd66b4225fef9214ad8e7"
+          }
+        }
+      },
+      "old_literal_periods_reexecuted": 0,
+      "parent_compiles": 0,
+      "new_selected_build_compiles": 16,
+      "new_selected_build_links": 1
+    }
+  },
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "whole_SWAP_energy_qualified": false,
+  "native110_qualified": false,
+  "canonical110_admitted": false,
+  "excluded_pair_actual_selections": 0
+}

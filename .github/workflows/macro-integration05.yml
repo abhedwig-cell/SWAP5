@@ -1,0 +1,72 @@
+name: Selected current optional macro integration05
+on:
+  pull_request:
+    paths:
+      - 'tests/macro_integration05/**'
+      - '.github/workflows/macro-integration05.yml'
+  push:
+    branches: [integration/f-ci-canonical]
+    paths:
+      - 'tests/macro_integration05/**'
+      - '.github/workflows/macro-integration05.yml'
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: macro-integration05-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  selected-composition:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/macro_core
+            tests/macro_integration05
+            tests/support
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Pin genuine source and compiler
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          if ($env:EXPECTED_SHA -and (git rev-parse HEAD) -ne $env:EXPECTED_SHA) { throw 'Foreign source' }
+          git rev-parse HEAD
+          gfortran --version
+      - name: Fresh current interface composition and own cold O0/O2
+        shell: pwsh
+        run: python -B tests/macro_integration05/portable.py --output "$env:RUNNER_TEMP/macro-integration05-proof"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-integration05-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/macro-integration05-proof/result.json
+            ${{ runner.temp }}/macro-integration05-proof/*.stdout
+            ${{ runner.temp }}/macro-integration05-proof/*.stderr
+            ${{ runner.temp }}/macro-integration05-proof/O*-default/**
+            ${{ runner.temp }}/macro-integration05-proof/O*-composition/**
+            ${{ runner.temp }}/macro-integration05-proof/O*-cold/**
+          retention-days: 14

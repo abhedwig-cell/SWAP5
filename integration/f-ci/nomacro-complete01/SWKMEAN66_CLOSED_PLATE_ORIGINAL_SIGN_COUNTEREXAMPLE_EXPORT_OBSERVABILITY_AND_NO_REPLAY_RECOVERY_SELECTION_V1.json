@@ -1,0 +1,198 @@
+{
+  "status": "PREREGISTERED_SOURCE_PRESERVING_EXPORT_OBSERVABILITY_CORRECTION_AND_OLD_C_PRIMARY_NO_REPLAY_RECOVERY",
+  "actual_original_source": "e50c53aaab5a884734a284d4f48574d162116a8f",
+  "original_Windows_O0_failed_primary_report_sha256": "d7c461fd2e70a027ba86345c88c5538648c71a78d597588fe01c9f1dfe6bc315",
+  "original_counterexample_name": "conservative-cde-ordinary-plate8-analytical-simple",
+  "actual_original_primary_days": 4,
+  "original_primary_conservation_checks": {
+    "primary_days": 4,
+    "daily_max_cm": "6.72204922695380E-16",
+    "every_prefix_max_cm": "1.049231045269837E-15"
+  },
+  "original_CDE_conservation_checks": {
+    "daily_max_mg_cm2": "8.29581197408588E-17",
+    "every_prefix_max_mg_cm2": "8.40145410573291E-17"
+  },
+  "original_source_printed_BOT_DRN_S_BOT_S_DRN_exact_zero": true,
+  "actual_export_activity": {
+    "role": "POSITIVE_EXPORT_ACTIVITY_NOT_ESTABLISHED_BY_RECEIPT_ABOVE_ABSOLUTE_WATER_BUDGET",
+    "existing_absolute_water_budget_cm": "1E-10",
+    "positive_export_activity_qualified": false,
+    "unresolved_positive_receipt_days": [
+      1,
+      2,
+      4
+    ],
+    "actual_signed_receipts": [
+      {
+        "day": 1,
+        "bottom_outward_cm": "1.1375345110306745E-16",
+        "drainage_outward_cm": "0.0"
+      },
+      {
+        "day": 2,
+        "bottom_outward_cm": "2.9247049226953802E-15",
+        "drainage_outward_cm": "0.0"
+      },
+      {
+        "day": 3,
+        "bottom_outward_cm": "-4.285727328528611E-15",
+        "drainage_outward_cm": "0.0"
+      },
+      {
+        "day": 4,
+        "bottom_outward_cm": "7.016609515631108E-16",
+        "drainage_outward_cm": "0.0"
+      }
+    ],
+    "water_or_CDE_conservation_limit_changed": false,
+    "original_source_or_native_bytes_changed": false
+  },
+  "original_genuine_B_CDE_activity_examples": [
+    {
+      "name": "reactive-cde-log81-groundwater1-numerical-wofost",
+      "activity": {
+        "role": "RESOLVED_POSITIVE_WATER_AND_CHEMICAL_EXPORT",
+        "existing_absolute_water_budget_cm": "1E-10",
+        "positive_export_activity_qualified": true,
+        "unresolved_positive_receipt_days": [
+          1,
+          2
+        ],
+        "actual_signed_receipts": [
+          {
+            "day": 1,
+            "bottom_outward_cm": "2.5447614068386846E-15",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 2,
+            "bottom_outward_cm": "9.530514945327803E-12",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 3,
+            "bottom_outward_cm": "0.029661406604941824",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 4,
+            "bottom_outward_cm": "0.03280653342378869",
+            "drainage_outward_cm": "0.0"
+          }
+        ],
+        "water_or_CDE_conservation_limit_changed": false,
+        "original_source_or_native_bytes_changed": false
+      }
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6-numerical-wofost",
+      "activity": {
+        "role": "POSITIVE_EXPORT_ACTIVITY_NOT_ESTABLISHED_BY_RECEIPT_ABOVE_ABSOLUTE_WATER_BUDGET",
+        "existing_absolute_water_budget_cm": "1E-10",
+        "positive_export_activity_qualified": false,
+        "unresolved_positive_receipt_days": [],
+        "actual_signed_receipts": [
+          {
+            "day": 1,
+            "bottom_outward_cm": "0.0",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 2,
+            "bottom_outward_cm": "0.0",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 3,
+            "bottom_outward_cm": "0.0",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 4,
+            "bottom_outward_cm": "0.0",
+            "drainage_outward_cm": "0.0"
+          }
+        ],
+        "water_or_CDE_conservation_limit_changed": false,
+        "original_source_or_native_bytes_changed": false
+      }
+    },
+    {
+      "name": "conservative-cde-ordinary-groundwater1-analytical-simple",
+      "activity": {
+        "role": "RESOLVED_POSITIVE_WATER_AND_CHEMICAL_EXPORT",
+        "existing_absolute_water_budget_cm": "1E-10",
+        "positive_export_activity_qualified": true,
+        "unresolved_positive_receipt_days": [
+          1,
+          2
+        ],
+        "actual_signed_receipts": [
+          {
+            "day": 1,
+            "bottom_outward_cm": "6.569050036880438E-16",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 2,
+            "bottom_outward_cm": "6.13599450310939E-12",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 3,
+            "bottom_outward_cm": "0.029690571691729045",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 4,
+            "bottom_outward_cm": "0.032645819788916765",
+            "drainage_outward_cm": "0.0"
+          }
+        ],
+        "water_or_CDE_conservation_limit_changed": false,
+        "original_source_or_native_bytes_changed": false
+      }
+    },
+    {
+      "name": "reactive-cde-log81-pressure5-numerical-wofost",
+      "activity": {
+        "role": "POSITIVE_EXPORT_ACTIVITY_NOT_ESTABLISHED_BY_RECEIPT_ABOVE_ABSOLUTE_WATER_BUDGET",
+        "existing_absolute_water_budget_cm": "1E-10",
+        "positive_export_activity_qualified": false,
+        "unresolved_positive_receipt_days": [],
+        "actual_signed_receipts": [
+          {
+            "day": 1,
+            "bottom_outward_cm": "-0.000005493870165793114",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 2,
+            "bottom_outward_cm": "-0.000006203232492106705",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 3,
+            "bottom_outward_cm": "-0.000007578047036888764",
+            "drainage_outward_cm": "0.0"
+          },
+          {
+            "day": 4,
+            "bottom_outward_cm": "-0.000008127500475693926",
+            "drainage_outward_cm": "0.0"
+          }
+        ],
+        "water_or_CDE_conservation_limit_changed": false,
+        "original_source_or_native_bytes_changed": false
+      }
+    }
+  ],
+  "explanation": "A positive receipt sign inside the existing absolute water conservation budget cannot establish a resolved positive transport branch. Such cases keep their original signed receipts and do not qualify positive export activity. Original failed reports remain failed; no physical equation, parameter, conservation bound or compiled consumer is changed.",
+  "recovery": "Inherit all completed actual original C contexts and all exact B contexts. For each observer-failed completed primary, materialize its exact original trajectory with original SOURCE/BUILD identity, run only its first not-yet-executed cold window and zero-day native observer, and retain a separate recovery result plus original failure. No original primary is rerun.",
+  "new_model_primary_replays_selected": 0,
+  "production_change": false,
+  "water_or_CDE_conservation_limits_changed": false,
+  "positive_export_activity_below_absolute_budget_qualified": false,
+  "canonical_admission": false
+}

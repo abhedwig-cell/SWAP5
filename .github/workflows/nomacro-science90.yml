@@ -1,0 +1,62 @@
+name: NOMACRO SCIENCE90 persistent soil skin cold root warm leaf joint energy
+on:
+  push:
+    branches: [codex/nomacro-science90-persistent-soil-leaf]
+    paths: [tests/nomacro_science90/SELECT_NATIVE90.json]
+permissions:
+  contents: read
+concurrency:
+  group: science90-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  persistent-joint-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science90.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science87/
+            /tests/nomacro_science89/
+            /tests/nomacro_science90/
+            /integration/nomacro-science89/
+            /integration/nomacro-science90/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Immutable accepted prior science and exact original root packets
+        run: git fetch --no-tags --filter=blob:none origin 12c651c325b22b051d712c5471d6fcf4bba60033 1c6ff128b0cf727ae92f213d8ca2632baba3be72 21be290c80f8869bf39c882a5c5e082a4f8ffd17 3c593d55e16e8b10432d32bad1dc24d09ca04890 69cb8290d14f19854e458eb278897e7e2add7948 6c21e310d846b56204f7de9caee9684185967946 759bb2e1f7ee3f9cb960e8d671555e5a81f27f1a 798b51861010ede9ae25d8bab95299cccdbfdac0 7c66ccd7c478dd05b52efdec02e3c267051b7370 8af2fe4c8dbd003118485f93c81ddc639635db7f 8ebf90b0614bcb7e389e51774e17d2ac53570b93 9a55299da50bf1748230d92ff87c77a3d7cdf19e aa2f71e868e7ad8aa1ea3b9102d04e6e83b1353c aa3177e366b8f8ed5e3a8f9175552ee3734a51c4 b3326ee0001cf974bc662b62fd26f4ef5b4b636a d15bddbb62ddf3bd3debfdc09013440d3ac6c664 f38082cdbe69dc1ccd375da5cd95bdffbc6cddf6
+      - name: Fresh current-host45-unit compilation and actual persistent joint trials
+        run: python -B -m tests.nomacro_science90.native_build90 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science90"
+      - name: Independent every soil cell phase skin leaf and full origin exterior energy
+        run: python -B -m tests.nomacro_science90.read_joint90 --directory "${{ runner.temp }}/science90" --output "${{ runner.temp }}/science90/PRODUCER_INDEPENDENT_READ90.json"
+      - name: Twenty seven coherent joint history and cancelled internal port corruptions without models
+        run: python -B -m tests.nomacro_science90.control_joint90 --directory "${{ runner.temp }}/science90" --output "${{ runner.temp }}/science90/PRODUCER_READER_CONTROLS90.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE90-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science90
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+{
+  "original_probe": "macro_switch_probe.f90",
+  "original_nonmacro_result": "Actual default FullHalf temporal identity refuses evolving free-drainage off state; five temporal rejections, no solver/mass rejections. Preserved, not a PASS.",
+  "selected_supported_probe": "macro_switch_supported.f90",
+  "reason": "Issue2105 requires an actually supported matched physical subcase; the plain legacy temporal identity route is qualified only where full/half continuation identity holds. Select closed hydrostatic matrix in a geometrically consistent unit grid, unchanged across off/on/off, with the original nonzero macro stock for the active phase.",
+  "not_changed": [
+    "Mass or convergence tolerances",
+    "Retry/rollback tests",
+    "Physical equations or parameter laws",
+    "Original failed execution records"
+  ],
+  "scope": "Worker/optional-state isolation and same-context restart record, not general evolving nonmacro temporal qualification or Andelst field equivalence."
+}

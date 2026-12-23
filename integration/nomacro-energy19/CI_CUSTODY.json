@@ -1,0 +1,372 @@
+{
+  "schema": "SWAP5_ENERGY19_CI_CUSTODY_V1",
+  "science_source": "930cedfbecbe5e3c9998df853f30d0e572ccc4cb",
+  "science_run": 48003367596,
+  "native_contexts": [
+    "Windows O0",
+    "Windows O2",
+    "Ubuntu O0",
+    "Ubuntu O2"
+  ],
+  "PR": [
+    {
+      "id": 48005433849,
+      "name": "F-APP06 Hupsel SWINTER0 identity",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433751,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433728,
+      "name": "PUB-P2E01 E0 paired pilot",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433793,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433710,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433711,
+      "name": "VQ reference qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433802,
+      "name": "PUB-P2E04 Reference failure census",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433766,
+      "name": "PUB-ME D3 origin authority",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433734,
+      "name": "PUB-ME D1 transition authority",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433668,
+      "name": "PUB-P2E06 Reference local-balance scaling",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433680,
+      "name": "Documentation",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433358,
+      "name": "F-CI110 reconstructed performance admission",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433255,
+      "name": "PUB-P1E02 post-solver rollback",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433366,
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433119,
+      "name": "MC-NUT01 focused native qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433593,
+      "name": "SWAP431 root constant LRV qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433162,
+      "name": "PUB-P2E02 Reference uncertainty",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433430,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433302,
+      "name": "F-GC42 live whole-window service",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433136,
+      "name": "F-MIG431 LOW08-A qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433108,
+      "name": "PUB-P2E04 Reference B/C sweeps",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433183,
+      "name": "PUB-P2E09 Reference-only threshold freeze",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433392,
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433389,
+      "name": "SWAP431 crop CO2 response qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433336,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433211,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433339,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433195,
+      "name": "F-PERF-CANON01 D AHL50",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48005433129,
+      "name": "PUB-P2E10 broad E0 paired matrix",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433646,
+      "name": "PUB-P2E07 Reference cancellation floor",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433076,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433067,
+      "name": "F-CI canonical qualification",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48005433371,
+      "name": "PUB-P2E08 Reference valid calibration domain",
+      "head_sha": "000231f35c269ee3ee419a45dec9a661ac12b372",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "canonical": [
+    {
+      "id": 48006529930,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48006529935,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 48006529927,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48006530070,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48006529945,
+      "name": "F-CI canonical qualification",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 48006530079,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "head_sha": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "PR_selected_success": 11,
+  "PR_unselected_impact": 22,
+  "unselected_is_not_numerical_PASS": true,
+  "canonical_selected_success": 4,
+  "canonical_unselected_cancelled": 2,
+  "selection_plan_data": "b0a4105e8e9fa52c818df065e011ad7db7f6e724",
+  "selected_science_not_replayed_for_document_or_metadata_fix": true,
+  "compiler_identity": {
+    "Windows": {
+      "sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "version": "GNU Fortran (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 15.2.0"
+    },
+    "Ubuntu": {
+      "sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "version": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+    }
+  },
+  "preserved_negative_roles": [
+    "Initial local zero-shortwave optics-reader refusal; actual original/prod/ABI cases completed and were reread without replay.",
+    "Initial all-ref CI checkout cancelled; four science steps skipped. Original job states and decoded logs retained, no scientific PASS.",
+    "Initial code candidate229d9b8f/genuineS1ba75883 failed strict documentation because of a relative link outside MkDocs. Exact link/doc-inverse/owner-anchor correction only; no physical source or native-case replay. Original failed run/log and actual old source artifact retained."
+  ],
+  "source_artifacts": {
+    "PR": {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16143172607,
+      "actual_head": "78e3ed0b3c7a62f460e70b4fc2b45448faa51453",
+      "sha256": "3eeb8b0b3ead71f6ba3ebee146fa171d08b318f4446257d7b6974387a4f2c551",
+      "bytes": 1671,
+      "member": "modular-feedback/nomacro-energy19.json",
+      "member_sha256": "ada8302dd6eaa8293ae3ff635d5fe5d681fb178cafec61e0be165b3b5820d8f8"
+    },
+    "CANONICAL": {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16143138287,
+      "actual_head": "ebe0c6063a919ef58c648f21b55bc135037486d4",
+      "sha256": "7f9c616372e56c0f548733c545d69d5cdc34c17d04d720a65b54aa41b68c0999",
+      "bytes": 1668,
+      "member": "modular-feedback/nomacro-energy19.json",
+      "member_sha256": "10c66e3268c8170199f225732ce700acf9339f96f035acceca8d882a84267eaa"
+    }
+  },
+  "metadata_compiler_executions": 0,
+  "metadata_model_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}

@@ -1,0 +1,2342 @@
+{
+  "head": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "event": "pull_request",
+  "branch": "integration/f-ci-canonical",
+  "aggregate_pr": 58,
+  "owned_merged_pr": 2125,
+  "inherited_identical_tree_native_workflows": [
+    "ARCH-MOD01 explicit hydraulic isolation",
+    "F-CI58P F-SI35 postimage reconciliation and preservation"
+  ],
+  "inherited_native_fresh_PASS_claim": false,
+  "selected_workflow_names": [
+    "ARCH-MOD01 explicit hydraulic isolation",
+    "F-CI canonical qualification",
+    "F-CI58P F-SI35 postimage reconciliation and preservation",
+    "F-CI96 F-ROSS12 postimage preservation",
+    "Joint RC1 admission"
+  ],
+  "runs": [
+    {
+      "id": 49603501745,
+      "name": "F-PE-TEMPORAL03 dynamic-history oracle qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502225,
+      "name": "DATAQUAL15 contact constraint and conservative physical heat research",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502060,
+      "name": "F-PE-APPROX01 A1 production qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501994,
+      "name": "Bounded macro full wet day12",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502377,
+      "name": "F-PE-REPAIR01 root-sink qbot ownership",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502074,
+      "name": "SWAP431 unified root-growth transaction qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502362,
+      "name": "SW431 crop F-KT B110 shared-owner scientific successor",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502004,
+      "name": "Exact deployed three joint native readers and immutable history",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502261,
+      "name": "PUB-ME D6 rejected publication",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501966,
+      "name": "F-CI73P F-GC25 canonical postimage reconciliation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502248,
+      "name": "DATAQUAL15 contact action memory and macro liquid temperature",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603502295,
+      "name": "SWAP431 nutrient fixation qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498118,
+      "name": "F-PE-APPROX03 temporal effort research",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499001,
+      "name": "F-PE-APPROX04 response surrogate research",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500019,
+      "name": "F-PE-TANGENT01 accepted-trajectory tangent authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500068,
+      "name": "F-PE-TEMPORAL08 production c0.65 admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498173,
+      "name": "F-PE-APPROX02 A2C production qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499209,
+      "name": "F-PE-ELASTIC05 production typed elastic storage",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499118,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499213,
+      "name": "F-APP05 Rutter typed envelope",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498538,
+      "name": "F-PE-PROFILE06 difficult Richards characterization",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499716,
+      "name": "PPA-WU05-A macropore authority review",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499592,
+      "name": "MC-CROP01 file weather production",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499696,
+      "name": "F-PE-TEMPORAL02 corrector temporal frontier",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498910,
+      "name": "PPA-WU05-C oxygen authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499805,
+      "name": "MC-SOL01 SURFACE-AGE01 isolated native process",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499284,
+      "name": "PPA-WU05 advanced water-process triage",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499457,
+      "name": "TRACE research integrity",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499943,
+      "name": "F-PE-TEMPORAL07 c0.65 coupling admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499567,
+      "name": "F-PERF-CANON01 D AHL50",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501717,
+      "name": "MC-NUT01 source ages B1.12 owner",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500480,
+      "name": "SW431 crop atomic accepted hydrothermal snapshot qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499425,
+      "name": "PPA-WU03 common forcing adapter",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498843,
+      "name": "Private complete pond thermal writer qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499808,
+      "name": "F-PE-PROFILE05R2 post-repair practical stack",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499682,
+      "name": "F-VQ87 F-GC25 MultiSWAP independent qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500549,
+      "name": "F-CI110 reconstructed performance admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499935,
+      "name": "MC-NUT01 focused native qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499417,
+      "name": "F-PE-ENDPOINT01 dynamic endpoint authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499488,
+      "name": "SW431 crop accepted physical soil temperature",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498465,
+      "name": "F-PE-REPRO01 exact coupled nondeterminism",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499758,
+      "name": "VQ reference qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499025,
+      "name": "MC-NUT01 historical actual B112 project startup",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499863,
+      "name": "SW431 crop B110 grid sowing preflight qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499983,
+      "name": "Exact PR1605 cold335 writer dependency research",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499438,
+      "name": "F-PE-PHYS01 physical backend decomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500315,
+      "name": "F-APP06 Hupsel SWINTER0 identity",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501535,
+      "name": "PPA-WU04-A Black evaporation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499675,
+      "name": "F-PE-BASE01 base q-state decomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500384,
+      "name": "PPA-WU01 production application bootstrap",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498696,
+      "name": "MC-SOL01 dynamic accepted temperature decay",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498054,
+      "name": "PPA-WU04 stateful ET interception scientific review",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501453,
+      "name": "F-PERF-CANON01 B2 large-N",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500632,
+      "name": "Private standalone pond thermal native layouts",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501732,
+      "name": "F-CI79 EB-I25 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497984,
+      "name": "F-PE-SETUP05 post-admission setup reprofile",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501171,
+      "name": "F-GC50 iMOD Coupler product integration reconcile",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500004,
+      "name": "MC-SOL01 original SWP chemistry",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499979,
+      "name": "DATAQUAL15 native coupled heat feedback and acceptance",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500347,
+      "name": "Current Reference uncertainty build qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500546,
+      "name": "PUB-ME D5 workspace authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500496,
+      "name": "F-PE-PROFILE05 practical-stack rebaseline",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500099,
+      "name": "F-CI67P RossFast D3R policy preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500228,
+      "name": "F-CI109R1 F-APP09 current canonical admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603499309,
+      "name": "PUB-P2E01 E0 paired pilot",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603500631,
+      "name": "F-PE-ELASTIC09 application bootstrap",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603501066,
+      "name": "F-PE-LIVE01 required live-trial rebaseline",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497886,
+      "name": "Cold current event graph native writer publication",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603498190,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "in_progress",
+      "conclusion": null,
+      "selected": false,
+      "run_attempt": 1,
+      "actual_jobs_before_cancellation": {
+        "total_count": 1,
+        "jobs": [
+          {
+            "id": 152752939965,
+            "run_id": 49603498190,
+            "workflow_name": "MC-SOL01 file-driven Reference column",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMjjvQ",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752939965",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603498190/job/152752939965",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-15T17:31:51Z",
+            "started_at": "2026-12-15T17:36:49Z",
+            "completed_at": null,
+            "name": "column",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1,
+                "started_at": "2026-12-15T17:36:50Z",
+                "completed_at": "2026-12-15T17:36:51Z"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "in_progress",
+                "conclusion": null,
+                "number": 2,
+                "started_at": "2026-12-15T17:36:51Z",
+                "completed_at": null
+              },
+              {
+                "name": "Build both optimizations and run actual file/restart qualification",
+                "status": "pending",
+                "conclusion": null,
+                "number": 3,
+                "started_at": null,
+                "completed_at": null
+              },
+              {
+                "name": "Preserve existing surface age and accepted source authority",
+                "status": "pending",
+                "conclusion": null,
+                "number": 4,
+                "started_at": null,
+                "completed_at": null
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 5,
+                "started_at": null,
+                "completed_at": null
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 10,
+                "started_at": null,
+                "completed_at": null
+              }
+            ],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752939965",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000391002,
+            "runner_name": "GitHub Actions 1000391002",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          }
+        ]
+      },
+      "original_run_before_cancellation": {
+        "id": 49603498190,
+        "name": "MC-SOL01 file-driven Reference column",
+        "node_id": "WFR_kwLOUOUgWc8AAAALjJlQzg",
+        "head_branch": "integration/f-ci-canonical",
+        "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+        "path": ".github/workflows/mc-sol01-column-input.yml",
+        "display_title": "F-CI canonical integration: F-CI02-F-CI13",
+        "run_number": 488,
+        "event": "pull_request",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 390809132,
+        "check_suite_id": 134089236079,
+        "check_suite_node_id": "CS_kwDOUOUgWc8AAAAfOFdebw",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603498190",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls/58",
+            "id": 4459965376,
+            "number": 58,
+            "head": {
+              "ref": "integration/f-ci-canonical",
+              "sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "be481cfb40f953e337116ef4a6dc5bc3ef64d4f7",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-12-15T17:31:51Z",
+        "updated_at": "2026-12-15T17:36:50Z",
+        "actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-15T17:31:51Z",
+        "triggering_actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190/logs",
+        "check_suite_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-suites/134089236079",
+        "artifacts_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190/artifacts",
+        "cancel_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190/cancel",
+        "rerun_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603498190/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/workflows/390809132",
+        "head_commit": {
+          "id": "afec0682814f98765be2829ad913b74d9bab4b30",
+          "tree_id": "73cededece519eecd6078cb096b45577d1e8813f",
+          "message": "Merge qualified explicit free drainage with preserved rollback and cold continuation\n\nARCH-MOD09: explicit continuous free drainage with preserved rejection/retry and cold continuation",
+          "timestamp": "2026-12-15T17:31:30Z",
+          "author": {
+            "name": "abhedwig-cell",
+            "email": "abhedwig@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        },
+        "head_repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        }
+      },
+      "cancellation_response": 202
+    },
+    {
+      "id": 49603499507,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "selected": true,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494449,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "selected": true,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495416,
+      "name": "F-PE-TEMPORAL09 temporal service decomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493929,
+      "name": "F-APP08 Rutter output typed composition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495244,
+      "name": "F-PE-TEMPORAL06 production-shaped coupling qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495420,
+      "name": "F-PE-MULTI03 deterministic load-balanced groundwater scheduling",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494507,
+      "name": "F-CI73 F-GC25 current-canonical admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495309,
+      "name": "F-PE-TEMPORAL11 production admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495460,
+      "name": "F-PE-ZERO-WASTE01 paired runtime",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495091,
+      "name": "F-VQ89 F-SI37 independent qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494410,
+      "name": "Bounded macro source window09",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495355,
+      "name": "F-TB13 legacy analytical reference preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493562,
+      "name": "F-PE-REPRO02 difficult-origin admissibility",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495083,
+      "name": "Current complete joint native and occupied target qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497569,
+      "name": "F-SI39 B1.11 KSATEXM preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495232,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497299,
+      "name": "F-PE-ELASTIC08 runtime materialization",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497779,
+      "name": "F-PE-BALTOL01 Reference balance tolerance qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497319,
+      "name": "PPA-LOW02-TIME legacy prescribed-qbot application",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493476,
+      "name": "F-PE-SHORTSTEP01 Reference Richards short-duration pathology",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497106,
+      "name": "Documentation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497347,
+      "name": "F-PE-ORCH01 hot-loop orchestration decomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493522,
+      "name": "F-PE-DIR01 active repair qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497085,
+      "name": "PPA-WU04-B Boesten evaporation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494466,
+      "name": "F-CI72 EB-I23 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494625,
+      "name": "DATAQUAL15 current contact and energy diagnostics",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493544,
+      "name": "F-PE-TEMPORAL04 oracle-based temporal policy qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497199,
+      "name": "F-PE-PROFILE04 end-to-end rebaseline",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494815,
+      "name": "F-PE-MULTI01 current-canonical scaling",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494017,
+      "name": "F-PE-MULTI02 worker-local groundwater research",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494949,
+      "name": "SW431 crop certified daily preflight O0 O2",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495320,
+      "name": "MC-NUT01 source field inventory",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495338,
+      "name": "Unmodified original pond thermal build qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497539,
+      "name": "PPA-WU02 lower-boundary prescribed-qbot admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495336,
+      "name": "MC-SOL01 dynamic thermal pond and file application",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494646,
+      "name": "Complete joint occupied target atomic refusal",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495387,
+      "name": "MC-NUT01 historical activation focused",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494091,
+      "name": "F-PE-TEMPORAL05 blinded temporal Pareto frontier",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495593,
+      "name": "F-PE-TEMPORAL10 demand-directed temporal constitutive evaluation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495082,
+      "name": "F-CI71 F-SI37 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494591,
+      "name": "PUB-ME D1 transition authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495207,
+      "name": "SW431 crop accepted F-KT head depth binding",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495541,
+      "name": "Cold current limiter graph native writer publication",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494150,
+      "name": "PUB-ME D3 origin authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493564,
+      "name": "PUB-ME D4 speculative restart",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494451,
+      "name": "F-PE-BALTOL02 scaled Reference balance-floor admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494833,
+      "name": "F-PE-SETUP04 scalable bootstrap production admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495272,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494088,
+      "name": "F-CI73 F-GC25 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494743,
+      "name": "DATAQUAL15 full-column contact and transport donor evidence",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494974,
+      "name": "MC-SOL01 nonlinear persistent pond",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495216,
+      "name": "F-CI70 EB-I22 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495230,
+      "name": "Bounded macro daily forcing11",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494966,
+      "name": "SW431 crop B1.11 pressure-head average qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495067,
+      "name": "F-CI74 EB-I24 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494431,
+      "name": "DATAQUAL15 nonlinear contact and accepted thermal process data",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495278,
+      "name": "Bounded macro public bootstrap08",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494409,
+      "name": "Exact current phase writer publication and immutable authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603494588,
+      "name": "Bounded macro source mapping07",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495077,
+      "name": "F-APP07 Hupsel TCS1 DCS2 irrigation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493538,
+      "name": "SW431 crop accepted hydraulic provenance qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603497712,
+      "name": "Performance measurement tools",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603495419,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "selected": true,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493243,
+      "name": "Private complete age and native N logical reader qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493341,
+      "name": "SW431 crop F-KT immutable B110 parameter identity qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493398,
+      "name": "F-PE-MULTI04 production groundwater parallel admission",
+      "status": "in_progress",
+      "conclusion": null,
+      "selected": false,
+      "run_attempt": 1,
+      "actual_jobs_before_cancellation": {
+        "total_count": 5,
+        "jobs": [
+          {
+            "id": 152752925228,
+            "run_id": 49603493398,
+            "workflow_name": "F-PE-MULTI04 production groundwater parallel admission",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMiqLA",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752925228",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398/job/152752925228",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:36:54Z",
+            "completed_at": null,
+            "name": "p1b-application-context-identity",
+            "steps": [],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752925228",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000391006,
+            "runner_name": "GitHub Actions 1000391006",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          },
+          {
+            "id": 152752926019,
+            "run_id": 49603493398,
+            "workflow_name": "F-PE-MULTI04 production groundwater parallel admission",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMitQw",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752926019",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398/job/152752926019",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:31:50Z",
+            "completed_at": "2026-12-15T17:36:54Z",
+            "name": "p3p4-live-worker4",
+            "steps": [],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752926019",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 0,
+            "runner_name": "",
+            "runner_group_id": 0,
+            "runner_group_name": ""
+          },
+          {
+            "id": 152752926154,
+            "run_id": 49603493398,
+            "workflow_name": "F-PE-MULTI04 production groundwater parallel admission",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMityg",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752926154",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398/job/152752926154",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:31:50Z",
+            "completed_at": "2026-12-15T17:36:54Z",
+            "name": "p1-candidate-backend-ownership",
+            "steps": [],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752926154",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 0,
+            "runner_name": "",
+            "runner_group_id": 0,
+            "runner_group_name": ""
+          },
+          {
+            "id": 152752926717,
+            "run_id": 49603493398,
+            "workflow_name": "F-PE-MULTI04 production groundwater parallel admission",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMiv_Q",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752926717",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398/job/152752926717",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:31:50Z",
+            "completed_at": "2026-12-15T17:36:54Z",
+            "name": "p2-hybrid-production-scheduling",
+            "steps": [],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752926717",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 0,
+            "runner_name": "",
+            "runner_group_id": 0,
+            "runner_group_name": ""
+          },
+          {
+            "id": 152752926776,
+            "run_id": 49603493398,
+            "workflow_name": "F-PE-MULTI04 production groundwater parallel admission",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMiwOA",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752926776",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398/job/152752926776",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:31:50Z",
+            "completed_at": "2026-12-15T17:36:54Z",
+            "name": "p1c-application-context-scaling",
+            "steps": [],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752926776",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 0,
+            "runner_name": "",
+            "runner_group_id": 0,
+            "runner_group_name": ""
+          }
+        ]
+      },
+      "original_run_before_cancellation": {
+        "id": 49603493398,
+        "name": "F-PE-MULTI04 production groundwater parallel admission",
+        "node_id": "WFR_kwLOUOUgWc8AAAALjJk-Fg",
+        "head_branch": "integration/f-ci-canonical",
+        "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+        "path": ".github/workflows/f-pe-multi04.yml",
+        "display_title": "F-CI canonical integration: F-CI02-F-CI13",
+        "run_number": 311,
+        "event": "pull_request",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 368271270,
+        "check_suite_id": 134089224703,
+        "check_suite_node_id": "CS_kwDOUOUgWc8AAAAfOFcx_w",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493398",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls/58",
+            "id": 4459965376,
+            "number": 58,
+            "head": {
+              "ref": "integration/f-ci-canonical",
+              "sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "be481cfb40f953e337116ef4a6dc5bc3ef64d4f7",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-12-15T17:31:49Z",
+        "updated_at": "2026-12-15T17:36:55Z",
+        "actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-15T17:31:49Z",
+        "triggering_actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398/logs",
+        "check_suite_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-suites/134089224703",
+        "artifacts_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398/artifacts",
+        "cancel_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398/cancel",
+        "rerun_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493398/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/workflows/368271270",
+        "head_commit": {
+          "id": "afec0682814f98765be2829ad913b74d9bab4b30",
+          "tree_id": "73cededece519eecd6078cb096b45577d1e8813f",
+          "message": "Merge qualified explicit free drainage with preserved rollback and cold continuation\n\nARCH-MOD09: explicit continuous free drainage with preserved rejection/retry and cold continuation",
+          "timestamp": "2026-12-15T17:31:30Z",
+          "author": {
+            "name": "abhedwig-cell",
+            "email": "abhedwig@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        },
+        "head_repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        }
+      },
+      "cancellation_response": 202
+    },
+    {
+      "id": 49603493397,
+      "name": "SW431 crop B1.11 sowing temperature node qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493362,
+      "name": "Private pond thermal native logical qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493349,
+      "name": "F-PERF-CANON01 C PLANVALID01",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493366,
+      "name": "Exact deployed current native writer publication and immutable authority",
+      "status": "in_progress",
+      "conclusion": null,
+      "selected": false,
+      "run_attempt": 1,
+      "actual_jobs_before_cancellation": {
+        "total_count": 3,
+        "jobs": [
+          {
+            "id": 152752923649,
+            "run_id": 49603493366,
+            "workflow_name": "Exact deployed current native writer publication and immutable authority",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMikAQ",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752923649",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493366/job/152752923649",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:36:48Z",
+            "completed_at": null,
+            "name": "exact-current-before",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1,
+                "started_at": "2026-12-15T17:36:49Z",
+                "completed_at": "2026-12-15T17:36:51Z"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "cancelled",
+                "number": 2,
+                "started_at": "2026-12-15T17:36:51Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 3,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run if test -f integration/dataqual15_hupsel/JOINT_WRITER_PRODUCTION_EXACT_BEFORE_20261106.zip; then",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 4,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:54Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "in_progress",
+                "conclusion": null,
+                "number": 10,
+                "started_at": "2026-12-15T17:36:54Z",
+                "completed_at": null
+              }
+            ],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752923649",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000390999,
+            "runner_name": "GitHub Actions 1000390999",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          },
+          {
+            "id": 152752924025,
+            "run_id": 49603493366,
+            "workflow_name": "Exact deployed current native writer publication and immutable authority",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMileQ",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752924025",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493366/job/152752924025",
+            "status": "in_progress",
+            "conclusion": null,
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:36:51Z",
+            "completed_at": null,
+            "name": "actual-deployed",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1,
+                "started_at": "2026-12-15T17:36:51Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "cancelled",
+                "number": 2,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 3,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Actual deployed modules and complete native owner publication controls",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 4,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Typed admission and entire unchanged admitted native authority",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 5,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": "2026-12-15T17:36:52Z"
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "in_progress",
+                "conclusion": null,
+                "number": 12,
+                "started_at": "2026-12-15T17:36:52Z",
+                "completed_at": null
+              }
+            ],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752924025",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000391003,
+            "runner_name": "GitHub Actions 1000391003",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          },
+          {
+            "id": 152752924142,
+            "run_id": 49603493366,
+            "workflow_name": "Exact deployed current native writer publication and immutable authority",
+            "head_branch": "integration/f-ci-canonical",
+            "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366",
+            "run_attempt": 1,
+            "node_id": "CR_kwDOUOUgWc8AAAAjkMil7g",
+            "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/152752924142",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493366/job/152752924142",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "created_at": "2026-12-15T17:31:50Z",
+            "started_at": "2026-12-15T17:36:50Z",
+            "completed_at": "2026-12-15T17:36:54Z",
+            "name": "original-posix-consumers",
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "cancelled",
+                "number": 1,
+                "started_at": "2026-12-15T17:36:51Z",
+                "completed_at": "2026-12-15T17:36:53Z"
+              }
+            ],
+            "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/152752924142",
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "runner_id": 1000391004,
+            "runner_name": "GitHub Actions 1000391004",
+            "runner_group_id": 0,
+            "runner_group_name": "GitHub Actions"
+          }
+        ]
+      },
+      "original_run_before_cancellation": {
+        "id": 49603493366,
+        "name": "Exact deployed current native writer publication and immutable authority",
+        "node_id": "WFR_kwLOUOUgWc8AAAALjJk99g",
+        "head_branch": "integration/f-ci-canonical",
+        "head_sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+        "path": ".github/workflows/joint-writer-production.yml",
+        "display_title": "F-CI canonical integration: F-CI02-F-CI13",
+        "run_number": 164,
+        "event": "pull_request",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 409812935,
+        "check_suite_id": 134089224723,
+        "check_suite_node_id": "CS_kwDOUOUgWc8AAAAfOFcyEw",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49603493366",
+        "pull_requests": [
+          {
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls/58",
+            "id": 4459965376,
+            "number": 58,
+            "head": {
+              "ref": "integration/f-ci-canonical",
+              "sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "be481cfb40f953e337116ef4a6dc5bc3ef64d4f7",
+              "repo": {
+                "id": 1357193305,
+                "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+                "name": "SWAP5"
+              }
+            }
+          }
+        ],
+        "created_at": "2026-12-15T17:31:49Z",
+        "updated_at": "2026-12-15T17:36:52Z",
+        "actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-15T17:31:49Z",
+        "triggering_actor": {
+          "login": "abhedwig-cell",
+          "id": 324926644,
+          "node_id": "U_kgDOE138tA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/abhedwig-cell",
+          "html_url": "https://github.com/abhedwig-cell",
+          "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+          "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+          "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+          "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+          "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+          "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366/jobs",
+        "logs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366/logs",
+        "check_suite_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-suites/134089224723",
+        "artifacts_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366/artifacts",
+        "cancel_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366/cancel",
+        "rerun_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/49603493366/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/workflows/409812935",
+        "head_commit": {
+          "id": "afec0682814f98765be2829ad913b74d9bab4b30",
+          "tree_id": "73cededece519eecd6078cb096b45577d1e8813f",
+          "message": "Merge qualified explicit free drainage with preserved rollback and cold continuation\n\nARCH-MOD09: explicit continuous free drainage with preserved rejection/retry and cold continuation",
+          "timestamp": "2026-12-15T17:31:30Z",
+          "author": {
+            "name": "abhedwig-cell",
+            "email": "abhedwig@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        },
+        "head_repository": {
+          "id": 1357193305,
+          "node_id": "R_kgDOUOUgWQ",
+          "name": "SWAP5",
+          "full_name": "abhedwig-cell/SWAP5",
+          "private": false,
+          "owner": {
+            "login": "abhedwig-cell",
+            "id": 324926644,
+            "node_id": "U_kgDOE138tA",
+            "avatar_url": "https://avatars.githubusercontent.com/u/324926644?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/abhedwig-cell",
+            "html_url": "https://github.com/abhedwig-cell",
+            "followers_url": "https://api.github.com/users/abhedwig-cell/followers",
+            "following_url": "https://api.github.com/users/abhedwig-cell/following{/other_user}",
+            "gists_url": "https://api.github.com/users/abhedwig-cell/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/abhedwig-cell/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/abhedwig-cell/subscriptions",
+            "organizations_url": "https://api.github.com/users/abhedwig-cell/orgs",
+            "repos_url": "https://api.github.com/users/abhedwig-cell/repos",
+            "events_url": "https://api.github.com/users/abhedwig-cell/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/abhedwig-cell/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/abhedwig-cell/SWAP5",
+          "description": "SWAP 5 code and documtation",
+          "fork": false,
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5",
+          "forks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/forks",
+          "keys_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/teams",
+          "hooks_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/hooks",
+          "issue_events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/events",
+          "assignees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/tags",
+          "blobs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/languages",
+          "stargazers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/stargazers",
+          "contributors_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contributors",
+          "subscribers_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscribers",
+          "subscription_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/subscription",
+          "commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/merges",
+          "archive_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/downloads",
+          "issues_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/labels{/name}",
+          "releases_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/deployments"
+        }
+      },
+      "cancellation_response": 202
+    },
+    {
+      "id": 49603493274,
+      "name": "Private three-codec native writer publication",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493421,
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493376,
+      "name": "DATAQUAL15 bounded joint contact contracts",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493452,
+      "name": "Selected current optional macro integration05",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    },
+    {
+      "id": 49603493352,
+      "name": "Current Reference drainage build qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "selected": false,
+      "run_attempt": 1
+    }
+  ]
+}

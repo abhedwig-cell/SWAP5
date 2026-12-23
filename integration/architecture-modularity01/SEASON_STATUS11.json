@@ -1,0 +1,46 @@
+{
+  "work_unit": "ARCH-MOD11 full crop and heat seasons",
+  "baseline": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "predecessor_evidence": "d579f6adc23b6ed312b2c281d8df0c49987dfcd4",
+  "implemented": true,
+  "persisted": true,
+  "tested": true,
+  "qualified": true,
+  "canonical_admitted": true,
+  "no_release_or_tag": true,
+  "scope": "Original Ruurlo Grass1980-1984 whole crop/calendar/thermal seasons in qualified Feddes nonmacro profile, numerical heat and separately valid manufactured analytical heat; default physical reference, rollback and own cold. No soil-N or active macro admission.",
+  "next_action": "This bounded annual-season unit is complete. Remaining overall criteria are CLOSURE_ASSESSMENT11: active macro seasons, second authentic macro input, compact ownership and other private domains. No release/tag.",
+  "test_selection": {
+    "candidate": "d579f6adc23b6ed312b2c281d8df0c49987dfcd4",
+    "groups": {
+      "season_local": {
+        "changed_dependency": "DailyHost optional drain dispatch now bound once to validated instance startup case; all generated Fortran and equations unchanged. Full forcing/calendar coverage extended to1827 days.",
+        "scientific_claim": "Complete crop and thermal cycles plus exact rollback/retry and own cold under original mass and runtime limits",
+        "owner": "ARCHITECTURE-AND-CLOSURE02 / private process owner extension",
+        "authority": "integration/architecture-modularity01/PRIVATE_PROCESS_CONTRACT10.md and user full-season instruction; docs/verification/principles.md",
+        "expected_seconds": 900,
+        "existing_evidence": "Actual152-day numerical/analytic and10-day manufactured rotation qualified10; not full seasons. Exact GNU16.2 O0/O2 private native bundles reused under build/source/input validation.",
+        "prior_execution": "FAILED",
+        "initial_diagnostic": "Full366 warm day_donor/host20s cap each; do not extend runtime or physical/numerical limits",
+        "diagnosis": "cProfile actual50-day: 102 extended_drainage enabled checks spent3.576s of3.968s in step; each re-inspects/hashes all original inputs although drainage is inactive. Bind optional dispatch once per validated host instance, matching original worker startup inputs; no global file cache, no physics/budget/runtime limit change. Full1827 CLI remains operationally censored, not a physical refusal. Select natural full annual requests under same20s cap, with explicit cold boundaries and independent continuous original native warm reference. Do not repeat censored whole1827 CLI or claim its performance PASS."
+      }
+    }
+  },
+  "initial_annual_observation": {
+    "O0": "Actual20.031s cap,318 accepted days, no full366 completion",
+    "O2": "Actual20.042s cap,327 accepted days, no full366 completion"
+  },
+  "diagnosis": "cProfile actual50-day: 102 extended_drainage enabled checks spent3.576s of3.968s in step; each re-inspects/hashes all original inputs although drainage is inactive. Bind optional dispatch once per validated host instance, matching original worker startup inputs; no global file cache, no physics/budget/runtime limit change.",
+  "full_five_year_CLI": "Censored under unchanged20s at1088 O0 /1283 O2 after dispatch fix; not a whole1827 CLI PASS",
+  "native_reference_scope": "O2 actual continuous1827 native whole request passed16.62s. O0 whole1827 observer censored20s; no full-request speed PASS. Compare five complete20s annual requests on a single warm worker to annual cold chains on each opt, including every daily crop/root/temperature value.",
+  "current_source": "4b7d46343c5 (only production edit: instance-local validated extended drainage dispatch)",
+  "numeric_annual_O0_O2": "All5 full annual windows and yearly cold handoffs PASS; complete annual native states match actual O2 continuous warm reference exactly",
+  "analytic_annual_O0_O2": "All5 complete annual windows and yearly cold handoffs PASS; full daily/reference audit pending",
+  "native_warm_references": "Original and optional numeric/analytic O0/O2 warm annual request sequences PASS, same worker PID across all5 years; old O2 numeric native03 whole1827 also PASS16.62s",
+  "local_audit": "SEASON_QUALIFICATION11.json",
+  "raw": "SEASON11_RAW.json",
+  "independent_seasons": "CI11_SEASONS_QUALIFIED_RECEIPT.json",
+  "canonical_merge": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "PR": 2127,
+  "canonical_admission": "CANONICAL_ADMISSION11.json on codex/architecture-crop-heat-seasons11-evidence"
+}

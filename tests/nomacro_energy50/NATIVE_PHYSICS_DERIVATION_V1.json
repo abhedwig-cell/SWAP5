@@ -1,0 +1,72 @@
+{
+  "parent_path": "tests/nomacro_energy49/portable.py",
+  "parent_blob_sha256": "c1f047bfaa06928e96ff2ff4c4afede51cd933e256a3e5268ba0638790396f92",
+  "selected_pure_functions": [
+    "recover",
+    "physics"
+  ],
+  "ordered_transforms": [
+    [
+      "mod_terminal_liquid_soil49.f90",
+      "mod_persistent_phase_soil50.f90"
+    ],
+    [
+      "terminal49.o",
+      "persistent50.o"
+    ],
+    [
+      "app/soil_energy49/owner.f90",
+      "app/soil_energy50/owner_v2.f90"
+    ],
+    [
+      "owner49.o",
+      "owner50v2.o"
+    ],
+    [
+      "app/soil_energy49/phase_codec.f90",
+      "app/soil_energy50/phase_codec.f90"
+    ],
+    [
+      "phase_codec49.o",
+      "phase_codec50.o"
+    ],
+    [
+      "app/soil_energy49/codec.f90",
+      "app/soil_energy50/codec_v2.f90"
+    ],
+    [
+      "codec49.o",
+      "codec50v2.o"
+    ],
+    [
+      "tests/nomacro_energy49/driver.f90",
+      "tests/nomacro_energy50/driver.f90"
+    ],
+    [
+      "component_driver49.o",
+      "component_driver50.o"
+    ],
+    [
+      "'component','terminal49'",
+      "'component','persistent50'"
+    ],
+    [
+      "tests/nomacro_energy49/owner_driver.f90",
+      "tests/nomacro_energy50/owner_driver_v2.f90"
+    ],
+    [
+      "owner_driver49.o",
+      "owner_driver50v2.o"
+    ],
+    [
+      "'owned','owner49'",
+      "'owned','owner50-v2'"
+    ],
+    [
+      "NATIVE49",
+      "NATIVE50V2"
+    ]
+  ],
+  "closed_49_source_or_model_owner_executed": false,
+  "all_actual_original_HTTP_product_identity_checks_retained": true
+}

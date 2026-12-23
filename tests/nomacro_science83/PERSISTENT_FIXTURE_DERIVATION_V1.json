@@ -1,0 +1,54 @@
+{
+  "parent": "6ebce729bdc102377575af79a4be2db473cf263b",
+  "original_path": "tests/nomacro_science83/phase_exhaustion_driver83.f90",
+  "original_sha256": "21ef443bac0a201417878cecfa6418fdb287cc17f5f97aefe97da36311d0dd49",
+  "replacements": [
+    {
+      "old": "program phase_exhaustion_driver83",
+      "new": "program phase_exhaustion_persistent83",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=1\n if(trim(mode)/='hot')error stop 'unselected pilot process mode'",
+      "new": " first=1;last=2\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  if(first/=2)error stop 'unselected cold interval'\n  call export_exhausted_phase83(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_exhausted_phase83(c,before,s,status);if(status/=EX83_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif",
+      "count": 1
+    },
+    {
+      "old": "sw(3)=[260d0,260d0,260d0]",
+      "new": "sw(3)=[260d0,1d0,1d0]",
+      "count": 1
+    },
+    {
+      "old": "  f%snow=.001d0;f%snow_temperature=-2;f%snow_temperature_known=.true.;f%sublimation=.00001d0",
+      "new": "  f%snow=.001d0;f%snow_temperature=-2;f%snow_temperature_known=.true.;f%sublimation=.00001d0\n  if(step==2)then\n   f%snow=0;f%snow_temperature=0;f%snow_temperature_known=.false.;f%sublimation=0\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  if(o%surface%liquid_face<=0.or.o%surface%phase%liquid_export<=0)error stop 'actual melt delivery absent'\n  if(o%surface%surface_temperature_used<=0.or.o%surface%phase%liquid_export_t<=0)error stop 'warm melt donor absent'\n  if(o%surface%phase%heated%ice/=0.or.o%surface%phase%heated%liquid<=0)error stop 'actual complete surface melt absent'\n  if(o%surface%phase%candidate%water%liquid/=0.or.o%surface%phase%candidate%water%ice/=0.or. &\n    o%surface%phase%candidate%water%temperature/=0.or.o%surface%phase%candidate%temperature_available)error stop 'empty surface convention absent'\n  write(*,*)'ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE',1\n",
+      "new": "  write(*,*)'ACTUAL_SURFACE_MODE_BARE',merge(1,0,o%surface%bare)\n  write(*,*)'ACTUAL_PHASE_AND_SOIL_CALLS',o%surface%phase_calls,o%surface%soil_calls\n  if(step==1)then\n   if(o%surface%liquid_face<=0.or.o%surface%phase%liquid_export<=0)error stop 'actual melt delivery absent'\n   if(o%surface%surface_temperature_used<=0.or.o%surface%phase%liquid_export_t<=0)error stop 'warm melt donor absent'\n   if(o%surface%phase%heated%ice/=0.or.o%surface%phase%heated%liquid<=0)error stop 'actual complete surface melt absent'\n   if(o%surface%phase%candidate%water%liquid/=0.or.o%surface%phase%candidate%water%ice/=0.or. &\n     o%surface%phase%candidate%water%temperature/=0.or.o%surface%phase%candidate%temperature_available)error stop 'empty surface convention absent'\n   write(*,*)'ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE',1\n  else\n   if(.not.o%surface%bare.or.o%surface%liquid_face/=0.or.o%surface%phase_calls/=0)error stop 'actual bare continuation absent'\n   write(*,*)'ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS',1\n  endif\n",
+      "count": 1
+    },
+    {
+      "old": "   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)",
+      "new": "   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)\n   write(*,*)'ACTUAL_WATER_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls",
+      "count": 1
+    },
+    {
+      "old": "   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations",
+      "new": "   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations\n   write(*,*)'ACTUAL_HEAT_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls",
+      "count": 1
+    },
+    {
+      "old": "   if(maxval(o%surface%active_soil%source_in(2,:))>0)then\n    error stop 'unselected active incoming gas needs explicit donor refusal selection'\n   endif\n   write(*,*)'INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE',1\n",
+      "new": "   if(maxval(o%surface%active_soil%source_in(2,:))>0)then\n    badf=f;badf%gas_source_known=.false.\n    call trial_exhausted_phase83(c,s,dt,badf,wp,hp,badtrial)\n    call inspect_trial_exhausted_phase83(badtrial,bado,refused)\n    if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=EX83_HEAT.or. &\n      bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n    call commit_exhausted_phase83(c,s,badtrial,status);if(status==EX83_OK)error stop 'gas refusal committed'\n    call export_exhausted_phase83(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n    write(*,*)'ACTUAL_ACTIVE_GAS_DONOR_REFUSAL',bado%status,bado%heat_status,bado%surface%soil_status\n    write(*,*)'ACTUAL_GAS_REFUSAL_CALL_COUNTS',bado%water_calls,bado%heat_calls\n   else\n    write(*,*)'INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE',1\n   endif\n",
+      "count": 1
+    },
+    {
+      "old": "   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL_DIRECT_RETRY_EXACT',1",
+      "new": "   write(*,*)'ACTUAL_REFUSAL_DIRECT_RETRY_EXACT',1\n   write(*,*)'ACTUAL_RETRY_CALL_COUNTS',ro%water_calls,ro%heat_calls",
+      "count": 1
+    }
+  ],
+  "new_path": "tests/nomacro_science83/phase_exhaustion_persistent83.f90",
+  "new_sha256": "1137970de8e2a4e9ac3cbf82222a101492abca6179d6d4b9028a33ccdb9a1eb0"
+}

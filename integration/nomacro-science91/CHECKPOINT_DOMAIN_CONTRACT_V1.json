@@ -1,0 +1,27 @@
+{
+ "schema":"SCIENCE91_PROSPECTIVE_ORIGINAL_THERMAL_CHECKPOINT_DOMAIN_ALIGNMENT_V1",
+ "baseline":"e5919a774119dd69ed7ac1f78cfecb78cc01d468",
+ "source_findings":{
+  "restricted_soil_temperature":"Existing initialize_soil_temperature_parameters and initialize_soil_temperature_from_texture reject N<2.",
+  "original_heat_observer":"Existing observe_original_heat rejects n<2 before energy observation.",
+  "older_original_output_checkpoint":"Existing hybrid_output_thermal_checkpoint only rejects numnod<1 and can therefore publish or read a one-cell numerical-thermal domain header inconsistent with the existing thermal domain.",
+  "actual_original_component_diagnostic":"Local O0/O2 literal B1.12 component loses a positive top boundary for N1; original failure and N2/zero control bytes are retained. This unsupported-component probe does not establish a default production B1 defect or justify a new B1 physical formulation."
+ },
+ "selected_correction":"Align only hybrid_output_thermal_checkpoint minimum with the existing numerical thermal kernel/observer: numnod<1 becomes numnod<2. All SRC/reference/default heat equations remain literal. N>=2 checkpoint format and behavior remain exact; unsupported N1 is refused before domain I/O. No new one-cell heat solver or global option exclusion.",
+ "local_diagnostic_custody":{
+  "data":"036c8edbc5811d60e6c048d7bf01a1b591497c25",
+  "path":"integration/nomacro-science91/RAW/SCIENCE91_LOCAL_ORIGINAL_THERMAL_COMPONENT_BOUNDARY_DIAGNOSTIC_V1.zip",
+  "bytes":229904,
+  "sha256":"00b23e40e8b1fc7d3a0efa8f0669f8cc7478c679d208a45ceca41cc5c77c1774"
+ },
+ "qualification":"Compile literal original baseline gate and new current gate with the same freshly compiled primitive declaration context and neutral driver. Baseline N1/N2 write/read succeed; new N1 write/read refuse with the exact domain error before payload I/O; new N2 write/read succeed and full domain payload is byte-identical to baseline. Keep raw exits/stdout/stderr and source/host/compiler identities. This is a checkpoint interface test, not a physical model period or a full thermal cold-restart claim.",
+ "cost_limit_per_profile":"Six fresh source-unit compiles, two links, eight neutral gate program invocations; zero original thermal/soil/water/crop steps and zero original project periods. Local O0/O2 first; four native host/optimization contexts only after local contract passes. Source declarations are read from retained local91 Git archive; no compiler-object ABI reuse.",
+ "reuse":"No repeated original physics campaign. Reuse unchanged90 complete energy/rollback evidence and original24/26/52 scopes with exact identities; never execute their sealed owners on a changed HEAD. A new composed source owner must explicitly permit this single app-guard delta and preserve all prior roles and bounded scientific verdicts.",
+ "production_B1_heat_defect_established":false,
+ "B1_patch_selected":false,
+ "whole_SWAP_energy_qualified":false,
+ "historical_scientific_equivalence":"NOT_QUALIFIED",
+ "excluded_pair_actual_selections":0,
+ "SWTILL1_with_SWBOTB9_excluded_including_negative_tests":true,
+ "root_task_active":true
+}

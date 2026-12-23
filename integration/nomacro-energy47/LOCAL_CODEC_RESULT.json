@@ -1,0 +1,267 @@
+{
+  "role": "LOCAL_CODEC_ONLY_NOT_PUBLIC_NATIVE_APPLICATION",
+  "variants": {
+    "O0": {
+      "status": "FRESH_WORKER_COMPLETE_OWNER_STATE_AND_CACHE_ORIGINAL_SNAPSHOT_ALL_WORDS_EXACT_3_POSITIVE_12_TYPED_NEGATIVES_NO_PARTIAL_PUBLICATION",
+      "actual_reader_source": "bd6f05f20707eded397bff6ff85d559dbea0fc43",
+      "actual_codec_compilation_source": "4de593e13de8e8570e36a34a89df0b73e899bb16",
+      "actual_owner_compilation_source": "b577b3dc0a331e940222348539698d035b555865",
+      "actual_execution_source": "4de593e13de8e8570e36a34a89df0b73e899bb16",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "codec_optimization": "O0",
+      "retained_objects": 7,
+      "compile_link_invocations": 3,
+      "original_fixture_source": "b416fe61d6737350e48b0aa8b960c27d30a4c50f",
+      "three_actual_original_state_snapshots_all_bytes_exact": true,
+      "all_canonical_native_words_exact": true,
+      "all_failed_decodes_publish_empty_only": true,
+      "actual_roles": [
+        {
+          "name": "seed",
+          "actual_status": 0,
+          "words_sha256": "736db904ef8a65afe16c18a6715ba32abeefd2ba8558b5393e874eef41654971",
+          "snapshot_sha256": "ebd2f18c61e11aebfcec883e6f53b7994c36f3ad7ba9e07e2ab3ee081fa5cc0d",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "populated",
+          "actual_status": 0,
+          "words_sha256": "c42faaefe94ee424747b63b9e7ce83e533f08d131e17e3140b3063eabfab6213",
+          "snapshot_sha256": "b28e242cea0d94bafa05c183dd2c81292638bce102bfb5b64d94126f331f7b1f",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "two-interval",
+          "actual_status": 0,
+          "words_sha256": "341f0c1862c19a0c463cc517eabc2c43b6a6a7ca51184bd57a9369837144db21",
+          "snapshot_sha256": "cca6ac2e3becb30f062bad1c3ee37d8bddbaa0795b4517f8fcf65dbfb4f9dcee",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-magic",
+          "actual_status": 4710,
+          "words_sha256": "e736385d7360d0a9c1cda2475c3163f63468139835888522bb567a3c7820ac39",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-version",
+          "actual_status": 4710,
+          "words_sha256": "19fd951bd9be9c64037dd11433e449dc88ff7f3a45e032e7c3d72932cb2bb2ab",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-node-count",
+          "actual_status": 4711,
+          "words_sha256": "5047819f7c94a927df65bf49cb4a4e613b9ce20f4bdb7c0c96517a6a864411e8",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-ready",
+          "actual_status": 4711,
+          "words_sha256": "ded0c5297ad9551f2c685e226f5301491a409ed87872c3f0cff1659138be6610",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "overflow-step-count",
+          "actual_status": 4710,
+          "words_sha256": "446630951bae6f649eadc75c6b1f76e4b8123846d6f5bb0e56f10d0054dadc0a",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-context",
+          "actual_status": 4711,
+          "words_sha256": "76b8afcfc34676c539c8d43214a91cd6ddbf8d0fb06ce3fb326aafb0a2e3cb0b",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-water-shape",
+          "actual_status": 4710,
+          "words_sha256": "7741d95a629cb70faba2b01314c931c02ff16f8243c56241e9707a0cc0c16dce",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-origin-energy",
+          "actual_status": 4712,
+          "words_sha256": "0e593e50ff8308a91092874984f83fdb70e5938bdfb56371143f7cf1ee343c5b",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-cache-temperature",
+          "actual_status": 4712,
+          "words_sha256": "6b9e2a8587c03762414382f671b002301b6e6f0d68dc64ffedb6c49ca23a24e4",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "trailing-word",
+          "actual_status": 4710,
+          "words_sha256": "489bcd97a40f96109993af3c2131da203a6a3dfd3505914c3656fa27ed0f5c0c",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "truncated-word",
+          "actual_status": 4710,
+          "words_sha256": "7430e839a6f8fbd0f1be75b55f6cba5a5b128ca9fffcdcaa7bc6f42fd8ca8c08",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-expected-clock",
+          "actual_status": 4711,
+          "words_sha256": "c42faaefe94ee424747b63b9e7ce83e533f08d131e17e3140b3063eabfab6213",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        }
+      ],
+      "compiler_executions": 0,
+      "numerical_model_executions": 0,
+      "whole_public_native_restart_qualified": false,
+      "actual_water_application_qualified": false,
+      "native_four_contexts_qualified": false,
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "excluded_pair_actual_selections": 0
+    },
+    "O2": {
+      "status": "FRESH_WORKER_COMPLETE_OWNER_STATE_AND_CACHE_ORIGINAL_SNAPSHOT_ALL_WORDS_EXACT_3_POSITIVE_12_TYPED_NEGATIVES_NO_PARTIAL_PUBLICATION",
+      "actual_reader_source": "bd6f05f20707eded397bff6ff85d559dbea0fc43",
+      "actual_codec_compilation_source": "bd6f05f20707eded397bff6ff85d559dbea0fc43",
+      "actual_owner_compilation_source": "994dd31cde47124bd8b78376d177a5285cc87386",
+      "actual_execution_source": "bd6f05f20707eded397bff6ff85d559dbea0fc43",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "codec_optimization": "O2",
+      "retained_objects": 7,
+      "compile_link_invocations": 3,
+      "original_fixture_source": "b416fe61d6737350e48b0aa8b960c27d30a4c50f",
+      "three_actual_original_state_snapshots_all_bytes_exact": true,
+      "all_canonical_native_words_exact": true,
+      "all_failed_decodes_publish_empty_only": true,
+      "actual_roles": [
+        {
+          "name": "seed",
+          "actual_status": 0,
+          "words_sha256": "736db904ef8a65afe16c18a6715ba32abeefd2ba8558b5393e874eef41654971",
+          "snapshot_sha256": "ebd2f18c61e11aebfcec883e6f53b7994c36f3ad7ba9e07e2ab3ee081fa5cc0d",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "populated",
+          "actual_status": 0,
+          "words_sha256": "c42faaefe94ee424747b63b9e7ce83e533f08d131e17e3140b3063eabfab6213",
+          "snapshot_sha256": "b28e242cea0d94bafa05c183dd2c81292638bce102bfb5b64d94126f331f7b1f",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "two-interval",
+          "actual_status": 0,
+          "words_sha256": "341f0c1862c19a0c463cc517eabc2c43b6a6a7ca51184bd57a9369837144db21",
+          "snapshot_sha256": "cca6ac2e3becb30f062bad1c3ee37d8bddbaa0795b4517f8fcf65dbfb4f9dcee",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-magic",
+          "actual_status": 4710,
+          "words_sha256": "e736385d7360d0a9c1cda2475c3163f63468139835888522bb567a3c7820ac39",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-version",
+          "actual_status": 4710,
+          "words_sha256": "19fd951bd9be9c64037dd11433e449dc88ff7f3a45e032e7c3d72932cb2bb2ab",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-node-count",
+          "actual_status": 4711,
+          "words_sha256": "5047819f7c94a927df65bf49cb4a4e613b9ce20f4bdb7c0c96517a6a864411e8",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-ready",
+          "actual_status": 4711,
+          "words_sha256": "ded0c5297ad9551f2c685e226f5301491a409ed87872c3f0cff1659138be6610",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "overflow-step-count",
+          "actual_status": 4710,
+          "words_sha256": "446630951bae6f649eadc75c6b1f76e4b8123846d6f5bb0e56f10d0054dadc0a",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-context",
+          "actual_status": 4711,
+          "words_sha256": "76b8afcfc34676c539c8d43214a91cd6ddbf8d0fb06ce3fb326aafb0a2e3cb0b",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-water-shape",
+          "actual_status": 4710,
+          "words_sha256": "7741d95a629cb70faba2b01314c931c02ff16f8243c56241e9707a0cc0c16dce",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-origin-energy",
+          "actual_status": 4712,
+          "words_sha256": "0e593e50ff8308a91092874984f83fdb70e5938bdfb56371143f7cf1ee343c5b",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-cache-temperature",
+          "actual_status": 4712,
+          "words_sha256": "6b9e2a8587c03762414382f671b002301b6e6f0d68dc64ffedb6c49ca23a24e4",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "trailing-word",
+          "actual_status": 4710,
+          "words_sha256": "489bcd97a40f96109993af3c2131da203a6a3dfd3505914c3656fa27ed0f5c0c",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "truncated-word",
+          "actual_status": 4710,
+          "words_sha256": "7430e839a6f8fbd0f1be75b55f6cba5a5b128ca9fffcdcaa7bc6f42fd8ca8c08",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        },
+        {
+          "name": "wrong-expected-clock",
+          "actual_status": 4711,
+          "words_sha256": "c42faaefe94ee424747b63b9e7ce83e533f08d131e17e3140b3063eabfab6213",
+          "snapshot_sha256": "36a925c8e4b318bd58b660e75ed381bf4fbc1d73f0bf162a1587c340f986ca8a",
+          "full_snapshot_or_empty_exact": true
+        }
+      ],
+      "compiler_executions": 0,
+      "numerical_model_executions": 0,
+      "whole_public_native_restart_qualified": false,
+      "actual_water_application_qualified": false,
+      "native_four_contexts_qualified": false,
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "excluded_pair_actual_selections": 0
+    }
+  },
+  "codec_solver_calls": 0,
+  "actual_water_runtime_executions": 0
+}

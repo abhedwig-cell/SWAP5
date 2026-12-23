@@ -1,0 +1,101 @@
+{
+  "archive": "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20.zip",
+  "bytes": 321323,
+  "sha256": "450ae7e1da575e3c1105eb4b2bcbb3cea41966773ef489d60036d39c01efa763",
+  "parts": [
+    {
+      "file": "TILLAGE54_UBUNTU_TERMINAL_ORIGINAL_HTTP_AND_READER_CUSTODY_RAW_V20.zip",
+      "bytes": 321323,
+      "sha256": "450ae7e1da575e3c1105eb4b2bcbb3cea41966773ef489d60036d39c01efa763"
+    }
+  ],
+  "members": {
+    "evidence/TILLAGE54_PORTABLE_TERMINAL_RUN_ORIGINAL_API_V1.json": {
+      "bytes": 12411,
+      "sha256": "fad47d3be04bd7e592aed4091eb18c1ec15b43f8d9a8cf2a4df992471d08436a"
+    },
+    "evidence/TILLAGE54_PORTABLE_TERMINAL_JOBS_ORIGINAL_API_V1.json": {
+      "bytes": 3986,
+      "sha256": "2a0a6084a3c8ad3947cd4a857cabb9518ed32c73943c60149ec70f9310b3f451"
+    },
+    "evidence/TILLAGE54_PORTABLE_TERMINAL_ARTIFACTS_ORIGINAL_API_V1.json": {
+      "bytes": 1487,
+      "sha256": "b129b8a7694961a1d72e88de57d4d046eac7107ed233235d75081711b616d07d"
+    },
+    "evidence/TILLAGE54_PORTABLE_TERMINAL_ORIGINAL_HTTP_CUSTODY_V1.json": {
+      "bytes": 1478,
+      "sha256": "030c29dc388de3d6303f953766be7c6fa3bc7f2c76a55fab5118299bda0b21c9"
+    },
+    "evidence/TILLAGE54_PORTABLE_JOB_144684449093_ORIGINAL_HTTP_V1.log": {
+      "bytes": 614950,
+      "sha256": "40d7048b199891caa066fd1d34d3de446e9d10406ab5968a3ebc992dc6afd69a"
+    },
+    "evidence/TILLAGE54_PORTABLE_JOB_144684448646_ORIGINAL_HTTP_V1.log": {
+      "bytes": 615968,
+      "sha256": "642f64aa6d28df77188691d195c4ab0faa9099d3d513dacaf3f71f369e5b0ea9"
+    },
+    "evidence/TILLAGE54_PORTABLE_JOB_144684449093_ORIGINAL_HTTP_V1.json": {
+      "bytes": 498,
+      "sha256": "ce0cf92efa99f19df50d497d547ef07704949c1c9272a63149874dfcab5ba0ad"
+    },
+    "evidence/TILLAGE54_PORTABLE_JOB_144684448646_ORIGINAL_HTTP_V1.json": {
+      "bytes": 498,
+      "sha256": "3eb86c205ed72f7b1504bd1504125294bd0a76e49bebc4b6153d028c205e46ae"
+    },
+    "evidence/TILLAGE54_UBUNTU_O2_INDEPENDENT_ARCHIVED_SCIENCE_V1.json": {
+      "bytes": 919500,
+      "sha256": "00cbba719fe5ab4252e46c4e58c4ed4c53aeec9878e126b0bd3a47e1dc90f3cf"
+    },
+    "evidence/tillage54-portable-archive-science-v2.py": {
+      "bytes": 7404,
+      "sha256": "0bcaab7727f55616140fabcf0a89b3b78d5a235a4f7446f9055d2ae97e528288"
+    },
+    "evidence/tillage54-ci-custody-v1.py": {
+      "bytes": 4103,
+      "sha256": "c7c6c9bdcd3baa3928ce478624c09487ffc6644566a5d55a8ba168303d5f6b27"
+    },
+    "evidence/TILLAGE54_PORTABLE_AND_CI_METHOD_REPOSITORY_LOCATION_BRIDGE_V1.json": {
+      "bytes": 837,
+      "sha256": "f475fee7ceec381e4a50ad67da7f3b19b0ff944eafd36d001efdd736106798de"
+    },
+    "evidence/TILLAGE54_INLINE_PACKER_AND_DOCS_RELEASE_PROOF_V1.json": {
+      "bytes": 535,
+      "sha256": "bae2434faa01efd1969331551698058a0421d0ae57beea6d6c1cf98c6c32115c"
+    },
+    "evidence/TILLAGE54_INLINE_PACKER_AND_DOCS_CLEANUP_PREVIEW_V1.json": {
+      "bytes": 55382,
+      "sha256": "a4853ae2db4318a03732c48e6116ffc65f029ecf0f05d050504d02276d495d63"
+    },
+    "evidence/TILLAGE54_INLINE_PACKER_AND_DOCS_CLEANUP_APPLY_V1.json": {
+      "bytes": 55390,
+      "sha256": "b02289fafb3a4e77d5e13aed69f68a832bf75e2865257cc259b156cfb6db0cf3"
+    },
+    "evidence/tillage54-current-owner-draft-v1.py": {
+      "bytes": 10017,
+      "sha256": "6908eaad0f06029d85edb7334d6bb71176842e0807a5dc1fbe908f9b3fa4f7db"
+    },
+    "evidence/TILLAGE54_UBUNTU_TERMINAL_AND_O2_READER_CUSTODY_SUMMARY_V20.json": {
+      "bytes": 896,
+      "sha256": "9517ae341b472dc7bf97ad27f130ecbc0d5f0c2149d7a1eb424d626f1303eb3a"
+    }
+  },
+  "summary": {
+    "status": "BOTH_UBUNTU_JOBS_TERMINAL_SUCCESS_ORIGINAL_HTTP_AND_O2_INDEPENDENT_ARCHIVED_SCIENCE_PASS_O0_INDEPENDENT_READER_PENDING",
+    "actual_checkpoint": "acb0b9c3525b47e00e1c4d78e9c7d6aee0541ca1",
+    "actual_ubuntu_producer": "a0b53b256bc12b2fda2842eed0854bc9375fd4b7",
+    "actual_run": 47227177999,
+    "original_HTTP_logs": 2,
+    "original_artifact_O2_sha256": "f4e842d648569c5d87df64e9b0f2cdc46e69c352a5df653ea1b3bdcc5e52f82b",
+    "original_artifact_O0_sha256": "29561e7dcfb417c7973fa4c02c060a6148ee23037765eac114a59649a9ac642a",
+    "O2_full_contexts": 33,
+    "O2_short_contexts": 2,
+    "O2_original_domain_failures": 8,
+    "owner_draft_role": "UNINSTALLED_FAIL_CLOSED_PENDING_REAL_COMPLETE_RECEIPT_SOURCE_ANCHOR_AND_RAW_INVENTORY",
+    "no_frozen53_guard_executed": true,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "excluded_tillage9_model_periods": 0,
+    "canonical_admission": false
+  },
+  "role": "ACTUAL_OFFICIAL_UBUNTU54_HTTP_APIS_LOGS_AND_O2_INDEPENDENT_READER_WITH_NONACTIVE_FAIL_CLOSED_OWNER_DRAFT_NO_CANONICAL_ADMISSION"
+}

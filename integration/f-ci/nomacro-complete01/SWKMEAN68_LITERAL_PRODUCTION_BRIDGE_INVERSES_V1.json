@@ -1,0 +1,46 @@
+{
+  "status": "WHOLE_LITERAL_SOURCE_INVERSES_TO_GENUINE_CANONICAL67_SOURCE_ONLY_NOT_RUNTIME_QUALIFIED",
+  "actual_parent_canonical": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623",
+  "literal_inverses": [
+    {
+      "path": "app/hybrid_water/mean7_crop63.py",
+      "old": " composed=crop_boundary_domain(selected,original_output)",
+      "new": " from mean7_snow_crop68 import boundary_domain as snow_crop_domain\n snow_crop=snow_crop_domain(selected,original_output)\n composed=snow_crop if snow_crop is not None else crop_boundary_domain(selected,original_output)\n if snow_crop is not None:domain['SWSNOW']={1}",
+      "count": 1
+    },
+    {
+      "path": "app/hybrid_water/mean7_snow67.py",
+      "old": " if s.get('SWKMEAN')!=7 or s.get('SWSNOW')!=1:return None",
+      "new": " if s.get('SWKMEAN')!=7 or s.get('SWSNOW')!=1:return None\n if s.get('SWCROP')==1:\n  from mean7_snow_crop68 import selection as snow_crop_selection\n  return snow_crop_selection(directory,s,original_output)",
+      "count": 1
+    },
+    {
+      "path": "app/hybrid_water/mean7_thermal_boundary65.py",
+      "old": "if q['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1':",
+      "new": "if q['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1'):",
+      "count": 2
+    },
+    {
+      "path": "app/hybrid_water/mean7_thermal_boundary65.py",
+      "old": " if q is None:return None\n if q['policy'] in",
+      "new": " if q is None:return None\n if q['policy']=='original-explicit-mean7-snow-crop-groundwater-composition68-v1':\n  from mean7_snow_crop68 import metadata as snow_crop_metadata\n  return snow_crop_metadata(project)\n if q['policy'] in",
+      "count": 1
+    },
+    {
+      "path": "app/hybrid_water/mean7_table60.py",
+      "old": "thermal65['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1'",
+      "new": "thermal65['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1')",
+      "count": 1
+    },
+    {
+      "path": "app/hybrid_water/mean7_constituents61.py",
+      "old": "thermal65['policy']=='original-explicit-mean7-snow-groundwater-composition67-v1'",
+      "new": "thermal65['policy'] in ('original-explicit-mean7-snow-groundwater-composition67-v1','original-explicit-mean7-snow-crop-groundwater-composition68-v1')",
+      "count": 1
+    }
+  ],
+  "new_selector_sha256": "8c1bb19af2e316d652fff51996c9042df82989a2d6ecefe9e579f3d08194d807",
+  "new_equation_or_state_schema": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

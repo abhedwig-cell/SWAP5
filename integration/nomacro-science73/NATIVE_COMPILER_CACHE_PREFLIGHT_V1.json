@@ -1,0 +1,1108 @@
+{
+  "status": "ALL_FOUR_ORIGINAL72_NATIVE_CACHES_ACTUALLY_READ_SOURCE_ABI_PREFLIGHT",
+  "actual_reader": "96c18e34745ec88baf7fffff93ddd86a12f43863",
+  "rows": [
+    {
+      "host": "ubuntu-latest",
+      "optimization": "O0",
+      "pin": {
+        "data": "d33ecd69c61b61a100ecc9c78915cb98e1232bc1",
+        "path": "integration/nomacro-science72/RAW/SCIENCE72_ORIGINAL_NATIVE_HTTP_AND_FRESH_READ_V1.zip",
+        "sha256": "b9e3d19f6bf19625b688554d5763c9988f9b7efcac340c026dcdf1a5cf6f9ea4",
+        "original72_artifact": 16559229759,
+        "original72_artifact_sha256": "1f6e35ccd0b1331316ca5a2c64bfbd3b786b57a956e41a3f6a674cedcd65d72f",
+        "original72_scientific_actor": "3455cf1cc399eeb05ab0aa000a70c4b9a4212ca0",
+        "original72_host": "ubuntu-latest",
+        "original72_optimization": "O0",
+        "original72_matrix_conclusion": "success",
+        "original_Windows71_SIGSEGV_still_unresolved": true,
+        "original_Ubuntu72_one_ULP_pressure_finding_unchanged": true
+      },
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "flags_without_locations": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow"
+      ],
+      "actual_current_source": "96c18e34745ec88baf7fffff93ddd86a12f43863",
+      "current_affected_compiles": [
+        "src/process/mod_joint_water_energy66.f90",
+        "src/process/mod_material_transport73.f90",
+        "src/process/mod_restricted_soil_temperature.f90",
+        "src/process/mod_soil_temperature_contract.f90",
+        "src/process/mod_surface_gas_energy63.f90",
+        "src/solver/mod_process_hydraulic_view.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "tests/nomacro_science73/original_profile_driver73.f90"
+      ],
+      "actual_objects_read": {
+        "src/solver/mod_soil_water_solver_contract.f90": {
+          "member": "0.o",
+          "sha256": "fb2599c99ac8361e3c4183a7767274b290dde36f7bc6cb64e03e2886974519ab",
+          "bytes": 71040
+        },
+        "src/solver/mod_b110_default_mvg_provider.f90": {
+          "member": "1.o",
+          "sha256": "37d966062222d84d60f6d74e8a18c0d638e375378da11a7c276787459a63562c",
+          "bytes": 304048
+        },
+        "src/process/mod_bottom_thermal_contact72.f90": {
+          "member": "2.o",
+          "sha256": "50d2c104dc13c65e2fd5212b705e00f7b4a5e7c8964ba2e4c83983be3c96ae71",
+          "bytes": 2544
+        },
+        "app/solute_column/link_context.f90": {
+          "member": "3.o",
+          "sha256": "7c80cf14431211d1bc949d20171dff0a413ab967138c0bdf28191e2f90bcc46c",
+          "bytes": 44616
+        },
+        "src/process/mod_restricted_surface_evaporation.f90": {
+          "member": "4.o",
+          "sha256": "76c5a2c71575d1e6f3241b4a9f4f6a4d908ac7d905da0a26306423b04cc07270",
+          "bytes": 12936
+        },
+        "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+          "member": "5.o",
+          "sha256": "4ee59bf24c074e0d5c58a3c0e5cf5d7b4955fc9d12de47ad701b2c968a996fb4",
+          "bytes": 24568
+        },
+        "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+          "member": "6.o",
+          "sha256": "4f0169ca429be4764b22e05b97834a982b3e9e49e20d62e88da426d5aca474fd",
+          "bytes": 11872
+        },
+        "src/solver/mod_b110_root_sink_provider.f90": {
+          "member": "7.o",
+          "sha256": "b4db0309472fa9ea991959bc06e2e198e78213efc7612a68df4585c17dadf46b",
+          "bytes": 11064
+        },
+        "src/solver/mod_b110_source_sink_provider.f90": {
+          "member": "8.o",
+          "sha256": "e1e304bda406ee9048b3fb4bea1f6ca43ec8a6d0eb0e2bc37a036ff27710e952",
+          "bytes": 25760
+        },
+        "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+          "member": "9.o",
+          "sha256": "43c8ef477798432b4fbcb6ecddfdbb0f80fe872a7d0a11fc61ac6225c99ec989",
+          "bytes": 1968
+        },
+        "src/process/mod_phase_energy13.f90": {
+          "member": "10.o",
+          "sha256": "96803eea9d810e032eee568c48b688981c28074823dc0c2614ae3e76ba883b87",
+          "bytes": 208064
+        },
+        "src/process/mod_pure_water_phase31.f90": {
+          "member": "11.o",
+          "sha256": "2bd1ab07b49a5da24e9930e8a03c09ce8a012858471d82fe5cb156af3b9b855f",
+          "bytes": 42088
+        },
+        "src/process/mod_open_water_phase33.f90": {
+          "member": "12.o",
+          "sha256": "d5040fd88e3f12027d28674036357110a89e67a4a423e53555d976ddb7fe4b6c",
+          "bytes": 121656
+        },
+        "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+          "member": "13.o",
+          "sha256": "46e0139a83909fb9058f99212eeec317afecc953fc7914307068f105e8d4a056",
+          "bytes": 15224
+        },
+        "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+          "member": "14.o",
+          "sha256": "71b39dc7bae112f7d12e5352c00bf7c359143c94305720a37583ad1beebdb4c0",
+          "bytes": 33392
+        },
+        "src/runtime/mod_a23bu_worker_execution_context.f90": {
+          "member": "15.o",
+          "sha256": "0f1ffbaf46701f74d2becee64350fdc14497eba0a4ba15ec02a204e61013a5e0",
+          "bytes": 62872
+        },
+        "src/solver/mod_reference_linear_solver.f90": {
+          "member": "16.o",
+          "sha256": "7d157fce6f30dc93c09319d49ce18c96c7761e704f5123ce3221c7fb2bf07e2d",
+          "bytes": 128288
+        },
+        "src/solver/mod_reference_richards_state_binding.f90": {
+          "member": "17.o",
+          "sha256": "92e5cfefd6034df0c040a4d5d8ad067d12bd528584b1fdd53126c366e15036c7",
+          "bytes": 33032
+        },
+        "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+          "member": "18.o",
+          "sha256": "d992893984a8769e33ac468f2a49b514b5f2aadd4574fe443e9ee3569855564e",
+          "bytes": 74144
+        },
+        "src/solver/mod_b110_direct_retention_core.f90": {
+          "member": "19.o",
+          "sha256": "ec77a88dc0c7898b5beb804890caa97ef2b04796341c669127bb7d901eb5512b",
+          "bytes": 52480
+        },
+        "src/solver/mod_b110_direct_retention_provider.f90": {
+          "member": "20.o",
+          "sha256": "734618e35c6ecea224fcc4aca304567f173f2c20e7158cb1fdcf50dccfb864bc",
+          "bytes": 47824
+        },
+        "src/solver/mod_reference_richards_temporal_indicator.f90": {
+          "member": "21.o",
+          "sha256": "9b56a63a7e2e268fb2de80723156f4fae27be1e80247efcf3605855c3e1e522e",
+          "bytes": 87496
+        },
+        "src/solver/mod_reference_richards_workspace.f90": {
+          "member": "22.o",
+          "sha256": "6b2c3b69897e279a93daed87d55d0cc687d0ce9bf8aba6b64bdbc48f75a6c2a9",
+          "bytes": 77088
+        },
+        "src/adapter/mod_reference_richards_legacy_binding.f90": {
+          "member": "23.o",
+          "sha256": "5030573beb4cc399e3b64ef75990f3bc805d5bce25f962afe70fb3304cdcfe71",
+          "bytes": 144328
+        },
+        "src/process/mod_surface_water_observation71.f90": {
+          "member": "24.o",
+          "sha256": "9d14cdd5e25b1a8147a15cdb041561ee026be463352deec0faa80b96b4f2e290",
+          "bytes": 1888
+        },
+        "src/process/mod_water_energy_observation66.f90": {
+          "member": "25.o",
+          "sha256": "25393e8b785a90f43d6c8b98dced84621523a09840d781b06152574b53a4a614",
+          "bytes": 13400
+        },
+        "src/adapter/mod_reference_water_energy_observer66.f90": {
+          "member": "26.o",
+          "sha256": "847998e0b7cd5a77a220ea921bd433ea80d32cdf7f2279200a3fd8cf0d9dbde7",
+          "bytes": 91336
+        },
+        "src/process/mod_linear_mixture_sensible_storage.f90": {
+          "member": "27.o",
+          "sha256": "6b7672045107afec0bfcebc9f6db17fba73e7e2b34bc619ab75a84a27c69266f",
+          "bytes": 8280
+        },
+        "src/process/mod_soil_energy08.f90": {
+          "member": "28.o",
+          "sha256": "1d80809811300dafd9434877914dd38fe249f813bce9097ab91b67c857876520",
+          "bytes": 156712
+        },
+        "src/process/mod_atmosphere_phase_soil39.f90": {
+          "member": "29.o",
+          "sha256": "2843db2b9b3224d731ff6c22368b5abc5a995d1218e2f1ecd6e271c8ffd649c9",
+          "bytes": 79720
+        },
+        "src/process/mod_soil_phase_inventory_binding56.f90": {
+          "member": "30.o",
+          "sha256": "faa9586abfa85db83baba13cecf5fb0d4569efb7076a4f7cf532302d31c10719",
+          "bytes": 86952
+        },
+        "src/process/mod_closed_soil_freezing57.f90": {
+          "member": "31.o",
+          "sha256": "e9e9da27f41c103eb43855417f6c1551c5fd6f39648fa4974d020a036a34fa11",
+          "bytes": 173288
+        },
+        "src/process/mod_profile_gas_soil_energy62.f90": {
+          "member": "32.o",
+          "sha256": "313c41102b5960c9c8d04e8a9d1d81b5ebc8e3b03e1b328ca992ef8bd5d7719f",
+          "bytes": 700688
+        },
+        "src/process/mod_open_water_ports71.f90": {
+          "member": "33.o",
+          "sha256": "ad15d948e73297957feeab2f04abf1c25886e4fcc928ee4b4944c616b2984d5a",
+          "bytes": 72144
+        },
+        "src/process/mod_surface_port_energy71.f90": {
+          "member": "34.o",
+          "sha256": "f210f3f80672054bbb6614304bdd5cb5170b8bda85ca67c55d492ce9626e157a",
+          "bytes": 49944
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "member": "37.o",
+          "sha256": "ec62ceb8273510c1a83c714ce0fba5debab7b76982ff39eedd4e54955a65752b",
+          "bytes": 420896
+        }
+      },
+      "actual_module_images_read": {
+        "mod_a23bu_worker_execution_context.mod": "0af1d59da5c6c7565b8c8bb35d0c91c222e6b1af9a5e35dffc65339afc08f710",
+        "mod_arrays.mod": "9df652a1d2ec2563ceaae82023e326c13938d1605cd58b9a0bc869efb7d21f57",
+        "mod_accepted_trajectory_directional_sensitivity.mod": "4d69aa5857e57999e157ad3b005ec9b04a8a4b1951873787ac2b485e470bcb18",
+        "mod_atmosphere_phase_soil39.mod": "4c2f71989ee44b0c0c9471653eca30d2f48afc7c728a0a9c10c97defe47703d4",
+        "mod_b110_default_mvg_directional_provider.mod": "a038e47dc97e222cfe099f287ee63f4e521c858ff5f1bf1436496f9357a4a4ac",
+        "mod_b110_default_mvg_provider.mod": "adaf50ef9c7f9d28c8748b69be2a56ab37e774a9383f4cef40c27ee01f1186e6",
+        "mod_b110_direct_retention_core.mod": "deb86f47461075426b5fa02f5921e87a4abc2c0b574363969a5732002d969fff",
+        "mod_b110_dynamic_top_boundary_provider.mod": "7b5b8b996f1431baa812fe80e4cef653d9843c5ff85cd3ae3bbba523c91e99d1",
+        "mod_b110_direct_retention_provider.mod": "f7149e790d2c260b3671d1666b1d66a01154227b57b668d60a48910a5d5c55b5",
+        "mod_b110_dynamic_top_boundary_solver_adapter.mod": "a2d2710237ecc0b937613fe1760a270438af40452829871f3a3fe210a2decae2",
+        "mod_b110_root_sink_provider.mod": "d72ace85349a6f0b6a273b63da325deec43e22e30c697c2f37ff76e869f22484",
+        "mod_b110_source_sink_provider.mod": "0629a75b53017ade16ce034b79664162e6abe58281c7b6dee724c352da28db15",
+        "mod_b111_analytical_hydraulic_provider.mod": "6c83cf525f57a991a3af333c669e8d0448d979dc23305093b71b2924cc673478",
+        "mod_bottom_thermal_contact72.mod": "7c556d2cfbc2433aa5ad65e7cd45621ec535dae80c1d559d11584253c586281d",
+        "mod_closed_soil_freezing57.mod": "d3ed528683cb2f082ac162e40d3033545f70c46a8ab5253cd0744e6eb2b8f349",
+        "mod_drain.mod": "d510e44d1c37e47484180ac73dfea4610fa9e9814acad62c838537a1283681c0",
+        "mod_fixed_flux_top_boundary_provider.mod": "0a626ee4de4d1838ce97904c68fe9839e2176699e467500af9f6a7e597461fae",
+        "mod_frost.mod": "83ac1d7552a22843f9fc0460faf65e352516781a21d56a23f82822934053b122",
+        "mod_grid.mod": "06e610c5c10d39d954aac11679378670b9ede26d01254cc378489af8d71f40e2",
+        "mod_irrigation.mod": "df7d1bbeb0f86132321cff468328040bf6d2eaebab3f5f71252a69c04c44775e",
+        "mod_linear_mixture_sensible_storage.mod": "ab120e88ffc3716b868bd7fce461b92c37dc5078d7b94e2eaff948aa85b9e2e1",
+        "mod_macropore.mod": "29c7846bf6904cd25bd56ff499f2404471a1d14ed0515037cb2691226645aed1",
+        "mod_meteo.mod": "4c2f3f57e0f9140b4570a0ea8695b02b4a5e9cbc30440647260d965ea7e65d31",
+        "mod_mvg.mod": "08f81e8be4e04b4141bf585dcadbfa54aefef6114a14dd4c428303d71acc502d",
+        "mod_open_water_phase33.mod": "f9bb0058c486b33bf269c72f72423c844e7f159986a9472e0bd302c2271a0fde",
+        "mod_open_water_ports71.mod": "a576a1ae09ec59c124489055c354cc6b58f158b47d744d7d55cbfccfe6efa8d0",
+        "mod_params.mod": "2cc0542c9ead664d5f4c9a9f6b311526342effcf2677b9627308cee13494012e",
+        "mod_phase_energy13.mod": "20cf7920e3a10d108eb9e1eac4b5d428b046b7312ffe6c2620547b364d81217f",
+        "mod_profile_gas_soil_energy62.mod": "d9d3288b24013838e6792da766c6fdc6ed29497e3e1458d2a98254e33f5b00d1",
+        "mod_pure_water_phase31.mod": "35417cb5d2eecf5cb3868dda2c6d3b09d87cab2ee131b3d78dcccfd75584f9e6",
+        "mod_reference_linear_solver.mod": "dfec0a8699f9048a2f09069fcbf11bfb0cb8878a48a898258766fa193903e0c5",
+        "mod_reference_richards_legacy_binding.mod": "54666629ce01530b959ae748b1ae7eacaff6f3e7dee29289f66e79a9f6ee26de",
+        "mod_reference_richards_state_binding.mod": "b97d8be73c5fc11bd11f62468961bde37804fd9370831456474f3c3b068f46fc",
+        "mod_reference_richards_temporal_indicator.mod": "9351f0849e2db8bf1baa7eb1f80c81aa079730821f37b96f79922cab4948137f",
+        "mod_reference_richards_workspace.mod": "43a658151dc88122c0c5d4808a56edcd92bd83b243bb7db2bf7120c01ff91c62",
+        "mod_reference_water_energy_observer66.mod": "c0f319a7bddc03be04cac2df3ea6f288e6543b1ec53189d8bfe3cf1a597f5432",
+        "mod_restricted_surface_evaporation.mod": "4a38532bc8d42d58d38bf2e9c50400e863342f6b679eae4d0014228391dd8557",
+        "mod_rootextraction.mod": "efe70c223b8bb4530e78712e76b2828c111ca2c0e0353cafc06525fe7558f578",
+        "mod_snow.mod": "ef1acda1c9854e02a060dff006eec03d507d73989dc8ea80ee2a07564390bf85",
+        "mod_soil_energy08.mod": "a3383fc54892e3b59eada0954e7d8341996c442eade4230b9449718aceb012b8",
+        "mod_soil_phase_inventory_binding56.mod": "0a782b667b14279100dab0fb650c1eab6f38c8b0dbf361254f6b748e590ff80d",
+        "mod_soil_water_accepted_step_direction_contract.mod": "205155901f4c38d5ee697a2c232a956389a51b4c95c01c19c054570ed4bad9a8",
+        "mod_soil_water_solver_contract.mod": "c61d22d22990e7b432834ed8377ae7b75365841256ee7509001aad29bd7bd03c",
+        "mod_surface_port_energy71.mod": "20591345963381c26ae8f53fbfc130f7c3f977ee20c2d667c002a153c1f96d5d",
+        "mod_surface_water_observation71.mod": "85264a480ea577f23f2cecb2d51690f7a7a27846b92517c9bd459fc6a08e6b7f",
+        "mod_swap_base.mod": "22ab1590ada7adf5c0560ceba3f60bc13dc34ca23d6adc08f87d88a6e7513001",
+        "mod_swap_mp.mod": "5321770131c1f4a08ccb93187771d7c7a3716762a275bca3793874a3ce488d06",
+        "mod_top.mod": "458880216f904b51cba283560cc00a8c36ead8b5ca39c770d8aa16bc24006a87",
+        "mod_water_energy_observation66.mod": "fccc2ec31dba5d5fe9cfe8beb0ab39a8dc561be0d5ff7afa0197dccfa31a0e74",
+        "solute_column_context.mod": "b2d009e8b7952bff55430b46dc9147513457207ae614bbb391f9f088e10c961b",
+        "variables.mod": "15e54f6cb0940d555cc5c9e56ee8fff605e00bb26340d9e521fd80d63afa7c7c"
+      },
+      "compiler_identity_on_target_runner": "NOT_YET_EXECUTED_MUST_MATCH_EXACT_PROVIDER_BEFORE_REUSE"
+    },
+    {
+      "host": "ubuntu-latest",
+      "optimization": "O2",
+      "pin": {
+        "data": "d33ecd69c61b61a100ecc9c78915cb98e1232bc1",
+        "path": "integration/nomacro-science72/RAW/SCIENCE72_ORIGINAL_NATIVE_HTTP_AND_FRESH_READ_V1.zip",
+        "sha256": "b9e3d19f6bf19625b688554d5763c9988f9b7efcac340c026dcdf1a5cf6f9ea4",
+        "original72_artifact": 16559858649,
+        "original72_artifact_sha256": "1e476722b2257a74cc339d0804d6bddb5ccd60778e6ad3c401c4b52f3cc745c9",
+        "original72_scientific_actor": "3455cf1cc399eeb05ab0aa000a70c4b9a4212ca0",
+        "original72_host": "ubuntu-latest",
+        "original72_optimization": "O2",
+        "original72_matrix_conclusion": "success",
+        "original_Windows71_SIGSEGV_still_unresolved": true,
+        "original_Ubuntu72_one_ULP_pressure_finding_unchanged": true
+      },
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "flags_without_locations": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow"
+      ],
+      "actual_current_source": "96c18e34745ec88baf7fffff93ddd86a12f43863",
+      "current_affected_compiles": [
+        "src/process/mod_joint_water_energy66.f90",
+        "src/process/mod_material_transport73.f90",
+        "src/process/mod_restricted_soil_temperature.f90",
+        "src/process/mod_soil_temperature_contract.f90",
+        "src/process/mod_surface_gas_energy63.f90",
+        "src/solver/mod_process_hydraulic_view.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "tests/nomacro_science73/original_profile_driver73.f90"
+      ],
+      "actual_objects_read": {
+        "src/solver/mod_soil_water_solver_contract.f90": {
+          "member": "0.o",
+          "sha256": "b33b7ff7d2f3b1d074df060011f77fa5ee93f2cf35226cfb3e802e27932702e7",
+          "bytes": 32144
+        },
+        "src/solver/mod_b110_default_mvg_provider.f90": {
+          "member": "1.o",
+          "sha256": "88861164a5446bcc2bdf46ce28f1ddb7798c370345fc62bc16d9f780f333253d",
+          "bytes": 88856
+        },
+        "src/process/mod_bottom_thermal_contact72.f90": {
+          "member": "2.o",
+          "sha256": "144ab7fcb002be2748dde7933427e9ae6424ba3a496ff67bc228ed97840ff77c",
+          "bytes": 2552
+        },
+        "app/solute_column/link_context.f90": {
+          "member": "3.o",
+          "sha256": "c6ba453396822e75d2cca874a8264351325ce7d0b87dabaf78f0d6695044f739",
+          "bytes": 27144
+        },
+        "src/process/mod_restricted_surface_evaporation.f90": {
+          "member": "4.o",
+          "sha256": "d684c677dc59996a4ecd1f843945f3059380a822a44d7e9eadc3c07ee8c629fb",
+          "bytes": 11016
+        },
+        "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+          "member": "5.o",
+          "sha256": "98a61904d9533ba8b37e4b45cc7647ef6bde8160dcbbb62a39a9d03a5c619e23",
+          "bytes": 16376
+        },
+        "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+          "member": "6.o",
+          "sha256": "fb5a73606e3ec525e2ef06040340da1420bd5c21550ade1be77063cc8b8e8203",
+          "bytes": 8680
+        },
+        "src/solver/mod_b110_root_sink_provider.f90": {
+          "member": "7.o",
+          "sha256": "4a42f6e7c576b70aae49c9d586182fc79a3e54e52f88afe5946d4ff4552fda51",
+          "bytes": 4648
+        },
+        "src/solver/mod_b110_source_sink_provider.f90": {
+          "member": "8.o",
+          "sha256": "3ab1fdd179f0f63b0aea01a8c31e425ad3fd53308782d8c3e7908efd8693cb18",
+          "bytes": 8352
+        },
+        "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+          "member": "9.o",
+          "sha256": "21c2c8e33ac521c7c86acbc163c068adf20d8829a3b146e753c2fd8093c897fb",
+          "bytes": 1896
+        },
+        "src/process/mod_phase_energy13.f90": {
+          "member": "10.o",
+          "sha256": "5de2046b9d5d6cb52383f7139ed1209efd96cd2aa93aaa5ee85fe31971245840",
+          "bytes": 86080
+        },
+        "src/process/mod_pure_water_phase31.f90": {
+          "member": "11.o",
+          "sha256": "8d98bd555b4aae8b591f9c907264b7ca8cabb66bbfa0481fa4e4f4d88aa22f57",
+          "bytes": 21176
+        },
+        "src/process/mod_open_water_phase33.f90": {
+          "member": "12.o",
+          "sha256": "f12bae69e512af1a3fd6ca8ac0fb1fd5a8dd39eb24c417167165c2875ec67b49",
+          "bytes": 87192
+        },
+        "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+          "member": "13.o",
+          "sha256": "a26dade7984ff76d8ddcad09609fd93e9c1f2522246f47f51c5227733193d0bb",
+          "bytes": 8320
+        },
+        "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+          "member": "14.o",
+          "sha256": "d6de2b838f5fad763e5435f79e5eb7bd5f9c7866d4cdf2c276b6615b53aa6914",
+          "bytes": 21864
+        },
+        "src/runtime/mod_a23bu_worker_execution_context.f90": {
+          "member": "15.o",
+          "sha256": "23fa763778d75a8bf5e3f4f431438c3566f3ff8bf6c0af86b383f8d8e538a296",
+          "bytes": 33008
+        },
+        "src/solver/mod_reference_linear_solver.f90": {
+          "member": "16.o",
+          "sha256": "fa743d9d51e59e727eb71f12fd34540421606e7f6f362c8c5f6a92aa04bf7011",
+          "bytes": 38368
+        },
+        "src/solver/mod_reference_richards_state_binding.f90": {
+          "member": "17.o",
+          "sha256": "ebb84b62abb3c353dc6ec22d3122990e3d669ab6b9e8fe928ea50eef292512a7",
+          "bytes": 16152
+        },
+        "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+          "member": "18.o",
+          "sha256": "3136514c2ce8bd7b71e55955f17d3551a69adbe35b815b2cbd3d0b6ad28995d9",
+          "bytes": 28832
+        },
+        "src/solver/mod_b110_direct_retention_core.f90": {
+          "member": "19.o",
+          "sha256": "2967ab82539de40dc8eb3a4dea462299adae25ed97088caae49b88f7fbb733f4",
+          "bytes": 30536
+        },
+        "src/solver/mod_b110_direct_retention_provider.f90": {
+          "member": "20.o",
+          "sha256": "6390b09c0b61c89e91b8c2d6fc9c1ab06ab28bbbf72074473571ab811671115e",
+          "bytes": 18848
+        },
+        "src/solver/mod_reference_richards_temporal_indicator.f90": {
+          "member": "21.o",
+          "sha256": "98996fd65f03ec3d732f55cb1a364071d5bad8bfed99763e9c8aa72c973fbfbe",
+          "bytes": 37528
+        },
+        "src/solver/mod_reference_richards_workspace.f90": {
+          "member": "22.o",
+          "sha256": "efc52a1fcae4963c59c62c2be665678229bf0b95bec6ef13a30841eed8b6f23c",
+          "bytes": 47024
+        },
+        "src/adapter/mod_reference_richards_legacy_binding.f90": {
+          "member": "23.o",
+          "sha256": "12dafb736a640010f4111cd6657d421196b31047ac2357030fa912c4256673c6",
+          "bytes": 74552
+        },
+        "src/process/mod_surface_water_observation71.f90": {
+          "member": "24.o",
+          "sha256": "3ef2ec6cd69dd58f4053854bd4e9946ee24e7f3324cfc5f66e55735a61640029",
+          "bytes": 1864
+        },
+        "src/process/mod_water_energy_observation66.f90": {
+          "member": "25.o",
+          "sha256": "d544b774f877b441bc914d81c02ba6df9785ce456f5710080736eaaaf0bf6dd1",
+          "bytes": 7656
+        },
+        "src/adapter/mod_reference_water_energy_observer66.f90": {
+          "member": "26.o",
+          "sha256": "8430394618784ce94beebe50a60140076d5b448e1c4e316e5a62d1bbdf535630",
+          "bytes": 34320
+        },
+        "src/process/mod_linear_mixture_sensible_storage.f90": {
+          "member": "27.o",
+          "sha256": "536628184683663609f0741303dae5fe2b98c1bd2120777cc3f37711f78a4c25",
+          "bytes": 5896
+        },
+        "src/process/mod_soil_energy08.f90": {
+          "member": "28.o",
+          "sha256": "c95c620f7405d73c40576119c4ac08c28eff07fec6ef8415f004bd3b45455366",
+          "bytes": 66576
+        },
+        "src/process/mod_atmosphere_phase_soil39.f90": {
+          "member": "29.o",
+          "sha256": "f4871416e8eb546d21f7dec5980e63f3d909078bb89102db0cb51d4f715c1784",
+          "bytes": 52832
+        },
+        "src/process/mod_soil_phase_inventory_binding56.f90": {
+          "member": "30.o",
+          "sha256": "8f6b44647cbaaa2dcd0927a7e0a968be5c489e5706ce7536559cbb7e18c8cc46",
+          "bytes": 43512
+        },
+        "src/process/mod_closed_soil_freezing57.f90": {
+          "member": "31.o",
+          "sha256": "92c20704d7d7e139cbc2c8600dcd2dcba3ee99c158156b02ed3fb32f1402d0ef",
+          "bytes": 97920
+        },
+        "src/process/mod_profile_gas_soil_energy62.f90": {
+          "member": "32.o",
+          "sha256": "a33b196f240704b94be4b94c524f0fe116c40d54df3efa57ce533a8e2e5ef82c",
+          "bytes": 352104
+        },
+        "src/process/mod_open_water_ports71.f90": {
+          "member": "33.o",
+          "sha256": "989dbb17eaca645df9f17d96d34a67cd63e17333b6bebc77ea4431f6afebbc55",
+          "bytes": 39008
+        },
+        "src/process/mod_surface_port_energy71.f90": {
+          "member": "34.o",
+          "sha256": "d8a30de50edc44b92866bfa475153e31a7d0bac0de1438a12021324ea951bc0d",
+          "bytes": 32288
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "member": "37.o",
+          "sha256": "a0aa5816c21149093532159cf2c6d149241208e279dbc06d4a8254fb9692c8d8",
+          "bytes": 290920
+        }
+      },
+      "actual_module_images_read": {
+        "mod_a23bu_worker_execution_context.mod": "0af1d59da5c6c7565b8c8bb35d0c91c222e6b1af9a5e35dffc65339afc08f710",
+        "mod_accepted_trajectory_directional_sensitivity.mod": "4d69aa5857e57999e157ad3b005ec9b04a8a4b1951873787ac2b485e470bcb18",
+        "mod_arrays.mod": "9df652a1d2ec2563ceaae82023e326c13938d1605cd58b9a0bc869efb7d21f57",
+        "mod_atmosphere_phase_soil39.mod": "4c2f71989ee44b0c0c9471653eca30d2f48afc7c728a0a9c10c97defe47703d4",
+        "mod_b110_default_mvg_directional_provider.mod": "a038e47dc97e222cfe099f287ee63f4e521c858ff5f1bf1436496f9357a4a4ac",
+        "mod_b110_default_mvg_provider.mod": "adaf50ef9c7f9d28c8748b69be2a56ab37e774a9383f4cef40c27ee01f1186e6",
+        "mod_b110_direct_retention_core.mod": "deb86f47461075426b5fa02f5921e87a4abc2c0b574363969a5732002d969fff",
+        "mod_b110_direct_retention_provider.mod": "f7149e790d2c260b3671d1666b1d66a01154227b57b668d60a48910a5d5c55b5",
+        "mod_b110_dynamic_top_boundary_provider.mod": "7b5b8b996f1431baa812fe80e4cef653d9843c5ff85cd3ae3bbba523c91e99d1",
+        "mod_b110_dynamic_top_boundary_solver_adapter.mod": "a2d2710237ecc0b937613fe1760a270438af40452829871f3a3fe210a2decae2",
+        "mod_b110_root_sink_provider.mod": "d72ace85349a6f0b6a273b63da325deec43e22e30c697c2f37ff76e869f22484",
+        "mod_b110_source_sink_provider.mod": "0629a75b53017ade16ce034b79664162e6abe58281c7b6dee724c352da28db15",
+        "mod_b111_analytical_hydraulic_provider.mod": "6c83cf525f57a991a3af333c669e8d0448d979dc23305093b71b2924cc673478",
+        "mod_bottom_thermal_contact72.mod": "7c556d2cfbc2433aa5ad65e7cd45621ec535dae80c1d559d11584253c586281d",
+        "mod_closed_soil_freezing57.mod": "d3ed528683cb2f082ac162e40d3033545f70c46a8ab5253cd0744e6eb2b8f349",
+        "mod_drain.mod": "d510e44d1c37e47484180ac73dfea4610fa9e9814acad62c838537a1283681c0",
+        "mod_fixed_flux_top_boundary_provider.mod": "0a626ee4de4d1838ce97904c68fe9839e2176699e467500af9f6a7e597461fae",
+        "mod_frost.mod": "83ac1d7552a22843f9fc0460faf65e352516781a21d56a23f82822934053b122",
+        "mod_grid.mod": "06e610c5c10d39d954aac11679378670b9ede26d01254cc378489af8d71f40e2",
+        "mod_irrigation.mod": "df7d1bbeb0f86132321cff468328040bf6d2eaebab3f5f71252a69c04c44775e",
+        "mod_linear_mixture_sensible_storage.mod": "ab120e88ffc3716b868bd7fce461b92c37dc5078d7b94e2eaff948aa85b9e2e1",
+        "mod_macropore.mod": "29c7846bf6904cd25bd56ff499f2404471a1d14ed0515037cb2691226645aed1",
+        "mod_meteo.mod": "4c2f3f57e0f9140b4570a0ea8695b02b4a5e9cbc30440647260d965ea7e65d31",
+        "mod_mvg.mod": "08f81e8be4e04b4141bf585dcadbfa54aefef6114a14dd4c428303d71acc502d",
+        "mod_open_water_phase33.mod": "f9bb0058c486b33bf269c72f72423c844e7f159986a9472e0bd302c2271a0fde",
+        "mod_open_water_ports71.mod": "a576a1ae09ec59c124489055c354cc6b58f158b47d744d7d55cbfccfe6efa8d0",
+        "mod_params.mod": "2cc0542c9ead664d5f4c9a9f6b311526342effcf2677b9627308cee13494012e",
+        "mod_phase_energy13.mod": "20cf7920e3a10d108eb9e1eac4b5d428b046b7312ffe6c2620547b364d81217f",
+        "mod_profile_gas_soil_energy62.mod": "d9d3288b24013838e6792da766c6fdc6ed29497e3e1458d2a98254e33f5b00d1",
+        "mod_reference_linear_solver.mod": "dfec0a8699f9048a2f09069fcbf11bfb0cb8878a48a898258766fa193903e0c5",
+        "mod_reference_richards_legacy_binding.mod": "54666629ce01530b959ae748b1ae7eacaff6f3e7dee29289f66e79a9f6ee26de",
+        "mod_pure_water_phase31.mod": "35417cb5d2eecf5cb3868dda2c6d3b09d87cab2ee131b3d78dcccfd75584f9e6",
+        "mod_reference_richards_state_binding.mod": "b97d8be73c5fc11bd11f62468961bde37804fd9370831456474f3c3b068f46fc",
+        "mod_reference_richards_temporal_indicator.mod": "9351f0849e2db8bf1baa7eb1f80c81aa079730821f37b96f79922cab4948137f",
+        "mod_reference_richards_workspace.mod": "43a658151dc88122c0c5d4808a56edcd92bd83b243bb7db2bf7120c01ff91c62",
+        "mod_reference_water_energy_observer66.mod": "c0f319a7bddc03be04cac2df3ea6f288e6543b1ec53189d8bfe3cf1a597f5432",
+        "mod_restricted_surface_evaporation.mod": "4a38532bc8d42d58d38bf2e9c50400e863342f6b679eae4d0014228391dd8557",
+        "mod_rootextraction.mod": "efe70c223b8bb4530e78712e76b2828c111ca2c0e0353cafc06525fe7558f578",
+        "mod_snow.mod": "ef1acda1c9854e02a060dff006eec03d507d73989dc8ea80ee2a07564390bf85",
+        "mod_soil_energy08.mod": "a3383fc54892e3b59eada0954e7d8341996c442eade4230b9449718aceb012b8",
+        "mod_soil_phase_inventory_binding56.mod": "0a782b667b14279100dab0fb650c1eab6f38c8b0dbf361254f6b748e590ff80d",
+        "mod_soil_water_accepted_step_direction_contract.mod": "205155901f4c38d5ee697a2c232a956389a51b4c95c01c19c054570ed4bad9a8",
+        "mod_soil_water_solver_contract.mod": "c61d22d22990e7b432834ed8377ae7b75365841256ee7509001aad29bd7bd03c",
+        "mod_surface_port_energy71.mod": "20591345963381c26ae8f53fbfc130f7c3f977ee20c2d667c002a153c1f96d5d",
+        "mod_surface_water_observation71.mod": "85264a480ea577f23f2cecb2d51690f7a7a27846b92517c9bd459fc6a08e6b7f",
+        "mod_swap_base.mod": "22ab1590ada7adf5c0560ceba3f60bc13dc34ca23d6adc08f87d88a6e7513001",
+        "mod_swap_mp.mod": "5321770131c1f4a08ccb93187771d7c7a3716762a275bca3793874a3ce488d06",
+        "mod_top.mod": "458880216f904b51cba283560cc00a8c36ead8b5ca39c770d8aa16bc24006a87",
+        "mod_water_energy_observation66.mod": "fccc2ec31dba5d5fe9cfe8beb0ab39a8dc561be0d5ff7afa0197dccfa31a0e74",
+        "solute_column_context.mod": "b2d009e8b7952bff55430b46dc9147513457207ae614bbb391f9f088e10c961b",
+        "variables.mod": "15e54f6cb0940d555cc5c9e56ee8fff605e00bb26340d9e521fd80d63afa7c7c"
+      },
+      "compiler_identity_on_target_runner": "NOT_YET_EXECUTED_MUST_MATCH_EXACT_PROVIDER_BEFORE_REUSE"
+    },
+    {
+      "host": "windows-latest",
+      "optimization": "O0",
+      "pin": {
+        "data": "d33ecd69c61b61a100ecc9c78915cb98e1232bc1",
+        "path": "integration/nomacro-science72/RAW/SCIENCE72_ORIGINAL_NATIVE_HTTP_AND_FRESH_READ_V1.zip",
+        "sha256": "b9e3d19f6bf19625b688554d5763c9988f9b7efcac340c026dcdf1a5cf6f9ea4",
+        "original72_artifact": 16561365384,
+        "original72_artifact_sha256": "b9fb8298015ee43f8afeb55bb4b109750d6b3df49d99bf8a0555ce519793e4f2",
+        "original72_scientific_actor": "3455cf1cc399eeb05ab0aa000a70c4b9a4212ca0",
+        "original72_host": "windows-latest",
+        "original72_optimization": "O0",
+        "original72_matrix_conclusion": "success",
+        "original_Windows71_SIGSEGV_still_unresolved": true,
+        "original_Ubuntu72_one_ULP_pressure_finding_unchanged": true
+      },
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "flags_without_locations": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow"
+      ],
+      "actual_current_source": "96c18e34745ec88baf7fffff93ddd86a12f43863",
+      "current_affected_compiles": [
+        "src/process/mod_joint_water_energy66.f90",
+        "src/process/mod_material_transport73.f90",
+        "src/process/mod_restricted_soil_temperature.f90",
+        "src/process/mod_soil_temperature_contract.f90",
+        "src/process/mod_surface_gas_energy63.f90",
+        "src/solver/mod_process_hydraulic_view.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "tests/nomacro_science73/original_profile_driver73.f90"
+      ],
+      "actual_objects_read": {
+        "src/solver/mod_soil_water_solver_contract.f90": {
+          "member": "0.o",
+          "sha256": "b234b14312ce74d6be5f5f20deb8c0f5525d58d006daab8910e57b53e2adf4cf",
+          "bytes": 55426
+        },
+        "src/solver/mod_b110_default_mvg_provider.f90": {
+          "member": "1.o",
+          "sha256": "36b658e6c0b41e4f5b83d525d4d16966ffb4ec5c6a8e5032370c20eaf6fc4016",
+          "bytes": 239303
+        },
+        "src/process/mod_bottom_thermal_contact72.f90": {
+          "member": "2.o",
+          "sha256": "11d07c949bcfadd6a2139acf8e29d3a64efe4f20b897e1ef7964357d23c51677",
+          "bytes": 1865
+        },
+        "app/solute_column/link_context.f90": {
+          "member": "3.o",
+          "sha256": "7ef2aa8edc46199d7f8b0d4140894ccbcc109a995667ba19fe18ed8857c43824",
+          "bytes": 31258
+        },
+        "src/process/mod_restricted_surface_evaporation.f90": {
+          "member": "4.o",
+          "sha256": "18e89390b16ac0296483b32c88be262699b3a60f8c3fadb99fd04534754fae60",
+          "bytes": 11469
+        },
+        "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+          "member": "5.o",
+          "sha256": "5a6659b91eb746aebc35532ff31be66b36f96b17826065a0edb499d1fd2f95da",
+          "bytes": 21338
+        },
+        "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+          "member": "6.o",
+          "sha256": "b524ba88ea1c1c95d7edf6ea733b66595ec52a9c6c2f2a040ab693cc5ba23d66",
+          "bytes": 9313
+        },
+        "src/solver/mod_b110_root_sink_provider.f90": {
+          "member": "7.o",
+          "sha256": "cc2ecdd9001be01df2f2e5b20c34a6fdc9f3ffea416bde092164e174ab296134",
+          "bytes": 8864
+        },
+        "src/solver/mod_b110_source_sink_provider.f90": {
+          "member": "8.o",
+          "sha256": "640a29957f757ec62d0d3b738b4a96833db8cf180b67dbf0716bd81accce3f5d",
+          "bytes": 20357
+        },
+        "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+          "member": "9.o",
+          "sha256": "9674b23895b202013a495916550495acde02191a9d8c89b3cb1b7a51322f9cf6",
+          "bytes": 1382
+        },
+        "src/process/mod_phase_energy13.f90": {
+          "member": "10.o",
+          "sha256": "1c998cc25e1d1779a56d901cbffe895632c5dd37ebc1fcfb8d38dca24df9527c",
+          "bytes": 165949
+        },
+        "src/process/mod_pure_water_phase31.f90": {
+          "member": "11.o",
+          "sha256": "946b06de24f120fc11448c3bfe6fe28978a71654df63de2b3c6ed503c6f0981b",
+          "bytes": 34642
+        },
+        "src/process/mod_open_water_phase33.f90": {
+          "member": "12.o",
+          "sha256": "861a9580a90318f1415de1653fed28710b7f8f891ef181cd52b0f7681835ac94",
+          "bytes": 105564
+        },
+        "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+          "member": "13.o",
+          "sha256": "71c901695c639ac3166fc8e524c86e8aa3db2d48d6f4c1c7c2ffe4fd33266c52",
+          "bytes": 11151
+        },
+        "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+          "member": "14.o",
+          "sha256": "973da630cc5f40a9dbccff4d1c97ffb1408c598bec7520cd2a9176f97c77474b",
+          "bytes": 27365
+        },
+        "src/runtime/mod_a23bu_worker_execution_context.f90": {
+          "member": "15.o",
+          "sha256": "6f6a8aee94bc7c1ad4a4cf7bca1d61faa16edda5750a0b5170ca67b0e148a790",
+          "bytes": 52635
+        },
+        "src/solver/mod_reference_linear_solver.f90": {
+          "member": "16.o",
+          "sha256": "8b33476ea06e53665caea3d862d7216b6b361664cc13035319d45602c8819ddf",
+          "bytes": 101437
+        },
+        "src/solver/mod_reference_richards_state_binding.f90": {
+          "member": "17.o",
+          "sha256": "46677a65342a8431245d2e45853258d919256e55d20cc8f89e96b5723ce96318",
+          "bytes": 25841
+        },
+        "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+          "member": "18.o",
+          "sha256": "36e8f708820a7e64622689aa42ccd4c63b3d707b77d255441c1cb38b7c31a441",
+          "bytes": 58533
+        },
+        "src/solver/mod_b110_direct_retention_core.f90": {
+          "member": "19.o",
+          "sha256": "787cc568700427005ac87acd52eb153a69340ef20d8a27221c48a2d6c6a36f46",
+          "bytes": 43158
+        },
+        "src/solver/mod_b110_direct_retention_provider.f90": {
+          "member": "20.o",
+          "sha256": "b4fe2785d16e06a884abe052a8dbcbe8d94616d3af2cb5b8468749578e3f16d9",
+          "bytes": 39237
+        },
+        "src/solver/mod_reference_richards_temporal_indicator.f90": {
+          "member": "21.o",
+          "sha256": "55833ac62fed53498305477b09c5ad7100747ebf408a1f697584417b9dc9e6c9",
+          "bytes": 72054
+        },
+        "src/solver/mod_reference_richards_workspace.f90": {
+          "member": "22.o",
+          "sha256": "965a1ba174609864570204e127bcf462ae510fd8d4220032247c376f2b5d3327",
+          "bytes": 60445
+        },
+        "src/adapter/mod_reference_richards_legacy_binding.f90": {
+          "member": "23.o",
+          "sha256": "89b2781cf67c463a45a7155e1cce82e9fab62078289bc8c11d9ff6aa8471096f",
+          "bytes": 127197
+        },
+        "src/process/mod_surface_water_observation71.f90": {
+          "member": "24.o",
+          "sha256": "e15ecf901c033f11386f40801a69cc4f88c83e6d0acc10148bc63bb97143f69f",
+          "bytes": 1352
+        },
+        "src/process/mod_water_energy_observation66.f90": {
+          "member": "25.o",
+          "sha256": "08c23d379b6d94610743a3cce1fe1b3d27ebefdbcb11894d110c017a8c86d6e7",
+          "bytes": 10225
+        },
+        "src/adapter/mod_reference_water_energy_observer66.f90": {
+          "member": "26.o",
+          "sha256": "d28483a9a4403e8921773dcec86d704af0faef5d2debf2e2f45cca3ea025f236",
+          "bytes": 76964
+        },
+        "src/process/mod_linear_mixture_sensible_storage.f90": {
+          "member": "27.o",
+          "sha256": "51fbc6c4f5b5f65ec11032c1419b442e67ca02d5b9e43b8cb3e49a93bcae1062",
+          "bytes": 6834
+        },
+        "src/process/mod_soil_energy08.f90": {
+          "member": "28.o",
+          "sha256": "9f3a27f76296fe4a00f289065113101cbc01020ad1facb245da1ddf23ebf83d1",
+          "bytes": 123124
+        },
+        "src/process/mod_atmosphere_phase_soil39.f90": {
+          "member": "29.o",
+          "sha256": "26d938ebdb3e99a1ac824a51ea01b6d6de748394ec887cb1492f54c5f35b2f48",
+          "bytes": 65941
+        },
+        "src/process/mod_soil_phase_inventory_binding56.f90": {
+          "member": "30.o",
+          "sha256": "333ada3e19fbda2539cdbe4d4e1eeab362bf75380e6ff62ef2e65b42fdcfd40b",
+          "bytes": 69529
+        },
+        "src/process/mod_closed_soil_freezing57.f90": {
+          "member": "31.o",
+          "sha256": "dcc9f67532baae32d29a4537b3c023eb2c4f7d371e1c70a77e093dd6ea2555bc",
+          "bytes": 145472
+        },
+        "src/process/mod_profile_gas_soil_energy62.f90": {
+          "member": "32.o",
+          "sha256": "90eb7d2eaba2e5477f1b787db714c28c6c5508947d23b7f9d1c4a29c23a56530",
+          "bytes": 573241
+        },
+        "src/process/mod_open_water_ports71.f90": {
+          "member": "33.o",
+          "sha256": "40cb21acc91bdac8078592f29bd93b186445435d9625f2822b178c765a2f15e9",
+          "bytes": 59167
+        },
+        "src/process/mod_surface_port_energy71.f90": {
+          "member": "34.o",
+          "sha256": "73570d579af8e774f81f3f61b3a5671afee164f5a2747d04b2f0e73aafcea2f3",
+          "bytes": 42169
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "member": "37.o",
+          "sha256": "22580143f6593ee53d777768f418bdcf135f55376d50dc68eeaced2aaff3c4e0",
+          "bytes": 348703
+        }
+      },
+      "actual_module_images_read": {
+        "mod_a23bu_worker_execution_context.mod": "9b9ca84bad01dc44c31ed6cb05703e56b491d5f75678fb4e90506daea9da62be",
+        "mod_accepted_trajectory_directional_sensitivity.mod": "4b5f561d33c7e68a2bb6f6d0cdf4a90cd198b42ac8a0782b36af40856ad7484f",
+        "mod_arrays.mod": "01f1087f2217a24eb301a6f82746d246d0303d49eb3b100691098f78eccb3f28",
+        "mod_atmosphere_phase_soil39.mod": "9982b65ace884c405b26a285d544b20f10695d3eac44e3fc07c3ea797eccfabb",
+        "mod_b110_default_mvg_directional_provider.mod": "35165747f03e49cec7f2c8fc98adb991e2ab46fdc799efbdbff971e083bb01d1",
+        "mod_b110_default_mvg_provider.mod": "c79dd27ad2cb39622a1de00bef6ce33948c509a79d80f79a95530b3b85b3ed15",
+        "mod_b110_direct_retention_core.mod": "ea141ab5bf5995b38afe969e9793d2eee1c9a30a9d9d8c98d93805f36a72c490",
+        "mod_b110_direct_retention_provider.mod": "aff16886c883891ef0efa11e5f7fc7c8dce42fc0c158cd16c667ffccd0a5e14c",
+        "mod_b110_dynamic_top_boundary_provider.mod": "4f03c319e548d895b6fcf77c8e1627d8d0c52728478ffca99d0b52f38efeb13a",
+        "mod_b110_dynamic_top_boundary_solver_adapter.mod": "88612640c0df704cfcb7bcb4a2ffbaf58bbe505dc0783434f03152a83a71a376",
+        "mod_b110_root_sink_provider.mod": "389a8d8c9f73eda8b3dd4c17e04808fc74c8790ff56ca5d9b6d71b0d1fa93e39",
+        "mod_b110_source_sink_provider.mod": "e41eea3e902494f6f9cb4ed7d402e164ede32a12e52f715f9db25bcb5dd9589f",
+        "mod_b111_analytical_hydraulic_provider.mod": "8222b0b88b441d26414b7a839df205c4cbc1edf78d55b2acaa46e23eb0d23153",
+        "mod_bottom_thermal_contact72.mod": "7605a441bd4f277e0d75bb0314291a34b1e078a48d84ca5d48f8fdf7660b8170",
+        "mod_closed_soil_freezing57.mod": "a12215bc90837f796ac34773eda1ec55236f011cbd58d94294de500f8f16163f",
+        "mod_drain.mod": "c980e2ccd4620b4c5b96197ef8511ad1588eee8104893fc79c88e0b9edcc9146",
+        "mod_fixed_flux_top_boundary_provider.mod": "36c6a16bb171b88944f3c99643e4c73ad7c93ebd2c551c7016b86d74a0683a38",
+        "mod_frost.mod": "79b6979c38a804cc933ed601276908c6d3d412577abd6a2a403aa6b9a164750f",
+        "mod_grid.mod": "ffdd2729fdc88e6f17dc63d3e1879d126f53c2a9a20535d3d9a0b34c8a40b5aa",
+        "mod_irrigation.mod": "181072af231828d80f99876c176c865c14b2093821e0cbebfdb9d0b8e4c5e508",
+        "mod_linear_mixture_sensible_storage.mod": "cbdb5acc7a8cf8d6a93f5798e9878abb264a6acab9e45a79e0d416dba995e7a5",
+        "mod_macropore.mod": "af7cd7d9143385a99c08b1c0c0255a1debfa07346a78b677aeccabc08d462c15",
+        "mod_meteo.mod": "a7a61fe4f2a8bedca88efe5ea0456814c51b9fb6685d8b1f0802f75acf921eae",
+        "mod_mvg.mod": "d964b6ab3ba945f272d5df3e240b48e4bd5d530fa2f9ff1fd451442cb1ef85d8",
+        "mod_open_water_phase33.mod": "7eb323c74c9f20fb7367f97a9f438b5dcd1f2307afd62dfa7dcc904d22395c9d",
+        "mod_open_water_ports71.mod": "0cfb7fbbd7c932364ec2cce330e492c23c4ba2842fd4ceb8b567353d477ed600",
+        "mod_params.mod": "9c924aab6c976207d96c6cc9dca7046dcc16e17bbbffba2e7753e444b75ce15a",
+        "mod_phase_energy13.mod": "ed9e9f08131d402448f25b47f4256d11abf40e8044ce2c20c3e4cf6fe68f211e",
+        "mod_profile_gas_soil_energy62.mod": "b4e0f189737400f8763e202b5584b4333dea3c2e2c852730e8ca4782d69a124d",
+        "mod_pure_water_phase31.mod": "bd19afafa35063bf5bfe164e3664b1b69220aa24ad2743b91f3b39a3af4d7c51",
+        "mod_reference_linear_solver.mod": "1cc81539bb24962aa2a2773946af86969fa714bba58414071a21ec8472ab828f",
+        "mod_reference_richards_legacy_binding.mod": "1d08262deb9172786abef60672f68dafb51aab7d37e79975abfd5b62ec3cf4cb",
+        "mod_reference_richards_state_binding.mod": "6451408f6b052ab2605cb25a4777bd95de81bd33cfbb2919ec6d7bf8feabb42f",
+        "mod_reference_richards_temporal_indicator.mod": "f562f998bd8f6dc6eb1ca0ebd1f7e7d90230ec4cff1644344ae13cfabda1b0a5",
+        "mod_reference_richards_workspace.mod": "aef6941007fd371562f39404a39805c4456ccf630a84f9675cb4de9dbe8057e0",
+        "mod_reference_water_energy_observer66.mod": "c45d1b19b2296af8e010776836a6f212eb0a61d2a4eb6ba8ae7bfb43b9c2e65f",
+        "mod_restricted_surface_evaporation.mod": "eb5cf9c4b4aeb2167a9ecb97a061292bc97fc3325e4a35093d98f6b328c034bf",
+        "mod_rootextraction.mod": "582ea14464c6840226fc04a97f7d9438415095acc216240aee10bd92bf634460",
+        "mod_snow.mod": "debaf9cfc651b31650e0c41fec4e6cdc28dafd18c7781171ba59f576f77212f8",
+        "mod_soil_energy08.mod": "c2654753ad953219539c20f2cf118456b7dbb382da85e9cf35c9c95a479881a1",
+        "mod_soil_phase_inventory_binding56.mod": "52fc6a73f15f186a5a56c76603dd5142fc9acadec50ddd19b1711ce1da8834ae",
+        "mod_soil_water_accepted_step_direction_contract.mod": "b706991b7822172e55dff075af7184f498e7b67a476d505dff38fa319601e9fc",
+        "mod_soil_water_solver_contract.mod": "50461b819e7e3d1d23a078980f4bac9ae839c7bc5086ced9e3533d88a74d8264",
+        "mod_surface_port_energy71.mod": "01b3d864be26090d1ac67ffe45b24d387c54baa6f14d08b9e74c03f5e6c1188f",
+        "mod_surface_water_observation71.mod": "c7b5bf3f52ee4ce5f4650f8a2749bd0c00e47bf85202055d98142797032fa1b9",
+        "mod_swap_base.mod": "c00cb0e12b2ed06a4d7e658c0244708103a7a1759c8d35c2a9c5d9f73a00240d",
+        "mod_swap_mp.mod": "1981c21ab998286356d8c84af718fc85969bc246442b0c4180af3baaa917d7fc",
+        "mod_top.mod": "2701667dc9d56d4f015f346e04c7f5956e29f3346cad708fcada3ef2721898bf",
+        "mod_water_energy_observation66.mod": "3973feb1e183f9c773b91d5a5a663902ceec375e63b0800be0b62f8ce9bb1bf2",
+        "solute_column_context.mod": "228a2f6234d0fb19f7bed5efa1df90d87278d7b0520f62ead20ba563ebd7ed36",
+        "variables.mod": "d23585522a0846e8489e124a34556b3155331de1d4605b40138ec2cdb0ceffa1"
+      },
+      "compiler_identity_on_target_runner": "NOT_YET_EXECUTED_MUST_MATCH_EXACT_PROVIDER_BEFORE_REUSE"
+    },
+    {
+      "host": "windows-latest",
+      "optimization": "O2",
+      "pin": {
+        "data": "d33ecd69c61b61a100ecc9c78915cb98e1232bc1",
+        "path": "integration/nomacro-science72/RAW/SCIENCE72_ORIGINAL_NATIVE_HTTP_AND_FRESH_READ_V1.zip",
+        "sha256": "b9e3d19f6bf19625b688554d5763c9988f9b7efcac340c026dcdf1a5cf6f9ea4",
+        "original72_artifact": 16559928816,
+        "original72_artifact_sha256": "e8b63888209853cb077a0f1e9982da2f2136ad7a9214561fa0fe1036e8222833",
+        "original72_scientific_actor": "3455cf1cc399eeb05ab0aa000a70c4b9a4212ca0",
+        "original72_host": "windows-latest",
+        "original72_optimization": "O2",
+        "original72_matrix_conclusion": "success",
+        "original_Windows71_SIGSEGV_still_unresolved": true,
+        "original_Ubuntu72_one_ULP_pressure_finding_unchanged": true
+      },
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "flags_without_locations": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow"
+      ],
+      "actual_current_source": "96c18e34745ec88baf7fffff93ddd86a12f43863",
+      "current_affected_compiles": [
+        "src/process/mod_joint_water_energy66.f90",
+        "src/process/mod_material_transport73.f90",
+        "src/process/mod_restricted_soil_temperature.f90",
+        "src/process/mod_soil_temperature_contract.f90",
+        "src/process/mod_surface_gas_energy63.f90",
+        "src/solver/mod_process_hydraulic_view.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "tests/nomacro_science73/original_profile_driver73.f90"
+      ],
+      "actual_objects_read": {
+        "src/solver/mod_soil_water_solver_contract.f90": {
+          "member": "0.o",
+          "sha256": "c8cea04dfe4c041207e39812f2c42a5cfef43a6b157753aa30d2629137f66fb9",
+          "bytes": 25444
+        },
+        "src/solver/mod_b110_default_mvg_provider.f90": {
+          "member": "1.o",
+          "sha256": "edded91a9e0347cb6c01e63fda0658c88b4142e663bfc1d8e2318aa93f8ea173",
+          "bytes": 65440
+        },
+        "src/process/mod_bottom_thermal_contact72.f90": {
+          "member": "2.o",
+          "sha256": "8f8f2ac136436bad6bba4c34159c8d58a83c9fcdc1c58ac28277bf2f2e01d69d",
+          "bytes": 1687
+        },
+        "app/solute_column/link_context.f90": {
+          "member": "3.o",
+          "sha256": "a7039904c6a35e3db6acc65782fc42652fecca0a6c3604f0d7caba10a59e1dc4",
+          "bytes": 18006
+        },
+        "src/process/mod_restricted_surface_evaporation.f90": {
+          "member": "4.o",
+          "sha256": "396e051f8b8bf714683e7510b07de20e5b060be707976e4c0e68794694760586",
+          "bytes": 8831
+        },
+        "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+          "member": "5.o",
+          "sha256": "8fd90c12c81fb91bb6006c48a89888a991c87fde2323cd758ce797ec8b7acffc",
+          "bytes": 13045
+        },
+        "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90": {
+          "member": "6.o",
+          "sha256": "5533ade3dd5d52d3bf1c32ee1c08ec9f5946d3a7247cdc459e3380d2d408954e",
+          "bytes": 6473
+        },
+        "src/solver/mod_b110_root_sink_provider.f90": {
+          "member": "7.o",
+          "sha256": "9266cae99c620f3f320e19c43b3ec89ed2bae8bf956386d5e3eded4be63dd20d",
+          "bytes": 3292
+        },
+        "src/solver/mod_b110_source_sink_provider.f90": {
+          "member": "8.o",
+          "sha256": "0a27f6f753c1b845a9ff4cb9141f9c49ea3167ee792318600221ea0449c98139",
+          "bytes": 5951
+        },
+        "src/solver/mod_fixed_flux_top_boundary_provider.f90": {
+          "member": "9.o",
+          "sha256": "fd746f04dde4943acad694264c824827dbbdd069b087f894b817b36082267415",
+          "bytes": 1342
+        },
+        "src/process/mod_phase_energy13.f90": {
+          "member": "10.o",
+          "sha256": "4a9e9d69f364c1bf6592e52b6cd3739351702330367187890d512751049f050f",
+          "bytes": 69162
+        },
+        "src/process/mod_pure_water_phase31.f90": {
+          "member": "11.o",
+          "sha256": "49300363b900caf6b3f3f02a057b611174d9a0928bc464501db08d78b7c2c3e7",
+          "bytes": 17340
+        },
+        "src/process/mod_open_water_phase33.f90": {
+          "member": "12.o",
+          "sha256": "362ecf6c1f5cb551f7449a3e27ddc35aca1ffea87b4397604a2265709d131987",
+          "bytes": 70759
+        },
+        "src/solver/mod_soil_water_accepted_step_direction_contract.f90": {
+          "member": "13.o",
+          "sha256": "352a5b21fff15e538cd3f7b0f926bebcfbd741fc604b75015017c0cfeda326a6",
+          "bytes": 5775
+        },
+        "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90": {
+          "member": "14.o",
+          "sha256": "7e38f26869e19898c6fba942cd81ec67d9a2826c4e6d61016cfd9250f5c7adfb",
+          "bytes": 17661
+        },
+        "src/runtime/mod_a23bu_worker_execution_context.f90": {
+          "member": "15.o",
+          "sha256": "28329c0a0643f7ef8c5c1ef827d4f7c9cf3ba77361bbc5b734e7b6ad66fbcf5b",
+          "bytes": 27711
+        },
+        "src/solver/mod_reference_linear_solver.f90": {
+          "member": "16.o",
+          "sha256": "8578e2f15fca19a1144e137ba728bc9b45bd9a6ef70c7128a741091bcec036d2",
+          "bytes": 28806
+        },
+        "src/solver/mod_reference_richards_state_binding.f90": {
+          "member": "17.o",
+          "sha256": "e4ea04bd08da1732f3f8f063d730670dba31a4c08e1276acaddc374ea23aa103",
+          "bytes": 12103
+        },
+        "src/solver/mod_b110_default_mvg_directional_provider.f90": {
+          "member": "18.o",
+          "sha256": "db2ecf68f1c257ac07f07a865613656967af3a413184f13f7b89ef693bb0a778",
+          "bytes": 21086
+        },
+        "src/solver/mod_b110_direct_retention_core.f90": {
+          "member": "19.o",
+          "sha256": "1a239e67361bf8ab7458802a4a5672836505ecbf099217dd391410f93ac55682",
+          "bytes": 25324
+        },
+        "src/solver/mod_b110_direct_retention_provider.f90": {
+          "member": "20.o",
+          "sha256": "56dc87258497eb3261c9322179d15a25e77d4e83f4be446e61cad694c5dfd338",
+          "bytes": 14783
+        },
+        "src/solver/mod_reference_richards_temporal_indicator.f90": {
+          "member": "21.o",
+          "sha256": "cf0dc51eed9ab435df407ca2e7fe15d8a01f54f345b25f99afae271582d2fa2d",
+          "bytes": 29462
+        },
+        "src/solver/mod_reference_richards_workspace.f90": {
+          "member": "22.o",
+          "sha256": "82e25492a289e96a81bb0c9254fdfee949f564333c9ea9d6d74e80df6b64460a",
+          "bytes": 34601
+        },
+        "src/adapter/mod_reference_richards_legacy_binding.f90": {
+          "member": "23.o",
+          "sha256": "b01b111e265e8324983e24d01b00214edec351ae82ae02b43a08703c7fd5d698",
+          "bytes": 68497
+        },
+        "src/process/mod_surface_water_observation71.f90": {
+          "member": "24.o",
+          "sha256": "02259b26c8dae8351e7c39035cdae9cf9aeb1eeda9a545446a2360d4c920c3ee",
+          "bytes": 1316
+        },
+        "src/process/mod_water_energy_observation66.f90": {
+          "member": "25.o",
+          "sha256": "2dbd6ed69b04802a543a0de21bfc06376ae12aabc98a8f7e6c9ead746f07ce57",
+          "bytes": 5893
+        },
+        "src/adapter/mod_reference_water_energy_observer66.f90": {
+          "member": "26.o",
+          "sha256": "cf031f751e4d09a1b12aaa0e45c27e1eb38b7f79ec3544e9d49c99a0ff243338",
+          "bytes": 29100
+        },
+        "src/process/mod_linear_mixture_sensible_storage.f90": {
+          "member": "27.o",
+          "sha256": "e575d6c5deddf17b54ff960b8338620444e2bd049f61218a2a081b543f06f635",
+          "bytes": 4900
+        },
+        "src/process/mod_soil_energy08.f90": {
+          "member": "28.o",
+          "sha256": "74c547b221512a60f2a5e8ce5b282f1256a50a26f60bf3201a339c932c0a4d8f",
+          "bytes": 53799
+        },
+        "src/process/mod_atmosphere_phase_soil39.f90": {
+          "member": "29.o",
+          "sha256": "004527b937eae223464080edfeda8c187c37c465bf780d3a731c3606789cd5e4",
+          "bytes": 44639
+        },
+        "src/process/mod_soil_phase_inventory_binding56.f90": {
+          "member": "30.o",
+          "sha256": "2e6ee534093eadfc3e08783e027227265525d1929bf13351c2638be1289ebecc",
+          "bytes": 34559
+        },
+        "src/process/mod_closed_soil_freezing57.f90": {
+          "member": "31.o",
+          "sha256": "9f02aae8251fa1ef51058e3747fb4cc57518981f1ce12b235e835a9bebc0a055",
+          "bytes": 87827
+        },
+        "src/process/mod_profile_gas_soil_energy62.f90": {
+          "member": "32.o",
+          "sha256": "ff2d82fdd4a703f24977f97ce3018f6a8141d8a63f392d34f30e0936c77394e2",
+          "bytes": 287414
+        },
+        "src/process/mod_open_water_ports71.f90": {
+          "member": "33.o",
+          "sha256": "8f66c41f25f17919f806317b868f4edf645736672417980c5fb82ab99c5e4a88",
+          "bytes": 32157
+        },
+        "src/process/mod_surface_port_energy71.f90": {
+          "member": "34.o",
+          "sha256": "9e81fb9f2bf9a49d2838a412f012be865288d207f01c79b5b05512ae389aa401",
+          "bytes": 28326
+        },
+        "src/legacy/b1_10_port/headcalc.f90": {
+          "member": "37.o",
+          "sha256": "1bbd5a637d38c296b53b10f9648a343061e653240d7a378f354dbbaef5df55c9",
+          "bytes": 222730
+        }
+      },
+      "actual_module_images_read": {
+        "mod_accepted_trajectory_directional_sensitivity.mod": "4b5f561d33c7e68a2bb6f6d0cdf4a90cd198b42ac8a0782b36af40856ad7484f",
+        "mod_arrays.mod": "01f1087f2217a24eb301a6f82746d246d0303d49eb3b100691098f78eccb3f28",
+        "mod_a23bu_worker_execution_context.mod": "9b9ca84bad01dc44c31ed6cb05703e56b491d5f75678fb4e90506daea9da62be",
+        "mod_atmosphere_phase_soil39.mod": "9982b65ace884c405b26a285d544b20f10695d3eac44e3fc07c3ea797eccfabb",
+        "mod_b110_default_mvg_directional_provider.mod": "35165747f03e49cec7f2c8fc98adb991e2ab46fdc799efbdbff971e083bb01d1",
+        "mod_b110_default_mvg_provider.mod": "c79dd27ad2cb39622a1de00bef6ce33948c509a79d80f79a95530b3b85b3ed15",
+        "mod_b110_direct_retention_core.mod": "ea141ab5bf5995b38afe969e9793d2eee1c9a30a9d9d8c98d93805f36a72c490",
+        "mod_b110_direct_retention_provider.mod": "aff16886c883891ef0efa11e5f7fc7c8dce42fc0c158cd16c667ffccd0a5e14c",
+        "mod_b110_dynamic_top_boundary_provider.mod": "4f03c319e548d895b6fcf77c8e1627d8d0c52728478ffca99d0b52f38efeb13a",
+        "mod_b110_dynamic_top_boundary_solver_adapter.mod": "88612640c0df704cfcb7bcb4a2ffbaf58bbe505dc0783434f03152a83a71a376",
+        "mod_b110_root_sink_provider.mod": "389a8d8c9f73eda8b3dd4c17e04808fc74c8790ff56ca5d9b6d71b0d1fa93e39",
+        "mod_b110_source_sink_provider.mod": "e41eea3e902494f6f9cb4ed7d402e164ede32a12e52f715f9db25bcb5dd9589f",
+        "mod_b111_analytical_hydraulic_provider.mod": "8222b0b88b441d26414b7a839df205c4cbc1edf78d55b2acaa46e23eb0d23153",
+        "mod_bottom_thermal_contact72.mod": "7605a441bd4f277e0d75bb0314291a34b1e078a48d84ca5d48f8fdf7660b8170",
+        "mod_closed_soil_freezing57.mod": "a12215bc90837f796ac34773eda1ec55236f011cbd58d94294de500f8f16163f",
+        "mod_drain.mod": "c980e2ccd4620b4c5b96197ef8511ad1588eee8104893fc79c88e0b9edcc9146",
+        "mod_fixed_flux_top_boundary_provider.mod": "36c6a16bb171b88944f3c99643e4c73ad7c93ebd2c551c7016b86d74a0683a38",
+        "mod_frost.mod": "79b6979c38a804cc933ed601276908c6d3d412577abd6a2a403aa6b9a164750f",
+        "mod_grid.mod": "ffdd2729fdc88e6f17dc63d3e1879d126f53c2a9a20535d3d9a0b34c8a40b5aa",
+        "mod_irrigation.mod": "181072af231828d80f99876c176c865c14b2093821e0cbebfdb9d0b8e4c5e508",
+        "mod_linear_mixture_sensible_storage.mod": "cbdb5acc7a8cf8d6a93f5798e9878abb264a6acab9e45a79e0d416dba995e7a5",
+        "mod_macropore.mod": "af7cd7d9143385a99c08b1c0c0255a1debfa07346a78b677aeccabc08d462c15",
+        "mod_meteo.mod": "a7a61fe4f2a8bedca88efe5ea0456814c51b9fb6685d8b1f0802f75acf921eae",
+        "mod_mvg.mod": "d964b6ab3ba945f272d5df3e240b48e4bd5d530fa2f9ff1fd451442cb1ef85d8",
+        "mod_open_water_phase33.mod": "7eb323c74c9f20fb7367f97a9f438b5dcd1f2307afd62dfa7dcc904d22395c9d",
+        "mod_open_water_ports71.mod": "0cfb7fbbd7c932364ec2cce330e492c23c4ba2842fd4ceb8b567353d477ed600",
+        "mod_params.mod": "9c924aab6c976207d96c6cc9dca7046dcc16e17bbbffba2e7753e444b75ce15a",
+        "mod_phase_energy13.mod": "ed9e9f08131d402448f25b47f4256d11abf40e8044ce2c20c3e4cf6fe68f211e",
+        "mod_profile_gas_soil_energy62.mod": "b4e0f189737400f8763e202b5584b4333dea3c2e2c852730e8ca4782d69a124d",
+        "mod_pure_water_phase31.mod": "bd19afafa35063bf5bfe164e3664b1b69220aa24ad2743b91f3b39a3af4d7c51",
+        "mod_reference_linear_solver.mod": "1cc81539bb24962aa2a2773946af86969fa714bba58414071a21ec8472ab828f",
+        "mod_reference_richards_legacy_binding.mod": "1d08262deb9172786abef60672f68dafb51aab7d37e79975abfd5b62ec3cf4cb",
+        "mod_reference_richards_state_binding.mod": "6451408f6b052ab2605cb25a4777bd95de81bd33cfbb2919ec6d7bf8feabb42f",
+        "mod_reference_richards_temporal_indicator.mod": "f562f998bd8f6dc6eb1ca0ebd1f7e7d90230ec4cff1644344ae13cfabda1b0a5",
+        "mod_reference_richards_workspace.mod": "aef6941007fd371562f39404a39805c4456ccf630a84f9675cb4de9dbe8057e0",
+        "mod_reference_water_energy_observer66.mod": "c45d1b19b2296af8e010776836a6f212eb0a61d2a4eb6ba8ae7bfb43b9c2e65f",
+        "mod_restricted_surface_evaporation.mod": "eb5cf9c4b4aeb2167a9ecb97a061292bc97fc3325e4a35093d98f6b328c034bf",
+        "mod_rootextraction.mod": "582ea14464c6840226fc04a97f7d9438415095acc216240aee10bd92bf634460",
+        "mod_snow.mod": "debaf9cfc651b31650e0c41fec4e6cdc28dafd18c7781171ba59f576f77212f8",
+        "mod_soil_energy08.mod": "c2654753ad953219539c20f2cf118456b7dbb382da85e9cf35c9c95a479881a1",
+        "mod_soil_phase_inventory_binding56.mod": "52fc6a73f15f186a5a56c76603dd5142fc9acadec50ddd19b1711ce1da8834ae",
+        "mod_soil_water_accepted_step_direction_contract.mod": "b706991b7822172e55dff075af7184f498e7b67a476d505dff38fa319601e9fc",
+        "mod_soil_water_solver_contract.mod": "50461b819e7e3d1d23a078980f4bac9ae839c7bc5086ced9e3533d88a74d8264",
+        "mod_surface_port_energy71.mod": "01b3d864be26090d1ac67ffe45b24d387c54baa6f14d08b9e74c03f5e6c1188f",
+        "mod_surface_water_observation71.mod": "c7b5bf3f52ee4ce5f4650f8a2749bd0c00e47bf85202055d98142797032fa1b9",
+        "mod_swap_base.mod": "c00cb0e12b2ed06a4d7e658c0244708103a7a1759c8d35c2a9c5d9f73a00240d",
+        "mod_swap_mp.mod": "1981c21ab998286356d8c84af718fc85969bc246442b0c4180af3baaa917d7fc",
+        "mod_top.mod": "2701667dc9d56d4f015f346e04c7f5956e29f3346cad708fcada3ef2721898bf",
+        "mod_water_energy_observation66.mod": "3973feb1e183f9c773b91d5a5a663902ceec375e63b0800be0b62f8ce9bb1bf2",
+        "solute_column_context.mod": "228a2f6234d0fb19f7bed5efa1df90d87278d7b0520f62ead20ba563ebd7ed36",
+        "variables.mod": "d23585522a0846e8489e124a34556b3155331de1d4605b40138ec2cdb0ceffa1"
+      },
+      "compiler_identity_on_target_runner": "NOT_YET_EXECUTED_MUST_MATCH_EXACT_PROVIDER_BEFORE_REUSE"
+    }
+  ],
+  "total_exact_objects_read": 144,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "current_native_energy_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

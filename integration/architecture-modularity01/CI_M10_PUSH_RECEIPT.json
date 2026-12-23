@@ -1,0 +1,77 @@
+{
+  "head": "294fa484ca21173b79f259289604343f13840763",
+  "event": "push",
+  "branch": "integration/f-ci-canonical",
+  "runs": [
+    {
+      "id": 49806724389,
+      "name": "F-GC fixed-interface groundwater closeout",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49806724389",
+      "jobs": [
+        {
+          "id": 153452675261,
+          "name": "closeout",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T13:22:32Z",
+          "completed_at": "2026-12-16T13:23:09Z"
+        }
+      ],
+      "original_logs_sha256": "b7ece70e68661125ec334f7af29906421e69f5d682f9ef78bdacd09fc7d71ba0"
+    },
+    {
+      "id": 49806724330,
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49806724330",
+      "jobs": [
+        {
+          "id": 153452675585,
+          "name": "preserve-qualified-wof43a",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T13:22:33Z",
+          "completed_at": "2026-12-16T13:23:09Z"
+        }
+      ],
+      "original_logs_sha256": "17e789f5e05632461d03d4fdd72d730de6ac3da5751f6c3ede9c41656ed3bc7c"
+    },
+    {
+      "id": 49806724286,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49806724286",
+      "jobs": [
+        {
+          "id": 153452675362,
+          "name": "fsi35-permanent-preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T13:22:33Z",
+          "completed_at": "2026-12-16T13:23:29Z"
+        },
+        {
+          "id": 153452679043,
+          "name": "fci58p-postimage-reconciliation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T13:22:30Z",
+          "completed_at": "2026-12-16T13:22:30Z"
+        }
+      ],
+      "original_logs_sha256": "1f04b4bfbb9cd04bb408d19b1073fe5954f8a52ca45344a33fcbda7fdc149536"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI_M10_PUSH_LOGS.zip",
+    "bytes": 559873,
+    "sha256": "7900d4b40bf476ff91c5995ced42e54ee7bb37509d907fa924f2491b37538bb0"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PROSPECTIVE_GROUPED_THERMAL_MEAN7_A_B_C_SELECTION_BEFORE_COMPILER_OR_MODEL",
+  "actual_canonical": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+  "actual_PR": 1854,
+  "working_dependency_sha256": {
+    "app/hybrid_water/mean7_constituents61.py": "0b1e336e42ed3fe84891d47bfe9b284826c9c9c6f3e23e03864746a109b5e222",
+    "app/hybrid_water/mean7_dispatch61.py": "fdb2a8e561a139e8ede9de1a39b80aa71d4a85a10880c23382f69a0f7825a0b4",
+    "app/hybrid_water/heat_receipts.py": "135e1776f458b8280c6c6e07411c4a81f2e7986f972a034f729e1f1a8cf9238d",
+    "tests/nomacro_drainage/ci_checkout_scope07_hupsel_impact.py": "f90ec31b16cdf72ec1d8f493bd1560e2e844954a7435676d9bf02f6cca512b8a"
+  },
+  "functional_batch": "Original explicit mean7 ordinary7/log81 with original analytical/numerical temperature in bare water, conservative CDE, Freundlich CDE and AGE; nonmacro no crop/tillage/snow/frost, original active drainage and SWBOTB6",
+  "actual_delta": {
+    "equations": "Original temperature and original temperature/moisture-dependent decomposition become reachable with the existing explicit mean7 water and constituent owners; no replacement physical equation",
+    "parameters": "Retain labelled mean7 ordinary7/log81 tables, original weather/soil and original analytical/numerical thermal parameters. In reactive CDE cases explicitly set GAMPAR=0.05 per degree C (original accepted range0..0.5), alongside prior labelled DECPOT0.001/0.0005 per day; software fixture only, no historical calibration invented. Conservative and AGE switches retain their original meanings.",
+    "state": "Existing water, soil temperature, CML/CMSY or Agemsy owners; no duplicate physical inventory",
+    "flux": "Original water transport and original dissolved/dispersive/adsorption and decay units/signs; verify actual active decomposition rather than SWDC flag alone",
+    "caches": "Current mean7 immutable parameter matrix and constituent law witness; AGE numerical carries; temperature caches and original output persistent state",
+    "timing": "Original substep thermal update and reaction event order, absolute clock and accepted day support",
+    "numeric": "Existing strict water/CDE limits, scaled AGE moment law, original thermal owner policy; outer rejection and full native cold continuation"
+  },
+  "A": [
+    {
+      "selection": "INHERIT_ONLY_IF_EXACT_PROOF",
+      "dependency": "Unchanged original mean7 interpolation and reader domain and actual provider procedure/source/object/flags, original numeric-A input query matrix, old exact evidence member hashes"
+    },
+    {
+      "selection": "TARGETED_NEW_ORIGINAL_OBJECT",
+      "dependency": "Original actual solute_CDE temperature/moisture decomposition: ftemp=exp(gampar*(min(tsoil,35)-20)) if SWHEA>0 else0, ftheta=min(1,(theta/rtheta)**bexp); reconstruct original ctrans and integrated loss independently. Include nonzero GAMPAR, cap35 branch and noheat distinction. Bind unchanged physical module evidence to exact original source/object/input/domain/policy/member hashes; no full heat-energy/PDE equivalence claim."
+    }
+  ],
+  "B": [
+    {
+      "selection": "NEW_SOURCE_ONLY",
+      "dependency": "Complete generated source/native provider/input/numerical policy closure to actual admitted61 and original temperature owners, full source inverses; preserve original old identities"
+    },
+    {
+      "selection": "NEW_INTERFACE",
+      "dependency": "One state owner, temperature-to-decay forcing, cache validity, flux transfer and event ordering; positive decay must be measured, coherent native temperature/constituent/cache and clock tampering refused before accepted mutation"
+    },
+    {
+      "selection": "NEW_RESTART_AND_REJECTION",
+      "dependency": "Exact full native plus original output cold day2-to4 across actual changing temperature; public endpoint and rejected trial accepted state unchanged, original owning acceptance limits"
+    }
+  ],
+  "C": {
+    "selection": "REPRESENTATIVE_NEW_INTEGRATED_ONLY",
+    "candidate_matrix": "Two original temperature routes x four transported modes (bare water, conservative CDE, Freundlich/active-decay CDE, AGE) x two mean7 table encodings; Windows/Ubuntu O0/O2 where selected dependencies differ, minimal activity-demonstrating windows. At most16 four-day contexts per host if all selected; do not extend silently after refusal. No old noheat or full Hupsel replay.",
+    "prerequisite": "Final source/input/context selection committed before any compiler/model; revise explicitly on demonstrated failures rather than silently extending domain"
+  },
+  "CI_dependency_selection_prerequisite": "Check actual next delta against the existing Hupsel workflow paths before pushing. If daily_host/hybrid_water budget/check_hupsel tools/tests/Hupsel/workflow/impact selector are unchanged, that old long workflow is not selected by its existing trigger; retain its actual NOT_SELECTED role, with no new Hupsel qualification claim. Prefer this small dependency-preserving implementation. If any of those surfaces must change, first close an exact source-only baseline dependency proof or explicitly select justified tests; do not blanket skip or modify the conservative selector merely for green CI.",
+  "source_mutations": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "canonical_admission": false,
+  "goal_remains_active": true,
+  "draft_revision": "V4 original source confirms noheat factor0 and original Hupsel GAMPAR0; use an explicitly labelled positive sensitivity fixture for genuine thermal-decay interaction, never claim it historical calibration.",
+  "implementation_hypothesis": "Original thermal donor/native adapters already exist. Reachability is currently blocked by SWHEA0 in the two mean7 descriptors. Prospectively open only the explicit original analytical/numerical thermal domain through a small shared helper, and retain every unrelated guard; only add code shown necessary by targeted B/C. Keep original noheat source/generated/native semantics exact.",
+  "actual_parent_canonical": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+  "actual_parent_admission": "75bab1079ac192956046d0dbc83c577f60726cec",
+  "actual_parent_admission_receipt_sha256": "e77258591c8147bd74c58784c9056f1aa47116cc17b98617805c67fb5d95370b"
+}

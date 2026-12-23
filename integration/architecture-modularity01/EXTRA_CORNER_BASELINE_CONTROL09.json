@@ -1,0 +1,69 @@
+{
+  "actual_controls": {
+    "O0": {
+      "old_canonical": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+      "old_headcalc_sha256": "8ad493ac9883cb5549811d54862329f59b946e99e3d726bcbbb5b76f7ce82764",
+      "commands": [
+        [
+          "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+          "-O0",
+          "-std=f2008",
+          "-ffree-line-length-none",
+          "-ffp-contract=off",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow",
+          "-fopenmp",
+          "-IC:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O0",
+          "-JC:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O0\\old_headcalc_corner_control",
+          "-c",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O0\\old_headcalc_corner_control\\headcalc.f90",
+          "-o",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O0\\old_headcalc_corner_control\\headcalc.o"
+        ],
+        [
+          "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+          "@C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O0\\old_headcalc_corner_control\\link.rsp"
+        ]
+      ],
+      "current_returncode": 1,
+      "old_returncode": 1,
+      "same_failure": "exact day43 corner did not converge",
+      "result": "PREEXISTING_EXTRA_CORNER_FAILURE_REPRODUCED; no PASS claim"
+    },
+    "O2": {
+      "old_canonical": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+      "old_headcalc_sha256": "8ad493ac9883cb5549811d54862329f59b946e99e3d726bcbbb5b76f7ce82764",
+      "commands": [
+        [
+          "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+          "-O2",
+          "-std=f2008",
+          "-ffree-line-length-none",
+          "-ffp-contract=off",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow",
+          "-fopenmp",
+          "-IC:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O2",
+          "-JC:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O2\\old_headcalc_corner_control",
+          "-c",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O2\\old_headcalc_corner_control\\headcalc.f90",
+          "-o",
+          "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O2\\old_headcalc_corner_control\\headcalc.o"
+        ],
+        [
+          "C:\\msys64\\ucrt64\\bin\\gfortran.EXE",
+          "@C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod09-core-O2\\old_headcalc_corner_control\\link.rsp"
+        ]
+      ],
+      "current_returncode": 1,
+      "old_returncode": 1,
+      "same_failure": "exact day43 corner did not converge",
+      "result": "PREEXISTING_EXTRA_CORNER_FAILURE_REPRODUCED; no PASS claim"
+    }
+  },
+  "qualification_scope": "Existing optional extra day43/20-iteration stress is not the selected original113-cell35-day profile with30 iterations. No tolerance or iteration limit was changed to hide this failure. All raw failures retained.",
+  "new_regression_claim": false,
+  "broad_free_drainage_all_states_claim": false
+}

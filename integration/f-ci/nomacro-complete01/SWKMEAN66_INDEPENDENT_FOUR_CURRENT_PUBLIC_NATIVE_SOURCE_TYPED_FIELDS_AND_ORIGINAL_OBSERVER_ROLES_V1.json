@@ -1,0 +1,126 @@
+{
+  "status": "INDEPENDENT_FOUR_CURRENT66_PUBLIC_AND_COHERENT_NATIVE_INTERFACE_BYTES_SOURCE_FIELDS_AND_ORIGINAL_ROLES_PASS",
+  "actual_independent_observer_source": "6f2fc8cdd28778c858f30146734632e531b07402",
+  "actual_independent_reader_sha256": "1e4a8ebb1e95f17e276bce68ffb2be5903ff7e96f534be84c2c4d664dfb4f9c5",
+  "counts": {
+    "public_endpoints": 32,
+    "public_one_day_trials": 16,
+    "footer_compiled_refusals": 87,
+    "footer_public_early_refusals": 87,
+    "crop_nonfinite_refusals": 4,
+    "hydraulic_refusals": 10,
+    "numeric_temperature_refusals": 2,
+    "analytic_derived_cache_controls": 2,
+    "genuine_native_initializations": 18
+  },
+  "contexts": [
+    {
+      "name": "reactive-cde-log81-groundwater1-numerical-wofost",
+      "actual_model_producer": "5e07d85ce6582fe9a5b3fac3f06a5083f55192cc",
+      "actual_BUILD_sha256": "5b508349754a5be08d1d9080e271b5d389b39de3cac463c63e0be48eb4363a30",
+      "observations": {
+        "public": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v1\\0-public\\RESULT.json",
+          "sha256": "7747015849434fbf09564ccfae526074ec6fa032692d2af4f3fff37f03618ee4",
+          "actual_observer": "3ce11df13d578fbaa3f4a7cc296837e7ba6e5a9e",
+          "complete_native_endpoint_rechecked": true
+        },
+        "temperature": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v1\\0-temperature\\RESULT.json",
+          "sha256": "3804a3f0304705ebddb5b834499f54fa3b1b55c977ca5f9759f71b128cb5ddfd"
+        },
+        "footer": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v1\\0-footer\\RESULT.json",
+          "sha256": "1c746e3e564505b5f3951deee6a8bfb1d678bc87e70f93ab1b6174a48c01d672"
+        },
+        "crop": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\0-crop\\RESULT.json",
+          "sha256": "517ba350432f3cad1e23aaeb9a340010d17050785e2f888bd296ffb9a13c7d8c",
+          "source_typed_actual_state_payload_proved": true
+        },
+        "hydraulic": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\0-hydraulic\\RESULT.json",
+          "sha256": "5f056a532d14bdc8b5e93a69cd8c7efc2936bb2670e27680a92765d03ae11cd9"
+        }
+      }
+    },
+    {
+      "name": "age-ordinary-groundwater1-analytical-simple",
+      "actual_model_producer": "5e07d85ce6582fe9a5b3fac3f06a5083f55192cc",
+      "actual_BUILD_sha256": "b2707b56a16832a49af21941d6560b76a97f2da301124c8d8d00a25a6c037cb0",
+      "observations": {
+        "public": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\1-public\\RESULT.json",
+          "sha256": "8a1bbbcee6c14e2639fd84046184d0b5d77af8248ce113ac7fe8091501e7756f",
+          "actual_observer": "6f2fc8cdd28778c858f30146734632e531b07402",
+          "complete_native_endpoint_rechecked": true
+        },
+        "temperature": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\1-temperature\\RESULT.json",
+          "sha256": "5b0382e989ba6535d74760432fec836c0971eab8a11438f85c027c8375cb7a1d"
+        },
+        "footer": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\1-footer\\RESULT.json",
+          "sha256": "a5106070747d2780158d0896e139b9160fbd7eeb102d91bff49d3676cddbc28d"
+        },
+        "hydraulic": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\1-hydraulic\\RESULT.json",
+          "sha256": "bf8a1bb61b12253cebaed7c195bdc6742ef4dc0cdbf8ca5f1e12ca30031b81eb"
+        }
+      }
+    },
+    {
+      "name": "water-log81-undrained6-analytical-simple",
+      "actual_model_producer": "256ce678bd8043b1e0292151eb787b39307e21d9",
+      "actual_BUILD_sha256": "b46587a212776b6e082f6d576cfab537d00f4ace3be78f6b5e5c73e732df30ba",
+      "observations": {
+        "public": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\2-public\\RESULT.json",
+          "sha256": "2a5208689b75b805b147ba10dad54feaa6f3d09ed1f7f2fa8b7d150fe704431c",
+          "actual_observer": "6f2fc8cdd28778c858f30146734632e531b07402",
+          "complete_native_endpoint_rechecked": true
+        },
+        "temperature": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\2-temperature\\RESULT.json",
+          "sha256": "0879ea0c5bc5190379805efcba6dca9183d5fb6adfda9bc4260e5771a3842a80"
+        },
+        "footer": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\2-footer\\RESULT.json",
+          "sha256": "b779b4cbc4cd7e34901eef742c788426c3456b848ff3db367577202bd45042d4"
+        }
+      }
+    },
+    {
+      "name": "reactive-cde-ordinary-undrained6-numerical-wofost",
+      "actual_model_producer": "256ce678bd8043b1e0292151eb787b39307e21d9",
+      "actual_BUILD_sha256": "b3053c78b4e74edd7a1544afcf760581611384c602ec54be0bd99484e2e2f7bb",
+      "observations": {
+        "public": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\3-public\\RESULT.json",
+          "sha256": "c3745c7d73b504a0bcb3b541ec7526dad8a54cb84d331a5953906ddd1ecca92f",
+          "actual_observer": "6f2fc8cdd28778c858f30146734632e531b07402",
+          "complete_native_endpoint_rechecked": true
+        },
+        "temperature": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\3-temperature\\RESULT.json",
+          "sha256": "f00b0fdd8122d213be288914758574c1c987d2d5056246242c655447b91890c4"
+        },
+        "crop": {
+          "original_result": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean66-four-current-public-native-controls-v2\\3-crop\\RESULT.json",
+          "sha256": "b5f8f0686047935769bdeec3b72a6f651d39e506792ba25424ff72c051297b5c",
+          "source_typed_actual_state_payload_proved": true
+        }
+      }
+    }
+  ],
+  "original_first_crop_control_value_alias_observer_failure_preserved": true,
+  "unchanged_original_public_temperature_footer_controls_inherited_without_replay": [
+    "0-public",
+    "0-temperature",
+    "0-footer"
+  ],
+  "original_SOURCE_BUILD_or_observer_identity_rewritten": false,
+  "model_or_compiler_executions_this_independent_read": 0,
+  "whole_qualified_primary_periods_reexecuted": 0,
+  "canonical_admission": false
+}

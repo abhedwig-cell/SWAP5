@@ -1,0 +1,33 @@
+"""Bounded original clock/month composition; requires its own qualification."""
+import re
+
+
+def descriptor(selectors,boundary,text):
+ if selectors.get('SWSOPHY')!=-1 or selectors.get('SWSOLU') not in (1,2):return None
+ def integer(key,default=None):
+  rows=re.findall(r'(?mi)^\s*'+key+r'\s*=\s*([^!\r\n]+)',text)
+  if not rows and default is not None:return default
+  if len(rows)!=1 or re.fullmatch(r'[+-]?\d+\s*',rows[0]) is None:raise ValueError('Missing/ambiguous external calendar59 '+key)
+  return int(rows[0])
+ month=integer('SWMONTH');npd=integer('NPRINTDAY')
+ flags=re.findall(r'(?mi)^\s*FLPRINTDT\s*=\s*([^!\r\n]+)',text)
+ if len(flags)>1:raise ValueError('Ambiguous external calendar59 FLPRINTDT')
+ token=flags[0].strip().upper() if flags else '.FALSE.'
+ if token not in ('.FALSE.','FALSE','.F.','F','.TRUE.','TRUE','.T.','T'):raise ValueError('Invalid external calendar59 FLPRINTDT')
+ perstep=token in ('.TRUE.','TRUE','.T.','T')
+ if month!=1 or not (perstep or npd>1) or not 1<=npd<=1440:raise ValueError('Calendar59 requires actual original monthly clock selection')
+ required=dict(SWMACRO=0,SWTILL=0,SWHYST=0,SWSNOW=0,SWFROST=0,SWDRA=1,SWBR=0,SWMETDETAIL=0,SWCFBS=0,SWHEA=1,SWCALT=2)
+ for key,value in required.items():
+  if selectors.get(key,0 if key=='SWTILL' else None)!=value:raise ValueError('Unqualified external calendar59 '+key)
+ bottom=boundary.get('SWBOTB');kind=selectors['SWSOLU']
+ if bottom not in (1,6):raise ValueError('External calendar59 requires bottom1/6')
+ if kind==2 and selectors.get('SWKIMPL')!=0:
+  from implicit_conductivity_admission import AGE_REFUSAL
+  raise ValueError(AGE_REFUSAL)
+ if kind==1:
+  for key in ('SWSP','SWDC'):
+   if selectors.get(key) not in (0,1):raise ValueError('Unqualified external calendar59 CDE '+key)
+ fmt=integer('SWCSV',0);precision=integer('NUM_DECIMALS',5) if fmt else None
+ if fmt not in (0,1,2,3) or precision is not None and not 5<=precision<=12:raise ValueError('Unqualified external calendar59 output representation')
+ identity=('G' if bottom==1 else 'C')+('A' if kind==2 else 'C')+'C'
+ return dict(kind='age' if kind==2 else 'groundwater_cde' if bottom==1 else 'closed_cde',input_domain=5902 if kind==2 else 5904,native_codec='S5'+identity+'059',input_tag='S5CFXA59' if kind==2 else 'S5CFXC59',physical_state_owner='existing-original-AGE' if kind==2 else 'existing-original-CDE',calendar_state_owner='existing-original-AGE-calendar' if kind==2 else 'existing-original-CDE-clock',clock=True,perstep=perstep,month=1,dates=0,nprintday=npd,requested_period=0,new_physical_store=False,physical_equations_changed=False,calendar59=True)

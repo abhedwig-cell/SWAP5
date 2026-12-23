@@ -1,0 +1,25 @@
+{
+  "status": "SELECTED_BEFORE_FIRST_COMPILATION",
+  "physical_contract": "integration/nomacro-science57/PROSPECTIVE_PHYSICAL_PHASE_PRODUCER_V1.json",
+  "reason": "Actual physical soil liquid/ice producer and opaque thermal transaction are new; exercise depressed threshold, nonlinear latent inventory, fixed-origin cumulative heat, same-origin refusals, own native cold suffix. Existing E13/E56 arithmetic reused unchanged; no original water/field period.",
+  "hosts": [
+    "local Windows GNU16.2"
+  ],
+  "optimization": [
+    "O0",
+    "O2"
+  ],
+  "mass_limit_kg_m2": "1e-12",
+  "energy_limit_J_m2": "1e-5",
+  "temperature_independent_root_limit_C": "1e-10",
+  "phase_mass_independent_constitutive_limit_kg_m2": "1e-12",
+  "factory_refusals_per_process": 11,
+  "native_import_refusals_per_process": 12,
+  "trial_refusals_at_interval3_per_process": 9,
+  "positive_closed_steps_hot": 5,
+  "positive_closed_steps_cold": 3,
+  "original_model_periods_selected": 0,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "thermometric_zero": "Pure-water melting parameter is exactly the declared binary64 273.15K at0C. Other Kelvin/Celsius offsets refuse; no apparent freezing-point shift from a changed reference is accepted."
+}

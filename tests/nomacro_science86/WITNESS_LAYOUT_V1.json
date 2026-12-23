@@ -1,0 +1,219 @@
+{
+  "schema": "SCIENCE86_DIAGNOSTIC_WITNESS_LAYOUT_V1",
+  "byte_order": "little",
+  "integer_word_bits": 64,
+  "not_a_restart_or_continuation_envelope": true,
+  "header_words": [
+    "magic",
+    "version",
+    "nodes",
+    "payload_words"
+  ],
+  "witness_magic": "5335525753303836",
+  "base_magic": "5335525142303836",
+  "failure_magic": "5335524642303836",
+  "witness_integer_flags": [
+    "solve_status",
+    "retry_advised",
+    "packet_ready",
+    "gross_surface_available",
+    "surface_result_status"
+  ],
+  "witness_binary64_fields": [
+    {
+      "name": "candidate_head",
+      "count": 2
+    },
+    {
+      "name": "candidate_theta",
+      "count": 2
+    },
+    {
+      "name": "candidate_pond",
+      "count": 1
+    },
+    {
+      "name": "candidate_groundwater",
+      "count": 1
+    },
+    {
+      "name": "top_flux",
+      "count": 1
+    },
+    {
+      "name": "bottom_flux",
+      "count": 1
+    },
+    {
+      "name": "integrated_balance_cm",
+      "count": 1
+    },
+    {
+      "name": "native_balance_rate_cm_day",
+      "count": 1
+    },
+    {
+      "name": "native_residual",
+      "count": 2
+    },
+    {
+      "name": "binding_head",
+      "count": 2
+    },
+    {
+      "name": "binding_theta",
+      "count": 2
+    },
+    {
+      "name": "actual_kmean",
+      "count": 3
+    },
+    {
+      "name": "native_head_gradient",
+      "count": 1
+    },
+    {
+      "name": "native_root_rate",
+      "count": 2
+    },
+    {
+      "name": "native_ordinary_source",
+      "count": 2
+    },
+    {
+      "name": "native_ordinary_sink",
+      "count": 2
+    },
+    {
+      "name": "root_mass",
+      "count": 2
+    },
+    {
+      "name": "gross_source",
+      "count": 2
+    },
+    {
+      "name": "total_sink",
+      "count": 2
+    },
+    {
+      "name": "face_mass",
+      "count": 3
+    },
+    {
+      "name": "theta_start",
+      "count": 2
+    },
+    {
+      "name": "theta_end",
+      "count": 2
+    },
+    {
+      "name": "head_start",
+      "count": 2
+    },
+    {
+      "name": "head_end",
+      "count": 2
+    },
+    {
+      "name": "dz",
+      "count": 2
+    },
+    {
+      "name": "dt",
+      "count": 1
+    }
+  ],
+  "witness_binary128_fields": [
+    {
+      "name": "local_mass",
+      "count": 2
+    },
+    {
+      "name": "native_local_mass",
+      "count": 2
+    }
+  ],
+  "expected_witness_words": 63,
+  "expected_failure_words": 14,
+  "failure_integer_fields": [
+    "solve_status",
+    "retry_advised",
+    "headcalc_calls",
+    "nonlinear_iterations",
+    "observer_status",
+    "packet_ready",
+    "gross_surface_available",
+    "surface_result_status"
+  ],
+  "failure_binary64_fields": [
+    {
+      "name": "actual_failed_B_root_rates",
+      "count": 2
+    }
+  ],
+  "base_binary64_fields": [
+    {
+      "name": "head",
+      "count": 2
+    },
+    {
+      "name": "theta",
+      "count": 2
+    },
+    {
+      "name": "pond",
+      "count": 1
+    },
+    {
+      "name": "groundwater",
+      "count": 1
+    },
+    {
+      "name": "root_A",
+      "count": 2
+    },
+    {
+      "name": "root_B",
+      "count": 2
+    },
+    {
+      "name": "ice",
+      "count": 2
+    },
+    {
+      "name": "z",
+      "count": 2
+    },
+    {
+      "name": "dz",
+      "count": 2
+    },
+    {
+      "name": "node_distance",
+      "count": 2
+    },
+    {
+      "name": "cofgen",
+      "count": 84
+    },
+    {
+      "name": "dt",
+      "count": 1
+    },
+    {
+      "name": "omega",
+      "count": 1
+    },
+    {
+      "name": "top_flux",
+      "count": 1
+    },
+    {
+      "name": "bottom_flux",
+      "count": 1
+    }
+  ],
+  "expected_base_words": 110
+}

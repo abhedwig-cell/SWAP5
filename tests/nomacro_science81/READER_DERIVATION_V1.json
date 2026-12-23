@@ -1,0 +1,89 @@
+{
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "original_path": "tests/nomacro_science71/read_water.py",
+  "new_path": "tests/nomacro_science81/read_interface81.py",
+  "original_sha256": "33b66dc7d281640c6d66c1a68ea43386cb609e4d1cc9037fa7c1e10ab491f921",
+  "new_sha256": "cf5bd5ed0ba721018ccab0a67c1144eda2787bc952db05723385ab4cd4a243be",
+  "replacements": [
+    {
+      "old": "from pathlib import Path",
+      "new": "from pathlib import Path\nfrom tests.nomacro_science71.git_bytes import RetainedArchive,blobs",
+      "count": 1
+    },
+    {
+      "old": "assert b['status']=='ACTUAL_DYNAMIC_REFERENCE_SURFACE_WATER_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "new": "assert b['status']=='INTERFACE81_ACTUAL_FROZEN_AND_WARM_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "count": 1
+    },
+    {
+      "old": "assert b['actual_model_processes']==2 and b['actual_links']==1 and all(e['returncode']==0 for e in b['events'])",
+      "new": "assert b['actual_compiles']==3 and b['actual_model_processes']==4 and b['actual_links']==2 and all(e['returncode']==0 for e in b['events'])",
+      "count": 1
+    },
+    {
+      "old": "for path,pin in b['model_source_sha256'].items():",
+      "new": "for path,pin in {**b['source_sha256'],**b['fixture_sha256']}.items():",
+      "count": 1
+    },
+    {
+      "old": "    lines=None",
+      "new": "    for event in b['events']:\n        for stream in ['stdout','stderr']:\n            assert H((directory/(event['kind']+'.'+stream)).read_bytes())==event[stream+'_sha256']\n        assert not (directory/(event['kind']+'.stderr')).read_bytes()\n    ar=RetainedArchive(b['retained_provider'])\n    for row in b['reused_objects'].values():assert H(ar.read(row['member']))==row['sha256']\n    for row in b['original_modules'].values():assert H(ar.read(row['member']))==row['sha256']\n    for kind,pin in b['executable_sha256'].items():assert H((directory/(kind+'81.exe')).read_bytes())==pin\n    warm_pin=json.loads(subprocess.check_output(['git','show',actual+':integration/nomacro-science71/LOCAL_WATER_CUSTODY.json'],cwd=ROOT))\n    warm=RetainedArchive(warm_pin);suffix='v3' if b['optimization']=='O0' else 'v1'\n    warm_prefix='science71-native-water-observer-'+b['optimization']+'-'+suffix+'/compiled/'\n    for n in [2,4]:assert (directory/('warm_N'+str(n)+'.stdout')).read_bytes()==warm.read(warm_prefix+'model_N'+str(n)+'.stdout')\n    lines=None",
+      "count": 1
+    },
+    {
+      "old": "(directory/('model_N'+str(n)+'.stdout'))",
+      "new": "(directory/('frozen_N'+str(n)+'.stdout'))",
+      "count": 1
+    },
+    {
+      "old": "SCIENCE71_ACTUAL_DYNAMIC_REFERENCE_SURFACE_WATER_V1",
+      "new": "SCIENCE81_ACTUAL_FROZEN_DYNAMIC_REFERENCE_SURFACE_WATER_V1",
+      "count": 1
+    },
+    {
+      "old": "            assert next(lines).split()==['OBSERVE','0','T','T']",
+      "new": "            assert next(lines).split()==['OLD_GUARD_REFUSALS','6601','6601']\n            assert next(lines).split()==['OBSERVE','0','T','T']",
+      "count": 1
+    },
+    {
+      "old": "            coeff=row('HYDRAULIC',7);dz=row('DZ',n);distance=row('DISTANCE',n)",
+      "new": "            ice=row('ICE',n);omega,top_k=row('OMEGA_TOPK',2)\n            assert ice==[F(.01) if j%2==0 else F(.02) for j in range(n)] and omega==2 and top_k>0\n            coeff=row('HYDRAULIC',7);dz=row('DZ',n);distance=row('DISTANCE',n)",
+      "count": 1
+    },
+    {
+      "old": "reports=[];calls=0;negative=0",
+      "new": "reports=[];calls=0;negative=0;K_relative_diagnostic=[]",
+      "count": 1
+    },
+    {
+      "old": "                        expected_theta=m(coeff[0])+(m(coeff[1])-m(coeff[0]))/(1+abs(m(heads[j])*m(coeff[3]))**m(coeff[5]))**m(coeff[6])",
+      "new": "                        expected_theta=m(ice[j])+m(coeff[0])+(m(coeff[1])-m(coeff[0]))/(1+abs(m(heads[j])*m(coeff[3]))**m(coeff[5]))**m(coeff[6])",
+      "count": 1
+    },
+    {
+      "old": "            for j,code in enumerate([6601,6601,6601,6602,6602,6602,6603,6603],1):",
+      "new": "                # Separate high precision diagnostic of the selected fixed-K law.\n                # Actual acceptance is exact equality with the typed75 provider,\n                # not an independently relaxed conductivity tolerance.\n                se=(1+abs(m(h0[0])*m(coeff[3]))**m(coeff[5]))**(-m(coeff[6]))\n                liquid_k=m(coeff[2])*se**m(coeff[4])*(1-(1-se**(1/m(coeff[6])))**m(coeff[6]))**2\n                beta=mp.power(10,-m(omega)*m(ice[0])/(m(coeff[1])-m(coeff[0])))\n                assert 0<top_k<F(str(liquid_k)) and 0<beta<1\n                K_relative_diagnostic.append(float(abs(m(top_k)-liquid_k*beta)/(liquid_k*beta)))\n            for j,code in enumerate([6601,6601,6601,6602,6602,6602,6603,6602,6601,6601,6601,6602],1):",
+      "count": 1
+    },
+    {
+      "old": "['COMPLETE','6','48']",
+      "new": "['COMPLETE','6','72']",
+      "count": 1
+    },
+    {
+      "old": "status='ACTUAL_DYNAMIC_REFERENCE_LOCAL_SOIL_POOL_AND_EXTERIOR_WATER_INDEPENDENTLY_READ'",
+      "new": "status='ACTUAL_FROZEN_DYNAMIC_REFERENCE_LOCAL_SOIL_POOL_AND_EXTERIOR_WATER_INDEPENDENTLY_READ'",
+      "count": 1
+    },
+    {
+      "old": "actual_model_processes=2,rows=reports",
+      "new": "actual_model_processes=4,actual_compiles=3,actual_links=2,optimization=b['optimization'],rows=reports",
+      "count": 1
+    },
+    {
+      "old": "local_native_surface_water_observer_qualified=True",
+      "new": "local_frozen_native_surface_water_observer_qualified=True,warm71_original_outputs_exact=True,warm71_original_custody=warm_pin,closed_old71_and75_guard_refusals=24,conductivity_law_max_relative_diagnostic=max(K_relative_diagnostic),conductivity_acceptance_exact_actual75_provider=True",
+      "count": 1
+    }
+  ]
+}

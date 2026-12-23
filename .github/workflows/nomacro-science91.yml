@@ -1,0 +1,52 @@
+name: NOMACRO SCIENCE91 original thermal checkpoint domain
+on:
+  push:
+    branches: [codex/nomacro-science91-thermal-domain]
+    paths: [tests/nomacro_science91/SELECT_NATIVE91.json]
+permissions:
+  contents: read
+concurrency:
+  group: science91-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  neutral-checkpoint-domain:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science91.yml
+            /app/hybrid_water/original_output_thermal_domain.f90
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science91/
+            /integration/nomacro-science91/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact baseline and retained source declarations only
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin e5919a774119dd69ed7ac1f78cfecb78cc01d468 036c8edbc5811d60e6c048d7bf01a1b591497c25 6314f863d47e86a7b3611957b2194bfb07e7ffca
+      - name: Fresh six-unit checkpoint builds and eight neutral calls
+        run: python -B -m tests.nomacro_science91.native_gate91 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science91"
+      - name: Independently read refusals and complete supported payloads
+        run: python -B -m tests.nomacro_science91.read_gate91 --input "${{ runner.temp }}/science91" --output "${{ runner.temp }}/science91/PRODUCER_INDEPENDENT_GATE_READ91.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE91-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science91
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

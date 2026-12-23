@@ -1,0 +1,62 @@
+{
+  "metadata_binding": {
+    "PRIVATE_PROCESS10_RAW.json": {
+      "git_blob": "df2f357aedc0dfdd13313517d4c085b6b2abceac",
+      "git_blob_sha256": "d19a2773a8cda7072b8079756ab4a490f47cd5579ab1e506ee0e75ec79f12fcf",
+      "observed_checkout_sha256": "2bd8f75a604e8a6f3c00aaa283536f9ff46c79681da0493e357b35159ea63a0a",
+      "reconstruction_from_git": "LF to CRLF",
+      "bytes": 971474
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW.json": {
+      "git_blob": "d0c47a5841d0d01f6c834248710a6b1a137e0e3f",
+      "git_blob_sha256": "959ff57e2ea183cd7964ee17ab120551cd00eeefc95883e7c50eb44da4c16a33",
+      "observed_checkout_sha256": "cd1325a25dcd5f40622afc7dd674b0cdfb72205060a1866efe0e41d0a33d2330",
+      "reconstruction_from_git": "LF to CRLF",
+      "bytes": 1201474
+    },
+    "CI_M8_AGGREGATE_RECEIPT.json": {
+      "git_blob": "884e8c2f319f16df5a88f165d9b41cb105358087",
+      "git_blob_sha256": "0f9c200345e6688605a3bb976746d06bccf3c390998dbe6f16a346e42634cf6e",
+      "observed_checkout_sha256": "c90f5f1d06a11db8bd3ac59490d265b3d3f724412126569de38cf701877a4d99",
+      "reconstruction_from_git": "LF to CRLF",
+      "bytes": 151375
+    }
+  },
+  "binary_archive_commit": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "all_eight_binary_parts_match_accepted_hashes_in_actual_Git": true,
+  "parts": {
+    "PRIVATE_PROCESS10_RAW_001.zip": {
+      "sha256": "d7811b9f0fbcf90e7274ff8150e44b334344d42ebb9d2a81e1a41660040aba86",
+      "bytes": 7649597
+    },
+    "PRIVATE_PROCESS10_RAW_002.zip": {
+      "sha256": "3dfd40feb67fff5f02596ef8e9d7c6861f75198363f0977306e17bf9d5a2d3cd",
+      "bytes": 7670578
+    },
+    "PRIVATE_PROCESS10_RAW_003.zip": {
+      "sha256": "2a123189812b2aa41549d4d89f18c476440ddc27483967ceea7267d1bac8770a",
+      "bytes": 7415541
+    },
+    "PRIVATE_PROCESS10_RAW_004.zip": {
+      "sha256": "54a72e5ec14b7688d5270a2f54224bfdb195cf70c25afd8bd75b8bb727273a67",
+      "bytes": 461293
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW_001.zip": {
+      "sha256": "4fa4fd4874ec5a3d22293f102c73adf3e47dbba0d212ea5d7905db13685911fe",
+      "bytes": 7379031
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW_002.zip": {
+      "sha256": "c7811ae8aea3c2a3363133b85b5669995fb19dc5b9d721a235a1e9360ea6f7d6",
+      "bytes": 7368660
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW_003.zip": {
+      "sha256": "40caa93f851d4579d1116f804bf96ea9dffdad9dd2f5663730a1089b4827f569",
+      "bytes": 7962670
+    },
+    "PRIVATE_PROCESS10_DEFINED_RAW_004.zip": {
+      "sha256": "77bb7c24a7de31c1d169dd0acfd3b32105018e625ee489593487fb276a28b1f7",
+      "bytes": 862189
+    }
+  },
+  "note": "Observed local JSON checksums retain their actual newline representation. Git blob identities and exact LF-to-CRLF reconstruction preserve metadata checksum verification across platforms; native/archive payload bytes are unchanged."
+}

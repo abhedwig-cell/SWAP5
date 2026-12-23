@@ -1,0 +1,141 @@
+{
+  "schema": "SCIENCE121_EXACT_FORWARD_CLOCK_SOURCE_INVERSE_V1",
+  "baseline": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+  "original_clock_refusal": {
+    "data": "cd0f3132c536f37d04ff8f5c9de2dff9aa5b6d18",
+    "ref": "refs/heads/codex/nomacro-science121-original-clock-data-v1",
+    "path": "integration/nomacro-science121/RAW/SCIENCE121_ORIGINAL_ABSOLUTE_CLOCK_DT_CONTRACT_REFUSAL_V1.zip",
+    "blob": "e13159adc0bf67c15d2e011d4adc8011f6a5add9",
+    "bytes": 387500,
+    "sha256": "26dfa0af9c3a26de207e0283eaba7befdb282a85592f1ca89b0e5c84394a7c6d",
+    "logical_files": 28,
+    "original_application_models": 0,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_independent_clock_bytes_read_back": true
+  },
+  "new_clock_unit": {
+    "path": "src/process/mod_soil_tissue_clock121.f90",
+    "sha256": "4a52739f5741b925a5d5e297cd0f315a29cd289e0917087cd2b09b8eb0ba410b",
+    "original_source": "src/process/mod_soil_tissue_energy119.f90",
+    "original_sha256": "027e0da319ba1ef4a7a109a93c3ed992946bd7d94f9b2be902e6a86622f80ff2",
+    "original_trial_sha256": "ce7fab3b037c34be5c7a980779f15691e2981942e15dd75f3ec4f4ad25e60148",
+    "new_trial_sha256": "3e25bcfe9fec78e1cccc5d0f09233cb02a6250ed270c8b3c915b49c1269823a6",
+    "complete_trial_inverse": true,
+    "only_physical_body_delta": {
+      "old": "  if(r%time1<=r%time0.or.r%coupled%duration_days/=r%time1-r%time0.or.r%coupled%transpiration<0d0)return",
+      "new": "  ! Physical duration is original-owned; endpoint clocks are its rounded sum.\n  ! Exact forward binding preserves that duration. No tolerance or subtraction\n  ! correction is introduced into any physical coefficient or energy port.\n  if(r%time1<=r%time0.or.r%coupled%duration_days<=0d0.or.r%coupled%transpiration<0d0)return\n  if(r%time0>0d0)then\n   if(r%coupled%duration_days>huge(1d0)-r%time0)return\n  endif\n  if(r%time1/=r%time0+r%coupled%duration_days)return"
+    }
+  },
+  "new_whole_owner": {
+    "path": "src/process/mod_joint_soil_tissue_state121.f90",
+    "sha256": "8f997460d3d3aa8a1dd4eafbefb5bbf74b7e09e5ef8e5d6feb9e234009137384",
+    "original_source": "src/process/mod_joint_soil_tissue_state120.f90",
+    "original_sha256": "78872e5d05a97ed494cb59e9e143fdc7781dcede3ed72e831a1e63f08e71204f",
+    "complete_inverse": true,
+    "identifier_and_schema_renames": [
+      {
+        "old": "mod_joint_soil_tissue_state120",
+        "new": "mod_joint_soil_tissue_state121",
+        "count": 1
+      },
+      {
+        "old": "joint_parameters120_t",
+        "new": "joint_parameters121_t",
+        "count": 9
+      },
+      {
+        "old": "joint_state120_t",
+        "new": "joint_state121_t",
+        "count": 13
+      },
+      {
+        "old": "joint_candidate120_t",
+        "new": "joint_candidate121_t",
+        "count": 6
+      },
+      {
+        "old": "joint_view120_t",
+        "new": "joint_view121_t",
+        "count": 3
+      },
+      {
+        "old": "declare_parameters120",
+        "new": "declare_parameters121",
+        "count": 2
+      },
+      {
+        "old": "encode_parameters120",
+        "new": "encode_parameters121",
+        "count": 3
+      },
+      {
+        "old": "parameters_key120",
+        "new": "parameters_key121",
+        "count": 2
+      },
+      {
+        "old": "initialize_joint120",
+        "new": "initialize_joint121",
+        "count": 3
+      },
+      {
+        "old": "view_joint120",
+        "new": "view_joint121",
+        "count": 2
+      },
+      {
+        "old": "encode_joint120",
+        "new": "encode_joint121",
+        "count": 4
+      },
+      {
+        "old": "restore_joint120",
+        "new": "restore_joint121",
+        "count": 2
+      },
+      {
+        "old": "trial_joint120",
+        "new": "trial_joint121",
+        "count": 2
+      },
+      {
+        "old": "commit_joint120",
+        "new": "commit_joint121",
+        "count": 2
+      },
+      {
+        "old": "discard_joint120",
+        "new": "discard_joint121",
+        "count": 2
+      },
+      {
+        "old": "sha256120",
+        "new": "sha256121",
+        "count": 4
+      },
+      {
+        "old": "S5JT1201",
+        "new": "S5JT1211",
+        "count": 1
+      },
+      {
+        "old": "S5PC1201",
+        "new": "S5PC1211",
+        "count": 1
+      },
+      {
+        "old": "JT120",
+        "new": "JT121",
+        "count": 45
+      }
+    ],
+    "existing_defined_width_sha256_reexported": true,
+    "omitted_duplicate_digest_implementation_sha256": "5d81bf04808d2f50386c8b2a535e45c6913d7e092078758f41b55b2b2e964230",
+    "numeric_status_values_preserved": true
+  },
+  "all_original119_120_source_bytes_literal": true,
+  "physical_equations_material_coefficients_energy_gates_and_original_duration_unchanged": true,
+  "original_application_native_integration_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

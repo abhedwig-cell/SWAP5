@@ -1,0 +1,41 @@
+{
+  "status": "BOUNDED_COMPLETED_WARM_COMPONENTS_WITH_EXPLICIT_REMAINING_GAPS",
+  "energy_limit_J_m2": 1e-05,
+  "mass_limit_kg_m2": 1e-12,
+  "local_residues": {
+    "qualified": "Actual native N2/N4 cells, surface pool, soil water/energy and gas; independent exact caloric and Darcy/MVG checks.",
+    "native_trajectory_max_local_energy_J_m2": 1.889109882374926e-08
+  },
+  "full_energy": {
+    "qualified": "Warm dynamic pond/rain/infiltration/runoff/pond-vapor/bare-vapor/soil/gas plus signed bottom heat/advection and prescribed distributed irrigation/drainage/root donor enthalpy; complete exterior and origin ledgers.",
+    "native_trajectory_max_joint_energy_J_m2": 2.9472912567373466e-08,
+    "missing": [
+      "Authentic historical full-model forcing and material identity over the required profile/time domain. Current fixtures are manufactured, not field validation.",
+      "Cold surface/soil latent heat, snow/ice transitions and exfiltration are deliberately outside the warm joint71 contract. Standalone phase proofs do not establish this composition.",
+      "Plant/canopy and crop private energy/storage and dynamically computed biological uptake are not included by prescribed root ports.",
+      "Other historical boundary/constitutive options and their coupled energy domains need source-bound impact selection, not inferred equivalence."
+    ]
+  },
+  "internal_rollback": {
+    "qualified": "Owned joint physical/native beforeimages after actual water or late heat refusal, stale commit, direct retry, forged frames and true new-process cold continuation.",
+    "missing": "Universal private solver/crop-state restoration; exact owned frames alone do not prove that broader claim."
+  },
+  "runtime": {
+    "original_run": 48815393844,
+    "original_failed_job": 150089592270,
+    "finding": "SIGSEGV_UNRESOLVED_NOT_REPRODUCED",
+    "original_failed_artifact": 16538677813,
+    "exact_original_binary_three_new_native_processes_succeeded": true,
+    "first_attempt_DLL_identity": "UNKNOWN_NOT_RECORDED",
+    "runtime_robustness_qualified": false
+  },
+  "default_application": {
+    "unchanged": true,
+    "source_impact_receipt": "DEFAULT_APPLICATION_SOURCE_IMPACT_V1.json"
+  },
+  "original_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

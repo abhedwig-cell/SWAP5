@@ -1,0 +1,36 @@
+{
+  "status": "BOTH_ORIGINAL_UBUNTU58_TERMINAL_SUCCESS_OFFICIAL_APIS_AND_HTTP_LOGS_PRESERVED",
+  "actual_workflow_source": "42ccc8ca703f001e588fa4b2574b988f3404bf5e",
+  "original_run": 47361725998,
+  "original_run_conclusion": "success",
+  "jobs": [
+    {
+      "file": "COEFFICIENT58_PORTABLE_JOB_145140752833_ORIGINAL_HTTP_V1.log",
+      "job_id": 145140752833,
+      "run_id": 47361725998,
+      "actual_workflow_source": "42ccc8ca703f001e588fa4b2574b988f3404bf5e",
+      "job_name": "qualify (O0)",
+      "conclusion": "success",
+      "bytes": 612142,
+      "sha256": "707ca9a760b04858193205cc426b0127b8caf5cf4a57b34ef59f57bef87a17e1",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    },
+    {
+      "file": "COEFFICIENT58_PORTABLE_JOB_145140753512_ORIGINAL_HTTP_V1.log",
+      "job_id": 145140753512,
+      "run_id": 47361725998,
+      "actual_workflow_source": "42ccc8ca703f001e588fa4b2574b988f3404bf5e",
+      "job_name": "qualify (O2)",
+      "conclusion": "success",
+      "bytes": 612462,
+      "sha256": "3cd1760d1895d0bc4cadccb3e7be552a8c4c1b9b52db4d4b83f9808024e51563",
+      "original_HTTP_log_bytes_claimed": true,
+      "authorization_not_forwarded_to_signed_blob": true,
+      "decoded_text_normalized": false
+    }
+  ],
+  "success_and_censor_roles_not_reclassified": true,
+  "source_BUILD_and_original_log_bytes_rewritten": false
+}

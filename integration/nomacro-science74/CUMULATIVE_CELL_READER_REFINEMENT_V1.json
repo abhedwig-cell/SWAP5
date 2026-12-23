@@ -1,0 +1,12 @@
+{
+  "source_ref": "7157f5b73323700b7410288230c81ad6a4c7a078",
+  "source_reader_sha256": "2cf6cc2042ac74eddb7e9a4d52c59a37cab46a2baf81e88b233b37bb8807c56c",
+  "result_reader_sha256": "80c82a0011d5b8af2002faa4473514e9e2aa4b92ecbfcc3f1ae468567b7a4d02",
+  "reason": "Observed cross-opt low-word difference in cell_exterior energy integrals motivates independent per-cell cumulative origin and integral check using existing full native measurements.",
+  "only_additional_independent_checks": true,
+  "new_physical_production_or_driver_source": false,
+  "new_compiler_executions": 0,
+  "new_model_executions": 0,
+  "original_publisher_and_initial_fresh_reports_preserved": true,
+  "extra_source_block": "            # Independent per-cell cumulative stocks use the original constructor,\n            # not a sum of reported residuals or a reset origin after restart.\n            cumulative_cells=[]\n            for j in range(N):\n                original_theta=nodes[j][1];original_t=nodes[j][2]\n                original_water=10*dz[j]*original_theta\n                original_gas=rhog*(dz[j]/100)*(coeff[j][1]-original_theta)\n                original_stock=[(bg[j]+cpw*original_water+cpg*original_gas)*original_t,original_water,original_gas]\n                for a,tolerance in enumerate([EL,ML,ML]):\n                    offset=151+9*j+2*a\n                    cell_before=quad(bw,offset);cell_after=quad(aw,offset)\n                    interval_external=[adv[j]-adv[j+1]+con[j]-con[j+1]+source_energy[j]+gas_energy[j],\n                                       face[j]-face[j+1]+source[j]-sink[j],gin[j]-gout[j]][a]\n                    limit('cell_cumulative_increment_'+str(a),cell_after-cell_before-interval_external,tolerance/64 if a==0 else tolerance)\n                    cumulative_cell=joint[1][j][a]-original_stock[a]-cell_after\n                    limit('cell_cumulative_stock_'+str(a),cumulative_cell,tolerance)\n                    if a==0:cumulative_cells.append(cumulative_cell)\n            opposite=cumulative_cells.copy();opposite[15]+=F(1,1000);opposite[17]-=F(1,1000)\n            assert sum(opposite)==sum(cumulative_cells) and max(map(abs,opposite))>EL\n"
+}

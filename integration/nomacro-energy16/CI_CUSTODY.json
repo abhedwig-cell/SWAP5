@@ -1,0 +1,47 @@
+{
+  "schema": "SWAP5_ENERGY16_CI_CUSTODY_V1",
+  "raw": "3855c56fd53bc804511a314b3e849be69b36f145",
+  "raw_sha256": "414f71979cf316ffe84e4ba027a935f20210204239ac15fde6b76b9c1f31f63b",
+  "admission": "0444618179662c440da021eab6db157470a7817b",
+  "admission_custody": {
+    "schema": "SWAP5_ENERGY16_ADMISSION_CUSTODY_V1",
+    "sha256": "6bfb9938e07389c47a6cd8f98c72724f77ef3a83808334a2a1ac2c08ed825ce1",
+    "bytes": 374946,
+    "members": 31,
+    "status": "ACTUAL_C_GENUINE_S_CANONICAL_M_FULL_TREE_AND_PARENTS_PASS",
+    "P": "998d4593656ab21aa3c01c763932edd6bb30c40d",
+    "C": "4b018eee9cd12cb6a3fd7f437881b318b2855b9b",
+    "S": "ad7c8cbc086fd0bdca48763f66c9c0b28aca08ec",
+    "M": "38bc813f147943a162a2ab226ba72be306f4ac3e",
+    "tree": "70cf8a49a26314f9fc309f211c52a201b555d131",
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "actual_source_PR_run": 47965797569,
+  "actual_source_M_run": 47967730645,
+  "source_HTTPs": [
+    {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16126360564,
+      "actual_head": "ad7c8cbc086fd0bdca48763f66c9c0b28aca08ec",
+      "sha256": "7411f82d51dbbab6d2dc308b6000d5899f784123b2c678eed7b0845362b71441",
+      "bytes": 1531,
+      "member": "modular-feedback/nomacro-energy16.json",
+      "member_sha256": "dfe539c6891005385f0df048938bc545d8ec3886c154d38b5cf0db6a037f8179"
+    },
+    {
+      "status": "ACTUAL_ORIGINAL_HTTP_SOURCE_ARTIFACT_AND_ACTOR_PASS",
+      "artifact_id": 16125783703,
+      "actual_head": "38bc813f147943a162a2ab226ba72be306f4ac3e",
+      "sha256": "b42c3a1e4699bf5687483f2c788a469fd8c817c1639262cc082b5f6d71d060ba",
+      "bytes": 1530,
+      "member": "modular-feedback/nomacro-energy16.json",
+      "member_sha256": "3e1d2a9652e9cbd4de46a79d40ddad35f5963359c1951d97bb810fcc8f78651a"
+    }
+  ],
+  "old_unchanged_scientific_proof_repeated": false,
+  "all_acceptance_limits_unchanged": true,
+  "original_failed_q1_mapping_retained": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

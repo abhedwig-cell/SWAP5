@@ -1,0 +1,76 @@
+name: ARCH-MOD11 complete annual crop and heat seasons
+on:
+  pull_request:
+    paths:
+      - 'app/hybrid_water/daily_host.py'
+      - '.github/workflows/architecture-crop-heat-seasons11.yml'
+      - 'integration/architecture-modularity01/*11.py'
+      - 'integration/architecture-modularity01/*11.f90'
+  push:
+    branches: [codex/architecture-crop-heat-seasons11]
+    paths:
+      - '.github/workflows/architecture-crop-heat-seasons11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: arch-mod11-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-seasons:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: app/hybrid_water
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler and unchanged original source provider
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          python -B -c "import os;from pathlib import Path;from user_prepare import prepare;prepare(Path(os.environ['RUNNER_TEMP'])/'provider')"
+      - name: Exact closed source and actual negative controls
+        run: |
+          python -B integration/architecture-modularity01/test_scope.py
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/season-source11.json"
+      - name: Select unchanged legacy periods by actual source emission
+        id: selection
+        run: |
+          python -B integration/architecture-modularity01/select_compact_regression14.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --output "$RUNNER_TEMP/annual-selection14"
+      - name: Complete annual crop heat reference cold and rollback qualification
+        if: steps.selection.outputs.full_legacy_seasons != 'false'
+        run: |
+          python -B integration/architecture-modularity01/run_season_platform11.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/season11"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-mod11-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/season11
+            ${{ runner.temp }}/season-source11.json
+            ${{ runner.temp }}/annual-selection14
+            ${{ runner.temp }}/provider/PREPARED.json
+            ${{ runner.temp }}/provider/compile.log
+          retention-days: 30

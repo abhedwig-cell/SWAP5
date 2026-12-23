@@ -1,0 +1,220 @@
+{
+  "work_unit": "SWAP5-MACRO-ROUTE06",
+  "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "status": "PROPOSED_INPUT_CONTRACT_NO_PUBLIC_V5_EXECUTABLE_ADAPTER",
+  "public_route_implemented": false,
+  "production_physics_changed": false,
+  "numerical_budgets_changed": false,
+  "existing_public_commands_changed": false,
+  "entry": {
+    "proposed_extension": "An explicit --macro-profile <manifest> on the existing original-project command, spelling reserved as proposal only; current CLI does not implement it",
+    "target": "Existing Full Richards/FMR production bootstrap; explicit certified compound profile when canopy/Boesten state is present",
+    "forbidden_targets": [
+      "Implicit old HYBRID_ANDELST_WATER donor-macro selection",
+      "Research test scripts as a permanent production input adapter",
+      "A new second SWAP simulation runtime"
+    ],
+    "macro_off": "Existing no-macro public routes unchanged. A supplied v5 macro manifest with SWMACRO0 is contradictory, not an instruction to allocate inactive state."
+  },
+  "physical_identity": {
+    "operator": "hydraulic-potential-wall-v5",
+    "must_be_explicit": true,
+    "legacy_selectors_do_not_select_v5": true,
+    "scope": "Initial proposed water/calendar/fixed-crop/ordinary-drainage envelope; not an already qualified generic original-project family",
+    "effective_flags": {
+      "matrix_origin_conductivity": true,
+      "unsaturated_entry_head_gate": false,
+      "perched_surface_connection": true,
+      "hydraulic_potential_wall": true,
+      "consistent_matrix_phase": true,
+      "wet_wall_darcy": true,
+      "matrix_saturated_continuous_head_difference": true,
+      "interflow_saturated_continuous_head_difference": true,
+      "entry_transition_width_cm": 0
+    },
+    "reject_other_named_versions": [
+      "manual-darcy-surface-connection-v1",
+      "manual-darcy-wet-wall-v2",
+      "manual-darcy-continuous-v3",
+      "manual-darcy-local-matrix-phase-v4"
+    ],
+    "material_identity": "Immutable source/input/normalized-parameter/layout fingerprint, independently allocated ID. 509801 is an evidence fixture identity, never a generic user default or relabelling target."
+  },
+  "initial_scope": {
+    "required_legacy_selectors": {
+      "SWMACRO": 1,
+      "SWKIMPL": 0,
+      "SWMBF": 1,
+      "SWABS": 1,
+      "SWSEP": 1,
+      "SWDARCY": 1,
+      "SWSOLU": 0,
+      "SWHEA": 0,
+      "SWSNOW": 0,
+      "SWFROST": 0,
+      "SWSOPHY": 0
+    },
+    "other_constraints": [
+      "One tile and one worker",
+      "Default declared MvG only, no hysteretic/elastic/tabular/extended hydraulic state",
+      "Selected implicit-Cauchy boundary mapping only for original-project first target; internal bottom IDs are not raw selector aliases",
+      "PNDMXMP0, selected one-level rapid drainage, source-normalized clay/Kim envelope; unsupported cover/distribution/soil branches rejected",
+      "Fixed/crop-calendar forcing explicitly bound; SWCROP1 by itself is not growth-model admission",
+      "No unavailable active top-input redistribution derivative",
+      "All values must lie inside a separately qualified input/mapping envelope; numeric reader range or valid_for_nodes is not admission"
+    ],
+    "original_Andelst_full_project": "The original swap.swp has SWHEA1. It is rejected by this initial full-project contract; the inherited481 water/calendar benchmark is not an unchanged full-physics public-project qualification.",
+    "water_projection": "No input rewriting or silently disabled heat. A later explicit water-only projected fixture must be separate, retain original identity/delta, and obtain its own mapping qualification. None is created or executed here."
+  },
+  "input_manifest": {
+    "schema_status": "Proposed schema, not an implemented parser",
+    "required_sections": [
+      "schema_version",
+      "physical_operator_and_scope",
+      "original_input_inventory",
+      "normalized_material_manifest",
+      "initial_state_provenance",
+      "forcing_and_time_axis",
+      "numerical_policy_reference",
+      "supported_envelope_receipt",
+      "output_and_balance_scope",
+      "restart_binding_if_used"
+    ],
+    "input_inventory": "Retain every original SWP/CRP/BBC/DRA/weather/auxiliary file byte/hash, normalized selector/default source and original/corrected-reference identity; no sandbox-escaping paths, ambiguous duplicate selectors or missing referenced inputs.",
+    "defaults": "Use actual source-backed reader/initialization defaults, never comments as authority. SwShrInp reader1..3 vs case prose1..2 and SPOINT initialization/comment differences require explicit branch classification.",
+    "inactive_fields": "Record inactive fields and original meaning; never silently promote a dummy coefficient to an active v5 material parameter.",
+    "normalization": "Raw input, derived normalized parameters, dynamic state, forcing, solver policy and outputs remain distinct; no kernel I/O or hidden working-directory/global-state dependency."
+  },
+  "mapping": [
+    {
+      "id": "GEO",
+      "raw": "Z_*, VlMpStSs, NumSbDm, distribution and layer/grid tables",
+      "target": "geometry plus per-cell static_volume_cp, domain_fraction, potential_bottom_domain, diameter and matrix_area_fraction",
+      "obligation": "Source-validated derivation with units/signs/dimensions; fraction VlMpStSs is not per-cell water depth. Preserve existing matrix fraction basis, no invented geometry or first-domain truncation."
+    },
+    {
+      "id": "SHR",
+      "raw": "SwSoilShr/SwShrInp and ShrParA..E tables",
+      "target": "normalized dynamic_shrinkage_config_t Kim parameters and initial geometry/subsidence",
+      "obligation": "Original typical-point input is not directly Kim coefficients. Compare derived parameters and initial stock/geometry against independently source-verified task1 oracle; do not copy research hard-coded soil kind, node count or depth to users."
+    },
+    {
+      "id": "SOR",
+      "raw": "SWSORP, SorpFacParl, SorpMax and SorpAlfa",
+      "target": "explicit currently active v5 seed/parallel coefficients",
+      "obligation": "Declare v5 parameter meaning separately. Original SWSORP1 marks SorpMax/Alfa dummy; current v5 selected bridge uses explicit coefficients without raw SWSORP dispatch. Require explicit active values and mapping authority; reject silent inference. Preserve typed finite/nonnegative-max/positive-alpha validity; do not change the v5 law."
+    },
+    {
+      "id": "HYD",
+      "raw": "soil hydraulic tables/cofgen, state h/theta/GWL/pond",
+      "target": "existing default MvG matrix parameters and explicit physical state",
+      "obligation": "Preserve source-backed initial retention and storage, signed depths and full layer/node map; do not infer general hydrological-model support from internal enum values."
+    },
+    {
+      "id": "DRA",
+      "raw": "ordinary/rapid drainage tables and references",
+      "target": "existing ordinary drainage owner and one declared rapid reference",
+      "obligation": "Explicit depth/sign/unit/level correspondence; no direct raw SWBOTB int cast or silent use of level1 for multilevel input."
+    },
+    {
+      "id": "INI",
+      "raw": "original initial-input modes and any supplied native owner",
+      "target": "current typed committed physical/continuation owner",
+      "obligation": "Task1 initialization is an oracle stopping before dynamic model calls, not evolved-state transfer or a second production runtime. Public reusable mapping/initializer is still missing."
+    },
+    {
+      "id": "FOR",
+      "raw": "rain/weather/crop/calendar/irrigation/bottom forcing",
+      "target": "existing interval-owned source/crop/surface forcing with explicit origin/epoch",
+      "obligation": "Preserve complete requested intervals and events, units, clock and source dependencies. No arbitrary new physics, daily boundary assumption, climatology or reused legacy forcing trajectory."
+    },
+    {
+      "id": "OUT",
+      "raw": "requested original output selectors/cadences, full-period/prefix request",
+      "target": "explicit output capability and independent complete water ledger",
+      "obligation": "Current original_output rejects macro. No original BAL/BMA/CSV equivalence is granted. Unsupported output request rejects; all canopy/matrix/macro/pond stores count once; sorption/geometry histories are not new water reservoirs."
+    }
+  ],
+  "preflight_order": [
+    "Inventory original inputs and reject contradictory/unsupported selectors before dynamic work or state/output publication",
+    "Resolve explicit v5 identity and effective physical flags independently of numerical policy",
+    "Establish every active raw-to-normalized parameter/state/forcing mapping and explicit v5 sorptivity meanings",
+    "Validate actual qualified envelope, identity/layout/time binding and output/balance obligations",
+    "Verify coherent compiler/source/object/executable closure if compiling/reusing a build",
+    "Initialize privately through existing FMR owner; validate full same-state/mass/state contract before atomic publication"
+  ],
+  "numerical_contract": {
+    "native_route_wall_seconds": 20,
+    "ordinary_compile_wall_seconds": 20,
+    "known_large_backend_bootstrap_original_caller_compile_wall_seconds": 60,
+    "release_max_Newton": 30,
+    "release_max_backtracking": 4,
+    "release_DTMIN_days": 1e-05,
+    "original_selected_DTMAX_days": 0.002,
+    "full_period_inventory_cm": 1e-09,
+    "actual_local_budgets": "Use exact accepted profile/caller residual, stock, temporal and interval budgets, including stricter allocated values; no tolerance widening or solver-path change.",
+    "source_reduction_retry_enabled": false,
+    "inner_Richards_exchange_enabled": true,
+    "perched_Jacobian_enabled": true,
+    "macro_temporal_mode": "Existing standard bootstrap external full/half contract",
+    "original_300s_nonmacro_controller": "Not a macro allowance. Every future macro native route remains20s even if a no-macro command elsewhere defaults to300s.",
+    "censor": "Persist unfinished/timeout/refusal role and previous owner. No partial success or omitted-duration-as-zero. Orchestration may chain only genuine completed accepted native intervals, retaining full prefix."
+  },
+  "acceptance_and_publication": [
+    "Complete fresh matrix and macro residual evaluated on the same returned physical state",
+    "Equal/opposite exchange and independent matrix/macro/total inventory with correct area and physical storage basis",
+    "No committed state or public output mutation after rejected/censored trial; direct smaller retry compared from identical original checkpoint",
+    "Inactive no-macro owner remains unallocated; independent same-worker owners remain isolated",
+    "No physical/numerical selector rebinding to make restart/acceptance pass"
+  ],
+  "restart": {
+    "container": "Use the existing appropriate standard or certified compound/surface native adapter; do not flatten compound state into standard-only or legacy .end/macro.bin.",
+    "binding": [
+      "operator/profile and immutable normalized material",
+      "original input/forcing identities and reference source",
+      "template, domain/grid/layout and complete represented stores/history",
+      "lineage/revision and exact actual native time",
+      "solver/temporal continuation required by that layout",
+      "CRC/full member hashes and write/publication ownership"
+    ],
+    "forbid": [
+      "Legacy state treated as v5 native",
+      "v1-v4/509701 state renamed509801",
+      "History/clock reconstructed from a later PASS or calendar day",
+      "Unrepresented crop/heat/solute/etc state silently dropped"
+    ],
+    "prefix": "Physical cold continuity and cumulative output history are separate obligations. Missing initial/cumulative prefix permits only an explicitly interval-only balance claim; full-period PASS requires the preserved anchored complete history."
+  },
+  "planned_qualification": {
+    "current_stage": "DOCUMENT_AND_SOURCE_IDENTITY_CHECKS_ONLY",
+    "implementation_first_batch": "One actual original-input-to-v5 typed translation and independent task1/material/initial/forcing identity comparison; no dynamic full period until mapping gates pass",
+    "future_native_sequence": [
+      "Small real production entry against equivalent directly typed v5 case, O0/O2",
+      "Meaningful invalid selector/operator/mapping/CRC/layout/time/no-publication controls",
+      "Genuine rejection and exact rollback/direct smaller retry",
+      "Fresh-process full compound native cold continuation and independent inventory",
+      "One short original trajectory across a forcing/calendar boundary",
+      "Only then one justified full representative period and actual canonical postimage qualification"
+    ],
+    "negative_requirements": [
+      "SWMACRO1 with missing/other physical operator",
+      "v5 manifest with SWMACRO0",
+      "Heat1 in initial full-project envelope",
+      "Kinematic SWMBF2/diffusion SWABS2/unqualified seepage/soil branches",
+      "Original dummy sorptivity silently active or raw typical-point shrink parameters copied as derived Kim",
+      "Unknown/ambiguous active fields or missing input/forcing material authority",
+      "Unavailable active redistribution derivative",
+      "Source-reduction request or native timeout override above20s",
+      "Foreign/corrupt/incomplete or cross-operator native owner",
+      "Requested unsupported BMA/full-period history ignored"
+    ],
+    "new_scientific_qualification_claimed": false
+  },
+  "readiness_effect": {
+    "MACRO_CORE_READY": "UNCHANGED_BOUNDED_PRIOR_ADMISSION",
+    "MACRO_INTEGRATED_READY": "UNCHANGED_BOUNDED_PRIOR_ADMISSION",
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  }
+}
