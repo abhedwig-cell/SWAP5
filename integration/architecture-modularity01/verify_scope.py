@@ -188,17 +188,21 @@ def load_frozen15():
     exec(compile(body,module.__file__,'exec'),module.__dict__)
     return module
 
-def load_exception_owner16(read):
-    assert re.fullmatch(r'[0-9a-f]{40}',OWNER16_COMMIT),'Unpinned16 owner'
-    require_commit(OWNER16_COMMIT)
-    body=git('show',OWNER16_COMMIT+':'+OWNER16)
-    assert hashlib.sha256(body).hexdigest()==OWNER16_SHA256,'Changed pinned16 owner bytes'
-    assert entry(body)==OWNER16_ENTRY,'Changed pinned16 owner object'
-    assert entry(read(OWNER16))==OWNER16_ENTRY,'Unreviewed current16 owner'
-    module=types.ModuleType('independently_pinned16_owner')
-    module.__file__=str(R/OWNER16)
+def load_pinned_owner(path, commit, pinned_entry, digest, read):
+    assert re.fullmatch(r'[0-9a-f]{40}', commit), ('Unpinned owner', path)
+    require_commit(commit)
+    body = git('show', commit + ':' + path)
+    assert hashlib.sha256(body).hexdigest() == digest, ('Changed pinned owner bytes', path)
+    assert entry(body) == pinned_entry, ('Changed pinned owner object', path)
+    assert entry(read(path)) == pinned_entry, ('Unreviewed current owner', path)
+    module = types.ModuleType(Path(path).stem)
+    module.__file__ = str(R/path)
     exec(compile(body,module.__file__,'exec'),module.__dict__)
     return module
+
+
+def load_exception_owner16(read):
+    return load_pinned_owner(OWNER16, OWNER16_COMMIT, OWNER16_ENTRY, OWNER16_SHA256, read)
 
 def validate16(now,read):
     owner=load_exception_owner16(read)
@@ -218,17 +222,36 @@ validate15=validate
 def check15():
     return load_frozen15().check()
 
-def check16():
+def check_postimage(validator):
     assert not git('status','--porcelain'),'Dirty source checkout'
     assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
     head=git('rev-parse','HEAD').decode().strip()
-    proof=validate16(tree(head),lambda p:git('show',head+':'+p))
+    proof=validator(tree(head),lambda p:git('show',head+':'+p))
     return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
 
 # Current live entrypoint; validate/check15 remain available for explicit actual
 # immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
-check=check16
-validate=validate16
+def check16():
+    return check_postimage(validate16)
+
+
+OWNER18 = PREFIX + 'closure_scope18.py'
+OWNER18_COMMIT = 'b070ceb7eff60321e1006565d48d8c0d9478464e'
+OWNER18_ENTRY = '100644 blob e041bee0b438714772a1007fc822ef8d55f512f2'
+OWNER18_SHA256 = '936a74a45ac753c74b2021567f9778c51192a2d270f30c83a16b6f5195a94a35'
+
+
+def validate18(now, read):
+    owner = load_pinned_owner(OWNER18, OWNER18_COMMIT, OWNER18_ENTRY, OWNER18_SHA256, read)
+    return owner.validate(now, read, tree, entry, git, OWNER18_ENTRY, validate16)
+
+
+def check18():
+    return check_postimage(validate18)
+
+
+check = check18
+validate = validate18
 
 def publication_dependencies_preserved():
     check()
