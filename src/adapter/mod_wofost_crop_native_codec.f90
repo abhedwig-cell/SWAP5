@@ -11,11 +11,94 @@ module mod_wofost_crop_native_codec
   implicit none
   private
   public::weather_native_event,weather_native_biomass,weather_native_owner,weather_native_crop_view
+  ! Native streams have no header: the enclosing format owns this discriminator.
+  integer,parameter,public::WOFOST_CROP_NATIVE_LEGACY=0,WOFOST_CROP_NATIVE_COMPLETE=1
   public::serialize_wofost_crop_view
   interface serialize_wofost_crop_view
-    module procedure weather_native_crop_view
+    module procedure weather_native_crop_view,versioned_crop_view
   end interface
 contains
+  ! Keep established public ABIs and bytes. Decode into fresh owned values;
+  ! failed reads cannot modify the caller or retain absent allocations.
+  subroutine weather_native_event(u,reading,v,io,source_clipped_schema)
+    integer,intent(in)::u
+    logical,intent(in)::reading
+    type(fmr_wofost_crop_event_identity_persistence_t),intent(inout)::v
+    integer,intent(out)::io
+    logical,intent(in),optional::source_clipped_schema
+    type(fmr_wofost_crop_event_identity_persistence_t)::candidate
+    if(reading)then
+      call event_body(u,reading,candidate,io,source_clipped_schema)
+      if(io==0)v=candidate
+    else
+      call event_body(u,reading,v,io,source_clipped_schema)
+    end if
+  end subroutine
+  subroutine weather_native_biomass(u,reading,v,io)
+    integer,intent(in)::u
+    logical,intent(in)::reading
+    type(classic_biomass_t),intent(inout)::v
+    integer,intent(out)::io
+    type(classic_biomass_t)::candidate
+    if(reading)then
+      call biomass_body(u,reading,candidate,io,WOFOST_CROP_NATIVE_LEGACY)
+      if(io==0)v=candidate
+    else
+      call biomass_body(u,reading,v,io,WOFOST_CROP_NATIVE_LEGACY)
+    end if
+  end subroutine
+  subroutine weather_native_owner(u,reading,v,io)
+    integer,intent(in)::u
+    logical,intent(in)::reading
+    type(classic_owner_t),intent(inout)::v
+    integer,intent(out)::io
+    type(classic_owner_t)::candidate
+    if(reading)then
+      call owner_body(u,reading,candidate,io,WOFOST_CROP_NATIVE_LEGACY)
+      if(io==0)v=candidate
+    else
+      call owner_body(u,reading,v,io,WOFOST_CROP_NATIVE_LEGACY)
+    end if
+  end subroutine
+  subroutine weather_native_crop_view(u,reading,v,io,source_clipped_schema,grass_schema)
+    integer,intent(in)::u
+    logical,intent(in)::reading
+    type(fmr_wofost_crop_transaction_persistence_t),intent(inout)::v
+    integer,intent(out)::io
+    logical,intent(in),optional::source_clipped_schema,grass_schema
+    call versioned_crop_view(u,reading,v,io,WOFOST_CROP_NATIVE_LEGACY,source_clipped_schema,grass_schema)
+  end subroutine
+  subroutine versioned_crop_view(u,reading,v,io,schema_version,source_clipped_schema,grass_schema)
+    integer,intent(in)::u,schema_version
+    logical,intent(in)::reading
+    type(fmr_wofost_crop_transaction_persistence_t),intent(inout)::v
+    integer,intent(out)::io
+    logical,intent(in),optional::source_clipped_schema,grass_schema
+    type(fmr_wofost_crop_transaction_persistence_t)::candidate
+    io=1
+    if(schema_version/=WOFOST_CROP_NATIVE_LEGACY.and.schema_version/=WOFOST_CROP_NATIVE_COMPLETE)return
+    if(.not.reading.and.schema_version==WOFOST_CROP_NATIVE_COMPLETE)then
+      if(allocated(v%owner%biomass))then
+        if(.not.retained_valid(v%owner%biomass))return
+      end if
+      if(allocated(v%potential_shadow%biomass))then
+        if(.not.retained_valid(v%potential_shadow%biomass))return
+      end if
+    end if
+    if(reading)then
+      call crop_view_body(u,reading,candidate,io,source_clipped_schema,grass_schema,schema_version)
+      if(io==0)v=candidate
+    else
+      call crop_view_body(u,reading,v,io,source_clipped_schema,grass_schema,schema_version)
+    end if
+  end subroutine
+  logical function retained_valid(v)result(ok)
+    use, intrinsic::ieee_arithmetic,only:ieee_is_finite
+    type(classic_biomass_t),intent(in)::v
+    ok=all(ieee_is_finite(v%retained_dead_biomass))
+    ! Same physical domain as wofost_actual_biomass_state_t%validate.
+    if(ok)ok=all(v%retained_dead_biomass>=0d0).and.all(v%retained_dead_biomass<=5d5)
+  end function
   ! Preserve native stream bytes, but never evaluate a malformed logical.
   subroutine scalar_logical_io(u,reading,value,io)
     use iso_fortran_env,only:int8
@@ -48,7 +131,7 @@ contains
     raw=transfer(value,raw);yes=transfer(.true.,yes);no=transfer(.false.,no)
     valid=all(raw==yes).or.all(raw==no)
   end function
-  subroutine weather_native_event(u,reading,v,io,source_clipped_schema)
+  subroutine event_body(u,reading,v,io,source_clipped_schema)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(fmr_wofost_crop_event_identity_persistence_t),intent(inout)::v
@@ -174,11 +257,12 @@ contains
       if(io/=0)return
     end if
   end subroutine
-  subroutine weather_native_biomass(u,reading,v,io)
+  subroutine biomass_body(u,reading,v,io,schema_version)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(classic_biomass_t),intent(inout)::v
     integer,intent(out)::io
+    integer,intent(in)::schema_version
     logical::present_value
     integer::n,st
     type(fmr_wofost_crop_event_identity_persistence_t)::event
@@ -225,6 +309,15 @@ contains
       write(u,iostat=io)v%cumulative_dead_leaf_biomass
     end if
     if(io/=0)return
+    if(schema_version==WOFOST_CROP_NATIVE_COMPLETE)then
+      if(reading)then
+        read(u,iostat=io)v%retained_dead_biomass
+      else
+        write(u,iostat=io)v%retained_dead_biomass
+      end if
+      if(io/=0)return
+      if(.not.retained_valid(v))then;io=1;return;end if
+    end if
     present_value=allocated(v%leaf_biomass)
     call scalar_logical_io(u,reading,present_value,io)
     if(io/=0)return
@@ -292,11 +385,12 @@ contains
       if(io/=0)return
     end if
   end subroutine
-  subroutine weather_native_owner(u,reading,v,io)
+  subroutine owner_body(u,reading,v,io,schema_version)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(classic_owner_t),intent(inout)::v
     integer,intent(out)::io
+    integer,intent(in)::schema_version
     logical::present_value
     integer::n,st
     type(fmr_wofost_crop_event_identity_persistence_t)::event
@@ -315,7 +409,7 @@ contains
     if(present_value)then
       if(reading)allocate(v%biomass,stat=io)
       if(io/=0)return
-      call weather_native_biomass(u,reading,v%biomass,io);if(io/=0)return
+      call biomass_body(u,reading,v%biomass,io,schema_version);if(io/=0)return
     end if
     present_value=allocated(v%evolution_continuation)
     call scalar_logical_io(u,reading,present_value,io)
@@ -354,11 +448,12 @@ contains
       if(io/=0)return
     end if
   end subroutine
-  subroutine weather_native_crop_view(u,reading,v,io,source_clipped_schema,grass_schema)
+  subroutine crop_view_body(u,reading,v,io,source_clipped_schema,grass_schema,schema_version)
     integer,intent(in)::u
     logical,intent(in)::reading
     type(fmr_wofost_crop_transaction_persistence_t),intent(inout)::v
     integer,intent(out)::io
+    integer,intent(in)::schema_version
     logical,intent(in),optional::source_clipped_schema,grass_schema
     logical::clipped_schema,with_grass
     logical::present_value
@@ -377,7 +472,7 @@ contains
     if(present(source_clipped_schema))clipped_schema=source_clipped_schema
     call scalar_logical_io(u,reading,v%valid,io)
     if(io/=0)return
-    call weather_native_owner(u,reading,v%owner,io);if(io/=0)return
+    call owner_body(u,reading,v%owner,io,schema_version);if(io/=0)return
     call scalar_logical_io(u,reading,v%potential_shadow_present,io)
     if(io/=0)return
     call scalar_logical_io(u,reading,v%potential_shadow%active,io)
@@ -388,7 +483,7 @@ contains
     if(present_value)then
       if(reading)allocate(v%potential_shadow%biomass,stat=io)
       if(io/=0)return
-      call weather_native_biomass(u,reading,v%potential_shadow%biomass,io);if(io/=0)return
+      call biomass_body(u,reading,v%potential_shadow%biomass,io,schema_version);if(io/=0)return
     end if
     present_value=allocated(v%potential_shadow%b110_reference_compatibility)
     call scalar_logical_io(u,reading,present_value,io)

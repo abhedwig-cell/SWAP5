@@ -7,6 +7,7 @@ on:
       - tests/dataqual15/verify_current_native_admission.py
       - tests/dataqual15_hupsel/production_crop_logical*
       - tests/dataqual15_hupsel/test_production_crop_logical.py
+      - tests/dataqual15_hupsel/hupsel_canonical_bridge15.py
       - integration/dataqual15_hupsel/PRODUCTION_CROP_LOGICAL_*
       - .github/workflows/hupsel-production-crop-logical.yml
 permissions:
@@ -18,35 +19,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+            /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.json
+            /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.tar.xz
       - run: sudo apt-get update && sudo apt-get install -y gfortran
       - run: python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt
-      - name: Select exact unmodified logical-codec authority
-        shell: bash
+      - name: Exact historical logical and native writer authorities
         run: |
-          owner="$GITHUB_WORKSPACE"
-          if python3 -c "import json;import sys;sys.exit(not bool(json.load(open('integration/dataqual15/STATUS.json')).get('native_rotation_crc_successor_20261105')))"; then
-            python3 -B tests/dataqual15_hupsel/rotation_native_admission.py --prepare-only --output "$RUNNER_TEMP/crc-logical-view"
-            owner="$RUNNER_TEMP/crc-logical-view/predecessor"
-          fi
-          echo "LOGICAL_OWNER_ROOT=$owner" >> "$GITHUB_ENV"
-      - run: python3 -B tests/dataqual15_hupsel/test_production_crop_logical.py
-        working-directory: ${{ env.LOGICAL_OWNER_ROOT }}
-      - run: python3 -B tests/dataqual15_hupsel/production_crop_logical_evidence.py
-        working-directory: ${{ env.LOGICAL_OWNER_ROOT }}
-      - name: Actual current production source Hupsel and weather O0/O2
-        if: ${{ hashFiles('integration/dataqual15_hupsel/PRODUCTION_CROP_LOGICAL_POSIX_20261105.json') == '' }}
-        shell: bash
+          python3 -B tests/dataqual15_hupsel/hupsel_canonical_bridge15.py \
+            --output "$RUNNER_TEMP/hupsel-history"
+      - name: Current Hupsel native restart and refusals against canonical at O0 and O2
         run: |
           for opt in O0 O2; do
-            python3 -B tests/dataqual15_hupsel/production_crop_logical_native.py --compiler /usr/bin/gfortran --optimization "$opt" --output "$RUNNER_TEMP/current-crop-logical-$opt"
+            python3 -B tests/dataqual15_hupsel/hupsel_canonical_bridge15.py \
+              --history "$RUNNER_TEMP/hupsel-history/HISTORY.json" --compiler /usr/bin/gfortran \
+              --opt "$opt" --output "$RUNNER_TEMP/hupsel-current-$opt"
           done
-      - name: Exact current source, inherited executed postimage and unmodified predecessor
-        run: python3 -B tests/dataqual15/verify_current_native_admission.py --output "$RUNNER_TEMP/current-crop-logical-preservation"
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && hashFiles('integration/dataqual15_hupsel/PRODUCTION_CROP_LOGICAL_POSIX_20261105.json') == '' }}
+        if: always()
         with:
-          name: production-crop-logical-actual-posix
+          name: hupsel-current-archive-bridge
           path: |
-            ${{ runner.temp }}/current-crop-logical-O0
-            ${{ runner.temp }}/current-crop-logical-O2
+            ${{ runner.temp }}/hupsel-history
+            ${{ runner.temp }}/hupsel-current-O0
+            ${{ runner.temp }}/hupsel-current-O2

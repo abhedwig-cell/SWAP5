@@ -85,12 +85,25 @@ git diff --check -- src/runtime/mod_fmr_parallel_worker_pool.f90   tests/fpe/tes
 
 python3 - <<'PY'
 import subprocess
+
+canonical = "origin/integration/f-ci-canonical"
+admission = "84f4861c4a21e942d2e4954004a05fab39f31083"
 base=subprocess.check_output(
-    ["git","merge-base","HEAD","origin/integration/f-ci-canonical"],text=True
+    ["git","merge-base","HEAD",canonical],text=True
 ).strip()
+candidate = "HEAD"
+# A3 measures the original admission's scope. Once it is inherited, the
+# worker, aggregate and mass tests above still exercise the current source.
+inherited = subprocess.run(["git", "merge-base", "--is-ancestor", admission, base], check=False)
+if inherited.returncode == 0:
+    base, candidate = subprocess.check_output(
+        ["git", "show", "-s", "--format=%P", admission], text=True
+    ).split()
+elif inherited.returncode != 1:
+    raise SystemExit("F_PE_MULTI06_SOURCE_SCOPE_FAIL cannot resolve original admission")
 src=[
     p for p in subprocess.check_output(
-        ["git","diff","--name-only",base+"..HEAD","--","src"],text=True
+        ["git","diff","--name-only",base,candidate,"--","src"],text=True
     ).splitlines() if p
 ]
 expected=["src/runtime/mod_fmr_parallel_worker_pool.f90"]

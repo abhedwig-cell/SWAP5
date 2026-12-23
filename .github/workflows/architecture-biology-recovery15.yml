@@ -1,0 +1,81 @@
+name: ARCH-CLOSURE15 retained Linux O0 biology recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/architecture-generic-closure15]
+    paths:
+      - '.github/workflows/architecture-biology-recovery15.yml'
+permissions:
+  contents: read
+concurrency:
+  group: arch-closure15-biology-recovery
+  cancel-in-progress: false
+jobs:
+  recovered-wofost-O0:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      # Rebuild at the original checkout root. gfortran embeds source paths in
+      # allocated ELF data under the retained debug/check flags; nesting this
+      # immutable producer under /producer changes the loaded image.
+      - name: Immutable scientific producer at original source path
+        uses: actions/checkout@v4
+        with:
+          ref: 62e3a784ca69ed59e0b6297a7d3cb31aa8aa2fef
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.f90
+            /integration/architecture-modularity01/*.json
+      - name: Current orchestrator and centrally retained original evidence
+        uses: actions/checkout@v4
+        with:
+          path: qualification
+          persist-credentials: false
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/recover_linux_biology15.py
+            /integration/architecture-modularity01/recover_cancelled_biology15.py
+            /integration/architecture-modularity01/test_recover_cancelled_biology15.py
+            /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_API.json
+            /integration/architecture-modularity01/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip
+            /integration/architecture-modularity01/CLOSURE15_CONTRACT.md
+      # Checkout paths are relative to GITHUB_WORKSPACE. Move the orchestrator
+      # out before validating the producer's untracked-file status.
+      - name: Move orchestrator outside frozen producer
+        run: mv -T -- "$GITHUB_WORKSPACE/qualification" "$RUNNER_TEMP/qualification15"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compiler and pure recovery refusal guards
+        run: |
+          if ! command -v gfortran; then sudo apt-get update; sudo apt-get install -y gfortran; fi
+          gfortran --version
+          python -B "$RUNNER_TEMP/qualification15/integration/architecture-modularity01/test_recover_cancelled_biology15.py"
+      - name: One authenticated ten-day suffix and all current gates
+        run: |
+          qualification="$RUNNER_TEMP/qualification15/integration/architecture-modularity01"
+          python -B "$qualification/recover_linux_biology15.py" \
+            --producer "$GITHUB_WORKSPACE" \
+            --archive "$qualification/BIOLOGY14_CANCELLED_O0_ORIGINAL.zip" \
+            --receipt "$qualification/BIOLOGY14_CANCELLED_O0_API.json" \
+            --work "$RUNNER_TEMP/biology-recovery15"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arch-closure15-recovered-wofost-O0
+          path: ${{ runner.temp }}/biology-recovery15
+          retention-days: 30
