@@ -24,10 +24,14 @@ contains
     type(hydraulic_wall_result_t),intent(out)::r
     real(real64)::bottom,top,matrix_level,delta,wet_length,wet_top,dry_bottom,dry_length
     real(real64)::fu,fw,dfu,lower,upper,sorp,dlower,dupper,dsorp,dry_rate,dry_derivative
-    r=hydraulic_wall_result_t()
-    if(.not.all(ieee_is_finite([q%matrix_head,q%cell_elevation,q%cell_thickness,q%macro_level, &
-      q%wet_conductance,q%dry_conductance,q%unsaturated_mobility,q%mobility_dhead, &
-      q%full_wall_sorptivity_rate,q%sorptivity_dhead,q%flow_reduction])))return
+    ! The result's default initialization applies on entry through INTENT(OUT).
+    ! Check the individual scalars without packing a temporary array per cell.
+    if(.not.ieee_is_finite(q%matrix_head).or..not.ieee_is_finite(q%cell_elevation).or. &
+       .not.ieee_is_finite(q%cell_thickness).or..not.ieee_is_finite(q%macro_level).or. &
+       .not.ieee_is_finite(q%wet_conductance).or..not.ieee_is_finite(q%dry_conductance).or. &
+       .not.ieee_is_finite(q%unsaturated_mobility).or..not.ieee_is_finite(q%mobility_dhead).or. &
+       .not.ieee_is_finite(q%full_wall_sorptivity_rate).or..not.ieee_is_finite(q%sorptivity_dhead).or. &
+       .not.ieee_is_finite(q%flow_reduction))return
     if(q%cell_thickness<=0d0.or.min(q%wet_conductance,q%dry_conductance,q%full_wall_sorptivity_rate)<0d0)return
     if(q%unsaturated_mobility<0d0.or.q%unsaturated_mobility>1d0)return
     if(q%flow_reduction<0d0.or.q%flow_reduction>1d0)return
@@ -70,7 +74,8 @@ contains
     r%to_macro_rate=q%flow_reduction*r%to_macro_rate
     r%to_matrix_dhead=q%flow_reduction*r%to_matrix_dhead
     r%to_macro_dhead=q%flow_reduction*r%to_macro_dhead
-    r%valid=all(ieee_is_finite([r%to_matrix_rate,r%to_macro_rate,r%to_matrix_dhead,r%to_macro_dhead]))
+    r%valid=ieee_is_finite(r%to_matrix_rate).and.ieee_is_finite(r%to_macro_rate).and. &
+      ieee_is_finite(r%to_matrix_dhead).and.ieee_is_finite(r%to_macro_dhead)
     if(min(r%to_matrix_rate,r%to_macro_rate)<0d0)r%valid=.false.
   end subroutine
   pure real(real64)function hydraulic_unsaturated_wall_fraction(h,z,dz,macro_level)result(fraction)

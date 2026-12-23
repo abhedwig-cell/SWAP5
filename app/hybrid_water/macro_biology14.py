@@ -168,12 +168,16 @@ def run_application14(meta,exe,bundle,output,days=None,restart=None,checkpoints=
  if native is not None:checkpoint(output/'latest-accepted.zip',native,record)
  persist()
  for day in range(record['day']+1,last+1):
-  work=output/('day-'+str(day).zfill(4));work.mkdir();target=work/'native.bin';argv=[str(exe),str(bundle/'input/native-input'),str(native)if native else'-',str(target),str(meta['project']['material_id']),str(day),str(biology)if biology else'-',diagnostic,format(meta['project']['maximum_caller_interval_days'],'.17g')];start=time.monotonic()
-  p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,'PATH':str(exe.parent)+os.pathsep+'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')})
-  try:stdout,stderr=p.communicate(timeout=max(0,20-(time.monotonic()-start)));c=dict(returncode=p.returncode,censored=False)
-  except subprocess.TimeoutExpired:p.kill();stdout,stderr=p.communicate();c=dict(returncode=None,censored=True)
-  c.update(seconds=time.monotonic()-start,day=day,deadline_includes_process_creation=True,limit_seconds=20);(work/'stdout').write_bytes(stdout);(work/'stderr').write_bytes(stderr);atomic_json(work/'NATIVE_EXECUTION14.json',dict(c,argv=argv,binding=meta['binding']));result['day_routes'].append(c)
+  work=output/('day-'+str(day).zfill(4));work.mkdir();target=work/'native.bin';argv=[str(exe),str(bundle/'input/native-input'),str(native)if native else'-',str(target),str(meta['project']['material_id']),str(day),str(biology)if biology else'-',diagnostic,format(meta['project']['maximum_caller_interval_days'],'.17g')]
+  with (work/'stdout').open('wb') as stdout_file, (work/'stderr').open('wb') as stderr_file:
+   start=time.monotonic()
+   p=subprocess.Popen(argv,stdout=stdout_file,stderr=stderr_file,env={**os.environ,'PATH':str(exe.parent)+os.pathsep+'C:/msys64/ucrt64/bin'+os.pathsep+os.environ.get('PATH','')})
+   try:p.wait(timeout=max(0,20-(time.monotonic()-start)));c=dict(returncode=p.returncode,censored=False)
+   except subprocess.TimeoutExpired:p.kill();p.wait();c=dict(returncode=None,censored=True)
+   c.update(seconds=time.monotonic()-start,day=day,deadline_includes_process_creation=True,limit_seconds=20)
+  atomic_json(work/'NATIVE_EXECUTION14.json',dict(c,argv=argv,binding=meta['binding']));result['day_routes'].append(c)
   if c['censored']or c['returncode']!=0 or c['seconds']>20:result['status']='NATIVE_CENSORED'if c['censored']else'NATIVE_REFUSED';persist();return result
+  stdout=(work/'stdout').read_bytes()
   old=read_native((work/'native.bin-initial.bin').read_bytes(),material);new=read_native(target.read_bytes(),material)
   previous_biology=(work/'native.bin-crop-initial.bin').read_bytes();next_biology=work/'native.bin-crop.bin'
   check_biology_header(previous_biology,meta,day-1);check_biology_header(next_biology.read_bytes(),meta,day)
