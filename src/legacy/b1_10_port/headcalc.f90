@@ -106,7 +106,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    logical :: picard_corner_available, picard_corner_active
    type(reference_richards_state_binding_t) :: picard_corner_entry
    logical :: saturated_flux_available, saturated_flux_active, saturated_flux_seed, saturated_flux_seed_ok
-   logical :: saturation_contact_available, saturation_contact_trial, saturation_contact_ok
+   logical :: saturation_contact_available, saturation_contact_trial, saturation_contact_ok, saturation_contact_tried
    type(reference_richards_state_binding_t) :: saturation_contact_entry
    type(reference_richards_state_binding_t) :: saturated_flux_entry
    real(8) :: saturated_flux_target
@@ -488,6 +488,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    saturated_flux_active = .false.
    saturated_flux_seed = .false.
    saturation_contact_trial = .false.
+   saturation_contact_tried = .false.
    saturation_contact_available=saturation_contact_admitted()
    if (saturation_contact_available) saturation_contact_entry=state
 900 continue
@@ -544,6 +545,24 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !  calculate vector fsi_ws%residual (first time)
    call vector_F(1)
+   ! Select an origin already at the contact consistently before the
+   ! ill-conditioned Newton system can take compiler-dependent paths.
+   if (saturation_contact_available .and. .not.saturation_contact_tried .and. &
+       minval(state%hm1(1:NN)) >= -sqrt(sqrt(epsilon(1d0)))) then
+      saturation_contact_tried=.true.
+      saturation_contact_entry=state
+      call seed_closed_contact(saturation_contact_ok)
+      if (.not.saturation_contact_ok) then
+         state=saturation_contact_entry
+         call seed_saturation_contact(saturation_contact_ok)
+      end if
+      if (saturation_contact_ok) then
+         saturation_contact_trial=.true.
+      else
+         state=saturation_contact_entry
+      end if
+      goto 900
+   end if
    if (saturation_contact_trial) then
       if (typed_bottom_invalid .or. .not.all(ieee_is_finite(fsi_ws%residual(1:NN))) .or. &
           maxval(abs(dt*fsi_ws%residual(1:NN))) > CritDevBalCp .or. &
@@ -1288,7 +1307,7 @@ logical function saturation_contact_admitted() result(ok)
    if (legacy_state_binding .or. .not.provider_constitutive_active .or. .not.provider_top_active) return
    if (provider_dynamic_top_active .or. provider_macropore_active .or. scale_matrix_area) return
    if (swmacro/=0 .or. swbotb/=2 .or. swkimpl/=0 .or. swkmean/=1 .or. NN/=numnod) return
-   if (storage_rank/=0 .or. fsi_ws%tridag_factorization_capture_active) return
+   if (fsi_ws%tridag_factorization_capture_active) return
    if (state%ftoph .or. state%pondm1/=0d0) return
    select type (provider=>evaluation_context%constitutive)
    type is (b110_default_mvg_provider_t)
@@ -1298,6 +1317,25 @@ logical function saturation_contact_admitted() result(ok)
          .not.provider%parameters%conductivity_power_tail_enabled
    end select
 end function
+
+! A closed, nearly saturated column can change Darcy gradients without
+! changing storage. Preserve the accepted contact head and avoid solving
+! for a pressure gauge from cancellation in the small pore deficit.
+subroutine seed_closed_contact(ok)
+   logical,intent(out)::ok
+   real(8)::change(numnod),head
+   integer::contact
+   ok=.false.
+   if (count(state%hm1(1:NN)<0d0)>1) return
+   contact=minloc(state%hm1(1:NN),dim=1)
+   head=state%hm1(contact)
+   state%h(1:NN)=state%hm1(1:NN)
+   call contact_stock_change(change)
+   if (.not.all(ieee_is_finite(change))) return
+   if (abs(contact_imbalance(change))>CritDevBalTot) return
+   call contact_pressure_profile(change,contact,head,ok)
+   if (ok) ok=all(state%h(1:contact-1)>=0d0).and.all(state%h(contact+1:NN)>=0d0)
+end subroutine
 
 subroutine seed_saturation_contact(ok)
    logical,intent(out)::ok
