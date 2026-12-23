@@ -106,6 +106,8 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    logical :: picard_corner_available, picard_corner_active
    type(reference_richards_state_binding_t) :: picard_corner_entry
    logical :: saturated_flux_available, saturated_flux_active, saturated_flux_seed, saturated_flux_seed_ok
+   logical :: saturation_contact_available, saturation_contact_trial, saturation_contact_ok
+   type(reference_richards_state_binding_t) :: saturation_contact_entry
    type(reference_richards_state_binding_t) :: saturated_flux_entry
    real(8) :: saturated_flux_target
    real(8) :: bottom_dkdh
@@ -485,6 +487,9 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    saturated_flux_available = saturated_flux_restart_admitted()
    saturated_flux_active = .false.
    saturated_flux_seed = .false.
+   saturation_contact_trial = .false.
+   saturation_contact_available=saturation_contact_admitted()
+   if (saturation_contact_available) saturation_contact_entry=state
 900 continue
 
 !  reset conductivities (state%k, state%kmean) to time level t
@@ -539,6 +544,15 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !  calculate vector fsi_ws%residual (first time)
    call vector_F(1)
+   if (saturation_contact_trial) then
+      if (typed_bottom_invalid .or. .not.all(ieee_is_finite(fsi_ws%residual(1:NN))) .or. &
+          maxval(abs(dt*fsi_ws%residual(1:NN))) > CritDevBalCp .or. &
+          abs(dt*sum(fsi_ws%residual(1:NN))) > CritDevBalTot) then
+         state%fldecdt=.true.
+         ctx%control%request_dt_reduction=.true.
+         return
+      end if
+   end if
    if (saturated_flux_available .and. .not. saturated_flux_active) then
       saturated_flux_target = dt*sum(fsi_ws%residual(1:NN))
       saturated_flux_available = .not. state%ftoph .and. saturated_flux_target > 0d0 .and. &
@@ -593,6 +607,12 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       do i = 1, NN
          fsi_ws%old_head(i) = state%h(i)
       end do
+      if (saturation_contact_trial) then
+         sum1=sum(fsi_ws%residual(1:NN))
+         sump=sumold
+         Fmax=maxval(abs(fsi_ws%residual(1:NN)))
+         goto 1
+      end if
       if (provider_constitutive_active) then
          if (.not. provider_tuple_valid) then
             if (provider_tuple_from_candidate .and. SwKimpl == 0) then
@@ -874,7 +894,11 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          end if
       end if
 
-      if (dabs(sum1) > CritDevBalTot) flnonconv = .TRUE.
+      if (saturation_contact_trial) then
+         if (abs(dt*sum1)>CritDevBalTot) flnonconv=.true.
+      else
+         if (dabs(sum1) > CritDevBalTot) flnonconv = .TRUE.
+      end if
 
 !     save sump voor next iteration
       sumold = sump
@@ -943,12 +967,24 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          if (legacy_state_binding) call publish_legacy_state(state)
          return
       end if
+      if (saturation_contact_trial) exit
    ! end do solver_numbit = 1, MaxIt1
    end do
    ! Preserve the legacy DO-variable value after normal loop exhaustion.
    state%numbit = solver_numbit
 
 !  Convergence could not been reached
+   if (saturation_contact_available .and. .not.saturation_contact_trial) then
+      state=saturation_contact_entry
+      call seed_saturation_contact(saturation_contact_ok)
+      if (saturation_contact_ok) then
+         saturation_contact_trial=.true.
+         iBackTr=0
+         ctx%diagnostics%internal_retries=ctx%diagnostics%internal_retries+1
+         goto 900
+      end if
+      state=saturation_contact_entry
+   end if
    if (picard_corner_available .and. .not. picard_corner_active) then
       ! Picard already evaluates candidate K(h) in this domain. Near h=0,
       ! omitting its steep slope can prevent convergence even as dt shrinks.
@@ -1188,7 +1224,7 @@ subroutine check_candidate_convergence()
       do i = 1, NN
 
 !        test for water balance deviation of soil compartments
-         if (dabs(fsi_ws%residual(i)) >  CritDevBalCp) then
+         if (abs(fsi_ws%residual(i))*merge(dt,1d0,saturation_contact_trial) > CritDevBalCp) then
             if (macropore_iteration_policy_active()) fsi_ws%nonconverged_balance(i) = .TRUE.
             flnonconv     = .TRUE.
          end if
@@ -1244,6 +1280,54 @@ subroutine check_candidate_convergence()
 
 
 end subroutine check_candidate_convergence
+
+! A prescribed flux pair has a pressure gauge at complete saturation.
+! Consider the zero-head contact only after ordinary Newton failure.
+logical function saturation_contact_admitted() result(ok)
+   ok=.false.
+   if (legacy_state_binding .or. .not.provider_constitutive_active .or. .not.provider_top_active) return
+   if (provider_dynamic_top_active .or. provider_macropore_active .or. scale_matrix_area) return
+   if (swmacro/=0 .or. swbotb/=2 .or. swkimpl/=0 .or. swkmean/=1 .or. NN/=numnod) return
+   if (storage_rank/=0 .or. fsi_ws%tridag_factorization_capture_active) return
+   if (state%ftoph .or. state%pondm1/=0d0) return
+   select type (provider=>evaluation_context%constitutive)
+   type is (b110_default_mvg_provider_t)
+      if (.not.associated(provider%parameters)) return
+      ok=.not.provider%parameters%elastic_storage_active .and. &
+         .not.provider%parameters%ksatexm_extension_enabled .and. &
+         .not.provider%parameters%conductivity_power_tail_enabled
+   end select
+end function
+
+subroutine seed_saturation_contact(ok)
+   logical,intent(out)::ok
+   real(8)::stock_change(numnod),flux,face_k
+   integer::node
+   ok=.false.
+   state%h(1:NN)=0d0
+   call evaluation_context%constitutive%evaluate(state%h(1:numnod),fsi_ws%provider_theta, &
+        fsi_ws%provider_k,fsi_ws%provider_capacity,fsi_ws%provider_dkdh)
+   if (.not.all(ieee_is_finite(fsi_ws%provider_k(1:NN))) .or. any(fsi_ws%provider_k(1:NN)<=0d0)) return
+   state%theta(1:NN)=fsi_ws%provider_theta(1:NN)
+   call evaluation_context%constitutive%evaluate_water_content_increment(state%h(1:numnod),state%hm1(1:numnod), &
+        state%theta(1:numnod),state%thetm1(1:numnod),fsi_ws%provider_water_content_increment(1:numnod))
+   do node=1,NN
+      stock_change(node)=grid_dz(node)*fsi_ws%provider_water_content_increment(node) + &
+           dt*(fsi_ws%sink(node)-fsi_ws%source(node)+root_sink_term(node))
+   end do
+   if (.not.all(ieee_is_finite(stock_change))) return
+   if (abs(sum(stock_change)+dt*(state%qtop-state%qbot))>CritDevBalTot) return
+   flux=state%qtop
+   do node=2,NN
+      flux=flux+stock_change(node-1)/dt
+      face_k=hcomean(swkmean,fsi_ws%provider_k(node-1),fsi_ws%provider_k(node), &
+           grid_dz(node-1),grid_dz(node),node,0d0,0d0)
+      if (.not.ieee_is_finite(face_k).or.face_k<=0d0) return
+      state%h(node)=state%h(node-1)+grid_disnod(node)*(1d0+flux/face_k)
+   end do
+   state%h(1:NN)=state%h(1:NN)-minval(state%h(1:NN))
+   ok=all(ieee_is_finite(state%h(1:NN)))
+end subroutine
 
 logical function picard_corner_restart_admitted() result(ok)
    ok = .false.
