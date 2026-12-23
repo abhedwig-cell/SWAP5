@@ -29,6 +29,7 @@ ARCH15_PRODUCTION = {
     'src/adapter/mod_wofost_crop_native_codec.f90',
     'src/adapter/mod_crop_soil_n_joint_restart_file.f90',
 }
+ARCH16_PRODUCTION = {'app/hybrid_water/daily_host.py','app/hybrid_water/private_process_state10.py','tools/solute/run_water.py'}
 
 
 def require_emission_scope(changed):
@@ -41,9 +42,14 @@ def require_emission_scope(changed):
     assert changed==sorted(expected),changed
     from verify_scope import check
     closed = check()
-    assert closed['proof_method']=='literal_canonical_tree_plus_exact15_postimage'
+    method=closed['proof_method']
+    assert method in ('literal_canonical_tree_plus_exact15_postimage','literal_candidate15_tree_plus_exact16_postimage')
     assert closed['historical_inverse_reexecuted'] is False
-    return {'role': 'EXACT_ARCH15_LITERAL_GUARDED_SUCCESSOR',
+    if method=='literal_candidate15_tree_plus_exact16_postimage':
+        assert ARCH16_PRODUCTION<=set(closed['changed16_paths'])
+        assert closed['dependency_candidate']=='4bbb3962eca3918bc0ace509a92831c52436ee42'
+        assert closed['dependency_canonical_admission_claim']is False
+    return {'role': 'EXACT_ARCH16_LITERAL_GUARDED_SUCCESSOR'if method=='literal_candidate15_tree_plus_exact16_postimage'else'EXACT_ARCH15_LITERAL_GUARDED_SUCCESSOR',
             'closed_source': closed, 'added_paths': sorted(expected-{OWNER}),
             'historical_inverse_reexecuted': False,
             'literal_emitted_source_object_flag_module_library_checks_unchanged': True}

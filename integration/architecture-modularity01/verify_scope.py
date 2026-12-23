@@ -168,6 +168,68 @@ def check():
     return {**validate(now, lambda p: git('show', head + ':' + p)),
             'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
+DEPENDENCY16='4bbb3962eca3918bc0ace509a92831c52436ee42'
+FROZEN15_SHA256='2aa2b42cc7cb33ea9777c9284f82c2120c769d862ddab893611b0d7e162121d4'
+OWNER16=PREFIX+'closure_scope16.py'
+TEST16=PREFIX+'test_literal_scope16.py'
+# Root pins these independently after committing the reviewed owner and tests.
+OWNER16_COMMIT='63d449954a461852c8ced0f12691a05d8a2d1355'
+OWNER16_ENTRY='100644 blob 15c1290950cfead791b5107fa172accfb0028aa5'
+OWNER16_SHA256='82b4f697befa12e6f4856904918134a2969606a8bd067f5d6c81fdc6d9df40e1'
+TEST16_ENTRY='100644 blob 22b8a5a9a078e51a8ccc5bd2957b9e4344588c2f'
+
+@lru_cache(maxsize=1)
+def load_frozen15():
+    require_commit(DEPENDENCY16)
+    body=git('show',DEPENDENCY16+':'+PREFIX+'verify_scope.py')
+    assert hashlib.sha256(body).hexdigest()==FROZEN15_SHA256,'Changed frozen15 guard'
+    module=types.ModuleType('actual_frozen15_guard')
+    module.__file__=str(R/PREFIX/'verify_scope.py')
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def load_exception_owner16(read):
+    assert re.fullmatch(r'[0-9a-f]{40}',OWNER16_COMMIT),'Unpinned16 owner'
+    require_commit(OWNER16_COMMIT)
+    body=git('show',OWNER16_COMMIT+':'+OWNER16)
+    assert hashlib.sha256(body).hexdigest()==OWNER16_SHA256,'Changed pinned16 owner bytes'
+    assert entry(body)==OWNER16_ENTRY,'Changed pinned16 owner object'
+    assert entry(read(OWNER16))==OWNER16_ENTRY,'Unreviewed current16 owner'
+    module=types.ModuleType('independently_pinned16_owner')
+    module.__file__=str(R/OWNER16)
+    exec(compile(body,module.__file__,'exec'),module.__dict__)
+    return module
+
+def validate16(now,read):
+    owner=load_exception_owner16(read)
+    legacy=load_frozen15()
+    old_owner=legacy.load_exception_owner(lambda p:git('show',DEPENDENCY16+':'+p))
+    operational=old_owner.MODIFIED|old_owner.NEW|old_owner.QUALIFICATION|{
+        legacy.OWNER,legacy.CONTROL_TEST,PREFIX+'STATUS.json',
+        'src/legacy/b1_10_port/headcalc.f90',
+        'src/adapter/mod_reference_richards_legacy_binding.f90',
+        'src/adapter/mod_b110_production_soil_water_task2.f90'}
+    return owner.validate(now,read,tree,entry,git,
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
+
+# Explicit historical API. Its check reads the real current HEAD, so calling it
+# on a16 tree correctly refuses; actual immutable15 controls use its validate.
+validate15=validate
+def check15():
+    return load_frozen15().check()
+
+def check16():
+    assert not git('status','--porcelain'),'Dirty source checkout'
+    assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
+    head=git('rev-parse','HEAD').decode().strip()
+    proof=validate16(tree(head),lambda p:git('show',head+':'+p))
+    return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
+
+# Current live entrypoint; validate/check15 remain available for explicit actual
+# immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
+check=check16
+validate=validate16
+
 def publication_dependencies_preserved():
     check()
     return True
