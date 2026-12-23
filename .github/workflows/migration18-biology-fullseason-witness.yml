@@ -1,0 +1,97 @@
+name: Migration18 biology exact-source full-season witness
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-biology-fullseason-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-season:
+    name: Linux GNU full481 ${{ matrix.mode }} O0 and O2
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      HARNESS_SHA: 9e8ca85095f9d870a272d7d51879ec8ee50955a2
+      WITNESS: ${{ runner.temp }}/biology-fullseason
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pin existing qualification harness without changing tracked model source
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$WITNESS"
+          test "$(git rev-parse HEAD)" = "$MODEL_SHA"
+          command -v gfortran || { sudo apt-get update && sudo apt-get install -y gfortran; }
+          { printf 'model=%s\nharness=%s\nworkflow=%s\n' "$MODEL_SHA" "$HARNESS_SHA" "$GITHUB_SHA"; gfortran --version; python --version; uname -a; } > "$WITNESS/IDENTITY.txt"
+          git fetch --filter=blob:none --depth=1 origin "$HARNESS_SHA"
+          d=integration/architecture-modularity01
+          for f in qualify_biology_platform14.py audit_biology14.py late_biology14.py trajectory14.py compare_biology_optimizations14.py prepare_donor14.py donor_biology14.py donor_biology14.f90; do
+            blob=$(git rev-parse "$HARNESS_SHA:$d/$f")
+            if git cat-file -e "HEAD:$d/$f" 2>/dev/null; then
+              test "$(git rev-parse "HEAD:$d/$f")" = "$blob"
+            fi
+            if ! test -f "$d/$f"; then
+              git show "$HARNESS_SHA:$d/$f" > "$d/$f"
+            fi
+            test "$(git hash-object "$d/$f")" = "$blob"
+            printf '%s %s\n' "$blob" "$d/$f" >> "$WITNESS/IDENTITY.txt"
+          done
+          git diff --exit-code HEAD
+      - name: Exact-source full season O0, with actual independent readback
+        id: o0
+        if: steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          python -B integration/architecture-modularity01/qualify_biology_platform14.py --work "$WITNESS/O0" --opt O0 --mode "${{ matrix.mode }}"
+      - name: Exact-source full season O2, independently of O0 outcome
+        id: o2
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          python -B integration/architecture-modularity01/qualify_biology_platform14.py --work "$WITNESS/O2" --opt O2 --mode "${{ matrix.mode }}"
+      - name: Same-platform full trajectory comparison
+        if: always() && steps.o0.outcome == 'success' && steps.o2.outcome == 'success'
+        shell: bash
+        run: |
+          python -B integration/architecture-modularity01/compare_biology_optimizations14.py \
+            --O0-bundle "$WITNESS/O0/bundle" --O2-bundle "$WITNESS/O2/bundle" \
+            --O0-prefix "$WITNESS/O0/focus/two-days" --O2-prefix "$WITNESS/O2/focus/two-days" \
+            --O0-run "$WITNESS/O0/full481" --O2-run "$WITNESS/O2/full481" \
+            --output "$WITNESS/COMPARE14.json"
+          git diff --exit-code HEAD
+      - name: Retain evidence including failed attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biology-fullseason-${{ matrix.mode }}-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
