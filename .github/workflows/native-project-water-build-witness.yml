@@ -1,0 +1,84 @@
+name: Native-water ordinary builder preservation
+
+on:
+  push:
+    branches:
+      - codex/native-project-build-closure-canonical
+    paths:
+      - '.github/workflows/native-project-water-build-witness.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+            /tests/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build native-water bundle on exact builder-only candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          test "$(git hash-object tools/solute/build_project.py)" = "992fd3252160231b62b81b9728a1b39e9e54a017"
+          mkdir -p "$RUNNER_TEMP/native-water-witness"
+          echo "WITNESS=$RUNNER_TEMP/native-water-witness" >> "$GITHUB_ENV"
+          gfortran --version
+          python -B tools/solute/build_project.py --native-water --optimization "$OPT" --output "$RUNNER_TEMP/native-water-witness/build" 2>&1 | tee "$RUNNER_TEMP/native-water-witness/build.log"
+          git diff --exit-code HEAD
+      - name: Independently verify compiled executable bundle and source inventory
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ['WITNESS']); b=json.loads((p/'build/bundle.json').read_text())
+          sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+          assert b['status']=='BUILT' and b['native_water'] is True and b['optimization']==os.environ['OPT']
+          m=json.loads((Path(b['exe']).parent/'build-complete.json').read_text())
+          assert m['candidate']==os.environ['PIN'] and m['status']=='BUILT'
+          assert 'app/solute_project/main_water.f90' in m['new_project_providers']
+          assert {'project_reader','crop_reader','root_reader','exe','macro_reader'} <= set(b)
+          assert all(sha(n)==h and os.access(n,os.X_OK) for n,h in b['executable_sha256'].items())
+          assert m['executable_sha256']==sha(b['exe'])
+          assert all(sha(n)==h for n,h in m['input_sha256'].items())
+          assert all(sha(n)==h for n,h in m['reused_artifact_sha256'].items())
+          result={'status':'NATIVE_WATER_BUILD_ONLY_PASS_NOT_PHYSICS_ADMISSION','commit':m['candidate'],'optimization':b['optimization'],'compiler':m['compiler'],'source_count':len(m['input_sha256']),'providers_reused':m['reused_provider_objects'],'new_project_providers':m['new_project_providers'],'executable_sha256':b['executable_sha256']}
+          (p/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
+      - name: Retain native-water build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-water-build-${{ matrix.opt }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/native-water-witness/RESULT.json
+            ${{ runner.temp }}/native-water-witness/build.log
+            ${{ runner.temp }}/native-water-witness/build/bundle.json
+            ${{ runner.temp }}/native-water-witness/build/**/build-complete.json
+          retention-days: 30
