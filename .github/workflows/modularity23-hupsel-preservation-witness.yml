@@ -1,0 +1,159 @@
+name: MOD23 120 day macro-free and original restart preservation
+on:
+  push:
+    branches:
+      - codex/modularity23-abstract-macropore-executor
+    paths:
+      - '.github/workflows/modularity23-hupsel-preservation-witness.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ownership20-hupsel-${{ matrix.opt }}-51560279364
+          run-id: 51560279364
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ownership20-previous
+      - name: Execute exact ordinary build and original direct and resumed prefix
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod23-hupsel"
+          mkdir "$root"
+          echo "RESULT_DIR=$root" >> "$GITHUB_ENV"
+          gfortran --version > "$root/COMPILER.txt"
+          python -B tools/solute/build_project.py --fallow-reader --optimization "$OPT" --output "$root/build" 2>&1 | tee "$root/build.log"
+          run(){
+            local role="$1" day="$2"; shift 2
+            python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$root/build" --prepare-days 120 --stop-at-day "$day" --timeout-seconds 300 --output "$root/$role" "$@" 2>&1 | tee "$root/$role.log"
+          }
+          run five 5
+          run full120 120
+          if [[ "$OPT" == O2 ]]; then
+            run direct30 30
+            run restart30 30 --restart "$root/five/restart.bin"
+            run restart120 120 --restart "$root/restart30/restart.bin"
+          fi
+          git diff --exit-code HEAD
+      - name: Authenticate provenance, physical budgets, same-opt outputs, original restart endpoint identity
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv, hashlib, json, math, os, re
+          from pathlib import Path
+          w=Path(os.environ['RESULT_DIR'])
+          prev=Path(os.environ['RUNNER_TEMP'])/'ownership20-previous'
+          opt=os.environ['OPT']
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          outputs=('state.csv','temperature.csv','endpoint.csv','restart.bin','budget.csv','checkpoint.bin')
+          old_exact={
+            'O0':['2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b','423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e','7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1','909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c','9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553','909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c'],
+            'O2':['cefed4f82bf880185310a0f3c2dedae40e1ca3eadf637cc628f228339900e01c','b733663869501d319dac1d3f3b54b522deddc210239a68ccd6b0e53dd5006f06','7a7cf25052b5db36b72275a45bb35322b6647719aaf9f47f7ca53673b0efb465','1ea533baa52195e82b35b081250f287a3ae77f01844a4b94d4abfcc524828c0e','5d70c91cb0a8724081ddcb8cc05e7e77f79f963092eb84eb8f3cde9b4741e93b','1ea533baa52195e82b35b081250f287a3ae77f01844a4b94d4abfcc524828c0e']
+          }
+          pat=re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
+          norm=lambda raw:pat.sub(b'! fallow_reader_sha256=VERIFIED',raw,count=1)
+          report={'status':'RUNNING','candidate':os.environ['PIN'],'prior_actor':'790cd7ad2e952a9ef4453a9966c0f815e68b3c71','opt':opt,'runs':{},'cross_opt_parity_claimed':False,'historical_perf01_pass_claimed':False}
+          def save():
+              (w/'RESULT.json').write_text(json.dumps(report,indent=2)+'\n')
+          try:
+              b=json.loads((w/'build/bundle.json').read_text())
+              c=json.loads((w/'build/column/build-complete.json').read_text())
+              assert b['status']==c['status']=='BUILT' and b['optimization']==opt
+              assert c['candidate']==os.environ['PIN']
+              for n,d in b['executable_sha256'].items(): assert sha(Path(n).read_bytes())==d
+              forbidden={'mod_macropore_single_column_runtime.f90','mod_ppa_wu05a16_inner_macropore_provider.f90','mod_fmr_production_application_bootstrap.f90'}
+              assert not forbidden & {Path(n).name for n in c['input_sha256']}
+              reader=b['executable_sha256'][b['fallow_reader']]
+              roles={'five':5,'full120':120}
+              if opt=='O2': roles.update(direct30=30,restart30=30,restart120=120)
+              records={}
+              for role,day in roles.items():
+                  p=w/role
+                  m=json.loads((p/'manifest.json').read_text())
+                  assert m['build_candidate']==c['candidate'] and m['status']=='COMPLETE' and m['returncode']==0
+                  assert m['compiler']==c['compiler'] and m['flags'][0]=='-'+opt
+                  assert m['build_input_sha256']==c['input_sha256']
+                  for n,d in m['build_input_sha256'].items(): assert sha(Path(n).read_bytes())==d,n
+                  for n,d in m['files'].items(): assert sha((p/n).read_bytes())==d,n
+                  assert m['executable_sha256']==c['executable_sha256']==b['executable_sha256'][b['exe']]
+                  raw=(p/'input.nml').read_bytes()
+                  assert sha(raw)==m['input_sha256'] and sha((p/'input.swp').read_bytes())==m['swp_sha256']
+                  assert len(pat.findall(raw))==1 and pat.findall(raw)[0].decode()==reader
+                  parent={'restart30':'five','restart120':'restart30'}.get(role)
+                  assert m['parent_restart_sha256']==(sha((w/parent/'restart.bin').read_bytes()) if parent else None)
+                  rows=list(csv.DictReader((p/'budget.csv').open()))
+                  assert rows and float(rows[-1]['t1_day'])==day
+                  assert all(math.isfinite(float(v)) for row in rows for v in row.values())
+                  water=max(abs(float(row['water_residual_cm'])) for row in rows)
+                  solute=max(abs(float(row['solute_residual_mg_cm2'])) for row in rows)
+                  assert water<1e-10 and solute<1e-10
+                  report['runs'][role]={'day':day,'budget_rows':len(rows),'water_residual_cm':water,'solute_residual_mg_cm2':solute,'native_seconds':m['native_seconds'],'parent_restart_sha256':m['parent_restart_sha256'],'output_sha256':{n:sha((p/n).read_bytes()) for n in outputs}}
+                  records[role]=m
+                  save()
+              p=prev/'candidate-run'
+              old=json.loads((p/'manifest.json').read_text())
+              assert old['build_candidate']==report['prior_actor'] and old['status']=='COMPLETE' and old['returncode']==0
+              assert old['compiler']==records['full120']['compiler']
+              for n,d in old['files'].items(): assert sha((p/n).read_bytes())==d,n
+              assert [sha((p/n).read_bytes()) for n in outputs]==old_exact[opt]
+              assert norm((p/'input.nml').read_bytes())==norm((w/'full120/input.nml').read_bytes())
+              assert (p/'input.swp').read_bytes()==(w/'full120/input.swp').read_bytes()
+              assert report['runs']['full120']['budget_rows']==121
+              report['same_opt_full120_exact']={n:(p/n).read_bytes()==(w/'full120'/n).read_bytes() for n in outputs}
+              assert all(report['same_opt_full120_exact'].values())
+              if opt=='O2':
+                  fields=('state.csv','temperature.csv','endpoint.csv','restart.bin')
+                  report['restart_exact']={}
+                  for a,z in [('direct30','restart30'),('full120','restart120')]:
+                      comparison={n:(w/a/n).read_bytes()==(w/z/n).read_bytes() for n in fields}
+                      report['restart_exact'][a+'='+z]=comparison
+                      assert all(comparison.values()),comparison
+              report['status']='ACTUAL_MATCHED_OPT_120_AND_SELECTED_RESTART_PRESERVATION_PASS'
+          except BaseException as e:
+              report.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod23-hupsel-${{ matrix.opt }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod23-hupsel/*/
+            !${{ runner.temp }}/mod23-hupsel/build/**/*
+            ${{ runner.temp }}/mod23-hupsel/build/bundle.json
+            ${{ runner.temp }}/mod23-hupsel/build/**/build-complete.json
+            ${{ runner.temp }}/mod23-hupsel/*.log
+            ${{ runner.temp }}/mod23-hupsel/RESULT.json
+            ${{ runner.temp }}/mod23-hupsel/COMPILER.txt
+          retention-days: 30
