@@ -91,7 +91,12 @@ def main():
  project_flags=flags+['-J'+str(column),'-I'+str(column)]
  for index,source in enumerate(additions):
   obj=column/f'project-{index:04d}.o'
-  run(fc+project_flags+['-c',source,'-o',obj],column,'project_provider_compile')
+  # The existing original-germination adapter uses GNU's RENAME intrinsic.
+  # Preserve its established compiler behavior (the dedicated Hupsel builder
+  # does not use -std=f2008) without weakening flags for other providers.
+  # A separate portable publication-owner migration needs actual restart tests.
+  selected_flags=project_flags+(['-fall-intrinsics'] if source==ROOT/'app/solute_project/hupsel_germination.f90' else [])
+  run(fc+selected_flags+['-c',source,'-o',obj],column,'project_provider_compile')
   project_objects.append(obj)
  publication=ROOT/'app/support/restart_publish.c'
  if publication not in reused and any(any(symbol in s.read_text() for symbol in ('swap5_restart_publish','swap5_generation_publish')) for s in additions):
