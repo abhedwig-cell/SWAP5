@@ -1,0 +1,45 @@
+{
+  "status": "STATIC_REPLAY_OF_REAL_BUILD_GRAPH_WITH_EXACT_CHANGED_SOURCE_IMPORTS_NOT_COMPILATION",
+  "actual_receipt_actor": "5960bb0bee75c26adf62fdd5ed70d91f0050b37e",
+  "artifact_id": 17755154962,
+  "artifact_sha256": "96a5922ee87df447c9e3e748a10adbb4927e31986d9bc56851c3b6e2ce9d67cc",
+  "new_source_actor": "8b1dde138acfbbc0cb544a49f017197ced873dda",
+  "old_direct_runtime_consumers": [
+    "src/runtime/mod_fmr_macropore_core_profile.f90",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90"
+  ],
+  "new_direct_runtime_consumers": [
+    "src/runtime/mod_fmr_serialized_reference_backend.f90"
+  ],
+  "old_core_profile_source_count": 27,
+  "new_core_profile_source_count": 17,
+  "removed_core_profile_sources": [
+    "src/process/macropore/mod_macropore_covering_layer_input.f90",
+    "src/process/macropore/mod_macropore_standard_storage.f90",
+    "src/process/macropore/mod_ppa_wu05_perch19_reduction_controller.f90",
+    "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+    "src/process/macropore/mod_ppa_wu05a6_vertical_flux_reconstruction.f90",
+    "src/runtime/mod_fmr_macropore_top_input.f90",
+    "src/runtime/mod_macropore_single_column_runtime.f90",
+    "src/runtime/mod_macropore_standard_rate_adapter.f90",
+    "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+    "src/solver/mod_macropore_exchange_overlay_provider.f90",
+    "src/solver/mod_soil_water_solver_contract.f90"
+  ],
+  "added_core_profile_sources": [
+    "src/runtime/mod_macropore_runtime_policy.f90"
+  ],
+  "new_policy_closure": [
+    "src/runtime/mod_macropore_runtime_policy.f90"
+  ],
+  "exact_changed_source_blobs": {
+    "src/runtime/mod_macropore_runtime_policy.f90": "5c29ec1e36535d2bc74effa5b064042e2b1569a1",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "2a46569a40488278c6f2dda0cff209df82439bc2",
+    "src/runtime/mod_fmr_macropore_core_profile.f90": "b0606c52d0e614d6e63ae99ffb4104346511d1b0",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "7e35d4d11e632b7c60cdd772a495609290073bc5",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "9c32d8b5a3f4fe2a1644aff38a05a1666406234c",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "20b35706006b4a35e01a06883adbd533d61c44bc"
+  }
+}
