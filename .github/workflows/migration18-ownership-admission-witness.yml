@@ -1,0 +1,105 @@
+name: Workspace ownership successor source guard and focused O2
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-ownership-admission-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PIN: 5960bb0bee75c26adf62fdd5ed70d91f0050b37e
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5960bb0bee75c26adf62fdd5ed70d91f0050b37e
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+      - name: Validate actual successor and preserve historical exact source control
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/ownership19-source.json"
+          python -B integration/architecture-modularity01/test_scope.py
+          PYTHONPATH=integration/architecture-modularity01 python -B - <<'PY'
+          import verify_scope as s
+          import closure_scope19 as o
+          now=s.tree(s.git('rev-parse','HEAD').decode().strip())
+          base=s.tree(o.BASE);impl=s.tree(o.IMPLEMENTATION)
+          o.finite_successor(now,base,impl,s.OWNER19_ENTRY)
+          for path in (o.PROVIDER,'src/legacy/b1_10_port/headcalc.f90',o.OWNER):
+              changed=dict(now);changed[path]=s.entry(b'actual negative control')
+              try:o.finite_successor(changed,base,impl,s.OWNER19_ENTRY)
+              except AssertionError:pass
+              else:raise AssertionError(('improperly accepted',path))
+          changed=dict(now);changed['src/process/unreviewed.f90']=s.entry(b'foreign source')
+          try:o.finite_successor(changed,base,impl,s.OWNER19_ENTRY)
+          except AssertionError:pass
+          else:raise AssertionError('unreviewed path accepted')
+          print('OWNERSHIP19_EXACT_AND_NEGATIVES_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership19-source-guard
+          path: ${{ runner.temp }}/ownership19-source.json
+          if-no-files-found: warn
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      PIN: 5960bb0bee75c26adf62fdd5ed70d91f0050b37e
+      MODE: ${{ matrix.mode }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5960bb0bee75c26adf62fdd5ed70d91f0050b37e
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual focused O2 production and malformed-state controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/ownership19-focused"
+          mkdir "$root"
+          gfortran --version
+          python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/input"
+          python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$MODE" --build-only --input "$root/input/water/$MODE.json" --output "$root/bundle" --kernel-opt O2
+          python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+          python -B integration/architecture-modularity01/preflight_biology14.py --bundle "$root/bundle" --origin "$root/focus/two-days/accepted-day-1.zip" --output "$root/preflight"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership19-focused-${{ matrix.mode }}-O2
+          path: ${{ runner.temp }}/ownership19-focused
+          if-no-files-found: warn
+          retention-days: 30
