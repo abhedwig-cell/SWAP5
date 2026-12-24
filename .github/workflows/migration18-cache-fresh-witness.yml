@@ -1,0 +1,134 @@
+name: Migration18 cache-on versus fresh-rate actual solver comparison
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-cache-fresh-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      CACHED_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      FRESH_SHA: 4b5a922ad97e65d5e376d2918fbcd56945432e48
+      MODE: ${{ matrix.mode }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/cache-fresh" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/cache-fresh"
+      - uses: actions/checkout@v4
+        with:
+          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          path: cached
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 4b5a922ad97e65d5e376d2918fbcd56945432e48
+          path: fresh
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Authenticate sole diagnostic change and compile each actor independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cached rev-parse HEAD)" = "$CACHED_SHA"
+          test "$(git -C fresh rev-parse HEAD)" = "$FRESH_SHA"
+          python -B - <<'PY'
+          import subprocess as sp
+          from pathlib import Path
+          def tree(path):
+              return {k.decode():v.decode() for v,k in (row.split(b'\t',1) for row in sp.check_output(['git','-C',path,'ls-tree','-r','-z','HEAD']).split(b'\0') if row)}
+          a,b=tree('cached'),tree('fresh')
+          p='src/runtime/mod_macropore_single_column_runtime.f90'
+          assert a.keys()==b.keys() and [x for x in a if a[x]!=b[x]]==[p]
+          old=(Path('cached')/p).read_bytes()
+          new=(Path('fresh')/p).read_bytes()
+          needle=b'base_request%boundary%bottom_mode,policy%perched_jacobian_enabled,inner_rate_workspace)'
+          assert old.count(needle)==1 and old.replace(needle,needle.replace(b',inner_rate_workspace)',b')'))==new
+          PY
+          gfortran --version
+          for actor in cached fresh; do
+            mkdir "$WITNESS/$actor"
+            (
+              cd "$GITHUB_WORKSPACE/$actor"
+              root="$WITNESS/$actor"
+              python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/source-cache"
+              python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$MODE" --build-only --input "$root/source-cache/water/$MODE.json" --output "$root/bundle" --kernel-opt O0
+              python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+              git diff --exit-code HEAD
+            ) > "$WITNESS/$actor.log" 2>&1
+          done
+      - name: Compare all actual day-one and day-two soil and crop images, history and rollback
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          w=Path(os.environ['WITNESS'])
+          j={'status':'RUNNING','mode':os.environ['MODE'],'cached':os.environ['CACHED_SHA'],'fresh':os.environ['FRESH_SHA'],'complete_native_images':0}
+          save=lambda:(w/'CACHE_COMPARE.json').write_text(json.dumps(j,indent=2)+'\n')
+          save()
+          try:
+              conf=[json.loads((w/a/'bundle/APPLICATION.json').read_bytes()) for a in ('cached','fresh')]
+              assert conf[0]['project']==conf[1]['project'] and conf[0]['sources']==conf[1]['sources']
+              assert conf[0]['binding']!=conf[1]['binding']
+              reports=[json.loads((w/a/'focus/FOCUS14.json').read_bytes()) for a in ('cached','fresh')]
+              assert all(x['status']=='ACTUAL_JOINT_COLD_AND_REAL_REFUSAL_ROLLBACK_RETRY_PASS' for x in reports)
+              paths=[w/a/'focus/two-days' for a in ('cached','fresh')]
+              rows=[[json.loads(line) for line in (p/'daily.jsonl').read_text().splitlines()] for p in paths]
+              assert len(rows[0])==len(rows[1])==2 and rows[0]==rows[1], 'actual accepted history differs'
+              sha=lambda b:hashlib.sha256(b).hexdigest()
+              for day in (1,2):
+                  for name in ('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):
+                      data=[(p/f'day-{day:04d}'/name).read_bytes() for p in paths]
+                      assert data[0]==data[1],(day,name,sha(data[0]),sha(data[1]))
+                      j['complete_native_images']+=1
+              j.update(status='ACTUAL_CACHE_FRESH_FOCUSED_TRAJECTORY_EXACT_PASS',accepted_days=2,profiles_same=True,
+                       per_actor_cold_and_real_refusal_rollback_retry=True)
+          except BaseException as e:
+              j.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(j,indent=2))
+          PY
+      - name: Retain both actual actors even if a run fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-fresh-${{ matrix.mode }}-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
