@@ -315,8 +315,39 @@ def validate23(now, read):
 def check23():
     return check_postimage(validate23)
 
-check = check23
-validate = validate23
+MOD24_BASE = 'bba87aad94c5c2c389d43cfa91cb274a8da9ef65'
+MOD24_POSTIMAGE = '83e02770f037c2d37762e4780f4e59e97ba9b1fc'
+MOD24_RUNNER = 'tests/modularity/run_modular_tests.py'
+MOD24_TEST = 'tests/modularity/test_macropore_feedback_selection.py'
+
+
+def validate24(now, read):
+    baseline = tree(MOD24_BASE)
+    postimage = tree(MOD24_POSTIMAGE)
+    assert MOD24_TEST not in baseline
+    for path in (MOD24_RUNNER, MOD24_TEST):
+        assert now[path] == postimage[path] == entry(read(path)), ('Unreviewed MOD24 input', path)
+
+    inherited_tree = dict(now)
+    inherited_tree[MOD24_RUNNER] = baseline[MOD24_RUNNER]
+    del inherited_tree[MOD24_TEST]
+
+    def inherited_read(path):
+        if path == MOD24_RUNNER:
+            return git('show', MOD24_BASE + ':' + path)
+        return read(path)
+
+    return {**validate23(inherited_tree, inherited_read),
+            'mod24_exact_local_feedback_postimage': MOD24_POSTIMAGE,
+            'mod24_local_feedback_paths': [MOD24_RUNNER, MOD24_TEST]}
+
+
+def check24():
+    return check_postimage(validate24)
+
+
+check = check24
+validate = validate24
 
 def publication_dependencies_preserved():
     check()
