@@ -1,0 +1,72 @@
+{
+  "status": "ACTUAL_RETAINED_ARTIFACT_READBACK_SCOPE_BOUND",
+  "date": "2026-12-24",
+  "original_model": "a9d5d0405686bcc83f35f3b7a942e4970b484831",
+  "ownership_model": "8064bd6858bc158874095a938ae75a82366189ba",
+  "source_successor": "5960bb0bee75c26adf62fdd5ed70d91f0050b37e",
+  "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+  "optimization": "O0",
+  "flags_difference": "only absolute -I/-J directory names",
+  "changed_compiled_source": [
+    "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90"
+  ],
+  "profiles": [
+    {
+      "mode": "tsum",
+      "original_artifact": 17754617313,
+      "original_zip_sha256": "4b8aad7a7568187d176c268b6432adebb3e72b790ae8d069a82d50dc5401a757",
+      "successor_artifact": 17753654326,
+      "successor_zip_sha256": "2ddfac0dbb28a7faced2db8ca924bc08a96b030964900ab2acc3eed26d89f054",
+      "input_sources_exact": true,
+      "project_exact": true,
+      "accepted_history_exact": true,
+      "native_images_exact": 8,
+      "distinct_shadow_observations": 3264
+    },
+    {
+      "mode": "wofost",
+      "original_artifact": 17753912477,
+      "original_zip_sha256": "d5ade0e6e0c1cabbecfe9139e610fd748c46da6d90219ac273b80fb454ec191c",
+      "successor_artifact": 17753199932,
+      "successor_zip_sha256": "2ee370a2cee89e48dbca2732d3a1b6afef19ca8ae071ce4f62961bc69551c414",
+      "input_sources_exact": true,
+      "project_exact": true,
+      "accepted_history_exact": true,
+      "native_images_exact": 8,
+      "distinct_shadow_observations": 6237
+    }
+  ],
+  "hupsel": {
+    "artifact": 17755515333,
+    "actual_build": "aff4ed3ef2f8ee83a909fd412f45601bd6288fa8",
+    "completed_cases": 6,
+    "out_of": 7,
+    "case_stopped": "O0-120",
+    "last_budget_day": 104,
+    "wall_timeout_seconds": 120,
+    "first_step_count_difference_day_interval": [
+      4.083333333333333,
+      5
+    ],
+    "substeps": {
+      "O0": 5352,
+      "O2": 4724
+    },
+    "max_day5_head_difference_cm": 0.00009542802814621609,
+    "max_day5_theta_difference": 1.3865789810774132e-7,
+    "max_day5_temperature_difference_C": 7.043705272380407e-7,
+    "day5_total_water_difference_cm": 0.000006025543939358613,
+    "max_water_residual_cm": 2.3092638912203256e-14,
+    "max_solute_residual_mg_cm2": 9.553836888276379e-12,
+    "O2_direct_restart_endpoints_exact": true,
+    "O0_O2_day5_exact": false,
+    "diagnosis": "external wall-time censor and actual optimization-dependent path; no numerical acceptance claim"
+  },
+  "limitations": [
+    "Two actual days for ownership successor, not a new complete season.",
+    "Same compiler binary and platform; no universal cross-platform claim.",
+    "Original 481-day evidence remains bound to its own model actor.",
+    "Hupsel exact O0/O2 parity remains open; no tolerance changed.",
+    "No canonical acceptance granted."
+  ]
+}
