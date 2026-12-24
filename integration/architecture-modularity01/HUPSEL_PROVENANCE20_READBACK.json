@@ -1,0 +1,96 @@
+{
+  "status": "BOUNDED_HUPSEL_SAME_OPTIMIZATION_READBACK_PASS",
+  "qualification": "five days only; not historical or cross-optimization admission",
+  "archive_sha256": {
+    "canonical": "11953dae392a42a2b3e4c68fe5fd729401587c248f4a8d90096b83b54f140146",
+    "biology": "87ce57a1406cdd26a8da778455ca0782e1cbe88b920bde9cafd196dce145d990"
+  },
+  "runs": {
+    "canonical": 51557291321,
+    "biology": 51552757513
+  },
+  "cases": {
+    "O0": {
+      "same_optimization_exact": {
+        "state.csv": true,
+        "temperature.csv": true,
+        "endpoint.csv": true,
+        "restart.bin": true,
+        "budget.csv": true,
+        "checkpoint.bin": true
+      },
+      "canonical_reader": "26f19031a9a2f141da8b63ba47780ed7d423e155ee9beb220db2589250ee4fd4",
+      "biology_reader": "e1f9b14165a8f70cbc50a7f52190c5292afb5523ab8ca7948a2e141069650393",
+      "canonical_water_residual_cm": 2.3092638912203256e-14,
+      "canonical_solute_residual_mg_cm2": 4.249045559845399e-12,
+      "biology_water_residual_cm": 2.3092638912203256e-14,
+      "biology_solute_residual_mg_cm2": 4.249045559845399e-12,
+      "substeps": [
+        172,
+        128,
+        212,
+        84,
+        13114,
+        5352
+      ],
+      "differing_build_inputs": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90"
+      ]
+    },
+    "O2": {
+      "same_optimization_exact": {
+        "state.csv": true,
+        "temperature.csv": true,
+        "endpoint.csv": true,
+        "restart.bin": true,
+        "budget.csv": true,
+        "checkpoint.bin": true
+      },
+      "canonical_reader": "aa1030e12ebe367ce8b9cb9158730472ba9fe8057d2cbdd8ec7e583d69e4d176",
+      "biology_reader": "eb27f80dd72f8d9085d99b418eee55d25948f9f19bed390dd1938456e3ba387f",
+      "canonical_water_residual_cm": 8.881784197001252e-15,
+      "canonical_solute_residual_mg_cm2": 4.241940132487798e-12,
+      "biology_water_residual_cm": 8.881784197001252e-15,
+      "biology_solute_residual_mg_cm2": 4.241940132487798e-12,
+      "substeps": [
+        172,
+        128,
+        212,
+        84,
+        13114,
+        4724
+      ],
+      "differing_build_inputs": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90"
+      ]
+    }
+  },
+  "negative_controls": {
+    "O0": {
+      "foreign_reader_refused": true,
+      "changed_model_input_refused": true,
+      "changed_state_refused": true
+    },
+    "O2": {
+      "foreign_reader_refused": true,
+      "changed_model_input_refused": true,
+      "changed_state_refused": true
+    }
+  },
+  "canonical_cross_optimization_exact": {
+    "state.csv": false,
+    "temperature.csv": false,
+    "endpoint.csv": false,
+    "restart.bin": false,
+    "budget.csv": false,
+    "checkpoint.bin": false
+  }
+}
