@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      PIN: 154aef4992a56c7b9cebaf1a018e63fe28f77afb
+      PIN: 775b5b03021fafe1eab24cd3824e111c61a63d5c
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 154aef4992a56c7b9cebaf1a018e63fe28f77afb
+          ref: 775b5b03021fafe1eab24cd3824e111c61a63d5c
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
