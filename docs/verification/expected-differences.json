@@ -8,7 +8,7 @@
   "comparison_edges": {
     "B0_to_B1": {
       "oracle": "B0",
-      "candidate": "B1.12",
+      "candidate": "B1.13",
       "authoritative_ledger": "docs/verification/legacy-differences.md",
       "entries": [
         {
@@ -253,6 +253,26 @@
             "all original N scientific bodies",
             "SWAP5 source and historical reference pins",
             "hydraulic/solver/forcing policies"
+          ]
+        },
+        {
+          "difference_id": "SWAP-020",
+          "comparison_edge": "B0_to_B1",
+          "status": "ADMITTED_B1",
+          "source_decision_or_finding": "reference/swap-4.3.1/patches/SWAP-020/finding.md",
+          "first_admitted_tag_or_commit": "B1.13",
+          "affected_outputs": [
+            "microscopic root water uptake matric flux potential and hydraulic conductivity lookup near the wilting cutoff",
+            "microscopic uptake and coupled state/flux response attributable to the corrected omitted integral or formerly unwritten table values"
+          ],
+          "expected_direction_or_envelope": "For SWDROUGHT=2 or 3, initialize M/K at h=-20000 cm and normalize the fractional final logarithmic interval; M gains the formerly omitted integral above the last interval. Dry-side zero M/K remains. Only attributable microscopic RWU responses are admitted; no unrestricted divergence.",
+          "qualification_evidence": "reference/swap-4.3.1/patches/SWAP-020/qualification.md",
+          "known_unchanged_scope": [
+            "SWDROUGHT=1 macroscopic root water uptake",
+            "soil constitutive functions outside lookup interpolation",
+            "mass-conservation requirements",
+            "solver and time-step policy",
+            "historical B1 snapshot pins and SWAP5 production source"
           ]
         }
       ]
