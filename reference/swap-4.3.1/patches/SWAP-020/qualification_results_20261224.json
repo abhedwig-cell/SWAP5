@@ -1,0 +1,997 @@
+{
+  "status": "candidate_qualification",
+  "reference_manifest": "5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e",
+  "archive_sha256": "18396ecb9ec297e360d9ef720b8f5359522bca05070c6305c5d9608324247f4c",
+  "compiler": "gfortran 14.2.0",
+  "compileflags": [
+    "-O2",
+    "-cpp",
+    "-Dlinux",
+    "-finit-local-zero",
+    "-ffree-line-length-none",
+    "-fallow-argument-mismatch"
+  ],
+  "executables": {
+    "swap_b112": "ed1ef3222cc86c73dd07ac66d1fae07a5d71745874cda973a7ce8b0563944cc5",
+    "swap_b112_sw20": "ce23bc8215d37588fd64b301d446221d1821f9fca13b01c549e6b80aa7ecf0a5"
+  },
+  "isolated_fortran": {
+    "status": "PASS",
+    "evaluations": 60006,
+    "layers": 2,
+    "allocations": 3
+  },
+  "full_model": [
+    {
+      "case": "GPP_PILOT_DETAILED",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0,
+        "LAI": 0,
+        "WSO": 0,
+        "WDM": 0,
+        "PGASST": 0,
+        "GASST": 0,
+        "MREST": 0
+      },
+      "cumulative_TACT_mm": 798.7063053999999,
+      "max_abs_BALDEV_mm": 0.2444153,
+      "end_equal_excluding_timestamp": false,
+      "inputs_sha256": {
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b",
+        "swap.swp": "c8012370f342d5144ad2feeed4f350da5b1fe20ab6bbb16e64eadf7b20815cb0",
+        "crop2025.crp": "61f169994c4b2f74162dba5c0e519d08c4a6360a73d2370458f1d3e7eb8f81a4",
+        "crop2026.crp": "a79ade8167badfe0bd4a69ab8da823a782739b059f8ace535a881e5f07f46deb"
+      }
+    },
+    {
+      "case": "GPP_PILOT_NATIVE",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0,
+        "LAI": 0,
+        "WSO": 0,
+        "WDM": 0,
+        "PGASST": 0,
+        "GASST": 0,
+        "MREST": 0
+      },
+      "cumulative_TACT_mm": 300.9468578,
+      "max_abs_BALDEV_mm": 0.033025,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b",
+        "swap.swp": "c57435d9867aaaa60e4b2eb5ff29e422dfb8ff0ae7346ac10f4edd86fead1dee",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "26204a088b3a361d2093b40cd8fa585f9e911d8292cf4b3f295910d42c81d192"
+      }
+    },
+    {
+      "case": "GW075",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 1641.6825232198105,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "e84eb57d685fa59526cddcf6a0b29a062ebb8027c5ce69e3db2efe26c9c67501",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    },
+    {
+      "case": "GW125",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 1641.6526984198106,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "10819c1716e2593a338dea56205fe5eb05e4421a9d9a7c5a4640585742d07e00",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    },
+    {
+      "case": "GW175",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 1631.6336577198106,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "02cc8283c4d7eae4540ff766ed5a1dd844abcab18e27c6adcce5b27bd4a81b63",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    },
+    {
+      "case": "GW250",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 1472.5749521198104,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "f0d256efc5cabe75bdfedfa436985d82e1ac3fd50df3bdc643d6c916731acd46",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    },
+    {
+      "case": "GWVAR",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 1574.0570825198108,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "3b2cf38e4712e5dbaa7cb926445c86fd05844c7d0ed6e1599b902560705af277",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    },
+    {
+      "case": "HUPSEL",
+      "records": 37,
+      "first_date": "2001-12-31",
+      "last_date": "2004-12-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 910.3870999999999,
+      "max_abs_BALDEV_mm": 0.31260000000000004,
+      "end_equal_excluding_timestamp": null,
+      "inputs_sha256": {
+        "swap.swp": "518b9cee6cbd9ed6d26e77e599fad35a8073ad744336eaa6f2613a69297196e2",
+        "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+        "maize.crp": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+        "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+        "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+        "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+      }
+    },
+    {
+      "case": "PROD_5015_11_GWL_982",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 803.9146354,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "77833826a12d3031d18ab2bece01975e1fd6b06ba922964a7a43e38455cc80a9",
+        "swap.swp": "12a619d0094ff7f1d04f5ffba976bcdf3bc42593821881faf69b1d434c2521f4",
+        "crop2025.crp": "e5881eaa3905c1970145f419acdbbd72718fd6618a8c66d72bc3e66c76ce4c17",
+        "crop2026.crp": "e5881eaa3905c1970145f419acdbbd72718fd6618a8c66d72bc3e66c76ce4c17"
+      }
+    },
+    {
+      "case": "PROD_5015_12_GWL_5157",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 994.6585927000001,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "6217d5e05663708a7dbe4ab1c629b2024bd30e409a9461272eb826b76495118c",
+        "swap.swp": "297010015549bbd3702dd58d94d31d9c23774a33e2494b109b3cd620973025a3",
+        "crop2025.crp": "bfb7eea81781da04d4ebc96687e6a8a4f5dd06ca19e5322110a34617519c8fa8",
+        "crop2026.crp": "bfb7eea81781da04d4ebc96687e6a8a4f5dd06ca19e5322110a34617519c8fa8"
+      }
+    },
+    {
+      "case": "PROD_5015_13_GWL_12763",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 684.7011786,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "66df322985b8aab0d6a3d711c8ca14c7fe79273d71adf80956cb3ede2bb6ac6c",
+        "swap.swp": "dfad51d3cb889df297565314d560e85d646197933ab7fdc0dfda2a79ebfdd856",
+        "crop2025.crp": "efa5d135938019db4d355f1c4a6967170a9ea6976abee892ee6654fa34a13484",
+        "crop2026.crp": "efa5d135938019db4d355f1c4a6967170a9ea6976abee892ee6654fa34a13484"
+      }
+    },
+    {
+      "case": "PROD_5015_1_GWL_7961",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 306.3570859,
+      "max_abs_BALDEV_mm": 0.0391417,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "33ace3263500099e9a6decc8fb69fc4216cac06c49e1b9d9b19a17cc0f634b62",
+        "swap.swp": "93a9f551b8ac8e721ca27389163c489edf385622e3ccdf8d0bc227f4292735d3",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1"
+      }
+    },
+    {
+      "case": "PROD_5015_1_HEAD_7839",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 306.67292180000004,
+      "max_abs_BALDEV_mm": 0.0144314,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "25a54647f292d662f8bbbed1403e6b2549fa70cda2f0e6a197a84a88dbd425f8",
+        "swap.swp": "77222f6f391e1109d65eb64e57ee6628adc1549fd0f980811c0d5de899142bad",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1"
+      }
+    },
+    {
+      "case": "PROD_5015_2_GWL_37287",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 530.073283,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "93df07d4d549e93ee4e18e4f561efeaa598b820cf590c8bfeab5d6f4c6f627c8",
+        "swap.swp": "1e48f94ff6511054929067671186685129fd5222113dd8d7f171d89e38c9f911",
+        "crop2025.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e",
+        "crop2026.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e"
+      }
+    },
+    {
+      "case": "PROD_5015_2_HEAD_29359",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 436.91927309999994,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b",
+        "swap.swp": "0fc30cfe19898640fa4b21aa88b60eb148418f83ddc10da3475b4b50796050b9",
+        "crop2025.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1"
+      }
+    },
+    {
+      "case": "PROD_5015_4_GWL_46976",
+      "records": 670,
+      "first_date": "2024-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 311.4467431,
+      "max_abs_BALDEV_mm": 0.1676577,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "hourly.met": "93df07d4d549e93ee4e18e4f561efeaa598b820cf590c8bfeab5d6f4c6f627c8",
+        "swap.swp": "8eca6719d776758124edeb83d0bc1505bc035443fe2c769f27cd8aa25eece796",
+        "crop2025.crp": "fae4afb94f9feb3a9ddba2bd7b42a669ed2ec7ef512db4cdccc84d62955c92e9",
+        "crop2026.crp": "1d3438afcf9eb1c5c4ac7b2133a61f899a47840818bdc642b53ea8bc10dbbe43"
+      }
+    },
+    {
+      "case": "REF",
+      "records": 1036,
+      "first_date": "2023-12-31",
+      "last_date": "2026-10-31",
+      "data_equal": true,
+      "max_abs_delta_by_field": {
+        "RAIN": 0,
+        "IRRIG": 0,
+        "RUNOFF": 0,
+        "EIC": 0,
+        "EPD": 0,
+        "EPOT": 0,
+        "EACT": 0,
+        "TPOT": 0,
+        "TACT": 0,
+        "DRN": 0,
+        "BOT": 0,
+        "GWL": 0,
+        "PD_VOL": 0,
+        "IC_VOL": 0,
+        "WTOT": 0,
+        "DSTOR": 0,
+        "BALDEV": 0
+      },
+      "cumulative_TACT_mm": 735.5130404727627,
+      "max_abs_BALDEV_mm": 0,
+      "end_equal_excluding_timestamp": true,
+      "inputs_sha256": {
+        "heath2024.crp": "53351bafb6145e55e389077ca7a2d4cc797c2747f82293b95e8268e7a6239b5a",
+        "swap.swp": "aee91f28993395ce85a673b57fa5737e1b64ff16466befe0110cbe764bb6864f",
+        "heath2025.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "heath2026.crp": "019a4359ffc93da8943c704edb2b7f1d97aa717c2d0618bed40fd87dca04180d",
+        "detailed.rain": "1f91996c772a1cb0b41aad722016c25e351906966830ea723af0849c1f1dcdb9",
+        "daily.met": "4b0b87ed18fda66f75e1d2bcf366403ea6766480d2c609ce27518d3ccaffba90"
+      }
+    }
+  ],
+  "real_soil_probe": {
+    "status": "PASS",
+    "rows": [
+      "SWAP020_REAL_SOIL   1  -2.000100000000000E+04   0.000000000000000E+00   0.000000000000000E+00",
+      "SWAP020_REAL_SOIL   1  -2.000000000000000E+04   0.000000000000000E+00   1.025998288735792E-13",
+      "SWAP020_REAL_SOIL   1  -1.999999900000000E+04   1.031151004769709E-16   1.025998557574833E-13",
+      "SWAP020_REAL_SOIL   1  -1.999000000000000E+04   1.031408841183543E-12   1.028687351370489E-13",
+      "SWAP020_REAL_SOIL   1  -1.997500000000000E+04   2.579489935993440E-12   1.032723468631961E-13",
+      "SWAP020_REAL_SOIL   1  -1.995262314968879E+04   4.891063873341688E-12   1.038750144819001E-13",
+      "SWAP020_REAL_SOIL   1  -1.990000000000000E+04   1.064668521092733E-11   1.053929438515844E-13",
+      "SWAP020_REAL_SOIL   2  -2.000100000000000E+04   0.000000000000000E+00   0.000000000000000E+00",
+      "SWAP020_REAL_SOIL   2  -2.000000000000000E+04   0.000000000000000E+00   3.780917895769032E-11",
+      "SWAP020_REAL_SOIL   2  -1.999999900000000E+04   3.795918332786141E-14   3.780918718122986E-11",
+      "SWAP020_REAL_SOIL   2  -1.999000000000000E+04   3.796867491508388E-10   3.789143491585890E-11",
+      "SWAP020_REAL_SOIL   2  -1.997500000000000E+04   9.495731558213074E-10   3.801489603883137E-11",
+      "SWAP020_REAL_SOIL   2  -1.995262314968879E+04   1.800519898420904E-09   3.819924653254627E-11",
+      "SWAP020_REAL_SOIL   2  -1.990000000000000E+04   3.894594006470488E-09   3.865832099130624E-11",
+      "SWAP020_REAL_SOIL   1  -2.000100000000000E+04   0.000000000000000E+00   0.000000000000000E+00",
+      "SWAP020_REAL_SOIL   1  -2.000000000000000E+04   0.000000000000000E+00   1.025998288735792E-13",
+      "SWAP020_REAL_SOIL   1  -1.999999900000000E+04   1.031151004769709E-16   1.025998557574833E-13",
+      "SWAP020_REAL_SOIL   1  -1.999000000000000E+04   1.031408841183543E-12   1.028687351370489E-13",
+      "SWAP020_REAL_SOIL   1  -1.997500000000000E+04   2.579489935993440E-12   1.032723468631961E-13",
+      "SWAP020_REAL_SOIL   1  -1.995262314968879E+04   4.891063873341688E-12   1.038750144819001E-13",
+      "SWAP020_REAL_SOIL   1  -1.990000000000000E+04   1.064668521092733E-11   1.053929438515844E-13",
+      "SWAP020_REAL_SOIL   2  -2.000100000000000E+04   0.000000000000000E+00   0.000000000000000E+00",
+      "SWAP020_REAL_SOIL   2  -2.000000000000000E+04   0.000000000000000E+00   3.780917895769032E-11",
+      "SWAP020_REAL_SOIL   2  -1.999999900000000E+04   3.795918332786141E-14   3.780918718122986E-11",
+      "SWAP020_REAL_SOIL   2  -1.999000000000000E+04   3.796867491508388E-10   3.789143491585890E-11",
+      "SWAP020_REAL_SOIL   2  -1.997500000000000E+04   9.495731558213074E-10   3.801489603883137E-11",
+      "SWAP020_REAL_SOIL   2  -1.995262314968879E+04   1.800519898420904E-09   3.819924653254627E-11",
+      "SWAP020_REAL_SOIL   2  -1.990000000000000E+04   3.894594006470488E-09   3.865832099130624E-11"
+    ],
+    "full_output_equal_to_uninstrumented_candidate": true
+  },
+  "archived_crop_configuration_audit": [
+    {
+      "name": "SYMPHONICA_Kalmthout_100m_GPP_recovery_round3_20261222.zip",
+      "size": 189008730,
+      "selector_counts": {},
+      "examples": {}
+    },
+    {
+      "name": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "size": 213302918,
+      "selector_counts": {
+        "1": 10032,
+        "3": 6
+      },
+      "examples": {
+        "1": "cases/expansion/07839/crop2025.crp",
+        "3": "gpp_pilot/original_grass.crp"
+      }
+    },
+    {
+      "name": "SYMPHONICA_Kalmthout_BrabantseWal_fullbatch_10872_20261217.zip",
+      "size": 317548894,
+      "selector_counts": {
+        "1": 11738
+      },
+      "examples": {
+        "1": "cases/forest/10980/crop2025.crp"
+      }
+    },
+    {
+      "name": "SYMPHONICA_Kalmthout_forest_July_spatial_pilot.zip",
+      "size": 48288925,
+      "selector_counts": {
+        "1": 2364
+      },
+      "examples": {
+        "1": "2025-07-01_2025-07-31_neutral_equivalent/cases/00753/crop2025.crp"
+      }
+    },
+    {
+      "name": "SYMPHONICA_WENR_SWAP431_outputselectie_AB_diagnose_20261224.zip",
+      "size": 484005,
+      "selector_counts": {},
+      "examples": {}
+    },
+    {
+      "name": "kalmthout_boundary_pilot.zip",
+      "size": 166350,
+      "selector_counts": {
+        "1": 3
+      },
+      "examples": {
+        "1": "common/heath2024.crp"
+      }
+    }
+  ],
+  "output_selection": "Both A and B changed INLIST_CSV to identical scalar list; original archived vector list fails csv_write in stock B1.12. This is a controlled comparison, not a byte-identical replay of SWAP production build. GPP pilot rerun additionally reports LAI, WSO, WDM, PGASST, GASST, MREST; unavailable sentinel values counted separately.",
+  "limitations": [
+    "Hupsel original frequency monthly, not daily",
+    "Kalmthout scenarios were configuration-only before this run, not full production grid",
+    "No independent verification of every original production executable or configuration",
+    "No claim that legacy undefined values reliably cause full simulation divergence",
+    "Production archives include 21,744 regular crop files, all SWDROUGHT=1; this is a Kalmthout archive scope finding, not all five use cases. A/B selected eight real groups from 5015 batch; latter source is conditional deck evidence, not proof of production admission."
+  ],
+  "production_case_identities": [
+    {
+      "case": "PROD_5015_11_GWL_982",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/deep_A/00982",
+      "class_2025": 11,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "868e8190f53b56416fbfea7213811ebd4bc889400ca357fb8cf7a157722853fb",
+        "crop2025.crp": "e5881eaa3905c1970145f419acdbbd72718fd6618a8c66d72bc3e66c76ce4c17",
+        "crop2026.crp": "e5881eaa3905c1970145f419acdbbd72718fd6618a8c66d72bc3e66c76ce4c17",
+        "hourly.met": "77833826a12d3031d18ab2bece01975e1fd6b06ba922964a7a43e38455cc80a9"
+      }
+    },
+    {
+      "case": "PROD_5015_12_GWL_5157",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/deep_A/05157",
+      "class_2025": 12,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "27ef97e2411fa5da75db508c33d199f359e03b8df1aa3480cd9fe34fbd9ff303",
+        "crop2025.crp": "bfb7eea81781da04d4ebc96687e6a8a4f5dd06ca19e5322110a34617519c8fa8",
+        "crop2026.crp": "bfb7eea81781da04d4ebc96687e6a8a4f5dd06ca19e5322110a34617519c8fa8",
+        "hourly.met": "6217d5e05663708a7dbe4ab1c629b2024bd30e409a9461272eb826b76495118c"
+      }
+    },
+    {
+      "case": "PROD_5015_13_GWL_12763",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/deep_A/12763",
+      "class_2025": 13,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "b00c8e7785092ec0d04b76a033a6877a9bf3c9559b585a51d8310b35eae277a4",
+        "crop2025.crp": "efa5d135938019db4d355f1c4a6967170a9ea6976abee892ee6654fa34a13484",
+        "crop2026.crp": "efa5d135938019db4d355f1c4a6967170a9ea6976abee892ee6654fa34a13484",
+        "hourly.met": "66df322985b8aab0d6a3d711c8ca14c7fe79273d71adf80956cb3ede2bb6ac6c"
+      }
+    },
+    {
+      "case": "PROD_5015_1_HEAD_7839",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/expansion/07839",
+      "class_2025": 1,
+      "bottom": "HEAD",
+      "original_hashes": {
+        "swap.swp": "9db7f7cde4cdcf045ae698ed785946cdcad07ac04862d4a27380facc959d62cb",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "hourly.met": "25a54647f292d662f8bbbed1403e6b2549fa70cda2f0e6a197a84a88dbd425f8"
+      }
+    },
+    {
+      "case": "PROD_5015_1_GWL_7961",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/expansion/07961",
+      "class_2025": 1,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "a1d1c51d758b6e4f62220505ba308aa3f488a220e5b426d84158b84472345d2b",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "hourly.met": "33ace3263500099e9a6decc8fb69fc4216cac06c49e1b9d9b19a17cc0f634b62"
+      }
+    },
+    {
+      "case": "PROD_5015_2_HEAD_29359",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/expansion/29359",
+      "class_2025": 2,
+      "bottom": "HEAD",
+      "original_hashes": {
+        "swap.swp": "ab134f7fc9173e2bdefe7fbb9904d2295995544f93f978a76797a5655ae95cb1",
+        "crop2025.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e",
+        "crop2026.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b"
+      }
+    },
+    {
+      "case": "PROD_5015_2_GWL_37287",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/expansion/37287",
+      "class_2025": 2,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "2b40e9a3ea92761b195287899b4db135353165d6bb53a8a13ffc51fe861e495a",
+        "crop2025.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e",
+        "crop2026.crp": "8a8233a2f15f71768df7bb2408d738da58a68d30ef21c7dd0f2abd7730cbf10e",
+        "hourly.met": "93df07d4d549e93ee4e18e4f561efeaa598b820cf590c8bfeab5d6f4c6f627c8"
+      }
+    },
+    {
+      "case": "PROD_5015_4_GWL_46976",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "cases/expansion/46976",
+      "class_2025": 4,
+      "bottom": "GWL",
+      "original_hashes": {
+        "swap.swp": "5445603dbbe338ec5c39dd53858885a72b9c4a0c8d29c6fc64845ad529790c42",
+        "crop2025.crp": "fae4afb94f9feb3a9ddba2bd7b42a669ed2ec7ef512db4cdccc84d62955c92e9",
+        "crop2026.crp": "1d3438afcf9eb1c5c4ac7b2133a61f899a47840818bdc642b53ea8bc10dbbe43",
+        "hourly.met": "93df07d4d549e93ee4e18e4f561efeaa598b820cf590c8bfeab5d6f4c6f627c8"
+      }
+    },
+    {
+      "case": "GPP_PILOT_DETAILED",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "gpp_pilot/detailed",
+      "original_hashes": {
+        "swap.swp": "d64963ef010a5d300b7226c606a13bfcb4cbb5bb7bbe6e68f2d3ed6627b28ef9",
+        "crop2025.crp": "61f169994c4b2f74162dba5c0e519d08c4a6360a73d2370458f1d3e7eb8f81a4",
+        "crop2026.crp": "a79ade8167badfe0bd4a69ab8da823a782739b059f8ace535a881e5f07f46deb",
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b"
+      }
+    },
+    {
+      "case": "GPP_PILOT_NATIVE",
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "archived_group": "gpp_pilot/native",
+      "original_hashes": {
+        "swap.swp": "752c2889ca4e8b37e453645caf36876e17da29cee97695a82f9f0c3bb651a05e",
+        "crop2025.crp": "6e1105c4473174611ff8db25f32309989174e290d43324719386dc270f3c9bd1",
+        "crop2026.crp": "26204a088b3a361d2093b40cd8fa585f9e911d8292cf4b3f295910d42c81d192",
+        "hourly.met": "799ba0ae59117ab1a4d3042fff7d2f9a860d424f2c5c94055c05c28c777ca00b"
+      }
+    }
+  ],
+  "production_archive_selector_counts": [
+    {
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_batch_5015_20261217.zip",
+      "counts": [
+        {
+          "scope": "gpp_pilot",
+          "selector": "1",
+          "files": 2
+        },
+        {
+          "scope": "gpp_pilot",
+          "selector": "3",
+          "files": 6
+        },
+        {
+          "scope": "production_cases",
+          "selector": "1",
+          "files": 10030
+        }
+      ],
+      "nonmacro_paths": [
+        "gpp_pilot/original_grass.crp",
+        "gpp_pilot/original_potato.crp",
+        "gpp_pilot/detailed_oxygen2_failed/crop2025.crp",
+        "gpp_pilot/detailed_oxygen2_failed/crop2026.crp",
+        "gpp_pilot/detailed/crop2025.crp",
+        "gpp_pilot/detailed/crop2026.crp"
+      ]
+    },
+    {
+      "archive": "SYMPHONICA_Kalmthout_BrabantseWal_fullbatch_10872_20261217.zip",
+      "counts": [
+        {
+          "scope": "numerical_retry",
+          "selector": "1",
+          "files": 24
+        },
+        {
+          "scope": "production_cases",
+          "selector": "1",
+          "files": 11714
+        }
+      ],
+      "nonmacro_paths": []
+    }
+  ],
+  "gpp_pilot_output_audit": {
+    "GPP_PILOT_DETAILED": {
+      "GASST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 466.29337285,
+        "max_abs_A_B_delta": 0
+      },
+      "PGASST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 467.76373176,
+        "max_abs_A_B_delta": 0
+      },
+      "MREST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 123.71495882,
+        "max_abs_A_B_delta": 0
+      },
+      "WDM": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 23954.1645,
+        "max_abs_A_B_delta": 0
+      },
+      "WSO": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 19296.8931,
+        "max_abs_A_B_delta": 0
+      },
+      "LAI": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 4.97565062,
+        "max_abs_A_B_delta": 0
+      }
+    },
+    "GPP_PILOT_NATIVE": {
+      "GASST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 0,
+        "max_abs_A_B_delta": 0
+      },
+      "PGASST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 0,
+        "max_abs_A_B_delta": 0
+      },
+      "MREST": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 0,
+        "max_abs_A_B_delta": 0
+      },
+      "WDM": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 0,
+        "max_abs_A_B_delta": 0
+      },
+      "WSO": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 0,
+        "max_abs_A_B_delta": 0
+      },
+      "LAI": {
+        "negative_sentinel_count": 150,
+        "valid_count": 520,
+        "max_valid": 4,
+        "max_abs_A_B_delta": 0
+      }
+    }
+  }
+}
