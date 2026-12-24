@@ -106,6 +106,8 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    logical :: picard_corner_available, picard_corner_active
    type(reference_richards_state_binding_t) :: picard_corner_entry
    logical :: saturated_flux_available, saturated_flux_active, saturated_flux_seed, saturated_flux_seed_ok
+   logical :: saturation_contact_available, saturation_contact_trial, saturation_contact_ok, saturation_contact_tried
+   type(reference_richards_state_binding_t) :: saturation_contact_entry
    type(reference_richards_state_binding_t) :: saturated_flux_entry
    real(8) :: saturated_flux_target
    real(8) :: bottom_dkdh
@@ -485,6 +487,10 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    saturated_flux_available = saturated_flux_restart_admitted()
    saturated_flux_active = .false.
    saturated_flux_seed = .false.
+   saturation_contact_trial = .false.
+   saturation_contact_tried = .false.
+   saturation_contact_available=saturation_contact_admitted()
+   if (saturation_contact_available) saturation_contact_entry=state
 900 continue
 
 !  reset conductivities (state%k, state%kmean) to time level t
@@ -539,6 +545,33 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !  calculate vector fsi_ws%residual (first time)
    call vector_F(1)
+   ! Select an origin already at the contact consistently before the
+   ! ill-conditioned Newton system can take compiler-dependent paths.
+   if (saturation_contact_available .and. .not.saturation_contact_tried .and. &
+       minval(state%hm1(1:NN)) >= -sqrt(sqrt(epsilon(1d0)))) then
+      saturation_contact_tried=.true.
+      saturation_contact_entry=state
+      call seed_closed_contact(saturation_contact_ok)
+      if (.not.saturation_contact_ok) then
+         state=saturation_contact_entry
+         call seed_saturation_contact(saturation_contact_ok)
+      end if
+      if (saturation_contact_ok) then
+         saturation_contact_trial=.true.
+      else
+         state=saturation_contact_entry
+      end if
+      goto 900
+   end if
+   if (saturation_contact_trial) then
+      if (typed_bottom_invalid .or. .not.all(ieee_is_finite(fsi_ws%residual(1:NN))) .or. &
+          maxval(abs(dt*fsi_ws%residual(1:NN))) > CritDevBalCp .or. &
+          abs(dt*sum(fsi_ws%residual(1:NN))) > CritDevBalTot) then
+         state%fldecdt=.true.
+         ctx%control%request_dt_reduction=.true.
+         return
+      end if
+   end if
    if (saturated_flux_available .and. .not. saturated_flux_active) then
       saturated_flux_target = dt*sum(fsi_ws%residual(1:NN))
       saturated_flux_available = .not. state%ftoph .and. saturated_flux_target > 0d0 .and. &
@@ -593,6 +626,12 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       do i = 1, NN
          fsi_ws%old_head(i) = state%h(i)
       end do
+      if (saturation_contact_trial) then
+         sum1=sum(fsi_ws%residual(1:NN))
+         sump=sumold
+         Fmax=maxval(abs(fsi_ws%residual(1:NN)))
+         goto 1
+      end if
       if (provider_constitutive_active) then
          if (.not. provider_tuple_valid) then
             if (provider_tuple_from_candidate .and. SwKimpl == 0) then
@@ -874,7 +913,11 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          end if
       end if
 
-      if (dabs(sum1) > CritDevBalTot) flnonconv = .TRUE.
+      if (saturation_contact_trial) then
+         if (abs(dt*sum1)>CritDevBalTot) flnonconv=.true.
+      else
+         if (dabs(sum1) > CritDevBalTot) flnonconv = .TRUE.
+      end if
 
 !     save sump voor next iteration
       sumold = sump
@@ -943,12 +986,24 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          if (legacy_state_binding) call publish_legacy_state(state)
          return
       end if
+      if (saturation_contact_trial) exit
    ! end do solver_numbit = 1, MaxIt1
    end do
    ! Preserve the legacy DO-variable value after normal loop exhaustion.
    state%numbit = solver_numbit
 
 !  Convergence could not been reached
+   if (saturation_contact_available .and. .not.saturation_contact_trial) then
+      state=saturation_contact_entry
+      call seed_saturation_contact(saturation_contact_ok)
+      if (saturation_contact_ok) then
+         saturation_contact_trial=.true.
+         iBackTr=0
+         ctx%diagnostics%internal_retries=ctx%diagnostics%internal_retries+1
+         goto 900
+      end if
+      state=saturation_contact_entry
+   end if
    if (picard_corner_available .and. .not. picard_corner_active) then
       ! Picard already evaluates candidate K(h) in this domain. Near h=0,
       ! omitting its steep slope can prevent convergence even as dt shrinks.
@@ -1188,7 +1243,7 @@ subroutine check_candidate_convergence()
       do i = 1, NN
 
 !        test for water balance deviation of soil compartments
-         if (dabs(fsi_ws%residual(i)) >  CritDevBalCp) then
+         if (abs(fsi_ws%residual(i))*merge(dt,1d0,saturation_contact_trial) > CritDevBalCp) then
             if (macropore_iteration_policy_active()) fsi_ws%nonconverged_balance(i) = .TRUE.
             flnonconv     = .TRUE.
          end if
@@ -1244,6 +1299,131 @@ subroutine check_candidate_convergence()
 
 
 end subroutine check_candidate_convergence
+
+! A prescribed flux pair has a pressure gauge at complete saturation.
+! Consider the zero-head contact only after ordinary Newton failure.
+logical function saturation_contact_admitted() result(ok)
+   ok=.false.
+   if (legacy_state_binding .or. .not.provider_constitutive_active .or. .not.provider_top_active) return
+   if (provider_dynamic_top_active .or. provider_macropore_active .or. scale_matrix_area) return
+   if (swmacro/=0 .or. swbotb/=2 .or. swkimpl/=0 .or. swkmean/=1 .or. NN/=numnod) return
+   if (fsi_ws%tridag_factorization_capture_active) return
+   if (state%ftoph .or. state%pondm1/=0d0) return
+   select type (provider=>evaluation_context%constitutive)
+   type is (b110_default_mvg_provider_t)
+      if (.not.associated(provider%parameters)) return
+      ok=.not.provider%parameters%elastic_storage_active .and. &
+         .not.provider%parameters%ksatexm_extension_enabled .and. &
+         .not.provider%parameters%conductivity_power_tail_enabled
+   end select
+end function
+
+! A closed, nearly saturated column can change Darcy gradients without
+! changing storage. Preserve the accepted contact head and avoid solving
+! for a pressure gauge from cancellation in the small pore deficit.
+subroutine seed_closed_contact(ok)
+   logical,intent(out)::ok
+   real(8)::change(numnod),head
+   integer::contact
+   ok=.false.
+   if (count(state%hm1(1:NN)<0d0)>1) return
+   contact=minloc(state%hm1(1:NN),dim=1)
+   head=state%hm1(contact)
+   state%h(1:NN)=state%hm1(1:NN)
+   call contact_stock_change(change)
+   if (.not.all(ieee_is_finite(change))) return
+   if (abs(contact_imbalance(change))>CritDevBalTot) return
+   call contact_pressure_profile(change,contact,head,ok)
+   if (ok) ok=all(state%h(1:contact-1)>=0d0).and.all(state%h(contact+1:NN)>=0d0)
+end subroutine
+
+subroutine seed_saturation_contact(ok)
+   logical,intent(out)::ok
+   real(8)::stock_change(numnod),deficit,left,right,middle,imbalance
+   integer::node,iteration
+   ok=.false.
+   state%h(1:NN)=0d0
+   call contact_stock_change(stock_change)
+   if (.not.all(ieee_is_finite(stock_change))) return
+   deficit= contact_imbalance(stock_change)
+   if (abs(deficit)<=CritDevBalTot) then
+      call contact_pressure_profile(stock_change,1,0d0,ok)
+      if (ok) state%h(1:NN)=state%h(1:NN)-minval(state%h(1:NN))
+      return
+   end if
+   ! Within the near-saturation domain, conserve the remaining pore deficit.
+   ! The weakest contact from the saturated Darcy profile is the single
+   ! unsaturated node. The same residual gates verify this candidate below.
+   if (deficit<0d0.or.deficit>sqrt(epsilon(1d0))*maxval(parameter_set%dz(1:NN))) return
+   call contact_pressure_profile(stock_change,1,0d0,ok)
+   if (.not.ok) return
+   ok=.false.
+   node=minloc(state%h(1:NN),dim=1)
+   state%h(1:NN)=0d0
+   left=-1d0
+   right=0d0
+   state%h(node)=left
+   call contact_stock_change(stock_change)
+   imbalance=contact_imbalance(stock_change)
+   if (.not.ieee_is_finite(imbalance).or.imbalance>=0d0) return
+   do iteration=1,56
+      middle=(left+right)/2d0
+      state%h(node)=middle
+      call contact_stock_change(stock_change)
+      imbalance=contact_imbalance(stock_change)
+      if (.not.ieee_is_finite(imbalance)) return
+      if (imbalance>0d0) then
+         right=middle
+      else
+         left=middle
+      end if
+   end do
+   if (abs(imbalance)>CritDevBalTot) return
+   call contact_pressure_profile(stock_change,node,middle,ok)
+   if (ok) ok=all(state%h(1:node-1)>=0d0).and.all(state%h(node+1:NN)>=0d0)
+end subroutine
+
+subroutine contact_stock_change(change)
+   real(8),intent(out)::change(:)
+   integer::node
+   ctx%diagnostics%constitutive_evaluations=ctx%diagnostics%constitutive_evaluations+1
+   call evaluation_context%constitutive%evaluate(state%h(1:numnod),fsi_ws%provider_theta, &
+        fsi_ws%provider_k,fsi_ws%provider_capacity,fsi_ws%provider_dkdh)
+   state%theta(1:NN)=fsi_ws%provider_theta(1:NN)
+   call evaluation_context%constitutive%evaluate_water_content_increment(state%h(1:numnod),state%hm1(1:numnod), &
+        state%theta(1:numnod),state%thetm1(1:numnod),fsi_ws%provider_water_content_increment(1:numnod))
+   do node=1,NN
+      change(node)=grid_dz(node)*fsi_ws%provider_water_content_increment(node) + &
+           dt*(fsi_ws%sink(node)-fsi_ws%source(node)+root_sink_term(node))
+   end do
+end subroutine
+
+real(8) function contact_imbalance(change)
+   real(8),intent(in)::change(:)
+   contact_imbalance=sum(change)+dt*(state%qtop-state%qbot)
+end function
+
+subroutine contact_pressure_profile(change,anchor,anchor_head,ok)
+   real(8),intent(in)::change(:),anchor_head
+   integer,intent(in)::anchor
+   logical,intent(out)::ok
+   real(8)::flux,face_k
+   integer::node
+   ok=.false.
+   if (.not.all(ieee_is_finite(fsi_ws%provider_k(1:NN))).or.any(fsi_ws%provider_k(1:NN)<=0d0)) return
+   flux=state%qtop
+   state%h(1)=0d0
+   do node=2,NN
+      flux=flux+change(node-1)/dt
+      face_k=hcomean(swkmean,fsi_ws%provider_k(node-1),fsi_ws%provider_k(node), &
+           grid_dz(node-1),grid_dz(node),node,0d0,0d0)
+      if (.not.ieee_is_finite(face_k).or.face_k<=0d0) return
+      state%h(node)=state%h(node-1)+grid_disnod(node)*(1d0+flux/face_k)
+   end do
+   state%h(1:NN)=state%h(1:NN)+(anchor_head-state%h(anchor))
+   state%h(anchor)=anchor_head
+   ok=all(ieee_is_finite(state%h(1:NN)))
+end subroutine
 
 logical function picard_corner_restart_admitted() result(ok)
    ok = .false.
