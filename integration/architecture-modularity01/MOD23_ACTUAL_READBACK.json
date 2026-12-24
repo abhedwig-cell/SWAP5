@@ -1,5 +1,5 @@
 {
-  "status": "ACTUAL_MACRO_FREE_EXECUTOR_EXCLUSION_AND_NATIVE_WATER_ADDITION_PASS_WITH_WOFOST_FOCUSED_PASS",
+  "status": "ACTUAL_BOTH_ACTIVE_CROP_PROFILES_AND_MACRO_FREE_EXECUTOR_EXCLUSION_PASS",
   "profiles": {
     "17760643114": {
       "archive_sha256": "2d8972721f9ecb587f6c7dc91ee72ac21067dac46cd4fb48e68ced8b9c7ed94b",
@@ -91,7 +91,63 @@
           "src/runtime/mod_macropore_single_column_runtime.f90"
         ]
       }
+    },
+    "17761421850": {
+      "archive_sha256": "50418c4d9d15395f2ee7867c8ee7270cd2d91f92a7854665c836c707a847eb69",
+      "result": {
+        "status": "ACTUAL_INJECTED_EXECUTOR_FOCUSED_PRESERVATION_PASS",
+        "mode": "tsum",
+        "old_actor": "191ea197d7c0bff6776321663b1990fa74df7e75",
+        "new_actor": "8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29",
+        "native_images": {
+          "focus/cold-one-two/latest-accepted.zip": "EXACT",
+          "focus/reject-crop/latest-accepted.zip": "EXACT",
+          "focus/reject-crop-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/reject-solver/latest-accepted.zip": "EXACT",
+          "focus/reject-solver-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/two-days/accepted-day-1.zip": "EXACT",
+          "focus/two-days/latest-accepted.zip": "EXACT"
+        },
+        "histories": {
+          "focus/cold-one-two/daily.csv": "EXACT",
+          "focus/reject-crop/daily.csv": "EXACT",
+          "focus/reject-crop-ordinary-retry/daily.csv": "EXACT",
+          "focus/reject-solver/daily.csv": "EXACT",
+          "focus/reject-solver-ordinary-retry/daily.csv": "EXACT",
+          "focus/two-days/daily.csv": "EXACT"
+        },
+        "actual_compiler_graph_concrete_executor_excluded_from_backend_and_multiswap": true,
+        "added_compiled_sources": [
+          "src/runtime/mod_macropore_execution_contract.f90",
+          "src/runtime/mod_macropore_runtime_policy.f90"
+        ],
+        "changed_compiled_sources": [
+          "src/runtime/mod_fmr_macropore_core_profile.f90",
+          "src/runtime/mod_fmr_production_application_bootstrap.f90",
+          "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+          "src/runtime/mod_fmr_serialized_reference_backend.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90"
+        ]
+      }
     }
   },
-  "limitations": "O2 Hupsel five days only; native-water compile/link only; TSUM and existing A8 direct gate pending at readback. No historical PERF01 or canonical admission."
+  "limitations": "O2 Hupsel five days only at MOD23; native-water compile/link only; A8 rebuild and actual composition guard pending. No historical PERF01 or canonical admission.",
+  "direct_trial": {
+    "failed_run": 51568690741,
+    "artifact": 17760457123,
+    "sha256": "88451c2c17b84292839e30471696a34dd28176cf0bb865d1fa2303a4421a5be5",
+    "failure": "missing mod_drainage_dramet3_response.mod during O0 compilation, no model execution",
+    "all_direct_callers_audited": true,
+    "repair_actor": "775b5b03021fafe1eab24cd3824e111c61a63d5c",
+    "repair_run": 51569720206,
+    "repair_status": "in_progress_at_readback",
+    "physical_assertions_changed": false
+  },
+  "source_composition": {
+    "postimage": "e3b7f0496064de5ae71ffb05dc6ad62a552ae8ea",
+    "candidate": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
+    "diagnostic_workflows_removed": 5,
+    "source_scope_witness": "119395b8551affc32f3edba1fafdb33ecc6905c8",
+    "source_guard_status": "pending"
+  }
 }
