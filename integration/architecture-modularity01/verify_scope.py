@@ -250,8 +250,25 @@ def check18():
     return check_postimage(validate18)
 
 
-check = check18
-validate = validate18
+# Ownership19 is a literal successor of the actual Biology18 actor. Existing
+# check18/validate18 stay available to authenticate that historical actor.
+OWNER19 = PREFIX + 'closure_scope19.py'
+OWNER19_COMMIT = '6a82f2d910a1aeb0ce3e52cd723d7619496c73dc'
+OWNER19_ENTRY = '100644 blob 4fb8cd04ce5713ed7ec28c215d847b2b3246ba80'
+OWNER19_SHA256 = '7ad3096526c990ec8681c4f4bfac873a979f806035b83fdb0e648a1169a6e30b'
+
+
+def validate19(now, read):
+    owner = load_pinned_owner(OWNER19, OWNER19_COMMIT, OWNER19_ENTRY, OWNER19_SHA256, read)
+    return owner.validate(now, read, tree, entry, git, OWNER19_ENTRY, validate18)
+
+
+def check19():
+    return check_postimage(validate19)
+
+
+check = check19
+validate = validate19
 
 def publication_dependencies_preserved():
     check()
