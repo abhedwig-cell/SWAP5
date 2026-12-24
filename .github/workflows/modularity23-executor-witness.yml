@@ -1,0 +1,140 @@
+name: MOD23 injected macropore executor focused preservation
+
+on:
+  push:
+    branches:
+      - codex/modularity23-abstract-macropore-executor
+    paths:
+      - '.github/workflows/modularity23-executor-witness.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      PIN: 8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29
+      MODE: ${{ matrix.mode }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod21-dispatch-${{ matrix.mode }}-51564724599
+          run-id: 51564724599
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mod23-baseline
+      - name: Execute actual configured runtime joint cold and rejection controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod23"
+          mkdir "$root"
+          git grep -n -i -I -e "configure_macropore_policy" -e "macropore_policy=" -- src app tests > "$root/BINDING_CALLERS.txt" || test "$?" = 1
+          python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/input"
+          python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$MODE" --build-only --input "$root/input/water/$MODE.json" --output "$root/bundle" --kernel-opt O2
+          python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+          python -B integration/architecture-modularity01/preflight_biology14.py --bundle "$root/bundle" --origin "$root/focus/two-days/accepted-day-1.zip" --output "$root/preflight"
+          git diff --exit-code HEAD
+      - name: Compare exact native and biology state bytes to actual previous actor
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']); a=t/'mod23-baseline'; b=t/'mod23'
+          read=lambda p:json.loads(p.read_text())
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          result={'status':'RUNNING','mode':os.environ['MODE'],'old_actor':'191ea197d7c0bff6776321663b1990fa74df7e75','new_actor':os.environ['PIN'],'native_images':{},'histories':{}}
+          def save():
+              (b/'COMPARE23.json').write_text(json.dumps(result,indent=2)+'\n')
+          try:
+              x,y=(read(p/'bundle/native-build/BUILD.json') for p in (a,b))
+              assert x['source_head']==result['old_actor'] and y['source_head']==result['new_actor']
+              assert x['optimization']==y['optimization']=='O2' and x['compiler_sha256']==y['compiler_sha256']
+              assert x['build_complete'] and y['build_complete']
+              xx,yy=({e['source']:e['source_sha256'] for e in z['compile']} for z in (x,y))
+              added={'src/runtime/mod_macropore_runtime_policy.f90','src/runtime/mod_macropore_execution_contract.f90'}
+              assert set(yy)-set(xx)==added and not set(xx)-set(yy)
+              changed=sorted(n for n in xx if xx[n]!=yy[n])
+              expected={'src/runtime/mod_fmr_macropore_core_profile.f90','src/runtime/mod_fmr_production_application_bootstrap.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90','src/runtime/mod_fmr_serialized_reference_backend.f90','src/runtime/mod_macropore_single_column_runtime.f90'}
+              assert set(changed)==expected,changed
+              providers={k:v['source'] for k,v in y['module_providers14'].items()}
+              graph={e['source']:{providers[m] for m in e['module_inputs14'] if m in providers} for e in y['compile']}
+              def closure(root):
+                  seen=set();todo=[root]
+                  while todo:
+                      r=todo.pop()
+                      if r in seen:continue
+                      seen.add(r);todo.extend(graph[r]-seen)
+                  return seen
+              concrete='src/runtime/mod_macropore_single_column_runtime.f90'
+              for root in ('src/runtime/mod_fmr_serialized_reference_backend.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90'):
+                  assert concrete not in closure(root),(root,concrete)
+              assert concrete in closure('src/runtime/mod_fmr_production_application_bootstrap.f90')
+              result['actual_compiler_graph_concrete_executor_excluded_from_backend_and_multiswap']=True
+              result['added_compiled_sources']=sorted(added)
+              assert all(sha(Path(n).read_bytes())==h for n,h in yy.items())
+              m,n=(read(p/'bundle/APPLICATION.json') for p in (a,b))
+              assert m['sources']==n['sources'] and m['project']==n['project'] and m['material']==n['material']
+              for p in (a,b):
+                  assert read(p/'focus/FOCUS14.json')['status']=='ACTUAL_JOINT_COLD_AND_REAL_REFUSAL_ROLLBACK_RETRY_PASS'
+              images=sorted(p.relative_to(a) for p in (a/'focus').rglob('*.zip'))
+              assert images and images==sorted(p.relative_to(b) for p in (b/'focus').rglob('*.zip'))
+              for path in images:
+                  with zipfile.ZipFile(a/path) as old,zipfile.ZipFile(b/path) as new:
+                      assert sorted(old.namelist())==sorted(new.namelist())==['biology.bin','native.bin','record.json']
+                      ro,rn=(json.loads(z.read('record.json')) for z in (old,new))
+                      for name,key in (('native.bin','native_sha256'),('biology.bin','biology_sha256')):
+                          ob,nb=old.read(name),new.read(name)
+                          assert sha(ob)==ro[key] and sha(nb)==rn[key]
+                          assert ob==nb,(path,name)
+                      assert {k:v for k,v in ro.items() if k!='binding'}=={k:v for k,v in rn.items() if k!='binding'},str(path)
+                  result['native_images'][str(path)]='EXACT'
+              histories=sorted(p.relative_to(a) for p in (a/'focus').rglob('daily.csv'))
+              assert histories and histories==sorted(p.relative_to(b) for p in (b/'focus').rglob('daily.csv'))
+              for p in histories:
+                  assert (a/p).read_bytes()==(b/p).read_bytes(),str(p)
+                  result['histories'][str(p)]='EXACT'
+              result['changed_compiled_sources']=changed
+              result['status']='ACTUAL_INJECTED_EXECUTOR_FOCUSED_PRESERVATION_PASS'
+          except BaseException as e:
+              result.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod23-dispatch-${{ matrix.mode }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod23/COMPARE23.json
+            ${{ runner.temp }}/mod23/BINDING_CALLERS.txt
+            ${{ runner.temp }}/mod23/bundle
+            ${{ runner.temp }}/mod23/focus
+            ${{ runner.temp }}/mod23/preflight
+          retention-days: 30
