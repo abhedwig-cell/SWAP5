@@ -94,21 +94,30 @@ def main():
     paths, archive = inputs()
     baseline, candidate = literal_tree(CANONICAL), literal_tree(live)
     assert paths <= baseline.keys() and paths <= candidate.keys()
-    drift = sorted(path for path in paths if baseline[path] != candidate[path])
-    assert not drift, ('Current candidate changes retained PERF01 inputs', drift)
+    drift = {path: {'canonical': baseline[path], 'current': candidate[path]}
+             for path in sorted(paths) if baseline[path] != candidate[path]}
     subprocess.run([sys.executable, '-B',
                     ROOT / 'integration/architecture-modularity01/verify_scope.py',
                     '--output', args.output / 'CURRENT_SOURCE.json'], cwd=ROOT, check=True)
     proof = json.loads((args.output / 'CURRENT_SOURCE.json').read_bytes())
     assert proof['actual_head'] == live
-    result = dict(status='HISTORICAL_PERF01_AND_LITERAL_CURRENT_DEPS_PASS',
+    assert proof['actual_tree'] == git('rev-parse', live + '^{tree}').decode().strip()
+    result = dict(status=('HISTORICAL_PERF01_PASS_CURRENT_PRESERVATION_UNPROVEN' if drift
+                          else 'HISTORICAL_PERF01_AND_LITERAL_CURRENT_DEPS_PASS'),
                   historical_commit=HISTORICAL, historical_tree=HISTORICAL_TREE,
                   historical_capsule_sha256=archive, canonical=CANONICAL,
                   current_commit=live, current_tree=proof['actual_tree'],
                   literal_dependency_entries={path: candidate[path] for path in sorted(paths)},
+                  changed_dependency_entries=drift,
+                  historical_authority_and_self_tests_pass=True,
+                  current_source_identity_verified=True,
+                  current_numerical_preservation=('SEPARATE_PROOF_REQUIRED' if drift
+                                                  else 'IDENTICAL_LITERAL_DEPENDENCIES'),
+                  current_scientific_qualification_granted=False,
                   current_native_model_executed=False)
     (args.output / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(result['status'])
+    assert not drift, ('Current candidate changes retained PERF01 inputs', sorted(drift))
 
 
 if __name__ == '__main__':
