@@ -18,6 +18,7 @@ module mod_fmr_serialized_multiswap_runtime
        fmr_serialized_physical_observation_t
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
   use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_execution_contract, only: macropore_executor_t
   use mod_fmr_water_flux_trace_contract, only: fmr_water_flux_substep_trace_t
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_candidate_t, fmr_bottom_thermal_sample_t, &
        FMR_BOTTOM_THERMAL_DONOR_EXTERNAL
@@ -181,7 +182,7 @@ contains
                                                     runtime_diagnostics, receipt_column_ids, commit_receipts, execution_plan, &
                                                     materialize_worker_assignments, materialize_summary_diagnostics, &
                                                     materialize_diagnostic_metadata, materialize_column_diagnostics, &
-                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy,retained_backend)
+                                                    trusted_prepared_parameters, base_salt_temporal_policy,macropore_policy,retained_backend,macro_executor)
     type(fmr_logical_column_t), intent(in) :: columns(:)
     type(fmr_template_t), intent(in) :: templates(:)
     type(fmr_b110_physical_parameters_t), intent(in) :: parameter_registry(:)
@@ -207,6 +208,7 @@ contains
 
     type(fmr_base_salt_temporal_policy_t), intent(in), optional :: base_salt_temporal_policy
     type(macropore_runtime_policy_t),intent(in),optional::macropore_policy
+    class(macropore_executor_t),intent(in),optional::macro_executor
 
     type(fmr_serialized_reference_backend_t),pointer,intent(in),optional::retained_backend
     type(fmr_serialized_reference_backend_t),target::local_backend
@@ -329,7 +331,7 @@ contains
     call backend%initialize(top_boundary)
     if(present(macropore_policy))then
       if(macropore_policy%enabled)then
-        call backend%configure_macropore_policy(macropore_policy,salt_policy_ok)
+        call backend%configure_macropore_policy(macropore_policy,salt_policy_ok,executor=macro_executor)
         if(.not.salt_policy_ok)then
           dispatch_status=FMR_SERIAL_DISPATCH_REGISTRY_REJECTED
           call mark_all_rejected(diagnostics,'INVALID_MACROPORE_NUMERICAL_POLICY')
