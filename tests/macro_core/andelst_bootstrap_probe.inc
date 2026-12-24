@@ -223,7 +223,12 @@
       'retry independently closes complete inventory')
     write(*,*)'ANDELST_MATRIX_RETRY_MASS ',result%mass%total_in,result%mass%total_out,result%mass%residual
     call write_native(trim(output)//'-retry.bin',retry_owner,st);call require(st==0,'native retry result')
-    call fresh_backend%initialize(top);call fresh_backend%configure_macropore_policy(policy,ok)
+    call fresh_backend%initialize(top)
+    block
+      use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t
+      type(macropore_single_column_runtime_t) :: injected_macro_executor
+      call fresh_backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
+    end block
     call require(ok,'fresh backend same policy')
     call fmr_capture_checkpoint(direct_owner,direct_checkpoint,ok);call require(ok,'fresh direct checkpoint')
     call fresh_backend%run_trial(column,template,p,direct_owner,f,config,tstart,tstart+retry_dt,direct_checkpoint, &
