@@ -1,0 +1,111 @@
+name: MOD23 real macro-free Hupsel executor exclusion
+
+on:
+  push:
+    branches:
+      - codex/modularity23-abstract-macropore-executor
+    paths:
+      - '.github/workflows/modularity23-macro-free-witness.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  macro-free:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      PIN: 8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: hupsel-canonical-discriminator-51557291321
+          run-id: 51557291321
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mod23-canonical
+      - name: Compile real ordinary application without concrete executor and run five original days
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod23-macro-free"
+          mkdir "$root"
+          python -B tools/solute/build_project.py --fallow-reader --optimization O2 --output "$root/build"
+          python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$root/build" --prepare-days 120 --stop-at-day 5 --output "$root/run"
+          git diff --exit-code HEAD
+      - name: Verify actual compiler and link inventory then exact physical state preservation
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os,re
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']);w=t/'mod23-macro-free'
+          a=t/'mod23-canonical'/'O2-5'; b=w/'run'
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          read=lambda p:json.loads(p.read_text())
+          result={'status':'RUNNING','source':os.environ['PIN'],'scope':'original five-day Hupsel fallow O2 only'}
+          try:
+              x,y=read(a/'manifest.json'),read(b/'manifest.json')
+              assert x['build_candidate']=='9a64ac78e97bdbf9a46cd1b743d58268e3bf113b' and y['build_candidate']==os.environ['PIN']
+              assert x['status']==y['status']=='COMPLETE' and x['returncode']==y['returncode']==0 and x['stop_after']==y['stop_after']==6
+              assert x['compiler']==y['compiler']
+              for p,m in ((a,x),(b,y)):
+                  for name,h in m['files'].items(): assert sha((p/name).read_bytes())==h,name
+              for name,h in y['build_input_sha256'].items():assert sha(Path(name).read_bytes())==h,name
+              forbidden={'src/runtime/mod_macropore_single_column_runtime.f90','src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90','src/runtime/mod_fmr_production_application_bootstrap.f90'}
+              actual=set(y['build_input_sha256'])
+              result['forbidden_concrete_build_inputs']=sorted(actual&forbidden)
+              assert not actual&forbidden
+              assert {'src/runtime/mod_fmr_serialized_reference_backend.f90','src/runtime/mod_macropore_execution_contract.f90'}<=actual
+              bx=read(t/'mod23-canonical'/'build-O2'/'bundle.json');by=read(w/'build'/'bundle.json')
+              for bundle,base in ((bx,t/'mod23-canonical'/'build-O2'),(by,w/'build')):
+                  for n,h in bundle['executable_sha256'].items():
+                      assert sha((base/Path(n).parent.name/Path(n).name).read_bytes())==h
+              def normalized(p,bundle,m):
+                  raw=(p/'input.nml').read_bytes()
+                  assert sha(raw)==m['input_sha256']
+                  pattern=rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$'
+                  h=bundle['executable_sha256'][bundle['fallow_reader']].encode()
+                  assert re.findall(pattern,raw)==[h]
+                  return re.sub(pattern,b'! fallow_reader_sha256=VERIFIED',raw)
+              assert normalized(a,bx,x)==normalized(b,by,y)
+              assert (a/'input.swp').read_bytes()==(b/'input.swp').read_bytes()
+              names=('state.csv','temperature.csv','endpoint.csv','restart.bin','budget.csv','checkpoint.bin')
+              result['exact_outputs']={n:(a/n).read_bytes()==(b/n).read_bytes() for n in names}
+              assert all(result['exact_outputs'].values())
+              result['actual_build_inputs']=len(actual)
+              result['prior_build_inputs']=len(x['build_input_sha256'])
+              result['status']='ACTUAL_ORDINARY_MACRO_FREE_EXECUTOR_EXCLUDED_AND_EXACT_O2_FIVE_DAY_PASS'
+          except BaseException as e:
+              result.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              (w/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod23-macro-free-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod23-macro-free/RESULT.json
+            ${{ runner.temp }}/mod23-macro-free/run
+            ${{ runner.temp }}/mod23-macro-free/build/bundle.json
+            ${{ runner.temp }}/mod23-macro-free/build/**/build-complete.json
+          retention-days: 30
