@@ -1,0 +1,60 @@
+name: MOD23 existing direct real Richards and absent executor refusal
+
+on:
+  push:
+    branches:
+      - codex/modularity23-abstract-macropore-executor
+    paths:
+      - '.github/workflows/modularity23-direct-trial-witness.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PIN: 154aef4992a56c7b9cebaf1a018e63fe28f77afb
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 154aef4992a56c7b9cebaf1a018e63fe28f77afb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
+      - name: Confirm every discovered direct active caller explicitly supplies an executor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod23-direct"
+          mkdir "$root"
+          echo "RESULT_DIR=$root" >> "$GITHUB_ENV"
+          git grep -n -i -I -e '%configure_macropore_policy(' -- src app tests > "$root/CALLERS.txt"
+          python -B - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ['RESULT_DIR'])/'CALLERS.txt'
+          rows=p.read_text().splitlines()
+          missing=[r for r in rows if 'executor=' not in r.lower()]
+          assert len(missing)==1 and 'test_ppa_wu05a8_fmr_macropore_trial.f90:' in missing[0],missing
+          print('The only unbound call is the intentional refusal control.')
+          PY
+      - name: Run existing unchanged A8 O0/O2 physical trial gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tests/fpm/run_ppa_wu05a8_real_richards.sh 2>&1 | tee "$RESULT_DIR/A8.log"
+          grep -Fx 'PPA_WU05A8_REAL_RICHARDS_GATE=PASS' "$RESULT_DIR/A8.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod23-direct-A8-${{ github.run_id }}
+          path: ${{ runner.temp }}/mod23-direct
+          retention-days: 30
