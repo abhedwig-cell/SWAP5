@@ -1,0 +1,137 @@
+{
+  "status": "ACTUAL_COMPOSED_SOURCE_AND_120_DAY_MATCHED_OPT_READBACK_PASS",
+  "scope": "macro-free direct PM fallow 120 days; historical PERF01 literal/cross-opt qualification not claimed",
+  "runs": {
+    "guard": 51560595249,
+    "paired": 51560279364
+  },
+  "profiles": {
+    "O0": {
+      "artifact_id": 17758477678,
+      "archive_sha256": "d70309c2f8f87b4ffc5e4a2a272cedb27c5ff3d0f10ed0140c4cb873d11e7176",
+      "result": {
+        "status": "ACTUAL_MATCHED_OPT_120_DAY_EXACT_PRESERVATION_PASS_NOT_PERF01_PARITY",
+        "scope": "same optimization, 120-day direct-PM fallow macro-free route only",
+        "cases": {
+          "baseline": {
+            "source": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+            "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+            "native_seconds": 65.150892611,
+            "water_residual_cm": 2.3092638912203256e-14,
+            "solute_residual_mg_cm2": 9.56408563457245e-12,
+            "rows": 121,
+            "reader_sha256": "4ef6223460ead20b65c2cabab8f3636e1fc321603a272416d9261c86922a7169"
+          },
+          "candidate": {
+            "source": "790cd7ad2e952a9ef4453a9966c0f815e68b3c71",
+            "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+            "native_seconds": 64.04498676700001,
+            "water_residual_cm": 2.3092638912203256e-14,
+            "solute_residual_mg_cm2": 9.56408563457245e-12,
+            "rows": 121,
+            "reader_sha256": "6fde19e95dcfbcc659fa3fe0577e6f224927acf227b7243a5cc0a2999fe75b29"
+          }
+        },
+        "differing_build_inputs": [
+          "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+          "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90",
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90"
+        ],
+        "exact_output": {
+          "state.csv": true,
+          "temperature.csv": true,
+          "endpoint.csv": true,
+          "restart.bin": true,
+          "budget.csv": true,
+          "checkpoint.bin": true
+        }
+      },
+      "verified_manifest_output_count_per_actor": 10,
+      "normalized_model_input_exact": true,
+      "exact_output_sha256": {
+        "state.csv": "2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b",
+        "temperature.csv": "423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e",
+        "endpoint.csv": "7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1",
+        "restart.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c",
+        "budget.csv": "9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553",
+        "checkpoint.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c"
+      }
+    },
+    "O2": {
+      "artifact_id": 17757878279,
+      "archive_sha256": "73a7eca4c94091632f52b616b5d917a897012e505852a033bb52c09f219fa4b2",
+      "result": {
+        "status": "ACTUAL_MATCHED_OPT_120_DAY_EXACT_PRESERVATION_PASS_NOT_PERF01_PARITY",
+        "scope": "same optimization, 120-day direct-PM fallow macro-free route only",
+        "cases": {
+          "baseline": {
+            "source": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+            "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+            "native_seconds": 45.06402259899994,
+            "water_residual_cm": 1.887379141862766e-14,
+            "solute_residual_mg_cm2": 9.553836888276379e-12,
+            "rows": 121,
+            "reader_sha256": "f647881df985c8ceef3a08323beda3c6b726238b54d8626c4a2086aa193e15d4"
+          },
+          "candidate": {
+            "source": "790cd7ad2e952a9ef4453a9966c0f815e68b3c71",
+            "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+            "native_seconds": 45.439270121999925,
+            "water_residual_cm": 1.887379141862766e-14,
+            "solute_residual_mg_cm2": 9.553836888276379e-12,
+            "rows": 121,
+            "reader_sha256": "1ff5ad24e4e25da71ccea989e191f93dc92534b5a6710283ebc9c11485d4bc96"
+          }
+        },
+        "differing_build_inputs": [
+          "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+          "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90",
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90"
+        ],
+        "exact_output": {
+          "state.csv": true,
+          "temperature.csv": true,
+          "endpoint.csv": true,
+          "restart.bin": true,
+          "budget.csv": true,
+          "checkpoint.bin": true
+        }
+      },
+      "verified_manifest_output_count_per_actor": 10,
+      "normalized_model_input_exact": true,
+      "exact_output_sha256": {
+        "state.csv": "cefed4f82bf880185310a0f3c2dedae40e1ca3eadf637cc628f228339900e01c",
+        "temperature.csv": "b733663869501d319dac1d3f3b54b522deddc210239a68ccd6b0e53dd5006f06",
+        "endpoint.csv": "7a7cf25052b5db36b72275a45bb35322b6647719aaf9f47f7ca53673b0efb465",
+        "restart.bin": "1ea533baa52195e82b35b081250f287a3ae77f01844a4b94d4abfcc524828c0e",
+        "budget.csv": "5d70c91cb0a8724081ddcb8cc05e7e77f79f963092eb84eb8f3cde9b4741e93b",
+        "checkpoint.bin": "1ea533baa52195e82b35b081250f287a3ae77f01844a4b94d4abfcc524828c0e"
+      }
+    }
+  },
+  "source_guard": {
+    "artifact_id": 17757484285,
+    "archive_sha256": "e3adf90c5471d4149def9cced33fac4c6db70fd27825462fffe357aee7fe3c0f",
+    "actual_head": "57eb2bb09940568b31a53c7ee85a9ff99f9e82ac",
+    "actual_tree": "f464731b9eaa5e46d8f35cdada35f29ead7b6446",
+    "controls": {
+      "builder_drift_refused": true,
+      "owner_drift_refused": true,
+      "removed_builder_refused": true,
+      "unexpected_path_refused": true
+    }
+  },
+  "baseline_cross_optimization_exact": {
+    "state.csv": false,
+    "temperature.csv": false,
+    "endpoint.csv": false,
+    "restart.bin": false,
+    "budget.csv": false,
+    "checkpoint.bin": false
+  },
+  "artifact_limit": "New 120-day archives retain bundle manifests, not executable binaries; actual binaries verified by runner and readback verifies published identities and every retained output. Historical exact O0/O2 parity is not granted."
+}
