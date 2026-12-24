@@ -53,6 +53,7 @@ program test_ppa_wu05a7_real_richards_runtime
        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &
        MACRO_RUNTIME_CONVERGED
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
 
   real(real64),parameter::dt=1.0e-3_real64,tol=1.0e-12_real64
   integer,parameter::nd=1
@@ -735,7 +736,7 @@ contains
     numerical%max_committed_substeps=64
 
     call backend%initialize(top)
-    call backend%configure_macropore_policy(policy,policy_ok)
+    call backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'A8 FMR policy configure'
 
     call committed%capture_checkpoint(checkpoint,available)
@@ -1036,7 +1037,7 @@ contains
       call salt_restored_registry(1)%capture_checkpoint(salt_checkpoint,salt_available)
       if(.not.salt_available)error stop 'restored salt state changed-forcing checkpoint'
       call salt_restored_backend%initialize(top)
-      call salt_restored_backend%configure_macropore_policy(policy,policy_ok)
+      call salt_restored_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
       if(.not.policy_ok)error stop 'fresh salt restart backend configuration'
       call salt_restored_backend%run_trial(column,template,fparams,salt_restored_registry(1),forcing,numerical,fmr_dt, &
            2.0_real64*fmr_dt,salt_checkpoint,salt_result,salt_candidate,salt_diagnostics)
@@ -1221,7 +1222,7 @@ contains
     call restored%capture_checkpoint(restored_checkpoint,available)
     if(.not.available)error stop 'A8 FMR restored checkpoint'
     call restored_backend%initialize(top)
-    call restored_backend%configure_macropore_policy(policy,policy_ok)
+    call restored_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'A8 FMR restored policy'
 
     if(trace_requested) forcing%root_extraction_sink(numnod)=1.5e-4_real64
