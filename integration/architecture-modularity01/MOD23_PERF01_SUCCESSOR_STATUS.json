@@ -1,0 +1,225 @@
+{
+  "work_unit": "MOD23-PERF01-CURRENT-SUCCESSOR",
+  "baseline": "2478f7a770519604740b775ba6b7552ca31294d7",
+  "current_draft": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
+  "canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "historical_owner": {
+    "commit": "5b03f3587d983606f854596b84edc767ea853b5b",
+    "run_id": 51570690290,
+    "artifact_id": 17762138677,
+    "archive_sha256": "1a48244a5c5d2dbd7ea543f052dcc2fbb5425189c9b31e6246b60df8c62ee505",
+    "authority_status": "BOUNDED_WATER_SOLUTE_RESTART_QUALIFIED",
+    "authority_self_test_passed": 16,
+    "old_bridge_gate": "FAIL_CURRENT_LITERAL_DRIFT",
+    "drift": [
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+      "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "src/runtime/mod_macropore_single_column_runtime.f90",
+      "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+      "tools/solute/build_project.py"
+    ]
+  },
+  "precedent": "PR1502 separate immutable historical and current authority; does not itself authorize MOD23 acceptance",
+  "backward_cross_opt_control": {
+    "actor": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+    "source_run": 51560279364,
+    "artifacts": [
+      17758477678,
+      17757878279
+    ],
+    "comparison": {
+      "state.csv": {
+        "rows": 34,
+        "columns": {
+          "head_cm": {
+            "max_abs_delta": 2.694196865604681e-9,
+            "differing_rows": 34,
+            "first_differing_row": 0,
+            "max_row": 14,
+            "max_row_key": "15"
+          },
+          "theta": {
+            "max_abs_delta": 3.886613253456517e-12,
+            "differing_rows": 21,
+            "first_differing_row": 0,
+            "max_row": 13,
+            "max_row_key": "14"
+          },
+          "concentration_mg_cm3": {
+            "max_abs_delta": 3.3429489354475095e-7,
+            "differing_rows": 34,
+            "first_differing_row": 0,
+            "max_row": 17,
+            "max_row_key": "18"
+          },
+          "dissolved_mg_cm2": {
+            "max_abs_delta": 9.140469225954462e-7,
+            "differing_rows": 34,
+            "first_differing_row": 0,
+            "max_row": 21,
+            "max_row_key": "22"
+          }
+        }
+      },
+      "temperature.csv": {
+        "rows": 34,
+        "columns": {
+          "temperature_c": {
+            "max_abs_delta": 1.4199213360654994e-8,
+            "differing_rows": 34,
+            "first_differing_row": 0,
+            "max_row": 33,
+            "max_row_key": "34"
+          }
+        }
+      },
+      "endpoint.csv": {
+        "rows": 1,
+        "columns": {
+          "total_water_cm": {
+            "max_abs_delta": 2.0332890926511027e-10,
+            "differing_rows": 1,
+            "first_differing_row": 0,
+            "max_row": 0,
+            "max_row_key": " 1.20000000000000000E+002"
+          },
+          "total_solute_mg_cm2": {
+            "max_abs_delta": 8.376383675567922e-8,
+            "differing_rows": 1,
+            "first_differing_row": 0,
+            "max_row": 0,
+            "max_row_key": " 1.20000000000000000E+002"
+          }
+        }
+      },
+      "budget.csv": {
+        "rows": 121,
+        "columns": {
+          "water_start_cm": {
+            "max_abs_delta": 0.00002216238483754296,
+            "differing_rows": 116,
+            "first_differing_row": 5,
+            "max_row": 7,
+            "max_row_key": " 7.00000000000000000E+000"
+          },
+          "water_end_cm": {
+            "max_abs_delta": 0.00002216238483754296,
+            "differing_rows": 117,
+            "first_differing_row": 4,
+            "max_row": 6,
+            "max_row_key": " 6.00000000000000000E+000"
+          },
+          "water_in_cm": {
+            "max_abs_delta": 2.3554075356813087e-13,
+            "differing_rows": 56,
+            "first_differing_row": 11,
+            "max_row": 76,
+            "max_row_key": " 7.60000000000000000E+001"
+          },
+          "water_out_cm": {
+            "max_abs_delta": 0.00001613684089590839,
+            "differing_rows": 120,
+            "first_differing_row": 0,
+            "max_row": 6,
+            "max_row_key": " 6.00000000000000000E+000"
+          },
+          "water_residual_cm": {
+            "max_abs_delta": 2.5396351688300456e-14,
+            "differing_rows": 118,
+            "first_differing_row": 0,
+            "max_row": 83,
+            "max_row_key": " 8.30000000000000000E+001"
+          },
+          "solute_start_mg_cm2": {
+            "max_abs_delta": 0.000004350814919007462,
+            "differing_rows": 116,
+            "first_differing_row": 5,
+            "max_row": 53,
+            "max_row_key": " 5.30000000000000000E+001"
+          },
+          "solute_end_mg_cm2": {
+            "max_abs_delta": 0.000004350814919007462,
+            "differing_rows": 117,
+            "first_differing_row": 4,
+            "max_row": 52,
+            "max_row_key": " 5.20000000000000000E+001"
+          },
+          "solute_in_mg_cm2": {
+            "max_abs_delta": 1.8642970006182945e-14,
+            "differing_rows": 120,
+            "first_differing_row": 0,
+            "max_row": 5,
+            "max_row_key": " 5.00000000000000000E+000"
+          },
+          "solute_out_mg_cm2": {
+            "max_abs_delta": 0.0000038204477361830635,
+            "differing_rows": 116,
+            "first_differing_row": 5,
+            "max_row": 52,
+            "max_row_key": " 5.20000000000000000E+001"
+          },
+          "solute_residual_mg_cm2": {
+            "max_abs_delta": 6.228906279659441e-13,
+            "differing_rows": 121,
+            "first_differing_row": 0,
+            "max_row": 43,
+            "max_row_key": " 4.30000000000000000E+001"
+          },
+          "infiltration_cm": {
+            "max_abs_delta": 2.3554769246203477e-13,
+            "differing_rows": 58,
+            "first_differing_row": 6,
+            "max_row": 76,
+            "max_row_key": " 7.60000000000000000E+001"
+          },
+          "accepted_substeps": {
+            "max_abs_delta": 628,
+            "differing_rows": 23,
+            "first_differing_row": 5,
+            "max_row": 5,
+            "max_row_key": " 5.00000000000000000E+000"
+          },
+          "soil_evaporation_cm": {
+            "max_abs_delta": 3.135644521812253e-12,
+            "differing_rows": 108,
+            "first_differing_row": 1,
+            "max_row": 67,
+            "max_row_key": " 6.70000000000000000E+001"
+          },
+          "drainage_cm": {
+            "max_abs_delta": 0.00001613684089601941,
+            "differing_rows": 108,
+            "first_differing_row": 0,
+            "max_row": 6,
+            "max_row_key": " 6.00000000000000000E+000"
+          },
+          "observed_heat_residual_j_cm2": {
+            "max_abs_delta": 4.076808335362614e-13,
+            "differing_rows": 121,
+            "first_differing_row": 0,
+            "max_row": 119,
+            "max_row_key": " 1.19000000000000000E+002"
+          }
+        }
+      }
+    },
+    "strict_cross_opt_identity": false
+  },
+  "current_witness": {
+    "workflow_commit": "1a4fa4644a2be6b5c55b65d7a000275411db7ba2",
+    "run_id": 51572363826,
+    "scope": "original Hupsel 5/120 days O0 and O2; O2 direct30, restart5->30->120; full120 exact same opt previous proof, original balance thresholds and restart exactness unchanged",
+    "current_status": "IN_PROGRESS"
+  },
+  "decision": "PROPOSED: maintain historical evidence as historical; distinguish byte-identical same-optimization preservation from cross-optimization identity. No admission rule changed. A current successor requires actual fresh current proof, explicit scope authority and strict unresolved cross-opt failure recorded; existing gate remains binding.",
+  "implemented": false,
+  "persisted": true,
+  "tested": false,
+  "qualified": false,
+  "next_action": "Read actual current 120/restart artifacts and assess remaining scientific/owner obligations before any bridge change.",
+  "blockers": [
+    "existing literal PERF01 guard failure",
+    "previously observed O0/O2 byte divergence incl adaptive substep counts; unresolved cause",
+    "current 120/restart evidence pending"
+  ]
+}
