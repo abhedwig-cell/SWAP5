@@ -1,0 +1,132 @@
+{
+  "status": "MOD21_FOCUSED_AND_MOD22_POLICY_TERMINAL_PASS",
+  "profiles": {
+    "tsum": {
+      "archive_id": 17760470380,
+      "archive_sha256": "727c99d1e5eae398d6164c793154b42cf7281b9b1c9080c5835d3f86dde98f10",
+      "result": {
+        "status": "ACTUAL_CONFIGURED_DISPATCH_FOCUSED_PRESERVATION_PASS",
+        "mode": "tsum",
+        "old_actor": "5960bb0bee75c26adf62fdd5ed70d91f0050b37e",
+        "new_actor": "191ea197d7c0bff6776321663b1990fa74df7e75",
+        "native_images": {
+          "focus/cold-one-two/latest-accepted.zip": "EXACT",
+          "focus/reject-crop/latest-accepted.zip": "EXACT",
+          "focus/reject-crop-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/reject-solver/latest-accepted.zip": "EXACT",
+          "focus/reject-solver-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/two-days/accepted-day-1.zip": "EXACT",
+          "focus/two-days/latest-accepted.zip": "EXACT"
+        },
+        "histories": {
+          "focus/cold-one-two/daily.csv": "EXACT",
+          "focus/reject-crop/daily.csv": "EXACT",
+          "focus/reject-crop-ordinary-retry/daily.csv": "EXACT",
+          "focus/reject-solver/daily.csv": "EXACT",
+          "focus/reject-solver-ordinary-retry/daily.csv": "EXACT",
+          "focus/two-days/daily.csv": "EXACT"
+        },
+        "changed_compiled_sources": [
+          "src/runtime/mod_fmr_serialized_reference_backend.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90"
+        ]
+      }
+    },
+    "wofost": {
+      "archive_id": 17760411845,
+      "archive_sha256": "0e00f91e8294ce980370ffd5f01c0ec31330f8f0a330c2680b1793677f702bf8",
+      "result": {
+        "status": "ACTUAL_CONFIGURED_DISPATCH_FOCUSED_PRESERVATION_PASS",
+        "mode": "wofost",
+        "old_actor": "5960bb0bee75c26adf62fdd5ed70d91f0050b37e",
+        "new_actor": "191ea197d7c0bff6776321663b1990fa74df7e75",
+        "native_images": {
+          "focus/cold-one-two/latest-accepted.zip": "EXACT",
+          "focus/reject-crop/latest-accepted.zip": "EXACT",
+          "focus/reject-crop-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/reject-solver/latest-accepted.zip": "EXACT",
+          "focus/reject-solver-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/two-days/accepted-day-1.zip": "EXACT",
+          "focus/two-days/latest-accepted.zip": "EXACT"
+        },
+        "histories": {
+          "focus/cold-one-two/daily.csv": "EXACT",
+          "focus/reject-crop/daily.csv": "EXACT",
+          "focus/reject-crop-ordinary-retry/daily.csv": "EXACT",
+          "focus/reject-solver/daily.csv": "EXACT",
+          "focus/reject-solver-ordinary-retry/daily.csv": "EXACT",
+          "focus/two-days/daily.csv": "EXACT"
+        },
+        "changed_compiled_sources": [
+          "src/runtime/mod_fmr_serialized_reference_backend.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90"
+        ]
+      }
+    }
+  },
+  "prior_core_profile_run": 51565999764,
+  "policy": {
+    "archive_id": 17758694071,
+    "archive_sha256": "4a0f814f1c3833443a3bb320df33679a6b97d8129f656114a1781fc0ef0ee975",
+    "result": {
+      "status": "ACTUAL_INDEPENDENT_POLICY_O0_O2_COMPILE_LINK_PASS",
+      "source": "8b1dde138acfbbc0cb544a49f017197ced873dda",
+      "literal_policy_type_and_valid_predicate": true,
+      "policy_closure": [
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "core_profile_closure": [
+        "src/process/macropore/mod_macropore_dynamic_shrinkage.f90",
+        "src/runtime/mod_macropore_continuation_state.f90",
+        "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+        "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+        "src/runtime/mod_fmr_macropore_configuration.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90"
+      ],
+      "core_profile_concrete_runtime_excluded": true,
+      "explicit_runtime_source_list_matches": 28,
+      "scope": "policy contract only; full shared backend and macropore physics are not qualified by this test"
+    },
+    "explicit_source_list_matches": [
+      ".github/workflows/architecture-biology-focused14.yml:8:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      ".github/workflows/ppa-wu05-migmac01-covering-layer.yml:11:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      ".github/workflows/ppa-wu05-perch21-canonical.yml:20:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      ".github/workflows/ppa-wu05a10-rapid-drain.yml:12:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      ".github/workflows/ppa-wu05a8-selective-admission.yml:12:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      ".github/workflows/ppa-wu05a9-top-input.yml:12:      - 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      "tests/dataqual15/build_joint_bottom_contact_candidate.py:67:    name = 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      "tests/dataqual15/build_joint_contact_candidate.py:88:    name = 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      "tests/dataqual15/build_joint_entry_candidate.py:55: name='src/runtime/mod_macropore_single_column_runtime.f90';s=get(name)",
+      "tests/dataqual15/build_joint_pore_volume_candidate.py:122:    name = 'src/runtime/mod_macropore_single_column_runtime.f90'",
+      "tests/dataqual15/build_joint_saturation_contact_candidate.py:52:    name='src/runtime/mod_macropore_single_column_runtime.f90'",
+      "tests/fmig431/low03_dep01_input_git_blobs.json:191:    \"src/runtime/mod_macropore_single_column_runtime.f90\": \"0fe92a0b994360cf4f6465cd98e9cd86ad1d1f06\",",
+      "tests/fpm/run_migmac11_production_compile.sh:99:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh:100:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh:100:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_perch19_reduction_ladder.sh:99:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_perch20_restart_lifecycle.sh:123:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh:125:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05a10_rapid_drain.sh:125:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05a20_rfm_optional_state_layout.sh:105:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05a26_backend_compile.sh:108:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05a8_real_richards.sh:94:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05a9_top_input.sh:118:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/macro_core/archive_selected.py:39: for name in ('src/runtime/mod_macropore_single_column_runtime.f90','integration/macro-core-priority04/SOURCE_WINDOW_PROPOSAL_CONTRACT.md','tests/macro_core/source_window_lifecycle.py','tests/macro_core/original_refusal_diagnostic.py'):",
+      "tests/macro_core/package_matrix_origin.py:36: sources=['src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90','src/runtime/mod_macropore_single_column_runtime.f90',",
+      "tests/publication/run_pub_p2e01_e0_paired_pilot.sh:146:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/ross/run_fross22_admission_all_material.sh:151:  src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/ross/run_ross12_serialized_production_wiring.sh:150:  src/runtime/mod_macropore_single_column_runtime.f90"
+    ]
+  }
+}
