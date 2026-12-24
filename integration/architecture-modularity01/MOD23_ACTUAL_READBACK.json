@@ -131,7 +131,7 @@
       }
     }
   },
-  "limitations": "O2 Hupsel five days only at MOD23; native-water compile/link only; A8 rebuild and actual composition guard pending. No historical PERF01 or canonical admission.",
+  "limitations": "O2 Hupsel five days only; native-water compile/link only; A8 strict cross-opt byte gate fails pending predecessor control; source guard PASS not science admission. No historical PERF01 or canonical admission.",
   "direct_trial": {
     "failed_run": 51568690741,
     "artifact": 17760457123,
@@ -140,14 +140,38 @@
     "all_direct_callers_audited": true,
     "repair_actor": "775b5b03021fafe1eab24cd3824e111c61a63d5c",
     "repair_run": 51569720206,
-    "repair_status": "in_progress_at_readback",
-    "physical_assertions_changed": false
+    "repair_status": "FAIL_FINAL_CROSS_OPT_BYTE_CMP",
+    "physical_assertions_changed": false,
+    "repair_artifact": {
+      "id": 17761836644,
+      "digest": "sha256:0c7b2b87ade517b87b6e7bb9deae7ada5903bfa5fc9be6b8daa3ff6aaeeec017"
+    },
+    "physical_subtests": "O0 and O2 actual A7, A8 trial, salt/rollback/restart and four hydraulic profiles pass individually; final O0/O2 out.txt differs byte 8342 line 156",
+    "observed_matrix_residuals": [
+      4.718447854656916e-18,
+      4.751802773877574e-18
+    ],
+    "predecessor_control_run": 51570171873
   },
   "source_composition": {
     "postimage": "e3b7f0496064de5ae71ffb05dc6ad62a552ae8ea",
     "candidate": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
     "diagnostic_workflows_removed": 5,
     "source_scope_witness": "119395b8551affc32f3edba1fafdb33ecc6905c8",
-    "source_guard_status": "pending"
+    "source_guard_status": "PASS",
+    "actual_proof": {
+      "run_id": 51569931489,
+      "artifact_id": 17761373456,
+      "digest": "sha256:cdcfa7667c448f24c90feb8fc290be1f551a3884cd9ccd1d4f07a8b11ccf0f11",
+      "actual_head": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
+      "actual_tree": "da3f277fdc02cc2b03be0b2b7c4f6498a29ca861",
+      "negative_controls": {
+        "execution_contract_drift_refused": true,
+        "owner_drift_refused": true,
+        "missing_contract_refused": true,
+        "unexpected_path_refused": true
+      },
+      "unchanged_historical_perf01": true
+    }
   }
 }
