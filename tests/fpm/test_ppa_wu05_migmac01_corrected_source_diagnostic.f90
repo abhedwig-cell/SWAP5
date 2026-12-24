@@ -43,6 +43,7 @@ program test_ppa_wu05_migmac01_corrected_source_diagnostic
        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &
        MACRO_RUNTIME_CONVERGED
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
 
   real(real64),parameter::dt=3.70370352929630487e-05_real64,tol=1.0e-12_real64
   integer,parameter::nd=5
@@ -495,7 +496,7 @@ contains
 
     policy%source_reduction_retry_enabled=.true.
     call backend%initialize(top)
-    call backend%configure_macropore_policy(policy,policy_ok)
+    call backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'MIGMAC01 source transaction policy'
 
     call committed%capture_checkpoint(checkpoint,available)
