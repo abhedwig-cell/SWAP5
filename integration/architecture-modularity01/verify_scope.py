@@ -283,8 +283,21 @@ def check20():
     return check_postimage(validate20)
 
 
-check = check20
-validate = validate20
+# MOD21-23 source-identity successor; historical acceptance stays independent.
+OWNER23 = PREFIX + 'closure_scope23.py'
+OWNER23_COMMIT = '58bc2294ed18455552fb97245ff0cdaa58a54293'
+OWNER23_ENTRY = '100644 blob d06c460914d6969aad33ea5a4e299904998c3cb2'
+OWNER23_SHA256 = '1780ecbfe0f67de09bd639f306d55814a81808897ded485f4f4656f90fda10a2'
+
+def validate23(now, read):
+    owner = load_pinned_owner(OWNER23, OWNER23_COMMIT, OWNER23_ENTRY, OWNER23_SHA256, read)
+    return owner.validate(now, read, tree, entry, git, OWNER23_ENTRY, validate20)
+
+def check23():
+    return check_postimage(validate23)
+
+check = check23
+validate = validate23
 
 def publication_dependencies_preserved():
     check()
