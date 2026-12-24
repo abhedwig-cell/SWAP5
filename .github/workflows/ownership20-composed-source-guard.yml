@@ -1,0 +1,47 @@
+name: Ownership20 composed source guard
+
+on:
+  push:
+    branches:
+      - codex/ownership20-current-hupsel-discriminator
+    paths:
+      - '.github/workflows/ownership20-composed-source-guard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 57eb2bb09940568b31a53c7ee85a9ff99f9e82ac
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+      - name: Prove exact composed tree and refuse foreign mutations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "57eb2bb09940568b31a53c7ee85a9ff99f9e82ac"
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/ownership20-source.json"
+          python -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads((Path(os.environ['RUNNER_TEMP'])/'ownership20-source.json').read_text())
+          assert p['actual_head']=='57eb2bb09940568b31a53c7ee85a9ff99f9e82ac'
+          assert p['proof_method']=='literal_ownership19_tree_plus_exact_builder20_postimage'
+          assert len(p['negative_controls'])==4 and all(p['negative_controls'].values())
+          assert p['historical_perf01_changed_or_waived'] is False
+          assert p['canonical_admission_granted_by_this_source_guard'] is False
+          print('OWNERSHIP20_ACTUAL_COMPOSITION_AND_NEGATIVES_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership20-composed-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/ownership20-source.json
+          retention-days: 30
