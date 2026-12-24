@@ -46,6 +46,7 @@ program test_ppa_wu05a9_fmr_top_input_replay
        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &
        MACRO_RUNTIME_CONVERGED
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
   character(len=1)::constitutive_flag,fit_flag,cover_flag
   integer::macro_top=1
   logical::migmac10=.false.
@@ -470,7 +471,7 @@ contains
 
     call backend%initialize(top)
     policy%inner_richards_exchange_enabled=inner_route
-    call backend%configure_macropore_policy(policy,policy_ok)
+    call backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'A9 FMR top-input policy configure'
 
     call committed%capture_checkpoint(checkpoint,available)
@@ -484,7 +485,7 @@ contains
       forcing%macropore_top_input%supplied=.true.
       forcing%macropore_top_input%net_rain_rate_cm_per_day=1.0_real64
       call negative_backend%initialize(top)
-      call negative_backend%configure_macropore_policy(policy,policy_ok)
+      call negative_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
       if(.not.policy_ok)error stop 'MIGMAC10 competing-source negative policy'
       call negative_backend%run_trial(column,template,fparams,committed,forcing,numerical,0.0_real64,fmr_dt,checkpoint, &
            negative_result,negative_candidate,negative_diag,trusted_prepared_parameters=.true.)
@@ -522,7 +523,7 @@ contains
           negative_forcing%rutter%process%vegetation_cover_fraction=1.5_real64
         end select
         call negative_backend%initialize(top)
-        call negative_backend%configure_macropore_policy(policy,policy_ok)
+        call negative_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
         if(.not.policy_ok)error stop 'MIGMAC10 negative envelope policy'
         call negative_backend%run_trial(column,template,negative_params,committed,negative_forcing,numerical, &
              0.0_real64,fmr_dt,checkpoint,negative_result,negative_candidate,negative_diag, &
@@ -571,7 +572,7 @@ contains
     call backend%run_trial(column,template,fparams,committed,forcing,numerical,0.0_real64,0.5_real64*fmr_dt, &
          checkpoint,retry_result,retry_candidate,retry_diag,trusted_prepared_parameters=.true.)
     call fresh_backend%initialize(top)
-    call fresh_backend%configure_macropore_policy(policy,policy_ok)
+    call fresh_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'MIGMAC02 fresh retry policy'
     call fresh_backend%run_trial(column,template,fparams,committed,forcing,numerical,0.0_real64,0.5_real64*fmr_dt, &
          checkpoint,fresh_retry_result,fresh_retry_candidate,fresh_retry_diag,trusted_prepared_parameters=.true.)
@@ -626,7 +627,7 @@ contains
       call restart_restored_states(1)%capture_checkpoint(fmr_restart_checkpoint,available)
       if(.not.available)error stop 'MIGMAC10 FMR restart checkpoint'
       call fmr_restart_backend%initialize(top)
-      call fmr_restart_backend%configure_macropore_policy(policy,policy_ok)
+      call fmr_restart_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
       if(.not.policy_ok)error stop 'MIGMAC10 FMR restart backend policy'
     end if
 
@@ -635,7 +636,7 @@ contains
     call restored%capture_checkpoint(restored_checkpoint,available)
     if(.not.available)error stop 'A9 FMR top-input restored checkpoint'
     call restored_backend%initialize(top)
-    call restored_backend%configure_macropore_policy(policy,policy_ok)
+    call restored_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'A9 FMR top-input restored policy'
 
     if(migmac10)then
