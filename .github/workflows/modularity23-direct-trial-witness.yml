@@ -36,6 +36,7 @@ jobs:
           root="$RUNNER_TEMP/mod23-direct"
           mkdir "$root"
           echo "RESULT_DIR=$root" >> "$GITHUB_ENV"
+          export RESULT_DIR="$root"
           git grep -n -i -I -e '%configure_macropore_policy(' -- src app tests > "$root/CALLERS.txt"
           python -B - <<'PY'
           import os
