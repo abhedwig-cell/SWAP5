@@ -1,0 +1,18 @@
+name: SWAP-020 cutoff regression
+on:
+  push:
+    branches:
+      - fix/swap-020-rwu-mflp-cutoff
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cutoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run extracted Fortran routine
+        run: |
+          command -v gfortran || (sudo apt-get update && sudo apt-get install -y gfortran)
+          python3 reference/swap-4.3.1/patches/SWAP-020/test_cutoff.py
