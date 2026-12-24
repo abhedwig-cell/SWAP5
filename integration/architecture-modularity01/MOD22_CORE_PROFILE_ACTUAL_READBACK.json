@@ -1,0 +1,102 @@
+{
+  "status": "ACTUAL_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_O0_O2_PASS",
+  "commit": "ae849652bb77b5cc650d7f5bb6745794ae7f33eb",
+  "sources": {
+    "src/process/macropore/mod_macropore_dynamic_shrinkage.f90": "aab6a789802c575adcb5e37dd17f5d925cb416a4d9c293802c9df0069f1ad8fb",
+    "src/runtime/mod_macropore_continuation_state.f90": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6",
+    "src/process/macropore/mod_ppa_wu05a5_top_partition.f90": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001",
+    "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7",
+    "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94",
+    "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90": "93d4d2fa8f0223d0707899f2abad148d51fb4eb8ef40ad7302e15a17de51744b",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+    "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2",
+    "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+    "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90": "20e7a2f7835a8ee0b9900dcb256ea6949f2ba6d444633aa66d807e4fc05e59c9",
+    "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6",
+    "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+    "src/runtime/mod_fmr_macropore_configuration.f90": "8c71e63e5d4787b1c1b8d167542c3226bcc37ac1c607c59e0823f663c149283c",
+    "src/runtime/mod_macropore_runtime_policy.f90": "76821f1736b9bf5665bdd5e8cf1123d0b74b5b24c535d3ed261247c9230430de",
+    "src/runtime/mod_fmr_macropore_core_profile.f90": "25df57d4567bf78a25893f420a8642d59b93dac2f164c4707ef7d7578974d90b",
+    "tests/modularity/test_macropore_core_profile_independent.f90": "2537469ef9a2b7e3511f81099a4435da9dcc9af270ec449396469f27580fb315"
+  },
+  "source_count_without_driver": 17,
+  "direct": {
+    "src/runtime/mod_fmr_macropore_core_profile.f90": [
+      "src/runtime/mod_fmr_macropore_configuration.f90",
+      "src/runtime/mod_macropore_runtime_policy.f90"
+    ],
+    "src/runtime/mod_fmr_macropore_configuration.f90": [
+      "src/process/macropore/mod_macropore_dynamic_shrinkage.f90",
+      "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+      "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90"
+    ],
+    "src/process/macropore/mod_macropore_dynamic_shrinkage.f90": [],
+    "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": [
+      "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+      "src/runtime/mod_macropore_continuation_state.f90"
+    ],
+    "src/process/macropore/mod_ppa_wu05a5_top_partition.f90": [
+      "src/runtime/mod_macropore_continuation_state.f90"
+    ],
+    "src/runtime/mod_macropore_continuation_state.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": [
+      "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+      "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+      "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+      "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+      "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90"
+    ],
+    "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90": [
+      "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+      "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90"
+    ],
+    "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90": [
+      "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90"
+    ],
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": [
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+    ],
+    "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": [],
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": [
+      "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+      "src/runtime/mod_macropore_continuation_state.f90"
+    ],
+    "src/runtime/mod_macropore_runtime_policy.f90": []
+  },
+  "excluded": [
+    "src/runtime/mod_macropore_single_column_runtime.f90",
+    "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+    "src/solver/mod_soil_water_solver_contract.f90"
+  ],
+  "profiles": {
+    "O0": {
+      "status": "PASS",
+      "exe_sha256": "a1dda2a60b600fdfa8dbc985b555109a3a40f7598c7842ac83f6462289640105",
+      "compiled_objects": 18,
+      "stdout": "MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS"
+    },
+    "O2": {
+      "status": "PASS",
+      "exe_sha256": "e3f783514751c726311a5cc4ec8106d0bbb331bd9c898867e5d895c931725f7b",
+      "compiled_objects": 18,
+      "stdout": "MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS"
+    }
+  },
+  "actual_artifact_id": 17759828205,
+  "archive_sha256": "80a613e70ce68ba6698346e1b8b5a18bddc761ed08e3d1db7b9a56d12b40fb64",
+  "independent_executable_digest_and_object_count_verified": true
+}
