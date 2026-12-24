@@ -1,0 +1,69 @@
+{
+  "status": "STATIC_REPLAY_OF_REAL_COMPILED_GRAPH_NOT_NEW_COMPILATION",
+  "actual_receipt_actor": "191ea197d7c0bff6776321663b1990fa74df7e75",
+  "artifact_id": 17760470380,
+  "new_source_actor": "8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29",
+  "roles": {
+    "mod_fmr_serialized_reference_backend": {
+      "old_sources": 173,
+      "new_sources": 168,
+      "executor_in_old": true,
+      "executor_in_new": false,
+      "inner_provider_in_new": false,
+      "removed": [
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ],
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ]
+    },
+    "mod_fmr_serialized_multiswap_runtime": {
+      "old_sources": 180,
+      "new_sources": 175,
+      "executor_in_old": true,
+      "executor_in_new": false,
+      "inner_provider_in_new": false,
+      "removed": [
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ],
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ]
+    },
+    "mod_fmr_production_application_bootstrap": {
+      "old_sources": 273,
+      "new_sources": 275,
+      "executor_in_old": true,
+      "executor_in_new": true,
+      "inner_provider_in_new": true,
+      "removed": [],
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ]
+    }
+  },
+  "changed_source_blobs": {
+    "src/runtime/mod_fmr_macropore_core_profile.f90": "b0606c52d0e614d6e63ae99ffb4104346511d1b0",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "98f186d16ba2c0a65c022f82beb020165688c436",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+    "src/runtime/mod_macropore_execution_contract.f90": "9ede2b8e1a082e5793794766a89f1b6577dc2662",
+    "src/runtime/mod_macropore_runtime_policy.f90": "5c29ec1e36535d2bc74effa5b064042e2b1569a1",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "fdda4c74fb1645de08542a5727018e97f2ae7d4e"
+  }
+}
