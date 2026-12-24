@@ -120,6 +120,8 @@ program test_ppa_wu05a8_fmr_macropore_trial
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call backend%initialize(top)
+  call backend%configure_macropore_policy(policy,ok)
+  call require(.not.ok,'enabled macropore policy refuses absent executor')
   call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
   call require(ok,'macropore policy configured independently')
 
