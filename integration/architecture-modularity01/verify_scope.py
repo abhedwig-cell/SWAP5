@@ -204,6 +204,20 @@ def load_pinned_owner(path, commit, pinned_entry, digest, read):
 def load_exception_owner16(read):
     return load_pinned_owner(OWNER16, OWNER16_COMMIT, OWNER16_ENTRY, OWNER16_SHA256, read)
 
+
+def bind_inherited_reader(validator, current_tree, current_read):
+    """Keep live reads for inherited entries with the same mode and object."""
+    def validate_inherited(historical_tree, historical_read):
+        def read(path):
+            if path in historical_tree and historical_tree[path] == current_tree.get(path):
+                return current_read(path)
+            return historical_read(path)
+
+        return validator(historical_tree, read)
+
+    return validate_inherited
+
+
 def validate16(now,read):
     owner=load_exception_owner16(read)
     legacy=load_frozen15()
@@ -213,8 +227,9 @@ def validate16(now,read):
         'src/legacy/b1_10_port/headcalc.f90',
         'src/adapter/mod_reference_richards_legacy_binding.f90',
         'src/adapter/mod_b110_production_soil_water_task2.f90'}
+    inherited = bind_inherited_reader(legacy.validate, now, read)
     return owner.validate(now,read,tree,entry,git,
-                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},inherited,operational)
 
 # Explicit historical API. Its check reads the real current HEAD, so calling it
 # on a16 tree correctly refuses; actual immutable15 controls use its validate.
@@ -243,7 +258,8 @@ OWNER18_SHA256 = 'b4f5ef6a0e44743773e2f42d8b34d903d7de6b450e4f854be044eb5385aa02
 
 def validate18(now, read):
     owner = load_pinned_owner(OWNER18, OWNER18_COMMIT, OWNER18_ENTRY, OWNER18_SHA256, read)
-    return owner.validate(now, read, tree, entry, git, OWNER18_ENTRY, validate16)
+    inherited = bind_inherited_reader(validate16, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER18_ENTRY, inherited)
 
 
 def check18():
@@ -260,7 +276,8 @@ OWNER19_SHA256 = '7ad3096526c990ec8681c4f4bfac873a979f806035b83fdb0e648a1169a6e3
 
 def validate19(now, read):
     owner = load_pinned_owner(OWNER19, OWNER19_COMMIT, OWNER19_ENTRY, OWNER19_SHA256, read)
-    return owner.validate(now, read, tree, entry, git, OWNER19_ENTRY, validate18)
+    inherited = bind_inherited_reader(validate18, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER19_ENTRY, inherited)
 
 
 def check19():
@@ -276,7 +293,8 @@ OWNER20_SHA256 = '3d2b829736e9bc6d560a8dcfe64b039eb674274143284106d0c0c5c30420a3
 
 def validate20(now, read):
     owner = load_pinned_owner(OWNER20, OWNER20_COMMIT, OWNER20_ENTRY, OWNER20_SHA256, read)
-    return owner.validate(now, read, tree, entry, git, OWNER20_ENTRY, validate19)
+    inherited = bind_inherited_reader(validate19, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER20_ENTRY, inherited)
 
 
 def check20():
@@ -291,7 +309,8 @@ OWNER23_SHA256 = '1780ecbfe0f67de09bd639f306d55814a81808897ded485f4f4656f90fda10
 
 def validate23(now, read):
     owner = load_pinned_owner(OWNER23, OWNER23_COMMIT, OWNER23_ENTRY, OWNER23_SHA256, read)
-    return owner.validate(now, read, tree, entry, git, OWNER23_ENTRY, validate20)
+    inherited = bind_inherited_reader(validate20, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER23_ENTRY, inherited)
 
 def check23():
     return check_postimage(validate23)
