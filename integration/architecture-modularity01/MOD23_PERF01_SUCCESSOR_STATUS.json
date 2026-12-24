@@ -244,15 +244,27 @@
   },
   "ci_checkpoint": {
     "exact_head": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
-    "success": 13,
-    "queued": 49,
-    "in_progress": 12,
-    "failed": 3,
+    "success": 18,
+    "queued": 37,
+    "in_progress": 14,
+    "failed": 8,
     "known_literal_failure": 51570690290,
     "checkout_stalled_without_model_execution": [
       51570690310,
-      51570690229
+      51570690229,
+      51570690205,
+      51570690687,
+      51570690909,
+      51570690724,
+      51570690405
     ],
     "logs_for_stalled_jobs": "404 BlobNotFound, root cause not confirmed"
+  },
+  "parallel_local_feedback": {
+    "status": "persisted separately; 5 bounded Python controls PASS, no new native execution",
+    "branch": "codex/modularity24-local-feedback-registration",
+    "candidate": "83e02770f037c2d37762e4780f4e59e97ba9b1fc",
+    "readback": "d4f241a048c5b9cf0fa8f6ebd28afd6125814aff",
+    "production_delta": []
   }
 }
