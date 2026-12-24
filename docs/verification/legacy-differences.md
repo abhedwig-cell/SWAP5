@@ -34,8 +34,8 @@ Admission requires exact patch provenance, canonical B0 preimage verification, o
 | `B1.9` | `SWAP-012` | hydraulic inverse algorithm bug | models 3 and 5-12 fall through to unrelated default-MvG `prhead` inverse | numerically invert the selected retention relation; retain model-4 analytical control | D2 22,240-point gate + isolated actual-source 600-point gate |
 | `B1.10` | `SWAP-002` | tillage control-flow/state-initialization bug | impossible interval test can retain the wrong next-event pointer when a run starts after the first event | choose first event on/after start and load the most recent previous tillage parameter state | historical semantic test + fresh strict compiled 3/6 -> 6/6 gate |
 | `B1.11` | `SWAP-011` | hydraulic Jacobian derivative bug | implicit Richards Jacobian uses the default MvG `dK/dh` for hydraulic models whose implemented `K(h)` differs | differentiate the actual active conductivity relation using the qualified model-specific/lazy-state implementation with bounded fallback | historical E5/E6/E7 + F-PE19 current-B1 qualification + full canonical B0 replay |
-
 | `B1.12` | `SWAP-019` | crop-residue DM bookkeeping bug | daily returned leaf DM remains in actual dead-leaf stock and returns again at harvest | retain only (1-f) leaf death for actual N-active classical WOFOST; preserve other selectors | 1368 O0/O2 real-source runs; original harvest reset/pending/residue chemistry; exact63-member reconstruction |
+| `B1.13` | `SWAP-020` | uninitialized microscopic RWU M/K lookup | dry cutoff requests can read unwritten indices 430 and 431 | exact cutoff endpoint, initialized K, normalized shortened log interval | B0 poisoned-table negative control O0/O2; 60006 Fortran queries; 17 full A/B model pairs; actual soil probe; exact source manifest |
 
 Machine-readable scopes are in `docs/verification/expected-differences.json`. An admitted correction permits only its documented difference envelope.
 
@@ -131,3 +131,7 @@ guard and has a separate exact manifest. See [qualification](https://github.com/
 All published snapshots remain immutable. Existing SWAP5 results retain their
 original exact reference pins. This reference admission does not establish
 SWAP5 partial-return retained-stock or restart admission.
+
+## B1.12 -> B1.13: SWAP-020 admission
+
+Only the microscopic RWU lookup (SWDROUGHT=2 or 3) is corrected. The dry cutoff stays at -20000 cm: M is zero there, K is computed from the existing hydraulic function there, and both are zero below it. A fractional final logarithmic interval is integrated and normalized; the resulting M offset is intentional. Macro uptake is outside the correction. No mass tolerance, solver policy, or time-step policy changes. All published historical pins remain valid for their original claims. See the [qualification](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/reference/swap-4.3.1/patches/SWAP-020/qualification.md).

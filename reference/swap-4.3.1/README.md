@@ -22,6 +22,7 @@ snapshots/
     B1.0-bootstrap.yml
     ...
     B1.12.yml
+    B1.13.yml
 b1-manifest.yml
 ```
 
@@ -54,6 +55,7 @@ B1.9           = B1.8 + SWAP-012
 B1.10          = B1.9 + SWAP-002
 B1.11          = B1.10 + SWAP-011
 B1.12          = B1.11 + SWAP-019
+B1.13          = B1.12 + SWAP-020
 ```
 
 Historical B1.2-B1.5 contain provenance metadata defects discovered by VQ-1c and remain audit records rather than exact executable oracles. B1.5p1 repaired those identities. B1.6-B1.10 then admitted SWAP-009, SWAP-010, SWAP-013, SWAP-012 and SWAP-002 in order.
@@ -68,13 +70,15 @@ B1.11 behavior. See patches/SWAP-019/qualification.md for source/harvest/reset
 scope and remaining SWAP5 production gates. Historical evidence keeps its
 explicit reference pin.
 
+B1.13 corrects unwritten microscopic root-water-uptake lookup entries at the exact -20000 cm cutoff. Macro uptake is unaffected. The qualified scope, negative control and full-model comparisons are in patches/SWAP-020/qualification.md. Reconstruct from the immutable qualified B1.11 authority using `python tools/vq/b1_13_reconstruct.py --qualified-b111-authority --output-dir <new-directory>`.
+
 The current corrected-reference identity is:
 
 ```text
-snapshot         B1.12
+snapshot         B1.13
 members          63
-source bytes      1,886,750
-manifest SHA-256  5bab54598c3519c1b1f2f313431ba0947f39c9673eb1fbc7eec719477f9f2d0e
+source bytes      1,887,091
+manifest SHA-256  19b24da1f122e9f99bf825b3038c3f51a46cd28bf86dc770d30311536d3edd94
 ```
 
 SWAP-003 and SWAP-004 remain outside the admitted B1 line.

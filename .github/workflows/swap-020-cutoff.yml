@@ -1,0 +1,21 @@
+name: SWAP-020 cutoff regression and B1.13 identity
+on:
+  push:
+    branches:
+      - fix/swap-020-rwu-mflp-cutoff
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cutoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct exact ordered B1.13
+        run: python3 tools/vq/b1_13_reconstruct.py --qualified-b111-authority --output-dir "$RUNNER_TEMP/b113"
+      - name: Compile isolated Fortran and deterministic original negative control
+        run: |
+          command -v gfortran || (sudo apt-get update && sudo apt-get install -y gfortran)
+          python3 reference/swap-4.3.1/patches/SWAP-020/test_cutoff.py
+          python3 reference/swap-4.3.1/patches/SWAP-020/test_b0_negative.py --candidate "$RUNNER_TEMP/b113/RWU_micro.f90"
