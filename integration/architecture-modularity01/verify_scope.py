@@ -344,15 +344,20 @@ def validate24(now, read):
 
 
 PERF25_BASE = '170eb9d7cd87f088bfb56ee513c7043b9f5e2f1b'
-PERF25_BRIDGE = 'tests/performance/perf01_canonical_bridge15.py'
-PERF25_BRIDGE_ENTRY = '100644 blob 7a249770e802a8dd7371192f8c0d90ddf0be2e7c'
+MOD25_CONTROL_POSTIMAGES = {
+    'tests/performance/perf01_canonical_bridge15.py':
+        '100644 blob 7a249770e802a8dd7371192f8c0d90ddf0be2e7c',
+    '.github/workflows/architecture-generic-closure15.yml':
+        '100644 blob 2cc712a894a45cf72265d3e3accbcb7240f8584d',
+}
 
 
 def validate25(now, read):
-    assert now.get(PERF25_BRIDGE) == PERF25_BRIDGE_ENTRY == entry(read(PERF25_BRIDGE)), (
-        'Unreviewed PERF01 bridge', PERF25_BRIDGE)
     historical = tree(PERF25_BASE)
-    inherited_tree = {**now, PERF25_BRIDGE: historical[PERF25_BRIDGE]}
+    inherited_tree = dict(now)
+    for path, postimage in MOD25_CONTROL_POSTIMAGES.items():
+        assert now.get(path) == postimage == entry(read(path)), ('Unreviewed MOD25 control', path)
+        inherited_tree[path] = historical[path]
     inherited = bind_inherited_reader(validate24, now, read)
     return inherited(inherited_tree, lambda path: git('show', PERF25_BASE + ':' + path))
 
