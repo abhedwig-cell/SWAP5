@@ -1,0 +1,121 @@
+name: MOD21 configured macropore executor focused preservation
+
+on:
+  push:
+    branches:
+      - codex/modularity21-macropore-dispatch
+    paths:
+      - '.github/workflows/modularity21-dispatch-witness.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      PIN: 191ea197d7c0bff6776321663b1990fa74df7e75
+      MODE: ${{ matrix.mode }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 191ea197d7c0bff6776321663b1990fa74df7e75
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ownership19-focused-${{ matrix.mode }}-O2
+          run-id: 51557686015
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mod21-baseline
+      - name: Execute actual configured runtime joint cold and rejection controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod21"
+          mkdir "$root"
+          python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/input"
+          python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$MODE" --build-only --input "$root/input/water/$MODE.json" --output "$root/bundle" --kernel-opt O2
+          python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+          python -B integration/architecture-modularity01/preflight_biology14.py --bundle "$root/bundle" --origin "$root/focus/two-days/accepted-day-1.zip" --output "$root/preflight"
+          git diff --exit-code HEAD
+      - name: Compare exact native and biology state bytes to actual previous actor
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']); a=t/'mod21-baseline'; b=t/'mod21'
+          read=lambda p:json.loads(p.read_text())
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          result={'status':'RUNNING','mode':os.environ['MODE'],'old_actor':'5960bb0bee75c26adf62fdd5ed70d91f0050b37e','new_actor':os.environ['PIN'],'native_images':{},'histories':{}}
+          def save():
+              (b/'COMPARE21.json').write_text(json.dumps(result,indent=2)+'\n')
+          try:
+              x,y=(read(p/'bundle/native-build/BUILD.json') for p in (a,b))
+              assert x['source_head']==result['old_actor'] and y['source_head']==result['new_actor']
+              assert x['optimization']==y['optimization']=='O2' and x['compiler_sha256']==y['compiler_sha256']
+              assert x['build_complete'] and y['build_complete']
+              xx,yy=({e['source']:e['source_sha256'] for e in z['compile']} for z in (x,y))
+              assert set(xx)==set(yy)
+              changed=sorted(n for n in xx if xx[n]!=yy[n])
+              assert changed==['src/runtime/mod_fmr_serialized_reference_backend.f90','src/runtime/mod_macropore_single_column_runtime.f90'],changed
+              assert all(sha(Path(n).read_bytes())==h for n,h in yy.items())
+              m,n=(read(p/'bundle/APPLICATION.json') for p in (a,b))
+              assert m['sources']==n['sources'] and m['project']==n['project'] and m['material']==n['material']
+              for p in (a,b):
+                  assert read(p/'focus/FOCUS14.json')['status']=='ACTUAL_JOINT_COLD_AND_REAL_REFUSAL_ROLLBACK_RETRY_PASS'
+              images=sorted(p.relative_to(a) for p in (a/'focus').rglob('*.zip'))
+              assert images and images==sorted(p.relative_to(b) for p in (b/'focus').rglob('*.zip'))
+              for path in images:
+                  with zipfile.ZipFile(a/path) as old,zipfile.ZipFile(b/path) as new:
+                      assert sorted(old.namelist())==sorted(new.namelist())==['biology.bin','native.bin','record.json']
+                      ro,rn=(json.loads(z.read('record.json')) for z in (old,new))
+                      for name,key in (('native.bin','native_sha256'),('biology.bin','biology_sha256')):
+                          ob,nb=old.read(name),new.read(name)
+                          assert sha(ob)==ro[key] and sha(nb)==rn[key]
+                          assert ob==nb,(path,name)
+                      assert {k:v for k,v in ro.items() if k!='binding'}=={k:v for k,v in rn.items() if k!='binding'},str(path)
+                  result['native_images'][str(path)]='EXACT'
+              histories=sorted(p.relative_to(a) for p in (a/'focus').rglob('daily.csv'))
+              assert histories and histories==sorted(p.relative_to(b) for p in (b/'focus').rglob('daily.csv'))
+              for p in histories:
+                  assert (a/p).read_bytes()==(b/p).read_bytes(),str(p)
+                  result['histories'][str(p)]='EXACT'
+              result['changed_compiled_sources']=changed
+              result['status']='ACTUAL_CONFIGURED_DISPATCH_FOCUSED_PRESERVATION_PASS'
+          except BaseException as e:
+              result.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod21-dispatch-${{ matrix.mode }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod21/COMPARE21.json
+            ${{ runner.temp }}/mod21/bundle
+            ${{ runner.temp }}/mod21/focus
+            ${{ runner.temp }}/mod21/preflight
+          retention-days: 30
