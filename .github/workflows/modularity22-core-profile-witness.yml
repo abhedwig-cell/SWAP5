@@ -1,0 +1,90 @@
+name: MOD22 real core-profile executor-free compilation
+
+on:
+  push:
+    branches:
+      - codex/modularity22-macropore-policy-contract
+    paths:
+      - '.github/workflows/modularity22-core-profile-witness.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PIN: ae849652bb77b5cc650d7f5bb6745794ae7f33eb
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae849652bb77b5cc650d7f5bb6745794ae7f33eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/support/
+            /tests/modularity/test_macropore_core_profile_independent.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build and execute actual core profile without solver/executor providers
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          export WITNESS="$RUNNER_TEMP/mod22-core"
+          mkdir "$WITNESS"
+          python -B - <<'PY'
+          import hashlib,importlib.util,json,os,subprocess
+          from pathlib import Path
+          root=Path.cwd();w=Path(os.environ['WITNESS'])
+          spec=importlib.util.spec_from_file_location('deps',root/'tests/support/augment_bartholomeus_backend_sources.py')
+          deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
+          p='src/runtime/mod_fmr_macropore_core_profile.f90'
+          paths,direct=deps.strict_closure(root,[p])
+          rel=[str(x.relative_to(root)) for x in paths]
+          forbidden={'src/runtime/mod_macropore_single_column_runtime.f90','src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90','src/solver/mod_soil_water_solver_contract.f90'}
+          assert not (set(rel)&forbidden) and 'src/runtime/mod_macropore_runtime_policy.f90' in rel
+          driver=root/'tests/modularity/test_macropore_core_profile_independent.f90'
+          sources=paths+[driver]
+          sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+          result={'status':'RUNNING','commit':os.environ['PIN'],'sources':{str(x.relative_to(root)):sha(x) for x in sources},'source_count_without_driver':len(paths),'direct':direct,'excluded':sorted(forbidden),'profiles':{}}
+          def save():
+              (w/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          try:
+              for opt in ('O0','O2'):
+                  d=w/opt;d.mkdir()
+                  flags=['-'+opt,'-std=f2008','-ffree-line-length-none','-fcheck=all','-J'+str(d),'-I'+str(d)]
+                  objects=[]
+                  log=d/'build.log'
+                  def run(args):
+                      r=subprocess.run(list(map(str,args)),cwd=d,capture_output=True,text=True)
+                      with log.open('a') as f:f.write(str(args)+'\n'+r.stdout+r.stderr)
+                      r.check_returncode()
+                      return r.stdout
+                  for i,source in enumerate(sources):
+                      obj=d/f'{i:03d}.o'
+                      run(['gfortran',*flags,'-c',source,'-o',obj])
+                      objects.append(obj)
+                  exe=d/'test-profile'
+                  run(['gfortran','-'+opt,*objects,'-o',exe])
+                  out=run([exe])
+                  assert 'MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS' in out.splitlines()
+                  result['profiles'][opt]={'status':'PASS','exe_sha256':sha(exe),'compiled_objects':len(objects),'stdout':out.strip()}
+                  save()
+              result['status']='ACTUAL_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_O0_O2_PASS'
+          except BaseException as e:
+              result.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod22-core-profile-${{ github.run_id }}
+          path: ${{ runner.temp }}/mod22-core
+          retention-days: 30
