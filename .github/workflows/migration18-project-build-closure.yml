@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      MODEL_SHA: 0afc61780c2afa2b744184eba0d6d3577935f0df
+      MODEL_SHA: aff4ed3ef2f8ee83a909fd412f45601bd6288fa8
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - name: Set evidence directory
@@ -26,7 +26,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/perf01-current"
       - uses: actions/checkout@v4
         with:
-          ref: 0afc61780c2afa2b744184eba0d6d3577935f0df
+          ref: aff4ed3ef2f8ee83a909fd412f45601bd6288fa8
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
