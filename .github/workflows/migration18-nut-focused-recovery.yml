@@ -1,0 +1,60 @@
+name: MC-NUT01 focused retained native exact-source recovery
+
+on:
+  push:
+    branches:
+      - codex/migration18-biology-fullseason-witness
+    paths:
+      - '.github/workflows/migration18-nut-focused-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retained-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/support/
+            /tests/nut-*/
+            /tests/support/
+            /tests/modularity/
+            /tests/physics/
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/MC_NUT01_MINERAL_TRANSPORT_20261015.tar.xz.b64
+      - name: Verify exact owner and toolchain
+        run: |
+          test "$(git rev-parse HEAD)" = "$MODEL_SHA"
+          gfortran --version
+      - name: Existing B1.12 production O0 and O2 contracts
+        run: python3 -B tests/nut-crop/run_b112_retained.py --output /tmp/nut-b112-focused
+      - name: Existing organic and mineral material process O0 and O2 contracts
+        env:
+          MATERIAL_RESULT_DIR: /tmp/nut-material-focused
+        run: python3 -B tests/nut-material/run_material.py process
+      - name: Existing reactive organic and mineral production O0 and O2 contract
+        env:
+          REACTIVE_RESULT_DIR: /tmp/nut-reactive-focused
+        run: python3 -B tests/nut-reactive/run_reactive.py --direct
+      - name: Preserve actual results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-nut01-retained-native-recovered-${{ github.run_id }}
+          path: |
+            /tmp/nut-b112-focused/
+            /tmp/nut-material-focused/
+            /tmp/nut-reactive-focused/
+          if-no-files-found: warn
