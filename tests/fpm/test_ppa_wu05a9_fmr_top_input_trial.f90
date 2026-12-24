@@ -18,7 +18,7 @@ program test_ppa_wu05a9_fmr_top_input_trial
   use mod_restricted_surface_evaporation, only: boesten_evaporation_state_t
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config, prepare_fmr_macropore_rapid_reference, fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t, macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry, &
        evaluate_macropore_geometry_return
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
@@ -30,6 +30,7 @@ program test_ppa_wu05a9_fmr_top_input_trial
        prepare_clay_kim_option2, prepare_peat_characteristic_points, &
        evaluate_dynamic_crack_profile, prepare_rapid_drain_reference_kd, derive_dynamic_minimum_subsidence, map_surface_crack_depth_to_node
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
   character(len=1)::constitutive_flag,fit_flag,cover_flag
   integer::macro_top=1
 
@@ -280,7 +281,7 @@ program test_ppa_wu05a9_fmr_top_input_trial
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call backend%initialize(top)
-  call backend%configure_macropore_policy(policy,ok)
+  call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
   call require(ok,'macropore policy configured independently')
 
   call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,trial_dt,checkpoint, &
