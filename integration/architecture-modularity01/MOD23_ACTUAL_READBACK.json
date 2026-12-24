@@ -1,0 +1,97 @@
+{
+  "status": "ACTUAL_MACRO_FREE_EXECUTOR_EXCLUSION_AND_NATIVE_WATER_ADDITION_PASS_WITH_WOFOST_FOCUSED_PASS",
+  "profiles": {
+    "17760643114": {
+      "archive_sha256": "2d8972721f9ecb587f6c7dc91ee72ac21067dac46cd4fb48e68ced8b9c7ed94b",
+      "result": {
+        "status": "ACTUAL_ORDINARY_MACRO_FREE_EXECUTOR_EXCLUDED_AND_EXACT_O2_FIVE_DAY_PASS",
+        "source": "8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29",
+        "scope": "original five-day Hupsel fallow O2 only",
+        "forbidden_concrete_build_inputs": [],
+        "exact_outputs": {
+          "state.csv": true,
+          "temperature.csv": true,
+          "endpoint.csv": true,
+          "restart.bin": true,
+          "budget.csv": true,
+          "checkpoint.bin": true
+        },
+        "actual_build_inputs": 237,
+        "prior_build_inputs": 242
+      },
+      "independent_manifest_and_exact_outputs_verified": true
+    },
+    "17761415376": {
+      "archive_sha256": "a08db14118f284fd66683ef9d8e938f1a92e4d2c48c77f3d16f2fe6f73a5fb71",
+      "result": {
+        "status": "ACTUAL_NATIVE_WATER_OPTIONAL_EXECUTOR_ADDED_ONLY_AT_APPLICATION_BUILD_PASS",
+        "candidate": "bf989c6e4dfcb738df44e2c81cccc937964de91d",
+        "base_contains_concrete": false,
+        "new_application_providers": [
+          "app/solute_column/read_swp_macro_geometry.f90",
+          "src/process/macropore/mod_macropore_standard_storage.f90",
+          "app/solute_column/read_swp_macro_initial.f90",
+          "app/solute_column/read_swp_macro_configuration.f90",
+          "app/solute_column/macro_water_restart.f90",
+          "app/solute_column/read_swp_heat.f90",
+          "src/solver/mod_macropore_exchange_overlay_provider.f90",
+          "src/runtime/mod_macropore_standard_rate_adapter.f90",
+          "src/process/macropore/mod_macropore_covering_layer_input.f90",
+          "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90",
+          "app/solute_project/main_water.f90"
+        ],
+        "reused_provider_objects": 192,
+        "executable_sha256": {
+          "/home/runner/work/_temp/mod23-native-water/build/read_project/swap5_read_project": "a430b56eb6e146f98df47e8863b52923106438629ed5c0c5885df1b39053c8b2",
+          "/home/runner/work/_temp/mod23-native-water/build/read_crop/swap5_read_crop": "4196350947a277fccc0d1faf2f62ec55f70cd943cf0ccac33204c0776dace91b",
+          "/home/runner/work/_temp/mod23-native-water/build/read_root/swap5_read_root": "3e87faf2638d4107749d2ebc6fc7b869dd0a6307af62edf141d9f09c79422cc9",
+          "/home/runner/work/_temp/mod23-native-water/build/column/swap5_solute_project": "765e6806f8d90452056f8e085232837f62a933343ccc449921fcb6b78a6c5c14",
+          "/home/runner/work/_temp/mod23-native-water/build/read_macro/swap5_read_macro_initial": "60707068f3fdb25088ea2261f3bf0ac92c512252578fb337ab31ab3b805ae818"
+        },
+        "scope": "compile/link only; no native-water physical model run asserted"
+      },
+      "independent_manifest_identity_verified": true
+    },
+    "17760623419": {
+      "archive_sha256": "5d9d5be6ad37343e550126473dc4f37e39fd14a1432413954ff265694b2e6b40",
+      "result": {
+        "status": "ACTUAL_INJECTED_EXECUTOR_FOCUSED_PRESERVATION_PASS",
+        "mode": "wofost",
+        "old_actor": "191ea197d7c0bff6776321663b1990fa74df7e75",
+        "new_actor": "8ca8dd95b872fab107ed186b6acd0c8c0ac8dd29",
+        "native_images": {
+          "focus/cold-one-two/latest-accepted.zip": "EXACT",
+          "focus/reject-crop/latest-accepted.zip": "EXACT",
+          "focus/reject-crop-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/reject-solver/latest-accepted.zip": "EXACT",
+          "focus/reject-solver-ordinary-retry/latest-accepted.zip": "EXACT",
+          "focus/two-days/accepted-day-1.zip": "EXACT",
+          "focus/two-days/latest-accepted.zip": "EXACT"
+        },
+        "histories": {
+          "focus/cold-one-two/daily.csv": "EXACT",
+          "focus/reject-crop/daily.csv": "EXACT",
+          "focus/reject-crop-ordinary-retry/daily.csv": "EXACT",
+          "focus/reject-solver/daily.csv": "EXACT",
+          "focus/reject-solver-ordinary-retry/daily.csv": "EXACT",
+          "focus/two-days/daily.csv": "EXACT"
+        },
+        "actual_compiler_graph_concrete_executor_excluded_from_backend_and_multiswap": true,
+        "added_compiled_sources": [
+          "src/runtime/mod_macropore_execution_contract.f90",
+          "src/runtime/mod_macropore_runtime_policy.f90"
+        ],
+        "changed_compiled_sources": [
+          "src/runtime/mod_fmr_macropore_core_profile.f90",
+          "src/runtime/mod_fmr_production_application_bootstrap.f90",
+          "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+          "src/runtime/mod_fmr_serialized_reference_backend.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90"
+        ]
+      }
+    }
+  },
+  "limitations": "O2 Hupsel five days only; native-water compile/link only; TSUM and existing A8 direct gate pending at readback. No historical PERF01 or canonical admission."
+}
