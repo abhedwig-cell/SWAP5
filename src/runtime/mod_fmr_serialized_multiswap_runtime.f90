@@ -17,7 +17,7 @@ module mod_fmr_serialized_multiswap_runtime
        fmr_b110_physical_forcing_t, fmr_serialized_reference_backend_t, &
        fmr_serialized_physical_observation_t
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
   use mod_fmr_water_flux_trace_contract, only: fmr_water_flux_substep_trace_t
   use mod_fmr_bottom_thermal_carrier, only: fmr_bottom_thermal_candidate_t, fmr_bottom_thermal_sample_t, &
        FMR_BOTTOM_THERMAL_DONOR_EXTERNAL
