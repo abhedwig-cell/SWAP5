@@ -72,7 +72,7 @@ CASES['macropore_core_profile'] = {
     'driver': 'tests/modularity/test_macropore_core_profile_independent.f90',
     'marker': 'MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS',
     'flags': COMMON,
-    'required_providers': ['src/runtime/mod_macropore_core_profile.f90',
+    'required_providers': ['src/runtime/mod_fmr_macropore_core_profile.f90',
                            'src/runtime/mod_macropore_runtime_policy.f90'],
     'forbidden_providers': sorted(MACRO_EXECUTION_PROVIDERS),
 }
