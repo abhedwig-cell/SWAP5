@@ -1,0 +1,152 @@
+name: Ownership20 current macro-free paired 120 day witness
+
+on:
+  push:
+    branches:
+      - codex/ownership20-current-hupsel-discriminator
+    paths:
+      - '.github/workflows/ownership20-hupsel-paired-witness.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  same-opt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      BASELINE: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+      CANDIDATE: 790cd7ad2e952a9ef4453a9966c0f815e68b3c71
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+          path: baseline
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/checkout@v4
+        with:
+          ref: 790cd7ad2e952a9ef4453a9966c0f815e68b3c71
+          path: candidate
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run both exact source actors at matching optimization
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "WITNESS=$RUNNER_TEMP/ownership20-hupsel" >> "$GITHUB_ENV"
+          export WITNESS="$RUNNER_TEMP/ownership20-hupsel"
+          mkdir -p "$WITNESS"
+          for role in baseline candidate; do
+            (
+              cd "$role"
+              pin="$BASELINE"
+              if [ "$role" = candidate ]; then pin="$CANDIDATE"; fi
+              test "$(git rev-parse HEAD)" = "$pin"
+              test "$(git hash-object tools/solute/build_project.py)" = "992fd3252160231b62b81b9728a1b39e9e54a017"
+              python -B tools/solute/build_project.py --fallow-reader --optimization "$OPT" --output "$WITNESS/$role-build"
+              # The previous 120-second external timeout censored O0 at day104.
+              # Extend external observation only; no native solver/acceptance limit is changed.
+              python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$WITNESS/$role-build" --prepare-days 120 --stop-at-day 120 --timeout-seconds 300 --output "$WITNESS/$role-run"
+              git diff --exit-code HEAD
+            ) 2>&1 | tee "$WITNESS/$role.log"
+          done
+      - name: Verify actual source and reader provenance before comparing complete histories
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv,hashlib,json,math,os,re
+          from pathlib import Path
+          w=Path(os.environ['WITNESS'])
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          outputs=('state.csv','temperature.csv','endpoint.csv','restart.bin','budget.csv','checkpoint.bin')
+          pat=re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
+          observed={}
+          summary={'status':'RUNNING','scope':'same optimization, 120-day direct-PM fallow macro-free route only','cases':{}}
+          def save():
+              (w/'RESULT.json').write_text(json.dumps(summary,indent=2)+'\n')
+          try:
+              for role in ('baseline','candidate'):
+                  p=w/(role+'-run'); build=w/(role+'-build')
+                  m=json.loads((p/'manifest.json').read_text())
+                  b=json.loads((build/'bundle.json').read_text())
+                  c=json.loads((build/'column/build-complete.json').read_text())
+                  assert m['build_candidate']==c['candidate']==os.environ[role.upper()]
+                  assert m['status']=='COMPLETE' and m['returncode']==0 and m['stop_after']==121
+                  assert b['status']==c['status']=='BUILT' and b['optimization']==os.environ['OPT']
+                  assert m['parent_restart_sha256'] is None
+                  assert m['compiler']==c['compiler'] and m['flags'][0]=='-'+os.environ['OPT']
+                  assert set(outputs)<=m['files'].keys()
+                  for n,h in m['files'].items(): assert sha((p/n).read_bytes())==h,n
+                  for n,h in m['build_input_sha256'].items(): assert sha((Path(role)/n).read_bytes())==h,n
+                  assert m['build_input_sha256']==c['input_sha256']
+                  for n,h in b['executable_sha256'].items(): assert sha(Path(n).read_bytes())==h,n
+                  assert m['executable_sha256']==c['executable_sha256']==b['executable_sha256'][b['exe']]
+                  r=b['executable_sha256'][b['fallow_reader']]
+                  raw=(p/'input.nml').read_bytes(); swp=(p/'input.swp').read_bytes()
+                  assert sha(raw)==m['input_sha256'] and sha(swp)==m['swp_sha256']
+                  matches=list(pat.finditer(raw))
+                  assert len(matches)==1 and matches[0].group(1).decode()==r
+                  norm=pat.sub(b'! fallow_reader_sha256=VERIFIED',raw,count=1)
+                  with (p/'budget.csv').open() as f: rows=list(csv.DictReader(f))
+                  assert len(rows)==121 and float(rows[0]['t0_day'])==0 and float(rows[-1]['t1_day'])==120
+                  assert all(math.isfinite(float(v)) for row in rows for v in row.values())
+                  water=max(abs(float(row['water_residual_cm'])) for row in rows)
+                  solute=max(abs(float(row['solute_residual_mg_cm2'])) for row in rows)
+                  assert water<1e-10 and solute<1e-10
+                  summary['cases'][role]={'source':m['build_candidate'],'compiler':m['compiler'],'native_seconds':m['native_seconds'],'water_residual_cm':water,'solute_residual_mg_cm2':solute,'rows':len(rows),'reader_sha256':r}
+                  observed[role]=(m, norm,swp,{n:(p/n).read_bytes() for n in outputs})
+                  save()
+              x,u,v,ox=observed['baseline'];y,a,b,oy=observed['candidate']
+              assert u==a and v==b, 'Model input changed'
+              assert x['compiler']==y['compiler']
+              optflags=lambda m:[f for f in m['flags'] if not f.startswith(('-I','-J'))]
+              assert optflags(x)==optflags(y)
+              xx,yy=x['build_input_sha256'],y['build_input_sha256']
+              summary['differing_build_inputs']=sorted(n for n in set(xx)|set(yy) if xx.get(n)!=yy.get(n))
+              summary['exact_output']={n:ox[n]==oy[n] for n in outputs}
+              save()
+              assert all(summary['exact_output'].values()),summary['exact_output']
+              summary['status']='ACTUAL_MATCHED_OPT_120_DAY_EXACT_PRESERVATION_PASS_NOT_PERF01_PARITY'
+          except BaseException as e:
+              summary.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Retain all actual outputs and build provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ownership20-hupsel-${{ matrix.opt }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/ownership20-hupsel/*-run
+            ${{ runner.temp }}/ownership20-hupsel/*-run.pending-*
+            ${{ runner.temp }}/ownership20-hupsel/*-build/bundle.json
+            ${{ runner.temp }}/ownership20-hupsel/*-build/**/build-complete.json
+            ${{ runner.temp }}/ownership20-hupsel/*.log
+            ${{ runner.temp }}/ownership20-hupsel/RESULT.json
+          retention-days: 30
