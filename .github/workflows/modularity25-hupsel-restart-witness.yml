@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        opt: [O0]
+        opt: [O2]
     env:
       PIN: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
       PREDECESSOR: 790cd7ad2e952a9ef4453a9966c0f815e68b3c71
