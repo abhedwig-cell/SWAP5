@@ -1,0 +1,180 @@
+name: MOD25 original Hupsel cold restart supplement
+
+on:
+  push:
+    branches: [codex/modularity25-hupsel-restart-witness]
+    paths: ['.github/workflows/modularity25-hupsel-restart-witness.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0]
+    env:
+      PIN: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+      PREDECESSOR: 790cd7ad2e952a9ef4453a9966c0f815e68b3c71
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod23-hupsel-${{ matrix.opt }}-51572363826
+          run-id: 51572363826
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mod25-hupsel-current
+      - uses: actions/download-artifact@v4
+        with:
+          name: ownership20-hupsel-${{ matrix.opt }}-51560279364
+          run-id: 51560279364
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mod25-hupsel-predecessor
+      - name: Rebuild the bound executable and run only missing restart roles
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod23-hupsel"
+          current="$RUNNER_TEMP/mod25-hupsel-current"
+          mkdir "$root"
+          gfortran --version > "$root/COMPILER.txt"
+          python -B tools/solute/build_project.py --fallow-reader --optimization "$OPT" --output "$root/build" 2>&1 | tee "$root/build.log"
+          run() {
+            local role="$1" day="$2"; shift 2
+            python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$root/build" --prepare-days 120 --stop-at-day "$day" --timeout-seconds 300 --output "$root/$role" "$@" 2>&1 | tee "$root/$role.log"
+          }
+          if [[ ! -f "$current/direct30/manifest.json" ]]; then
+            run direct30 30
+          fi
+          run restart30 30 --restart "$current/five"
+          run restart120 120 --restart "$root/restart30"
+      - name: Verify actual source, water and solute balances, and exact restart preservation
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import math
+          import os
+          import re
+          from pathlib import Path
+
+          temp = Path(os.environ['RUNNER_TEMP'])
+          root = temp / 'mod23-hupsel'
+          current = temp / 'mod25-hupsel-current'
+          predecessor = temp / 'mod25-hupsel-predecessor' / 'candidate-run'
+          direct30 = current / 'direct30' if (current / 'direct30/manifest.json').exists() else root / 'direct30'
+          pin, opt = os.environ['PIN'], os.environ['OPT']
+          build = json.loads((root / 'build/column/build-complete.json').read_bytes())
+          bundle = json.loads((root / 'build/bundle.json').read_bytes())
+          outputs = ('state.csv', 'temperature.csv', 'endpoint.csv', 'restart.bin',
+                     'budget.csv', 'checkpoint.bin')
+          restart_fields = ('state.csv', 'temperature.csv', 'endpoint.csv', 'restart.bin')
+          reader_field = re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
+
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def verify(directory, day, candidate, parent=None):
+              manifest = json.loads((directory / 'manifest.json').read_bytes())
+              assert manifest['status'] == 'COMPLETE' and manifest['returncode'] == 0
+              assert manifest['build_candidate'] == candidate
+              assert manifest['compiler'] == build['compiler'] and manifest['flags'][0] == '-' + opt
+              for name, digest in manifest['files'].items():
+                  assert sha(directory / name) == digest, (directory.name, name)
+              assert set(outputs) <= manifest['files'].keys()
+              assert manifest['input_sha256'] == sha(directory / 'input.nml')
+              assert manifest['swp_sha256'] == sha(directory / 'input.swp')
+              assert manifest['parent_restart_sha256'] == (sha(parent / 'restart.bin') if parent else None)
+              if candidate == pin:
+                  assert manifest['build_input_sha256'] == build['input_sha256']
+                  assert manifest['executable_sha256'] == build['executable_sha256']
+                  assert manifest['build_generated_input_sha256'] == build['generated_input_sha256']
+                  signatures = reader_field.findall((directory / 'input.nml').read_bytes())
+                  assert signatures == [bundle['executable_sha256'][bundle['fallow_reader']].encode()]
+              with (directory / 'budget.csv').open() as stream:
+                  rows = list(csv.DictReader(stream))
+              assert rows and float(rows[-1]['t1_day']) == day
+              assert all(math.isfinite(float(value)) for row in rows for value in row.values())
+              water = max(abs(float(row['water_residual_cm'])) for row in rows)
+              solute = max(abs(float(row['solute_residual_mg_cm2'])) for row in rows)
+              assert water < 1e-10 and solute < 1e-10
+              return {'day': day, 'water_residual_cm': water, 'solute_residual_mg_cm2': solute,
+                      'budget_rows': len(rows), 'output_sha256': {name: sha(directory / name) for name in outputs},
+                      'parent_restart_sha256': manifest['parent_restart_sha256']}
+
+          assert bundle['status'] == build['status'] == 'BUILT'
+          assert build['candidate'] == pin and bundle['optimization'] == opt
+          for name, digest in build['input_sha256'].items():
+              assert sha(Path(name)) == digest, name
+          for name, digest in bundle['executable_sha256'].items():
+              assert sha(Path(name)) == digest, name
+          assert sha(Path(bundle['exe'])) == build['executable_sha256']
+          assert not {'mod_macropore_single_column_runtime.f90', 'mod_ppa_wu05a16_inner_macropore_provider.f90',
+                      'mod_fmr_production_application_bootstrap.f90'} & {Path(n).name for n in build['input_sha256']}
+
+          five, full120 = current / 'five', current / 'full120'
+          restart30, restart120 = root / 'restart30', root / 'restart120'
+          previous = verify(predecessor, 120, os.environ['PREDECESSOR'])
+          records = {'five': verify(five, 5, pin), 'direct30': verify(direct30, 30, pin),
+                     'restart30': verify(restart30, 30, pin, five), 'full120': verify(full120, 120, pin),
+                     'restart120': verify(restart120, 120, pin, restart30)}
+          assert records['full120']['budget_rows'] == 121
+          assert previous['output_sha256'] == records['full120']['output_sha256']
+          assert (predecessor / 'input.swp').read_bytes() == (full120 / 'input.swp').read_bytes()
+          def original_input(directory):
+              data = (directory / 'input.nml').read_bytes()
+              assert len(reader_field.findall(data)) == 1
+              return reader_field.sub(b'! fallow_reader_sha256=VERIFIED', data, count=1)
+
+          assert original_input(predecessor) == original_input(full120)
+          restart_exact = {}
+          for direct, cold in (('direct30', 'restart30'), ('full120', 'restart120')):
+              expected, actual = records[direct]['output_sha256'], records[cold]['output_sha256']
+              restart_exact[cold] = {field: expected[field] == actual[field] for field in restart_fields}
+              assert all(restart_exact[cold].values()), restart_exact[cold]
+          result = {'status': 'ACTUAL_SAME_OPT_120_AND_ORIGINAL_COLD_RESTART_PASS',
+                    'source': pin, 'predecessor': os.environ['PREDECESSOR'],
+                    'compiler': build['compiler'], 'flags': build['flags'], 'opt': opt,
+                    'records': records, 'restart_exact': restart_exact,
+                    'same_opt_full120_exact': previous['output_sha256'] == records['full120']['output_sha256'],
+                    'reused_direct_run': 51572363826, 'reused_predecessor_run': 51560279364}
+          (root / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(result['status'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod25-hupsel-restart-${{ matrix.opt }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod23-hupsel/direct30*/
+            ${{ runner.temp }}/mod23-hupsel/restart30*/
+            ${{ runner.temp }}/mod23-hupsel/restart120*/
+            ${{ runner.temp }}/mod23-hupsel/build/bundle.json
+            ${{ runner.temp }}/mod23-hupsel/build/**/build-complete.json
+            ${{ runner.temp }}/mod23-hupsel/*.log
+            ${{ runner.temp }}/mod23-hupsel/COMPILER.txt
+            ${{ runner.temp }}/mod23-hupsel/RESULT.json
+          retention-days: 30
