@@ -60,7 +60,43 @@
     "max_solute_residual_mg_cm2": 9.553836888276379e-12,
     "O2_direct_restart_endpoints_exact": true,
     "O0_O2_day5_exact": false,
-    "diagnosis": "external wall-time censor and actual optimization-dependent path; no numerical acceptance claim"
+    "diagnosis": "external wall-time censor and actual optimization-dependent path; no numerical acceptance claim",
+    "canonical_discriminator": {
+      "run": 51557291321,
+      "artifact": 17756920712,
+      "canonical_build": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+      "canonical_zip_sha256": "11953dae392a42a2b3e4c68fe5fd729401587c248f4a8d90096b83b54f140146",
+      "biology_zip_sha256": "87ce57a1406cdd26a8da778455ca0782e1cbe88b920bde9cafd196dce145d990",
+      "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "five_day_builds_and_runs_completed": true,
+      "workflow_comparator_conclusion": "failure because exact input hash includes per-build fallow reader executable SHA",
+      "independent_readback": "Verified artifact ZIP digests, output manifest hashes and source-bound reader executable hashes. Sole input.nml textual difference is the authenticated fallow_reader_sha256 comment. All other namelist bytes and original SWP bytes equal.",
+      "same_opt_outputs_exact": {
+        "O0": [
+          "state.csv",
+          "temperature.csv",
+          "endpoint.csv",
+          "restart.bin",
+          "budget.csv"
+        ],
+        "O2": [
+          "state.csv",
+          "temperature.csv",
+          "endpoint.csv",
+          "restart.bin",
+          "budget.csv"
+        ]
+      },
+      "changed_compiled_source": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90"
+      ],
+      "canonical_O0_O2_exact": false,
+      "conclusion": "The observed five-day optimization divergence is reproduced on current canonical with the same build-closure repair. No observed Biology14 regression in this bounded macro-free path; no adjudication of the full 120-day exact parity or cause of the inherited numerical divergence."
+    }
   },
   "limitations": [
     "Two actual days for ownership successor, not a new complete season.",
