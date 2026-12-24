@@ -2,6 +2,8 @@ module mod_macropore_single_column_runtime
   use, intrinsic :: iso_fortran_env, only: real64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_execution_contract, only: macropore_executor_t, macropore_runtime_result_t, &
+       MACRO_RUNTIME_NOT_RUN, MACRO_RUNTIME_INACTIVE, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY, MACRO_RUNTIME_FAILED
   use mod_soil_water_solver_contract, only: soil_water_solver_t, soil_water_solver_workspace_base_t, &
        soil_water_solve_request_t, soil_water_solve_result_t, soil_water_physical_state_t, &
        source_sink_provider_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED,CONSTITUTIVE_DEMAND_CONDUCTIVITY
@@ -32,51 +34,14 @@ module mod_macropore_single_column_runtime
   implicit none
   private
 
-  integer,parameter,public::MACRO_RUNTIME_NOT_RUN=0
-  integer,parameter,public::MACRO_RUNTIME_INACTIVE=1
-  integer,parameter,public::MACRO_RUNTIME_CONVERGED=2
-  integer,parameter,public::MACRO_RUNTIME_RETRY=3
-  integer,parameter,public::MACRO_RUNTIME_FAILED=4
+  public :: MACRO_RUNTIME_NOT_RUN, MACRO_RUNTIME_INACTIVE, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY, MACRO_RUNTIME_FAILED
 
   ! Compatibility re-export; the numerical policy has a separate owner.
   public :: macropore_runtime_policy_t
 
-  type, public :: macropore_runtime_result_t
-    integer :: status=MACRO_RUNTIME_NOT_RUN
-    logical :: retry_advised=.false.
-    integer :: predictor_solves=0
-    integer :: corrector_solves=0
-    integer :: outer_iterations=0
-    real(real64) :: final_relative_exchange_change=huge(1.0_real64)
-    real(real64) :: requested_top_input_cm=0.0_real64
-    real(real64) :: accepted_top_input_cm=0.0_real64
-    real(real64) :: returned_surface_cm=0.0_real64
-    real(real64) :: pond_requested_top_input_cm=0.0_real64
-    real(real64) :: pond_accepted_top_input_cm=0.0_real64
-    real(real64) :: pond_returned_surface_cm=0.0_real64
-    real(real64) :: rapid_external_outflow_cm=0.0_real64
-    real(real64) :: covered_internal_transfer_cm=0.0_real64
-    integer :: covered_donor_node=0
-    real(real64),allocatable :: covered_top_input_domain_cm(:)
-    logical :: inner_richards_exchange_used=.false.
-    logical :: matrix_source_area_partition_used=.false.
-    real(real64) :: inner_initial_exchange_rate_cm_per_day=0.0_real64
-    real(real64) :: inner_final_exchange_rate_cm_per_day=0.0_real64
-    integer :: source_reduction_attempts=0
-    real(real64) :: accepted_source_reduction_factor=1.0_real64
-    type(macropore_reduction_continuation_t) :: reduction_candidate
-    real(real64) :: internal_exchange_residual_cm=huge(1.0_real64)
-    real(real64) :: macro_balance_residual_cm=huge(1.0_real64)
-    type(soil_water_solve_result_t) :: matrix_result
-    type(macropore_continuation_state_t) :: macropore_candidate
-    type(vertical_flux_reconstruction_result_t) :: vertical_flux
-    ! Read-only converged external sink used by accepted-water trace consumers.
-    real(real64),allocatable :: external_outflow_rate_domain_cp(:,:)
-    real(real64),allocatable :: exchange_rate_domain_cp(:,:)
-    real(real64),allocatable :: exchange_rate_node(:)
-  end type macropore_runtime_result_t
+  public :: macropore_runtime_result_t
 
-  type, public :: macropore_single_column_runtime_t
+  type, extends(macropore_executor_t), public :: macropore_single_column_runtime_t
   contains
     procedure,public::execute=>runtime_execute
     procedure,public::execute_configured=>runtime_execute_configured
