@@ -42,7 +42,8 @@ program swap5_native_water_project
   use mod_column_swp_macro_initial,only:native_macro_initial_t
   use mod_macro_water_restart
   use mod_fmr_macropore_configuration
-  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_runtime_policy,only:macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime,only:macropore_single_column_runtime_t
   use mod_interception_source_window_runtime,only:initialize_interception_window,interception_source_window_t, &
     select_interception_event_endpoint,select_interception_event_index,INTWIN_OK
   use mod_rutter_source_window_processor,only:initialize_rutter_canopy_state
@@ -168,6 +169,7 @@ program swap5_native_water_project
   type(native_macro_initial_t)::macro_initial
   type(fmr_macropore_physical_config_t)::macro_config
   type(macropore_runtime_policy_t)::macro_policy
+  type(macropore_single_column_runtime_t)::macro_executor
   type(interception_source_window_t)::committed_window
   type(kernel_checkpoint_t)::checkpoint
   type(kernel_candidate_state_t)::candidate
@@ -531,7 +533,7 @@ program swap5_native_water_project
   macro_policy%anchored_cauchy_step_ceiling=anchored_ceiling
   macro_policy%enabled=.true.;macro_policy%inner_richards_exchange_enabled=.true.
   macro_policy%solver_mass_tolerance_cm=1d-10;macro_policy%internal_exchange_tolerance_cm=1d-10
-  call backend%configure_macropore_policy(macro_policy,policy_ok);call require(policy_ok,'Reference macro policy')
+  call backend%configure_macropore_policy(macro_policy,policy_ok,executor=macro_executor);call require(policy_ok,'Reference macro policy')
   if(trim(restart_path)=='-')then
     call fmr_new_b110_boesten_macropore_committed_state(water,column_id%column_id,initial,boesten_evaporation_state_t(),0d0,ok)
     call require(ok,'source native committed initialization')
