@@ -267,8 +267,24 @@ def check19():
     return check_postimage(validate19)
 
 
-check = check19
-validate = validate19
+# Preserve the actual ownership19 validator for its historical tree.
+OWNER20 = PREFIX + 'closure_scope20.py'
+OWNER20_COMMIT = 'c098134b78e27cbf0a4da6be7601a942a47c2053'
+OWNER20_ENTRY = '100644 blob 4b577d3d3dbf562e2c7f909611392eca04f75aec'
+OWNER20_SHA256 = '3d2b829736e9bc6d560a8dcfe64b039eb674274143284106d0c0c5c30420a39e'
+
+
+def validate20(now, read):
+    owner = load_pinned_owner(OWNER20, OWNER20_COMMIT, OWNER20_ENTRY, OWNER20_SHA256, read)
+    return owner.validate(now, read, tree, entry, git, OWNER20_ENTRY, validate19)
+
+
+def check20():
+    return check_postimage(validate20)
+
+
+check = check20
+validate = validate20
 
 def publication_dependencies_preserved():
     check()
