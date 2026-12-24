@@ -14,6 +14,7 @@ module mod_macropore_single_column_runtime
        build_macropore_standard_candidate, apply_internal_covered_top_transfer
   use mod_macropore_standard_rate_adapter, only: matrix_saturated_zone_view_t, &
        prepare_standard_macropore_rate_request, prepare_standard_sorptivity_history_request
+  use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t, prepare_fmr_macropore_top_input
   use mod_macropore_covering_layer_input, only: covering_layer_input_request_t, evaluate_covering_layer_input
   use mod_ppa_wu05a6_rate_bundle, only: macropore_rate_bundle_request_t, &
@@ -94,6 +95,7 @@ module mod_macropore_single_column_runtime
   type, public :: macropore_single_column_runtime_t
   contains
     procedure,public::execute=>runtime_execute
+    procedure,public::execute_configured=>runtime_execute_configured
   end type macropore_single_column_runtime_t
 
 contains
@@ -105,6 +107,35 @@ contains
        self%damping_previous_weight<1.0_real64 .and. self%solver_mass_tolerance_cm>0.0_real64 .and. &
        self%internal_exchange_tolerance_cm>0.0_real64
   end function runtime_policy_valid
+
+  ! Application-facing call seam: choose covered/uncovered arguments here,
+  ! not in the shared Reference backend. Keep the existing execute interface
+  ! for direct process drivers. Absent reduction continuation remains absent.
+  subroutine runtime_execute_configured(self,solver,workspace,base_request,accepted_macro,config, &
+       policy,result,top_input,reduction_accepted)
+    class(macropore_single_column_runtime_t),intent(inout)::self
+    class(soil_water_solver_t),intent(inout)::solver
+    class(soil_water_solver_workspace_base_t),intent(inout)::workspace
+    type(soil_water_solve_request_t),intent(in)::base_request
+    type(macropore_continuation_state_t),intent(in)::accepted_macro
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(macropore_runtime_policy_t),intent(in)::policy
+    type(macropore_runtime_result_t),intent(out)::result
+    type(fmr_macropore_top_input_forcing_t),intent(in)::top_input
+    type(macropore_reduction_continuation_t),intent(in),optional::reduction_accepted
+
+    if(config%covering_parameters_available)then
+      call self%execute(solver,workspace,base_request,accepted_macro,config%geometry,config%rate_template, &
+           config%history_template,policy,result,top_input=top_input,reduction_accepted=reduction_accepted, &
+           covering_minimum_polygon_diameter_cm=config%covering_minimum_polygon_diameter_cm, &
+           covering_ksat_cm_per_day=config%covering_ksat_cm_per_day,shrinkage_config=config%shrinkage, &
+           matrix_area_fraction=config%matrix_area_fraction)
+    else
+      call self%execute(solver,workspace,base_request,accepted_macro,config%geometry,config%rate_template, &
+           config%history_template,policy,result,top_input=top_input,reduction_accepted=reduction_accepted, &
+           shrinkage_config=config%shrinkage,matrix_area_fraction=config%matrix_area_fraction)
+    end if
+  end subroutine runtime_execute_configured
 
   subroutine runtime_execute(self,solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
        history_request,policy,result,top_input,reduction_accepted,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
