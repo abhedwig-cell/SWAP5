@@ -1,0 +1,126 @@
+name: Hupsel current canonical five-day numerical discriminator
+
+on:
+  push:
+    branches:
+      - codex/native-project-build-closure-canonical
+    paths:
+      - '.github/workflows/hupsel-canonical-five-day-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANONICAL_BUILD_SHA: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+      BIOLOGY_BUILD_SHA: aff4ed3ef2f8ee83a909fd412f45601bd6288fa8
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/hupsel-discriminator" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/hupsel-discriminator"
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: perf01-current-hupsel-51552757513
+          run-id: 51552757513
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/hupsel-discriminator/biology
+      - name: Rebuild baseline and execute exact original five-day cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANONICAL_BUILD_SHA"
+          test "$(git hash-object tools/solute/build_project.py)" = "992fd3252160231b62b81b9728a1b39e9e54a017"
+          gfortran --version
+          swp=reference/swap-4.3.1/projects/1.hupselbrook/swap.swp
+          for opt in O0 O2; do
+            python -B tools/solute/build_project.py --fallow-reader --optimization "$opt" --output "$WITNESS/build-$opt"
+            python -B tools/solute/run_fallow_project.py "$swp" --bundle "$WITNESS/build-$opt" --prepare-days 120 --stop-at-day 5 --output "$WITNESS/$opt-5" 2>&1 | tee "$WITNESS/$opt-5.log"
+          done
+          git diff --exit-code HEAD
+      - name: Independently read actual source-bound outputs and attribute optimization differences
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv, hashlib, json, math, os, tarfile
+          from pathlib import Path
+          w=Path(os.environ['WITNESS'])
+          root=Path.cwd()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          j={'status':'RUNNING','cases':{},'same_optimization_biology_canonical':{},'historical_exact':{},'current_canonical_O0_O2_exact':{}}
+          save=lambda:(w/'DISCRIMINATOR.json').write_text(json.dumps(j,indent=2)+'\n')
+          save()
+          names=('state.csv','temperature.csv','endpoint.csv','restart.bin')
+          try:
+              archive=root/'integration/dataqual12/EVIDENCE.tar.xz'
+              status=json.loads((root/'integration/dataqual12/STATUS.json').read_text())
+              assert sha(archive.read_bytes())==status['evidence_sha256']
+              with tarfile.open(archive,'r:xz') as t:
+                  for opt in ('O0','O2'):
+                      role=opt+'-5'
+                      p=w/role
+                      b=w/'biology'/role
+                      x=json.loads((p/'manifest.json').read_text())
+                      y=json.loads((b/'manifest.json').read_text())
+                      assert x['build_candidate']==os.environ['CANONICAL_BUILD_SHA'] and y['build_candidate']==os.environ['BIOLOGY_BUILD_SHA']
+                      assert x['compiler']==y['compiler'],('Different compiler: cannot attribute byte equality',x['compiler'],y['compiler'])
+                      assert x['input_sha256']==y['input_sha256'] and x['swp_sha256']==y['swp_sha256']
+                      assert x['status']==y['status']=='COMPLETE' and x['returncode']==y['returncode']==0
+                      for folder,m in ((p,x),(b,y)):
+                          for n,h in m['files'].items(): assert sha((folder/n).read_bytes())==h,(folder,n)
+                      for n,h in x['build_input_sha256'].items(): assert sha((root/n).read_bytes())==h,n
+                      with (p/'budget.csv').open() as f: rows=list(csv.DictReader(f))
+                      with (b/'budget.csv').open() as f: prior=list(csv.DictReader(f))
+                      assert len(rows)==len(prior)==6 and float(rows[-1]['t1_day'])==5
+                      water=max(abs(float(r['water_residual_cm'])) for r in rows)
+                      solute=max(abs(float(r['solute_residual_mg_cm2'])) for r in rows)
+                      assert all(math.isfinite(float(v)) for r in rows for v in r.values()) and water<1e-10 and solute<1e-10
+                      dx=x['build_input_sha256'];dy=y['build_input_sha256']
+                      j['cases'][role]={'water_residual_cm':water,'solute_residual_mg_cm2':solute,
+                        'canonical_substeps':[[float(r['t1_day']),int(r['accepted_substeps'])]for r in rows],
+                        'biology_substeps':[[float(r['t1_day']),int(r['accepted_substeps'])]for r in prior],
+                        'differing_build_inputs':sorted(n for n in set(dx)|set(dy) if dx.get(n)!=dy.get(n))}
+                      j['same_optimization_biology_canonical'][role]={n:(p/n).read_bytes()==(b/n).read_bytes() for n in names+('budget.csv',)}
+                      j['historical_exact'][role]={n:(p/n).read_bytes()==t.extractfile('model/'+role+'/'+n).read() for n in names}
+                      save()
+              j['current_canonical_O0_O2_exact']={n:(w/'O0-5'/n).read_bytes()==(w/'O2-5'/n).read_bytes() for n in names}
+              j['status']='ACTUAL_BASELINE_DIAGNOSTIC_COMPLETE_NOT_OPTIMIZATION_ADMISSION'
+          except BaseException as e:
+              j.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(j,indent=2))
+          PY
+      - name: Retain baseline results and diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hupsel-canonical-discriminator-${{ github.run_id }}
+          path: |
+            ${{ env.WITNESS }}/build-*
+            ${{ env.WITNESS }}/O*
+            ${{ env.WITNESS }}/DISCRIMINATOR.json
+          if-no-files-found: warn
+          retention-days: 30
