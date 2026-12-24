@@ -59,7 +59,7 @@ module mod_fmr_production_application_bootstrap
        fmr_new_b110_boesten_evaporation_committed_state,fmr_new_b110_boesten_macropore_committed_state,prepare_fmr_b110_default_mvg, &
        fmr_c_drain_salt_matches_trial, fmr_soil_salt_boundary_matches_trial, fmr_mobile_dispersion_matches_hydraulic_owner
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
-  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
   use mod_macropore_standard_codec,only:encode_macropore_standard_words
   use mod_fmr_standard_macro_initial_owner,only:standard_macro_initial_owner_matches
   use mod_restricted_surface_evaporation, only: black_evaporation_state_t, boesten_evaporation_state_t
