@@ -316,7 +316,8 @@ def check23():
     return check_postimage(validate23)
 
 MOD24_BASE = 'bba87aad94c5c2c389d43cfa91cb274a8da9ef65'
-MOD24_POSTIMAGE = '83e02770f037c2d37762e4780f4e59e97ba9b1fc'
+# Ancestor with the two byte-identical feedback files imported from 83e02770.
+MOD24_POSTIMAGE = 'ad46d284ed64af14ed031289bad05cbfbdc0cc2b'
 MOD24_RUNNER = 'tests/modularity/run_modular_tests.py'
 MOD24_TEST = 'tests/modularity/test_macropore_feedback_selection.py'
 
