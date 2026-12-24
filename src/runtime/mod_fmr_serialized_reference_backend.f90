@@ -192,7 +192,8 @@ module mod_fmr_serialized_reference_backend
        bind_b111_linear_table_provider, B111_LINEAR_TABLE_OK
   use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t
-  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t, macropore_runtime_policy_t, &
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t, &
        macropore_runtime_result_t, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY
   use mod_fmr_legacy_head_bottom_boundary_provider, only: fmr_hbot5_control_t, fmr_hbot5_proposal_t, FMR_HBOT5_OK
   use mod_fmr_legacy_cauchy_bottom_boundary_provider, only: fmr_cauchy3_control_t, fmr_cauchy3_proposal_t, &
