@@ -1,0 +1,140 @@
+name: Migration18 cache configuration ownership and stale-alias discriminator
+
+on:
+  push:
+    branches:
+      - codex/migration18-rate-workspace-ownership
+    paths:
+      - '.github/workflows/migration18-cache-ownership-witness.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [wofost, tsum]
+    env:
+      CACHED_SHA: 8064bd6858bc158874095a938ae75a82366189ba
+      FRESH_SHA: 0f8f8e5467b12364677cb6142f14adbbda0bb3d7
+      MODE: ${{ matrix.mode }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Set evidence directory
+        shell: bash
+        run: |
+          echo "WITNESS=$RUNNER_TEMP/cache-ownership" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/cache-ownership"
+      - uses: actions/checkout@v4
+        with:
+          ref: 8064bd6858bc158874095a938ae75a82366189ba
+          path: cached
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 0f8f8e5467b12364677cb6142f14adbbda0bb3d7
+          path: fresh
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Authenticate test-only alias probe and compile each actor independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C cached rev-parse HEAD)" = "$CACHED_SHA"
+          test "$(git -C fresh rev-parse HEAD)" = "$FRESH_SHA"
+          python -B - <<'PY'
+          import subprocess as sp
+          from pathlib import Path
+          def tree(path):
+              return {k.decode():v.decode() for v,k in (row.split(b'\t',1) for row in sp.check_output(['git','-C',path,'ls-tree','-r','-z','HEAD']).split(b'\0') if row)}
+          a,b=tree('cached'),tree('fresh')
+          p='src/runtime/mod_macropore_single_column_runtime.f90'
+          assert a.keys()==b.keys() and [x for x in a if a[x]!=b[x]]==[p]
+          old=(Path('cached')/p).read_bytes()
+          new=(Path('fresh')/p).read_bytes()
+          start=b'        ! Diagnostic actor only: force a second provider'
+          end=b'        request=base_request\n        request%physical%macropore_active=.true.\n        request%evaluation%macropore=>inner_provider'
+          assert new.count(start)==1 and new.count(end)==1
+          i=new.index(start);k=new.index(end,i)
+          assert new[:i]+new[k:]==old
+          PY
+          gfortran --version
+          for actor in cached fresh; do
+            mkdir "$WITNESS/$actor"
+            (
+              cd "$GITHUB_WORKSPACE/$actor"
+              root="$WITNESS/$actor"
+              python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/source-cache"
+              python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$MODE" --build-only --input "$root/source-cache/water/$MODE.json" --output "$root/bundle" --kernel-opt O0
+              python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+              git diff --exit-code HEAD
+            ) > "$WITNESS/$actor.log" 2>&1
+          done
+      - name: Compare all actual day-one and day-two soil and crop images, history and rollback
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          w=Path(os.environ['WITNESS'])
+          j={'status':'RUNNING','mode':os.environ['MODE'],'cached':os.environ['CACHED_SHA'],'fresh':os.environ['FRESH_SHA'],'complete_native_images':0}
+          save=lambda:(w/'CACHE_COMPARE.json').write_text(json.dumps(j,indent=2)+'\n')
+          save()
+          try:
+              conf=[json.loads((w/a/'bundle/APPLICATION.json').read_bytes()) for a in ('cached','fresh')]
+              assert conf[0]['project']==conf[1]['project'] and conf[0]['sources']==conf[1]['sources']
+              assert conf[0]['binding']!=conf[1]['binding']
+              reports=[json.loads((w/a/'focus/FOCUS14.json').read_bytes()) for a in ('cached','fresh')]
+              assert all(x['status']=='ACTUAL_JOINT_COLD_AND_REAL_REFUSAL_ROLLBACK_RETRY_PASS' for x in reports)
+              paths=[w/a/'focus/two-days' for a in ('cached','fresh')]
+              rows=[[json.loads(line) for line in (p/'daily.jsonl').read_text().splitlines()] for p in paths]
+              assert len(rows[0])==len(rows[1])==2 and rows[0]==rows[1], 'actual accepted history differs'
+              sha=lambda b:hashlib.sha256(b).hexdigest()
+              for day in (1,2):
+                  for name in ('native.bin','native.bin-initial.bin','native.bin-crop.bin','native.bin-crop-initial.bin'):
+                      data=[(p/f'day-{day:04d}'/name).read_bytes() for p in paths]
+                      assert data[0]==data[1],(day,name,sha(data[0]),sha(data[1]))
+                      j['complete_native_images']+=1
+              markers=sum((p/'stdout').read_text(errors='replace').count('CACHE_ALIAS_DISTINCT_PASS')
+                          for p in (paths[1]/'day-0001',paths[1]/'day-0002'))
+              assert markers>0,'No actually different shadow rates; alias not discriminated'
+              j.update(status='ACTUAL_CACHE_GENERATION_ALIAS_ISOLATION_PASS',accepted_days=2,profiles_same=True,distinct_shadow_markers=markers,
+                       per_actor_cold_and_real_refusal_rollback_retry=True)
+          except BaseException as e:
+              j.update(status='FAILURE_RETAINED',error=repr(e));raise
+          finally:
+              save()
+          print(json.dumps(j,indent=2))
+          PY
+      - name: Retain both actual actors even if a run fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cache-ownership-${{ matrix.mode }}-${{ github.run_id }}
+          path: ${{ env.WITNESS }}
+          if-no-files-found: error
+          retention-days: 30
