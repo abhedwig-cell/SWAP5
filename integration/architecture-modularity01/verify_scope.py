@@ -327,7 +327,7 @@ def validate24(now, read):
     postimage = tree(MOD24_POSTIMAGE)
     assert MOD24_TEST not in baseline
     for path in (MOD24_RUNNER, MOD24_TEST):
-        assert now[path] == postimage[path] == entry(read(path)), ('Unreviewed MOD24 input', path)
+        assert now.get(path) == postimage[path] == entry(read(path)), ('Unreviewed MOD24 input', path)
 
     inherited_tree = dict(now)
     inherited_tree[MOD24_RUNNER] = baseline[MOD24_RUNNER]
@@ -343,12 +343,26 @@ def validate24(now, read):
             'mod24_local_feedback_paths': [MOD24_RUNNER, MOD24_TEST]}
 
 
-def check24():
-    return check_postimage(validate24)
+PERF25_BASE = '170eb9d7cd87f088bfb56ee513c7043b9f5e2f1b'
+PERF25_BRIDGE = 'tests/performance/perf01_canonical_bridge15.py'
+PERF25_BRIDGE_ENTRY = '100644 blob 7a249770e802a8dd7371192f8c0d90ddf0be2e7c'
 
 
-check = check24
-validate = validate24
+def validate25(now, read):
+    assert now.get(PERF25_BRIDGE) == PERF25_BRIDGE_ENTRY == entry(read(PERF25_BRIDGE)), (
+        'Unreviewed PERF01 bridge', PERF25_BRIDGE)
+    historical = tree(PERF25_BASE)
+    inherited_tree = {**now, PERF25_BRIDGE: historical[PERF25_BRIDGE]}
+    inherited = bind_inherited_reader(validate24, now, read)
+    return inherited(inherited_tree, lambda path: git('show', PERF25_BASE + ':' + path))
+
+
+def check25():
+    return check_postimage(validate25)
+
+
+check = check25
+validate = validate25
 
 def publication_dependencies_preserved():
     check()
