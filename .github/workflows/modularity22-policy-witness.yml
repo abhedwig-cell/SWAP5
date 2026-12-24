@@ -1,0 +1,103 @@
+name: MOD22 independent macropore numerical policy contract
+
+on:
+  push:
+    branches:
+      - codex/modularity22-macropore-policy-contract
+    paths:
+      - '.github/workflows/modularity22-policy-witness.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PIN: 8b1dde138acfbbc0cb544a49f017197ced873dda
+      PREDECESSOR: 191ea197d7c0bff6776321663b1990fa74df7e75
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b1dde138acfbbc0cb544a49f017197ced873dda
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
+            /.github/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Compile and link exactly two source files, with no concrete physics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod22"
+          mkdir -p "$root"
+          echo "RESULT_DIR=$root" >> "$GITHUB_ENV"
+          policy="$PWD/src/runtime/mod_macropore_runtime_policy.f90"
+          driver="$PWD/tests/modularity/test_macropore_runtime_policy_independent.f90"
+          gfortran --version | tee "$root/compiler.txt"
+          for opt in O0 O2; do
+            mkdir "$root/$opt"
+            (
+              cd "$root/$opt"
+              gfortran "-$opt" -std=f2008 -fcheck=all -ffree-line-length-none -c "$policy" -o policy.o
+              gfortran "-$opt" -std=f2008 -fcheck=all -ffree-line-length-none -c "$driver" -o driver.o
+              gfortran "-$opt" policy.o driver.o -o policy-test
+              ./policy-test | tee output.txt
+              grep -Fx MACROPORE_RUNTIME_POLICY_INDEPENDENT_COMPILE_LINK_AND_VALIDATION_PASS output.txt
+              sha256sum policy.o driver.o policy-test > hashes.txt
+            )
+          done
+      - name: Verify literal policy extraction and measured application closures
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --filter=blob:none --depth=1 origin "$PREDECESSOR"
+          python -B - <<'PY'
+          import hashlib,importlib.util,json,os,re,subprocess
+          from pathlib import Path
+          root=Path.cwd()
+          w=Path(os.environ['RESULT_DIR'])
+          git=lambda *a:subprocess.check_output(['git',*a],text=True)
+          runtime='src/runtime/mod_macropore_single_column_runtime.f90'
+          policy='src/runtime/mod_macropore_runtime_policy.f90'
+          core='src/runtime/mod_fmr_macropore_core_profile.f90'
+          old=git('show',os.environ['PREDECESSOR']+':'+runtime)
+          actual=(root/policy).read_text()
+          for pattern in (r'  type, public :: macropore_runtime_policy_t\n[\s\S]*?  end type macropore_runtime_policy_t\n',r'  pure logical function runtime_policy_valid\(self\) result\(ok\)\n[\s\S]*?  end function runtime_policy_valid\n'):
+              assert re.search(pattern,old).group()==re.search(pattern,actual).group(),'Policy behavior text changed'
+          # Independent use, no wrapper hidden in the concrete solver.
+          spec=importlib.util.spec_from_file_location('deps',root/'tests/support/augment_bartholomeus_backend_sources.py')
+          deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
+          def relative(paths): return [str(p.relative_to(root)) for p in paths]
+          p,_=deps.strict_closure(root,[policy]); assert relative(p)==[policy]
+          c,_=deps.strict_closure(root,[core]); cp=relative(c)
+          assert runtime not in cp and policy in cp
+          for name in ('mod_fmr_macropore_core_profile','mod_fmr_production_application_bootstrap','mod_fmr_serialized_multiswap_runtime'):
+              text=(root/('src/runtime/'+name+'.f90')).read_text()
+              assert not re.search(r'(?mi)^\s*use\s+mod_macropore_single_column_runtime\b',text)
+              assert re.search(r'(?mi)^\s*use\s+mod_macropore_runtime_policy\b',text)
+          assert 'public :: macropore_runtime_policy_t' in (root/runtime).read_text()
+          # Enumerate explicit source lists for follow-up; no inference that
+          # a matching filename implies a broken build.
+          rows=subprocess.run(['git','grep','-n','-I','-e','mod_macropore_single_column_runtime.f90','--','tests','app','tools','.github'],capture_output=True,text=True)
+          assert rows.returncode in (0,1)
+          (w/'EXPLICIT_RUNTIME_SOURCE_LISTS.txt').write_text(rows.stdout)
+          result={'status':'ACTUAL_INDEPENDENT_POLICY_O0_O2_COMPILE_LINK_PASS','source':git('rev-parse','HEAD').strip(),'literal_policy_type_and_valid_predicate':True,'policy_closure':relative(p),'core_profile_closure':cp,'core_profile_concrete_runtime_excluded':True,'explicit_runtime_source_list_matches':len(rows.stdout.splitlines()),'scope':'policy contract only; full shared backend and macropore physics are not qualified by this test'}
+          (w/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod22-policy-${{ github.run_id }}
+          path: ${{ runner.temp }}/mod22
+          retention-days: 30
