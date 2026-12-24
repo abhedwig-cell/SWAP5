@@ -6179,23 +6179,9 @@ contains
             self%accepted_water_flux_trace_failed=.true.
           end if
         end if
-        if (self%macropore_config%covering_parameters_available) then
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, reduction_accepted=physical_macro%reduction_continuation, &
-               covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
-               covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        else
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, reduction_accepted=physical_macro%reduction_continuation, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        end if
+        call self%macropore_runtime%execute_configured(self%solver, self%workspace, request, physical_macro%macropore, &
+             self%macropore_config, self%macropore_policy, macropore_result, top_input=macro_top_input_trial, &
+             reduction_accepted=physical_macro%reduction_continuation)
         if(macropore_result%status==MACRO_RUNTIME_CONVERGED) &
              physical_macro%reduction_continuation=macropore_result%reduction_candidate
       class is (fmr_b110_physical_state_t)
@@ -6207,23 +6193,8 @@ contains
             self%accepted_water_flux_trace_failed=.true.
           end if
         end if
-        if (self%macropore_config%covering_parameters_available) then
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, &
-               covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
-               covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        else
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        end if
+        call self%macropore_runtime%execute_configured(self%solver, self%workspace, request, physical_macro%macropore, &
+             self%macropore_config, self%macropore_policy, macropore_result, top_input=macro_top_input_trial)
       class default
         return
       end select
