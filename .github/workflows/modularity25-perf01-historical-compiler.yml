@@ -1,0 +1,140 @@
+name: MOD25 PERF01 current Hupsel on historical compiler
+
+on:
+  push:
+    branches: [codex/modularity25-hupsel-restart-witness]
+    paths: ['.github/workflows/modularity25-perf01-historical-compiler.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+      HISTORICAL: 5b03f3587d983606f854596b84edc767ea853b5b
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/audits/evidence/
+            /integration/dataqual12/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run the missing same-compiler 120-day comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          git fetch --depth=1 --filter=blob:none origin "$HISTORICAL"
+          root="$RUNNER_TEMP/mod25-perf01"
+          mkdir "$root"
+          if command -v gfortran-13; then export FC=gfortran-13; fi
+          test "$("${FC:-gfortran}" -dumpfullversion)" = 13.3.0
+          "${FC:-gfortran}" --version > "$root/COMPILER.txt"
+          python -B tools/solute/build_project.py --fallow-reader --optimization "$OPT" --output "$root/build" 2>&1 | tee "$root/build.log"
+          python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$root/build" --prepare-days 120 --stop-at-day 120 --timeout-seconds 300 --output "$root/run" 2>&1 | tee "$root/run.log"
+      - name: Verify the sealed historical endpoint contract and current mass balances
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import csv
+          import hashlib
+          import io
+          import json
+          import math
+          import os
+          import re
+          import subprocess
+          import tarfile
+          from pathlib import Path
+
+          root = Path(os.environ['RUNNER_TEMP']) / 'mod25-perf01'
+          current = root / 'run'
+          ancestor, candidate, opt = (os.environ[key] for key in ('HISTORICAL', 'PIN', 'OPT'))
+          data = subprocess.check_output(['git', 'show', ancestor + ':integration/dataqual12/EVIDENCE.tar.xz'])
+          digest = hashlib.sha256(data).hexdigest()
+          assert digest == '9fd5e2840d819b2905bd890ac3fe71acb38e8ddb9d2e7f5a949c19de1b7686cf'
+          role = 'O0-120' if opt == 'O0' else 'O2-full120'
+          with tarfile.open(fileobj=io.BytesIO(data), mode='r:xz') as archive:
+              def archived(name):
+                  return archive.extractfile('model/' + role + '/' + name).read()
+              historical = json.loads(archived('manifest.json'))
+              old_input, old_swp = archived('input.nml'), archived('input.swp')
+              fields = ('state.csv', 'temperature.csv', 'endpoint.csv', 'restart.bin')
+              exact = {name: archived(name) == (current / name).read_bytes() for name in fields}
+
+          manifest = json.loads((current / 'manifest.json').read_bytes())
+          build = json.loads((root / 'build/column/build-complete.json').read_bytes())
+          bundle = json.loads((root / 'build/bundle.json').read_bytes())
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          assert historical['status'] == manifest['status'] == 'COMPLETE'
+          assert historical['returncode'] == manifest['returncode'] == 0
+          assert build['status'] == bundle['status'] == 'BUILT'
+          assert manifest['build_candidate'] == build['candidate'] == candidate
+          assert opt == bundle['optimization'] and historical['flags'][0] == manifest['flags'][0] == '-' + opt
+          assert manifest['compiler'] == build['compiler'] == historical['compiler']
+          assert manifest['executable_sha256'] == build['executable_sha256'] == sha(Path(bundle['exe']))
+          assert manifest['build_input_sha256'] == build['input_sha256']
+          for name, digest_input in manifest['build_input_sha256'].items():
+              assert sha(Path(name)) == digest_input, name
+          for name, digest_output in manifest['files'].items():
+              assert sha(current / name) == digest_output, name
+          assert manifest['input_sha256'] == sha(current / 'input.nml')
+          assert manifest['swp_sha256'] == sha(current / 'input.swp')
+          assert manifest['parent_restart_sha256'] is None
+          assert old_swp == (current / 'input.swp').read_bytes()
+          reader_field = re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
+          new_input = (current / 'input.nml').read_bytes()
+          assert len(reader_field.findall(old_input)) == 1
+          assert reader_field.findall(new_input) == [sha(Path(bundle['fallow_reader'])).encode()]
+          normalize = lambda value: reader_field.sub(b'! fallow_reader_sha256=VERIFIED', value, count=1)
+          assert normalize(old_input) == normalize(new_input)
+          with (current / 'budget.csv').open() as stream:
+              rows = list(csv.DictReader(stream))
+          assert len(rows) == 121 and float(rows[-1]['t1_day']) == 120
+          assert all(math.isfinite(float(value)) for row in rows for value in row.values())
+          water = max(abs(float(row['water_residual_cm'])) for row in rows)
+          solute = max(abs(float(row['solute_residual_mg_cm2'])) for row in rows)
+          assert water < 1e-10 and solute < 1e-10
+          result = {'status': 'ACTUAL_CURRENT_HISTORICAL_COMPILER_120_ENDPOINT_MATCH' if all(exact.values())
+                    else 'ACTUAL_CURRENT_HISTORICAL_COMPILER_120_ENDPOINT_DIFFERENCE',
+                    'source': candidate, 'historical_owner': ancestor, 'archive_sha256': digest,
+                    'historical_role': role, 'compiler': manifest['compiler'], 'flags': manifest['flags'],
+                    'opt': opt, 'day': 120, 'exact_endpoints': exact,
+                    'water_residual_cm': water, 'solute_residual_mg_cm2': solute,
+                    'output_sha256': {name: manifest['files'][name] for name in (*fields, 'budget.csv', 'checkpoint.bin')}}
+          (root / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result, indent=2))
+          assert all(exact.values()), exact
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod25-perf01-historical-compiler-${{ matrix.opt }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/mod25-perf01/run*/
+            ${{ runner.temp }}/mod25-perf01/build/bundle.json
+            ${{ runner.temp }}/mod25-perf01/build/**/build-complete.json
+            ${{ runner.temp }}/mod25-perf01/*.log
+            ${{ runner.temp }}/mod25-perf01/COMPILER.txt
+            ${{ runner.temp }}/mod25-perf01/RESULT.json
+          retention-days: 30
