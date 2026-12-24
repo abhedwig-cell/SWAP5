@@ -128,10 +128,17 @@
           "src/runtime/mod_fmr_serialized_reference_backend.f90",
           "src/runtime/mod_macropore_single_column_runtime.f90"
         ]
+      },
+      "independent_readback": {
+        "native_bin_and_biology_bin_exact": 7,
+        "daily_csv_exact": 6,
+        "record_json_difference_only_top_level_binding": true,
+        "archive_envelope_identity_claimed": false,
+        "prior_artifact_id": 17760470380
       }
     }
   },
-  "limitations": "O2 Hupsel five days only; native-water compile/link only; A8 strict cross-opt byte gate fails pending predecessor control; source guard PASS not science admission. No historical PERF01 or canonical admission.",
+  "limitations": "O2 Hupsel five days only; native-water compile/link only; strict A8 cross-opt gate remains failed identically on predecessor and candidate; no historical PERF01 or canonical admission.",
   "direct_trial": {
     "failed_run": 51568690741,
     "artifact": 17760457123,
@@ -140,7 +147,7 @@
     "all_direct_callers_audited": true,
     "repair_actor": "775b5b03021fafe1eab24cd3824e111c61a63d5c",
     "repair_run": 51569720206,
-    "repair_status": "FAIL_FINAL_CROSS_OPT_BYTE_CMP",
+    "repair_status": "FAIL_FINAL_CROSS_OPT_BYTE_CMP_IDENTICAL_PREDECESSOR_FAILURE",
     "physical_assertions_changed": false,
     "repair_artifact": {
       "id": 17761836644,
@@ -151,7 +158,21 @@
       4.718447854656916e-18,
       4.751802773877574e-18
     ],
-    "predecessor_control_run": 51570171873
+    "predecessor_control_run": 51570171873,
+    "predecessor_control": {
+      "run_id": 51570171873,
+      "artifact_id": 17761498941,
+      "digest": "sha256:c94c155728d643ca94bb6f1100adc8b9440d7ef63b647731abf8331e3f26b8ac",
+      "actor": "57eb2bb09940568b31a53c7ee85a9ff99f9e82ac",
+      "same_build_only_repair": true,
+      "original_runner_exit": 1,
+      "comparison_failure": "byte 8342 line 156",
+      "physical_test_output_lines": 102,
+      "all_exact_same_order": true,
+      "line_sha256": "4d1795443f6f61a7ed8d88ed138fbb500b7f11e530e4c3ae2f3fcd435470da8b",
+      "scope": "all PPA_WU05 and SWAP431_HYD diagnostic lines emitted by both O0/O2 tests",
+      "strict_gate_pass_claimed": false
+    }
   },
   "source_composition": {
     "postimage": "e3b7f0496064de5ae71ffb05dc6ad62a552ae8ea",
