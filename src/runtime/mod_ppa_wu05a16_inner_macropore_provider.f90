@@ -23,6 +23,7 @@ module mod_ppa_wu05a16_inner_macropore_provider
   type, public :: inner_macropore_rate_workspace_t
     private
     logical :: ready=.false., has_surface_area=.false.
+    integer(int64) :: configuration_generation=0_int64
     integer(int64), allocatable :: head(:), theta(:)
     integer(int64) :: pond(3)
     real(real64) :: surface_area=-1.0_real64
@@ -31,7 +32,9 @@ module mod_ppa_wu05a16_inner_macropore_provider
   end type inner_macropore_rate_workspace_t
 
   type, extends(macropore_storage_coupling_provider_t), public :: ppa_wu05a16_inner_macropore_provider_t
-    type(inner_macropore_rate_workspace_t), pointer, private :: rate_workspace=>null()
+    private
+    type(inner_macropore_rate_workspace_t), pointer :: rate_workspace=>null()
+    integer(int64) :: workspace_generation=0_int64
     logical :: configured=.false.
     logical :: perched_jacobian_enabled=.false.
     type(macropore_continuation_state_t) :: accepted_macro
@@ -156,6 +159,7 @@ contains
 
     self%configured=.false.
     nullify(self%rate_workspace)
+    self%workspace_generation=0_int64
     self%perched_jacobian_enabled=.false.
     if(present(perched_jacobian_enabled))self%perched_jacobian_enabled=perched_jacobian_enabled
     ok=.false.
@@ -211,10 +215,16 @@ contains
 
     self%configured=.true.
     if(present(rate_workspace))then
-      ! The caller owns this scratch space for one solver call. Reconfiguration
-      ! starts a new trial even when the first iterate has the same head.
-      rate_workspace%ready=.false.
-      self%rate_workspace=>rate_workspace
+      ! Caller owns scratch lifetime. A generation distinguishes the configured
+      ! provider even if the caller accidentally reuses that target for another
+      ! provider. The earlier provider then takes the fresh-rate path.
+      ! Exhaustion cannot wrap and resurrect an earlier owner's cached state.
+      if(rate_workspace%configuration_generation<huge(0_int64))then
+        rate_workspace%configuration_generation=rate_workspace%configuration_generation+1_int64
+        rate_workspace%ready=.false.
+        self%rate_workspace=>rate_workspace
+        self%workspace_generation=rate_workspace%configuration_generation
+      end if
     end if
     ok=.true.
   end subroutine configure_inner_macropore_provider
@@ -427,6 +437,13 @@ contains
     call derive_dynamic_surface_area(self%geometry_config,self%shrinkage%surface_crack_area_node,geometry_current,ok)
   end subroutine evaluate_inner_trial_geometry
 
+  logical function owns_rate_workspace(self) result(owned)
+    class(ppa_wu05a16_inner_macropore_provider_t),intent(in)::self
+    owned=.false.
+    if(.not.associated(self%rate_workspace))return
+    owned=self%workspace_generation==self%rate_workspace%configuration_generation
+  end function owns_rate_workspace
+
   subroutine current_rate_views(self,pressure_head,water_content,local_request,local_rates,request,rates,ok,surface_area_fraction)
     class(ppa_wu05a16_inner_macropore_provider_t),intent(in)::self
     real(real64),intent(in)::pressure_head(:),water_content(:)
@@ -438,7 +455,7 @@ contains
     real(real64),intent(out),optional::surface_area_fraction
     integer(int64)::head(size(pressure_head)),theta(size(water_content)),pond(3)
 
-    if(.not.associated(self%rate_workspace))then
+    if(.not.owns_rate_workspace(self))then
       request=>local_request
       rates=>local_rates
       call evaluate_current_rates(self,pressure_head,water_content,request,rates,ok,surface_area_fraction)
