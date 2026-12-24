@@ -17,7 +17,10 @@
       "src/runtime/mod_macropore_single_column_runtime.f90",
       "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
       "tools/solute/build_project.py"
-    ]
+    ],
+    "capsule_sha256": "9fd5e2840d819b2905bd890ac3fe71acb38e8ddb9d2e7f5a949c19de1b7686cf",
+    "capsule_independently_verified": true,
+    "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
   },
   "precedent": "PR1502 separate immutable historical and current authority; does not itself authorize MOD23 acceptance",
   "backward_cross_opt_control": {
@@ -203,23 +206,53 @@
         }
       }
     },
-    "strict_cross_opt_identity": false
+    "strict_cross_opt_identity": false,
+    "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "first_accepted_substep_divergence": {
+      "start_day": 4.083333333333333,
+      "end_day": 5,
+      "O0": 5352,
+      "O2": 4724,
+      "total_over120_O0": 151410,
+      "total_over120_O2": 149934
+    }
   },
   "current_witness": {
     "workflow_commit": "1a4fa4644a2be6b5c55b65d7a000275411db7ba2",
     "run_id": 51572363826,
     "scope": "original Hupsel 5/120 days O0 and O2; O2 direct30, restart5->30->120; full120 exact same opt previous proof, original balance thresholds and restart exactness unchanged",
-    "current_status": "IN_PROGRESS"
+    "current_status": "QUEUED"
   },
   "decision": "PROPOSED: maintain historical evidence as historical; distinguish byte-identical same-optimization preservation from cross-optimization identity. No admission rule changed. A current successor requires actual fresh current proof, explicit scope authority and strict unresolved cross-opt failure recorded; existing gate remains binding.",
   "implemented": false,
   "persisted": true,
   "tested": false,
   "qualified": false,
-  "next_action": "Read actual current 120/restart artifacts and assess remaining scientific/owner obligations before any bridge change.",
+  "next_action": "Wait for actual Hupsel current 120/restart and historical compiler discriminator; no new model edits or relaxed gates. Read full raw proof before any successor/merge decision.",
   "blockers": [
     "existing literal PERF01 guard failure",
     "previously observed O0/O2 byte divergence incl adaptive substep counts; unresolved cause",
     "current 120/restart evidence pending"
-  ]
+  ],
+  "compiler_hypothesis": {
+    "status": "UNPROVEN",
+    "reason": "original historical cross-opt parity used GNU Fortran 13.3.0, contemporary baseline 15.2.0 diverges; source changes and environment are confounders",
+    "workflow_commit": "b9a35a83d2319a24bd2057c5a2497b1f6623f871",
+    "run_id": 51573157920,
+    "scope": "five-day exact current actor O0/O2 under GNU Fortran 13.3.0; compare raw output only after both actual runs",
+    "run_status": "QUEUED"
+  },
+  "ci_checkpoint": {
+    "exact_head": "bba87aad94c5c2c389d43cfa91cb274a8da9ef65",
+    "success": 13,
+    "queued": 49,
+    "in_progress": 12,
+    "failed": 3,
+    "known_literal_failure": 51570690290,
+    "checkout_stalled_without_model_execution": [
+      51570690310,
+      51570690229
+    ],
+    "logs_for_stalled_jobs": "404 BlobNotFound, root cause not confirmed"
+  }
 }
