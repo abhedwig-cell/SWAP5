@@ -1,0 +1,49 @@
+name: MOD23 independent exact composed source authority
+on:
+  push:
+    branches:
+      - codex/modularity23-abstract-macropore-executor
+    paths:
+      - '.github/workflows/modularity23-composition-witness.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PIN: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bba87aad94c5c2c389d43cfa91cb274a8da9ef65
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/
+      - name: Run actual immutable-tree scope authority and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          mkdir "$RUNNER_TEMP/mod23-scope"
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/mod23-scope/ACTUAL_SCOPE.json"
+          python -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'mod23-scope'/'ACTUAL_SCOPE.json'
+          proof=json.loads(p.read_text())
+          assert proof['actual_head']==os.environ['PIN']
+          assert proof['status']=='LITERAL_MOD21_23_EXECUTOR_COMPOSITION_SOURCE_BOUND'
+          assert len(proof['negative_controls'])==4 and all(proof['negative_controls'].values())
+          assert not proof['canonical_admission_granted_by_this_source_guard']
+          assert not proof['historical_perf01_changed_or_waived']
+          print(proof['status'],proof['actual_head'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod23-source-scope-${{ github.run_id }}
+          path: ${{ runner.temp }}/mod23-scope
+          retention-days: 30
