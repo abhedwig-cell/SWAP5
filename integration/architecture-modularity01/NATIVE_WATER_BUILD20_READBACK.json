@@ -1,0 +1,62 @@
+{
+  "status": "NATIVE_WATER_BUILD_ONLY_BOTH_OPT_PASS",
+  "run": 51558858208,
+  "source_candidate": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+  "scope": "compile/link only; no native-water physical model qualification",
+  "profiles": {
+    "O0": {
+      "artifact_id": 17757066746,
+      "archive_sha256": "00f3ab015e1027397d023f57de3351329589c830aee14b8c2bbda84465f1fa9d",
+      "result": {
+        "status": "NATIVE_WATER_BUILD_ONLY_PASS_NOT_PHYSICS_ADMISSION",
+        "commit": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+        "optimization": "O0",
+        "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "source_count": 207,
+        "providers_reused": 197,
+        "new_project_providers": [
+          "app/solute_column/read_swp_macro_geometry.f90",
+          "app/solute_column/read_swp_macro_initial.f90",
+          "app/solute_column/read_swp_macro_configuration.f90",
+          "app/solute_column/macro_water_restart.f90",
+          "app/solute_column/read_swp_heat.f90",
+          "app/solute_project/main_water.f90"
+        ],
+        "executable_sha256": {
+          "/home/runner/work/_temp/native-water-witness/build/read_project/swap5_read_project": "1e968a3a937a00726acd7ba799500ad9fcfd611240158ef728491fcba9303416",
+          "/home/runner/work/_temp/native-water-witness/build/read_crop/swap5_read_crop": "5b3831f74bba6a558aeeb407385cafcb1255cd6f33c7b9870f16940f86184246",
+          "/home/runner/work/_temp/native-water-witness/build/read_root/swap5_read_root": "7261ee656b5feef2378c2bd9fa93b232d1c032c2995670f5ccc769c225b2c366",
+          "/home/runner/work/_temp/native-water-witness/build/column/swap5_solute_project": "84b29a43e8f62338553dfc1894bb0a40b482c07ba6ccdb242c1c0e067382e86e",
+          "/home/runner/work/_temp/native-water-witness/build/read_macro/swap5_read_macro_initial": "1195d4d9bc8687f970c39cb641a22bf7bb18c6c72bfbba03ffc5633e2a0a255d"
+        }
+      }
+    },
+    "O2": {
+      "artifact_id": 17756813723,
+      "archive_sha256": "65b98d594c54fb182cd778fd784c11f1285deb13a6fbac9cce71b356e0e305c4",
+      "result": {
+        "status": "NATIVE_WATER_BUILD_ONLY_PASS_NOT_PHYSICS_ADMISSION",
+        "commit": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+        "optimization": "O2",
+        "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "source_count": 207,
+        "providers_reused": 197,
+        "new_project_providers": [
+          "app/solute_column/read_swp_macro_geometry.f90",
+          "app/solute_column/read_swp_macro_initial.f90",
+          "app/solute_column/read_swp_macro_configuration.f90",
+          "app/solute_column/macro_water_restart.f90",
+          "app/solute_column/read_swp_heat.f90",
+          "app/solute_project/main_water.f90"
+        ],
+        "executable_sha256": {
+          "/home/runner/work/_temp/native-water-witness/build/read_project/swap5_read_project": "f2364239fe8f7f947b9300bdcd36fac11f220b178e9bd602a2f34e230dfb6ffd",
+          "/home/runner/work/_temp/native-water-witness/build/read_crop/swap5_read_crop": "71eb6303f5666fa321448c8b494cdf4a5456eb1ec497fc0c70c6b3ef921dad7b",
+          "/home/runner/work/_temp/native-water-witness/build/read_root/swap5_read_root": "07389bc34694f5cf7b92ed7ce28aff9aa8d9d8cb30304216e9fe65df1d8a4d6f",
+          "/home/runner/work/_temp/native-water-witness/build/column/swap5_solute_project": "b6583250eb5f7cae2a75909e3ac5df601e7355d4b5fccfbe62a322fd1d5b8d0d",
+          "/home/runner/work/_temp/native-water-witness/build/read_macro/swap5_read_macro_initial": "fe55f5beec084aef776eabab492c6eac93f0b3cbdd089324a42dd869688c4e83"
+        }
+      }
+    }
+  }
+}
