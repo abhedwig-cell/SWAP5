@@ -193,7 +193,7 @@ module mod_fmr_serialized_reference_backend
   use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t
   use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
-  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t, &
+  use mod_macropore_execution_contract, only: macropore_executor_t, &
        macropore_runtime_result_t, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY
   use mod_fmr_legacy_head_bottom_boundary_provider, only: fmr_hbot5_control_t, fmr_hbot5_proposal_t, FMR_HBOT5_OK
   use mod_fmr_legacy_cauchy_bottom_boundary_provider, only: fmr_cauchy3_control_t, fmr_cauchy3_proposal_t, &
@@ -890,7 +890,7 @@ module mod_fmr_serialized_reference_backend
     type(fmr_macropore_top_input_forcing_t) :: macropore_top_input_forcing
     type(macropore_runtime_policy_t) :: macropore_policy
     logical :: macropore_policy_configured = .false.
-    type(macropore_single_column_runtime_t) :: macropore_runtime
+    class(macropore_executor_t), allocatable :: macropore_runtime
     type(rfm_runtime_configuration_t) :: rfm_configuration
     type(rfm_surface_forcing_t) :: rfm_surface_forcing
     logical :: trusted_prepared_default_mvg = .false.
@@ -2261,6 +2261,7 @@ contains
     call self%clear_fixed_weir_surface_water()
     self%model%macropore_active = .false.
     if (allocated(self%model%macropore_config)) deallocate(self%model%macropore_config)
+    if (allocated(self%model%macropore_runtime)) deallocate(self%model%macropore_runtime)
     self%model%macropore_policy = macropore_runtime_policy_t()
     self%model%base_salt_temporal_policy = fmr_base_salt_temporal_policy_t()
     if(allocated(self%model%mobile_dispersion))deallocate(self%model%mobile_dispersion)
@@ -2341,15 +2342,24 @@ contains
     self%initialized = ok
   end subroutine fmr_serialized_backend_configure_soil_water_model
 
-  subroutine fmr_serialized_backend_configure_macropore_policy(self, policy, ok)
+  subroutine fmr_serialized_backend_configure_macropore_policy(self, policy, ok, executor)
     class(fmr_serialized_reference_backend_t), intent(inout) :: self
     type(macropore_runtime_policy_t), intent(in) :: policy
     logical, intent(out) :: ok
+    class(macropore_executor_t), intent(in), optional :: executor
+    class(macropore_executor_t), allocatable :: candidate
+    integer :: allocation_status
 
     ok = .false.
     if (.not. self%initialized) return
     if (.not. policy%valid()) return
     if (.not. policy%enabled) return
+    ! A configured optional process requires an explicitly supplied executor.
+    ! Clone into backend-owned storage before replacing the current configuration.
+    if (.not. present(executor)) return
+    allocate(candidate, source=executor, stat=allocation_status)
+    if (allocation_status /= 0) return
+    call move_alloc(candidate,self%model%macropore_runtime)
     self%model%macropore_policy = policy
     self%model%macropore_policy_configured = .true.
     ok = .true.
@@ -3774,6 +3784,7 @@ contains
         ! production config from the parameter carrier here; configure_parameters
         ! materializes the model-owned copy only after this gate succeeds.
         ok = ok .and. allocated(parameters%macropore) .and. self%macropore_policy_configured .and. &
+             allocated(self%macropore_runtime) .and. &
              self%macropore_policy%valid() .and. self%macropore_policy%enabled .and. &
              self%soil_water_selection%uses_reference() .and. &
              .not. parameters%snow_active .and. &
@@ -6159,6 +6170,7 @@ contains
     end if
 
     if (self%macropore_active) then
+      if (.not. allocated(self%macropore_runtime)) return
       if (self%soil_water_selection%uses_rossfast() .or. trajectory_request_ok) return
       macro_top_input_trial = self%macropore_top_input_forcing
       if (self%rutter_active) then
