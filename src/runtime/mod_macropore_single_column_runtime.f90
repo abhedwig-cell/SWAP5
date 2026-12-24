@@ -322,6 +322,47 @@ contains
           return
         end if
 
+        ! Diagnostic actor only: force a second provider to occupy the same
+        ! caller scratch with a different physical template at the same iterate.
+        ! No state from this shadow is published or passed into the solver.
+        block
+          use,intrinsic::iso_fortran_env,only:int64
+          type(ppa_wu05a16_inner_macropore_provider_t),target::shadow
+          type(macropore_rate_bundle_request_t)::alien_template
+          real(real64),allocatable::before(:),foreign(:),after(:),repeat(:)
+          real(real64)::before_area,foreign_area,after_area,repeat_area
+          logical::before_active,foreign_active,after_active,repeat_active,configured_shadow
+          allocate(before(n),foreign(n),after(n),repeat(n))
+          call inner_provider%evaluate_rate(base_request%base_state%pressure_head, &
+               base_request%base_state%water_content,before,before_active,before_area)
+          call inner_provider%evaluate_rate(base_request%base_state%pressure_head, &
+               base_request%base_state%water_content,repeat,repeat_active,repeat_area)
+          if(any(transfer(before,0_int64,n)/=transfer(repeat,0_int64,n)).or. &
+               (before_active.neqv.repeat_active).or.transfer(before_area,0_int64)/=transfer(repeat_area,0_int64)) &
+               error stop 'CACHE_SAME_OWNER_REPEAT_MISMATCH'
+          alien_template=rate_template_attempt
+          alien_template%unsaturated%sorptivity%flow_reduction=0d0
+          alien_template%interflow_sat%flow_reduction=0d0
+          alien_template%matrix_sat%flow_reduction=0d0
+          alien_template%rapid%flow_reduction=0d0
+          call shadow%configure(accepted_macro,geometry,alien_template,base_request%parameters%z, &
+               base_request%parameters%dz,2d0*dt,base_request%base_state%ponding_depth, &
+               base_request%base_state%groundwater_level,configured_shadow,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
+               geometry_config,shrinkage_config,base_request%base_state%water_content,matrix_area_fraction,top_input_local, &
+               base_request%boundary%bottom_mode,policy%perched_jacobian_enabled,inner_rate_workspace)
+          if(.not.configured_shadow)error stop 'CACHE_SHADOW_CONFIGURE_FAILED'
+          call shadow%evaluate_rate(base_request%base_state%pressure_head, &
+               base_request%base_state%water_content,foreign,foreign_active,foreign_area)
+          call inner_provider%evaluate_rate(base_request%base_state%pressure_head, &
+               base_request%base_state%water_content,after,after_active,after_area)
+          if(any(transfer(before,0_int64,n)/=transfer(after,0_int64,n)).or. &
+               (before_active.neqv.after_active).or.transfer(before_area,0_int64)/=transfer(after_area,0_int64)) &
+               error stop 'CACHE_STALE_OWNER_RESULT_MISMATCH'
+          if(any(transfer(before,0_int64,n)/=transfer(foreign,0_int64,n)).or. &
+               (before_active.neqv.foreign_active).or.transfer(before_area,0_int64)/=transfer(foreign_area,0_int64)) &
+               write(*,'(a)') 'CACHE_ALIAS_DISTINCT_PASS'
+        end block
+
         request=base_request
         request%physical%macropore_active=.true.
         request%evaluation%macropore=>inner_provider
