@@ -1,9 +1,40 @@
 #!/usr/bin/env python3
 """Build the ordinary native project bundle; reuse verified current providers."""
-import argparse,hashlib,json,os,shlex,subprocess,sys,time
+import argparse,hashlib,json,os,re,shlex,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def project_providers(roots,reused):
+ """Strict closure of the selected application on top of verified physical objects.
+
+ Reused sources already have compiled module interfaces and link objects. New
+ providers can live in src or either native application directory. No module is
+ compiled twice and an unresolved or ambiguous provider fails before linking.
+ """
+ mapping={}
+ sources=set((ROOT/'src').rglob('*.f90'))|set((ROOT/'app/solute_column').glob('*.f90'))|set((ROOT/'app/solute_project').glob('*.f90'))
+ sources|={p for p in reused if p.suffix.lower()=='.f90'}
+ for source in sorted(sources):
+  for name in re.findall(r'^\s*module\s+(\w+)\s*$',source.read_text(),re.M|re.I):
+   key=name.lower()
+   if key in mapping:raise ValueError(f'duplicate project module {key}: {source} / {mapping[key]}')
+   mapping[key]=source
+ ordered=[];seen=set(reused);active=set()
+ intrinsic={'iso_fortran_env','iso_c_binding','ieee_arithmetic','ieee_exceptions','omp_lib'}
+ def visit(source):
+  if source in seen:return
+  if source in active:raise ValueError(f'project provider cycle at {source}')
+  active.add(source)
+  for name in re.findall(r'^\s*use\s*(?:,\s*(?:non_)?intrinsic\s*::\s*|::\s*)?(\w+)',source.read_text(),re.M|re.I):
+   key=name.lower()
+   if key in intrinsic:continue
+   if key not in mapping:raise ValueError(f'unresolved project module {key} used by {source}')
+   provider=mapping[key]
+   if provider!=source:visit(provider)
+  active.remove(source);seen.add(source);ordered.append(source)
+ for root in roots:visit(root)
+ return ordered
+
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--fallow-reader',action='store_true');ap.add_argument('--native-water',action='store_true');ap.add_argument('--output',type=Path,required=True)
  ap.add_argument('--optimization',choices=['O0','O2'],required=True)
@@ -26,7 +57,10 @@ def main():
  assert sha(base/'swap5_solute_column')==physical['executable_sha256']
  assert all(sha(ROOT/p)==h for p,h in physical['input_sha256'].items())
  assert all(sha(base/p)==h for p,h in physical['generated_input_sha256'].items())
- objects=[Path(e['command'][-1])for e in physical['events'] if e['category']=='compile' and not e['command'][-3].endswith('/app/solute_crop/main.f90')]
+ crop_driver=ROOT/'app/solute_crop/main.f90'
+ reused={Path(e['command'][-3]).resolve():Path(e['command'][-1]).resolve()
+         for e in physical['events'] if e['category']=='compile' and Path(e['command'][-3]).resolve()!=crop_driver}
+ objects=list(reused.values())
  assert len(objects)==physical['provider_count']-1
  artifacts={str(p):sha(p)for p in objects+[base/'libttutil.a']+list(base.glob('*.mod'))}
  flags=[f for f in physical['flags']if not f.startswith('-J')]+['-I'+str(base)]
@@ -52,16 +86,29 @@ def main():
  column=out/'column';column.mkdir();exe=column/'swap5_solute_project';driver=ROOT/('app/solute_project/main_water.f90'if a.native_water else'app/solute_project/main.f90')
  heat_reader=ROOT/'app/solute_column/read_swp_heat.f90'
  extra=[ROOT/p for p in ['app/solute_column/read_swp_macro_geometry.f90','app/solute_column/read_swp_macro_initial.f90','app/solute_column/read_swp_macro_configuration.f90','app/solute_column/macro_water_restart.f90']]if a.native_water else[]
- run(fc+flags+['-J'+str(column),*extra,heat_reader,driver,*objects,base/'libttutil.a','-o',exe],column,'project_compile_link')
+ additions=project_providers([*extra,heat_reader,driver],reused)
+ project_objects=[]
+ project_flags=flags+['-J'+str(column),'-I'+str(column)]
+ for index,source in enumerate(additions):
+  obj=column/f'project-{index:04d}.o'
+  run(fc+project_flags+['-c',source,'-o',obj],column,'project_provider_compile')
+  project_objects.append(obj)
+ publication=ROOT/'app/support/restart_publish.c'
+ if publication not in reused and any(any(symbol in s.read_text() for symbol in ('swap5_restart_publish','swap5_generation_publish')) for s in additions):
+  cc=subprocess.check_output(fc+['-print-prog-name=gcc'],text=True).strip()
+  obj=column/'restart_publish.o'
+  run([cc,'-'+a.optimization,'-std=c11','-c',publication,'-o',obj],column,'project_publication_compile')
+  additions.append(publication);project_objects.append(obj)
+ run(fc+project_flags+[*project_objects,*objects,base/'libttutil.a','-o',exe],column,'project_compile_link')
  if a.native_water:
   if len(fc)!=1:raise ValueError('native source reader requires a compiler executable wrapper')
   macro_build=out/'read_macro'
   run([sys.executable,ROOT/'tools/solute/build_macro_geometry_reader.py','--initial-state','--fc',fc[0],
     '--input-build',base,'--optimization',a.optimization,'--output',macro_build],ROOT,'native_macro_reader')
  inputs={p:h for p,h in physical['input_sha256'].items()if p!='app/solute_crop/main.f90'}
- inputs.update({str(p.relative_to(ROOT)):sha(p)for p in [driver,heat_reader,*extra,*common]})
+ inputs.update({str(p.relative_to(ROOT)):sha(p)for p in [*additions,*common]})
  meta=dict(status='BUILT',candidate=candidate,compiler_command=fc,compiler=physical['compiler'],flags=flags+['-J'+str(column)],
-  provider_count=physical['provider_count'],reused_provider_objects=len(objects),input_sha256=inputs,generated_input_sha256={},
+  provider_count=len(objects)+len(project_objects),reused_provider_objects=len(objects),new_project_providers=[str(p.relative_to(ROOT))for p in additions],input_sha256=inputs,generated_input_sha256={},
   source_build=physical,reused_artifact_sha256=artifacts,executable_sha256=sha(exe),events=events)
  assert all(sha(ROOT/p)==h for p,h in inputs.items())and all(sha(Path(p))==h for p,h in artifacts.items())
  (column/'build-complete.json').write_text(json.dumps(meta,indent=2)+'\n')
