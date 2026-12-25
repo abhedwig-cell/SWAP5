@@ -1,0 +1,577 @@
+{
+  "schema": "swap5.modularity_owner_review.v1",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "candidate_tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "actual_canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "prospective_merge": "0954a8a6145cfd71eab948edb64d7b52fbc21aaf",
+  "actual_candidate_src_tree": "3ed99f9d30e22554276cb601fa66c3581a78269e",
+  "status": "HOLD_BROAD_CANONICAL_ADMISSION",
+  "ownership_scope": "primary group only; dependencies may overlap",
+  "group_counts": {
+    "BIOLOGY14_ADAPTER_SOURCE": 10,
+    "MACRO_WALL_RATES_AND_PROVIDER": 5,
+    "SHARED_RUNTIME_CONTRACT_BOOTSTRAP": 4,
+    "INDEPENDENT_POLICY_PROFILE": 4,
+    "ORDINARY_SOLUTE_BUILDER": 4,
+    "LITERAL_SCOPE_AND_NATIVE_REGISTRY": 10,
+    "HISTORICAL_PERFORMANCE_OWNER": 2,
+    "DIRECT_RUNTIME_REGRESSION_FIXTURES": 17
+  },
+  "groups": {
+    "BIOLOGY14_ADAPTER_SOURCE": {
+      "kind": "production and owner fixture",
+      "authority": [
+        "#1386",
+        "#1458",
+        "#2105",
+        "integration/architecture-modularity01/focus_biology14.py"
+      ],
+      "status": "EXACT_BOUNDED_PASS",
+      "evidence": [
+        "51786476028",
+        "51820058548"
+      ],
+      "claim": "Full 481-day WOFOST and TSUM O0/O2 within-model native equivalence plus real cold/refusal/retry and source-packet negative controls; not blanket crop-seal inheritance."
+    },
+    "MACRO_WALL_RATES_AND_PROVIDER": {
+      "kind": "production physics/provider",
+      "authority": [
+        "#2105",
+        "tests/fpm/run_ppa_wu05a8_real_richards.sh",
+        "integration/architecture-modularity01/closure_scope19.py"
+      ],
+      "status": "EXACT_BOUNDED_PASS_WITH_HOSTED_HISTORY_OPEN",
+      "evidence": [
+        "51786476028",
+        "d311dc4a88b565fc60ff0e396d0d0c7cb8553297",
+        "51785942335"
+      ],
+      "claim": "Actual full-season composition; exact local original strict A7/A8 on GNU14.2; historical hosted discrepancy not erased. Isolated core historical source-bound pass, not production admission."
+    },
+    "SHARED_RUNTIME_CONTRACT_BOOTSTRAP": {
+      "kind": "production runtime and injection/serialization",
+      "authority": [
+        "#2105",
+        "integration/audits/PPA_WU01_STATUS.json",
+        "tests/ross/run_ross12_serialized_production_wiring.sh"
+      ],
+      "status": "BOUNDED_ARCH_PASS_OWNER_WITNESSES_RUNNING",
+      "evidence": [
+        "51785942335",
+        "51785942011",
+        "51838370415"
+      ],
+      "claim": "Real macro off/on/off with explicit executor, native restart/refusal and pool/codec. Additional F-ROSS12 and PPA-WU01 gates directly affected; original prior runs did not execute."
+    },
+    "INDEPENDENT_POLICY_PROFILE": {
+      "kind": "production policy + isolated drivers",
+      "authority": [
+        "#2105",
+        "tests/modularity/run_modular_tests.py"
+      ],
+      "status": "SOURCE_BOUND_HISTORICAL_PASS",
+      "evidence": [
+        "51565678309",
+        "51565999764",
+        "6d2e066ade4d77df2bdac0efbc8fdd9729e3b5c4"
+      ],
+      "claim": "Exact unchanged compiled policy/driver and 18 core paths. New registry and production coupling not covered."
+    },
+    "ORDINARY_SOLUTE_BUILDER": {
+      "kind": "ordinary executable and source adapter",
+      "authority": [
+        "integration/architecture-modularity01/closure_scope20.py",
+        "tests/release_consolidation01/mc_controls.py"
+      ],
+      "status": "BOUNDED_PRESERVATION_PASS",
+      "evidence": [
+        "51820058536",
+        "51785944412",
+        "51785942515"
+      ],
+      "claim": "Authentic Linux/Windows RC1 source and MC preservation; file-driven Reference and original-reader chemistry owner controls separately passed. No new universal solute admission."
+    },
+    "LITERAL_SCOPE_AND_NATIVE_REGISTRY": {
+      "kind": "test infrastructure / source guard",
+      "authority": [
+        "#2105",
+        "integration/architecture-modularity01/verify_scope.py",
+        "tests/modularity/run_modular_tests.py"
+      ],
+      "status": "SOURCE_SCOPE_AND_LOCAL_FEEDBACK_NOT_GENERAL_ADMISSION",
+      "evidence": [
+        "51785942335",
+        "51785942383"
+      ],
+      "claim": "Exact source guard and selected native tests, F-CI preflight BLOCKED_OWNER_SELECTION and inherited_pass=false. 15 full gate jobs skipped."
+    },
+    "HISTORICAL_PERFORMANCE_OWNER": {
+      "kind": "evidence archive and verifier",
+      "authority": [
+        "tests/performance/perf01_canonical_bridge15.py"
+      ],
+      "status": "HISTORICAL_LIMITED_PRESERVATION_PASS",
+      "evidence": [
+        "51785942292"
+      ],
+      "claim": "Original historical Hupsel 120-day O0/O2 cold/restart receipt preserved, not current full production performance benchmark."
+    },
+    "DIRECT_RUNTIME_REGRESSION_FIXTURES": {
+      "kind": "tests and support",
+      "authority": [
+        "#2105",
+        "integration/architecture-modularity01/closure_scope23.py"
+      ],
+      "status": "PARTLY_EXERCISED_OWNER_SPECIFIC",
+      "evidence": [
+        "51785942335",
+        "51785942011",
+        "51785942513",
+        "d311dc4a88b565fc60ff0e396d0d0c7cb8553297"
+      ],
+      "claim": "Existing exact native contract/probe and A7/A8 evidence; do not infer every fixture independently executed or full moving F-CI."
+    }
+  },
+  "changed_paths": [
+    {
+      "path": ".github/workflows/architecture-biology-focused14.yml",
+      "status": "added",
+      "additions": 68,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": ".github/workflows/architecture-generic-closure15.yml",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 1,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": ".github/workflows/architecture-shared-slice16.yml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "app/hybrid_water/biology_native14.py",
+      "status": "added",
+      "additions": 94,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "app/hybrid_water/macro_biology14.f90",
+      "status": "added",
+      "additions": 342,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "app/hybrid_water/macro_biology14.py",
+      "status": "added",
+      "additions": 233,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "app/hybrid_water/macro_biology14_build.py",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "app/solute_project/main_water.f90",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "owner_group": "ORDINARY_SOLUTE_BUILDER"
+    },
+    {
+      "path": "integration/architecture-modularity01/closure_scope18.py",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/closure_scope19.py",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/closure_scope20.py",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/closure_scope23.py",
+      "status": "added",
+      "additions": 95,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/focus_biology14.py",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "integration/architecture-modularity01/macro_switch_supported.f90",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "integration/architecture-modularity01/preflight_biology14.py",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "integration/architecture-modularity01/prepare_biology_case14.py",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/test_season_emission_scope13.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 5,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "integration/architecture-modularity01/verify_scope.py",
+      "status": "modified",
+      "additions": 213,
+      "deletions": 14,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "integration/architecture-modularity01/verify_season_emission11.py",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "src/adapter/mod_fmr_macro_biology14_application.f90",
+      "status": "added",
+      "additions": 445,
+      "deletions": 0,
+      "owner_group": "BIOLOGY14_ADAPTER_SOURCE"
+    },
+    {
+      "path": "src/adapter/mod_fmr_project_sources.f90",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 1,
+      "owner_group": "ORDINARY_SOLUTE_BUILDER"
+    },
+    {
+      "path": "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 5,
+      "owner_group": "MACRO_WALL_RATES_AND_PROVIDER"
+    },
+    {
+      "path": "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "owner_group": "MACRO_WALL_RATES_AND_PROVIDER"
+    },
+    {
+      "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 3,
+      "owner_group": "MACRO_WALL_RATES_AND_PROVIDER"
+    },
+    {
+      "path": "src/runtime/mod_fmr_macropore_core_profile.f90",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "owner_group": "INDEPENDENT_POLICY_PROFILE"
+    },
+    {
+      "path": "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 5,
+      "owner_group": "SHARED_RUNTIME_CONTRACT_BOOTSTRAP"
+    },
+    {
+      "path": "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "owner_group": "SHARED_RUNTIME_CONTRACT_BOOTSTRAP"
+    },
+    {
+      "path": "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 37,
+      "owner_group": "SHARED_RUNTIME_CONTRACT_BOOTSTRAP"
+    },
+    {
+      "path": "src/runtime/mod_macropore_execution_contract.f90",
+      "status": "added",
+      "additions": 81,
+      "deletions": 0,
+      "owner_group": "SHARED_RUNTIME_CONTRACT_BOOTSTRAP"
+    },
+    {
+      "path": "src/runtime/mod_macropore_runtime_policy.f90",
+      "status": "added",
+      "additions": 36,
+      "deletions": 0,
+      "owner_group": "INDEPENDENT_POLICY_PROFILE"
+    },
+    {
+      "path": "src/runtime/mod_macropore_single_column_runtime.f90",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 71,
+      "owner_group": "MACRO_WALL_RATES_AND_PROVIDER"
+    },
+    {
+      "path": "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+      "status": "modified",
+      "additions": 101,
+      "deletions": 15,
+      "owner_group": "MACRO_WALL_RATES_AND_PROVIDER"
+    },
+    {
+      "path": "tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/run_ppa_wu05a8_real_richards.sh",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_replay.f90",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_trial.f90",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a7_real_richards_runtime.f90",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a9_fmr_top_input_replay.f90",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 6,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/fpm/test_ppa_wu05a9_fmr_top_input_trial.f90",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/macro_core/andelst_bootstrap_probe.inc",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/macro_core/andelst_initial_case.f90",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 4,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/macro_core/priority04_core_case.f90",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tests/modularity/run_modular_tests.py",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 1,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "tests/modularity/test_macropore_core_profile_independent.f90",
+      "status": "added",
+      "additions": 32,
+      "deletions": 0,
+      "owner_group": "INDEPENDENT_POLICY_PROFILE"
+    },
+    {
+      "path": "tests/modularity/test_macropore_feedback_selection.py",
+      "status": "added",
+      "additions": 51,
+      "deletions": 0,
+      "owner_group": "LITERAL_SCOPE_AND_NATIVE_REGISTRY"
+    },
+    {
+      "path": "tests/modularity/test_macropore_runtime_policy_independent.f90",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "owner_group": "INDEPENDENT_POLICY_PROFILE"
+    },
+    {
+      "path": "tests/performance/PERF01_MOD25_EVIDENCE.zip",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "owner_group": "HISTORICAL_PERFORMANCE_OWNER"
+    },
+    {
+      "path": "tests/performance/perf01_canonical_bridge15.py",
+      "status": "modified",
+      "additions": 117,
+      "deletions": 3,
+      "owner_group": "HISTORICAL_PERFORMANCE_OWNER"
+    },
+    {
+      "path": "tests/support/augment_bartholomeus_backend_sources.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "owner_group": "DIRECT_RUNTIME_REGRESSION_FIXTURES"
+    },
+    {
+      "path": "tools/solute/build_project.py",
+      "status": "modified",
+      "additions": 57,
+      "deletions": 5,
+      "owner_group": "ORDINARY_SOLUTE_BUILDER"
+    },
+    {
+      "path": "tools/solute/run_water.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "owner_group": "ORDINARY_SOLUTE_BUILDER"
+    }
+  ],
+  "owner_selection": {
+    "ross12": {
+      "workflow": 51838370415,
+      "prior": 51785943856,
+      "status": "PENDING_NATIVE_RESULT",
+      "direct_changed_dependency": "src/runtime/mod_fmr_serialized_reference_backend.f90"
+    },
+    "ppa_wu01": {
+      "workflow": 51838370415,
+      "prior": 51785942434,
+      "status": "PENDING_NATIVE_RESULT",
+      "direct_changed_dependency": "src/runtime/mod_fmr_production_application_bootstrap.f90"
+    },
+    "fapp09": {
+      "status": "NOT_SELECTED_OWNED_PATH_PREDICATE_NO_MATCH",
+      "actual_changed": 56,
+      "recorded_pr_base_changed": 58,
+      "owned_matches": 0
+    },
+    "mc_crop01": {
+      "status": "LITERAL_FROZEN_SOURCE_SEAL_MISMATCH_STATIC_NOT_TESTED",
+      "required_src_tree": "c9299e4d33b062a705418a0baeb835a8c835237e",
+      "actual_src_tree": "3ed99f9d30e22554276cb601fa66c3581a78269e",
+      "authority": "tests/crop-harvest/verify_harvest_successor.py"
+    },
+    "fci": {
+      "status": "BLOCKED_OWNER_SELECTION",
+      "inherited_pass": false,
+      "skipped_jobs": [
+        "frozen-fci24-reference-et-authority",
+        "frozen-fci36-divdra-active-runtime-authority",
+        "frozen-fci34-root-attribution-authority",
+        "frozen-fci30-restricted-parallel-v1-authority",
+        "frozen-fci28-restart-authority",
+        "frozen-fci19-source-lineage",
+        "historical-fci03-through-fci18",
+        "frozen-fci19-candidate-preservation",
+        "frozen-fci37-parallel-root-uptake-authority",
+        "frozen-fci29-ptra-ownership-authority",
+        "frozen-fci40-effective-forcing-executor-source-authority",
+        "frozen-fci27-reference-et-runtime-authority",
+        "frozen-fci39-surface-evaporation-capacity-source-authority",
+        "frozen-fci31-reference-et-root-uptake-authority",
+        "current-restricted-canonical-preservation"
+      ]
+    }
+  },
+  "canonical_admission": false
+}
