@@ -1,0 +1,112 @@
+name: DOT file-weather static closure comparison
+on:
+  push:
+    branches:
+      - 'dot/migration18-file-weather-static-closure-c3bdf4f'
+    paths:
+      - '.github/workflows/dot_file_weather_static_closure.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          path: candidate
+          fetch-depth: 1
+          filter: 'blob:none'
+          sparse-checkout: |
+            src
+            tests/fsi/fsi04_real_headcalc_stubs.f90
+            tests/fmig431/run_crop_file_weather_production.sh
+            tests/fmig431/test_crop_file_weather_production.f90
+            tests/support/augment_bartholomeus_backend_sources.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5'
+          path: canonical
+          fetch-depth: 1
+          filter: 'blob:none'
+          sparse-checkout: |
+            src
+            tests/fsi/fsi04_real_headcalc_stubs.f90
+            tests/fmig431/run_crop_file_weather_production.sh
+            tests/fmig431/test_crop_file_weather_production.f90
+            tests/support/augment_bartholomeus_backend_sources.py
+          sparse-checkout-cone-mode: false
+      - name: Exact source and original resolver comparison only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          test "$(git -C candidate rev-parse HEAD^{tree})" = 'ba27df278408b3adfa9938a75c9a95f8abbb6966'
+          test "$(git -C canonical rev-parse HEAD)" = 'a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5'
+          test "$(git -C canonical rev-parse HEAD^{tree})" = 'b63f6928d78b9df6a4939fab7758e600b0ea8117'
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,subprocess
+          targets=['tests/fsi/fsi04_real_headcalc_stubs.f90','src/runtime/mod_fmr_production_application_bootstrap.f90','src/kernel/mod_kernel_committed_persistence.f90']
+          resolver='tests/support/augment_bartholomeus_backend_sources.py'
+          runner='tests/fmig431/run_crop_file_weather_production.sh'
+          linked=['tests/fmig431/test_crop_file_weather_production.f90','src/legacy/b1_10_port/headcalc.f90',resolver,runner]
+          assets=['tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz','integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64']
+          def git(root,*args):
+              return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+          def collect(label):
+              root=pathlib.Path(label)
+              script=(root/runner).read_text()
+              expected='mapfile -t SOURCES < <(python3 '+resolver+' --all '
+              assert expected in script
+              line=script.split(expected,1)[1].split(')',1)[0].replace('\\',' ')
+              assert line.split()==targets, line
+              ordered=subprocess.check_output(['python3',resolver,'--all',*targets],cwd=root,text=True).strip().splitlines()
+              assert len(ordered)==len(set(ordered)) and all(x in ordered for x in targets)
+              source={}
+              tree_paths=git(root,'ls-tree','-r','--name-only','HEAD','src').splitlines()
+              expected_src={p for p in tree_paths if p.endswith('.f90')}
+              got={str(p.relative_to(root)) for p in (root/'src').rglob('*.f90')}
+              assert expected_src==got,(expected_src-got,got-expected_src)
+              for path in ordered+linked:
+                  blob=git(root,'rev-parse','HEAD:'+path)
+                  assert git(root,'hash-object',path)==blob,path
+                  source[path]=blob
+              pattern=r'^\s*module\s+(\w+)\s*$'
+              use=r'^\s*use\s+(?:,\s*non_intrinsic\s*::\s*)?(\w+)'
+              providers={}
+              for path in sorted(got)+[targets[0]]:
+                  for name in re.findall(pattern,(root/path).read_text(),re.M|re.I):
+                      providers[name.lower()]=path
+              for path in targets:
+                  for name in re.findall(pattern,(root/path).read_text(),re.M|re.I):
+                      providers[name.lower()]=path
+              indexes={path:i for i,path in enumerate(ordered)}
+              edges={}
+              unresolved={}
+              for path in ordered:
+                  names={name.lower() for name in re.findall(use,(root/path).read_text(),re.M|re.I)}
+                  edges[path]=sorted({providers[name] for name in names if name in providers and providers[name]!=path})
+                  unresolved[path]=sorted(name for name in names if name not in providers)
+                  assert all(dep in indexes and indexes[dep]<indexes[path] for dep in edges[path]),path
+              refs={p:git(root,'rev-parse','HEAD:'+p) for p in assets}
+              result={'head':git(root,'rev-parse','HEAD'),'tree':git(root,'rev-parse','HEAD^{tree}'),'source_tree':git(root,'rev-parse','HEAD:src'),'ordered_compilation_sources':ordered,'source_blobs':source,'direct_module_edges':edges,'unresolved_use_names_by_original_resolver':{p:n for p,n in unresolved.items() if n},'immutable_asset_git_blobs_only':refs,'asset_bytes_verified':False}
+              print(label.upper()+'_ORDERED_SOURCE_COUNT='+str(len(ordered)))
+              for i,path in enumerate(ordered): print(label.upper()+'_SOURCE',i,source[path],path)
+              for p in linked: print(label.upper()+'_LINK_OR_RUNNER',source[p],p)
+              for p,sha in refs.items(): print(label.upper()+'_ASSET_GIT_BLOB_ONLY',sha,p)
+              for p,n in result['unresolved_use_names_by_original_resolver'].items(): print(label.upper()+'_UNRESOLVED_USE',p,','.join(n))
+              return result
+          a=collect('canonical'); b=collect('candidate')
+          sa=a['source_blobs']; sb=b['source_blobs']
+          delta={'added':sorted(sb.keys()-sa.keys()),'removed':sorted(sa.keys()-sb.keys()),'changed':sorted(k for k in sa.keys()&sb.keys() if sa[k]!=sb[k]),'unchanged_count':sum(sa[k]==sb[k] for k in sa.keys()&sb.keys()),'asset_reference_delta':{p:[a['immutable_asset_git_blobs_only'][p],b['immutable_asset_git_blobs_only'][p]] for p in a['immutable_asset_git_blobs_only'] if a['immutable_asset_git_blobs_only'][p]!=b['immutable_asset_git_blobs_only'][p]}}
+          pathlib.Path('file-weather-static-closure.json').write_text(json.dumps({'status':'STATIC_CLOSURE_ONLY_NO_NATIVE_EXECUTION_NO_ADMISSION','canonical':a,'candidate':b,'delta':delta},indent=2)+'\n')
+          print('STATIC_CLOSURE_DELTA='+json.dumps(delta,sort_keys=True))
+          print('STATIC_FILE_WEATHER_ORIGINAL_RESOLVER_COMPARISON_COMPLETE_NO_NATIVE_EXECUTION_NO_ADMISSION')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: file-weather-static-source-closure
+          path: file-weather-static-closure.json
+          retention-days: 30
