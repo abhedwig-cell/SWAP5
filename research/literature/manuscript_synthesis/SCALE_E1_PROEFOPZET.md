@@ -35,6 +35,24 @@ De [catalogus](https://github.com/abhedwig-cell/SWAP5/blob/04807fdcf45453a59b7f6
 
 Deze keuzes maken de technische voorproef concreet. De effectieve parameterisatie, onafhankelijke toetsforcing, uitvoerbare configuraties en de hydrologische relevantiedrempel blijven open voor E1. Er zijn geen modelruns uitgevoerd.
 
+## Controle van de materiaalomzetting
+
+De catalogusrijen voor B01 en B03 hebben beide `h_enpr = 0 cm`. De Reference-provider gebruikt voor deze tak `cofgen(1:7)` voor achtereenvolgens θr, θs, KSATFIT, α, λ, n en m = 1 − 1/n. Rij 9 krijgt de cataloguswaarde `h_enpr`. De waarde van λ gaat rechtstreeks naar rij 5 en wordt in K gebruikt als exponent van de effectieve verzadiging. Gebruik `KSATEXM` uitgeschakeld. Voor de overige rijen dient bij het opbouwen van de pilot de getypeerde LOW05-A-initialisatie als uitgangspunt. Controleer expliciet welke waarden de daadwerkelijk geselecteerde provider en numerieke opties gebruiken. [Parameterherkomst](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/science/soil-hydraulic-parameter-provenance.md) · [Fortran-provider](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/src/solver/mod_b110_default_mvg_provider.f90)
+
+Voor de onderstaande negatieve drukhoogten vallen beide materialen binnen de gewone onverzadigde tak. Daar geven de bronformules, met $S_e = (1 + |\alpha h|^n)^{-m}$, een vochtgehalte $\theta_r + (\theta_s - \theta_r) S_e$ en een doorlatendheid $K_\mathrm{satfit} S_e^\lambda [1-(1-S_e^{1/m})^m]^2$. De waarden zijn onafhankelijk uit de gelezen bronformules berekend. De Reference-provider is hierbij niet gecompileerd of aangeroepen. Gebruik deze punten als verwachte waarden voor de uitvoerbare providercontrole.
+
+| Drukhoogte (cm) | θ B01 (m³/m³) | K B01 (cm/d) | θ B03 (m³/m³) | K B03 (cm/d) |
+|---:|---:|---:|---:|---:|
+| -150 | 0,182830 | 0,032090 | 0,277462 | 0,123110 |
+| -75 | 0,265127 | 0,376182 | 0,344864 | 0,627579 |
+| -74 | 0,266816 | 0,392669 | 0,346059 | 0,645211 |
+| -73,75 | 0,267242 | 0,396924 | 0,346359 | 0,649717 |
+| -50 | 0,314760 | 1,234192 | 0,377539 | 1,346926 |
+| -25 | 0,379419 | 5,296518 | 0,414597 | 3,515233 |
+| -10 | 0,415921 | 14,211734 | 0,434931 | 7,396787 |
+
+De doorlatendheid van B03 is bij `-75 cm` groter dan die van B01, terwijl B01 bij `-25 cm` beter doorlatend is. Het contrast hangt dus af van de vochttoestand. De LOW05-A-reeks rond `-75 cm` blijft de eerste controle op uitvoering en boekhouding. Een extra, onafhankelijk gekozen natter toetsvenster kan later onderzoeken of het verschil in K doorwerkt in de geïntegreerde onderrandflux. De keuze van dat venster vereist controle van de drukhoogten door het hele profiel en van het geldigheidsbereik van de randvoorwaarden.
+
 ## Beoordeling en vervolg
 
 Gebruik de onderrandflux per geaccepteerd interval om opwaartse en neerwaartse volumes apart te integreren. Rapporteer ook netto-uitwisseling, cumulatieve actuele ET, wortelzoneberging en het tijdstip van een eventuele fluxomkering. Toets de waterbalans per arm in de bestaande modeltolerantie en voer een verfijningscontrole uit om te bepalen of het verschil groter is dan de numerieke fout. Leg de drempel voor hydrologische relevantie vóór de toets vast op basis van het beoogde toepassingsdoel. Rapporteer de uitkomst ook als de effectieve kolom binnen die drempel blijft.
