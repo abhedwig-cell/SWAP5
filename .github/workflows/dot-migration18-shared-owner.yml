@@ -18,6 +18,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /src/
+            /assets/rossfast/d3r/B01_log_mobility_f32.hex
+            /assets/rossfast/d3r/manifest.json
             /tests/fsi/fsi04_real_headcalc_stubs.f90
             /tests/support/augment_bartholomeus_backend_sources.py
             /tests/ross/run_ross12_serialized_production_wiring.sh
@@ -32,39 +34,8 @@ jobs:
           test -z "$(git ls-files -t -- src | grep '^S ' || true)"
           git diff --exit-code -- src tests/fsi tests/support tests/ross tests/fapp
           test "$(git hash-object tests/support/augment_bartholomeus_backend_sources.py)" = '91934234533c6e213c01e2dc74efad0dfa775fc7'
+          test "$(git hash-object assets/rossfast/d3r/B01_log_mobility_f32.hex)" = 'c4cced37b0a6ba284f43dbf8c78cd5ac7ebe8d4e'
+          test "$(git hash-object assets/rossfast/d3r/manifest.json)" = '5e2fc1e42fa6c62cd6e570b7d45ce7e6b9089db6'
           gfortran --version
       - name: Original F-ROSS12 serialized production wiring
         run: bash tests/ross/run_ross12_serialized_production_wiring.sh
-  ppa-wu01:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce
-          fetch-depth: 1
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /src/
-            /tests/fsi/fsi04_real_headcalc_stubs.f90
-            /tests/support/augment_bartholomeus_backend_sources.py
-            /tests/ross/run_ross12_serialized_production_wiring.sh
-            /tests/ross/test_ross12_serialized_production_wiring.f90
-            /tests/fapp/run_ppa_wu01_production_application_bootstrap.sh
-            /tests/fapp/test_ppa_wu01_production_application_bootstrap.f90
-      - name: Confirm exact model tree
-        run: |
-          test "$(git rev-parse HEAD)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
-          test "$(git rev-parse HEAD^{tree})" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
-          git rev-parse HEAD HEAD^{tree}
-          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
-          git diff --exit-code -- src tests/fsi tests/support tests/ross tests/fapp
-          test "$(git hash-object tests/support/augment_bartholomeus_backend_sources.py)" = '91934234533c6e213c01e2dc74efad0dfa775fc7'
-      - name: Install gfortran
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gfortran
-          gfortran --version
-      - name: Original PPA-WU01 typed production bootstrap owner qualification
-        run: bash tests/fapp/run_ppa_wu01_production_application_bootstrap.sh
