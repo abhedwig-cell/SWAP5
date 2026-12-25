@@ -55,14 +55,15 @@
         "integration/audits/PPA_WU01_STATUS.json",
         "tests/ross/run_ross12_serialized_production_wiring.sh"
       ],
-      "status": "BOUNDED_ARCH_PASS_OWNER_RETRY_PENDING",
+      "status": "BOUNDED_ARCH_AND_TWO_SHARED_OWNER_EXACT_PASS",
       "evidence": [
         "51785942335",
         "51785942011",
         "51838370415",
-        "51844963320"
+        "51844963320",
+        "51845192591"
       ],
-      "claim": "Real macro off/on/off with explicit executor, native restart/refusal and pool/codec. Additional F-ROSS12 and PPA-WU01 gates directly affected; original prior runs did not execute. First new attempts stopped at checkout; exact pinned source-only recovery pending."
+      "claim": "Real macro off/on/off with explicit executor, native restart/refusal and pool/codec. F-ROSS12 actual B01 production and PPA-WU01 actual typed bootstrap both O0/O2 exact, original owner-specific controls and profiles. Not all domain owners or full moving F-CI."
     },
     "INDEPENDENT_POLICY_PROFILE": {
       "kind": "production policy + isolated drivers",
@@ -531,7 +532,7 @@
     "ross12": {
       "workflow": 51838370415,
       "prior": 51785943856,
-      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
+      "status": "EXACT_BOUNDED_NATIVE_PASS",
       "direct_changed_dependency": "src/runtime/mod_fmr_serialized_reference_backend.f90",
       "job_id": 160263137219,
       "job_conclusion": "failure",
@@ -540,17 +541,35 @@
       "failed_scientific_step": false,
       "cause": "not proven",
       "recovery": {
-        "status": "QUEUED",
+        "status": "RUNTIME_INPUT_MISSING_FAILURE",
         "workflow": 51844963320,
         "wrapper": "69b5c78d450cb7a4b13350af90547ea8dc028a99",
         "acquisition": "depth 1 / blob:none / all src / exact required files; assert pinned candidate tree and source materialization",
-        "scientific_runner_unchanged": true
+        "scientific_runner_unchanged": true,
+        "job_id": 160284187587,
+        "scientific_step": "Original O0 runner compiled; selection assertion refused before transaction, sparse checkout omitted B01 asset"
+      },
+      "corrected_recovery": {
+        "workflow": 51845192591,
+        "job_id": 160284905724,
+        "wrapper": "a7347b888d77066b7f104c7a434a2d486b8e534d",
+        "status": "PASS",
+        "B01_blob": "c4cced37b0a6ba284f43dbf8c78cd5ac7ebe8d4e",
+        "manifest_blob": "5e2fc1e42fa6c62cd6e570b7d45ce7e6b9089db6",
+        "compiler": "GNU Fortran 15.2.0",
+        "O0_O2_output_sha256": "96d31ea2d5ed05ef92a78820fd4cd1f70b9ea013ab982e9850d18551f516c4e2",
+        "mass_residual_cm": "-3.03421813024830518E-015",
+        "temporal_indicator": "9.99999999999999912E-006",
+        "accepted_substeps": 1,
+        "material_drift_refusal": true,
+        "unsupported_root_physics_refusal": true,
+        "source_and_runner_unchanged": true
       }
     },
     "ppa_wu01": {
       "workflow": 51838370415,
       "prior": 51785942434,
-      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
+      "status": "EXACT_BOUNDED_NATIVE_PASS",
       "direct_changed_dependency": "src/runtime/mod_fmr_production_application_bootstrap.f90",
       "job_id": 160263136964,
       "job_conclusion": "failure",
@@ -559,11 +578,20 @@
       "failed_scientific_step": false,
       "cause": "not proven",
       "recovery": {
-        "status": "QUEUED",
+        "status": "PASS",
         "workflow": 51844963320,
         "wrapper": "69b5c78d450cb7a4b13350af90547ea8dc028a99",
         "acquisition": "depth 1 / blob:none / all src / exact required files; assert pinned candidate tree and source materialization",
-        "scientific_runner_unchanged": true
+        "scientific_runner_unchanged": true,
+        "job_id": 160284187927,
+        "compiler": "GNU Fortran 15.2.0",
+        "exact_output_identity": true,
+        "final_markers": [
+          "PPA_WU01_O0=PASS",
+          "PPA_WU01_O2=PASS",
+          "PPA_WU01_O0_O2_OUTPUT_IDENTITY=PASS",
+          "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS"
+        ]
       }
     },
     "fapp09": {
