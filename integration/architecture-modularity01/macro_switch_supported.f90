@@ -11,7 +11,7 @@ program arch_mod01_macro_switch_supported
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_parameters_t, fmr_b110_physical_forcing_t, &
        fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state, fmr_serialized_physical_observation_t
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t, macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
@@ -49,6 +49,7 @@ program arch_mod01_macro_switch_supported
   type(kernel_candidate_state_t) :: candidate
   type(kernel_diagnostics_t) :: diagnostics
   type(macropore_runtime_policy_t) :: policy
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
   type(macropore_geometry_result_t) :: geometry
   type(macropore_standard_storage_view_t) :: storage_view
   type(b110_default_mvg_parameters_t),target :: hp
@@ -154,6 +155,8 @@ program arch_mod01_macro_switch_supported
 
   call backend%initialize(top)
   call backend%configure_macropore_policy(policy,ok)
+  call require(.not.ok,'enabled macropore policy refuses absent executor')
+  call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
   call require(ok,'macropore policy configured independently')
 
   ! First macro-off run: same worker, genuine base-state owner, same forcing.

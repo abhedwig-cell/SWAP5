@@ -14,7 +14,7 @@ program andelst_initial_case
     fmr_serialized_physical_observation_t,fmr_new_b110_boesten_macropore_committed_state,fmr_b110_boesten_macropore_state_t
   use mod_fmr_macropore_configuration,only:initialize_fmr_macropore_standard_config
   use mod_fmr_macropore_core_profile,only:configure_fmr_macropore_core_operator,configure_fmr_macropore_core_iteration,configure_fmr_macropore_core_residual_budget
-  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t, macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process,only:macropore_geometry_result_t,evaluate_macropore_geometry
   use mod_macropore_standard_storage,only:macropore_standard_storage_view_t,canonicalize_macropore_standard_storage
   use mod_macropore_dynamic_shrinkage,only:dynamic_shrinkage_config_t,prepare_initial_dynamic_crack_profile
@@ -50,6 +50,7 @@ program andelst_initial_case
   use mod_crop_fixed_forcing_view,only:fixed_crop_forcing_view_t
   ! OPTIONAL_BOOTSTRAP_IMPORTS
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
   ! Generated declarations and read statements follow the hashed source schema.
   include 'original_packet_declarations.inc'
   integer,parameter::n=112,nd=5
@@ -539,7 +540,7 @@ program andelst_initial_case
     call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
     call require(ok,'public core residual budget selected without relaxed depth budget')
   endif
-  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
   call require(ok,'qualified core policy')
   if(compound)write(*,*)'ANDELST_COMPOUND_SELECTION ',p%macropore_active,p%boesten_evaporation_active, &
     p%soil_temperature_active,template%optional_state_layout_id,config%transaction%temporal_mode
@@ -615,7 +616,7 @@ program andelst_initial_case
     call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
     call require(ok,'public core residual budget selected without relaxed depth budget')
   endif
-  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
     call require(ok,'independent retry policy reset')
   endif
   ! OPTIONAL_BOOTSTRAP_CALL
@@ -649,7 +650,7 @@ program andelst_initial_case
     call configure_fmr_macropore_core_residual_budget(p%compartment_balance_tolerance,p%total_balance_tolerance,ok)
     call require(ok,'public core residual budget selected without relaxed depth budget')
   endif
-  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok)
+  call backend%initialize(top);call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
     call require(ok,'independent smaller retry backend')
   endif
   call owner%snapshot(stage_snapshot,available);call require(available,'stage origin snapshot')

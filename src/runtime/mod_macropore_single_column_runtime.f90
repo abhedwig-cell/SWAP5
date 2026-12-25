@@ -1,6 +1,9 @@
 module mod_macropore_single_column_runtime
   use, intrinsic :: iso_fortran_env, only: real64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_execution_contract, only: macropore_executor_t, macropore_runtime_result_t, &
+       MACRO_RUNTIME_NOT_RUN, MACRO_RUNTIME_INACTIVE, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY, MACRO_RUNTIME_FAILED
   use mod_soil_water_solver_contract, only: soil_water_solver_t, soil_water_solver_workspace_base_t, &
        soil_water_solve_request_t, soil_water_solve_result_t, soil_water_physical_state_t, &
        source_sink_provider_t, SW_SOLVE_CONVERGED, SW_SOLVE_RETRY_ADVISED,CONSTITUTIVE_DEMAND_CONDUCTIVITY
@@ -14,6 +17,7 @@ module mod_macropore_single_column_runtime
        build_macropore_standard_candidate, apply_internal_covered_top_transfer
   use mod_macropore_standard_rate_adapter, only: matrix_saturated_zone_view_t, &
        prepare_standard_macropore_rate_request, prepare_standard_sorptivity_history_request
+  use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t, prepare_fmr_macropore_top_input
   use mod_macropore_covering_layer_input, only: covering_layer_input_request_t, evaluate_covering_layer_input
   use mod_ppa_wu05a6_rate_bundle, only: macropore_rate_bundle_request_t, &
@@ -22,7 +26,7 @@ module mod_macropore_single_column_runtime
        apply_sorptivity_history_update
   use mod_ppa_wu05a6_vertical_flux_reconstruction, only: vertical_flux_reconstruction_request_t, &
        vertical_flux_reconstruction_result_t, reconstruct_vertical_flux
-  use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t
+  use mod_ppa_wu05a16_inner_macropore_provider, only: ppa_wu05a16_inner_macropore_provider_t, inner_macropore_rate_workspace_t
   use mod_macropore_dynamic_shrinkage, only: dynamic_shrinkage_config_t
   use mod_macropore_hydraulic_wall_exchange,only:hydraulic_unsaturated_wall_fraction
   use mod_ppa_wu05_perch19_reduction_controller, only: macropore_reduction_continuation_t, &
@@ -30,81 +34,50 @@ module mod_macropore_single_column_runtime
   implicit none
   private
 
-  integer,parameter,public::MACRO_RUNTIME_NOT_RUN=0
-  integer,parameter,public::MACRO_RUNTIME_INACTIVE=1
-  integer,parameter,public::MACRO_RUNTIME_CONVERGED=2
-  integer,parameter,public::MACRO_RUNTIME_RETRY=3
-  integer,parameter,public::MACRO_RUNTIME_FAILED=4
+  public :: MACRO_RUNTIME_NOT_RUN, MACRO_RUNTIME_INACTIVE, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY, MACRO_RUNTIME_FAILED
 
-  type, public :: macropore_runtime_policy_t
-    ! Text-only stage observations. No accepted flux trace or state is disabled.
-    logical :: emit_stage_diagnostics=.true.
-    logical :: perched_jacobian_enabled=.false.
-    logical :: anchored_cauchy_step_ceiling=.false.
-    ! Opt-in first proposal at an immutable Rutter source-window start.
-    logical :: source_window_step_proposal=.false.
-    logical :: enabled=.false.
-    logical :: inner_richards_exchange_enabled=.false.
-    logical :: source_reduction_retry_enabled=.false.
-    integer :: max_correctors=40
-    real(real64) :: exchange_relative_tolerance=1.0e-8_real64
-    real(real64) :: exchange_floor=1.0e-12_real64
-    real(real64) :: damping_previous_weight=0.5_real64
-    real(real64) :: solver_mass_tolerance_cm=1.0e-10_real64
-    real(real64) :: internal_exchange_tolerance_cm=1.0e-10_real64
-  contains
-    procedure,public::valid=>runtime_policy_valid
-  end type macropore_runtime_policy_t
+  ! Compatibility re-export; the numerical policy has a separate owner.
+  public :: macropore_runtime_policy_t
 
-  type, public :: macropore_runtime_result_t
-    integer :: status=MACRO_RUNTIME_NOT_RUN
-    logical :: retry_advised=.false.
-    integer :: predictor_solves=0
-    integer :: corrector_solves=0
-    integer :: outer_iterations=0
-    real(real64) :: final_relative_exchange_change=huge(1.0_real64)
-    real(real64) :: requested_top_input_cm=0.0_real64
-    real(real64) :: accepted_top_input_cm=0.0_real64
-    real(real64) :: returned_surface_cm=0.0_real64
-    real(real64) :: pond_requested_top_input_cm=0.0_real64
-    real(real64) :: pond_accepted_top_input_cm=0.0_real64
-    real(real64) :: pond_returned_surface_cm=0.0_real64
-    real(real64) :: rapid_external_outflow_cm=0.0_real64
-    real(real64) :: covered_internal_transfer_cm=0.0_real64
-    integer :: covered_donor_node=0
-    real(real64),allocatable :: covered_top_input_domain_cm(:)
-    logical :: inner_richards_exchange_used=.false.
-    logical :: matrix_source_area_partition_used=.false.
-    real(real64) :: inner_initial_exchange_rate_cm_per_day=0.0_real64
-    real(real64) :: inner_final_exchange_rate_cm_per_day=0.0_real64
-    integer :: source_reduction_attempts=0
-    real(real64) :: accepted_source_reduction_factor=1.0_real64
-    type(macropore_reduction_continuation_t) :: reduction_candidate
-    real(real64) :: internal_exchange_residual_cm=huge(1.0_real64)
-    real(real64) :: macro_balance_residual_cm=huge(1.0_real64)
-    type(soil_water_solve_result_t) :: matrix_result
-    type(macropore_continuation_state_t) :: macropore_candidate
-    type(vertical_flux_reconstruction_result_t) :: vertical_flux
-    ! Read-only converged external sink used by accepted-water trace consumers.
-    real(real64),allocatable :: external_outflow_rate_domain_cp(:,:)
-    real(real64),allocatable :: exchange_rate_domain_cp(:,:)
-    real(real64),allocatable :: exchange_rate_node(:)
-  end type macropore_runtime_result_t
+  public :: macropore_runtime_result_t
 
-  type, public :: macropore_single_column_runtime_t
+  type, extends(macropore_executor_t), public :: macropore_single_column_runtime_t
   contains
     procedure,public::execute=>runtime_execute
+    procedure,public::execute_configured=>runtime_execute_configured
   end type macropore_single_column_runtime_t
 
 contains
 
-  pure logical function runtime_policy_valid(self) result(ok)
-    class(macropore_runtime_policy_t),intent(in)::self
-    ok=self%max_correctors>0 .and. self%exchange_relative_tolerance>0.0_real64 .and. &
-       self%exchange_floor>0.0_real64 .and. self%damping_previous_weight>=0.0_real64 .and. &
-       self%damping_previous_weight<1.0_real64 .and. self%solver_mass_tolerance_cm>0.0_real64 .and. &
-       self%internal_exchange_tolerance_cm>0.0_real64
-  end function runtime_policy_valid
+
+  ! Application-facing call seam: choose covered/uncovered arguments here,
+  ! not in the shared Reference backend. Keep the existing execute interface
+  ! for direct process drivers. Absent reduction continuation remains absent.
+  subroutine runtime_execute_configured(self,solver,workspace,base_request,accepted_macro,config, &
+       policy,result,top_input,reduction_accepted)
+    class(macropore_single_column_runtime_t),intent(inout)::self
+    class(soil_water_solver_t),intent(inout)::solver
+    class(soil_water_solver_workspace_base_t),intent(inout)::workspace
+    type(soil_water_solve_request_t),intent(in)::base_request
+    type(macropore_continuation_state_t),intent(in)::accepted_macro
+    type(fmr_macropore_physical_config_t),intent(in)::config
+    type(macropore_runtime_policy_t),intent(in)::policy
+    type(macropore_runtime_result_t),intent(out)::result
+    type(fmr_macropore_top_input_forcing_t),intent(in)::top_input
+    type(macropore_reduction_continuation_t),intent(in),optional::reduction_accepted
+
+    if(config%covering_parameters_available)then
+      call self%execute(solver,workspace,base_request,accepted_macro,config%geometry,config%rate_template, &
+           config%history_template,policy,result,top_input=top_input,reduction_accepted=reduction_accepted, &
+           covering_minimum_polygon_diameter_cm=config%covering_minimum_polygon_diameter_cm, &
+           covering_ksat_cm_per_day=config%covering_ksat_cm_per_day,shrinkage_config=config%shrinkage, &
+           matrix_area_fraction=config%matrix_area_fraction)
+    else
+      call self%execute(solver,workspace,base_request,accepted_macro,config%geometry,config%rate_template, &
+           config%history_template,policy,result,top_input=top_input,reduction_accepted=reduction_accepted, &
+           shrinkage_config=config%shrinkage,matrix_area_fraction=config%matrix_area_fraction)
+    end if
+  end subroutine runtime_execute_configured
 
   subroutine runtime_execute(self,solver,workspace,base_request,accepted_macro,geometry_config,rate_template, &
        history_request,policy,result,top_input,reduction_accepted,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
@@ -129,6 +102,7 @@ contains
     type(soil_water_solve_result_t)::predictor,corrector
     type(macropore_exchange_overlay_provider_t),target::overlay
     type(ppa_wu05a16_inner_macropore_provider_t),target::inner_provider
+    type(inner_macropore_rate_workspace_t),target::inner_rate_workspace
     type(macropore_geometry_result_t)::geometry
     type(macropore_rate_bundle_request_t)::rate_request,rate_template_step,rate_template_attempt
     type(macropore_rate_bundle_result_t)::current_rates,raw_rates
@@ -315,7 +289,7 @@ contains
              base_request%parameters%dz,dt,base_request%base_state%ponding_depth, &
              base_request%base_state%groundwater_level,ok,covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
              geometry_config,shrinkage_config,base_request%base_state%water_content,matrix_area_fraction,top_input_local, &
-             base_request%boundary%bottom_mode,policy%perched_jacobian_enabled)
+             base_request%boundary%bottom_mode,policy%perched_jacobian_enabled,inner_rate_workspace)
         if(.not.ok)then
           result%status=MACRO_RUNTIME_FAILED
           return

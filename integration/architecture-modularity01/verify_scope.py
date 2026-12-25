@@ -188,17 +188,35 @@ def load_frozen15():
     exec(compile(body,module.__file__,'exec'),module.__dict__)
     return module
 
-def load_exception_owner16(read):
-    assert re.fullmatch(r'[0-9a-f]{40}',OWNER16_COMMIT),'Unpinned16 owner'
-    require_commit(OWNER16_COMMIT)
-    body=git('show',OWNER16_COMMIT+':'+OWNER16)
-    assert hashlib.sha256(body).hexdigest()==OWNER16_SHA256,'Changed pinned16 owner bytes'
-    assert entry(body)==OWNER16_ENTRY,'Changed pinned16 owner object'
-    assert entry(read(OWNER16))==OWNER16_ENTRY,'Unreviewed current16 owner'
-    module=types.ModuleType('independently_pinned16_owner')
-    module.__file__=str(R/OWNER16)
+def load_pinned_owner(path, commit, pinned_entry, digest, read):
+    assert re.fullmatch(r'[0-9a-f]{40}', commit), ('Unpinned owner', path)
+    require_commit(commit)
+    body = git('show', commit + ':' + path)
+    assert hashlib.sha256(body).hexdigest() == digest, ('Changed pinned owner bytes', path)
+    assert entry(body) == pinned_entry, ('Changed pinned owner object', path)
+    assert entry(read(path)) == pinned_entry, ('Unreviewed current owner', path)
+    module = types.ModuleType(Path(path).stem)
+    module.__file__ = str(R/path)
     exec(compile(body,module.__file__,'exec'),module.__dict__)
     return module
+
+
+def load_exception_owner16(read):
+    return load_pinned_owner(OWNER16, OWNER16_COMMIT, OWNER16_ENTRY, OWNER16_SHA256, read)
+
+
+def bind_inherited_reader(validator, current_tree, current_read):
+    """Keep live reads for inherited entries with the same mode and object."""
+    def validate_inherited(historical_tree, historical_read):
+        def read(path):
+            if path in historical_tree and historical_tree[path] == current_tree.get(path):
+                return current_read(path)
+            return historical_read(path)
+
+        return validator(historical_tree, read)
+
+    return validate_inherited
+
 
 def validate16(now,read):
     owner=load_exception_owner16(read)
@@ -209,8 +227,9 @@ def validate16(now,read):
         'src/legacy/b1_10_port/headcalc.f90',
         'src/adapter/mod_reference_richards_legacy_binding.f90',
         'src/adapter/mod_b110_production_soil_water_task2.f90'}
+    inherited = bind_inherited_reader(legacy.validate, now, read)
     return owner.validate(now,read,tree,entry,git,
-                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},inherited,operational)
 
 # Explicit historical API. Its check reads the real current HEAD, so calling it
 # on a16 tree correctly refuses; actual immutable15 controls use its validate.
@@ -218,17 +237,197 @@ validate15=validate
 def check15():
     return load_frozen15().check()
 
-def check16():
+def check_postimage(validator):
     assert not git('status','--porcelain'),'Dirty source checkout'
     assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
     head=git('rev-parse','HEAD').decode().strip()
-    proof=validate16(tree(head),lambda p:git('show',head+':'+p))
+    proof=validator(tree(head),lambda p:git('show',head+':'+p))
     return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
 
 # Current live entrypoint; validate/check15 remain available for explicit actual
 # immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
-check=check16
-validate=validate16
+def check16():
+    return check_postimage(validate16)
+
+
+OWNER18 = PREFIX + 'closure_scope18.py'
+OWNER18_COMMIT = 'daeeb1b93285256ecfd2660d1ff1f674a0b1b0bc'
+OWNER18_ENTRY = '100644 blob 968b3286663ad94653eb4623b8546911a10c18ae'
+OWNER18_SHA256 = 'b4f5ef6a0e44743773e2f42d8b34d903d7de6b450e4f854be044eb5385aa02c0'
+
+
+def validate18(now, read):
+    owner = load_pinned_owner(OWNER18, OWNER18_COMMIT, OWNER18_ENTRY, OWNER18_SHA256, read)
+    inherited = bind_inherited_reader(validate16, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER18_ENTRY, inherited)
+
+
+def check18():
+    return check_postimage(validate18)
+
+
+# Ownership19 is a literal successor of the actual Biology18 actor. Existing
+# check18/validate18 stay available to authenticate that historical actor.
+OWNER19 = PREFIX + 'closure_scope19.py'
+OWNER19_COMMIT = '6a82f2d910a1aeb0ce3e52cd723d7619496c73dc'
+OWNER19_ENTRY = '100644 blob 4fb8cd04ce5713ed7ec28c215d847b2b3246ba80'
+OWNER19_SHA256 = '7ad3096526c990ec8681c4f4bfac873a979f806035b83fdb0e648a1169a6e30b'
+
+
+def validate19(now, read):
+    owner = load_pinned_owner(OWNER19, OWNER19_COMMIT, OWNER19_ENTRY, OWNER19_SHA256, read)
+    inherited = bind_inherited_reader(validate18, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER19_ENTRY, inherited)
+
+
+def check19():
+    return check_postimage(validate19)
+
+
+# Preserve the actual ownership19 validator for its historical tree.
+OWNER20 = PREFIX + 'closure_scope20.py'
+OWNER20_COMMIT = 'c098134b78e27cbf0a4da6be7601a942a47c2053'
+OWNER20_ENTRY = '100644 blob 4b577d3d3dbf562e2c7f909611392eca04f75aec'
+OWNER20_SHA256 = '3d2b829736e9bc6d560a8dcfe64b039eb674274143284106d0c0c5c30420a39e'
+
+
+def validate20(now, read):
+    owner = load_pinned_owner(OWNER20, OWNER20_COMMIT, OWNER20_ENTRY, OWNER20_SHA256, read)
+    inherited = bind_inherited_reader(validate19, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER20_ENTRY, inherited)
+
+
+def check20():
+    return check_postimage(validate20)
+
+
+# MOD21-23 source-identity successor; historical acceptance stays independent.
+OWNER23 = PREFIX + 'closure_scope23.py'
+OWNER23_COMMIT = '58bc2294ed18455552fb97245ff0cdaa58a54293'
+OWNER23_ENTRY = '100644 blob d06c460914d6969aad33ea5a4e299904998c3cb2'
+OWNER23_SHA256 = '1780ecbfe0f67de09bd639f306d55814a81808897ded485f4f4656f90fda10a2'
+
+def validate23(now, read):
+    owner = load_pinned_owner(OWNER23, OWNER23_COMMIT, OWNER23_ENTRY, OWNER23_SHA256, read)
+    inherited = bind_inherited_reader(validate20, now, read)
+    return owner.validate(now, read, tree, entry, git, OWNER23_ENTRY, inherited)
+
+def check23():
+    return check_postimage(validate23)
+
+MOD24_BASE = 'bba87aad94c5c2c389d43cfa91cb274a8da9ef65'
+# Ancestor with the two byte-identical feedback files imported from 83e02770.
+MOD24_POSTIMAGE = 'ad46d284ed64af14ed031289bad05cbfbdc0cc2b'
+MOD24_RUNNER = 'tests/modularity/run_modular_tests.py'
+MOD24_TEST = 'tests/modularity/test_macropore_feedback_selection.py'
+
+
+def validate24(now, read):
+    baseline = tree(MOD24_BASE)
+    postimage = tree(MOD24_POSTIMAGE)
+    assert MOD24_TEST not in baseline
+    for path in (MOD24_RUNNER, MOD24_TEST):
+        assert now.get(path) == postimage[path] == entry(read(path)), ('Unreviewed MOD24 input', path)
+
+    inherited_tree = dict(now)
+    inherited_tree[MOD24_RUNNER] = baseline[MOD24_RUNNER]
+    del inherited_tree[MOD24_TEST]
+
+    def inherited_read(path):
+        if path == MOD24_RUNNER:
+            return git('show', MOD24_BASE + ':' + path)
+        return read(path)
+
+    return {**validate23(inherited_tree, inherited_read),
+            'mod24_exact_local_feedback_postimage': MOD24_POSTIMAGE,
+            'mod24_local_feedback_paths': [MOD24_RUNNER, MOD24_TEST]}
+
+
+PERF25_BASE = '170eb9d7cd87f088bfb56ee513c7043b9f5e2f1b'
+MOD25_CONTROL_POSTIMAGES = {
+    'tests/performance/perf01_canonical_bridge15.py':
+        '100644 blob f08eb6929d42bdc36e7125e5cca95f46822b216b',
+    'tests/performance/PERF01_MOD25_EVIDENCE.zip':
+        '100644 blob 27815ed0cb8604de8eeb0ddca8d593ec6e3b4678',
+    '.github/workflows/architecture-generic-closure15.yml':
+        '100644 blob 2cc712a894a45cf72265d3e3accbcb7240f8584d',
+}
+
+
+def validate25(now, read):
+    historical = tree(PERF25_BASE)
+    inherited_tree = dict(now)
+    for path, postimage in MOD25_CONTROL_POSTIMAGES.items():
+        assert now.get(path) == postimage == entry(read(path)), ('Unreviewed MOD25 control', path)
+        if path in historical:
+            inherited_tree[path] = historical[path]
+        else:
+            del inherited_tree[path]
+    inherited = bind_inherited_reader(validate24, now, read)
+    return inherited(inherited_tree, lambda path: git('show', PERF25_BASE + ':' + path))
+
+
+def check25():
+    return check_postimage(validate25)
+
+
+# Fixture-only successor: MOD23 deliberately rejects active macropore
+# configuration without an injected executor. Qualify the explicit-provider
+# fixture postimage without changing any production/backend source authority.
+FIXTURE26_BASE = '38eb1e85c60118e0a89acffa879831ac98ed8961'
+FIXTURE26_PATH = PREFIX + 'macro_switch_supported.f90'
+FIXTURE26_BEFORE = '100644 blob 2a3c1ec22d1050470774a35d189ef1383c73a387'
+FIXTURE26_AFTER = '100644 blob a655342ce73edf0fb50f6927ea8ca222ade3681f'
+
+
+def fixture26_postimage_bound(now, read):
+    assert now.get(FIXTURE26_PATH) == FIXTURE26_AFTER, 'Unreviewed explicit-provider fixture postimage'
+    assert entry(read(FIXTURE26_PATH)) == FIXTURE26_AFTER, 'Fixture reader/tree mismatch'
+
+
+def validate26(now, read):
+    historical = tree(FIXTURE26_BASE)
+    assert historical[FIXTURE26_PATH] == FIXTURE26_BEFORE
+    fixture26_postimage_bound(now, read)
+
+    def refused(altered, altered_read):
+        try:
+            fixture26_postimage_bound(altered, altered_read)
+        except AssertionError:
+            return True
+        raise AssertionError('Fixture26 negative control accepted')
+
+    missing = dict(now)
+    del missing[FIXTURE26_PATH]
+    controls = {
+        'missing_fixture_refused': refused(missing, read),
+        'old_fixture_refused': refused({**now, FIXTURE26_PATH: FIXTURE26_BEFORE}, read),
+        'reader_drift_refused': refused(now, lambda p: read(p) + b'\n! unreviewed mutation'),
+    }
+    inherited_tree = dict(now)
+    inherited_tree[FIXTURE26_PATH] = historical[FIXTURE26_PATH]
+
+    def inherited_read(path):
+        if path == FIXTURE26_PATH:
+            return git('show', FIXTURE26_BASE + ':' + path)
+        return read(path)
+
+    # Authenticate every prior path using the existing MOD25 authority. Only the
+    # already individually authenticated fixture is projected to its old blob.
+    proof = validate25(inherited_tree, inherited_read)
+    return {**proof, 'fixture26_base': FIXTURE26_BASE,
+            'fixture26_before': FIXTURE26_BEFORE, 'fixture26_after': FIXTURE26_AFTER,
+            'fixture26_negative_controls': controls,
+            'fixture26_production_changes': [],
+            'fixture26_native_qualification_granted_by_source_guard': False}
+
+
+def check26():
+    return check_postimage(validate26)
+
+
+check = check26
+validate = validate26
 
 def publication_dependencies_preserved():
     check()

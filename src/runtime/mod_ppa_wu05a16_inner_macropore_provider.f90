@@ -1,5 +1,5 @@
 module mod_ppa_wu05a16_inner_macropore_provider
-  use, intrinsic :: iso_fortran_env, only: real64
+  use, intrinsic :: iso_fortran_env, only: int64, real64
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   use mod_soil_water_solver_contract, only: macropore_storage_coupling_provider_t, soil_water_physical_state_t
   use mod_macropore_continuation_state, only: macropore_continuation_state_t, copy_macropore_continuation_state
@@ -20,7 +20,21 @@ module mod_ppa_wu05a16_inner_macropore_provider
   implicit none
   private
 
+  type, public :: inner_macropore_rate_workspace_t
+    private
+    logical :: ready=.false., has_surface_area=.false.
+    integer(int64) :: configuration_generation=0_int64
+    integer(int64), allocatable :: head(:), theta(:)
+    integer(int64) :: pond(3)
+    real(real64) :: surface_area=-1.0_real64
+    type(macropore_rate_bundle_request_t) :: request
+    type(macropore_rate_bundle_result_t) :: rates
+  end type inner_macropore_rate_workspace_t
+
   type, extends(macropore_storage_coupling_provider_t), public :: ppa_wu05a16_inner_macropore_provider_t
+    private
+    type(inner_macropore_rate_workspace_t), pointer :: rate_workspace=>null()
+    integer(int64) :: workspace_generation=0_int64
     logical :: configured=.false.
     logical :: perched_jacobian_enabled=.false.
     type(macropore_continuation_state_t) :: accepted_macro
@@ -127,7 +141,7 @@ contains
                                                  accepted_ponding_depth,accepted_groundwater_level,ok, &
                                                  covering_minimum_polygon_diameter_cm,covering_ksat_cm_per_day, &
                                                  geometry_config,shrinkage,accepted_matrix_theta,matrix_area_fraction,top_input, &
-                                                 bottom_boundary_mode,perched_jacobian_enabled)
+                                                 bottom_boundary_mode,perched_jacobian_enabled,rate_workspace)
     class(ppa_wu05a16_inner_macropore_provider_t),intent(inout)::self
     type(macropore_continuation_state_t),intent(in)::accepted_macro
     type(macropore_geometry_result_t),intent(in)::geometry
@@ -141,8 +155,11 @@ contains
     type(fmr_macropore_top_input_forcing_t),intent(in),optional::top_input
     integer,intent(in),optional::bottom_boundary_mode
     logical,intent(in),optional::perched_jacobian_enabled
+    type(inner_macropore_rate_workspace_t),intent(inout),target,optional::rate_workspace
 
     self%configured=.false.
+    nullify(self%rate_workspace)
+    self%workspace_generation=0_int64
     self%perched_jacobian_enabled=.false.
     if(present(perched_jacobian_enabled))self%perched_jacobian_enabled=perched_jacobian_enabled
     ok=.false.
@@ -197,6 +214,18 @@ contains
     if(maxval(abs(self%accepted_view%normalized_water_cm-self%accepted_macro%water_domain_cp))>1.0e-10_real64)return
 
     self%configured=.true.
+    if(present(rate_workspace))then
+      ! Caller owns scratch lifetime. A generation distinguishes the configured
+      ! provider even if the caller accidentally reuses that target for another
+      ! provider. The earlier provider then takes the fresh-rate path.
+      ! Exhaustion cannot wrap and resurrect an earlier owner's cached state.
+      if(rate_workspace%configuration_generation<huge(0_int64))then
+        rate_workspace%configuration_generation=rate_workspace%configuration_generation+1_int64
+        rate_workspace%ready=.false.
+        self%rate_workspace=>rate_workspace
+        self%workspace_generation=rate_workspace%configuration_generation
+      end if
+    end if
     ok=.true.
   end subroutine configure_inner_macropore_provider
 
@@ -207,10 +236,10 @@ contains
     logical,intent(out)::active
     real(real64),intent(out),optional::surface_area_fraction
 
-    type(macropore_rate_bundle_request_t)::request
-    type(macropore_rate_bundle_result_t)::rates
-    type(matrix_saturated_zone_view_t)::matrix_view
-    type(soil_water_physical_state_t)::matrix
+    type(macropore_rate_bundle_request_t),target::local_request
+    type(macropore_rate_bundle_result_t),target::local_rates
+    type(macropore_rate_bundle_request_t),pointer::request
+    type(macropore_rate_bundle_result_t),pointer::rates
     type(covering_layer_input_request_t)::covering
     real(real64),allocatable::covered_cm(:)
     integer::cover_node
@@ -221,7 +250,7 @@ contains
     if(.not.self%configured)return
     if(size(exchange_flux)/=self%accepted_macro%num_nodes)return
     exchange_flux=0.0_real64
-    call evaluate_current_rates(self,pressure_head,water_content,request,rates,matrix_view,matrix,ok, &
+    call current_rate_views(self,pressure_head,water_content,local_request,local_rates,request,rates,ok, &
          surface_area_fraction)
     if(.not.ok)return
     if(allocated(rates%qexc_to_matrix_rate))then
@@ -281,12 +310,12 @@ contains
     real(real64),allocatable,intent(out),optional::left(:,:),right(:,:),diagonal_restore(:)
     integer::id,nrank,column
 
-    type(macropore_rate_bundle_request_t)::request
-    type(macropore_rate_bundle_result_t)::rates
+    type(macropore_rate_bundle_request_t),target::local_request
+    type(macropore_rate_bundle_result_t),target::local_rates
+    type(macropore_rate_bundle_request_t),pointer::request
+    type(macropore_rate_bundle_result_t),pointer::rates
     type(macropore_exchange_derivative_result_t)::derivative
     type(macropore_geometry_result_t)::geometry_plus,geometry_minus
-    type(matrix_saturated_zone_view_t)::matrix_view
-    type(soil_water_physical_state_t)::matrix
     real(real64),allocatable::exchange(:),covered_cm(:)
     real(real64),allocatable::theta_plus(:),theta_minus(:),return_plus(:,:),return_minus(:,:)
     type(covering_layer_input_request_t)::covering
@@ -305,7 +334,7 @@ contains
     if(.not.self%configured)return
     if(size(capacity)/=self%accepted_macro%num_nodes)return
 
-    call evaluate_current_rates(self,pressure_head,water_content,request,rates,matrix_view,matrix,ok)
+    call current_rate_views(self,pressure_head,water_content,local_request,local_rates,request,rates,ok)
     if(.not.ok)return
     if(.not.allocated(rates%qexc_to_matrix_rate))then
       ! A pure top receipt has no matrix exchange and therefore no exchange
@@ -408,14 +437,71 @@ contains
     call derive_dynamic_surface_area(self%geometry_config,self%shrinkage%surface_crack_area_node,geometry_current,ok)
   end subroutine evaluate_inner_trial_geometry
 
-  subroutine evaluate_current_rates(self,pressure_head,water_content,request,rates,matrix_view,matrix,ok, &
+  logical function owns_rate_workspace(self) result(owned)
+    class(ppa_wu05a16_inner_macropore_provider_t),intent(in)::self
+    owned=.false.
+    if(.not.associated(self%rate_workspace))return
+    owned=self%workspace_generation==self%rate_workspace%configuration_generation
+  end function owns_rate_workspace
+
+  subroutine current_rate_views(self,pressure_head,water_content,local_request,local_rates,request,rates,ok,surface_area_fraction)
+    class(ppa_wu05a16_inner_macropore_provider_t),intent(in)::self
+    real(real64),intent(in)::pressure_head(:),water_content(:)
+    type(macropore_rate_bundle_request_t),target,intent(out)::local_request
+    type(macropore_rate_bundle_result_t),target,intent(out)::local_rates
+    type(macropore_rate_bundle_request_t),pointer,intent(out)::request
+    type(macropore_rate_bundle_result_t),pointer,intent(out)::rates
+    logical,intent(out)::ok
+    real(real64),intent(out),optional::surface_area_fraction
+    integer(int64)::head(size(pressure_head)),theta(size(water_content)),pond(3)
+
+    if(.not.owns_rate_workspace(self))then
+      request=>local_request
+      rates=>local_rates
+      call evaluate_current_rates(self,pressure_head,water_content,request,rates,ok,surface_area_fraction)
+      return
+    end if
+    associate(workspace=>self%rate_workspace)
+      request=>workspace%request
+      rates=>workspace%rates
+      ! Both the residual and Jacobian may ask for the very same iterate.
+      ! Key the scratch result by the complete bit patterns, including signed
+      ! zero and every residual-synchronous pond input.
+      head=transfer(pressure_head,0_int64,size(pressure_head))
+      theta=transfer(water_content,0_int64,size(water_content))
+      pond=transfer([self%candidate_ponding_depth,self%candidate_pond_head_derivative, &
+                     self%candidate_pond_lateral_cm],0_int64,3)
+      if(workspace%ready)then
+        if(size(head)==size(workspace%head).and.size(theta)==size(workspace%theta))then
+          if(all(head==workspace%head).and.all(theta==workspace%theta).and.all(pond==workspace%pond))then
+            if(workspace%has_surface_area.or..not.present(surface_area_fraction))then
+              if(present(surface_area_fraction))surface_area_fraction=workspace%surface_area
+              ok=.true.
+              return
+            end if
+          end if
+        end if
+      end if
+      workspace%ready=.false.
+      call evaluate_current_rates(self,pressure_head,water_content,request,rates,ok,surface_area_fraction)
+      if(.not.ok.or..not.rates%valid)return
+      workspace%head=head
+      workspace%theta=theta
+      workspace%pond=pond
+      workspace%has_surface_area=present(surface_area_fraction)
+      if(present(surface_area_fraction))workspace%surface_area=surface_area_fraction
+      workspace%ready=.true.
+    end associate
+  end subroutine current_rate_views
+
+  subroutine evaluate_current_rates(self,pressure_head,water_content,request,rates,ok, &
                                     surface_area_fraction)
     class(ppa_wu05a16_inner_macropore_provider_t),intent(in)::self
     real(real64),intent(in)::pressure_head(:),water_content(:)
     type(macropore_rate_bundle_request_t),intent(out)::request
     type(macropore_rate_bundle_result_t),intent(out)::rates
-    type(matrix_saturated_zone_view_t),intent(out)::matrix_view
-    type(soil_water_physical_state_t),intent(out)::matrix
+    type(matrix_saturated_zone_view_t)::matrix_view
+    type(soil_water_physical_state_t)::matrix
     type(macropore_geometry_result_t)::geometry_current
     type(macropore_standard_storage_view_t)::view_current
     real(real64),allocatable::geometry_return(:,:),top_vertical(:),top_lateral(:)

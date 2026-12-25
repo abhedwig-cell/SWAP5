@@ -49,7 +49,18 @@ jobs:
           gfortran --version
           python -B integration/architecture-modularity01/test_scope.py
           python -B integration/architecture-modularity01/test_closure_scope15.py
-          python -B integration/architecture-modularity01/test_literal_scope15.py
+          python -B - <<'PY'
+          import sys
+          import unittest
+
+          sys.path.insert(0, 'integration/architecture-modularity01')
+          from test_literal_scope16 import load_tests
+
+          loader = unittest.TestLoader()
+          original = load_tests(loader, unittest.TestSuite(), None)
+          if not unittest.TextTestRunner().run(original).wasSuccessful():
+              raise SystemExit(1)
+          PY
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/closure15-source.json"
       - name: Genuine pool baseline and changed output, real concurrent physics
         run: python -B integration/architecture-modularity01/worker15_run.py --opt ${{ matrix.opt }} --output "$RUNNER_TEMP/worker15"

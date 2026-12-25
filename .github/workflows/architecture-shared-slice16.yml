@@ -52,7 +52,11 @@ jobs:
           python -B -c "import os;from pathlib import Path;from user_prepare import prepare;prepare(Path(os.environ['RUNNER_TEMP'])/'provider')"
       - name: Literal source preservation
         run: |
-          python -B integration/architecture-modularity01/test_literal_scope16.py
+          if [[ -f integration/architecture-modularity01/closure_scope18.py ]]; then
+            python -B integration/architecture-modularity01/test_scope.py
+          else
+            python -B integration/architecture-modularity01/test_literal_scope16.py
+          fi
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/source16.json"
       - name: Actual retained-seed and fresh public qualification
         run: python -B integration/architecture-modularity01/shared_slice16_platform.py --provider "$RUNNER_TEMP/provider" --opt ${{ matrix.opt }} --work "$RUNNER_TEMP/shared-slice16"

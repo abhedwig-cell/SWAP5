@@ -59,7 +59,8 @@ module mod_fmr_production_application_bootstrap
        fmr_new_b110_boesten_evaporation_committed_state,fmr_new_b110_boesten_macropore_committed_state,prepare_fmr_b110_default_mvg, &
        fmr_c_drain_salt_matches_trial, fmr_soil_salt_boundary_matches_trial, fmr_mobile_dispersion_matches_hydraulic_owner
   use mod_fmr_base_salt_temporal_policy, only: fmr_base_salt_temporal_policy_t
-  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t
   use mod_macropore_standard_codec,only:encode_macropore_standard_words
   use mod_fmr_standard_macro_initial_owner,only:standard_macro_initial_owner_matches
   use mod_restricted_surface_evaporation, only: black_evaporation_state_t, boesten_evaporation_state_t
@@ -2394,7 +2395,8 @@ contains
     type(fmr_b110_physical_parameters_t),pointer::selected_parameters(:)
     real(real64)::transaction_depth,duration
     type(fmr_serialized_reference_backend_t),pointer::retained_backend
-    integer :: dispatch_status, i
+    type(macropore_single_column_runtime_t),allocatable::macro_executor
+    integer :: dispatch_status, i, executor_allocation_status
 
     if (allocated(results)) deallocate(results)
     status = FMR_APP_BOOT_NOT_READY
@@ -2461,7 +2463,14 @@ contains
     end do
 
     nullify(retained_backend)
-    if(self%macropore_policy%enabled)retained_backend=>self%backend
+    if(self%macropore_policy%enabled)then
+      retained_backend=>self%backend
+      allocate(macro_executor,stat=executor_allocation_status)
+      if(executor_allocation_status/=0)then
+        status=FMR_APP_BOOT_RUNTIME_FAILED
+        return
+      endif
+    endif
     selected_parameters=>self%parameters;interval_numerical=self%numerical
     if(self%allocate_macro_interval_mass)then
       status=FMR_APP_BOOT_INVALID_CONFIG
@@ -2491,7 +2500,7 @@ contains
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
            base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
-           retained_backend=retained_backend)
+           retained_backend=retained_backend,macro_executor=macro_executor)
     else
       call fmr_run_serialized_physical_multiswap(self%columns, self%templates, selected_parameters, effective_forcing, &
            self%committed, interval_numerical, self%top_boundary, t0, t1, size(self%columns), results, diagnostics, &
@@ -2499,7 +2508,7 @@ contains
            materialize_summary_diagnostics=.false., materialize_diagnostic_metadata=.false., &
            materialize_column_diagnostics=.false., trusted_prepared_parameters=.true., &
            base_salt_temporal_policy=self%base_salt_temporal_policy,macropore_policy=self%macropore_policy, &
-           retained_backend=retained_backend)
+           retained_backend=retained_backend,macro_executor=macro_executor)
     end if
 
     status = FMR_APP_BOOT_RUNTIME_FAILED

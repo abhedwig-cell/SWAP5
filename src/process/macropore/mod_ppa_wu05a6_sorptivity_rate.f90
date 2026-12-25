@@ -46,7 +46,7 @@ module mod_ppa_wu05a6_sorptivity_rate
     logical, allocatable :: end_event(:,:)
   end type sorptivity_rate_result_t
 
-  public :: evaluate_sorptivity_rate,evaluate_sorptivity_theta_tangent
+  public :: evaluate_sorptivity_rate,evaluate_sorptivity_theta_tangent,evaluate_sorptivity_rate_and_tangent
 
 contains
 
@@ -168,10 +168,34 @@ contains
     type(sorptivity_rate_result_t),intent(in)::rates
     real(real64),allocatable,intent(out)::dq_dtheta(:,:)
     logical,intent(out)::ok
-    integer::id,ic
-    real(real64)::denominator,cap_amount
     ok=.false.
     if(.not.request%valid().or..not.rates%valid)return
+    call sorptivity_tangent_from_rates(request,rates,dq_dtheta,ok)
+  end subroutine evaluate_sorptivity_theta_tangent
+
+  subroutine evaluate_sorptivity_rate_and_tangent(request,rates,dq_dtheta,ok)
+    type(sorptivity_rate_request_t),intent(in)::request
+    type(sorptivity_rate_result_t),intent(out)::rates
+    real(real64),allocatable,intent(out)::dq_dtheta(:,:)
+    logical,intent(out)::ok
+
+    ! A valid result was just calculated from this exact request, including
+    ! its validation. Standalone tangent callers still validate their input.
+    ok=.false.
+    call evaluate_sorptivity_rate(request,rates)
+    if(.not.rates%valid)return
+    call sorptivity_tangent_from_rates(request,rates,dq_dtheta,ok)
+  end subroutine evaluate_sorptivity_rate_and_tangent
+
+  subroutine sorptivity_tangent_from_rates(request,rates,dq_dtheta,ok)
+    type(sorptivity_rate_request_t),intent(in)::request
+    type(sorptivity_rate_result_t),intent(in)::rates
+    real(real64),allocatable,intent(out)::dq_dtheta(:,:)
+    logical,intent(out)::ok
+    integer::id,ic
+    real(real64)::denominator,cap_amount
+
+    ok=.false.
     if(.not.allocated(rates%amount_cm).or..not.allocated(rates%seed_theta_ref))return
     if(any(shape(rates%amount_cm)/=[request%num_domains,request%num_nodes]))return
     if(any(shape(rates%seed_theta_ref)/=shape(rates%amount_cm)))return
@@ -186,6 +210,6 @@ contains
       enddo
     enddo
     ok=all(ieee_is_finite(dq_dtheta))
-  end subroutine
+  end subroutine sorptivity_tangent_from_rates
 
 end module mod_ppa_wu05a6_sorptivity_rate

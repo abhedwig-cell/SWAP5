@@ -1,0 +1,68 @@
+name: ARCH-MOD14 canonical composition focused biology
+on:
+  push:
+    branches: [codex/migration18-biology14-canonical]
+    paths:
+      - '.github/workflows/architecture-biology-focused14.yml'
+      - 'app/hybrid_water/macro_biology14.py'
+      - 'src/runtime/mod_macropore_single_column_runtime.f90'
+      - 'src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90'
+      - 'src/process/macropore/mod_macropore_hydraulic_wall_rates.f90'
+      - 'src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90'
+      - 'src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+        mode: [wofost, tsum]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      BIOLOGY_OPT: ${{ matrix.opt }}
+      BIOLOGY_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/
+            /integration/architecture-modularity01/*.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Materialize the existing authority and build the actual candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! command -v gfortran; then
+            sudo apt-get update
+            sudo apt-get install -y gfortran
+          fi
+          root="$RUNNER_TEMP/biology14-focused"
+          mkdir "$root"
+          gfortran --version | tee "$root/compiler.txt"
+          python -B integration/architecture-modularity01/prepare_biology_case14.py --output "$root/input"
+          python -B tools/solute/run_water.py --macro-v5-crop-project --full-seasons --macro-biology "$BIOLOGY_MODE" --build-only --input "$root/input/water/$BIOLOGY_MODE.json" --output "$root/bundle" --kernel-opt "$BIOLOGY_OPT"
+      - name: Execute both model days, native rollback, independent retry and cold restart
+        run: |
+          root="$RUNNER_TEMP/biology14-focused"
+          python -B integration/architecture-modularity01/focus_biology14.py --bundle "$root/bundle" --output "$root/focus"
+          python -B integration/architecture-modularity01/preflight_biology14.py --bundle "$root/bundle" --origin "$root/focus/two-days/accepted-day-1.zip" --output "$root/preflight"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: biology14-focused-${{ matrix.mode }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/biology14-focused
+          retention-days: 30
