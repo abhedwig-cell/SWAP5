@@ -642,7 +642,112 @@
       "science_started": false,
       "failed_scientific_step": false,
       "cause": "not proven",
-      "retry_constraint": "No shallow checkout without checking actual delegated baseline and archive dependencies. First dispatch SWRD3 contains explicit historical git merge-base/show/worktree and delegated successors; exact terminal preflight still unknown."
+      "retry_constraint": "No shallow checkout without checking actual delegated baseline and archive dependencies. First dispatch SWRD3 contains explicit historical git merge-base/show/worktree and delegated successors; exact terminal preflight still unknown.",
+      "active_terminal_static": {
+        "status": "SOURCE_LEVEL_LITERAL_SCOPE_MISMATCH_PREDICTED_NOT_EXECUTED",
+        "verifier": "integration/audits/verify_dataqual12_current.py",
+        "verifier_blob": "2c4066c4c44baa02360fbfaf6bb5662bb2f59b87",
+        "status_file": "integration/dataqual12/STATUS.json",
+        "status_blob": "dc6d03b9448d2c2e715d9c8337c64b5d5a3f6a5d",
+        "baseline": "3bcf96ccf64008bc7ba09c0ab8e82ea8f77d21e5",
+        "expected_delta_count": 13,
+        "scope": [
+          "src",
+          "app",
+          "tools",
+          "tests",
+          "reference",
+          "integration/audits",
+          ".github"
+        ],
+        "discriminating_inputs": [
+          {
+            "ref": "3bcf96ccf64008bc7ba09c0ab8e82ea8f77d21e5",
+            "tree": "b0c46a20f5d2103bfcdee1fc5ddb93628e015e8b",
+            "src": "5ba16ff83f3abb8eba98fb9fb0360ff67627d08d",
+            "runtime": "4ae4a68f73b7f72403841018638e5a87cf728e4e",
+            "paths": [
+              {
+                "path": "mod_macropore_runtime_policy.f90",
+                "sha": null
+              },
+              {
+                "path": "mod_macropore_execution_contract.f90",
+                "sha": null
+              },
+              {
+                "path": "mod_fmr_production_application_bootstrap.f90",
+                "sha": "e4f8200a54dc1cecba44cf5e2a65bd64a4a0e287"
+              },
+              {
+                "path": "mod_fmr_serialized_reference_backend.f90",
+                "sha": "6b7553f1d5e00ad0fd066cbab75a3549a5e6a8a5"
+              }
+            ]
+          },
+          {
+            "ref": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+            "tree": "b63f6928d78b9df6a4939fab7758e600b0ea8117",
+            "src": "d7a2d37fafafc01b64212c77047ef9e9a1f80437",
+            "runtime": "32eba9b157e4877777c228791fb3ffaf642c2a9a",
+            "paths": [
+              {
+                "path": "mod_macropore_runtime_policy.f90",
+                "sha": null
+              },
+              {
+                "path": "mod_macropore_execution_contract.f90",
+                "sha": null
+              },
+              {
+                "path": "mod_fmr_production_application_bootstrap.f90",
+                "sha": "074b170b3615c6f11e1b3b92985f99ecad7ea69d"
+              },
+              {
+                "path": "mod_fmr_serialized_reference_backend.f90",
+                "sha": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761"
+              }
+            ]
+          },
+          {
+            "ref": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+            "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+            "src": "3ed99f9d30e22554276cb601fa66c3581a78269e",
+            "runtime": "46c0846b0ed85fea9a39cd26bf385d82ee3b5c32",
+            "paths": [
+              {
+                "path": "mod_macropore_runtime_policy.f90",
+                "sha": "5c29ec1e36535d2bc74effa5b064042e2b1569a1"
+              },
+              {
+                "path": "mod_macropore_execution_contract.f90",
+                "sha": "9ede2b8e1a082e5793794766a89f1b6577dc2662"
+              },
+              {
+                "path": "mod_fmr_production_application_bootstrap.f90",
+                "sha": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e"
+              },
+              {
+                "path": "mod_fmr_serialized_reference_backend.f90",
+                "sha": "d8507bfafeeb0af894b2649d19159cb6f51b79ea"
+              }
+            ]
+          }
+        ],
+        "discriminators_absent_from_expected_delta": [
+          "src/runtime/mod_macropore_runtime_policy.f90",
+          "src/runtime/mod_macropore_execution_contract.f90",
+          "src/runtime/mod_fmr_production_application_bootstrap.f90"
+        ],
+        "note": "Actual baseline/canonical/candidate tree objects prove at least one unregistered change on canonical as well as added contracts on candidate. Original preflight actual terminal result pending; this is a source-authority mismatch prediction, not a numerical test."
+      },
+      "recovery": {
+        "workflow": 51852411353,
+        "job_id": 160308116701,
+        "wrapper": "d4314d2373ecaecdcde4ecee11b2eec60f0dd98f",
+        "status": "RUNNING_CHECKOUT",
+        "strategy": "Exact pinned sparse candidate checkout, all source/selector domains and registered statuses present, exact baseline snapshot for actual terminal git diff. Original owner preflight mandatory; original native only on actual preflight success."
+      }
     },
     "fci": {
       "status": "BLOCKED_OWNER_SELECTION",

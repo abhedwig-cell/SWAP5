@@ -1,0 +1,591 @@
+{
+  "schema": "swap5.file_weather_active_owner_trace.v1",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "candidate_tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "scope": "Static source dispatch and exact repository tree evidence, not executed admission. Last tracked selector chain from native detailed rain onward.",
+  "dispatch_tail": [
+    {
+      "path": "integration/audits/verify_native_detailed_rain.py",
+      "sha": "17f9dd791220fc37fa12e6fe7c9cc7d02451d1e0",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/nondepleting_top/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_nondepleting.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_nut_nondepleting.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_nondepleting.py",
+      "sha": "0848d7b8376acffd716c91f1418484a017120eff",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/boesten/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_boesten.py'))['verify']()",
+        " source();prior=predecessor()['verify']();historical_nut();current=validate(capsule())",
+        " return {**prior,**current,'predecessor_controls':17,'predecessor_scope':'Original detailed-rain assertions unchanged; current changed NUT providers freshly qualified and default HIST output byte-exact'}"
+      ],
+      "next": "integration/audits/verify_native_boesten.py"
+    },
+    {
+      "path": "integration/audits/verify_native_boesten.py",
+      "sha": "b503dae85e974ce70aff4247877be9cf0dd454d9",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/demand_candidate/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_demand_candidate.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_nut_demand_candidate.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_demand_candidate.py",
+      "sha": "f1645601e54cf5c32b8faf449c3218c88f04fa82",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/zero_pool_rates/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_zero_pools.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':6,'current_NUT_process_restarts':12,'predecessor_controls':36,'predecessor_scope':'Exact Boesten assertions, one explicitly historical NUT input; fresh current HIST/crop proof separately validated'}"
+      ],
+      "next": "integration/audits/verify_nut_zero_pools.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_zero_pools.py",
+      "sha": "a8bf70047a4e25d8e140087aee202181ba0d0c6c",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_drainage.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':10,'current_NUT_process_restarts':20,'predecessor_controls':52,'predecessor_scope':'All52 unchanged demand/Boesten controls; three explicitly archived NUT source identities; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_native_drainage.py"
+    },
+    {
+      "path": "integration/audits/verify_native_drainage.py",
+      "sha": "e399eef842f2d45373e2948300cf0b551bd30b4f",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/single_zero_pool/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_single_zero_pool.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_nut_single_zero_pool.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_single_zero_pool.py",
+      "sha": "84e856f9c484f5a3d78fd438496fb90a385e9017",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/organic_resonance/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_resonant_pool.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':14,'current_NUT_process_restarts':28,'predecessor_controls':111,'predecessor_scope':'All36 drainage and75 zero-pool predecessor controls; three explicitly archived NUT source identities; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_nut_resonant_pool.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_resonant_pool.py",
+      "sha": "8ec44c11e04c73ed68678a62c91ef00fd3edcf08",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/singular_assimilation/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_singular_pool.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':18,'current_NUT_process_restarts':36,'predecessor_controls':134,'predecessor_scope':'All134 unchanged predecessor controls; two explicitly archived NUT source identities; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_nut_singular_pool.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_singular_pool.py",
+      "sha": "ff5fd657dc0484424c3cb4bee6e56755d376583c",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/empty_equilibrium/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_empty_pool.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':22,'current_NUT_process_restarts':44,'predecessor_controls':156,'predecessor_scope':'All156 unchanged predecessor controls; two explicitly archived NUT providers and one exact fixture input projection; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_nut_empty_pool.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_empty_pool.py",
+      "sha": "c34ff4fb90c2d511ae9b9ce7c9b257848e4be572",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/crop_only_depletion/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_crop_depletion.py'))['verify']()",
+        " if 'live_composition' in json.loads((ROOT/'benchmarks/performance/PERF01_TYPED_WATER_FLUX_20261023_STATUS.json').read_text()):return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_perf01_live_composition.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':26,'current_NUT_process_restarts':52,'predecessor_controls':179,'predecessor_scope':'All179 unchanged predecessor controls; one explicitly archived daily exchange provider; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_nut_crop_depletion.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_crop_depletion.py",
+      "sha": "a26c00438a6c93cf9f9608179c57b37b1331ea53",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-nut01/crop_only_depletion/COMPOSITION.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_crop_depletion_composed.py'))['verify']()",
+        " source();prior=predecessor()['verify']();current=validate(capsule())",
+        " return {**prior,**current,'current_NUT_coupled_runs':30,'current_NUT_process_restarts':60,'predecessor_controls':198,'predecessor_scope':'All198 unchanged predecessor controls; one explicitly archived daily exchange provider; current direct/HIST/crop proof separate'}"
+      ],
+      "next": "integration/audits/verify_nut_crop_depletion_composed.py"
+    },
+    {
+      "path": "integration/audits/verify_nut_crop_depletion_composed.py",
+      "sha": "5200688368310de898daecee3121d8b2a24806e1",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/DAY470_CURRENT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_saturated_picard_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_saturated_picard_current.py"
+    },
+    {
+      "path": "integration/audits/verify_saturated_picard_current.py",
+      "sha": "e4608c93472386fec409797aa8eb688816943c7f",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/CAUCHY3_QUALIFICATION.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_cauchy_current.py'))['verify']()",
+        " if (ROOT/'integration/mc-nut01/competing_sinks/QUALIFIED_INPUTS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_nut_partition.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_cauchy_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_cauchy_current.py",
+      "sha": "ff2b5bd1f428dba10855aa41afcb49993cf80df6",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/ANDELST_COMPOSITION_QUALIFICATION.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_cauchy_macro_current.py'))['verify']()",
+        " source();r=validate(capsule());r['recovery']=validate_fresh(fresh_capsule());return r"
+      ],
+      "next": "integration/audits/verify_cauchy_macro_current.py"
+    },
+    {
+      "path": "integration/audits/verify_cauchy_macro_current.py",
+      "sha": "8dfc0781df02b08386ab502690ee0a9cd02dbbde",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/performance/PERF01_PICARD_CORNER_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_picard_corner_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_picard_corner_current.py"
+    },
+    {
+      "path": "integration/audits/verify_picard_corner_current.py",
+      "sha": "0ec517ab4b8e9fbbf71027d3935d5cee9fa7684a",
+      "dispatch": [
+        "def verify():",
+        "    if (ROOT/'integration/mc-sol01/drainage/MACRO_TRACE_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_macro_trace_current.py'))['verify']()",
+        "    source()",
+        "    return validate(capsule())",
+        ""
+      ],
+      "next": "integration/audits/verify_macro_trace_current.py"
+    },
+    {
+      "path": "integration/audits/verify_macro_trace_current.py",
+      "sha": "2bd4de611846b3a343250aeb244b7e7737714652",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/NATIVE_HEAT_BOOTSTRAP_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_heat_bootstrap_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_heat_bootstrap_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_heat_bootstrap_current.py",
+      "sha": "5f7dd8630391ca65b9dc3b98d124f21b761fba5e",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/HYDROSTATIC_BOOTSTRAP_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_hydrostatic_bootstrap_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_hydrostatic_bootstrap_current.py"
+    },
+    {
+      "path": "integration/audits/verify_hydrostatic_bootstrap_current.py",
+      "sha": "147e1e81efe015860f9bc761475a4079ab53276a",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/KSATEXM_INPUT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_ksatexm_input_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_ksatexm_input_current.py"
+    },
+    {
+      "path": "integration/audits/verify_ksatexm_input_current.py",
+      "sha": "2fcc2e436e87cb26b0c0db3b3af39378063e37e0",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/PROJECT_HYDRAULICS_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_project_hydraulics_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_project_hydraulics_current.py"
+    },
+    {
+      "path": "integration/audits/verify_project_hydraulics_current.py",
+      "sha": "c4c224df7d8f88d74f85b6254ccabd3da60a74a0",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/PROJECT_HEAT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_project_heat_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_project_heat_current.py"
+    },
+    {
+      "path": "integration/audits/verify_project_heat_current.py",
+      "sha": "ee76cc3be755ea76ee7e0527e7cde5f8cb87fc0f",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/COMPOSED_HEAT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_composed_heat_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_composed_heat_current.py"
+    },
+    {
+      "path": "integration/audits/verify_composed_heat_current.py",
+      "sha": "ed32634c1a10e092ed1c99a092777be99ad987a5",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/SATURATION_STORAGE_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_saturation_storage_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_saturation_storage_current.py"
+    },
+    {
+      "path": "integration/audits/verify_saturation_storage_current.py",
+      "sha": "4c63fdbf6fee065b7effc3d412814667275333a3",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/COVERED_MACRO_TRACE_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_covered_macro_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_covered_macro_current.py"
+    },
+    {
+      "path": "integration/audits/verify_covered_macro_current.py",
+      "sha": "8bf44b5335e9e65cb1bb7fa5494ddd6bac1daa42",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/MACRO_HEAT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_macro_heat_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_macro_heat_current.py"
+    },
+    {
+      "path": "integration/audits/verify_macro_heat_current.py",
+      "sha": "eb795bdd1849fbf2736ccb2c60aafa5ff0cc1194",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/NATIVE_RUTTER_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_rutter_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_rutter_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_rutter_current.py",
+      "sha": "363312100c58b1e3067d3b94bec0fb4efabfe26a",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/NATIVE_MACRO_BOOTSTRAP_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_macro_geometry_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_macro_geometry_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_macro_geometry_current.py",
+      "sha": "5e4e6fc23ce688519ef171ded7e946893623e4bf",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/NATIVE_MACRO_INITIAL_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_macro_initial_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_macro_initial_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_macro_initial_current.py",
+      "sha": "3974801b68c86067ef456b7b7b33b424d0f939b6",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/MACRO_ROOT_DRAIN_HEAT_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_macro_root_drain_heat_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_macro_root_drain_heat_current.py"
+    },
+    {
+      "path": "integration/audits/verify_macro_root_drain_heat_current.py",
+      "sha": "748541714e67c86e2adbecf80102c5204dd05da9",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/NATIVE_WATER_APPLICATION_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_native_macro_water_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_native_macro_water_current.py"
+    },
+    {
+      "path": "integration/audits/verify_native_macro_water_current.py",
+      "sha": "f3a4734bb5805ddb51b08fabb5bb2a2ad334241e",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/mc-sol01/drainage/ENTRY_RAMP_STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_entry_ramp_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_entry_ramp_current.py"
+    },
+    {
+      "path": "integration/audits/verify_entry_ramp_current.py",
+      "sha": "dfefb5b2b52812affeb073c418d6d3efcef959a3",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual01/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual01_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual01_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual01_current.py",
+      "sha": "a7fc3fbee18d4300125e0d90f947e2dca0ef6825",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual02/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual02_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual02_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual02_current.py",
+      "sha": "b0b18472c013e380d6ccf6710f5c2b3fa9b3fedd",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual03/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual03_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual03_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual03_current.py",
+      "sha": "09358264fb0b8da9fa3bec7037af65bc6222ef38",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual04/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual04_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual04_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual04_current.py",
+      "sha": "ae9d9bd4b5fd63aa7cc0240c1be11f5a8ff5657a",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual05/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual05_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual05_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual05_current.py",
+      "sha": "40a05a8c49b5015ce1f4ed7184b2e4eeeeca7838",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual06/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual06_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual06_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual06_current.py",
+      "sha": "e3dfbbca1a88886f77ef5864e003f2b4aec3299c",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual07/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual07_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual07_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual07_current.py",
+      "sha": "6e76f84a134cbf106f6cddedbe4a1dea46455b87",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual09/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual09_current.py'))['verify']()",
+        " source();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual09_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual09_current.py",
+      "sha": "9c35b3561fc93110855926706c0450d0c4266861",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual10/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual10_current.py'))['verify']()",
+        " source();inherited();return validate(capsule())"
+      ],
+      "next": "integration/audits/verify_dataqual10_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual10_current.py",
+      "sha": "988861543049854f809d5973f17b34ca5352c4b1",
+      "dispatch": [
+        "def verify():",
+        " if (ROOT/'integration/dataqual12/STATUS.json').is_file():return __import__('runpy').run_path(str(ROOT/'integration/audits/verify_dataqual12_current.py'))['verify']()",
+        " source();return validate(unpack('integration/dataqual10/CAPSULE.json'))"
+      ],
+      "next": "integration/audits/verify_dataqual12_current.py"
+    },
+    {
+      "path": "integration/audits/verify_dataqual12_current.py",
+      "sha": "2c4066c4c44baa02360fbfaf6bb5662bb2f59b87",
+      "terminal": true
+    }
+  ],
+  "selector_paths": [
+    "integration/mc-nut01/nondepleting_top/STATUS.json",
+    "integration/mc-sol01/boesten/STATUS.json",
+    "integration/mc-nut01/demand_candidate/STATUS.json",
+    "integration/mc-nut01/zero_pool_rates/STATUS.json",
+    "integration/mc-sol01/drainage/STATUS.json",
+    "integration/mc-nut01/single_zero_pool/STATUS.json",
+    "integration/mc-nut01/organic_resonance/STATUS.json",
+    "integration/mc-nut01/singular_assimilation/STATUS.json",
+    "integration/mc-nut01/empty_equilibrium/STATUS.json",
+    "integration/mc-nut01/crop_only_depletion/STATUS.json",
+    "benchmarks/performance/PERF01_TYPED_WATER_FLUX_20261023_STATUS.json",
+    "integration/mc-nut01/crop_only_depletion/COMPOSITION.json",
+    "integration/mc-sol01/drainage/DAY470_CURRENT_STATUS.json",
+    "integration/mc-sol01/drainage/CAUCHY3_QUALIFICATION.json",
+    "integration/mc-nut01/competing_sinks/QUALIFIED_INPUTS.json",
+    "integration/mc-sol01/drainage/ANDELST_COMPOSITION_QUALIFICATION.json",
+    "integration/performance/PERF01_PICARD_CORNER_STATUS.json",
+    "integration/mc-sol01/drainage/MACRO_TRACE_STATUS.json",
+    "integration/mc-sol01/drainage/NATIVE_HEAT_BOOTSTRAP_STATUS.json",
+    "integration/mc-sol01/drainage/HYDROSTATIC_BOOTSTRAP_STATUS.json",
+    "integration/mc-sol01/drainage/KSATEXM_INPUT_STATUS.json",
+    "integration/mc-sol01/drainage/PROJECT_HYDRAULICS_STATUS.json",
+    "integration/mc-sol01/drainage/PROJECT_HEAT_STATUS.json",
+    "integration/mc-sol01/drainage/COMPOSED_HEAT_STATUS.json",
+    "integration/mc-sol01/drainage/SATURATION_STORAGE_STATUS.json",
+    "integration/mc-sol01/drainage/COVERED_MACRO_TRACE_STATUS.json",
+    "integration/mc-sol01/drainage/MACRO_HEAT_STATUS.json",
+    "integration/mc-sol01/drainage/NATIVE_RUTTER_STATUS.json",
+    "integration/mc-sol01/drainage/NATIVE_MACRO_BOOTSTRAP_STATUS.json",
+    "integration/mc-sol01/drainage/NATIVE_MACRO_INITIAL_STATUS.json",
+    "integration/mc-sol01/drainage/MACRO_ROOT_DRAIN_HEAT_STATUS.json",
+    "integration/mc-sol01/drainage/NATIVE_WATER_APPLICATION_STATUS.json",
+    "integration/mc-sol01/drainage/ENTRY_RAMP_STATUS.json",
+    "integration/dataqual01/STATUS.json",
+    "integration/dataqual02/STATUS.json",
+    "integration/dataqual03/STATUS.json",
+    "integration/dataqual04/STATUS.json",
+    "integration/dataqual05/STATUS.json",
+    "integration/dataqual06/STATUS.json",
+    "integration/dataqual07/STATUS.json",
+    "integration/dataqual09/STATUS.json",
+    "integration/dataqual10/STATUS.json",
+    "integration/dataqual12/STATUS.json"
+  ],
+  "verified_dynamic_key_presence": {
+    "native_project_source_admission": true,
+    "historical_integration01_20261023": true,
+    "regular_limits_admission_candidate": true,
+    "proposal_source_admission": true
+  },
+  "terminal": {
+    "status": "SOURCE_LEVEL_LITERAL_SCOPE_MISMATCH_PREDICTED_NOT_EXECUTED",
+    "verifier": "integration/audits/verify_dataqual12_current.py",
+    "verifier_blob": "2c4066c4c44baa02360fbfaf6bb5662bb2f59b87",
+    "status_file": "integration/dataqual12/STATUS.json",
+    "status_blob": "dc6d03b9448d2c2e715d9c8337c64b5d5a3f6a5d",
+    "baseline": "3bcf96ccf64008bc7ba09c0ab8e82ea8f77d21e5",
+    "expected_delta_count": 13,
+    "scope": [
+      "src",
+      "app",
+      "tools",
+      "tests",
+      "reference",
+      "integration/audits",
+      ".github"
+    ],
+    "discriminating_inputs": [
+      {
+        "ref": "3bcf96ccf64008bc7ba09c0ab8e82ea8f77d21e5",
+        "tree": "b0c46a20f5d2103bfcdee1fc5ddb93628e015e8b",
+        "src": "5ba16ff83f3abb8eba98fb9fb0360ff67627d08d",
+        "runtime": "4ae4a68f73b7f72403841018638e5a87cf728e4e",
+        "paths": [
+          {
+            "path": "mod_macropore_runtime_policy.f90",
+            "sha": null
+          },
+          {
+            "path": "mod_macropore_execution_contract.f90",
+            "sha": null
+          },
+          {
+            "path": "mod_fmr_production_application_bootstrap.f90",
+            "sha": "e4f8200a54dc1cecba44cf5e2a65bd64a4a0e287"
+          },
+          {
+            "path": "mod_fmr_serialized_reference_backend.f90",
+            "sha": "6b7553f1d5e00ad0fd066cbab75a3549a5e6a8a5"
+          }
+        ]
+      },
+      {
+        "ref": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+        "tree": "b63f6928d78b9df6a4939fab7758e600b0ea8117",
+        "src": "d7a2d37fafafc01b64212c77047ef9e9a1f80437",
+        "runtime": "32eba9b157e4877777c228791fb3ffaf642c2a9a",
+        "paths": [
+          {
+            "path": "mod_macropore_runtime_policy.f90",
+            "sha": null
+          },
+          {
+            "path": "mod_macropore_execution_contract.f90",
+            "sha": null
+          },
+          {
+            "path": "mod_fmr_production_application_bootstrap.f90",
+            "sha": "074b170b3615c6f11e1b3b92985f99ecad7ea69d"
+          },
+          {
+            "path": "mod_fmr_serialized_reference_backend.f90",
+            "sha": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761"
+          }
+        ]
+      },
+      {
+        "ref": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+        "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+        "src": "3ed99f9d30e22554276cb601fa66c3581a78269e",
+        "runtime": "46c0846b0ed85fea9a39cd26bf385d82ee3b5c32",
+        "paths": [
+          {
+            "path": "mod_macropore_runtime_policy.f90",
+            "sha": "5c29ec1e36535d2bc74effa5b064042e2b1569a1"
+          },
+          {
+            "path": "mod_macropore_execution_contract.f90",
+            "sha": "9ede2b8e1a082e5793794766a89f1b6577dc2662"
+          },
+          {
+            "path": "mod_fmr_production_application_bootstrap.f90",
+            "sha": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e"
+          },
+          {
+            "path": "mod_fmr_serialized_reference_backend.f90",
+            "sha": "d8507bfafeeb0af894b2649d19159cb6f51b79ea"
+          }
+        ]
+      }
+    ],
+    "discriminators_absent_from_expected_delta": [
+      "src/runtime/mod_macropore_runtime_policy.f90",
+      "src/runtime/mod_macropore_execution_contract.f90",
+      "src/runtime/mod_fmr_production_application_bootstrap.f90"
+    ],
+    "note": "Actual baseline/canonical/candidate tree objects prove at least one unregistered change on canonical as well as added contracts on candidate. Original preflight actual terminal result pending; this is a source-authority mismatch prediction, not a numerical test."
+  },
+  "recovery": {
+    "workflow": 51852411353,
+    "job_id": 160308116701,
+    "wrapper": "d4314d2373ecaecdcde4ecee11b2eec60f0dd98f",
+    "status": "RUNNING_CHECKOUT",
+    "strategy": "Exact pinned sparse candidate checkout, all source/selector domains and registered statuses present, exact baseline snapshot for actual terminal git diff. Original owner preflight mandatory; original native only on actual preflight success."
+  }
+}
