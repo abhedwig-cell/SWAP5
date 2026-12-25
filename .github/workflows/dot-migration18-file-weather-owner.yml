@@ -1,0 +1,26 @@
+name: MIGRATION18 original file-weather owner witness
+on:
+  push:
+    branches: [dot/migration18-file-weather-owner-c3bdf4f]
+    paths: ['.github/workflows/dot-migration18-file-weather-owner.yml']
+permissions:
+  contents: read
+jobs:
+  authentic-file-weather:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce
+          fetch-depth: 0
+      - name: Confirm exact model tree and compiler
+        run: |
+          test "$(git rev-parse HEAD)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse HEAD^{tree})" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          git rev-parse HEAD HEAD^{tree}
+          gfortran --version
+      - name: Original file-weather successor owner preflight
+        run: bash tests/fci/run_crop_file_weather_production_successor.sh --verify-only
+      - name: Original authentic four-day file-weather production
+        run: bash tests/fmig431/run_crop_file_weather_production.sh
