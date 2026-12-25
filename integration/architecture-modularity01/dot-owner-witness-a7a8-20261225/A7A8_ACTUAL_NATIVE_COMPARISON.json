@@ -1,0 +1,53 @@
+{
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "strict_gate_returncode": 0,
+  "strict_gate_status": "PASS",
+  "original_gate_log_sha256": "f2000642049ff58c4d86b199a472c27cdb495bf31c31697a855805e72d10451e",
+  "pairs": {
+    "out.txt": {
+      "O0_sha256": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+      "O2_sha256": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+      "O0_lines": 157,
+      "O2_lines": 157,
+      "exact_equal": true,
+      "first_differing_byte": null,
+      "diffs": [],
+      "A7_fields": {
+        "O0": {
+          "OUTER_IT": "19",
+          "QEXC": "0.29330836052087257E-1",
+          "MATRIX_RES": "0.47184478546569156E-17",
+          "MACRO_RES": "-0.23252748468025053E-16"
+        },
+        "O2": {
+          "OUTER_IT": "19",
+          "QEXC": "0.29330836052087257E-1",
+          "MATRIX_RES": "0.47184478546569156E-17",
+          "MACRO_RES": "-0.23252748468025053E-16"
+        },
+        "absolute_matrix_residual_difference_cm": "0E-34"
+      }
+    },
+    "fmr_macro.txt": {
+      "O0_sha256": "70bb8ffad72bc2294b03b2cbfbf215ffdd0fa9dd89fd5a85aa940141344dce41",
+      "O2_sha256": "70bb8ffad72bc2294b03b2cbfbf215ffdd0fa9dd89fd5a85aa940141344dce41",
+      "O0_lines": 8,
+      "O2_lines": 8,
+      "exact_equal": true,
+      "first_differing_byte": null,
+      "diffs": []
+    },
+    "swap431_hyd_runtime.txt": {
+      "O0_sha256": "f7eeaa247e3bdb81d1452b555bc618ef79470351e073527386baa537ebdd590e",
+      "O2_sha256": "f7eeaa247e3bdb81d1452b555bc618ef79470351e073527386baa537ebdd590e",
+      "O0_lines": 15,
+      "O2_lines": 15,
+      "exact_equal": true,
+      "first_differing_byte": null,
+      "diffs": []
+    }
+  },
+  "independent_comparisons_not_gate_override": true
+}
