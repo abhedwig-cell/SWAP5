@@ -25,6 +25,23 @@ EXCLUDED_NOVELTY
     true or useful, but cannot be claimed as new
 ```
 
+## Manuscript scope review (2026-12-25)
+
+Evidence checked on canonical commit [`a00e65e942d7`](https://github.com/abhedwig-cell/SWAP5/commit/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5). The dispositions below qualify the older ledger entries for internal manuscript work. The project-control and manuscript submission hold remains in force.
+
+| Claims | Supported manuscript scope | Evidence and remaining limit |
+|---|---|---|
+| GC-C01 to GC-C03 | Methods can describe distinct SWAP and MODFLOW solver/state ownership, replay from the same accepted SWAP origin and the prepared MODFLOW solve. | [Fixed-interface closeout](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/integration/SWAP5_MODFLOW6_FIXED_INTERFACE_CLOSEOUT.md). Apply the statement to the admitted fixed-plane profile. |
+| GC-C04 and GC-C11 | Separate external exchange closure from the material head response. In E3-R, the largest loose-to-iterative head correction was 1.83e-9 m in the admitted zero-gradient cases. | [E3-R result](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/publication/PUB_GC_E3R_STRONGER_FEEDBACK_RESULT.md). Stronger valid field feedback remains unestablished. |
+| GC-C05, GC-C08 and GC-C09 | Define the historical flux-driven predictor response separately from the outward accepted-trajectory corrector tangent. Use the fixed-plane hydraulic head and an explicit flux sign convention. Neither the predictor coefficient nor its slope is a physical storage inventory. | [Fixed-interface contract](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/integration/f-gc/F-GC_FIXED_INTERFACE_COUPLING_CONTRACT.json). Physical independent or mixed-effective MODFLOW storage requires separate domain authority. |
+| GC-C06 and GC-C07 | Report zero accepted exchange for rejected trials, exactly-once handoff at the publication boundary and committed-only restart for the tested fixture. | [Fixed-interface closeout](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/integration/SWAP5_MODFLOW6_FIXED_INTERFACE_CLOSEOUT.md). The published test does not qualify every failure mode or active-drainage budget. |
+| GC-C10 | Report the scalar E5 comparison as bounded evidence of modest work savings. The zero-cost oracle saves one evaluation in 16 of 18 comparable converged cases and never extends the convergence domain beyond cold secant. | [E5 disposition](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/publication/PUB_RC_ACCELERATE_RESEARCH_DESIGN.md). No total runtime or standalone novelty claim follows. |
+| GC-C12 | Report area-weighted exchange and mixed N:1/1:1 capability within their qualification scope. | [F-GC20 admission](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/integration/f-ci/F-CI77_STATUS.json) and [F-GC49D scope](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/status-a/POST_STATUS_A_CURRENT_STATE.md). Physical equivalence of a homogenized column belongs to SCALE. |
+| GC-C13 and GC-C14 | Describe regional operation and broader transferability as future tests or design implications. | The mixed-topology qualification covers a bounded application window. It does not provide a regional scaling curve or establish cross-model transferability. |
+| GC-C15 | Preserve E7 as a historical component-domain observation. Neither Hupsel date reached coupled execution. | [E7 result](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/publication/PUB_GC_E7_REALISTIC_COMPONENT_DOMAIN_RESULT.md) and [project control](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/development/SWAP5_PROJECT_CONTROL.md). Its broader interpretation remains under semantic review. |
+
+The admitted profile assigns MODFLOW STO the role of head-state capacitance and has drainage owner `NONE`. Broader applications still need physical storage-partition authority (CSR-B1) and exclusive ownership for each drainage route (CSR-B2). The review neither changes the manuscript hold nor selects an E7 rerun.
+
 ## Ledger
 
 | ID | Manuscript claim | Literature boundary | Repository evidence | Publication evidence still required | Status |
