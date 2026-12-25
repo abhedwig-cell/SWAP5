@@ -1,0 +1,7 @@
+# ACCELERATE
+
+Interne synthese bij de [claimmatrix](../claim_evidence_matrix.csv) en het [literatuurregister](../literature_register.csv). Externe literatuursleutels verwijzen naar de eerdere broncontrole in het register.
+
+E5 vergeleek koude scalaire secant met een perfecte Jacobiaan zonder toegerekende acquisitiekosten. De Jacobiaan bespaarde meestal één volledige SWAP-evaluatie en vergrootte het convergentiedomein nergens. De vooraf vastgelegde eis was minstens twee bespaarde evaluaties op minstens twee baselines of een groter convergentiedomein. E4/E5 blijven onderdeel van COUPLE. Lonzarich2026 motiveert controle van afgeleiden bij benadering, met parameteroptimalisatie als oorspronkelijke toepassing. [E5 en publicatiebesluit](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/publication/PUB_RC_ACCELERATE_RESEARCH_DESIGN.md)
+
+F-ROSS25 geeft bewijs over de solverroute en de beperkte gezamenlijke enveloppe voor trajectvergelijking. PERF01 mat winst door minder kopieën van fluxgeschiedenis bij gelijk numeriek werk. Gebruik deze bronnen voor hun afzonderlijke vragen. Een eventuele zelfstandige versnellingsthese vraagt reproduceerbaar bewijs van een mechanisme buiten het geteste scalaire geval. [F-ROSS25](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/integration/f-ross/F-ROSS25_STATUS.json) · [PERF01](https://github.com/abhedwig-cell/SWAP5/blob/a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5/docs/performance/SWAP5-PERF01_REPORT.md)
