@@ -13,13 +13,64 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce
-          fetch-depth: 0
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/
+            /tools/
+            /tests/
+            /reference/
+            /examples/
+            /.github/
+            /assets/
+            /benchmarks/performance/
+            /integration/audits/
+            /integration/performance/
+            /integration/diagnostics/
+            /integration/mc-sol01/
+            /integration/mc-nut01/
+            /integration/dataqual01/
+            /integration/dataqual02/
+            /integration/dataqual03/
+            /integration/dataqual04/
+            /integration/dataqual05/
+            /integration/dataqual06/
+            /integration/dataqual07/
+            /integration/dataqual08/
+            /integration/dataqual09/
+            /integration/dataqual10/
+            /integration/dataqual11/
+            /integration/dataqual12/
+            /integration/dataqual13/
+            /integration/dataqual14/
       - name: Confirm exact model tree and compiler
         run: |
           test "$(git rev-parse HEAD)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
           test "$(git rev-parse HEAD^{tree})" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
           git rev-parse HEAD HEAD^{tree}
+          test -z "$(git ls-files -t -- src app tools tests reference .github integration/audits | grep '^S ' || true)"
+          test "$(git hash-object integration/audits/verify_dataqual12_current.py)" = '2c4066c4c44baa02360fbfaf6bb5662bb2f59b87'
+          test "$(git hash-object integration/dataqual12/STATUS.json)" = 'dc6d03b9448d2c2e715d9c8337c64b5d5a3f6a5d'
           gfortran --version
+      - name: Materialize registered successor selectors and the exact DATAQUAL12 comparison baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in 'integration/audits/MC_SOL01_DYNAMIC_DECAY_STATUS.json' 'integration/mc-nut01/MC-NUT01-HIST-COMPLETE_STATUS.json' 'integration/performance/authority.py' 'integration/diagnostics/PERF01_SCOPED_ROUNDING_STATUS.json' 'benchmarks/performance/PERF01_WARM_START_20261022_STATUS.json' 'benchmarks/performance/PERF01_NATIVE_PROPOSAL_20261023_STATUS.json' 'integration/audits/native_project_admission.py' 'integration/audits/verify_dataqual12_current.py' 'integration/mc-nut01/nondepleting_top/STATUS.json' 'integration/mc-sol01/boesten/STATUS.json' 'integration/mc-nut01/demand_candidate/STATUS.json' 'integration/mc-nut01/zero_pool_rates/STATUS.json' 'integration/mc-sol01/drainage/STATUS.json' 'integration/mc-nut01/single_zero_pool/STATUS.json' 'integration/mc-nut01/organic_resonance/STATUS.json' 'integration/mc-nut01/singular_assimilation/STATUS.json' 'integration/mc-nut01/empty_equilibrium/STATUS.json' 'integration/mc-nut01/crop_only_depletion/STATUS.json' 'integration/mc-nut01/crop_only_depletion/COMPOSITION.json' 'integration/mc-sol01/drainage/DAY470_CURRENT_STATUS.json' 'integration/mc-sol01/drainage/CAUCHY3_QUALIFICATION.json' 'integration/mc-nut01/competing_sinks/QUALIFIED_INPUTS.json' 'integration/mc-sol01/drainage/ANDELST_COMPOSITION_QUALIFICATION.json' 'integration/performance/PERF01_PICARD_CORNER_STATUS.json' 'integration/mc-sol01/drainage/MACRO_TRACE_STATUS.json' 'integration/mc-sol01/drainage/NATIVE_HEAT_BOOTSTRAP_STATUS.json' 'integration/mc-sol01/drainage/HYDROSTATIC_BOOTSTRAP_STATUS.json' 'integration/mc-sol01/drainage/KSATEXM_INPUT_STATUS.json' 'integration/mc-sol01/drainage/PROJECT_HYDRAULICS_STATUS.json' 'integration/mc-sol01/drainage/PROJECT_HEAT_STATUS.json' 'integration/mc-sol01/drainage/COMPOSED_HEAT_STATUS.json' 'integration/mc-sol01/drainage/SATURATION_STORAGE_STATUS.json' 'integration/mc-sol01/drainage/COVERED_MACRO_TRACE_STATUS.json' 'integration/mc-sol01/drainage/MACRO_HEAT_STATUS.json' 'integration/mc-sol01/drainage/NATIVE_RUTTER_STATUS.json' 'integration/mc-sol01/drainage/NATIVE_MACRO_BOOTSTRAP_STATUS.json' 'integration/mc-sol01/drainage/NATIVE_MACRO_INITIAL_STATUS.json' 'integration/mc-sol01/drainage/MACRO_ROOT_DRAIN_HEAT_STATUS.json' 'integration/mc-sol01/drainage/NATIVE_WATER_APPLICATION_STATUS.json' 'integration/mc-sol01/drainage/ENTRY_RAMP_STATUS.json' 'integration/dataqual01/STATUS.json' 'integration/dataqual02/STATUS.json' 'integration/dataqual03/STATUS.json' 'integration/dataqual04/STATUS.json' 'integration/dataqual05/STATUS.json' 'integration/dataqual06/STATUS.json' 'integration/dataqual07/STATUS.json' 'integration/dataqual09/STATUS.json' 'integration/dataqual10/STATUS.json' 'integration/dataqual12/STATUS.json'; do
+            test -f "$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
+          done
+          # Actual active terminal source guard uses a two-snapshot diff, not merge-base.
+          # Fetch only that exact historical commit/tree rather than 89GB of unrelated current integration artifacts.
+          base=3bcf96ccf64008bc7ba09c0ab8e82ea8f77d21e5
+          git -c protocol.version=2 fetch --no-tags --filter=blob:none --depth=1 origin "$base"
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
+          test "$(git rev-parse "$base^{tree}")" = 'b0c46a20f5d2103bfcdee1fc5ddb93628e015e8b'
+          # Diagnostic only, never bypass the original owner preflight.
+          git diff --name-status "$base" HEAD -- src app tools tests reference integration/audits .github | wc -l
+          git diff --name-status "$base" HEAD -- src/runtime/mod_macropore_runtime_policy.f90 src/runtime/mod_macropore_execution_contract.f90 src/runtime/mod_fmr_production_application_bootstrap.f90
       - name: Original file-weather successor owner preflight
         run: bash tests/fci/run_crop_file_weather_production_successor.sh --verify-only
       - name: Original authentic four-day file-weather production
