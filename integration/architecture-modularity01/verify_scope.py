@@ -371,8 +371,63 @@ def check25():
     return check_postimage(validate25)
 
 
-check = check25
-validate = validate25
+# Fixture-only successor: MOD23 deliberately rejects active macropore
+# configuration without an injected executor. Qualify the explicit-provider
+# fixture postimage without changing any production/backend source authority.
+FIXTURE26_BASE = '38eb1e85c60118e0a89acffa879831ac98ed8961'
+FIXTURE26_PATH = PREFIX + 'macro_switch_supported.f90'
+FIXTURE26_BEFORE = '100644 blob 2a3c1ec22d1050470774a35d189ef1383c73a387'
+FIXTURE26_AFTER = '100644 blob a655342ce73edf0fb50f6927ea8ca222ade3681f'
+
+
+def fixture26_postimage_bound(now, read):
+    assert now.get(FIXTURE26_PATH) == FIXTURE26_AFTER, 'Unreviewed explicit-provider fixture postimage'
+    assert entry(read(FIXTURE26_PATH)) == FIXTURE26_AFTER, 'Fixture reader/tree mismatch'
+
+
+def validate26(now, read):
+    historical = tree(FIXTURE26_BASE)
+    assert historical[FIXTURE26_PATH] == FIXTURE26_BEFORE
+    fixture26_postimage_bound(now, read)
+
+    def refused(altered, altered_read):
+        try:
+            fixture26_postimage_bound(altered, altered_read)
+        except AssertionError:
+            return True
+        raise AssertionError('Fixture26 negative control accepted')
+
+    missing = dict(now)
+    del missing[FIXTURE26_PATH]
+    controls = {
+        'missing_fixture_refused': refused(missing, read),
+        'old_fixture_refused': refused({**now, FIXTURE26_PATH: FIXTURE26_BEFORE}, read),
+        'reader_drift_refused': refused(now, lambda p: read(p) + b'\n! unreviewed mutation'),
+    }
+    inherited_tree = dict(now)
+    inherited_tree[FIXTURE26_PATH] = historical[FIXTURE26_PATH]
+
+    def inherited_read(path):
+        if path == FIXTURE26_PATH:
+            return git('show', FIXTURE26_BASE + ':' + path)
+        return read(path)
+
+    # Authenticate every prior path using the existing MOD25 authority. Only the
+    # already individually authenticated fixture is projected to its old blob.
+    proof = validate25(inherited_tree, inherited_read)
+    return {**proof, 'fixture26_base': FIXTURE26_BASE,
+            'fixture26_before': FIXTURE26_BEFORE, 'fixture26_after': FIXTURE26_AFTER,
+            'fixture26_negative_controls': controls,
+            'fixture26_production_changes': [],
+            'fixture26_native_qualification_granted_by_source_guard': False}
+
+
+def check26():
+    return check_postimage(validate26)
+
+
+check = check26
+validate = validate26
 
 def publication_dependencies_preserved():
     check()
