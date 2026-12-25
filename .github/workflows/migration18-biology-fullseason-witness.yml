@@ -3,7 +3,7 @@ name: Migration18 biology exact-source full-season witness
 on:
   push:
     branches:
-      - codex/migration18-biology-fullseason-witness
+      - dot/migration18-fullseason-c3bdf4f
     paths:
       - '.github/workflows/migration18-biology-fullseason-witness.yml'
   workflow_dispatch:
@@ -21,7 +21,8 @@ jobs:
       matrix:
         mode: [wofost, tsum]
     env:
-      MODEL_SHA: a9d5d0405686bcc83f35f3b7a942e4970b484831
+      MODEL_SHA: c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce
+      MODEL_TREE: ba27df278408b3adfa9938a75c9a95f8abbb6966
       HARNESS_SHA: 9e8ca85095f9d870a272d7d51879ec8ee50955a2
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
@@ -33,7 +34,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/biology-fullseason"
       - uses: actions/checkout@v4
         with:
-          ref: a9d5d0405686bcc83f35f3b7a942e4970b484831
+          ref: c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -53,6 +54,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$WITNESS"
           test "$(git rev-parse HEAD)" = "$MODEL_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$MODEL_TREE"
           command -v gfortran || { sudo apt-get update && sudo apt-get install -y gfortran; }
           { printf 'model=%s\nharness=%s\nworkflow=%s\n' "$MODEL_SHA" "$HARNESS_SHA" "$GITHUB_SHA"; gfortran --version; python --version; uname -a; } > "$WITNESS/IDENTITY.txt"
           git fetch --filter=blob:none --depth=1 origin "$HARNESS_SHA"
