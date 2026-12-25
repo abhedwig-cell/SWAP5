@@ -55,13 +55,14 @@
         "integration/audits/PPA_WU01_STATUS.json",
         "tests/ross/run_ross12_serialized_production_wiring.sh"
       ],
-      "status": "BOUNDED_ARCH_PASS_OWNER_WITNESSES_RUNNING",
+      "status": "BOUNDED_ARCH_PASS_OWNER_RETRY_PENDING",
       "evidence": [
         "51785942335",
         "51785942011",
-        "51838370415"
+        "51838370415",
+        "51844963320"
       ],
-      "claim": "Real macro off/on/off with explicit executor, native restart/refusal and pool/codec. Additional F-ROSS12 and PPA-WU01 gates directly affected; original prior runs did not execute."
+      "claim": "Real macro off/on/off with explicit executor, native restart/refusal and pool/codec. Additional F-ROSS12 and PPA-WU01 gates directly affected; original prior runs did not execute. First new attempts stopped at checkout; exact pinned source-only recovery pending."
     },
     "INDEPENDENT_POLICY_PROFILE": {
       "kind": "production policy + isolated drivers",
@@ -530,14 +531,40 @@
     "ross12": {
       "workflow": 51838370415,
       "prior": 51785943856,
-      "status": "PENDING_NATIVE_RESULT",
-      "direct_changed_dependency": "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
+      "direct_changed_dependency": "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "job_id": 160263137219,
+      "job_conclusion": "failure",
+      "checkout_status": "in_progress",
+      "science_started": false,
+      "failed_scientific_step": false,
+      "cause": "not proven",
+      "recovery": {
+        "status": "QUEUED",
+        "workflow": 51844963320,
+        "wrapper": "69b5c78d450cb7a4b13350af90547ea8dc028a99",
+        "acquisition": "depth 1 / blob:none / all src / exact required files; assert pinned candidate tree and source materialization",
+        "scientific_runner_unchanged": true
+      }
     },
     "ppa_wu01": {
       "workflow": 51838370415,
       "prior": 51785942434,
-      "status": "PENDING_NATIVE_RESULT",
-      "direct_changed_dependency": "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
+      "direct_changed_dependency": "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "job_id": 160263136964,
+      "job_conclusion": "failure",
+      "checkout_status": "in_progress",
+      "science_started": false,
+      "failed_scientific_step": false,
+      "cause": "not proven",
+      "recovery": {
+        "status": "QUEUED",
+        "workflow": 51844963320,
+        "wrapper": "69b5c78d450cb7a4b13350af90547ea8dc028a99",
+        "acquisition": "depth 1 / blob:none / all src / exact required files; assert pinned candidate tree and source materialization",
+        "scientific_runner_unchanged": true
+      }
     },
     "fapp09": {
       "status": "NOT_SELECTED_OWNED_PATH_PREDICATE_NO_MATCH",
@@ -546,7 +573,7 @@
       "owned_matches": 0
     },
     "mc_crop01": {
-      "status": "EXACT_CURRENT_OWNER_DISPATCH_UNPROVEN_NOT_TESTED",
+      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
       "original_harvest_frozen_src_tree": "c9299e4d33b062a705418a0baeb835a8c835237e",
       "actual_canonical_src_tree": "d7a2d37fafafc01b64212c77047ef9e9a1f80437",
       "actual_candidate_src_tree": "3ed99f9d30e22554276cb601fa66c3581a78269e",
@@ -579,7 +606,15 @@
         "accepted atmosphere",
         "PERF01 authority"
       ],
-      "note": "Original harvest literal seal is not active final check; further registered successors. No mismatch claim without actual current preflight."
+      "note": "Original harvest literal seal is not active final check; further registered successors. No mismatch claim without actual current preflight.",
+      "workflow": 51838949359,
+      "job_id": 160264981338,
+      "job_conclusion": "failure",
+      "checkout_status": "in_progress",
+      "science_started": false,
+      "failed_scientific_step": false,
+      "cause": "not proven",
+      "retry_constraint": "No shallow checkout without checking actual delegated baseline and archive dependencies. First dispatch SWRD3 contains explicit historical git merge-base/show/worktree and delegated successors; exact terminal preflight still unknown."
     },
     "fci": {
       "status": "BLOCKED_OWNER_SELECTION",
