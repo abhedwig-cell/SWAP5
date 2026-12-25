@@ -484,7 +484,7 @@
     "proposal_source_admission": true
   },
   "terminal": {
-    "status": "SOURCE_LEVEL_LITERAL_SCOPE_MISMATCH_PREDICTED_NOT_EXECUTED",
+    "status": "ACTUAL_LITERAL_SCOPE_MISMATCH_CONFIRMED",
     "verifier": "integration/audits/verify_dataqual12_current.py",
     "verifier_blob": "2c4066c4c44baa02360fbfaf6bb5662bb2f59b87",
     "status_file": "integration/dataqual12/STATUS.json",
@@ -587,5 +587,467 @@
     "wrapper": "d4314d2373ecaecdcde4ecee11b2eec60f0dd98f",
     "status": "RUNNING_CHECKOUT",
     "strategy": "Exact pinned sparse candidate checkout, all source/selector domains and registered statuses present, exact baseline snapshot for actual terminal git diff. Original owner preflight mandatory; original native only on actual preflight success."
+  },
+  "actual_preflight": {
+    "status": "ACTUAL_OWNER_PREFLIGHT_REFUSAL_UNREVIEWED_DELTA",
+    "workflow": 51852411353,
+    "job_id": 160308116701,
+    "checkout": "PASS",
+    "exact_model_tree": "PASS",
+    "selector_and_baseline_materialization": "PASS",
+    "actual_baseline_scoped_diff_path_count": 6267,
+    "status_expected_scoped_delta_count": 13,
+    "diagnostic_delta": [
+      [
+        "M",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      [
+        "A",
+        "src/runtime/mod_macropore_execution_contract.f90"
+      ],
+      [
+        "A",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ]
+    ],
+    "actual_terminal_file": "integration/audits/verify_dataqual12_current.py",
+    "actual_terminal_line": 13,
+    "actual_error": "AssertionError: unreviewed delta",
+    "native_four_day_step": "SKIPPED",
+    "source_and_runner_unchanged": true,
+    "stack_frame_count": 86,
+    "stack": [
+      {
+        "path": "tests/root-growth/verify_swrd3_successor.py",
+        "line": 199,
+        "function": "<module>"
+      },
+      {
+        "path": "tests/root-growth/verify_swrd3_successor.py",
+        "line": 151,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/crop-harvest/verify_harvest_successor.py",
+        "line": 77,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-sol/verify_surface_successor.py",
+        "line": 161,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/fpm/verify_int12c_successor.py",
+        "line": 58,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/fpm/verify_hyd_successor.py",
+        "line": 69,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_managed_weather_successor.py",
+        "line": 152,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_b111_request_successor.py",
+        "line": 118,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_material_root_successor.py",
+        "line": 148,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-sol/verify_pond_successor.py",
+        "line": 177,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-sol/verify_dynamic_pond_successor.py",
+        "line": 124,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_reproductive_successor.py",
+        "line": 125,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/fmig431/verify_signed_divdra_successor.py",
+        "line": 110,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "reference/swap-4.3.1/patches/SWAP-019/verify_successor.py",
+        "line": 52,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/fmig431/verify_multilevel_divdra_successor.py",
+        "line": 129,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/fmig431/verify_inf_split_successor.py",
+        "line": 117,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_availability_successor.py",
+        "line": 150,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_depth_limit_successor.py",
+        "line": 136,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_batch_activation_successor.py",
+        "line": 132,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/mc-irr01/verify_sensor_batch_successor.py",
+        "line": 141,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/frost/verify_net01_successor.py",
+        "line": 95,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/frost/verify_net01_full_levels.py",
+        "line": 135,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_b112_retained_successor.py",
+        "line": 226,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_hist_native_successor.py",
+        "line": 215,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_historical_gross.py",
+        "line": 177,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "tests/nut-crop/verify_accepted_atmosphere.py",
+        "line": 114,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/performance/authority.py",
+        "line": 181,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/audits/verify_nut_negative.py",
+        "line": 221,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/audits/verify_swp_reader.py",
+        "line": 162,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/audits/verify_nut_humus_timestamp.py",
+        "line": 124,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/diagnostics/verify_perf01_empty_pond.py",
+        "line": 381,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/audits/verify_nut_output_generation.py",
+        "line": 116,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_swp_water.py",
+        "line": 166,
+        "function": "verify_qualification"
+      },
+      {
+        "path": "integration/audits/verify_swp_daily.py",
+        "line": 221,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_swp_etref.py",
+        "line": 242,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_simple_crop.py",
+        "line": 203,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_crop_root_joint.py",
+        "line": 198,
+        "function": "verify"
+      },
+      {
+        "path": "integration/performance/verify_weather_composed_successor.py",
+        "line": 155,
+        "function": "verify"
+      },
+      {
+        "path": "integration/performance/verify_weather_line_search_successor.py",
+        "line": 77,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/native_project_admission.py",
+        "line": 213,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_seasonal_bottom.py",
+        "line": 93,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_regular_limits.py",
+        "line": 135,
+        "function": "verify"
+      },
+      {
+        "path": "integration/performance/verify_native_proposal_successor.py",
+        "line": 131,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_detailed_rain.py",
+        "line": 88,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_nondepleting.py",
+        "line": 102,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_boesten.py",
+        "line": 122,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_demand_candidate.py",
+        "line": 105,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_zero_pools.py",
+        "line": 113,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_drainage.py",
+        "line": 103,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_single_zero_pool.py",
+        "line": 123,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_resonant_pool.py",
+        "line": 114,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_singular_pool.py",
+        "line": 120,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_empty_pool.py",
+        "line": 117,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_crop_depletion.py",
+        "line": 131,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_nut_crop_depletion_composed.py",
+        "line": 129,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_saturated_picard_current.py",
+        "line": 66,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_cauchy_current.py",
+        "line": 122,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_cauchy_macro_current.py",
+        "line": 85,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_picard_corner_current.py",
+        "line": 179,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_macro_trace_current.py",
+        "line": 86,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_heat_bootstrap_current.py",
+        "line": 75,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_hydrostatic_bootstrap_current.py",
+        "line": 72,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_ksatexm_input_current.py",
+        "line": 52,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_project_hydraulics_current.py",
+        "line": 56,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_project_heat_current.py",
+        "line": 71,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_composed_heat_current.py",
+        "line": 76,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_saturation_storage_current.py",
+        "line": 52,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_covered_macro_current.py",
+        "line": 57,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_macro_heat_current.py",
+        "line": 63,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_rutter_current.py",
+        "line": 59,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_macro_geometry_current.py",
+        "line": 44,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_macro_initial_current.py",
+        "line": 72,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_macro_root_drain_heat_current.py",
+        "line": 60,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_native_macro_water_current.py",
+        "line": 87,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_entry_ramp_current.py",
+        "line": 64,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual01_current.py",
+        "line": 71,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual02_current.py",
+        "line": 62,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual03_current.py",
+        "line": 65,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual04_current.py",
+        "line": 72,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual05_current.py",
+        "line": 96,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual06_current.py",
+        "line": 88,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual07_current.py",
+        "line": 98,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual09_current.py",
+        "line": 137,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual10_current.py",
+        "line": 120,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual12_current.py",
+        "line": 27,
+        "function": "verify"
+      },
+      {
+        "path": "integration/audits/verify_dataqual12_current.py",
+        "line": 13,
+        "function": "source"
+      }
+    ]
   }
 }

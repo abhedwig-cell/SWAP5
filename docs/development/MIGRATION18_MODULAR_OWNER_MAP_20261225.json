@@ -601,7 +601,7 @@
       "owned_matches": 0
     },
     "mc_crop01": {
-      "status": "NOT_EXECUTED_CHECKOUT_ONLY_FAILURE",
+      "status": "OWNER_PREFLIGHT_REFUSED_NOT_NUMERICAL_FAILURE",
       "original_harvest_frozen_src_tree": "c9299e4d33b062a705418a0baeb835a8c835237e",
       "actual_canonical_src_tree": "d7a2d37fafafc01b64212c77047ef9e9a1f80437",
       "actual_candidate_src_tree": "3ed99f9d30e22554276cb601fa66c3581a78269e",
@@ -745,8 +745,33 @@
         "workflow": 51852411353,
         "job_id": 160308116701,
         "wrapper": "d4314d2373ecaecdcde4ecee11b2eec60f0dd98f",
-        "status": "RUNNING_CHECKOUT",
-        "strategy": "Exact pinned sparse candidate checkout, all source/selector domains and registered statuses present, exact baseline snapshot for actual terminal git diff. Original owner preflight mandatory; original native only on actual preflight success."
+        "status": "ACTUAL_OWNER_PREFLIGHT_REFUSAL_UNREVIEWED_DELTA",
+        "strategy": "Exact pinned sparse candidate checkout, all source/selector domains and registered statuses present, exact baseline snapshot for actual terminal git diff. Original owner preflight mandatory; original native only on actual preflight success.",
+        "checkout": "PASS",
+        "exact_model_tree": "PASS",
+        "selector_and_baseline_materialization": "PASS",
+        "actual_baseline_scoped_diff_path_count": 6267,
+        "status_expected_scoped_delta_count": 13,
+        "diagnostic_delta": [
+          [
+            "M",
+            "src/runtime/mod_fmr_production_application_bootstrap.f90"
+          ],
+          [
+            "A",
+            "src/runtime/mod_macropore_execution_contract.f90"
+          ],
+          [
+            "A",
+            "src/runtime/mod_macropore_runtime_policy.f90"
+          ]
+        ],
+        "actual_terminal_file": "integration/audits/verify_dataqual12_current.py",
+        "actual_terminal_line": 13,
+        "actual_error": "AssertionError: unreviewed delta",
+        "native_four_day_step": "SKIPPED",
+        "source_and_runner_unchanged": true,
+        "stack_frame_count": 86
       }
     },
     "fci": {
