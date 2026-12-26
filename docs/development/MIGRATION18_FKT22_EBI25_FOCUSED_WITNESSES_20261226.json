@@ -1,0 +1,77 @@
+{
+  "status": "BOTH_ORIGINAL_SELECTED_RUNTIME_GATES_PASS_NOT_FORMAL_ADMISSION",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "selection_commit": "a17fe89af548d9fa4fb1cab922020a08acb4a7d4",
+  "selection_tree": "4a529e8cc03378f36bcbc1054cc0fd59da6d22ad",
+  "wrapper_commit": "0c51f38cd5fd594e59eab891de75ca41d4e99a66",
+  "run": 51918489769,
+  "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "jobs": [
+    {
+      "job": 160519905631,
+      "gate": "trajectory",
+      "runner": "tests/fkt/run_fkt22_fmr_runtime_gate.sh",
+      "runner_blob": "6032b24e88047bdc07f6f8a890070793c6089e78",
+      "log_sha256": "9a87f97f435cea2fd13904a627dec739faaf041ae25f92bd81f426164079a7ad",
+      "artifact": {
+        "id": 17900891280,
+        "bytes": 19700,
+        "digest": "sha256:d870c879ff2bdbc953729f17957254a26b8acca9e5b4e8f6da18bcc2b7ddb90b",
+        "expires_at": "2027-01-25T07:57:52Z"
+      },
+      "markers": [
+        "FOCUSED_FKT22_EXACT_SOURCE_INPUTS=PASS",
+        "FKT22_FMR_TRAJECTORY_DEFAULT_OFF=PASS",
+        "FKT22_FMR_TRAJECTORY_ACCEPTED_ROUTE=PASS",
+        "FKT22_FMR_ACCEPTED_STEPS=2",
+        "FKT22_FMR_ACCEPTED_BACKSOLVES=2",
+        "FKT22_FMR_GENERATION=2",
+        "FKT22_FMR_BOTTOM_EXCHANGE_DERIVATIVE=  2.50000000000000000E-001",
+        "FKT22_FMR_TRAJECTORY_PROVENANCE=PASS",
+        "FKT22_FMR_REJECTED_TRIAL_ISOLATION=PASS",
+        "FKT22_FMR_TRAJECTORY_PHYSICAL_IDENTITY=PASS",
+        "FKT22_FMR_SERIALIZED_RUNTIME_GATE=PASS",
+        "FKT22_FMR_RUNTIME_O2=PASS",
+        "FKT22_FMR_RUNTIME_O0_O2_IDENTITY=PASS",
+        "FKT22_FMR_PRODUCTION_RUNTIME_GATE=PASS",
+        "ORIGINAL_GATE_EXIT=0"
+      ],
+      "original_exit": 0,
+      "source_preflight": "PASS",
+      "versioned_selection": "SELECTED_NOT_QUALIFIED",
+      "O0_O2": "PASS_ORIGINAL_STRICT_IDENTITY"
+    },
+    {
+      "job": 160519905443,
+      "gate": "sensible_boundary",
+      "runner": "tests/fkt/run_fkt22_eb_i25_preservation_gate.sh",
+      "runner_blob": "8e9554c5ed500ad797bcb3538ccad60631fe63dc",
+      "log_sha256": "8bb39b2af287b3858725aa16c25612c3297ba114963ae06d74bc5932d2b0e100",
+      "artifact": {
+        "id": 17899574155,
+        "bytes": 21006,
+        "digest": "sha256:a799b6c8e81cffce5a08aec1baa2836706942ce24fedde1aa0f1bad285760aa6",
+        "expires_at": "2027-01-25T07:58:19Z"
+      },
+      "markers": [
+        "FOCUSED_FKT22_EXACT_SOURCE_INPUTS=PASS",
+        "EB_I25_TWO_HALF_ACCEPTED_AGGREGATION=PASS",
+        "EB_I25_MISSING_TOP_DONOR_FAIL_CLOSED=PASS",
+        "EB_I25_ACCEPTED_OUTFLOW_NO_ADVECTIVE_AUTHORITY=PASS",
+        "EB_I25_SINGLE_SUBSTEP_I24_EQUIVALENCE=PASS",
+        "EB_I25_REJECTED_TRIAL_NO_PUBLICATION=PASS",
+        "EB_I25_MULTISUBSTEP_SENSIBLE_BOUNDARY_GATE=PASS",
+        "FKT22_EB_I25_PRESERVATION_O2=PASS",
+        "FKT22_EB_I25_O0_O2_IDENTITY=PASS",
+        "FKT22_EB_I25_PRESERVATION_GATE=PASS",
+        "ORIGINAL_GATE_EXIT=0"
+      ],
+      "original_exit": 0,
+      "source_preflight": "PASS",
+      "versioned_selection": "SELECTED_NOT_QUALIFIED",
+      "O0_O2": "PASS_ORIGINAL_STRICT_IDENTITY"
+    }
+  ],
+  "scope_limit": "Native original two focused runner gates. Wrapped jobs log tail plus whole original log SHA and uploaded artifact metadata, not independently extracted full ZIP. Original O0 marker not in tail; both O0 and O2 completion established from original failure-closed sequence and final strict identity marker. Historical original full F-KT22 lineage workflow cancelled before science; canonical boundary/compile-only gate not separately run. No broader admission."
+}

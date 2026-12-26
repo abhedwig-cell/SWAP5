@@ -1,0 +1,14 @@
+# MIGRATION18 — F-KT22 accepted trajectory and EB-I25 sensible-boundary focused witnesses
+
+**Both original selected native runtime gates pass strict O0/O2; not formal whole-owner/canonical admission.**
+
+Exact candidate `c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce` / `ba27df278408b3adfa9938a75c9a95f8abbb6966`. [Existing work-unit selection](https://github.com/abhedwig-cell/SWAP5/blob/a17fe89af548d9fa4fb1cab922020a08acb4a7d4/tests/fkt/F-KT22_RECOMPOSITION_CHECKPOINT.json) adds only the separately scoped decision to its historical checkpoint. Exact selected tree, complete src, nine blob checks and unchanged authority were verified. Original versioned check returned SELECTED_NOT_QUALIFIED for both jobs. Hosted GNU Fortran 15.2.0 (Ubuntu 15.2.0-16ubuntu1). Original runner/driver/flags, thresholds and strict comparators unchanged; wrapper logs full native script output and prints final tail.
+
+| Original gate | Native result | Tested claims |
+|---|---|---|
+| [F-KT22 serialized trajectory](https://github.com/abhedwig-cell/SWAP5/actions/runs/51918489769/job/160519905631) | original RC0, strict O0/O2 identity | Default off; accepted trajectory route, 2 accepted steps and 2 backsolves, generation 2, bottom exchange derivative 0.25, provenance, rejected-trial isolation, physical identity |
+| [EB-I25 sensible boundary](https://github.com/abhedwig-cell/SWAP5/actions/runs/51918489769/job/160519905443) | original RC0, strict O0/O2 identity | Two half-step accepted aggregation, missing top donor fail-closed, accepted outflow no advective authority, single-step I24 equivalence, rejected-trial no publication |
+
+Tail logs show actual O2 markers and final original strict comparisons; the original failure-closed loops can only reach these after O0 succeeds. Original full log SHA-256: trajectory `9a87f97f435cea2fd13904a627dec739faaf041ae25f92bd81f426164079a7ad`; sensible boundary `8bb39b2af287b3858725aa16c25612c3297ba114963ae06d74bc5932d2b0e100`. Full logs and selection available in output-only artifacts (metadata verified, ZIPs not separately extracted): [trajectory](https://github.com/abhedwig-cell/SWAP5/actions/runs/51918489769/artifacts/17900891280) and [EB-I25](https://github.com/abhedwig-cell/SWAP5/actions/runs/51918489769/artifacts/17899574155).
+
+Qualified historical checkpoint 8ff0ac765b5349733adbbfe6ddf3ee0b7b960292 ancestor of both exact canonical and candidate by Git compare data. Original [F-KT22 whole workflow](https://github.com/abhedwig-cell/SWAP5/actions/runs/51785941973) stopped at checkout, never ran its lineage or four science jobs. The independently selected native runtime and EB-I25 results do not retroactively label the full owner workflow green. Compile-only and runtime source sets match (170 resolved paths, order differs); no redundant original compile-only execution or separate canonical-boundary gate was performed here. No broader energy, groundwater, DATAQUAL15 or canonical admission. No formal release or merge.
