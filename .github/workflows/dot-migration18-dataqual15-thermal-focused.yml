@@ -1,0 +1,118 @@
+name: MIGRATION18 focused DATAQUAL15 accepted thermal receipts
+on:
+  push:
+    branches: ['dot/migration18-dataqual15-thermal-focused-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-dataqual15-thermal-focused.yml']
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a17d040d04294a4e35cb4b813325fa7dc060ca54
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /integration/dataqual15/STATUS.json
+            /integration/dataqual15/THERMAL_ACCEPTED_RECEIPTS_20261103.json
+            /tests/dataqual15/qualify_thermal_receipts.py
+            /tests/dataqual15/qualify_stock_runtime.py
+            /tests/dataqual15/research/thermal_receipt_runtime_checks.inc
+            /tests/dataqual15/research/thermal_receipt_component.f90
+            /tests/eb/test_eb_i23_sensible_boundary_runtime_materialization.f90
+            /tests/eb/test_eb_i24_top_liquid_sensible_inflow_runtime.f90
+            /tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90
+            /tests/fkt/run_fkt22_eb_i25_preservation_gate.sh
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "a17d040d04294a4e35cb4b813325fa7dc060ca54"
+          test "$(git rev-parse 'HEAD^{tree}')" = "df689247350ecfb22c87b01225ea0c9e12d0586b"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "integration/dataqual15/STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'integration/dataqual15/STATUS.json')" = "83116dc94bdaa4d06aef4c9260ff6b32d79bf2a6"
+          test "$(git hash-object 'integration/dataqual15/THERMAL_ACCEPTED_RECEIPTS_20261103.json')" = "08aa8ad6b0606635f43a1f1ffa11c9c0179810ac"
+          test "$(git hash-object 'tests/dataqual15/qualify_thermal_receipts.py')" = "790baec7b758b92efeb85f26a29c8ca7a3835ddc"
+          test "$(git hash-object 'tests/dataqual15/qualify_stock_runtime.py')" = "7f49bd9be271163f156a2e450c900a545367a347"
+          test "$(git hash-object 'tests/dataqual15/research/thermal_receipt_runtime_checks.inc')" = "2d9178c3a2534dc1d12e7a44087aa6c323e59014"
+          test "$(git hash-object 'tests/dataqual15/research/thermal_receipt_component.f90')" = "1a3be2293ba5c3cac099d57ab78bb865b47f6b6a"
+          test "$(git hash-object 'tests/eb/test_eb_i23_sensible_boundary_runtime_materialization.f90')" = "e9fde2d51d2c8cb76ae2def4b7e4a3acaf356d4a"
+          test "$(git hash-object 'tests/eb/test_eb_i24_top_liquid_sensible_inflow_runtime.f90')" = "acd53e6e38598264d172e17d2596bebfb024e7fe"
+          test "$(git hash-object 'tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90')" = "9163064c842d90a9dce431abf130fcac7c738046"
+          test "$(git hash-object 'tests/fkt/run_fkt22_eb_i25_preservation_gate.sh')" = "8e9554c5ed500ad797bcb3538ccad60631fe63dc"
+          test "$(git hash-object 'tests/fsi/fsi04_real_headcalc_stubs.f90')" = "23c00e4a188e88bc36ef95cbe4faaacdd6aad639"
+          gfortran --version
+          echo 'FOCUSED_DQ15_THERMAL_EXACT_SOURCE_INPUTS=PASS'
+      - name: Verify original versioned focused selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/dataqual15/STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection dataqual15_accepted_thermal_receipt_preservation | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='dataqual15_accepted_thermal_receipt_preservation'
+          PY
+      - name: Original unchanged thermal receipt runner, not formal owner admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B tests/dataqual15/qualify_thermal_receipts.py --output "$RUNNER_TEMP/thermal"
+      - name: Independent receipt byte and budget readback
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/thermal" <<'PY'
+          from pathlib import Path
+          import sys,hashlib,json
+          root=Path(sys.argv[1])
+          for p in sorted(root.glob('O*/component.stdout')):
+              print(p.relative_to(root),p.read_text().strip())
+          if not (root/'RESULT.json').exists():
+              print('NATIVE_THERMAL_RESULT_NOT_AVAILABLE');exit(0)
+          r=json.loads((root/'RESULT.json').read_text())
+          assert r['status']=='ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS'
+          assert r['full_energy_balance_complete'] is False
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          for f in ('receipts.csv','test-0.stdout','test-1.stdout','test-2.stdout','test-3.stdout'):
+              a,b=(root/opt/f for opt in ('O0','O2'))
+              assert a.read_bytes()==b.read_bytes()
+              print('INDEPENDENT_THERMAL_EQUAL',f,sha(a.read_bytes()))
+              if f.endswith('.stdout'): print(a.read_text().strip())
+          lines=(root/'O0/receipts.csv').read_text().splitlines()
+          rows=[l.split(',') for l in lines if l.startswith('NODE,')]
+          accepted=[l.split(',') for l in lines if l.startswith('ACCEPTED,')]
+          print('INDEPENDENT_THERMAL_READBACK',len(rows),'NODE rows',sum(int(r[1]) for r in accepted),'intervals',max(abs(float(x[-2])-float(x[-1])) for x in rows),'J/cm2 max nodal error')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataqual15-focused-accepted-thermal-receipts
+          path: |
+            ${{ runner.temp }}/thermal/RESULT.json
+            ${{ runner.temp }}/thermal/runtime.f90
+            ${{ runner.temp }}/thermal/O*/receipts.csv
+            ${{ runner.temp }}/thermal/O*/*.stdout
+            ${{ runner.temp }}/thermal/O*/*.stderr
+            ${{ runner.temp }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
