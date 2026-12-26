@@ -1436,7 +1436,17 @@
           "existing_evidence": "Actual run 51911019223 job 160496102529: exact source/input preflight, versioned selection and all twelve original native tests passed; all six within-optimization continuous/restart cmp succeeded. First cross-optimization comparison neutral O0/output.txt vs O2/output.txt failed at byte 99, line 2. Source archive raw Git bytes verified after CRLF materialization; GNU Fortran 15.2.0. No stored stdout files and zero artifacts; script prints only after all cmp pass and trap removes build. Official DATAQUAL12 source-scope refusal remains separate HOLD.",
           "prior_execution": "FAILED",
           "diagnosis": "Failure is a cross-optimization byte-identity mismatch, not a native scientific assertion or checkout failure. Same compiler diagnostic is necessary solely to preserve actual divergent raw data; capture comparator arguments/output before teardown with actual /usr/bin/cmp unchanged, preserve its original RC and original runner termination. No broad repeats, no tolerance/solver modifications."
-        }
+        },
+      "file_weather_gnu14_local_diagnostic": {
+        "changed_dependency": "Exact canonical a00e65e versus candidate c3bdf4f: actual original resolver 273 to 275 compile sources, +2 policy/execution contracts; changed bootstrap allocates optional concrete executor only if enabled, serialized runtime accepts optional executor, common backend initialization clears prior allocation. Weather interval directly calls this accepted-state dispatch before FKT certification; original file-weather fixture stays macro-default-off. Exact static comparison run 51859184814, job 160329908544, 9 modified compiled/link/runner dependencies and no removed. Original runner, driver, stub and linked HeadCalc unchanged; immutable weather/archive Git references unchanged but generated oracles must be verified by actual original runner.",
+        "scientific_claim": "Bounded cross-toolchain discrimination only: actual original four-day file-weather runner on the exact candidate with existing local GNU Fortran 14.2.0 Debian toolchain, unchanged compiler flags, source inputs, driver and script. Preserve output bytes and original system comparator/runner exit. Establish whether the observed GNU 15.2.0 bitwise discrepancy also appears in this local build. Not formal owner admission, not compiler-causation proof from two hosts.",
+        "owner": "MC-CROP01 authentic production weather/day-start and F-KT accepted-state composition; diagnosis of failed focused exactness, not admission",
+        "authority": "integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md",
+        "expected_seconds": 600,
+        "existing_evidence": "Original run 51911019223 and diagnostic 51916346171 on exact candidate and GNU Fortran 15.2.0 run all 12 individual native cases PASS, six same-optimization continuation pairs match, first cross-optimization cmp fails byte 99 line 2. Captured raw pairs show identical 42 differing lines in all three modes; root biomass 2.8939377120981176 versus 2.8939377120981167, 2 ULP, maximum absolute mixed-unit difference 1.0658141036401503e-14 and max 24 ULP. Receipt 4f3f740e4058caec56146bf2e32f676c43bdb23c. Earlier local GNU14.2 A7/A8 strict runner actually passed, different scope. Official DATAQUAL12 remains HOLD.",
+        "prior_execution": "FAILED",
+        "diagnosis": "Original cross-optimizer exactness comparison failed despite individual physical tests. New evidence question is specific compiler/toolchain sensitivity, using previously requested local GNU14.2 setup and identical fixture, not same-run duplication or tolerance change. Capture raw output pairs, do not mix compiler or host effects."
+      }
     }
   }
 }
