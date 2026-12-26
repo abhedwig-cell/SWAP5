@@ -923,5 +923,19 @@
     "current_baseline": "79cceedb8c35cf0fd79761ecd011b270245a67f1",
     "native_history": "0ad09280824f3cc964b738730b73e9572a71c06f",
     "whole_scientific_admission": false
+  },
+  "test_selection": {
+    "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+    "groups": {
+      "dataqual15_contact_topology_preservation": {
+        "changed_dependency": "Exact canonical a00e65e versus candidate c3bdf4f: direct source sorptivity_rate blob add647d2f4bc3dd480fa18adf8c2d78f30a5ace1 -> ed4c7671294dd67c0bad31318765a88c28d5dce0, adds fused rate-and-tangent overload and factors validation. Original evaluate_sorptivity_rate body byte-identical; unchanged unsaturated owner calls it. Original actual contact topology fixture explicitly compiles the changed module, with synthetic zero-sorptivity controls. Its observed scientific invariant is a bounded perched topology control, not new fused tangent or contact solver repair.",
+        "scientific_claim": "Separate focused original DATAQUAL15 qualify_andelst_contact.py O0/O2 without changes, 36 actual unsaturated owner contact rows, rate/amount consistency, finite jump and O0/O2 byte identity. This is diagnostic component preservation only, not Andelst trajectory, not new tangent qualification, not formal owner or F-CI. No stock/thermal/long campaign, no stale historical preflight repair.",
+        "owner": "DATAQUAL15 current contact topology diagnostic owner",
+        "authority": "integration/dataqual15/CONTACT_ENERGY_CANONICAL_RECEIPT_20261102.json",
+        "expected_seconds": 90,
+        "existing_evidence": "Historical 20261102 diagnostic receipt identifies bounded current-owner diagnostic only, production and reference unchanged then; historical sorptivity blob bdb659ad and actual candidate differ. Current corresponding owner workflow51785942586 job160095962290 cancelled in checkout; all scientific gates skipped. Original runner dff1d45054a0f799ec2b34c3c9bb55d4774ec165 and driver e069be3b1763e623ea91bab88314a6ef629100b6; direct current source changed despite old rate body unchanged. No current native topology result, no inherited PASS.",
+        "prior_execution": "NONE"
+      }
+    }
   }
 }
