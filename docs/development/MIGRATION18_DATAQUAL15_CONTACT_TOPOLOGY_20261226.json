@@ -1,0 +1,110 @@
+{
+  "status": "FOCUSED_CONTACT_TOPOLOGY_NATIVE_PASS_NO_REPAIR_OR_FORMAL_ADMISSION",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "selection_commit": "76cb75fbdfd7ac283db54f0c3927edb24e2b192c",
+  "selection_tree": "d852e4cf828500c62e073a7f8daa4e19517acf79",
+  "wrapper": "52874c6b985cb11e621b559c96e0debf05da664c",
+  "run": 51922599038,
+  "job": 160533161174,
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "native_report": {
+    "scope": "SYNTHETIC_DTO_REAL_OWNER_TOPOLOGY_CONTROL_NOT_COMPLETE_ANDELST_REPLAY",
+    "measurement_commit": "76cb75fbdfd7ac283db54f0c3927edb24e2b192c",
+    "source_sha256": {
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2",
+      "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+      "tests/dataqual15/andelst_contact_driver.f90": "022ca659888671f948df0eb99fafedd9c9705f1d34c663d4b53eb1ff8183a016"
+    },
+    "source_git_blob": {
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "ed4c7671294dd67c0bad31318765a88c28d5dce0",
+      "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+      "tests/dataqual15/andelst_contact_driver.f90": "e069be3b1763e623ea91bab88314a6ef629100b6"
+    },
+    "repair_implemented": false,
+    "full_original_complete": false,
+    "builds": {
+      "O0": {
+        "command": [
+          "/usr/bin/gfortran",
+          "-O0",
+          "-g",
+          "-fcheck=all",
+          "-ffree-line-length-none",
+          "-J/home/runner/work/_temp/contact/O0",
+          "-I/home/runner/work/_temp/contact/O0",
+          "/home/runner/work/SWAP5/SWAP5/src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "/home/runner/work/SWAP5/SWAP5/src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "/home/runner/work/SWAP5/SWAP5/tests/dataqual15/andelst_contact_driver.f90",
+          "-o",
+          "/home/runner/work/_temp/contact/O0/contact"
+        ],
+        "rows": 36,
+        "executable_sha256": "f9dc19c946e7aa8b45c9dc136d157565085c6eb67fb27fbdce750b38276d76ce",
+        "stdout_sha256": "9749abbc4aa7489c5f514f4690cc1cfc697e64ec22263b1b9569696aa56974cd",
+        "jump_range_cm_day": [
+          0.11804975804645906,
+          0.11806975802645907
+        ]
+      },
+      "O2": {
+        "command": [
+          "/usr/bin/gfortran",
+          "-O2",
+          "-g",
+          "-fcheck=all",
+          "-ffree-line-length-none",
+          "-J/home/runner/work/_temp/contact/O2",
+          "-I/home/runner/work/_temp/contact/O2",
+          "/home/runner/work/SWAP5/SWAP5/src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "/home/runner/work/SWAP5/SWAP5/src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "/home/runner/work/SWAP5/SWAP5/tests/dataqual15/andelst_contact_driver.f90",
+          "-o",
+          "/home/runner/work/_temp/contact/O2/contact"
+        ],
+        "rows": 36,
+        "executable_sha256": "68a0094816609772e7b9e73e3fd16115b330124e2364f2ba14bb3033f7d3c553",
+        "stdout_sha256": "9749abbc4aa7489c5f514f4690cc1cfc697e64ec22263b1b9569696aa56974cd",
+        "jump_range_cm_day": [
+          0.11804975804645906,
+          0.11806975802645907
+        ]
+      }
+    },
+    "O0_O2_stdout_exact": true,
+    "status": "TOPOLOGY_CONTROL_PASS_CONTACT_REPAIR_OPEN"
+  },
+  "independent_stdout_sha256": "9749abbc4aa7489c5f514f4690cc1cfc697e64ec22263b1b9569696aa56974cd",
+  "independent_rows": 36,
+  "artifact": {
+    "id": 17902426503,
+    "bytes": 123124,
+    "digest": "sha256:62aaf2dbf46cba774e6ac6038f2737ac0106366cfd78fbb398f98d12148de8f0",
+    "expires_at": "2027-01-25T08:35:38Z",
+    "independent_zip_extraction": false
+  },
+  "historical_guard_static_only": {
+    "predecessor": "1844fad4522dbd15aa01db15720a4aec3eb7f7cd",
+    "allowed_paths": 12,
+    "old_status_blob": "7b04a7c06e94bd6d99e472898b740ba2da80291c",
+    "sorptivity_rate": {
+      "predecessor": "bdb659ad8aa313c18c7f2331a0cdbd3683585d10",
+      "canonical": "add647d2f4bc3dd480fa18adf8c2d78f30a5ace1",
+      "candidate": "ed4c7671294dd67c0bad31318765a88c28d5dce0",
+      "allowed": false
+    },
+    "main_water": {
+      "predecessor": "fd0d34b367dcc9e5d5b973ee8ea9524ee84f1d5b",
+      "canonical": "5a0c74d6ab4c2be1ea81e441f091e5403441f163",
+      "candidate": "47d35623e76f10035f6192a6dccb2c69d8e3fdcb",
+      "allowed": false
+    },
+    "backend": {
+      "predecessor": "722e2faedd019781423d8d444f40854da9ab6cf9",
+      "expected_after": "a6ff0ff33124929424d95edff42ac5c5ce6629b6",
+      "canonical": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761",
+      "candidate": "d8507bfafeeb0af894b2649d19159cb6f51b79ea"
+    },
+    "actual_gate_run": false
+  }
+}
