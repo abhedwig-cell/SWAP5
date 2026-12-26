@@ -1,0 +1,851 @@
+{
+  "scope": "STATIC_REMAINING_ORIGINAL_COMPONENT_INPUTS_NO_COMPILER_NO_NATIVE",
+  "baseline": {
+    "scope": "STATIC_REMAINING_ORIGINAL_COMPONENT_INPUTS_NO_COMPILER_NO_NATIVE",
+    "head": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+    "tree": "b63f6928d78b9df6a4939fab7758e600b0ea8117",
+    "render": {
+      "8": {
+        "status": "STATIC_RENDER_REFUSED",
+        "exception": "AssertionError",
+        "message": "('!  top layer\\n   fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) ', 0)",
+        "frames": [
+          {
+            "file": "dq15_remaining_component_static.py",
+            "line": 18,
+            "function": "<module>",
+            "source": "module=importlib.import_module(mod);p=new/('V'+str(n));p.mkdir();sh=module.render(p);assert all(x.is_relative_to(root) and y.is_relative_to(p) for x,y in sh.items());r=json.loads((p/'MODEL.json').read_text());assert all(sha(sh[root/k])==h for k,h in r['rendered_sources_sha256'].items());shadow[n]=sh"
+          },
+          {
+            "file": "build_joint_pore_volume_candidate.py",
+            "line": 98,
+            "function": "render",
+            "source": "s = once(s, top, '')"
+          },
+          {
+            "file": "build_joint_entry_candidate.py",
+            "line": 8,
+            "function": "once",
+            "source": "assert s.count(old)==1,(old[:80],s.count(old));return s.replace(old,new)"
+          }
+        ]
+      }
+    },
+    "lanes": {
+      "current_view": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+            "selection": "direct",
+            "sha256": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94"
+          },
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+            "selection": "direct",
+            "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+            "selection": "shadow",
+            "sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+            "selection": "direct",
+            "sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+            "selection": "direct",
+            "sha256": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+            "selection": "direct",
+            "sha256": "c3b81fc54a8dce01665b0b915e269138ea9818d7e4bc17dee93ac51632b79e6e"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+            "selection": "direct",
+            "sha256": "26806684e30deeffcd8e00e713cffcea1b77d4ff78c122e6a95a220e89a7d756"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+            "selection": "direct",
+            "sha256": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+            "selection": "direct",
+            "sha256": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+            "selection": "shadow",
+            "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_standard_storage.f90",
+            "selection": "direct",
+            "sha256": "fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8"
+          },
+          {
+            "path": "src/solver/mod_b111_profile_groundwater_projection.f90",
+            "selection": "direct",
+            "sha256": "c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66"
+          },
+          {
+            "path": "src/runtime/mod_macropore_standard_rate_adapter.f90",
+            "selection": "shadow",
+            "sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          {
+            "path": "tests/dataqual15/joint_current_view_driver.f90",
+            "selection": "direct",
+            "sha256": "23f442a720948235e84907335d7898228efcf0fe9cb7b47697047d85840b15a1"
+          }
+        ]
+      },
+      "positive_pond": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_default_mvg_provider.f90",
+            "selection": "direct",
+            "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+          },
+          {
+            "path": "src/process/mod_restricted_surface_evaporation.f90",
+            "selection": "direct",
+            "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+          },
+          {
+            "path": "src/solver/mod_b110_dynamic_top_boundary_provider.f90",
+            "selection": "shadow",
+            "sha256": "81d3b76f2726e80c9548d49f9c8bdc0fcfc9ba701fd67edef1974fa7abd37f4f"
+          },
+          {
+            "path": "src/solver/mod_b111_profile_groundwater_projection.f90",
+            "selection": "shadow",
+            "sha256": "2ec9b80a3bbd118f83e38ce09758671db890b9509a67b2e1c1d2032ef69bf8ef"
+          },
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/runtime/mod_fmr_macropore_top_input.f90",
+            "selection": "shadow",
+            "sha256": "76c3445af8412fd6222eb789578f10b407f6681fba364d78708e382408e9c8c9"
+          },
+          {
+            "path": "tests/dataqual15/joint_positive_pond_driver.f90",
+            "selection": "direct",
+            "sha256": "54ef23ac44a26e451d47ff3cd5d6f3c18521aaabade35ecefa6852c33a5e971a"
+          }
+        ]
+      },
+      "pore_volume": {
+        "status": "NOT_RESOLVED_RENDER_REFUSED"
+      },
+      "upper_support": {
+        "status": "NOT_RESOLVED_RENDER_REFUSED"
+      },
+      "source_callback": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_source_sink_provider.f90",
+            "selection": "shadow",
+            "sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          {
+            "path": "tests/dataqual15/joint_source_callback_driver.f90",
+            "selection": "direct",
+            "sha256": "132b6b2cc7adb0ceb0d3f2c99a5801475f42abb328afcc4e739b33657a4ca512"
+          }
+        ]
+      },
+      "empty_pocket": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_standard_storage.f90",
+            "selection": "direct",
+            "sha256": "fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_vertical_flux_reconstruction.f90",
+            "selection": "direct",
+            "sha256": "0c86ae585e64abe3e9663dcaa3e57bb95c3ffdc0552a36305f7c926fe6a3b1e6"
+          },
+          {
+            "path": "tests/dataqual15/empty_pocket_driver.f90",
+            "selection": "direct",
+            "sha256": "1641d437a8aec2af6ff98d49c5b719b7839c33fb0a5329d8534ae9e612ed2a82"
+          }
+        ]
+      },
+      "limiter_ratio": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+            "selection": "direct",
+            "sha256": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6"
+          },
+          {
+            "path": "tests/dataqual15/limiter_ratio_actual_request.txt",
+            "selection": "direct",
+            "sha256": "e33e31912446120ce2978537c3267e8a3c911e7b1e5f8b8b95b5546c22aa2005"
+          },
+          {
+            "path": "tests/dataqual15/limiter_ratio_driver.f90",
+            "selection": "direct",
+            "sha256": "ae0f0578c06b093e5af09fd3baebc31f14355cc6fac69b4f1782facb552ff596"
+          },
+          {
+            "path": "tests/nut-sol/test_dataqual07_storage_bounds.f90",
+            "selection": "direct",
+            "sha256": "352ba2b14d6bdb992225e986b2c89ad7705e372092cc43c5957451580627633b"
+          }
+        ]
+      },
+      "source_event": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/runtime/mod_interception_source_window_runtime.f90",
+            "selection": "direct",
+            "sha256": "aef9e30f3463b8422301d2d68d4b7f58db355a90e1ec3313ef6918d496caa6d2"
+          },
+          {
+            "path": "tests/dataqual15/source_event_endpoint_driver.f90",
+            "selection": "direct",
+            "sha256": "c4a5f3bb4a0183730b2b13d8f82a0ba81338e8b1e8d5d983e1143a43af692b59"
+          },
+          {
+            "path": "tests/dataqual15/source_event_phase_driver.F90",
+            "selection": "direct",
+            "sha256": "d20d4f37d06cb38f9e21d4a1abcdc7be92b9c14d3633e9c9714aab24ee1a5297"
+          },
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_default_mvg_provider.f90",
+            "selection": "direct",
+            "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+          },
+          {
+            "path": "src/process/mod_restricted_surface_evaporation.f90",
+            "selection": "direct",
+            "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+          },
+          {
+            "path": "src/solver/mod_b110_dynamic_top_boundary_provider.f90",
+            "selection": "direct",
+            "sha256": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6"
+          },
+          {
+            "path": "src/crop/mod_crop_root_uptake_input_contract.f90",
+            "selection": "direct",
+            "sha256": "01c08474c08d65cfca15055acb4aaaea1ca54968c8ae0d408a377a32d6d9f176"
+          },
+          {
+            "path": "src/process/mod_rutter_interception_process.f90",
+            "selection": "direct",
+            "sha256": "7d0bc19366a331d793860e1b22e3407c682b64158a86eb6f59d032e325af17ab"
+          },
+          {
+            "path": "src/process/mod_rutter_event_integrator.f90",
+            "selection": "direct",
+            "sha256": "8033bcca89c8d488db2d754f1b345234e4dcea5f2b8fc7aad5ca45abab91de5f"
+          },
+          {
+            "path": "src/runtime/mod_rutter_source_window_processor.f90",
+            "selection": "direct",
+            "sha256": "8a9ae57b3956ec7e5418d0b450f3158a7cf947a3f25367d0f397270f633c25f5"
+          },
+          {
+            "path": "src/runtime/mod_fmr_rutter_output_application_binding.f90",
+            "selection": "direct",
+            "sha256": "5cab91a8d93d929ed76aeb2ae1b8134f540f4f5c2eead482ba40cd7f836fcd7b"
+          },
+          {
+            "path": "src/runtime/mod_fmr_rutter_source_window_application.f90",
+            "selection": "direct",
+            "sha256": "e2af9559997f8cd561b7d4f5adde919673b757788d6ecfea16a3ec33833e04cf"
+          },
+          {
+            "path": "tests/fpm/test_f_mig431_int13_rutter_source_window.f90",
+            "selection": "direct",
+            "sha256": "a4b0cf399633cb1bf6d991e926a202244b23db5554985acaf34f7256d170af1b"
+          }
+        ]
+      }
+    },
+    "source_event_default_current_main_water_read": false,
+    "runner_inputs": {
+      "tests/dataqual15/run_joint_current_view_contract.py": {
+        "blob": "d9e7fa644d2a3563954ca51af281f64b831748d3",
+        "sha256": "91d23b1aa020404328163c4bda8c934c245c2cff15f1fd7da72d89b48b03d4ec"
+      },
+      "tests/dataqual15/run_joint_source_callback_contract.py": {
+        "blob": "71aac0814b6de57cc68fc7ed2c3cf1eccaf23e39",
+        "sha256": "42e3aa78bf63db48ee2380183f3165e3b9ec4ec48e6f7eaba90c167466c37101"
+      },
+      "tests/dataqual15/run_empty_pocket_contract.py": {
+        "blob": "95f48033fbae9eda5adf9050ee6da915d2479194",
+        "sha256": "86fd3e2f3a4a0886b4e51b503e4675643e8c53775330422ba444aef8743e833d"
+      },
+      "tests/dataqual15/run_limiter_ratio_contracts.py": {
+        "blob": "6a9faea3a9cc4bc18fbd44629f730efdf16c410a",
+        "sha256": "46fad50f67045ba41b7f1ebe7e22ab63a04701c63bbc403389b06227c9078a48"
+      },
+      "tests/dataqual15/run_source_event_contracts.py": {
+        "blob": "b38633cea6362ff9a0d4fc977cf6dd0e1d029161",
+        "sha256": "165a6afe6d4f558e377717d0c01e90adca9818b6f61c78a5c3a27dbb6a845591"
+      },
+      "tests/dataqual15/build_joint_pore_volume_candidate.py": {
+        "blob": "1be2f5d9ebeb27246c36e7e48eec9e76a733fefa",
+        "sha256": "96c7c9d673edd034082ae452ebe0c8b28cc69130e19333f0cae826ed5a965d55"
+      },
+      "tests/dataqual15/build_joint_upper_support_candidate.py": {
+        "blob": "f6095fc0c81721723d40c475cc75312fc7ee1c8f",
+        "sha256": "e16ab827981448ed9402d644974dcf273fe07642bb19cd3f01801a3cab641b2f"
+      },
+      "tests/dataqual15/joint_pore_volume_projection.inc": {
+        "blob": "f62611664fbf27a40642caaae59499d04e40ced4",
+        "sha256": "9278e726c3a166c092614e7131e8e3cfd0c22ebe6472ac47413c55d25e3fc019"
+      }
+    }
+  },
+  "candidate": {
+    "scope": "STATIC_REMAINING_ORIGINAL_COMPONENT_INPUTS_NO_COMPILER_NO_NATIVE",
+    "head": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+    "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+    "render": {
+      "8": {
+        "status": "STATIC_RENDER_REFUSED",
+        "exception": "AssertionError",
+        "message": "('!  top layer\\n   fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) ', 0)",
+        "frames": [
+          {
+            "file": "dq15_remaining_component_static.py",
+            "line": 18,
+            "function": "<module>",
+            "source": "module=importlib.import_module(mod);p=new/('V'+str(n));p.mkdir();sh=module.render(p);assert all(x.is_relative_to(root) and y.is_relative_to(p) for x,y in sh.items());r=json.loads((p/'MODEL.json').read_text());assert all(sha(sh[root/k])==h for k,h in r['rendered_sources_sha256'].items());shadow[n]=sh"
+          },
+          {
+            "file": "build_joint_pore_volume_candidate.py",
+            "line": 98,
+            "function": "render",
+            "source": "s = once(s, top, '')"
+          },
+          {
+            "file": "build_joint_entry_candidate.py",
+            "line": 8,
+            "function": "once",
+            "source": "assert s.count(old)==1,(old[:80],s.count(old));return s.replace(old,new)"
+          }
+        ]
+      }
+    },
+    "lanes": {
+      "current_view": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+            "selection": "direct",
+            "sha256": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94"
+          },
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+            "selection": "direct",
+            "sha256": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+            "selection": "shadow",
+            "sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+            "selection": "direct",
+            "sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+            "selection": "direct",
+            "sha256": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+            "selection": "direct",
+            "sha256": "93d4d2fa8f0223d0707899f2abad148d51fb4eb8ef40ad7302e15a17de51744b"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+            "selection": "direct",
+            "sha256": "20e7a2f7835a8ee0b9900dcb256ea6949f2ba6d444633aa66d807e4fc05e59c9"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+            "selection": "direct",
+            "sha256": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+            "selection": "direct",
+            "sha256": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+            "selection": "shadow",
+            "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_standard_storage.f90",
+            "selection": "direct",
+            "sha256": "fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8"
+          },
+          {
+            "path": "src/solver/mod_b111_profile_groundwater_projection.f90",
+            "selection": "direct",
+            "sha256": "c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66"
+          },
+          {
+            "path": "src/runtime/mod_macropore_standard_rate_adapter.f90",
+            "selection": "shadow",
+            "sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          {
+            "path": "tests/dataqual15/joint_current_view_driver.f90",
+            "selection": "direct",
+            "sha256": "23f442a720948235e84907335d7898228efcf0fe9cb7b47697047d85840b15a1"
+          }
+        ]
+      },
+      "positive_pond": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_default_mvg_provider.f90",
+            "selection": "direct",
+            "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+          },
+          {
+            "path": "src/process/mod_restricted_surface_evaporation.f90",
+            "selection": "direct",
+            "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+          },
+          {
+            "path": "src/solver/mod_b110_dynamic_top_boundary_provider.f90",
+            "selection": "shadow",
+            "sha256": "81d3b76f2726e80c9548d49f9c8bdc0fcfc9ba701fd67edef1974fa7abd37f4f"
+          },
+          {
+            "path": "src/solver/mod_b111_profile_groundwater_projection.f90",
+            "selection": "shadow",
+            "sha256": "2ec9b80a3bbd118f83e38ce09758671db890b9509a67b2e1c1d2032ef69bf8ef"
+          },
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/runtime/mod_fmr_macropore_top_input.f90",
+            "selection": "shadow",
+            "sha256": "76c3445af8412fd6222eb789578f10b407f6681fba364d78708e382408e9c8c9"
+          },
+          {
+            "path": "tests/dataqual15/joint_positive_pond_driver.f90",
+            "selection": "direct",
+            "sha256": "54ef23ac44a26e451d47ff3cd5d6f3c18521aaabade35ecefa6852c33a5e971a"
+          }
+        ]
+      },
+      "pore_volume": {
+        "status": "NOT_RESOLVED_RENDER_REFUSED"
+      },
+      "upper_support": {
+        "status": "NOT_RESOLVED_RENDER_REFUSED"
+      },
+      "source_callback": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_source_sink_provider.f90",
+            "selection": "shadow",
+            "sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          {
+            "path": "tests/dataqual15/joint_source_callback_driver.f90",
+            "selection": "direct",
+            "sha256": "132b6b2cc7adb0ceb0d3f2c99a5801475f42abb328afcc4e739b33657a4ca512"
+          }
+        ]
+      },
+      "empty_pocket": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/runtime/mod_macropore_continuation_state.f90",
+            "selection": "direct",
+            "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+            "selection": "direct",
+            "sha256": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+            "selection": "direct",
+            "sha256": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7"
+          },
+          {
+            "path": "src/process/macropore/mod_macropore_standard_storage.f90",
+            "selection": "direct",
+            "sha256": "fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8"
+          },
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_vertical_flux_reconstruction.f90",
+            "selection": "direct",
+            "sha256": "0c86ae585e64abe3e9663dcaa3e57bb95c3ffdc0552a36305f7c926fe6a3b1e6"
+          },
+          {
+            "path": "tests/dataqual15/empty_pocket_driver.f90",
+            "selection": "direct",
+            "sha256": "1641d437a8aec2af6ff98d49c5b719b7839c33fb0a5329d8534ae9e612ed2a82"
+          }
+        ]
+      },
+      "limiter_ratio": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+            "selection": "direct",
+            "sha256": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6"
+          },
+          {
+            "path": "tests/dataqual15/limiter_ratio_actual_request.txt",
+            "selection": "direct",
+            "sha256": "e33e31912446120ce2978537c3267e8a3c911e7b1e5f8b8b95b5546c22aa2005"
+          },
+          {
+            "path": "tests/dataqual15/limiter_ratio_driver.f90",
+            "selection": "direct",
+            "sha256": "ae0f0578c06b093e5af09fd3baebc31f14355cc6fac69b4f1782facb552ff596"
+          },
+          {
+            "path": "tests/nut-sol/test_dataqual07_storage_bounds.f90",
+            "selection": "direct",
+            "sha256": "352ba2b14d6bdb992225e986b2c89ad7705e372092cc43c5957451580627633b"
+          }
+        ]
+      },
+      "source_event": {
+        "status": "STATIC_CLOSURE",
+        "ordered_inputs": [
+          {
+            "path": "src/runtime/mod_interception_source_window_runtime.f90",
+            "selection": "direct",
+            "sha256": "aef9e30f3463b8422301d2d68d4b7f58db355a90e1ec3313ef6918d496caa6d2"
+          },
+          {
+            "path": "tests/dataqual15/source_event_endpoint_driver.f90",
+            "selection": "direct",
+            "sha256": "c4a5f3bb4a0183730b2b13d8f82a0ba81338e8b1e8d5d983e1143a43af692b59"
+          },
+          {
+            "path": "tests/dataqual15/source_event_phase_driver.F90",
+            "selection": "direct",
+            "sha256": "d20d4f37d06cb38f9e21d4a1abcdc7be92b9c14d3633e9c9714aab24ee1a5297"
+          },
+          {
+            "path": "src/solver/mod_soil_water_solver_contract.f90",
+            "selection": "direct",
+            "sha256": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410"
+          },
+          {
+            "path": "src/solver/mod_b110_default_mvg_provider.f90",
+            "selection": "direct",
+            "sha256": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11"
+          },
+          {
+            "path": "src/process/mod_restricted_surface_evaporation.f90",
+            "selection": "direct",
+            "sha256": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475"
+          },
+          {
+            "path": "src/solver/mod_b110_dynamic_top_boundary_provider.f90",
+            "selection": "direct",
+            "sha256": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6"
+          },
+          {
+            "path": "src/crop/mod_crop_root_uptake_input_contract.f90",
+            "selection": "direct",
+            "sha256": "01c08474c08d65cfca15055acb4aaaea1ca54968c8ae0d408a377a32d6d9f176"
+          },
+          {
+            "path": "src/process/mod_rutter_interception_process.f90",
+            "selection": "direct",
+            "sha256": "7d0bc19366a331d793860e1b22e3407c682b64158a86eb6f59d032e325af17ab"
+          },
+          {
+            "path": "src/process/mod_rutter_event_integrator.f90",
+            "selection": "direct",
+            "sha256": "8033bcca89c8d488db2d754f1b345234e4dcea5f2b8fc7aad5ca45abab91de5f"
+          },
+          {
+            "path": "src/runtime/mod_rutter_source_window_processor.f90",
+            "selection": "direct",
+            "sha256": "8a9ae57b3956ec7e5418d0b450f3158a7cf947a3f25367d0f397270f633c25f5"
+          },
+          {
+            "path": "src/runtime/mod_fmr_rutter_output_application_binding.f90",
+            "selection": "direct",
+            "sha256": "5cab91a8d93d929ed76aeb2ae1b8134f540f4f5c2eead482ba40cd7f836fcd7b"
+          },
+          {
+            "path": "src/runtime/mod_fmr_rutter_source_window_application.f90",
+            "selection": "direct",
+            "sha256": "e2af9559997f8cd561b7d4f5adde919673b757788d6ecfea16a3ec33833e04cf"
+          },
+          {
+            "path": "tests/fpm/test_f_mig431_int13_rutter_source_window.f90",
+            "selection": "direct",
+            "sha256": "a4b0cf399633cb1bf6d991e926a202244b23db5554985acaf34f7256d170af1b"
+          }
+        ]
+      }
+    },
+    "source_event_default_current_main_water_read": false,
+    "runner_inputs": {
+      "tests/dataqual15/run_joint_current_view_contract.py": {
+        "blob": "d9e7fa644d2a3563954ca51af281f64b831748d3",
+        "sha256": "91d23b1aa020404328163c4bda8c934c245c2cff15f1fd7da72d89b48b03d4ec"
+      },
+      "tests/dataqual15/run_joint_source_callback_contract.py": {
+        "blob": "71aac0814b6de57cc68fc7ed2c3cf1eccaf23e39",
+        "sha256": "42e3aa78bf63db48ee2380183f3165e3b9ec4ec48e6f7eaba90c167466c37101"
+      },
+      "tests/dataqual15/run_empty_pocket_contract.py": {
+        "blob": "95f48033fbae9eda5adf9050ee6da915d2479194",
+        "sha256": "86fd3e2f3a4a0886b4e51b503e4675643e8c53775330422ba444aef8743e833d"
+      },
+      "tests/dataqual15/run_limiter_ratio_contracts.py": {
+        "blob": "6a9faea3a9cc4bc18fbd44629f730efdf16c410a",
+        "sha256": "46fad50f67045ba41b7f1ebe7e22ab63a04701c63bbc403389b06227c9078a48"
+      },
+      "tests/dataqual15/run_source_event_contracts.py": {
+        "blob": "b38633cea6362ff9a0d4fc977cf6dd0e1d029161",
+        "sha256": "165a6afe6d4f558e377717d0c01e90adca9818b6f61c78a5c3a27dbb6a845591"
+      },
+      "tests/dataqual15/build_joint_pore_volume_candidate.py": {
+        "blob": "1be2f5d9ebeb27246c36e7e48eec9e76a733fefa",
+        "sha256": "96c7c9d673edd034082ae452ebe0c8b28cc69130e19333f0cae826ed5a965d55"
+      },
+      "tests/dataqual15/build_joint_upper_support_candidate.py": {
+        "blob": "f6095fc0c81721723d40c475cc75312fc7ee1c8f",
+        "sha256": "e16ab827981448ed9402d644974dcf273fe07642bb19cd3f01801a3cab641b2f"
+      },
+      "tests/dataqual15/joint_pore_volume_projection.inc": {
+        "blob": "f62611664fbf27a40642caaae59499d04e40ced4",
+        "sha256": "9278e726c3a166c092614e7131e8e3cfd0c22ebe6472ac47413c55d25e3fc019"
+      }
+    }
+  },
+  "runners_exact": true,
+  "comparison": {
+    "current_view": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 18,
+      "candidate_input_count": 18,
+      "changed": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+      ],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": false
+    },
+    "positive_pond": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 10,
+      "candidate_input_count": 10,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "pore_volume": {
+      "baseline_status": "NOT_RESOLVED_RENDER_REFUSED",
+      "candidate_status": "NOT_RESOLVED_RENDER_REFUSED",
+      "baseline_input_count": 0,
+      "candidate_input_count": 0,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "upper_support": {
+      "baseline_status": "NOT_RESOLVED_RENDER_REFUSED",
+      "candidate_status": "NOT_RESOLVED_RENDER_REFUSED",
+      "baseline_input_count": 0,
+      "candidate_input_count": 0,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "source_callback": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 3,
+      "candidate_input_count": 3,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "empty_pocket": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 6,
+      "candidate_input_count": 6,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "limiter_ratio": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 4,
+      "candidate_input_count": 4,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    },
+    "source_event": {
+      "baseline_status": "STATIC_CLOSURE",
+      "candidate_status": "STATIC_CLOSURE",
+      "baseline_input_count": 14,
+      "candidate_input_count": 14,
+      "changed": [],
+      "added": [],
+      "removed": [],
+      "same_ordered_input_map": true
+    }
+  },
+  "V8_same_exact_render_refusal": true
+}
