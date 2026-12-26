@@ -44,7 +44,18 @@ jobs:
           test "$(git hash-object 'tests/fmig431/run_crop_file_weather_production.sh')" = "b4cfeedb9a09339ef095005243168978d1376956"
           test "$(git hash-object 'tests/fmig431/test_crop_file_weather_production.f90')" = "5350f175cccda6f01c9812afb7c231a1cb118cc8"
           test "$(git hash-object 'tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz')" = "1f29a06d7bfd4b23c9c3ff0cc2086f9d3abc0313"
-          test "$(git hash-object 'integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64')" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          authority_archive='integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64'
+          test "$(git rev-parse "HEAD:$authority_archive")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          git check-attr -a -- "$authority_archive"
+          git cat-file blob "HEAD:$authority_archive" > "$RUNNER_TEMP/exact-authority-archive.b64"
+          test "$(git hash-object --no-filters "$RUNNER_TEMP/exact-authority-archive.b64")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          if ! cmp -s "$authority_archive" "$RUNNER_TEMP/exact-authority-archive.b64"; then
+            echo 'Restore raw immutable archive bytes from verified selected Git object'
+            cp "$RUNNER_TEMP/exact-authority-archive.b64" "$authority_archive"
+          fi
+          cmp "$authority_archive" "$RUNNER_TEMP/exact-authority-archive.b64"
+          test "$(git hash-object --no-filters "$authority_archive")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          git diff --exit-code HEAD
           test "$(git hash-object 'integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json')" = "207af94b62dc5a3ae77f34d9ef4d18896d78f551"
           test "$(git hash-object 'integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md')" = "321f37e2c1724f937e6f43631d2fbca9c26931c6"
           gfortran --version
