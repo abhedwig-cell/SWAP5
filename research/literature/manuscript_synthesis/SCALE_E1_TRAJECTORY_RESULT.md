@@ -1,5 +1,7 @@
 # SCALE E1 · eerste kolomproef met voorgeschreven onderrand
 
+> De volgende [vergelijking met één effectieve kolom](SCALE_E1_EFFECTIVE_RESULT.md) liet zien dat de oorspronkelijke steunfixture bij constante opgelegde drukhoogte toch uitstroom gaf. Gebruik de uitkomsten hieronder als historische technische controle. De gecorrigeerde vergelijking gebruikt consistente knooppuntafstanden en bevat nulproeven.
+
 De LOW05-A-controle en de technische SCALE-proef slaagden lokaal met GNU Fortran 14.2.0 op Debian 13, x86-64, op O0 en O2. De 137 afhankelijkheden uit het gepubliceerde LOW05-A-resultaat zijn gereconstrueerd en aan hun SHA-256-waarden getoetst. De twee uitgevoerde drivers compileerden een deelverzameling uit die bronbasis. De gebruikte [bronrevisie](https://github.com/abhedwig-cell/SWAP5/commit/85fca2c965b38d15bb3a2157d07fef00146e9aca) is de eerder gekwalificeerde LOW05-A-versie. Op de canonieke onderzoeksbasis weken 48 van de 137 bestanden af. Deze lokale uitkomst geldt voor de gereconstrueerde versie.
 
 ## Opzet en uitkomst
