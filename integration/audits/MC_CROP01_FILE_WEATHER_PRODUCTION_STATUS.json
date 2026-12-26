@@ -1413,5 +1413,19 @@
       "scope": "Historical task2/task3 pre-emergence production profile; delayed physical emergence/root/growth and full crop lifecycle remain open."
     },
     "master_reconciliation_head": "2b0e0a5e30bcf43f10d51863d035a1a5134fdc27"
+  },
+  "test_selection": {
+    "candidate": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+    "groups": {
+      "file_weather_canonical_baseline_diagnostic": {
+        "changed_dependency": "Exact canonical predecessor a00e65e versus migration candidate c3bdf4f: actual resolver closure 273 versus 275 sources, two added policy/execution contracts plus nine changed linked/compiled/runner dependencies. Original four-day runner, driver, historical weather and oracles are Git-identical. Need same-toolchain canonical baseline to distinguish already-present arithmetic differences from migration-specific change.",
+        "scientific_claim": "Separate bounded baseline diagnostic on unchanged canonical scientific source with original file-weather runner and same hosted GNU Fortran 15.2.0-16ubuntu1. Retain all original flags, positive and negative tests, cmp and return code; capture paired original outputs, compare against recorded candidate outputs independently. Not formal owner or F-CI admission and not a historical DATAQUAL12 guard repair.",
+        "owner": "MC-CROP01 authentic production weather/day-start and F-KT accepted-state composition; baseline control for migration exactness only",
+        "authority": "integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md",
+        "expected_seconds": 360,
+        "existing_evidence": "Actual candidate original run 51911019223 and diagnostic 51916346171 on GNU Fortran 15.2.0: 12 individual native PASS, six same-optimization restart cmp exact, first neutral cross-optimizer comparison fails byte99 line2. All three diagnostics independently show the same 42 rooted/day-end crop and temperature hex differences. Source-bound receipt 4f3f740e4058caec56146bf2e32f676c43bdb23c. Exact canonical same-compiler four-day test not yet observed; historical source-bound 27fe22ff pass is different revision. Need original unmodified baseline run rather than infer from stale historical evidence.",
+        "prior_execution": "NONE"
+      }
+    }
   }
 }
