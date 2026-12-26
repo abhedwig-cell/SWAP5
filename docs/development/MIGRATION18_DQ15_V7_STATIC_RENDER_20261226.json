@@ -1,0 +1,1229 @@
+{
+  "scope": "STATIC_PRIVATE_RESEARCH_RENDER_ONLY_NO_COMPILER_NO_NATIVE_NO_ADMISSION",
+  "both_rendered_all_stages": true,
+  "same_materialized_research_builder_inputs": true,
+  "stages": [
+    {
+      "stage": 1,
+      "shadow_paths": 4,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ]
+    },
+    {
+      "stage": 2,
+      "shadow_paths": 5,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ]
+    },
+    {
+      "stage": 3,
+      "shadow_paths": 6,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ]
+    },
+    {
+      "stage": 4,
+      "shadow_paths": 8,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ]
+    },
+    {
+      "stage": 5,
+      "shadow_paths": 8,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ]
+    },
+    {
+      "stage": 6,
+      "shadow_paths": 9,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ]
+    },
+    {
+      "stage": 7,
+      "shadow_paths": 12,
+      "changed_original": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "changed_rendered": [
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ]
+    }
+  ],
+  "baseline": {
+    "scope": "STATIC_PRIVATE_RESEARCH_RENDER_ONLY_NO_COMPILER_NO_NATIVE_NO_ADMISSION",
+    "head": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+    "tree": "b63f6928d78b9df6a4939fab7758e600b0ea8117",
+    "input_blobs": {
+      "tests/dataqual15/build_joint_bottom_contact_candidate.py": {
+        "blob": "ccf67a2dd42d458dff6d109f3e353911d755fccc",
+        "sha256": "c79e06429afd0d4db50126bf8f453902ed578c211602752ab0c9bf5071cdd46f"
+      },
+      "tests/dataqual15/build_joint_connectivity_candidate.py": {
+        "blob": "524ab621fdb8f0b4238484cee643a3e82e4e1889",
+        "sha256": "77ca53d85865a2c97a27c4f61edaf588028290e424d4075ef4e7ea99c6f6c482"
+      },
+      "tests/dataqual15/build_joint_contact_candidate.py": {
+        "blob": "46e802195682e3874c786517000cc74a5afbc4e6",
+        "sha256": "29b8c4302224807e5db5880d1e331965008199f922acaf107cf4194b9bdaa8c7"
+      },
+      "tests/dataqual15/build_joint_current_view_candidate.py": {
+        "blob": "1679e3955914077e7d41cbc955ef1e58e3f9c03f",
+        "sha256": "9e7bdc1fd4c51a2e0a93e7584e5ee1597d16b8266dc6c00cf7b64280fea7639e"
+      },
+      "tests/dataqual15/build_joint_drainage_candidate.py": {
+        "blob": "ecf41d335f9f7992db66b31157ebabab2862d98f",
+        "sha256": "29bd09ced1a43ac8d5d6d97e623b63c6f700d5a8bb9c6241f4d074a21529f519"
+      },
+      "tests/dataqual15/build_joint_entry_candidate.py": {
+        "blob": "b6434be15b4622f1394b526791ae838a5d83ea9a",
+        "sha256": "da4ca925ae5df6015b8e24b32e62a9955db48c12f47f34025b29ac3ea3f07f07"
+      },
+      "tests/dataqual15/build_joint_saturation_contact_candidate.py": {
+        "blob": "5d830c11a84bd48238cd593d038c10b5df7ad125",
+        "sha256": "c3d7dfc93dcbdfbcb78cc093b419fd093e78f7ea3e9242c4cee2cc1027c9b292"
+      },
+      "tests/dataqual15/research/contact_headcalc_methods.inc": {
+        "blob": "b3b1970b2ef2f4edd937072ba84e168a1a103e72",
+        "sha256": "b8f96812df8824c48b0d544f497907a0eefcea1d552c2fca555726bd5e7463ef"
+      },
+      "tests/dataqual15/research/contact_provider_methods.inc": {
+        "blob": "8e628fef451ffc435353f16918945f348c3b1510",
+        "sha256": "cb150e52166b7b33145ff6c96fb152c87fd9494d287844c06b0436aca03bdee2"
+      },
+      "tests/dataqual15/research/coupled_headcalc_methods.inc": {
+        "blob": "78e006f80d93f3a58181ee8901fc03f33647b825",
+        "sha256": "2943fec33a2d7f0cde344d5a27558b0432bb6f0e83c1e56479a7df33fafce9bc"
+      },
+      "tests/dataqual15/research/coupled_provider_methods.inc": {
+        "blob": "405e5cd8ab307d7d2ed78154a84d3266370a9f80",
+        "sha256": "3b14f9e071d8a7af42256277e26d993dc24dca3b9d67029c7dea827858b403d6"
+      },
+      "tests/dataqual15/research/joint_contact_headcalc.inc": {
+        "blob": "2fb0954f6644e1fe30858d0f634d5177226b86e6",
+        "sha256": "6b862a7d8b895ce4365a882c30a476e108173138aa7f389f702110ebde1ba92b"
+      },
+      "tests/dataqual15/research/joint_current_view_headcalc.inc": {
+        "blob": "11f1bc1d5c886cd62bc2c516203917749c895e6c",
+        "sha256": "b6db92d4dcac0a767e03ab7694f8f0e00b942ff65ad841753b0aa733e81bb8a1"
+      },
+      "tests/dataqual15/research/joint_entry_headcalc.inc": {
+        "blob": "9ab361ce8d8d1b5c8e1ca58045e58a29df63b0f9",
+        "sha256": "223847090a06241b1a1bee14adfe3c57bac8897c27cf6acfa1f98da3abb67d4e"
+      },
+      "tests/dataqual15/research/memory_headcalc_methods.inc": {
+        "blob": "78e006f80d93f3a58181ee8901fc03f33647b825",
+        "sha256": "2943fec33a2d7f0cde344d5a27558b0432bb6f0e83c1e56479a7df33fafce9bc"
+      },
+      "tests/dataqual15/research/memory_provider_methods.inc": {
+        "blob": "d1d69d16062ed55ff236b515cde344eeba6d4b38",
+        "sha256": "ba245aedff5f16408c10ef3190be82a6347ec47a61fec0329a2fa3720fcbf9c3"
+      },
+      "tests/dataqual15/research/native_coupled_restart.inc": {
+        "blob": "aecb5570f92332eefc5bd234922be594304ea696",
+        "sha256": "15319fd7e5f7d2dda1151f20cd8ed5bb0edb2c6ce74325fcd4854ab57958a57d"
+      },
+      "tests/dataqual15/research/native_transaction_headcalc.inc": {
+        "blob": "ad18c6b284ea8918faec55b70c3b283a74e1173e",
+        "sha256": "880d4c1f9a65aa469464f8a6f351d47cebfd39384bed6f1e62a76b8ca416d12e"
+      },
+      "tests/dataqual15/research/native_transaction_provider.inc": {
+        "blob": "18043646cf668f04241e44ee4ab3600696281045",
+        "sha256": "ef23425f2e2dd446dacf5935a8ae27ffb35b705a37bce563b90e684bf94beb89"
+      },
+      "tests/dataqual15/research/native_transaction_rates.inc": {
+        "blob": "a98201fcc7d76adc4cc100ca7ec1427991f72cba",
+        "sha256": "27e181eb49c16326e3e680d62fa7c1ca75edcc98d45cc1096a3e430a3b517799"
+      },
+      "tests/dataqual15/research/thermal_receipt_runtime_checks.inc": {
+        "blob": "2d9178c3a2534dc1d12e7a44087aa6c323e59014",
+        "sha256": "46e63a2323dd79d729915fd0797c1af0507710e79b2e98a9f3759a97574baef5"
+      }
+    },
+    "stages": [
+      {
+        "stage": 1,
+        "module": "build_joint_entry_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_SHARP_ENTRY_GRAPH_V1",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "6625fa93c21332004ee893a41e8401f58a01c34bd6f724036be31af3957d82b2"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "f6c8f9afe9d28fef03e6d5f184279a0e29007803809cb20cb01f608c64f70d2a"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "28fd7f007808e6b46bdc716fc3f7153938b97c973d9409cec5362e3de7b7f400"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "5368f3e2c165dbb262d5eb20074ed98e9ec82882b05837a944c11baca26adaef"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "module": "build_joint_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_ENTRY_PERCHED_ACTION_GRAPH_V2",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "fe928312f6d3eb01c959f74c79561a7e379c40f9b4d872f3ee6980676b11fcd5"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "c3c2926ed2f57f0f8377e2061e093bd07ed92d68489ab5d4b950e320e7d7412e"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "02d4491aa3d816c5b12e1b691d39a34afeb82cc546272c77523599ade19726c6"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "module": "build_joint_current_view_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CURRENT_GROUNDWATER_GRAPH_V3",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "fe928312f6d3eb01c959f74c79561a7e379c40f9b4d872f3ee6980676b11fcd5"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "c3c2926ed2f57f0f8377e2061e093bd07ed92d68489ab5d4b950e320e7d7412e"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "9da6b76523ae306425e2ef98d248828a82fe75e3cf7adc0683feda1e76946c75"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "module": "build_joint_drainage_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CURRENT_GROUNDWATER_DRAINAGE_GRAPH_V4",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "3a5b7e5a560f7eaaefdacd34b0f5a1da7d7b3cd3e007e4c893ceb97de483aad2"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "fe928312f6d3eb01c959f74c79561a7e379c40f9b4d872f3ee6980676b11fcd5"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "c3c2926ed2f57f0f8377e2061e093bd07ed92d68489ab5d4b950e320e7d7412e"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "81f2621db81e85a94480300c334f050e1809061dd2626cf5273822ec8ce6809d"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761",
+            "original_sha256": "1e945c183bbf57c53dd238037300d4d13f04e1dc6d91ba6c30ecb0fef7eda4d7",
+            "rendered_sha256": "ef581f3d796a41c84741853f7e51aabfd2f3cd18353c4b1d91d16ba60006300a"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "module": "build_joint_bottom_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_BOTH_PERCHED_CONTACTS_DRAINAGE_GRAPH_V5",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "3f8011fefe93defc494b69ec720177239a5184210c85d3a381da3eb282fe95b8"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "d856b69c96a3f73b3b1f970b876b173d5c8c1a31e63f700cc1a3b80587811bdb"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "ebcf8ac11f7c4a465a28cdfaf5320d8cca3406f1e96efa0c1c44a841835276d0"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761",
+            "original_sha256": "1e945c183bbf57c53dd238037300d4d13f04e1dc6d91ba6c30ecb0fef7eda4d7",
+            "rendered_sha256": "ef581f3d796a41c84741853f7e51aabfd2f3cd18353c4b1d91d16ba60006300a"
+          }
+        }
+      },
+      {
+        "stage": 6,
+        "module": "build_joint_saturation_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_ZERO_HEAD_SATURATION_CONTACT_V6",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "607e4d9dc59b98a57ee44df565da2de182a082970f6b8f461a3e4359e4c74a97"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "109a02fe64ba5bbdc3c914885073d3c11d3aec0f0ed1d391ee24412c862a3c2c"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "2fbc8d6a9997f8c934c34e91af79f87dc5de27f4fac7ac5968921a55c08e0504"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761",
+            "original_sha256": "1e945c183bbf57c53dd238037300d4d13f04e1dc6d91ba6c30ecb0fef7eda4d7",
+            "rendered_sha256": "ef581f3d796a41c84741853f7e51aabfd2f3cd18353c4b1d91d16ba60006300a"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": {
+            "original_git_blob": "05d7af331d45de8b91bc1d5f4511f31cf465cb29",
+            "original_sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+            "rendered_sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+          }
+        }
+      },
+      {
+        "stage": 7,
+        "module": "build_joint_connectivity_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CONNECTIVITY_POSITIVE_POND_GRAPH_V7",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "b13188acbe17d1a276288380cb4dfe44c2fb77ac",
+            "original_sha256": "f4360af7c0f8af069c91783427563e1882c7aebdc166c74baefd9b68d77c6c4c",
+            "rendered_sha256": "607e4d9dc59b98a57ee44df565da2de182a082970f6b8f461a3e4359e4c74a97"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "764330d0a0e1ecd32f8921d48d9b27e0bc90156d",
+            "original_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+            "rendered_sha256": "109a02fe64ba5bbdc3c914885073d3c11d3aec0f0ed1d391ee24412c862a3c2c"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "3d023bcdb308e67016ad970424a373ebbfd2bc3a79101b8152f97302fb621bca"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "6e31564ff6b274ba1a837b43f72af5762017ba1213d45907908562712a69af96"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "19a6c65ca0b8e597f4790e30d5657c39a7d9f761",
+            "original_sha256": "1e945c183bbf57c53dd238037300d4d13f04e1dc6d91ba6c30ecb0fef7eda4d7",
+            "rendered_sha256": "eb609e820916aa0d27a6bb803dc555442dbc0e68cbcd98eaa46804412ae2611e"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": {
+            "original_git_blob": "05d7af331d45de8b91bc1d5f4511f31cf465cb29",
+            "original_sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+            "rendered_sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+          },
+          "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+            "original_git_blob": "d6e91688a6b5d44a8a32eedeb2abaa498b1000b1",
+            "original_sha256": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6",
+            "rendered_sha256": "81d3b76f2726e80c9548d49f9c8bdc0fcfc9ba701fd67edef1974fa7abd37f4f"
+          },
+          "src/runtime/mod_fmr_macropore_top_input.f90": {
+            "original_git_blob": "430c8c16ba398563ef9555fba761e2e784b3de53",
+            "original_sha256": "4a5c959849a3937be3535948648a77ab01d86c357372255a57ac48be26f1f5ad",
+            "rendered_sha256": "76c3445af8412fd6222eb789578f10b407f6681fba364d78708e382408e9c8c9"
+          },
+          "src/solver/mod_b111_profile_groundwater_projection.f90": {
+            "original_git_blob": "45925fe02cbe22c6f7ae2a597f4f88f0837a672c",
+            "original_sha256": "c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66",
+            "rendered_sha256": "2ec9b80a3bbd118f83e38ce09758671db890b9509a67b2e1c1d2032ef69bf8ef"
+          }
+        }
+      }
+    ],
+    "effective_original_component_inputs": {
+      "border": [
+        {
+          "path": "src/solver/mod_reference_linear_solver.f90",
+          "source": "direct",
+          "sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33"
+        },
+        {
+          "path": "src/solver/mod_reference_bordered_solver.f90",
+          "source": "direct",
+          "sha256": "e07787cec9b9c4886d8886d2fe255cccbafb4159b22a058504b05cc43fb9c208"
+        },
+        {
+          "path": "tests/dataqual15/joint_entry_bordered_driver.f90",
+          "source": "direct",
+          "sha256": "ccb4182b40ab20f42a774eca015d4f17b7d62e9dbe0481e6f6a56bec0e4d8d01"
+        }
+      ],
+      "rate": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_entry_rate_driver.f90",
+          "source": "direct",
+          "sha256": "6db4ca53faa607bc7e64a53bc7f857a3655e6e8837e25c5b67ea2e6c4acd5dbf"
+        }
+      ],
+      "perched": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_contact_rate_driver.f90",
+          "source": "direct",
+          "sha256": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456"
+        }
+      ],
+      "ordinary": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_contact_rate_driver.f90",
+          "source": "direct",
+          "sha256": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456"
+        }
+      ],
+      "bottom": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_bottom_contact_driver.f90",
+          "source": "direct",
+          "sha256": "8968e864f24d759be2bffe8c4a8bac390edd66508250b83ab0e8371e2525bdeb"
+        }
+      ],
+      "saturation": [
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+          "source": "rendered",
+          "sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+        },
+        {
+          "path": "tests/dataqual15/joint_saturation_contact_driver.f90",
+          "source": "direct",
+          "sha256": "79ed6987d348f4d79fe69d314e74e43642a941ebd7fe1b3e3efc096688dcdf03"
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "scope": "STATIC_PRIVATE_RESEARCH_RENDER_ONLY_NO_COMPILER_NO_NATIVE_NO_ADMISSION",
+    "head": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+    "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+    "input_blobs": {
+      "tests/dataqual15/build_joint_bottom_contact_candidate.py": {
+        "blob": "ccf67a2dd42d458dff6d109f3e353911d755fccc",
+        "sha256": "c79e06429afd0d4db50126bf8f453902ed578c211602752ab0c9bf5071cdd46f"
+      },
+      "tests/dataqual15/build_joint_connectivity_candidate.py": {
+        "blob": "524ab621fdb8f0b4238484cee643a3e82e4e1889",
+        "sha256": "77ca53d85865a2c97a27c4f61edaf588028290e424d4075ef4e7ea99c6f6c482"
+      },
+      "tests/dataqual15/build_joint_contact_candidate.py": {
+        "blob": "46e802195682e3874c786517000cc74a5afbc4e6",
+        "sha256": "29b8c4302224807e5db5880d1e331965008199f922acaf107cf4194b9bdaa8c7"
+      },
+      "tests/dataqual15/build_joint_current_view_candidate.py": {
+        "blob": "1679e3955914077e7d41cbc955ef1e58e3f9c03f",
+        "sha256": "9e7bdc1fd4c51a2e0a93e7584e5ee1597d16b8266dc6c00cf7b64280fea7639e"
+      },
+      "tests/dataqual15/build_joint_drainage_candidate.py": {
+        "blob": "ecf41d335f9f7992db66b31157ebabab2862d98f",
+        "sha256": "29bd09ced1a43ac8d5d6d97e623b63c6f700d5a8bb9c6241f4d074a21529f519"
+      },
+      "tests/dataqual15/build_joint_entry_candidate.py": {
+        "blob": "b6434be15b4622f1394b526791ae838a5d83ea9a",
+        "sha256": "da4ca925ae5df6015b8e24b32e62a9955db48c12f47f34025b29ac3ea3f07f07"
+      },
+      "tests/dataqual15/build_joint_saturation_contact_candidate.py": {
+        "blob": "5d830c11a84bd48238cd593d038c10b5df7ad125",
+        "sha256": "c3d7dfc93dcbdfbcb78cc093b419fd093e78f7ea3e9242c4cee2cc1027c9b292"
+      },
+      "tests/dataqual15/research/contact_headcalc_methods.inc": {
+        "blob": "b3b1970b2ef2f4edd937072ba84e168a1a103e72",
+        "sha256": "b8f96812df8824c48b0d544f497907a0eefcea1d552c2fca555726bd5e7463ef"
+      },
+      "tests/dataqual15/research/contact_provider_methods.inc": {
+        "blob": "8e628fef451ffc435353f16918945f348c3b1510",
+        "sha256": "cb150e52166b7b33145ff6c96fb152c87fd9494d287844c06b0436aca03bdee2"
+      },
+      "tests/dataqual15/research/coupled_headcalc_methods.inc": {
+        "blob": "78e006f80d93f3a58181ee8901fc03f33647b825",
+        "sha256": "2943fec33a2d7f0cde344d5a27558b0432bb6f0e83c1e56479a7df33fafce9bc"
+      },
+      "tests/dataqual15/research/coupled_provider_methods.inc": {
+        "blob": "405e5cd8ab307d7d2ed78154a84d3266370a9f80",
+        "sha256": "3b14f9e071d8a7af42256277e26d993dc24dca3b9d67029c7dea827858b403d6"
+      },
+      "tests/dataqual15/research/joint_contact_headcalc.inc": {
+        "blob": "2fb0954f6644e1fe30858d0f634d5177226b86e6",
+        "sha256": "6b862a7d8b895ce4365a882c30a476e108173138aa7f389f702110ebde1ba92b"
+      },
+      "tests/dataqual15/research/joint_current_view_headcalc.inc": {
+        "blob": "11f1bc1d5c886cd62bc2c516203917749c895e6c",
+        "sha256": "b6db92d4dcac0a767e03ab7694f8f0e00b942ff65ad841753b0aa733e81bb8a1"
+      },
+      "tests/dataqual15/research/joint_entry_headcalc.inc": {
+        "blob": "9ab361ce8d8d1b5c8e1ca58045e58a29df63b0f9",
+        "sha256": "223847090a06241b1a1bee14adfe3c57bac8897c27cf6acfa1f98da3abb67d4e"
+      },
+      "tests/dataqual15/research/memory_headcalc_methods.inc": {
+        "blob": "78e006f80d93f3a58181ee8901fc03f33647b825",
+        "sha256": "2943fec33a2d7f0cde344d5a27558b0432bb6f0e83c1e56479a7df33fafce9bc"
+      },
+      "tests/dataqual15/research/memory_provider_methods.inc": {
+        "blob": "d1d69d16062ed55ff236b515cde344eeba6d4b38",
+        "sha256": "ba245aedff5f16408c10ef3190be82a6347ec47a61fec0329a2fa3720fcbf9c3"
+      },
+      "tests/dataqual15/research/native_coupled_restart.inc": {
+        "blob": "aecb5570f92332eefc5bd234922be594304ea696",
+        "sha256": "15319fd7e5f7d2dda1151f20cd8ed5bb0edb2c6ce74325fcd4854ab57958a57d"
+      },
+      "tests/dataqual15/research/native_transaction_headcalc.inc": {
+        "blob": "ad18c6b284ea8918faec55b70c3b283a74e1173e",
+        "sha256": "880d4c1f9a65aa469464f8a6f351d47cebfd39384bed6f1e62a76b8ca416d12e"
+      },
+      "tests/dataqual15/research/native_transaction_provider.inc": {
+        "blob": "18043646cf668f04241e44ee4ab3600696281045",
+        "sha256": "ef23425f2e2dd446dacf5935a8ae27ffb35b705a37bce563b90e684bf94beb89"
+      },
+      "tests/dataqual15/research/native_transaction_rates.inc": {
+        "blob": "a98201fcc7d76adc4cc100ca7ec1427991f72cba",
+        "sha256": "27e181eb49c16326e3e680d62fa7c1ca75edcc98d45cc1096a3e430a3b517799"
+      },
+      "tests/dataqual15/research/thermal_receipt_runtime_checks.inc": {
+        "blob": "2d9178c3a2534dc1d12e7a44087aa6c323e59014",
+        "sha256": "46e63a2323dd79d729915fd0797c1af0507710e79b2e98a9f3759a97574baef5"
+      }
+    },
+    "stages": [
+      {
+        "stage": 1,
+        "module": "build_joint_entry_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_SHARP_ENTRY_GRAPH_V1",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "6625fa93c21332004ee893a41e8401f58a01c34bd6f724036be31af3957d82b2"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "f3fdb0474cba01575e75d41db1914f31e4afae1d291c3e4c475330dcf973ac69"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "7cc9a4e1a7b41a6cba3cedd309214bf92fc68b1bfda429b2b31f7c01455e96ff"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "5368f3e2c165dbb262d5eb20074ed98e9ec82882b05837a944c11baca26adaef"
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "module": "build_joint_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_ENTRY_PERCHED_ACTION_GRAPH_V2",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "3e8ee4cc5663a3b397864ac36e1398f14557068b6c3a4ff958699b68ce22e487"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "5301616dc724bbfd98bdbab33732a14b94e95828da4e5360f5064fe43d8e3f12"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "02d4491aa3d816c5b12e1b691d39a34afeb82cc546272c77523599ade19726c6"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "module": "build_joint_current_view_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CURRENT_GROUNDWATER_GRAPH_V3",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "3e8ee4cc5663a3b397864ac36e1398f14557068b6c3a4ff958699b68ce22e487"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "5301616dc724bbfd98bdbab33732a14b94e95828da4e5360f5064fe43d8e3f12"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "9da6b76523ae306425e2ef98d248828a82fe75e3cf7adc0683feda1e76946c75"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "module": "build_joint_drainage_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CURRENT_GROUNDWATER_DRAINAGE_GRAPH_V4",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "3a5b7e5a560f7eaaefdacd34b0f5a1da7d7b3cd3e007e4c893ceb97de483aad2"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "3e8ee4cc5663a3b397864ac36e1398f14557068b6c3a4ff958699b68ce22e487"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "5301616dc724bbfd98bdbab33732a14b94e95828da4e5360f5064fe43d8e3f12"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "81f2621db81e85a94480300c334f050e1809061dd2626cf5273822ec8ce6809d"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+            "original_sha256": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+            "rendered_sha256": "1988c140f06d1e35984f1bd682915909f98d9bb28d8f73bcae550760006ea90d"
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "module": "build_joint_bottom_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_BOTH_PERCHED_CONTACTS_DRAINAGE_GRAPH_V5",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "dec87c0b5d7e6773f385ca4705fd89ed3f34b98c5a8484cd275205c7a890aee4"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "ba17e8889d3d420fe307c5aa952af48515f78d55319804eb1535848649504254"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "ebcf8ac11f7c4a465a28cdfaf5320d8cca3406f1e96efa0c1c44a841835276d0"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+            "original_sha256": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+            "rendered_sha256": "1988c140f06d1e35984f1bd682915909f98d9bb28d8f73bcae550760006ea90d"
+          }
+        }
+      },
+      {
+        "stage": 6,
+        "module": "build_joint_saturation_contact_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_ZERO_HEAD_SATURATION_CONTACT_V6",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "2f9a79e058eb9ee04938d43bb40fe34ea457594df72951cfd4e98ee254d4da9f"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "991ec1cc79bc93eccae6b05d700f8fab5854353a45160a865d084f690c89c056"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "2fbc8d6a9997f8c934c34e91af79f87dc5de27f4fac7ac5968921a55c08e0504"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+            "original_sha256": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+            "rendered_sha256": "1988c140f06d1e35984f1bd682915909f98d9bb28d8f73bcae550760006ea90d"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": {
+            "original_git_blob": "05d7af331d45de8b91bc1d5f4511f31cf465cb29",
+            "original_sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+            "rendered_sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+          }
+        }
+      },
+      {
+        "stage": 7,
+        "module": "build_joint_connectivity_candidate",
+        "status": "RENDERED_STATIC_ONLY",
+        "model": "ANDELST_JOINT_CONNECTIVITY_POSITIVE_POND_GRAPH_V7",
+        "source_map": {
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": {
+            "original_git_blob": "55873c89d621cb44b338694d5551fa71fe7c9bdd",
+            "original_sha256": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+            "rendered_sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+          },
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": {
+            "original_git_blob": "f0c36fd503f9f5007af9c0fff6ff40e15ce29f44",
+            "original_sha256": "c5594fdaa026f4fd144bffdeacd18bd3fddc65804c80a1c43b538dc6d6f3fded",
+            "rendered_sha256": "2f9a79e058eb9ee04938d43bb40fe34ea457594df72951cfd4e98ee254d4da9f"
+          },
+          "src/runtime/mod_macropore_single_column_runtime.f90": {
+            "original_git_blob": "fdda4c74fb1645de08542a5727018e97f2ae7d4e",
+            "original_sha256": "b73cf02563036c01c7278b9d09d7cc983f3f67c281726ce1c6f40f3d6da371c9",
+            "rendered_sha256": "991ec1cc79bc93eccae6b05d700f8fab5854353a45160a865d084f690c89c056"
+          },
+          "src/legacy/b1_10_port/headcalc.f90": {
+            "original_git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+            "original_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+            "rendered_sha256": "3d023bcdb308e67016ad970424a373ebbfd2bc3a79101b8152f97302fb621bca"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": {
+            "original_git_blob": "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7",
+            "original_sha256": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+            "rendered_sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+          },
+          "src/runtime/mod_macropore_standard_rate_adapter.f90": {
+            "original_git_blob": "d52e4a8ea67279df713c3408a960eb901701cf13",
+            "original_sha256": "d3ad3858071690f533bb9f06029b3751e8160e8ab595bf2b7b87fc9f34f3859d",
+            "rendered_sha256": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7"
+          },
+          "src/solver/mod_b110_source_sink_provider.f90": {
+            "original_git_blob": "d6c57add72387e5c0022a44319fff08046194aac",
+            "original_sha256": "9f77a9fbd2f79b93aff97f8f5bee3ba8d7314a9d179c2fb3f3a0b93de33f118d",
+            "rendered_sha256": "6e31564ff6b274ba1a837b43f72af5762017ba1213d45907908562712a69af96"
+          },
+          "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+            "original_git_blob": "d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+            "original_sha256": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+            "rendered_sha256": "d28a90213942ca32b6cff02e81d49f40d2792c25e5a2228ba0d59cd4b2ee5c59"
+          },
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": {
+            "original_git_blob": "05d7af331d45de8b91bc1d5f4511f31cf465cb29",
+            "original_sha256": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+            "rendered_sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+          },
+          "src/solver/mod_b110_dynamic_top_boundary_provider.f90": {
+            "original_git_blob": "d6e91688a6b5d44a8a32eedeb2abaa498b1000b1",
+            "original_sha256": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6",
+            "rendered_sha256": "81d3b76f2726e80c9548d49f9c8bdc0fcfc9ba701fd67edef1974fa7abd37f4f"
+          },
+          "src/runtime/mod_fmr_macropore_top_input.f90": {
+            "original_git_blob": "430c8c16ba398563ef9555fba761e2e784b3de53",
+            "original_sha256": "4a5c959849a3937be3535948648a77ab01d86c357372255a57ac48be26f1f5ad",
+            "rendered_sha256": "76c3445af8412fd6222eb789578f10b407f6681fba364d78708e382408e9c8c9"
+          },
+          "src/solver/mod_b111_profile_groundwater_projection.f90": {
+            "original_git_blob": "45925fe02cbe22c6f7ae2a597f4f88f0837a672c",
+            "original_sha256": "c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66",
+            "rendered_sha256": "2ec9b80a3bbd118f83e38ce09758671db890b9509a67b2e1c1d2032ef69bf8ef"
+          }
+        }
+      }
+    ],
+    "effective_original_component_inputs": {
+      "border": [
+        {
+          "path": "src/solver/mod_reference_linear_solver.f90",
+          "source": "direct",
+          "sha256": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33"
+        },
+        {
+          "path": "src/solver/mod_reference_bordered_solver.f90",
+          "source": "direct",
+          "sha256": "e07787cec9b9c4886d8886d2fe255cccbafb4159b22a058504b05cc43fb9c208"
+        },
+        {
+          "path": "tests/dataqual15/joint_entry_bordered_driver.f90",
+          "source": "direct",
+          "sha256": "ccb4182b40ab20f42a774eca015d4f17b7d62e9dbe0481e6f6a56bec0e4d8d01"
+        }
+      ],
+      "rate": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_entry_rate_driver.f90",
+          "source": "direct",
+          "sha256": "6db4ca53faa607bc7e64a53bc7f857a3655e6e8837e25c5b67ea2e6c4acd5dbf"
+        }
+      ],
+      "perched": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_contact_rate_driver.f90",
+          "source": "direct",
+          "sha256": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456"
+        }
+      ],
+      "ordinary": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_contact_rate_driver.f90",
+          "source": "direct",
+          "sha256": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456"
+        }
+      ],
+      "bottom": [
+        {
+          "path": "src/runtime/mod_macropore_continuation_state.f90",
+          "source": "direct",
+          "sha256": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "source": "direct",
+          "sha256": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "source": "rendered",
+          "sha256": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129"
+        },
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "source": "rendered",
+          "sha256": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594"
+        },
+        {
+          "path": "tests/dataqual15/joint_bottom_contact_driver.f90",
+          "source": "direct",
+          "sha256": "8968e864f24d759be2bffe8c4a8bac390edd66508250b83ab0e8371e2525bdeb"
+        }
+      ],
+      "saturation": [
+        {
+          "path": "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+          "source": "rendered",
+          "sha256": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837"
+        },
+        {
+          "path": "tests/dataqual15/joint_saturation_contact_driver.f90",
+          "source": "direct",
+          "sha256": "79ed6987d348f4d79fe69d314e74e43642a941ebd7fe1b3e3efc096688dcdf03"
+        }
+      ]
+    }
+  },
+  "component_comparison": {
+    "border": {
+      "paths": 3,
+      "changed_effective": []
+    },
+    "rate": {
+      "paths": 5,
+      "changed_effective": [
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+      ]
+    },
+    "perched": {
+      "paths": 5,
+      "changed_effective": [
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+      ]
+    },
+    "ordinary": {
+      "paths": 5,
+      "changed_effective": [
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+      ]
+    },
+    "bottom": {
+      "paths": 5,
+      "changed_effective": [
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90"
+      ]
+    },
+    "saturation": {
+      "paths": 2,
+      "changed_effective": []
+    }
+  }
+}
