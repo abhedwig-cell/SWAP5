@@ -1,0 +1,63 @@
+{
+  "status": "SELECTED_ORIGINAL_THERMAL_RECEIPTS_AND_EB_CO_CONTROLS_PASS_NOT_FORMAL_ADMISSION",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "selection_commit": "a17d040d04294a4e35cb4b813325fa7dc060ca54",
+  "selection_tree": "df689247350ecfb22c87b01225ea0c9e12d0586b",
+  "wrapper_commit": "743efe42cfeed596ae1ddfd008173d737340100b",
+  "run": 51922827097,
+  "job": 160533907500,
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "environment": {
+    "OMP_NUM_THREADS": 1,
+    "PYTHONUTF8": 1
+  },
+  "generated_driver_sha256": "d3eca11caa948b455e27b4c9590baccafc6d678ed408529705d08b2a5361ddee",
+  "component_both_native_max_nodal_error_j_cm2": "3.83026943495679006E-015",
+  "independent_nodes": 12,
+  "accepted_intervals": 3,
+  "max_nodal_error_j_cm2": 6.240320376071086e-13,
+  "full_energy_balance_complete": false,
+  "original_status": "ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS",
+  "independent_exact_sha256": {
+    "receipts.csv": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110",
+    "test-0.stdout": "6108fafeea077bfd9d01c5a785e50fed22436f78f8206de18b87013a52064e00",
+    "test-1.stdout": "0eb464683b9f09c80baeef82ecf6d4506a8d7b8f162df4ffcf9e2b941d17156b",
+    "test-2.stdout": "a22b75b1f412070329ce8481cd27533ac356dde163a9b6974c32dd9424a926b6",
+    "test-3.stdout": "c5a61e0efd4306d1bebe4ca190ca0cba4855f3a3ef134978df3c7c6250696c57"
+  },
+  "artifact": {
+    "id": 17902885210,
+    "bytes": 145820,
+    "digest": "sha256:4541e99ab86677432fb6647c4da67d248272701bf6efce936ee68e04bdf9b39d",
+    "expires_at": "2027-01-25T08:39:02Z",
+    "independent_zip_extraction": false
+  },
+  "scope_limit": "Original bounded four-node acceptance-only observations and existing EB-I23/I24/I25 co-controls, not full original-input trajectory, advanced nonlinear contact repair, gas/advective heat/full energy or historical DATAQUAL15/F-CI admission.",
+  "readback_markers": [
+    "O0/component.stdout THERMAL_RECEIPT_COMPONENT_PASS_MAX_NODAL_ERROR= 3.83026943495679006E-015",
+    "O2/component.stdout THERMAL_RECEIPT_COMPONENT_PASS_MAX_NODAL_ERROR= 3.83026943495679006E-015",
+    "INDEPENDENT_THERMAL_EQUAL receipts.csv 5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110",
+    "INDEPENDENT_THERMAL_EQUAL test-0.stdout 6108fafeea077bfd9d01c5a785e50fed22436f78f8206de18b87013a52064e00",
+    "EB_I23_ACCEPTED_SINGLE_SUBSTEP_PARTIAL_MATERIALIZATION=PASS",
+    "EB_I23_BOTTOM_ADVECTIVE_UNAVAILABLE_FAIL_CLOSED=PASS",
+    "EB_I23_REJECTED_TRIAL_NO_PUBLICATION=PASS",
+    "EB_I23_SENSIBLE_BOUNDARY_RUNTIME_MATERIALIZATION_GATE=PASS",
+    "INDEPENDENT_THERMAL_EQUAL test-1.stdout 0eb464683b9f09c80baeef82ecf6d4506a8d7b8f162df4ffcf9e2b941d17156b",
+    "EB_I24_ACCEPTED_INFLOW_COMPLETE_I22_BOUNDARY=PASS",
+    "EB_I24_MISSING_TOP_DONOR_FAIL_CLOSED=PASS",
+    "EB_I24_TOP_OUTFLOW_DONOR_DIRECTION_FAIL_CLOSED=PASS",
+    "EB_I24_REJECTED_TRIAL_NO_PUBLICATION=PASS",
+    "EB_I24_TOP_LIQUID_SENSIBLE_INFLOW_GATE=PASS",
+    "INDEPENDENT_THERMAL_EQUAL test-2.stdout a22b75b1f412070329ce8481cd27533ac356dde163a9b6974c32dd9424a926b6",
+    "EB_I25_TWO_HALF_ACCEPTED_AGGREGATION=PASS",
+    "EB_I25_MISSING_TOP_DONOR_FAIL_CLOSED=PASS",
+    "EB_I25_ACCEPTED_OUTFLOW_NO_ADVECTIVE_AUTHORITY=PASS",
+    "EB_I25_SINGLE_SUBSTEP_I24_EQUIVALENCE=PASS",
+    "EB_I25_REJECTED_TRIAL_NO_PUBLICATION=PASS",
+    "EB_I25_MULTISUBSTEP_SENSIBLE_BOUNDARY_GATE=PASS",
+    "INDEPENDENT_THERMAL_EQUAL test-3.stdout c5a61e0efd4306d1bebe4ca190ca0cba4855f3a3ef134978df3c7c6250696c57",
+    "ACCEPTED_THERMAL_RECEIPTS_SINGLE_TWO_HALF_REJECTION_OFF_ON_PASS_FULL_ENERGY_OPEN",
+    "INDEPENDENT_THERMAL_READBACK 12 NODE rows 3 intervals 6.240320376071086e-13 J/cm2 max nodal error"
+  ]
+}
