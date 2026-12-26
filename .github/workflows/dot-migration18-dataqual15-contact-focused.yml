@@ -1,0 +1,83 @@
+name: MIGRATION18 focused DATAQUAL15 contact topology
+on:
+  push:
+    branches: ['dot/migration18-dataqual15-contact-focused-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-dataqual15-contact-focused.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 76cb75fbdfd7ac283db54f0c3927edb24e2b192c
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /integration/dataqual15/STATUS.json
+            /integration/dataqual15/CONTACT_ENERGY_CANONICAL_RECEIPT_20261102.json
+            /tests/dataqual15/qualify_andelst_contact.py
+            /tests/dataqual15/andelst_contact_driver.f90
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "76cb75fbdfd7ac283db54f0c3927edb24e2b192c"
+          test "$(git rev-parse 'HEAD^{tree}')" = "d852e4cf828500c62e073a7f8daa4e19517acf79"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "integration/dataqual15/STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'integration/dataqual15/STATUS.json')" = "d98bffd76747034540aebe26849b8f7625badf6e"
+          test "$(git hash-object 'integration/dataqual15/CONTACT_ENERGY_CANONICAL_RECEIPT_20261102.json')" = "7222430b91fc66bc31ecceb36142803f2f95df9a"
+          test "$(git hash-object 'tests/dataqual15/qualify_andelst_contact.py')" = "dff1d45054a0f799ec2b34c3c9bb55d4774ec165"
+          test "$(git hash-object 'tests/dataqual15/andelst_contact_driver.f90')" = "e069be3b1763e623ea91bab88314a6ef629100b6"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90')" = "ed4c7671294dd67c0bad31318765a88c28d5dce0"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90')" = "55873c89d621cb44b338694d5551fa71fe7c9bdd"
+          gfortran --version
+          echo 'FOCUSED_DQ15_CONTACT_EXACT_SOURCE_INPUTS=PASS'
+      - name: Verify original versioned focused selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/dataqual15/STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection dataqual15_contact_topology_preservation | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='dataqual15_contact_topology_preservation'
+          PY
+      - name: Original unchanged contact topology component, not full owner admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B tests/dataqual15/qualify_andelst_contact.py --output "$RUNNER_TEMP/contact"
+          python - "$RUNNER_TEMP/contact" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]);r=json.loads((root/'RESULT.json').read_text())
+          assert r['status']=='TOPOLOGY_CONTROL_PASS_CONTACT_REPAIR_OPEN' and r['O0_O2_stdout_exact']
+          assert r['full_original_complete'] is False and r['repair_implemented'] is False
+          a=(root/'O0/stdout').read_bytes();b=(root/'O2/stdout').read_bytes()
+          assert a==b
+          print('INDEPENDENT_TOPOLOGY_STDOUT_SHA256='+hashlib.sha256(a).hexdigest())
+          print('INDEPENDENT_TOPOLOGY_ROWS='+str(sum(l.startswith(b'CONTACT,') for l in a.splitlines())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataqual15-focused-contact-topology
+          path: |
+            ${{ runner.temp }}/contact/
+            ${{ runner.temp }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
