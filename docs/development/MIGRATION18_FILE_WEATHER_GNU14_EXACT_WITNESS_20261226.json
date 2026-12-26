@@ -1,0 +1,187 @@
+{
+  "status": "LOCAL_GNU14_EXACT_FOCUSED_PASS",
+  "original_runner_exit": 0,
+  "individual_native_pass": 12,
+  "stdout_exported_production_markers_in_log": 3,
+  "checks": {
+    "o0-neutral-continuation": true,
+    "o0-dry-continuation": true,
+    "o0-hydraulic-continuation": true,
+    "o2-neutral-continuation": true,
+    "o2-dry-continuation": true,
+    "o2-hydraulic-continuation": true,
+    "neutral-cross-optimization": true,
+    "dry-cross-optimization": true,
+    "hydraulic-cross-optimization": true
+  },
+  "markers": [
+    "CROP_FILE_WEATHER_PRODUCTION_O0_O2=PASS",
+    "CROP_FILE_WEATHER_CONTINUOUS_RESTORED_O0_O2_IDENTICAL=PASS",
+    "CROP_FILE_WEATHER_NEUTRAL_DRY_CONTINUOUS_RESTORED_O0_O2=PASS",
+    "CROP_FILE_WEATHER_HYDRAULIC_CONTINUOUS_RESTORED_O0_O2=PASS"
+  ],
+  "files": {
+    "o0/dry-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o0/dry-continuous.txt": {
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636",
+      "lines": 163
+    },
+    "o0/dry-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o0/dry-restart.txt": {
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636",
+      "lines": 163
+    },
+    "o0/hydraulic-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o0/hydraulic-continuous.txt": {
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e",
+      "lines": 163
+    },
+    "o0/hydraulic-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o0/hydraulic-restart.txt": {
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e",
+      "lines": 163
+    },
+    "o0/neutral-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o0/neutral-continuous.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    },
+    "o0/neutral-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o0/neutral-restart.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    },
+    "o0/output.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    },
+    "o2/dry-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o2/dry-continuous.txt": {
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636",
+      "lines": 163
+    },
+    "o2/dry-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o2/dry-restart.txt": {
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636",
+      "lines": 163
+    },
+    "o2/hydraulic-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o2/hydraulic-continuous.txt": {
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e",
+      "lines": 163
+    },
+    "o2/hydraulic-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o2/hydraulic-restart.txt": {
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e",
+      "lines": 163
+    },
+    "o2/neutral-continuous.diagnostics": {
+      "bytes": 14060,
+      "sha256": "03623216e26c656a024273fba32083b18f17bbfd81b9459f6f8f7b2a0eb6c81f",
+      "lines": 148
+    },
+    "o2/neutral-continuous.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    },
+    "o2/neutral-restart.diagnostics": {
+      "bytes": 14630,
+      "sha256": "b6df81f7ec31403a4d442a4f9907e4cb66b5c1abafb0a9fb9c57cf23e29548c9",
+      "lines": 154
+    },
+    "o2/neutral-restart.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    },
+    "o2/output.txt": {
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77",
+      "lines": 162
+    }
+  },
+  "original_log_sha256": "608589d4caa9f7cc2b521e6a2da0c1bdf2db4db9ba4a816cf2024fa9b6c51081",
+  "original_log_bytes": 28212,
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "candidate_tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "selection_commit": "48b6964d3f0d5e85be176d40c0d2b1b71d2598a0",
+  "selection_tree": "698d3a1f9e71726da27f74186cafb577e4b48036",
+  "status_blob": "d19b99e802b0c1ae603b938436e967e2d8946cf7",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "compiler_binary_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+  "f951_sha256": "d45d29debc33910e53a00dd5f577b061cabb3b0c6ddb6ed3cb74e879ddfe30c3",
+  "duration_seconds": 417,
+  "source_hashes": {
+    "weather": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+    "b111_meteo": "99fbf7ad4d90f71cc86012e8e1c9970ef4ca40ea879f0f0622a02a0c33be4c9f",
+    "b111_crop": "aef69feef8561c1b9e52cff5a217a6155f949a039769e5d793df3038f86e4210",
+    "b111_wofost": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b"
+  },
+  "original_runner_blob": "b4cfeedb9a09339ef095005243168978d1376956",
+  "driver_blob": "5350f175cccda6f01c9812afb7c231a1cb118cc8",
+  "local_all_12_stdout_sha_match_hosted_GNU15_O0": true,
+  "hosted_gnu15_original_gate": "FAIL_UNCHANGED",
+  "canonical_owner_gate": "HOLD_UNCHANGED",
+  "note": "This is a local toolchain contrast across hosts, not compiler-only causal proof. Original runner, flags, source and comparator retained; wrapper adds only compiler/linker search paths and output capture. Diagnostics are not byte-identical across hosts and are not compared by original gate.",
+  "custody": {
+    "raw_zip_library_id": "libfile_fde3_f-d32061747b34819199eee4855ab62149_c2f9319a255c8191905abbd92f0458b5",
+    "sha256": "6e2092bf2ddefcfe65f05a487765cf03160dea16b7548facf021e59e5570ccbd",
+    "bytes": 38363,
+    "compiler_restore_zip_library_id": "libfile_fde3_f-291a02bf1e788191a1e5f05417995f0f_c2f9319a255c8191905abbd92f0458b5",
+    "compiler_restore_sha256": "a2dbb2c6ef03d7046bd09a014f740bb7fa3375c32d9299c554fa19ace58ccf20",
+    "compiler_restore_bytes": 12600883,
+    "fresh_restore_smoke": "PASS"
+  }
+}
