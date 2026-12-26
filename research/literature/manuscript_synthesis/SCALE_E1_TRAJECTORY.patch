@@ -1,0 +1,205 @@
+--- a/scale_e1_trajectory.f90
++++ b/scale_e1_trajectory.f90
+@@ -1,4 +1,4 @@
+-program test_low05a_progress
++program scale_e1_trajectory
+   use, intrinsic :: iso_fortran_env, only: int64, real64
+   use, intrinsic :: ieee_arithmetic, only: ieee_value, ieee_quiet_nan
+   use MOD_grid, only: numnod, z, dz, disnod
+@@ -46,15 +46,38 @@
+   real(real64) :: k
+   logical :: ok
+   integer :: status,progress_steps,progress_retries
++  integer :: i,j
++  real(real64), parameter :: material(6,2)=reshape([ &
++    0.02_real64,0.427494_real64,31.225016_real64,0.021659_real64,0.98087_real64,1.734737_real64, &
++    0.02_real64,0.44279_real64,19.077237_real64,0.014993_real64,0.139209_real64,1.50488_real64 ],[6,2])
++  real(real64) :: heads(numnod), theta(numnod), conductivity(numnod), capacity(numnod), dkdh(numnod)
++  real(real64) :: storage(3),net_out(3)
++  type(b110_default_mvg_parameters_t), target :: hp
++  type(b110_default_mvg_provider_t) :: provider
++  do i=1,3
++    j=1
++    if (i==2) j=2
+   call initialize_application_config(cfg,-75.0_real64,k)
++    associate(p=>cfg%tiles(1)%parameters, state=>cfg%tiles(1)%initial_state)
++      p%cofgen(1:6,:)=spread(material(:,j),dim=2,ncopies=numnod)
++      p%cofgen(7,:)=1.0_real64-1.0_real64/p%cofgen(6,:)
++      p%cofgen(8,:)=p%cofgen(4,:)
++      p%cofgen(12,:)=0.99_real64*p%cofgen(3,:)
++      heads=-75.0_real64+p%z(numnod)-0.5_real64*p%dz(numnod)-p%z
++      call initialize_b110_default_mvg_parameters(hp,p%cofgen,enable_ksatexm_extension=.false.)
++      call bind_b110_default_mvg_provider(provider,hp,T1-T0)
++      call provider%evaluate(heads,theta,conductivity,capacity,dkdh)
++      state%pressure_head=heads
++      state%water_content=theta
++    end associate
++    cfg%tiles(1)%base_forcing%top_flux=0.0_real64
++    cfg%tiles(1)%base_forcing%bottom_flux=0.0_real64
+   cfg%tiles(1)%parameters%bottom_mode=5
+   cfg%tiles(1)%ordinary_prescribed_head=.true.
+   cfg%tiles(1)%ledger_id=0_int64
+   cfg%tiles(1)%template%numerical_continuation_layout_id=FMR_NUMERICAL_CONTINUATION_RICHARDS_TEMPORAL_HISTORY
+   allocate(cfg%tiles(1)%initial_right_derivative(numnod))
+-  ! Exact equilibrium at the initial source time: HBOT5(T0)=-75 and
+-  ! top_flux=-K. This explicit prior right derivative is not fabricated by
+-  ! the adapter. The new original proposal applies its endpoint head -74.
++  ! Common zero-top-flux hydrostatic initial profile.
+   cfg%tiles(1)%initial_right_derivative=0.0_real64
+   cfg%numerical%transaction%temporal_mode=TX_TEMPORAL_MODEL_CERTIFICATE
+   cfg%numerical%transaction%temporal_tolerance=1.0_real64
+@@ -70,104 +93,30 @@
+   call app%initialize(cfg,status)
+   call require(status==FMR_APP_BOOT_OK,'ordinary production history bootstrap')
+   call app%run_standalone(T0,T1,application,status)
++  if (status/=FMR_APP_BOOT_OK) then
++    print *, 'SCALE_APPLICATION_STATUS',i,status
++    if (allocated(application)) then
++      if (size(application)>0) print *, 'SCALE_KERNEL_STATUS',application(1)%kernel_status
++    end if
++  end if
+   call require(status==FMR_APP_BOOT_OK .and. application(1)%committed,'whole application interval commits')
+-  call require(application(1)%accepted_substeps>1,'production owner accepts multiple shortened transactions')
+   call require(abs(application(1)%mass%residual)<=HARD_MASS_GATE,'application hard mass unchanged')
+   call app%copy_committed_revisions(revisions,status)
+   call require(status==FMR_APP_BOOT_OK .and. all(revisions==1_int64),'one external commit, not per-substep commit')
++  associate(m=>application(1)%mass)
++    storage(i)=m%storage_change
++    net_out(i)=m%total_out-m%total_in
++    call require(abs(storage(i)+net_out(i))<=HARD_MASS_GATE,'independently reassembled ledger closure')
++    print '(a,i0,1x,i0,5(1x,es24.16))','SCALE_CASE ',i,application(1)%accepted_substeps, &
++         m%total_in,m%total_out,m%storage_change,m%residual,net_out(i)
++  end associate
+   call app%close(status)
+-  coldcfg=cfg
+-  deallocate(coldcfg%tiles(1)%initial_right_derivative)
+-  call coldapp%initialize(coldcfg,status)
+-  call require(status==FMR_APP_BOOT_OK,'cold history state can initialize without fabricating history')
+-  call coldapp%run_standalone(T0,T1,cold,status)
+-  call require(status/=FMR_APP_BOOT_OK,'missing history rejects rather than inventing confidence')
+-  call coldapp%copy_committed_revisions(revisions,status)
+-  call require(status==FMR_APP_BOOT_OK .and. all(revisions==0_int64),'cold-history rejection preserves authority')
+-  call coldapp%close(status)
+-  columns(1)%column_id=cfg%tiles(1)%tile_id
+-  columns(1)%template_id=cfg%tiles(1)%template%template_id
+-  columns(1)%parameter_ref=1_int64
+-  columns(1)%state_handle=1_int64
+-  columns(1)%forcing_handle=1_int64
+-  columns(1)%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+-  call backend%initialize(top)
+-  call direct%initialize(top)
+-  call resumed%initialize(top)
+-  call fmr_new_b110_temporal_indicator_committed_state(states(1),columns(1)%column_id, &
+-       cfg%tiles(1)%initial_state,T0,ok,cfg%tiles(1)%initial_right_derivative)
+-  call require(ok,'seed exact initial history')
+-  call states(1)%capture_checkpoint(cp,ok)
+-  forcing=cfg%tiles(1)%base_forcing
+-  call backend%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,states(1), &
+-       forcing,cfg%numerical,T0,T1,cp,first,candidate,diag)
+-  call require(first%completed .and. candidate%ready(),'same-call whole interval candidate')
+-  call require(diag%accepted_substeps>1 .and. diag%retries>0 .and. diag%temporal_rejections>0, &
+-       'real certificate rejection, shortened acceptance and internal progress')
+-  call require(diag%solver_rejections==0 .and. diag%mass_rejections==0,'no solver/mass bypass')
+-  call require(diag%max_temporal_indicator<=1.0_real64,'accepted normalized certificate bound')
+-  call require(abs(first%mass%residual)<=HARD_MASS_GATE,'same-call unrounded hard mass')
+-  progress_steps=diag%accepted_substeps
+-  progress_retries=diag%retries
+-  obs=backend%observation()
+-  call require(obs%hbot5_proposal_available .and. obs%hbot5_proposed_t0>T0 .and. &
+-       obs%hbot5_proposed_t0<T1,'new selector proposal after accepted progress within same call')
+-  call require(same_bits(obs%hbot5_proposed_t1,T1) .and. same_bits(obs%hbot5_sample_t1900,1000.5_real64), &
+-       'default target remains remaining requested endpoint, not shortened retry endpoint')
+-  call require(same_bits(obs%hbot5_pressure_head_cm,-74.0_real64),'every shortened proposal keeps source endpoint head')
+-  call require(same_bits(first%mass%storage_end,application(1)%mass%storage_end) .and. &
+-       same_bits(first%mass%total_out,application(1)%mass%total_out), 'public bootstrap and observed backend identity')
+-  call backend%discard_trial_candidate(candidate,diag)
+-  direct_forcing=forcing
+-  deallocate(direct_forcing%legacy_swbotb5_control)
+-  direct_forcing%bottom_head=-74.0_real64
+-  call direct%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,states(1), &
+-       direct_forcing,cfg%numerical,T0,T1,cp,oracle,other,oracle_diag)
+-  call require(oracle%completed .and. other%ready(),'existing typed fixed-head oracle')
+-  call require(progress_steps==oracle_diag%accepted_substeps .and. progress_retries==oracle_diag%retries, &
+-       'head application does not change retry/acceptance policy')
+-  call require(same_bits(first%mass%storage_end,oracle%mass%storage_end) .and. &
+-       same_bits(first%mass%total_out,oracle%mass%total_out) .and. &
+-       same_bits(first%terminal_bottom_outward_flux_native,oracle%terminal_bottom_outward_flux_native), &
+-       'all retry/progress physics equals fixed original-proposal head')
+-  call direct%discard_trial_candidate(other,oracle_diag)
+-  limited=cfg%numerical
+-  limited%max_committed_substeps=1
+-  call backend%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,states(1), &
+-       forcing,limited,T0,T1,cp,failed,candidate,diag)
+-  call require(diag%accepted_substeps==1 .and. .not. failed%completed .and. .not. candidate%ready(), &
+-       'accepted private progress followed by outer failure does not publish')
+-  call require(states(1)%current_revision()==0_int64,'outer failure preserves external revision')
+-  call backend%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,states(1), &
+-       forcing,cfg%numerical,T0,T1,cp,replay,candidate,diag)
+-  call require(replay%completed .and. same_bits(replay%mass%total_out,first%mass%total_out), &
+-       'failed-after-progress retry reproduces exact completed trajectory')
+-  call backend%commit_trial_candidate(states(1),candidate,diag,ok,status)
+-  call require(ok,'one externally accepted interval commit')
+-  call fmr_export_committed_restart(columns,[cfg%tiles(1)%template],states, &
+-       cfg%tiles(1)%parameters%parameter_set_id,bundle,ok,status)
+-  call require(ok .and. status==FMR_RESTART_OK,'dynamic accepted-history export')
+-  call fmr_restore_committed_restart(bundle,cfg%tiles(1)%parameters%parameter_set_id,columns, &
+-       [cfg%tiles(1)%template],restored,ok,status)
+-  call require(ok .and. status==FMR_RESTART_OK,'dynamic accepted-history restore')
+-  call states(1)%capture_checkpoint(cp,ok)
+-  call restored(1)%capture_checkpoint(cp_restored,ok)
+-  call backend%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,states(1), &
+-       forcing,cfg%numerical,T1,T1+0.125_real64,cp,continuation,candidate,diag)
+-  call resumed%run_trial(columns(1),cfg%tiles(1)%template,cfg%tiles(1)%parameters,restored(1), &
+-       forcing,cfg%numerical,T1,T1+0.125_real64,cp_restored,restart,other,oracle_diag)
+-  call require(continuation%completed .and. restart%completed,'changed-head continuation after restart')
+-  call require(same_bits(continuation%mass%storage_end,restart%mass%storage_end) .and. &
+-       same_bits(continuation%mass%total_out,restart%mass%total_out), 'nonstationary committed restart identity')
+-  obs=resumed%observation()
+-  call require(same_bits(obs%hbot5_pressure_head_cm,-73.75_real64),'new accepted-boundary request resamples changed head')
+-  print '(a)', 'LOW05A_SAME_CALL_ACCEPTED_SHORTENED_PROGRESS=PASS'
+-  print '(a)', 'LOW05A_PROGRESS_FIXED_HEAD_ORACLE_IDENTITY=PASS'
+-  print '(a)', 'LOW05A_ACCEPTED_PRIVATE_PROGRESS_OUTER_ROLLBACK=PASS'
+-  print '(a)', 'LOW05A_HISTORY_MISSING_FAIL_CLOSED=PASS'
+-  print '(a)', 'LOW05A_DYNAMIC_HISTORY_RESTART_CHANGED_HEAD=PASS'
+-  print '(a,i0,a,i0)', 'LOW05A_PROGRESS_COUNTS steps=',progress_steps,' retries=',progress_retries
+-  print '(a)', 'LOW05A_PROGRESS_GATE=PASS'
++  end do
++  call require(same_bits(storage(1),storage(3)).and.same_bits(net_out(1),net_out(3)),'B01 A/B/A identity')
++  call require(same_bits(0.5_real64*(net_out(1)+net_out(3)),net_out(1)),'identical-column area weighting')
++  print '(a,2(1x,es24.16))', 'SCALE_50_50',0.5_real64*sum(net_out(1:2)),0.5_real64*sum(storage(1:2))
++  print '(a)', 'SCALE_PRESCRIBED_HEAD_SMOKE=PASS'
++
+ contains
+   subroutine initialize_application_config(value, initial_head, conductivity0)
+     type(fmr_production_application_config_t), intent(out) :: value
+@@ -312,4 +261,4 @@
+     end if
+   end subroutine require
+ 
+-end program test_low05a_progress
++end program scale_e1_trajectory
+--- a/run_scale_e1_research.py
++++ b/run_scale_e1_research.py
+@@ -2,7 +2,7 @@
+ """Local O0/O2 LOW05-A qualification with explicit legacy support fixture."""
+ import base64,gzip,hashlib,json,os,pathlib,re,shlex,subprocess,tempfile
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+-TESTS=['tests/fmig431/test_low05a_application.f90','tests/fmig431/test_low05a_progress.f90','tests/fapp/test_ppa_low02_time_application_admission.f90','tests/fapp/test_ppa_wu01_production_application_bootstrap.f90','tests/fmig431/test_fmig431_low01a_qgwl_binding.f90','tests/fmig431/test_fmig431_low01a_transaction_contract.f90']
++TESTS=['tests/fmig431/test_low05a_progress.f90','tests/fmig431/scale_e1_trajectory.f90']
+ frozen_authority=json.loads((ROOT/'tests/fmig431/low05a_frozen_authority_sha256.json').read_text())
+ for path,expected in frozen_authority['sha256'].items():
+  if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:raise RuntimeError('shared authority drift: '+path)
+@@ -50,8 +50,11 @@
+    p=ROOT/test;obj=build/(p.stem+'.o');exe=build/p.stem
+    subprocess.run(FC+flags+['-c',str(p),'-o',str(obj)],check=True,text=True,stdout=subprocess.DEVNULL)
+    subprocess.run(FC+LINK+flags+objects+[str(obj),'-o',str(exe)],check=True,text=True,stdout=subprocess.DEVNULL)
+-   output=subprocess.check_output([str(exe)],text=True,stderr=subprocess.STDOUT)
+-   markers=[line for line in output.splitlines() if 'PASS' in line]
++   p_run=subprocess.run([str(exe)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
++   output=p_run.stdout
++   if p_run.returncode: print(output,flush=True); p_run.check_returncode()
++   markers=[line for line in output.splitlines() if 'PASS' in line or line.startswith('SCALE_')]
++   print(output,end='',flush=True)
+    if not markers:raise RuntimeError('no PASS markers: '+test)
+    result['runs'][opt][test]=markers
+    if test.endswith('test_low05a_progress.f90'):
