@@ -923,5 +923,19 @@
     "current_baseline": "79cceedb8c35cf0fd79761ecd011b270245a67f1",
     "native_history": "0ad09280824f3cc964b738730b73e9572a71c06f",
     "whole_scientific_admission": false
+  },
+  "test_selection": {
+    "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+    "groups": {
+      "dataqual15_accepted_thermal_receipt_preservation": {
+        "changed_dependency": "Exact canonical a00e65e versus candidate c3bdf4f includes modified serialized Reference backend and serialized multiswap runtime, adding macro execution policy/contract. Original qualify_thermal_receipts.py generates the exact existing receipt driver from EB-I25 and explicit checks; uses current original FKT22 EB-I25 compilation recipe and resolver and actual backend run_trial/observation/commit. Unique affected contract is acceptance-only thermal observations, not the already exercised EB-I25 heat-boundary gate alone.",
+        "scientific_claim": "Separate focused original DATAQUAL15 accepted thermal receipt witness only: unchanged original component and original qualify_thermal_receipts.py, O0/O2, real four-node single/two-half accepted receipt, trace off/on physical identity, exact water/thermal endpoints and nodal conductive budget, boundary heat identity, rejected attempt publishes no stale observation and missing gas/advective/full-energy authorities remain false. Original script includes unchanged EB-I23/I24/I25 oracles as required co-controls; no separate duplicate EB run. Preserve exact original flags, independent CSV and stdout comparisons, no full original-input/energy/stock or formal owner admission.",
+        "owner": "DATAQUAL15 accepted thermal substep observation and current EB runtime preservation owner",
+        "authority": "integration/dataqual15/THERMAL_ACCEPTED_RECEIPTS_20261103.json",
+        "expected_seconds": 600,
+        "existing_evidence": "Historical 20261103 receipt source-bound four-node observation, 12 node rows/3 accepted intervals under different admitted source; backend expected old blob a6ff0ff while candidate d8507bf. Current original thermal workflow51785942408 cancelled/checkout failure, native steps skipped. Actual current FKT22 EB-I25 runtime original exact O0/O2 pass run51918489769 job160519905443, no actual thermal observation receipt yet. Historical DATAQUAL15 guards have known static source mismatches; no waiver or broad repeat. Need unique original bounded thermal receipt with existing co-controls.",
+        "prior_execution": "NONE"
+      }
+    }
   }
 }
