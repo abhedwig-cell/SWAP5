@@ -1,0 +1,84 @@
+{
+  "status": "ORIGINAL_BOUNDED_JOINT_ENTRY_COMPONENT_NATIVE_PASS_NO_FULL_SHADOW_ACTOR",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "selection_commit": "c86270eac000f148ff5be7aac317a785f0ea73f7",
+  "selection_tree": "64a694d5e151f9d528c5919f718b487d12affb55",
+  "wrapper_commit": "6fe7232f605f16026a9fa987d94ac6a497043e2f",
+  "run": 51923660941,
+  "job": 160536594900,
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "original_status": "BORDER_AND_CORRECTED_RATE_HISTORY_O0_O2_PASS",
+  "compile_link_events": 12,
+  "native_events": 12,
+  "all_returncodes_zero": true,
+  "actual_effective_source_hashes_equal_local_static": true,
+  "effective_source_hashes": {
+    "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594",
+    "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2",
+    "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129",
+    "src/runtime/mod_macropore_continuation_state.f90": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6",
+    "src/solver/mod_reference_bordered_solver.f90": "e07787cec9b9c4886d8886d2fe255cccbafb4159b22a058504b05cc43fb9c208",
+    "src/solver/mod_reference_linear_solver.f90": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+    "tests/dataqual15/joint_bottom_contact_driver.f90": "8968e864f24d759be2bffe8c4a8bac390edd66508250b83ab0e8371e2525bdeb",
+    "tests/dataqual15/joint_contact_rate_driver.f90": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456",
+    "tests/dataqual15/joint_entry_bordered_driver.f90": "ccb4182b40ab20f42a774eca015d4f17b7d62e9dbe0481e6f6a56bec0e4d8d01",
+    "tests/dataqual15/joint_entry_rate_driver.f90": "6db4ca53faa607bc7e64a53bc7f857a3655e6e8837e25c5b67ea2e6c4acd5dbf",
+    "tests/dataqual15/joint_saturation_contact_driver.f90": "79ed6987d348f4d79fe69d314e74e43642a941ebd7fe1b3e3efc096688dcdf03"
+  },
+  "pairs": [
+    {
+      "name": "border",
+      "exact": true,
+      "O0": "20255e72e3d62c9eda8248949a4fe59217c397e8885422c3d0106e28aa625225",
+      "O2": "20255e72e3d62c9eda8248949a4fe59217c397e8885422c3d0106e28aa625225"
+    },
+    {
+      "name": "rate",
+      "exact": true,
+      "O0": "33067a31f83c442fa8b967fb34f9c4172781dcad76f26ac1fa707158bd76c2fc",
+      "O2": "33067a31f83c442fa8b967fb34f9c4172781dcad76f26ac1fa707158bd76c2fc"
+    },
+    {
+      "name": "perched",
+      "exact": true,
+      "O0": "3e09cb3952181dd1100fcb17c955f20503821793bd531a21dc585b197c4bb7ed",
+      "O2": "3e09cb3952181dd1100fcb17c955f20503821793bd531a21dc585b197c4bb7ed"
+    },
+    {
+      "name": "ordinary",
+      "exact": true,
+      "O0": "3e09cb3952181dd1100fcb17c955f20503821793bd531a21dc585b197c4bb7ed",
+      "O2": "3e09cb3952181dd1100fcb17c955f20503821793bd531a21dc585b197c4bb7ed"
+    },
+    {
+      "name": "bottom",
+      "exact": true,
+      "O0": "0ebeffc5075c64b8039d104f7a14d3a66fe4810c728c39076220f8be9a38daec",
+      "O2": "0ebeffc5075c64b8039d104f7a14d3a66fe4810c728c39076220f8be9a38daec"
+    },
+    {
+      "name": "saturation",
+      "exact": true,
+      "O0": "8495c7b0f34f2256286d602ef74ff781a1a186a4f92a3c8b72dd7e2775acbc6d",
+      "O2": "8495c7b0f34f2256286d602ef74ff781a1a186a4f92a3c8b72dd7e2775acbc6d"
+    }
+  ],
+  "markers": [
+    "COMPLETE_LOW_RANK_BORDER_AND_REFUSALS_PASS",
+    "SHARP_GRAPH_ENDPOINT_ACTION_AND_REFUSAL_CONTRACT_PASS",
+    "JOINT_ENTRY_PERCHED_ACTION_ENDPOINT_AND_REFUSAL_CONTRACT_PASS",
+    "JOINT_ENTRY_PERCHED_ACTION_ENDPOINT_AND_REFUSAL_CONTRACT_PASS",
+    "LOWER_PERCHED_BOTH_NEWTON_SIDES_ACTION_AND_REFUSAL_PASS",
+    "ZERO_HEAD_SATURATED_TRANSFER_ENDPOINTS_ACTION_CONSERVATION_REFUSALS_PASS"
+  ],
+  "artifact": {
+    "id": 17902835673,
+    "bytes": 13595,
+    "digest": "sha256:c161e755beef8db44f69b6d1709c3451b310268e5f39f3606a8c0c7adf90b759",
+    "expires_at": "2027-01-25T08:45:54Z",
+    "independent_zip_extraction": false
+  },
+  "scope_limit": "Only original bounded joint-entry component contracts with V7 shadow rendering. No actual 112-node full actor, no Andelst original/corrected 481 or year restart, no production-default contact-law activation, no eight other original joint workflow steps or formal canonical admission."
+}
