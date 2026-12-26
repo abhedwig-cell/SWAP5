@@ -1,0 +1,91 @@
+name: MIGRATION18 focused F-KT22 and EB-I25 runtime preservation
+on:
+  push:
+    branches: ['dot/migration18-fkt22-focused-witness-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-fkt22-focused.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [trajectory, sensible_boundary]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a17fe89af548d9fa4fb1cab922020a08acb4a7d4
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/fkt/F-KT22_RECOMPOSITION_CHECKPOINT.json
+            /.github/workflows/f-kt22-current-canonical-qualification.yml
+            /tests/fkt/run_fkt22_fmr_runtime_gate.sh
+            /tests/fkt/test_fkt22_fmr_serialized_trajectory_runtime.f90
+            /tests/fkt/run_fkt22_eb_i25_preservation_gate.sh
+            /tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "a17fe89af548d9fa4fb1cab922020a08acb4a7d4"
+          test "$(git rev-parse 'HEAD^{tree}')" = "4a529e8cc03378f36bcbc1054cc0fd59da6d22ad"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "tests/fkt/F-KT22_RECOMPOSITION_CHECKPOINT.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'tests/fsi/fsi04_real_headcalc_stubs.f90')" = "23c00e4a188e88bc36ef95cbe4faaacdd6aad639"
+          test "$(git hash-object 'tests/fkt/F-KT22_RECOMPOSITION_CHECKPOINT.json')" = "d4536879faed2aa8b12ed00efb0054f278735409"
+          test "$(git hash-object '.github/workflows/f-kt22-current-canonical-qualification.yml')" = "6abaea82a09aa5e843cbaacbf0cb98dd6c34218e"
+          test "$(git hash-object 'tests/fkt/run_fkt22_fmr_runtime_gate.sh')" = "6032b24e88047bdc07f6f8a890070793c6089e78"
+          test "$(git hash-object 'tests/fkt/test_fkt22_fmr_serialized_trajectory_runtime.f90')" = "5c6877c03cb9482f3aceeb44085c4ecd1bac345e"
+          test "$(git hash-object 'tests/fkt/run_fkt22_eb_i25_preservation_gate.sh')" = "8e9554c5ed500ad797bcb3538ccad60631fe63dc"
+          test "$(git hash-object 'tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90')" = "9163064c842d90a9dce431abf130fcac7c738046"
+          gfortran --version
+          echo 'FOCUSED_FKT22_EXACT_SOURCE_INPUTS=PASS'
+      - name: Verify original versioned focused selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=tests/fkt/F-KT22_RECOMPOSITION_CHECKPOINT.json python -B tests/modularity/run_modular_tests.py --check-selection fkt22_shared_backend_runtime_preservation | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='fkt22_shared_backend_runtime_preservation'
+          PY
+      - name: Original unchanged selected runtime gate, not formal owner admission
+        shell: bash
+        env:
+          SELECTED_GATE: ${{ matrix.gate }}
+        run: |
+          set -uo pipefail
+          case "$SELECTED_GATE" in
+            trajectory) runner=tests/fkt/run_fkt22_fmr_runtime_gate.sh ;;
+            sensible_boundary) runner=tests/fkt/run_fkt22_eb_i25_preservation_gate.sh ;;
+            *) exit 2 ;;
+          esac
+          if bash "$runner" > "$RUNNER_TEMP/native-gate.log" 2>&1; then rc=0; else rc=$?; fi
+          sha256sum "$RUNNER_TEMP/native-gate.log"
+          tail -n 180 "$RUNNER_TEMP/native-gate.log"
+          echo "ORIGINAL_GATE_EXIT=$rc"
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fkt22-focused-${{ matrix.gate }}-native-log
+          path: |
+            ${{ runner.temp }}/native-gate.log
+            ${{ runner.temp }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
