@@ -1,0 +1,726 @@
+{
+  "status": "FOCUSED_NATIVE_ASSERTIONS_PASSED_STRICT_CROSS_OPTIMIZER_FAILED",
+  "official_owner_admission": "HOLD_DISTINCT_DATAQUAL12_SOURCE_AUTHORITY_REFUSAL",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "candidate_tree": "ba27df278408b3adfa9938a75c9a95f8abbb6966",
+  "canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "original_selection": "c6bcaf59d17c036638de13e53f3b688588f6270b",
+  "diagnostic_selection": "8ad79b66c079ea903435074c681fab53122873e8",
+  "diagnostic_tree": "035ee4264d81a1d087d1b71098f0f20881963f03",
+  "diagnostic_workflow": "16c14dbed9c8ca21351479df24792f76bbc971d0",
+  "original_run": 51911019223,
+  "original_job": 160496102529,
+  "diagnostic_run": 51916346171,
+  "diagnostic_job": 160513023034,
+  "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "original_runner_blob": "b4cfeedb9a09339ef095005243168978d1376956",
+  "driver_blob": "5350f175cccda6f01c9812afb7c231a1cb118cc8",
+  "source_hashes": {
+    "weather": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+    "b111_meteo": "99fbf7ad4d90f71cc86012e8e1c9970ef4ca40ea879f0f0622a02a0c33be4c9f",
+    "b111_crop": "aef69feef8561c1b9e52cff5a217a6155f949a039769e5d793df3038f86e4210",
+    "b111_wofost": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b"
+  },
+  "individual_native_pass_markers": 12,
+  "within_optimizer_continuation_pairs": 6,
+  "original_first_cmp_exit": 1,
+  "original_runner_exit": 1,
+  "first_original_failure": {
+    "byte": 99,
+    "line": 2,
+    "label": "CROP_ROOTED_WEATHER_OWNER_BITS=2",
+    "source_field": "owner%biomass%root_biomass",
+    "values": {
+      "line": 2,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=2 400726C8D0B0FAD6",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=2 400726C8D0B0FAD4",
+      "hex_field": 1,
+      "hex_o0": "400726C8D0B0FAD6",
+      "hex_o2": "400726C8D0B0FAD4",
+      "value_o0": "2.8939377120981176",
+      "value_o2": "2.8939377120981167",
+      "delta": "-8.881784197001252e-16",
+      "ulp_distance": "2"
+    }
+  },
+  "independent_cross_optimizer_diagnostics": [
+    {
+      "file": "output.txt",
+      "first_byte": 99,
+      "differing_lines": 42,
+      "logged_hex_differences": 42,
+      "identical_difference_vector_to_neutral": true
+    },
+    {
+      "file": "dry-restart.txt",
+      "first_byte": 99,
+      "differing_lines": 42,
+      "logged_hex_differences": 42,
+      "identical_difference_vector_to_neutral": true
+    },
+    {
+      "file": "hydraulic-restart.txt",
+      "first_byte": 99,
+      "differing_lines": 42,
+      "logged_hex_differences": 42,
+      "identical_difference_vector_to_neutral": true
+    }
+  ],
+  "different_line_counts": {
+    "CROP_ROOTED_WEATHER_OWNER_BITS": 9,
+    "CROP_ROOTED_WEATHER_POSTIMAGE_BITS": 5,
+    "CROP_DAYEND_WEATHER_OWNER_BITS": 11,
+    "CROP_DAYEND_WEATHER_POSTIMAGE_BITS": 5,
+    "CROP_FILE_WEATHER_THERMAL_BITS": 9,
+    "CROP_FILE_WEATHER_THERMAL_CROP_BITS": 3
+  },
+  "max_absolute_numeric_delta_mixed_units": "1.0658141036401503e-14",
+  "max_absolute_field": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=17 (total crop biomass weight)",
+  "max_ulp_distance": 24,
+  "raw_log_file_inventory": [
+    {
+      "path": "o0/dry-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o0/dry-continuous.txt",
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636"
+    },
+    {
+      "path": "o0/dry-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o0/dry-restart.txt",
+      "bytes": 9067,
+      "sha256": "d8f9ce25d52ab5fbb75b6df46b9e0bacd0f68ec4144f8c786b30778a7d71f636"
+    },
+    {
+      "path": "o0/hydraulic-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o0/hydraulic-continuous.txt",
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e"
+    },
+    {
+      "path": "o0/hydraulic-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o0/hydraulic-restart.txt",
+      "bytes": 9071,
+      "sha256": "5f7d2c0754f66b7a25dd35e352b3ebd80e667f2887d2fb6c04baef113024c79e"
+    },
+    {
+      "path": "o0/neutral-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o0/neutral-continuous.txt",
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77"
+    },
+    {
+      "path": "o0/neutral-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o0/neutral-restart.txt",
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77"
+    },
+    {
+      "path": "o0/output.txt",
+      "bytes": 9009,
+      "sha256": "10c448afc26895f6b0ea82615307ceed87407a7d45a9e1bfe4789e84c2564c77"
+    },
+    {
+      "path": "o2/dry-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o2/dry-continuous.txt",
+      "bytes": 9067,
+      "sha256": "1b606f2935545c19812779907b666ed597769d9a26061d66f04a516d1802db10"
+    },
+    {
+      "path": "o2/dry-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o2/dry-restart.txt",
+      "bytes": 9067,
+      "sha256": "1b606f2935545c19812779907b666ed597769d9a26061d66f04a516d1802db10"
+    },
+    {
+      "path": "o2/hydraulic-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o2/hydraulic-continuous.txt",
+      "bytes": 9071,
+      "sha256": "a6cff9cb6ca1ee631d9c90e6de67599b122ca94f869e0c0119c4e4665b73231d"
+    },
+    {
+      "path": "o2/hydraulic-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o2/hydraulic-restart.txt",
+      "bytes": 9071,
+      "sha256": "a6cff9cb6ca1ee631d9c90e6de67599b122ca94f869e0c0119c4e4665b73231d"
+    },
+    {
+      "path": "o2/neutral-continuous.diagnostics",
+      "bytes": 12062,
+      "sha256": "770a41301d26c862e06af0997c402d3e771bf27d12d55f51f0ba15e96208f5c4"
+    },
+    {
+      "path": "o2/neutral-continuous.txt",
+      "bytes": 9009,
+      "sha256": "1992cd2e7f5714966ee0648c75c83ba39455640a766894f7b36176f6aebab1ec"
+    },
+    {
+      "path": "o2/neutral-restart.diagnostics",
+      "bytes": 12551,
+      "sha256": "c44ef9ca46a58bbed0e22dfb46f0c162b60dd73831b01f9bbf12ec32bf5981f8"
+    },
+    {
+      "path": "o2/neutral-restart.txt",
+      "bytes": 9009,
+      "sha256": "1992cd2e7f5714966ee0648c75c83ba39455640a766894f7b36176f6aebab1ec"
+    },
+    {
+      "path": "o2/output.txt",
+      "bytes": 9009,
+      "sha256": "1992cd2e7f5714966ee0648c75c83ba39455640a766894f7b36176f6aebab1ec"
+    }
+  ],
+  "diagnostic_artifact": {
+    "id": 17899981712,
+    "bytes": 30944,
+    "digest": "sha256:81ad26b21981dd2598c2b300a4ef1d7ae451cbc0c895203ec35b31852bc092a9",
+    "expires": "2027-01-25T07:39:39Z",
+    "independent_zip_extraction": false
+  },
+  "differing_lines_neutral_also_exactly_repeated_in_dry_hydraulic": [
+    {
+      "line": 2,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=2 400726C8D0B0FAD6",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=2 400726C8D0B0FAD4",
+      "hex_field": 1,
+      "hex_o0": "400726C8D0B0FAD6",
+      "hex_o2": "400726C8D0B0FAD4",
+      "value_o0": "2.8939377120981176",
+      "value_o2": "2.8939377120981167",
+      "delta": "-8.881784197001252e-16",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 3,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=3 4012856D73C0C8AC",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=3 4012856D73C0C8A9",
+      "hex_field": 1,
+      "hex_o0": "4012856D73C0C8AC",
+      "hex_o2": "4012856D73C0C8A9",
+      "value_o0": "4.630300339356989",
+      "value_o2": "4.630300339356986",
+      "delta": "-2.6645352591003757e-15",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 4,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=4 40032793393D6B1E",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=4 40032793393D6B1C",
+      "hex_field": 1,
+      "hex_o0": "40032793393D6B1E",
+      "hex_o2": "40032793393D6B1C",
+      "value_o0": "2.394323775469629",
+      "value_o2": "2.394323775469628",
+      "delta": "-8.881784197001252e-16",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 6,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=6 3FCF2F44C17D7755",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=6 3FCF2F44C17D773D",
+      "hex_field": 1,
+      "hex_o0": "3FCF2F44C17D7755",
+      "hex_o2": "3FCF2F44C17D773D",
+      "value_o0": "0.24363002250441448",
+      "value_o2": "0.24363002250441382",
+      "delta": "-6.661338147750939e-16",
+      "ulp_distance": "24"
+    },
+    {
+      "line": 7,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=7 3FD0B68A4F203920",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=7 3FD0B68A4F203923",
+      "hex_field": 1,
+      "hex_o0": "3FD0B68A4F203920",
+      "hex_o2": "3FD0B68A4F203923",
+      "value_o0": "0.2611413738931265",
+      "value_o2": "0.2611413738931267",
+      "delta": "1.6653345369377348e-16",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 8,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=8 3FD0A55EF6914C93",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=8 3FD0A55EF6914C7D",
+      "hex_field": 1,
+      "hex_o0": "3FD0A55EF6914C93",
+      "hex_o2": "3FD0A55EF6914C7D",
+      "value_o0": "0.260093441761634",
+      "value_o2": "0.2600934417616328",
+      "delta": "-1.2212453270876722e-15",
+      "ulp_distance": "22"
+    },
+    {
+      "line": 9,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=9 3FEA5C6D904CD1D4",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=9 3FEA5C6D904CD1D5",
+      "hex_field": 1,
+      "hex_o0": "3FEA5C6D904CD1D4",
+      "hex_o2": "3FEA5C6D904CD1D5",
+      "value_o0": "0.8237827127800821",
+      "value_o2": "0.8237827127800822",
+      "delta": "1.1102230246251565e-16",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 11,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=11 3F8C2B62BD010E7D",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=11 3F8C2B62BD010E92",
+      "hex_field": 1,
+      "hex_o0": "3F8C2B62BD010E7D",
+      "hex_o2": "3F8C2B62BD010E92",
+      "value_o0": "0.013754626648853513",
+      "value_o2": "0.01375462664885355",
+      "delta": "3.642919299551295e-17",
+      "ulp_distance": "21"
+    },
+    {
+      "line": 14,
+      "o0": "CROP_ROOTED_WEATHER_OWNER_BITS=14 3F8E3B1B3E3FACB3",
+      "o2": "CROP_ROOTED_WEATHER_OWNER_BITS=14 3F8E3B1B3E3FACB2",
+      "hex_field": 1,
+      "hex_o0": "3F8E3B1B3E3FACB3",
+      "hex_o2": "3F8E3B1B3E3FACB2",
+      "value_o0": "0.014761174046688507",
+      "value_o2": "0.014761174046688506",
+      "delta": "-1.734723475976807e-18",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 37,
+      "o0": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=9 4012C0ABBD51E9EB",
+      "o2": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=9 4012C0ABBD51E9ED",
+      "hex_field": 1,
+      "hex_o0": "4012C0ABBD51E9EB",
+      "hex_o2": "4012C0ABBD51E9ED",
+      "value_o0": "4.688155134319895",
+      "value_o2": "4.688155134319897",
+      "delta": "1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 38,
+      "o0": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=10 4011801406AE8C77",
+      "o2": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=10 4011801406AE8C75",
+      "hex_field": 1,
+      "hex_o0": "4011801406AE8C77",
+      "hex_o2": "4011801406AE8C75",
+      "value_o0": "4.375076393512351",
+      "value_o2": "4.375076393512349",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 45,
+      "o0": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=17 402D6A1758FAB362",
+      "o2": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=17 402D6A1758FAB35E",
+      "hex_field": 1,
+      "hex_o0": "402D6A1758FAB362",
+      "hex_o2": "402D6A1758FAB35E",
+      "value_o0": "14.707209377863993",
+      "value_o2": "14.707209377863986",
+      "delta": "-7.105427357601002e-15",
+      "ulp_distance": "4"
+    },
+    {
+      "line": 48,
+      "o0": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=20 400726C8D0B0FAD6",
+      "o2": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=20 400726C8D0B0FAD4",
+      "hex_field": 1,
+      "hex_o0": "400726C8D0B0FAD6",
+      "hex_o2": "400726C8D0B0FAD4",
+      "value_o0": "2.8939377120981176",
+      "value_o2": "2.8939377120981167",
+      "delta": "-8.881784197001252e-16",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 49,
+      "o0": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=21 4012856D73C0C8AC",
+      "o2": "CROP_ROOTED_WEATHER_POSTIMAGE_BITS=21 4012856D73C0C8A9",
+      "hex_field": 1,
+      "hex_o0": "4012856D73C0C8AC",
+      "hex_o2": "4012856D73C0C8A9",
+      "value_o0": "4.630300339356989",
+      "value_o2": "4.630300339356986",
+      "delta": "-2.6645352591003757e-15",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 55,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=2 400BC884A2620223",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=2 400BC884A262021F",
+      "hex_field": 1,
+      "hex_o0": "400BC884A2620223",
+      "hex_o2": "400BC884A262021F",
+      "value_o0": "3.4729092298660063",
+      "value_o2": "3.4729092298660045",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "4"
+    },
+    {
+      "line": 56,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=3 40163A03B51B34EA",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=3 40163A03B51B34E5",
+      "hex_field": 1,
+      "hex_o0": "40163A03B51B34EA",
+      "hex_o2": "40163A03B51B34E5",
+      "value_o0": "5.556654767785611",
+      "value_o2": "5.556654767785607",
+      "delta": "-4.440892098500626e-15",
+      "ulp_distance": "5"
+    },
+    {
+      "line": 57,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=4 40070B93888CF816",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=4 40070B93888CF812",
+      "hex_field": 1,
+      "hex_o0": "40070B93888CF816",
+      "hex_o2": "40070B93888CF812",
+      "value_o0": "2.880652491380725",
+      "value_o2": "2.880652491380723",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "4"
+    },
+    {
+      "line": 59,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=6 3FEF20027A7C67BD",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=6 3FEF20027A7C67B2",
+      "hex_field": 1,
+      "hex_o0": "3FEF20027A7C67BD",
+      "hex_o2": "3FEF20027A7C67B2",
+      "value_o0": "0.9726574318221918",
+      "value_o2": "0.9726574318221906",
+      "delta": "-1.2212453270876722e-15",
+      "ulp_distance": "11"
+    },
+    {
+      "line": 60,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=7 3FCF2F44C17D7755",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=7 3FCF2F44C17D773D",
+      "hex_field": 1,
+      "hex_o0": "3FCF2F44C17D7755",
+      "hex_o2": "3FCF2F44C17D773D",
+      "value_o0": "0.24363002250441448",
+      "value_o2": "0.24363002250441382",
+      "delta": "-6.661338147750939e-16",
+      "ulp_distance": "24"
+    },
+    {
+      "line": 61,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=8 3FD0B68A4F203920",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=8 3FD0B68A4F203923",
+      "hex_field": 1,
+      "hex_o0": "3FD0B68A4F203920",
+      "hex_o2": "3FD0B68A4F203923",
+      "value_o0": "0.2611413738931265",
+      "value_o2": "0.2611413738931267",
+      "delta": "1.6653345369377348e-16",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 62,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=9 3FD0A55EF6914C93",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=9 3FD0A55EF6914C7D",
+      "hex_field": 1,
+      "hex_o0": "3FD0A55EF6914C93",
+      "hex_o2": "3FD0A55EF6914C7D",
+      "value_o0": "0.260093441761634",
+      "value_o2": "0.2600934417616328",
+      "delta": "-1.2212453270876722e-15",
+      "ulp_distance": "22"
+    },
+    {
+      "line": 63,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=10 3FEA5C6D904CD1D4",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=10 3FEA5C6D904CD1D5",
+      "hex_field": 1,
+      "hex_o0": "3FEA5C6D904CD1D4",
+      "hex_o2": "3FEA5C6D904CD1D5",
+      "value_o0": "0.8237827127800821",
+      "value_o2": "0.8237827127800822",
+      "delta": "1.1102230246251565e-16",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 65,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=12 3F903D476FA524D9",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=12 3F903D476FA524DF",
+      "hex_field": 1,
+      "hex_o0": "3F903D476FA524D9",
+      "hex_o2": "3F903D476FA524DF",
+      "value_o0": "0.015858761014247633",
+      "value_o2": "0.015858761014247654",
+      "delta": "2.0816681711721685e-17",
+      "ulp_distance": "6"
+    },
+    {
+      "line": 66,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=13 3F8C2B62BD010E7D",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=13 3F8C2B62BD010E92",
+      "hex_field": 1,
+      "hex_o0": "3F8C2B62BD010E7D",
+      "hex_o2": "3F8C2B62BD010E92",
+      "value_o0": "0.013754626648853513",
+      "value_o2": "0.01375462664885355",
+      "delta": "3.642919299551295e-17",
+      "ulp_distance": "21"
+    },
+    {
+      "line": 69,
+      "o0": "CROP_DAYEND_WEATHER_OWNER_BITS=16 3F8E3B1B3E3FACB3",
+      "o2": "CROP_DAYEND_WEATHER_OWNER_BITS=16 3F8E3B1B3E3FACB2",
+      "hex_field": 1,
+      "hex_o0": "3F8E3B1B3E3FACB3",
+      "hex_o2": "3F8E3B1B3E3FACB2",
+      "value_o0": "0.014761174046688507",
+      "value_o2": "0.014761174046688506",
+      "delta": "-1.734723475976807e-18",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 93,
+      "o0": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=9 4012C0ABBD51E9EB",
+      "o2": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=9 4012C0ABBD51E9ED",
+      "hex_field": 1,
+      "hex_o0": "4012C0ABBD51E9EB",
+      "hex_o2": "4012C0ABBD51E9ED",
+      "value_o0": "4.688155134319895",
+      "value_o2": "4.688155134319897",
+      "delta": "1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 94,
+      "o0": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=10 4011801406AE8C77",
+      "o2": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=10 4011801406AE8C75",
+      "hex_field": 1,
+      "hex_o0": "4011801406AE8C77",
+      "hex_o2": "4011801406AE8C75",
+      "value_o0": "4.375076393512351",
+      "value_o2": "4.375076393512349",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 101,
+      "o0": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=17 4031ABE8D4C7EA87",
+      "o2": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=17 4031ABE8D4C7EA84",
+      "hex_field": 1,
+      "hex_o0": "4031ABE8D4C7EA87",
+      "hex_o2": "4031ABE8D4C7EA84",
+      "value_o0": "17.671521471793792",
+      "value_o2": "17.67152147179378",
+      "delta": "-1.0658141036401503e-14",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 104,
+      "o0": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=20 400BC884A2620223",
+      "o2": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=20 400BC884A262021F",
+      "hex_field": 1,
+      "hex_o0": "400BC884A2620223",
+      "hex_o2": "400BC884A262021F",
+      "value_o0": "3.4729092298660063",
+      "value_o2": "3.4729092298660045",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "4"
+    },
+    {
+      "line": 105,
+      "o0": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=21 40163A03B51B34EA",
+      "o2": "CROP_DAYEND_WEATHER_POSTIMAGE_BITS=21 40163A03B51B34E5",
+      "hex_field": 1,
+      "hex_o0": "40163A03B51B34EA",
+      "hex_o2": "40163A03B51B34E5",
+      "value_o0": "5.556654767785611",
+      "value_o2": "5.556654767785607",
+      "delta": "-4.440892098500626e-15",
+      "ulp_distance": "5"
+    },
+    {
+      "line": 110,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B59",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B57",
+      "hex_field": 3,
+      "hex_o0": "401566673B5E4B59",
+      "hex_o2": "401566673B5E4B57",
+      "value_o0": "5.350003173475522",
+      "value_o2": "5.35000317347552",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 111,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6558",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6555",
+      "hex_field": 3,
+      "hex_o0": "4015036C674D6558",
+      "hex_o2": "4015036C674D6555",
+      "value_o0": "5.253343214129323",
+      "value_o2": "5.253343214129321",
+      "delta": "-2.6645352591003757e-15",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 112,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054528",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054529",
+      "hex_field": 3,
+      "hex_o0": "40147DFB91054528",
+      "hex_o2": "40147DFB91054529",
+      "value_o0": "5.123029962488808",
+      "value_o2": "5.1230299624888085",
+      "delta": "8.881784197001252e-16",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 114,
+      "o0": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E4 401599999999999A",
+      "o2": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E2 401599999999999A",
+      "hex_field": 1,
+      "hex_o0": "4014EF97531192E4",
+      "hex_o2": "4014EF97531192E2",
+      "value_o0": "5.233975694606418",
+      "value_o2": "5.233975694606416",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 117,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B59",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B57",
+      "hex_field": 3,
+      "hex_o0": "401566673B5E4B59",
+      "hex_o2": "401566673B5E4B57",
+      "value_o0": "5.350003173475522",
+      "value_o2": "5.35000317347552",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 118,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6558",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6555",
+      "hex_field": 3,
+      "hex_o0": "4015036C674D6558",
+      "hex_o2": "4015036C674D6555",
+      "value_o0": "5.253343214129323",
+      "value_o2": "5.253343214129321",
+      "delta": "-2.6645352591003757e-15",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 119,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054528",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054529",
+      "hex_field": 3,
+      "hex_o0": "40147DFB91054528",
+      "hex_o2": "40147DFB91054529",
+      "value_o0": "5.123029962488808",
+      "value_o2": "5.1230299624888085",
+      "delta": "8.881784197001252e-16",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 121,
+      "o0": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E4 401599999999999A",
+      "o2": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E2 401599999999999A",
+      "hex_field": 1,
+      "hex_o0": "4014EF97531192E4",
+      "hex_o2": "4014EF97531192E2",
+      "value_o0": "5.233975694606418",
+      "value_o2": "5.233975694606416",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 125,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B59",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=1 C054CFA1A78AD2DD 3FD5A53CA625DF5E 401566673B5E4B57",
+      "hex_field": 3,
+      "hex_o0": "401566673B5E4B59",
+      "hex_o2": "401566673B5E4B57",
+      "value_o0": "5.350003173475522",
+      "value_o2": "5.35000317347552",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    },
+    {
+      "line": 126,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6558",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=2 C054BA93F1E892F3 3FD5AA228C4A1644 4015036C674D6555",
+      "hex_field": 3,
+      "hex_o0": "4015036C674D6558",
+      "hex_o2": "4015036C674D6555",
+      "value_o0": "5.253343214129323",
+      "value_o2": "5.253343214129321",
+      "delta": "-2.6645352591003757e-15",
+      "ulp_distance": "3"
+    },
+    {
+      "line": 127,
+      "o0": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054528",
+      "o2": "CROP_FILE_WEATHER_THERMAL_BITS=3 C054867D4C9C3354 3FD5B64D3218C99E 40147DFB91054529",
+      "hex_field": 3,
+      "hex_o0": "40147DFB91054528",
+      "hex_o2": "40147DFB91054529",
+      "value_o0": "5.123029962488808",
+      "value_o2": "5.1230299624888085",
+      "delta": "8.881784197001252e-16",
+      "ulp_distance": "1"
+    },
+    {
+      "line": 129,
+      "o0": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E4 401599999999999A",
+      "o2": "CROP_FILE_WEATHER_THERMAL_CROP_BITS= 4014EF97531192E2 401599999999999A",
+      "hex_field": 1,
+      "hex_o0": "4014EF97531192E4",
+      "hex_o2": "4014EF97531192E2",
+      "value_o0": "5.233975694606418",
+      "value_o2": "5.233975694606416",
+      "delta": "-1.7763568394002505e-15",
+      "ulp_distance": "2"
+    }
+  ],
+  "limitations": "Receipt decoded from authenticated terminal job log and artifact metadata; artifact contents not separately downloaded. No claim of compiler causation, current baseline same-compiler behavior, field truth or canonical admission. Pressure, moisture, history and uptake fields among the logged vector have no corresponding differing lines; this is bounded output equality, not general physics equivalence."
+}
