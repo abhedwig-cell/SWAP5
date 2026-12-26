@@ -1,0 +1,143 @@
+name: MIGRATION18 canonical file-weather baseline diagnostic
+on:
+  push:
+    branches: ['dot/migration18-file-weather-canonical-diagnostic-20261226']
+    paths: ['.github/workflows/dot-migration18-file-weather-canonical-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a4d91c1417f3548473c0debc9bd2652427def4aa
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/fmig431/run_crop_file_weather_production.sh
+            /tests/fmig431/test_crop_file_weather_production.f90
+            /tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json
+            /integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "a4d91c1417f3548473c0debc9bd2652427def4aa"
+          test "$(git rev-parse 'HEAD^{tree}')" = "544d7ebf7189c8725f0bcdaf40cdf7c923a8b419"
+          test "$(git rev-parse HEAD^)" = "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5"
+          test "$(git rev-parse 'a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5^{tree}')" = "b63f6928d78b9df6a4939fab7758e600b0ea8117"
+          test "$(git diff --name-only --no-renames a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5 HEAD)" = "integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "b3d4df8a00862d7ec96edecb734a54cca2d7f8cf"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "56fb4165b92b7f2ba270f347c1f860e28ecaf257"
+          test "$(git hash-object 'tests/fsi/fsi04_real_headcalc_stubs.f90')" = "23c00e4a188e88bc36ef95cbe4faaacdd6aad639"
+          test "$(git hash-object 'tests/fmig431/run_crop_file_weather_production.sh')" = "b4cfeedb9a09339ef095005243168978d1376956"
+          test "$(git hash-object 'tests/fmig431/test_crop_file_weather_production.f90')" = "5350f175cccda6f01c9812afb7c231a1cb118cc8"
+          test "$(git hash-object 'tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz')" = "1f29a06d7bfd4b23c9c3ff0cc2086f9d3abc0313"
+          authority_archive='integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64'
+          test "$(git rev-parse "HEAD:$authority_archive")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          git check-attr -a -- "$authority_archive"
+          git cat-file blob "HEAD:$authority_archive" > "$RUNNER_TEMP/exact-authority-archive.b64"
+          test "$(git hash-object --no-filters "$RUNNER_TEMP/exact-authority-archive.b64")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          if ! cmp -s "$authority_archive" "$RUNNER_TEMP/exact-authority-archive.b64"; then
+            echo 'Restore raw immutable archive bytes from verified selected Git object'
+            cp "$RUNNER_TEMP/exact-authority-archive.b64" "$authority_archive"
+          fi
+          cmp "$authority_archive" "$RUNNER_TEMP/exact-authority-archive.b64"
+          test "$(git hash-object --no-filters "$authority_archive")" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json')" = "a1fc29a6f82885005e955382b9f70e9fcadb9266"
+          test "$(git hash-object 'integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md')" = "321f37e2c1724f937e6f43631d2fbca9c26931c6"
+          gfortran --version
+          compiler_version=$(gfortran --version)
+          test "$(printf '%s\n' "$compiler_version" | sed -n '1p')" = 'GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0'
+          echo 'FOCUSED_EXACT_SELECTION_TREE_AND_INPUTS=PASS'
+      - name: Original versioned selection preflight, not qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection file_weather_canonical_baseline_diagnostic | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5'
+          assert p['group']=='file_weather_canonical_baseline_diagnostic'
+          PY
+      - name: Original focused runner with evidence-only comparator capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CAPTURE_DIR="$RUNNER_TEMP/file-weather-capture"
+          mkdir -p "$CAPTURE_DIR/o0" "$CAPTURE_DIR/o2"
+          # The unchanged runner still calls cmp in its original order.
+          # Delegate to the system comparator and return exactly its original status.
+          cmp() {
+            local rc
+            if /usr/bin/cmp "$@"; then rc=0; else rc=$?; fi
+            if [[ "$#" == 2 && "$1" == */o0/output.txt && "$2" == */o2/output.txt ]]; then
+              (
+                set -e
+                cp "$(dirname "$1")"/*.txt "$(dirname "$1")"/*.diagnostics "$CAPTURE_DIR/o0/" &&
+                cp "$(dirname "$2")"/*.txt "$(dirname "$2")"/*.diagnostics "$CAPTURE_DIR/o2/" &&
+                printf '%s\n' "$rc" > "$CAPTURE_DIR/original_first_cross_cmp_exit.txt" &&
+                echo 'RAW_ORIGINAL_COMPARATOR_PAIRS_CAPTURED'
+              ) || echo 'CAPTURE_FAILED_NO_EVIDENCE_CHANGE' >&2
+            fi
+            return "$rc"
+          }
+          export -f cmp
+          if bash tests/fmig431/run_crop_file_weather_production.sh; then rc=0; else rc=$?; fi
+          printf '%s\n' "$rc" > "$CAPTURE_DIR/original_runner_exit.txt"
+          echo "ORIGINAL_RUNNER_EXIT=$rc"
+          exit "$rc"
+      - name: Independent readback of native output files, not a gate waiver
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          capture="$RUNNER_TEMP/file-weather-capture"
+          test -d "$capture" || exit 0
+          python - "$capture" <<'PY'
+          from pathlib import Path
+          import sys, hashlib, itertools, re, struct
+          root=Path(sys.argv[1])
+          for rc in sorted(root.glob('*exit.txt')):
+              print(rc.name,rc.read_text().strip())
+          for p in sorted(root.glob('o*/*')):
+              print('NATIVE_FILE_SHA256',p.relative_to(root),p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+          for name in ('output.txt','dry-restart.txt','hydraulic-restart.txt'):
+              a,b=(root/opt/name for opt in ('o0','o2'))
+              if not a.is_file() or not b.is_file():
+                  print('DIAGNOSTIC_NOT_CAPTURED',name); continue
+              x,y=a.read_bytes(),b.read_bytes()
+              byte=next((i+1 for i,(l,r) in enumerate(itertools.zip_longest(x,y)) if l!=r),None)
+              diff=[(i,l,r) for i,(l,r) in enumerate(itertools.zip_longest(x.decode().splitlines(),y.decode().splitlines(),fillvalue='<missing>'),1) if l!=r]
+              print('INDEPENDENT_CROSS_OPT_DIAGNOSTIC',name,'first_byte',byte,'differing_lines',len(diff))
+              for i,l,r in diff[:60]:
+                  print('LINE',i,'O0',l)
+                  print('LINE',i,'O2',r)
+                  h0=re.findall(r'(?<![0-9A-Fa-f])[0-9A-Fa-f]{16}(?![0-9A-Fa-f])',l)
+                  h2=re.findall(r'(?<![0-9A-Fa-f])[0-9A-Fa-f]{16}(?![0-9A-Fa-f])',r)
+                  for j,(u,v) in enumerate(zip(h0,h2),1):
+                      if u!=v:
+                          f0=struct.unpack('>d',bytes.fromhex(u))[0]
+                          f2=struct.unpack('>d',bytes.fromhex(v))[0]
+                          print('HEX_FLOAT_DIAGNOSTIC',j,u,v,repr(f0),repr(f2),repr(f2-f0))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-canonical-file-weather-native-output-capture
+          path: ${{ runner.temp }}/file-weather-capture/
+          if-no-files-found: warn
+          retention-days: 30
