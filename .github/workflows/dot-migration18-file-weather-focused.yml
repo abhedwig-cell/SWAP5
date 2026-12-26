@@ -1,0 +1,68 @@
+name: MIGRATION18 focused file-weather composition
+on:
+  push:
+    branches: ['dot/migration18-file-weather-focused-witness-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-file-weather-focused.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c6bcaf59d17c036638de13e53f3b688588f6270b
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/fmig431/run_crop_file_weather_production.sh
+            /tests/fmig431/test_crop_file_weather_production.f90
+            /tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json
+            /integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "c6bcaf59d17c036638de13e53f3b688588f6270b"
+          test "$(git rev-parse 'HEAD^{tree}')" = "1202b1c9b08f249ec8a96ba3c72d06c1626453db"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'tests/fsi/fsi04_real_headcalc_stubs.f90')" = "23c00e4a188e88bc36ef95cbe4faaacdd6aad639"
+          test "$(git hash-object 'tests/fmig431/run_crop_file_weather_production.sh')" = "b4cfeedb9a09339ef095005243168978d1376956"
+          test "$(git hash-object 'tests/fmig431/test_crop_file_weather_production.f90')" = "5350f175cccda6f01c9812afb7c231a1cb118cc8"
+          test "$(git hash-object 'tests/qualification/ppa-wu05-migmac10-canonical-20261006/b111-andelst_meteo.999.gz')" = "1f29a06d7bfd4b23c9c3ff0cc2086f9d3abc0313"
+          test "$(git hash-object 'integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64')" = "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+          test "$(git hash-object 'integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json')" = "207af94b62dc5a3ae77f34d9ef4d18896d78f551"
+          test "$(git hash-object 'integration/audits/MC_CROP01_METEO_DAYSTART_OWNER_BOUNDARY_20261009.md')" = "321f37e2c1724f937e6f43631d2fbca9c26931c6"
+          gfortran --version
+          echo 'FOCUSED_EXACT_SELECTION_TREE_AND_INPUTS=PASS'
+      - name: Original versioned selection preflight, not qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/audits/MC_CROP01_FILE_WEATHER_PRODUCTION_STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection file_weather_focused_composition | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='file_weather_focused_composition'
+          PY
+      - name: Original focused file-weather native runner (not official owner admission)
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tests/fmig431/run_crop_file_weather_production.sh
+          echo 'FOCUSED_COMPOSITION_ONLY_OFFICIAL_DATAQUAL12_HOLD_UNCHANGED'
