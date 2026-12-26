@@ -1,0 +1,129 @@
+name: MIGRATION18 focused DATAQUAL15 current groundwater view
+on:
+  push:
+    branches: ['dot/migration18-dataqual15-current-view-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-dataqual15-current-view.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 52bd17f5255433c10c8368d7e4dfce2b5597f0ad
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/dataqual15/joint_current_view_driver.f90
+            /tests/dataqual15/run_joint_current_view_contract.py
+            /tests/dataqual15/build_joint_entry_candidate.py
+            /tests/dataqual15/build_joint_contact_candidate.py
+            /tests/dataqual15/build_joint_current_view_candidate.py
+            /tests/dataqual15/research/joint_entry_headcalc.inc
+            /tests/dataqual15/research/joint_contact_headcalc.inc
+            /tests/dataqual15/research/joint_current_view_headcalc.inc
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /integration/dataqual15/STATUS.json
+            /integration/dataqual15/JOINT_ENTRY_RECOVERY_20261106.json
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "52bd17f5255433c10c8368d7e4dfce2b5597f0ad"
+          test "$(git rev-parse 'HEAD^{tree}')" = "f82375d17f24a3f9e2805d8935128bcfaaefdf45"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "integration/dataqual15/STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'src/solver/mod_soil_water_solver_contract.f90')" = "45962ec08275ea362e5ae699172c6907b0e6cf76"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90')" = "3ab246025321e0ffacfa98e6d98bff2f972fb1bc"
+          test "$(git hash-object 'src/runtime/mod_macropore_continuation_state.f90')" = "7b670c656998903f6c7da77182c2e2c6f5ab14ae"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a5_top_partition.f90')" = "4796cbade0753a133ab2b1bb1f5a5f0ee3d62026"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90')" = "c78a2442a9b52f15e754c57445fd90be01aa9592"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90')" = "ed4c7671294dd67c0bad31318765a88c28d5dce0"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90')" = "55873c89d621cb44b338694d5551fa71fe7c9bdd"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90')" = "05d7af331d45de8b91bc1d5f4511f31cf465cb29"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90')" = "8aab473e2c3851061803fcaa06f4b0f05266cd55"
+          test "$(git hash-object 'src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90')" = "12c9cc90fefc58924900a3d6f35c4724df7b67fe"
+          test "$(git hash-object 'src/process/macropore/mod_macropore_hydraulic_wall_rates.f90')" = "3dede834089a65d73baaf5e12bb35a03af489fc6"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90')" = "68df541d407c5ff61a5d94c97662b79a170203c3"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90')" = "21a1de10f6a9f311685f06146d1c4af32b2d5722"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90')" = "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7"
+          test "$(git hash-object 'src/process/macropore/mod_macropore_standard_storage.f90')" = "d7efb7140fa1d555c8ad15c88335e8919ddbc9d6"
+          test "$(git hash-object 'src/solver/mod_b111_profile_groundwater_projection.f90')" = "45925fe02cbe22c6f7ae2a597f4f88f0837a672c"
+          test "$(git hash-object 'src/runtime/mod_macropore_standard_rate_adapter.f90')" = "d52e4a8ea67279df713c3408a960eb901701cf13"
+          test "$(git hash-object 'tests/dataqual15/joint_current_view_driver.f90')" = "3925a9bfd59a6823c982916050d8cb2473c9bd85"
+          test "$(git hash-object 'tests/dataqual15/run_joint_current_view_contract.py')" = "d9e7fa644d2a3563954ca51af281f64b831748d3"
+          test "$(git hash-object 'tests/dataqual15/build_joint_entry_candidate.py')" = "b6434be15b4622f1394b526791ae838a5d83ea9a"
+          test "$(git hash-object 'tests/dataqual15/build_joint_contact_candidate.py')" = "46e802195682e3874c786517000cc74a5afbc4e6"
+          test "$(git hash-object 'tests/dataqual15/build_joint_current_view_candidate.py')" = "1679e3955914077e7d41cbc955ef1e58e3f9c03f"
+          test "$(git hash-object 'tests/dataqual15/research/joint_entry_headcalc.inc')" = "9ab361ce8d8d1b5c8e1ca58045e58a29df63b0f9"
+          test "$(git hash-object 'tests/dataqual15/research/joint_contact_headcalc.inc')" = "2fb0954f6644e1fe30858d0f634d5177226b86e6"
+          test "$(git hash-object 'tests/dataqual15/research/joint_current_view_headcalc.inc')" = "11f1bc1d5c886cd62bc2c516203917749c895e6c"
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'integration/dataqual15/STATUS.json')" = "5d3917e96fd9969f17798ef027fffd55b92dda1d"
+          test "$(git hash-object 'integration/dataqual15/JOINT_ENTRY_RECOVERY_20261106.json')" = "3dd11f71bc85ab40d9ef23456e310adbcb3380be"
+          gfortran --version
+          echo 'FOCUSED_DQ15_CURRENT_VIEW_EXACT_SOURCE_INPUTS=PASS'
+      - name: Verify original versioned focused selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/dataqual15/STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection dataqual15_current_view_component_preservation | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='dataqual15_current_view_component_preservation'
+          PY
+      - name: Original unchanged current-view component (default mode)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B tests/dataqual15/run_joint_current_view_contract.py --compiler /usr/bin/gfortran --output "$RUNNER_TEMP/current-view"
+      - name: Independent effective source and native output readback
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/current-view" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          if not (root/'RESULT.json').exists():
+              print('CURRENT_VIEW_RESULT_NOT_AVAILABLE');exit(0)
+          r=json.loads((root/'RESULT.json').read_text())
+          print('ORIGINAL_CURRENT_VIEW_STATUS',r['status'])
+          actual={}
+          for p,h in r['source_sha256'].items():
+              for marker in ('/src/','/tests/'):
+                  if marker in p: actual[marker[1:]+p.split(marker,1)[1]]=h;break
+          expected={"src/solver/mod_soil_water_solver_contract.f90":"93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410","src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90":"75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94","src/runtime/mod_macropore_continuation_state.f90":"ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6","src/process/macropore/mod_ppa_wu05a5_top_partition.f90":"86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001","src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90":"6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7","src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90":"37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2","src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90":"94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a","src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90":"f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e","src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90":"b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3","src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90":"93d4d2fa8f0223d0707899f2abad148d51fb4eb8ef40ad7302e15a17de51744b","src/process/macropore/mod_macropore_hydraulic_wall_rates.f90":"20e7a2f7835a8ee0b9900dcb256ea6949f2ba6d444633aa66d807e4fc05e59c9","src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90":"62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6","src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90":"30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef","src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90":"39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594","src/process/macropore/mod_macropore_standard_storage.f90":"fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8","src/solver/mod_b111_profile_groundwater_projection.f90":"c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66","src/runtime/mod_macropore_standard_rate_adapter.f90":"19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7","tests/dataqual15/joint_current_view_driver.f90":"23f442a720948235e84907335d7898228efcf0fe9cb7b47697047d85840b15a1"}
+          print('EFFECTIVE_STATIC_HASH_MATCH',actual==expected, 'source_count',len(actual))
+          if r['status']!='CURRENT_GROUNDWATER_REAL_INTERFACE_O0_O2_PASS': exit(0)
+          assert actual==expected and r['providers']==18
+          assert len(r['events'])==4 and all(e['returncode']==0 for e in r['events'])
+          a,b=(root/opt/'native.stdout' for opt in ('O0','O2'))
+          print('NATIVE_PAIR current_view exact',a.read_bytes()==b.read_bytes(),hashlib.sha256(a.read_bytes()).hexdigest(),hashlib.sha256(b.read_bytes()).hexdigest())
+          print(a.read_text().strip())
+          if a.read_bytes()!=b.read_bytes(): print('O2:',b.read_text().strip())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataqual15-focused-current-view-component
+          path: |
+            ${{ runner.temp }}/current-view/RESULT.json
+            ${{ runner.temp }}/current-view/overlay/MODEL.json
+            ${{ runner.temp }}/current-view/O*/*.stdout
+            ${{ runner.temp }}/current-view/O*/*.stderr
+            ${{ runner.temp }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
