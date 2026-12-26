@@ -1,0 +1,158 @@
+name: MIGRATION18 focused DATAQUAL15 V7 joint contact component
+on:
+  push:
+    branches: ['dot/migration18-dataqual15-joint-component-c3bdf4f']
+    paths: ['.github/workflows/dot-migration18-dataqual15-joint-component.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c86270eac000f148ff5be7aac317a785f0ea73f7
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/dataqual15/build_joint_bottom_contact_candidate.py
+            /tests/dataqual15/build_joint_connectivity_candidate.py
+            /tests/dataqual15/build_joint_contact_candidate.py
+            /tests/dataqual15/build_joint_current_view_candidate.py
+            /tests/dataqual15/build_joint_drainage_candidate.py
+            /tests/dataqual15/build_joint_entry_candidate.py
+            /tests/dataqual15/build_joint_saturation_contact_candidate.py
+            /tests/dataqual15/research/contact_headcalc_methods.inc
+            /tests/dataqual15/research/contact_provider_methods.inc
+            /tests/dataqual15/research/coupled_headcalc_methods.inc
+            /tests/dataqual15/research/coupled_provider_methods.inc
+            /tests/dataqual15/research/joint_contact_headcalc.inc
+            /tests/dataqual15/research/joint_current_view_headcalc.inc
+            /tests/dataqual15/research/joint_entry_headcalc.inc
+            /tests/dataqual15/research/memory_headcalc_methods.inc
+            /tests/dataqual15/research/memory_provider_methods.inc
+            /tests/dataqual15/research/native_coupled_restart.inc
+            /tests/dataqual15/research/native_transaction_headcalc.inc
+            /tests/dataqual15/research/native_transaction_provider.inc
+            /tests/dataqual15/research/native_transaction_rates.inc
+            /tests/dataqual15/research/thermal_receipt_runtime_checks.inc
+            /tests/dataqual15/run_joint_entry_contracts.py
+            /tests/dataqual15/joint_entry_bordered_driver.f90
+            /tests/dataqual15/joint_entry_rate_driver.f90
+            /tests/dataqual15/joint_contact_rate_driver.f90
+            /tests/dataqual15/joint_bottom_contact_driver.f90
+            /tests/dataqual15/joint_saturation_contact_driver.f90
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /integration/dataqual15/STATUS.json
+            /integration/dataqual15/JOINT_ENTRY_RECOVERY_20261106.json
+      - name: Confirm exact selected tree, inputs and compiler
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "c86270eac000f148ff5be7aac317a785f0ea73f7"
+          test "$(git rev-parse 'HEAD^{tree}')" = "64a694d5e151f9d528c5919f718b487d12affb55"
+          test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
+          test "$(git rev-parse 'c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce^{tree}')" = "ba27df278408b3adfa9938a75c9a95f8abbb6966"
+          test "$(git diff --name-only --no-renames c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce HEAD)" = "integration/dataqual15/STATUS.json"
+          test -z "$(git ls-files -t -- src | grep '^S ' || true)"
+          git diff --exit-code HEAD
+          test "$(git hash-object 'tests/dataqual15/build_joint_bottom_contact_candidate.py')" = "ccf67a2dd42d458dff6d109f3e353911d755fccc"
+          test "$(git hash-object 'tests/dataqual15/build_joint_connectivity_candidate.py')" = "524ab621fdb8f0b4238484cee643a3e82e4e1889"
+          test "$(git hash-object 'tests/dataqual15/build_joint_contact_candidate.py')" = "46e802195682e3874c786517000cc74a5afbc4e6"
+          test "$(git hash-object 'tests/dataqual15/build_joint_current_view_candidate.py')" = "1679e3955914077e7d41cbc955ef1e58e3f9c03f"
+          test "$(git hash-object 'tests/dataqual15/build_joint_drainage_candidate.py')" = "ecf41d335f9f7992db66b31157ebabab2862d98f"
+          test "$(git hash-object 'tests/dataqual15/build_joint_entry_candidate.py')" = "b6434be15b4622f1394b526791ae838a5d83ea9a"
+          test "$(git hash-object 'tests/dataqual15/build_joint_saturation_contact_candidate.py')" = "5d830c11a84bd48238cd593d038c10b5df7ad125"
+          test "$(git hash-object 'tests/dataqual15/research/contact_headcalc_methods.inc')" = "b3b1970b2ef2f4edd937072ba84e168a1a103e72"
+          test "$(git hash-object 'tests/dataqual15/research/contact_provider_methods.inc')" = "8e628fef451ffc435353f16918945f348c3b1510"
+          test "$(git hash-object 'tests/dataqual15/research/coupled_headcalc_methods.inc')" = "78e006f80d93f3a58181ee8901fc03f33647b825"
+          test "$(git hash-object 'tests/dataqual15/research/coupled_provider_methods.inc')" = "405e5cd8ab307d7d2ed78154a84d3266370a9f80"
+          test "$(git hash-object 'tests/dataqual15/research/joint_contact_headcalc.inc')" = "2fb0954f6644e1fe30858d0f634d5177226b86e6"
+          test "$(git hash-object 'tests/dataqual15/research/joint_current_view_headcalc.inc')" = "11f1bc1d5c886cd62bc2c516203917749c895e6c"
+          test "$(git hash-object 'tests/dataqual15/research/joint_entry_headcalc.inc')" = "9ab361ce8d8d1b5c8e1ca58045e58a29df63b0f9"
+          test "$(git hash-object 'tests/dataqual15/research/memory_headcalc_methods.inc')" = "78e006f80d93f3a58181ee8901fc03f33647b825"
+          test "$(git hash-object 'tests/dataqual15/research/memory_provider_methods.inc')" = "d1d69d16062ed55ff236b515cde344eeba6d4b38"
+          test "$(git hash-object 'tests/dataqual15/research/native_coupled_restart.inc')" = "aecb5570f92332eefc5bd234922be594304ea696"
+          test "$(git hash-object 'tests/dataqual15/research/native_transaction_headcalc.inc')" = "ad18c6b284ea8918faec55b70c3b283a74e1173e"
+          test "$(git hash-object 'tests/dataqual15/research/native_transaction_provider.inc')" = "18043646cf668f04241e44ee4ab3600696281045"
+          test "$(git hash-object 'tests/dataqual15/research/native_transaction_rates.inc')" = "a98201fcc7d76adc4cc100ca7ec1427991f72cba"
+          test "$(git hash-object 'tests/dataqual15/research/thermal_receipt_runtime_checks.inc')" = "2d9178c3a2534dc1d12e7a44087aa6c323e59014"
+          test "$(git hash-object 'tests/dataqual15/run_joint_entry_contracts.py')" = "ff23b466b943ac7da244f10bf30ba8d505522ad0"
+          test "$(git hash-object 'tests/dataqual15/joint_entry_bordered_driver.f90')" = "f6497981b5af1cd0226872698e344b078357d504"
+          test "$(git hash-object 'tests/dataqual15/joint_entry_rate_driver.f90')" = "6cb10536a12a0a6cac00e500701d3cea7dd5890c"
+          test "$(git hash-object 'tests/dataqual15/joint_contact_rate_driver.f90')" = "4e3f480783624647e4f80e6d12a12741e7fbff85"
+          test "$(git hash-object 'tests/dataqual15/joint_bottom_contact_driver.f90')" = "e02640c797cbe53d473db9ddf141135ef9f0d972"
+          test "$(git hash-object 'tests/dataqual15/joint_saturation_contact_driver.f90')" = "0a6c566784b2c8140c2f638f40597d1529fc4cdc"
+          test "$(git hash-object 'src/solver/mod_reference_linear_solver.f90')" = "a2eeeb951c5269068ed0c9e6cd47e22bfa736d7c"
+          test "$(git hash-object 'src/solver/mod_reference_bordered_solver.f90')" = "76ed5e484f797880220f2e7f35a253656dde01e5"
+          test "$(git hash-object 'src/runtime/mod_macropore_continuation_state.f90')" = "7b670c656998903f6c7da77182c2e2c6f5ab14ae"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90')" = "ed4c7671294dd67c0bad31318765a88c28d5dce0"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90')" = "55873c89d621cb44b338694d5551fa71fe7c9bdd"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90')" = "fb6a09d7bfa3f382a007309bc6ca5cef3a783ee7"
+          test "$(git hash-object 'src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90')" = "05d7af331d45de8b91bc1d5f4511f31cf465cb29"
+          test "$(git hash-object 'tests/modularity/run_modular_tests.py')" = "5ca8dd4cdae057f603abc50b6bd3b50c218b2067"
+          test "$(git hash-object 'tests/support/augment_bartholomeus_backend_sources.py')" = "91934234533c6e213c01e2dc74efad0dfa775fc7"
+          test "$(git hash-object 'integration/dataqual15/STATUS.json')" = "bc981342e8e31213844e6eff1198b650cab89f18"
+          test "$(git hash-object 'integration/dataqual15/JOINT_ENTRY_RECOVERY_20261106.json')" = "3dd11f71bc85ab40d9ef23456e310adbcb3380be"
+          gfortran --version
+          echo 'FOCUSED_DQ15_JOINT_COMPONENT_EXACT_SOURCE_INPUTS=PASS'
+      - name: Verify original versioned focused selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP5_TEST_SELECTION_RECORD=integration/dataqual15/STATUS.json python -B tests/modularity/run_modular_tests.py --check-selection dataqual15_joint_entry_component_preservation | tee "$RUNNER_TEMP/selection.json"
+          python - "$RUNNER_TEMP/selection.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['status']=='SELECTED_NOT_QUALIFIED' and p['candidate']=='c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce'
+          assert p['group']=='dataqual15_joint_entry_component_preservation'
+          PY
+      - name: Original unchanged joint-entry component only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B tests/dataqual15/run_joint_entry_contracts.py --connectivity-contact --compiler /usr/bin/gfortran --output "$RUNNER_TEMP/joint"
+      - name: Independent effective source and native output readback
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/joint" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          if not (root/'RESULT.json').exists():
+              print('JOINT_COMPONENT_RESULT_NOT_AVAILABLE');exit(0)
+          r=json.loads((root/'RESULT.json').read_text())
+          print('ORIGINAL_JOINT_COMPONENT_STATUS',r['status'])
+          actual={}
+          for p,h in r['source_sha256'].items():
+              for marker in ('/src/','/tests/'):
+                  if marker in p: actual[marker[1:]+p.split(marker,1)[1]]=h;break
+          expected={"src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90":"3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837","src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90":"39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594","src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90":"37961421cec5e24791e7721770d12df94ff2ca8d8caab5759aae8b19de0fece2","src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90":"53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129","src/runtime/mod_macropore_continuation_state.f90":"ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6","src/solver/mod_reference_bordered_solver.f90":"e07787cec9b9c4886d8886d2fe255cccbafb4159b22a058504b05cc43fb9c208","src/solver/mod_reference_linear_solver.f90":"d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33","tests/dataqual15/joint_bottom_contact_driver.f90":"8968e864f24d759be2bffe8c4a8bac390edd66508250b83ab0e8371e2525bdeb","tests/dataqual15/joint_contact_rate_driver.f90":"e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456","tests/dataqual15/joint_entry_bordered_driver.f90":"ccb4182b40ab20f42a774eca015d4f17b7d62e9dbe0481e6f6a56bec0e4d8d01","tests/dataqual15/joint_entry_rate_driver.f90":"6db4ca53faa607bc7e64a53bc7f857a3655e6e8837e25c5b67ea2e6c4acd5dbf","tests/dataqual15/joint_saturation_contact_driver.f90":"79ed6987d348f4d79fe69d314e74e43642a941ebd7fe1b3e3efc096688dcdf03"}
+          print('EFFECTIVE_STATIC_HASH_MATCH',actual==expected, 'source_count',len(actual))
+          if r['status']!='BORDER_AND_CORRECTED_RATE_HISTORY_O0_O2_PASS': exit(0)
+          assert actual==expected
+          assert len(r['events'])==24 and all(e['returncode']==0 for e in r['events'])
+          for name in ('border','rate','perched','ordinary','bottom','saturation'):
+              a,b=(root/(opt+'-'+name)/'native.stdout' for opt in ('O0','O2'))
+              print('NATIVE_PAIR',name,'exact',a.read_bytes()==b.read_bytes(),hashlib.sha256(a.read_bytes()).hexdigest(),hashlib.sha256(b.read_bytes()).hexdigest())
+              print(a.read_text().strip())
+              if a.read_bytes()!=b.read_bytes(): print('O2:',b.read_text().strip())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dataqual15-focused-joint-entry-component
+          path: |
+            ${{ runner.temp }}/joint/RESULT.json
+            ${{ runner.temp }}/joint/overlay/MODEL.json
+            ${{ runner.temp }}/joint/O*/*.stdout
+            ${{ runner.temp }}/joint/O*/*.stderr
+            ${{ runner.temp }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
