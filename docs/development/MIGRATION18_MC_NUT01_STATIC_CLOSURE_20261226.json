@@ -1,0 +1,1152 @@
+{
+  "status": "STATIC_SOURCE_CLOSURE_ONLY_NO_NATIVE_RUN",
+  "baseline": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "candidate": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "selection_tree": "698d3a1f9e71726da27f74186cafb577e4b48036",
+  "lanes": {
+    "B112_retained": {
+      "baseline_production_providers": 58,
+      "candidate_production_providers": 58,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "changed_runner_inputs": [
+        "tests/support/augment_bartholomeus_backend_sources.py"
+      ],
+      "same_ordered_compile_inputs": true,
+      "same_driver_blobs": true,
+      "baseline": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_addition.f90",
+          "src/process/mod_crop_senescence_residue.f90",
+          "src/transaction/mod_transaction_reference.f90",
+          "src/crop/mod_wofost81_nitrogen.f90",
+          "src/crop/mod_wofost81_parameter_contract.f90",
+          "src/crop/mod_wofost81_n_owner_state.f90",
+          "src/crop/mod_wofost_actual_biomass_state.f90",
+          "src/process/mod_b111_soil_n_transport.f90",
+          "src/process/mod_n_constant_sink_partition.f90",
+          "src/process/mod_b111_soil_n_daily_exchange.f90",
+          "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+          "src/process/mod_b111_soil_organic_turnover.f90",
+          "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+          "src/process/mod_b111_soil_n_rate_factors.f90",
+          "src/process/mod_b111_soil_n_storage_conversion.f90",
+          "src/process/mod_b111_soil_organic_dissimilation.f90",
+          "src/process/mod_b111_soil_n_daily_candidate.f90",
+          "src/process/mod_b111_soil_n_mineral_owner.f90",
+          "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+          "src/process/mod_soil_n_day_environment.f90",
+          "src/process/mod_b111_soil_n_reactive_owner.f90",
+          "src/crop/mod_b111_reproductive_n_process.f90",
+          "src/crop/mod_crop_bartholomeus_input.f90",
+          "src/crop/mod_crop_root_biomass_distribution.f90",
+          "src/crop/mod_wofost_rate_table.f90",
+          "src/crop/mod_crop_root_depth_biomass.f90",
+          "src/crop/mod_crop_root_depth_dvs.f90",
+          "src/crop/mod_crop_root_profile_static.f90",
+          "src/crop/mod_crop_root_uptake_input_contract.f90",
+          "src/crop/mod_wofost_crop_owner_state.f90",
+          "src/crop/mod_wofost81_crop_owner_state.f90",
+          "src/crop/mod_wofost81_daily_parameter_contract.f90",
+          "src/crop/mod_wofost_one_day_structural_evolution.f90",
+          "src/crop/mod_wofost_rate_parameters.f90",
+          "src/crop/mod_crop_soil_n_configuration.f90",
+          "src/crop/mod_b111_nfixation_policy.f90",
+          "src/crop/mod_wofost81_leaf_structural_evolution.f90",
+          "src/crop/mod_wofost81_assimilation.f90",
+          "src/crop/mod_wofost_one_day_rate_state_view.f90",
+          "src/crop/mod_wofost81_prepare_assimilation.f90",
+          "src/crop/mod_wofost81_n_stress.f90",
+          "src/crop/mod_wofost81_rate_correction.f90",
+          "src/crop/mod_wofost_grass_development.f90",
+          "src/crop/mod_wofost_prepare_assimilation.f90",
+          "src/crop/mod_wofost_finalize_rates.f90",
+          "src/crop/mod_wofost81_one_day_candidate.f90",
+          "src/crop/mod_crop_b111_n_request_binding.f90",
+          "src/crop/mod_crop_b111_reproductive_binding.f90",
+          "src/crop/mod_wofost81_harvest_materials.f90",
+          "src/crop/mod_crop_soil_n_day.f90",
+          "src/crop/mod_crop_soil_n_material_day.f90",
+          "src/process/mod_soil_n_amendment_calendar.f90",
+          "src/process/mod_soil_n_amendment_input.f90",
+          "src/process/mod_soil_n_historical_activation.f90",
+          "src/process/mod_soil_n_historical_named_input.f90",
+          "src/crop/mod_crop_soil_n_residue_age_binding.f90",
+          "src/crop/mod_crop_soil_n_senescence_day.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_addition.f90",
+            "blob": "eac671f85a7f688c755a5c6132b10085ae171495",
+            "sha256": "95379aca31474bd96bc091fa9b407cc450ac678e4c6ac824c13f9f7bf7440092"
+          },
+          {
+            "path": "src/process/mod_crop_senescence_residue.f90",
+            "blob": "68cc6e5db22b0df685a478d4bcd1533f459686bf",
+            "sha256": "295f1a0bf2950c408b858432a76d60761d80b18f323ca660f80c314453134755"
+          },
+          {
+            "path": "src/transaction/mod_transaction_reference.f90",
+            "blob": "0a5ce4d122037048ab9372acdeae447cc085f2d3",
+            "sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed"
+          },
+          {
+            "path": "src/crop/mod_wofost81_nitrogen.f90",
+            "blob": "49d75092fd06920468eb8665a3e1138022d19751",
+            "sha256": "38aa4b814c7928ef462224fa68a6533a5e341d7e378cf349336581461e3f76ce"
+          },
+          {
+            "path": "src/crop/mod_wofost81_parameter_contract.f90",
+            "blob": "cb62f049db15ad116d91037f1b2aae817e528483",
+            "sha256": "26e3496c65d72319dca59e1f45f4392071aff1bc91c02acda6005001293f73de"
+          },
+          {
+            "path": "src/crop/mod_wofost81_n_owner_state.f90",
+            "blob": "b68a520c4f8b0a5a7ff29f99843a2ab2b8f3ba79",
+            "sha256": "0c4519d05f82fa5dfba38cacc94a3a994745087d509210308db494da679ca952"
+          },
+          {
+            "path": "src/crop/mod_wofost_actual_biomass_state.f90",
+            "blob": "f1ef51683da38f798b342226a88e40aaa7854c4f",
+            "sha256": "c451172db39746eabfdea0c681cd9c9bb5d7e8047ec1044e28f995d9747a13ac"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_transport.f90",
+            "blob": "7815a82a3f7424c36acc5f801d14cb918449776a",
+            "sha256": "f78da10da71df3ec64d48de13bcaa92c01b758d0dd80e5e89cab6ecc0bcf8de2"
+          },
+          {
+            "path": "src/process/mod_n_constant_sink_partition.f90",
+            "blob": "901283e825b5c80618841cd1f18413bfa76fec79",
+            "sha256": "3571ade3d2dab3056ab135768d5c39bf0d5140e0e141fbc3488d789790acd986"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_exchange.f90",
+            "blob": "76802768f8d44995254aefcd410a073396a7ef9d",
+            "sha256": "2a6dda7de3fb0aa47d7d478d6dd1b21a51bff54224628c5682e0fa8ad1337937"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+            "blob": "028f11eba1fb01bb7a2b2aff2041bf7f9327f24f",
+            "sha256": "9effc43322973f0795212a7a1e0b7daa85e0ab47db6bf58f0e5f17a83659a446"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_turnover.f90",
+            "blob": "c84fefd85360675fb36e7ac86a335f61321dc720",
+            "sha256": "8d98da9f33e7430433d568ed7d5a246922c1a867c3d95a7fb01b91db6935c3ff"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+            "blob": "7cc260cf8480c9af5740aa52c445ddc3798dd899",
+            "sha256": "89c1aa9693ded91a295c4901f3e217b30eea7f38d9e51460e65048a6e7ce0487"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_rate_factors.f90",
+            "blob": "6edccab65ccc66114d563eb73fdb341e2720f464",
+            "sha256": "6a60fbabb543f0bff7acf18fbd234c6cf73fe52e9894d109328813371b81d66d"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_storage_conversion.f90",
+            "blob": "812db9507ba745e98f71038b7866c166ebe2cada",
+            "sha256": "ba83005da68fdb8d30f899e48c04e17336469646f4b2971d8fb4c675b4aa43c0"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_dissimilation.f90",
+            "blob": "a8166f44b145982e95101015c2e461607b9f8402",
+            "sha256": "0e56ced911db4bb2ee02341ea0be54a784d0e43017f2b6126ada1413a0243cb8"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_candidate.f90",
+            "blob": "4689c60057eefd7469d10eed9a61d919e9a81083",
+            "sha256": "8cc952075a61417678a2dd43bed76d8dbf5ac91784858332d9cb004bcaa2a63b"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_mineral_owner.f90",
+            "blob": "528b862783e37098eebe79b16689d7801d9eed92",
+            "sha256": "ae661f30ae3c17406e0960c04ee740bb00ae4c98b9e4a8b0765597d9e9d8511a"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+            "blob": "defce5904978b5d70e1522cf9f0d668cf1ce346c",
+            "sha256": "48566683359a46c5d1c45d8fef8dfc081d71d13f3a340be1bc1bc84373ab25bc"
+          },
+          {
+            "path": "src/process/mod_soil_n_day_environment.f90",
+            "blob": "96ecfbee9aea39aef9ee1b3d00fbefe954b68f72",
+            "sha256": "9dc0fccb8d7dda81539ea940e36d6d40e10b00f3f419d58d79b9f3f8ab351f11"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_reactive_owner.f90",
+            "blob": "4e81476e56d6e2aa71172a3cf45893681aac3c41",
+            "sha256": "b3b1a9ca607b9d0e86572e5c4dc8a1a9c38f333f733b1f32140174ac8fa0df29"
+          },
+          {
+            "path": "src/crop/mod_b111_reproductive_n_process.f90",
+            "blob": "7471d12f1b2f203415db0a5b28c83c3cce94b02f",
+            "sha256": "913a515e869e7093155750e91dbdbabb4919a156bf46c5821c723017a7f4ae95"
+          },
+          {
+            "path": "src/crop/mod_crop_bartholomeus_input.f90",
+            "blob": "8c05a94d73112b0d1fcb7d89d5b4d70f875c8636",
+            "sha256": "470c4fd84eb636db1b1d30682c94539db896fa7bb3d1911c36d3c9c1d13fd024"
+          },
+          {
+            "path": "src/crop/mod_crop_root_biomass_distribution.f90",
+            "blob": "ff4dabeb4f824e8264625afd99470d92a56ec9c3",
+            "sha256": "8254bb464d9e894243c1de7f4e7a69b81b1cd08b284b54534d20f797ee55d6c9"
+          },
+          {
+            "path": "src/crop/mod_wofost_rate_table.f90",
+            "blob": "6c38364075e1cfff508999e0a48fab8bb7396823",
+            "sha256": "611b2891e64ec992a395174117d029f9f0d196ca3c04a18e858a9ced809d8777"
+          },
+          {
+            "path": "src/crop/mod_crop_root_depth_biomass.f90",
+            "blob": "4d9f4ffed0d56b1d8f0615e9e66354b5eb617c65",
+            "sha256": "cad3f316fa4ad3bd3c3a2992c07782c5fcb2794347b6b7ea4ab9eb2ff01095a3"
+          },
+          {
+            "path": "src/crop/mod_crop_root_depth_dvs.f90",
+            "blob": "23ebc55a423ca698a1fa0b3c3de512de93197766",
+            "sha256": "17ea93688481fd2abc0dd7bc552ddf77583e69e7e29bca30649485fcfdc1e161"
+          },
+          {
+            "path": "src/crop/mod_crop_root_profile_static.f90",
+            "blob": "6860bdd13b8b384d5e7f70eb1c2070e7129db7d1",
+            "sha256": "79c54eedac5126236b7ecc3e02d5485012a4f0438ff79e7677452dd9a9f47b95"
+          },
+          {
+            "path": "src/crop/mod_crop_root_uptake_input_contract.f90",
+            "blob": "cc5594f6c7a91ac2ff37af611d40c740b7f25521",
+            "sha256": "01c08474c08d65cfca15055acb4aaaea1ca54968c8ae0d408a377a32d6d9f176"
+          },
+          {
+            "path": "src/crop/mod_wofost_crop_owner_state.f90",
+            "blob": "61c413e034744fd4d236d37f175ac2234e81b893",
+            "sha256": "889ee90ae98eeec10aee37b52497b7b472d572d4815c475d911dedf7b2ce0401"
+          },
+          {
+            "path": "src/crop/mod_wofost81_crop_owner_state.f90",
+            "blob": "6acd2131182c291997845504c833d74d5585fd5b",
+            "sha256": "5bc2ad4a35b905404c99dad5c6d7f6eceabf3db098f0126cef24108da78e1288"
+          },
+          {
+            "path": "src/crop/mod_wofost81_daily_parameter_contract.f90",
+            "blob": "736f0b2645955ae2333bc17d259316d55106b990",
+            "sha256": "a0523212d7c35127fee918dc8eaa6327e41805882f5edbf749b21f5614bfb53c"
+          },
+          {
+            "path": "src/crop/mod_wofost_one_day_structural_evolution.f90",
+            "blob": "14b206df0e24b967c4b97814b50c777e07473228",
+            "sha256": "a119d2b9073cee7b2888bb10215ca1f5202bb82c1f6d5ff915b9f6819706b88a"
+          },
+          {
+            "path": "src/crop/mod_wofost_rate_parameters.f90",
+            "blob": "f184066b97931c79d8ceb22ca581a5c9ffffdfbc",
+            "sha256": "bb7a73d609e745d597a37622bb18a3bc627f923e30b1c3ca68f503fd3a0bea4b"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_configuration.f90",
+            "blob": "fc2ab518e43a8cbf149b797ca950e460324e7d7f",
+            "sha256": "d25c3385337417edce0bd7eec36e510c71742732bf89a03ae8c8d5e0d0e8ff93"
+          },
+          {
+            "path": "src/crop/mod_b111_nfixation_policy.f90",
+            "blob": "995993a4d3f788dcdae9f58e3b4ec489d93fa4a5",
+            "sha256": "3f0b4efe8cc77771b74015aac472202224a79f7c379160f05ba15bde1a80650a"
+          },
+          {
+            "path": "src/crop/mod_wofost81_leaf_structural_evolution.f90",
+            "blob": "c2338813d2d5d64454e17222afb6f7abff8c9c69",
+            "sha256": "801b79bd44fa8c80241fc57d5dc9d5c3a54a2b24e8565d0986da4a9deef56285"
+          },
+          {
+            "path": "src/crop/mod_wofost81_assimilation.f90",
+            "blob": "be5865fbce5e128fbb9ecf62d10a59443878d821",
+            "sha256": "0bddcf05a967005125c579d6a7889e623c23aeb9cb8cfc31ba01e9a2f336af3b"
+          },
+          {
+            "path": "src/crop/mod_wofost_one_day_rate_state_view.f90",
+            "blob": "eb0cf889676b617fef0542bc1b87e14b4f8b650c",
+            "sha256": "db22b520ffbefbcd8ab81e15a8738cb70f1ac51f5614c357033af89098e39b55"
+          },
+          {
+            "path": "src/crop/mod_wofost81_prepare_assimilation.f90",
+            "blob": "787773d17ad42c1651bf7e87c8731674d7193bcc",
+            "sha256": "3bd82af3f35836f231fb67eccb8a1af81e892ab154c38c82a9500a0533a0c8ba"
+          },
+          {
+            "path": "src/crop/mod_wofost81_n_stress.f90",
+            "blob": "2c437012196db6a0886f6cd01101b5552013a952",
+            "sha256": "e0e2ecb2c787a935dd44989cca6bfa3efa0cd678f283546ee22127c5b466a972"
+          },
+          {
+            "path": "src/crop/mod_wofost81_rate_correction.f90",
+            "blob": "b30939392ef5c20a6cebdec2db381a047b64bf6c",
+            "sha256": "90af313a21bc2bc6aeed06f36bd43d36cbcf3eac8c235d8288620d3acefc0fb8"
+          },
+          {
+            "path": "src/crop/mod_wofost_grass_development.f90",
+            "blob": "60f66768250775689174edca8b1c0e4a369aa66d",
+            "sha256": "133f0481884476ed6898fb0474ede3dd8a9031dd4fe3545b2d518015f9f17f78"
+          },
+          {
+            "path": "src/crop/mod_wofost_prepare_assimilation.f90",
+            "blob": "a19d21bb18307903a568b3f6cf4a6722c4468c2e",
+            "sha256": "b44d7b38357c49187ad3fcf60935ec2aca78ed365e541ecea5b7045eb40b6796"
+          },
+          {
+            "path": "src/crop/mod_wofost_finalize_rates.f90",
+            "blob": "cf84b67813efabb901db648f78de949b2d2c8a36",
+            "sha256": "4b7a212630fb36dcc3bafb797c410e027629a87dca867a826fedfc01e9eb8aa0"
+          },
+          {
+            "path": "src/crop/mod_wofost81_one_day_candidate.f90",
+            "blob": "c3c6748b0f84cc28c9fad31bac46ffcd0f7cd052",
+            "sha256": "a771b5c325f51e258726f9516c4e4edd4245a0ff8ebfd5e34657e194c26f9a7c"
+          },
+          {
+            "path": "src/crop/mod_crop_b111_n_request_binding.f90",
+            "blob": "78f8dc0d6507e457941b2d8152466ce2e2384316",
+            "sha256": "628720f09d2b3685a7919aa32b25fb7ff7981ea377883d8e39b88234c07537da"
+          },
+          {
+            "path": "src/crop/mod_crop_b111_reproductive_binding.f90",
+            "blob": "dad1308534d9276f7ffa0a90d89ea2a54de0fc1d",
+            "sha256": "7dc89525e103ea2c8dd7795ab085d2d8bd16886d4e5c461444308cd5bde62528"
+          },
+          {
+            "path": "src/crop/mod_wofost81_harvest_materials.f90",
+            "blob": "b052a31490da0f93049c94267595d6dc7f48de93",
+            "sha256": "b16db11cdb57567be19c8414c276f0c2f9891f63fbecd60f801562a6dd762472"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_day.f90",
+            "blob": "c731eab30638f6fa7ab5c77ada5e8a639d2c0dfd",
+            "sha256": "b04ae650d42cee9eca2f88424d6736eece1784f5d8e1ee3b00efa51d3f56d777"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_material_day.f90",
+            "blob": "e3be4501d726c6e0898a178563b59b054afab73c",
+            "sha256": "214eb7108260a6ab8d001c5eaf010a45cbdbd09ee541f7606496117ebd949751"
+          },
+          {
+            "path": "src/process/mod_soil_n_amendment_calendar.f90",
+            "blob": "19dcedb0babc89b21c2fbcc65122c1ff709b3cc1",
+            "sha256": "47570dbbf779e50262390cfd8f8efcf53d40da7e7f567aaff7b27fec3886c95f"
+          },
+          {
+            "path": "src/process/mod_soil_n_amendment_input.f90",
+            "blob": "de7a5edf0538d1634cf703e20a2d2339ba0ea43e",
+            "sha256": "c69fef68b42914e3b2d3a7044ab58df0c067324aef19fe96dcef86ed894f3005"
+          },
+          {
+            "path": "src/process/mod_soil_n_historical_activation.f90",
+            "blob": "2bd8756b9f27c77d4d4e2eee3c1381ef99db7cf9",
+            "sha256": "17f0d9cf8de0ca1f6717989e8948951570875f39b1e27cfd932ef1c32e40e1bf"
+          },
+          {
+            "path": "src/process/mod_soil_n_historical_named_input.f90",
+            "blob": "e381f1b7fab932ba2cd0ec50fc8e939e9aa64ad3",
+            "sha256": "30e84cd4970c62c42c8402ff48a59cde3a1254723d51292bb6d6fdada47282e4"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_residue_age_binding.f90",
+            "blob": "92facf0687a8ac03601f1af1b0b59a470e0d9810",
+            "sha256": "963969bc45b8ebe5e68a3b96f608afbd3eb15e281a5ddf85fde062a02217ff29"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_senescence_day.f90",
+            "blob": "08b318c2509dcc125fcfad3ad9bcb77ae8770329",
+            "sha256": "160dd0718e180fdf2a72d30363e4815905dac1a212024b905572fd9f4761b927"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-crop/test_b112_retained_split.f90",
+            "blob": "c59f1be6c9bb1706c4c0b55f599f91ecdf530314"
+          },
+          {
+            "path": "tests/nut-crop/test_b112_retained_day.f90",
+            "blob": "2355f7925bd8d249c5a3a30d5ce2edba640e6d15"
+          }
+        ],
+        "runner_inputs": {
+          "tests/nut-crop/run_b112_retained.py": "fc1d320c2fea8e888987182335f552660e29d12b",
+          "tests/support/augment_bartholomeus_backend_sources.py": "56fb4165b92b7f2ba270f347c1f860e28ecaf257",
+          "tests/nut-crop/crop_fixture.inc": "a20c1d4e3aedf0cd5f533cff1194a5d52c017ff7",
+          "tests/nut-material/material_fixture.inc": "f5fc3c9f1f68b8a2dde6d7fed87d62a1c99f4137"
+        }
+      },
+      "candidate": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_addition.f90",
+          "src/process/mod_crop_senescence_residue.f90",
+          "src/transaction/mod_transaction_reference.f90",
+          "src/crop/mod_wofost81_nitrogen.f90",
+          "src/crop/mod_wofost81_parameter_contract.f90",
+          "src/crop/mod_wofost81_n_owner_state.f90",
+          "src/crop/mod_wofost_actual_biomass_state.f90",
+          "src/process/mod_b111_soil_n_transport.f90",
+          "src/process/mod_n_constant_sink_partition.f90",
+          "src/process/mod_b111_soil_n_daily_exchange.f90",
+          "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+          "src/process/mod_b111_soil_organic_turnover.f90",
+          "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+          "src/process/mod_b111_soil_n_rate_factors.f90",
+          "src/process/mod_b111_soil_n_storage_conversion.f90",
+          "src/process/mod_b111_soil_organic_dissimilation.f90",
+          "src/process/mod_b111_soil_n_daily_candidate.f90",
+          "src/process/mod_b111_soil_n_mineral_owner.f90",
+          "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+          "src/process/mod_soil_n_day_environment.f90",
+          "src/process/mod_b111_soil_n_reactive_owner.f90",
+          "src/crop/mod_b111_reproductive_n_process.f90",
+          "src/crop/mod_crop_bartholomeus_input.f90",
+          "src/crop/mod_crop_root_biomass_distribution.f90",
+          "src/crop/mod_wofost_rate_table.f90",
+          "src/crop/mod_crop_root_depth_biomass.f90",
+          "src/crop/mod_crop_root_depth_dvs.f90",
+          "src/crop/mod_crop_root_profile_static.f90",
+          "src/crop/mod_crop_root_uptake_input_contract.f90",
+          "src/crop/mod_wofost_crop_owner_state.f90",
+          "src/crop/mod_wofost81_crop_owner_state.f90",
+          "src/crop/mod_wofost81_daily_parameter_contract.f90",
+          "src/crop/mod_wofost_one_day_structural_evolution.f90",
+          "src/crop/mod_wofost_rate_parameters.f90",
+          "src/crop/mod_crop_soil_n_configuration.f90",
+          "src/crop/mod_b111_nfixation_policy.f90",
+          "src/crop/mod_wofost81_leaf_structural_evolution.f90",
+          "src/crop/mod_wofost81_assimilation.f90",
+          "src/crop/mod_wofost_one_day_rate_state_view.f90",
+          "src/crop/mod_wofost81_prepare_assimilation.f90",
+          "src/crop/mod_wofost81_n_stress.f90",
+          "src/crop/mod_wofost81_rate_correction.f90",
+          "src/crop/mod_wofost_grass_development.f90",
+          "src/crop/mod_wofost_prepare_assimilation.f90",
+          "src/crop/mod_wofost_finalize_rates.f90",
+          "src/crop/mod_wofost81_one_day_candidate.f90",
+          "src/crop/mod_crop_b111_n_request_binding.f90",
+          "src/crop/mod_crop_b111_reproductive_binding.f90",
+          "src/crop/mod_wofost81_harvest_materials.f90",
+          "src/crop/mod_crop_soil_n_day.f90",
+          "src/crop/mod_crop_soil_n_material_day.f90",
+          "src/process/mod_soil_n_amendment_calendar.f90",
+          "src/process/mod_soil_n_amendment_input.f90",
+          "src/process/mod_soil_n_historical_activation.f90",
+          "src/process/mod_soil_n_historical_named_input.f90",
+          "src/crop/mod_crop_soil_n_residue_age_binding.f90",
+          "src/crop/mod_crop_soil_n_senescence_day.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_addition.f90",
+            "blob": "eac671f85a7f688c755a5c6132b10085ae171495",
+            "sha256": "95379aca31474bd96bc091fa9b407cc450ac678e4c6ac824c13f9f7bf7440092"
+          },
+          {
+            "path": "src/process/mod_crop_senescence_residue.f90",
+            "blob": "68cc6e5db22b0df685a478d4bcd1533f459686bf",
+            "sha256": "295f1a0bf2950c408b858432a76d60761d80b18f323ca660f80c314453134755"
+          },
+          {
+            "path": "src/transaction/mod_transaction_reference.f90",
+            "blob": "0a5ce4d122037048ab9372acdeae447cc085f2d3",
+            "sha256": "20ee59cbff38d1ff423bd4bc1de213ff8ef1f81da0dcd4a22a339a6ee7acdbed"
+          },
+          {
+            "path": "src/crop/mod_wofost81_nitrogen.f90",
+            "blob": "49d75092fd06920468eb8665a3e1138022d19751",
+            "sha256": "38aa4b814c7928ef462224fa68a6533a5e341d7e378cf349336581461e3f76ce"
+          },
+          {
+            "path": "src/crop/mod_wofost81_parameter_contract.f90",
+            "blob": "cb62f049db15ad116d91037f1b2aae817e528483",
+            "sha256": "26e3496c65d72319dca59e1f45f4392071aff1bc91c02acda6005001293f73de"
+          },
+          {
+            "path": "src/crop/mod_wofost81_n_owner_state.f90",
+            "blob": "b68a520c4f8b0a5a7ff29f99843a2ab2b8f3ba79",
+            "sha256": "0c4519d05f82fa5dfba38cacc94a3a994745087d509210308db494da679ca952"
+          },
+          {
+            "path": "src/crop/mod_wofost_actual_biomass_state.f90",
+            "blob": "f1ef51683da38f798b342226a88e40aaa7854c4f",
+            "sha256": "c451172db39746eabfdea0c681cd9c9bb5d7e8047ec1044e28f995d9747a13ac"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_transport.f90",
+            "blob": "7815a82a3f7424c36acc5f801d14cb918449776a",
+            "sha256": "f78da10da71df3ec64d48de13bcaa92c01b758d0dd80e5e89cab6ecc0bcf8de2"
+          },
+          {
+            "path": "src/process/mod_n_constant_sink_partition.f90",
+            "blob": "901283e825b5c80618841cd1f18413bfa76fec79",
+            "sha256": "3571ade3d2dab3056ab135768d5c39bf0d5140e0e141fbc3488d789790acd986"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_exchange.f90",
+            "blob": "76802768f8d44995254aefcd410a073396a7ef9d",
+            "sha256": "2a6dda7de3fb0aa47d7d478d6dd1b21a51bff54224628c5682e0fa8ad1337937"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+            "blob": "028f11eba1fb01bb7a2b2aff2041bf7f9327f24f",
+            "sha256": "9effc43322973f0795212a7a1e0b7daa85e0ab47db6bf58f0e5f17a83659a446"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_turnover.f90",
+            "blob": "c84fefd85360675fb36e7ac86a335f61321dc720",
+            "sha256": "8d98da9f33e7430433d568ed7d5a246922c1a867c3d95a7fb01b91db6935c3ff"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+            "blob": "7cc260cf8480c9af5740aa52c445ddc3798dd899",
+            "sha256": "89c1aa9693ded91a295c4901f3e217b30eea7f38d9e51460e65048a6e7ce0487"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_rate_factors.f90",
+            "blob": "6edccab65ccc66114d563eb73fdb341e2720f464",
+            "sha256": "6a60fbabb543f0bff7acf18fbd234c6cf73fe52e9894d109328813371b81d66d"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_storage_conversion.f90",
+            "blob": "812db9507ba745e98f71038b7866c166ebe2cada",
+            "sha256": "ba83005da68fdb8d30f899e48c04e17336469646f4b2971d8fb4c675b4aa43c0"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_dissimilation.f90",
+            "blob": "a8166f44b145982e95101015c2e461607b9f8402",
+            "sha256": "0e56ced911db4bb2ee02341ea0be54a784d0e43017f2b6126ada1413a0243cb8"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_candidate.f90",
+            "blob": "4689c60057eefd7469d10eed9a61d919e9a81083",
+            "sha256": "8cc952075a61417678a2dd43bed76d8dbf5ac91784858332d9cb004bcaa2a63b"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_mineral_owner.f90",
+            "blob": "528b862783e37098eebe79b16689d7801d9eed92",
+            "sha256": "ae661f30ae3c17406e0960c04ee740bb00ae4c98b9e4a8b0765597d9e9d8511a"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+            "blob": "defce5904978b5d70e1522cf9f0d668cf1ce346c",
+            "sha256": "48566683359a46c5d1c45d8fef8dfc081d71d13f3a340be1bc1bc84373ab25bc"
+          },
+          {
+            "path": "src/process/mod_soil_n_day_environment.f90",
+            "blob": "96ecfbee9aea39aef9ee1b3d00fbefe954b68f72",
+            "sha256": "9dc0fccb8d7dda81539ea940e36d6d40e10b00f3f419d58d79b9f3f8ab351f11"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_reactive_owner.f90",
+            "blob": "4e81476e56d6e2aa71172a3cf45893681aac3c41",
+            "sha256": "b3b1a9ca607b9d0e86572e5c4dc8a1a9c38f333f733b1f32140174ac8fa0df29"
+          },
+          {
+            "path": "src/crop/mod_b111_reproductive_n_process.f90",
+            "blob": "7471d12f1b2f203415db0a5b28c83c3cce94b02f",
+            "sha256": "913a515e869e7093155750e91dbdbabb4919a156bf46c5821c723017a7f4ae95"
+          },
+          {
+            "path": "src/crop/mod_crop_bartholomeus_input.f90",
+            "blob": "8c05a94d73112b0d1fcb7d89d5b4d70f875c8636",
+            "sha256": "470c4fd84eb636db1b1d30682c94539db896fa7bb3d1911c36d3c9c1d13fd024"
+          },
+          {
+            "path": "src/crop/mod_crop_root_biomass_distribution.f90",
+            "blob": "ff4dabeb4f824e8264625afd99470d92a56ec9c3",
+            "sha256": "8254bb464d9e894243c1de7f4e7a69b81b1cd08b284b54534d20f797ee55d6c9"
+          },
+          {
+            "path": "src/crop/mod_wofost_rate_table.f90",
+            "blob": "6c38364075e1cfff508999e0a48fab8bb7396823",
+            "sha256": "611b2891e64ec992a395174117d029f9f0d196ca3c04a18e858a9ced809d8777"
+          },
+          {
+            "path": "src/crop/mod_crop_root_depth_biomass.f90",
+            "blob": "4d9f4ffed0d56b1d8f0615e9e66354b5eb617c65",
+            "sha256": "cad3f316fa4ad3bd3c3a2992c07782c5fcb2794347b6b7ea4ab9eb2ff01095a3"
+          },
+          {
+            "path": "src/crop/mod_crop_root_depth_dvs.f90",
+            "blob": "23ebc55a423ca698a1fa0b3c3de512de93197766",
+            "sha256": "17ea93688481fd2abc0dd7bc552ddf77583e69e7e29bca30649485fcfdc1e161"
+          },
+          {
+            "path": "src/crop/mod_crop_root_profile_static.f90",
+            "blob": "6860bdd13b8b384d5e7f70eb1c2070e7129db7d1",
+            "sha256": "79c54eedac5126236b7ecc3e02d5485012a4f0438ff79e7677452dd9a9f47b95"
+          },
+          {
+            "path": "src/crop/mod_crop_root_uptake_input_contract.f90",
+            "blob": "cc5594f6c7a91ac2ff37af611d40c740b7f25521",
+            "sha256": "01c08474c08d65cfca15055acb4aaaea1ca54968c8ae0d408a377a32d6d9f176"
+          },
+          {
+            "path": "src/crop/mod_wofost_crop_owner_state.f90",
+            "blob": "61c413e034744fd4d236d37f175ac2234e81b893",
+            "sha256": "889ee90ae98eeec10aee37b52497b7b472d572d4815c475d911dedf7b2ce0401"
+          },
+          {
+            "path": "src/crop/mod_wofost81_crop_owner_state.f90",
+            "blob": "6acd2131182c291997845504c833d74d5585fd5b",
+            "sha256": "5bc2ad4a35b905404c99dad5c6d7f6eceabf3db098f0126cef24108da78e1288"
+          },
+          {
+            "path": "src/crop/mod_wofost81_daily_parameter_contract.f90",
+            "blob": "736f0b2645955ae2333bc17d259316d55106b990",
+            "sha256": "a0523212d7c35127fee918dc8eaa6327e41805882f5edbf749b21f5614bfb53c"
+          },
+          {
+            "path": "src/crop/mod_wofost_one_day_structural_evolution.f90",
+            "blob": "14b206df0e24b967c4b97814b50c777e07473228",
+            "sha256": "a119d2b9073cee7b2888bb10215ca1f5202bb82c1f6d5ff915b9f6819706b88a"
+          },
+          {
+            "path": "src/crop/mod_wofost_rate_parameters.f90",
+            "blob": "f184066b97931c79d8ceb22ca581a5c9ffffdfbc",
+            "sha256": "bb7a73d609e745d597a37622bb18a3bc627f923e30b1c3ca68f503fd3a0bea4b"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_configuration.f90",
+            "blob": "fc2ab518e43a8cbf149b797ca950e460324e7d7f",
+            "sha256": "d25c3385337417edce0bd7eec36e510c71742732bf89a03ae8c8d5e0d0e8ff93"
+          },
+          {
+            "path": "src/crop/mod_b111_nfixation_policy.f90",
+            "blob": "995993a4d3f788dcdae9f58e3b4ec489d93fa4a5",
+            "sha256": "3f0b4efe8cc77771b74015aac472202224a79f7c379160f05ba15bde1a80650a"
+          },
+          {
+            "path": "src/crop/mod_wofost81_leaf_structural_evolution.f90",
+            "blob": "c2338813d2d5d64454e17222afb6f7abff8c9c69",
+            "sha256": "801b79bd44fa8c80241fc57d5dc9d5c3a54a2b24e8565d0986da4a9deef56285"
+          },
+          {
+            "path": "src/crop/mod_wofost81_assimilation.f90",
+            "blob": "be5865fbce5e128fbb9ecf62d10a59443878d821",
+            "sha256": "0bddcf05a967005125c579d6a7889e623c23aeb9cb8cfc31ba01e9a2f336af3b"
+          },
+          {
+            "path": "src/crop/mod_wofost_one_day_rate_state_view.f90",
+            "blob": "eb0cf889676b617fef0542bc1b87e14b4f8b650c",
+            "sha256": "db22b520ffbefbcd8ab81e15a8738cb70f1ac51f5614c357033af89098e39b55"
+          },
+          {
+            "path": "src/crop/mod_wofost81_prepare_assimilation.f90",
+            "blob": "787773d17ad42c1651bf7e87c8731674d7193bcc",
+            "sha256": "3bd82af3f35836f231fb67eccb8a1af81e892ab154c38c82a9500a0533a0c8ba"
+          },
+          {
+            "path": "src/crop/mod_wofost81_n_stress.f90",
+            "blob": "2c437012196db6a0886f6cd01101b5552013a952",
+            "sha256": "e0e2ecb2c787a935dd44989cca6bfa3efa0cd678f283546ee22127c5b466a972"
+          },
+          {
+            "path": "src/crop/mod_wofost81_rate_correction.f90",
+            "blob": "b30939392ef5c20a6cebdec2db381a047b64bf6c",
+            "sha256": "90af313a21bc2bc6aeed06f36bd43d36cbcf3eac8c235d8288620d3acefc0fb8"
+          },
+          {
+            "path": "src/crop/mod_wofost_grass_development.f90",
+            "blob": "60f66768250775689174edca8b1c0e4a369aa66d",
+            "sha256": "133f0481884476ed6898fb0474ede3dd8a9031dd4fe3545b2d518015f9f17f78"
+          },
+          {
+            "path": "src/crop/mod_wofost_prepare_assimilation.f90",
+            "blob": "a19d21bb18307903a568b3f6cf4a6722c4468c2e",
+            "sha256": "b44d7b38357c49187ad3fcf60935ec2aca78ed365e541ecea5b7045eb40b6796"
+          },
+          {
+            "path": "src/crop/mod_wofost_finalize_rates.f90",
+            "blob": "cf84b67813efabb901db648f78de949b2d2c8a36",
+            "sha256": "4b7a212630fb36dcc3bafb797c410e027629a87dca867a826fedfc01e9eb8aa0"
+          },
+          {
+            "path": "src/crop/mod_wofost81_one_day_candidate.f90",
+            "blob": "c3c6748b0f84cc28c9fad31bac46ffcd0f7cd052",
+            "sha256": "a771b5c325f51e258726f9516c4e4edd4245a0ff8ebfd5e34657e194c26f9a7c"
+          },
+          {
+            "path": "src/crop/mod_crop_b111_n_request_binding.f90",
+            "blob": "78f8dc0d6507e457941b2d8152466ce2e2384316",
+            "sha256": "628720f09d2b3685a7919aa32b25fb7ff7981ea377883d8e39b88234c07537da"
+          },
+          {
+            "path": "src/crop/mod_crop_b111_reproductive_binding.f90",
+            "blob": "dad1308534d9276f7ffa0a90d89ea2a54de0fc1d",
+            "sha256": "7dc89525e103ea2c8dd7795ab085d2d8bd16886d4e5c461444308cd5bde62528"
+          },
+          {
+            "path": "src/crop/mod_wofost81_harvest_materials.f90",
+            "blob": "b052a31490da0f93049c94267595d6dc7f48de93",
+            "sha256": "b16db11cdb57567be19c8414c276f0c2f9891f63fbecd60f801562a6dd762472"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_day.f90",
+            "blob": "c731eab30638f6fa7ab5c77ada5e8a639d2c0dfd",
+            "sha256": "b04ae650d42cee9eca2f88424d6736eece1784f5d8e1ee3b00efa51d3f56d777"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_material_day.f90",
+            "blob": "e3be4501d726c6e0898a178563b59b054afab73c",
+            "sha256": "214eb7108260a6ab8d001c5eaf010a45cbdbd09ee541f7606496117ebd949751"
+          },
+          {
+            "path": "src/process/mod_soil_n_amendment_calendar.f90",
+            "blob": "19dcedb0babc89b21c2fbcc65122c1ff709b3cc1",
+            "sha256": "47570dbbf779e50262390cfd8f8efcf53d40da7e7f567aaff7b27fec3886c95f"
+          },
+          {
+            "path": "src/process/mod_soil_n_amendment_input.f90",
+            "blob": "de7a5edf0538d1634cf703e20a2d2339ba0ea43e",
+            "sha256": "c69fef68b42914e3b2d3a7044ab58df0c067324aef19fe96dcef86ed894f3005"
+          },
+          {
+            "path": "src/process/mod_soil_n_historical_activation.f90",
+            "blob": "2bd8756b9f27c77d4d4e2eee3c1381ef99db7cf9",
+            "sha256": "17f0d9cf8de0ca1f6717989e8948951570875f39b1e27cfd932ef1c32e40e1bf"
+          },
+          {
+            "path": "src/process/mod_soil_n_historical_named_input.f90",
+            "blob": "e381f1b7fab932ba2cd0ec50fc8e939e9aa64ad3",
+            "sha256": "30e84cd4970c62c42c8402ff48a59cde3a1254723d51292bb6d6fdada47282e4"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_residue_age_binding.f90",
+            "blob": "92facf0687a8ac03601f1af1b0b59a470e0d9810",
+            "sha256": "963969bc45b8ebe5e68a3b96f608afbd3eb15e281a5ddf85fde062a02217ff29"
+          },
+          {
+            "path": "src/crop/mod_crop_soil_n_senescence_day.f90",
+            "blob": "08b318c2509dcc125fcfad3ad9bcb77ae8770329",
+            "sha256": "160dd0718e180fdf2a72d30363e4815905dac1a212024b905572fd9f4761b927"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-crop/test_b112_retained_split.f90",
+            "blob": "c59f1be6c9bb1706c4c0b55f599f91ecdf530314"
+          },
+          {
+            "path": "tests/nut-crop/test_b112_retained_day.f90",
+            "blob": "2355f7925bd8d249c5a3a30d5ce2edba640e6d15"
+          }
+        ],
+        "runner_inputs": {
+          "tests/nut-crop/run_b112_retained.py": "fc1d320c2fea8e888987182335f552660e29d12b",
+          "tests/support/augment_bartholomeus_backend_sources.py": "91934234533c6e213c01e2dc74efad0dfa775fc7",
+          "tests/nut-crop/crop_fixture.inc": "a20c1d4e3aedf0cd5f533cff1194a5d52c017ff7",
+          "tests/nut-material/material_fixture.inc": "f5fc3c9f1f68b8a2dde6d7fed87d62a1c99f4137"
+        }
+      }
+    },
+    "material_process": {
+      "baseline_production_providers": 2,
+      "candidate_production_providers": 2,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "changed_runner_inputs": [],
+      "same_ordered_compile_inputs": true,
+      "same_driver_blobs": true,
+      "baseline": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_addition.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_addition.f90",
+            "blob": "eac671f85a7f688c755a5c6132b10085ae171495",
+            "sha256": "95379aca31474bd96bc091fa9b407cc450ac678e4c6ac824c13f9f7bf7440092"
+          },
+          {
+            "path": "@texture_fixture.f90",
+            "blob": null,
+            "sha256": "33253f2c512c965d2f68ea2f1645caeb32cbc20bb82bc5d276e8566185049135"
+          },
+          {
+            "path": "@wofost_soil_declarations.f90",
+            "blob": null,
+            "sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d"
+          },
+          {
+            "path": "@wofost_soil_amendments.f90",
+            "blob": null,
+            "sha256": "157caa9b6feafcd16f9505099874f0a8f56bc81618667d5acdafc17e40735df9"
+          },
+          {
+            "path": "@wofost_soil_cropresidues.f90",
+            "blob": null,
+            "sha256": "1f5d61e97d4a5d1dae7be604f0ed67ce5a780471d7db35236dbb0dc27d1ff8e9"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-material/test_material_addition.f90",
+            "blob": "f2a8708244b65450dc0d1269752fbe93a25fbb61"
+          }
+        ],
+        "runner_inputs": {
+          "tests/nut-material/run_material.py": "5e6f0a36bd6e0faf99b859c032aa8cedc8c753df",
+          "tests/nut-crop/crop_fixture.inc": "a20c1d4e3aedf0cd5f533cff1194a5d52c017ff7",
+          "tests/nut-material/material_fixture.inc": "f5fc3c9f1f68b8a2dde6d7fed87d62a1c99f4137",
+          "integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64": "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+        }
+      },
+      "candidate": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_addition.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_addition.f90",
+            "blob": "eac671f85a7f688c755a5c6132b10085ae171495",
+            "sha256": "95379aca31474bd96bc091fa9b407cc450ac678e4c6ac824c13f9f7bf7440092"
+          },
+          {
+            "path": "@texture_fixture.f90",
+            "blob": null,
+            "sha256": "33253f2c512c965d2f68ea2f1645caeb32cbc20bb82bc5d276e8566185049135"
+          },
+          {
+            "path": "@wofost_soil_declarations.f90",
+            "blob": null,
+            "sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d"
+          },
+          {
+            "path": "@wofost_soil_amendments.f90",
+            "blob": null,
+            "sha256": "157caa9b6feafcd16f9505099874f0a8f56bc81618667d5acdafc17e40735df9"
+          },
+          {
+            "path": "@wofost_soil_cropresidues.f90",
+            "blob": null,
+            "sha256": "1f5d61e97d4a5d1dae7be604f0ed67ce5a780471d7db35236dbb0dc27d1ff8e9"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-material/test_material_addition.f90",
+            "blob": "f2a8708244b65450dc0d1269752fbe93a25fbb61"
+          }
+        ],
+        "runner_inputs": {
+          "tests/nut-material/run_material.py": "5e6f0a36bd6e0faf99b859c032aa8cedc8c753df",
+          "tests/nut-crop/crop_fixture.inc": "a20c1d4e3aedf0cd5f533cff1194a5d52c017ff7",
+          "tests/nut-material/material_fixture.inc": "f5fc3c9f1f68b8a2dde6d7fed87d62a1c99f4137",
+          "integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64": "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+        }
+      }
+    },
+    "reactive_direct": {
+      "baseline_production_providers": 15,
+      "candidate_production_providers": 15,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "changed_runner_inputs": [],
+      "same_ordered_compile_inputs": true,
+      "same_driver_blobs": true,
+      "baseline": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_storage_conversion.f90",
+          "src/process/mod_b111_soil_n_transport.f90",
+          "src/process/mod_b111_soil_n_mineral_owner.f90",
+          "src/process/mod_b111_soil_organic_turnover.f90",
+          "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+          "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+          "src/process/mod_b111_soil_organic_dissimilation.f90",
+          "src/process/mod_b111_soil_n_rate_factors.f90",
+          "src/process/mod_n_constant_sink_partition.f90",
+          "src/process/mod_b111_soil_n_daily_exchange.f90",
+          "src/process/mod_b111_soil_n_daily_candidate.f90",
+          "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+          "src/process/mod_soil_n_day_environment.f90",
+          "src/process/mod_b111_soil_n_reactive_owner.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_storage_conversion.f90",
+            "blob": "812db9507ba745e98f71038b7866c166ebe2cada",
+            "sha256": "ba83005da68fdb8d30f899e48c04e17336469646f4b2971d8fb4c675b4aa43c0"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_transport.f90",
+            "blob": "7815a82a3f7424c36acc5f801d14cb918449776a",
+            "sha256": "f78da10da71df3ec64d48de13bcaa92c01b758d0dd80e5e89cab6ecc0bcf8de2"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_mineral_owner.f90",
+            "blob": "528b862783e37098eebe79b16689d7801d9eed92",
+            "sha256": "ae661f30ae3c17406e0960c04ee740bb00ae4c98b9e4a8b0765597d9e9d8511a"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_turnover.f90",
+            "blob": "c84fefd85360675fb36e7ac86a335f61321dc720",
+            "sha256": "8d98da9f33e7430433d568ed7d5a246922c1a867c3d95a7fb01b91db6935c3ff"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+            "blob": "028f11eba1fb01bb7a2b2aff2041bf7f9327f24f",
+            "sha256": "9effc43322973f0795212a7a1e0b7daa85e0ab47db6bf58f0e5f17a83659a446"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+            "blob": "7cc260cf8480c9af5740aa52c445ddc3798dd899",
+            "sha256": "89c1aa9693ded91a295c4901f3e217b30eea7f38d9e51460e65048a6e7ce0487"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_dissimilation.f90",
+            "blob": "a8166f44b145982e95101015c2e461607b9f8402",
+            "sha256": "0e56ced911db4bb2ee02341ea0be54a784d0e43017f2b6126ada1413a0243cb8"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_rate_factors.f90",
+            "blob": "6edccab65ccc66114d563eb73fdb341e2720f464",
+            "sha256": "6a60fbabb543f0bff7acf18fbd234c6cf73fe52e9894d109328813371b81d66d"
+          },
+          {
+            "path": "src/process/mod_n_constant_sink_partition.f90",
+            "blob": "901283e825b5c80618841cd1f18413bfa76fec79",
+            "sha256": "3571ade3d2dab3056ab135768d5c39bf0d5140e0e141fbc3488d789790acd986"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_exchange.f90",
+            "blob": "76802768f8d44995254aefcd410a073396a7ef9d",
+            "sha256": "2a6dda7de3fb0aa47d7d478d6dd1b21a51bff54224628c5682e0fa8ad1337937"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_candidate.f90",
+            "blob": "4689c60057eefd7469d10eed9a61d919e9a81083",
+            "sha256": "8cc952075a61417678a2dd43bed76d8dbf5ac91784858332d9cb004bcaa2a63b"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+            "blob": "defce5904978b5d70e1522cf9f0d668cf1ce346c",
+            "sha256": "48566683359a46c5d1c45d8fef8dfc081d71d13f3a340be1bc1bc84373ab25bc"
+          },
+          {
+            "path": "src/process/mod_soil_n_day_environment.f90",
+            "blob": "96ecfbee9aea39aef9ee1b3d00fbefe954b68f72",
+            "sha256": "9dc0fccb8d7dda81539ea940e36d6d40e10b00f3f419d58d79b9f3f8ab351f11"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_reactive_owner.f90",
+            "blob": "4e81476e56d6e2aa71172a3cf45893681aac3c41",
+            "sha256": "b3b1a9ca607b9d0e86572e5c4dc8a1a9c38f333f733b1f32140174ac8fa0df29"
+          },
+          {
+            "path": "@oracle_fixture.f90",
+            "blob": null,
+            "sha256": "df1c93c289d83677c67c0a61bb27d04fe2075c1e4fafc41990fca09caff853d7"
+          },
+          {
+            "path": "@wofost_soil_declarations.f90",
+            "blob": null,
+            "sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d"
+          },
+          {
+            "path": "@wofost_soil_orgmatn.f90",
+            "blob": null,
+            "sha256": "a17a727e35c453a17be599eede2c501b36baf921b9937edd6b0309dcb26d9696"
+          },
+          {
+            "path": "@wofost_soil_rateconstants.f90",
+            "blob": null,
+            "sha256": "0d869c9acbf290b731c2e7344a0a9df7413eba4da44dcd48d124da994f4adcc6"
+          },
+          {
+            "path": "@wofost_soil_watern.f90",
+            "blob": null,
+            "sha256": "b343fa9e485e60d76e2bd49067a20cd5ec328264af5d99d7cf1e4ddf07278722"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-reactive/test_reactive_owner.f90",
+            "blob": "03bbdc76b82b8484ce6f6e300f2f3c40c9c8fe04"
+          }
+        ],
+        "restart_publish_c_link_required": false,
+        "runner_inputs": {
+          "tests/nut-reactive/run_reactive.py": "e2587c5ae6c338767def463bbbc18ce00db22d4e",
+          "tests/nut-reactive/test_organic_reference.f90": "4ea09c901ee340bd7e9f05899b716e2a187ec1ca",
+          "tests/modularity/low_air_consistent_grid_stubs.f90": "75d26801167f204b13fcd9f360670b4e41c6fac3",
+          "tests/nut-reactive/reactive_oracle.inc": "9ac877d1810bd4bd25de1f59cf727d8ce117b466",
+          "integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64": "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+        }
+      },
+      "candidate": {
+        "production_provider_paths": [
+          "src/process/mod_soil_n_pool_state.f90",
+          "src/process/mod_b111_soil_n_storage_conversion.f90",
+          "src/process/mod_b111_soil_n_transport.f90",
+          "src/process/mod_b111_soil_n_mineral_owner.f90",
+          "src/process/mod_b111_soil_organic_turnover.f90",
+          "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+          "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+          "src/process/mod_b111_soil_organic_dissimilation.f90",
+          "src/process/mod_b111_soil_n_rate_factors.f90",
+          "src/process/mod_n_constant_sink_partition.f90",
+          "src/process/mod_b111_soil_n_daily_exchange.f90",
+          "src/process/mod_b111_soil_n_daily_candidate.f90",
+          "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+          "src/process/mod_soil_n_day_environment.f90",
+          "src/process/mod_b111_soil_n_reactive_owner.f90"
+        ],
+        "ordered_compile_inputs": [
+          {
+            "path": "src/process/mod_soil_n_pool_state.f90",
+            "blob": "b167179b079eb92c3a40ebca5516acb3328a8198",
+            "sha256": "de79a88df9e0c37855ebe065d56c32be1a2adc7945775f572e86917bccffb854"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_storage_conversion.f90",
+            "blob": "812db9507ba745e98f71038b7866c166ebe2cada",
+            "sha256": "ba83005da68fdb8d30f899e48c04e17336469646f4b2971d8fb4c675b4aa43c0"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_transport.f90",
+            "blob": "7815a82a3f7424c36acc5f801d14cb918449776a",
+            "sha256": "f78da10da71df3ec64d48de13bcaa92c01b758d0dd80e5e89cab6ecc0bcf8de2"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_mineral_owner.f90",
+            "blob": "528b862783e37098eebe79b16689d7801d9eed92",
+            "sha256": "ae661f30ae3c17406e0960c04ee740bb00ae4c98b9e4a8b0765597d9e9d8511a"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_turnover.f90",
+            "blob": "c84fefd85360675fb36e7ac86a335f61321dc720",
+            "sha256": "8d98da9f33e7430433d568ed7d5a246922c1a867c3d95a7fb01b91db6935c3ff"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_mineralization_transfer.f90",
+            "blob": "028f11eba1fb01bb7a2b2aff2041bf7f9327f24f",
+            "sha256": "9effc43322973f0795212a7a1e0b7daa85e0ab47db6bf58f0e5f17a83659a446"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_turnover_transfer.f90",
+            "blob": "7cc260cf8480c9af5740aa52c445ddc3798dd899",
+            "sha256": "89c1aa9693ded91a295c4901f3e217b30eea7f38d9e51460e65048a6e7ce0487"
+          },
+          {
+            "path": "src/process/mod_b111_soil_organic_dissimilation.f90",
+            "blob": "a8166f44b145982e95101015c2e461607b9f8402",
+            "sha256": "0e56ced911db4bb2ee02341ea0be54a784d0e43017f2b6126ada1413a0243cb8"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_rate_factors.f90",
+            "blob": "6edccab65ccc66114d563eb73fdb341e2720f464",
+            "sha256": "6a60fbabb543f0bff7acf18fbd234c6cf73fe52e9894d109328813371b81d66d"
+          },
+          {
+            "path": "src/process/mod_n_constant_sink_partition.f90",
+            "blob": "901283e825b5c80618841cd1f18413bfa76fec79",
+            "sha256": "3571ade3d2dab3056ab135768d5c39bf0d5140e0e141fbc3488d789790acd986"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_exchange.f90",
+            "blob": "76802768f8d44995254aefcd410a073396a7ef9d",
+            "sha256": "2a6dda7de3fb0aa47d7d478d6dd1b21a51bff54224628c5682e0fa8ad1337937"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_daily_candidate.f90",
+            "blob": "4689c60057eefd7469d10eed9a61d919e9a81083",
+            "sha256": "8cc952075a61417678a2dd43bed76d8dbf5ac91784858332d9cb004bcaa2a63b"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_organic_rate_environment.f90",
+            "blob": "defce5904978b5d70e1522cf9f0d668cf1ce346c",
+            "sha256": "48566683359a46c5d1c45d8fef8dfc081d71d13f3a340be1bc1bc84373ab25bc"
+          },
+          {
+            "path": "src/process/mod_soil_n_day_environment.f90",
+            "blob": "96ecfbee9aea39aef9ee1b3d00fbefe954b68f72",
+            "sha256": "9dc0fccb8d7dda81539ea940e36d6d40e10b00f3f419d58d79b9f3f8ab351f11"
+          },
+          {
+            "path": "src/process/mod_b111_soil_n_reactive_owner.f90",
+            "blob": "4e81476e56d6e2aa71172a3cf45893681aac3c41",
+            "sha256": "b3b1a9ca607b9d0e86572e5c4dc8a1a9c38f333f733b1f32140174ac8fa0df29"
+          },
+          {
+            "path": "@oracle_fixture.f90",
+            "blob": null,
+            "sha256": "df1c93c289d83677c67c0a61bb27d04fe2075c1e4fafc41990fca09caff853d7"
+          },
+          {
+            "path": "@wofost_soil_declarations.f90",
+            "blob": null,
+            "sha256": "0f24a437b1374fcb92dfdb760ca960a602c8e97ce03baa934093065af85c527d"
+          },
+          {
+            "path": "@wofost_soil_orgmatn.f90",
+            "blob": null,
+            "sha256": "a17a727e35c453a17be599eede2c501b36baf921b9937edd6b0309dcb26d9696"
+          },
+          {
+            "path": "@wofost_soil_rateconstants.f90",
+            "blob": null,
+            "sha256": "0d869c9acbf290b731c2e7344a0a9df7413eba4da44dcd48d124da994f4adcc6"
+          },
+          {
+            "path": "@wofost_soil_watern.f90",
+            "blob": null,
+            "sha256": "b343fa9e485e60d76e2bd49067a20cd5ec328264af5d99d7cf1e4ddf07278722"
+          }
+        ],
+        "drivers": [
+          {
+            "path": "tests/nut-reactive/test_reactive_owner.f90",
+            "blob": "03bbdc76b82b8484ce6f6e300f2f3c40c9c8fe04"
+          }
+        ],
+        "restart_publish_c_link_required": false,
+        "runner_inputs": {
+          "tests/nut-reactive/run_reactive.py": "e2587c5ae6c338767def463bbbc18ce00db22d4e",
+          "tests/nut-reactive/test_organic_reference.f90": "4ea09c901ee340bd7e9f05899b716e2a187ec1ca",
+          "tests/modularity/low_air_consistent_grid_stubs.f90": "75d26801167f204b13fcd9f360670b4e41c6fac3",
+          "tests/nut-reactive/reactive_oracle.inc": "9ac877d1810bd4bd25de1f59cf727d8ce117b466",
+          "integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64": "8d5d088f31d1101b7224395e5413c1e1fac643d9"
+        }
+      }
+    }
+  },
+  "B112_imported_resolver_constants_ast_identical": true,
+  "scope_limit": "Independent static reconstruction of original three focused compile closures; no compiler/link/native run, no historical receipt inheritance, no full coupled/joint nutrient route."
+}
