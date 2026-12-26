@@ -30,7 +30,7 @@ jobs:
       - name: Confirm exact selected tree, inputs and compiler
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           test "$(git rev-parse HEAD)" = "c6bcaf59d17c036638de13e53f3b688588f6270b"
           test "$(git rev-parse 'HEAD^{tree}')" = "1202b1c9b08f249ec8a96ba3c72d06c1626453db"
           test "$(git rev-parse HEAD^)" = "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce"
