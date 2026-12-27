@@ -3,7 +3,7 @@
 module mod_b111_surface_age_trace_bridge
  use, intrinsic :: iso_fortran_env, only: real64, int64
  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
- use mod_fmr_serialized_reference_backend, only: fmr_water_flux_substep_trace_t
+ use mod_fmr_water_flux_trace_contract, only: fmr_water_flux_substep_trace_t
  use mod_b111_surface_age_budget
  use mod_b111_surface_age_owner
  implicit none
