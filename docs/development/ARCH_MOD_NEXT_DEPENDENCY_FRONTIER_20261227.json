@@ -1,0 +1,177 @@
+{
+  "status": "BOUNDED_RECEIPT_FRONTIER_EXACT",
+  "baseline": "bc6708b3a99f271bff1737d67f1b6e662720bd5b",
+  "baseline_native_source": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8",
+  "candidate": "c00e9b0c89b430b88bdd0b029ea507fbc6a55751",
+  "baseline_graph_sha256": "09e55f5bbbbe6ec66e1ab05dc3bc2751fe9c84935da9bc79ef2da69c59646796",
+  "candidate_graph_sha256": "45187c05af3650154296cfaa5ba974f6a1d902260f67c516954aed216fc8391f",
+  "baseline_consumer_union_source_files": 199,
+  "candidate_consumer_union_source_files": 45,
+  "summed_per_consumer_exposures_removed": 802,
+  "global_source_edges_before_after": [
+    2416,
+    2416
+  ],
+  "reference_consumer_files_before_after": [
+    100,
+    95
+  ],
+  "per_consumer_delta": {
+    "src/runtime/mod_b111_surface_age_trace_bridge.f90": {
+      "path": "src/runtime/mod_b111_surface_age_trace_bridge.f90",
+      "previous_transitive_files": 171,
+      "hypothetical_transitive_files": 8,
+      "removed_transitive_files": 163,
+      "added_transitive_files": 0,
+      "reference_backend_removed": true,
+      "previous_unknown_imports": [
+        "mod_grid",
+        "mod_swap_base",
+        "variables"
+      ],
+      "hypothetical_unknown_imports": []
+    },
+    "src/runtime/mod_fmr_b111_age_route.f90": {
+      "path": "src/runtime/mod_fmr_b111_age_route.f90",
+      "previous_transitive_files": 173,
+      "hypothetical_transitive_files": 12,
+      "removed_transitive_files": 161,
+      "added_transitive_files": 0,
+      "reference_backend_removed": true,
+      "previous_unknown_imports": [
+        "mod_grid",
+        "mod_swap_base",
+        "variables"
+      ],
+      "hypothetical_unknown_imports": []
+    },
+    "src/runtime/mod_fmr_b111_mineral_route.f90": {
+      "path": "src/runtime/mod_fmr_b111_mineral_route.f90",
+      "previous_transitive_files": 173,
+      "hypothetical_transitive_files": 11,
+      "removed_transitive_files": 162,
+      "added_transitive_files": 0,
+      "reference_backend_removed": true,
+      "previous_unknown_imports": [
+        "mod_grid",
+        "mod_swap_base",
+        "variables"
+      ],
+      "hypothetical_unknown_imports": []
+    },
+    "src/runtime/mod_fmr_b111_reactive_n_route.f90": {
+      "path": "src/runtime/mod_fmr_b111_reactive_n_route.f90",
+      "previous_transitive_files": 191,
+      "hypothetical_transitive_files": 29,
+      "removed_transitive_files": 162,
+      "added_transitive_files": 0,
+      "reference_backend_removed": true,
+      "previous_unknown_imports": [
+        "mod_grid",
+        "mod_swap_base",
+        "variables"
+      ],
+      "hypothetical_unknown_imports": []
+    },
+    "src/runtime/mod_fmr_b111_surface_solute_route.f90": {
+      "path": "src/runtime/mod_fmr_b111_surface_solute_route.f90",
+      "previous_transitive_files": 170,
+      "hypothetical_transitive_files": 16,
+      "removed_transitive_files": 154,
+      "added_transitive_files": 0,
+      "reference_backend_removed": true,
+      "previous_unknown_imports": [
+        "mod_grid",
+        "mod_swap_base",
+        "variables"
+      ],
+      "hypothetical_unknown_imports": []
+    }
+  },
+  "baseline_standalone_resolver_refusal_sha256": "cc216b880bd6295ca6b060cab0bcca7c3a9f5fe1efe72ed9f218b492d54c88d2",
+  "baseline_native": {
+    "O0-test_surface_age_trace_bridge": {
+      "report_sha256": "19b9947abe15326677aa2148c0adfe360f91fc072f3807e3c3abb0a6a271ccb1",
+      "reused_objects": 182,
+      "additional_compiles": 3
+    },
+    "O0-test_surface_age_route_trial": {
+      "report_sha256": "85f0ae8ac71a7cef0b9fb1dd8b820cd06b71dd000483c1fb600ab8deb2debb94",
+      "reused_objects": 182,
+      "additional_compiles": 5
+    },
+    "O0-test_trace_frontier_receipts": {
+      "report_sha256": "7c80ac3e7bba6ad3bb8c07af39d9431b19ea22b0763c2f0774a1b3fe7513b194",
+      "reused_objects": 182,
+      "additional_compiles": 25
+    },
+    "O2-test_surface_age_trace_bridge": {
+      "report_sha256": "1ff12070b3aadc6b3a3a0710eba19ccefad7f239b82287cbbfbc2f319d97a27a",
+      "reused_objects": 182,
+      "additional_compiles": 3
+    },
+    "O2-test_surface_age_route_trial": {
+      "report_sha256": "ce15ded315c928c5507ca74fb9824fb4c5b237015c6dd7d106b13197040ea1f2",
+      "reused_objects": 182,
+      "additional_compiles": 5
+    },
+    "O2-test_trace_frontier_receipts": {
+      "report_sha256": "e7b5d09156dd951b422b553ccb2ec521d77f048bccfafdaec2f74fcdda14270d",
+      "reused_objects": 182,
+      "additional_compiles": 25
+    }
+  },
+  "candidate_native": {
+    "O0-test_surface_age_trace_bridge": {
+      "stdout_sha256": "1db9b8e5604f9d39ef6b5536414551822c707565ff5eaf88e83a8d3218282d91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "O0-test_surface_age_route_trial": {
+      "stdout_sha256": "a8dfe4c3843e2c69447ad22151931431194523887f34a8e4a65bfd833ca7b661",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "O0-test_trace_frontier_receipts": {
+      "stdout_sha256": "3429a95641888318177b2a0f354ea8c8a2e5e4108aa063b5702ad58cf7fc9cf5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "O2-test_surface_age_trace_bridge": {
+      "stdout_sha256": "1db9b8e5604f9d39ef6b5536414551822c707565ff5eaf88e83a8d3218282d91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "O2-test_surface_age_route_trial": {
+      "stdout_sha256": "a8dfe4c3843e2c69447ad22151931431194523887f34a8e4a65bfd833ca7b661",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "O2-test_trace_frontier_receipts": {
+      "stdout_sha256": "3429a95641888318177b2a0f354ea8c8a2e5e4108aa063b5702ad58cf7fc9cf5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "candidate_independent_report_sha256": "787d0a73b7715059465006d7403dfeecc4bb6d8e8a8641477275f75e0c7fbfc2",
+  "actual_science_values": {
+    "MINERAL_CARRIER": [
+      0.002,
+      0.001,
+      0.33
+    ],
+    "MINERAL_MASS": [
+      0.01977715587639889,
+      0.02940884284699769,
+      0.0008140012766034187,
+      -5.2258544713801314e-17
+    ],
+    "REACTIVE_MASS": [
+      0.021003611239430328,
+      0.02953720285488022,
+      0.00022960182557286302,
+      -5.930585883495709e-17
+    ],
+    "SURFACE_SOLUTE_MASS": [
+      0.0125,
+      0.2365,
+      -1.2906342661267444e-17,
+      0.3877049180327869
+    ]
+  },
+  "scope_note": "Exact source-only type import retargeting. Original no-legacy resolver refusal is dependency acquisition only, not a model failure; original linked tests all pass. Candidate 45-provider independent actual test. No broader historical owner admission."
+}
