@@ -1,0 +1,75 @@
+{
+  "status": "BOUNDED_MATRIX_ZONE_RELOCATION_EXACT",
+  "baseline": "d1662146c30913a5d80854abdca4a162e45a5677",
+  "baseline_native_source": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+  "candidate": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8",
+  "standalone_stdout_sha256": "9cde13c71c965e7f6914ba63dce90554b9371b62efa994db4e39c7b00e5a55c8",
+  "standalone_assertions": 51,
+  "sat_rows": 9,
+  "perched_rows": 6,
+  "compatibility": {
+    "baseline-O0": {
+      "stdout_sha256": "9cde13c71c965e7f6914ba63dce90554b9371b62efa994db4e39c7b00e5a55c8"
+    },
+    "baseline-O2": {
+      "stdout_sha256": "9cde13c71c965e7f6914ba63dce90554b9371b62efa994db4e39c7b00e5a55c8"
+    },
+    "candidate-O0": {
+      "stdout_sha256": "9cde13c71c965e7f6914ba63dce90554b9371b62efa994db4e39c7b00e5a55c8"
+    },
+    "candidate-O2": {
+      "stdout_sha256": "9cde13c71c965e7f6914ba63dce90554b9371b62efa994db4e39c7b00e5a55c8"
+    }
+  },
+  "macro": {
+    "baseline-O0": {
+      "report_sha256": "ac9a77c3a4301320b122a8d970e7a61a429256ed2add5fb99fe2f1171475126d",
+      "compiled_sources": 181,
+      "verified_reused_sources": 177,
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73"
+    },
+    "baseline-O2": {
+      "report_sha256": "65d3543a33593443d05f1ab6fb783714a28a1f9c83c53c1fbdf62f25d27b5b14",
+      "compiled_sources": 181,
+      "verified_reused_sources": 177,
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73"
+    },
+    "candidate-O0": {
+      "report_sha256": "ac4fb988f0868d98d97169395074906e64241174f77e63bd4967959e4866a61c",
+      "compiled_sources": 182,
+      "verified_reused_sources": 178,
+      "source_head": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8"
+    },
+    "candidate-O2": {
+      "report_sha256": "ce4c3f8387e6041e67bf0d59bb62fc378125abf01cf680ca528508cf92fff6ff",
+      "compiled_sources": 182,
+      "verified_reused_sources": 178,
+      "source_head": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8"
+    }
+  },
+  "real_macro_salt_a7": {
+    "baseline-O0": {
+      "report_sha256": "c2e9d0c1a916265d795002a58a65e77af89820c53feba39c5176466bae0d1129",
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+      "additional_compiles": 0
+    },
+    "baseline-O2": {
+      "report_sha256": "a2d47d21f5cf475512b8440ff48e20b1de800d3980b67073e86889c3a2805ff3",
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+      "additional_compiles": 0
+    },
+    "candidate-O0": {
+      "report_sha256": "bc923499c77479208df52908391c3a78f40ee17e3c23af3597ec00862d962714",
+      "source_head": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8",
+      "additional_compiles": 0
+    },
+    "candidate-O2": {
+      "report_sha256": "64f74ed4cb6dd533932f2e993946b084011b3f10ca26c8ff6ee78f9fef006ad7",
+      "source_head": "b892c8252f7c869ddb07b5d47fcea2c424ea2fa8",
+      "additional_compiles": 0
+    }
+  },
+  "a7_stdout_sha256": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+  "a7_stdout_bytes": 8415,
+  "scope_note": "Retained source-identical prior baseline A7/A8 native evidence; fresh candidate A7/A8 native runs, exact raw stdout/stderr. Existing macro rate equations and tolerances unchanged. Historical scope HOLD."
+}
