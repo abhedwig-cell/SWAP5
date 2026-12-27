@@ -1,0 +1,97 @@
+{
+  "status": "BOUNDED_SALT_BOUNDARY_RELOCATION_EXACT",
+  "baseline": "7740662e80dbbd609c53206c3492851f9a2aabeb",
+  "candidate": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+  "previous_native_source": "cb9d8dad9db59dcebe2423ead59a5f8a6c81bfb6",
+  "standalone_stdout_sha256": "a79dbdc124102320b63f21bebb70b5ac322142972b10dd5085ffa54e78d21abc",
+  "compatibility": {
+    "baseline-O0": {
+      "compat_stdout_sha256": "a79dbdc124102320b63f21bebb70b5ac322142972b10dd5085ffa54e78d21abc"
+    },
+    "baseline-O2": {
+      "compat_stdout_sha256": "a79dbdc124102320b63f21bebb70b5ac322142972b10dd5085ffa54e78d21abc"
+    },
+    "candidate-O0": {
+      "compat_stdout_sha256": "a79dbdc124102320b63f21bebb70b5ac322142972b10dd5085ffa54e78d21abc"
+    },
+    "candidate-O2": {
+      "compat_stdout_sha256": "a79dbdc124102320b63f21bebb70b5ac322142972b10dd5085ffa54e78d21abc"
+    }
+  },
+  "macro": {
+    "baseline-O0": {
+      "report_sha256": "2592e8a6046e2d3aa4d499ff4e96aa94b98c75f07f818c7242d014c703705cca",
+      "compiled_sources": 181,
+      "verified_reused_sources": 0,
+      "source_head": "cb9d8dad9db59dcebe2423ead59a5f8a6c81bfb6"
+    },
+    "baseline-O2": {
+      "report_sha256": "0615379923797d3e3269af91f0d89b51fca0a74b0acb0fec90cb749ccd5a6892",
+      "compiled_sources": 181,
+      "verified_reused_sources": 0,
+      "source_head": "cb9d8dad9db59dcebe2423ead59a5f8a6c81bfb6"
+    },
+    "candidate-O0": {
+      "report_sha256": "ac9a77c3a4301320b122a8d970e7a61a429256ed2add5fb99fe2f1171475126d",
+      "compiled_sources": 181,
+      "verified_reused_sources": 177,
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73"
+    },
+    "candidate-O2": {
+      "report_sha256": "65d3543a33593443d05f1ab6fb783714a28a1f9c83c53c1fbdf62f25d27b5b14",
+      "compiled_sources": 181,
+      "verified_reused_sources": 177,
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73"
+    }
+  },
+  "real_macro_salt_a7": {
+    "baseline-O0": {
+      "report_sha256": "9d30808ec3d42c1d3d116ed17272c3033420b897a0e91b39ef4c9c69ce5dd06c",
+      "source_head": "7740662e80dbbd609c53206c3492851f9a2aabeb",
+      "additional_compiles": 0
+    },
+    "baseline-O2": {
+      "report_sha256": "a8ad85e4940fc01895a90d038c1200770f2caa863fddab82e72d5e303a0faa48",
+      "source_head": "7740662e80dbbd609c53206c3492851f9a2aabeb",
+      "additional_compiles": 0
+    },
+    "candidate-O0": {
+      "report_sha256": "c2e9d0c1a916265d795002a58a65e77af89820c53feba39c5176466bae0d1129",
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+      "additional_compiles": 0
+    },
+    "candidate-O2": {
+      "report_sha256": "a2d47d21f5cf475512b8440ff48e20b1de800d3980b67073e86889c3a2805ff3",
+      "source_head": "f4b9526aa7ae19f4ca127ea43ae388df70763e73",
+      "additional_compiles": 0
+    }
+  },
+  "a7_stdout_sha256": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+  "matrix_mixed_salt": {
+    "baseline-O0": {
+      "report_sha256": "c71ac01c91b81f86ff85a408a3f6df3ad145c55cb586710d11d7547bc15db145",
+      "physical_sha256": "5d1e3fe52ed4d86c8d58cc226d4eb00620e35468e44482dc49a7d586f66de23e",
+      "array_temporary_provenance_headers": 12,
+      "compiled_source_hashes": 283
+    },
+    "baseline-O2": {
+      "report_sha256": "30ef02d4f01ef931cb42c134518746edf3ce0d0bee6245e4b8c0251953732dec",
+      "physical_sha256": "5d1e3fe52ed4d86c8d58cc226d4eb00620e35468e44482dc49a7d586f66de23e",
+      "array_temporary_provenance_headers": 12,
+      "compiled_source_hashes": 283
+    },
+    "candidate-O0": {
+      "report_sha256": "8f712b2d9a8cb1aee243c32cb5ee01da2dcc872aac74d1988ddab50dd8f0d36a",
+      "physical_sha256": "5d1e3fe52ed4d86c8d58cc226d4eb00620e35468e44482dc49a7d586f66de23e",
+      "array_temporary_provenance_headers": 12,
+      "compiled_source_hashes": 284
+    },
+    "candidate-O2": {
+      "report_sha256": "6db4878b9c5cbcf7de8529a364ad8f932ab11799a18835ab7820f0d28ac86b86",
+      "physical_sha256": "5d1e3fe52ed4d86c8d58cc226d4eb00620e35468e44482dc49a7d586f66de23e",
+      "array_temporary_provenance_headers": 12,
+      "compiled_source_hashes": 284
+    }
+  },
+  "scope_note": "Exact native scientific output; ordinary matrix runner raw actor path/line warning headers separately retained, only those precise headers normalized after proving unchanged expression. Actual restart hashes exact. Historical scope HOLD."
+}
