@@ -1,0 +1,184 @@
+{
+  "status": "BOUNDED_NATIVE_RELOCATION_EXACT",
+  "baseline": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+  "candidate": "cb9d8dad9db59dcebe2423ead59a5f8a6c81bfb6",
+  "native_arms": {
+    "baseline-O0": {
+      "report_sha256": "0d7b8b6b34022bcc5ca8db7de5af3097c477ed613290e41f4165cb9053c28b43",
+      "sources": 180,
+      "opt": "O0"
+    },
+    "baseline-O2": {
+      "report_sha256": "16c149503e967dc61bc608e33f0f46b90cebb21231e1df7295782c2e70e62c64",
+      "sources": 180,
+      "opt": "O2"
+    },
+    "candidate-O0": {
+      "report_sha256": "2592e8a6046e2d3aa4d499ff4e96aa94b98c75f07f818c7242d014c703705cca",
+      "sources": 181,
+      "opt": "O0"
+    },
+    "candidate-O2": {
+      "report_sha256": "0615379923797d3e3269af91f0d89b51fca0a74b0acb0fec90cb749ccd5a6892",
+      "sources": 181,
+      "opt": "O2"
+    }
+  },
+  "native_pairwise_exact_count": 18,
+  "standalone_stdout_sha256": "fa577d35b6b4f2a07d67c728c08f64edf10835c901488852670d026fb015cda3",
+  "active_override_stdout_sha256": "53745034642a9f0495ae9f0771a11b1513a1e101b5b7a835c8de12c48395131b",
+  "nonzero_hydrostatic_refusal_stdout_sha256": "782caf6f1542e4b88cced18978c467559026c8039519b2040e3a39f1ed5d2643",
+  "project_arms": {
+    "baseline-O0": {
+      "receipt_sha256": "e291bfdbb823cc35c75861d7c11bacb93786531ec06b912fa14feafc7840835a",
+      "build_sha256": "32e2338614bd66d8e794d11b02c24cacc60a157f8499182ae28894c87d7b9eba",
+      "compiled_providers": 233,
+      "budget": {
+        "default": {
+          "days": 8,
+          "water_max_residual": 6.522560269672795e-16,
+          "solute_max_residual": 2.542434473259162e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        },
+        "seasonal": {
+          "days": 8,
+          "water_max_residual": 4.163336342344337e-16,
+          "solute_max_residual": 5.081559901597837e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        }
+      },
+      "seasonal_bottom_cm": {
+        "minimum": -2.1529220197380275e-05,
+        "maximum": 9.881317324284408e-05,
+        "sum": 0.00030943592024762495
+      }
+    },
+    "baseline-O2": {
+      "receipt_sha256": "70d58025067e3decfa43a24db6b910139f51c66b5044e2884288ae1222aa4e04",
+      "build_sha256": "2a889fcd897d5814c9bfbf7383f9a8eb349e4e9d5e6dd14db6094bbca11af884",
+      "compiled_providers": 233,
+      "budget": {
+        "default": {
+          "days": 8,
+          "water_max_residual": 6.522560269672795e-16,
+          "solute_max_residual": 2.542434473259162e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        },
+        "seasonal": {
+          "days": 8,
+          "water_max_residual": 4.163336342344337e-16,
+          "solute_max_residual": 5.081559901597837e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        }
+      },
+      "seasonal_bottom_cm": {
+        "minimum": -2.1529220197380275e-05,
+        "maximum": 9.881317324284408e-05,
+        "sum": 0.00030943592024762495
+      }
+    },
+    "candidate-O0": {
+      "receipt_sha256": "89057d1073c2af8920b8cb310d7c2008df89e4b3d1c47ef1612cdf826ee568c9",
+      "build_sha256": "aec4ecb4d4ecdce7e36243f169ebfc8e5f477444f9972922ccc3d163bc83657f",
+      "compiled_providers": 234,
+      "budget": {
+        "default": {
+          "days": 8,
+          "water_max_residual": 6.522560269672795e-16,
+          "solute_max_residual": 2.542434473259162e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        },
+        "seasonal": {
+          "days": 8,
+          "water_max_residual": 4.163336342344337e-16,
+          "solute_max_residual": 5.081559901597837e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        }
+      },
+      "seasonal_bottom_cm": {
+        "minimum": -2.1529220197380275e-05,
+        "maximum": 9.881317324284408e-05,
+        "sum": 0.00030943592024762495
+      }
+    },
+    "candidate-O2": {
+      "receipt_sha256": "7235560893b88b980055695d220273512fd83a29b49a7d7f9a16228db2dfaded",
+      "build_sha256": "67914b1ea7e0404b02c9817efc2f4ab242fe11ac6c72dc534a39c4c7befcbd6b",
+      "compiled_providers": 234,
+      "budget": {
+        "default": {
+          "days": 8,
+          "water_max_residual": 6.522560269672795e-16,
+          "solute_max_residual": 2.542434473259162e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        },
+        "seasonal": {
+          "days": 8,
+          "water_max_residual": 4.163336342344337e-16,
+          "solute_max_residual": 5.081559901597837e-13,
+          "restart_exact": true,
+          "original_Andelst_model": false
+        }
+      },
+      "seasonal_bottom_cm": {
+        "minimum": -2.1529220197380275e-05,
+        "maximum": 9.881317324284408e-05,
+        "sum": 0.00030943592024762495
+      }
+    }
+  },
+  "raw_scientific_and_input_stream_files_per_arm": 42,
+  "project_comparison_count": 126,
+  "project_raw_hashes": {
+    "default/full/budget.csv": "03f333f431c6010d03df76f7f24d4194df6c542cf113d97e651f1be893bde68d",
+    "default/full/endpoint.csv": "cf284dd20f9215181fbdf88d9e17267b5004e220263465c1561f83a19cce91e8",
+    "default/full/restart.bin": "7ab0395f72658175f333de536728573925cfbeebb722084cf353d53aa20ee63e",
+    "default/full/state.csv": "d8f53d13c2f7a3b180f955e4e4543e68862e8af94ce01f736e2910de0143d260",
+    "default/full/input.swp": "28e5a6368b9deddee8b2be2f4fe0b2a9909acd3f2ec4ccc097be109442a98f3a",
+    "default/full/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "default/full/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default/split/budget.csv": "8ab3704a4b6d6e16b9a08f3750ebbe0e4d810f0eba1416a80f2a2c68c8e20023",
+    "default/split/endpoint.csv": "50831a334143cf4612c8baa7358d7b4395ef752fe8d59f36b1bb2e760263f09e",
+    "default/split/restart.bin": "b32a58bc5d974402eb87b0dcba23757725dadbadbbcb9cb36a0023148da9b21e",
+    "default/split/state.csv": "4cebdcb7b66250ce21f6384f472426b2171ccb8069ea26f936f2b11a25f4070d",
+    "default/split/input.swp": "28e5a6368b9deddee8b2be2f4fe0b2a9909acd3f2ec4ccc097be109442a98f3a",
+    "default/split/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "default/split/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "default/resumed/budget.csv": "3147b275e543f8516d6445e477f9a7f21ebb30214a73e5b78e3b0d8455bbbee1",
+    "default/resumed/endpoint.csv": "cf284dd20f9215181fbdf88d9e17267b5004e220263465c1561f83a19cce91e8",
+    "default/resumed/restart.bin": "7ab0395f72658175f333de536728573925cfbeebb722084cf353d53aa20ee63e",
+    "default/resumed/state.csv": "d8f53d13c2f7a3b180f955e4e4543e68862e8af94ce01f736e2910de0143d260",
+    "default/resumed/input.swp": "28e5a6368b9deddee8b2be2f4fe0b2a9909acd3f2ec4ccc097be109442a98f3a",
+    "default/resumed/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "default/resumed/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seasonal/full/budget.csv": "cc1e10fb1af9af41ea6aa4f5bb55cd6bf7a2d7af178d583455f4aeb9e523af74",
+    "seasonal/full/endpoint.csv": "9a4cc4d7ba0e8e4ee55a3380650cfefaba5a29ab39505b19c49ec2e8a66871cb",
+    "seasonal/full/restart.bin": "7f75266b1b3253496dc18d86050ce8ba4461b3c20326b69aad8be78eb1b01eda",
+    "seasonal/full/state.csv": "749d359b1b2991be06137e42e586e363bc7f3b77dbbf88a9ad6f11e029d95a7c",
+    "seasonal/full/input.swp": "70c95abee24f6dcc54304004c54276b4cdb59900f6cbbc215863534f8f86a7aa",
+    "seasonal/full/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "seasonal/full/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seasonal/split/budget.csv": "cf59327992aa53ee1f398ed683331500a49007a7589a3396346bc5828948fc30",
+    "seasonal/split/endpoint.csv": "262f15a14825dcedfa3001a66b0d60091e3b85f9d26f4e2bf8f0dd98f605dce0",
+    "seasonal/split/restart.bin": "b72945a188e109b6cd81af3878408d42d60783a5abbf563b2eb788c76f3553cb",
+    "seasonal/split/state.csv": "ebd370a2412060a89bb79017ac83a04ffd2aca7034c1d90bbc5290543ad1e19d",
+    "seasonal/split/input.swp": "70c95abee24f6dcc54304004c54276b4cdb59900f6cbbc215863534f8f86a7aa",
+    "seasonal/split/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "seasonal/split/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seasonal/resumed/budget.csv": "4089923bb8f7c1f13539978f4fca3db833b39059f7150e58c78aa08117852b40",
+    "seasonal/resumed/endpoint.csv": "9a4cc4d7ba0e8e4ee55a3380650cfefaba5a29ab39505b19c49ec2e8a66871cb",
+    "seasonal/resumed/restart.bin": "7f75266b1b3253496dc18d86050ce8ba4461b3c20326b69aad8be78eb1b01eda",
+    "seasonal/resumed/state.csv": "749d359b1b2991be06137e42e586e363bc7f3b77dbbf88a9ad6f11e029d95a7c",
+    "seasonal/resumed/input.swp": "70c95abee24f6dcc54304004c54276b4cdb59900f6cbbc215863534f8f86a7aa",
+    "seasonal/resumed/stdout": "64b3119d57eb427dbb0a1072a5b47a66ebf179f2fba7f3fbb563f8c1482c4fe4",
+    "seasonal/resumed/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "formal_admission": "HOLD; historical seals unchanged"
+}
