@@ -1,0 +1,83 @@
+--- a/scale_e1_time_grid.f90
++++ b/scale_e1_time_grid.f90
+@@ -44,9 +44,9 @@
+   type(canonical_numerical_config_t) :: limited
+   integer(int64), allocatable :: revisions(:)
+   real(real64) :: k
+-  logical :: ok
++  logical :: ok, complete_window
+   integer :: status,progress_steps,progress_retries
+-  integer :: i,j,window
++  integer :: i,j,window,level
+   real(real64), parameter :: material(6,3)=reshape([ &
+     0.02_real64,0.427494_real64,31.225016_real64,0.021659_real64,0.98087_real64,1.734737_real64, &
+     0.02_real64,0.44279_real64,19.077237_real64,0.014993_real64,0.139209_real64,1.50488_real64, &
+@@ -58,9 +58,13 @@
+   real(real64), parameter :: start_heads(4)=[-75.0_real64,-75.0_real64,-25.0_real64,-25.0_real64]
+   real(real64), parameter :: rises(4)=[0.0_real64,1.0_real64,0.0_real64,1.0_real64]
+   real(real64) :: initial_head, rise
++  real(real64), parameter :: budgets(4)=[0.01_real64,0.005_real64,0.0025_real64,0.00125_real64]
++  do level=1,size(budgets)
++  print '(a,i0,1x,es24.16)', 'SCALE_TIME_LEVEL ',level,budgets(level)
+   do window=1,4
+     initial_head=start_heads(window)
+     rise=rises(window)
++    complete_window=.true.
+     do i=1,3
+       j=i
+   call initialize_application_config(cfg,initial_head,k)
+@@ -90,7 +94,7 @@
+   cfg%numerical%transaction%temporal_mode=TX_TEMPORAL_MODEL_CERTIFICATE
+   cfg%numerical%transaction%temporal_tolerance=1.0_real64
+   cfg%numerical%model_temporal_indicator_budget_available=.true.
+-  cfg%numerical%model_temporal_indicator_budget=0.01_real64
++  cfg%numerical%model_temporal_indicator_budget=budgets(level)
+   cfg%numerical%transaction%max_retries=16
+   cfg%numerical%max_committed_substeps=512
+   allocate(cfg%tiles(1)%base_forcing%legacy_swbotb5_control)
+@@ -102,12 +106,17 @@
+   call require(status==FMR_APP_BOOT_OK,'ordinary production history bootstrap')
+   call app%run_standalone(T0,T1,application,status)
+   if (status/=FMR_APP_BOOT_OK) then
+-    print *, 'SCALE_APPLICATION_STATUS',i,status
++    print '(a,4(1x,i0))', 'SCALE_TIME_REFUSAL',level,window,i,status
+     if (allocated(application)) then
+-      if (size(application)>0) print *, 'SCALE_KERNEL_STATUS',application(1)%kernel_status
++      if (size(application)>0) print '(a,1x,i0)', 'SCALE_TIME_KERNEL_STATUS',application(1)%kernel_status
+     end if
++    call app%copy_committed_revisions(revisions,status)
++    call require(status==FMR_APP_BOOT_OK .and. all(revisions==0_int64),'refusal must preserve revision zero')
++    call app%close(status)
++    complete_window=.false.
++    cycle
+   end if
+-  call require(status==FMR_APP_BOOT_OK .and. application(1)%committed,'whole application interval commits')
++  call require(application(1)%committed,'whole application interval commits')
+   call require(abs(application(1)%mass%residual)<=HARD_MASS_GATE,'application hard mass unchanged')
+   call app%copy_committed_revisions(revisions,status)
+   call require(status==FMR_APP_BOOT_OK .and. all(revisions==1_int64),'one external commit, not per-substep commit')
+@@ -120,10 +129,11 @@
+   end associate
+   call app%close(status)
+   end do
+-  print '(a,i0,3(1x,es24.16))','SCALE_EFFECTIVE_COMPARISON ',window, &
++  if (complete_window) print '(a,i0,3(1x,es24.16))','SCALE_EFFECTIVE_COMPARISON ',window, &
+       -0.5_real64*sum(net_out(1:2)),-net_out(3),0.5_real64*sum(net_out(1:2))-net_out(3)
+   end do
+-  print '(a)', 'SCALE_EFFECTIVE_SYNTHETIC_PROBE=PASS'
++  end do
++  print '(a)', 'SCALE_TIME_REFINEMENT_DIAGNOSTICS=PASS'
+ 
+ contains
+   subroutine initialize_application_config(value, initial_head, conductivity0)
+--- a/run_scale_e1_time_grid.py
++++ b/run_scale_e1_time_grid.py
+@@ -2,7 +2,7 @@
+ """Local O0/O2 LOW05-A qualification with explicit legacy support fixture."""
+ import base64,gzip,hashlib,json,os,pathlib,re,shlex,subprocess,tempfile
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+-TESTS=['tests/fmig431/scale_e1_effective_geometry.f90']
++TESTS=['tests/fmig431/scale_e1_time_grid.f90']
+ frozen_authority=json.loads((ROOT/'tests/fmig431/low05a_frozen_authority_sha256.json').read_text())
+ for path,expected in frozen_authority['sha256'].items():
+  if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:raise RuntimeError('shared authority drift: '+path)

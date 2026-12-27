@@ -24,3 +24,5 @@ De effectieve kolom volgt de geïntegreerde opname dicht in deze twee vensters. 
 ## Reproductie
 
 Volg het eerdere trajectverslag tot de twee onderzoekskopieën in `tests/fmig431` zijn aangemaakt. Kopieer daarvan `scale_e1_trajectory.f90` naar `scale_e1_effective_geometry.f90` en `run_scale_e1_research.py` naar `run_scale_e1_effective_geometry.py`. Pas vanuit de tijdelijke repositoryhoofdmap de [proefpatch](SCALE_E1_EFFECTIVE.patch) toe met `patch -p1`. De patch bevat de bevroren fitwaarden en de gewijzigde afstanden in de tijdelijke FSI04-steunfixture. Draai `python tests/fmig431/run_scale_e1_effective_geometry.py` met dezelfde compiler- en omgevingsopties als de eerdere trajectproef. [Uitvoer en bronhashes](SCALE_E1_EFFECTIVE_RESULT.json)
+
+De [verfijningsproef](SCALE_E1_REFINEMENT_RESULT.md) reproduceerde deze opnames bij de oorspronkelijke instellingen. Strengere tijdscriteria en fijnere roosters leverden geen aanvullende vergelijking op waarin alle drie kolommen voltooiden.
