@@ -15,8 +15,8 @@ module mod_macropore_single_column_runtime
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, &
        macropore_standard_candidate_receipt_t, derive_macropore_standard_storage_view, &
        build_macropore_standard_candidate, apply_internal_covered_top_transfer
-  use mod_macropore_standard_rate_adapter, only: matrix_saturated_zone_view_t, &
-       prepare_standard_macropore_rate_request, prepare_standard_sorptivity_history_request
+  use mod_macropore_matrix_zone_view, only: matrix_saturated_zone_view_t
+  use mod_macropore_standard_rate_adapter, only: prepare_standard_macropore_rate_request, prepare_standard_sorptivity_history_request
   use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t, prepare_fmr_macropore_top_input
   use mod_macropore_covering_layer_input, only: covering_layer_input_request_t, evaluate_covering_layer_input

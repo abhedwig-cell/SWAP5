@@ -10,8 +10,8 @@ module mod_ppa_wu05a16_inner_macropore_provider
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, derive_macropore_standard_storage_view
   use mod_ppa_wu05a6_rate_bundle, only: macropore_rate_bundle_request_t, macropore_rate_bundle_result_t, &
        evaluate_macropore_rate_bundle
-  use mod_macropore_standard_rate_adapter, only: matrix_saturated_zone_view_t, &
-       prepare_standard_macropore_rate_request
+  use mod_macropore_matrix_zone_view, only: matrix_saturated_zone_view_t
+  use mod_macropore_standard_rate_adapter, only: prepare_standard_macropore_rate_request
   use mod_ppa_wu05a15_exchange_derivative, only: macropore_exchange_derivative_result_t, &
        evaluate_macropore_exchange_derivative
   use mod_macropore_covering_layer_input, only: covering_layer_input_request_t, evaluate_covering_layer_input, &
