@@ -11,7 +11,8 @@ program arch_mod01_macro_switch_supported
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_parameters_t, fmr_b110_physical_forcing_t, &
        fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state, fmr_serialized_physical_observation_t
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
@@ -59,7 +60,8 @@ program arch_mod01_macro_switch_supported
   real(real64),allocatable :: conductivity(:),entry_head(:),sorp_fac_parallel(:),ksat_horizontal(:),cdarcy(:,:)
   integer,allocatable :: potential_bottom(:)
   real(real64) :: heads(numnod),water(numnod),cond(numnod),cap(numnod),dkdh(numnod)
-  real(real64) :: macro_before, macro_after
+  real(real64) :: macro_before, macro_after, macro_residual
+  real(real64), allocatable :: accepted_macro(:,:)
   type(fmr_serialized_physical_observation_t)::off_observation
   type(fmr_b110_physical_parameters_t)::off_parameters
   type(fmr_b110_physical_state_t)::off_physical
@@ -153,8 +155,14 @@ program arch_mod01_macro_switch_supported
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call backend%initialize(top)
-  call backend%configure_macropore_policy(policy,ok)
+  block
+    type(macropore_single_column_runtime_t) :: executor
+    call backend%configure_macropore_policy(policy,ok,executor=executor)
+  end block
   call require(ok,'macropore policy configured independently')
+  ! A failed replacement must leave the backend-owned executor intact.
+  call backend%configure_macropore_policy(policy,ok)
+  call require(.not.ok,'missing replacement executor refused')
 
   ! First macro-off run: same worker, genuine base-state owner, same forcing.
   off_parameters=parameters;off_parameters%macropore_active=.false.
@@ -243,6 +251,8 @@ program arch_mod01_macro_switch_supported
   type is(fmr_b110_physical_state_t)
     call require(allocated(s%macropore),'postcommit macro state present')
     call require(s%macropore%ready(),'postcommit macro state ready')
+    accepted_macro=s%macropore%water_domain_cp
+    macro_residual=result%mass%residual
     macro_after=sum(s%macropore%water_domain_cp)
     call require(macro_after<macro_before,'postcommit macro storage responds to matrix exchange')
     call require(abs(sum(s%macropore%water_domain_cp)-macro_after)<=1.0e-14_real64,'macro storage finite identity')
@@ -275,6 +285,40 @@ program arch_mod01_macro_switch_supported
   call require(all([off_result_again%mass%total_in,off_result_again%mass%total_out]==off_fluxes),'off on off exact integrated fluxes')
   call require(off_result_again%mass%residual==off_mass,'off on off exact mass')
   call require(abs(off_mass)<=1.0e-10_real64,'off unchanged hard mass')
+  ! Reinitializing this worker must drop its previous macro configuration.
+  ! Use a new origin so that a stale checkpoint cannot explain the refusal.
+  call backend%initialize(top)
+  call fmr_new_b110_committed_state(committed,column_id,physical,0.0_real64,ok)
+  call require(ok,'fresh macro origin after reset')
+  call fmr_capture_checkpoint(committed,checkpoint,ok)
+  call require(ok,'fresh macro checkpoint after reset')
+  call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,dt,checkpoint, &
+       result,candidate,diagnostics)
+  call require(.not.result%completed.and..not.candidate%ready(),'no macro candidate after reset')
+  call require(diagnostics%admission_rejections==1.and.diagnostics%transaction_calls==0,'reset refuses before solve')
+  call require(committed%current_revision()==0_int64,'reset refusal leaves origin untouched')
+  ! Retry the identical checkpoint with only the executor/policy restored.
+  block
+    type(macropore_single_column_runtime_t) :: executor
+    call backend%configure_macropore_policy(policy,ok,executor=executor)
+  end block
+  call require(ok,'macro policy restored')
+  call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,dt,checkpoint, &
+       result,candidate,diagnostics)
+  call require(result%completed.and.candidate%ready(),'retry after reset')
+  call require(result%mass%complete.and.result%mass%residual==macro_residual,'retry exact water balance')
+  call candidate%snapshot(snapshot,available)
+  call require(available,'retry snapshot')
+  select type(t=>snapshot)
+  type is(fmr_b110_physical_state_t)
+    call require(allocated(t%macropore),'retry macro owner')
+    call require(all(shape(t%macropore%water_domain_cp)==shape(accepted_macro)),'retry domain shape')
+    call require(all(t%macropore%water_domain_cp==accepted_macro),'retry exact domain storage')
+  class default
+    error stop 'unexpected retry snapshot type'
+  end select
+  call require(committed%current_revision()==0_int64,'retry is uncommitted')
+  print '(a)','ARCH_MOD01_EXECUTOR_REPLACEMENT_RESET_AND_RETRY=PASS'
   ambient_after=private_snapshot()
   call require(size(ambient_before)==size(ambient_after),'complete fixture ambient extent')
   call require(all(ambient_before==ambient_after),'all77 ambient legacy fields preserved across off on off')

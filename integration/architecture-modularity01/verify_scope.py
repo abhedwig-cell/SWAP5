@@ -371,8 +371,42 @@ def check_executor28():
     return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
 
-check = check_executor28
-validate = validate_executor28
+# Only the two ARCH switch drivers and their mutation controls change.
+# Keep the original executor check callable against its exact historical tree.
+SWITCH29 = {
+    PREFIX + 'macro_switch_probe.f90': '100644 blob 56cbf91b5cfe4024a915701cc1e188475a3f9864',
+    PREFIX + 'macro_switch_supported.f90': '100644 blob 15bf25061267c446695c9495a5177802eebeca75',
+    PREFIX + 'test_scope.py': '100644 blob 9d2a9d291b405cfcd267c0391fe7804e52bee07a',
+}
+
+
+def validate_switch29(now, read):
+    parent_ref = 'f01a8e110ba9810e1ca4f972ec889ba3a445c54b'
+    parent = tree(parent_ref)
+    expected = dict(parent)
+    expected.update(SWITCH29)
+    assert set(now) == set(parent), 'Unreviewed switch inventory'
+    for path in expected:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == expected[path], ('Unexpected switch source', path)
+    for path in (*SWITCH29, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Switch bytes differ from tree', path)
+    prior = validate_executor28(parent, lambda path:
+        read(path) if now[path] == parent[path] else git('show', parent_ref + ':' + path))
+    return dict(status='SWITCH29_SOURCE_BOUND', executor28=prior, switch_inputs=SWITCH29,
+                compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
+                canonical_admission_granted_by_this_source_guard=False)
+
+
+def check():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    result = validate_switch29(tree(head), lambda p: git('show', head + ':' + p))
+    return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+
+validate = validate_switch29
 
 
 def publication_dependencies_preserved():
