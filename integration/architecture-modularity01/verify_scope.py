@@ -527,6 +527,7 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fpe/run_fpe_multi04_p1_backend_ownership.sh': '100755 blob 6da9ddc04d5d3cf55ed5d8da3b76f7c22bd5a422',
     'tests/fpe/run_fpe_setup04_production_admission.sh': '100644 blob 0607dac4925b53457c0ccbe78705eebc5afbdcb5',
     'tests/fpe/run_fpe_multi04_p1c_application_context_scaling.sh': '100644 blob 432dbd81004ee6c082cabb74b5aaf8874b62883e',
     'tests/fpe/run_fpe_multi04_p2_hybrid_production_scheduling.sh': '100644 blob 3fd51c1cbcb20bfb511e76fa17a0f45c552aedeb',

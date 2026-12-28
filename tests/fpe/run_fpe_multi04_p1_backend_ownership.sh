@@ -17,6 +17,16 @@ import sys
 p=Path(sys.argv[1]); s=p.read_text()
 s=s.replace('ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"','ROOT="$(pwd)"',1)
 
+# The MULTI02 driver copies only the raw PROFILE04 array. Restore its
+# dependency expansion in this ownership probe before compilation.
+compile_start="objects=()\nfor src in \"${MODULE_SRC[@]}\"; do"
+if s.count(compile_start)!=1: raise SystemExit("worker compile seam missing")
+expand="""(( ${#MODULE_SRC[@]} )) || { echo "empty PROFILE04 source list" >&2; exit 1; }
+python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$BUILD/ordered-sources.txt"
+mapfile -t MODULE_SRC < "$BUILD/ordered-sources.txt"
+"""
+s=s.replace(compile_start,expand+compile_start,1)
+
 # Bind every participant to the serial authority backend. Worker trials below
 # deliberately override that binding so discard/commit must follow the live
 # candidate backend rather than the slot's default backend.
