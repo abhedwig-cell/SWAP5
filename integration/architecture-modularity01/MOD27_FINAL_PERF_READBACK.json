@@ -1,0 +1,98 @@
+{
+  "work_unit": "SWAP5-MODULAR-CLOSURE26 / MOD27 independent build admission",
+  "prior_readback": "69966ba3d59dbac43d3c2ce884eb294a2bc435ad",
+  "baseline": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "pr": 2138,
+  "head": "e55615527147237fa39f12148e0f1769272cc913",
+  "tree": "b733775ed964487528059a33f31df1a5d3297c07",
+  "root_blob": "1b6bde45f00926122a0ee37f3c011b53bce47103",
+  "perf_bridge_blob": "a762f8467f12982ceccb36c89047363aaac0b9de",
+  "receipt": {
+    "path": "tests/performance/PERF01_MOD27_EVIDENCE.tar.xz",
+    "blob": "9fb16e4bced864843fde8aa1415448fbf4242fea",
+    "sha256": "047d8fa3cf00e42d38ce56f7ad4bd22c9e6a585de8dedfae925f0c0e113baa1b",
+    "remote_readback": true
+  },
+  "hupsel": {
+    "actor": "a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a",
+    "run": 52271529308,
+    "status": "PASS",
+    "gnu": "13.3.0",
+    "full_days": 120,
+    "independent_cold_chain": [
+      5,
+      30,
+      120
+    ],
+    "exact_cross_opt_six_outputs": true,
+    "original_historical_exact_endpoint": true,
+    "water_residual_cm": 2.3092638912203256e-14,
+    "solute_residual_mg_cm2": 9.56408563457245e-12,
+    "artifacts": [
+      {
+        "id": 18039148484,
+        "opt": "O0",
+        "sha256": "86c1dd547e2ecfca638c61397c6e855d7f9967e2b096313d3b0dadfc837d210c"
+      },
+      {
+        "id": 18040014412,
+        "opt": "O2",
+        "sha256": "93f1de22c459138062dae20a004c494f94264426f34e22a0b0d1ca3b59412cf0"
+      }
+    ]
+  },
+  "current_compiler": {
+    "gnu": "15.2.0",
+    "run": 51560279364,
+    "actor": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+    "same_opt_composite_exact": true,
+    "cross_opt_exact": false,
+    "forcing_drift_O2": {
+      "soil_evaporation_cm_day": {
+        "different": 21,
+        "total": 121,
+        "max_abs": 5.551115123125783e-17
+      },
+      "evaporation_cm_day": {
+        "different": 21,
+        "total": 121,
+        "max_abs": 1.1102230246251565e-16
+      }
+    },
+    "causality_claimed": false,
+    "artifacts": [
+      {
+        "id": 17758477678,
+        "opt": "O0",
+        "sha256": "d70309c2f8f87b4ffc5e4a2a272cedb27c5ff3d0f10ed0140c4cb873d11e7176"
+      },
+      {
+        "id": 17757878279,
+        "opt": "O2",
+        "sha256": "73a7eca4c94091632f52b616b5d917a897012e505852a033bb52c09f219fa4b2"
+      }
+    ]
+  },
+  "mc_owner": {
+    "run": 52271923068,
+    "status": "PASS",
+    "artifact": 18039749649,
+    "sha256": "29215ede2dc48643dcd9ac6bf3aafb29c1f983ccdb5a6abb8a189287fe1c524b",
+    "legacy_controls": 10,
+    "workflow_refusals": 6,
+    "frozen_RC1_entries": 123
+  },
+  "local_raw_replay": {
+    "historical_capsule_sha256": "9fd5e2840d819b2905bd890ac3fe71acb38e8ddb9d2e7f5a949c19de1b7686cf",
+    "original_endpoint_and_forcing_except_reader_field": "exact for historical GNU13 O0/O2",
+    "unreviewed_forcing_mutation_refused": [
+      "O0",
+      "O2"
+    ],
+    "full_owner_replay": "pending actual PR CI"
+  },
+  "canonical_admitted": false,
+  "macro_architecture_pr2136_untouched": true,
+  "dot_pr2140_untouched": true,
+  "remaining": "Exact composed PR CI; do not infer acceptance from isolated witnesses. Then reconcile broader architecture independently of scientific macro qualification."
+}
