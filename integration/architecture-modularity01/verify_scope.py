@@ -527,8 +527,10 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'src/runtime/mod_fmr_serialized_reference_backend.f90': '100644 blob 849c66bb0f58b86675fc538c4c3f5dd6949a1d40',
+    'integration/architecture-modularity01/MOD28_INT12C_TRACE.tar.xz': '100644 blob 6edc000db111eb50739e2c715efef7aeb0302e8f',
     '.github/workflows/f-kt22-current-canonical-qualification.yml': '100644 blob fa89e51e5d9625c2d698d0df3b11608d37cf29bb',
-    'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 111d913357db4aef7bcb8dca189eb8b30f9dca26',
+    'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 59501de3491108faa1dad51d2a7488c047acd493',
     'tests/fapp/run_ppa_low02_time_application_admission.sh': '100644 blob 62263cf51642db4d6f2ab6715878ad4d3e616a11',
     'tests/publication/validate_pub_gc_e7_component_domain.py': '100644 blob 1cc700347b6e5ab58f65c29476451f729a64840b',
     '.github/workflows/pub-gc-e7-component-domain.yml': '100644 blob 4532dca6a6c9eb1ec6f4a5fb31985b2850849609',
