@@ -75,5 +75,14 @@ jobs:
           sudo apt-get install -y gfortran
       - name: Fetch canonical authority branch
         run: git fetch origin integration/f-ci-canonical:refs/remotes/origin/integration/f-ci-canonical
+      - name: Replay original WU03, M1-C3, F-SI35 and F-KT21 preservation at admission
+        run: |
+          set -euo pipefail
+          original=97c4471155001e12133109be5eb6bd95f799eb00
+          historic="$RUNNER_TEMP/wu03-original"
+          git worktree add --no-checkout --detach "$historic" "$original"
+          git -C "$historic" sparse-checkout set --no-cone '/src/' '/tests/' '/integration/f-ci/F-CI98_STATUS.json' '/integration/m1/M1_C3_FINAL_WHOLE_HUPSEL_TYPED_ADAPTER_QUALIFICATION.json' '/integration/m1/M1_FINAL_CLOSEOUT_20260918.json'
+          git -C "$historic" checkout --quiet --detach "$original"
+          (cd "$historic" && bash tests/fapp/run_ppa_wu03_preservation.sh)
       - name: PPA-WU03 PPA/F-APP/M1 preservation
         run: bash tests/fapp/run_ppa_wu03_preservation.sh

@@ -37,10 +37,17 @@ new=f"""  integer, parameter :: NPART={n}
 """
 if old not in s: raise SystemExit("constant seam missing")
 s=s.replace(old,new,1)
-s=s.replace("    type(groundwater_topology_cell_t) :: cells(2)\n",
-            "    type(groundwater_topology_cell_t) :: cells(NPART)\n",1)
-s=s.replace("    type(groundwater_cell_area_input_t) :: areas(2)\n",
-            "    type(groundwater_cell_area_input_t) :: areas(NPART)\n",1)
+# With OpenMP the four automatic arrays require about 16 MB at 40,000
+# columns. Allocate the fixture on the heap before either measurement.
+for typename, name, bound in (
+    ("groundwater_topology_tile_t", "tiles", "NPART"),
+    ("groundwater_topology_cell_t", "cells", "2"),
+    ("groundwater_tile_predictor_input_t", "predictors", "NPART"),
+    ("groundwater_cell_area_input_t", "areas", "2"),
+):
+    decl=f"    type({typename}) :: {name}({bound})"
+    if s.count(decl)!=1: raise SystemExit(f"unexpected fixture declaration: {name}")
+    s=s.replace(decl,f"    type({typename}), allocatable :: {name}(:)",1)
 
 old="""    do i=1,NPART
       call set_tile(tiles(i),TILE_ID(i),LEDGER_ID(i),CELL_ID(i),FRACTION(i))
@@ -91,7 +98,9 @@ old="""    call initialize_config(config)
     call app%initialize(config,status)
     if(status/=FMR_APP_BOOT_OK .or. .not.app%ready())return
 """
-new="""    call system_clock(tick0,tick_rate)
+new="""    allocate(tiles(NPART),cells(NPART),predictors(NPART),areas(NPART),stat=status)
+    if(status/=0)return
+    call system_clock(tick0,tick_rate)
     call initialize_config(config)
     call system_clock(tick1)
     call app%initialize(config,status)
@@ -235,6 +244,10 @@ for raw in m.group(1).splitlines():
         print(p)
 PY
 )
+  # The extracted TEMPORAL08 array omits its dependency expansion.
+  (( ${#MODULE_SRC[@]} )) || fail "empty TEMPORAL08 source list"
+  python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$out/ordered-sources.txt"
+  mapfile -t MODULE_SRC < "$out/ordered-sources.txt"
   COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fPIC -fopenmp)
   objects=()
   for source in "${MODULE_SRC[@]}"; do

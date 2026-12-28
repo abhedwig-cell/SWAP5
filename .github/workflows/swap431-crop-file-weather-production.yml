@@ -29,5 +29,13 @@ jobs:
             !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - run: gfortran --version
-      - run: bash tests/fci/run_crop_file_weather_production_successor.sh --verify-only
+      - name: Verify the original crop weather evidence on the INT12-C owner
+        run: |
+          set -euo pipefail
+          owner=f2e825d99006e5ab160f130f207903518e1efd4a
+          historic="$RUNNER_TEMP/weather-owner"
+          git worktree add --detach "$historic" "$owner"
+          (cd "$historic" && bash tests/fci/run_crop_file_weather_production_successor.sh --verify-only)
+      - name: Check the current modular source and retained INT12-C outputs before native execution
+        run: python3 -B integration/architecture-modularity01/verify_int12c_modular.py
       - run: bash tests/fmig431/run_crop_file_weather_production.sh
