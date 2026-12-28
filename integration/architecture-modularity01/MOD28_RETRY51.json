@@ -1,0 +1,677 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "parent": "a707fbd5df88c50444497dc142818ecd90d64e68",
+  "repair_actor": "43cb9f6fc649eb6a8f6d19b5dd4a304f0b39311e",
+  "repair_tree": "77f4759be8b7da62b181f6d35bbdcd2bc6e9df99",
+  "hosted_pass": false,
+  "canonical_admission": false,
+  "science_admission": false,
+  "worker_cases": {
+    "optimizations": [
+      0,
+      2
+    ],
+    "workers": [
+      1,
+      2,
+      4
+    ],
+    "separate_libraries": 18,
+    "old_retry_failures": [
+      "canonical-w1-o0",
+      "candidate-w1-o0",
+      "canonical-w1-o2",
+      "candidate-w1-o2"
+    ],
+    "repair_immediate_retries": 12,
+    "abort_and_commit_runs": 36,
+    "conflicting_trial_refusals": 18,
+    "history": {
+      "abort": {
+        "captured": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial2": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard2": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial3": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard3": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial4": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard4": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prepared": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after_abort": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "commit": {
+        "captured": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard0": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial2": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard2": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial3": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard3": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial4": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "discard4": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trial5": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prepared": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after_swaps": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "after_ledgers": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "recapture_refused": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "asymmetric_inputs_and_outputs": [
+      {
+        "heads": [
+          -0.7149999716161412,
+          -0.7149999716161412
+        ],
+        "flux": [
+          -1.1179173912120598e-13,
+          -1.1179173912120598e-13
+        ],
+        "tangent": [
+          -3.938583355950604e-06,
+          -3.938583355950604e-06
+        ],
+        "raw": "ae3fe39971773fbdae3fe39971773fbd38e8988c0585d0be38e8988c0585d0be"
+      },
+      {
+        "heads": [
+          -0.7142999716161411,
+          -0.7152999716161411
+        ],
+        "flux": [
+          -2.7919524567684103e-09,
+          1.1946243248839262e-09
+        ],
+        "tangent": [
+          -3.988438728887821e-06,
+          -3.982421130066971e-06
+        ],
+        "raw": "68f1678191fb27be8672856a0386143e44d694b08dbad0bea69bb59517b4d0be"
+      },
+      {
+        "heads": [
+          -0.7152999716161411,
+          -0.7142999716161411
+        ],
+        "flux": [
+          1.1946243248839262e-09,
+          -2.7919524567684103e-09
+        ],
+        "tangent": [
+          -3.982421130066971e-06,
+          -3.988438728887821e-06
+        ],
+        "raw": "8672856a0386143e68f1678191fb27bea69bb59517b4d0be44d694b08dbad0be"
+      }
+    ],
+    "plus_minus_infinity": 72,
+    "more_repair_retries": 24
+  },
+  "owner_selection": "BLOCKED_OWNER_SELECTION",
+  "local_abi_and_independent_controls": true,
+  "scale_jobs": {
+    "gwplan01": 0.0113299286234,
+    "gwtopo01": 0.00318534325329
+  },
+  "independent": [
+    [
+      "macropore_policy",
+      0
+    ],
+    [
+      "macropore_policy",
+      2
+    ],
+    [
+      "macropore_core_profile",
+      0
+    ],
+    [
+      "macropore_core_profile",
+      2
+    ]
+  ],
+  "feedback": [
+    [
+      "assimilation",
+      0
+    ],
+    [
+      "assimilation",
+      2
+    ],
+    [
+      "boesten",
+      0
+    ],
+    [
+      "boesten",
+      2
+    ],
+    [
+      "drainage",
+      0
+    ],
+    [
+      "drainage",
+      2
+    ],
+    [
+      "low_air_policy",
+      0
+    ],
+    [
+      "low_air_policy",
+      2
+    ],
+    [
+      "root_contract",
+      0
+    ],
+    [
+      "root_contract",
+      2
+    ],
+    [
+      "root_oxygen",
+      0
+    ],
+    [
+      "root_oxygen",
+      2
+    ]
+  ],
+  "native": {
+    "O0": {
+      "shared": 189,
+      "drivers": 9,
+      "linked": 6,
+      "cold": 7,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "crop_schemas": 8,
+      "pool": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      }
+    },
+    "O2": {
+      "shared": 189,
+      "drivers": 9,
+      "linked": 6,
+      "cold": 7,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "crop_schemas": 8,
+      "pool": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      }
+    }
+  },
+  "final_head": "148444d1ed5548505b1dec5986e5b1cfb8207f83",
+  "tree": "f6b40a038d9795540b88259b61e5eae079bcc5a3",
+  "test_merge": "6c2ce2a8d074043f083571dbe3e04ae4dfa6843a",
+  "live_controls": 42,
+  "historical_controls": 7,
+  "merge_sparse_checks": 27,
+  "canonical_delta": 98,
+  "parent_delta": 8,
+  "owner_admission": false,
+  "application": {
+    "receipt": {
+      "status": "MODULAR_INT12C_RECORDED_OUTPUTS_VERIFIED",
+      "retry_actor": "43cb9f6fc649eb6a8f6d19b5dd4a304f0b39311e",
+      "retry_archive_sha256": "07208fd34b954fed9aaa46c51fc9d112eae5ffef69452db9a5c0df8e27c61646",
+      "negative_controls": 14,
+      "head": "148444d1ed5548505b1dec5986e5b1cfb8207f83",
+      "tested_actor": "1f384abf336a2a344b95475b1e1c889df8ee2b24",
+      "old_owner": "f2e825d99006e5ab160f130f207903518e1efd4a",
+      "current_native_execution_in_this_check": false,
+      "archive_sha256": "46d5b24784888d6f6d2102e76a419fcc789f94e16771c2b4a1e0903c7c20d4ac",
+      "full_scientific_equivalence": false
+    },
+    "optimizations": [
+      0,
+      2
+    ],
+    "raw_matches": 16,
+    "identified_sources": 290,
+    "only_changed_input": "src/runtime/mod_fmr_groundwater_application_context.f90",
+    "new_native_replay": "remote/endpoint.log",
+    "historical_qualification": "remote/bridge10/RESULT.json",
+    "scope": "Same production, test and build inputs from the measured actor through final head. The evidence check itself does not execute Fortran."
+  },
+  "local_layout": "Minimal historical worktree initially missing authority inputs. Restored original tracked historical files and root .gitattributes for CRLF archive filters on the candidate. Unmodified PERF01 and self-test then passed. Sparse source-only check uses git objects.",
+  "initial_refusal": "The repaired context first caused a valid refusal by the previous INT12-C verifier. The original evidence is still checked against its own source. A separate raw replay and five additional refusal controls bind the amended context.",
+  "timing": {
+    "measurements": {
+      "p1c": {
+        "N": "1000",
+        "W1_SECONDS": "0.135631612000",
+        "W2_SECONDS": "0.068331492999",
+        "W4_SECONDS": "0.093692359002",
+        "SPEEDUP2": "1.984906",
+        "SPEEDUP4": "1.447627",
+        "QSUM": "2.63219253438378203e-05",
+        "TSUM": "-1.46925912412419393e-02",
+        "passed": false
+      },
+      "fixed/p1c": {
+        "N": "1000",
+        "W1_SECONDS": "0.132447028998",
+        "W2_SECONDS": "0.071001831999",
+        "W4_SECONDS": "0.035299506002",
+        "SPEEDUP2": "1.865403",
+        "SPEEDUP4": "3.752093",
+        "QSUM": "2.63219253438378203e-05",
+        "TSUM": "-1.46925912412419393e-02",
+        "passed": true
+      },
+      "isolated/p1c": {
+        "N": "1000",
+        "W1_SECONDS": "0.114493573001",
+        "W2_SECONDS": "0.070058869002",
+        "W4_SECONDS": "0.049225723000",
+        "SPEEDUP2": "1.634248",
+        "SPEEDUP4": "2.325889",
+        "QSUM": "2.63219253438378203e-05",
+        "TSUM": "-1.46925912412419393e-02",
+        "passed": true
+      },
+      "isolated/rescore": {
+        "N": "1000",
+        "W1_SECONDS": "0.165539408998",
+        "W2_SECONDS": "0.081347365001",
+        "W4_SECONDS": "0.041739790002",
+        "SPEEDUP2": "2.034970",
+        "SPEEDUP4": "3.965986",
+        "QSUM": "2.63219253438378203e-05",
+        "TSUM": "-1.46925912412419393e-02",
+        "passed": true
+      },
+      "fixed/rescore": {
+        "N": "1000",
+        "W1_SECONDS": "0.163113985000",
+        "W2_SECONDS": "0.073539863999",
+        "W4_SECONDS": "0.046991394000",
+        "SPEEDUP2": "2.218035",
+        "SPEEDUP4": "3.471146",
+        "QSUM": "2.63219253438378203e-05",
+        "TSUM": "-1.46925912412419393e-02",
+        "passed": true
+      }
+    },
+    "limits": [
+      1.5,
+      2.2
+    ],
+    "median_reps": 5,
+    "scope": "First two runs overlap other compiles. The isolated parent used the unchanged script. Both rescores used the retained libraries back to back with the original probe and gates. No assertion of causal performance gain."
+  },
+  "conditional": {
+    "local_only": true,
+    "parents": [
+      "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      "0def5658384568c726461437953e056cdc7bc1c9",
+      "e1c278f2f3bf33a30b2be4e9861be52228883227"
+    ],
+    "local_trees": {
+      "2e0875368a42eb6e1aed9414e9b6f097162e790c": "7e840751fd5b4008fbe2dd222261cec1496e64b9",
+      "c7ff6ffb4d3298f487f97baa172f849bbb53b7b8": "45c73a11a0b016dce4026f0c45f5d8b9366d9bec",
+      "c37e5af9c2ce2b6411d9cb2bee7e90d42dd97ad8": "7b8a28ac472c3c3b3683feaf257684bfebe44fc0"
+    },
+    "recorded_checks": {
+      "status": "MODULAR_INT12C_RECORDED_OUTPUTS_VERIFIED",
+      "retry_actor": "43cb9f6fc649eb6a8f6d19b5dd4a304f0b39311e",
+      "retry_archive_sha256": "07208fd34b954fed9aaa46c51fc9d112eae5ffef69452db9a5c0df8e27c61646",
+      "negative_controls": 15,
+      "head": "c7ff6ffb4d3298f487f97baa172f849bbb53b7b8",
+      "tested_actor": "1f384abf336a2a344b95475b1e1c889df8ee2b24",
+      "old_owner": "f2e825d99006e5ab160f130f207903518e1efd4a",
+      "historical_headcalc": "1f384abf336a2a344b95475b1e1c889df8ee2b24",
+      "current_headcalc": "100644 blob 38df54a6f5025c81ab153260cef2f59f654223df",
+      "current_native_execution_in_this_check": false,
+      "archive_sha256": "46d5b24784888d6f6d2102e76a419fcc789f94e16771c2b4a1e0903c7c20d4ac",
+      "full_scientific_equivalence": false
+    },
+    "source_checks": 44,
+    "negative_controls": 15,
+    "wet": {
+      "COVERED_CM": "0.80212600432703039E-4",
+      "NODE2_RATE": "-0.80212600432703035E-1",
+      "MACRO_GAIN": "0.80212600432699732E-4",
+      "INTERNAL_RES": "0.0000000000000000",
+      "MACRO_RES": "0.0000000000000000"
+    },
+    "absolute_gap_cm": "3.307E-18",
+    "tolerance_cm": "1e-12",
+    "dry_transfer_cm": 0,
+    "applies_to": "Four-cell synthetic transaction with #2148 and #2150. Neither historical field admission nor a sequential 481-day experiment.",
+    "recovery": "In a disposable clone with the original four PR heads, run bash remote/reconstruct/verify.sh to reconstruct the exact experimental commits without moving refs. Use actual parent IDs when integrating and rerun.",
+    "actual_replay": "remote/rebound/replay.log",
+    "raw_output_matches": 16,
+    "changed_input_from_pr2151": [
+      [
+        {
+          "path": "src/legacy/b1_10_port/headcalc.f90",
+          "git_blob": "9e2f76125ed4c097e35bad6a156beeefb9f4a2f5",
+          "sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17"
+        },
+        {
+          "path": "src/legacy/b1_10_port/headcalc.f90",
+          "git_blob": "38df54a6f5025c81ab153260cef2f59f654223df",
+          "sha256": "aa908a4780795871db12acd878d6957454f9d6eafe9989ad97cc4b8410a5f85d"
+        }
+      ]
+    ],
+    "rain": {
+      "results": {
+        "O0": {
+          "source": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "day2": [
+            [
+              "2000",
+              "1.2340999999999911",
+              "0.93409357647602320",
+              "0.94910190817643070E-13",
+              "2267",
+              "158374",
+              "37157"
+            ],
+            [
+              "8000",
+              "1.2340999999999935",
+              "0.93409643132335718",
+              "0.27444713168733870E-12",
+              "9068",
+              "102037",
+              "47628"
+            ]
+          ],
+          "max_event_difference_cm": 0.003736152093594569,
+          "source_checks": 30,
+          "native_drivers": 9,
+          "linked": 7,
+          "cold_cases": 7
+        },
+        "O2": {
+          "source": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+          "day2": [
+            [
+              "2000",
+              "1.2340999999999911",
+              "0.93409357647602320",
+              "0.94910190817643070E-13",
+              "2267",
+              "158374",
+              "37157"
+            ],
+            [
+              "8000",
+              "1.2340999999999935",
+              "0.93409643132335718",
+              "0.27444713168733870E-12",
+              "9068",
+              "102037",
+              "47628"
+            ]
+          ],
+          "max_event_difference_cm": 0.003736152093594569,
+          "source_checks": 30,
+          "native_drivers": 9,
+          "linked": 7,
+          "cold_cases": 7
+        }
+      },
+      "source_events": 24,
+      "total_input_cm": 1.2341,
+      "hours": 48,
+      "limits": "Rain forced into the synthetic matrix only. Grid differences are not errors against a field reference. No sequential historical case or full coupled solution is claimed."
+    }
+  },
+  "E7": {
+    "head": "e3bbbd5c959c327b1ee712c22b7ca6b2efa0b7c6",
+    "tree": "b9dc9860b983434fc362d86a3559ecbf068169c9",
+    "merge": "825f9d4602b7d830b92826088a51b6129818d9bb",
+    "hosted_failure": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52299943324/job/161744075403",
+    "hosted_failed_version": "d9f68d7500bc5e1e213690f1c687f65458e35332",
+    "outcome": "REALISTIC_COMPONENT_DOMAIN_LIMIT",
+    "reproductions": 5,
+    "source_checks": 42,
+    "refusals": 16,
+    "fixtures": "Current E7 gate across six input versions. Two partial source layouts initially omitted dependency helper or FSI stub for separate architecture checks. All 42 passed in the full test layout.",
+    "fortran": "Previous #2151 replay with unchanged application sources and WU01 test. No new coupled experiment."
+  },
+  "bundle": {
+    "sha256": "e4a1f293f988282069b62d438c5cca45cc3c74094a2b547a4858fc38a930c97d",
+    "file": "MOD28_RETRY51.tar.xz",
+    "members": 549,
+    "size": 240148
+  }
+}
