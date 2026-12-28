@@ -12,6 +12,16 @@ class Scope(unittest.TestCase):
     def read(self, path):
         return s.git('show', self.head + ':' + path)
 
+    def test_switch_drivers_require_reviewed_bytes(self):
+        for name in ('macro_switch_supported.f90', 'macro_switch_probe.f90'):
+            path = s.PREFIX + name
+            changed = self.read(path).replace(b',executor=executor', b'')
+            self.assertNotEqual(changed, self.read(path))
+            with self.subTest(path=path, view='tree'), self.assertRaises(AssertionError):
+                s.validate({**self.now, path: s.entry(changed)}, self.read)
+            with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
+                s.validate(self.now, lambda p: changed if p == path else self.read(p))
+
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 

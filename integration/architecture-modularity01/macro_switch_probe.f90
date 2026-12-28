@@ -11,7 +11,8 @@ program arch_mod01_macro_switch
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_parameters_t, fmr_b110_physical_forcing_t, &
        fmr_b110_physical_state_t, fmr_serialized_reference_backend_t, fmr_new_b110_committed_state
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
@@ -131,7 +132,10 @@ program arch_mod01_macro_switch
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call backend%initialize(top)
-  call backend%configure_macropore_policy(policy,ok)
+  block
+    type(macropore_single_column_runtime_t) :: executor
+    call backend%configure_macropore_policy(policy,ok,executor=executor)
+  end block
   call require(ok,'macropore policy configured independently')
 
   ! First macro-off run: same worker, genuine base-state owner, same forcing.
