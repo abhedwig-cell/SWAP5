@@ -1,0 +1,35 @@
+{
+  "base": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+  "head": "ab5aeabd091db9374212de73bd87f09aef6a8065",
+  "tree": "8c30a787e98df940ce2668df837f0b2ca87d45d5",
+  "test_merge": "9bb5abb2bd451718dc645e84932941affc7c9ac1",
+  "pr": 2154,
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "failed_head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "failed_run": 52316385876,
+  "failed_job": 161799615788,
+  "first_failure": "line 66, bootstrap blob pinned to September snapshot",
+  "authority": "520922add5b2e35aac2e54bb52585b23e83de44a",
+  "original_validator_unchanged": true,
+  "reviewed_delta": [
+    "docs/publication/PUBLICATION_PROGRAMME.md",
+    "docs/publication/PUB_GC_COUPLE_MANUSCRIPT_DRAFT.md",
+    "integration/audits/PPA_WU04_STATUS.json",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/solver/mod_reference_richards_temporal_indicator.f90"
+  ],
+  "original_inputs": 47,
+  "current_checkout": 322,
+  "local_historical_gate": true,
+  "local_current_gate": "REALISTIC_COMPONENT_DOMAIN_LIMIT",
+  "controls": {
+    "changed": 47,
+    "missing": 47,
+    "semantic": 7,
+    "modular": 42,
+    "INT12C": 21
+  },
+  "scope": "Rechecked two distinct scopes. The publication manifest belongs to the original snapshot. The application still excludes the E7 mode-5 combination. No new model execution, manuscript certification, hosted pass or canonical admission.",
+  "archive_sha256": "167ddd12f726fd129a6feee013ada61bebfe9d429fb6394c542382d4cb4079c1"
+}
