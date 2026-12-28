@@ -1,0 +1,49 @@
+{
+  "head": "bdcac98a9896ce035c9d8faca84f62c8eb67c7c3",
+  "tree": "c9b7c51f5716c67f413acb414972c57ac3c52895",
+  "tested_local_commit": "b3f161edc02508d39799b3ab5ffa08368a02515c",
+  "parent": "f4d00a46fecae1e52cd7af0ceadf8bc5cb226596",
+  "production_delta": [],
+  "workflows": [
+    ".github/workflows/dataqual15-nonlinear-thermal.yml",
+    ".github/workflows/fci72-eb-i23-moving-preservation.yml",
+    ".github/workflows/fci74-eb-i24-moving-preservation.yml",
+    ".github/workflows/fci79-eb-i25-moving-preservation.yml",
+    "integration/architecture-modularity01/verify_energy_owners.sh",
+    "integration/architecture-modularity01/verify_scope.py"
+  ],
+  "previous_failure": "Retained heat-stock source identity first fails at mod_soil_water_solver_contract.f90. A local checkout initially omitted the archived input capsule. Restoring it enabled the original numerical test.",
+  "historical_owners": [
+    "c9ed8c8ca7ec9347c2b4319836036b061243c184",
+    "db3d102e2afc5be3fb4fab35c5f97cb6048f78ca"
+  ],
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "current_stock_rejections_per_build": {
+    "roundoff": 0,
+    "fault": 864,
+    "invalid_storage": 864,
+    "missing_boundary": 864
+  },
+  "EB_runtime": "CURRENT_EB_I23_I24_I25_RUNTIME_O0_O2_PASS",
+  "providers": 184,
+  "thermal": "ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS",
+  "observations": {
+    "O0": {
+      "nodes": 12,
+      "max_nodal_error_j_cm2": 6.240320376071086e-13,
+      "receipt_sha256": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110"
+    },
+    "O2": {
+      "nodes": 12,
+      "max_nodal_error_j_cm2": 6.240320376071086e-13,
+      "receipt_sha256": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110"
+    }
+  },
+  "architecture_tests": [
+    27,
+    5,
+    10
+  ],
+  "limits": "Local runs only. The standalone EB-I23/I24/I25 runner ran on the parent. Its input blobs and outputs match the three current tests in the thermal runner. The fourth thermal test and two accepted configurations do not establish full energy closure. Native contact preparation only on the current tree. No hosted or scientific admission.",
+  "archive_sha256": "ed7a3c05118ea55d2e29a3b05e4e8519bbe106c05184b2a1ed451fb6170d0465"
+}
