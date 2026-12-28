@@ -15,6 +15,12 @@ This record distinguishes model execution from agreement with the historical mod
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
 
+## Optional combination with rain draft #2146
+
+The two siblings of #2145 merge cleanly in Git. The resulting source guard refuses the thermal workflow because its rain baseline predates #2147. The [conditional one-line correction](MOD28_DRAFT_COMPAT.patch) pins the exact #2147 parent in that combined tree only. Replaying it reproduced tree `23c8293cda9785c4c12fcbafee6b56bbb1b72d28`. Neither branch was changed. Do not apply to #2147 alone or require #2146 for architecture admission.
+
+[Readback](MOD28_DRAFT_COMPAT.json) and [raw tests](MOD28_DRAFT_COMPAT.tar.xz) include 43 passing architecture checks, live and original thermal controls, and O0/O2 synthetic rain comparisons. One callback-only mutation of an inherited file was never read. The actual worktree alteration and tree substitution were both rejected. These checks do not qualify Andelst field performance or replace combined CI.
+
 ## Grassgrowth thermal qualification and first Andelst restart
 
 [Draft #2147](https://github.com/abhedwig-cell/SWAP5/pull/2147) repairs the CI path after #2145. [Measured results](MOD28_THERMAL_OWNER.json) and [logs](MOD28_THERMAL_OWNER.tar.xz) distinguish the historical evidence, the source guard and the actual local simulations. GitHub test merge `8bde37d92a9cb3504c83d552ed5bb675abb9b913` has the same tree as the locally verified repair. The model executions used #2145. The only two changed files are the thermal workflow and its pinned entry in the source verifier.

@@ -1,0 +1,13 @@
+diff --git a/integration/architecture-modularity01/verify_scope.py b/integration/architecture-modularity01/verify_scope.py
+index 6db9409b2..176a29eae 100644
+--- a/integration/architecture-modularity01/verify_scope.py
++++ b/integration/architecture-modularity01/verify_scope.py
+@@ -549,7 +549,7 @@ RAIN31 = {
+ 
+ 
+ def validate(now, read):
+-    ref = '58df60d42d4fa708046ed9d93c42ae931052d92e'
++    ref = '74277f7fbf3f5cd5815ea4b2617edef6fc541cbb'
+     parent = tree(ref)
+     expected = {**parent, **RAIN31}
+     assert set(now) == set(expected), 'Unexpected rain inventory'

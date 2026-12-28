@@ -1,0 +1,51 @@
+{
+  "scope": "Optional compatibility only. Neither parent changed. No hosted CI or scientific admission.",
+  "base_2145": "58df60d42d4fa708046ed9d93c42ae931052d92e",
+  "thermal_2147": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "rain_2146": "e1c278f2f3bf33a30b2be4e9861be52228883227",
+  "uncorrected_tree": "8ef3925b33983ceb375122fc99bf95902530efb8",
+  "observed_failure": "AssertionError: ('Unexpected rain delta', '.github/workflows/grass-thermal-production.yml')",
+  "corrected_tree": "23c8293cda9785c4c12fcbafee6b56bbb1b72d28",
+  "local_only_commit": "f0190ffd5b65a484c2290b19b9ea4fc415315a43",
+  "corrected_guard_blob": "176a29eae3f8ef58570c0614073225cd0885a738",
+  "replay": [
+    "Use a disposable checkout with both exact parents and their history. Check git merge-tree --write-tree TH RAIN against uncorrected_tree.",
+    "Start from TH. Run git merge --no-ff --no-commit RAIN. Apply the attached patch with git apply --index and verify git write-tree matches corrected_tree. Commit locally for clean-tree tests.",
+    "Run python3 -B integration/architecture-modularity01/verify_scope.py and test_scope.py, test_literal_scope28.py, test_closure_scope15.py under the same directory. Reapply the thermal preflight from the exact TH workflow.",
+    "Use run_andelst_matrix.py BUILD with matching ARCH object manifests at each optimization. Local commit identities vary. Reassess if either input changes."
+  ],
+  "controls": {
+    "source_tests": 43,
+    "thermal_tests_each": 8,
+    "thermal_contexts": 3,
+    "original_data_refusals_each": 8,
+    "synthetic_refusals": 23,
+    "not_exercised": "Callback-only mutation of inherited qualify_native_disk_restart.py was not read. Index mutation and real worktree drift both refused.",
+    "real_dirty_checkout_refused": true,
+    "clean_after_restore": true
+  },
+  "compatibility": {
+    "compilers": "GNU 14.2 O0/O2, 189 rechecked objects per build, two additional compilations each",
+    "identical_stdout_between_optimizations": true,
+    "events": 24,
+    "rain_cm": 1.2341,
+    "results": [
+      {
+        "grid_per_day": 2000,
+        "absolute_balance_cm": 9.491019081764307e-14,
+        "exact_replays": 2267,
+        "bisections_including_replay": 10
+      },
+      {
+        "grid_per_day": 8000,
+        "absolute_balance_cm": 2.744471316873387e-13,
+        "exact_replays": 9068,
+        "bisections_including_replay": 0
+      }
+    ],
+    "maximum_event_head_difference_cm": 0.003736152093594569,
+    "interpretation": "Synthetic four-cell matrix. Coarse trial hit work limit and was subdivided by the harness. Grid difference is not an accuracy bound. No macropore or full Andelst claim."
+  },
+  "archive": "MOD28_DRAFT_COMPAT.tar.xz",
+  "archive_sha256": "507ee2f27503a38b3f7250f7027ba36f0d8de637ba9e06c586805fabf7a00aee"
+}
