@@ -1,0 +1,99 @@
+{
+  "work_unit": "SWAP5-MODULAR-CLOSURE26 / MOD27 independent build admission",
+  "baseline": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "independent_build_actor": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+  "builder_blob": "992fd3252160231b62b81b9728a1b39e9e54a017",
+  "candidate": "a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a",
+  "candidate_tree": "bc4406afc60e068f8bf11203751edad1bb37df4e",
+  "candidate_branch": "codex/modularity27-builder-source-authority",
+  "candidate_delta": [
+    "tools/solute/build_project.py",
+    "integration/architecture-modularity01/verify_scope.py"
+  ],
+  "old_PR2138_owner_failure": {
+    "checkout_actor": "38fcf5c4a0597e3ca5eb1e89b0ca8c7316b72a56",
+    "comparison_to_independent_build_actor": "empty source delta",
+    "runs": [
+      51558507773,
+      51558507623,
+      51558507644
+    ],
+    "failure": "Changed literal15 dependency or pinned16 postimage: tools/solute/build_project.py",
+    "actual_physical_steps_passed": true,
+    "artifacts": [
+      {
+        "id": 17757863442,
+        "sha256": "a0edc0e1124229face8a4648a1e7875b0a41a8bb9d462c1e974825b9d7b9dceb"
+      },
+      {
+        "id": 17756508564,
+        "sha256": "a737325482bc2df4fc8a9922e2070a36c1c43ea9227e42d178c8f1c00b05d52b"
+      }
+    ],
+    "original_workflow_failure_retained": true
+  },
+  "source_guard": {
+    "run": 52271222193,
+    "artifact": 18039707297,
+    "sha256": "ba9d65b4b248e5c8782ecdf05d7fe4ddd3321dfc4d32cf2a63f752d04e2a06e8",
+    "status": "PASS",
+    "controls": {
+      "original_scope": 25,
+      "closure15": 5,
+      "builder27": 5
+    },
+    "historical16_strict": true,
+    "readback": true
+  },
+  "native_water": {
+    "run": 52270970285,
+    "status": "PASS",
+    "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "providers": 203,
+    "reused": 197,
+    "new": 6,
+    "artifacts": [
+      {
+        "id": 18038458879,
+        "opt": "O0",
+        "sha256": "8ab108b717f37e94d1bbca6e01a16829192eafa0eb6939c4584f9dd008feb629"
+      },
+      {
+        "id": 18038453826,
+        "opt": "O2",
+        "sha256": "b0fbaef954047fbb507fc8ffe6d725163a5d6147a0ec2cbb971213e04305aadc"
+      }
+    ],
+    "model_execution_claimed": false,
+    "readback": true
+  },
+  "local_resolver_tests": {
+    "status": "PASS",
+    "actor_blob_verified": true,
+    "tests": [
+      "order and reused provider",
+      "duplicate",
+      "cycle",
+      "missing",
+      "intrinsic"
+    ],
+    "fixture_only": true
+  },
+  "perf01_full_hupsel": {
+    "run": 52271529308,
+    "workflow_commit": "6f06ac00d35f7c0c6dd7f8bedc1a3235a03d12e5",
+    "state": "IN_PROGRESS",
+    "scope": "Independent actor O0/O2 120 days with real 5->30->120 directory restarts; original full historical equality and unchanged balance bounds."
+  },
+  "implemented": true,
+  "persisted": true,
+  "source_tested": true,
+  "scientific_qualification_granted": false,
+  "canonical_admission": false,
+  "remaining": [
+    "Complete terminal raw Hupsel readback; bind independent historical PERF01 successor without relaxing original proof",
+    "Run actual MC successor owner on finite candidate or confirm exact-head owner gate",
+    "Reconcile PR2138 and live canonical before any advancement; keep PR2136 and Dot PR2140 untouched"
+  ],
+  "note": "Diagnostic workflows and readback are separated from the production candidate; no full source/physics/release acceptance is inferred."
+}
