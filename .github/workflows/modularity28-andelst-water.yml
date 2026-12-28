@@ -1,0 +1,73 @@
+name: MOD28 actual Andelst prescribed macro water
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-andelst-water.yml']
+permissions:
+  contents: read
+jobs:
+  andelst:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      OPT: ${{ matrix.opt }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/projects/3.macroporeflow/
+            /integration/architecture-modularity01/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Public macro water and own day 480 restart
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          work="$RUNNER_TEMP/andelst28"
+          mkdir "$work"
+          gfortran --version | tee "$work/compiler.txt"
+          python -B tools/solute/run_water.py --macro-v5-water --build-only --input reference/swap-4.3.1/projects/3.macroporeflow --output "$work/build" --kernel-opt "$OPT" 2>&1 | tee "$work/build.log"
+          python -B tools/solute/run_water.py --macro-v5-water --build-bundle "$work/build" --output "$work/full" --checkpoint-at 232 --checkpoint-at 365 --checkpoint-at 480
+          python -B tools/solute/run_water.py --macro-v5-water --build-bundle "$work/build" --restart "$work/full/accepted-day-480.zip" --output "$work/cold"
+          cmp "$work/full/daily.csv" "$work/cold/daily.csv"
+          cmp "$work/full/day-0481/native.bin" "$work/cold/day-0481/native.bin"
+          python -B - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          w=Path(os.environ['RUNNER_TEMP'])/'andelst28'
+          for mode in ('full','cold'):
+              assert json.loads((w/mode/'RESULT.json').read_text())['status']=='FULL_ORIGINAL_PERIOD_COMPLETED'
+              assert len((w/mode/'daily.jsonl').read_text().splitlines())==481
+          images={str(day):hashlib.sha256((w/'full'/('day-'+str(day).zfill(4))/'native.bin').read_bytes()).hexdigest() for day in range(1,482)}
+          (w/'native-hashes.json').write_text(json.dumps(images,sort_keys=True))
+          print('ANDELST_481_WITH_OWN_COLD_480_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-andelst-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/andelst28/build.log
+            ${{ runner.temp }}/andelst28/compiler.txt
+            ${{ runner.temp }}/andelst28/native-hashes.json
+            ${{ runner.temp }}/andelst28/build/APPLICATION.json
+            ${{ runner.temp }}/andelst28/*/RESULT.json
+            ${{ runner.temp }}/andelst28/*/daily.csv
+            ${{ runner.temp }}/andelst28/*/daily.jsonl
+            ${{ runner.temp }}/andelst28/*/day-0481/native.bin
+          retention-days: 30
