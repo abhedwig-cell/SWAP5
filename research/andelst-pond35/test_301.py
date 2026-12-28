@@ -11,6 +11,53 @@ ARCHIVE = 'aa9787b1dcd124f463a7f60e369a3c7e0688df9a9c186e2c9cd93797c5300bab'
 PROVIDER = 'src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90'
 
 
+def compile_trial(work,bundle,tar,config,base,mode,checked,half=False):
+    # Exact guarded trial driver from MOD34. The standard inputs and id
+    # stay fixed here to compare the same states on both paths.
+    driver = work / 'trial.f90'
+    old = tar.extractfile('solvercarriedO2/driver.f90').read().decode()
+    if mode in ('both','limiter'):
+        old=old.replace(' c%surface_pond_inflow_enabled=.true.',
+            ' c%rate_template%limiter%conservative_storage_bounds=.true.\n c%surface_pond_inflow_enabled=.true.')
+        old=old.replace(' call app%initialize(config',
+            ' config%tiles(1)%base_forcing%experimental_process_combinations=.true.\n  call app%initialize(config')
+        old=old.replace('  call app%run_standalone_with_forcing',
+            '  forcing%experimental_process_combinations=.true.\n  call app%run_standalone_with_forcing')
+    if half:
+        key='dt=material%values(3)/1d0'
+        require(old.count(key)==1,'interval control')
+        old=old.replace(key,'dt=material%values(3)/2d0')
+    driver.write_text(old)
+    if mode=='both' and not half:
+        require(digest(driver)=='c04d6d4136a86ee2a401bba001b931587031668cbe4a401a579123c86172c9ea','trial driver')
+    replacement={290:driver}
+    if mode in ('both','preserve'):
+        exchange = work/EXCHANGE
+        exchange.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT/EXCHANGE,exchange)
+        sp.run(['git','apply',str(HERE/(exchange.stem+'.patch'))],cwd=work,check=True)
+        require(digest(exchange)=='38b56cc554f8d8de042bfcb256cba59bab269c4ade0667856027618936ede017','exchange module')
+        replacement[275]=exchange
+    if mode=='both' and checked:
+        provider=work/'provider.f90'
+        src=(ROOT/PROVIDER).read_text()
+        guard='    if(.not.derivative%valid)return'
+        require(src.count(guard)==1,'derivative insertion')
+        end='end module mod_ppa_wu05a16_inner_macropore_provider'
+        provider.write_text(src.replace(guard,guard+'\n    call check35(request,rates,capacity,derivative)')
+                          .replace(end,(HERE/'check.inc').read_text()+'\n'+end))
+        replacement[276]=provider
+    exe=work/'window'
+    rsp=(bundle/'native-build/link.rsp').read_text()
+    for i,path in replacement.items():
+        obj=config['compile'][i]['object']
+        require(rsp.count(obj)==1,'build object')
+        rsp=rsp.replace(obj,str(path))
+    (work/'link.rsp').write_text(rsp.replace(str(base),str(exe)).replace('-J'+str(bundle/'native-build'),'-J'+str(work)))
+    sp.run(['gfortran','@link.rsp'],cwd=work,check=True)
+    return exe
+
+
 def case(bundle, archive, mode, checked=True):
     require(digest(archive)==ARCHIVE, 'MOD34 archive mismatch')
     meta, base = project.verify_bundle(bundle)
@@ -21,43 +68,7 @@ def case(bundle, archive, mode, checked=True):
         require(digest(Path(row['object']))==row['object_sha256'],row['source'])
     with tempfile.TemporaryDirectory() as tmp, tarfile.open(archive) as tar:
         work = Path(tmp)
-        # Exact guarded trial driver from MOD34. The standard inputs and id
-        # stay fixed here to compare the same states on both paths.
-        driver = work / 'trial.f90'
-        old = tar.extractfile('solvercarriedO2/driver.f90').read().decode()
-        if mode in ('both','limiter'):
-            old=old.replace(' c%surface_pond_inflow_enabled=.true.',
-                ' c%rate_template%limiter%conservative_storage_bounds=.true.\n c%surface_pond_inflow_enabled=.true.')
-            old=old.replace(' call app%initialize(config',
-                ' config%tiles(1)%base_forcing%experimental_process_combinations=.true.\n  call app%initialize(config')
-            old=old.replace('  call app%run_standalone_with_forcing',
-                '  forcing%experimental_process_combinations=.true.\n  call app%run_standalone_with_forcing')
-        driver.write_text(old)
-        replacement={290:driver}
-        if mode in ('both','preserve'):
-            exchange = work/EXCHANGE
-            exchange.parent.mkdir(parents=True)
-            shutil.copyfile(ROOT/EXCHANGE,exchange)
-            sp.run(['git','apply',str(HERE/(exchange.stem+'.patch'))],cwd=work,check=True)
-            require(digest(exchange)=='38b56cc554f8d8de042bfcb256cba59bab269c4ade0667856027618936ede017','exchange module')
-            replacement[275]=exchange
-        if mode=='both' and checked:
-            provider=work/'provider.f90'
-            src=(ROOT/PROVIDER).read_text()
-            guard='    if(.not.derivative%valid)return'
-            require(src.count(guard)==1,'derivative insertion')
-            end='end module mod_ppa_wu05a16_inner_macropore_provider'
-            provider.write_text(src.replace(guard,guard+'\n    call check35(request,rates,capacity,derivative)')
-                              .replace(end,(HERE/'check.inc').read_text()+'\n'+end))
-            replacement[276]=provider
-        exe=work/'window'
-        rsp=(bundle/'native-build/link.rsp').read_text()
-        for i,path in replacement.items():
-            obj=config['compile'][i]['object']
-            require(rsp.count(obj)==1,'build object')
-            rsp=rsp.replace(obj,str(path))
-        (work/'link.rsp').write_text(rsp.replace(str(base),str(exe)).replace('-J'+str(bundle/'native-build'),'-J'+str(work)))
-        sp.run(['gfortran','@link.rsp'],cwd=work,check=True)
+        exe=compile_trial(work,bundle,tar,config,base,mode,checked)
         for label in ('carried','registered'):
             prefix='solver'+label+'O2/'
             seed=work/(label+'.seed')
