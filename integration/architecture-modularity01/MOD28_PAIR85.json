@@ -1,0 +1,179 @@
+{
+  "source_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "historical_origin": "d111d40b4855cf0c6818a41675dff239e24b03ab",
+  "preservation_restore_paths": 22,
+  "predecessor": "1844fad4522dbd15aa01db15720a4aec3eb7f7cd",
+  "projected_files": 237,
+  "historical_differences": [
+    "integration/dataqual15/SCIENTIFIC_DIFFERENCES.json"
+  ],
+  "projected_verification_matches_1479": true,
+  "events": {
+    "O0": {
+      "events": 216,
+      "status": "BUILT"
+    },
+    "O2": {
+      "events": 216,
+      "status": "BUILT"
+    },
+    "adapter": {
+      "events": 213,
+      "status": "ORIGINAL_INTERVAL_COMPLETED"
+    },
+    "paired": {
+      "events": 58,
+      "status": "PAIRED_OXYGEN_AND_REFINEMENT_MEASURED"
+    }
+  },
+  "profiles": [
+    "O0",
+    "O2"
+  ],
+  "driver": "tests/dataqual15/stress_oracle.f90",
+  "components": 25,
+  "changed_from_historical": [
+    "src/solver/mod_soil_water_solver_contract.f90",
+    "src/process/mod_soil_temperature_contract.f90",
+    "src/physics/oxygen/mod_oxygen_scalar_bracket.f90",
+    "src/physics/oxygen/mod_bartholomeus_response.f90",
+    "src/physics/oxygen/mod_bartholomeus_waterfilm_independent.f90",
+    "src/physics/oxygen/mod_bartholomeus_waterfilm_provider.f90",
+    "src/physics/oxygen/mod_bartholomeus_factor_provider.f90"
+  ],
+  "input": {
+    "cases": 2922,
+    "batch_sha256": "fc04ca3d67ccf0c7cbf43f01f501105b5600c8cb48a7fd3d7c1a4dbdd2a3c246",
+    "trial_observation_sha256": "d9ad4042de6567f1a77317ddb756b4993acdaf786522c19db93252c5b516275e",
+    "scope": "Only actual accepted flux-receipt intervals; rejected/full sibling observations retained but excluded"
+  },
+  "selected_days": {
+    "25": {
+      "current_uptake_cm": 0.004469345352233896,
+      "original_oxygen_on_native_uptake_cm": 0.004469345352233896,
+      "maximum_factor_difference": 0.0,
+      "maximum_current_reproduction_error": 0.0,
+      "stressed_nodes": 0,
+      "cases": 558,
+      "whole_original_uptake_cm": 0.004469345352233894,
+      "whole_current_uptake_cm": 0.004469345352233894,
+      "maximum_whole_node_uptake_difference_cm_day": 0.0,
+      "oxygen_owner_only_uptake_difference_cm": 0.0
+    },
+    "72": {
+      "current_uptake_cm": 0.005345811636137369,
+      "original_oxygen_on_native_uptake_cm": 0.005345811715848326,
+      "maximum_factor_difference": 6.743660567254395e-05,
+      "maximum_current_reproduction_error": 0.0,
+      "stressed_nodes": 946,
+      "cases": 1162,
+      "whole_original_uptake_cm": 0.005345811715848307,
+      "whole_current_uptake_cm": 0.0053458116361373535,
+      "maximum_whole_node_uptake_difference_cm_day": 7.57197390475106e-09,
+      "oxygen_owner_only_uptake_difference_cm": -7.971095658532157e-11
+    },
+    "73": {
+      "current_uptake_cm": 0.010409137774837268,
+      "original_oxygen_on_native_uptake_cm": 0.01040913759777587,
+      "maximum_factor_difference": 1.7033154858236976e-05,
+      "maximum_current_reproduction_error": 0.0,
+      "stressed_nodes": 6715,
+      "cases": 1112,
+      "whole_original_uptake_cm": 0.010409137597775918,
+      "whole_current_uptake_cm": 0.01040913777483731,
+      "maximum_whole_node_uptake_difference_cm_day": 7.725806668566239e-09,
+      "oxygen_owner_only_uptake_difference_cm": 1.770613985291325e-10
+    },
+    "127": {
+      "current_uptake_cm": 0.24676345810982495,
+      "original_oxygen_on_native_uptake_cm": 0.24676345810982495,
+      "maximum_factor_difference": 0.0,
+      "maximum_current_reproduction_error": 0.0,
+      "stressed_nodes": 0,
+      "cases": 90,
+      "whole_original_uptake_cm": 0.24676345810982517,
+      "whole_current_uptake_cm": 0.24676345810982517,
+      "maximum_whole_node_uptake_difference_cm_day": 0.0,
+      "oxygen_owner_only_uptake_difference_cm": 0.0
+    }
+  },
+  "results": {
+    "O0": {
+      "day-25": {
+        "input_sha256": "60db83716f370a58f3807e4668648d69f02cddeb3f657999006a56a8b3daea1b",
+        "prior_sha256": "36b935ae1b6036a07229c8d4d292b4050a679d1732061a8cd1b9b974ec4fa456",
+        "current_sha256": "36b935ae1b6036a07229c8d4d292b4050a679d1732061a8cd1b9b974ec4fa456",
+        "exact": true
+      },
+      "day-72": {
+        "input_sha256": "8a1d80868b564f4a43d7b88c71192c75faf730ca63f3a72aa257baca6f76393a",
+        "prior_sha256": "e028ff0db99ea2ff9902937f5345ea721c73153591da417a26df569430f9cb2f",
+        "current_sha256": "e028ff0db99ea2ff9902937f5345ea721c73153591da417a26df569430f9cb2f",
+        "exact": true
+      },
+      "day-73": {
+        "input_sha256": "9491c6aa3f6e0f28beeb3135a59f76aed990e54d923c947e4c6a9f77693747de",
+        "prior_sha256": "5001ca471aef2783ca16857b37353206e50b881b3abbd2e898e45a376fe7cac2",
+        "current_sha256": "5001ca471aef2783ca16857b37353206e50b881b3abbd2e898e45a376fe7cac2",
+        "exact": true
+      },
+      "day-127": {
+        "input_sha256": "64ab6f82c35a93eb5c6b0ea9dce4a15d26005bcb673ae09a8ba7d16fa3096871",
+        "prior_sha256": "2850b6784e7bd1dbb24862cc2216421b0839018fd3edfab72f0f9adb8c38b2a2",
+        "current_sha256": "2850b6784e7bd1dbb24862cc2216421b0839018fd3edfab72f0f9adb8c38b2a2",
+        "exact": true
+      },
+      "accepted-oxygen": {
+        "input_sha256": "fc04ca3d67ccf0c7cbf43f01f501105b5600c8cb48a7fd3d7c1a4dbdd2a3c246",
+        "prior_sha256": "95240686d69b092bd46e6c3b22f4cb3ed1d48ca05d638dba193019c9ca70da39",
+        "current_sha256": "95240686d69b092bd46e6c3b22f4cb3ed1d48ca05d638dba193019c9ca70da39",
+        "exact": true
+      }
+    },
+    "O2": {
+      "day-25": {
+        "input_sha256": "60db83716f370a58f3807e4668648d69f02cddeb3f657999006a56a8b3daea1b",
+        "prior_sha256": "36b935ae1b6036a07229c8d4d292b4050a679d1732061a8cd1b9b974ec4fa456",
+        "current_sha256": "36b935ae1b6036a07229c8d4d292b4050a679d1732061a8cd1b9b974ec4fa456",
+        "exact": true
+      },
+      "day-72": {
+        "input_sha256": "8a1d80868b564f4a43d7b88c71192c75faf730ca63f3a72aa257baca6f76393a",
+        "prior_sha256": "e028ff0db99ea2ff9902937f5345ea721c73153591da417a26df569430f9cb2f",
+        "current_sha256": "e028ff0db99ea2ff9902937f5345ea721c73153591da417a26df569430f9cb2f",
+        "exact": true
+      },
+      "day-73": {
+        "input_sha256": "9491c6aa3f6e0f28beeb3135a59f76aed990e54d923c947e4c6a9f77693747de",
+        "prior_sha256": "5001ca471aef2783ca16857b37353206e50b881b3abbd2e898e45a376fe7cac2",
+        "current_sha256": "5001ca471aef2783ca16857b37353206e50b881b3abbd2e898e45a376fe7cac2",
+        "exact": true
+      },
+      "day-127": {
+        "input_sha256": "64ab6f82c35a93eb5c6b0ea9dce4a15d26005bcb673ae09a8ba7d16fa3096871",
+        "prior_sha256": "2850b6784e7bd1dbb24862cc2216421b0839018fd3edfab72f0f9adb8c38b2a2",
+        "current_sha256": "2850b6784e7bd1dbb24862cc2216421b0839018fd3edfab72f0f9adb8c38b2a2",
+        "exact": true
+      },
+      "accepted-oxygen": {
+        "input_sha256": "fc04ca3d67ccf0c7cbf43f01f501105b5600c8cb48a7fd3d7c1a4dbdd2a3c246",
+        "prior_sha256": "95240686d69b092bd46e6c3b22f4cb3ed1d48ca05d638dba193019c9ca70da39",
+        "current_sha256": "95240686d69b092bd46e6c3b22f4cb3ed1d48ca05d638dba193019c9ca70da39",
+        "exact": true
+      }
+    }
+  },
+  "diagnostic_one_day": {
+    "providers": 211,
+    "outputs": {
+      "budget.csv": "7f3f24ccadc45437771bdc24777cbc23d3d3e13aadd655daff6a062753802ce6",
+      "crop.csv": "d7ca700af7ffe082b142847ce66239e19f5d0e2ab76a25e0619dda7ab66d52cc"
+    },
+    "policy": "retained"
+  },
+  "scientific_equivalence": false,
+  "scope": "Historical and current oxygen on the same recorded inputs only. Canonical and #2154 have identical blobs for the 25 selected inputs. Recompiled historical adapter for one day. The projection comparison checks files used here only. No full checkout, hosted GNU13, day 188 or 905 oxygen replay, full energy or current whole simulation claim."
+}
