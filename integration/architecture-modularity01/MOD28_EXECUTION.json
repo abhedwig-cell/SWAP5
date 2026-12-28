@@ -1,0 +1,361 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "9ddd1bd577345fb6309a63d94013e9a9fb513fbd",
+  "tree": "358fcca77657628d977947313850a45933a76c1b",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "qualified_for_canonical_merge": false,
+  "selection": "BLOCKED_OWNER_SELECTION",
+  "files": {
+    "workflow": 44,
+    "native entry": 1,
+    "scope or evidence": 11,
+    "runtime": 8,
+    "test tooling or evidence": 27,
+    "driver": 15
+  },
+  "scope_tests": [
+    27,
+    5,
+    10
+  ],
+  "elastic": {
+    "ELASTIC08_09": "9ddd1bd577345fb6309a63d94013e9a9fb513fbd",
+    "ELASTIC65": "21f2222892634429fc02af4142a52d758e3f3b1e",
+    "unchanged_production_from": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+    "mode2_matching_actors": [
+      "8a453b14502a3396fb547859575c59403d31118f",
+      "e07434073de75c1e822e2b037a96efdf01a0a7a0"
+    ],
+    "mode2_bytes": 1817,
+    "mode2_output_sha256": "3ffa183718860163f31dc9518b0f646f1124c7038468cf1c17bf81c801559488",
+    "mode2_hosted_drift": "Unresolved on #2144. Same-host baseline comparison added on mismatch, with unconditional failure.",
+    "tests": "O0 and O2. Original ELASTIC65 failed at historical scope after mode 5, 2 and 7 passed locally. Original 08 and 09 scope fragments failed locally. Original jobs on #2144 failed after numerical markers. Amended 08 and 65 passed locally. The first 09 attempt timed out at 300 seconds before finishing the WU01 test. Both 278-object sets were retained. WU01 drivers were compiled and linked again and all original checks were run. The remaining 09 steps used that log in a separate process. This is split local evidence only. No hosted results inherited."
+  },
+  "standalone_head": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+  "standalone": {
+    "a10_rapid_drain": {
+      "runner": "tests/fpm/run_ppa_wu05a10_rapid_drain.sh",
+      "blob": "2b46bdd980e98254616f87b7a546f84cd3cfdb8d",
+      "rc": 0,
+      "last_line": "PPA_WU05_MIGMAC07_PARTIAL_A10_O0_O2=PASS",
+      "stdout_sha256": "c4e0899ce9f7e4aba92722b45b8d659969f432482d100947de9b195512a100e4"
+    },
+    "a9_top_input": {
+      "runner": "tests/fpm/run_ppa_wu05a9_top_input.sh",
+      "blob": "dd71f9656d770614167f273ec62aa1316eabfda4",
+      "rc": 0,
+      "last_line": "PPA_WU05A9_TOP_INPUT_GATE=PASS",
+      "stdout_sha256": "f13a92186cf2b6b567b80d6d3ab9ab9dc8a47105fbdef57c2abc9058548d39d9"
+    },
+    "_perch20_transaction_continuation": {
+      "runner": "tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh",
+      "blob": "92bdf6b91181789905f4d05941b1d64c74587e81",
+      "rc": 0,
+      "last_line": "PPA_WU05_PERCH20_TRANSACTION_O0_O2=PASS",
+      "stdout_sha256": "dea781606be0ae2600d591e254c2ff28519b7ff442728e4ed645db60fcaffb57"
+    },
+    "_migmac01_active_e2e": {
+      "runner": "tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh",
+      "blob": "88039ca88ea959c536a9aeb21653827ed89ef542",
+      "rc": 1,
+      "last_line": "MIGMAC01_ACTIVE_ACCEPTED|H2=-66.629577345080222|COVERED=0.0000000000000000|STATUS=2",
+      "stdout_sha256": "d0bd43efe1845ad9790d4670b530bf54e94bb75465bf4cb4ae0f91eecd7b6aac"
+    },
+    "_migmac01_corrected_source_diagnostic": {
+      "runner": "tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh",
+      "blob": "83aefa50495741f342ee60b7292b9277965b5a81",
+      "rc": 1,
+      "last_line": "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED",
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "_migmac01_source_origin_diagnostic": {
+      "runner": "tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh",
+      "blob": "be488f9d47a00154e101c192db9f5ba608537320",
+      "rc": 1,
+      "last_line": "SOURCE_CARRIER_AT_LAST_RATE|MAIN=55|PERCHED_ACTIVE=T|TOP=1|BOTTOM=29|B111_MAIN=55|B111_PERCHED_TOP=55|B111_PERCHED_BOTTOM=55|MAX_HEAD_LAG=0.13091323540594113E-3",
+      "stdout_sha256": "57141335eb89203492731659d17c3f82e26116dd3e06b71e36736551310d1170"
+    }
+  },
+  "corrected_source": {
+    "admitted-0": {
+      "actor": "611af5461212dc34c210064b60cf5a4efb7eee9f",
+      "opt": 0,
+      "rc": 0,
+      "stdout_sha256": "974e4666f433781e9486d0242d0e9157edca8f9ed4e3288267de6aeceffc01b8"
+    },
+    "admitted-2": {
+      "actor": "611af5461212dc34c210064b60cf5a4efb7eee9f",
+      "opt": 2,
+      "rc": 0,
+      "stdout_sha256": "974e4666f433781e9486d0242d0e9157edca8f9ed4e3288267de6aeceffc01b8"
+    },
+    "before-0": {
+      "actor": "33000391f7a654756ba63d07b06fd9730536bb08",
+      "opt": 0,
+      "rc": 0,
+      "stdout_sha256": "003dc5ff75a0c1f7f064bb760373a850b68b251924f65213fdf0052c7eda0cdb"
+    },
+    "after-0": {
+      "actor": "b2675fbe94ffe58e6ae710bba22de110601efc2c",
+      "opt": 0,
+      "rc": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "control-0": {
+      "actor": "8a453b14502a3396fb547859575c59403d31118f",
+      "opt": 0,
+      "rc": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "control-2": {
+      "actor": "8a453b14502a3396fb547859575c59403d31118f",
+      "opt": 2,
+      "rc": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "fix-0": {
+      "actor": "21f2222892634429fc02af4142a52d758e3f3b1e",
+      "opt": 0,
+      "rc": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "fix-2": {
+      "actor": "21f2222892634429fc02af4142a52d758e3f3b1e",
+      "opt": 2,
+      "rc": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    }
+  },
+  "method": "The actor pairs use separate O0 and O2 loops to observe both when the owner stops on the first failure. Ignore the unconditional combined marker in a single-option loop. A preliminary sparse build missed the stub. Only the complete checkout comparisons are included.",
+  "diagnostic": "Print-only canonical O0. Removing CHECK records gives exactly uninstrumented stdout. REJECT is the local flag before the separate total comparison. TOTAL_LIMIT applies after that check. No candidate accepted by the current corrected-source owner.",
+  "pairs": [
+    {
+      "ITER": "27",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.35232965633555380E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191076211600E-3",
+      "H22": "0.66379434152346295",
+      "H23": "1.2192084792062454",
+      "stage": "cached",
+      "total_ratio": 0.03523296563355538
+    },
+    {
+      "ITER": "27",
+      "MAX": "0.27863822360529866E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.16206013852930468E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191076211600E-3",
+      "H22": "0.66379434152346295",
+      "H23": "1.2192084792062454",
+      "stage": "fresh",
+      "total_ratio": 1.6206013852930468
+    },
+    {
+      "ITER": "32",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.30331504452182911E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191105815924E-3",
+      "H22": "0.66379434152865713",
+      "H23": "1.2192084792118199",
+      "stage": "cached",
+      "total_ratio": 0.03033150445218291
+    },
+    {
+      "ITER": "32",
+      "MAX": "0.11028677970870149E-11",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.64396467216835951E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "T",
+      "H2": "0.63397191105815924E-3",
+      "H22": "0.66379434152865713",
+      "H23": "1.2192084792118199",
+      "stage": "fresh",
+      "total_ratio": 6.439646721683595
+    },
+    {
+      "ITER": "37",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.35376080320323466E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191044364386E-3",
+      "H22": "0.66379434151787597",
+      "H23": "1.2192084792002487",
+      "stage": "cached",
+      "total_ratio": 0.035376080320323466
+    },
+    {
+      "ITER": "37",
+      "MAX": "0.60829119519212327E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "-0.35690303251852129E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191044364386E-3",
+      "H22": "0.66379434151787597",
+      "H23": "1.2192084792002487",
+      "stage": "fresh",
+      "total_ratio": 3.569030325185213
+    },
+    {
+      "ITER": "42",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.35512256113187646E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191078339748E-3",
+      "H22": "0.66379434152382399",
+      "H23": "1.2192084792066324",
+      "stage": "cached",
+      "total_ratio": 0.035512256113187646
+    },
+    {
+      "ITER": "42",
+      "MAX": "0.33525959786118165E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.19556745003805609E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191078339748E-3",
+      "H22": "0.66379434152382399",
+      "H23": "1.2192084792066324",
+      "stage": "fresh",
+      "total_ratio": 1.955674500380561
+    },
+    {
+      "ITER": "47",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.33100123119841895E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191113967347E-3",
+      "H22": "0.66379434153008587",
+      "H23": "1.2192084792133533",
+      "stage": "cached",
+      "total_ratio": 0.033100123119841895
+    },
+    {
+      "ITER": "47",
+      "MAX": "0.13295198275642406E-11",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.77694857383674154E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "T",
+      "H2": "0.63397191113967347E-3",
+      "H22": "0.66379434153008587",
+      "H23": "1.2192084792133533",
+      "stage": "fresh",
+      "total_ratio": 7.769485738367416
+    },
+    {
+      "ITER": "52",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.37335450486439270E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191040029768E-3",
+      "H22": "0.66379434151708783",
+      "H23": "1.2192084791994029",
+      "stage": "cached",
+      "total_ratio": 0.03733545048643927
+    },
+    {
+      "ITER": "52",
+      "MAX": "0.73323291882587682E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "-0.42987842560800182E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191040029768E-3",
+      "H22": "0.66379434151708783",
+      "H23": "1.2192084791994029",
+      "stage": "fresh",
+      "total_ratio": 4.298784256080018
+    },
+    {
+      "ITER": "57",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.33719419400765616E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191080848212E-3",
+      "H22": "0.66379434152425876",
+      "H23": "1.2192084792070992",
+      "stage": "cached",
+      "total_ratio": 0.033719419400765616
+    },
+    {
+      "ITER": "57",
+      "MAX": "0.40477343699052426E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.23577062069173038E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191080848212E-3",
+      "H22": "0.66379434152425876",
+      "H23": "1.2192084792070992",
+      "stage": "fresh",
+      "total_ratio": 2.357706206917304
+    },
+    {
+      "ITER": "62",
+      "MAX": "0.56621374255882984E-13",
+      "NODE": "95",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "0.36823707061026112E-13",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191058327100E-3",
+      "H22": "0.66379434152030292",
+      "H23": "1.2192084792028535",
+      "stage": "cached",
+      "total_ratio": 0.03682370706102611
+    },
+    {
+      "ITER": "62",
+      "MAX": "0.22273849431542203E-12",
+      "NODE": "23",
+      "LIMIT": "0.99999999999999998E-12",
+      "SUM": "-0.13132921941778897E-11",
+      "TOTAL_LIMIT": "0.99999999999999998E-12",
+      "REJECT": "F",
+      "H2": "0.63397191058327100E-3",
+      "H22": "0.66379434152030292",
+      "H23": "1.2192084792028535",
+      "stage": "fresh",
+      "total_ratio": 1.3132921941778897
+    }
+  ],
+  "diagnostic_scope": "This is the short corrected MIGMAC01 event. It does not explain the separate day 2.81746 stall, close G7, or establish whole-project equivalence.",
+  "archive": "MOD28_EXECUTION.tar.xz",
+  "archive_sha256": "ede213ac10950d07c93aa1aeaf1c4e08f67aad8819987f727ee47fb537d8f172",
+  "members": 100
+}
