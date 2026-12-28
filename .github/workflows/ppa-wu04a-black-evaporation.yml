@@ -35,7 +35,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gfortran
-      - name: PPA-WU04-A qualification
+      - name: Verify the tested modular sources and raw O0/O2 outputs
+        run: python3 -B integration/architecture-modularity01/verify_int12c_modular.py
+      - name: Prepare the unmodified historical owner for its original checks
+        run: git worktree add --detach "$RUNNER_TEMP/int12c-owner" f2e825d99006e5ab160f130f207903518e1efd4a
+      - name: Historical INT12-C owner | PPA-WU04-A qualification
+        working-directory: ${{ runner.temp }}/int12c-owner
         run: |
           if [[ -f src/runtime/mod_fmr_interception_source_window_binding.f90 ]]; then
             # Exact current owner proof includes unchanged black native O0/O2.

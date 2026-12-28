@@ -25,9 +25,17 @@ jobs:
             !/integration/f-ci/nomacro-complete01/*.zip
             !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
-      - name: Qualify restricted source-window composition
+      - name: Verify the tested modular sources and raw O0/O2 outputs
+        run: python3 -B integration/architecture-modularity01/verify_int12c_modular.py
+      - name: Execute the current application and unchanged application owners
+        run: python3 -B tests/fpm/run_int12c_real_endpoint.py --profile application --preserve-owners --evidence-dir "$RUNNER_TEMP/int12c-current"
+      - name: Prepare the unmodified historical owner for its original checks
+        run: git worktree add --detach "$RUNNER_TEMP/int12c-owner" f2e825d99006e5ab160f130f207903518e1efd4a
+      - name: Historical INT12-C owner | Qualify restricted source-window composition
+        working-directory: ${{ runner.temp }}/int12c-owner
         run: bash tests/fpm/run_f_mig431_int12_c.sh
-      - name: Qualify real application or verify exact unchanged application preservation
+      - name: Historical INT12-C owner | Qualify real application or verify exact unchanged application preservation
+        working-directory: ${{ runner.temp }}/int12c-owner
         run: |
           if [[ -f tests/fpm/hyd_default_projection.json ]]; then
             # HYD does not change the default INT12-C application contract.
@@ -37,7 +45,8 @@ jobs:
           else
             python3 tests/fpm/run_int12c_real_endpoint.py --profile application --preserve-owners --evidence-dir /tmp/int12c-application
           fi
-      - name: Verify source-bound owner successor and rejection controls
+      - name: Historical INT12-C owner | Verify source-bound owner successor and rejection controls
+        working-directory: ${{ runner.temp }}/int12c-owner
         run: |
           python3 -B tests/fpm/verify_int12c_successor.py
           python3 -B tests/fpm/test_int12c_successor_controls.py

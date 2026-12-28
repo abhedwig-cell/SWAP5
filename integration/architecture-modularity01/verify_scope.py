@@ -483,8 +483,47 @@ def check_checkout28():
     return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
 
-check = check_checkout28
-validate = validate_checkout28
+# Only CI owner reconciliation and evidence. No model or driver exception.
+OWNER28_PARENT = '1f384abf336a2a344b95475b1e1c889df8ee2b24'
+OWNER28_PROOF = {
+    '.github/workflows/f-mig431-int12-c.yml': '100644 blob 91b73970bb49fe11bd168cf596f3562178b39de1',
+    '.github/workflows/ppa-wu04a-black-evaporation.yml': '100644 blob f20e5d10cd9b8b62030169bcf80789a5a4c80c3a',
+    '.github/workflows/ppa-wu04b-boesten-evaporation.yml': '100644 blob 0a3c338c19c2da540e5f66861d26e7cb55018ed6',
+    'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 70e8099c26fea59c902233d8a4cba156c8be5d4a',
+    'integration/architecture-modularity01/MOD28_JOINT_GNU14.tar.xz': '100644 blob da9ba7400eab4084fb5b39b7f2420e4c3724133d',
+    'tests/fpm/verify_sw431_hyst_b112_bridge.py': '100644 blob 3d1e937c74c81688dfd07877b3a33373ded1ea3f',
+}
+
+
+def validate_owner28(now, read):
+    parent = tree(OWNER28_PARENT)
+    expected = {**parent, **OWNER28_PROOF}
+    assert set(now) == set(expected), 'Unexpected owner reconciliation inventory'
+    for path in expected:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == expected[path], ('Unexpected owner reconciliation delta', path)
+    for path in (*OWNER28_PROOF, BUILDER27_ENTRY):
+        assert now[path] == entry(read(path)), ('Owner evidence drift', path)
+    inherited = validate_checkout28(parent, lambda p:
+        read(p) if now.get(p) == parent[p] else git('show', OWNER28_PARENT + ':' + p))
+    return dict(status='OWNER28_AND_SWITCH29_SOURCE_BOUND',
+                proof_method='exact_checkout28_plus_owner_evidence_only',
+                checkout_edits=inherited['checkout_edits'], inherited28_proof=inherited,
+                historical_inverse_reexecuted=False, HEAD_projected=False,
+                compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
+                canonical_admission_granted_by_this_source_guard=False)
+
+
+def check_owner28():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    result = validate_owner28(tree(head), lambda p: git('show', head + ':' + p))
+    return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+
+check = check_owner28
+validate = validate_owner28
 
 
 

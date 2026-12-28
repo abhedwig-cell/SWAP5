@@ -34,11 +34,34 @@ anchor="  integer(int64), parameter, public :: FMR_OPTIONAL_STATE_LAYOUT_RUTTER 
 addition="  integer(int64), parameter, public :: FMR_OPTIONAL_STATE_LAYOUT_HYSTERESIS = 431101_int64\n"
 case_before="          FMR_OPTIONAL_STATE_LAYOUT_RUTTER)\n"
 case_after="          FMR_OPTIONAL_STATE_LAYOUT_RUTTER, FMR_OPTIONAL_STATE_LAYOUT_HYSTERESIS)\n"
-check(previous.count(anchor)==1 and previous.count(case_before)==1,"unknown canonical layout contract")
-expected=previous.replace(anchor,anchor+addition).replace(case_before,case_after)
-check(current==expected,"HYST altered existing optional layout/known-set semantics")
-check(current.count(addition)==1 and current.count(case_after)==1,"HYST layout ambiguous")
-print("SW431_HYST_B112_DEFAULT_LAYOUT_EXACT_PARENT_PROJECTION=PASS",flush=True)
+if previous == current:
+    # The admitted HYST addition is already in canonical. Reproduce the
+    # original layout change and the sole subsequent Rutter/Black addition.
+    # Require the complete current file to equal both the pinned canonical
+    # blob and the actual merge parent before using the live NUT checks.
+    hyst="8d9ce10b1514c1ea67f814ff21d0b9372bbe715b"
+    black="618ae47722a07b0cdf27e3d8c1ab4f474e270be2"
+    def core_at(ref):
+        return subprocess.check_output(["git","show",ref+":"+CORE],cwd=ROOT).decode()
+    prior=core_at(hyst+"^1")
+    check(prior.count(anchor)==1 and prior.count(case_before)==1,"unknown pre-HYST layout")
+    admitted=prior.replace(anchor,anchor+addition).replace(case_before,case_after)
+    check(admitted==core_at(hyst)==core_at(black+"^1"),"historical HYST projection changed")
+    extra="  integer(int64), parameter, public :: FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK = 505004_int64\n"
+    extended="          FMR_OPTIONAL_STATE_LAYOUT_RUTTER, FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK, FMR_OPTIONAL_STATE_LAYOUT_HYSTERESIS)\n"
+    expected=admitted.replace(anchor,extra+anchor).replace(case_after,extended)
+    check(current==expected==core_at(black),"unreviewed post-HYST layout")
+    check(current.count(addition)==1 and current.count(extended)==1,"HYST layout ambiguous")
+    for ref in (base,head):
+        check(git("rev-parse",ref+":"+CORE)=="1225e86fd3dfd830f9bfa675fc0102c0748e5239",
+              "unexpected canonical runtime blob")
+    print("SW431_HYST_B112_ADMITTED_LAYOUT_EXACT_PARENT_PRESERVATION=PASS",flush=True)
+else:
+    check(previous.count(anchor)==1 and previous.count(case_before)==1,"unknown canonical layout contract")
+    expected=previous.replace(anchor,anchor+addition).replace(case_before,case_after)
+    check(current==expected,"HYST altered existing optional layout/known-set semantics")
+    check(current.count(addition)==1 and current.count(case_after)==1,"HYST layout ambiguous")
+    print("SW431_HYST_B112_DEFAULT_LAYOUT_EXACT_PARENT_PROJECTION=PASS",flush=True)
 
 # The PR is not authorized to change B1.12 process/crop nitrogen owners. A
 # change in the moving canonical parent is handled by its own admission owner.
