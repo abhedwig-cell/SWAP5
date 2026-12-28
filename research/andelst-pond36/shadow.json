@@ -1,0 +1,102 @@
+{
+  "104": {
+    "steps": 1028,
+    "evaluations": 23055,
+    "unique": 1028,
+    "ambiguous": 0,
+    "lower": {
+      "saturated_only": 892,
+      "binding": 892,
+      "zero_inflow_if_bound": 892,
+      "main_matrix_inflow_cm": 0.18208016254254225,
+      "reduction_if_only_upper_bound_changed_cm": 0.1579029269332489
+    },
+    "upper": {
+      "saturated_only": 892,
+      "binding": 892,
+      "zero_inflow_if_bound": 892,
+      "main_matrix_inflow_cm": 0.18208016254254225,
+      "reduction_if_only_upper_bound_changed_cm": 0.1579029269332489
+    }
+  },
+  "300": {
+    "steps": 1174,
+    "evaluations": 28125,
+    "unique": 833,
+    "ambiguous": 341,
+    "lower": {
+      "saturated_only": 276,
+      "binding": 0,
+      "zero_inflow_if_bound": 0,
+      "main_matrix_inflow_cm": 0.9842245616571398,
+      "reduction_if_only_upper_bound_changed_cm": 0.0
+    },
+    "upper": {
+      "saturated_only": 276,
+      "binding": 0,
+      "zero_inflow_if_bound": 0,
+      "main_matrix_inflow_cm": 0.9842245616571398,
+      "reduction_if_only_upper_bound_changed_cm": 0.0
+    }
+  },
+  "301": {
+    "steps": 1244,
+    "evaluations": 29057,
+    "unique": 749,
+    "ambiguous": 495,
+    "lower": {
+      "saturated_only": 327,
+      "binding": 0,
+      "zero_inflow_if_bound": 0,
+      "main_matrix_inflow_cm": 1.2813725298589334,
+      "reduction_if_only_upper_bound_changed_cm": 0.0
+    },
+    "upper": {
+      "saturated_only": 327,
+      "binding": 0,
+      "zero_inflow_if_bound": 0,
+      "main_matrix_inflow_cm": 1.2813725298589334,
+      "reduction_if_only_upper_bound_changed_cm": 0.0
+    }
+  },
+  "410": {
+    "steps": 1006,
+    "evaluations": 18171,
+    "unique": 1006,
+    "ambiguous": 0,
+    "lower": {
+      "saturated_only": 1006,
+      "binding": 731,
+      "zero_inflow_if_bound": 701,
+      "main_matrix_inflow_cm": 0.1992761644576451,
+      "reduction_if_only_upper_bound_changed_cm": 0.1438929719907623
+    },
+    "upper": {
+      "saturated_only": 1006,
+      "binding": 731,
+      "zero_inflow_if_bound": 701,
+      "main_matrix_inflow_cm": 0.1992761644576451,
+      "reduction_if_only_upper_bound_changed_cm": 0.1438929719907623
+    }
+  },
+  "438": {
+    "steps": 1006,
+    "evaluations": 18483,
+    "unique": 1006,
+    "ambiguous": 0,
+    "lower": {
+      "saturated_only": 1006,
+      "binding": 1006,
+      "zero_inflow_if_bound": 1006,
+      "main_matrix_inflow_cm": 0.2536660275131393,
+      "reduction_if_only_upper_bound_changed_cm": 0.2536660275131393
+    },
+    "upper": {
+      "saturated_only": 1006,
+      "binding": 1006,
+      "zero_inflow_if_bound": 1006,
+      "main_matrix_inflow_cm": 0.2536660275131393,
+      "reduction_if_only_upper_bound_changed_cm": 0.2536660275131393
+    }
+  }
+}
