@@ -1,0 +1,168 @@
+{
+  "candidate": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "base": "8a453b14502a3396fb547859575c59403d31118f",
+  "selection": "BLOCKED_OWNER_SELECTION",
+  "unresolved": 112,
+  "inherited_pass": false,
+  "local_cases": [
+    "assimilation",
+    "boesten",
+    "drainage",
+    "low_air_policy",
+    "macropore_core_profile",
+    "macropore_policy",
+    "root_contract",
+    "root_oxygen"
+  ],
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "measurements": {
+    "current-shared": {
+      "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+      "drivers": 16,
+      "compile_and_link_requests": 94,
+      "reused": 6,
+      "executables_equal_to_current_shared": null,
+      "processes": 110
+    },
+    "current-separate": {
+      "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+      "drivers": 16,
+      "compile_and_link_requests": 100,
+      "reused": 0,
+      "executables_equal_to_current_shared": 16,
+      "processes": 116
+    },
+    "canonical-shared": {
+      "head": "8a453b14502a3396fb547859575c59403d31118f",
+      "drivers": 12,
+      "compile_and_link_requests": 50,
+      "reused": 6,
+      "executables_equal_to_current_shared": 0,
+      "processes": 62
+    },
+    "samepath": {
+      "head": "8a453b14502a3396fb547859575c59403d31118f",
+      "drivers": 12,
+      "compile_and_link_requests": 50,
+      "reused": 6,
+      "executables_equal_to_current_shared": 12,
+      "processes": 62
+    }
+  },
+  "observed": "Actual compiler and link invocations. All six original cases retained inputs, flags, stdin and stdout at O0/O2. Baseline executables matched only after controlling the source directory. Both local candidate compilation modes produced identical executables. No elapsed-time claim.",
+  "rejected_same_size_changes": 4,
+  "hosted": {
+    "O2": {
+      "job": 162050167907,
+      "run": 52389495931,
+      "id": 18096601678,
+      "digest": "1b1e2974dcdb63e343b9c861a311f66264f265284559aeccd34f98210223327b",
+      "actor": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+      "merge": "9cb2d6c7c6aef6cf0d55bfeac25fbfdd6400c409",
+      "tree": "a478cd41136d1dcd225c3596705a53a470c121de",
+      "lines": [
+        "Image: ubuntu-26.04",
+        "HEAD is now at 9cb2d6c Merge e0feb61dd3415f2160cb7de4bead5403e2869388 into 8a453b14502a3396fb547859575c59403d31118f",
+        "ACTUAL_REAL_POOL_BASELINE_CHANGED_OUTPUT_EXACT_PASS",
+        "CROP15_CODEC_QUALIFICATION_PASS O2",
+        "Artifact arch-closure15-O2.zip successfully finalized. Artifact ID 18096601678"
+      ]
+    },
+    "O0": {
+      "job": 162050168520,
+      "run": 52389495931,
+      "id": 18095044667,
+      "digest": "f454bf7e46bcc2cd1786f67e62fd38c682d202f4df55c4343c7f088b723b5b30",
+      "actor": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+      "merge": "9cb2d6c7c6aef6cf0d55bfeac25fbfdd6400c409",
+      "tree": "a478cd41136d1dcd225c3596705a53a470c121de",
+      "lines": [
+        "Image: ubuntu-26.04",
+        "HEAD is now at 9cb2d6c Merge e0feb61dd3415f2160cb7de4bead5403e2869388 into 8a453b14502a3396fb547859575c59403d31118f",
+        "ACTUAL_REAL_POOL_BASELINE_CHANGED_OUTPUT_EXACT_PASS",
+        "CROP15_CODEC_QUALIFICATION_PASS O0",
+        "Artifact arch-closure15-O0.zip successfully finalized. Artifact ID 18095044667"
+      ]
+    }
+  },
+  "earlier_scope": "Same production, tests and tool inputs. The Hupsel writer and whole-tree source guard changed. The previous guard is not a result on the current head. No seasonal, universal concurrency or macro contact admission.",
+  "unique_held_inputs": 212,
+  "hosted_observations": {
+    "O2": {
+      "worker_events": 196,
+      "worker_shared_objects": 179,
+      "worker_shared_modules": 193,
+      "workers": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      },
+      "crop_events": 53,
+      "crop_shared_objects": 38,
+      "crop_results": {
+        "baseline-matrix": "",
+        "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+        "candidate-matrix": "",
+        "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+      },
+      "crop_schema": {
+        "schema-3-1.bin": "6a90fcb34a2e31a09f2eeea43c7e566d12cf9ecd469e8017177daf2475768718",
+        "schema-0-0.bin": "c62c2f1197b89ce5554b47f19585c5baa960acf07a39a9505a428ff0977dc63a",
+        "schema-1-0.bin": "d984cb600955a4494de6e5f600cd74d6164b4415dae4b369109cada2f1f5617d",
+        "schema-0-1.bin": "5c833582cbde0e77f6045c5901ace392014be42358ca2730644e60497d2e0f32",
+        "schema-1-1.bin": "84acc5d07e1d69090c077c74afe5ec0972888bf8ac5ea3366b9e4fbaa355553c",
+        "schema-2-1.bin": "3b655c5d094d718365e62e0bcad6d7378c63892dd7030177aa1d37ad7ea763ae",
+        "schema-3-0.bin": "a0e6dfb25f95734620733f2052be8babfa6219bbb98aada44f857e4eba43c663",
+        "schema-2-0.bin": "669a36887895b8221d09c89491c705fe0f78a33a091d3b4b7a7f2f0ad61307b6"
+      },
+      "compiler": "/usr/bin/x86_64-linux-gnu-gfortran-15",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e"
+    },
+    "O0": {
+      "worker_events": 196,
+      "worker_shared_objects": 179,
+      "worker_shared_modules": 193,
+      "workers": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      },
+      "crop_events": 53,
+      "crop_shared_objects": 38,
+      "crop_results": {
+        "baseline-matrix": "",
+        "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+        "candidate-matrix": "",
+        "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+      },
+      "crop_schema": {
+        "schema-3-0.bin": "a0e6dfb25f95734620733f2052be8babfa6219bbb98aada44f857e4eba43c663",
+        "schema-1-1.bin": "84acc5d07e1d69090c077c74afe5ec0972888bf8ac5ea3366b9e4fbaa355553c",
+        "schema-1-0.bin": "d984cb600955a4494de6e5f600cd74d6164b4415dae4b369109cada2f1f5617d",
+        "schema-2-0.bin": "669a36887895b8221d09c89491c705fe0f78a33a091d3b4b7a7f2f0ad61307b6",
+        "schema-0-0.bin": "c62c2f1197b89ce5554b47f19585c5baa960acf07a39a9505a428ff0977dc63a",
+        "schema-2-1.bin": "3b655c5d094d718365e62e0bcad6d7378c63892dd7030177aa1d37ad7ea763ae",
+        "schema-3-1.bin": "6a90fcb34a2e31a09f2eeea43c7e566d12cf9ecd469e8017177daf2475768718",
+        "schema-0-1.bin": "5c833582cbde0e77f6045c5901ace392014be42358ca2730644e60497d2e0f32"
+      },
+      "compiler": "/usr/bin/x86_64-linux-gnu-gfortran-15",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e"
+    }
+  },
+  "bundle": {
+    "bytes": 37828,
+    "sha256": "7877036878a457aa391c8d4dbec4138b9ad081f22efda8d50ff0cdc59a5a53e1",
+    "members": 30
+  }
+}
