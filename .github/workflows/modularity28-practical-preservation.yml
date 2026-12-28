@@ -1,0 +1,51 @@
+name: MOD28 practical nonmacro preservation
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-practical-preservation.yml']
+permissions:
+  contents: read
+jobs:
+  practical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /integration/audits/evidence/SWAP431_ORIGINAL_SOURCE.zip.b64
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - name: Run existing practical qualification on the actual executor split
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          gfortran --version
+          python -B tools/solute/qualify_practical_release06.py --optimization O2 --output "$RUNNER_TEMP/practical28"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-practical-O2
+          path: |
+            ${{ runner.temp }}/practical28/QUALIFICATION.json
+            ${{ runner.temp }}/practical28/*build/BUILD.json
+            ${{ runner.temp }}/practical28/*.stderr
+            ${{ runner.temp }}/practical28/*.stdout
+            ${{ runner.temp }}/practical28/*-full/daily.jsonl
+            ${{ runner.temp }}/practical28/*-cold/daily.jsonl
+            ${{ runner.temp }}/practical28/*-full/accepted-column-1-day-*.zip
+            ${{ runner.temp }}/practical28/*-cold/accepted-column-1-day-*.zip
+          retention-days: 30
