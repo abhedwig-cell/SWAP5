@@ -527,6 +527,8 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fsi/run_sw431_fsi39_current_preservation.sh': '100644 blob 82a4a931c85b6e1ab17bff500016b6f7b2d1af47',
+    '.github/workflows/f-si39-b110-ksatexm.yml': '100644 blob 6adb38d744c938450137cb945445514698cb5d11',
     'tests/fapp/run_ppa_wu03_preservation.sh': '100644 blob 5917a69aa5431b453b046c821010049df64d1527',
     '.github/workflows/ppa-wu03-common-forcing-adapter.yml': '100644 blob bb041f8c6ea9f33720cca7b8a503a5dca1e21ecd',
     '.github/workflows/swap431-crop-file-weather-production.yml': '100644 blob 4726ca7b38ce3bad5a641704bada883d8a374904',
