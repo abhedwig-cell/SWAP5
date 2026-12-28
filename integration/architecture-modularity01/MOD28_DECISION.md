@@ -1,0 +1,19 @@
+# SWAP5 modularity decision, 28 December 2026
+
+**Hold canonical integration.** [#2138](https://github.com/abhedwig-cell/SWAP5/pull/2138) is admitted at `8a453b1450`. The executor in [#2144](https://github.com/abhedwig-cell/SWAP5/pull/2144) and the owner repairs in [#2149](https://github.com/abhedwig-cell/SWAP5/pull/2149) still need qualification together against canonical. No release.
+
+GitHub test merge `a253ad0ca0fed0173681882f3bcc76718f432c50` has the same tree as the tested candidate. At 16:09 UTC all 72 workflows on #2144 and 14 on #2149 were queued or pending. No hosted result is inferred from local tests.
+
+| Scope | Verified boundary | Remaining decision or test |
+|---|---|---|
+| Modular build | Independent policy and 17-source core profile at O0/O2. The ordinary build excludes the concrete executor. Native water injects it explicitly. Refused trials leave committed state unchanged. | Rerun architecture and owner checks on the final merge tree. The impact inventory reports 87 paths and grants no automatic admission. |
+| Practical macro-off | Three registered projects, 4,384 days and 4,378 restarted daily records per optimization. Twelve full or restarted comparisons matched the admitted SWAP5 outputs. Current MC-SOL01 passed five grid cases, balances and cold restart at O0/O2. | Closed within that domain. Keep SaltFarm chemistry limited to the tested inputs. |
+| Hupsel | Registered water route, 1,096 days. The local seven-day crop and two restarts passed. Oxygen failed its historical limit on day 584. | Cross the original GNU 15.2 inputs and builds in the 120-day fallow case. Verify growth, storage, export and energy against the original bounds. |
+| Grassgrowth | Registered route, 1,827 days. Three original thermal days with restart passed. | Reconcile the held-out stress and energy differences using the original time step. |
+| Andelst | Prescribed water profile, 481 days with restart. The four-cell dry and wet tests passed separately on the conditional stack. | Resolve the historical contact slowdown near day 2.81746 and node 25. Require full coupled heat, chemistry and mutable biology evidence. Keep [#2136](https://github.com/abhedwig-cell/SWAP5/pull/2136) separate. |
+
+**Owner tests.** [Candidate](https://github.com/abhedwig-cell/SWAP5/commit/5c4e8521c54892ccb0a8e7470e15292c226c6c45), tree `a58c702126106ed90f7fd7d3fdec6da8dafb0dce`. A clean depth-32 checkout of the previous merge passed 42 current and seven original source tests. The new source passed 42 current checks. The old WU03 job stopped at its superseded M1-C3 Task2 lock after the 110-interval irrigation test. The original owner replay and the current preservation job passed separately. All 54 independent cases agreed at O0/O2. Current crop weather runs matched across optimizations and restarts. The B19 crop probe covers case 1. Historical checks use their original trees. The more recent Gash scientific comparison still rejects the broad source delta and receives no new qualification.
+
+**Parallel work.** A direct combination with [#2148](https://github.com/abhedwig-cell/SWAP5/pull/2148) and [#2150](https://github.com/abhedwig-cell/SWAP5/pull/2150) fails inventory validation because the earlier parent predates `verify_energy_owners.sh`. A local trial bound both guards to the actual intermediate parents. All 44 source tests passed. Six F-SI35 output files matched the noncombined run. Dry transfer was zero. In the wet case the reported storage change differed from transfer by 3.307e-18 cm against the 1e-12 cm limit. Rejection, rollback, restart and tenth-step recovery passed at O0/O2. This was a local test only. Use the actual integration parents and repeat the native tests if these branches are combined.
+
+[Machine-readable results](MOD28_COLD_OWNER.json) · [Local logs and checksums](MOD28_COLD_OWNER.tar.xz) · [Prior evidence and limitations](MOD28_CLOSURE_MATRIX.md)

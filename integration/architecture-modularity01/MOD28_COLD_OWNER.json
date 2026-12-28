@@ -1,0 +1,171 @@
+{
+  "compiler": "GNU Fortran 14.2.0 local",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "prior_test_merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+  "tested_postimage": "567a6c8c9e252a6e892e16babbcaf88fce411071",
+  "tested_tree": "a58c702126106ed90f7fd7d3fdec6da8dafb0dce",
+  "files": [
+    ".github/workflows/ppa-wu03-common-forcing-adapter.yml",
+    ".github/workflows/swap431-crop-file-weather-production.yml",
+    ".github/workflows/swap431-crop-fkt-b110-scientific-successor.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fapp/run_ppa_wu03_preservation.sh"
+  ],
+  "src_tree": "f81edd29eac4f61b619ed20856ca70110897bdca",
+  "prior_to_postimage_changes_to_production_or_crop_driver": false,
+  "cold_start": {
+    "test_merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+    "depth": 32,
+    "shared_git_object_directory": false,
+    "live_tests": 42,
+    "historical_tests": 7,
+    "worker_preparation_equal_except_output_directories": true,
+    "previous_worker_and_crop_runs": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+    "native_worker_crop_rerun_here": false,
+    "historical_owner": "4bbb3962eca3918bc0ace509a92831c52436ee42"
+  },
+  "mc_sol01": {
+    "test_merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+    "nomacro_complete01_payloads_present": false,
+    "real_build_events_per_optimization": 345,
+    "execution_events": 86,
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "grid_cases": [
+      "minimum",
+      "refined",
+      "deep",
+      "deep_dry_short",
+      "maximum"
+    ],
+    "restart_sha256": "42d92009baeb4e7a90ef2e2ebbd22c79df69cb05bc7cf0e01e7cea39bf192e4f",
+    "max_abs_native_water_residual_cm": 1.1698541441118593e-16,
+    "max_abs_native_solute_residual_mg_cm2": 8.578749689791554e-16,
+    "legacy_controls": 10,
+    "workflow_refusals": 6
+  },
+  "wu03": {
+    "owner_and_independent_head": "9367552d4a872e2add5292a66205dc11e39d9352",
+    "independent_matrix_cases": 54,
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "exact_output_identity": true,
+    "legacy_failure": "M1-C3 Task2 successor blob drift",
+    "original_admission": "97c4471155001e12133109be5eb6bd95f799eb00",
+    "original_replay": "PASS",
+    "fsi35_actual_replay": "PASS",
+    "fkt21_native": "PASS",
+    "current_complete_preservation": "PASS",
+    "execution_commit": "567a6c8c9e252a6e892e16babbcaf88fce411071",
+    "fkt21_registered_sources": 14,
+    "fkt21_inputs_and_driver_tree_equal_canonical": true,
+    "original_fci93_and_fkt21_replayed": true,
+    "original_preservation_exit_on_prior_merge": 93,
+    "old_failure_after_110_irrigation_intervals": true,
+    "MC_IRR01_SENSOR_SSDI_RUNTIME_SHA256": "2ee223a75ed4d82c83d3ee7b5d04446dcacc9c2f7bdba25a798b240631452681",
+    "F_APP07_COMPOSITION_OUTPUT_SHA256": "cf6581cb6f0907352133b4acb9b2743446916315f47e53092f642b106ba8b88c"
+  },
+  "weather": {
+    "historical_owner": "f2e825d99006e5ab160f130f207903518e1efd4a",
+    "original_verify_only": "PASS",
+    "old_generic_guard_on_current": "foreign Gash scientific delta",
+    "current_execution": "PASS",
+    "execution_commit": "9367552d4a872e2add5292a66205dc11e39d9352",
+    "cases": [
+      "neutral",
+      "dry",
+      "hydraulic"
+    ],
+    "continuous_vs_restart_and_O0_vs_O2": "byte-identical reported outputs"
+  },
+  "crop_fkt": {
+    "historical_owner": "9bbb39aee4395ad4b51e7dab34da8c4723cd14f8",
+    "original_verify_only": "PASS",
+    "current_execution": "PASS",
+    "execution_commit": "9367552d4a872e2add5292a66205dc11e39d9352"
+  },
+  "live_controls_on_postimage": {
+    "source": 42,
+    "INT12C_negative": 9,
+    "MC_legacy": 10,
+    "MC_workflow_refusals": 6
+  },
+  "hosted_qualification": false,
+  "canonical_admission": false,
+  "github_candidate": "5c4e8521c54892ccb0a8e7470e15292c226c6c45",
+  "parent": "16bcf9f9dd20dd0317c9ef8d9486f4373018d165",
+  "conditional_stack": {
+    "pr2148": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+    "pr2150": "0def5658384568c726461437953e056cdc7bc1c9",
+    "local_test_head": "41bfed07be31027753ad44fdece207a9ee873a12",
+    "tree": "baee309d36ee737f86a3f923923cf8bafd92997f",
+    "registered_parents_rebound_locally": 2,
+    "source_controls": 44,
+    "negative_INT12C": 10,
+    "scientific_equivalence": false,
+    "sibling_branches_changed": false,
+    "canonical": false,
+    "fsi35": "PASS",
+    "macro_transfer": "PASS",
+    "reported_values": {
+      "COVERED_CM": "0.000080212600432703039",
+      "NODE2_RATE": "-0.080212600432703035",
+      "MACRO_GAIN": "0.000080212600432699732",
+      "INTERNAL_RES": "0E-16",
+      "MACRO_RES": "0E-16"
+    },
+    "abs_transfer_storage_discrepancy_cm": "3.307E-18",
+    "abs_transfer_sink_discrepancy_cm": "4E-21",
+    "original_tolerance_cm": "1e-12",
+    "fsi35_exact_comparison": {
+      "o0-surface": "730b7c6b3e8a1aad95d7f7d976acd7ccea41dec429f360c1630f683e7b28ca92",
+      "o0-task2": "8ee96ac4fdce2a96b92e5a881c3d7a51af31bf340b6663905ce91914ed8aabf1",
+      "o0-dispatch": "3b32582060d3af64aeb9ab59be7c2ed6a32aeb36078561999b0e3c90519a5b6b",
+      "o2-surface": "730b7c6b3e8a1aad95d7f7d976acd7ccea41dec429f360c1630f683e7b28ca92",
+      "o2-task2": "8ee96ac4fdce2a96b92e5a881c3d7a51af31bf340b6663905ce91914ed8aabf1",
+      "o2-dispatch": "3b32582060d3af64aeb9ab59be7c2ed6a32aeb36078561999b0e3c90519a5b6b"
+    }
+  },
+  "claim": "Local tests only. No scientific equivalence, runner admission or merge inferred. MC and crop model executions on prior test merge have identical production and model test inputs. WU03 preservation is rerun on the candidate.",
+  "source_and_execution_control": "Three distinct preflight failures. The tests from the pinned trees were run on those actual trees. They do not prove current physics. Current native executions are reported separately.",
+  "execution_criteria": "All numerical assertions, refusal checks and O0/O2 comparison operators retained. No production edits in repair.",
+  "git_service": "The candidate tree was reconstructed from the five pinned files, fetched from GitHub by SHA and diffed against the local candidate. Branch acceptance and hosted checks are separate.",
+  "modular_selection": {
+    "candidate": {
+      "count": 87,
+      "status": "BLOCKED_OWNER_SELECTION",
+      "inherited_pass": false,
+      "required_followup": [
+        "affected state/solver physical composition",
+        "affected owner integration/admission and restart/coupling gates",
+        "full moving F-CI when admission authority requires it"
+      ]
+    },
+    "stack": {
+      "count": 13,
+      "status": "BLOCKED_OWNER_SELECTION",
+      "inherited_pass": false,
+      "required_followup": []
+    },
+    "combined": {
+      "count": 89,
+      "status": "BLOCKED_OWNER_SELECTION",
+      "inherited_pass": false,
+      "required_followup": [
+        "affected state/solver physical composition",
+        "affected owner integration/admission and restart/coupling gates",
+        "full moving F-CI when admission authority requires it"
+      ]
+    }
+  },
+  "same_modular_feedback_inputs_as_2144": true,
+  "archive": {
+    "name": "MOD28_COLD_OWNER.tar.xz",
+    "sha256": "86575e8ed7923259e311d7cdc662a9a88dc29c109077b2e9f56eca2ea20a5814",
+    "members": 80
+  }
+}
