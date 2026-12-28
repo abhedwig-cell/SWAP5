@@ -1,0 +1,207 @@
+{
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "build": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+  "scope": "Current production inputs matched in MOD28_MERGE75. Diagnostic only. Starts on days 566 and 583 use a checkpoint from the canonical build. The start on day 584 is the output of this same executable after the 583 transfer. No cross-version codec qualification, independent full trajectory, whole science admission or replacement reference.",
+  "grid_archive": "b22758b72f94916a4d4c03bc9f472d1c957e81dc42c98cd7111bbda468ee484e",
+  "unchanged_oxygen_bound_cm": 5.371840000016327e-07,
+  "prior_evidence": {
+    "reference_status": "REFERENCE_UNDERRESOLVED",
+    "grid_pr": 1528,
+    "finest_legacy_change": 2.4784465e-05,
+    "finest_strict_change": 2.4764626e-05,
+    "implicit_pr": 1553,
+    "implicit_result": "COMPLETE_CANONICAL_REFERENCE_ONLY_EXPERIMENT_SELF_CONVERGENCE_SCREEN_FAILED"
+  },
+  "runs": {
+    "O0-583-584": {
+      "seed": "fab0c260a505c3092c27f9c136dcd780561e7c8cfb182cdc6801b4caa3a59ae0",
+      "exe": "1401c361039c0543e480644af62e1410a1975b06c5705f19ddc377abed894517",
+      "seconds": 11.327291728994169,
+      "exit_code": 0,
+      "end": "e720f07494c7df41646373451bc14c65e83189db09ff7ab4f92814e533777fb8",
+      "days": 1,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 5.662137425588298e-15,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 1.0705248331463678e-12,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    },
+    "O0-566-591": {
+      "seed": "0ab476c9f0c001c74871cf99dbbf6da92fcf35d9b03d23287f14888a8ace560d",
+      "exe": "1401c361039c0543e480644af62e1410a1975b06c5705f19ddc377abed894517",
+      "seconds": 41.568835163001495,
+      "exit_code": 0,
+      "end": "8dedb767bfb1fac03d7e7348b539e979fd69d2dd666ca95095048a24190616d1",
+      "days": 25,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 1.1657341758564144e-14,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 1.2521207843119273e-12,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    },
+    "O0-584-591": {
+      "seed": "e720f07494c7df41646373451bc14c65e83189db09ff7ab4f92814e533777fb8",
+      "exe": "1401c361039c0543e480644af62e1410a1975b06c5705f19ddc377abed894517",
+      "seconds": 9.69121127499966,
+      "exit_code": 0,
+      "end": "8dedb767bfb1fac03d7e7348b539e979fd69d2dd666ca95095048a24190616d1",
+      "days": 7,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 1.1324274851176597e-14,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 7.764368604071435e-13,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    },
+    "O2-583-584": {
+      "seed": "fab0c260a505c3092c27f9c136dcd780561e7c8cfb182cdc6801b4caa3a59ae0",
+      "exe": "67bb9f8fb28282374582396154a4f2a896253e481b6ee17f8fab05040246b19d",
+      "seconds": 7.34060221999971,
+      "exit_code": 0,
+      "end": "e720f07494c7df41646373451bc14c65e83189db09ff7ab4f92814e533777fb8",
+      "days": 1,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 5.662137425588298e-15,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 1.0705248331463678e-12,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    },
+    "O2-566-591": {
+      "seed": "0ab476c9f0c001c74871cf99dbbf6da92fcf35d9b03d23287f14888a8ace560d",
+      "exe": "67bb9f8fb28282374582396154a4f2a896253e481b6ee17f8fab05040246b19d",
+      "seconds": 27.542674509997596,
+      "exit_code": 0,
+      "end": "8dedb767bfb1fac03d7e7348b539e979fd69d2dd666ca95095048a24190616d1",
+      "days": 25,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 1.1657341758564144e-14,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 1.2521207843119273e-12,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    },
+    "O2-584-591": {
+      "seed": "e720f07494c7df41646373451bc14c65e83189db09ff7ab4f92814e533777fb8",
+      "exe": "67bb9f8fb28282374582396154a4f2a896253e481b6ee17f8fab05040246b19d",
+      "seconds": 6.035476242999721,
+      "exit_code": 0,
+      "end": "8dedb767bfb1fac03d7e7348b539e979fd69d2dd666ca95095048a24190616d1",
+      "days": 7,
+      "ledger": {
+        "water": {
+          "maximum_recomputed": 1.1324274851176597e-14,
+          "continuity": 0,
+          "unit": "cm"
+        },
+        "solute": {
+          "maximum_recomputed": 7.764368604071435e-13,
+          "continuity": 0,
+          "unit": "mg_cm2"
+        }
+      },
+      "same_as_canonical": [
+        "checkpoint",
+        "all budget rows",
+        "all crop rows"
+      ]
+    }
+  },
+  "daily": {
+    "584": {
+      "swap431_cm": 0.003593541147,
+      "swap5_cm": 0.0033488614572728895,
+      "delta_mm": -0.002446796897271103,
+      "ratio_to_bound": 455.4858106838004,
+      "inside_bound": false,
+      "reference_change_mm": -0.0029311981000000034,
+      "sw431_irrigation_mm": 20,
+      "sw431_rain_mm": 0,
+      "substeps": 4060,
+      "actual_transpiration_delta_mm": 0.0024527451565131697
+    },
+    "591": {
+      "swap431_cm": 0.000678379163,
+      "swap5_cm": 0.0005673103518437146,
+      "delta_mm": -0.0011106881115628545,
+      "ratio_to_bound": 206.76120501717824,
+      "inside_bound": false,
+      "reference_change_mm": -0.0015883279899999998,
+      "sw431_irrigation_mm": 20,
+      "sw431_rain_mm": 0,
+      "substeps": 3962,
+      "actual_transpiration_delta_mm": 0.0011113625106040637
+    }
+  },
+  "canonical_merge": false,
+  "scientific_admission": false,
+  "inputs": {
+    "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+    "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+    "maize.crp": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+    "swap.swp": "743cff140613f2ffb8171c02dff273fb95ba57ae229a6558d20cd6f637790db0",
+    "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+    "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+    "input.nml": "14d7a87e52d2de20f70e55005e40aa756f8c713e1758fc9f0d57a60940ee89c7"
+  },
+  "archive_sha256": "f63acec4eac9760f711d6ae2eabb4845e324536e924e6e18bb3d38130ebc3b11"
+}
