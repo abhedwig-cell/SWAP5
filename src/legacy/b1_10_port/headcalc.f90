@@ -135,6 +135,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
    real(8)                          :: factmax, factmax1, sump, sum1, sumold, deviat, q1
    logical                          :: flnonconv, flnonconv3
    logical                          :: flboth, flok
+   logical                          :: coupled_balance_retry
    character(len=200)               :: message
    character(len=19)                :: datetime
    character(len=10)                :: cval
@@ -585,6 +586,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
       if (fldecmprat) MaxIt1 = 2*MaxIt
    end if
    sump = 0.d0
+   coupled_balance_retry = .false.
    do solver_numbit = 1, MaxIt1
       state%numbit = solver_numbit
       ctx%diagnostics%nonlinear_iterations = ctx%diagnostics%nonlinear_iterations + 1
@@ -809,7 +811,12 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
          Fmax = maxval(dabs(fsi_ws%residual(1:NN)))
 
 !        test for iteration progress, if Newton-step is too large: reduce dh by multiplication factor
-         if (sump < sumold .OR. Fmax < CritDevBalCp) goto 1
+         ! After a failed coupled refresh, a locally small residual alone
+         ! must not bypass backtracking while the total balance still fails.
+         if (sump < sumold) goto 1
+         if (Fmax < CritDevBalCp) then
+            if (.not. coupled_balance_retry .or. abs(sum1) <= CritDevBalTot) goto 1
+         end if
          factor = factor / 3.0d0
 
       end do
@@ -827,6 +834,8 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
 
 !     check on convergence of solution
 
+      ! The extra line-search condition lasts for one correction only.
+      coupled_balance_retry = .false.
       call check_candidate_convergence()
 
 !     implemented to improve iteration performance in case of macropores
@@ -871,6 +880,7 @@ subroutine headcalc(worker, fsi_workspace, history, state_binding, evaluation_co
             Fmax = maxval(abs(fsi_ws%residual(1:NN)))
             call check_candidate_convergence()
             if (any(.not.ieee_is_finite(fsi_ws%residual(1:NN))) .or. typed_bottom_invalid) flnonconv = .true.
+            if (provider_macropore_active .and. abs(sum1) > CritDevBalTot) coupled_balance_retry = .true.
          end if
       end if
 
