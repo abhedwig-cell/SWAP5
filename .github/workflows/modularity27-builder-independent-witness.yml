@@ -1,0 +1,82 @@
+name: MOD27 independent native-water build preservation
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity27-builder-independent-witness.yml']
+permissions:
+  contents: read
+jobs:
+  native-water:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+      OPT: ${{ matrix.opt }}
+      FC: gfortran-13
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a64ac78e97bdbf9a46cd1b743d58268e3bf113b
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - name: Native-water compile/link on the independent builder actor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod27"
+          mkdir "$root"
+          gfortran-13 --version > "$root/compiler.txt"
+          python -B tools/solute/build_project.py --native-water --optimization "$OPT" --output "$root/build" 2>&1 | tee "$root/build.log"
+          python -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'mod27'
+          b=json.loads((root/'build/bundle.json').read_text())
+          c=json.loads((root/'build/column/build-complete.json').read_text())
+          sha=lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          assert b['status']==c['status']=='BUILT'
+          assert c['candidate']==os.environ['PIN']
+          assert b['optimization']==os.environ['OPT']
+          assert c['flags'][0]=='-'+os.environ['OPT']
+          assert 'app/solute_project/main_water.f90' in c['input_sha256']
+          assert 'tools/solute/build_project.py' in c['input_sha256']
+          assert all(sha(p)==h for p,h in c['input_sha256'].items())
+          assert all(sha(p)==h for p,h in b['executable_sha256'].items())
+          assert b['executable_sha256'][b['exe']]==c['executable_sha256']
+          new=c['new_project_providers']
+          assert len(new)==len(set(new)) and 'app/solute_project/main_water.f90' in new
+          result=dict(status='ACTUAL_INDEPENDENT_NATIVE_WATER_COMPILE_LINK_PASS',source=c['candidate'],
+                      compiler=c['compiler'],optimization=b['optimization'],
+                      providers=c['provider_count'],reused=c['reused_provider_objects'],
+                      new_providers=new,executable_sha256=c['executable_sha256'],
+                      build_source_sha256=c['input_sha256'],model_execution_claimed=False,
+                      canonical_admission_claimed=False)
+          (root/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(result['status'])
+          PY
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod27-native-water-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/mod27/compiler.txt
+            ${{ runner.temp }}/mod27/build.log
+            ${{ runner.temp }}/mod27/RESULT.json
+            ${{ runner.temp }}/mod27/build/bundle.json
+            ${{ runner.temp }}/mod27/build/events.json
+            ${{ runner.temp }}/mod27/build/column/build-complete.json
+            ${{ runner.temp }}/mod27/build/*.stderr
+          retention-days: 30
