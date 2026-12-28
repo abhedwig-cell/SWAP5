@@ -1,0 +1,69 @@
+name: MOD27 exact independent builder source authority
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity27-builder-source-authority.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PIN: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tools/solute/build_project.py
+      - name: Current finite actor and original architecture controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          mkdir "$RUNNER_TEMP/mod27-source"
+          python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/mod27-source/RESULT.json"
+          python -B integration/architecture-modularity01/test_scope.py 2>&1 | tee "$RUNNER_TEMP/mod27-source/test-scope.log"
+          python -B integration/architecture-modularity01/test_closure_scope15.py 2>&1 | tee "$RUNNER_TEMP/mod27-source/test-closure15.log"
+          python -B - <<'PY' | tee "$RUNNER_TEMP/mod27-source/test-builder27.log"
+          import sys,unittest,os
+          sys.path.insert(0,'integration/architecture-modularity01')
+          import verify_scope as s
+          class Builder27(unittest.TestCase):
+              @classmethod
+              def setUpClass(cls):
+                  cls.head=os.environ['PIN']
+                  cls.now=s.tree(cls.head)
+              def read(self,p): return s.git('show',self.head+':'+p)
+              def test_builder_reader_drift(self):
+                  p=s.BUILDER27_PATH
+                  with self.assertRaises(AssertionError):
+                      s.validate(dict(self.now),lambda q:self.read(q)+b'\n# drift' if q==p else self.read(q))
+              def test_builder_tree_drift(self):
+                  now=dict(self.now);now[s.BUILDER27_PATH]=s.entry(b'changed build')
+                  with self.assertRaises(AssertionError):s.validate(now,self.read)
+              def test_added_macro_biology_refused(self):
+                  now=dict(self.now);now['app/hybrid_water/biology27.f90']=s.entry(b'new physics')
+                  with self.assertRaises(AssertionError):s.validate(now,self.read)
+              def test_inherited_reader_drift_refused(self):
+                  p='src/runtime/mod_fmr_parallel_worker_pool.f90'
+                  with self.assertRaises(AssertionError):
+                      s.validate(dict(self.now),lambda q:self.read(q)+b'\n! drift' if q==p else self.read(q))
+              def test_actual_historical_owner_is_still_strict(self):
+                  base=s.BUILDER27_BASE
+                  s.validate16(s.tree(base),lambda p:s.git('show',base+':'+p))
+                  with self.assertRaises(AssertionError):s.validate16(dict(self.now),self.read)
+          unittest.main(verbosity=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod27-independent-builder-source
+          path: ${{ runner.temp }}/mod27-source
+          retention-days: 30
