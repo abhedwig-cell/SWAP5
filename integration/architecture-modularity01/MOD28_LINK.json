@@ -1,0 +1,195 @@
+{
+  "base": "8a453b14502a3396fb547859575c59403d31118f",
+  "candidate": "5c4e8521c54892ccb0a8e7470e15292c226c6c45",
+  "test_merge": "a253ad0ca0fed0173681882f3bcc76718f432c50",
+  "tree": "a58c702126106ed90f7fd7d3fdec6da8dafb0dce",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "ordinary": {
+    "0": {
+      "provider_sha256_checks": 232,
+      "original_clean_build": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "executable_sha256": "cf1f14f5e163f06a6c418cacdd5e2b32f1c735813b413bf44fa9731383cf0d10",
+      "backend": true,
+      "concrete_executor": false,
+      "inner_provider": false
+    },
+    "2": {
+      "provider_sha256_checks": 232,
+      "original_clean_build": "7f31b836250c4612e62683087bcbd4c1ebe5ada5",
+      "executable_sha256": "fa510dabc54377bccfb1d6d6e12e3f5153edc039659dfd68dae1b8dfbc7b9f62",
+      "backend": true,
+      "concrete_executor": false,
+      "inner_provider": false
+    }
+  },
+  "shared": {
+    "0": {
+      "wu01_reused_objects": 275,
+      "removed": [
+        "test.o",
+        "mod_fmr_production_application_bootstrap.o",
+        "mod_macropore_single_column_runtime.o",
+        "mod_ppa_wu05a16_inner_macropore_provider.o"
+      ],
+      "driver": "tests/ross/test_ross12_serialized_production_wiring.f90",
+      "output_sha256": "96d31ea2d5ed05ef92a78820fd4cd1f70b9ea013ab982e9850d18551f516c4e2",
+      "bootstrap_link_without_executor": "REJECTED_AS_EXPECTED",
+      "runtime": "PASS",
+      "concrete_executor": false,
+      "inner_provider": false
+    },
+    "2": {
+      "wu01_reused_objects": 275,
+      "removed": [
+        "test.o",
+        "mod_fmr_production_application_bootstrap.o",
+        "mod_macropore_single_column_runtime.o",
+        "mod_ppa_wu05a16_inner_macropore_provider.o"
+      ],
+      "driver": "tests/ross/test_ross12_serialized_production_wiring.f90",
+      "output_sha256": "96d31ea2d5ed05ef92a78820fd4cd1f70b9ea013ab982e9850d18551f516c4e2",
+      "bootstrap_link_without_executor": "REJECTED_AS_EXPECTED",
+      "runtime": "PASS",
+      "concrete_executor": false,
+      "inner_provider": false
+    }
+  },
+  "proof": "Bounded additional local linkage test, no scientific or hosted qualification",
+  "fixture": {
+    "B01": "c4cced37b0a6ba284f43dbf8c78cd5ac7ebe8d4e",
+    "missing_fixture": "FAIL in first local link probe; restored tracked B01 input and reran from project root"
+  },
+  "local_checkout": {
+    "git_depth": 32,
+    "filter": "blob:none",
+    "arch_source": 27,
+    "historical_controls": 7,
+    "online_source": "INTERRUPTED by network policy after exact tree checkout. Source and selector replayed with local read-only Git object stores, remote lazy fetching disabled.",
+    "closure_current": 42,
+    "native_required": true
+  },
+  "native": {
+    "wu01": [
+      "PPA_WU01_O0_O2_OUTPUT_IDENTITY=PASS",
+      "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS"
+    ],
+    "frost": [
+      "MODULAR_PRODUCTION_DRIVERS=PASS"
+    ],
+    "invalid": [
+      "FROST_INVALID_INPUT_O0_O2_IDENTICAL=PASS"
+    ],
+    "nan": [
+      "FROST_NAN_GUARD_INDEPENDENT_O0_O2_IDENTITY=PASS"
+    ],
+    "ross": [
+      "F_ROSS12_SERIALIZED_PRODUCTION_O0=PASS",
+      "F_ROSS12_SERIALIZED_PRODUCTION_O2=PASS",
+      "F_ROSS12_SERIALIZED_PRODUCTION_WIRING=PASS"
+    ]
+  },
+  "output_equals_fresh_ross12": true,
+  "withheld_source_test": {
+    "test_merge": "a253ad0ca0fed0173681882f3bcc76718f432c50",
+    "unavailable": [
+      "src/runtime/mod_macropore_single_column_runtime.f90",
+      "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+      "src/runtime/mod_fmr_production_application_bootstrap.f90"
+    ],
+    "cases": {
+      "assimilation": {
+        "driver_and_sources": [
+          "src/crop/mod_wofost81_assimilation.f90",
+          "tests/fwof/pp02/test_wofost81_assimilation_driver.f90"
+        ],
+        "output_sha256": "e5f227eb3bb865909f679ba93e901b2c23c7de1c7f15010ff7ea73171e454d99"
+      },
+      "boesten": {
+        "driver_and_sources": [
+          "src/process/mod_restricted_surface_evaporation.f90",
+          "tests/fapp/test_ppa_wu04b_boesten_process.f90"
+        ],
+        "output_sha256": "cdc46bcf142ebd693c82a7bc4c64a35e255fab8785653ce9eb6ca5ce79f9a679"
+      },
+      "drainage": {
+        "driver_and_sources": [
+          "src/process/mod_drainage_hooghoudt_equivalent_depth.f90",
+          "tests/modularity/test_drainage_contract.f90"
+        ],
+        "output_sha256": "c9b261c8ea7de9801ca29ad9f6437873095f92221fd6f4f8edb8c02a310244d9"
+      },
+      "low_air_policy": {
+        "driver_and_sources": [
+          "src/solver/mod_soil_water_accepted_step_direction_contract.f90",
+          "src/transaction/mod_accepted_trajectory_directional_sensitivity.f90",
+          "src/transaction/mod_accepted_trajectory_directional_publication.f90",
+          "src/transaction/mod_transaction_reference.f90",
+          "src/runtime/mod_canonical_contracts.f90",
+          "src/runtime/mod_canonical_interval_runtime.f90",
+          "tests/modularity/mod_low_air_policy_oracle.f90",
+          "tests/modularity/test_low_air_step_policy.f90"
+        ],
+        "output_sha256": "861b510aa8c08dd700d657ac34ec0fbd91c016b4d024a75feebb670724a98cc4"
+      },
+      "macropore_core_profile": {
+        "driver_and_sources": [
+          "src/process/macropore/mod_macropore_dynamic_shrinkage.f90",
+          "src/runtime/mod_macropore_continuation_state.f90",
+          "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+          "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+          "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+          "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+          "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+          "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+          "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+          "src/runtime/mod_fmr_macropore_configuration.f90",
+          "src/runtime/mod_macropore_runtime_policy.f90",
+          "src/runtime/mod_fmr_macropore_core_profile.f90",
+          "tests/modularity/test_macropore_core_profile_independent.f90"
+        ],
+        "output_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d"
+      },
+      "macropore_policy": {
+        "driver_and_sources": [
+          "src/runtime/mod_macropore_runtime_policy.f90",
+          "tests/modularity/test_macropore_runtime_policy_independent.f90"
+        ],
+        "output_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c"
+      },
+      "root_contract": {
+        "driver_and_sources": [
+          "src/solver/mod_soil_water_solver_contract.f90",
+          "src/solver/mod_process_hydraulic_view.f90",
+          "src/process/mod_root_water_uptake_process.f90",
+          "tests/modularity/test_root_contracts.f90"
+        ],
+        "output_sha256": "085ed8177eb05b3ca94d42755a75359cf16832f94ce2e7331f95fff99893a6fd"
+      },
+      "root_oxygen": {
+        "driver_and_sources": [
+          "src/solver/mod_soil_water_solver_contract.f90",
+          "src/solver/mod_process_hydraulic_view.f90",
+          "src/process/mod_root_water_uptake_process.f90",
+          "tests/fmig431/test_swap431_root_oxygen_emp.f90"
+        ],
+        "output_sha256": "06110dd0c447ed9f601198daab2f6d938f67fd43620682848077eb9bdc9229f7"
+      }
+    },
+    "independent": true,
+    "executions": 16,
+    "commands": 116,
+    "scope": "local feedback only; no owner/admission gate is waived",
+    "selection": "BLOCKED_OWNER_SELECTION"
+  },
+  "bundle": {
+    "name": "MOD28_LINK.tar.xz",
+    "sha256": "770fce9b26c464a89f25005e14a79cc86191771b51078f0e088923f3cafa467d",
+    "members": 44,
+    "format": "Selected local logs, commands and verification summaries with scratch path prefixes normalized. No binaries."
+  }
+}
