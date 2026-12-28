@@ -1,0 +1,157 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "19feedd942773e97723ac992e4b96fe0cfd9f8ba",
+  "base": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "merge": "149dec5318c611a6bc0f70126bd7d0c996fa4259",
+  "local": "c11c48e3f05c4dd58d3df122b4a774396eff1f1d",
+  "tree": "9e93388c5378808fc8bb4c129753fa5e8193ecf2",
+  "changed": [
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fpe/run_fpe_setup04_production_admission.sh"
+  ],
+  "impact": "BLOCKED_OWNER_SELECTION",
+  "source_tests": 42,
+  "stale_fixture_rejected": true,
+  "ksatexm_current_and_historical_same": true,
+  "int12c_negative_controls": 9,
+  "method": "GNU Fortran 14.2, O2. Paired source-list check, cached common objects from prior head, regenerated N-specific object and new links for each variant. Original timing and guard logic. Three samples per variant. Reference substitutes bootstrap and registry from 4ee57d17a3793a58c792d5de9cdd0a38f9e7918a. Older N=1000 comparison is in original/setup.log.",
+  "old_stack": "First 40000-column baseline crashed with exit 139 at 8192 KiB. Same library at 65536 KiB completed. Both checksums match each run of new harness. Prologues show stack subtraction, excluding saved registers and callees.",
+  "frames": {
+    "paired-40000": {
+      "source_sha256": "572dac4149417031b24131bb59d979734326dc8fa078c1ed87b8aa0ce15caa5f",
+      "baseline": {
+        "rsp_subtract_bytes": 16001640,
+        "object_sha256": "a879949ce3be99501dc4d1039989b0279ea8b2960a72b81fd5805b8684f6100d",
+        "library_sha256": "2bf0ab82c7ee298af88a312255ee2c8e66c7a9b336edb3bb7df16ba4b2e622a4"
+      },
+      "candidate": {
+        "rsp_subtract_bytes": 16005272,
+        "object_sha256": "2d453a13e29c55e68c8cff349ae2cb16c5327485fa3efa295482b77ee4bcaf97",
+        "library_sha256": "4d3c5c2f8870839d10709e992dbdd2c2204e375351a04b2728db3b06dd3c18bf"
+      }
+    },
+    "fixed-40000": {
+      "source_sha256": "7df2ca0caf3eb5bf54a2c1b266210bdc3b1a3487549b6f708b421f1800a6764e",
+      "baseline": {
+        "rsp_subtract_bytes": 2104,
+        "object_sha256": "2a0d66abc490f8852aaa4b52858c8af4523eac02ab087f607713c75335a35528",
+        "library_sha256": "ec3cf2d79b9da8cbb8f60ceb3da59122b1541ba5a178eb585eb8df013fcbf948"
+      },
+      "candidate": {
+        "rsp_subtract_bytes": 5720,
+        "object_sha256": "bd3db4c5bf6fd1edb022325f72828adbde0b7a37c259ac559232d35f8666fac3",
+        "library_sha256": "54a0aa61fea82db3d2423864e2b2327876d8cbb14360f00417c34f8d8acfe718"
+      }
+    }
+  },
+  "fixed_stack_kib": 8192,
+  "paired": {
+    "1000": {
+      "original": "../setup.log",
+      "exact_sum_pairs": 6,
+      "timing": "FAIL",
+      "N": "1000",
+      "BASE_APP_INIT_S": "0.010355545000",
+      "CAND_APP_INIT_S": "0.016309445000",
+      "CAND_BASE_RATIO": "1.574948",
+      "SPEEDUP": "0.634942",
+      "QSUM": "2.63219253438378203e-05",
+      "TSUM": "-1.46925912412419393e-02"
+    },
+    "10000": {
+      "original": "10000.log",
+      "exact_sum_pairs": 6,
+      "timing": "PASS",
+      "N": "10000",
+      "BASE_APP_INIT_S": "0.967448332000",
+      "CAND_APP_INIT_S": "0.063289821000",
+      "CAND_BASE_RATIO": "0.065419",
+      "SPEEDUP": "15.286002",
+      "QSUM": "2.63219253438378223e-04",
+      "TSUM": "-1.46925912412419396e-01"
+    },
+    "40000": {
+      "original": "large.log",
+      "exact_sum_pairs": 6,
+      "timing": "PASS",
+      "N": "40000",
+      "BASE_APP_INIT_S": "19.397369125000",
+      "CAND_APP_INIT_S": "0.236274129000",
+      "CAND_BASE_RATIO": "0.012181",
+      "SPEEDUP": "82.096881",
+      "QSUM": "1.05287701375351289e-03",
+      "TSUM": "-5.87703649649677584e-01"
+    }
+  },
+  "previous_n1000": "Failed 1.103898 > 1.10",
+  "worker_diagnostic": "Previous candidate, 12 blocks per order. P2 missed order 0 originally. Each observation uses the original five-trial driver at four workers. These timings do not supersede the failure.",
+  "worker": {
+    "0": {
+      "pairs": 24,
+      "blocks": 12,
+      "static": 0.038988123999,
+      "hybrid": 0.038066628500000005,
+      "ratio": 0.9763647130335475,
+      "ratios": [
+        0.9751765669104548,
+        1.1153883570523258,
+        0.8879704353796164,
+        1.0797518861701454,
+        0.9829045343971121,
+        0.9821364638493066,
+        0.5898680468519811,
+        0.7770477939209395,
+        0.9134712922731898,
+        1.0481121888017781,
+        0.8770065962331144,
+        0.975942091971703
+      ],
+      "above_1_02": 3,
+      "q": "2.72688376286602167e-05",
+      "t": "-1.44816993927629999e-02"
+    },
+    "1": {
+      "pairs": 24,
+      "blocks": 12,
+      "static": 0.0776309810005,
+      "hybrid": 0.0386947405005,
+      "ratio": 0.49844456429387096,
+      "ratios": [
+        0.4983018348919643,
+        0.509124982177958,
+        0.4652484069312532,
+        0.5405765177112569,
+        0.5154464154414942,
+        0.4871436554294685,
+        0.5231062038966102,
+        0.46231264510526693,
+        0.45098622417088013,
+        0.5448809348791313,
+        0.4147372733251737,
+        0.5827728218579922
+      ],
+      "above_1_02": 0,
+      "q": "2.72688376286602167e-05",
+      "t": "-1.44816993927629999e-02"
+    }
+  },
+  "hosted_admission": false,
+  "fresh_1000": {
+    "exit": 0,
+    "timing": "PASS",
+    "source": "Unedited script, 3 repetitions per variant, no reused objects, 8192 KiB stack",
+    "N": "1000",
+    "BASE_APP_INIT_S": "0.007158447000",
+    "CAND_APP_INIT_S": "0.006511278000",
+    "CAND_BASE_RATIO": "0.909594",
+    "SPEEDUP": "1.099392",
+    "QSUM": "2.63219253438378203e-05",
+    "TSUM": "-1.46925912412419393e-02"
+  },
+  "bundle": {
+    "sha256": "ded23595811e316fe9e2880c69dcef66ebef8dc03868e76f72995cb4980850c1",
+    "file": "MOD28_STACK.tar.xz",
+    "members": 51,
+    "size": 31880
+  }
+}
