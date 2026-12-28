@@ -1,0 +1,270 @@
+{
+  "head": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+  "tree": "ffa85dc13d6e979419ee53c6cabbc55abc26d08a",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "status": "LOCAL_MACRO_PROJECT08_HOT_COLD",
+  "source": "23f92caa195d2a036d990985b228c20650a84842:integration/macro-general07/RAW_001.zip",
+  "source_sha256": "ce8bf590e7ef7df4b764b7c244aff081567a04f8658006b692bcf3ff12674f4c",
+  "claim": "Two normalized intervals, five cells and two domains. No second authentic field case, active crop, unconstrained Andelst or new canonical admission.",
+  "resolver_note": "Static production resolver including external HeadCalc. Only the two public project programs are complete executable targets. Module counts are dependency diagnostics.",
+  "resolver_comparison": {
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+      "canonical": 174,
+      "candidate": 169,
+      "concrete_executor": false,
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "removed": [
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ]
+    },
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": {
+      "canonical": 181,
+      "candidate": 176,
+      "concrete_executor": false,
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "removed": [
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ]
+    },
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": {
+      "canonical": 274,
+      "candidate": 276,
+      "concrete_executor": true,
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "removed": []
+    },
+    "app/hybrid_water/project_window.f90": {
+      "canonical": 289,
+      "candidate": 291,
+      "concrete_executor": true,
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "removed": []
+    },
+    "app/hybrid_water/macro_project08.f90": {
+      "canonical": 281,
+      "candidate": 283,
+      "concrete_executor": true,
+      "added": [
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "removed": []
+    }
+  },
+  "measurements": {
+    "O0": {
+      "compiles": 283,
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "executable_sha256": "9effc7f4f98d514db1f8e596d2788ef4da4d8dab395d1544b37993ee3616566c",
+      "compile_seconds": 58.13510258803581,
+      "link_seconds": 0.22742959699826315,
+      "native_seconds": [
+        0.09824392900191015,
+        0.1034833890007576,
+        0.22973398299654946
+      ],
+      "negative_controls": 16,
+      "matches_original": {
+        "hot/interval-0001/native-initial.bin": "9995a99b65acd3bfbf0c01335dbb1b716f39965cd9b58f6601c7233321607038",
+        "hot/interval-0001/native-final.bin": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+        "hot/interval-0002/native-initial.bin": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+        "hot/interval-0002/native-final.bin": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+        "cold/interval-0002/native-final.bin": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9"
+      },
+      "ledger": [
+        {
+          "components_cm": [
+            0.009599403205215747,
+            -0.000442511239116955,
+            -5.967947826439378e-07,
+            5.967947826439378e-07,
+            0.009600000000000003,
+            0.0,
+            0.0,
+            0.0003999999999999999,
+            1.5849967648484404e-16,
+            0.000843108033899515
+          ],
+          "cumulative_residual_cm": -4.498354813642358e-16,
+          "in_cm": 0.009999999999999998,
+          "interval": 1,
+          "maximum_child_component_residual_cm": 2.3852296155931204e-15,
+          "native_sha256": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+          "out_cm": 0.000843108033899515,
+          "stocks_end_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90197572486943,
+            0.95,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0,
+          "t1_day": 0.001
+        },
+        {
+          "components_cm": [
+            -1.6394628612415026e-06,
+            -0.0008406877390927381,
+            -1.639462860603061e-06,
+            1.639462860603061e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.5962020099353553e-16,
+            0.0008423272019535531
+          ],
+          "cumulative_residual_cm": -5.3227821456003355e-15,
+          "in_cm": 0.0,
+          "interval": 2,
+          "maximum_child_component_residual_cm": 2.9240260590404417e-15,
+          "native_sha256": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+          "out_cm": 0.0008423272019535531,
+          "stocks_end_cm": [
+            38.911573488611786,
+            0.9487168010217902,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.001,
+          "t1_day": 0.002
+        }
+      ]
+    },
+    "O2": {
+      "compiles": 283,
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "executable_sha256": "ede5cab47dd8e51451f268a56f9906a5b1dfb2541bbb0a0d9eaa6a22a83228a2",
+      "compile_seconds": 160.83911391896254,
+      "link_seconds": 0.13506782599870348,
+      "native_seconds": [
+        0.03791682899463922,
+        0.03880342000047676,
+        0.04340530299668899
+      ],
+      "negative_controls": 16,
+      "matches_original": {
+        "hot/interval-0001/native-initial.bin": "9995a99b65acd3bfbf0c01335dbb1b716f39965cd9b58f6601c7233321607038",
+        "hot/interval-0001/native-final.bin": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+        "hot/interval-0002/native-initial.bin": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+        "hot/interval-0002/native-final.bin": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+        "cold/interval-0002/native-final.bin": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9"
+      },
+      "ledger": [
+        {
+          "components_cm": [
+            0.009599403205215747,
+            -0.000442511239116955,
+            -5.967947826439378e-07,
+            5.967947826439378e-07,
+            0.009600000000000003,
+            0.0,
+            0.0,
+            0.0003999999999999999,
+            1.5849967648484404e-16,
+            0.000843108033899515
+          ],
+          "cumulative_residual_cm": -4.498354813642358e-16,
+          "in_cm": 0.009999999999999998,
+          "interval": 1,
+          "maximum_child_component_residual_cm": 2.3852296155931204e-15,
+          "native_sha256": "e6103d1417e68baaee1b86bc6be572d21c75eb181ce3a81ca7e2f5b8888c8f94",
+          "out_cm": 0.000843108033899515,
+          "stocks_end_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.90197572486943,
+            0.95,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.0,
+          "t1_day": 0.001
+        },
+        {
+          "components_cm": [
+            -1.6394628612415026e-06,
+            -0.0008406877390927381,
+            -1.639462860603061e-06,
+            1.639462860603061e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.5962020099353553e-16,
+            0.0008423272019535531
+          ],
+          "cumulative_residual_cm": -5.3227821456003355e-15,
+          "in_cm": 0.0,
+          "interval": 2,
+          "maximum_child_component_residual_cm": 2.9240260590404417e-15,
+          "native_sha256": "b7c93b5ba82f58a4db3ca56e0629c5158d3c5162acd3bb74202262b829b2b3d9",
+          "out_cm": 0.0008423272019535531,
+          "stocks_end_cm": [
+            38.911573488611786,
+            0.9487168010217902,
+            0.0,
+            0.0
+          ],
+          "stocks_start_cm": [
+            38.91157512807465,
+            0.949557488760883,
+            0.0,
+            0.0
+          ],
+          "t0_day": 0.001,
+          "t1_day": 0.002
+        }
+      ]
+    }
+  },
+  "ledger_equal_between_opts": true,
+  "native_equal_between_opts": true,
+  "units": "Water amounts and residuals in cm. Interval times in days. Recorded compile, link and native command times in seconds. Other validation overhead not timed separately.",
+  "archive": {
+    "members": 205,
+    "sha256": "8119d0c9570f3251f5e971fb34e9d6fa9b2ddb073458e01dffd1ae8dccf419d5",
+    "size": 88876,
+    "paths": "Local paths in text logs replaced with $OUTPUT and $CHECKOUT. Unchanged native and restart bytes."
+  }
+}
