@@ -1,0 +1,69 @@
+{
+  "work_unit": "SWAP5-MODULAR-CLOSURE26 / MOD28 executor-only architecture diagnostic",
+  "canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "builder": {
+    "pr": 2138,
+    "prior": "e55615527147237fa39f12148e0f1769272cc913",
+    "head": "cbf6334c1b11badc5c93ec5ef521a05212ec46da",
+    "tree": "b9e661591b57dbd2f90158e17ea38e4c889d2135",
+    "failed_prior_perf01": {
+      "run": 52273909740,
+      "artifact": 18042490034,
+      "cause": "Raw blob LF hash compared against Git-defined CRLF checkout bytes of B111/TTUTIL",
+      "observed_raw_vs_checkout": true
+    },
+    "prior_FCI_run": 52273909500,
+    "prior_FCI_status": "PASS",
+    "new_perf01_run": 52275104938,
+    "new_ci_status": "PENDING",
+    "canonical_admitted": false
+  },
+  "structural_actor": {
+    "branch": "codex/modularity28-executor-only-candidate",
+    "head": "32a3f8ea4febdeb2a675b8e83e6fc662e58427eb",
+    "base": "e55615527147237fa39f12148e0f1769272cc913",
+    "source_from": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+    "delta": [
+      "app/solute_project/main_water.f90",
+      "src/runtime/mod_fmr_macropore_core_profile.f90",
+      "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+      "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "src/runtime/mod_macropore_execution_contract.f90",
+      "src/runtime/mod_macropore_runtime_policy.f90",
+      "src/runtime/mod_macropore_single_column_runtime.f90",
+      "tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh",
+      "tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh",
+      "tests/fpm/run_ppa_wu05a8_real_richards.sh",
+      "tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90",
+      "tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90",
+      "tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90",
+      "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_replay.f90",
+      "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_trial.f90",
+      "tests/fpm/test_ppa_wu05a7_real_richards_runtime.f90",
+      "tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90",
+      "tests/fpm/test_ppa_wu05a9_fmr_top_input_replay.f90",
+      "tests/fpm/test_ppa_wu05a9_fmr_top_input_trial.f90",
+      "tests/macro_core/andelst_bootstrap_probe.inc",
+      "tests/macro_core/andelst_initial_case.f90",
+      "tests/macro_core/priority04_core_case.f90",
+      "tests/modularity/run_modular_tests.py",
+      "tests/modularity/test_macropore_core_profile_independent.f90",
+      "tests/modularity/test_macropore_feedback_selection.py",
+      "tests/modularity/test_macropore_runtime_policy_independent.f90",
+      "tests/support/augment_bartholomeus_backend_sources.py"
+    ],
+    "concrete_numerical_body_exact_remote_verified": true,
+    "concrete_runtime_blob": "6c34aa4d3554be919d36db6e4e60cec2f26e2d36",
+    "macro_physics_changes_excluded": true,
+    "biological_adapter_changes_excluded": true,
+    "root_scope_not_extended": true,
+    "test_runs": [
+      52274729898,
+      52275176789
+    ],
+    "qualified": false,
+    "canonical_admitted": false
+  },
+  "next": "Finish exact CI on builder, rebase only proven isolated architecture surface onto admitted builder, keep biological science separate. No formal release."
+}
