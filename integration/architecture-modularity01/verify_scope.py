@@ -527,6 +527,7 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/dataqual15/build_joint_pore_volume_candidate.py': '100644 blob 1c6968d77edac49aecd74c2fbbdfa8e15fcd8035',
     'integration/architecture-modularity01/verify_energy_owners.sh': '100644 blob 5c5b303141cd9de85e74e0aab552a5da05aea442',
     '.github/workflows/fci72-eb-i23-moving-preservation.yml': '100644 blob 755bdbe04cd788fb606aeb046bc5487adcedbcb4',
     '.github/workflows/fci74-eb-i24-moving-preservation.yml': '100644 blob b8924a0fc9f832638d29add7f909e53f7cab408e',
