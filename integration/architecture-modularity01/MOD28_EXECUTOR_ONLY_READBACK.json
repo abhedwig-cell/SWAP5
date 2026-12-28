@@ -919,5 +919,178 @@
       "finding": "Both ARCH switch drivers require the explicitly injected executor. The old D7 qssdi oracle is in the separate composition driver and is not the selected restart driver."
     },
     "next": "Recheck exact heads and CI, including caller repair and the isolated checkout witness. A successful old-tree result alone cannot admit the combined candidate. Rebuild the combination on any relevant parent advance. Preserve all integrated gates."
+  },
+  "registered_nonmacro_regression": {
+    "prior_source": "820f3192bf5712bc3cfd5863357d44f4910d2daf",
+    "prior_run": 47785891088,
+    "candidate_source": "32a3f8ea4febdeb2a675b8e83e6fc662e58427eb",
+    "host": "Ubuntu",
+    "original_provider_optimization": "O2",
+    "applications": [
+      {
+        "project": "grass",
+        "optimization": "O0",
+        "role": "full",
+        "rows": 1827,
+        "exact_daily_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+        "exact_end_sha256": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+        "exact_macro_bin_sha256": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "grass",
+        "optimization": "O0",
+        "role": "cold",
+        "rows": 1825,
+        "exact_daily_sha256": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c",
+        "exact_end_sha256": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+        "exact_macro_bin_sha256": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "hupsel",
+        "optimization": "O0",
+        "role": "full",
+        "rows": 1096,
+        "exact_daily_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+        "exact_end_sha256": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+        "exact_macro_bin_sha256": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "hupsel",
+        "optimization": "O0",
+        "role": "cold",
+        "rows": 1094,
+        "exact_daily_sha256": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9",
+        "exact_end_sha256": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+        "exact_macro_bin_sha256": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "saltfarm",
+        "optimization": "O0",
+        "role": "full",
+        "rows": 1461,
+        "exact_daily_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+        "exact_end_sha256": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+        "exact_macro_bin_sha256": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "saltfarm",
+        "optimization": "O0",
+        "role": "cold",
+        "rows": 1459,
+        "exact_daily_sha256": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6",
+        "exact_end_sha256": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+        "exact_macro_bin_sha256": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "grass",
+        "optimization": "O2",
+        "role": "full",
+        "rows": 1827,
+        "exact_daily_sha256": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+        "exact_end_sha256": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+        "exact_macro_bin_sha256": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "grass",
+        "optimization": "O2",
+        "role": "cold",
+        "rows": 1825,
+        "exact_daily_sha256": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c",
+        "exact_end_sha256": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+        "exact_macro_bin_sha256": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "hupsel",
+        "optimization": "O2",
+        "role": "full",
+        "rows": 1096,
+        "exact_daily_sha256": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+        "exact_end_sha256": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+        "exact_macro_bin_sha256": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "hupsel",
+        "optimization": "O2",
+        "role": "cold",
+        "rows": 1094,
+        "exact_daily_sha256": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9",
+        "exact_end_sha256": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+        "exact_macro_bin_sha256": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "saltfarm",
+        "optimization": "O2",
+        "role": "full",
+        "rows": 1461,
+        "exact_daily_sha256": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+        "exact_end_sha256": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+        "exact_macro_bin_sha256": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      },
+      {
+        "project": "saltfarm",
+        "optimization": "O2",
+        "role": "cold",
+        "rows": 1459,
+        "exact_daily_sha256": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6",
+        "exact_end_sha256": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+        "exact_macro_bin_sha256": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9",
+        "checkpoint_metadata_differences": [
+          "binding.build"
+        ]
+      }
+    ],
+    "O0": {
+      "prior_artifact": 16045325270,
+      "candidate_artifact": 18042836527,
+      "candidate_run": 52277484635,
+      "sha256_prior_then_candidate": [
+        "49fe58ed563db15bdd82e0b46eb73e81dbbed7d7657fe80aaa281a9e37c14875",
+        "727e8279762ffe4a4c69b50f3ac41a63ea78068bc45ef12a6f027a97437538c7"
+      ]
+    },
+    "O2": {
+      "prior_artifact": 16045471120,
+      "candidate_artifact": 18041744856,
+      "candidate_run": 52277027243,
+      "sha256_prior_then_candidate": [
+        "ab67fac3981c06981bbd37a5bf0d55ea3a0e3a30c847cc1035e79f4e3241afe1",
+        "30b6b24cb0b1aeb4492c31f22758db925920109ff7da96037c8d5b465e7e33e1"
+      ]
+    },
+    "scope": "Byte-identical daily JSONL and native result.end and macro.bin in both the uninterrupted and day-2 restarted routes for all three registered profiles. Separate output checks read from the two reports. No historical SWAP 4.3.1 or cross-platform equivalence claim.",
+    "input_and_restart_identity": "All binding.inputs dictionaries match. Only binding.build differs in checkpoint.json. No cross-build import claimed."
   }
 }

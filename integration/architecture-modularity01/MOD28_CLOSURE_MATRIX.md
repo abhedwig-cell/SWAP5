@@ -11,6 +11,16 @@ This record distinguishes model execution from agreement with the historical mod
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
 
+## Comparison with admitted nonmacro output
+
+The [admitted Ubuntu run](https://github.com/abhedwig-cell/SWAP5/actions/runs/47785891088) used source `820f3192bf5712bc3cfd5863357d44f4910d2daf`. I compared the actual O0 and O2 archives with the corresponding executor actor runs below. In all 12 comparisons (three projects, two optimization settings, full and restarted), the daily JSONL, result.end and macro.bin bytes match exactly. Per optimization, this covers 4,384 full daily rows and 4,378 restarted rows. Project input hashes match. Only binding.build differs in checkpoint.json. The original provider stays at O2, while optimization varies for the generated donor and kernel. This establishes preservation for the registered practical profiles. It does not show cross-build checkpoint interchangeability or compatibility with every SWAP 4.3.1 project.
+
+[Machine-readable comparison and recovery record](MOD28_EXECUTOR_ONLY_READBACK.json) contains the original and new artifact digests, row counts, native hashes and first differences from the separate fallow study.
+
+## Integration hold
+
+[Dependent PR #2142](https://github.com/abhedwig-cell/SWAP5/pull/2142) corrects two ARCH drivers that omitted the concrete executor. The parent alone cannot be admitted as a successful switch test. The [isolated checkout proof](https://github.com/abhedwig-cell/SWAP5/actions/runs/52291771264) targets `e9aa601` only. A separate [combined tree](https://github.com/abhedwig-cell/SWAP5/commit/1f384abf336a2a344b95475b1e1c889df8ee2b24) preserves the two switch tests and the checkout controls. Its local verification covers the two source guard layers only. Reconcile open heads and run the applicable checks on the actual candidate before integration.
+
 ## Direct evidence
 
 The tested executor actor is `32a3f8ea4febdeb2a675b8e83e6fc662e58427eb`. The integration candidate `c2cdcea34da6f974db61fa93cf1e362d05f81f1f` adds source and evidence controls. The modularity archive SHA256 is `d78761c08e884b7fe3854fc620e8c6c2e5dcb25f6e0f0dff7506a5c3267387d7`. All six Hupsel outputs match the GNU13 builder runs for all five roles at both optimization levels. The original source trial is unchanged from the runtime_execute entry through the end of the module.
