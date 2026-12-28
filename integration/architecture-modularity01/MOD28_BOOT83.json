@@ -1,0 +1,98 @@
+{
+  "candidate": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "observed": [
+    {
+      "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+      "run": 52393430377,
+      "job": 162063498504,
+      "merge": "HEAD is now at 4a9814650 Merge 32b5a0fec2759a191cc9eebea800259febc25a05 into 8a453b14502a3396fb547859575c59403d31118f",
+      "runner": "Image: ubuntu-26.04",
+      "checkout_seconds": 218,
+      "model_step_seconds": 164
+    },
+    {
+      "head": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+      "run": 52389493855,
+      "job": 162050161336,
+      "merge": "HEAD is now at 9cb2d6c7c Merge e0feb61dd3415f2160cb7de4bead5403e2869388 into 8a453b14502a3396fb547859575c59403d31118f",
+      "runner": "Image: ubuntu-26.04",
+      "checkout_seconds": 379,
+      "model_step_seconds": 206
+    },
+    {
+      "head": "b2fe832299a93ee6a5e4d08695f5701c760a395c",
+      "run": 52374283894,
+      "job": 161998218277,
+      "merge": "HEAD is now at 2c58c5b6 Merge b2fe832299a93ee6a5e4d08695f5701c760a395c into 8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      "runner": "Image: ubuntu-26.04",
+      "checkout_seconds": 648,
+      "model_step_seconds": 202
+    }
+  ],
+  "hosted_current": "PPA-WU01 owner qualification passed on the actual pull request test merge",
+  "local": {
+    "compiler": "GNU Fortran 14.2.0",
+    "test_seconds": 292,
+    "checked_out": 647,
+    "marker_lines": 36,
+    "matched_normalized_lines": 54,
+    "scope": "The script compares selected PPA_WU01_ markers at O0 and O2. All reported success markers and array temporary warnings agree between the local and three hosted runs. Nine warnings at the two existing tile and ledger ID uniqueness checks. No full model or raw binary equivalence claim."
+  },
+  "proposal": {
+    "applied_to_pull_request": false,
+    "review": {
+      "f-pe-approx02/a2c-multistep": {
+        "files": 646,
+        "mode": "multi",
+        "command": "bash tests/fpe/run_fpe_approx02_a2_multistep.sh",
+        "program_blob": "8b3f26bf659db99cccc857857cf18d39dbea9827",
+        "inventory_sha256": "1d36ff805d14be0e0e06bbef3cdd039b807e0083aa5310baa44224fc8610f0ae"
+      },
+      "f-pe-zero-waste01-poison/poison-workspace": {
+        "files": 648,
+        "mode": "poison",
+        "command": "bash tests/fpe/run_fpe_zero_waste01_poison_workspace.sh",
+        "program_blob": "42ae725e347c2aa2420c3d6ff532000348fc4658",
+        "inventory_sha256": "e3504d2f91c2e98cba79bc5e32e33b6c43b2f09d7d0083adcf955bd089f1aec0"
+      },
+      "ppa-wu01-production-application-bootstrap/owner-qualification": {
+        "files": 647,
+        "mode": "bootstrap",
+        "command": "bash tests/fapp/run_ppa_wu01_production_application_bootstrap.sh",
+        "program_blob": "589b4a85d5bbe8a6f8d9f04ca6b9e28413d51f77",
+        "inventory_sha256": "d8336c0a330bf6cb2fc55301caea372fa05846cfffc554b33b914dca4b92667c"
+      },
+      "f-ci110-performance-admission/ppa": {
+        "files": 647,
+        "mode": "bootstrap",
+        "command": "bash tests/fapp/run_ppa_wu01_production_application_bootstrap.sh",
+        "program_blob": "589b4a85d5bbe8a6f8d9f04ca6b9e28413d51f77",
+        "inventory_sha256": "d8336c0a330bf6cb2fc55301caea372fa05846cfffc554b33b914dca4b92667c"
+      },
+      "f-ci110-performance-admission/fkt22": {
+        "files": 659,
+        "mode": "kt",
+        "command": "bash tests/fkt/run_fkt22_fmr_runtime_gate.sh",
+        "program_blob": "6032b24e88047bdc07f6f8a890070793c6089e78",
+        "inventory_sha256": "719d326c6956a4e53925ee8463c49375096586fcd074ea6f38c438fa7b88b611"
+      },
+      "f-ci110-performance-admission/b1-poison": {
+        "files": 648,
+        "mode": "poison",
+        "command": "bash tests/fpe/run_fpe_zero_waste01_poison_workspace.sh",
+        "program_blob": "42ae725e347c2aa2420c3d6ff532000348fc4658",
+        "inventory_sha256": "e3504d2f91c2e98cba79bc5e32e33b6c43b2f09d7d0083adcf955bd089f1aec0"
+      }
+    },
+    "scope_tests": 27,
+    "literal_tests": 10,
+    "mutations_rejected": 12,
+    "scope": "Optional six-job replacement for the earlier two-job checkout proposal. All steps retained. Current hosted execution used the original checkout. No claimed time saving."
+  },
+  "bundle": {
+    "sha256": "2ae7f23fe6c1afec021f49c018fc1417a2f7738e51e16f4eec649d682361a8ef",
+    "bytes": 13564,
+    "members": 24
+  }
+}

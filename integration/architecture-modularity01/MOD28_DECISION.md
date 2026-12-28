@@ -12,6 +12,8 @@
 
 ### Qualification
 
+[Current bootstrap results](MOD28_BOOT83.json) and [replay files](MOD28_BOOT83.tar.xz). The original hosted O0/O2 gate passed on 4a98146501. The 647-file local replay matched all 36 success markers and the nine array temporary warnings at the two ID checks. The six-job checkout proposal remains separate from the PR. It supersedes the earlier two-job proposal and makes no timing claim.
+
 [Eight selected contracts](MOD28_SEAMS82.json) and [replay files](MOD28_SEAMS82.tar.xz). The six existing cases matched canonical inputs and outputs at both optimization levels. The twelve executables also matched after controlling the source path. On the candidate all sixteen executables matched across shared and independent builds. Sharing three root providers per level took 94 compile and link calls versus 100. Four altered artifacts were refused before reuse. This is local feedback. The automatic F-CI path exits after the architecture source guard.
 
 [Hosted worker and crop results](https://github.com/abhedwig-cell/SWAP5/actions/runs/52389495931) on e0feb61d. Verified 212 inputs against the current tree. Both worker probes retained the two historical pool outputs, overlap and mass checks. All eight legacy crop records matched at O0/O2. These workers excluded both concrete macro providers. The Hupsel writer and source guard subsequently changed. Await [the current run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393431313).
@@ -20,6 +22,6 @@
 
 ### Integration decision
 
-At 23:25 UTC all 77 identified #2154 workflows awaited execution. Check [ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190), [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679), [KT22](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393435009) and [native contact](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791). Earlier Ubuntu 26.04 FGC44 comparisons still differ by one binary64 spacing. The current 24.04 check is outstanding.
+At 23:33 UTC [the production bootstrap](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430377/job/162063498504) passed on the actual test merge. The other 76 workflows awaited execution. Check [ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190), [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679), [KT22](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393435009) and [native contact](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791). Earlier Ubuntu 26.04 FGC44 comparisons still differ by one binary64 spacing. The current 24.04 check is outstanding.
 
 PERF01 rejects the previous backend evidence. Require [six fresh measurements](https://github.com/abhedwig-cell/SWAP5/actions/runs/52398921416) before testing the [guard proposal](MOD28_PERF77.json). Apply the [attempt and input checks](MOD28_KT81.tar.xz) with .gitattributes present. Recheck the historical authority, current owners, base, head and test merge before admission.
