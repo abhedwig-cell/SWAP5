@@ -514,17 +514,37 @@ def validate_owner28(now, read):
                 canonical_admission_granted_by_this_source_guard=False)
 
 
-def check_owner28():
+# Keep the hydrostatic proof callable on its original bytes. Only the
+# free-drainage probe, its explicit additional CI step and its controls change.
+DRAINAGE30 = {
+    PREFIX + 'macro_switch_probe.f90': '100644 blob 8ab6ca367fc373c1d032367cc68740aaf9c75e7b',
+    PREFIX + 'test_scope.py': '100644 blob 264df0be28704d7b647d755835f9592883fcda09',
+    '.github/workflows/architecture-modularity01.yml': '100644 blob 35ba0af56a357fce16b205e5c09392524419f48f',
+}
+
+
+def validate(now, read):
+    parent_ref = '0166dd843e164268b93ed53b579ebbcbff4d6370'
+    parent = tree(parent_ref)
+    assert set(now) == set(parent), 'Changed drainage inventory'
+    for path in now:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == DRAINAGE30.get(path, parent[path]), ('Unreviewed drainage delta', path)
+    for path in (*DRAINAGE30, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Drainage reader mismatch', path)
+    prior = validate_owner28(parent, lambda path:
+        read(path) if now[path] == parent[path] else git('show', parent_ref + ':' + path))
+    return dict(status='DRAINAGE30_AND_OWNER28_SOURCE_BOUND', owner28=prior, drainage_inputs=DRAINAGE30,
+                compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
+                canonical_admission_granted_by_this_source_guard=False)
+
+
+def check():
     assert not git('status', '--porcelain'), 'Dirty source checkout'
     assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
     head = git('rev-parse', 'HEAD').decode().strip()
-    result = validate_owner28(tree(head), lambda p: git('show', head + ':' + p))
+    result = validate(tree(head), lambda p: git('show', head + ':' + p))
     return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
-
-
-check = check_owner28
-validate = validate_owner28
-
 
 
 def publication_dependencies_preserved():
