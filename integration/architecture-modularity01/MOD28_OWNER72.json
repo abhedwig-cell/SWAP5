@@ -1,0 +1,88 @@
+{
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "tree": "335c82cf08182a26fdefcd0e3677381edf4c5a99",
+  "merge_test": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "canonical_merge": false,
+  "hosted_pass": false,
+  "archive_sha256": "70d463d5d0961d50650f7cd3fbb45db581947b29ef8303f21022e033a7c395bd",
+  "workflows_at_capture": 74,
+  "run_schema": "path id event status conclusion updated_at base head created_at",
+  "prior_source_refs": {
+    "GP": "d111d40b4855cf0c6818a41675dff239e24b03ab",
+    "HP": "1e800df2a85c2945d36a1e0c9320274935e5da7f",
+    "WP": "b7be629f0e4cfdf849e1dd2f33a2d8b820c62b0e"
+  },
+  "scope": "Verified historical source guards only at original refs, not every historical model or CI leg. Local archive includes the initial guard failures on actual canonical and prior candidate, host checks at different heads reported separately. Original tests unchanged. Current source and fresh application evidence independent of older proofs.",
+  "hupsel": {
+    "executed_on": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+    "probe_identical_to_head": true,
+    "model_source_delta_since_execution": [],
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+    "provider_count": 232,
+    "original_sources": 153,
+    "optimization_comparison": {
+      "results": {
+        "O0": {
+          "seconds": 859.9305469060055,
+          "compile_seconds": 51.83900051507953,
+          "max_abs_water_residual_cm": 4.1022740759899534e-14,
+          "rows": 526,
+          "substeps": 994976,
+          "files": {
+            "budget.csv": "cbd2050c7e44b2b9dbe0b7bdaa62a266de8d8e285c2f3b079c682332a4ee6319",
+            "crop.csv": "5dca4f93e486e8fc0960778ddc048f4aa7d8d4b4f6125f9d1164be257bd1cec2",
+            "endpoint.csv": "5c1a20021e2a8823d2f157aa6b9644d3a3dc62f191960382acba9c436d66aaf0",
+            "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+            "state.csv": "847b662d0f055d636dbc469549ec89c9ca1ae7490413ef86ce727362512faed9",
+            "temperature.csv": "877c852a29d28aa407a094d3543d98e34805bd747811a54d58c1e3fd66514b2c",
+            "checkpoint.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd"
+          }
+        },
+        "O2": {
+          "seconds": 399.03239094700257,
+          "compile_seconds": 196.43434138609882,
+          "max_abs_water_residual_cm": 4.1022740759899534e-14,
+          "rows": 526,
+          "substeps": 994976,
+          "files": {
+            "budget.csv": "cbd2050c7e44b2b9dbe0b7bdaa62a266de8d8e285c2f3b079c682332a4ee6319",
+            "crop.csv": "5dca4f93e486e8fc0960778ddc048f4aa7d8d4b4f6125f9d1164be257bd1cec2",
+            "endpoint.csv": "5c1a20021e2a8823d2f157aa6b9644d3a3dc62f191960382acba9c436d66aaf0",
+            "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+            "state.csv": "847b662d0f055d636dbc469549ec89c9ca1ae7490413ef86ce727362512faed9",
+            "temperature.csv": "877c852a29d28aa407a094d3543d98e34805bd747811a54d58c1e3fd66514b2c",
+            "checkpoint.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd"
+          }
+        }
+      },
+      "same": {
+        "budget.csv": true,
+        "checkpoint.bin": true,
+        "crop.csv": true,
+        "endpoint.csv": true,
+        "germination.csv": true,
+        "state.csv": true,
+        "temperature.csv": true
+      }
+    },
+    "controls_each": {
+      "writer_refusals": 6,
+      "application_refusals": 11,
+      "day525_corrupt_rejected": 36,
+      "day525_valid_nonadvancing": 1
+    },
+    "historical_compatibility_proven_by_this_run": false,
+    "day584_tested_here": false,
+    "scientific_equivalence": false
+  },
+  "source_tests_same_tree": 42,
+  "grass_selection_tests": 13,
+  "negative_INT12C": 21,
+  "changed_paths": 112,
+  "selection": "BLOCKED_OWNER_SELECTION",
+  "native_required": true,
+  "kt22": "All four retained inventories match the new commit including the workflow, origin ancestry checked. No hosted qualification inferred.",
+  "si39": "Local replay of unmodified shell steps at new head. Four cases in both optimizations and exact reference stdout.",
+  "publisher": "Direct Linux C probe. Historical and live POSIX binaries matched per optimization. Forty injection requests including four invalid generation stage requests, 16 path refusals and exact same-byte retries. No Windows claim."
+}
