@@ -1,0 +1,209 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "modular_base": "9ddd1bd577345fb6309a63d94013e9a9fb513fbd",
+  "balance_branch": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+  "transfer_branch": "0def5658384568c726461437953e056cdc7bc1c9",
+  "local_only": [
+    "a29f7fcee6ad055cdec40dc6b41ad400b364e48e",
+    "4ed9dda38e613916104c32efa3fedad1a442f125"
+  ],
+  "combined_tree": "db05bfccc3da48e5deaa6ba0d7aff84d318c4580",
+  "canonical_merge": false,
+  "production_delta_from_2154": "src/legacy/b1_10_port/headcalc.f90",
+  "changed_vs_canonical": 108,
+  "selection": "BLOCKED_OWNER_SELECTION",
+  "scope_checks": [
+    29,
+    5,
+    10
+  ],
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "source_event": {
+    "fresh_reconstructed": {
+      "TOTAL": -4.1358583224848644e-13,
+      "LOCAL": 7.678579994063739e-14,
+      "HEAD_RATIO": 0.8294476216974545,
+      "ITERATIONS": 29.0
+    },
+    "transaction": {
+      "STATUS": 0.0,
+      "COMPLETED": true,
+      "MASS": 1.0022093831912882e-16,
+      "SOLVER_REJ": 0.0,
+      "TEMP_REJ": 0.0,
+      "MASS_REJ": 0.0
+    },
+    "solver_fresh_total_cm_day": "-0.41394592289502319E-12",
+    "first_provisional_27": [
+      {
+        "ITER": "27",
+        "MAX": "0.56621374255882984E-13",
+        "NODE": "95",
+        "LIMIT": "0.99999999999999998E-12",
+        "SUM": "0.35232965633555380E-13",
+        "TOTAL_LIMIT": "0.99999999999999998E-12",
+        "REJECT": "F",
+        "H2": "0.63397191076211600E-3",
+        "H22": "0.66379434152346295",
+        "H23": "1.2192084792062454"
+      },
+      {
+        "ITER": "27",
+        "MAX": "0.27863822360529866E-12",
+        "NODE": "23",
+        "LIMIT": "0.99999999999999998E-12",
+        "SUM": "0.16206013852930468E-11",
+        "TOTAL_LIMIT": "0.99999999999999998E-12",
+        "REJECT": "F",
+        "H2": "0.63397191076211600E-3",
+        "H22": "0.66379434152346295",
+        "H23": "1.2192084792062454"
+      }
+    ],
+    "correction_28": [
+      {
+        "ITER": "28",
+        "FACTOR": "1.0000000000000000",
+        "OLD": "0.23614065798678442E-24",
+        "NEW": "0.44711508101494036E-24",
+        "TOTAL": "-0.22565960872914653E-11",
+        "MAX": "0.39346303992715548E-12"
+      },
+      {
+        "ITER": "28",
+        "FACTOR": "0.33333333333333331",
+        "OLD": "0.23614065798678442E-24",
+        "NEW": "0.31188110211234325E-25",
+        "TOTAL": "0.32522220322610956E-12",
+        "MAX": "0.56621374255882984E-13"
+      }
+    ],
+    "accepted_29": [
+      {
+        "ITER": "29",
+        "MAX": "0.76785799940637389E-13",
+        "NODE": "23",
+        "LIMIT": "0.99999999999999998E-12",
+        "SUM": "-0.41394592289502319E-12",
+        "TOTAL_LIMIT": "0.99999999999999998E-12",
+        "REJECT": "F",
+        "H2": "0.63397191064377392E-3",
+        "H22": "0.66379434152122407",
+        "H23": "1.2192084792038420"
+      },
+      {
+        "ITER": "29",
+        "MAX": "0.76785799940637389E-13",
+        "NODE": "23",
+        "LIMIT": "0.99999999999999998E-12",
+        "SUM": "-0.41394592289502319E-12",
+        "TOTAL_LIMIT": "0.99999999999999998E-12",
+        "REJECT": "F",
+        "H2": "0.63397191064377392E-3",
+        "H22": "0.66379434152122407",
+        "H23": "1.2192084792038420"
+      }
+    ],
+    "cap_27_refused": true,
+    "original_2154_driver_identical_O0_O2": true,
+    "trace_removed_output_unchanged": true,
+    "source_count": 178
+  },
+  "synthetic_transfer": {
+    "dry_zero": true,
+    "wet": {
+      "COVERED_CM": 8.021260043270304e-05,
+      "NODE2_RATE": -0.08021260043270304,
+      "MACRO_GAIN": 8.021260043269973e-05,
+      "INTERNAL_RES": 0.0,
+      "MACRO_RES": 0.0
+    },
+    "adaptive": {
+      "TEMP_REJ": 9.0,
+      "MASS": 2.220446049250313e-16
+    },
+    "rollback_replay_commit_restart": true
+  },
+  "arithmetic": {
+    "test": "Only the controlled local builds force -mfma and vary -ffp-contract=fast versus off. Both macro profiles succeed. With contraction disabled the complete O2 output equals the unmodified local O0 result.",
+    "workflow": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52317872877/job/161804733848",
+    "hosted_actor": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+    "matched_fields": "The two numerical records per build in hosted.txt match as numbers, ignoring exponent formatting. This does not certify the flags used on GitHub.",
+    "mode2_sha256": {
+      "fast0": "3ffa183718860163f31dc9518b0f646f1124c7038468cf1c17bf81c801559488",
+      "fast2": "8b8cdae0d3932f97a915fb7d667467982af10f46134c19810304b9297652bb81",
+      "off0": "3ffa183718860163f31dc9518b0f646f1124c7038468cf1c17bf81c801559488",
+      "off2": "3ffa183718860163f31dc9518b0f646f1124c7038468cf1c17bf81c801559488"
+    },
+    "mode2_changed_rows": 4,
+    "macro_fast": [
+      {
+        "TOTAL": -4.0736858331058556e-13,
+        "LOCAL": 7.763234499691407e-14,
+        "HEAD_RATIO": 0.8303358001171546,
+        "ITERATIONS": 29.0
+      },
+      {
+        "STATUS": 0.0,
+        "COMPLETED": true,
+        "MASS": 5.694363979912714e-14,
+        "SOLVER_REJ": 0.0,
+        "TEMP_REJ": 0.0,
+        "MASS_REJ": 0.0
+      }
+    ],
+    "macro_off": [
+      {
+        "TOTAL": -4.1358583224848644e-13,
+        "LOCAL": 7.678579994063739e-14,
+        "HEAD_RATIO": 0.8294476216974545,
+        "ITERATIONS": 29.0
+      },
+      {
+        "STATUS": 0.0,
+        "COMPLETED": true,
+        "MASS": 1.0022093831912882e-16,
+        "SOLVER_REJ": 0.0,
+        "TEMP_REJ": 0.0,
+        "MASS_REJ": 0.0
+      }
+    ]
+  },
+  "portable": {
+    "a10_rapid_drain": {
+      "count": 180,
+      "identical_O0_O2": {
+        "out.txt": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+        "a9_unit.txt": "03001e0fde45bb43a31fc9020410ea87b58543e9b3995f5790ec95c5d8603905",
+        "a10_oracle.txt": "45a292e2721771b1b7374f5c493fc9df5a3f1e34508145304b564740c65328f0",
+        "a10_replay.txt": "ce323d0f7f2243dc4bdd13c10fb220ed98002451fc4493eedc75925afd6976fb",
+        "a10_partial_replay.txt": "2290fe7b8158aabae907ff6fd99be8dc8d8678e7efbd4207afb87ddc9101027b",
+        "fmr_macro.txt": "70bb8ffad72bc2294b03b2cbfbf215ffdd0fa9dd89fd5a85aa940141344dce41",
+        "a9_replay.txt": "a7344024914ddd4a2c5bfcd529a57d3d1adef979de5dec8c41e2c7a856818a9e",
+        "a9_fmr.txt": "7a199208abaca771df3d23572ad6018cf185b375554aaa6fe73be9b36de84d2a",
+        "a10_trial.txt": "693594e82d6c0bd04cec6ba5fe4c1bf1d86e5debe1f7404e5ac08e1cb97fb887"
+      }
+    },
+    "a9_top_input": {
+      "count": 180,
+      "identical_O0_O2": {
+        "out.txt": "fa256259a129b4d1ea524f7390ed331bc01e065bf50a0b0aa059f26b09afd779",
+        "a9_unit.txt": "03001e0fde45bb43a31fc9020410ea87b58543e9b3995f5790ec95c5d8603905",
+        "fmr_macro.txt": "70bb8ffad72bc2294b03b2cbfbf215ffdd0fa9dd89fd5a85aa940141344dce41",
+        "a9_replay.txt": "a7344024914ddd4a2c5bfcd529a57d3d1adef979de5dec8c41e2c7a856818a9e",
+        "a9_fmr.txt": "7a199208abaca771df3d23572ad6018cf185b375554aaa6fe73be9b36de84d2a"
+      }
+    },
+    "_perch20_transaction_continuation": {
+      "count": 179,
+      "identical_O0_O2": {
+        "out.txt": "ecad69e2e455a84456e12ddc7c77604231e1c6a35345b46ce5b5911d4c6e87a9"
+      }
+    }
+  },
+  "portable_method": "GNU 14.2 -ffp-contract=off -march=x86-64 -mtune=generic. Local diagnostic following the macro_core common arithmetic flags. A10 compiled 180 sources per optimization. A9 and PERCH20 reused only their requested providers with the same stub and flags in their own link order. The original executable tests, grep checks and byte comparisons were retained. No reclassification of GitHub results.",
+  "limits": "Local conditional proof only. No PR head or canonical change, no fresh 481-day run. No claim for the day 2.81746 control, Hupsel or energy. No default CI result is inferred from portable controls.",
+  "archive": "MOD28_COUPLED.tar.xz",
+  "archive_sha256": "77bdc5c9c10c5d33d269972e77c7814a8e7cf7d40bbf4db7cac03ca4d9240470",
+  "members": 86
+}
