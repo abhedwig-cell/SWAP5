@@ -103,6 +103,8 @@ MODULE_SRC=(
   src/runtime/mod_fmr_restart_state_contract.f90
 )
 
+mapfile -t MODULE_SRC < <(python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}")
+
 for opt in 0 2; do
   OUT="$BUILD/o$opt"; mkdir -p "$OUT"; objects=()
   for source in "${MODULE_SRC[@]}"; do
