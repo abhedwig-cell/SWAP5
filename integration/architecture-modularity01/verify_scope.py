@@ -371,8 +371,84 @@ def check_executor28():
     return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
 
 
-check = check_executor28
-validate = validate_executor28
+
+# The infrastructure-only successor binds each workflow to the verified
+# executor revision. Do not change any original gate, compiler or test command.
+CHECKOUT28_PARENT = 'f01a8e110ba9810e1ca4f972ec889ba3a445c54b'
+CHECKOUT28_TARGETS = {
+    '.github/workflows/ppa-wu01-production-application-bootstrap.yml': 1,
+    '.github/workflows/ppa-low02-time.yml': 2,
+    '.github/workflows/swap431-hydraulic-coverage.yml': 1,
+    '.github/workflows/f-pe-temporal08.yml': 5,
+    '.github/workflows/f-pe-multi04.yml': 5,
+    '.github/workflows/f-pe-elastic08.yml': 1,
+    '.github/workflows/pub-gc-e7-current-canonical-reconciliation.yml': 1,
+    '.github/workflows/f-pe-baltol02.yml': 3,
+    '.github/workflows/f-pe-elastic09.yml': 1,
+    '.github/workflows/fci79-eb-i25-moving-preservation.yml': 1,
+    '.github/workflows/f-pe-approx02.yml': 5,
+    '.github/workflows/fci72-eb-i23-moving-preservation.yml': 1,
+    '.github/workflows/f-pe-elastic65.yml': 1,
+    '.github/workflows/swap431-crop-file-weather-production.yml': 1,
+    '.github/workflows/ppa-wu04a-black-evaporation.yml': 1,
+    '.github/workflows/ppa-wu02-lower-boundary-envelope.yml': 2,
+    '.github/workflows/f-gc44-real-fmr-participant.yml': 1,
+    '.github/workflows/swap431-crop-fkt-b110-scientific-successor.yml': 1,
+    '.github/workflows/ppa-wu03-common-forcing-adapter.yml': 3,
+    '.github/workflows/ppa-micro06-stack-qualification.yml': 1,
+    '.github/workflows/f-pe-setup04.yml': 6,
+    '.github/workflows/ppa-wu04b-boesten-evaporation.yml': 1,
+    '.github/workflows/f-vq116-fgc44-independent.yml': 1,
+    '.github/workflows/f-pe-zero-waste01-paired-runtime.yml': 1,
+    '.github/workflows/ppa-wu05b-frost-admission.yml': 7,
+    '.github/workflows/f-mig431-int12-c.yml': 1,
+    '.github/workflows/f-si39-b110-ksatexm.yml': 1,
+    '.github/workflows/hupsel-root-accuracy-production.yml': 1,
+    '.github/workflows/f-ross12-serialized-production-wiring.yml': 1,
+    '.github/workflows/f-ci109r1-fapp09-current-canonical.yml': 1,
+    '.github/workflows/f-mig431-int13-rutter.yml': 1,
+    '.github/workflows/f-gc44-real-swap-modflow-end-to-end.yml': 1,
+    '.github/workflows/fci74-eb-i24-moving-preservation.yml': 1,
+    '.github/workflows/swap431-crop-fkt-parameter-identity.yml': 1,
+    '.github/workflows/pub-gc-e7-component-domain.yml': 1,
+}
+CHECKOUT28_OPTIONS = "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/integration/f-ci/nomacro-complete01/*.zip\n            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*\n".encode('ascii')
+
+
+def validate_checkout28(now, read):
+    parent = tree(CHECKOUT28_PARENT)
+    assert set(now) == set(parent), 'Checkout repair changes inventory'
+    changed = {p for p in parent if parent[p] != now[p]}
+    assert changed == set(CHECKOUT28_TARGETS) | {BUILDER27_ENTRY}, 'Unreviewed checkout delta'
+    for path, count in CHECKOUT28_TARGETS.items():
+        prior = git('show', CHECKOUT28_PARENT + ':' + path)
+        def narrow(match):
+            return match[1] + (match[2] or b'        with:\n') + CHECKOUT28_OPTIONS
+        expected, edits = re.subn(rb'(?m)^(      - uses: actions/checkout@v4\n)(        with:\n)?', narrow, prior)
+        assert edits == count and expected == read(path), ('Changed checkout or test recipe', path)
+        assert now[path] == entry(expected) and parent[path] == entry(prior), path
+    assert now[BUILDER27_ENTRY] == entry(read(BUILDER27_ENTRY))
+    inherited = validate_executor28(parent, lambda p:
+        read(p) if p not in changed else git('show', CHECKOUT28_PARENT + ':' + p))
+    return dict(status='EXECUTOR28_AND_FILTERED_CHECKOUT_SOURCE_BOUND',
+                proof_method='exact_executor28_plus_checkout_only',
+                checkout_edits=sum(CHECKOUT28_TARGETS.values()), inherited28_proof=inherited,
+                historical_inverse_reexecuted=False, HEAD_projected=False,
+                compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
+                canonical_admission_granted_by_this_source_guard=False)
+
+
+def check_checkout28():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    result = validate_checkout28(tree(head), lambda p: git('show', head + ':' + p))
+    return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+
+check = check_checkout28
+validate = validate_checkout28
+
 
 
 def publication_dependencies_preserved():

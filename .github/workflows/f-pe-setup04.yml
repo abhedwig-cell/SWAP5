@@ -16,6 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Check bounded production source
         run: |
@@ -45,6 +51,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Preserve generic participant registry
         run: bash tests/fgc/run_fgc49b_fmr_participant_registry.sh
@@ -55,6 +67,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Preserve PPA-WU01 production bootstrap
         run: bash tests/fapp/run_ppa_wu01_production_application_bootstrap.sh
@@ -69,6 +87,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Run paired canonical/candidate admission benchmark
         env:
@@ -82,6 +106,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Preserve MULTI04 application-context identity
         run: bash tests/fpe/run_fpe_multi04_p1b_application_context_identity.sh
@@ -92,6 +122,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Preserve MULTI04 production scaling
         run: bash tests/fpe/run_fpe_multi04_p1c_application_context_scaling.sh
