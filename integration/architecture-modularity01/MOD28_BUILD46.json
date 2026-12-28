@@ -1,0 +1,99 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "a707fbd5df88c50444497dc142818ecd90d64e68",
+  "merge": "e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc",
+  "tree": "1631218aeda65f186c78692922512588b3440dc8",
+  "local": "b540f820e6e7321dfe47d540537d1a250ba2ddd1",
+  "command": "python -B tests/modularity/run_modular_tests.py --independent-builds --case macropore_policy --case macropore_core_profile --output \"$J/independent\"",
+  "status": "PASS",
+  "scope": "Independent compile, link and driver checks. No full model or owner admission.",
+  "events": 48,
+  "records": [
+    {
+      "case": "macropore_policy",
+      "optimization": 0,
+      "sources": [
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "tests/modularity/test_macropore_runtime_policy_independent.f90"
+      ],
+      "reused_compilations": 0,
+      "compiler_requests": 3,
+      "stdout_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
+      "executable_sha256": "ec25cb657c4b4c4431d7428aa177e3a0b28f2ed26ecb9148befb8eca6d2b989a"
+    },
+    {
+      "case": "macropore_policy",
+      "optimization": 2,
+      "sources": [
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "tests/modularity/test_macropore_runtime_policy_independent.f90"
+      ],
+      "reused_compilations": 0,
+      "compiler_requests": 3,
+      "stdout_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
+      "executable_sha256": "3b53605521fb2f53275df81589f0445d2717733af6004d4b54de4e28249ac87c"
+    },
+    {
+      "case": "macropore_core_profile",
+      "optimization": 0,
+      "sources": [
+        "src/process/macropore/mod_macropore_dynamic_shrinkage.f90",
+        "src/runtime/mod_macropore_continuation_state.f90",
+        "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+        "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+        "src/runtime/mod_fmr_macropore_configuration.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "tests/modularity/test_macropore_core_profile_independent.f90"
+      ],
+      "reused_compilations": 0,
+      "compiler_requests": 19,
+      "stdout_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
+      "executable_sha256": "55497f3376de4b0db784d758dc595043b5e71fc4dae917ddd1e25f21cd2fb885"
+    },
+    {
+      "case": "macropore_core_profile",
+      "optimization": 2,
+      "sources": [
+        "src/process/macropore/mod_macropore_dynamic_shrinkage.f90",
+        "src/runtime/mod_macropore_continuation_state.f90",
+        "src/process/macropore/mod_ppa_wu05a5_top_partition.f90",
+        "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90",
+        "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90",
+        "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90",
+        "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90",
+        "src/runtime/mod_fmr_macropore_configuration.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "tests/modularity/test_macropore_core_profile_independent.f90"
+      ],
+      "reused_compilations": 0,
+      "compiler_requests": 19,
+      "stdout_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
+      "executable_sha256": "ac9737d735773a96e638c8779dd67d6adb3abaf3ce242863edc1be9ca39ffbd0"
+    }
+  ],
+  "bundle": {
+    "sha256": "1c7018b4c9ec3a6acfc6a60ac14e035c8a37ae9a236f559e4b9c84f65c1ecf4d",
+    "file": "MOD28_BUILD46.tar.xz",
+    "members": 100,
+    "size": 10200
+  }
+}

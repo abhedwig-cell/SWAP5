@@ -2,7 +2,7 @@
 
 **Hold canonical integration.** [#2138](https://github.com/abhedwig-cell/SWAP5/pull/2138) is admitted at `8a453b1450`. The executor in [#2144](https://github.com/abhedwig-cell/SWAP5/pull/2144) and the owner repairs in [#2149](https://github.com/abhedwig-cell/SWAP5/pull/2149) still need qualification together against canonical. No release.
 
-GitHub test merge `e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc` has the same tree as the locally verified [candidate](https://github.com/abhedwig-cell/SWAP5/commit/a707fbd5df88c50444497dc142818ecd90d64e68). At 16:53 UTC, 72 workflows on #2144 and 17 on #2149 were queued or pending. No new hosted pass.
+GitHub test merge `e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc` has the same tree as the locally verified [candidate](https://github.com/abhedwig-cell/SWAP5/commit/a707fbd5df88c50444497dc142818ecd90d64e68). At 16:55 UTC, 72 workflows on #2144 and 17 on #2149 were queued or pending. No new hosted pass.
 
 | Scope | Verified boundary | Remaining decision or test |
 |---|---|---|
@@ -11,6 +11,8 @@ GitHub test merge `e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc` has the same tree a
 | Hupsel | Registered water route, 1,096 days. The local seven-day crop and two restarts passed. Oxygen failed its historical limit on day 584. | Cross the original GNU 15.2 inputs and builds in the 120-day fallow case. Verify growth, storage, export and energy against the original bounds. |
 | Grassgrowth | Registered route, 1,827 days. Three original thermal days with restart passed. | Reconcile the held-out stress and energy differences using the original time step. |
 | Andelst | Prescribed water profile, 481 days with restart. The four-cell dry and wet tests passed separately on the conditional stack. | Resolve the historical contact slowdown near day 2.81746 and node 25. Require full coupled heat, chemistry and mutable biology evidence. Keep [#2136](https://github.com/abhedwig-cell/SWAP5/pull/2136) separate. |
+
+**[Independent builds](MOD28_BUILD46.json) and [commands, output and hashes](MOD28_BUILD46.tar.xz).** All four cold builds on this exact tree passed. One policy provider and 17 core-profile providers were compiled separately at O0 and O2 with no object reuse. The executor, inner provider and dual-mode bootstrap were absent from the source lists. All 48 command exits were zero. All source hashes match the tracked files.
 
 **[Worker ownership](MOD28_WORKER.json) and [logs](MOD28_WORKER.tar.xz).** MULTI04-P1 failed before execution at the missing DRAMET3 module. Restoring PROFILE04 dependency expansion in the P1 harness gave 278 sources. A fresh GNU 14.2 build at O3 passed all six combinations of 100 or 1,000 columns with 1, 2 or 4 workers. The recorded maximum flux and tangent differences were zero. Serial and parallel discard, commit through the worker that ran the trial and the final idle registry check passed. The generated Fortran and original assertions are unchanged. The source guard caught the initial file mode mismatch. Only the guard entry changed, preserving the existing executable bit. The final tree passed 42 source checks and rejected the old recipe.
 
