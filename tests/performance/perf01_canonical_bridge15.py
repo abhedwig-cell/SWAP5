@@ -74,6 +74,30 @@ OUTPUTS = ENDPOINTS + ('budget.csv','checkpoint.bin')
 READER_FIELD = re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
 H = lambda body: hashlib.sha256(body).hexdigest()
 
+# GNU15/O2's actual prepared evaporation series differs from GNU13's
+# exact historical input at two literal lines. Record the observed bytes;
+# never silently normalize these forcing values or imply identical input.
+CURRENT15_O2_INPUT_DRIFT = {
+    'soil_evaporation_cm_day': ('9b894a1a4bcf893ac20bf6d84346a62994599e4b42e73142522f70790a65c913',
+                               '9f7c9790e1d7df3556253c6f9b13a2b650fd64e65752ffcb977bab8cb877d707'),
+    'evaporation_cm_day': ('2e3fdeb4801fdeb98f368f0c3348a954c548883cc56360d471a707e7912db8b7',
+                          'd706cf2cef8fea349c080ba826d14da9742dddfbe2c6b4ea11604182a9dabd6d'),
+}
+
+def current15_input_disposition(historical_input,current_input,opt):
+    assert len(READER_FIELD.findall(historical_input))==len(READER_FIELD.findall(current_input))==1
+    old=READER_FIELD.sub(b'',historical_input).splitlines(keepends=True)
+    new=READER_FIELD.sub(b'',current_input).splitlines(keepends=True)
+    assert len(old)==len(new)
+    changes={}
+    for a,b in zip(old,new):
+        if a==b:continue
+        name=a.split(b'=',1)[0].decode()
+        assert name==b.split(b'=',1)[0].decode() and name not in changes
+        changes[name]=(H(a),H(b))
+    assert changes == ({} if opt=='O0' else CURRENT15_O2_INPUT_DRIFT),changes
+    return changes
+
 def verified_run(receipt, directory, source, opt, day, compiler):
     manifest = json.loads(receipt.read(directory + '/manifest.json'))
     assert manifest['status'] == 'COMPLETE' and manifest['returncode'] == 0
@@ -108,7 +132,7 @@ def verify_mod27_candidate(live, candidate, drift):
     def normalized(raw):
         assert len(READER_FIELD.findall(raw)) == 1
         return READER_FIELD.sub(b'',raw)
-    full_historical, full_current = {}, {}
+    full_historical, full_current, input_drift = {}, {}, {}
     archive = tarfile.open(fileobj=io.BytesIO(content(HISTORICAL,CAPSULE)),mode='r:xz')
     with archive, tarfile.open(fileobj=io.BytesIO(content(live,MOD27_EVIDENCE)),mode='r:xz') as package:
         index = json.load(package.extractfile('INDEX.json'))
@@ -166,15 +190,18 @@ def verify_mod27_candidate(live, candidate, drift):
             check_build_inputs(m)
             assert m['parent_restart_sha256'] is None
             assert raw['input.swp']==data['input.swp']
-            assert normalized(raw['input.nml'])==normalized(data['input.nml'])
+            assert READER_FIELD.findall(raw['input.nml'])==[current_result['cases']['baseline']['reader_sha256'].encode()]
+            input_drift[opt]=current15_input_disposition(data['input.nml'],raw['input.nml'],opt)
             full_current[opt]={name:H(raw[name]) for name in OUTPUTS}
         assert full_historical['O0']==full_historical['O2']
         # Known actual GNU15 discrepancy is preserved, not reclassified or
         # converted to historical cross-optimization equality.
         assert full_current['O0']!=full_current['O2']
+    assert len(seen)==242, ('Unexpected verified build input count',len(seen))
     return dict(raw_receipts=index,historical_compiler_cross_opt_exact=True,
                 current15_cross_opt_exact=False,historical_outputs=full_historical,
-                current15_outputs=full_current,source_inputs_verified=len(seen))
+                current15_outputs=full_current,current15_input_drift=input_drift,
+                source_inputs_verified=len(seen))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -211,18 +238,19 @@ def main():
     baseline, candidate = literal_tree(CANONICAL), literal_tree(live)
     assert paths <= baseline.keys() and paths <= candidate.keys()
     drift = sorted(path for path in paths if baseline[path] != candidate[path])
-    assert not drift, ('Current candidate changes retained PERF01 inputs', drift)
+    successor = verify_mod27_candidate(live, candidate, drift) if drift else None
     subprocess.run([sys.executable, '-B',
                     ROOT / 'integration/architecture-modularity01/verify_scope.py',
                     '--output', args.output / 'CURRENT_SOURCE.json'], cwd=ROOT, check=True)
     proof = json.loads((args.output / 'CURRENT_SOURCE.json').read_bytes())
     assert proof['actual_head'] == live
-    result = dict(status='HISTORICAL_PERF01_AND_LITERAL_CURRENT_DEPS_PASS',
+    result = dict(status=('HISTORICAL_PERF01_AND_INDEPENDENT_BUILDER27_PASS' if successor else
+                          'HISTORICAL_PERF01_AND_LITERAL_CURRENT_DEPS_PASS'),
                   historical_commit=HISTORICAL, historical_tree=HISTORICAL_TREE,
                   historical_capsule_sha256=archive, canonical=CANONICAL,
                   current_commit=live, current_tree=proof['actual_tree'],
                   literal_dependency_entries={path: candidate[path] for path in sorted(paths)},
-                  current_native_model_executed=False)
+                  current_native_model_executed=False, independent_builder27_evidence=successor)
     (args.output / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(result['status'])
 

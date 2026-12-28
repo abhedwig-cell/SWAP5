@@ -243,7 +243,7 @@ BUILDER27_PATH = 'tools/solute/build_project.py'
 BUILDER27_POSTIMAGE = '100644 blob 992fd3252160231b62b81b9728a1b39e9e54a017'
 BUILDER27_ENTRY = PREFIX + 'verify_scope.py'
 BUILDER27_PERF = {
-    'tests/performance/perf01_canonical_bridge15.py': '100644 blob 627da6f47ff1f9bfc8021040718387b3c5026707',
+    'tests/performance/perf01_canonical_bridge15.py': '100644 blob a762f8467f12982ceccb36c89047363aaac0b9de',
     'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz': '100644 blob 9fb16e4bced864843fde8aa1415448fbf4242fea',
 }
 
