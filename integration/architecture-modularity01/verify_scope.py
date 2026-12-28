@@ -527,6 +527,10 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fapp/run_ppa_wu03_preservation.sh': '100644 blob 5917a69aa5431b453b046c821010049df64d1527',
+    '.github/workflows/ppa-wu03-common-forcing-adapter.yml': '100644 blob bb041f8c6ea9f33720cca7b8a503a5dca1e21ecd',
+    '.github/workflows/swap431-crop-file-weather-production.yml': '100644 blob 4726ca7b38ce3bad5a641704bada883d8a374904',
+    '.github/workflows/swap431-crop-fkt-b110-scientific-successor.yml': '100644 blob 4d4094618b59eb46234fa6106f3407694a926756',
     'tests/dataqual15/build_joint_pore_volume_candidate.py': '100644 blob 1c6968d77edac49aecd74c2fbbdfa8e15fcd8035',
     'integration/architecture-modularity01/verify_energy_owners.sh': '100644 blob 5c5b303141cd9de85e74e0aab552a5da05aea442',
     '.github/workflows/fci72-eb-i23-moving-preservation.yml': '100644 blob 755bdbe04cd788fb606aeb046bc5487adcedbcb4',

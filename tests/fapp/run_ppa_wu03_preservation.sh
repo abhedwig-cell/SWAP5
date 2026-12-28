@@ -41,8 +41,47 @@ echo 'PPA_WU03_PPA_WU01_REGRESSION=PASS'
 bash tests/f-app07/run_fapp07_tcs1_dcs2_process.sh
 echo 'PPA_WU03_FAPP07_IRRIGATION_REGRESSION=PASS'
 
-FCI93_ALLOW_MC_CROP01_RECONCILED_CANONICAL=1 bash tests/fci/run_fci93_fsi35_semantic_successor_preservation.sh
-env FKT21_ALLOW_MC_CROP01_RECONCILED_CANONICAL=1 bash tests/fkt/run_fkt21_qualification.sh
+# The original M1-C3 and F-CI98 locks are executed at the WU03 admission
+# in CI. On this tree use the registered F-SI35 source and its native matrix.
+(
+  BUILD="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/swap5-wu03.XXXXXX")"
+  trap 'rm -rf "$BUILD"' EXIT
+  python3 -B integration/architecture-modularity01/fsi35_replay.py --output "$BUILD/fsi35"
+  python3 -B integration/architecture-modularity01/verify_int12c_modular.py
+
+  # The older MC-CROP01 entry pins two superseded providers. Bind all
+  # F-KT21 sources and drivers to canonical before its literal native gate.
+  authority=8a453b14502a3396fb547859575c59403d31118f
+  git merge-base --is-ancestor "$authority" HEAD
+  recipe=tests/fkt/run_fkt21_qualification.sh
+  test "$(git rev-parse "HEAD:$recipe")" = 5d6393a29603c0bfc6e8dbddf9ea8ac52b071d60 || fail 'unreviewed F-KT21 runner'
+  # Include every native input and production seam named by that runner.
+  # The separate F-SI35 replay above owns the HeadCalc dependency.
+  inputs=(
+    src/adapter/mod_b110_dynamic_top_boundary_directional_adapter.f90
+    src/adapter/mod_b110_production_soil_water_task2.f90
+    src/adapter/mod_b1_10_accepted_trajectory_transaction_executor.f90
+    src/adapter/mod_b1_10_recoverable_reference_model.f90
+    src/adapter/mod_b1_10_reference_model.f90
+    src/adapter/mod_reference_richards_accepted_step_directional_service.f90
+    src/legacy/b1_10_port/soilwater.f90
+    src/runtime/mod_a23bu_worker_execution_context.f90
+    src/solver/mod_b110_default_mvg_directional_provider.f90
+    src/solver/mod_soil_water_accepted_step_direction_contract.f90
+    src/transaction/mod_accepted_trajectory_directional_publication.f90
+    src/transaction/mod_accepted_trajectory_directional_sensitivity.f90
+    src/transaction/mod_accepted_trajectory_transaction_binding.f90
+    src/transaction/mod_transaction_reference.f90
+    tests/fkt
+  )
+  for path in "${inputs[@]}"; do
+    test "$(git rev-parse "HEAD:$path")" = "$(git rev-parse "$authority:$path")" || fail "F-KT21 authority drift: $path"
+    git diff --quiet HEAD -- "$path" || fail "dirty F-KT21 input: $path"
+  done
+  test "$(grep -c '^COMMON=(' "$recipe")" = 1 || fail 'ambiguous F-KT21 gate'
+  sed -n '/^COMMON=(/,$p' "$recipe" > "$BUILD/native.sh"
+  source "$BUILD/native.sh"
+)
 python3 - <<'PY'
 import json
 from pathlib import Path
