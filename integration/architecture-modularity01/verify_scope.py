@@ -527,6 +527,8 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    '.github/workflows/hupsel-root-accuracy-production.yml': '100644 blob f85e74055c3b224a1c23da7580734a5ffd67b99d',
+    'tests/dataqual15_hupsel/production_diagnostic_native.py': '100644 blob 9b1defd909cb3430de5b4f41859e635714510b8e',
     '.github/workflows/grass-thermal-production.yml': '100644 blob 70cf32b002cd5531fb96686ace3bf47f04dd324a',
     'tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh': '100755 blob 588f5fea020c6034a2dea8df895309631894b445',
     'tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh': '100755 blob 08026a3ddbb971a1c961fc20ba56dee97ab71757',
