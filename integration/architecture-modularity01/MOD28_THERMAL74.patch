@@ -1,0 +1,45 @@
+diff --git a/.github/workflows/dataqual15-nonlinear-thermal.yml b/.github/workflows/dataqual15-nonlinear-thermal.yml
+index 1d4b20643001d7ca309aa59e875a9b3495e2050f..de509f369015fc30e4e1b9f291ae4fbac8be0612 100644
+--- a/.github/workflows/dataqual15-nonlinear-thermal.yml
++++ b/.github/workflows/dataqual15-nonlinear-thermal.yml
+@@ -30,9 +30,24 @@ jobs:
+           filter: blob:none
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /*
+-            !/integration/f-ci/nomacro-complete01/*.zip
+-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
++            /src/
++            /integration/architecture-modularity01/*.py
++            /integration/architecture-modularity01/verify_energy_owners.sh
++            /integration/dataqual15/SPRINT04_ENERGY_COMPONENT_INPUTS.tar.xz
++            /integration/dataqual15/STOCK_PROJECTION_CANDIDATE_RESULT_20261102.json
++            /integration/dataqual15/STOCK_PROJECTION_CANDIDATE_EVIDENCE_20261102.tar.xz
++            /tests/dataqual15/qualify_energy_boundary.py
++            /tests/dataqual15/qualify_stock_projection_production.py
++            /tests/dataqual15/qualify_stock_runtime.py
++            /tests/dataqual15/qualify_thermal_receipts.py
++            /tests/dataqual15/energy_boundary_driver.f90
++            /tests/dataqual15/research/thermal_receipt_runtime_checks.inc
++            /tests/dataqual15/research/thermal_receipt_component.f90
++            /tests/support/augment_bartholomeus_backend_sources.py
++            /tests/eb/test_eb_i2*.f90
++            /tests/eb/test_f_vq88_eb_i22_independent.f90
++            /tests/fkt/run_fkt22_eb_i25_preservation_gate.sh
++            /tests/fsi/fsi04_real_headcalc_stubs.f90
+           fetch-depth: 0
+       - name: Verify the archived thermal and contact evidence and current stock projection
+         run: bash integration/architecture-modularity01/verify_energy_owners.sh thermal
+diff --git a/integration/architecture-modularity01/verify_scope.py b/integration/architecture-modularity01/verify_scope.py
+index 9cb0e9af28fd46a7f2316017ebf4bf7119567e68..0d61201ac95c9ed957eceb95b27218d972d8bb80 100644
+--- a/integration/architecture-modularity01/verify_scope.py
++++ b/integration/architecture-modularity01/verify_scope.py
+@@ -570,7 +570,7 @@ LITERAL28 = {
+     '.github/workflows/fci72-eb-i23-moving-preservation.yml': '100644 blob 755bdbe04cd788fb606aeb046bc5487adcedbcb4',
+     '.github/workflows/fci74-eb-i24-moving-preservation.yml': '100644 blob b8924a0fc9f832638d29add7f909e53f7cab408e',
+     '.github/workflows/fci79-eb-i25-moving-preservation.yml': '100644 blob eac0214868e498099c0d6bf887aa50f315d5fdb9',
+-    '.github/workflows/dataqual15-nonlinear-thermal.yml': '100644 blob 1d4b20643001d7ca309aa59e875a9b3495e2050f',
++    '.github/workflows/dataqual15-nonlinear-thermal.yml': '100644 blob de509f369015fc30e4e1b9f291ae4fbac8be0612',
+     '.github/workflows/hupsel-root-accuracy-production.yml': '100644 blob f85e74055c3b224a1c23da7580734a5ffd67b99d',
+     'tests/dataqual15_hupsel/production_diagnostic_native.py': '100644 blob 9b1defd909cb3430de5b4f41859e635714510b8e',
+     '.github/workflows/grass-thermal-production.yml': '100644 blob 70cf32b002cd5531fb96686ace3bf47f04dd324a',

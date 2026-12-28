@@ -1,0 +1,70 @@
+{
+  "status": "Local checkout proposal only. No hosted timing or admission inferred.",
+  "base": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "projected_tree": "ca8b3ffae66b3df14a09e1dfbaf5eb393ab995c8",
+  "patch_sha256": "8c5e98c9ab6462de5612e92ff66e5c82a2331920f10273259db992d644f47bb9",
+  "workflow_blobs": [
+    "1d4b20643001d7ca309aa59e875a9b3495e2050f",
+    "de509f369015fc30e4e1b9f291ae4fbac8be0612"
+  ],
+  "prior_job": {
+    "id": 161885651574,
+    "run": 52341474580,
+    "test_merge": "e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc",
+    "checked_out_paths": 24079,
+    "checkout_step_until_next_step_s": 452.617,
+    "production_verification_until_next_step_s": 48.737,
+    "thermal_until_cancellation_s": 109.341,
+    "conclusion": "cancelled",
+    "job_timeout_minutes": 10
+  },
+  "scope_change": "Only thermal-runtime checkout selection and its exact workflow pin. Historical validation, fetch depth, compiler and commands, timeout, contact matrix, rollback, recovery and scientific criteria unchanged.",
+  "local_sparse_paths": 786,
+  "all_paths": 26426,
+  "source_status": "DRAINAGE30_AND_OWNER28_SOURCE_BOUND",
+  "tests": {
+    "test_scope": 27,
+    "test_closure_scope15": 5,
+    "test_literal_scope28": 10
+  },
+  "projection_comparator": "f4d00a46fecae1e52cd7af0ceadf8bc5cb226596",
+  "projection_status": "PRODUCTION_STOCK_COMPARISON_PASS_PHYSICAL_ENERGY_OPEN",
+  "exact_stock_output": {
+    "O0": {
+      "current_stdout": "1ecffe9a23b8f0844b4a96a53d125efc769bbb79395ca6d1d3a387c29f953b48",
+      "fault_stdout": "4bb3ac65621cb621b9c8cc70a79df1840394f746530fd5d8ebc9856dfe1329ea",
+      "cases": 432,
+      "missing_boundary_rejections": 864
+    },
+    "O2": {
+      "current_stdout": "1ecffe9a23b8f0844b4a96a53d125efc769bbb79395ca6d1d3a387c29f953b48",
+      "fault_stdout": "4bb3ac65621cb621b9c8cc70a79df1840394f746530fd5d8ebc9856dfe1329ea",
+      "cases": 432,
+      "missing_boundary_rejections": 864
+    }
+  },
+  "contracts": [
+    "test_eb_i22_whole_column_sensible_energy_accounting-O0",
+    "test_f_vq88_eb_i22_independent-O0",
+    "test_eb_i22_whole_column_sensible_energy_accounting-O2",
+    "test_f_vq88_eb_i22_independent-O2"
+  ],
+  "historical_owner": "db3d102e2afc5be3fb4fab35c5f97cb6048f78ca",
+  "full_energy_balance_complete": false,
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "thermal_seconds": 190,
+  "thermal_status": "ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS",
+  "same_thermal_sources": 193,
+  "matching_hashes_O0_and_O2": {
+    "receipts.csv": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110",
+    "test-0.stdout": "6108fafeea077bfd9d01c5a785e50fed22436f78f8206de18b87013a52064e00",
+    "test-1.stdout": "0eb464683b9f09c80baeef82ecf6d4506a8d7b8f162df4ffcf9e2b941d17156b",
+    "test-2.stdout": "a22b75b1f412070329ce8481cd27533ac356dde163a9b6974c32dd9424a926b6",
+    "test-3.stdout": "c5a61e0efd4306d1bebe4ca190ca0cba4855f3a3ef134978df3c7c6250696c57"
+  },
+  "verification": [
+    "git apply --check --cached MOD28_THERMAL74.patch",
+    "bash integration/architecture-modularity01/verify_energy_owners.sh thermal",
+    "python3 -B tests/dataqual15/qualify_thermal_receipts.py --output thermal-receipts-ci"
+  ]
+}

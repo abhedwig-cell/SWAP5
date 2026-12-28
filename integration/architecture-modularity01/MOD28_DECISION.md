@@ -26,4 +26,6 @@ At 22:09 UTC the [architecture](https://github.com/abhedwig-cell/SWAP5/actions/r
 
 In the older [#2149 workflow](https://github.com/abhedwig-cell/SWAP5/actions/runs/52341474580) both native contact jobs timed out in the five-trial executable after 90 seconds. The thermal job was cancelled separately. Neither counts as a #2154 result. Preserve the [contact controls](MOD28_CONTACT25.json) and verify the [current workflow](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791).
 
+[Local checkout proposal](MOD28_THERMAL74.patch) and [verification](MOD28_THERMAL74.json) are separate from #2154. The #2149 thermal job spent 453 s in checkout and was cancelled during compilation. Selecting 786 paths locally preserved all 193 thermal inputs, 42 scope tests, historical controls, 432 stock cases per build, fault checks and byte-identical thermal results. Only the thermal checkout and its guard pin change. Await the current job before applying. No hosted timing claim.
+
 [Earlier matrix, owner evidence and run links](https://github.com/abhedwig-cell/SWAP5/blob/a62b87024b1e29c2f99c5e5bc885c6602d53af92/integration/architecture-modularity01/MOD28_DECISION.md)
