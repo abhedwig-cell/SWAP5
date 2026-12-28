@@ -527,6 +527,7 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    '.github/workflows/f-kt22-current-canonical-qualification.yml': '100644 blob fa89e51e5d9625c2d698d0df3b11608d37cf29bb',
     'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 111d913357db4aef7bcb8dca189eb8b30f9dca26',
     'tests/fapp/run_ppa_low02_time_application_admission.sh': '100644 blob 62263cf51642db4d6f2ab6715878ad4d3e616a11',
     'tests/publication/validate_pub_gc_e7_component_domain.py': '100644 blob 1cc700347b6e5ab58f65c29476451f729a64840b',

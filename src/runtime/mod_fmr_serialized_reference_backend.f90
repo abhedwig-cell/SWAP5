@@ -6328,7 +6328,7 @@ contains
     outcome%alternative_solver_calls = solve_result%diagnostics%alternative_solver_calls
     outcome%workspace_full_resets = solve_result%diagnostics%workspace_full_resets
     if(self%macropore_policy%anchored_cauchy_step_ceiling) &
-      call diagnose_macro_step(t0,t1,solve_result%status)
+      call diagnose_macro_step(t0,t1,solve_result%status,self%trace_count)
     outcome%workspace_zeroed_bytes = solve_result%diagnostics%workspace_zeroed_bytes
     if (trajectory_solver_used) then
       outcome%linear_solves = outcome%linear_solves + direction_result%additional_tridiagonal_backsolves
@@ -7572,45 +7572,39 @@ contains
     flush(error_unit)
   end subroutine diagnose_macro_rejection
 
-  subroutine diagnose_macro_step(t0,t1,status_code)
+  ! Sample the current trial trace, never a process-wide invocation count.
+  ! A retry can revisit the same trace position. No log state survives rollback.
+  subroutine diagnose_macro_step(t0,t1,status_code,trace_count)
     real(real64),intent(in)::t0,t1
-    integer,intent(in)::status_code
-    integer,save::calls=0
+    integer,intent(in)::status_code,trace_count
     integer::env_status
     character(8)::setting
     real::cpu
     call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=env_status)
     if(env_status/=0.or.trim(setting)/='1')return
-    calls=calls+1
-    if(calls>20.and.mod(calls,128)/=0.and.t1-t0>=1.e-7_real64)return
+    if(trace_count>=20.and.mod(trace_count,128)/=0.and.t1-t0>=1.e-7_real64)return
     call cpu_time(cpu)
-    write(error_unit,*) 'MACRO_STEP',calls,t0,t1,status_code,cpu
+    write(error_unit,*) 'MACRO_STEP',trace_count,t0,t1,status_code,cpu
     flush(error_unit)
   end subroutine diagnose_macro_step
 
   ! Opt-in observation only; never modifies candidates or acceptance policy.
-  subroutine diagnose_macro_temporal(full_state,half_state,dt,value)
+  subroutine diagnose_macro_temporal(full_state,half_state,dt,value,trace_count)
     class(transaction_state_t),intent(in)::full_state,half_state
     real(real64),intent(in)::dt,value
-    integer,save::calls=0
-    logical,save::initialized=.false.,enabled=.false.
+    integer,intent(in)::trace_count
     character(8)::setting
     integer::status,j
-    if(.not.initialized)then
-      call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=status)
-      enabled=status==0.and.trim(setting)=='1'
-      initialized=.true.
-    end if
-    if(.not.enabled)return
-    calls=calls+1
-    if(calls>20.and.mod(calls,256)/=0.and.dt>=1.e-7_real64)return
+    call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=status)
+    if(status/=0.or.trim(setting)/='1')return
+    if(trace_count>20.and.mod(trace_count,256)/=0.and.dt>=1.e-7_real64)return
     select type(f=>full_state)
     class is(fmr_b110_physical_state_t)
       select type(h=>half_state)
       class is(fmr_b110_physical_state_t)
         if(.not.allocated(f%macropore).or..not.allocated(h%macropore))return
         j=maxloc(abs(f%pressure_head-h%pressure_head),dim=1)
-        write(error_unit,*) 'MACRO_TEMPORAL',calls,dt,value,' head_node ',j, &
+        write(error_unit,*) 'MACRO_TEMPORAL',trace_count,dt,value,' head_node ',j, &
           f%pressure_head(j),h%pressure_head(j),' pond ',f%ponding_depth,h%ponding_depth, &
           ' gwl ',f%groundwater_level,h%groundwater_level,' stocks ', &
           maxval(abs(f%macropore%water_domain_cp-h%macropore%water_domain_cp)), &
@@ -7635,7 +7629,7 @@ contains
     if(.not.self%water_flux_temporal%enabled)then
       value=self%temporal_error(full_state,half_state)
       if(self%macropore_policy%anchored_cauchy_step_ceiling) &
-        call diagnose_macro_temporal(full_state,half_state,attempt_dt,value)
+        call diagnose_macro_temporal(full_state,half_state,attempt_dt,value,self%trace_count)
       return
     end if
     value=huge(0.0_real64)
@@ -7780,16 +7774,14 @@ contains
           block
             character(8)::setting
             integer::status,j
-            integer,save::calls=0
             call get_environment_variable('SWAP5_DIAG_BLACK_TEMPORAL',setting,status=status)
             if(status==0.and.trim(setting)=='1')then
-              calls=calls+1
-              if(calls<=24.or.mod(calls,1000)==0)then
+              if(self%trace_count<=24.or.mod(self%trace_count,1000)==0)then
                 j=maxloc(abs(full%pressure_head-half%pressure_head),dim=1)
-                write(error_unit,*)'BLACK_TEMPORAL',calls,endpoint,value, &
+                write(error_unit,*)'BLACK_TEMPORAL',self%trace_count,endpoint,value, &
                   maxval(abs(full%pressure_head-half%pressure_head)), &
                   full%groundwater_level,half%groundwater_level,full%black_evaporation%ldwet,half%black_evaporation%ldwet
-                write(error_unit,*)'BLACK_HEAD_CONTACT',calls,j,full%pressure_head(j),half%pressure_head(j), &
+                write(error_unit,*)'BLACK_HEAD_CONTACT',self%trace_count,j,full%pressure_head(j),half%pressure_head(j), &
                   full%water_content(j),half%water_content(j),full%pressure_head(1),half%pressure_head(1), &
                   full%ponding_depth,half%ponding_depth
                 flush(error_unit)
