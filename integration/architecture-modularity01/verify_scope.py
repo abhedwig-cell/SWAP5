@@ -527,6 +527,8 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 111d913357db4aef7bcb8dca189eb8b30f9dca26',
+    'integration/architecture-modularity01/MOD28_INT12C_RETRY.tar.xz': '100644 blob a3d8d38a1ee53e5a8482496f765f859fd788c7eb',
     '.github/workflows/f-perf-canon01-b2.yml': '100644 blob 479e05844a11f2c4a6566885cde736b48e54a9cd',
     '.github/workflows/f-vq124-fgc49d-independent.yml': '100644 blob 3be6a1e99bc5992f65c70ba8715009553227a37b',
     '.github/workflows/f-gc49d-production-application-context.yml': '100644 blob 92a1703af97bd1b398372dd83db495521d2e842f',
