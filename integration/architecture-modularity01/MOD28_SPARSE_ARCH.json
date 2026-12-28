@@ -1,0 +1,126 @@
+{
+  "head_2147": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "test_merge": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
+  "tree": "5f7fe98c27efea9ee3a54c5f65b5c3bf1bb1c211",
+  "compared_to_test_merge_2145": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+  "source_tests": 27,
+  "selected_native": "SELECTED_CHANGED_EXECUTION_INPUT",
+  "builds": {
+    "O0": {
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "shared_sources": 189,
+      "driver_streams_equal_to_2145": 9,
+      "additional_streams_equal_to_2145": {
+        "ADDITIONAL_free_drainage.json": 0,
+        "ADDITIONAL_legacy_receipt_rollback06.json": 0,
+        "ADDITIONAL_native_cold.json": 0,
+        "ADDITIONAL_physical_receipt.json": 0,
+        "ADDITIONAL_receipt_shortcut.json": 0,
+        "ADDITIONAL_receipt_top_tangent.json": 0
+      },
+      "native_events_equal_to_2145": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "origin_sha256": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+      "bytes_per_file": 404,
+      "steps": [
+        {
+          "rc": 0,
+          "seconds": 7.205533615000604,
+          "step": 0,
+          "opt": "O0"
+        },
+        {
+          "rc": 0,
+          "seconds": 38.90651077799703,
+          "step": 1,
+          "opt": "O0"
+        },
+        {
+          "rc": 0,
+          "seconds": 5.389519329000905,
+          "step": 2,
+          "opt": "O0"
+        },
+        {
+          "rc": 0,
+          "seconds": 2.1199398879980436,
+          "step": 3,
+          "opt": "O0"
+        },
+        {
+          "rc": 0,
+          "seconds": 1.9697485569995479,
+          "step": 4,
+          "opt": "O0"
+        }
+      ]
+    },
+    "O2": {
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "shared_sources": 189,
+      "driver_streams_equal_to_2145": 9,
+      "additional_streams_equal_to_2145": {
+        "ADDITIONAL_free_drainage.json": 0,
+        "ADDITIONAL_legacy_receipt_rollback06.json": 0,
+        "ADDITIONAL_native_cold.json": 0,
+        "ADDITIONAL_physical_receipt.json": 0,
+        "ADDITIONAL_receipt_shortcut.json": 0,
+        "ADDITIONAL_receipt_top_tangent.json": 0
+      },
+      "native_events_equal_to_2145": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "origin_sha256": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+      "bytes_per_file": 404,
+      "steps": [
+        {
+          "rc": 0,
+          "seconds": 6.141901820999919,
+          "step": 0,
+          "opt": "O2"
+        },
+        {
+          "rc": 0,
+          "seconds": 125.53153968900006,
+          "step": 1,
+          "opt": "O2"
+        },
+        {
+          "rc": 0,
+          "seconds": 7.642147771999589,
+          "step": 2,
+          "opt": "O2"
+        },
+        {
+          "rc": 0,
+          "seconds": 7.078830876998836,
+          "step": 3,
+          "opt": "O2"
+        },
+        {
+          "rc": 0,
+          "seconds": 3.1223103999982413,
+          "step": 4,
+          "opt": "O2"
+        }
+      ]
+    }
+  },
+  "scope": "Local GNU 14.2 execution of the workflow commands on the GitHub merge using source and native sparse checkouts in a reused shallow clone. No hosted runner, fresh transfer size, installed compiler, historical accuracy, full macro acceptance or canonical admission claim.",
+  "archive_sha256": "087a3257d98689679e227c0348589ba6ff5052ae6403353a09d5befe44c93049"
+}

@@ -15,6 +15,12 @@ This record distinguishes model execution from agreement with the historical mod
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
 
+## Local reproduction of the #2147 architecture workflow
+
+[Paired results](MOD28_SPARSE_ARCH.json) and [raw logs, inputs to the checks and binary endpoints](MOD28_SPARSE_ARCH.tar.xz) bind the two sparse checkout patterns and the five native workflow command blocks to GitHub test merge `8bde37d92a9cb3504c83d552ed5bb675abb9b913`. A reused shallow clone passed 27 source controls and selected fresh native execution. GNU Fortran 14.2 rebuilt 189 shared sources per optimization. At each of O0 and O2, all nine base runs, six linked probes and seven cold events reproduced the corresponding #2145 streams. Direct and restored 404-byte endpoints match within and across builds. This covers the standard native2 test only.
+
+The archive also records 24 failed canonical jobs in 12 workflows shared with #2144. Their last recorded step was checkout. The corresponding candidate definitions limit the checkout. The terminal failure cause and hosted result remain unverified. Inspect the [architecture run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52312722762), [F-CI110](https://github.com/abhedwig-cell/SWAP5/actions/runs/52312722776) and the canonical-target checks before admission.
+
 ## Optional combination with rain draft #2146
 
 The two siblings of #2145 merge cleanly in Git. The resulting source guard refuses the thermal workflow because its rain baseline predates #2147. The [conditional one-line correction](MOD28_DRAFT_COMPAT.patch) pins the exact #2147 parent in that combined tree only. Replaying it reproduced tree `23c8293cda9785c4c12fcbafee6b56bbb1b72d28`. Neither branch was changed. Do not apply to #2147 alone or require #2146 for architecture admission.
