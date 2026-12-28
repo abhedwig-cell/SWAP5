@@ -25,6 +25,18 @@ This record distinguishes model execution from agreement with the historical mod
 * **Parallel and crop contracts.** The two parallel drivers matched the literal baseline pool implementations using the same dependency set. The crop codec passed its atomic reuse controls and reproduced the legacy negative controls at both optimizations. This does not qualify a growing season.
 * **Source selection.** The depth-32 sparse checkout passed 27 scope, five closure and ten live literal tests. Seven original tests passed on the historical ARCH15 tree. The source-only worktree independently selected native execution. F-CI preflight and feedback ran as source checks. Local worktrees shared Git objects, and these checks do not represent runner timing.
 
+## Current state ownership and local F-CI110 checks
+
+Read the [source anchors and results](MOD28_FCI110_LOCAL.json) alongside the [original call graph](ACTUAL_CALLGRAPH.md). The [archive](MOD28_FCI110_LOCAL.tar.xz) includes a reproducible source comparison, the two distinct routes and raw test records. Static anchors show branch locations, not runtime coverage.
+
+| Entry point | Who owns the state at test merge `232b5156`? |
+|---|---|
+| Original donor | `daily_coupling.py` prepares a private day and verifies its receipt. Discard drops the proposal. Accept verifies it again and publishes the checkpoint before moving the origin. A failed disk publication requires recovery. This wrapper matches canonical. |
+| Native macro water | `main_water.f90` explicitly injects the executor, restores or creates committed water, captures a checkpoint and checks the supplied-source budget before committing. The concrete `runtime_execute` body is byte-identical to canonical. |
+| Multi-column FMR | The dual-mode bootstrap compiles the concrete type but allocates it only when enabled. The backend owns its copy. The direct path commits through the backend. The ordinary and owned energy receipt paths additionally validate provenance before calling the transaction kernel. In all three cases F-KT owns physical publication. Receipt validation does not replace the physical mass check. |
+
+All eleven F-CI110 owner scripts passed locally. Three of these reused the WU01 test with byte-identical output. Count this as one group of application cases. The first application fixture link failed before execution when the extracted compiler chose static libgfortran. A separate copy of the same compiler with the shared runtime restored passed the unchanged test at O0 and O2. Both attempts are retained. The 12 hydraulic comparisons kept identical iteration and backtracking counts. Maximum printed head difference was 1.049712e-6 cm (limit 0.05 cm), maximum mass metric 8.604228e-16 (limit 1e-12). The 40 scale initializations covered 1 to 10,000 tiles. No speed or hosted-run claim follows.
+
 ## Boundary checks and one separate historical discrepancy
 
 [Verified results](MOD28_BOUNDARY_READBACK.json) and [raw local logs](MOD28_BOUNDARY_LOGS.tar.xz) cover the dependent repair. At 2026-12-28T13:28:15Z all 72 workflows for #2144 and all 7 for #2145 remained queued. The #2145 head `58df60d42d4fa708046ed9d93c42ae931052d92e` and its test merge `232b5156efae10e7cba423f59ab5b9caf9ee5324` have the same tree `3d216377de4bd5bf1ed014ecee7e5bb1c9fef6c8`. No production source changed relative to #2144. Do not merge either candidate on these local results alone. Recheck applicable CI on the actual combined head, then verify the resulting canonical tree.

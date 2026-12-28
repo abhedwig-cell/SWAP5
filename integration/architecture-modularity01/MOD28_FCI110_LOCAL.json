@@ -1,0 +1,276 @@
+{
+  "scope": "Local execution of committed owner scripts. Not GitHub Actions, runner equivalence, a performance claim, or canonical admission. The application harness uses only its existing fixture.",
+  "head": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "workflow_sha256": "e1b79ff549978de95ed32f52cf897899f8fe55fa221118c826ac337538edd9ab",
+  "records": {
+    "ahl-application": {
+      "script": "tests/fahl/run_fahl49_application_optin.sh",
+      "sha256": "9afaa81481f612b185dac3982477b7b2d426d4dcf6ca3c536e571018612eac98",
+      "returncode": 0,
+      "elapsed_seconds": 125.9,
+      "expected": "FAHL49_APPLICATION_GATE=PASS",
+      "observed": true,
+      "stdout_sha256": "e9a47a326d0095d1989c7b5a064d8a2fed10650e5f61257c1e2f38a62c4a1c5f",
+      "first_attempt": {
+        "script": "tests/fahl/run_fahl49_application_optin.sh",
+        "sha256": "9afaa81481f612b185dac3982477b7b2d426d4dcf6ca3c536e571018612eac98",
+        "returncode": 1,
+        "elapsed_seconds": 37.02734990099998,
+        "expected": "FAHL49_APPLICATION_GATE=PASS",
+        "observed": false,
+        "stdout_sha256": "9adeae1dbb9abb7f865a27dc325f1b1143da1aca513182414b1e694cc0997c87"
+      },
+      "recovery": "Local GNU 14.2 toolchain had a dangling libgfortran.so. Repeated the unchanged script at the same commit using a separate copy of the compiler with its shared runtime symlink resolved. First attempt stopped before model execution.",
+      "prefix": "link-retry/retry"
+    },
+    "ahl-default-off": {
+      "script": "tests/fahl/run_fahl49_default_off_preservation.sh",
+      "sha256": "5b452cba8ca4782fbd68fddd88ab89adc9ef46d956739ca429590db9c4f68ed4",
+      "returncode": 0,
+      "elapsed_seconds": 299.034633104,
+      "expected": "FAHL49_DEFAULT_OFF_PPA_WU01=PASS",
+      "observed": true,
+      "stdout_sha256": "5191b669758f3966763d80b5343f50893b6f4b23a8486f9bb74654ab97c99571"
+    },
+    "ahl-matrix": {
+      "script": "tests/fahl/run_fahl49_production_matrix.sh",
+      "sha256": "184984e08482d0f4fda2fd30056473977187d9ed79e287b57a8856726b9f19ce",
+      "returncode": 0,
+      "elapsed_seconds": 21.544867938999232,
+      "expected": "FAHL49_PRODUCTION_MATRIX=PASS",
+      "observed": true,
+      "stdout_sha256": "8ac3c6ed2b818ea189d53e302bb237428d308865fd280bb43b5f82da8be2d593"
+    },
+    "ahl-failclosed": {
+      "script": "tests/fahl/run_fahl49_failclosed.sh",
+      "sha256": "307b399e74759ae3f5fde7499db47f249241751dc0906dbf06324fb08a0bc482",
+      "returncode": 0,
+      "elapsed_seconds": 130.72441374799928,
+      "expected": "FAHL49_FAILCLOSED=PASS",
+      "observed": true,
+      "stdout_sha256": "f14dc2d110196b70ebc8f2ae1f4eacd06e145212c87de6b3078286de8c707e43"
+    },
+    "ahl-scale": {
+      "script": "tests/fahl/run_fahl49_application_scale.sh",
+      "sha256": "46b65d2fb850c662f8083c497a07157f534979ec59fb393c47a067c8ec009974",
+      "returncode": 0,
+      "elapsed_seconds": 152.29479108399937,
+      "expected": "FAHL49_APPLICATION_SCALE=PASS",
+      "observed": true,
+      "stdout_sha256": "a3821fef1937230054e14a26b2e287af36548d8a217afe1e0e6d3d3b6e89a825"
+    },
+    "ahl-ownership": {
+      "script": "tests/fahl/run_fahl49_multiapp_slot_stability.sh",
+      "sha256": "4d5c2f303c86c00b72204f24ae80562183c17d326d4ddcece63de1709acb12b3",
+      "returncode": 0,
+      "elapsed_seconds": 1.38,
+      "expected": "FAHL49_MULTIAPP_OWNERSHIP=PASS",
+      "observed": true,
+      "stdout_sha256": "354413562e2d08020287abd83f1d5bff7614ef8a30dc8872d327303555f1547a"
+    },
+    "ahl-provider": {
+      "script": "tests/fahl/run_fahl49_provider_extraction.sh",
+      "sha256": "2208db64a5ebc0cd9f3ba28cfc97cb685d9048d60c711dae784a85df798e43c6",
+      "returncode": 0,
+      "elapsed_seconds": 2.6,
+      "expected": "FAHL49_PROVIDER_EXTRACTION=PASS",
+      "observed": true,
+      "stdout_sha256": "2001bf5a1e6cbbc4532e05a1bea35ff12de2bd37e21e91a1154adc97af66be13"
+    },
+    "ppa": {
+      "script": "tests/fapp/run_ppa_wu01_production_application_bootstrap.sh",
+      "sha256": "fddacbc2b10855152f9b34e63896288db17595b9b2b54b012b1d97bf7c24751e",
+      "returncode": 0,
+      "elapsed_seconds": 316.93137312899853,
+      "expected": "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS",
+      "observed": true,
+      "stdout_sha256": "f63b620435ad5750956f4d42b9d6d059fcf171e116c50f7f75cbaf41999ba673"
+    },
+    "planvalid": {
+      "script": "tests/fpe/run_fpe_planvalid01_qualification.sh",
+      "sha256": "0dc42f8e998e7d5f1e4b0756f918796f1e7729daa398b28d975b4e7ec88a61aa",
+      "returncode": 0,
+      "elapsed_seconds": 291.6519413599999,
+      "expected": "PLANVALID01_QUALIFICATION=PASS",
+      "observed": true,
+      "stdout_sha256": "6104fa9784514e765b9de8f373ea5f44fbef5396318b89106ff3b2f84013c02b"
+    },
+    "fkt22": {
+      "script": "tests/fkt/run_fkt22_fmr_runtime_gate.sh",
+      "sha256": "1e1d41dc7b7920b8676bf29e6d9c92bde647b7944ca833598bfe68d4781a5449",
+      "returncode": 0,
+      "elapsed_seconds": 109.54,
+      "expected": "FKT22_FMR_PRODUCTION_RUNTIME_GATE=PASS",
+      "observed": true,
+      "stdout_sha256": "fd8fba7cee2b05c86749c1d5eee239edb626677740afc293d4350c205a5aa3c2"
+    },
+    "b1-poison": {
+      "script": "tests/fpe/run_fpe_zero_waste01_poison_workspace.sh",
+      "sha256": "f95352546a7f4acfda25a1f3a21e462fc6d459c8b94bcf824f10c1b41367bc68",
+      "returncode": 0,
+      "elapsed_seconds": 102.6,
+      "expected": "FPE_ZERO_WASTE01_POISON_GATE=PASS",
+      "observed": true,
+      "stdout_sha256": "1643cb7da05f3ce3d8daa74edc0b26685d548cb0cbb05106f246d26e0e451016"
+    }
+  },
+  "common_output": {
+    "comparison": "Common WU01 output through the final owner marker, exact bytes from three local shell recipes. Only one physical application case group.",
+    "same_bytes": true,
+    "hashes": {
+      "ahl-default-off": "f63b620435ad5750956f4d42b9d6d059fcf171e116c50f7f75cbaf41999ba673",
+      "ppa": "f63b620435ad5750956f4d42b9d6d059fcf171e116c50f7f75cbaf41999ba673",
+      "planvalid": "f63b620435ad5750956f4d42b9d6d059fcf171e116c50f7f75cbaf41999ba673"
+    }
+  },
+  "independent_readback": {
+    "unique_initializations": 40,
+    "unique_matrix_cases": 12,
+    "max_abs_from_printed_metrics": {
+      "MAX_DH_CM": 1.049712e-06,
+      "MAX_DTHETA": 7.252027e-11,
+      "DTOP": 0.0,
+      "DBOTTOM": 2.363856e-10,
+      "MASS": 8.604228e-16,
+      "ITER_DELTA": 0.0,
+      "BACKTRACK_DELTA": 0.0
+    }
+  },
+  "owner_anchors": {
+    "scope": "Pinned code locations only. These anchors do not assert execution or scientific equivalence.",
+    "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+    "merge": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+    "files": {
+      "app/hybrid_water/daily_coupling.py": {
+        "candidate_sha256": "b0c2228b956e5f8fa78701502f66439e7c6aa2e626cb27e96f32bbebd00e0d37",
+        "canonical_sha256": "b0c2228b956e5f8fa78701502f66439e7c6aa2e626cb27e96f32bbebd00e0d37",
+        "unchanged": true,
+        "lines": {
+          "805": "def prepare",
+          "844": "verify_checkpoint",
+          "871": "host.step",
+          "876": "verify_checkpoint",
+          "923": "checked != raw",
+          "942": "def discard",
+          "946": "def accept",
+          "983": "publish_checkpoint",
+          "991": "self._origin"
+        }
+      },
+      "app/solute_project/main_water.f90": {
+        "candidate_sha256": "95639ba5623ac7dc3c2afe8314a0c118f71a6be93dd3c5e57b7a053b720a07ea",
+        "canonical_sha256": "6214f7f10b6744140a2d5c6c24fc83a264c303824287f4acf60416f11a562288",
+        "unchanged": false,
+        "lines": {
+          "536": "executor=macro_executor",
+          "541": "read_macro_water_restart",
+          "613": "capture_checkpoint",
+          "614": "%run_trial",
+          "668": "net_source_check<=1d-10",
+          "686": "%commit_trial_candidate",
+          "703": "write_macro_water_restart"
+        }
+      },
+      "src/runtime/mod_fmr_production_application_bootstrap.f90": {
+        "candidate_sha256": "29173676ca262ce3ac7efd2804ad3b3b39ec92e801dde8d45b4ff0e874e6bf64",
+        "canonical_sha256": "6ab684083636ef7003e417f1a74e25ebc1cd533deab8036dc8783c7c70271267",
+        "unchanged": false,
+        "lines": {
+          "2468": "allocate(macro_executor",
+          "2503": "macro_executor=macro_executor",
+          "2511": "macro_executor=macro_executor"
+        }
+      },
+      "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": {
+        "candidate_sha256": "bb7fefef99a9b882ef1e48fdd949ff5093149653c96b21211818a19880bd2a55",
+        "canonical_sha256": "c09965ed7ad359576d1930121ff7ff9522a62aafb38170e352d0b4213d67d289",
+        "unchanged": false,
+        "lines": {
+          "334": "executor=macro_executor",
+          "799": "fmr_capture_checkpoint",
+          "821": "%run_trial",
+          "878": "kernel_result%completed",
+          "879": "fmr_discard_candidate",
+          "944": "fmr_commit_candidate_with_owned_receipt",
+          "952": "fmr_commit_candidate_with_receipt",
+          "960": "%commit_trial_candidate"
+        }
+      },
+      "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+        "candidate_sha256": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+        "canonical_sha256": "1e945c183bbf57c53dd238037300d4d13f04e1dc6d91ba6c30ecb0fef7eda4d7",
+        "unchanged": false,
+        "lines": {
+          "893": "class(macropore_executor_t)",
+          "2264": "deallocate(self%model%macropore_runtime)",
+          "2360": "source=executor",
+          "2362": "move_alloc(candidate",
+          "2584": "fmr_commit_candidate",
+          "6173": "allocated(self%macropore_runtime)",
+          "6195": "%execute_configured",
+          "6209": "%execute_configured",
+          "6274": "%solver%solve"
+        }
+      },
+      "src/runtime/mod_macropore_single_column_runtime.f90": {
+        "candidate_sha256": "5dad1c361204fa0a0f77f7e319e6e073cc0732d08e34fd1f8c904bd000a099be",
+        "canonical_sha256": "34b290253d5c742392e15447e3dff2aa4b73250197b7f49a8c3ed9dee6564cd5",
+        "unchanged": false,
+        "lines": {
+          "70": "call self%execute",
+          "76": "call self%execute",
+          "139": "solver%solve",
+          "310": "solver%solve"
+        },
+        "runtime_execute_sha256": "83856d8aa0f78b40eadab22814cdc8332f6dcd13b45b7aadc973a8db2f9174f5"
+      },
+      "src/adapter/mod_reference_richards_legacy_binding.f90": {
+        "candidate_sha256": "a206495118a6c3711472d1069c383683fe258f66150fcf6b24829c987260f8de",
+        "canonical_sha256": "a206495118a6c3711472d1069c383683fe258f66150fcf6b24829c987260f8de",
+        "unchanged": true,
+        "lines": {
+          "305": "call headcalc",
+          "314": "call headcalc"
+        }
+      },
+      "src/runtime/mod_fmr_checkpoint_orchestrator.f90": {
+        "candidate_sha256": "039ab9813d0fe3f84d2d04fdea0e263099c393ebff23995ce545f0ef20300585",
+        "canonical_sha256": "039ab9813d0fe3f84d2d04fdea0e263099c393ebff23995ce545f0ef20300585",
+        "unchanged": true,
+        "lines": {
+          "52": "kernel%commit_candidate"
+        }
+      },
+      "src/runtime/mod_fmr_owned_commit_receipt.f90": {
+        "candidate_sha256": "9fe2f8d0aa30199bfb8c4c86032c8d99ad0f477404ffa0272077fee883160c56",
+        "canonical_sha256": "9fe2f8d0aa30199bfb8c4c86032c8d99ad0f477404ffa0272077fee883160c56",
+        "unchanged": true,
+        "lines": {
+          "64": "fmr_commit_candidate_with_receipt"
+        }
+      },
+      "src/runtime/mod_fmr_accepted_commit_receipt.f90": {
+        "candidate_sha256": "f3650457a7ba519c0d9bbd23cba8e4664fa6aad0f901db818fde9e1ad2faeaa0",
+        "canonical_sha256": "f3650457a7ba519c0d9bbd23cba8e4664fa6aad0f901db818fde9e1ad2faeaa0",
+        "unchanged": true,
+        "lines": {
+          "85": "kernel%commit_candidate"
+        }
+      },
+      "src/kernel/mod_kernel_transactions.f90": {
+        "candidate_sha256": "ae14f20d6582699f3a0f575a09c62c95e84e7a7b8048cfb9b188faf47b41e308",
+        "canonical_sha256": "ae14f20d6582699f3a0f575a09c62c95e84e7a7b8048cfb9b188faf47b41e308",
+        "unchanged": true,
+        "lines": {
+          "1137": "subroutine kernel_commit_candidate",
+          "1204": "move_alloc(candidate_state%state",
+          "1206": "committed_state%revision = committed_state%revision + 1_int64"
+        }
+      }
+    }
+  },
+  "success_count": 11,
+  "archive": "MOD28_FCI110_LOCAL.tar.xz",
+  "archive_sha256": "62077ea01dc549147ac615a744229bc9a35ba5cf085ef5a61e1e0ce9ad728925"
+}
