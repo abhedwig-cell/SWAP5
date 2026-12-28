@@ -1,0 +1,143 @@
+{
+  "scope": "Local test processes at GitHub PR 2145 synthetic merge. No hosted Actions, season, canonical, or historical macro science admission.",
+  "pr2145_head": "58df60d42d4fa708046ed9d93c42ae931052d92e",
+  "pr2145_base": "d9f68d7500bc5e1e213690f1c687f65458e35332",
+  "pr2145_merge": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+  "tree": "3d216377de4bd5bf1ed014ecee7e5bb1c9fef6c8",
+  "src": "f81edd29eac4f61b619ed20856ca70110897bdca",
+  "source_tests": {
+    "O0/step0": [
+      27
+    ],
+    "O2/step0": [
+      27
+    ],
+    "lineage": [
+      27,
+      5,
+      7
+    ],
+    "shallow-control": [
+      10
+    ],
+    "sourceonly": [
+      27
+    ]
+  },
+  "selection": "fci-canonical PR selection and modular-feedback run bodies executed with first parent as BASE. Source only.",
+  "native_required": true,
+  "optimizations": [
+    "O0",
+    "O2"
+  ],
+  "native": {
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+    "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+    "objects_per_opt": 189,
+    "driver_stdout_sha256": {
+      "hydraulic valid": "963990d59f900d7dacef4c222f2bbdddbd7f8c57a1c1e35b5b6a028f15cf6353",
+      "hydraulic invalid-duration": "38d9e7254cafec37b0f681e498e476681680a9b6805d3af805ec714bff4b96ee",
+      "hydraulic invalid-head": "2a41de2f9b96cd728be1b221b8f913acd9dde3ead0aeec029bd86d502bbb0891",
+      "private_poison": "963990d59f900d7dacef4c222f2bbdddbd7f8c57a1c1e35b5b6a028f15cf6353",
+      "macro": "70bb8ffad72bc2294b03b2cbfbf215ffdd0fa9dd89fd5a85aa940141344dce41",
+      "restart": "33b0e20bb6dd3e1200d0f361dd9296fc9aa290f71ecdeba10aeb183a17963e14",
+      "macro_switch_supported": "2459db6af6e8553ae397d5d345d2303f05c46fc90f73cf61deb6b49803405406",
+      "surface_composition": "1ce274f639e898d2013ea44eec32e57be0a73c19a99ab61c9ca29a9e64540375",
+      "legacy_optional": "0749579fa8a7325560c18a9eb4639cfcf16485e654caa044bb59c6c42cfb0b61",
+      "ADDITIONAL_free_drainage": "00edcb1f3c28f1802d522a0e9cd5da3338ebcea3ddc63d94403dfb372c550852",
+      "ADDITIONAL_legacy_receipt_rollback06": "a841bceea7bcbdbe516fc3c310bb9666ec8a6a58bc5c4692706cdd803bb50f5f",
+      "ADDITIONAL_native_cold": "4de57b9139754b10ae19289fd6471716ea717468907d2b32888c3eaae5f29c5c",
+      "ADDITIONAL_physical_receipt": "f471d4254ddde37f02b1db8f74e1a7e18ae5fa81b46313d82e3747f4d67d5fb7",
+      "ADDITIONAL_receipt_shortcut": "1da883ab14dd3d461045843e000512b3e289b85d3b28bd972cdfda3fe7d257a4",
+      "ADDITIONAL_receipt_top_tangent": "0bd60d2f9ccdc1fe94f252106d6092e3aaf2bd525ebcd41a2cd3edabe7a0bbaf",
+      "lifetime": "34e0a537a70df973255b6ea677553d347b2f855edd439ed9a25ef0dbda7cdff6"
+    },
+    "native_schema": "Original standard native2; no Andelst native4 or field-equivalence claim",
+    "native_modes": [
+      "cold-read",
+      "cold-wrong-parameter",
+      "cold-wrong-template",
+      "cold-wrong-forcing",
+      "cold-unsupported",
+      "cold-existing-owner",
+      "cold-existing-file"
+    ],
+    "endpoint_bytes": 404,
+    "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c"
+  },
+  "driver_stdout_identical_between_optimizations": true,
+  "lifetime": "Additional derived A8 driver. Missing and reset injected executor refused before solving. Invalid replacements rejected. Retained concrete copy completed the original macro trial after local scope ended. Original unchanged driver also passed.",
+  "standalone": {
+    "paths": 175,
+    "sources_per_recipe": 170,
+    "recipes": [
+      "tests/fkt/run_fkt22_fmr_runtime_gate.sh",
+      "tests/fpe/run_fpe_zero_waste01_poison_workspace.sh"
+    ],
+    "physical_absences": [
+      "src/process/macropore/mod_macropore_covering_layer_input.f90",
+      "src/process/macropore/mod_macropore_standard_storage.f90",
+      "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+      "src/runtime/mod_macropore_single_column_runtime.f90",
+      "src/runtime/mod_macropore_standard_rate_adapter.f90",
+      "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+      "src/solver/mod_macropore_exchange_overlay_provider.f90"
+    ],
+    "ordered_hashes_match_joint": true,
+    "scope": "Separate sparse worktree, existing FKT22 and poison scripts. No pre-existing .o/.mod. Contract remains present."
+  },
+  "ownership": [
+    "FAHL49 provider extraction",
+    "FAHL49 multi-application slot stability"
+  ],
+  "generic15": {
+    "shallow_fetch_depth": 32,
+    "filter": "blob:none",
+    "checkout": "workflow sparse paths. Test commands executed separately with a shared Git object store. The additional source-only worktree has no tests or src directory. Historical ARCH15 positive only on its original tree.",
+    "worker_and_codec": {
+      "O0": {
+        "outputs": {
+          "v1_regression": {
+            "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+            "bytes": 789
+          },
+          "root_attack": {
+            "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+            "bytes": 727
+          }
+        },
+        "common_count": 179,
+        "crop": {
+          "baseline-matrix": "",
+          "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+          "candidate-matrix": "",
+          "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+        },
+        "crop_scope": "Shared native crop codec only; no season admission, B2 remains external"
+      },
+      "O2": {
+        "outputs": {
+          "v1_regression": {
+            "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+            "bytes": 789
+          },
+          "root_attack": {
+            "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+            "bytes": 727
+          }
+        },
+        "common_count": 179,
+        "crop": {
+          "baseline-matrix": "",
+          "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+          "candidate-matrix": "",
+          "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+        },
+        "crop_scope": "Shared native crop codec only; no season admission, B2 remains external"
+      }
+    }
+  },
+  "archive": "MOD28_MERGE_NATIVE.tar.xz",
+  "archive_sha256": "8943f7fa9dda0cc9587a3510df2a866d0bfb63af0c7e0521c31d9ef80ab583e2",
+  "archive_entries": 143
+}

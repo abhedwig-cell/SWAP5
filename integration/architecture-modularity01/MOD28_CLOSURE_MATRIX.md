@@ -15,6 +15,16 @@ This record distinguishes model execution from agreement with the historical mod
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
 
+## Independent local qualification of the #2145 test merge
+
+[Results](MOD28_MERGE_NATIVE.json) and [143 archived records](MOD28_MERGE_NATIVE.tar.xz) bind GNU Fortran 14.2 runs to test merge `232b5156efae10e7cba423f59ab5b9caf9ee5324` of #2145 into #2144. The tree equals the #2145 head. The production source tree equals #2144. These are local results. Hosted qualification and integration on canonical remain outstanding.
+
+* **Standalone macro-off.** FKT22 and the poisoned workspace test each compiled their 170-source plan at O0 and O2 in a sparse worktree without the seven concrete providers. Both scripts passed, including their cross-optimization checks. The ordered paths and source hashes match those resolved in the joint tree.
+* **Explicit injection and state.** Nine original native executions and six additional probes per optimization passed with identical stdout across O0/O2. An extra A8 test refused both missing and reset executors before any transaction or head calculation. Invalid replacements left the owned copy usable after the original executor went out of scope. Both FAHL49 ownership probes passed.
+* **Restart.** The 404-byte endpoint was identical across continuous and cold restart runs at both optimizations. Six refusal controls preserved the origin. This covers the two-node native fixture. Andelst seasonal restart remains a separate claim.
+* **Parallel and crop contracts.** The two parallel drivers matched the literal baseline pool implementations using the same dependency set. The crop codec passed its atomic reuse controls and reproduced the legacy negative controls at both optimizations. This does not qualify a growing season.
+* **Source selection.** The depth-32 sparse checkout passed 27 scope, five closure and ten live literal tests. Seven original tests passed on the historical ARCH15 tree. The source-only worktree independently selected native execution. F-CI preflight and feedback ran as source checks. Local worktrees shared Git objects, and these checks do not represent runner timing.
+
 ## Boundary checks and one separate historical discrepancy
 
 [Verified results](MOD28_BOUNDARY_READBACK.json) and [raw local logs](MOD28_BOUNDARY_LOGS.tar.xz) cover the dependent repair. At 2026-12-28T13:28:15Z all 72 workflows for #2144 and all 7 for #2145 remained queued. The #2145 head `58df60d42d4fa708046ed9d93c42ae931052d92e` and its test merge `232b5156efae10e7cba423f59ab5b9caf9ee5324` have the same tree `3d216377de4bd5bf1ed014ecee7e5bb1c9fef6c8`. No production source changed relative to #2144. Do not merge either candidate on these local results alone. Recheck applicable CI on the actual combined head, then verify the resulting canonical tree.
