@@ -373,5 +373,19 @@
       52299943625,
       "queued"
     ]
-  ]
+  ],
+  "git_sparse_checkout_check_rules": {
+    "git": "git version 2.56.1",
+    "merge": "05d1ddb23c316c0865863d730ecca8cc5f5dfd03",
+    "workflows": 38,
+    "checkout_steps": 72,
+    "pattern": "/*\n!/integration/f-ci/nomacro-complete01/*.zip\n!/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*\n",
+    "tracked": 26420,
+    "selected": 24078,
+    "excluded": 2342,
+    "only_nomacro_archive_payloads": true,
+    "excluded_path_sha256": "ef16fe52110e24cb3faafec7c240935c8d1ca15474cc4b9ed7a23a1c1ea1479d",
+    "hosted_checkout_performed": false
+  },
+  "checkout_command": "git ls-tree -r --name-only -z HEAD | git sparse-checkout check-rules -z --no-cone --rules-file <workflow_pattern>"
 }
