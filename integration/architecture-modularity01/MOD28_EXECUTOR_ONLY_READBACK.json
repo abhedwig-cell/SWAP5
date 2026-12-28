@@ -15,8 +15,19 @@
     "prior_FCI_run": 52273909500,
     "prior_FCI_status": "PASS",
     "new_perf01_run": 52275104938,
-    "new_ci_status": "PENDING",
-    "canonical_admitted": false
+    "new_ci_status": "PERF01_PASS_OTHER_GATES_PENDING",
+    "canonical_admitted": false,
+    "perf01_success": {
+      "run": 52275104938,
+      "artifact": 18040378808,
+      "sha256": "764039c7c1b850ff9b5ea16629aea8a2c029c3fcd7693e2d65cdfe5b5c459a95",
+      "source_inputs_verified": 242,
+      "historical_compiler_cross_opt_exact": true,
+      "current15_cross_opt_exact": false,
+      "actor": "cbf6334c1b11badc5c93ec5ef521a05212ec46da",
+      "tree": "b9e661591b57dbd2f90158e17ea38e4c889d2135",
+      "raw_readback": true
+    }
   },
   "structural_actor": {
     "branch": "codex/modularity28-executor-only-candidate",
