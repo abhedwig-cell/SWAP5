@@ -1,0 +1,116 @@
+{
+  "status": "CORRECTED_SOURCE_EVENT_LOCALLY_QUALIFIED_PENDING_HOSTED_CI",
+  "pr": 2148,
+  "head": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+  "tree": "00bd62ee1405bfe0d8cb8c54b1f2120147617676",
+  "parent_2144": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "canonical_at_review": "8a453b14502a3396fb547859575c59403d31118f",
+  "test_merge_same_tree": "ffeb888fcd8472e6aa1dd3ede69e58acde2d7df7",
+  "changed": [
+    ".github/workflows/ppa-wu05-migmac01-corrected-source.yml",
+    "integration/architecture-modularity01/test_scope.py",
+    "integration/architecture-modularity01/verify_int12c_modular.py",
+    "integration/architecture-modularity01/verify_scope.py",
+    "src/legacy/b1_10_port/headcalc.f90",
+    "tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90"
+  ],
+  "invariants": [
+    3,
+    5,
+    7,
+    13,
+    22,
+    23,
+    27
+  ],
+  "source_guard": "Exact parent and new production bytes. Separate archival and live INT12-C checks. Current native executions required.",
+  "scope": "Corrected B1 Andelst source event, 112 nodes. This is not a full historical trajectory, original SWAP 4.3.1 equivalence, or a release. No change to physical equations, iteration caps, convergence or mass tolerances.",
+  "change": "For one line search after a failed fresh total with a typed macropore provider, require the total criterion as well for the small-local-residual shortcut. Descent, normal backtracking and fresh verification are unchanged.",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "trace_full_sha256_identical_O0_O2": {
+    "baset.trace": "9f0748e6b6e8d40c80600c5752f8549f7f5553bb8383ab919c4de297842351fb",
+    "exact_tracetest32.trace": "185484f9ec33842fef7e4d24b3b8940b476ef14b7cd7cba56570c5d547b6c2e5"
+  },
+  "observed": {
+    "rate_units": "cm/day",
+    "threshold": 1e-12,
+    "parent_iterations": 64,
+    "parent_fresh_failures": 8,
+    "parent_status": "BLOCKED_NOT_QUALIFIED",
+    "same_heads_iteration_27": true,
+    "frozen_sum": 3.523296563355538e-14,
+    "fresh_sum": 1.6206013852930468e-12,
+    "fresh_peak_node": 23,
+    "fresh_max": 2.7863822360529866e-13,
+    "iteration_28": {
+      "prior_half_squared_norm": 2.361406579867844e-25,
+      "full_half_squared_norm": 4.471150810149404e-25,
+      "full_total": -2.2565960872914653e-12,
+      "full_local_max": 3.934630399271555e-13,
+      "retried_factor": 0.3333333333333333,
+      "retried_sum": 3.2522220322610956e-13
+    },
+    "candidate_iterations": 29,
+    "candidate_status": "SOURCE_TRANSACTION_QUALIFIED",
+    "fresh_final_total": -4.139459228950232e-13,
+    "reconstructed_from_storage_boundaries_and_runtime_exchange": -4.1358583224848644e-13,
+    "max_local": 7.678579994063739e-14,
+    "head_ratio": 0.8294476216974545,
+    "covered_transfer_cm": 9.35323088173046e-07,
+    "separate_serialized_transaction": {
+      "mass_residual_cm": 1.0022093831912882e-16,
+      "solver_mass_temporal_rejections": 0,
+      "discard_replay_commit_memory_restart": "PASS"
+    }
+  },
+  "controls": [
+    "Iteration cap of 27 still refuses this event at both optimization levels. The provisional check alone is insufficient.",
+    "Separate O0 diagnostic variants without freezing and holding the frozen exchange after refresh both remain blocked at 64."
+  ],
+  "regressions": {
+    "standalone": "Corrected source, A9 top input, A10 rapid drain and both PERCH20 gates pass O0/O2.",
+    "int12c": "16 fresh runs, 8 driver pairs. Identical stdout and no missing markers. 10 separate archival negative controls.",
+    "architecture": "9 native executions per build. 188 verified shared modules reused and HeadCalc rebuilt. Additional previous application and receipt probes, cold restart and six refusals passed.",
+    "guard_tests": 38,
+    "join_guard_tests": 39
+  },
+  "rain_reconciliation": {
+    "separate_commit": "a7cafa05f773a2e4da62a57579397f9235a82e9b",
+    "parents": [
+      "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      "e1c278f2f3bf33a30b2be4e9861be52228883227"
+    ],
+    "result": "Identical stdout to #2146 for 2000 and 8000 at both optimizations. Restart passes. Synthetic matrix with prescribed rainfall.",
+    "stdout_sha256": {
+      "O0_run": "629adabbb2cf52a21d193f6c4a41e734430febe483a0255db488ca27e65f8de8",
+      "O0_fine_run": "16dc37724deb3a15dcd117179af25bff52679c99dcd96d35abb2d20862c9c4c7",
+      "O2_run": "629adabbb2cf52a21d193f6c4a41e734430febe483a0255db488ca27e65f8de8",
+      "O2_fine_run": "16dc37724deb3a15dcd117179af25bff52679c99dcd96d35abb2d20862c9c4c7"
+    },
+    "max_event_delta_2000_8000_cm": 0.003736152093594569
+  },
+  "open_failure": {
+    "name": "Legacy synthetic MIGMAC01 active E2E",
+    "original_and_candidate": "Same refusal at O0 and O2. Initial H2 = +0.25 cm, accepted H2 = -66.629577345080222 cm. Covered inflow is zero as required for nonpositive accepted head. The fixture requires a positive transfer.",
+    "isolated_follow_up": "A dry control reaches a missing matrix area fraction. Providing the geometry-derived fraction and covering parameters in scratch produces 573 temporal rejections and no completed transaction. The shell also expects PERCH20 markers where the driver prints MIGMAC01. No production or gate changes to force this to pass."
+  },
+  "integration": "Not merged. GitHub Actions outstanding. No CI or canonical pass inferred from local results.",
+  "archive": {
+    "file": "MOD32_NATIVE.tar.xz",
+    "bytes": 247876,
+    "sha256": "27ffff1c853f94c4a181dd86a49eb2690447d2cbf2ccf1c3346ce5d651a936c8",
+    "members": 136
+  },
+  "workstream": "SWAP5 historical migration and modularity #1386 #1458 #2105",
+  "work_unit": "MOD32",
+  "recovery_record": "MOD32_RESULT.json",
+  "interfaces_changed": false,
+  "dependency_surface": "HeadCalc typed provider, convergence check, corrected-source driver, workflow, source and historical verification.",
+  "implementation": "Persisted draft PR #2148",
+  "next_safe_step": "Review hosted checks against the same candidate and parent. Preserve the separate rain reconciliation and rerun selection on any new combined tree. Rebuild the old fixture as distinct dry and wet experiments without weakening convergence or restart controls.",
+  "recovery_point": "1e40ebcc9a82ce2364351cd2830078125df77afd"
+}
