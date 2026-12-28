@@ -1,0 +1,233 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "b910b9103e8477b26c222b2911933f5f5a8926dd",
+  "tree": "b4709ca5cdd28182fa88b45236f1d4b6f9f48d3d",
+  "github_test_merge": "82ef3df0758564674b9e9f50c99e1cf517759fe6",
+  "canonical_merge": false,
+  "earlier_native_actor": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+  "changed_since_actor": [
+    ".github/workflows/f-pe-approx02.yml",
+    ".github/workflows/f-pe-elastic65.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fpe/run_fpe_elastic08.sh",
+    "tests/fpe/run_fpe_elastic09.sh",
+    "tests/fpe/run_fpe_elastic65.sh",
+    "tests/fpe/run_fpe_elastic65_ebi25_differential.sh",
+    "tests/fpe/run_fpe_elastic65_p2e05_differential.sh"
+  ],
+  "native_required": true,
+  "scope": "Rechecked retained local inputs, objects and cold output. No reclassification of GitHub owner results and no new native run inferred.",
+  "retained": {
+    "O0": {
+      "sources": 196,
+      "objects": 189,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp"
+      ],
+      "executions": [
+        [
+          "hydraulic",
+          "valid"
+        ],
+        [
+          "hydraulic",
+          "invalid-duration"
+        ],
+        [
+          "hydraulic",
+          "invalid-head"
+        ],
+        [
+          "private_poison",
+          ""
+        ],
+        [
+          "macro",
+          ""
+        ],
+        [
+          "restart",
+          ""
+        ],
+        [
+          "macro_switch_supported",
+          ""
+        ],
+        [
+          "surface_composition",
+          ""
+        ],
+        [
+          "legacy_optional",
+          ""
+        ]
+      ],
+      "additional": {
+        "free_drainage": {
+          "driver": "integration/architecture-modularity01/macro_switch_probe.f90",
+          "extra": 0,
+          "record": "f95016a085ae948a2de21ad6c98a38958909bfbc9dc100a77e08991b861c609a"
+        },
+        "native_cold": {
+          "driver": "tests/macro_core/priority04_core_case.f90",
+          "extra": 4,
+          "record": "d25d1db659298423df15939be2c75dcb38a8805efb2fc6a4170ed8ee4284a75b"
+        },
+        "physical_receipt": {
+          "driver": "integration/architecture-modularity01/physical_receipt_probe.f90",
+          "extra": 0,
+          "record": "ad12d66e5fb8ff0460b90453585f9bf3e8cd069866bc82d5bb230f360ff3def1"
+        },
+        "receipt_shortcut": {
+          "driver": "integration/architecture-modularity01/receipt_shortcut_probe.f90",
+          "extra": 0,
+          "record": "b81d96f4181a6f040bfd5298ded3874280fe7adefd292ea9b521672de8c4bcee"
+        },
+        "receipt_top_tangent": {
+          "driver": "integration/architecture-modularity01/receipt_top_tangent_probe.f90",
+          "extra": 0,
+          "record": "86457c65b01e7a461337989ab03040cb3de78e64e336a110f5568cc60bdbe462"
+        },
+        "legacy_receipt_rollback06": {
+          "driver": "integration/architecture-modularity01/legacy_receipt_rollback_probe.f90",
+          "extra": 0,
+          "record": "dbd124bbb59a4db4cd8eece19d99de4aefdd0542fa482a8be9660805ea4fb79e"
+        }
+      },
+      "cold": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "endpoint": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c"
+    },
+    "O2": {
+      "sources": 196,
+      "objects": 189,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "flags": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp"
+      ],
+      "executions": [
+        [
+          "hydraulic",
+          "valid"
+        ],
+        [
+          "hydraulic",
+          "invalid-duration"
+        ],
+        [
+          "hydraulic",
+          "invalid-head"
+        ],
+        [
+          "private_poison",
+          ""
+        ],
+        [
+          "macro",
+          ""
+        ],
+        [
+          "restart",
+          ""
+        ],
+        [
+          "macro_switch_supported",
+          ""
+        ],
+        [
+          "surface_composition",
+          ""
+        ],
+        [
+          "legacy_optional",
+          ""
+        ]
+      ],
+      "additional": {
+        "free_drainage": {
+          "driver": "integration/architecture-modularity01/macro_switch_probe.f90",
+          "extra": 0,
+          "record": "bf4230dcd0d693f212e3bd975c6cb8f648f027c16f20f687717f135c2cfb29d2"
+        },
+        "native_cold": {
+          "driver": "tests/macro_core/priority04_core_case.f90",
+          "extra": 4,
+          "record": "b19e503c0b51b4f0d906fc975240d8e2d07cb8dac5cc8e91711633ae97c02d38"
+        },
+        "physical_receipt": {
+          "driver": "integration/architecture-modularity01/physical_receipt_probe.f90",
+          "extra": 0,
+          "record": "1bb158b9adaf517b2791b360750cc109471bf0caac464bfc6e7cb5a7b64fd1a9"
+        },
+        "receipt_shortcut": {
+          "driver": "integration/architecture-modularity01/receipt_shortcut_probe.f90",
+          "extra": 0,
+          "record": "a3438a8d8b0f0fb4573bd87582bf23d414d6c6f4d51c89693e1eb5ed63ba6a4d"
+        },
+        "receipt_top_tangent": {
+          "driver": "integration/architecture-modularity01/receipt_top_tangent_probe.f90",
+          "extra": 0,
+          "record": "747a4bf9b6cb25d98b127c0e9c5ea1116604d6a211fa25a380a7d18be8f529f2"
+        },
+        "legacy_receipt_rollback06": {
+          "driver": "integration/architecture-modularity01/legacy_receipt_rollback_probe.f90",
+          "extra": 0,
+          "record": "78e2f4be5edbed01082305df736278065abb412941f85dd8396b4c062304fb87"
+        }
+      },
+      "cold": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "endpoint": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c"
+    }
+  },
+  "scope_tests": 42,
+  "int12c_refusal_controls": 21,
+  "source_selection": "BLOCKED_OWNER_SELECTION",
+  "archive": "MOD28_APPROX02.tar.xz",
+  "archive_sha256": "6b49e0766a42ec973188192b43b64842794ee9162565bbddb83dd88f8b1fa0b2",
+  "prior_test_merge": "fadb8b7f4d7bb21918a325494b7161041a1fbfc4",
+  "owner_job": 161799623231,
+  "duplicate_job": 161799627796,
+  "owner_ubuntu": "24.04",
+  "duplicate_ubuntu": "26.04",
+  "derivative_per_s": {
+    "owner_both": -3.938583355950604e-06,
+    "duplicate_O0": -3.938583355950604e-06,
+    "duplicate_O2": -3.938583355950603e-06,
+    "absolute": 8.470329472543003e-22,
+    "binary64_steps": 1
+  },
+  "action": "Match the standalone job by pinning the duplicate runner to Ubuntu 24.04. Commands and exact comparison unchanged. Checks pending on the new head. No attribution to a particular compiler option, no Ubuntu 26.04 admission.",
+  "limits": "The patch and edit script refer to the parent of the tested candidate. Input recheck uses previously retained local build files. Full owner qualification is pending."
+}
