@@ -1,0 +1,59 @@
+--- a/src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90
++++ b/src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90
+@@ -63,10 +63,12 @@
+     partial_level_coefficient=0.0_real64
+ 
+     if(request%hydraulic_potential_wall)then
+-      ! Existing fraction projection is exact on its fixed-geometry interior
+-      ! branches for either limiter policy. Cross-domain redistribution needs
+-      ! its own coupled tangent; do not report an incomplete one as available.
+-      if(rates%limiter%redistributed_total_cm/=0d0)return
++      ! Redistribution follows the inflow cap. It can affect the matrix
++      ! exchange only through a stock-limited outflow. Require strict room
++      ! above the lower bound even BEFORE adding any transferred water.
++      if(rates%limiter%redistributed_total_cm/=0d0)then
++        if(.not.redistribution_independent(request,rates))return
++      end if
+       if(.not.rates%hydraulic_wall_tangent%valid)return
+       if(.not.allocated(rates%hydraulic_wall_tangent%upper_head).or. &
+         .not.allocated(rates%hydraulic_wall_tangent%upper_theta).or. &
+@@ -282,6 +284,39 @@
+     result%valid=.true.
+   end subroutine evaluate_macropore_exchange_derivative
+ 
++  ! For the conservative limiter only. At fixed geometry and prescribed top
++  ! input, redistribution is applied after inflow fractions are calculated.
++  ! It can change matrix exchange only via the subsequent outflow bound.
++  ! Require every domain to cover its full potential outflow from old stock
++  ! alone. This is a sufficient condition even if the transfer order changes.
++  logical function redistribution_independent(request,rates) result(ok)
++    type(macropore_rate_bundle_request_t),intent(in)::request
++    type(macropore_rate_bundle_result_t),intent(in)::rates
++    integer::id,nd
++    real(real64)::dt,stock,minimum,demand,scale
++    ok=.false.
++    if(.not.request%limiter%conservative_storage_bounds)return
++    if(.not.request%limiter%valid().or..not.rates%limiter%valid)return
++    if(.not.ieee_is_finite(rates%limiter%redistributed_total_cm).or.rates%limiter%redistributed_total_cm<=0d0)return
++    nd=request%limiter%num_domains
++    if(nd/=size(rates%qout_sat_rate,1))return
++    if(.not.allocated(rates%limiter%outflow_fraction))return
++    if(size(rates%limiter%outflow_fraction)/=nd)return
++    if(any(rates%limiter%outflow_fraction/=1d0))return
++    dt=request%unsaturated%sorptivity%step_duration
++    do id=1,nd
++      stock=request%limiter%accepted_storage_cm(id)
++      minimum=request%limiter%minimum_storage_cm(id)
++      ! With outflow fraction one these rates equal the unscaled demand.
++      demand=sum(rates%qout_sat_rate(id,:)+rates%qout_unsat_rate(id,:))*dt
++      if(id==1)demand=demand+rates%rapid%total_amount_cm
++      if(.not.all(ieee_is_finite([stock,minimum,demand])).or.demand<0d0)return
++      scale=max(1d0,abs(stock),abs(minimum),abs(demand))
++      if(stock-minimum-demand<=64d0*epsilon(1d0)*scale)return
++    end do
++    ok=.true.
++  end function redistribution_independent
++
+   subroutine project_conservative_storage_diagonal(request,rates,perched_dqdh,result,ok)
+     type(macropore_rate_bundle_request_t),intent(in)::request
+     type(macropore_rate_bundle_result_t),intent(in)::rates
