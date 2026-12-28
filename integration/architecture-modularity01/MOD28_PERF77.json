@@ -1,0 +1,54 @@
+{
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "prior": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+  "source_only_projection": true,
+  "perf01_current_pass": false,
+  "canonical_merge": false,
+  "prior_results": {
+    "475e3e0c7f4557e564f26254b8cbd21ec05e8f02": {
+      "status": "verified prior records",
+      "verified": 252
+    },
+    "32b5a0fec2759a191cc9eebea800259febc25a05": {
+      "status": "rejected",
+      "path": "src/runtime/mod_fmr_serialized_reference_backend.f90"
+    }
+  },
+  "changed": {
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": [
+      "100644 blob d8507bfafeeb0af894b2649d19159cb6f51b79ea",
+      "100644 blob 849c66bb0f58b86675fc538c4c3f5dd6949a1d40"
+    ]
+  },
+  "project_input_count": 249,
+  "source_gate": "PROPOSED_ONLY",
+  "historical_tar_reproduced_byte_exact": true,
+  "historical_tar_sha256": "d78761c08e884b7fe3854fc620e8c6c2e5dcb25f6e0f0dff7506a5c3267387d7",
+  "queued_run_rejected": true,
+  "run_at_request": {
+    "id": 52398921416,
+    "head_sha": "bba2e0001e34a73882bf955946d2d119d5094d0a",
+    "path": ".github/workflows/modularity28-perf01-current.yml",
+    "conclusion": null,
+    "status": "queued",
+    "run_attempt": 1
+  },
+  "refusal_checks": {
+    "old_verified": 252,
+    "current_positive": false,
+    "refused": [
+      "previous six archives under new name",
+      "previous backend on updated sources",
+      "mode drift src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "mode drift src/runtime/mod_macropore_single_column_runtime.f90",
+      "mode drift src/runtime/mod_macropore_execution_contract.f90",
+      "mode drift src/runtime/mod_macropore_runtime_policy.f90",
+      "mode drift tools/solute/build_project.py",
+      "mode drift tests/fpm/run_ppa_wu05a8_real_richards.sh",
+      "mode drift tests/modularity/run_modular_tests.py"
+    ],
+    "scope": "Historical and refusal controls only. New measurement still required."
+  },
+  "elastic_only": "Ran exact embedded source and historical-scope blocks of ELASTIC08 and ELASTIC09 locally on 4a9814650194e4f54223ef8fea38272d2000e1bc. Both passed. Not a new numerical or hosted verdict.",
+  "archive_sha256": "acf442955586c8e73735a2d8bde4c1d3082988c2e53067b90aaca01314061c2d"
+}
