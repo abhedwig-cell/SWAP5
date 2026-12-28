@@ -1,378 +1,93 @@
 {
-  "state": {
-    "time": "2026-12-28T14:36:43Z",
-    "canonical": "8a453b14502a3396fb547859575c59403d31118f",
-    "merge": "fadb8b7f4d7bb21918a325494b7161041a1fbfc4",
-    "head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
-    "actual": {
-      "queued": 68,
-      "pending": 4
-    },
-    "other": {
-      "queued": 3
-    },
-    "old": {
-      "queued": 64,
-      "cancelled": 8
-    },
-    "total": 75
-  },
-  "note": "Dependency review for automatic feedback. These links indicate related checks. They do not prove execution or discharge owner admission. No explicit full_fci decision or historical replay.",
-  "groups": [
-    {
-      "name": "CI configuration",
-      "files": [
-        ".github/workflows/architecture-generic-closure15.yml",
-        ".github/workflows/architecture-modularity01.yml",
-        ".github/workflows/dataqual15-joint-contact.yml",
-        ".github/workflows/dataqual15-nonlinear-thermal.yml",
-        ".github/workflows/f-ci109r1-fapp09-current-canonical.yml",
-        ".github/workflows/f-gc44-real-fmr-participant.yml",
-        ".github/workflows/f-gc44-real-swap-modflow-end-to-end.yml",
-        ".github/workflows/f-kt22-current-canonical-qualification.yml",
-        ".github/workflows/f-mig431-int12-c.yml",
-        ".github/workflows/f-mig431-int13-rutter.yml",
-        ".github/workflows/f-pe-approx02.yml",
-        ".github/workflows/f-pe-baltol02.yml",
-        ".github/workflows/f-pe-elastic08.yml",
-        ".github/workflows/f-pe-elastic09.yml",
-        ".github/workflows/f-pe-elastic65.yml",
-        ".github/workflows/f-pe-multi04.yml",
-        ".github/workflows/f-pe-setup04.yml",
-        ".github/workflows/f-pe-temporal08.yml",
-        ".github/workflows/f-pe-zero-waste01-paired-runtime.yml",
-        ".github/workflows/f-ross12-serialized-production-wiring.yml",
-        ".github/workflows/f-si39-b110-ksatexm.yml",
-        ".github/workflows/f-vq116-fgc44-independent.yml",
-        ".github/workflows/fci72-eb-i23-moving-preservation.yml",
-        ".github/workflows/fci74-eb-i24-moving-preservation.yml",
-        ".github/workflows/fci79-eb-i25-moving-preservation.yml",
-        ".github/workflows/grass-thermal-production.yml",
-        ".github/workflows/hupsel-root-accuracy-production.yml",
-        ".github/workflows/ppa-low02-time.yml",
-        ".github/workflows/ppa-micro06-stack-qualification.yml",
-        ".github/workflows/ppa-wu01-production-application-bootstrap.yml",
-        ".github/workflows/ppa-wu02-lower-boundary-envelope.yml",
-        ".github/workflows/ppa-wu03-common-forcing-adapter.yml",
-        ".github/workflows/ppa-wu04a-black-evaporation.yml",
-        ".github/workflows/ppa-wu04b-boesten-evaporation.yml",
-        ".github/workflows/ppa-wu05b-frost-admission.yml",
-        ".github/workflows/pub-gc-e7-component-domain.yml",
-        ".github/workflows/pub-gc-e7-current-canonical-reconciliation.yml",
-        ".github/workflows/swap431-crop-file-weather-production.yml",
-        ".github/workflows/swap431-crop-fkt-b110-scientific-successor.yml",
-        ".github/workflows/swap431-crop-fkt-parameter-identity.yml",
-        ".github/workflows/swap431-hydraulic-coverage.yml"
-      ],
-      "scope": "Inspect each corresponding hosted run. Checkout and source verification alone cannot validate a scientific result.",
-      "related_workflows": [
-        "architecture-generic-closure15",
-        "architecture-modularity01",
-        "dataqual15-joint-contact",
-        "dataqual15-nonlinear-thermal",
-        "f-ci109r1-fapp09-current-canonical",
-        "f-gc44-real-fmr-participant",
-        "f-gc44-real-swap-modflow-end-to-end",
-        "f-kt22-current-canonical-qualification",
-        "f-mig431-int12-c",
-        "f-mig431-int13-rutter",
-        "f-pe-approx02",
-        "f-pe-baltol02",
-        "f-pe-elastic08",
-        "f-pe-elastic09",
-        "f-pe-elastic65",
-        "f-pe-multi04",
-        "f-pe-setup04",
-        "f-pe-temporal08",
-        "f-pe-zero-waste01-paired-runtime",
-        "f-ross12-serialized-production-wiring",
-        "f-si39-b110-ksatexm",
-        "f-vq116-fgc44-independent",
-        "fci72-eb-i23-moving-preservation",
-        "fci74-eb-i24-moving-preservation",
-        "fci79-eb-i25-moving-preservation",
-        "grass-thermal-production",
-        "hupsel-root-accuracy-production",
-        "ppa-low02-time",
-        "ppa-micro06-stack-qualification",
-        "ppa-wu01-production-application-bootstrap",
-        "ppa-wu02-lower-boundary-envelope",
-        "ppa-wu03-common-forcing-adapter",
-        "ppa-wu04a-black-evaporation",
-        "ppa-wu04b-boesten-evaporation",
-        "ppa-wu05b-frost-admission",
-        "pub-gc-e7-component-domain",
-        "pub-gc-e7-current-canonical-reconciliation",
-        "swap431-crop-file-weather-production",
-        "swap431-crop-fkt-b110-scientific-successor",
-        "swap431-crop-fkt-parameter-identity",
-        "swap431-hydraulic-coverage"
-      ]
-    },
-    {
-      "name": "Source identity and switch",
-      "files": [
-        "integration/architecture-modularity01/MOD28_JOINT_GNU14.tar.xz",
-        "integration/architecture-modularity01/macro_switch_probe.f90",
-        "integration/architecture-modularity01/macro_switch_supported.f90",
-        "integration/architecture-modularity01/test_literal_scope28.py",
-        "integration/architecture-modularity01/test_scope.py",
-        "integration/architecture-modularity01/verify_int12c_modular.py",
-        "integration/architecture-modularity01/verify_scope.py"
-      ],
-      "scope": "Exact live source, inherited ARCH15 controls, same-worker switch, rollback, cold native and free drainage. Treat archived evidence separately.",
-      "related_workflows": [
-        "architecture-modularity01",
-        "architecture-generic-closure15",
-        "f-mig431-int12-c"
-      ]
-    },
-    {
-      "name": "Public water application and shared runtime",
-      "files": [
-        "app/solute_project/main_water.f90",
-        "src/runtime/mod_fmr_macropore_core_profile.f90",
-        "src/runtime/mod_fmr_production_application_bootstrap.f90",
-        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
-        "src/runtime/mod_fmr_serialized_reference_backend.f90",
-        "src/runtime/mod_macropore_execution_contract.f90",
-        "src/runtime/mod_macropore_runtime_policy.f90",
-        "src/runtime/mod_macropore_single_column_runtime.f90"
-      ],
-      "scope": "Verify explicit injection and absence in ordinary build, typed policy, state publication, private rollback, restart and runtime provider membership. Retain the application and thermal gates.",
-      "related_workflows": [
-        "architecture-modularity01",
-        "f-ci110-performance-admission",
-        "grass-thermal-production",
-        "ppa-wu01-production-application-bootstrap",
-        "f-pe-zero-waste01-poison"
-      ]
-    },
-    {
-      "name": "Boundary and independent WU02",
-      "files": [
-        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
-        "tests/fapp/test_ppa_wu02_prescribed_qbot_application_admission.f90",
-        "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh"
-      ],
-      "scope": "Use live and historical prescribed-qbot runs, checking pre-existing physical criteria.",
-      "related_workflows": [
-        "ppa-wu02-lower-boundary-envelope"
-      ]
-    },
-    {
-      "name": "Macropore and Richards test drivers",
-      "files": [
-        "tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh",
-        "tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh",
-        "tests/fpm/run_ppa_wu05a8_real_richards.sh",
-        "tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90",
-        "tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90",
-        "tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90",
-        "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_replay.f90",
-        "tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_trial.f90",
-        "tests/fpm/test_ppa_wu05a7_real_richards_runtime.f90",
-        "tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90",
-        "tests/fpm/test_ppa_wu05a9_fmr_top_input_replay.f90",
-        "tests/fpm/test_ppa_wu05a9_fmr_top_input_trial.f90",
-        "tests/fpm/verify_sw431_hyst_b112_bridge.py",
-        "tests/macro_core/andelst_bootstrap_probe.inc",
-        "tests/macro_core/andelst_initial_case.f90",
-        "tests/macro_core/priority04_core_case.f90"
-      ],
-      "scope": "Check explicit provider in the test drivers. Keep the modified Andelst residual refusal open, including its original diagnostic. No full historical pass is inferred from running ARCH.",
-      "related_workflows": [
-        "architecture-modularity01",
-        "f-mig431-int12-c",
-        "f-ci110-performance-admission"
-      ]
-    },
-    {
-      "name": "Independent build and controls",
-      "files": [
-        "tests/modularity/run_modular_tests.py",
-        "tests/modularity/test_macropore_core_profile_independent.f90",
-        "tests/modularity/test_macropore_feedback_selection.py",
-        "tests/modularity/test_macropore_runtime_policy_independent.f90",
-        "tests/modularity/test_modular_controls.py",
-        "tests/support/augment_bartholomeus_backend_sources.py"
-      ],
-      "scope": "Run the exact eight feedback cases with separate cold compiles. Check runtime membership including DRAMET3 and reject substitutions. Owner review remains separate.",
-      "related_workflows": [
-        "fci-canonical",
-        "f-ci110-performance-admission",
-        "ppa-wu05b-frost-admission"
-      ]
-    },
-    {
-      "name": "Performance evidence",
-      "files": [
-        "tests/performance/MOD28_EXECUTOR_EVIDENCE.tar.xz",
-        "tests/performance/perf01_canonical_bridge15.py"
-      ],
-      "scope": "Distinguish archive readback and the original PERF01 baseline from a current native run.",
-      "related_workflows": [
-        "swap5-perf01",
-        "f-perf-canon01-b1"
-      ]
-    }
-  ],
-  "run_ids": {
-    "pub-p2e04-reference-failure-census": 52316389000,
-    "swap431-crop-fkt-b110-scientific-successor": 52316389115,
-    "architecture-generic-closure15": 52316389429,
-    "f-pe-approx02": 52316389029,
-    "ppa-micro06-stack-qualification": 52316388697,
-    "pub-me-d1-transition-authority": 52316389010,
-    "fci-canonical": 52316387103,
-    "f-ci110-performance-admission": 52316386711,
-    "pub-p1e02-postsolver-rollback": 52316386303,
-    "f-pe-temporal08": 52316385943,
-    "swap431-root-oxygen-emp": 52316386876,
-    "f-mig431-int13-rutter": 52316387033,
-    "f-pe-baltol02": 52316385987,
-    "dataqual15-joint-contact": 52316386106,
-    "f-gc44-real-fmr-participant": 52316387075,
-    "pub-p2e10-e0-broad-paired-matrix": 52316386570,
-    "fci96-fross12-postimage-preservation": 52316386833,
-    "ppa-wu04b-boesten-evaporation": 52316386855,
-    "f-mig431-int12-d": 52316387046,
-    "pub-gc-e7-current-canonical-reconciliation": 52316385876,
-    "swap5-perf01": 52316386949,
-    "swap431-crop-file-weather-production": 52316386959,
-    "f-mig431-low08a-qualification": 52316386714,
-    "ppa-wu03-common-forcing-adapter": 52316387108,
-    "f-pe-setup04": 52316386646,
-    "mc-sol01-column-input": 52316386785,
-    "f-pe-elastic09": 52316386538,
-    "fci79-eb-i25-moving-preservation": 52316386271,
-    "f-mig431-int12-p0": 52316385820,
-    "f-perf-canon01-b1": 52316386962,
-    "pub-p2e01-e0-paired-pilot": 52316386746,
-    "ppa-wu04a-black-evaporation": 52316386757,
-    "f-vq116-fgc44-independent": 52316386198,
-    "swap431-crop-fkt-parameter-identity": 52316386680,
-    "swap431-crop-rootgrow-dvs": 52316386940,
-    "f-gc-fixed-interface-closeout": 52316386857,
-    "ppa-low02-time": 52316386967,
-    "f-pe-zero-waste01-paired-runtime": 52316387042,
-    "pub-p2e09-reference-threshold-freeze": 52316387060,
-    "grass-thermal-production": 52316386907,
-    "swap431-hydraulic-coverage": 52316386090,
-    "fci72-eb-i23-moving-preservation": 52316386200,
-    "swap431-crop-co2": 52316386128,
-    "f-gc42-live-whole-window-service": 52316386189,
-    "pub-p2e06-reference-local-balance-scaling": 52316388240,
-    "ppa-wu01-production-application-bootstrap": 52316386510,
-    "pub-p2e04-reference-bc-sweeps": 52316386143,
-    "fci74-eb-i24-moving-preservation": 52316386672,
-    "f-mig431-int12-e": 52316386620,
-    "pub-p2e07-reference-cancellation-floor": 52316386731,
-    "f-si39-b110-ksatexm": 52316388473,
-    "f-ci109r1-fapp09-current-canonical": 52316386110,
-    "f-pe-elastic65": 52316386219,
-    "pub-me-d3-origin-authority": 52316385807,
-    "pub-p2e08-reference-valid-calibration-domain": 52316386018,
-    "swap431-root-lrv-constant": 52316386783,
-    "dataqual15-nonlinear-thermal": 52316386999,
-    "f-gc44-real-swap-modflow-end-to-end": 52316386908,
-    "f-perf-canon01-d-ahl50": 52316386718,
-    "f-pe-zero-waste01-poison": 52316387110,
-    "pub-p2e02-reference-uncertainty": 52316386931,
-    "f-ross12-serialized-production-wiring": 52316385992,
-    "f-pe-multi04": 52316387009,
-    "f-kt22-current-canonical-qualification": 52316387114,
-    "ppa-wu02-lower-boundary-envelope": 52316386748,
-    "pub-gc-e7-component-domain": 52316386897,
-    "f-mig431-int12-c": 52316386778,
-    "architecture-modularity01": 52316387043,
-    "ppa-wu05b-frost-admission": 52316386813,
-    "f-pe-elastic08": 52316386814,
-    "f-pe-timeint16": 52316386831,
-    "hupsel-root-accuracy-production": 52316386789
-  },
-  "tree": "5f7fe98c27efea9ee3a54c5f65b5c3bf1bb1c211",
-  "architecture_controls": 27,
-  "independent_selection_controls": 5,
-  "modular_controls": {
-    "passed": 18,
-    "skipped": "MinGW runtime lookup on Linux"
-  },
-  "cases": {
-    "assimilation": {
-      "provider_count": 1,
-      "stdout_sha256": "e5f227eb3bb865909f679ba93e901b2c23c7de1c7f15010ff7ea73171e454d99",
-      "seconds": [
-        0.3614172730012797,
-        0.4189021150014014
-      ]
-    },
-    "boesten": {
-      "provider_count": 1,
-      "stdout_sha256": "cdc46bcf142ebd693c82a7bc4c64a35e255fab8785653ce9eb6ca5ce79f9a679",
-      "seconds": [
-        0.33133901200199034,
-        0.3518667190000997
-      ]
-    },
-    "drainage": {
-      "provider_count": 1,
-      "stdout_sha256": "c9b261c8ea7de9801ca29ad9f6437873095f92221fd6f4f8edb8c02a310244d9",
-      "seconds": [
-        0.368014661999041,
-        0.3828984820029291
-      ]
-    },
-    "low_air_policy": {
-      "provider_count": 7,
-      "stdout_sha256": "861b510aa8c08dd700d657ac34ec0fbd91c016b4d024a75feebb670724a98cc4",
-      "seconds": [
-        0.8620670840027742,
-        1.5136255479992542
-      ]
-    },
-    "macropore_core_profile": {
-      "provider_count": 17,
-      "stdout_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
-      "seconds": [
-        4.0792513150008745,
-        9.664624071003345
-      ]
-    },
-    "macropore_policy": {
-      "provider_count": 1,
-      "stdout_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
-      "seconds": [
-        0.362209201000951,
-        0.4047787299969059
-      ]
-    },
-    "root_contract": {
-      "provider_count": 3,
-      "stdout_sha256": "085ed8177eb05b3ca94d42755a75359cf16832f94ce2e7331f95fff99893a6fd",
-      "seconds": [
-        0.8400060140011192,
-        1.6754384450032376
-      ]
-    },
-    "root_oxygen": {
-      "provider_count": 3,
-      "stdout_sha256": "06110dd0c447ed9f601198daab2f6d938f67fd43620682848077eb9bdc9229f7",
-      "seconds": [
-        0.9668890819993976,
-        1.5055410410022887
-      ]
+  "qualification": "Local only. No new canonical or science admission. Conditional integration requires the actual parent commits and a fresh native run.",
+  "current": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+  "base": "8a453b14502a3396fb547859575c59403d31118f",
+  "original_failure": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52299943234/job/161744075665",
+  "micro": {
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+    "reference": "Canonical production with exactly one additional compile prerequisite, unchanged tests, flags and model. Unchanged canonical cannot compile this test.",
+    "providers_before": 279,
+    "providers_after": 280,
+    "added_at_one_based_position": 33,
+    "extra": "src/process/mod_drainage_dramet3_response.f90",
+    "current_residual_printed": -5.838429e-17,
+    "reference_residual_printed": -5.838429e-17,
+    "previous_archived_residual_printed": 1.636603e-16,
+    "archived_compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "mass_limit": 1e-12,
+    "changed_forcing_cm_per_day": [
+      0.0001,
+      0.0002
+    ],
+    "reference_and_current_outputs_match_excluding_source_line_numbers": true,
+    "exact_O0_O2_within_each_build": true,
+    "original_replay_sha256": "4c782323f820ee9cf2fba9b7e9bb9995894df693c49e86d3a54e42020912b1cb",
+    "historical_scope": "Smoke, horizon and literal MvG logs byte-identical. Oracle has 20 extra DATAQUAL15 lines. Earlier runtime residual differs. This experiment does not isolate a cause for that older difference.",
+    "temporal_diagnostic": {
+      "current": 85206.49771868692,
+      "reference": 85206.49771868692,
+      "archived": 85206.49771868433,
+      "scope": "D2 tests availability and matching indicators, not successful step completion. Each version returned completed=F with status 2 in both routes."
     }
   },
-  "optimization_order": [
-    "O0",
-    "O2"
-  ],
-  "selection_status": "BLOCKED_OWNER_SELECTION",
-  "inherited_pass": false,
-  "explanation": "The first local fetch ran out of temporary storage. Moving the incomplete packs restored space. The initial local reduced checkout omitted tests/support. Restoring tests/support then expanding tests, tools and app produced identical selection and guards. Initial logs retained. The second stage explicitly selected all eight feedback cases, with zero reused compilations. This is separate from required admission. Fresh native ARCH commands are recorded on the identical test tree of #2147, not rerun or relabelled for this merge.",
-  "native_archive": "MOD28_SPARSE_ARCH.tar.xz",
-  "native_test_merge": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
-  "native_archive_sha256": "087a3257d98689679e227c0348589ba6ff5052ae6403353a09d5befe44c93049",
-  "archive_sha256": "f6d50bf1d8df13e87cb86e054a2a17cc96fcc18dbe004b69313b457f657e890e"
+  "conditional": {
+    "parents": [
+      {
+        "pr": "2148",
+        "side": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+        "before": "2e0875368a42eb6e1aed9414e9b6f097162e790c",
+        "after": "3ade7db6e5b43c642ab39a2a3f761f2d387b2817",
+        "tree": "1fe0427bcc999c37faa8b6f01c668a0eac306cc2",
+        "adapted": [
+          "integration/architecture-modularity01/verify_int12c_modular.py",
+          "integration/architecture-modularity01/verify_scope.py"
+        ]
+      },
+      {
+        "pr": "2150",
+        "side": "0def5658384568c726461437953e056cdc7bc1c9",
+        "before": "c7ff6ffb4d3298f487f97baa172f849bbb53b7b8",
+        "after": "71755303639ee9a7c251fa5c61f97dd8e38fb33c",
+        "tree": "39df693e0a07ccdb907c376ca83c73d2beb1cb41",
+        "adapted": [
+          "integration/architecture-modularity01/verify_scope.py"
+        ]
+      },
+      {
+        "pr": "2146",
+        "side": "e1c278f2f3bf33a30b2be4e9861be52228883227",
+        "before": "c37e5af9c2ce2b6411d9cb2bee7e90d42dd97ad8",
+        "after": "49ccbc5e0bf775c4963f2be912e71a58eb53ecda",
+        "tree": "505682cbd5d1a5cf66767a258f3febd508d179f3",
+        "adapted": [
+          "integration/architecture-modularity01/test_scope.py",
+          "integration/architecture-modularity01/verify_scope.py"
+        ]
+      }
+    ],
+    "source_tests": 45,
+    "refusal_controls": 15,
+    "native_required": true,
+    "impact": "BLOCKED_OWNER_SELECTION",
+    "changed_paths": 104,
+    "e7_outcome": "REALISTIC_COMPONENT_DOMAIN_LIMIT",
+    "low02_cases": 3,
+    "low02_fields": 14,
+    "optimizations": [
+      0,
+      2
+    ],
+    "matches_MOD28_LOW02": true,
+    "water_balance_residuals": [
+      0,
+      0,
+      0
+    ],
+    "conditional_tree_is_remote": false
+  },
+  "bundle": {
+    "sha256": "ab8f52f89d46af307cef96e7c487848110f68b6e0e6c01952f66dc35644eb77e",
+    "members": 72,
+    "size": 86600
+  }
 }
