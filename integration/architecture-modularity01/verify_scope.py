@@ -550,7 +550,29 @@ BALANCE32 = {
 }
 
 
+TRANSFER33 = {
+    'tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90': '100644 blob b476c23849b5da799284524d9666fb7d055557e1',
+    'tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh': '100644 blob 81598a22fd28bdec2efabc6e36c8bc94b43b3336',
+    '.github/workflows/ppa-wu05-migmac01-corrected-source.yml': '100644 blob 783c1ee9f0ff36e7b6e5900f4f3564357852b1ce',
+    'integration/architecture-modularity01/test_scope.py': '100644 blob 01745d3133a3a79181e625499a524263413e0079',
+}
+
+
 def validate(now, read):
+    ref = '1e40ebcc9a82ce2364351cd2830078125df77afd'
+    parent = tree(ref)
+    assert set(now) == set(parent), 'Changed transfer inventory'
+    for path in parent:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == TRANSFER33.get(path, parent[path]), ('Unreviewed transfer delta', path)
+    for path in (*TRANSFER33, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Transfer reader mismatch', path)
+    prior = validate_balance32(parent, lambda p:
+        read(p) if now[p] == parent[p] else git('show', ref + ':' + p))
+    return {**prior, 'synthetic_transfer33': TRANSFER33, 'fresh_native_execution_required': True}
+
+
+def validate_balance32(now, read):
     ref = '74277f7fbf3f5cd5815ea4b2617edef6fc541cbb'
     parent = tree(ref)
     assert set(now) == set(parent), 'Changed coupled balance inventory'

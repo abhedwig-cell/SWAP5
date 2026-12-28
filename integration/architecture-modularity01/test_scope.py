@@ -39,6 +39,14 @@ class Scope(unittest.TestCase):
             with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
                 s.validate(self.now, lambda p: changed if p == path else self.read(p))
 
+    def test_synthetic_transfer_requires_reviewed_bytes(self):
+        for path in s.TRANSFER33:
+            changed = self.read(path) + b'!'
+            with self.subTest(path=path, view='tree'), self.assertRaises(AssertionError):
+                s.validate({**self.now, path: s.entry(changed)}, self.read)
+            with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
+                s.validate(self.now, lambda p: changed if p == path else self.read(p))
+
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 
