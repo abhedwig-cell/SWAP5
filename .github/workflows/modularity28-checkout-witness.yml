@@ -1,0 +1,59 @@
+name: MOD28 filtered checkout and exact source witness
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-checkout-witness.yml']
+permissions:
+  contents: read
+jobs:
+  exact-successor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+          ref: e9aa6011b93d3807718bc06b07e9c4a41254c187
+      - name: Check omitted worktree paths, full index, exact Git source and inherited executor contract
+        run: |
+          cd integration/architecture-modularity01
+          python -B - <<'PY'
+          from pathlib import Path
+          import json, os, re
+          import verify_scope as s
+          head=s.git('rev-parse','HEAD').decode().strip()
+          assert head=='e9aa6011b93d3807718bc06b07e9c4a41254c187'
+          assert s.git('rev-parse','HEAD^{tree}').decode().strip()=='791d65efcf2c55b7ccb1e70ca03f3b12887986ba'
+          files=s.tree(head)
+          expected={p for p in files if re.fullmatch(r'integration/f-ci/nomacro-complete01/[^/]+\.zip(?:\.part[0-9][^/]*)?',p)}
+          omitted={p[2:].decode() for p in s.git('ls-files','-t','-z').split(b'\0') if p.startswith(b'S ')}
+          assert len(expected)==2342 and expected==omitted,(len(expected),len(omitted),sorted(expected^omitted)[:3])
+          assert not any((s.R/p).exists() for p in omitted)
+          assert len(s.CHECKOUT28_TARGETS)==38
+          result=s.check()
+          assert result['checkout_edits']==72
+          assert result['inherited28_proof']['numerical_trial_body_exact']
+          assert s.git('diff','--name-only',s.CHECKOUT28_PARENT,'HEAD','--','src','app','tools','tests')==b''
+          result['skipped_archives']=len(omitted)
+          output=Path(os.environ['RUNNER_TEMP'])/'checkout-witness'
+          output.mkdir(exist_ok=True)
+          (output/'READBACK.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(result['status'])
+          PY
+      - name: Verify the owner of the Black evaporation preservation check
+        run: |
+          set -o pipefail
+          test -f src/runtime/mod_fmr_interception_source_window_binding.f90
+          python3 -B tests/fpm/verify_int12c_successor.py | tee "$RUNNER_TEMP/checkout-witness/int12c.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-checkout-witness
+          path: ${{ runner.temp }}/checkout-witness
+          if-no-files-found: error
