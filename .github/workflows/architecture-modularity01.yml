@@ -70,6 +70,7 @@ jobs:
           sparse-checkout: |
             /AGENTS.md
             /src/
+            /reference/swap-4.3.1/projects/3.macroporeflow/andelst_rain.998
             /tests/
             /tools/
             /integration/architecture-modularity01/*.py
@@ -101,6 +102,8 @@ jobs:
           assert row['link']['returncode'] == 0 and row['run']['returncode'] == 0, row
           assert 'ARCH_MOD30_EVOLVING_OFF_ON_OFF=PASS' in row['run']['stdout'], row
           PYTHON
+      - name: Detailed Andelst rain applied to a matrix with temporal history
+        run: python -B integration/architecture-modularity01/run_andelst_matrix.py "$RUNNER_TEMP/arch-build"
       - name: Existing native cold continuation and actual refusals
         run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"
       - name: Real required receipt, refusal retry and analytical shortcut nonpublication
