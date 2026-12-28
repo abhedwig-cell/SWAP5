@@ -286,8 +286,94 @@ def check_builder27():
     return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
 
 # Explicit historical validate16/check16 remain strict, not current aliases.
-check=check_builder27
-validate=validate_builder27
+
+# The old builder proof stays executable on its own immutable tree. The new
+# executor slice is checked against the actual independently exercised commit.
+EXECUTOR28_PARENT = 'cbf6334c1b11badc5c93ec5ef521a05212ec46da'
+EXECUTOR28_ACTOR = '32a3f8ea4febdeb2a675b8e83e6fc662e58427eb'
+EXECUTOR28_BASE = 'e55615527147237fa39f12148e0f1769272cc913'
+EXECUTOR28_PATHS = {
+    'app/solute_project/main_water.f90',
+    'src/runtime/mod_fmr_macropore_core_profile.f90',
+    'src/runtime/mod_fmr_production_application_bootstrap.f90',
+    'src/runtime/mod_fmr_serialized_multiswap_runtime.f90',
+    'src/runtime/mod_fmr_serialized_reference_backend.f90',
+    'src/runtime/mod_macropore_execution_contract.f90',
+    'src/runtime/mod_macropore_runtime_policy.f90',
+    'src/runtime/mod_macropore_single_column_runtime.f90',
+    'tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh',
+    'tests/fpm/run_ppa_wu05_migmac01_source_origin_diagnostic.sh',
+    'tests/fpm/run_ppa_wu05a8_real_richards.sh',
+    'tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90',
+    'tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90',
+    'tests/fpm/test_ppa_wu05_perch20_transaction_continuation.f90',
+    'tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_replay.f90',
+    'tests/fpm/test_ppa_wu05a10_fmr_rapid_drain_trial.f90',
+    'tests/fpm/test_ppa_wu05a7_real_richards_runtime.f90',
+    'tests/fpm/test_ppa_wu05a8_fmr_macropore_trial.f90',
+    'tests/fpm/test_ppa_wu05a9_fmr_top_input_replay.f90',
+    'tests/fpm/test_ppa_wu05a9_fmr_top_input_trial.f90',
+    'tests/macro_core/andelst_bootstrap_probe.inc',
+    'tests/macro_core/andelst_initial_case.f90',
+    'tests/macro_core/priority04_core_case.f90',
+    'tests/modularity/run_modular_tests.py',
+    'tests/modularity/test_macropore_core_profile_independent.f90',
+    'tests/modularity/test_macropore_feedback_selection.py',
+    'tests/modularity/test_macropore_runtime_policy_independent.f90',
+    'tests/support/augment_bartholomeus_backend_sources.py',
+}
+EXECUTOR28_PROOF = {
+    'tests/performance/perf01_canonical_bridge15.py': '100644 blob 1fa7ec063b2fb576394844483a2eececdd634270',
+    'tests/performance/MOD28_EXECUTOR_EVIDENCE.tar.xz': '100644 blob 13f7ca029306ff337fd2a656a4339b1de74fa389',
+}
+
+
+def validate_executor28(now, read):
+    parent = tree(EXECUTOR28_PARENT)
+    tested = tree(EXECUTOR28_ACTOR)
+    original = tree(EXECUTOR28_BASE)
+    changed = {p for p in set(original) | set(tested) if original.get(p) != tested.get(p)}
+    assert changed == EXECUTOR28_PATHS, ('Unexpected executor scope', changed ^ EXECUTOR28_PATHS)
+    expected = dict(parent)
+    for path in EXECUTOR28_PATHS:
+        assert original.get(path) == parent.get(path), ('Overlapping changes', path)
+        expected[path] = tested[path]
+    expected.update(EXECUTOR28_PROOF)
+    assert set(now) == set(expected), ('Unreviewed executor inventory', set(now) ^ set(expected))
+    assert now[BUILDER27_ENTRY].startswith('100644 blob ')
+    for path in expected:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == expected[path], ('Unexpected executor source', path)
+    for path in EXECUTOR28_PATHS | set(EXECUTOR28_PROOF) | {BUILDER27_ENTRY}:
+        body = read(path)
+        assert now[path].split()[0] in ('100644', '100755')
+        assert now[path].split()[1:] == entry(body).split()[1:], ('Reader mismatch', path)
+    executor = 'src/runtime/mod_macropore_single_column_runtime.f90'
+    anchor = b'  subroutine runtime_execute(self,'
+    old = git('show', EXECUTOR28_PARENT + ':' + executor)
+    new = read(executor)
+    assert old[old.index(anchor):] == new[new.index(anchor):], 'Numerical trial body changed'
+    inherited = validate_builder27(parent, lambda p:
+        read(p) if parent[p] == now.get(p) else git('show', EXECUTOR28_PARENT + ':' + p))
+    return dict(status='INDEPENDENT_EXECUTOR28_SOURCE_BOUND',
+                proof_method='literal_builder27_and_exact_executor28',
+                executor_actor=EXECUTOR28_ACTOR, inherited27_proof=inherited,
+                numerical_trial_body_exact=True, compiler_calls_by_source_guard=0,
+                model_calls_by_source_guard=0, canonical_admission_granted_by_this_source_guard=False,
+                historical_inverse_reexecuted=False, HEAD_projected=False)
+
+
+def check_executor28():
+    assert not git('status', '--porcelain'), 'Dirty source checkout'
+    assert not git('for-each-ref', '--format=%(refname)', 'refs/replace'), 'Replacement refs refused'
+    head = git('rev-parse', 'HEAD').decode().strip()
+    result = validate_executor28(tree(head), lambda p: git('show', head + ':' + p))
+    return {**result, 'actual_head': head, 'actual_tree': git('rev-parse', 'HEAD^{tree}').decode().strip()}
+
+
+check = check_executor28
+validate = validate_executor28
+
 
 def publication_dependencies_preserved():
     check()

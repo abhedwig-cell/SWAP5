@@ -221,6 +221,134 @@ def verify_mod27_candidate(live, candidate, drift):
                 current15_outputs=full_current,current15_input_drift=input_drift,
                 source_inputs_verified=len(seen))
 
+
+MOD28_ACTOR = '32a3f8ea4febdeb2a675b8e83e6fc662e58427eb'
+MOD28_PARENT = 'cbf6334c1b11badc5c93ec5ef521a05212ec46da'
+MOD28_EVIDENCE = 'tests/performance/MOD28_EXECUTOR_EVIDENCE.tar.xz'
+MOD28_BACKEND = 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+MOD28_EXECUTOR = 'src/runtime/mod_macropore_single_column_runtime.f90'
+MOD28_CONTRACT = 'src/runtime/mod_macropore_execution_contract.f90'
+MOD28_POLICY = 'src/runtime/mod_macropore_runtime_policy.f90'
+
+
+def verify_mod28(live, candidate, baseline, paths, drift):
+    """Replay the actual earlier builder, then the executor-only evidence."""
+    assert set(drift) == MOD27_DRIFT | {MOD28_BACKEND, MOD28_EXECUTOR}, drift
+    prior_tree = literal_tree(MOD28_PARENT)
+    earlier = verify_mod27_candidate(
+        MOD28_PARENT, prior_tree, [p for p in paths if baseline[p] != prior_tree[p]])
+    for source in (MOD28_ACTOR, MOD28_PARENT):
+        git('merge-base', '--is-ancestor', source, live)
+    tested = literal_tree(MOD28_ACTOR)
+    seen = {}
+
+    def check_inputs(inputs):
+        for path, digest in inputs.items():
+            assert candidate[path] == tested[path], path
+            if path not in seen:
+                raw = content(MOD28_ACTOR, path)
+                if path in CRLF_BUILD_EVIDENCE:
+                    assert H(raw) == CRLF_BUILD_EVIDENCE[path]
+                    raw = git('cat-file', '--filters', MOD28_ACTOR + ':' + path)
+                seen[path] = H(raw)
+            assert seen[path] == digest, path
+
+    with tarfile.open(fileobj=io.BytesIO(content(live, MOD28_EVIDENCE)), mode='r:xz') as package:
+        index = json.load(package.extractfile('INDEX.json'))
+        assert set(index) == {'mod28-hupsel-O0', 'mod28-hupsel-O2',
+                              'mod28-project-O0', 'mod28-project-O2',
+                              'mod28-independent-contracts', 'mod28-original-real-macro-trial'}
+        entries = {'INDEX.json'}
+        for name, metadata in index.items():
+            for path, digest in metadata['files'].items():
+                entry = name + '/' + path
+                assert H(package.extractfile(entry).read()) == digest, entry
+                entries.add(entry)
+        assert sorted(package.getnames()) == sorted(entries)
+
+        class Receipt:
+            def __init__(self, name):
+                self.name = name
+
+            def read(self, path):
+                assert path in index[self.name]['files']
+                return package.extractfile(self.name + '/' + path).read()
+
+            def record(self, path):
+                return json.loads(self.read(path))
+
+        independent = Receipt('mod28-independent-contracts').record('RESULTS.json')
+        assert independent['head'] == MOD28_ACTOR and independent['status'] == 'PASS'
+        cases = {'macropore_policy': 1, 'macropore_core_profile': 17}
+        outputs = {}
+        for record in independent['records']:
+            case, opt = record['case'], record['optimization']
+            assert len(record['sources']) == cases[case] + 1
+            assert set(record['sources']) == set(record['inputs'])
+            assert MOD28_POLICY in record['inputs']
+            assert not {MOD28_BACKEND, MOD28_EXECUTOR, MOD28_CONTRACT}.intersection(record['inputs'])
+            check_inputs(record['inputs'])
+            assert (case, opt) not in outputs
+            outputs[case, opt] = record['stdout_sha256']
+        assert len(outputs) == 4 and all(outputs[c, 0] == outputs[c, 2] for c in cases)
+
+        log = Receipt('mod28-original-real-macro-trial').read('real-gate.log')
+        for marker in (b'PPA_WU05A8_FMR_MACRO_TRIAL=PASS', b'PPA_WU05A8_FMR_RESTART=PASS',
+                       b'PPA_WU05A8_FMR_REJECT_REPLAY=PASS',
+                       b'PPA_WU05E_FMR_SALT_TEMPORAL_REJECT_ROLLBACK_REPLAY=PASS_TEST_ONLY'):
+            assert log.count(marker) >= 2, marker
+        assert b'PPA_WU05A8_REAL_RICHARDS_GATE=PASS' in log
+        assert b'SWAP431_HYD_RUNTIME_O0_O2_IDENTITY=PASS' in log
+        for opt in ('O0', 'O2'):
+            build = Receipt('mod28-project-' + opt)
+            result = build.record('RESULT.json')
+            assert result['actor'] == MOD28_ACTOR and result['optimization'] == opt
+            for mode in ('ordinary', 'native'):
+                column = build.record(mode + '/column/build-complete.json')
+                assert column['status'] == 'BUILT' and column['candidate'] == MOD28_ACTOR
+                assert column['flags'][0] == '-' + opt
+                assert column['executable_sha256'] == result['results'][mode]['executable_sha256']
+                inputs = column['input_sha256']
+                assert {MOD28_BACKEND, MOD28_POLICY, MOD28_CONTRACT} <= inputs.keys()
+                assert (MOD28_EXECUTOR in inputs) == (mode == 'native')
+                assert ('src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90' in inputs) == (mode == 'native')
+                check_inputs(inputs)
+                if mode == 'ordinary':
+                    ordinary = inputs
+
+            receipt = Receipt('mod28-hupsel-' + opt)
+            result = receipt.record('RESULT.json')
+            assert result['source'] == MOD28_ACTOR and result['optimization'] == opt
+            assert result['status'] == 'ACTUAL_INDEPENDENT_HISTORICAL_COMPILER_120_AND_COLD_PASS'
+            assert '13.3.0' in result['compiler']
+            bundle = receipt.record('build/bundle.json')
+            assert bundle['status'] == 'BUILT' and bundle['optimization'] == opt
+            roles = {'five': 5, 'full120': 120, 'direct30': 30, 'restart30': 30, 'restart120': 120}
+            runs = {role: verified_run(receipt, role, MOD28_ACTOR, opt, day, result['compiler'])
+                    for role, day in roles.items()}
+            full, data = runs['full120']
+            assert full['build_input_sha256'] == ordinary
+            for role, (manifest, files) in runs.items():
+                assert manifest['build_input_sha256'] == ordinary
+                assert manifest['executable_sha256'] == bundle['executable_sha256'][bundle['exe']]
+                assert READER_FIELD.findall(files['input.nml']) == [bundle['executable_sha256'][bundle['fallow_reader']].encode()]
+                assert files['input.nml'] == data['input.nml'] and files['input.swp'] == data['input.swp']
+                parent = {'restart30': 'five', 'restart120': 'restart30'}.get(role)
+                assert manifest['parent_restart_sha256'] == (runs[parent][0]['files']['restart.bin'] if parent else None)
+            for name in ENDPOINTS:
+                assert runs['direct30'][1][name] == runs['restart30'][1][name]
+                assert data[name] == runs['restart120'][1][name]
+            assert {name: H(data[name]) for name in OUTPUTS} == earlier['historical_outputs'][opt]
+            with tarfile.open(fileobj=io.BytesIO(content(MOD28_PARENT, MOD27_EVIDENCE)), mode='r:xz') as prev:
+                prefix = 'historical-compiler-' + opt + '/full120/'
+                assert prev.extractfile(prefix + 'input.swp').read() == data['input.swp']
+                prior_input = prev.extractfile(prefix + 'input.nml').read()
+                # Both reader identities were independently bound to their actual executables.
+                assert READER_FIELD.sub(b'', prior_input) == READER_FIELD.sub(b'', data['input.nml'])
+    return earlier, dict(actor=MOD28_ACTOR, artifacts=index, verified_inputs=len(seen),
+                         historical_gnu13_exact=True, gnu15_executor_parity_claimed=False,
+                         full_macro_season_qualified=False)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--historical-worktree', type=Path, required=True)
@@ -256,19 +384,19 @@ def main():
     baseline, candidate = literal_tree(CANONICAL), literal_tree(live)
     assert paths <= baseline.keys() and paths <= candidate.keys()
     drift = sorted(path for path in paths if baseline[path] != candidate[path])
-    successor = verify_mod27_candidate(live, candidate, drift) if drift else None
+    successor, executor = verify_mod28(live, candidate, baseline, paths, drift)
     subprocess.run([sys.executable, '-B',
                     ROOT / 'integration/architecture-modularity01/verify_scope.py',
                     '--output', args.output / 'CURRENT_SOURCE.json'], cwd=ROOT, check=True)
     proof = json.loads((args.output / 'CURRENT_SOURCE.json').read_bytes())
     assert proof['actual_head'] == live
-    result = dict(status=('HISTORICAL_PERF01_AND_INDEPENDENT_BUILDER27_PASS' if successor else
-                          'HISTORICAL_PERF01_AND_LITERAL_CURRENT_DEPS_PASS'),
+    result = dict(status='HISTORICAL_PERF01_AND_EXECUTOR28_PRESERVATION_PASS',
                   historical_commit=HISTORICAL, historical_tree=HISTORICAL_TREE,
                   historical_capsule_sha256=archive, canonical=CANONICAL,
                   current_commit=live, current_tree=proof['actual_tree'],
                   literal_dependency_entries={path: candidate[path] for path in sorted(paths)},
-                  current_native_model_executed=False, independent_builder27_evidence=successor)
+                  current_native_model_executed=False, independent_builder27_evidence=successor,
+                  executor28_evidence=executor)
     (args.output / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(result['status'])
 
