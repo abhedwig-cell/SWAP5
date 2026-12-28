@@ -1,6 +1,6 @@
 # SWAP5 modularity and practical scope, 28 December 2026
 
-**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
+**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), with [dependent repair #2145](https://github.com/abhedwig-cell/SWAP5/pull/2145) pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
 
 [Local results on the actual GitHub test merge](MOD28_PR2144_LOCAL.json) include all 47 source tests, PERF01, INT12-C evidence validation and fresh HYST/B1.12 O0/O2 tests. See [combined candidate details](#combined-candidate-for-review) below.
 
@@ -14,6 +14,19 @@ This record distinguishes model execution from agreement with the historical mod
 | Grassgrowth | Practical public execution for 1827 days. | Retain the original held-out stress and thermal discrepancy. The refined DTMAX 0.01 diagnostic is a separate result. Reconcile thermal and energy budgets on the original route. |
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
+
+## Boundary checks and one separate historical discrepancy
+
+[Verified results](MOD28_BOUNDARY_READBACK.json) and [raw local logs](MOD28_BOUNDARY_LOGS.tar.xz) cover the dependent repair. At 2026-12-28T13:28:15Z all 72 workflows for #2144 and all 7 for #2145 remained queued. The #2145 head `58df60d42d4fa708046ed9d93c42ae931052d92e` and its test merge `232b5156efae10e7cba423f59ab5b9caf9ee5324` have the same tree `3d216377de4bd5bf1ed014ecee7e5bb1c9fef6c8`. No production source changed relative to #2144. Do not merge either candidate on these local results alone. Recheck applicable CI on the actual combined head, then verify the resulting canonical tree.
+
+| Question | Measured result | Limit or next action |
+|---|---|---|
+| Can the runtime compile without the concrete executor? | The crop/temperature target reaches 169 providers. Against canonical's 174, seven concrete dependencies leave and two contract/policy sources enter. The original 173-file expectation was stale. Checks now reject same-size substitutions. | This is one target. The separate ordinary build and injected runtime evidence remains below. |
+| Can the legacy tests build? | The missing DRAMET3 provider blocked PERCH20. Repairing the compile order enabled its actual continuation and A9/MIGMAC11 at GNU 14.2 O0/O2, including retry and restart. A10 and PERCH20 restart also passed on #2144. | Both repaired plans have identical ordered inputs on the fetched #2145 head. Other legacy lists have pre-existing static warnings. No general build claim. |
+| Is the prescribed flux boundary preserved? | The original independent gate passed at the exact #324 merge. The current independent runner passed WU02 and WU01 at O0/O2, including nonzero prescribed flux, exact end time, mass limit of 1e-12, context rejection and release. | WU02 now rejects unresolved storage/drainage roles before testing the explicit production roles. Original criteria retained. |
+| Why does the corrected B1 source event stop? | The modified Andelst event passes on 8f3f2d487 and b49a8b625. The next first-parent merge ce599e02c rejects it. The failure is identical before ARCH-MOD01 on d56aaaaf5, on canonical and on #2144. | The original transaction result cannot be reused under the fresh check. This is separate from the 481-day water case and the invalid negative-head synthetic fixture. |
+
+**Andelst diagnostic.** On side-branch commit [b2675fbe9](https://github.com/abhedwig-cell/SWAP5/commit/b2675fbe94ffe58e6ae710bba22de110601efc2c), the parent has the same src tree and test inputs as b49a8b625. The first provisional candidate at iteration 27 has the same node 2 head as the old accepted event. With all 112 printed heads unchanged, refreshing the exchange changes the total residual from 3.5233e-14 to 1.6206e-12, above 1e-12. Eight successive provisional candidates fail the fresh total test. At iteration 64 the node 22 head increment also exceeds its limit by a factor of 4.7827. The trace adds output only. Its stdout matches the uninstrumented refusal. Keep the fresh test. Examine the coupled corrections and source update at iterations 27 to 62 before reconsidering acceptance. Require fresh local and total balance, head convergence and transaction replay, commit and restart at both optimization levels. The original field case and general macropore science remain open.
 
 ## Comparison with admitted nonmacro output
 

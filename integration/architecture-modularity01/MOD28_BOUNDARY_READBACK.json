@@ -1,0 +1,564 @@
+{
+  "qualification": "Local GNU only. No hosted CI or canonical admission inferred.",
+  "gnu": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "pr2144_test_merge": "05d1ddb23c316c0865863d730ecca8cc5f5dfd03",
+  "pr2145_head": "58df60d42d4fa708046ed9d93c42ae931052d92e",
+  "pr2145_test_merge": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+  "tree": "3d216377de4bd5bf1ed014ecee7e5bb1c9fef6c8",
+  "src": "f81edd29eac4f61b619ed20856ca70110897bdca",
+  "local_commit_same_tree": "ddce2bca5bfce8b49ab4996bbc3b91bcc32fcb29",
+  "local_steps": {
+    "2144 test merge": "INT12-D, INT12-E, INT13 Rutter, WU05A10, PERCH20 restart lifecycle passed. Transaction continuation failed to compile. Synthetic legacy active test reproduced the already excluded negative-H2 case (see docs/audits/PPA_WU05_MIGMAC01_ACTIVE_AUTHORITY_RECOVERY.md).",
+    "first local repair": "A9 and PERCH20 on f97ee6f50. WU05A9_ONLY=1 WU05_MIGMAC11_SUITE=1 bash tests/fpm/run_ppa_wu05a9_top_input.sh and bash tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh. Postimage proof verifies identical plans. Compiler control revealed obsolete runtime count.",
+    "second local repair": "df8547203 verified exact runtime membership including same-size negative controls. Original single-file guards rejected current WU02. Running only its real driver against the resolved dependencies exposed missing topology authority. WU01 standalone used the same unchanged driver, runner, helper and source during later test-only edits.",
+    "runner recovery": "The initial time utility was absent (rc 127). The original independent gate was then run at 013c549686a8f310834ddb3e8d1270166f8283f1 using shell timing. A working-tree control at 6413a2207 refused executable reader mode. Fixed and tested in the final tree.",
+    "combined": "47 source controls, INT12-C evidence check, PERF01 evidence bridge on the local commit matching the published tree. Fetched published head separately passed 10 literal and 4 production closure controls. Native selection is a requirement, not evidence of fresh execution.",
+    "WU02": "Current independent runner includes the actual updated WU02 and unchanged WU01 gates. The historical independent gate contains both original drivers. No tolerance changes. Timings are end-to-end where recorded. Other phase timings unknown."
+  },
+  "local_exit_zero": {
+    "int12_d": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "int12_e": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "int13_rutter_source_window": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "a10": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "restart_lifecycle": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "a9-fixed": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "fixed-perch": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_modular_controls-2": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_adoption_controls-2": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_native_restart_admission-2": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_scope-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_closure_scope15-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_literal_scope28-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_macropore_feedback_selection-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "verify_int12c_modular-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "perf3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "published": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "native-select": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "wu02-original": {
+      "rc": 0,
+      "wall_seconds": 75.98
+    },
+    "wu01-live": {
+      "rc": 0,
+      "wall_seconds": 350.48
+    },
+    "test_adoption_controls-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "test_native_restart_admission-3": {
+      "rc": 0,
+      "wall_seconds": null
+    },
+    "corrected-original": {
+      "rc": 0,
+      "wall_seconds": 77.49
+    },
+    "pre-optional-core": {
+      "rc": 0,
+      "wall_seconds": 150.2
+    },
+    "wu02-verified": {
+      "rc": 0,
+      "wall_seconds": 652.31
+    }
+  },
+  "controls": "19 modular tests include one Windows-only skip. 19 adoption and 10 admission controls passed. Scope and evidence checks do not qualify physics.",
+  "drainage": {
+    "native_build_revision": "f97ee6f50dc49d118772edd77a98bb33ce84aa77",
+    "rechecked": "58df60d42d4fa708046ed9d93c42ae931052d92e",
+    "same_helper_ast": true,
+    "plans": {
+      "a9_top_input": {
+        "ordered_sha256": "ed0d5559fe7a7e7fcbf2331af32f6638253b03c4e57a94abdfad68f192bb8bb3",
+        "count": 180,
+        "recipe_sha256": "a04914cdba397dcecea39fcf662344aeb05e84ea834a278cf1ea58b26b4468e7",
+        "same_order": true,
+        "same_src_fpm_fsi": true
+      },
+      "_perch20_transaction_continuation": {
+        "ordered_sha256": "f1e8872e92baac0aeabf2ca560dbf6d43023cfb1e54a7a3a1af60cf337bb00fa",
+        "count": 179,
+        "recipe_sha256": "6a6dc9a14b2471d2b073c651799bb4b2c927446694285c1d0f1be86c4f45ba76",
+        "same_order": true,
+        "same_src_fpm_fsi": true
+      }
+    }
+  },
+  "old_recipe_scan": {
+    "scope": "Literal MODULE_SRC recipes with the named binding and default/--all helper, comparing original scripts with both helper versions. Static only. Legacy plans can have other pre-existing unresolved imports. No new unresolved pair found.",
+    "examined": 71,
+    "excluded": 83,
+    "unchanged": 20,
+    "insert_only": 35,
+    "insert_and_reorder": 16,
+    "with_other_static_order_flags": 19
+  },
+  "runtime": {
+    "canonical": 174,
+    "postimage": 169,
+    "removed": [
+      "src/process/macropore/mod_macropore_covering_layer_input.f90",
+      "src/process/macropore/mod_macropore_standard_storage.f90",
+      "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+      "src/runtime/mod_macropore_single_column_runtime.f90",
+      "src/runtime/mod_macropore_standard_rate_adapter.f90",
+      "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+      "src/solver/mod_macropore_exchange_overlay_provider.f90"
+    ],
+    "added": [
+      "src/runtime/mod_macropore_execution_contract.f90",
+      "src/runtime/mod_macropore_runtime_policy.f90"
+    ]
+  },
+  "root_receiving": {
+    "original_source": "1f384abf336a2a344b95475b1e1c889df8ee2b24",
+    "original_source_count": 292,
+    "different": [
+      "tests/support/augment_bartholomeus_backend_sources.py"
+    ],
+    "command": [
+      "python",
+      "-B",
+      "tests/support/augment_bartholomeus_backend_sources.py",
+      "--all",
+      "tests/fsi/fsi04_real_headcalc_stubs.f90",
+      "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "src/kernel/mod_kernel_committed_persistence.f90"
+    ],
+    "original_digest": "3cf297b6a3e7e2cedffe3c622026a9dc71d145e194f7a61f8ce08bc43a0b4a3f",
+    "actual_digest": "3cf297b6a3e7e2cedffe3c622026a9dc71d145e194f7a61f8ce08bc43a0b4a3f",
+    "provider_count": 275,
+    "identical": true,
+    "all_providers_verified": true,
+    "new_model_execution": false
+  },
+  "history": {
+    "command": "bash tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh",
+    "scope": "Modified Andelst corrected B1 source event, not the registered 481 day water application. Each failed owner run stops at O0. The optional core merge, canonical and #2144 also have isolated O2 diagnostics.",
+    "inputs_sha256": {
+      "tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh": "8e8682ed9207ddb889ae2cef85e4fb6fd3b11f9e59852a19e022a823d1a0910b",
+      "tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90": "a9a19d8c1b0031ff60172c4ade6e4f407c99be2cb7638d45e4fe4d50c5c9cc3d",
+      "tests/fsi/ppa_wu05a18_andelst_headcalc_stubs.f90": "f0f16002e9a6fc921769d3c0d90876f82907aa829da59a19223b12be2cff166e",
+      "tests/data/ppa_wu05_migmac01/corrected_b1_andelst_authority.csv": "ecb3436099a1dd3907c85c6cb74f3cb42f75f1249cd67fdaba8d0ecadc4276ac",
+      "tests/data/ppa_wu05_migmac01/corrected_b1_andelst_last_rate.csv": "65ea04f993867d9026771064418f5afaac2f7312647f4b8ce0bb2d7e3a54e270"
+    },
+    "only_test_change_at_2144": "diff --git a/tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90 b/tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90\nindex 6f405e65d..f46a42f41 100644\n--- a/tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90\n+++ b/tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90\n@@ -43,6 +43,7 @@ program test_ppa_wu05_migmac01_corrected_source_diagnostic\n        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &\n        MACRO_RUNTIME_CONVERGED\n   implicit none\n+  type(macropore_single_column_runtime_t) :: injected_macro_executor\n \n   real(real64),parameter::dt=3.70370352929630487e-05_real64,tol=1.0e-12_real64\n   integer,parameter::nd=5\n@@ -495,7 +496,7 @@ contains\n \n     policy%source_reduction_retry_enabled=.true.\n     call backend%initialize(top)\n-    call backend%configure_macropore_policy(policy,policy_ok)\n+    call backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)\n     if(.not.policy_ok)error stop 'MIGMAC01 source transaction policy'\n \n     call committed%capture_checkpoint(checkpoint,available)",
+    "ordered_ancestry": [
+      {
+        "sha": "8f3f2d487fe177b74a14e0c5aa2942d25c342e09",
+        "commit": "2026-10-02T12:14:09+02:00 reconcile(MIGMAC01): restore preservation harness updates",
+        "worktree": "corrected-owner",
+        "log": "corrected-original.stdout",
+        "rc": 0,
+        "sha256": "672f11e6f6678364f7ecf1c23fea792ed140c39d546a17249fedae5b9dd28aa9",
+        "markers": [
+          "MIGMAC01_ACTIVE_ACCEPTED|H2=0.63397191076211600E-3|COVERED=0.93532308817326723E-6|STATUS=2",
+          "MIGMAC01_SOURCE_TRANSACTION|STATUS=0|COMPLETED=T|MASS=0.10020738579197275E-15|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=SOURCE_TRANSACTION_QUALIFIED",
+          "MIGMAC01_ACTIVE_ACCEPTED|H2=0.63397191076211600E-3|COVERED=0.93532308817326723E-6|STATUS=2",
+          "MIGMAC01_SOURCE_TRANSACTION|STATUS=0|COMPLETED=T|MASS=0.10020738579197275E-15|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=SOURCE_TRANSACTION_QUALIFIED",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE_TRANSACTION_O0_O2=PASS"
+        ]
+      },
+      {
+        "sha": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+        "commit": "2026-12-05T03:51:11+01:00 Merge pull request #1854 from abhedwig-cell/codex/nomacro-mean7-constituents61",
+        "worktree": "pre-optional-core",
+        "log": "pre-optional-core.stdout",
+        "rc": 0,
+        "sha256": "ece76eb8f95794e8b6ea88c54c234e4dbb66bff27d92d2dfc4f93c3c82f1ac21",
+        "markers": [
+          "MIGMAC01_ACTIVE_ACCEPTED|H2=0.63397191076211600E-3|COVERED=0.93532308817326723E-6|STATUS=2",
+          "MIGMAC01_SOURCE_TRANSACTION|STATUS=0|COMPLETED=T|MASS=0.10020738579197275E-15|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=SOURCE_TRANSACTION_QUALIFIED",
+          "MIGMAC01_ACTIVE_ACCEPTED|H2=0.63397191076211600E-3|COVERED=0.93532308817326723E-6|STATUS=2",
+          "MIGMAC01_SOURCE_TRANSACTION|STATUS=0|COMPLETED=T|MASS=0.10020738579197275E-15|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=SOURCE_TRANSACTION_QUALIFIED",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE_TRANSACTION_O0_O2=PASS"
+        ]
+      },
+      {
+        "sha": "ce599e02cd1c88d6cffe803ea03696fabb2fb623",
+        "commit": "2026-12-05T05:26:00+01:00 Merge qualified optional hydraulic-potential macropore core",
+        "worktree": "at-optional-core",
+        "log": "at-optional-core.stdout",
+        "rc": 1,
+        "sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+        "markers": [
+          "SOURCE_INNER_LAST_TRIAL|H2=0.63397191074182505E-3|ITERATIONS=64",
+          "ACTIVE_INNER_HEAD_LIMIT|NODE=22|RATIO=4.7827260458972107|OLD_H=0.66379434152369321|DELTA_H=0.47827260458972103E-11|TOL_H=0.99999999999999998E-12|H_ULP=0.11102230246251565E-15|RES=-0.41291969843371135E-12|JMAIN=5.9381143821122446",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED"
+        ]
+      },
+      {
+        "sha": "d56aaaaf513f9dc060477ff4697043370e2e30f0",
+        "commit": "2026-12-14T19:59:25+01:00 docs: record actual bounded SCIENCE124 admission",
+        "worktree": "pre-architecture",
+        "log": "pre-architecture.stdout",
+        "rc": 1,
+        "sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+        "markers": [
+          "SOURCE_INNER_LAST_TRIAL|H2=0.63397191074182505E-3|ITERATIONS=64",
+          "ACTIVE_INNER_HEAD_LIMIT|NODE=22|RATIO=4.7827260458972107|OLD_H=0.66379434152369321|DELTA_H=0.47827260458972103E-11|TOL_H=0.99999999999999998E-12|H_ULP=0.11102230246251565E-15|RES=-0.41291969843371135E-12|JMAIN=5.9381143821122446",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED"
+        ]
+      },
+      {
+        "sha": "8a453b14502a3396fb547859575c59403d31118f",
+        "commit": "2026-12-28T11:45:04+01:00 Admit independent native project build closure and verified historical Hupsel preservation (#2138)",
+        "worktree": "canonical",
+        "log": "control.stdout",
+        "rc": 1,
+        "sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+        "markers": [
+          "SOURCE_INNER_LAST_TRIAL|H2=0.63397191074182505E-3|ITERATIONS=64",
+          "ACTIVE_INNER_HEAD_LIMIT|NODE=22|RATIO=4.7827260458972107|OLD_H=0.66379434152369321|DELTA_H=0.47827260458972103E-11|TOL_H=0.99999999999999998E-12|H_ULP=0.11102230246251565E-15|RES=-0.41291969843371135E-12|JMAIN=5.9381143821122446",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED"
+        ]
+      },
+      {
+        "sha": "05d1ddb23c316c0865863d730ecca8cc5f5dfd03",
+        "commit": "2026-12-28T13:58:56+01:00 Merge d9f68d7500bc5e1e213690f1c687f65458e35332 into 8a453b14502a3396fb547859575c59403d31118f",
+        "worktree": "../final",
+        "log": "corrected.stdout",
+        "rc": 1,
+        "sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+        "markers": [
+          "SOURCE_INNER_LAST_TRIAL|H2=0.63397191074182505E-3|ITERATIONS=64",
+          "ACTIVE_INNER_HEAD_LIMIT|NODE=22|RATIO=4.7827260458972107|OLD_H=0.66379434152369321|DELTA_H=0.47827260458972103E-11|TOL_H=0.99999999999999998E-12|H_ULP=0.11102230246251565E-15|RES=-0.41291969843371135E-12|JMAIN=5.9381143821122446",
+          "PPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED"
+        ]
+      }
+    ],
+    "side_branch": {
+      "sha": "b2675fbe94ffe58e6ae710bba22de110601efc2c",
+      "parent": "33000391f7a654756ba63d07b06fd9730536bb08",
+      "parent_src_equals_pre_optional_merge": "5c488f2b7c16e9823b3b9701168227647d72da43",
+      "same_harness_and_data": true,
+      "owner_exit_code": 1,
+      "stdout_sha256": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "conclusion": "The 2 October transaction is reproducible with GNU 14.2. The same test already fails before ARCH-MOD01. First-parent boundary on 5 December between b49a8b625 and ce599e02c. See additional fresh-contract evidence."
+  },
+  "probe": {
+    "diagnostic": "Isolated GNU14 O0 probe on b2675fbe94ffe58e6ae710bba22de110601efc2c. Only stderr writes around the existing fresh balance check. Source output matches the uninstrumented failing run. Flags and solver criteria unchanged. FAILED in raw logs precedes the total residual test. Compare magnitudes against the total limit separately.",
+    "local_and_total_limits": 1e-12,
+    "samples": [
+      {
+        "iteration": 27,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "b362ea1da68d2567acb2896d7a88218d6dff8431a01a4fd66d4509ec239f775a",
+        "stored_total": 3.523296563355538e-14,
+        "fresh_total": 1.6206013852930468e-12,
+        "fresh_local_max": 2.7863822360529866e-13,
+        "fresh_local_limit_exceeded": false
+      },
+      {
+        "iteration": 32,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "e5c7907e523ff0d8a70068dc04dcc72bc5b0dca177b01914dc7981fd7b731dcf",
+        "stored_total": 3.033150445218291e-14,
+        "fresh_total": 6.439646721683595e-12,
+        "fresh_local_max": 1.1028677970870149e-12,
+        "fresh_local_limit_exceeded": true
+      },
+      {
+        "iteration": 37,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "01a41d84c7a13b3aed0425052cbcf4e877213d1a4bb83aef5a951f2c306596c6",
+        "stored_total": 3.5376080320323466e-14,
+        "fresh_total": -3.569030325185213e-12,
+        "fresh_local_max": 6.082911951921233e-13,
+        "fresh_local_limit_exceeded": false
+      },
+      {
+        "iteration": 42,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "0a3e42dc608aa271b8dbbf08dc16fb2a52e5db1b33964be99b4d9870538aea85",
+        "stored_total": 3.5512256113187646e-14,
+        "fresh_total": 1.955674500380561e-12,
+        "fresh_local_max": 3.3525959786118165e-13,
+        "fresh_local_limit_exceeded": false
+      },
+      {
+        "iteration": 47,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "1dabe8d2b3181ea3eefe5ef9fd6bfcf4bd7c59ec34abba5d722a21a26961441a",
+        "stored_total": 3.3100123119841895e-14,
+        "fresh_total": 7.769485738367415e-12,
+        "fresh_local_max": 1.3295198275642406e-12,
+        "fresh_local_limit_exceeded": true
+      },
+      {
+        "iteration": 52,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "ad43189b50091f97c295985ca845008b0d65c6754dad9e1a2660b0143f329109",
+        "stored_total": 3.733545048643927e-14,
+        "fresh_total": -4.298784256080018e-12,
+        "fresh_local_max": 7.332329188258768e-13,
+        "fresh_local_limit_exceeded": false
+      },
+      {
+        "iteration": 57,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "b04a8d6b87cbe52a1dc4f60e9be23dc8c477bcf049e47d5b86c4cdf9116bf2e4",
+        "stored_total": 3.3719419400765616e-14,
+        "fresh_total": 2.357706206917304e-12,
+        "fresh_local_max": 4.0477343699052426e-13,
+        "fresh_local_limit_exceeded": false
+      },
+      {
+        "iteration": 62,
+        "head_values": 112,
+        "same_printed_heads": true,
+        "head_text_sha256": "f0f764eb1d357aa05bb088e6364a179d602acf7daf25182db223471fabced611",
+        "stored_total": 3.682370706102611e-14,
+        "fresh_total": -1.3132921941778897e-12,
+        "fresh_local_max": 2.2273849431542203e-13,
+        "fresh_local_limit_exceeded": false
+      }
+    ],
+    "scope": "The initial rejection at iteration 27 is explained by the fresh total. The eventual node 22 head-change limit at iteration 64 is a separate observation. No conclusion about a field case, fifth-decimal physical accuracy, or a proposed solver correction."
+  },
+  "corrected_source": {
+    "status": "BLOCKED_NOT_QUALIFIED",
+    "comparison": "O0 original owner script stops at its positive marker. Diagnostic O2 only selects the second optimization on unchanged Fortran after the O0 failure. No transaction or science qualification.",
+    "stdout_sha256": {
+      "corrected": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+      "control": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+      "candidate-O2": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+      "control-O2": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947"
+    },
+    "raw": "SOURCE_CARRIER_AT_LAST_RATE|MAIN=48|PERCHED_ACTIVE=T|TOP=1|BOTTOM=28|B111_MAIN=48|B111_PERCHED_TOP=1|B111_PERCHED_BOTTOM=28|MAX_HEAD_LAG=0.90325970478324358E-1\nSOURCE_CONSTITUTIVE_PROBE|MAX_THETA_DIFF=0.0000000000000000\nSOURCE_PROVIDER_AT_REFERENCE|NODE2=-0.25256162863290424E-1|OTHER=-0.98110714769785123|REFERENCE_NODE2=-0.25706939617762992E-1|REFERENCE_OTHER=-0.93712357615042141|MAX_RATE_DIFF=0.80452698392171895E-2|NODE=25\nCORRECTED_SOURCE_LAST_RATE|OTHER=-0.93906608545092640|REFERENCE_OTHER=-0.93712357615042141|MAX_DIFF=0.91392659217592875E-3\nSOURCE_OPERATOR|H2=0.68230903875077459E-3|COVERED=0.93541339533251016E-6|OWNERSHIP=EXACT\nSOURCE_DIRECT|H2=0.26042640248190763|MASS=0.12500288281215040E-17\nMIGMAC01_RUNTIME_PRE|GEOM_DIFF=0.69388939039072284E-17|BOTTOM_MATCH=T\nMIGMAC01_RUNTIME_PRE|TOP_OK=T\nPPA_WU05A18_RUNTIME_STAGE=INNER_ENTER\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_REQUEST_READY\nPPA_WU05A18_RUNTIME_STAGE=INITIAL_RATE_EVALUATED\nMIGMAC01_ACTIVE_DIAG|STATUS=3|RETRY=T|OUTER=0|PRED=0|CORR=1|REL=0.0000000000000000|COVERED=0.0000000000000000|INNER_RES=0.17976931348623157E+309|MACRO_RES=0.17976931348623157E+309|MATRIX_STATUS=2|MATRIX_RES=0.0000000000000000\nSOURCE_INNER_LAST_TRIAL|H2=0.63397191074182505E-3|ITERATIONS=64\nACTIVE_INNER_SCRATCH|MAX_RATE=0.44426962109156420E-12|NODE=23|RATE_SUM=-0.25555600658647842E-11|INTEGRATED_SUM=-0.94650368352720985E-16\nACTIVE_INNER_GATES|FMAX=0.0000000000000000|COMP_OK=F|TOTAL=0.0000000000000000|TOTAL_OK=F|HEAD_RATIO=0.0000000000000000|HEAD_OK=F\nACTIVE_INNER_HEAD_LIMIT|NODE=22|RATIO=4.7827260458972107|OLD_H=0.66379434152369321|DELTA_H=0.47827260458972103E-11|TOL_H=0.99999999999999998E-12|H_ULP=0.11102230246251565E-15|RES=-0.41291969843371135E-12|JMAIN=5.9381143821122446\nACTIVE_INNER_NODE|RES=-0.44426962109156420E-12|OLD_H=1.2192084792064921|DELTA_H=0.51332315100888113E-11|THETA=0.40500000000000003|DTHETA=0.0000000000000000|CAP=0.37037035292963047E-11\nPPA_WU05_MIGMAC01_CORRECTED_SOURCE=BLOCKED_NOT_QUALIFIED\n"
+  },
+  "raw_logs": {
+    "a10.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "a10.stderr": "aa2a412fac0c9fc0076d701820feb8dbc77c090deb106ad8e056942e95e8c039",
+    "a10.stdout": "c4e0899ce9f7e4aba92722b45b8d659969f432482d100947de9b195512a100e4",
+    "a9-fixed.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "a9-fixed.stderr": "495a35f476431db8abd4e6e9de403aa9c2cb325c651e3d60ff8a3257db45c21e",
+    "a9-fixed.stdout": "d877cd23134e280dd74cbf12b986b5c24c7a046174c8cd1f6d735ceb3a44b604",
+    "active.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "active.stderr": "8a6427b066c5beca828ef5692d7b802d6ad1bdada17a67613e060e796e15d580",
+    "active.stdout": "d0bd43efe1845ad9790d4670b530bf54e94bb75465bf4cb4ae0f91eecd7b6aac",
+    "at-optional-O2.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "at-optional-O2.stderr": "b72599602e63aea7512c9e13ea03f7b01d6e56056ca562148ea030c71ee95793",
+    "at-optional-O2.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "at-optional-O2.time": "122e1516c9d2e6a056492e2b6ff68ad7cb96e4791c106dc9fcb259ce5314036a",
+    "at-optional-core.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "at-optional-core.ref": "fac3046dafbbacf34bf8c31e8c8ed7637eb0f1af0d5d4214378191cfd94d97cc",
+    "at-optional-core.stderr": "34e08e6c473d7b09b35f0ced6339deb00d9e5ecc2440c5397c0374b25a9c375f",
+    "at-optional-core.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "at-optional-core.time": "a42d0bda9407ec011967c606f00c7385756a7b48729d376a8c960e9dcf948dda",
+    "audit.log": "f55f83d3d6cfd960fae52e2354130d479bc43ce86d9c443d8455936ec9fd609f",
+    "audit.py": "c9a39e4b3cb0cb53034c75403593098a5be6625449312ada2a0b2828f8ad4133",
+    "budget-pub.log": "9a193456131bf46f9054c13afcbec63fdc1d445d630c004f3278934dd595f4d8",
+    "budgets.json": "cd741a90969cc52ca5df7ee2fbf735a11f56422e7af6ec5e97d502fe343525a8",
+    "budgets.py": "5e8360fc21a5d84d3d094fad857eb359fa08195af8bdce9e060a788008920cb3",
+    "buildrepair-actual-order.json": "7510d805f2752c26cca4af9e5657262355b45fe43e589f266f4433bff17e1061",
+    "candidate-O2.json": "dd321e3516d34eb865088447298b76351b004a7ed11021758ee659e04bc5510c",
+    "candidate-O2.stderr": "cb9317f4e4244e51ac149dfa1a44c82eacc3d1926ec5f90c2365c46d92fb9f39",
+    "candidate-O2.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "canonical-actual-order.json": "a64c30b602dd1d215491e33192e42f1a65438d1b20912c01edf6cb0b9b68cb3d",
+    "check_order.py": "9b5f49fe512274d96d4afa96fe544d7d8792d87f5d3d67a30281d545318f7dbe",
+    "compare_o2.py": "3378c3c0b6d221bd5e3b7c7840525c6bd68fbcc0026c0c1d84c3166421c34284",
+    "control-O2.json": "7af84acaba2802932667a8d6326e5e8b6eb29d83ef35ab237613cd44d64adc25",
+    "control-O2.stderr": "b20d13060be3c1e2e613a4704b6a5eb9e748d79f912f344590a275a2a16fcd89",
+    "control-O2.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "control.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "control.stderr": "e8987477bee379ce45913cd011cfec8788ea6b49c48f2da6a382b8eee4f08b04",
+    "control.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "corrected-original.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "corrected-original.stderr": "a4ed445d9509daac110d3462a26d745898a933cc1e87407a15b7b758925d7385",
+    "corrected-original.stdout": "672f11e6f6678364f7ecf1c23fea792ed140c39d546a17249fedae5b9dd28aa9",
+    "corrected-original.time": "5465642f69f7da40da6881b9a5eb5a99e4eb77ace9264a54f6a28cd364bb4f64",
+    "corrected.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "corrected.stderr": "f044fe629e6680d9d89b2eafebf1a9d1dfc7178e00a1c738cf80cb91d21aa1d2",
+    "corrected.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "diagnostic-O2.sh": "75e4e71c21266058da274591d969f8513e86aaac4d923e17a491702fe0df821d",
+    "final-actual-order.json": "3d9c1baa9c70251eaa9a495638bd17b197442a993ad18e50d0598a9818d9856b",
+    "fix-tests.log": "b5e46c060828fefab9b251721f731e99bedba17ebded756c617ecffdd6b75503",
+    "fixed-perch.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "fixed-perch.stderr": "f8818350a2d044fe43a0c721c8f434655c32f7777505d83ecb5d83fe47570282",
+    "fixed-perch.stdout": "dea781606be0ae2600d591e254c2ff28519b7ff442728e4ed645db60fcaffb57",
+    "fresh-contract.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "fresh-contract.ref": "2c993de0cfefd53df3858648a732d6c928d6a5aec3cf3834b2a87a2865e08fd1",
+    "fresh-contract.stderr": "2428689a2f649fff3935a8482c9958a5d1c036fc8fd7b3842a47905f0333d757",
+    "fresh-contract.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "fresh-contract.time": "153c327f80bd50343d27d4e4874b21c977faf2281e9fd3cdf54d5359e87b5080",
+    "fresh-trace.py": "f3ae833bd0b61bcd5b9a3605ff2dad402dcd952ab61fe4fc08836687a539e04d",
+    "history-proof.json": "399a517f1060d01355452d2cf0a905aec59504ab9bcfe8e7611d9c42182d6556",
+    "history-proof.py": "5b6da44c8a39a7cf14074cdcf2713b75dbecfee8b95cb1d69081d0cdb81b2b7b",
+    "int12_d.log": "e59099496bc1ada331c042fec49785c651969cbf3708d5e3508a22783124850f",
+    "int12_d.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "int12_e.log": "cbba04f598211f354ffec4562bb55a5eed04db0aa7a5095ffab06ffc0cc13ebe",
+    "int12_e.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "int13_rutter_source_window.log": "ba3d7e3a039afbcc347d3c57ae1beb53531d5b3c7e76ab2ab5db19a098c81732",
+    "int13_rutter_source_window.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "literal-pub.log": "fd00a2b203f2ff48bc0488272c22563232d3d5be102b3727f7cd68afc2af677d",
+    "live-test.sh": "b29cb36f178abb4fd3568c5eeed5103a7c4c0d41ee90854e2f5f66c3c268e8e8",
+    "native-select.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "nested-wu02.txt": "4dda008e7487fc1f9da1fb19c57fd3e8423a0c0b945be46c1cd702efffdd70ba",
+    "orders-final.json": "b59ba86cab02fe9750230377301b57acd91bf145e41a9d43afeeb0009c18bb41",
+    "orders-final.py": "e19cae54c77a8e694ce1b6f2028ac0248c412e07e03d070aa9b65a79f9babaf7",
+    "perf.log": "aeb1ca4e4683a45f381b17bb52a65b572244e61258529b3eb09e3113eef93c87",
+    "perf.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "perf3.log": "aeb1ca4e4683a45f381b17bb52a65b572244e61258529b3eb09e3113eef93c87",
+    "perf3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "plan-source.py": "3185aa8ce80d421cb728665b27b9cbb6aa43449055d4754cae4580f738458348",
+    "pre-architecture.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "pre-architecture.ref": "bc609137ac453894ee33db8c65d0a8618e4d3bb8c9e7dac491a5b976a5c0a7d2",
+    "pre-architecture.stderr": "c07acae584dfbd998ff323f759482c318f8c1e2a8eaa93fccd264843fa5ea36d",
+    "pre-architecture.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "pre-architecture.time": "c7985e915b224b230112283216d347538eb8832952b914ad861ff9d5763d6282",
+    "pre-optional-core.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "pre-optional-core.ref": "e8f460d5f43b77f284bd3cdedf7f2069ea229371c689696d98e5f69620395fb7",
+    "pre-optional-core.stderr": "2d7bf39b70f3889a3eab880c3992b14330e18cb1cb72c064d6e01ca9e138cc36",
+    "pre-optional-core.stdout": "ece76eb8f95794e8b6ea88c54c234e4dbb66bff27d92d2dfc4f93c3c82f1ac21",
+    "pre-optional-core.time": "e19c60fdee56aaa01380acfd0bcef99d46ea96bb055859fe19220711460b8838",
+    "probe-results.json": "144e536f8b45615a8cc6993a9aaf18aacd953ed73b276f10fe212e47409ec0c0",
+    "probe.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "probe.stderr": "5aac8b47c585043ac61dda19ac27af00a7f5e27d6dfde91b3dafe8eb068b5818",
+    "probe.stdout": "55b9f077929cf9b00e75b54a79bead0c4972a65d8e217c828e04cc30393fd947",
+    "probe.time": "35fcca46aa1d7f962d88285d3033cdc9e8e369eaaa432b8adfaabec3b059d0b7",
+    "published.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "recipe-results.json": "784c3985686554334ca05cb1354fce1df4fcb0845ecdefba2c5df113d6529ecb",
+    "replay-history.sh": "bf0ea90c5126e91438d543548c6a9a8d70dd03d89d413c1012e656ca0960d838",
+    "restart_lifecycle.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "restart_lifecycle.stderr": "d9e0036a4673d556f0842b057961a14b38925ce74424fc5a13812c3da73ea4c5",
+    "restart_lifecycle.stdout": "e1e5cf510d4aaf81ddfd95984f4cd43917577ed86d4f4f986df581b036631ba5",
+    "rootorder.json": "0c78eae592df26c2db1e228b05f54c2bc83b008073c7ed5c0148bb0aa601fdd2",
+    "run_ppa_wu02_prescribed_qbot_application_admission.log": "e8a406e6bff35b0e3c2e3e54ba9875696f267687f7f99c62f3e2270cbfff8a38",
+    "run_ppa_wu02_prescribed_qbot_application_admission.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "run_ppa_wu02_prescribed_qbot_application_independent.log": "1bb8bb75a012092114410a039c29a129b73766e22cb3d2224a88e59eaf0b6994",
+    "run_ppa_wu02_prescribed_qbot_application_independent.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "source-provider-history.json": "a96c6568b7270324e63679745ab62e6d428e1f5698fafc66a6c8640c81f51abb",
+    "sparse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_adoption_controls-2.log": "f43819a30bce35c7532c01037cc2d5609394fd91a90e460f4b26aa3e0803f26f",
+    "test_adoption_controls-2.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_adoption_controls-3.log": "84456e9460937735e5fc7a31da20341c0f336553486b38c93ea0b98a240ed76e",
+    "test_adoption_controls-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_closure_scope15-3.log": "450476a7febbb4287e0cbeff2c4e7e28a217f51bd77ea1c08be9e53ff7e09797",
+    "test_closure_scope15-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_closure_scope15.log": "583f8cf694ab97d68c30f9e2ebce821e592458019acb38ede84f59b1539d3533",
+    "test_closure_scope15.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_literal_scope28-2.log": "f0237059e5b49f3d665662f6661fa8251dfe4f077f32db9221abe6c3b00429d5",
+    "test_literal_scope28-2.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_literal_scope28-3.log": "3c3158609e51cafc5db1108b8410c34e202b0c88ccb7a42313240f67c83db7af",
+    "test_literal_scope28-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_macropore_feedback_selection-3.log": "d4f308a24d40d2e254eda019727113d39aa6a7f32c22e1e7156eb3f9b30c6e62",
+    "test_macropore_feedback_selection-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_macropore_feedback_selection.log": "73aa3c20f337b40e17b580cf9fbe0b2c915dcb522f2ea90b7d3d2ae99476d065",
+    "test_macropore_feedback_selection.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_modular_controls-2.log": "8f1636175e7146715f918c5dcd8fafee67f127c64fab2df02557ea7bd800a8f9",
+    "test_modular_controls-2.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_modular_controls.log": "ae1de656e830c4148cd664e0c9ce78a9bf9ba1ac941d2da84bc81d4e89a03842",
+    "test_modular_controls.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "test_native_restart_admission-2.log": "e72ae1df8dd43364d66d437c844918789298a354b6aa0da8ab3bb1c1309cff19",
+    "test_native_restart_admission-2.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_native_restart_admission-3.log": "b6ff5d1a13013a7c41d2b0f8ff03eebc8e0ad8f8a3e485484be3ef2409e378b3",
+    "test_native_restart_admission-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_scope-3.log": "67de093eed175ff3d87727790f7e7b15e2d755315cdfc3d1ff1ce38e5f97d992",
+    "test_scope-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "test_scope.log": "2498a8952e0d4c2cea49ed124db086abdc031f56f8b9b5df2d056867aa5354c7",
+    "test_scope.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "transaction_continuation.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "transaction_continuation.stderr": "c19b84f063fc371eddd2f531db7098f88ff9e111499e25ca7b129486d082d63d",
+    "transaction_continuation.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified-published.json": "b07c35f05bc625a5fd5c554d9395868ed0301cee65fb1e3624ef93a80b9bde06",
+    "verify-probe.py": "9dbade59e83465e26bb90c5feee9a23ff6abb8164998058f0c41fbac754e250c",
+    "verify_int12c_modular-3.log": "3bd32f49d9c26d844147ea906160923afe1069efe18ec5da5e42b3d4a004f025",
+    "verify_int12c_modular-3.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "verify_int12c_modular.log": "37aa3205da2f4ab819cbf3142408e54d8b8e4c6276e5b5d3385963933a91ea94",
+    "verify_int12c_modular.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wu01-live.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wu01-live.stderr": "172788a76826832fd2ee376513c4a27281cf6d1c60c38d6e3f3535e974d39bd1",
+    "wu01-live.stdout": "f63b620435ad5750956f4d42b9d6d059fcf171e116c50f7f75cbaf41999ba673",
+    "wu01-live.time": "e3e21f8f8a8545b13322034a752feb5476c5ef77e5d15041caff63c443d5bcb9",
+    "wu02-complete.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "wu02-complete.stderr": "82b14084664eb16a04919219f6e6e173fb20afc2d6b8da7d408d51c18a731d7f",
+    "wu02-complete.stdout": "cf2629c260b7e2bf5b04e40a581175de8fb04f7f3aa898c97a53d28c52897b3f",
+    "wu02-complete.time": "0b3d9696862fd7c9e99aea6426c1553184023fec32863040c20a878b6a709b12",
+    "wu02-live.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "wu02-live.stderr": "940960c10f822a2988f7d0cb5567dce425cd4af7c042d44715ce694781ec89a0",
+    "wu02-live.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wu02-live.time": "2b7c05caaa8924cb88481fa6aafd093484461430b107a52221ec4239aba1901f",
+    "wu02-original.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wu02-original.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wu02-original.stdout": "1db115a88ed38a8f6eac2054668ac36109a13c32eb5db501bd8b173dcb7e0ce4",
+    "wu02-original.time": "bcd33516ee294a5aec5287a2e9f02e69e63f5d9a23427bb499bf02979385e5b1",
+    "wu02-owner.rc": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe",
+    "wu02-owner.stderr": "3e737f6a9117cec194b02103b357f8668fae9adb86a8a8cd0bf25efab8948548",
+    "wu02-owner.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wu02-probe.stdout": "942bfd032ea1672d92223147bab30d76ae341586ee30107516dd131480d555fd",
+    "wu02-verified.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "wu02-verified.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wu02-verified.stdout": "1db115a88ed38a8f6eac2054668ac36109a13c32eb5db501bd8b173dcb7e0ce4",
+    "wu02-verified.time": "826cfc273740de830baf09a9d8598dffa5979af865be0e12c50816ee275fd433"
+  },
+  "archive_sha256": "16bfb16ccc8a889f3ee44045f7c2108c9e96e82277c4ec88745ac25e217213b9"
+}
