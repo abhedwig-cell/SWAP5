@@ -1,6 +1,10 @@
 # SWAP5 modularity and practical scope, 28 December 2026
 
-**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), with [build repair #2145](https://github.com/abhedwig-cell/SWAP5/pull/2145) and [thermal verification repair #2147](https://github.com/abhedwig-cell/SWAP5/pull/2147) pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
+**Decision.** Independent builder admitted. [Draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144) now includes the [build repair #2145](https://github.com/abhedwig-cell/SWAP5/pull/2145) and [thermal repair #2147](https://github.com/abhedwig-cell/SWAP5/pull/2147). Only the draft branch advanced. The combined architecture awaits hosted qualification and admission. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
+
+**Current candidate.** Head `74277f7fbf3f5cd5815ea4b2617edef6fc541cbb`, canonical `8a453b14502a3396fb547859575c59403d31118f`, GitHub test merge `fadb8b7f4d7bb21918a325494b7161041a1fbfc4`. Its complete tree `5f7fe98c27efea9ee3a54c5f65b5c3bf1bb1c211` equals the tested #2147 tree. The 83 changed paths include 41 workflows. [Dependency review and run IDs](MOD28_COMBINED.json) and [local commands and raw results](MOD28_COMBINED.tar.xz) distinguish the automatic owner-selection block from the eight independently selected cold builds at both O0 and O2. All eight matched across builds with no object reuse. The 27 source checks and five feedback controls passed. Eighteen further controls passed and the MinGW-specific test was skipped on Linux. No owner decision was bypassed.
+
+**Integration gate.** Inspect [ARCH](https://github.com/abhedwig-cell/SWAP5/actions/runs/52316387043), [F-CI](https://github.com/abhedwig-cell/SWAP5/actions/runs/52316387103), [F-CI110](https://github.com/abhedwig-cell/SWAP5/actions/runs/52316386711), [thermal](https://github.com/abhedwig-cell/SWAP5/actions/runs/52316386907) and all relevant owner checks against this draft and base. The same head also appears in #2147 with another base. Earlier runs against d9f68d750 cannot qualify the current tree.
 
 [Local results on the actual GitHub test merge](MOD28_PR2144_LOCAL.json) include all 47 source tests, PERF01, INT12-C evidence validation and fresh HYST/B1.12 O0/O2 tests. See [combined candidate details](#combined-candidate-for-review) below.
 
@@ -81,7 +85,7 @@ The [admitted Ubuntu run](https://github.com/abhedwig-cell/SWAP5/actions/runs/47
 
 [Dependent PR #2142](https://github.com/abhedwig-cell/SWAP5/pull/2142) corrects two ARCH drivers that omitted the concrete executor. The parent alone cannot be admitted as a successful switch test. The [isolated checkout proof](https://github.com/abhedwig-cell/SWAP5/actions/runs/52291771264) targets `e9aa601` only. A separate [combined tree](https://github.com/abhedwig-cell/SWAP5/commit/1f384abf336a2a344b95475b1e1c889df8ee2b24) preserves the two switch tests and the checkout controls. The checkout-only witness predates the later source controls and cannot certify the combined candidate.
 
-## Combined candidate for review
+## Superseded #2144 candidate before build and thermal repair
 
 [Draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144) combines #2141, #2142 and [#2143](https://github.com/abhedwig-cell/SWAP5/pull/2143) without moving their branches. Candidate `d9f68d7500bc5e1e213690f1c687f65458e35332`, canonical `8a453b14502a3396fb547859575c59403d31118f`, GitHub test merge `05d1ddb23c316c0865863d730ecca8cc5f5dfd03`. The actual fetched merge and the locally qualified candidate have identical tree `1f0b9e57b5d66dfe38850f70ee24d181cff4db99`. The source, app and tools match the measured executor actor. The common src tree is `f81edd29eac4f61b619ed20856ca70110897bdca`.
 
