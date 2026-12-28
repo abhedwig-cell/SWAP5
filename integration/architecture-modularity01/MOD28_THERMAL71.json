@@ -1,0 +1,69 @@
+{
+  "head": "e0feb61dd3415f2160cb7de4bead5403e2869388",
+  "tree": "a478cd41136d1dcd225c3596705a53a470c121de",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "github_test_merge": "9cb2d6c7c6aef6cf0d55bfeac25fbfdd6400c409",
+  "canonical_merge": false,
+  "hosted_pass_inferred": false,
+  "run_schema": "path id event status conclusion updated_at base head created_at",
+  "run_count": 77,
+  "scope_tests_head": "10414ca6beef73a750eadf47b7d1e623e8b1d99a",
+  "same_tree_tests": 42,
+  "INT12C_negative_controls": 21,
+  "replay_refusal_controls": 15,
+  "native_required": true,
+  "owner_selection": "BLOCKED_OWNER_SELECTION",
+  "local_execution": "Fresh day-one cold replay from retained linked executables and original inputs at #2153. Reviewed against current tree. No rerun of contact or substitution for hosted jobs.",
+  "retained_architecture": "See recheck.json for retained execution provenance. No new architecture build claimed.",
+  "results": {
+    "O0": {
+      "head": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      "optimization": "O0",
+      "exe_sha256": "921a8bb395b5c8e8f1d16a69ce8e2c66e7a206df330e76b761704a016d38c503",
+      "binding": "7d15bf3b4c48f3003e0531563c8eb6388efddf1c6177da7c777df3eed747de69",
+      "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+      "contact_qualified": false,
+      "full_energy_balance_complete": false,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "sources_checked": 213,
+      "original_result_sha256": "43d7f94e47f04f7b71c685eea9c3954b2e0bdc3cc9884eca8943b705061c6045"
+    },
+    "O2": {
+      "head": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      "optimization": "O2",
+      "exe_sha256": "6e65fb919ef0124bc5b957be2ccc12d5bfb34c2d5709fc1776877ed3ff34985d",
+      "binding": "47b4548be820e108917b5455d9fd0009402ccd346173965137db2c0eedab0178",
+      "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+      "contact_qualified": false,
+      "full_energy_balance_complete": false,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "sources_checked": 213,
+      "original_result_sha256": "1d236eb1a30855ea27ee3668380ed3f114b2adb70498ad237cb5da53b8a36c06"
+    }
+  },
+  "analysis": {
+    "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+    "intervals": 1038,
+    "node_rows": 116256,
+    "independent_conductive_boundary_intervals": 1038,
+    "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+    "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+    "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+    "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+    "conductive_boundary_into_j_cm2": 70.69694642034443,
+    "raw_theta_domain_error_rows": 0,
+    "max_raw_theta_domain_error": 0.0,
+    "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+    "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+    "native_root_rate_integral_cm": 0.0020373806217213147,
+    "full_energy_balance_complete": false,
+    "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+    "missing": [
+      "gas flow and external gas donor temperatures",
+      "external liquid donor temperatures and advective time quadrature",
+      "macropore sensible-energy partition/transport",
+      "atmospheric latent/radiation, vapor and phase-change ownership"
+    ]
+  },
+  "archive_sha256": "d90d5c726d13f979068d4b2ce5d1f72c8c5c79bfc706255080bd6bb3ee6244cd"
+}
