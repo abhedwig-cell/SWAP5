@@ -1,6 +1,6 @@
 # SWAP5 modularity and practical scope, 28 December 2026
 
-**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), with [dependent repair #2145](https://github.com/abhedwig-cell/SWAP5/pull/2145) pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
+**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), with [build repair #2145](https://github.com/abhedwig-cell/SWAP5/pull/2145) and [thermal verification repair #2147](https://github.com/abhedwig-cell/SWAP5/pull/2147) pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
 
 [Local results on the actual GitHub test merge](MOD28_PR2144_LOCAL.json) include all 47 source tests, PERF01, INT12-C evidence validation and fresh HYST/B1.12 O0/O2 tests. See [combined candidate details](#combined-candidate-for-review) below.
 
@@ -14,6 +14,15 @@ This record distinguishes model execution from agreement with the historical mod
 | Grassgrowth | Practical public execution for 1827 days. | Retain the original held-out stress and thermal discrepancy. The refined DTMAX 0.01 diagnostic is a separate result. Reconcile thermal and energy budgets on the original route. |
 | SaltFarm | Registered practical application for 1461 days with independent water and solute checks. | Restrict claims to the registered domain. No general historical chemistry equivalence. |
 | Andelst | Existing registered v5 water acceptance covers 481 days with a prescribed two-crop calendar, drainage and its own restart. | Keep historical sharp-contact physics, heat and chemistry, and independent full-season mutable biology (#2136) separate. Require complete seasonal state, mass, root, cold and rollback evidence on that composition. No cross-field validation inferred. |
+
+## Grassgrowth thermal qualification and first Andelst restart
+
+[Draft #2147](https://github.com/abhedwig-cell/SWAP5/pull/2147) repairs the CI path after #2145. [Measured results](MOD28_THERMAL_OWNER.json) and [logs](MOD28_THERMAL_OWNER.tar.xz) distinguish the historical evidence, the source guard and the actual local simulations. GitHub test merge `8bde37d92a9cb3504c83d552ed5bb675abb9b913` has the same tree as the locally verified repair. The model executions used #2145. The only two changed files are the thermal workflow and its pinned entry in the source verifier.
+
+* **Checkout and evidence.** The two active Grassgrowth jobs now omit only 2,342 nonmacro zip payloads. The old command failed before model execution because an exact five-path assertion saw 594 changed production files. Both immutable thermal owners now pass their original checks. Current code must pass the live verifier and the unchanged numerical jobs.
+* **Grassgrowth, GNU 14.2.** All five current drivers passed at O0 and O2. Three original days with a day-one restart preserved the complete checkpoint within each build. Water, crop and conductive budgets and the physical payload match across builds. The executable binding, generated-source path and checksum are build-specific. Maximum absolute daily water residual was 2.362e-14 cm. Maximum absolute daily conductive residual was 4.741e-11 J/cm². Ten invalid streams and eight invalid profile cases were rejected per build. The historical seasonal discrepancy remains open.
+* **Andelst, original macro input.** At day 1.017 the uninterrupted and day-one restart results match within each build and the physical payloads match across builds. Both builds rejected bad checksums, truncation and foreign bindings. The short run does not resolve late convergence, a full crop season or the separate corrected-source case.
+* **Admission.** The stacked PR does not target canonical, so its status cannot supply the hosted thermal result. Check the combined canonical-target PR with its original runner and compiler settings. Sibling #2146 touches the same source verifier and needs explicit reconciliation if combined.
 
 ## Independent local qualification of the #2145 test merge
 

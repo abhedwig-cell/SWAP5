@@ -1,0 +1,133 @@
+{
+  "scope": "Local GNU Fortran 14.2 and GCC 14.2. No hosted GNU 13 result or field equivalence. The short Andelst run ends at day 1.017. No historical 481-day acceptance.",
+  "base": "58df60d42d4fa708046ed9d93c42ae931052d92e",
+  "head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "merge": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
+  "tree": "5f7fe98c27efea9ee3a54c5f65b5c3bf1bb1c211",
+  "src": "f81edd29eac4f61b619ed20856ca70110897bdca",
+  "physical_inputs": "Physical scripts ran on the base, with only compiler paths substituted. All app, src, reference, tests, tools are unchanged. The repaired verification ran on the locally built tree matching the GitHub merge.",
+  "scope_failure": "Before repair the historical guard stopped at line 26. 594 production paths differ from its baseline instead of exactly five.",
+  "checkout": {
+    "native": {
+      "tracked": 26420,
+      "excluded": 2342,
+      "excluded_sha256": "ef16fe52110e24cb3faafec7c240935c8d1ca15474cc4b9ed7a23a1c1ea1479d"
+    },
+    "kim-shrinkage": {
+      "tracked": 26420,
+      "excluded": 2342,
+      "excluded_sha256": "ef16fe52110e24cb3faafec7c240935c8d1ca15474cc4b9ed7a23a1c1ea1479d"
+    }
+  },
+  "local_infrastructure": "The extracted compiler initially lacked its cc1 search path and an adjacent gcc. Used matching system GCC 14.2 and the same Fortran compiler. Both first-attempt failures were before model execution.",
+  "thermal_owners": [
+    "77f3736198bdc54caa5d7d5ad2894413c0edb535",
+    "a196c27c35ed96406ae29217415116df389fe955"
+  ],
+  "historical_controls": "8 unit tests per tree and 8 adverse evidence checks per historical record. Independent live controls. No inherited current numerical claim.",
+  "live_tests": {
+    "test_scope": 27,
+    "test_closure_scope15": 5,
+    "test_literal_scope28": 10,
+    "test_thermal_profile_production": 8
+  },
+  "runtime_outputs": {
+    "thermal_temporal_driver.stdout": {
+      "O0": "1abbd4378c5c1b529f3b380bba1023f00f3f342c46f34183b61ee8fa94286084",
+      "O2": "1abbd4378c5c1b529f3b380bba1023f00f3f342c46f34183b61ee8fa94286084"
+    },
+    "test_bartholomeus_application.stdout": {
+      "O0": "fe9ff8e33b92bed837ad96dec64dd7191c864116d00e53795eb428cdf502918f",
+      "O2": "fe9ff8e33b92bed837ad96dec64dd7191c864116d00e53795eb428cdf502918f"
+    },
+    "test_ppa_wu01_production_application_bootstrap.stdout": {
+      "O0": "123c31de82bd73734497c9876678101716e43c9b7bb33d77ad33721a3dbdaceb",
+      "O2": "123c31de82bd73734497c9876678101716e43c9b7bb33d77ad33721a3dbdaceb"
+    },
+    "groundwater_runtime_driver.stdout": {
+      "O0": "34f83af1eeb5bbefb2cf526ea83efd5d939a236ed7a013ce3dd63b448c2d4693",
+      "O2": "34f83af1eeb5bbefb2cf526ea83efd5d939a236ed7a013ce3dd63b448c2d4693"
+    },
+    "groundwater_table_runtime_driver.stdout": {
+      "O0": "623954c2520c059f394f419efce62486c51930161209000e8186fbbcabc3bff4",
+      "O2": "623954c2520c059f394f419efce62486c51930161209000e8186fbbcabc3bff4"
+    }
+  },
+  "grass": {
+    "O0": {
+      "checkpoint_sha256": "8fae9297b49800442dbb83882dddf940f5aca1ea42683b9c9ced24bee4b9811b",
+      "checkpoint_bytes": 209581,
+      "payload_sha256": "5b6e693e804f0ee23a021e9a863d879e0b3fbf9c944890b5007c299d19692259",
+      "payload_bytes": 5028,
+      "application_binding_sha256": "74de2a6a2becb39e30763217f6848f77691eeba397199271e0ea43b3889b1848",
+      "water_max_abs_cm": 2.3619994848900205e-14,
+      "heat_max_abs_j_cm2": 4.7407411329913884e-11,
+      "invalid_streams": [
+        "crc",
+        "truncated",
+        "layout",
+        "clock",
+        "source",
+        "roots",
+        "delay",
+        "potential_delay",
+        "cut_index",
+        "yield_nan"
+      ],
+      "profile_refusals": 8
+    },
+    "O2": {
+      "checkpoint_sha256": "a47df86b291c38cfe8ef5e195e3946a2c22dd79568d763e295f0a6e5ae1c2ff8",
+      "checkpoint_bytes": 209581,
+      "payload_sha256": "5b6e693e804f0ee23a021e9a863d879e0b3fbf9c944890b5007c299d19692259",
+      "payload_bytes": 5028,
+      "application_binding_sha256": "0d11f805a92e991e6a7d4853325924208310ea77f36dc1e2b93a2621fc4d2d21",
+      "water_max_abs_cm": 2.3619994848900205e-14,
+      "heat_max_abs_j_cm2": 4.7407411329913884e-11,
+      "invalid_streams": [
+        "crc",
+        "truncated",
+        "layout",
+        "clock",
+        "source",
+        "roots",
+        "delay",
+        "potential_delay",
+        "cut_index",
+        "yield_nan"
+      ],
+      "profile_refusals": 8
+    }
+  },
+  "grass_comparison": "Days 1 to 3. Within each build whole checkpoint identical after day-one restart and continuous simulation. Across builds the sidecar bindings differ by executable SHA and generated-source location, as do the associated CRCs. Identical physical payloads and budget, crop and conductive-budget outputs. No rebinding.",
+  "macro": {
+    "O0": {
+      "status": "ACTUAL_ORIGINAL_MACRO_OWN_RESTART_AND_ATOMIC_REFUSALS_PASS",
+      "endpoint": 1.0169999999998254,
+      "checkpoint_sha256": "ef74b8d780c8f4556e8b36ec38d251768b972a907cf9d8d1c1a7b615d1ebc8bc",
+      "executable_sha256": "356bb2b0d0a675ad0ca56a9ebc1e9fd3deadd062c4551d4c3b351078edcb75f9",
+      "maximum_water_residual_cm": 2.2854764955559936e-14,
+      "refusals": [
+        "crc",
+        "truncated",
+        "binding"
+      ]
+    },
+    "O2": {
+      "status": "ACTUAL_ORIGINAL_MACRO_OWN_RESTART_AND_ATOMIC_REFUSALS_PASS",
+      "endpoint": 1.0169999999998254,
+      "checkpoint_sha256": "2451f2f01cd100aa92ef178a7f40536074ae8f2118a44cdba18ee447b7e449a2",
+      "executable_sha256": "f9281543957bf9ca5bad5a1b3356917943780fe1971ffa5b532505e9deaf3b31",
+      "maximum_water_residual_cm": 2.2854764955559936e-14,
+      "refusals": [
+        "crc",
+        "truncated",
+        "binding"
+      ]
+    }
+  },
+  "macro_cross_build_payload_exact": true,
+  "archive": "MOD28_THERMAL_OWNER.tar.xz",
+  "archive_sha256": "6d6fb92fd1da4ccde7aa5a366755514107556ef748f12fe96038702c446c1be0",
+  "files": 108
+}
