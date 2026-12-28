@@ -558,7 +558,42 @@ TRANSFER33 = {
 }
 
 
+HUPSEL33 = {
+    'tests/dataqual15/build_joint_pore_volume_candidate.py': '100644 blob 1c6968d77edac49aecd74c2fbbdfa8e15fcd8035',
+    'integration/architecture-modularity01/verify_energy_owners.sh': '100644 blob 5c5b303141cd9de85e74e0aab552a5da05aea442',
+    '.github/workflows/fci72-eb-i23-moving-preservation.yml': '100644 blob 755bdbe04cd788fb606aeb046bc5487adcedbcb4',
+    '.github/workflows/fci74-eb-i24-moving-preservation.yml': '100644 blob b8924a0fc9f832638d29add7f909e53f7cab408e',
+    '.github/workflows/fci79-eb-i25-moving-preservation.yml': '100644 blob eac0214868e498099c0d6bf887aa50f315d5fdb9',
+    '.github/workflows/dataqual15-nonlinear-thermal.yml': '100644 blob 899505f95852da5ad0e225d11155295f7be868fc',
+    '.github/workflows/hupsel-root-accuracy-production.yml': '100644 blob f85e74055c3b224a1c23da7580734a5ffd67b99d',
+    'tests/dataqual15_hupsel/production_diagnostic_native.py': '100644 blob 9b1defd909cb3430de5b4f41859e635714510b8e',
+}
+
+RAIN31_INPUT = 'reference/swap-4.3.1/projects/3.macroporeflow/andelst_rain.998'
+RAIN31 = {
+    'integration/architecture-modularity01/andelst_rain_matrix.f90': '100644 blob 4aaf0f08935999f024780328a22d6cee9bcc0831',
+    'integration/architecture-modularity01/run_andelst_matrix.py': '100644 blob e4ff1c31a0cba3123a48a588409f44a83f436af4',
+    'integration/architecture-modularity01/test_scope.py': '100644 blob 6a4aeff3fdd74fd24962a21a0cbe1deac9abf2b9',
+    '.github/workflows/architecture-modularity01.yml': '100644 blob 073f2137f5b0ca16629aa3e0b668503d12300d22',
+}
+
+
 def validate(now, read):
+    ref = '0def5658384568c726461437953e056cdc7bc1c9'
+    parent = tree(ref)
+    expected = {**parent, **RAIN31, **HUPSEL33}
+    assert set(now) == set(expected), 'Unexpected joint inventory'
+    for path in expected:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == expected[path], ('Unexpected joint delta', path)
+    for path in (*RAIN31, *HUPSEL33, RAIN31_INPUT, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Joint reader mismatch', path)
+    prior = validate_transfer33(parent, lambda p:
+        read(p) if now[p] == parent[p] else git('show', ref + ':' + p))
+    return {**prior, 'hupsel33_inputs': HUPSEL33, 'rain31_inputs': RAIN31, 'rain31_annual_record': now[RAIN31_INPUT]}
+
+
+def validate_transfer33(now, read):
     ref = '1e40ebcc9a82ce2364351cd2830078125df77afd'
     parent = tree(ref)
     assert set(now) == set(parent), 'Changed transfer inventory'

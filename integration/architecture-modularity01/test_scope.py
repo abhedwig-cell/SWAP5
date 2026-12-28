@@ -47,6 +47,22 @@ class Scope(unittest.TestCase):
             with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
                 s.validate(self.now, lambda p: changed if p == path else self.read(p))
 
+    def test_andelst_matrix_requires_reviewed_bytes(self):
+        for path in (*s.RAIN31, s.RAIN31_INPUT):
+            changed = self.read(path) + b'!'
+            with self.subTest(path=path, view='tree'), self.assertRaises(AssertionError):
+                s.validate({**self.now, path: s.entry(changed)}, self.read)
+            with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
+                s.validate(self.now, lambda p: changed if p == path else self.read(p))
+
+    def test_hupsel_and_energy_requires_reviewed_bytes(self):
+        for path in s.HUPSEL33:
+            changed = self.read(path) + b'!'
+            with self.subTest(path=path, view='tree'), self.assertRaises(AssertionError):
+                s.validate({**self.now, path: s.entry(changed)}, self.read)
+            with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
+                s.validate(self.now, lambda p: changed if p == path else self.read(p))
+
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 

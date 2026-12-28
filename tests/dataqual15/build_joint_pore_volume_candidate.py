@@ -91,9 +91,15 @@ def render(folder):
     i = s.index("   ! V4's current drainage", s.index('subroutine vector_F(iTask)'))
     j = s.index('   ! The constitutive provider', i)
     s = s[:i] + s[j:]
+    # Move the entire checked block. The single-volume path has no face 2.
     top = '''!  top layer
+   if (single_typed_flux_volume67) then
+      fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &
+           fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1)
+   else
    fsi_ws%residual(1) = fsi_ws%provider_water_content_increment(1) * matrix_fraction(1) * grid_dz(1) / dt + &
         fsi_ws%sink(1) - fsi_ws%source(1) + root_sink_term(1) + state%kmean(2) * fsi_ws%head_gradient(2)
+   end if
 '''
     s = once(s, top, '')
     marker = '!  first layer, continued'

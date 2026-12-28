@@ -25,6 +25,7 @@ on:
       - 'integration/f-ci/F-CI79_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci72-eb-i23-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   pull_request:
     paths:
       - 'src/runtime/mod_eb_i23_sensible_boundary_runtime.f90'
@@ -36,6 +37,7 @@ on:
       - 'qualification/F-VQ93_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci72-eb-i23-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   workflow_dispatch:
 
 permissions:
@@ -61,7 +63,7 @@ jobs:
           if test -f integration/dataqual15/STOCK_RUNTIME_PRODUCTION_20261103.json; then
             # Source-bound successor, current real runtime oracles and exact
             # unchanged physical owners; historical guards below remain intact.
-            python3 -B tests/dataqual15/verify_stock_runtime_production.py
+            bash integration/architecture-modularity01/verify_energy_owners.sh eb
             exit 0
           fi
           I23_ADMISSION=77acdd880bb0613f5a3ab857c4ecdc69aab27149
