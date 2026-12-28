@@ -1,0 +1,163 @@
+{
+  "provenance_note": "trace2 used the trace binary preserved as trace.exe. During execution a subsequent link replaced the pathname. The post-run path hash printed by run.py refers to branch2. The launch binding recorded in the unchanged CRC-checked origin and the pre-launch link hash both match trace.exe. Each of the six launch bindings was checked independently.",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "combined_tree": "db05bfccc3da48e5deaa6ba0d7aff84d318c4580",
+  "reused_local_build": "343fb2a41f8d95882421947173238ef6aa57c59c",
+  "status": "OPEN_TIMEOUT",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "experiment": "Free original Andelst contact, disabled research control, five-day target from stored origin. All six timed out after 90 seconds with no published rejection snapshot. Same 34 complete segments ending near 2.816. No five-trial, rollback or full trajectory admission.",
+  "probes": {
+    "can0": {
+      "origin_binding": "dfca9eb47433078e42a145ea513dcd648c162952a7e7b7b39c581f2975073a0c",
+      "end_path_sha": "aba3e2a7db253682c533f43229274f60b2894e904ed500257d4eb3603f5cfa71",
+      "build_base": "8a453b14502a3396fb547859575c59403d31118f",
+      "opt": "O0",
+      "exe": "aba3e2a7db253682c533f43229274f60b2894e904ed500257d4eb3603f5cfa71",
+      "elapsed_s": 90.02698136099934,
+      "rejections": 1243,
+      "rejection_sha256": "340338abc4e549df8b0a0d44121695605c0cccb6c5cdaa7eb2d0aac7ba435721"
+    },
+    "can2": {
+      "origin_binding": "1a46570cea7fd6c67f90ecee6e007a38ba8de640e8767d2b920f695854ab45c2",
+      "end_path_sha": "9677c475dc30804e3766ef0b6430ec2ac8bfdac619caba47fdc708f8b6245049",
+      "build_base": "8a453b14502a3396fb547859575c59403d31118f",
+      "opt": "O2",
+      "exe": "9677c475dc30804e3766ef0b6430ec2ac8bfdac619caba47fdc708f8b6245049",
+      "elapsed_s": 90.02295434199914,
+      "rejections": 2734,
+      "rejection_sha256": "e0d41f033a8f8af554d50027898fecda6ad974da6302e10d02eabc3a39e0b804"
+    },
+    "diag0": {
+      "origin_binding": "052671470bc2578dd6c87f99644ab5a14bbedb6a29ad64e2ddbb2445801a375d",
+      "end_path_sha": "95d2282132683aad2a597398c714c9d4644b6fab6ee072dfbb42469dfae284ed",
+      "build_base": "343fb2a41f8d95882421947173238ef6aa57c59c",
+      "opt": "O0",
+      "exe": "95d2282132683aad2a597398c714c9d4644b6fab6ee072dfbb42469dfae284ed",
+      "elapsed_s": 90.03397089400096,
+      "rejections": 1210,
+      "rejection_sha256": "dfe3f428c612a5f4be2c9edfbc198010159ce12424b0d40f010eeb3e52492b80"
+    },
+    "diag2": {
+      "origin_binding": "8e2d60e60f258e25541a482a96a71e3c0c41e928ee645c7d68c3998795d34f36",
+      "end_path_sha": "4ef5fe338dceed37d80a539807cdde04d7cde7713860d079f7c21a749e1085f1",
+      "build_base": "343fb2a41f8d95882421947173238ef6aa57c59c",
+      "opt": "O2",
+      "exe": "4ef5fe338dceed37d80a539807cdde04d7cde7713860d079f7c21a749e1085f1",
+      "elapsed_s": 90.081889907,
+      "rejections": 2681,
+      "rejection_sha256": "650143041fb266a9fd0b72c3dbb57d959b6253b9496f6cba498e546a86782bfa"
+    },
+    "trace2": {
+      "origin_binding": "ea0328f4493cd5d44633229d249c761eb6fe5901f7dab86bbc4552a714080cb5",
+      "end_path_sha": "6a3bfe518dca132028c3ba80cccaef4350e665a92a30eb0fa6ebf9431e637f42",
+      "build_base": "343fb2a41f8d95882421947173238ef6aa57c59c",
+      "opt": "O2",
+      "exe": "24198e7b6ac8ba8ce4fb464f4f24cba580097552f1e1dfc97c9ee77d679f1806",
+      "elapsed_s": 90.04422522299865,
+      "rejections": 2820,
+      "rejection_sha256": "c5d1f69a85e7e882978679cebbcdab1d001885c91d91d69834d0abd8205996c7",
+      "matched_original_macro_lines_excluding_cpu": 21863
+    },
+    "branch2": {
+      "origin_binding": "0c8b2434b59b488781248c83729afc32ce6d979fb7a942e984f74b118a4b6044",
+      "end_path_sha": "6a3bfe518dca132028c3ba80cccaef4350e665a92a30eb0fa6ebf9431e637f42",
+      "build_base": "343fb2a41f8d95882421947173238ef6aa57c59c",
+      "opt": "O2",
+      "exe": "6a3bfe518dca132028c3ba80cccaef4350e665a92a30eb0fa6ebf9431e637f42",
+      "elapsed_s": 90.02103080499364,
+      "rejections": 3258,
+      "rejection_sha256": "1743aabd197db87cb9e1b49c640cf0705b38c280a8e8aec1dee6d82b7afbd5bf",
+      "matched_original_macro_lines_excluding_cpu": 21863
+    }
+  },
+  "shared_hashes_origin_payload_only": {
+    "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+    "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+    "actual-thermal.csv": "94da57860c9b4a5232128c14814f538c3ff4cd44d44f77f25f0bfe6f6d84f79a",
+    "input.nml": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+    "input.swp": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+    "input.bbc": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+    "input.dra": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+    "macro.nml": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+    "origin.bin": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1"
+  },
+  "identical_rejection_prefix": 1210,
+  "first_rejection": [
+    "MACRO_REJECT",
+    "2.8169999999995845",
+    "2.8174999999995842",
+    "3",
+    "2",
+    "0",
+    "0.0000000000000000",
+    "1.7976931348623157E+308",
+    "1.7976931348623157E+308",
+    "30"
+  ],
+  "source_check": "Verified all 213 source blobs from mixed-O2 on the combined tree. Rebuilt 205 Fortran providers and linked to the prior utility archive. Executable exactly matches the uninstrumented binary.",
+  "window": {
+    "transaction_range": [
+      101,
+      1100
+    ],
+    "interval": [
+      2.817460543869757,
+      2.817460545076057
+    ],
+    "simulated_seconds": 0.00010422431557799428,
+    "attempts": 2000,
+    "solver_retries": 1000,
+    "temporal_retries": 0,
+    "mass_retries": 0
+  },
+  "balance": {
+    "last_iteration_nonconverged": 2820,
+    "largest_residual_node": 25,
+    "dt_below_1e_10_days": 2784,
+    "both_rate_limits_exceeded": 2784,
+    "head_change_within_1e_8": 2724,
+    "existing_depth_floor_cm": 2.8e-16
+  },
+  "observation": {
+    "sample": [
+      "SAMPLE",
+      "6.1035156484479103E-008",
+      "30",
+      "-0.43206768829205794",
+      "0.43215996755134406",
+      "1.2106659988755339"
+    ],
+    "perturbations_cm": [
+      1e-06,
+      1e-08,
+      1e-10,
+      1e-12
+    ],
+    "heads_25_cm": [
+      -0.43215996755234404,
+      -0.4321599675503441
+    ],
+    "top": [
+      26,
+      25
+    ],
+    "bottom": 28,
+    "ordinary_exchange_node25_cm_day": [
+      0.024084752689495493,
+      0.0
+    ],
+    "fixed_top25": [
+      0.0,
+      0.0
+    ],
+    "fixed_top26": [
+      0.024084752689495493,
+      0.024084752689495493
+    ]
+  },
+  "interpretation": "At the first eligible 30th iteration the active perched zone ends at 28. Perturbing h25 about -h26 changes the computed top. Holding all other inputs fixed within each side and changing only sorptivity exclusion reproduces the jump in node 25 exchange. This is a local mechanism. No demonstration of a unique continuous solution, full causal sufficiency, or validated new process law.",
+  "prior_probe": "The existing separate enabled research probe imposes h26=-h27 and requires bottom 27. The default control times out before that probe can run. Keep the original probe independent.",
+  "archive_scope": "Selected raw records, diagnostic scripts and checks. Paths A, B, W, U61, J and M refer to the preserved local builds and working copies. Full raw histories are represented by hashes. Not a standalone source distribution.",
+  "archive": "MOD28_CONTACT25.tar.xz",
+  "archive_sha256": "0cbf90a6fceb0cfaed8b682548cc4585fb22000ac06980cea35caeb7341142e7"
+}
