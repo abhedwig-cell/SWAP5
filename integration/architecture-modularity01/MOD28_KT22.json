@@ -1,0 +1,154 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "base": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+  "actor": "755fbefe177e9b056f4dd41f198b319740a81def",
+  "source_tree": "6604ee8f72fa545d85687cc6d026ea44a7c60e68",
+  "head": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+  "tree": "4711cbb79778733532c44b2520cd05426211613a",
+  "test_merge": "cc50d61567f01dfefff8307422de83784a0089fb",
+  "pr": 2153,
+  "role": "Local GNU Fortran 14.2. No hosted or canonical claim. No new field qualification. No tolerance, solver, interface, test runner or restart format change.",
+  "cancelled_job": {
+    "id": 161744075926,
+    "run": 52299943434,
+    "sha": "d9f68d7500bc5e1e213690f1c687f65458e35332",
+    "checkout_seconds": 299,
+    "checked_out": 7705,
+    "total": 24078,
+    "conclusion": "cancelled before lineage. Consistent with job timeout. No direct timeout annotation."
+  },
+  "sparse": {
+    "prior_files": 24080,
+    "actual": {
+      "canonical-boundary": 657,
+      "current-canonical-tree": 1,
+      "eb-i25-preservation": 660,
+      "fmr-production-runtime": 659,
+      "fmr-production-compile": 659
+    },
+    "method": "Local git worktrees on identical source tree, full history, no remote fetch emulation. Current post-admission lineage checked. Same job limits, scripts and input predicates."
+  },
+  "first_attempt": "The checked out inputs were sufficient. Compilation passed O0 and O2. Four SAVE declarations in three diagnostic paths failed the unmodified post-compile check. Present on canonical too.",
+  "tests": [
+    {
+      "name": "canonical-boundary",
+      "seconds": 3.541575738003303,
+      "rc": 0
+    },
+    {
+      "name": "eb-i25-preservation",
+      "seconds": 128.4620701449967,
+      "rc": 0
+    },
+    {
+      "name": "fmr-production-compile",
+      "seconds": 107.7009164810006,
+      "rc": 0
+    },
+    {
+      "name": "fmr-production-runtime",
+      "seconds": 110.12377827599994,
+      "rc": 0
+    }
+  ],
+  "diagnostics": "Log sample keys now use candidate trace count, including zero and revisits after rollback. Two models and nine positions. Visibility-only harness of private routines, four combinations of flags. Old O0 recorded 1 through 9. New O0/O2 repeated positions. Diagnostic only, artificial inputs and a fail-closed Black error sentinel. The real Black and endpoint cases alone emitted no diagnostic rows. Reference stdout and stderr were recorded together, including a Fortran array temporary warning.",
+  "int12c": {
+    "archive": "integration/architecture-modularity01/MOD28_INT12C_TRACE.tar.xz",
+    "sha256": "ba776b87f5510390ed0fe9e1da3717cb975b1b5fac156be316d971a7f153033b",
+    "application_runs": 16,
+    "unchanged_output_and_oracle": true,
+    "additional_int12_runs": 10
+  },
+  "native": {
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "fresh_objects_each": 189,
+    "drivers_each": 9,
+    "linked_each": 11,
+    "cold_events_each": 7,
+    "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+    "reference": "Same outputs as #2149 for six linked probes and native runs, plus the five original INT12-C drivers per optimization."
+  },
+  "crop": {
+    "old_job": 161744075923,
+    "failure": "CROP_FKT_CERT_KERNEL_BLOB_MISMATCH",
+    "historical_certificate": "9bbb39aee4395ad4b51e7dab34da8c4723cd14f8",
+    "current": "Original scientific successor including B19, both optimizations. Source binding on final candidate."
+  },
+  "hupsel": {
+    "providers": 232,
+    "recompiled": 19,
+    "unchanged_objects_reused": 213,
+    "concrete_macro_executor": false,
+    "compatibility_windows": 11,
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "exact_budget_crop_and_endpoint": true,
+    "baseline": "32 saved states from prior 1096-day execution. Ten wet, annual and final windows plus day 583 to 584. The previous binary created the seeds. New builds read them. Not a new whole run. The oxygen discrepancy remains open."
+  },
+  "additional": "Current F-SI39 matches the original 13b14016 output digest. The joint pore volume and upper support tests passed O0 and O2. Old hosted failures were on d9f68d7500. A separate nonlinear native run on that revision exceeded its 90-second limit. No qualified Andelst run claimed.",
+  "actual_contact": {
+    "actor": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+    "optimization": "O2",
+    "provider_count": 205,
+    "tracked_inputs": 213,
+    "earlier_hosted_jobs": [
+      161744077174,
+      161744076636
+    ],
+    "qualification": false,
+    "changed": {
+      "8a453b14502a3396fb547859575c59403d31118f": [
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "app/solute_project/main_water.f90"
+      ],
+      "d9f68d7500bc5e1e213690f1c687f65458e35332": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "475e3e0c7f4557e564f26254b8cbd21ec05e8f02": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "8845b4afe3e1a20964f1cf4233a724dad5666c0e": []
+    },
+    "events": [
+      {
+        "label": "link",
+        "rc": 0
+      }
+    ],
+    "rc": 1,
+    "status": "Timed out after 90 s on contact-0",
+    "scope": "Research overlay only. Current-source replay. No scientific admission or causal conclusion from elapsed time.",
+    "before_timeout": {
+      "logged_segments": 34,
+      "cost_records": 34,
+      "last_segment": {
+        "day": "3",
+        "segment": "34",
+        "t0": " 2.81399999999958528E+000",
+        "t1": " 2.81599999999958506E+000",
+        "attempts": "17",
+        "solver_rejections": "0",
+        "temporal_rejections": "9",
+        "mass_rejections": "0",
+        "residual_cm": " 1.34805361318157679E-014"
+      },
+      "next_segment_written": false,
+      "complete_days": false,
+      "attempts": 536,
+      "solver_rejections": 0,
+      "mass_rejections": 0,
+      "temporal_rejections": 277,
+      "max_abs_residual_cm": 5.471664787926045e-14
+    }
+  },
+  "archive_sha256": "6fe8c3a6c7d76512c0e075e0933b891603e27ed8d512b870bd4119b9f1483bea"
+}
