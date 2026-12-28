@@ -14,6 +14,7 @@ on:
       - 'integration/dataqual15/NONLINEAR_NATIVE_EVIDENCE*'
       - '.github/workflows/dataqual15-nonlinear-thermal.yml'
       - 'integration/architecture-modularity01/verify_energy_owners.sh'
+      - 'integration/architecture-modularity01/replay_thermal_prefix.py'
 permissions:
   contents: read
 env:
@@ -60,9 +61,16 @@ jobs:
             !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Cold source-bound native build, nonlinear contact and original-input thermal prefix
+        id: contact
         run: python -B tests/dataqual15/qualify_nonlinear_native_contact.py --optimization ${{ matrix.optimization }} --output native-contact-ci
       - name: Independently reconstruct actual native heat capacity and interval budgets
         run: python -B tests/dataqual15/analyze_native_thermal_receipts.py native-contact-ci/actual-prefix/actual-thermal.csv --output native-contact-ci/THERMAL_ANALYSIS.json
+      # Recovery provides a separate measurement. The contact step stays red.
+      - name: Recover day-one heat data after a failed contact run
+        if: failure() && !cancelled() && steps.contact.outcome == 'failure'
+        run: |
+          python -B integration/architecture-modularity01/replay_thermal_prefix.py --optimization ${{ matrix.optimization }} --output native-contact-ci
+          python -B tests/dataqual15/analyze_native_thermal_receipts.py native-contact-ci/independent-prefix/actual-thermal.csv --output native-contact-ci/independent-prefix/THERMAL_ANALYSIS.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

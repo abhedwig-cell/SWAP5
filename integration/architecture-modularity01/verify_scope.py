@@ -527,6 +527,7 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'integration/architecture-modularity01/replay_thermal_prefix.py': '100644 blob 35e75e553289691468952344b98f1a464a83f232',
     '.github/workflows/f-pe-approx02.yml': '100644 blob fdfe8ba50324fef29b430e339da23b939abd8d84',
     '.github/workflows/f-pe-elastic65.yml': '100644 blob 99aaaa1d14caf27a0ec5d712915258e4f4602090',
     'tests/fpe/run_fpe_elastic65_p2e05_differential.sh': '100644 blob a0084eb8a21590975bf50c811238b4d92091159e',
@@ -566,7 +567,7 @@ LITERAL28 = {
     '.github/workflows/fci72-eb-i23-moving-preservation.yml': '100644 blob 755bdbe04cd788fb606aeb046bc5487adcedbcb4',
     '.github/workflows/fci74-eb-i24-moving-preservation.yml': '100644 blob b8924a0fc9f832638d29add7f909e53f7cab408e',
     '.github/workflows/fci79-eb-i25-moving-preservation.yml': '100644 blob eac0214868e498099c0d6bf887aa50f315d5fdb9',
-    '.github/workflows/dataqual15-nonlinear-thermal.yml': '100644 blob 899505f95852da5ad0e225d11155295f7be868fc',
+    '.github/workflows/dataqual15-nonlinear-thermal.yml': '100644 blob 1d4b20643001d7ca309aa59e875a9b3495e2050f',
     '.github/workflows/hupsel-root-accuracy-production.yml': '100644 blob f85e74055c3b224a1c23da7580734a5ffd67b99d',
     'tests/dataqual15_hupsel/production_diagnostic_native.py': '100644 blob 9b1defd909cb3430de5b4f41859e635714510b8e',
     '.github/workflows/grass-thermal-production.yml': '100644 blob 70cf32b002cd5531fb96686ace3bf47f04dd324a',
