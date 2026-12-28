@@ -1,0 +1,112 @@
+name: MOD28 executor-only independent architecture
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-executor-only.yml']
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      FC: gfortran-13
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+      - name: Independent policy and profile with exact numerical body preservation
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          git fetch --filter=blob:none origin a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5
+          python -B - <<'PY'
+          import subprocess
+          from pathlib import Path
+          path='src/runtime/mod_macropore_single_column_runtime.f90'
+          prior=subprocess.check_output(['git','show','a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5:'+path])
+          now=Path(path).read_bytes()
+          anchor=b'  subroutine runtime_execute(self,'
+          assert prior[prior.index(anchor):]==now[now.index(anchor):]
+          for path in ('src/runtime/mod_fmr_serialized_reference_backend.f90','src/runtime/mod_fmr_serialized_multiswap_runtime.f90'):
+              assert 'use mod_macropore_single_column_runtime' not in Path(path).read_text().lower()
+          print('ORIGINAL_MACRO_NUMERICAL_BODY_EXACT_SHARED_BACKEND_EXECUTOR_FREE')
+          PY
+          python -B tests/modularity/test_macropore_feedback_selection.py
+          python -B tests/modularity/run_modular_tests.py --case macropore_policy --case macropore_core_profile --output "$RUNNER_TEMP/mod28-contracts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-independent-contracts
+          path: ${{ runner.temp }}/mod28-contracts
+  project-builds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      OPT: ${{ matrix.opt }}
+      FC: gfortran-13
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - name: Actual ordinary and native-water compile/link on exact structural actor
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          root="$RUNNER_TEMP/mod28"
+          mkdir "$root"
+          python -B tools/solute/build_project.py --optimization "$OPT" --output "$root/ordinary" 2>&1 | tee "$root/ordinary.log"
+          python -B tools/solute/build_project.py --native-water --physical-build "$root/ordinary/shared" --optimization "$OPT" --output "$root/native" 2>&1 | tee "$root/native.log"
+          python -B - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'mod28'
+          result={}
+          concrete='src/runtime/mod_macropore_single_column_runtime.f90'
+          contract='src/runtime/mod_macropore_execution_contract.f90'
+          for mode in ('ordinary','native'):
+              c=json.loads((root/mode/'column/build-complete.json').read_text())
+              assert c['status']=='BUILT' and c['candidate']==os.environ['PIN']
+              assert c['flags'][0]=='-'+os.environ['OPT']
+              assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in c['input_sha256'].items())
+              assert contract in c['input_sha256']
+              assert (concrete in c['input_sha256']) == (mode=='native'),(mode,concrete)
+              result[mode]={'provider_count':c['provider_count'],'concrete_executor_linked':concrete in c['input_sha256'],'compiler':c['compiler'],'executable_sha256':c['executable_sha256']}
+          (root/'RESULT.json').write_text(json.dumps({'status':'ACTUAL_MACRO_OFF_EXECUTOR_FREE_NATIVE_EXPLICIT_EXECUTOR_LINK_PASS','actor':os.environ['PIN'],'optimization':os.environ['OPT'],'results':result,'physics_qualification':False},indent=2)+'\n')
+          print('ACTUAL_MACRO_OFF_EXECUTOR_FREE_NATIVE_EXPLICIT_EXECUTOR_LINK_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-project-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/mod28/RESULT.json
+            ${{ runner.temp }}/mod28/*.log
+            ${{ runner.temp }}/mod28/*/bundle.json
+            ${{ runner.temp }}/mod28/*/events.json
+            ${{ runner.temp }}/mod28/*/column/build-complete.json
+            ${{ runner.temp }}/mod28/*/*.stderr
+          retention-days: 30
