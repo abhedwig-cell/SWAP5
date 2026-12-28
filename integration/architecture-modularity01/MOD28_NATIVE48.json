@@ -1,0 +1,430 @@
+{
+  "CAN": "8a453b14502a3396fb547859575c59403d31118f",
+  "MR48": "e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc",
+  "CHILD48": "a707fbd5df88c50444497dc142818ecd90d64e68",
+  "BASE48": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "local": "b540f820e6e7321dfe47d540537d1a250ba2ddd1",
+  "tree": "1631218aeda65f186c78692922512588b3440dc8",
+  "hosted_pass": false,
+  "method": "Local GNU Fortran 14.2. Native and pool or crop steps from the two workflows executed on the identical tree. Historical inputs were already available locally. No claim about runner checkout or full field equivalence.",
+  "opts": {
+    "O0": {
+      "cold_compilations": 189,
+      "inputs": 196,
+      "drivers": 9,
+      "additional": 6,
+      "cold_events": 7,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "endpoint_bytes": 404,
+      "origin_unchanged": true,
+      "outputs_sha256": "2c6d33b5cb9e77f287bd0eb3233fab55c404dd36de55490fcc0a4978894d3377",
+      "comparisons": [
+        {
+          "local": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+          "opt": "O0",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
+          "opt": "O0",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "9367552d4a872e2add5292a66205dc11e39d9352",
+          "opt": "O0",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "b540f820e6e7321dfe47d540537d1a250ba2ddd1",
+          "opt": "O0",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        }
+      ],
+      "pool_outputs": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      },
+      "pool_commands": 196,
+      "schema_bytes_equal": 8,
+      "crop_digest": "9bd05c98fe45a2ee4acb5429daf2d61a905cf426501591d9423ef20204715999",
+      "crop_scope": "Shared native crop codec only; no season admission, B2 remains external"
+    },
+    "O2": {
+      "cold_compilations": 189,
+      "inputs": 196,
+      "drivers": 9,
+      "additional": 6,
+      "cold_events": 7,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "endpoint_bytes": 404,
+      "origin_unchanged": true,
+      "outputs_sha256": "2c6d33b5cb9e77f287bd0eb3233fab55c404dd36de55490fcc0a4978894d3377",
+      "comparisons": [
+        {
+          "local": "232b5156efae10e7cba423f59ab5b9caf9ee5324",
+          "opt": "O2",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
+          "opt": "O2",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "9367552d4a872e2add5292a66205dc11e39d9352",
+          "opt": "O2",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        },
+        {
+          "local": "b540f820e6e7321dfe47d540537d1a250ba2ddd1",
+          "opt": "O0",
+          "same_output_sets": [
+            9,
+            6,
+            7
+          ],
+          "same_endpoint": true
+        }
+      ],
+      "pool_outputs": {
+        "v1_regression": {
+          "sha256": "eebe0f6fa0c89a52d195aa142d7921ddd00686c370ab39598a1889867cdec83c",
+          "bytes": 789
+        },
+        "root_attack": {
+          "sha256": "9c15afefb4786f0b02db3ffe6d0e130982faca306c1dad0c1e1a692a4dcd33d7",
+          "bytes": 727
+        }
+      },
+      "pool_commands": 196,
+      "schema_bytes_equal": 8,
+      "crop_digest": "9bd05c98fe45a2ee4acb5429daf2d61a905cf426501591d9423ef20204715999",
+      "crop_scope": "Shared native crop codec only; no season admission, B2 remains external"
+    }
+  },
+  "controls": {
+    "source_only": 27,
+    "full_layout": 42,
+    "historical": 7,
+    "first_attempt": "Two subcases failed in a local replay with the wrong sparse layout. Both needed the same helper tests/support/augment_bartholomeus_backend_sources.py. Replaying with each actual workflow layout required no changes.",
+    "automatic_admission": false
+  },
+  "scheduling": {
+    "sha": "a707fbd5df88c50444497dc142818ecd90d64e68",
+    "method": "Original MULTI04-P2 shell script using a clean build for each scheduling strategy. Two orderings, 1, 2 and 4 hybrid workers and a four-worker static reference, five trial repetitions. Local only. Gate diagnostics calculated for both orders including any rows after the first original timing failure. Earlier order 0 timing miss retained.",
+    "exit": 0,
+    "observations": [
+      {
+        "WORKERS": "1",
+        "ORDER": "0",
+        "SECONDS": "0.128694539002",
+        "SCHEDULE": "0",
+        "STATIC_RATIO": "1.000000000",
+        "SELECTED_RATIO": "1.000000000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "2",
+        "ORDER": "0",
+        "SECONDS": "0.078732963000",
+        "SCHEDULE": "1",
+        "STATIC_RATIO": "1.000000000",
+        "SELECTED_RATIO": "1.000000000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "4",
+        "ORDER": "0",
+        "SECONDS": "0.037592313001",
+        "SCHEDULE": "1",
+        "STATIC_RATIO": "1.004800000",
+        "SELECTED_RATIO": "1.004800000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "4",
+        "ORDER": "0",
+        "SECONDS": "0.038516641001",
+        "SCHEDULE": "1",
+        "STATIC_RATIO": "1.004800000",
+        "SELECTED_RATIO": "1.004800000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "1",
+        "ORDER": "1",
+        "SECONDS": "0.116060404001",
+        "SCHEDULE": "0",
+        "STATIC_RATIO": "1.000000000",
+        "SELECTED_RATIO": "1.000000000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "2",
+        "ORDER": "1",
+        "SECONDS": "0.075241201001",
+        "SCHEDULE": "2",
+        "STATIC_RATIO": "1.600000000",
+        "SELECTED_RATIO": "1.000000000",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "4",
+        "ORDER": "1",
+        "SECONDS": "0.039419586999",
+        "SCHEDULE": "2",
+        "STATIC_RATIO": "3.011764706",
+        "SELECTED_RATIO": "1.000094118",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      },
+      {
+        "WORKERS": "4",
+        "ORDER": "1",
+        "SECONDS": "0.097704967000",
+        "SCHEDULE": "1",
+        "STATIC_RATIO": "3.011764706",
+        "SELECTED_RATIO": "3.011764706",
+        "QSUM": "2.72688376286602167e-05",
+        "TSUM": "-1.44816993927629999e-02"
+      }
+    ],
+    "orders": [
+      {
+        "order": 0,
+        "gates": {
+          "same_sums": true,
+          "selected": true,
+          "selected_ratio": true,
+          "speedup2": true,
+          "speedup4": true,
+          "hybrid_vs_static": true
+        },
+        "speedup2": 1.6345699958224613,
+        "speedup4": 3.423426991538844,
+        "hybrid_over_static": 0.9760018533294218,
+        "hybrid4_seconds": 0.037592313001,
+        "static4_seconds": 0.038516641001,
+        "verdict": "PASS"
+      },
+      {
+        "order": 1,
+        "gates": {
+          "same_sums": true,
+          "selected": true,
+          "selected_ratio": true,
+          "speedup2": true,
+          "speedup4": true,
+          "hybrid_vs_static": true
+        },
+        "speedup2": 1.5425113163658497,
+        "speedup4": 2.94423186128115,
+        "hybrid_over_static": 0.4034553023184584,
+        "hybrid4_seconds": 0.039419586999,
+        "static4_seconds": 0.097704967,
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "parallel_local_only": {
+    "local_only": true,
+    "reference": "a707fbd5df88c50444497dc142818ecd90d64e68",
+    "parallel_heads": [
+      "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      "0def5658384568c726461437953e056cdc7bc1c9"
+    ],
+    "direct_tree": "30ae3a1074576d5ac5d9619cf05f211959c88930",
+    "refusal": "Changed transfer inventory",
+    "new_entry": "integration/architecture-modularity01/verify_energy_owners.sh",
+    "conditional_tree": "314006b7bdf69da5687ff746159c68e6d3da4ace",
+    "source_checks": 44,
+    "negative_controls": 10,
+    "optimization": [
+      "O0",
+      "O2"
+    ],
+    "four_cell_only": true,
+    "dry_transfer_cm": 0,
+    "wet": {
+      "COVERED_CM": "0.80212600432703039E-4",
+      "NODE2_RATE": "-0.80212600432703035E-1",
+      "MACRO_GAIN": "0.80212600432699732E-4",
+      "INTERNAL_RES": "0.0000000000000000",
+      "MACRO_RES": "0.0000000000000000"
+    },
+    "absolute_gap_cm": "3.307E-18",
+    "unchanged_tolerance_cm": "1e-12",
+    "technical_scope": "Only parent references in verify_scope.py rebound in a local trial. Model and tested production data unchanged versus #2150. Use actual reviewed parents and rerun before integration. No inference to Andelst or full science."
+  },
+  "checkout_scope": {
+    "input": "integration/f-ci/nomacro-complete01",
+    "tree": "c9f84ba12bfb443cb5a02b8e51f587477719561c",
+    "definition": "Tracked .zip and .zip.partNN or .zip.partNNN files. Sizes from the GitHub recursive tree. Sizes count logical paths, not compressed transport or physical disk use. Checked sparse rules with git sparse-checkout check-rules and each PR workflow definition. Excluded explicitly dispatch-only jobs. Counts refer to recipes before matrix expansion. No hosted timing claim.",
+    "all_files": 2343,
+    "bytes": 74949363094,
+    "group_counts_bytes": [
+      [
+        1,
+        3466879
+      ],
+      [
+        73,
+        4043623338
+      ],
+      [
+        606,
+        17168710659
+      ]
+    ],
+    "prior_mc_sol01_jobs": [
+      [
+        52278699504,
+        [
+          [
+            "Set up job",
+            "success",
+            "2026-12-28T16:17:18Z",
+            "2026-12-28T16:17:19Z"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            "2026-12-28T16:17:19Z",
+            "2026-12-28T16:23:59Z"
+          ],
+          [
+            "Build both optimizations and run actual file/restart qualification",
+            "success",
+            "2026-12-28T16:23:59Z",
+            "2026-12-28T16:25:23Z"
+          ],
+          [
+            "Preserve existing surface age and accepted source authority",
+            "success",
+            "2026-12-28T16:25:23Z",
+            "2026-12-28T16:25:36Z"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            "2026-12-28T16:25:36Z",
+            "2026-12-28T16:25:38Z"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            "2026-12-28T16:25:38Z",
+            "2026-12-28T16:25:38Z"
+          ],
+          [
+            "Complete job",
+            "success",
+            "2026-12-28T16:25:38Z",
+            "2026-12-28T16:25:38Z"
+          ]
+        ]
+      ],
+      [
+        52278625681,
+        [
+          [
+            "Set up job",
+            "success",
+            "2026-12-28T12:35:10Z",
+            "2026-12-28T12:35:10Z"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success",
+            "2026-12-28T12:35:10Z",
+            "2026-12-28T12:41:26Z"
+          ],
+          [
+            "Build both optimizations and run actual file/restart qualification",
+            "success",
+            "2026-12-28T12:41:26Z",
+            "2026-12-28T12:42:51Z"
+          ],
+          [
+            "Preserve existing surface age and accepted source authority",
+            "success",
+            "2026-12-28T12:42:51Z",
+            "2026-12-28T12:43:02Z"
+          ],
+          [
+            "Run actions/upload-artifact@v4",
+            "success",
+            "2026-12-28T12:43:02Z",
+            "2026-12-28T12:43:04Z"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success",
+            "2026-12-28T12:43:04Z",
+            "2026-12-28T12:43:04Z"
+          ],
+          [
+            "Complete job",
+            "success",
+            "2026-12-28T12:43:04Z",
+            "2026-12-28T12:43:04Z"
+          ]
+        ]
+      ]
+    ],
+    "remaining": "The single MC-SOL01 checkout keeps 606 by its current evidence contract. Earlier runs at 8a453b1450 and f01a8e110b passed. No change justified by this count alone."
+  },
+  "bundle": {
+    "sha256": "1d463af8aee0069b3bb59102436302d989649c15fd7c5097277a5bf7c700511b",
+    "file": "MOD28_NATIVE48.tar.xz",
+    "members": 159,
+    "size": 117944
+  }
+}
