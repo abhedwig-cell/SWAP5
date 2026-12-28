@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   practical:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     env:
       PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
@@ -28,10 +28,20 @@ jobs:
             /integration/audits/evidence/SWAP431_ORIGINAL_SOURCE.zip.b64
             /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
             /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - name: Run existing practical qualification on the actual executor split
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$PIN"
+          if ! command -v gfortran-15 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gfortran-15
+          fi
+          mkdir -p "$RUNNER_TEMP/gnu15"
+          ln -s "$(command -v gfortran-15)" "$RUNNER_TEMP/gnu15/gfortran"
+          export PATH="$RUNNER_TEMP/gnu15:$PATH"
           gfortran --version
           python -B tools/solute/qualify_practical_release06.py --optimization O2 --output "$RUNNER_TEMP/practical28"
           git diff --exit-code HEAD
