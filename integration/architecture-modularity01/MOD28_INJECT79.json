@@ -1,0 +1,100 @@
+{
+  "archive": "MOD28_INJECT79.tar.xz",
+  "assertions": [
+    "Uninitialized worker and absent, disabled and invalid replacements refused. Caller changed and freed its allocatable payload after each valid installation.",
+    "Two workers, four installation identities. Replacement and reset of the first preserve the second. Six explicit refused trials, five calls each. Reset refuses before transaction.",
+    "Every injected call poisons its private candidate. Commit of every refused trial fails. Committed and checkpoint macro arrays, head and water bits, pond and groundwater values, lineage and revision preserved.",
+    "No executor calls during the two off trials. Off restart export and restore retained heads, water and revision. Repeated off result matches saved heads, water, fluxes and mass. Ambient legacy snapshot identical.",
+    "Test fixture mutations rejected at the expected identity, policy, worker and macro storage assertions at each optimization. Production code unchanged."
+  ],
+  "cases": {
+    "O0": {
+      "absent_in_nm": true,
+      "binary_sha256": "df7919273db3cfa5842c95e5d334c4002be7bb0c3e2d8efb7bfcf210ada40b93",
+      "compile_seconds": 33.76498092000111,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "controls": [
+        "wrong_identity",
+        "wrong_policy",
+        "wrong_worker",
+        "changed_water"
+      ],
+      "driver_compile_and_link_seconds": 1.4043259200043394,
+      "excluded": [
+        "mod_macropore_single_column_runtime",
+        "mod_ppa_wu05a16_inner_macropore_provider"
+      ],
+      "flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp",
+        "-J.",
+        "-I."
+      ],
+      "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+      "objects_sha256": "8584a67758004f302a43cc159de6187631ec184774885e8bd2999772fedf1f19",
+      "opt": "O0",
+      "providers": 187,
+      "seconds": 0.0029267179997987114,
+      "sources": "a1d073087bf4a2ba74edd9c91f83bbe2ceae55f36d734ae5dcc9bc62e0707dbb",
+      "stderr": "",
+      "stdout": "OFF_ROUTE=legacy-reference-bound|SOLVER_STATUS=1\nOFF_INITIAL|STATUS=0|ADMISSION=0|ATTEMPTS=1|HEAD=3|MASS=0.0000000000000000|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0|TEMP_MAX=0.17976931348623157E+309|MASS_MAX=0.0000000000000000\nEXPECTED=80 CALLS=5 TRANSACTIONS=1\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=82 CALLS=5 TRANSACTIONS=1\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=0 CALLS=0 TRANSACTIONS=0\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=83 CALLS=5 TRANSACTIONS=1\nREFUSING_EXECUTOR_CALLS=30\nNO_CONCRETE_EXECUTOR_OWNERSHIP_AND_ROLLBACK=PASS\n"
+    },
+    "O2": {
+      "absent_in_nm": true,
+      "binary_sha256": "52af944a5b101766eeb9a5f4817b5c3eb0a884e167ff6873e7714e0e12d45bdd",
+      "compile_seconds": 90.84313313700113,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "controls": [
+        "wrong_identity",
+        "wrong_policy",
+        "wrong_worker",
+        "changed_water"
+      ],
+      "driver_compile_and_link_seconds": 5.134368254999572,
+      "excluded": [
+        "mod_macropore_single_column_runtime",
+        "mod_ppa_wu05a16_inner_macropore_provider"
+      ],
+      "flags": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp",
+        "-J.",
+        "-I."
+      ],
+      "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+      "objects_sha256": "81fff706231cb5b24588f795a0f4eab0283bbc5c6113ca027276e0b13836c01b",
+      "opt": "O2",
+      "providers": 187,
+      "seconds": 0.003466344001935795,
+      "sources": "a1d073087bf4a2ba74edd9c91f83bbe2ceae55f36d734ae5dcc9bc62e0707dbb",
+      "stderr": "",
+      "stdout": "OFF_ROUTE=legacy-reference-bound|SOLVER_STATUS=1\nOFF_INITIAL|STATUS=0|ADMISSION=0|ATTEMPTS=1|HEAD=3|MASS=0.0000000000000000|SOLVER_REJ=0|TEMP_REJ=0|MASS_REJ=0|TEMP_MAX=0.17976931348623157E+309|MASS_MAX=0.0000000000000000\nEXPECTED=80 CALLS=5 TRANSACTIONS=1\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=82 CALLS=5 TRANSACTIONS=1\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=0 CALLS=0 TRANSACTIONS=0\nEXPECTED=81 CALLS=5 TRANSACTIONS=1\nEXPECTED=83 CALLS=5 TRANSACTIONS=1\nREFUSING_EXECUTOR_CALLS=30\nNO_CONCRETE_EXECUTOR_OWNERSHIP_AND_ROLLBACK=PASS\n"
+    }
+  },
+  "evidence": "Local, additional. Not a hosted or canonical decision.",
+  "limits": "Only allocatable executor payload tested. No inference for pointer targets, threaded execution, accepted macro physics or Andelst. Real macro-on acceptance and native restart are covered separately by MOD28_MERGE75 within its own scope.",
+  "objective": "Exercise the explicit injection interface without either concrete implementation. Same 187 inputs at both optimization levels, cold compile in two empty directories. Real ARCH-MOD01 off-route fixture with a test-only executor for forced refusals.",
+  "owner_blob": "15bf25061267c446695c9495a5177802eebeca75",
+  "owner_driver": "integration/architecture-modularity01/macro_switch_supported.f90",
+  "parents": [
+    "8a453b14502a3396fb547859575c59403d31118f",
+    "32b5a0fec2759a191cc9eebea800259febc25a05"
+  ],
+  "sha256": "3390c608a96afb9f252fb861ce751d2e5749d48450ca7e9fd6ab4a801eb1b989",
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "tree": "335c82cf08182a26fdefcd0e3677381edf4c5a99"
+}
