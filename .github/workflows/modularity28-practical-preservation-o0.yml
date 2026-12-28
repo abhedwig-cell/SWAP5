@@ -1,0 +1,61 @@
+name: MOD28 practical nonmacro preservation O0
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-practical-preservation-o0.yml']
+permissions:
+  contents: read
+jobs:
+  practical:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/
+            /tests/
+            /reference/swap-4.3.1/
+            /integration/audits/evidence/SWAP431_ORIGINAL_SOURCE.zip.b64
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run existing practical qualification on the actual executor split
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          if ! command -v gfortran-15 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gfortran-15
+          fi
+          mkdir -p "$RUNNER_TEMP/gnu15"
+          ln -s "$(command -v gfortran-15)" "$RUNNER_TEMP/gnu15/gfortran"
+          export PATH="$RUNNER_TEMP/gnu15:$PATH"
+          gfortran --version
+          python -B tools/solute/qualify_practical_release06.py --optimization O0 --output "$RUNNER_TEMP/practical28"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-practical-O0
+          path: |
+            ${{ runner.temp }}/practical28/QUALIFICATION.json
+            ${{ runner.temp }}/practical28/*build/BUILD.json
+            ${{ runner.temp }}/practical28/*.stderr
+            ${{ runner.temp }}/practical28/*.stdout
+            ${{ runner.temp }}/practical28/*-full/daily.jsonl
+            ${{ runner.temp }}/practical28/*-cold/daily.jsonl
+            ${{ runner.temp }}/practical28/*-full/accepted-column-1-day-*.zip
+            ${{ runner.temp }}/practical28/*-cold/accepted-column-1-day-*.zip
+          retention-days: 30
