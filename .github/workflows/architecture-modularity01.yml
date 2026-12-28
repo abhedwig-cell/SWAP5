@@ -91,6 +91,16 @@ jobs:
         run: |
           python -B integration/architecture-modularity01/run_probes.py --opt ${{ matrix.opt }} --drivers hydraulic private_poison macro restart macro_switch_supported surface_composition legacy_optional --output "$RUNNER_TEMP/arch-build"
           python -c "import json,os;from pathlib import Path;r=json.loads((Path(os.environ['RUNNER_TEMP'])/'arch-build/REPORT.json').read_text());assert r['status']=='ALL_PASS',r['drivers']"
+      - name: Free drainage with changing pressure and restart at midday
+        run: |
+          python -B integration/architecture-modularity01/run_linked_probe.py --build "$RUNNER_TEMP/arch-build" --driver integration/architecture-modularity01/macro_switch_probe.f90 --name free_drainage --args history
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          row = json.loads((Path(os.environ['RUNNER_TEMP']) / 'arch-build/ADDITIONAL_free_drainage.json').read_text())
+          assert row['link']['returncode'] == 0 and row['run']['returncode'] == 0, row
+          assert 'ARCH_MOD30_EVOLVING_OFF_ON_OFF=PASS' in row['run']['stdout'], row
+          PYTHON
       - name: Existing native cold continuation and actual refusals
         run: python -B integration/architecture-modularity01/run_native_checks.py --build "$RUNNER_TEMP/arch-build"
       - name: Real required receipt, refusal retry and analytical shortcut nonpublication
