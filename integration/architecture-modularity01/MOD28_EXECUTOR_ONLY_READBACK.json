@@ -60,10 +60,64 @@
     "root_scope_not_extended": true,
     "test_runs": [
       52274729898,
-      52275176789
+      52275176789,
+      52275403377
     ],
     "qualified": false,
-    "canonical_admitted": false
+    "canonical_admitted": false,
+    "actual_compile_link": {
+      "run": 52274729898,
+      "status": "PASS",
+      "actor": "32a3f8ea4febdeb2a675b8e83e6fc662e58427eb",
+      "compiler": "GNU13.3",
+      "ordinary": {
+        "previous_provider_count": 238,
+        "current_provider_count": 233,
+        "removed_concrete_dependencies": 7,
+        "added_independent_contracts": 2,
+        "removed": [
+          "src/process/macropore/mod_macropore_covering_layer_input.f90",
+          "src/process/macropore/mod_macropore_standard_storage.f90",
+          "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+          "src/runtime/mod_macropore_single_column_runtime.f90",
+          "src/runtime/mod_macropore_standard_rate_adapter.f90",
+          "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+          "src/solver/mod_macropore_exchange_overlay_provider.f90"
+        ],
+        "added": [
+          "src/runtime/mod_macropore_execution_contract.f90",
+          "src/runtime/mod_macropore_runtime_policy.f90"
+        ],
+        "only_changed_common_build_input": "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      },
+      "native": {
+        "provider_count": 205,
+        "concrete_executor_linked": true
+      },
+      "contracts": {
+        "policy_providers": 1,
+        "profile_providers": 17,
+        "opt_identity": true
+      },
+      "artifacts": [
+        {
+          "id": 18041102797,
+          "opt": "O0",
+          "sha256": "a8730de5b38e0fd6c868f55b225e6117126b6d715ebb01bafa5b51d2756c83a1"
+        },
+        {
+          "id": 18039839676,
+          "opt": "O2",
+          "sha256": "70e1db6f547ca7a4de72d266f386608d5696523ec636533b0fb56328ee5d4871"
+        },
+        {
+          "id": 18040962743,
+          "kind": "contracts",
+          "sha256": "6bbbfb71a11ef6ad55fbdccf79bde8417ba4ce9591fe19d1103ad3fd535c247c"
+        }
+      ],
+      "readback": true
+    }
   },
   "next": "Finish exact CI on builder, rebase only proven isolated architecture surface onto admitted builder, keep biological science separate. No formal release."
 }
