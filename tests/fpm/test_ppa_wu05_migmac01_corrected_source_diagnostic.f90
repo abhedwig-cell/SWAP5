@@ -389,6 +389,24 @@ program test_ppa_wu05_migmac01_corrected_source_diagnostic
     stop 0
   end if
   if(.not.result%inner_richards_exchange_used)error stop 'MIGMAC01 active direct route missing'
+  ! Reconstruct the rate balance from the accepted trial and the exchange
+  ! independently recomputed by the runtime. Interior face terms telescope.
+  block
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+    real(real64) :: increment(numnod),total,local,head_ratio
+    associate(x=>result%matrix_result%candidate_state)
+      call hyd%evaluate_water_content_increment(x%pressure_head,heads,x%water_content,water,increment)
+      total=sum(increment*origin(5,:)*dz/dt+qdra(1,:)-qssdi+qrot-result%exchange_rate_node) &
+            +request%boundary%top_flux-request%boundary%bottom_flux
+      local=maxval(abs(workspace%richards%residual(:numnod)))
+      head_ratio=maxval(abs(x%pressure_head-workspace%richards%old_head(:numnod))/ &
+          (tol*max(1.0_real64,abs(workspace%richards%old_head(:numnod)))))
+    end associate
+    write(*,'(*(g0))')'MIGMAC01_FRESH|TOTAL=',total,'|LOCAL=',local,'|HEAD_RATIO=',head_ratio, &
+        '|ITERATIONS=',workspace%legacy_worker%diagnostics%nonlinear_iterations
+    if(.not.all(ieee_is_finite([total,local,head_ratio])))error stop 'nonfinite coupled balance'
+    if(abs(total)>tol.or.local>tol.or.head_ratio>1.0_real64)error stop 'fresh coupled convergence'
+  end block
   write(*,'(*(g0))') 'MIGMAC01_ACTIVE_ACCEPTED|H2=',result%matrix_result%candidate_state%pressure_head(2), &
        '|COVERED=',result%covered_internal_transfer_cm,'|STATUS=',result%status
   if(result%covered_internal_transfer_cm<=0.0_real64)error stop 'MIGMAC01 active covered transfer missing'

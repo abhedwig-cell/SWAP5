@@ -108,7 +108,7 @@ def rejection_controls(raw, files, read):
     def corrupt(path):
         return lambda p: read(p) + (b'!' if p == path else b'')
     provider = json.loads(files['int12real/compile_sources.json'])[0]['path']
-    for path in (provider, DRIVERS[0]):
+    for path in (provider, DRIVERS[0], scope.BALANCE32_HEAD):
         reject(lambda: verify(files, corrupt(path)))
     for path in ('int12real/o2.txt', 'int12real/test_ppa_wu04a_black_runtime-o2.txt',
                  'int12real/test_ppa_wu04b_boesten_runtime-o2.txt'):
@@ -118,7 +118,7 @@ def rejection_controls(raw, files, read):
                          ('new_model_run_not_inherited', False)]:
         row = dict(json.loads(files[path]), **{field: value})
         reject(lambda: verify({**files, path: json.dumps(row).encode()}, read))
-    return 9
+    return 10
 
 
 def main():
@@ -127,12 +127,20 @@ def main():
     source = scope.check()
     raw = Path(__file__).with_name('MOD28_JOINT_GNU14.tar.xz').read_bytes()
     files = read_archive(raw)
+    # The archived runs predate the HeadCalc line-search change. Verify
+    # their exact source and independently bind the live replacement.
+    # This never qualifies the current executable.
     def read(path):
-        return (scope.R / path).read_bytes()
+        current = (scope.R / path).read_bytes()
+        if path == scope.BALANCE32_HEAD:
+            assert scope.entry(current) == scope.BALANCE32[path]
+            return scope.git('show', ACTOR + ':' + path)
+        return current
     verify(files, read)
     controls = rejection_controls(raw, files, read)
     print(json.dumps(dict(status='MODULAR_INT12C_RECORDED_OUTPUTS_VERIFIED',
                           negative_controls=controls, head=source['actual_head'], tested_actor=ACTOR, old_owner=OWNER,
+                          historical_headcalc=ACTOR, current_headcalc=scope.BALANCE32[scope.BALANCE32_HEAD],
                           current_native_execution_in_this_check=False, archive_sha256=ARCHIVE,
                           full_scientific_equivalence=False)))
 

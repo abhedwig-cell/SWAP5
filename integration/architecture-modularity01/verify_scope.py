@@ -69,6 +69,8 @@ def entry(body):
     return '100644 blob ' + hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
 
 def qualified_ref(path):
+    if path == BALANCE32_HEAD:
+        return git('rev-parse', 'HEAD').decode().strip()
     return INTERFACE_IMPLEMENTATION if path in SHARED_INTERFACE_PATHS else IMPLEMENTATION
 
 def headcalc_arguments(body):
@@ -538,7 +540,31 @@ LITERAL28 = {
 }
 
 
+BALANCE32_HEAD = 'src/legacy/b1_10_port/headcalc.f90'
+BALANCE32 = {
+    'src/legacy/b1_10_port/headcalc.f90': '100644 blob 38df54a6f5025c81ab153260cef2f59f654223df',
+    'tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90': '100644 blob ad39ef073eb4ef1f19fea79e5f9fea0beedcda3e',
+    '.github/workflows/ppa-wu05-migmac01-corrected-source.yml': '100644 blob a4f8fab503e05fe107e1deb48cd111d6696c7457',
+    'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob bd7b30ecb3ba6f89091511ac3cbf6de903c0a781',
+    'integration/architecture-modularity01/test_scope.py': '100644 blob 2ddb2bea73eaa5d6375202f145783225c99b6a1b',
+}
+
+
 def validate(now, read):
+    ref = '74277f7fbf3f5cd5815ea4b2617edef6fc541cbb'
+    parent = tree(ref)
+    assert set(now) == set(parent), 'Changed coupled balance inventory'
+    for path in parent:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == BALANCE32.get(path, parent[path]), ('Unreviewed coupled balance delta', path)
+    for path in (*BALANCE32, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Coupled balance reader mismatch', path)
+    prior = validate_thermal28(parent, lambda p:
+        read(p) if now[p] == parent[p] else git('show', ref + ':' + p))
+    return {**prior, 'coupled_balance32': BALANCE32, 'fresh_native_execution_required': True}
+
+
+def validate_thermal28(now, read):
     parent_ref = '0166dd843e164268b93ed53b579ebbcbff4d6370'
     parent = tree(parent_ref)
     expected = {**parent, **DRAINAGE30, **LITERAL28, DEP_HELPER28: DEP_HELPER28_ENTRY}
