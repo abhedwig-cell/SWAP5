@@ -537,7 +537,32 @@ LITERAL28 = {
 }
 
 
+# Keep the owner and previous drainage proofs on their reviewed inputs.
+RAIN31_INPUT = 'reference/swap-4.3.1/projects/3.macroporeflow/andelst_rain.998'
+RAIN31 = {
+    'integration/architecture-modularity01/andelst_rain_matrix.f90': '100644 blob 4aaf0f08935999f024780328a22d6cee9bcc0831',
+    'integration/architecture-modularity01/run_andelst_matrix.py': '100644 blob e4ff1c31a0cba3123a48a588409f44a83f436af4',
+    'integration/architecture-modularity01/test_scope.py': '100644 blob 8072068bf0d07ad4e805e1ed9027ba19b3535df7',
+    '.github/workflows/architecture-modularity01.yml': '100644 blob 073f2137f5b0ca16629aa3e0b668503d12300d22',
+}
+
+
 def validate(now, read):
+    ref = '58df60d42d4fa708046ed9d93c42ae931052d92e'
+    parent = tree(ref)
+    expected = {**parent, **RAIN31}
+    assert set(now) == set(expected), 'Unexpected rain inventory'
+    for path in expected:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == expected[path], ('Unexpected rain delta', path)
+    for path in (*RAIN31, RAIN31_INPUT, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Rain reader mismatch', path)
+    prior = validate_order30(parent, lambda p:
+        read(p) if now[p] == parent[p] else git('show', ref + ':' + p))
+    return {**prior, 'rain31_inputs': RAIN31, 'rain31_annual_record': now[RAIN31_INPUT]}
+
+
+def validate_order30(now, read):
     parent_ref = '0166dd843e164268b93ed53b579ebbcbff4d6370'
     parent = tree(parent_ref)
     expected = {**parent, **DRAINAGE30, **LITERAL28, DEP_HELPER28: DEP_HELPER28_ENTRY}
