@@ -1,0 +1,118 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "parent": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "pr2149": "16bcf9f9dd20dd0317c9ef8d9486f4373018d165",
+  "test_merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+  "production_directories_equal_from_executor_PR2141_through_test_merge": {
+    "src": "f81edd29eac4f61b619ed20856ca70110897bdca",
+    "app": "9a39f4d3275cfb6b3e989f7ba58e5a83279d8725",
+    "tools": "df80a02e4a96f800dae246c4b8d47d09dabd5325",
+    "reference": "4f95f60d651016bd2b0448c44ccc5f88adcacd36"
+  },
+  "conditional_sibling": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+  "conditional_tree": "01195ccf058ad2540e7d436619930c3d0748a1ed",
+  "result": {
+    "runs": {
+      "canon": {
+        "commit": "8a453b14502a3396fb547859575c59403d31118f",
+        "elapsed": 21.738147963998927,
+        "rows": 256,
+        "bounded_stop": true
+      },
+      "O0": {
+        "commit": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "elapsed": 23.203632888998982,
+        "rows": 256,
+        "bounded_stop": true
+      },
+      "O2": {
+        "commit": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "elapsed": 12.138336912998057,
+        "rows": 256,
+        "bounded_stop": true
+      },
+      "pair-O0": {
+        "commit": "5ce36137cbef1111adbfd76977294ba2115b5be0",
+        "elapsed": 23.384174741000606,
+        "rows": 256,
+        "bounded_stop": true
+      },
+      "pair-O2": {
+        "commit": "5ce36137cbef1111adbfd76977294ba2115b5be0",
+        "elapsed": 11.933572080000886,
+        "rows": 263,
+        "bounded_stop": true
+      },
+      "failure-canon": {
+        "commit": "8a453b14502a3396fb547859575c59403d31118f",
+        "elapsed": 23.13488510300158,
+        "rows": 257,
+        "bounded_stop": true
+      },
+      "failure-O0": {
+        "commit": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "elapsed": 21.50678688699918,
+        "rows": 256,
+        "bounded_stop": true
+      },
+      "failure-O2": {
+        "commit": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "elapsed": 10.92914179500076,
+        "rows": 256,
+        "bounded_stop": true
+      }
+    },
+    "accepted_sha256": "5c1d37270ae460e2084bacb056e2ce1117864dee20e93482da47fb50e31993e6",
+    "with_failures_sha256": "a7faa37cfe2014103fab06dc7cdb3430bc49ff1777005e5c3fc0e0770bcb909a",
+    "whole": {
+      "start_day": 2.815999999999585,
+      "end_day": 2.817460544058246,
+      "seconds_modelled": 126.19100666831287,
+      "accepted": 256,
+      "smallest_days": 1.163513729807164e-13,
+      "largest_days": 0.00024999999999986144,
+      "below_input_dtmin": 248,
+      "attempts": 543,
+      "solver_reject": 281,
+      "temporal_reject": 6,
+      "nonlinear_iterations": 13073,
+      "headcalc_calls": 1100,
+      "backtracks": 27338
+    },
+    "last240": {
+      "start_day": 2.8174605436320928,
+      "end_day": 2.817460544058246,
+      "seconds_modelled": 3.681964813040395e-05,
+      "accepted": 240,
+      "smallest_days": 1.163513729807164e-13,
+      "largest_days": 1.192095311353114e-10,
+      "below_input_dtmin": 240,
+      "attempts": 491,
+      "solver_reject": 251,
+      "temporal_reject": 0,
+      "nonlinear_iterations": 11985,
+      "headcalc_calls": 1001,
+      "backtracks": 25024
+    },
+    "exhaustions": 281,
+    "exhaustions_with_worst_node25": 281,
+    "failed_local_and_total": 281,
+    "head_check_also_failed": 33,
+    "pond_indicator_true": 0
+  },
+  "archive_sha256": "5df34fc2c27ef8c8e8531688fbc40486457cd281ed4f5c3736d566b2a6f54789",
+  "archive_count": 54,
+  "measurement": "Original Andelst nonlinear-contact research input of MOD28_JOINT, contact-0, current source event, segment 35. A bounded diagnostic observation, 256 accepted private transactions per sample. No completed external interval, rollback, cold build, full trajectory or admission is claimed. Child processes stopped by the observer at the sample cap. Surplus rows retained, common prefix compared.",
+  "method": "Reused the original tracked local objects, recompiled interval logging only and separately exhaustion logging. Compared unmodified progress and cost outputs through segment 34. With the optional sibling, rebuilt only changed HeadCalc over the same traced build. The prior candidate and current test merge have identical production trees. These probes are not release binaries. Run python3 verify.py inside the archive to validate all recorded measurements. Native capture scripts require the original workspace.",
+  "step_columns": "STEP40 cursor proposed_end accepted_end prior_commits tx_status attempts solver_refusals temporal_refusals nonlinear_iterations headcalc_calls backtracks",
+  "failure_columns": "END40 MaxIt1 first_maximum_node count_above_cell_limit dt max_abs_cell_rate signed_total_rate cell_limit total_limit input_dtmin head_limit_failed pond_flag",
+  "authority": [
+    "src/runtime/mod_canonical_interval_runtime.f90 execute_reference_interval call, cursor update and outer publication",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90 select_bottom_target and FMR_REFERENCE_BALANCE_FLOOR_DEPTH_CM",
+    "src/transaction/mod_transaction_reference.f90 reject_and_retry",
+    "src/legacy/b1_10_port/headcalc.f90 loop exhaustion and check_candidate_convergence",
+    "app/solute_project/main_water.f90 original step controls and transaction retry policy"
+  ],
+  "interpretation": "All 281 solver refusals follow 30 iterations. Node 25 carries the first maximum absolute residual. Both cell and total rates fail the actual limits including the existing depth floor. The current external transaction halves each rejected width. The next proposal doubles the previous accepted width. DTMIN is used in the inner policy, not enforced as a lower bound by reject_and_retry. This documents the slowdown in the sampled window. Neither the original cause of the residual nor the full timeout is attributed to the controller. The probe condition at node 27 is a separate issue.",
+  "next": "Investigate local storage, matrix face fluxes and donor exchange on both sides of node 25 at the first failed trial. Keep existing controls, time grid and acceptance tests. The #2148 result for another event is not disputed. No solver or workflow modification."
+}
