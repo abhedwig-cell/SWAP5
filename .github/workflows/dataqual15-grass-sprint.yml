@@ -23,6 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/vq/select_grass_sprint.py
+            /tests/dataqual15_hupsel/test_grass_sprint_selection.py
+            /integration/dataqual15/STATUS.json
+            /tests/dataqual15_hupsel/*.py
+            /integration/dataqual15_hupsel/*SCOPE*.json
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - run: python3 -B tests/dataqual15_hupsel/test_grass_sprint_selection.py
@@ -41,18 +49,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - name: Select closed predecessor view and current native I/O proof
+      - name: Verify current modular scope and prepare the exact historical Grassgrowth owner
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f tests/dataqual15/verify_native_restart_admission.py ]]; then
-            python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
-            printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
-          else
-            printf 'OWNER_ROOT=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
-          fi
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          origin=d111d40b4855cf0c6818a41675dff239e24b03ab
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/grass-io-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
+          python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
+          printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
       - name: Verify and export permanent scientific evidence, retaining failed gates
         shell: bash
         run: |
@@ -83,18 +102,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - name: Select closed predecessor view and current native I/O proof
+      - name: Verify current modular scope and prepare the exact historical Grassgrowth owner
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f tests/dataqual15/verify_native_restart_admission.py ]]; then
-            python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
-            printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
-          else
-            printf 'OWNER_ROOT=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
-          fi
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          origin=d111d40b4855cf0c6818a41675dff239e24b03ab
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/grass-io-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
+          python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
+          printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
       - name: Verify inherited full original history and execute sealed recovery
         run: cd "$OWNER_ROOT" && python3 -B tests/dataqual15/recover_grass_full.py --output "$RUNNER_TEMP/recovery"
       - uses: actions/upload-artifact@v4
@@ -111,18 +141,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - name: Select closed predecessor view and current native I/O proof
+      - name: Verify current modular scope and prepare the exact historical Grassgrowth owner
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f tests/dataqual15/verify_native_restart_admission.py ]]; then
-            python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
-            printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
-          else
-            printf 'OWNER_ROOT=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
-          fi
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          origin=d111d40b4855cf0c6818a41675dff239e24b03ab
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/grass-io-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
+          python3 -B tests/dataqual15/verify_native_restart_admission.py --prepare-only --output "$RUNNER_TEMP/native-view"
+          printf 'OWNER_ROOT=%s\n' "$RUNNER_TEMP/native-view/predecessor" >> "$GITHUB_ENV"
       - name: Whole original mowing and existing runtime owners
         shell: bash
         run: |
