@@ -1,0 +1,157 @@
+{
+  "branch": "codex/modularity28-hupsel-root-owner",
+  "head": "f4d00a46fecae1e52cd7af0ceadf8bc5cb226596",
+  "tree": "7096a1fdef0d9d535dca2114cbc7b4cead74a68a",
+  "local_test_commit": "7f31b836250c4612e62683087bcbd4c1ebe5ada5",
+  "parent": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "changed": [
+    ".github/workflows/hupsel-root-accuracy-production.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/dataqual15_hupsel/production_diagnostic_native.py"
+  ],
+  "initial_blockers": [
+    "A seven-path historical assertion evaluated on 593 changed paths",
+    "A retained 236-object writer check encountered 232 current objects after both strict restart windows"
+  ],
+  "historical_owner": "b2f50469841295fb2d89f16fc7b937e62cf2af89",
+  "historical_readback": {
+    "full_original_days": {
+      "O0": 1096,
+      "O2": 1096
+    },
+    "strict_own_windows_per_build": 10,
+    "original_science": "36/37; oxygen FAILED",
+    "whole_scientific_admission": false,
+    "actual_data_refusals": [
+      "changed-linked-object",
+      "changed-year-restart",
+      "promoted-science",
+      "erased-oxygen-failure",
+      "missing-owner-controls"
+    ],
+    "cold_posix": {
+      "native_days_per_optimization": 7,
+      "own_windows_per_optimization": 2,
+      "default_and_thermal_contracts": 10,
+      "full_posix1096": false
+    }
+  },
+  "historical_and_live_source_diff": {
+    "O0": {
+      "old": 236,
+      "new": 232,
+      "removed": [
+        "src/adapter/mod_b110_serialized_context_binding.f90",
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ],
+      "added": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "oxygen_day584": {
+        "day": 584,
+        "native": 0.0033488614852679407,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.00024467966173205916
+      },
+      "ordered_digest": "c29da562d86261f3ca4aa7c885169a944d32b7865f245a38dbd834e15a38aa0b"
+    },
+    "O2": {
+      "old": 236,
+      "new": 232,
+      "removed": [
+        "src/adapter/mod_b110_serialized_context_binding.f90",
+        "src/process/macropore/mod_macropore_covering_layer_input.f90",
+        "src/process/macropore/mod_macropore_standard_storage.f90",
+        "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/runtime/mod_macropore_standard_rate_adapter.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/solver/mod_macropore_exchange_overlay_provider.f90"
+      ],
+      "added": [
+        "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90",
+        "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90"
+      ],
+      "oxygen_day584": {
+        "day": 584,
+        "native": 0.0033488614852679407,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.00024467966173205916
+      },
+      "ordered_digest": "c29da562d86261f3ca4aa7c885169a944d32b7865f245a38dbd834e15a38aa0b"
+    }
+  },
+  "local_builds": {
+    "O0": {
+      "manifest_head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "sources": 232,
+      "rebuilt": 232,
+      "windows": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "writer": 6,
+      "app": 11,
+      "profile_refusals": 2,
+      "owner_negative_cases": 0,
+      "manifest_refusals": 8
+    },
+    "O2": {
+      "manifest_head": "7f31b836250c4612e62683087bcbd4c1ebe5ada5",
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "sources": 232,
+      "rebuilt": 232,
+      "windows": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "writer": 6,
+      "app": 11,
+      "profile_refusals": 2,
+      "owner_negative_cases": 0,
+      "manifest_refusals": 8
+    }
+  },
+  "matching_full7_hashes": {
+    "checkpoint.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+    "budget.csv": "de92f5146bd71f4f290c4439858c91fd439eb3557534b73b20776894fbc796ba",
+    "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d",
+    "state.csv": "94645850c9b76a24e2cd3f9ec8e59e6fb6e8fae985709ddba36f8f39aa56c421",
+    "temperature.csv": "9a7ef0736ae21272738ba55a57b37e338aab929e43daf5c60849d7eae272501d"
+  },
+  "root_algorithm_nodes": 64,
+  "architecture_tests": [
+    27,
+    5,
+    10
+  ],
+  "root_controls_per_tree": 8,
+  "limits": "The earlier standalone water-only executable was unsuitable for rotation inputs and was discarded. Clean rotation builds use unchanged app, src, tools and reference. O0 finished before the test-only repair, O2 completed during it. Current own restarts, writer and profile checks ran on both builds with the repair. No cold GNU13 hosted result, Windows execution, deep owner campaign or current 1096-day scientific admission. No change to day-584 oxygen bound.",
+  "archive_sha256": "f1771e0492054da8051440d88998409fac96bd17060516054d4f023cc10e5dbb"
+}
