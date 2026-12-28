@@ -72,9 +72,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /.github/workflows/f-kt22-current-canonical-qualification.yml
           fetch-depth: 0
       - name: Verify F-KT22 canonical lineage
         shell: bash
@@ -108,9 +106,8 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /src/
+            /tests/fkt/
       - name: Run canonical and kernel boundary gate
         run: bash tests/fkt/run_fkt22_canonical_exposure.sh
 
@@ -124,9 +121,10 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /src/
+            /tests/fkt/
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/support/augment_bartholomeus_backend_sources.py
       - name: Compile serialized FMR production seam
         run: bash tests/fkt/run_fkt22_fmr_compile_gate.sh
 
@@ -140,9 +138,10 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /src/
+            /tests/fkt/
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/support/augment_bartholomeus_backend_sources.py
       - name: Run serialized FMR production runtime oracle
         run: bash tests/fkt/run_fkt22_fmr_runtime_gate.sh
 
@@ -156,8 +155,10 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /src/
+            /tests/fkt/
+            /tests/fsi/fsi04_real_headcalc_stubs.f90
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90
       - name: Preserve admitted EB-I25 semantics
         run: bash tests/fkt/run_fkt22_eb_i25_preservation_gate.sh
