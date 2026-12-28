@@ -11,7 +11,8 @@ program test_ppa_wu02_prescribed_qbot_application_admission
        fmr_production_application_bootstrap_t, FMR_APP_BOOT_OK, FMR_APP_BOOT_PROFILE_NOT_ADMITTED
   use mod_groundwater_coupling_contract, only: groundwater_head_datum_t, groundwater_coupling_window_t
   use mod_groundwater_topology_composition, only: groundwater_topology_tile_t, groundwater_topology_cell_t, &
-       groundwater_topology_t, materialize_groundwater_topology, GW_TOPOLOGY_OK
+       groundwater_topology_t, materialize_groundwater_topology, GW_TOPOLOGY_OK, &
+       GW_STORAGE_STATE_ROLE_HEAD_STATE_CAPACITANCE, GW_DRAINAGE_OWNER_NONE
   use mod_groundwater_application_plan, only: groundwater_tile_predictor_input_t, groundwater_cell_area_input_t
   use mod_modflow6_swap_predictor_response, only: modflow6_swap_predictor_lineage_t, &
        modflow6_derivative_coverage_t, compose_modflow6_swap_predictor_response, MODFLOW6_PREDICTOR_OK, &
@@ -35,7 +36,7 @@ program test_ppa_wu02_prescribed_qbot_application_admission
   type(fmr_serialized_column_result_t), allocatable :: results(:)
   type(groundwater_topology_tile_t) :: topology_tiles(NTILE)
   type(groundwater_topology_cell_t) :: topology_cells(NTILE)
-  type(groundwater_topology_t) :: topology
+  type(groundwater_topology_t) :: topology, unresolved_topology
   type(groundwater_tile_predictor_input_t) :: predictors(NTILE)
   type(groundwater_cell_area_input_t) :: areas(NTILE)
   integer(int64), allocatable :: revisions(:)
@@ -114,6 +115,17 @@ program test_ppa_wu02_prescribed_qbot_application_admission
     areas(i)%cell_area_m2 = 1.0_real64
   end do
 
+  call materialize_groundwater_topology(topology_tiles, topology_cells, unresolved_topology, topology_status)
+  call require(topology_status == GW_TOPOLOGY_OK .and. unresolved_topology%ready(), &
+       'structurally valid unresolved topology')
+  call gw_app%materialize_groundwater_context(unresolved_topology, predictors, areas, context_handle, status)
+  call require(status == FMR_APP_BOOT_PROFILE_NOT_ADMITTED .and. context_handle == 0_int64, &
+       'unresolved storage and drainage authority fails closed in production')
+
+  do i = 1, NTILE
+    topology_cells(i)%storage_state_role = GW_STORAGE_STATE_ROLE_HEAD_STATE_CAPACITANCE
+    topology_cells(i)%drainage_owner = GW_DRAINAGE_OWNER_NONE
+  end do
   call materialize_groundwater_topology(topology_tiles, topology_cells, topology, topology_status)
   call require(topology_status == GW_TOPOLOGY_OK .and. topology%ready(), 'typed topology')
 

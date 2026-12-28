@@ -10,22 +10,13 @@ trap 'rm -rf "$BUILD"' EXIT
 
 fail(){ echo "PPA_WU02_GATE_FAIL $*" >&2; exit 1; }
 
-CANONICAL="0d1798aafbf43417801d75a140e4f4f3cef74bd8"
-changed_src="$(git diff --name-only "$CANONICAL"...HEAD -- src | sort)"
-[[ "$changed_src" == "src/runtime/mod_fmr_production_application_bootstrap.f90" ]] || fail "unexpected production delta: $changed_src"
-for locked in \
-  src/adapter/mod_b110_serialized_context_binding.f90 \
-  src/runtime/mod_fmr_serialized_reference_backend.f90 \
-  src/solver/mod_reference_richards_temporal_indicator.f90 \
-  src/solver/mod_soil_water_solver_contract.f90 \
-  src/legacy/b1_10_port/headcalc.f90 \
-  src/runtime/mod_fmr_legacy_bottom_boundary_application_binding.f90; do
-  [[ "$(git rev-parse "HEAD:$locked")" == "$(git rev-parse "$CANONICAL:$locked")" ]] || fail "inherited authority drift: $locked"
-done
+# The original single-file admission runs on its immutable #324 merge in CI.
+# This preservation run accepts only the reviewed modular tree and recipes.
+python3 -B integration/architecture-modularity01/verify_scope.py --output "$BUILD/scope.json"
+[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'unreviewed modular sources'
 grep -Fq '"production_canonical_admitted": true' integration/f-ci/F-CI62P_STATUS.json || fail 'F-CI62 prescribed-qbot canonical authority missing'
 grep -Fq '"decision": "QUALIFIED_FOR_CURRENT_CANONICAL_ADMISSION_REVIEW"' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 independent authority missing'
-echo 'PPA_WU02_SINGLE_APPLICATION_PRODUCTION_DELTA=PASS'
-echo 'PPA_WU02_LOWER_LEVEL_AUTHORITY_BLOB_LOCKS=PASS'
+echo 'PPA_WU02_REVIEWED_MODULAR_SOURCE_TREE=PASS'
 echo 'PPA_WU02_FVQ75_FCI62_AUTHORITY_INHERITED=PASS'
 
 python3 - <<'PY'
@@ -62,7 +53,9 @@ assert "prescribed_qbot_profile = prescribed_qbot_profile .and. config%tiles(i)%
 assert ".not. prescribed_qbot_profile" in src
 assert "production_application_groundwater_ready" in src
 assert "groundwater_profile = groundwater_profile .and. config%tiles(i)%parameters%bottom_mode == 5" in src
-assert "standalone_profile = standalone_profile .and. config%tiles(i)%parameters%bottom_mode == 7" in src
+compact = "".join(src.split())
+assert ("standalone_profile=standalone_profile.and.(config%tiles(i)%parameters%bottom_mode==7.or.&"
+        "(config%tiles(i)%parameters%bottom_mode==1.and.config%tiles(i)%parameters%prescribed_groundwater_active))") in compact
 assert "if (groundwater_profile) then" in src
 assert "macropore_active" in src
 assert "frost_active" in src
@@ -164,7 +157,8 @@ MODULE_SRC=(
   src/runtime/mod_fmr_production_application_bootstrap.f90
 )
 # Additive C3A backend prerequisites; existing gate semantics stay fixed.
-mapfile -t MODULE_SRC < <(python3 tests/support/augment_bartholomeus_backend_sources.py "${MODULE_SRC[@]}")
+python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$BUILD/modules"
+mapfile -t MODULE_SRC < "$BUILD/modules"
 
 for opt in 0 2; do
   OUT="$BUILD/o$opt"

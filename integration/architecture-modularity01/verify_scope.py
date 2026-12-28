@@ -523,26 +523,36 @@ DRAINAGE30 = {
 }
 
 
+DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
+DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
+
 LITERAL28 = {
+    'tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh': '100755 blob 588f5fea020c6034a2dea8df895309631894b445',
+    'tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh': '100755 blob 08026a3ddbb971a1c961fc20ba56dee97ab71757',
+    'tests/fapp/test_ppa_wu02_prescribed_qbot_application_admission.f90': '100644 blob d53efd46924a67f57f7d157f66efb29a458eebc3',
+    '.github/workflows/ppa-wu02-lower-boundary-envelope.yml': '100644 blob 81b561e9682bcc0c777d5c8c38dfdbc2e6736adc',
+    'tests/modularity/test_modular_controls.py': '100644 blob e0b6c5d9ee3f2f965e0611dc14041daf709a8a08',
     '.github/workflows/architecture-generic-closure15.yml': '100644 blob c9ccb0bb11248da69a32b6b6688375fcc4a7554c',
-    'integration/architecture-modularity01/test_literal_scope28.py': '100644 blob 889214623137d58d5a3c17da1842e1760699b4f5',
+    'integration/architecture-modularity01/test_literal_scope28.py': '100644 blob c5db1ed514e719f76826bd88847a55e62358d1b8',
 }
 
 
 def validate(now, read):
     parent_ref = '0166dd843e164268b93ed53b579ebbcbff4d6370'
     parent = tree(parent_ref)
-    expected = {**parent, **DRAINAGE30, **LITERAL28}
+    expected = {**parent, **DRAINAGE30, **LITERAL28, DEP_HELPER28: DEP_HELPER28_ENTRY}
     assert set(now) == set(expected), 'Changed drainage or control inventory'
     for path in now:
         if path != BUILDER27_ENTRY:
             assert now[path] == expected[path], ('Unreviewed drainage or control delta', path)
-    for path in (*DRAINAGE30, *LITERAL28, BUILDER27_ENTRY):
-        assert entry(read(path)) == now[path], ('Drainage or control reader mismatch', path)
+    for path in (*DRAINAGE30, *LITERAL28, DEP_HELPER28, BUILDER27_ENTRY):
+        # The exact tree entry above also pins executable mode on both shell runners.
+        mode = expected[path].split()[0]
+        assert entry(read(path)).replace('100644 ', mode + ' ', 1) == now[path], ('Drainage or control reader mismatch', path)
     prior = validate_owner28(parent, lambda path:
         read(path) if now[path] == parent[path] else git('show', parent_ref + ':' + path))
     return dict(status='DRAINAGE30_AND_OWNER28_SOURCE_BOUND', owner28=prior, drainage_inputs=DRAINAGE30,
-                literal_controls=LITERAL28,
+                literal_controls=LITERAL28, drainage_dependency_helper=DEP_HELPER28_ENTRY,
                 compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
                 canonical_admission_granted_by_this_source_guard=False)
 

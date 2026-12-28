@@ -77,6 +77,7 @@ def main():
                 modules[name.lower()] = source
     for source in (arg for arg in arguments if arg != "--all"):
         if complete or pathlib.Path(source).name in {
+            "mod_fmr_drainage_response_binding.f90",
             "mod_fmr_serialized_reference_backend.f90",
             "mod_macropore_single_column_runtime.f90",
             "mod_macropore_execution_contract.f90",

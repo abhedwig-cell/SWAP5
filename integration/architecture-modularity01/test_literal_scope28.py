@@ -26,6 +26,32 @@ class CurrentLiteralControls(original.LiteralScope15):
                     s.validate(dict(self.accepted),
                                lambda p: self.read(p) + (b'!' if p == path else b''))
 
+    def test_legacy_drainage_recipes_include_the_dramet3_provider(self):
+        import re
+        import subprocess
+        import sys
+        provider = 'src/process/mod_drainage_dramet3_response.f90'
+        binding = 'src/runtime/mod_fmr_drainage_response_binding.f90'
+        for gate in ('a9_top_input', '_perch20_transaction_continuation'):
+            with self.subTest(gate=gate):
+                path = 'tests/fpm/run_ppa_wu05' + gate + '.sh'
+                recipe = self.read(path).decode()
+                inputs = re.search(r'MODULE_SRC=\((.*?)\n\)', recipe, re.S).group(1).split()
+                self.assertIn(binding, inputs)
+                for args in (inputs, [provider, *inputs]):
+                    plan = subprocess.check_output(
+                        [sys.executable, '-B', s.DEP_HELPER28, *args], cwd=s.R, text=True
+                    ).splitlines()
+                    self.assertEqual(plan.count(provider), 1)
+                    self.assertLess(plan.index(provider), plan.index(binding))
+                    self.assertEqual(len(plan), len(set(plan)))
+                    self.assertIn('src/runtime/mod_macropore_single_column_runtime.f90', plan)
+
+    def test_drainage_helper_refuses_reader_and_tree_drift(self):
+        self.refuse(s.DEP_HELPER28)
+        with self.assertRaises(AssertionError):
+            s.validate(dict(self.accepted), lambda p:
+                       self.read(p) + (b'!' if p == s.DEP_HELPER28 else b''))
 
 if __name__ == '__main__':
     unittest.main()

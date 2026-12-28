@@ -5,34 +5,23 @@ cd "$ROOT"
 fail(){ echo "PPA_WU02_INDEPENDENT_FAIL $*" >&2; exit 1; }
 
 CANONICAL="0d1798aafbf43417801d75a140e4f4f3cef74bd8"
-BOOT="src/runtime/mod_fmr_production_application_bootstrap.f90"
-
-changed_src="$(git diff --name-only "$CANONICAL"...HEAD -- src | sort)"
-[[ "$changed_src" == "$BOOT" ]] || fail "production scope widened: $changed_src"
-
-# The scientific qbot owner is intentionally inherited, not rewritten here.
-for locked in \
-  src/adapter/mod_b110_serialized_context_binding.f90 \
-  src/runtime/mod_fmr_serialized_reference_backend.f90 \
-  src/solver/mod_reference_richards_temporal_indicator.f90 \
-  src/solver/mod_soil_water_solver_contract.f90 \
-  src/legacy/b1_10_port/headcalc.f90; do
-  [[ "$(git rev-parse "HEAD:$locked")" == "$(git rev-parse "$CANONICAL:$locked")" ]] || fail "science owner drift: $locked"
-done
-
+# Require the complete production tree independently of the owner's check.
+[[ -z "$(git status --porcelain)" ]] || fail 'dirty checkout'
+[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'production tree drift'
 grep -Fq '"conclusion": "success"' qualification/F-VQ75_STATUS.json || fail 'independent F-VQ75 PASS absent'
 grep -Fq '"unsupported_nearby_bottom_mode_fail_closed": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 fail-closed evidence absent'
 grep -Fq '"O0_O2_semantic_identity": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 O0/O2 evidence absent'
 grep -Fq '"production_canonical_admitted": true' integration/f-ci/F-CI62P_STATUS.json || fail 'F-CI62P production admission absent'
 
-# Independent application-surface audit: exactly one additional homogeneous
-# profile is admitted; groundwater ownership remains mode 5 only.
+# Check the complete current exclusion guard and mode 5 ownership.
 python3 - <<'PY'
 from pathlib import Path
 src=Path("src/runtime/mod_fmr_production_application_bootstrap.f90").read_text()
 assert "prescribed_qbot_profile = .true." in src
 assert "prescribed_qbot_profile = prescribed_qbot_profile .and. config%tiles(i)%parameters%bottom_mode == 2" in src
-assert "if (.not. groundwater_profile .and. .not. standalone_profile .and. .not. prescribed_qbot_profile) then" in src
+assert ("if(.not.groundwater_profile.and..not.standalone_profile.and..not.prescribed_qbot_profile.and.&"
+        ".not.ordinary_head_profile.and..not.ordinary_cauchy_profile.and..not.ordinary_explicit_cauchy_profile.and.&"
+        ".not.ordinary_lysimeter_profile)then") in "".join(src.split())
 assert "tile%parameters%bottom_mode /= 2" in src
 assert "ready = self%registry%active_count() == size(self%columns) .and. all(self%participant_handles > 0_int64) .and. &" in src
 assert "all(self%parameters%bottom_mode == 5)" in src
@@ -68,7 +57,16 @@ grep -Fq 'PPA_WU01_STANDALONE_REFERENCE_RICHARDS_RUNTIME=PASS' "$tmp/wu01.txt" |
 grep -Fq 'PPA_WU01_FGC49D_CONTEXT_FROM_PRODUCTION_OWNER=PASS' "$tmp/wu01.txt" || fail 'mode5 groundwater preservation'
 
 binding="src/runtime/mod_fmr_legacy_bottom_boundary_application_binding.f90"
-[[ "$(git rev-parse "HEAD:$binding")" == "$(git rev-parse "$CANONICAL:$binding")" ]] || fail 'SWBOTB=6 adapter changed'
+python3 - "$CANONICAL" "$binding" <<'PYCODE'
+import subprocess, sys
+from pathlib import Path
+def resolver(text):
+    start = text.index("  subroutine fmr_resolve_legacy_bottom_boundary(")
+    end = "  end subroutine fmr_resolve_legacy_bottom_boundary"
+    return text[start:text.index(end,start)+len(end)]
+before = subprocess.check_output(["git","show",sys.argv[1]+":"+sys.argv[2]],text=True)
+assert resolver(before) == resolver(Path(sys.argv[2]).read_text()), "legacy SWBOTB resolver changed"
+PYCODE
 grep -Fq 'if (legacy_swbotb == 6) then' "$binding" || fail 'SWBOTB=6 mapping absent'
 grep -Fq 'binding%typed_bottom_flux = 0.0_real64' "$binding" || fail 'SWBOTB=6 zero flux absent'
 
