@@ -1,0 +1,39 @@
+name: MOD27 independent MC owner preservation
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity27-builder-mc-owner.yml']
+permissions:
+  contents: read
+jobs:
+  owner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PIN: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/hupsel51/*.py
+            /integration/f-ci/hupsel51-water-balance/*.json
+            /integration/nomacro-coverage01/*.json
+      - name: Run existing MC current owner on the actual independent candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          mkdir "$RUNNER_TEMP/mod27-mc"
+          python -B integration/architecture-modularity01/mc_successor14.py --report "$RUNNER_TEMP/mod27-mc/MC_CONTROLS.json" --rc1-report "$RUNNER_TEMP/mod27-mc/MC_CURRENT_RC1_PRESERVATION.json" 2>&1 | tee "$RUNNER_TEMP/mod27-mc/owner.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod27-independent-mc-owner
+          path: ${{ runner.temp }}/mod27-mc
+          retention-days: 30
