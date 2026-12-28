@@ -22,6 +22,15 @@ class Scope(unittest.TestCase):
             with self.subTest(path=path, view='reader'), self.assertRaises(AssertionError):
                 s.validate(self.now, lambda p: changed if p == path else self.read(p))
 
+    def test_free_drainage_selection_required(self):
+        path = select_native.WORKFLOW
+        changed = self.read(path).replace(b'--args history', b'')
+        self.assertNotEqual(changed, self.read(path))
+        with self.assertRaises(AssertionError):
+            s.validate({**self.now, path: s.entry(changed)}, self.read)
+        with self.assertRaises(AssertionError):
+            s.validate(self.now, lambda p: changed if p == path else self.read(p))
+
     def test_exact_persisted_postimage(self):
         s.validate(self.now, self.read)
 
