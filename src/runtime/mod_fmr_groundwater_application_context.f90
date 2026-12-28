@@ -480,13 +480,16 @@ contains
       return
     end if
 
+    ! Reject the entire request before any tile can acquire a live candidate.
+    ! In serial order a late invalid head would otherwise leave earlier tiles busy.
+    if (.not. all(ieee_is_finite(cell_heads_m))) return
+
     self%last_parallel_schedule = FMR_GW_PARALLEL_SCHEDULE_SERIAL
     self%last_static_load_ratio = 1.0_real64
     self%last_selected_load_ratio = 1.0_real64
 
     if (self%worker_count == 1) then
       do i = 1, size(self%cells)
-        if (.not. ieee_is_finite(cell_heads_m(i))) return
         first = self%cells(i)%tile_begin
         last = first + self%cells(i)%tile_count - 1
         if (first < 1 .or. last > size(self%tiles) .or. last < first) then
@@ -531,7 +534,6 @@ contains
       self%trial_valid = .false.
 
       do i = 1, size(self%cells)
-        if (.not. ieee_is_finite(cell_heads_m(i))) return
         first = self%cells(i)%tile_begin
         last = first + self%cells(i)%tile_count - 1
         if (first < 1 .or. last > size(self%tiles) .or. last < first) then

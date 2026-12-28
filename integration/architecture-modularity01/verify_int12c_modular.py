@@ -9,6 +9,9 @@ import verify_scope as scope
 ACTOR = '1f384abf336a2a344b95475b1e1c889df8ee2b24'
 OWNER = 'f2e825d99006e5ab160f130f207903518e1efd4a'
 ARCHIVE = '46d5b24784888d6f6d2102e76a419fcc789f94e16771c2b4a1e0903c7c20d4ac'
+RETRY_ACTOR = '43cb9f6fc649eb6a8f6d19b5dd4a304f0b39311e'
+RETRY_ARCHIVE = '07208fd34b954fed9aaa46c51fc9d112eae5ffef69452db9a5c0df8e27c61646'
+CONTEXT = 'src/runtime/mod_fmr_groundwater_application_context.f90'
 WINDOW = '98e323ef612c82510d6dd3e5741c4d51b324051db7c13a6846d14798ed194717'
 DRIVERS = (
     'tests/fpm/test_f_mig431_int12_c.f90',
@@ -27,8 +30,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def read_archive(raw):
-    assert digest(raw) == ARCHIVE, 'Changed GNU14 evidence archive'
+def read_archive(raw, expected=ARCHIVE):
+    assert digest(raw) == expected, 'Changed GNU14 evidence archive'
     with tarfile.open(fileobj=io.BytesIO(raw), mode='r:xz') as archive:
         members = archive.getmembers()
         assert len(members) == len(set(archive.getnames()))
@@ -121,6 +124,54 @@ def rejection_controls(raw, files, read):
     return 9
 
 
+def verify_retry(original, retry, read):
+    """Match the new application run to its own sources and the retained oracle."""
+    key = 'int12real/compile_sources.json'
+    prior = {k: v for k, v in original.items() if k.startswith('int12real/')}
+    assert retry.keys() == prior.keys()
+    # Includes the generated driver, compiler identity, return codes, markers
+    # and all eight raw application outputs for both optimizations.
+    for name in prior.keys() - {key}:
+        assert retry[name] == prior[name], name
+    before, after = json.loads(prior[key]), json.loads(retry[key])
+    assert len(before) == len(after) == 290
+    assert [a['path'] for a, b in zip(before, after) if a != b] == [CONTEXT]
+    for a, b in zip(before, after):
+        path = a['path']
+        assert path == b['path']
+        data = read(path)
+        assert digest(data) == b['sha256'] and scope.entry(data).split()[-1] == b['git_blob'], path
+        if path == CONTEXT:
+            assert data == scope.git('show', RETRY_ACTOR + ':' + path)
+
+
+def verify_both(raw, files, retry_raw, read):
+    # The first archive predates the fix. Its one superseded source must
+    # still match the original tested commit. No unmeasured input is allowed.
+    def original(path):
+        return scope.git('show', ACTOR + ':' + path) if path == CONTEXT else read(path)
+
+    verify(files, original)
+    controls = rejection_controls(raw, files, original)
+    retry = read_archive(retry_raw, RETRY_ARCHIVE)
+    verify_retry(files, retry, read)
+    for check in (
+        lambda: read_archive(retry_raw[:-1] + bytes([retry_raw[-1] ^ 1]), RETRY_ARCHIVE),
+        lambda: verify_retry(files, retry, original),
+        lambda: verify_retry(files, retry, lambda p: read(p) + (b'!' if p == CONTEXT else b'')),
+        lambda: verify_retry(files, {**retry, 'int12real/o2.txt': b''}, read),
+        lambda: verify_retry(files, {**retry, 'int12real/compile_sources.json':
+                                     files['int12real/compile_sources.json']}, read),
+    ):
+        try:
+            check()
+        except AssertionError:
+            controls += 1
+        else:
+            raise AssertionError('Modified retry evidence was accepted')
+    return controls
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Assertions required')
@@ -129,9 +180,10 @@ def main():
     files = read_archive(raw)
     def read(path):
         return (scope.R / path).read_bytes()
-    verify(files, read)
-    controls = rejection_controls(raw, files, read)
+    retry = Path(__file__).with_name('MOD28_INT12C_RETRY.tar.xz').read_bytes()
+    controls = verify_both(raw, files, retry, read)
     print(json.dumps(dict(status='MODULAR_INT12C_RECORDED_OUTPUTS_VERIFIED',
+                          retry_actor=RETRY_ACTOR, retry_archive_sha256=RETRY_ARCHIVE,
                           negative_controls=controls, head=source['actual_head'], tested_actor=ACTOR, old_owner=OWNER,
                           current_native_execution_in_this_check=False, archive_sha256=ARCHIVE,
                           full_scientific_equivalence=False)))
