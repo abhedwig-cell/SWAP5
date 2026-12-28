@@ -7,7 +7,8 @@ mkdir -p "$BUILD"
 trap 'rm -rf "$BUILD"' EXIT
 fail(){ echo "PPA_WU05A7_REAL_FAIL $*" >&2; exit 1; }
 
-COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace)
+# Match the public water build. Keep byte comparisons independent of FMA support.
+COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace)
 MODULE_SRC=(
   tests/fsi/fsi04_real_headcalc_stubs.f90
   src/solver/mod_soil_water_accepted_step_direction_contract.f90

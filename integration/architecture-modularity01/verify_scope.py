@@ -558,7 +558,30 @@ TRANSFER33 = {
 }
 
 
+REPLAY36 = {
+    'integration/architecture-modularity01/test_scope.py': '100644 blob 9446dcaa535e899c6b96ffa426cfd6b279b722ca',
+    'tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh': '100644 blob 2138cdda3bbf3da99e0db2de5a8f27a2b8a64c60',
+    'tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh': '100644 blob 7e711270a109f23768367edad476833273d2851b',
+    'tests/fpm/run_ppa_wu05a10_rapid_drain.sh': '100644 blob 9eac35f20413e5aa563100e2a75877739e0fb534',
+    'tests/fpm/run_ppa_wu05a9_top_input.sh': '100644 blob 0fbdbe4283fcf8207c5767c67eee0482bd65d08c',
+}
+
+
 def validate(now, read):
+    ref = '0def5658384568c726461437953e056cdc7bc1c9'
+    parent = tree(ref)
+    assert set(now) == set(parent), 'Changed replay inventory'
+    for path in parent:
+        if path != BUILDER27_ENTRY:
+            assert now[path] == REPLAY36.get(path, parent[path]), ('Unreviewed replay delta', path)
+    for path in (*REPLAY36, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Replay reader mismatch', path)
+    prior = validate_transfer33(parent, lambda p:
+        read(p) if now[p] == parent[p] else git('show', ref + ':' + p))
+    return {**prior, 'macro_replay36': REPLAY36, 'fresh_native_execution_required': True}
+
+
+def validate_transfer33(now, read):
     ref = '1e40ebcc9a82ce2364351cd2830078125df77afd'
     parent = tree(ref)
     assert set(now) == set(parent), 'Changed transfer inventory'
