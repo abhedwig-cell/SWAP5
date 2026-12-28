@@ -972,6 +972,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - name: Compiler identity
         run: gfortran --version
       - name: KIM operator and real provider geometry at O0 and O2
@@ -995,6 +1001,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - run: sudo apt-get update && sudo apt-get install -y gfortran-13
       - name: Verify exact current source and retained native evidence
         run: |
@@ -1017,15 +1029,32 @@ jobs:
                git diff --quiet "$policy_source" HEAD -- src app reference tools tests; }; then
             ahl_exact=true
           fi
-          if [[ "$ahl_exact" == true ]] || {
+          # Replay the original five-path assertion only on the source it describes.
+          # The live tree must pass its own exact guard and all native jobs below.
+          thermal_owners=(77f3736198bdc54caa5d7d5ad2894413c0edb535)
+          if [[ -f integration/architecture-modularity01/verify_scope.py ]]; then
+            python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/thermal-live.json"
+            python3 -B tests/dataqual15/test_thermal_profile_production.py
+            thermal_owners+=(a196c27c35ed96406ae29217415116df389fe955)
+          fi
+          if [[ "$ahl_exact" == true || "${#thermal_owners[@]}" -gt 1 ]] || {
              git merge-base --is-ancestor "$grass_base" HEAD &&
              [[ "$(git diff --name-only --no-renames "$grass_base" HEAD -- src app reference tools)" == app/grass_project/initial_interval.f90 ]];
           }; then
-            prior="$RUNNER_TEMP/grass-thermal-predecessor"
-            git worktree add --detach "$prior" 77f3736198bdc54caa5d7d5ad2894413c0edb535
-            trap 'git worktree remove "$prior"' EXIT
-            (cd "$prior" && python3 -B tests/dataqual15/test_thermal_profile_production.py &&
-              python3 -B tests/dataqual15/thermal_profile_production.py --verify-only)
+            for owner in "${thermal_owners[@]}"; do
+              (
+                prior="$RUNNER_TEMP/grass-thermal-$owner"
+                git worktree add --no-checkout --detach "$prior" "$owner"
+                trap 'git worktree remove "$prior"' EXIT
+                git -C "$prior" sparse-checkout set --no-cone '/src/' '/app/' '/tests/' '/tools/' \
+                  '/.github/workflows/grass-thermal-production.yml' '/integration/dataqual15/STATUS.json' \
+                  '/integration/dataqual15/THERMAL_PROFILE_PRODUCTION_SCOPE_20261105.json' \
+                  '/integration/dataqual15/THERMAL_PROFILE_PRODUCTION_WINDOWS_20261105.tar.xz'
+                git -C "$prior" checkout --quiet --detach "$owner"
+                (cd "$prior" && python3 -B tests/dataqual15/test_thermal_profile_production.py &&
+                  python3 -B tests/dataqual15/thermal_profile_production.py --verify-only)
+              )
+            done
           else
             python3 -B tests/dataqual15/test_thermal_profile_production.py
             python3 -B tests/dataqual15/thermal_profile_production.py --verify-only
