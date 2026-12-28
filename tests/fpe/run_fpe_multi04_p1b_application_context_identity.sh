@@ -27,10 +27,21 @@ assert capture(handle.value)==0
 heads=(ctypes.c_double*2)(h1.value,h2.value)
 flux=(ctypes.c_double*2)()
 tan=(ctypes.c_double*2)()
+# Reject either bad cell before any tile becomes busy. A valid retry must
+# succeed immediately, without an extra discard or a new origin capture.
+for bad in (0,1):
+    invalid=(ctypes.c_double*2)(*heads)
+    invalid[bad]=float("nan")
+    assert trial(handle.value,2,invalid,flux)==1, ("invalid head",bad)
+    assert trial(handle.value,2,heads,flux)==0, ("retry after rejection",bad)
+    assert discard(handle.value)==0
+
 assert trial(handle.value,2,heads,flux)==0
 assert tangent(handle.value,2,tan)==0
 print("MULTI04_P1B_FLUX="+",".join(f"{x:.17e}" for x in flux))
 print("MULTI04_P1B_TANGENT="+",".join(f"{x:.17e}" for x in tan))
+# The inner runner compares FGC49D_ rows between O0 and O2.
+print("FGC49D_MULTI04_P1B_VALUES="+(bytes(flux)+bytes(tan)).hex())
 assert discard(handle.value)==0
 assert abort(handle.value)==0
 assert release(handle.value)==0

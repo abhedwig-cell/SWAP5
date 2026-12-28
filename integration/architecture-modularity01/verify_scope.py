@@ -527,6 +527,11 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    '.github/workflows/f-perf-canon01-b2.yml': '100644 blob 479e05844a11f2c4a6566885cde736b48e54a9cd',
+    '.github/workflows/f-vq124-fgc49d-independent.yml': '100644 blob 3be6a1e99bc5992f65c70ba8715009553227a37b',
+    '.github/workflows/f-gc49d-production-application-context.yml': '100644 blob 92a1703af97bd1b398372dd83db495521d2e842f',
+    'src/runtime/mod_fmr_groundwater_application_context.f90': '100644 blob 0b757243bf21b85b838f9ac36895d7f7ac643129',
+    'tests/fpe/run_fpe_multi04_p1b_application_context_identity.sh': '100644 blob 5991599692486c620f52dad2076de0516976f8c1',
     'tests/fpe/run_fpe_multi04_p1_backend_ownership.sh': '100755 blob 6da9ddc04d5d3cf55ed5d8da3b76f7c22bd5a422',
     'tests/fpe/run_fpe_setup04_production_admission.sh': '100644 blob 0607dac4925b53457c0ccbe78705eebc5afbdcb5',
     'tests/fpe/run_fpe_multi04_p1c_application_context_scaling.sh': '100644 blob 432dbd81004ee6c082cabb74b5aaf8874b62883e',
