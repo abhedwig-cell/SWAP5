@@ -527,6 +527,7 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fpe/run_fpe_approx02_a2_multistep.sh': '100644 blob 8b3f26bf659db99cccc857857cf18d39dbea9827',
     '.github/workflows/pub-gc-e7-current-canonical-reconciliation.yml': '100644 blob bc8c3f3e07e5e812762fa16ecf4a9fda4ab36138',
     'integration/architecture-modularity01/verify_e7_snapshot.py': '100644 blob d37878ecd4fc981c2d089d86c754fc155028f858',
     'src/runtime/mod_fmr_serialized_reference_backend.f90': '100644 blob 849c66bb0f58b86675fc538c4c3f5dd6949a1d40',
