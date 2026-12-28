@@ -15,8 +15,8 @@
     "prior_FCI_run": 52273909500,
     "prior_FCI_status": "PASS",
     "new_perf01_run": 52275104938,
-    "new_ci_status": "PERF01_PASS_OTHER_GATES_PENDING",
-    "canonical_admitted": false,
+    "new_ci_status": "ALL_17_PR_WORKFLOWS_SUCCESS",
+    "canonical_admitted": true,
     "perf01_success": {
       "run": 52275104938,
       "artifact": 18040378808,
@@ -27,7 +27,97 @@
       "actor": "cbf6334c1b11badc5c93ec5ef521a05212ec46da",
       "tree": "b9e661591b57dbd2f90158e17ea38e4c889d2135",
       "raw_readback": true
-    }
+    },
+    "actual_merge": "8a453b14502a3396fb547859575c59403d31118f",
+    "merge_tree_verified": true,
+    "canonical_workflows": "pending",
+    "pr_runs": [
+      [
+        "SWAP5-PERF01 exact implementation admission",
+        52275104938,
+        "success"
+      ],
+      [
+        "F-CI canonical qualification",
+        52275105097,
+        "success"
+      ],
+      [
+        "SWAP431 root constant LRV qualification",
+        52275104906,
+        "success"
+      ],
+      [
+        "F-MIG431-INT12-E detailed interception qualification",
+        52275105026,
+        "success"
+      ],
+      [
+        "ARCH-MOD01 explicit hydraulic isolation",
+        52275104936,
+        "success"
+      ],
+      [
+        "F-GC42 live whole-window service",
+        52275105021,
+        "success"
+      ],
+      [
+        "SWAP431 crop CO2 response qualification",
+        52275105038,
+        "success"
+      ],
+      [
+        "F-MIG431-INT12-D Gash qualification",
+        52275105142,
+        "success"
+      ],
+      [
+        "F-CI110 reconstructed performance admission",
+        52275104915,
+        "success"
+      ],
+      [
+        "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        52275105033,
+        "success"
+      ],
+      [
+        "F-PE-ZERO-WASTE01 poisoned workspace",
+        52275104934,
+        "success"
+      ],
+      [
+        "SWAP431 crop rootgrow DVS qualification",
+        52275104975,
+        "success"
+      ],
+      [
+        "F-MIG431 LOW08-A qualification",
+        52275105018,
+        "success"
+      ],
+      [
+        "SWAP431 empirical root oxygen qualification",
+        52275104939,
+        "success"
+      ],
+      [
+        "F-MIG431-INT12-P0 qualification",
+        52275105062,
+        "success"
+      ],
+      [
+        "MC-SOL01 file-driven Reference column",
+        52275104990,
+        "success"
+      ],
+      [
+        "MC-SOL01 original SWP chemistry",
+        52275104958,
+        "success"
+      ]
+    ]
   },
   "structural_actor": {
     "branch": "codex/modularity28-executor-only-candidate",
@@ -68,7 +158,7 @@
     "concrete_runtime_blob": "6c34aa4d3554be919d36db6e4e60cec2f26e2d36",
     "macro_physics_changes_excluded": true,
     "biological_adapter_changes_excluded": true,
-    "root_scope_not_extended": true,
+    "root_scope_not_extended": false,
     "test_runs": [
       52274729898,
       52275176789,
@@ -128,7 +218,87 @@
         }
       ],
       "readback": true
+    },
+    "actual_macro_trial": {
+      "run": 52275176789,
+      "artifacts": [
+        {
+          "name": "mod28-original-real-macro-trial",
+          "id": 18042955137,
+          "digest": "sha256:30262c21423eacbcb2587d550aa7afc8d97e039798ccf17d7159d9a81da4ce6a"
+        }
+      ],
+      "status": "PASS"
+    },
+    "hupsel_preservation": {
+      "run": 52275403377,
+      "artifacts": [
+        {
+          "name": "mod28-hupsel-O2",
+          "id": 18041143797,
+          "digest": "sha256:4e53308a7255ed7ef82a597096e41c4d4bcee3074f868843c9e5b879db9e21bd"
+        },
+        {
+          "name": "mod28-hupsel-O0",
+          "id": 18041113698,
+          "digest": "sha256:16e9661746b5f4993d55120200b54a33fd0643c0b604aa5a04d3793a851d23c5"
+        }
+      ],
+      "status": "PASS"
+    },
+    "practical_runs": [
+      {
+        "run": 52277484635,
+        "artifacts": [
+          {
+            "name": "mod28-practical-O0",
+            "id": 18042836527,
+            "digest": "sha256:727e8279762ffe4a4c69b50f3ac41a63ea78068bc45ef12a6f027a97437538c7"
+          }
+        ],
+        "status": "PASS",
+        "daily_rows": 4384,
+        "own_cold_suffix_rows": 4378,
+        "daily_records_and_native_endpoint_cross_opt_exact": true
+      },
+      {
+        "run": 52277027243,
+        "artifacts": [
+          {
+            "name": "mod28-practical-O2",
+            "id": 18041744856,
+            "digest": "sha256:30b6b24cb0b1aeb4492c31f22758db925920109ff7da96037c8d5b465e7e33e1"
+          }
+        ],
+        "status": "PASS",
+        "daily_rows": 4384,
+        "own_cold_suffix_rows": 4378,
+        "daily_records_and_native_endpoint_cross_opt_exact": true
+      }
+    ],
+    "proof": {
+      "run": 52277487841,
+      "actor": "c2cdcea34da6f974db61fa93cf1e362d05f81f1f",
+      "tree": "03e733cf09d7b58e9dca7a20787bbd055bdb0635",
+      "artifact": {
+        "name": "perf01-historical-and-current-source",
+        "id": 18041668768,
+        "digest": "sha256:2911e2a2f25e1f2ef9a51090800c032d1df71c243dcee17398d54b4971716716"
+      },
+      "actual_inputs": 252,
+      "independent_mutation_refusals": true
+    },
+    "integration_pr": {
+      "number": 2141,
+      "head": "f01a8e110ba9810e1ca4f972ec889ba3a445c54b",
+      "base": "8a453b14502a3396fb547859575c59403d31118f",
+      "tree": "03e733cf09d7b58e9dca7a20787bbd055bdb0635",
+      "state": "draft"
+    },
+    "andelst_water": {
+      "run": 52277129488,
+      "status": "PENDING"
     }
   },
-  "next": "Finish exact CI on builder, rebase only proven isolated architecture surface onto admitted builder, keep biological science separate. No formal release."
+  "next": "Reconcile post-merge builder runs, 70 PR workflows, Andelst prescribed v5 water and exact current head before admitting #2141. Keep #2136 biological season separate."
 }
