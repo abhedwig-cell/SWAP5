@@ -1,0 +1,228 @@
+{
+  "work_unit": "ARCH-MOD01 evolving free-drainage switch",
+  "issue": 2105,
+  "pr": 2143,
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "base": "d21fbe11f17735c65431c3a876440c7f8e402004",
+  "tested_head": "96bfc7aeffb5c85bfa7da154782aebee6164b745",
+  "tree": "af630a7eb76c79a08173f40e9989ab13071772f7",
+  "github_merge_preview_same_tree": "77ed981e2a0a6a9cf62a11815bc84065ac5d0d4b",
+  "changed_paths": [
+    ".github/workflows/architecture-modularity01.yml",
+    "integration/architecture-modularity01/macro_switch_probe.f90",
+    "integration/architecture-modularity01/test_scope.py",
+    "integration/architecture-modularity01/verify_scope.py"
+  ],
+  "status": "Focused local qualification at the tested head. GitHub Actions pending at capture. No canonical admission or release.",
+  "scope": "Synthetic four-cell pressure response to inflow shutoff with free drainage. Matrix-only mode 7, swkimpl=0. Prior zero dh/dt verified under steady equal fluxes. The macro-on trial uses the original policy. Production solver, restart format, acceptance defaults and mass limits unchanged.",
+  "invariants": [
+    3,
+    5,
+    7,
+    13,
+    23,
+    27
+  ],
+  "source_tests": 27,
+  "native_required": true,
+  "reproduction": [
+    "Check out tested_head with a clean worktree and GNU Fortran 14.2. Run test_scope.py, verify_scope.py --output <outside-path> and select_native.py under integration/architecture-modularity01 with python -B.",
+    "For each OPT in O0 O2 use a fresh RUNNER_TEMP and set OMP_NUM_THREADS=1. Use D=integration/architecture-modularity01. Run python -B $D/run_probes.py --opt $OPT --drivers hydraulic private_poison macro restart macro_switch_supported surface_composition legacy_optional --output \"$RUNNER_TEMP/arch-build\". The captured parent REPORT.json files document provider provenance only. Native probe results are fresh.",
+    "Execute bash -e <path-to-step30.sh> from the repository root. Without arguments $RUNNER_TEMP/arch-build/free_drainage must fail its first off trial as retained.",
+    "Run python -B $D/run_linked_probe.py --build \"$RUNNER_TEMP/arch-build\" --driver tests/fpe/test_fpe_elastic65_mode7_csafe_binding.f90 --name binding30 and inspect both return codes in ADDITIONAL_binding30.json.",
+    "For the separate combined candidate check out its exact head, run the same scope tests and python -B <path-to-check_union30.py> from its root. This is a source comparison only."
+  ],
+  "separate_reconciliation": {
+    "head": "b53b8ad217365c8e81eee26fb7777d6fbf76c297",
+    "parents": [
+      "1f384abf336a2a344b95475b1e1c889df8ee2b24",
+      "96bfc7aeffb5c85bfa7da154782aebee6164b745"
+    ],
+    "exact_union_except_validator": true,
+    "checkout_workflows": 38,
+    "checkout_actions": 72,
+    "rejected_mutations": 82,
+    "native_inputs_unchanged_vs_probe": true,
+    "tree": "67f6a803cd5c07fbd5a15344954acfc5f58ad9a3",
+    "source_tests": 27,
+    "scope": "Independent candidate only. No hosted checkout or scientific jobs inferred. The same Fortran drivers, inputs and ARCH workflow were retained. No duplicate model execution."
+  },
+  "native": {
+    "O0": {
+      "free_drainage": {
+        "status": "PASS",
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources_checked": 196,
+        "objects_checked": 189,
+        "additional_compiles": [],
+        "driver_compile_and_link_s": 0.9481867189988407,
+        "execution_s": 5.068331944001329,
+        "other_costs": "UNKNOWN"
+      },
+      "binding30": {
+        "status": "PASS",
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources_checked": 196,
+        "objects_checked": 189,
+        "additional_compiles": [],
+        "driver_compile_and_link_s": 0.4008214980003686,
+        "execution_s": 0.0031803199999558274,
+        "other_costs": "UNKNOWN"
+      },
+      "original_no_argument_diagnostic": "Retained failure. Status 2, 5 temporal rejections, exit 1."
+    },
+    "O2": {
+      "free_drainage": {
+        "status": "PASS",
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources_checked": 196,
+        "objects_checked": 189,
+        "additional_compiles": [],
+        "driver_compile_and_link_s": 6.188119817001279,
+        "execution_s": 1.9877662880007847,
+        "other_costs": "UNKNOWN"
+      },
+      "binding30": {
+        "status": "PASS",
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources_checked": 196,
+        "objects_checked": 189,
+        "additional_compiles": [],
+        "driver_compile_and_link_s": 1.8914407909996953,
+        "execution_s": 0.0028172219990665326,
+        "other_costs": "UNKNOWN"
+      },
+      "original_no_argument_diagnostic": "Retained failure. Status 2, 5 temporal rejections, exit 1."
+    }
+  },
+  "stdout_stderr_identical_between_optimizations": true,
+  "findings": {
+    "identity_temporal_refusals": [
+      5,
+      17
+    ],
+    "headcalc_calls": [
+      15,
+      51
+    ],
+    "missing_history_and_budget_refused": true,
+    "local_pressure_budget_cm": 1e-05,
+    "first_interval": {
+      "STATUS": 0.0,
+      "ADMISSION": 0.0,
+      "ATTEMPTS": 166.0,
+      "HEAD": 166.0,
+      "MASS": 1.9922214919421144e-17,
+      "SOLVER_REJ": 0.0,
+      "TEMP_REJ": 133.0,
+      "MASS_REJ": 0.0,
+      "TEMP_MAX": 0.9995084425209891,
+      "MASS_MAX": 1.6835033936563396e-16
+    },
+    "macro_trial": {
+      "MASS": -4.2197148553135833e-16,
+      "MACRO_BEFORE": 0.2,
+      "MACRO_AFTER": 0.19998323967673237,
+      "HEAD_CALC": 3.0,
+      "NONLINEAR": 13.0
+    },
+    "matrix_interval_vs_512": {
+      "N": 512.0,
+      "OUT_CM": 0.00014278412118821237,
+      "MAX_DH_CM": 0.0005262729265353983
+    },
+    "matrix_day_1000": {
+      "INTERVALS": 1000.0,
+      "OUT_CM": 0.08952197156194765,
+      "MAX_BALANCE_CM": 4.690692279041286e-15,
+      "TOP_HEAD_CM": -130.10619272543354,
+      "BOTTOM_HEAD_CM": -128.28133429578776
+    },
+    "day_grids_vs_1000": {
+      "2000": {
+        "N": 2000.0,
+        "OUT_CM": 0.08953388268700893,
+        "DELTA_OUT_CM": 1.1911125061284111e-05,
+        "MAX_DH_CM": 0.004720132514790976,
+        "FROM_PRIOR_CM": 0.004720132514790976
+      },
+      "4000": {
+        "N": 4000.0,
+        "OUT_CM": 0.08953999540017679,
+        "DELTA_OUT_CM": 1.8023838229144773e-05,
+        "MAX_DH_CM": 0.0071401167147371325,
+        "FROM_PRIOR_CM": 0.002419984199946157
+      },
+      "8000": {
+        "N": 8000.0,
+        "OUT_CM": 0.08954311451467568,
+        "DELTA_OUT_CM": 2.1142952728037123e-05,
+        "MAX_DH_CM": 0.008374024543940095,
+        "FROM_PRIOR_CM": 0.0012339078292029626
+      },
+      "16000": {
+        "N": 16000.0,
+        "OUT_CM": 0.08954470401408467,
+        "DELTA_OUT_CM": 2.27324521370198e-05,
+        "MAX_DH_CM": 0.00900238368606665,
+        "FROM_PRIOR_CM": 0.0006283591421265555
+      },
+      "32000": {
+        "N": 32000.0,
+        "OUT_CM": 0.08954550614836378,
+        "DELTA_OUT_CM": 2.35345864161296e-05,
+        "MAX_DH_CM": 0.00931937611520084,
+        "FROM_PRIOR_CM": 0.00031699242913418857
+      },
+      "64000": {
+        "N": 64000.0,
+        "OUT_CM": 0.0895459083355193,
+        "DELTA_OUT_CM": 2.3936773571653358e-05,
+        "MAX_DH_CM": 0.009478299136020496,
+        "FROM_PRIOR_CM": 0.0001589230208196568
+      }
+    },
+    "day_comparisons_vs_16000": {
+      "32000": {
+        "N": 32000.0,
+        "MAX_DH_CM": 0.00031699242913418857,
+        "DELTA_OUT_CM": 8.021342791098007e-07
+      },
+      "64000": {
+        "N": 64000.0,
+        "MAX_DH_CM": 0.0004759154499538454,
+        "DELTA_OUT_CM": 1.2043214346335596e-06
+      }
+    },
+    "restart": "In-memory export and restore. All 999 subsequent intervals after the first and all 8000 after midday match in sampled pressure, moisture, derivative, ponding, groundwater level and integrated input/output bits.",
+    "balance_check_cm": 1e-10
+  },
+  "limits": [
+    "The 1000-interval day misses the exploratory 0.001 cm pressure comparison against 64000. Small water balance residuals do not guarantee time accuracy. The 16000 comparison is empirical, not an absolute error bound or production recommendation.",
+    "Day runs are matrix only. No field, original SWAP 4.3.1 equivalence, macro-season or on-disk restart claim. The earlier D7 node/ledger discrepancy is separate and remains unresolved."
+  ],
+  "next_step": "Reconcile the parent CI results and the isolated checkout candidate before any integration. Test actual supplied history on a supported historical forcing before generalization.",
+  "raw": {
+    "archive": "MOD30_NATIVE.tar.xz",
+    "sha256": "05a815bf20892381a1b9a9d4f59d71f6602e768fda1bddc58b5ad13470d983ba",
+    "member_sha256": {
+      "scope30.json": "4996818e9fb41a89d0df5b92c743b12e78374d096b1a420e06c3398591f4879f",
+      "scope30.log": "17fe2ed119d8580478734c0881d50682172b2507691ca33fb6e394d2a434824c",
+      "selection30.log": "ef7ccc8158efc4c1d1d1c4d95d461b4d01d1897f13ccc1115771c971b71ad918",
+      "step30.sh": "81f10ebceb5ec1e22f249a61b19a23ffb5f05e96b7df6c465e36e6bb18a9e6c6",
+      "align30.json": "83cf6a8680d8952fa66b84de96bc231d961e4c8df2cda798466f4db650fe2920",
+      "align30test.log": "16a88d53f222005cbab967ae48e6477be973cb658d6b7298d29b8b8f086bb42b",
+      "align30selection.log": "a4fba0b16354d01dc66a3b14aecadbf317698b324329542e096b07421c502327",
+      "check_union30.py": "24b3357338225c401b7606ddc7057e8dfbff6a4859ec00f710eb7530041e498a",
+      "union30.log": "9e91fcd6a9b9c149d62f91cf62abc5a15216f6836dc6d27fe470d90b596caa2d",
+      "fullO0/REPORT.json": "7a00c8902b84ac35490c34f34212c4541a4aca9af0ae5f90fcf14890c06b4adf",
+      "fullO0/ADDITIONAL_free_drainage.json": "52aabd72d8bc389d09daf64239b217b1d238fd13549783cd18a3fc80a4aa3246",
+      "fullO0/ADDITIONAL_binding30.json": "ab6b9d57ee8627bdd6ef6cebeb287e11fb86a8c30f57538fc2dc84e9dbba425c",
+      "refusal30O0.log": "4b37b1c833147bdcbac1c1d70182e5dba35ddc3a92b454bb4c2fa4dcc3984026",
+      "fullO2/REPORT.json": "166228cdb32becd9b21235aed9bcddbf459053e4af5b9a171313953a54240be7",
+      "fullO2/ADDITIONAL_free_drainage.json": "c9ec3505caccbc14c3670e9a9614b1f41b0b549eea032434e27f2cbbedf30ba2",
+      "fullO2/ADDITIONAL_binding30.json": "8262ac4ff65231bd01a41255dc620602b9cd4fe70d5eb79a807bd56cf96925a6",
+      "refusal30O2.log": "941c25ef3663e6b6f1f1b7e8e6af2f785a2c197bd88e108fbd3764b98c04dcf2"
+    }
+  }
+}
