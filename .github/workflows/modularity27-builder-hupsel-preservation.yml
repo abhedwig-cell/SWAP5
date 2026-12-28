@@ -1,0 +1,110 @@
+name: MOD27 independent historical Hupsel preservation
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity27-builder-hupsel-preservation.yml']
+permissions:
+  contents: read
+jobs:
+  hupsel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      PIN: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+      OPT: ${{ matrix.opt }}
+      FC: gfortran-13
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tools/solute/
+            /reference/swap-4.3.1/projects/1.hupselbrook/
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+      - name: Original Hupsel 120 days with real disk continuation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          test "$(gfortran-13 -dumpfullversion)" = 13.3.0
+          root="$RUNNER_TEMP/mod27-hupsel"
+          mkdir "$root"
+          gfortran-13 --version > "$root/compiler.txt"
+          python -B tools/solute/build_project.py --fallow-reader --optimization "$OPT" --output "$root/build" 2>&1 | tee "$root/build.log"
+          run(){
+            local role="$1" day="$2"; shift 2
+            python -B tools/solute/run_fallow_project.py reference/swap-4.3.1/projects/1.hupselbrook/swap.swp --bundle "$root/build" --prepare-days 120 --stop-at-day "$day" --timeout-seconds 300 --output "$root/$role" "$@" 2>&1 | tee "$root/$role.log"
+          }
+          run five 5
+          run full120 120
+          run direct30 30
+          run restart30 30 --restart "$root/five"
+          run restart120 120 --restart "$root/restart30"
+      - name: Verify raw outputs and original restart endpoint and all budgets
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,csv,math,os,re
+          from pathlib import Path
+          w=Path(os.environ['RUNNER_TEMP'])/'mod27-hupsel'
+          sha=lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          c=json.loads((w/'build/column/build-complete.json').read_text())
+          b=json.loads((w/'build/bundle.json').read_text())
+          assert c['candidate']==os.environ['PIN'] and c['status']==b['status']=='BUILT'
+          assert c['flags'][0]=='-'+os.environ['OPT'] and '13.3.0' in c['compiler']
+          assert all(sha(p)==h for p,h in c['input_sha256'].items())
+          assert all(sha(p)==h for p,h in b['executable_sha256'].items())
+          files=('state.csv','temperature.csv','endpoint.csv','restart.bin','budget.csv','checkpoint.bin')
+          # Actual historical PERF01 endpoint and all six O0/O2 MOD25 raw outputs
+          # from authenticated artifacts 17768737581 and 17768319117.
+          expected=['2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b','423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e','7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1','909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c','9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553','909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c']
+          roles={'five':5,'full120':120,'direct30':30,'restart30':30,'restart120':120}
+          records={}
+          for role,day in roles.items():
+              p=w/role;m=json.loads((p/'manifest.json').read_text())
+              assert m['build_candidate']==c['candidate'] and m['status']=='COMPLETE' and m['returncode']==0
+              assert m['compiler']==c['compiler'] and m['build_input_sha256']==c['input_sha256']
+              assert all(sha(p/n)==h for n,h in m['files'].items())
+              assert m['executable_sha256']==c['executable_sha256']==b['executable_sha256'][b['exe']]
+              assert m['input_sha256']==sha(p/'input.nml') and m['swp_sha256']==sha(p/'input.swp')
+              marker=re.findall(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$',(p/'input.nml').read_bytes())
+              assert len(marker)==1 and marker[0].decode()==b['executable_sha256'][b['fallow_reader']]
+              parent={'restart30':'five','restart120':'restart30'}.get(role)
+              assert m['parent_restart_sha256']==(sha(w/parent/'restart.bin') if parent else None)
+              rows=list(csv.DictReader((p/'budget.csv').open()))
+              assert rows and float(rows[-1]['t1_day'])==day
+              assert all(math.isfinite(float(v)) for row in rows for v in row.values())
+              water=max(abs(float(row['water_residual_cm'])) for row in rows)
+              solute=max(abs(float(row['solute_residual_mg_cm2'])) for row in rows)
+              assert water<1e-10 and solute<1e-10
+              records[role]=dict(day=day,water=water,solute=solute,windows=len(rows),parent=m['parent_restart_sha256'],sha256={n:sha(p/n) for n in files})
+          assert records['full120']['windows']==121
+          assert list(records['full120']['sha256'].values())==expected
+          for a,z in [('direct30','restart30'),('full120','restart120')]:
+              assert all(sha(w/a/n)==sha(w/z/n) for n in files[:4]),(a,z)
+          result=dict(status='ACTUAL_INDEPENDENT_HISTORICAL_COMPILER_120_AND_COLD_PASS',source=c['candidate'],compiler=c['compiler'],optimization=os.environ['OPT'],records=records,canonical_admission_claimed=False)
+          (w/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(result['status'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod27-hupsel-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/mod27-hupsel/*/
+            !${{ runner.temp }}/mod27-hupsel/build/**/*
+            ${{ runner.temp }}/mod27-hupsel/build/bundle.json
+            ${{ runner.temp }}/mod27-hupsel/build/**/build-complete.json
+            ${{ runner.temp }}/mod27-hupsel/*.log
+            ${{ runner.temp }}/mod27-hupsel/RESULT.json
+          retention-days: 30
