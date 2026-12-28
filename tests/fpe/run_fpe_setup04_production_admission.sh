@@ -235,6 +235,10 @@ for raw in m.group(1).splitlines():
         print(p)
 PY
 )
+  # The extracted TEMPORAL08 array omits its dependency expansion.
+  (( ${#MODULE_SRC[@]} )) || fail "empty TEMPORAL08 source list"
+  python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}" > "$out/ordered-sources.txt"
+  mapfile -t MODULE_SRC < "$out/ordered-sources.txt"
   COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fPIC -fopenmp)
   objects=()
   for source in "${MODULE_SRC[@]}"; do
