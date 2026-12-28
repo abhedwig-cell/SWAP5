@@ -88,7 +88,8 @@ jobs:
       - run: bash tests/fpe/run_fpe_approx02_a2c_production_binding.sh
 
   fgc44-default-exact:
-    runs-on: ubuntu-latest
+    # Match the standalone exact-identity owner on the same runner family.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
