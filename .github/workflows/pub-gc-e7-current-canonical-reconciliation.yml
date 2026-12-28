@@ -7,6 +7,8 @@ on:
     paths:
       - 'docs/publication/PUB_GC_E7_CURRENT_CANONICAL_RECONCILIATION_20260919.*'
       - 'tests/publication/validate_pub_gc_e7_current_canonical_reconciliation.py'
+      - 'integration/architecture-modularity01/verify_e7_snapshot.py'
+      - 'tests/publication/validate_pub_gc_e7_component_domain.py'
       - '.github/workflows/pub-gc-e7-current-canonical-reconciliation.yml'
       - 'docs/publication/PUB_GC_E7_REALISTIC_COMPONENT_DOMAIN_RESULT.json'
       - 'src/runtime/mod_fmr_production_application_bootstrap.f90'
@@ -48,12 +50,25 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/integration/f-ci/nomacro-complete01/*.zip
-            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+            /docs/publication/PUB_GC*
+            /docs/publication/PUBLICATION_PROGRAMME.md
+            /docs/publication/figures/PUB_GC*
+            /docs/publication/figures/generate_pub_gc_numeric_figures.py
+            /integration/architecture-modularity01/verify_scope.py
+            /integration/architecture-modularity01/verify_e7_snapshot.py
+            /integration/m1/M1_C3_FINAL_WHOLE_HUPSEL_TYPED_ADAPTER_QUALIFICATION.json
+            /integration/audits/PPA_WU0*.json
+            /integration/audits/PPA_LOW02_TIME_STATUS.json
+            /integration/audits/PPA_ROOT_HYD0*.json
+            /integration/research/HYDRO_MEMORY_*.json
+            /src/runtime/mod_fmr_production_application_bootstrap.f90
+            /src/runtime/mod_fmr_serialized_reference_backend.f90
+            /src/solver/mod_reference_richards_temporal_indicator.f90
+            /tests/publication/validate_pub_gc_e7_*.py
+            /tests/research/support/mod_hydro_memory_acc02_f*_bridge.f90
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Validate E7 against current canonical application envelope
-        run: python tests/publication/validate_pub_gc_e7_current_canonical_reconciliation.py
+      - name: Verify the original E7 publication and the current application boundary
+        run: python -B integration/architecture-modularity01/verify_e7_snapshot.py
