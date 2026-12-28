@@ -1,0 +1,324 @@
+{
+  "CAN": "8a453b14502a3396fb547859575c59403d31118f",
+  "MR48": "e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc",
+  "CHILD48": "a707fbd5df88c50444497dc142818ecd90d64e68",
+  "BASE48": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "tree": "1631218aeda65f186c78692922512588b3440dc8",
+  "historical_owner": "b2f50469841295fb2d89f16fc7b937e62cf2af89",
+  "historical_windows_sha256": "cde4d0c8540d1b385612b0999203894b715a5e141fb89f283e14e217d2e14bb7",
+  "profile": "PRESSURE_FILM_REFINED",
+  "method": "Direct local measurement of the current original-input model and canonical with identical GNU compiler, optimization, selected input bytes, TTUTIL and unmodified project audit routines. The archived 236-provider run is a separate historical reference. No solver, tolerance or historical pin changed.",
+  "hosted_pass": false,
+  "whole_scientific_admission": false,
+  "production_admission": false,
+  "historic_236_provider_gate_claimed": false,
+  "opts": {
+    "O0": {
+      "binding": {
+        "candidate_source": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+        "candidate_executable": "cf1f14f5e163f06a6c418cacdd5e2b32f1c735813b413bf44fa9731383cf0d10",
+        "canonical_executable": "6d6d11f93d1e32660c31d46456b4eaaa3f66d76d7934451b568c008005aa7559",
+        "candidate_providers": 232,
+        "canonical_providers": 237,
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fopenmp",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow"
+        ],
+        "original_inputs": 153,
+        "source_delta": {
+          "removed": [
+            "src/process/macropore/mod_macropore_covering_layer_input.f90",
+            "src/process/macropore/mod_macropore_standard_storage.f90",
+            "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+            "src/runtime/mod_macropore_single_column_runtime.f90",
+            "src/runtime/mod_macropore_standard_rate_adapter.f90",
+            "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+            "src/solver/mod_macropore_exchange_overlay_provider.f90"
+          ],
+          "added": [
+            "src/runtime/mod_macropore_execution_contract.f90",
+            "src/runtime/mod_macropore_runtime_policy.f90"
+          ],
+          "modified": [
+            "src/runtime/mod_fmr_serialized_reference_backend.f90"
+          ]
+        }
+      },
+      "days": 1096,
+      "intervals": 1097,
+      "crop_days": 602,
+      "substeps": 1354028,
+      "runtime_seconds": {
+        "candidate": 1836.9978711689982,
+        "canonical": 1833.2529129219984
+      },
+      "input_hashes": {
+        "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+        "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+        "maize.crp": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+        "swap.swp": "743cff140613f2ffb8171c02dff273fb95ba57ae229a6558d20cd6f637790db0",
+        "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+        "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+        "input.nml": "14d7a87e52d2de20f70e55005e40aa756f8c713e1758fc9f0d57a60940ee89c7"
+      },
+      "reference_archive": "b22758b72f94916a4d4c03bc9f472d1c957e81dc42c98cd7111bbda468ee484e",
+      "frozen_bounds": "9fad4d3d5fab026ca97251fc47f3aa08a93eaf082fbd8af9b975b585de71a528",
+      "ledgers": {
+        "water": {
+          "maximum_independent_daily_defect": 4.4353409833775004e-14,
+          "maximum_continuity_defect": 0.0,
+          "cumulative_independent_defect": -2.842170943040401e-14
+        },
+        "solute": {
+          "maximum_independent_daily_defect": 9.739535566932744e-12,
+          "maximum_continuity_defect": 0.0,
+          "cumulative_independent_defect": -5.263700586510822e-11
+        }
+      },
+      "wet_cuts": [
+        {
+          "day": 930,
+          "export_cm": 0.08741806745967076,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 956,
+          "export_cm": 0.07682875067016316,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 989,
+          "export_cm": 0.01280636437475403,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 1033,
+          "export_cm": 0.050336265546247455,
+          "accepted_stock_cm": 0.027036800000000003
+        }
+      ],
+      "strict_own_restarts": 10,
+      "controls": {
+        "owner": 37,
+        "writer": 6,
+        "app": 11,
+        "selector": 2
+      },
+      "profiles_34_nodes": 16,
+      "endpoint": "b46eed64d4e2c57bf80b6d18ed743ad09cb0d68bc44f6629e2c481369161f0a8",
+      "same_reports": [
+        "budget.csv",
+        "crop.csv",
+        "endpoint.csv",
+        "temperature.csv",
+        "germination.csv",
+        "state.csv"
+      ],
+      "same_checkpoints": 32,
+      "same_audit_ignoring_elapsed": true,
+      "scientific_passing": 36,
+      "total": 37,
+      "failed": {
+        "oxygen": {
+          "error": 0.0002446796897271103,
+          "limit": 5.371840000016327e-07,
+          "inside_frozen_bound": false,
+          "worst_day": 584
+        }
+      },
+      "oxygen": {
+        "day": 584,
+        "native": 0.0033488614572728895,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.0002446796897271103
+      },
+      "canonical_oxygen": {
+        "day": 584,
+        "native": 0.0033488614572728895,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.0002446796897271103
+      },
+      "historical_oxygen": {
+        "day": 584,
+        "native": 0.0033488614852679407,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.00024467966173205916
+      },
+      "historical_substeps": {
+        "first_day": 4.083333333333333,
+        "max_abs": 226.0,
+        "worst_day": 603.0
+      }
+    },
+    "O2": {
+      "binding": {
+        "candidate_source": "7f31b836250c4612e62683087bcbd4c1ebe5ada5",
+        "candidate_executable": "fa510dabc54377bccfb1d6d6e12e3f5153edc039659dfd68dae1b8dfbc7b9f62",
+        "canonical_executable": "ffc91f422c90c90fbe5301878cb607287b35e3ee3069972d35c178335a783484",
+        "candidate_providers": 232,
+        "canonical_providers": 237,
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fopenmp",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow"
+        ],
+        "original_inputs": 153,
+        "source_delta": {
+          "removed": [
+            "src/process/macropore/mod_macropore_covering_layer_input.f90",
+            "src/process/macropore/mod_macropore_standard_storage.f90",
+            "src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90",
+            "src/runtime/mod_macropore_single_column_runtime.f90",
+            "src/runtime/mod_macropore_standard_rate_adapter.f90",
+            "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+            "src/solver/mod_macropore_exchange_overlay_provider.f90"
+          ],
+          "added": [
+            "src/runtime/mod_macropore_execution_contract.f90",
+            "src/runtime/mod_macropore_runtime_policy.f90"
+          ],
+          "modified": [
+            "src/runtime/mod_fmr_serialized_reference_backend.f90"
+          ]
+        }
+      },
+      "days": 1096,
+      "intervals": 1097,
+      "crop_days": 602,
+      "substeps": 1354028,
+      "runtime_seconds": {
+        "candidate": 1033.8585053780007,
+        "canonical": 1018.6090636090012
+      },
+      "input_hashes": {
+        "potato.crp": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707",
+        "283.met": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6",
+        "maize.crp": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33",
+        "swap.swp": "743cff140613f2ffb8171c02dff273fb95ba57ae229a6558d20cd6f637790db0",
+        "grass.crp": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882",
+        "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+        "input.nml": "14d7a87e52d2de20f70e55005e40aa756f8c713e1758fc9f0d57a60940ee89c7"
+      },
+      "reference_archive": "b22758b72f94916a4d4c03bc9f472d1c957e81dc42c98cd7111bbda468ee484e",
+      "frozen_bounds": "9fad4d3d5fab026ca97251fc47f3aa08a93eaf082fbd8af9b975b585de71a528",
+      "ledgers": {
+        "water": {
+          "maximum_independent_daily_defect": 4.4353409833775004e-14,
+          "maximum_continuity_defect": 0.0,
+          "cumulative_independent_defect": -2.842170943040401e-14
+        },
+        "solute": {
+          "maximum_independent_daily_defect": 9.739535566932744e-12,
+          "maximum_continuity_defect": 0.0,
+          "cumulative_independent_defect": -5.263700586510822e-11
+        }
+      },
+      "wet_cuts": [
+        {
+          "day": 930,
+          "export_cm": 0.08741806745967076,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 956,
+          "export_cm": 0.07682875067016316,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 989,
+          "export_cm": 0.01280636437475403,
+          "accepted_stock_cm": 0.027036800000000003
+        },
+        {
+          "day": 1033,
+          "export_cm": 0.050336265546247455,
+          "accepted_stock_cm": 0.027036800000000003
+        }
+      ],
+      "strict_own_restarts": 10,
+      "controls": {
+        "owner": 37,
+        "writer": 6,
+        "app": 11,
+        "selector": 2
+      },
+      "profiles_34_nodes": 16,
+      "endpoint": "b46eed64d4e2c57bf80b6d18ed743ad09cb0d68bc44f6629e2c481369161f0a8",
+      "same_reports": [
+        "budget.csv",
+        "crop.csv",
+        "endpoint.csv",
+        "temperature.csv",
+        "germination.csv",
+        "state.csv"
+      ],
+      "same_checkpoints": 32,
+      "same_audit_ignoring_elapsed": true,
+      "scientific_passing": 36,
+      "total": 37,
+      "failed": {
+        "oxygen": {
+          "error": 0.0002446796897271103,
+          "limit": 5.371840000016327e-07,
+          "inside_frozen_bound": false,
+          "worst_day": 584
+        }
+      },
+      "oxygen": {
+        "day": 584,
+        "native": 0.0033488614572728895,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.0002446796897271103
+      },
+      "canonical_oxygen": {
+        "day": 584,
+        "native": 0.0033488614572728895,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.0002446796897271103
+      },
+      "historical_oxygen": {
+        "day": 584,
+        "native": 0.0033488614852679407,
+        "original": 0.003593541147,
+        "limit": 5.371840000016327e-07,
+        "absolute_error": 0.00024467966173205916
+      },
+      "historical_substeps": {
+        "first_day": 4.083333333333333,
+        "max_abs": 226.0,
+        "worst_day": 603.0
+      }
+    }
+  },
+  "cross_optimization": {
+    "same_reports": [
+      "budget.csv",
+      "crop.csv",
+      "endpoint.csv",
+      "temperature.csv",
+      "germination.csv",
+      "state.csv"
+    ],
+    "checkpoint_differences": []
+  },
+  "bundle": {
+    "sha256": "b4ffe8d2b00fd8924395dacf864f20dde6968ea40f4f23ca5836ac42e322dbdf",
+    "file": "MOD28_HUPSEL50.tar.xz",
+    "members": 395,
+    "size": 517504
+  }
+}
