@@ -1,0 +1,172 @@
+{
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "compiler": "14.2.0",
+  "hosted_prior": {
+    "run": 52316387114,
+    "merge": "fadb8b7f4d7bb21918a325494b7161041a1fbfc4",
+    "tree": "5f7fe98c27efea9ee3a54c5f65b5c3bf1bb1c211",
+    "parents": [
+      "8a453b14502a3396fb547859575c59403d31118f",
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    ],
+    "jobs": [
+      [
+        "current-canonical-tree",
+        161799623607,
+        "success"
+      ],
+      [
+        "fmr-production-compile",
+        162007224598,
+        "failure"
+      ],
+      [
+        "eb-i25-preservation",
+        162007224633,
+        "success"
+      ],
+      [
+        "fmr-production-runtime",
+        162007224693,
+        "success"
+      ],
+      [
+        "canonical-boundary",
+        162007224853,
+        "success"
+      ]
+    ],
+    "compile": [
+      "HEAD is now at fadb8b7f Merge 74277f7fbf3f5cd5815ea4b2617edef6fc541cbb into 8a453b14502a3396fb547859575c59403d31118f",
+      "FKT22_FMR_COMPILE_O0=PASS",
+      "FKT22_FMR_COMPILE_O2=PASS",
+      "FKT22_FMR_COMPILE_FAIL FD construction or persistent SAVE state detected"
+    ],
+    "runtime": [
+      "HEAD is now at fadb8b7f Merge 74277f7fbf3f5cd5815ea4b2617edef6fc541cbb into 8a453b14502a3396fb547859575c59403d31118f",
+      "FKT22_FMR_TRAJECTORY_DEFAULT_OFF=PASS",
+      "FKT22_FMR_TRAJECTORY_ACCEPTED_ROUTE=PASS",
+      "FKT22_FMR_ACCEPTED_STEPS=2",
+      "FKT22_FMR_ACCEPTED_BACKSOLVES=2",
+      "FKT22_FMR_GENERATION=2",
+      "FKT22_FMR_BOTTOM_EXCHANGE_DERIVATIVE=  2.50000000000000000E-001",
+      "FKT22_FMR_TRAJECTORY_PROVENANCE=PASS",
+      "FKT22_FMR_REJECTED_TRIAL_ISOLATION=PASS",
+      "FKT22_FMR_TRAJECTORY_PHYSICAL_IDENTITY=PASS",
+      "FKT22_FMR_SERIALIZED_RUNTIME_GATE=PASS",
+      "FKT22_FMR_RUNTIME_O0=PASS",
+      "FKT22_FMR_TRAJECTORY_DEFAULT_OFF=PASS",
+      "FKT22_FMR_TRAJECTORY_ACCEPTED_ROUTE=PASS",
+      "FKT22_FMR_ACCEPTED_STEPS=2",
+      "FKT22_FMR_ACCEPTED_BACKSOLVES=2",
+      "FKT22_FMR_GENERATION=2",
+      "FKT22_FMR_BOTTOM_EXCHANGE_DERIVATIVE=  2.50000000000000000E-001",
+      "FKT22_FMR_TRAJECTORY_PROVENANCE=PASS",
+      "FKT22_FMR_REJECTED_TRIAL_ISOLATION=PASS",
+      "FKT22_FMR_TRAJECTORY_PHYSICAL_IDENTITY=PASS",
+      "FKT22_FMR_SERIALIZED_RUNTIME_GATE=PASS",
+      "FKT22_FMR_RUNTIME_O2=PASS",
+      "FKT22_FMR_RUNTIME_O0_O2_IDENTITY=PASS",
+      "FKT22_FMR_PRODUCTION_RUNTIME_GATE=PASS"
+    ]
+  },
+  "local_current": {
+    "compile": {
+      "script": "tests/fkt/run_fkt22_fmr_compile_gate.sh",
+      "script_sha256": "00faa00af3129dcab660780c9f458c1ecfbf1f385f979dba494b72245826e982",
+      "markers": [
+        "FKT22_FMR_COMPILE_O0=PASS",
+        "FKT22_FMR_COMPILE_O2=PASS",
+        "FKT22_FMR_PRODUCTION_COMPILE_GATE=PASS"
+      ]
+    },
+    "runtime": {
+      "script": "tests/fkt/run_fkt22_fmr_runtime_gate.sh",
+      "script_sha256": "1e1d41dc7b7920b8676bf29e6d9c92bde647b7944ca833598bfe68d4781a5449",
+      "markers": [
+        "FKT22_FMR_TRAJECTORY_DEFAULT_OFF=PASS",
+        "FKT22_FMR_TRAJECTORY_ACCEPTED_ROUTE=PASS",
+        "FKT22_FMR_ACCEPTED_STEPS=2",
+        "FKT22_FMR_ACCEPTED_BACKSOLVES=2",
+        "FKT22_FMR_GENERATION=2",
+        "FKT22_FMR_BOTTOM_EXCHANGE_DERIVATIVE=  2.50000000000000000E-001",
+        "FKT22_FMR_TRAJECTORY_PROVENANCE=PASS",
+        "FKT22_FMR_REJECTED_TRIAL_ISOLATION=PASS",
+        "FKT22_FMR_TRAJECTORY_PHYSICAL_IDENTITY=PASS",
+        "FKT22_FMR_SERIALIZED_RUNTIME_GATE=PASS",
+        "FKT22_FMR_RUNTIME_O0=PASS",
+        "FKT22_FMR_TRAJECTORY_DEFAULT_OFF=PASS",
+        "FKT22_FMR_TRAJECTORY_ACCEPTED_ROUTE=PASS",
+        "FKT22_FMR_ACCEPTED_STEPS=2",
+        "FKT22_FMR_ACCEPTED_BACKSOLVES=2",
+        "FKT22_FMR_GENERATION=2",
+        "FKT22_FMR_BOTTOM_EXCHANGE_DERIVATIVE=  2.50000000000000000E-001",
+        "FKT22_FMR_TRAJECTORY_PROVENANCE=PASS",
+        "FKT22_FMR_REJECTED_TRIAL_ISOLATION=PASS",
+        "FKT22_FMR_TRAJECTORY_PHYSICAL_IDENTITY=PASS",
+        "FKT22_FMR_SERIALIZED_RUNTIME_GATE=PASS",
+        "FKT22_FMR_RUNTIME_O2=PASS",
+        "FKT22_FMR_RUNTIME_O0_O2_IDENTITY=PASS",
+        "FKT22_FMR_PRODUCTION_RUNTIME_GATE=PASS"
+      ]
+    }
+  },
+  "input_paths": 659,
+  "inventory": "719d326c6956a4e53925ee8463c49375096586fcd074ea6f38c438fa7b88b611",
+  "old_save_declarations": [
+    "7578:    integer,save::calls=0",
+    "7595:    integer,save::calls=0",
+    "7596:    logical,save::initialized=.false.,enabled=.false.",
+    "7783:            integer,save::calls=0"
+  ],
+  "previous_backend": "7d6ccd768a73f19baaa300cc74015ffb1d59daaabab421a8e89543a34593c4b9",
+  "current_backend": "e2453270251bc90ae4e1bc2a3d43ef7d73f26faa111ae652e6873dfe1aa1d800",
+  "refused_reinsertions": 4,
+  "runtime_lines_identical": 24,
+  "scope": "Direct local commands on the GitHub merge tree with the current workflow checkout. Four text-only reinsertions tested the unmodified grep. No hosted result claimed for the current candidate. No implicit-state, threaded safety or contact claim.",
+  "bundle": {
+    "sha256": "bb58a65c24bb90af061bbe7350f66575472a560835c8a6068937e3c4ffd62255",
+    "bytes": 23160
+  },
+  "perf01_readback_preflight": {
+    "run": 52398921416,
+    "timestamp": "2026-12-28T22:26:30Z",
+    "status_at_capture": "queued",
+    "attempt": 1,
+    "artifact_admitted": false,
+    "refused": [
+      "workflow_id",
+      "head_sha",
+      "run_attempt",
+      "event",
+      "head_branch",
+      "path",
+      "id",
+      "repository",
+      "job_id",
+      "job_head_sha",
+      "job_run_id",
+      "job_run_attempt",
+      "job_name",
+      "queued",
+      "missing attributes"
+    ]
+  },
+  "perf01_prior_control": {
+    "old_verified": 252,
+    "current_positive": false,
+    "refused": [
+      "previous six archives under new name",
+      "previous backend on updated sources",
+      "mode drift src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "mode drift src/runtime/mod_macropore_single_column_runtime.f90",
+      "mode drift src/runtime/mod_macropore_execution_contract.f90",
+      "mode drift src/runtime/mod_macropore_runtime_policy.f90",
+      "mode drift tools/solute/build_project.py",
+      "mode drift tests/fpm/run_ppa_wu05a8_real_richards.sh",
+      "mode drift tests/modularity/run_modular_tests.py"
+    ],
+    "scope": "Historical and refusal controls only. New measurement still required."
+  }
+}
