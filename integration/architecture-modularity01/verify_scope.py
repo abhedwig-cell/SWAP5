@@ -376,6 +376,9 @@ def check_executor28():
 # executor revision. Do not change any original gate, compiler or test command.
 CHECKOUT28_PARENT = 'f01a8e110ba9810e1ca4f972ec889ba3a445c54b'
 CHECKOUT28_TARGETS = {
+    '.github/workflows/dataqual15-joint-contact.yml': 1,
+    '.github/workflows/f-kt22-current-canonical-qualification.yml': 5,
+    '.github/workflows/dataqual15-nonlinear-thermal.yml': 2,
     '.github/workflows/ppa-wu01-production-application-bootstrap.yml': 1,
     '.github/workflows/ppa-low02-time.yml': 2,
     '.github/workflows/swap431-hydraulic-coverage.yml': 1,
