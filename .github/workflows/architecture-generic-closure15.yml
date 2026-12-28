@@ -49,7 +49,15 @@ jobs:
           gfortran --version
           python -B integration/architecture-modularity01/test_scope.py
           python -B integration/architecture-modularity01/test_closure_scope15.py
-          python -B integration/architecture-modularity01/test_literal_scope15.py
+          python -B integration/architecture-modularity01/test_literal_scope28.py
+          # The original positive assertion describes only the literal ARCH15 tree.
+          # Keep its full suite on that tree in addition to the live controls.
+          owner=4bbb3962eca3918bc0ace509a92831c52436ee42
+          historic="$RUNNER_TEMP/arch15"
+          git worktree add --no-checkout --detach "$historic" "$owner"
+          git -C "$historic" sparse-checkout set --no-cone '/integration/architecture-modularity01/*.py'
+          git -C "$historic" checkout --quiet --detach "$owner"
+          (cd "$historic" && python -B integration/architecture-modularity01/test_literal_scope15.py)
           python -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/closure15-source.json"
       - name: Genuine pool baseline and changed output, real concurrent physics
         run: python -B integration/architecture-modularity01/worker15_run.py --opt ${{ matrix.opt }} --output "$RUNNER_TEMP/worker15"

@@ -523,18 +523,26 @@ DRAINAGE30 = {
 }
 
 
+LITERAL28 = {
+    '.github/workflows/architecture-generic-closure15.yml': '100644 blob c9ccb0bb11248da69a32b6b6688375fcc4a7554c',
+    'integration/architecture-modularity01/test_literal_scope28.py': '100644 blob 889214623137d58d5a3c17da1842e1760699b4f5',
+}
+
+
 def validate(now, read):
     parent_ref = '0166dd843e164268b93ed53b579ebbcbff4d6370'
     parent = tree(parent_ref)
-    assert set(now) == set(parent), 'Changed drainage inventory'
+    expected = {**parent, **DRAINAGE30, **LITERAL28}
+    assert set(now) == set(expected), 'Changed drainage or control inventory'
     for path in now:
         if path != BUILDER27_ENTRY:
-            assert now[path] == DRAINAGE30.get(path, parent[path]), ('Unreviewed drainage delta', path)
-    for path in (*DRAINAGE30, BUILDER27_ENTRY):
-        assert entry(read(path)) == now[path], ('Drainage reader mismatch', path)
+            assert now[path] == expected[path], ('Unreviewed drainage or control delta', path)
+    for path in (*DRAINAGE30, *LITERAL28, BUILDER27_ENTRY):
+        assert entry(read(path)) == now[path], ('Drainage or control reader mismatch', path)
     prior = validate_owner28(parent, lambda path:
         read(path) if now[path] == parent[path] else git('show', parent_ref + ':' + path))
     return dict(status='DRAINAGE30_AND_OWNER28_SOURCE_BOUND', owner28=prior, drainage_inputs=DRAINAGE30,
+                literal_controls=LITERAL28,
                 compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
                 canonical_admission_granted_by_this_source_guard=False)
 
