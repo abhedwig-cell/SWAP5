@@ -37,6 +37,7 @@ program test_ppa_wu05_perch20_transaction_continuation
        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &
        MACRO_RUNTIME_CONVERGED
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
 
   real(real64),parameter::dt=1.0e-3_real64,tol=1.0e-12_real64
   integer,parameter::nd=1
@@ -277,7 +278,7 @@ contains
 
     policy%source_reduction_retry_enabled=.true.
     call backend%initialize(top)
-    call backend%configure_macropore_policy(policy,policy_ok)
+    call backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'PERCH20 transaction policy configure'
 
     call committed%capture_checkpoint(checkpoint,available)
@@ -344,7 +345,7 @@ contains
     call restored%capture_checkpoint(restored_checkpoint,available)
     if(.not.available)error stop 'PERCH20 transaction restored checkpoint'
     call restored_backend%initialize(top)
-    call restored_backend%configure_macropore_policy(policy,policy_ok)
+    call restored_backend%configure_macropore_policy(policy,policy_ok,executor=injected_macro_executor)
     if(.not.policy_ok)error stop 'PERCH20 transaction restored policy'
 
     call backend%run_trial(column,template,fparams,committed,forcing,numerical,fmr_dt,2.0_real64*fmr_dt,checkpoint, &

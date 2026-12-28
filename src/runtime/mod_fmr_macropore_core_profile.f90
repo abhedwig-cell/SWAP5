@@ -2,7 +2,7 @@ module mod_fmr_macropore_core_profile
   use,intrinsic::iso_fortran_env,only:real64
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   use mod_fmr_macropore_configuration,only:fmr_macropore_physical_config_t
-  use mod_macropore_single_column_runtime,only:macropore_runtime_policy_t
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
   implicit none
   private
   character(*),parameter,public::FMR_MACRO_CORE_OPERATOR_NAME='manual-darcy-surface-connection-v1'
