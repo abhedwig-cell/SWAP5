@@ -5,7 +5,7 @@ cd "$ROOT"
 BUILD="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/ppa-wu05-migmac01-active-e2e-${GITHUB_RUN_ID:-local}-$$"
 mkdir -p "$BUILD"
 trap 'rm -rf "$BUILD"' EXIT
-fail(){ echo "PPA_WU05_PERCH20_TX_FAIL $*" >&2; exit 1; }
+fail(){ echo "PPA_WU05_MIGMAC01_TX_FAIL $*" >&2; exit 1; }
 
 COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace)
 MODULE_SRC=(
@@ -115,12 +115,17 @@ for opt in 0 2; do
   gfortran "${COMMON[@]}" -O"$opt" -J "$OUT" -I "$OUT" -c \
     tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90 -o "$OUT/test.o"
   gfortran -O"$opt" "${objects[@]}" "$OUT/test.o" -o "$OUT/test"
+  "$OUT/test" dry | tee "$OUT/dry.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_DRY_ZERO_TRANSFER=PASS' "$OUT/dry.txt"
   "$OUT/test" | tee "$OUT/out.txt"
-  grep -Fq 'PPA_WU05_PERCH20_REJECT_ISOLATION=PASS' "$OUT/out.txt"
-  grep -Fq 'PPA_WU05_PERCH20_COMMIT_PUBLICATION=PASS' "$OUT/out.txt"
-  grep -Fq 'PPA_WU05_PERCH20_RESTART_CONTINUATION=PASS' "$OUT/out.txt"
-  grep -Fq 'PPA_WU05_PERCH20_TENTH_STEP_RECOVERY=PASS' "$OUT/out.txt"
-  grep -Fq 'PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_ACTIVE_COVERED_TRANSFER=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_ADAPTIVE_ROLLBACK=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_REJECT_ISOLATION=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_COMMIT_PUBLICATION=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_RESTART_CONTINUATION=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_TENTH_STEP_RECOVERY=PASS' "$OUT/out.txt"
+  grep -Fxq 'PPA_WU05_MIGMAC01_TRANSACTION_CONTINUATION_GATE=PASS' "$OUT/out.txt"
 done
+cmp "$BUILD/o0/dry.txt" "$BUILD/o2/dry.txt"
 cmp "$BUILD/o0/out.txt" "$BUILD/o2/out.txt"
-echo "PPA_WU05_PERCH20_TRANSACTION_O0_O2=PASS"
+echo "PPA_WU05_MIGMAC01_TRANSACTION_O0_O2=PASS"

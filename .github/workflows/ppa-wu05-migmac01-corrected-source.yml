@@ -10,6 +10,8 @@ on:
       - 'src/legacy/b1_10_port/headcalc.f90'
       - 'src/runtime/mod_fmr_macropore_configuration.f90'
       - 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+      - 'tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90'
+      - 'tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh'
       - 'tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90'
       - 'tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh'
       - 'tests/fpm/run_ppa_wu05a9_top_input.sh'
@@ -20,6 +22,8 @@ on:
   pull_request:
     paths:
       - 'src/legacy/b1_10_port/headcalc.f90'
+      - 'tests/fpm/test_ppa_wu05_migmac01_active_e2e.f90'
+      - 'tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh'
       - 'tests/fpm/test_ppa_wu05_migmac01_corrected_source_diagnostic.f90'
       - 'tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh'
       - '.github/workflows/ppa-wu05-migmac01-corrected-source.yml'
@@ -40,8 +44,8 @@ jobs:
             !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - name: Build and replay frozen corrected source on O0 and O2
         run: bash tests/fpm/run_ppa_wu05_migmac01_corrected_source_diagnostic.sh
-      - name: Diagnose legacy synthetic MIGMAC01 transaction E2E
-        continue-on-error: true
+      - name: Require dry and wet covering transfer, rollback and restart
+        if: always()
         run: bash tests/fpm/run_ppa_wu05_migmac01_active_e2e.sh
       - name: Preserve A9 surface-connected top input
         if: always()

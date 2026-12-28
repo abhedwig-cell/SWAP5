@@ -36,6 +36,7 @@ program test_ppa_wu05_migmac01_active_e2e
   use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t, &
        macropore_runtime_policy_t, macropore_runtime_result_t, MACRO_RUNTIME_INACTIVE, &
        MACRO_RUNTIME_CONVERGED
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   type(macropore_single_column_runtime_t) :: injected_macro_executor
 
@@ -64,7 +65,13 @@ program test_ppa_wu05_migmac01_active_e2e
   real(real64),allocatable::cofgen(:,:)
   real(real64)::heads(numnod),water(numnod),cond(numnod),cap(numnod),dkdh(numnod),storage_before,storage_after
   integer::i
-  logical::ok
+  logical::ok,dry
+  character(16)::scenario
+  real(real64),parameter::water_table=-0.5_real64,diameter=10.0_real64,ksat_cover=5.0_real64
+
+  call get_command_argument(1,scenario)
+  dry=trim(scenario)=='dry'
+  if(.not.dry.and.len_trim(scenario)>0)error stop 'MIGMAC01 unknown scenario'
 
   allocate(params%z(numnod),params%dz(numnod),params%node_distance(numnod),cofgen(24,numnod))
   params%parameter_set_id=505701_int64
@@ -82,8 +89,15 @@ program test_ppa_wu05_migmac01_active_e2e
   call initialize_b110_default_mvg_parameters(hp,cofgen)
   call bind_b110_default_mvg_provider(hyd,hp,dt)
 
-  heads=-100.0_real64
-  heads(2)=0.25_real64 ! active B1.11 covering cell, geometry-aligned limiter; accepted-head diagnostic
+  if(dry)then
+    ! Original isolated pressure pulse. Free drainage leaves node 2 unsaturated.
+    heads=-100.0_real64
+    heads(2)=0.25_real64
+  else
+    ! Hydrostatic start with a water table between nodes 1 and 2.
+    ! Closed external boundaries isolate the internal covering transfer.
+    heads=water_table-z
+  end if
   call hyd%evaluate(heads,water,cond,cap,dkdh)
 
   allocate(qdra(1,numnod),qssdi(numnod),qrot(numnod))
@@ -96,9 +110,10 @@ program test_ppa_wu05_migmac01_active_e2e
   request%base_state%pressure_head=heads
   request%base_state%water_content=water
   request%base_state%ponding_depth=0.0_real64
-  request%base_state%groundwater_level=-200.0_real64
+  request%base_state%groundwater_level=merge(-200.0_real64,water_table,dry)
   request%boundary%top_mode=FSI_TOP_MODE_EXPLICIT_FLUX
-  request%boundary%bottom_mode=7
+  request%boundary%bottom_mode=merge(7,2,dry)
+  request%boundary%bottom_flux=0.0_real64
   request%boundary%top_flux=0.0_real64
   request%boundary%bottom_head=-100.0_real64
   request%physical%macropore_active=.false.
@@ -122,6 +137,7 @@ program test_ppa_wu05_migmac01_active_e2e
   macro%dynamic_volume_cp=0.0_real64
 
   call setup_geometry(geometry_config)
+  if(.not.dry)request%physical%matrix_area_fraction=1.0_real64-geometry_config%static_volume_cp/dz
   call evaluate_macropore_geometry(geometry_config,macro%dynamic_volume_cp,geometry)
   if(.not.geometry%valid)error stop 'MIGMAC01 active geometry'
   macro%icp_bottom_domain=geometry%bottom_domain
@@ -141,7 +157,7 @@ program test_ppa_wu05_migmac01_active_e2e
   if(direct_result%status/=SW_SOLVE_CONVERGED)error stop 'MIGMAC01 active direct reference failed'
   policy%enabled=.false.
   call runtime%execute(solver,workspace,request,macro,geometry_config,rate_template,history_request,policy,result, &
-       covering_minimum_polygon_diameter_cm=10.0_real64,covering_ksat_cm_per_day=5.0_real64)
+       covering_minimum_polygon_diameter_cm=diameter,covering_ksat_cm_per_day=ksat_cover)
   if(result%status/=MACRO_RUNTIME_INACTIVE)error stop 'MIGMAC01 active inactive runtime status'
   if(any(transfer(result%matrix_result%candidate_state%water_content,[0_int64],numnod) /= &
          transfer(direct_result%candidate_state%water_content,[0_int64],numnod))) &
@@ -151,7 +167,7 @@ program test_ppa_wu05_migmac01_active_e2e
        error stop 'MIGMAC01 active inactive head identity'
   if(.not.result%macropore_candidate%same_values(macro_snapshot))error stop 'MIGMAC01 active inactive macro identity'
 
-  ! Active strict sorptivity-only coupling.
+  ! Evaluate covering transfer on the accepted coupled state.
   policy%enabled=.true.
   policy%inner_richards_exchange_enabled=.true.
   policy%max_correctors=80
@@ -162,7 +178,7 @@ program test_ppa_wu05_migmac01_active_e2e
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call runtime%execute(solver,workspace,request,macro,geometry_config,rate_template,history_request,policy,result, &
-       covering_minimum_polygon_diameter_cm=10.0_real64,covering_ksat_cm_per_day=5.0_real64)
+       covering_minimum_polygon_diameter_cm=diameter,covering_ksat_cm_per_day=ksat_cover)
   if(result%status/=MACRO_RUNTIME_CONVERGED)then
     write(*,'(*(g0))') 'MIGMAC01_ACTIVE_DIAG|STATUS=',result%status,'|RETRY=',result%retry_advised, &
          '|OUTER=',result%outer_iterations,'|PRED=',result%predictor_solves,'|CORR=',result%corrector_solves, &
@@ -174,14 +190,31 @@ program test_ppa_wu05_migmac01_active_e2e
   if(.not.result%inner_richards_exchange_used)error stop 'MIGMAC01 active direct route missing'
   write(*,'(*(g0))') 'MIGMAC01_ACTIVE_ACCEPTED|H2=',result%matrix_result%candidate_state%pressure_head(2), &
        '|COVERED=',result%covered_internal_transfer_cm,'|STATUS=',result%status
-  if(result%covered_internal_transfer_cm<=0.0_real64)error stop 'MIGMAC01 active covered transfer missing'
-  if(result%exchange_rate_node(2)>=0.0_real64)error stop 'MIGMAC01 active covered matrix sink missing'
   storage_after=sum(result%macropore_candidate%water_domain_cp)
-  if(storage_after<=storage_before)error stop 'MIGMAC01 active macro storage did not increase'
+  if(.not.all(ieee_is_finite([result%matrix_result%candidate_state%pressure_head(2), &
+       result%covered_internal_transfer_cm,result%exchange_rate_node(2),storage_before,storage_after, &
+       result%internal_exchange_residual_cm,result%macro_balance_residual_cm, &
+       result%vertical_flux%max_local_residual_rate])))error stop 'MIGMAC01 nonfinite transfer'
   if(abs(result%internal_exchange_residual_cm)>1.0e-9_real64)error stop 'MIGMAC01 active internal residual'
   if(abs(result%macro_balance_residual_cm)>1.0e-9_real64)error stop 'MIGMAC01 active macro residual'
   if(result%vertical_flux%max_local_residual_rate>1.0e-10_real64)error stop 'MIGMAC01 active vertical residual'
   if(.not.macro%same_values(macro_snapshot))error stop 'MIGMAC01 active accepted macro mutated'
+
+  if(dry)then
+    if(result%matrix_result%candidate_state%pressure_head(2)>=0.0_real64.or. &
+       result%covered_internal_transfer_cm/=0.0_real64.or.result%exchange_rate_node(2)/=0.0_real64) &
+       error stop 'MIGMAC01 dry covering input'
+    print '(a)', 'PPA_WU05_MIGMAC01_DRY_ZERO_TRANSFER=PASS'
+    stop
+  end if
+  if(result%matrix_result%candidate_state%pressure_head(2)<=0.0_real64)error stop 'MIGMAC01 covering head'
+  if(result%covered_internal_transfer_cm<=0.0_real64)error stop 'MIGMAC01 active covered transfer missing'
+  if(result%exchange_rate_node(2)>=0.0_real64)error stop 'MIGMAC01 active covered matrix sink missing'
+  if(storage_after<=storage_before)error stop 'MIGMAC01 active macro storage did not increase'
+  if(abs(storage_after-storage_before-result%covered_internal_transfer_cm)>tol) &
+       error stop 'MIGMAC01 unmatched macropore gain'
+  if(abs(dt*result%exchange_rate_node(2)+result%covered_internal_transfer_cm)>tol) &
+       error stop 'MIGMAC01 unmatched covering sink'
 
   call exercise_serialized_fmr()
 
@@ -223,7 +256,9 @@ contains
     logical :: prepared, state_ok, available, did_commit, persisted_ok, restored_ok, policy_ok
     integer :: commit_status, persistence_status
     integer(int64), parameter :: lineage=505801_int64, layout_id=505001_int64
-    real(real64), parameter :: fmr_dt=1.0e-3_real64
+    ! Use the full interval for adaptive rollback. Test the stable-step
+    ! counter separately at the first rejection-free dyadic subdivision.
+    real(real64), parameter :: fmr_dt=dt/8.0_real64
 
     fparams%parameter_set_id=lineage
     fparams%active_nodes=numnod
@@ -232,7 +267,7 @@ contains
     fparams%dz=dz
     fparams%node_distance=disnod(1:numnod)
     fparams%cofgen=cofgen
-    fparams%bottom_mode=7
+    fparams%bottom_mode=request%boundary%bottom_mode
     fparams%swkimpl=0
     fparams%swkmean=1
     fparams%swsophy=0
@@ -251,6 +286,10 @@ contains
     mcfg%geometry=geometry_config
     mcfg%rate_template=rate_template
     mcfg%history_template=history_request
+    mcfg%matrix_area_fraction=request%physical%matrix_area_fraction
+    mcfg%covering_parameters_available=.true.
+    mcfg%covering_minimum_polygon_diameter_cm=diameter
+    mcfg%covering_ksat_cm_per_day=ksat_cover
     if(.not.mcfg%valid_for_nodes(numnod))error stop 'MIGMAC01 active config validity'
     allocate(fparams%macropore)
     fparams%macropore=mcfg
@@ -260,7 +299,7 @@ contains
     initial%pressure_head=heads
     initial%water_content=water
     initial%ponding_depth=0.0_real64
-    initial%groundwater_level=-200.0_real64
+    initial%groundwater_level=request%base_state%groundwater_level
     initial%macropore=macro
 
     reduction_initial=macropore_reduction_continuation_t(level=1,stable_steps=7,previous_dt=fmr_dt)
@@ -305,13 +344,28 @@ contains
     call committed%snapshot(before_state,available)
     if(.not.available)error stop 'MIGMAC01 active before snapshot'
 
+    call backend%run_trial(column,template,fparams,committed,forcing,numerical,0.0_real64,dt,checkpoint, &
+         kres,candidate,kdiag,trusted_prepared_parameters=.true.)
+    if(.not.kres%completed.or..not.candidate%ready().or..not.kres%mass%complete.or. &
+         .not.ieee_is_finite(kres%mass%residual).or.abs(kres%mass%residual)>numerical%transaction%mass_tolerance.or. &
+         kdiag%temporal_acceptance_source/=TX_TEMPORAL_EXTERNAL_FULL_HALF.or.kdiag%temporal_rejections<1.or. &
+         kdiag%mass_rejections/=0.or.kdiag%solver_rejections/=0)error stop 'MIGMAC01 adaptive interval'
+    write(*,'(*(g0))')'MIGMAC01_ADAPTIVE|TEMP_REJ=',kdiag%temporal_rejections,'|MASS=',kres%mass%residual
+    call backend%discard_trial_candidate(candidate,kdiag)
+    call committed%snapshot(after_trial_state,available)
+    if(.not.available.or.candidate%ready())error stop 'MIGMAC01 adaptive discard'
+    if(.not.same_fmr_state(before_state,after_trial_state))error stop 'MIGMAC01 adaptive leak'
+    print '(a)', 'PPA_WU05_MIGMAC01_ADAPTIVE_ROLLBACK=PASS'
+
     call backend%run_trial(column,template,fparams,committed,forcing,numerical,0.0_real64,fmr_dt,checkpoint, &
          kres,candidate,kdiag,trusted_prepared_parameters=.true.)
     write(*,'(*(g0))') 'PPA_WU05A8_FMR_TRIAL_DIAG|STATUS=',kres%status,'|COMPLETED=',kres%completed, &
          '|TEMP_SOURCE=',kdiag%temporal_acceptance_source,'|TEMP_REJ=',kdiag%temporal_rejections, &
          '|MASS_REJ=',kdiag%mass_rejections,'|SOLVER_REJ=',kdiag%solver_rejections, &
          '|MASS=',kres%mass%residual
-    if(.not.kres%completed .or. .not.candidate%ready())error stop 'MIGMAC01 active active serialized trial'
+    if(.not.kres%completed .or. .not.candidate%ready())error stop 'MIGMAC01 active serialized trial'
+    if(kdiag%temporal_rejections/=0.or.kdiag%mass_rejections/=0.or.kdiag%solver_rejections/=0) &
+         error stop 'MIGMAC01 expected stable trial'
     if(.not.kres%mass%complete .or. abs(kres%mass%residual)>1.0e-8_real64)error stop 'MIGMAC01 active mass receipt'
     if(kdiag%temporal_acceptance_source/=TX_TEMPORAL_EXTERNAL_FULL_HALF) &
          error stop 'MIGMAC01 active temporal acceptance source'
