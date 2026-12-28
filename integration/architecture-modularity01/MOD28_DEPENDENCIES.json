@@ -1,0 +1,128 @@
+{
+  "baseline": "4ee57d17a3793a58c792d5de9cdd0a38f9e7918a",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "previous": "5b3e948f8c57f779f4c74913d20942c11e39b6e3",
+  "target": "865fcb6f0878a870433faa9a928e3d09de0090c6",
+  "local": "0e781632dc27f336cdde202d43004ca77def8553",
+  "tree": "949cb44b7a9915e430b993b379e02dd14cc16260",
+  "prior_failure": "SETUP04 and MULTI04-P1C did not supply the DRAMET3 module to the drainage binding.",
+  "local_environment": "GNU 14.2, nine logical CPUs in process affinity, initial OMP_NUM_THREADS=1. First local shared link used a static library. Restored the existing system libgfortran.so.5 for the scratch compiler.",
+  "raw_sources": 88,
+  "ordered_count": {
+    "w1": 280,
+    "w2": 280,
+    "w4": 280,
+    "p2": 279,
+    "baseline": 198,
+    "candidate": 280
+  },
+  "changed": [
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fpe/run_fpe_multi04_p1c_application_context_scaling.sh",
+    "tests/fpe/run_fpe_multi04_p2_hybrid_production_scheduling.sh",
+    "tests/fpe/run_fpe_setup04_production_admission.sh"
+  ],
+  "test_recipe": "Four lines added after extraction per recipe, no existing checks changed.",
+  "fresh_setup04_N1000_exit": 1,
+  "shared_objects_sha256": {
+    "objects": "a249b2b9e04752536ec5eb81901eaf290bf566bca0c88e07ef8efb01253c17c2",
+    "first": "be59e9ba9b9ae26075cceda863422d3be8b17769df7d86932aeae7b4e1a38d00"
+  },
+  "worker_replay": "Original generated O2 drivers relinked with shared objects from the candidate build. Runtime checksum and schedule observations only. No worker performance admission.",
+  "worker_observations": {
+    "1": [
+      "2.63219253438378203e-05",
+      "-1.46925912412419393e-02"
+    ],
+    "2": [
+      "2.63219253438378203e-05",
+      "-1.46925912412419393e-02"
+    ],
+    "4": [
+      "2.63219253438378203e-05",
+      "-1.46925912412419393e-02"
+    ],
+    "order0": {
+      "hybrid1": [
+        "0",
+        "1.000000000",
+        "1.000000000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "hybrid2": [
+        "1",
+        "1.000000000",
+        "1.000000000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "hybrid4": [
+        "1",
+        "1.004800000",
+        "1.004800000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "static4": [
+        "1",
+        "1.004800000",
+        "1.004800000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ]
+    },
+    "order1": {
+      "hybrid1": [
+        "0",
+        "1.000000000",
+        "1.000000000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "hybrid2": [
+        "2",
+        "1.600000000",
+        "1.000000000",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "hybrid4": [
+        "2",
+        "3.011764706",
+        "1.000094118",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ],
+      "static4": [
+        "1",
+        "3.011764706",
+        "3.011764706",
+        "2.72688376286602167e-05",
+        "-1.44816993927629999e-02"
+      ]
+    }
+  },
+  "current_refusals": {
+    "stale_test_plan": 3,
+    "int12c": 9
+  },
+  "current_source_tests": 42,
+  "ksatexm_current_and_historical": "PASS",
+  "provider_count_scope": "includes driver and fixture sources",
+  "impact": {
+    "paths": 91,
+    "status": "BLOCKED_OWNER_SELECTION"
+  },
+  "hosted_admission": false,
+  "timing": {
+    "SETUP04": "FAIL on original N=1000 run, median ratio 1.103898 exceeds 1.10. N=10000 and N=40000 not run locally. Duplicate controls passed and all six q and tangent sums agreed.",
+    "independent_diagnostic": "12 ABBA blocks, unchanged libraries. 24 initializations of each. Median ratio 0.656403. No substitution for the original failed gate.",
+    "worker_comparison": "Original summary scripts on reused-object results. P1C exceeded both speed minima. P2 missed the 1.02 limit against static at order 0. No full performance claim."
+  },
+  "bundle": {
+    "sha256": "9921507b1a0aa928ff253b520f404273d3517af199aee826ccab4c8a9cd9aa6d",
+    "file": "MOD28_DEPENDENCIES.tar.xz",
+    "members": 42
+  }
+}
