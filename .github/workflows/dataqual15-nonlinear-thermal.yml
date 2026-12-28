@@ -25,6 +25,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Exact current thermal and inherited numerical owner qualification
         run: python -B tests/dataqual15/verify_stock_runtime_production.py
@@ -47,6 +53,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Cold source-bound native build, nonlinear contact and original-input thermal prefix
         run: python -B tests/dataqual15/qualify_nonlinear_native_contact.py --optimization ${{ matrix.optimization }} --output native-contact-ci
