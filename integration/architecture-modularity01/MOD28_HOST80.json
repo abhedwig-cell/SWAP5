@@ -1,0 +1,147 @@
+{
+  "revision": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "purpose": "Prior hosted checks compared with source-matched local evidence. No new hosted approval or admission.",
+  "hosted": [
+    {
+      "url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52375731070/job/162003115936",
+      "head": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+      "test_merge": "5283bc64e00ffee4c466bd63417c69482d242dca",
+      "tree": "332261a9cb9c476c21b3e56685eae4c495077d33",
+      "job": "component",
+      "checkout_seconds": 2
+    },
+    {
+      "url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52375731231/job/162003116512",
+      "head": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+      "test_merge": "5283bc64e00ffee4c466bd63417c69482d242dca",
+      "tree": "332261a9cb9c476c21b3e56685eae4c495077d33",
+      "job": "poison-workspace",
+      "checkout_seconds": 275
+    },
+    {
+      "url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/52374283922/job/161998217661",
+      "head": "b2fe832299a93ee6a5e4d08695f5701c760a395c",
+      "test_merge": "2c58c5b623c3a2f39833c1b302db3b43eaaf4cbd",
+      "tree": "b352a234087da5ca7a427e3f35dc3c3e7537df03",
+      "job": "a2c-multistep",
+      "checkout_seconds": 437
+    }
+  ],
+  "joint": {
+    "artifact_id": 18095790178,
+    "digest": "2dbdf3096ba4b9a14c9a5f178851835b93f081788cb0cb8987ea1080184a5abe",
+    "unchanged_inventory": 819,
+    "git_sources": 48,
+    "emitted_files": 62,
+    "matched_stdout": 34,
+    "expected_refusal_messages": 2,
+    "groups": 9,
+    "events": 70
+  },
+  "checkout_only_proposal": {
+    "implemented_on_PR": false,
+    "guard": "DRAINAGE30_AND_OWNER28_SOURCE_BOUND",
+    "scope_checks": 27,
+    "literal_checks": 10,
+    "local_compiler": "GNU Fortran 14.2.0",
+    "details": {
+      "multi": {
+        "workflow": ".github/workflows/f-pe-approx02.yml",
+        "job": "a2c-multistep",
+        "previous": "b2fe832299a93ee6a5e4d08695f5701c760a395c",
+        "original": "fdfe8ba50324fef29b430e339da23b939abd8d84",
+        "proposed": "2a933a9af51243cd03fc987e09fab52e1c36e969",
+        "command": "tests/fpe/run_fpe_approx02_a2_multistep.sh",
+        "paths": [
+          "src/",
+          "tests/fsi/fsi04_real_headcalc_stubs.f90",
+          "tests/fpe/run_fpe_approx02_a2_multistep.sh",
+          "tests/fpe/test_fpe_approx02_a2_multistep.f90"
+        ]
+      },
+      "poison": {
+        "workflow": ".github/workflows/f-pe-zero-waste01-poison.yml",
+        "job": "poison-workspace",
+        "previous": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+        "original": "6540ab3ebfce7456c6c81ca6a6b9a2b068a3c0c4",
+        "proposed": "1b6cf50822d359d78e6258e34a641c21fef9cfba",
+        "command": "tests/fpe/run_fpe_zero_waste01_poison_workspace.sh",
+        "paths": [
+          "src/",
+          "tests/fsi/fsi04_real_headcalc_stubs.f90",
+          "tests/fpe/run_fpe_zero_waste01_poison_workspace.sh",
+          "tests/fpe/test_fpe_zero_waste01_poison_workspace.f90",
+          "tests/support/augment_bartholomeus_backend_sources.py",
+          "tests/fkt/run_fkt22_fmr_runtime_gate.sh"
+        ]
+      }
+    }
+  },
+  "multistep": {
+    "local_files": 646,
+    "hosted_test_seconds": 13,
+    "cases": 12,
+    "observed": {
+      "EXACT_NONLINEAR": {
+        "max_host": 250.0,
+        "max_local": 250.0,
+        "different": 0,
+        "max_abs_difference": 0.0
+      },
+      "A2_NONLINEAR": {
+        "max_host": 174.0,
+        "max_local": 174.0,
+        "different": 0,
+        "max_abs_difference": 0.0
+      },
+      "MAX_HEAD_REL": {
+        "max_host": 3.5433771755835124e-10,
+        "max_local": 3.543388167897656e-10,
+        "different": 3,
+        "max_abs_difference": 1.0992314143692553e-15
+      },
+      "FINAL_HEAD_REL": {
+        "max_host": 2.3576326653396476e-10,
+        "max_local": 2.357630142209852e-10,
+        "different": 3,
+        "max_abs_difference": 4.599391391853531e-16
+      },
+      "MAX_THETA_REL": {
+        "max_host": 2.991838867303968e-11,
+        "max_local": 2.991838867303968e-11,
+        "different": 2,
+        "max_abs_difference": 2.995127724263913e-16
+      },
+      "FINAL_THETA_REL": {
+        "max_host": 2.991838867303968e-11,
+        "max_local": 2.991838867303968e-11,
+        "different": 2,
+        "max_abs_difference": 2.995127724263913e-16
+      },
+      "MAX_FLUX_REL": {
+        "max_host": 1.7873836729934417e-10,
+        "max_local": 1.7873836729934417e-10,
+        "different": 2,
+        "max_abs_difference": 3.780066977548695e-15
+      },
+      "CUM_BOTTOM_REL": {
+        "max_host": 5.698346816403858e-11,
+        "max_local": 5.698335106180711e-11,
+        "different": 4,
+        "max_abs_difference": 5.294027777505053e-16
+      }
+    },
+    "qualification": "Both commands passed. Relative deviations from their own references differ across environments. No cross-compiler identity or timing claim. Separate sibling checkout failure remains a failure."
+  },
+  "poison": {
+    "local_files": 648,
+    "hosted_test_seconds": 83,
+    "matched_pass_lines": 8,
+    "qualification": "First local build ran out of disk while another checkout consumed space. Reduced temporary storage and repeated the same gate successfully."
+  },
+  "bundle": {
+    "sha256": "ceb6587dcf9c41574adb694853e813662537bf3c9a6f1ad084b45ef8896e9a08",
+    "bytes": 158884,
+    "files": 160
+  }
+}

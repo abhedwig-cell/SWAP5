@@ -16,9 +16,15 @@
 
 [Actual production executor and restart checks](MOD28_MERGE75.json). Both builds compiled 189 providers and passed nine driver runs and six further probes each. The two-cell endpoint was identical across direct and cold runs after six refusals per build. [Fallow results](MOD28_CROSS78.json) cover six 120-day runs and two day 26 restarts. Fixed input gave exact O0/O2 results. The archived GNU 15.2 discrepancy remains open. See [irrigation measurements](MOD28_ROOT76.json) for the separate rotation.
 
+### Earlier hosted results with matching inputs
+
+[Comparison](MOD28_HOST80.json) and [replay files](MOD28_HOST80.tar.xz). The [component job](https://github.com/abhedwig-cell/SWAP5/actions/runs/52375731070/job/162003115936) on e0743407 used the same 819 tracked inputs. Nine groups produced 34 identical native outputs across the hosted and local builds, plus two expected refusal messages. These are component results only.
+
+The [workspace check](https://github.com/abhedwig-cell/SWAP5/actions/runs/52375731231/job/162003116512) spent 275 s checking out and 83 s testing. The [multistep job](https://github.com/abhedwig-cell/SWAP5/actions/runs/52374283922/job/161998217661) took 437 s and 13 s respectively. Both passed locally with reduced checkouts. All 12 iteration count pairs agreed. Some relative errors differed by up to 3.79e-15. The optional patch passed 37 scope tests locally and remains outside the PR. The earlier sibling HTTP 403 and all current checks retain their own status.
+
 ### Integration decision
 
-At 22:55 UTC all 77 identified #2154 workflows awaited execution. Follow [ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190), [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679) and [native contact](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791). Include individual check jobs for [SI39](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432414), [KT22](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393435009) and [B1](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434935), omitted in the workflow list.
+At 23:08 UTC all 77 identified #2154 workflows awaited execution. Follow [ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190), [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679) and [native contact](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791). Include individual check jobs for [SI39](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432414), [KT22](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393435009) and [B1](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434935), omitted in the workflow list.
 
 PERF01 blocks on the previous evidence binding. Only the serialized backend differs among the 249 compiled project inputs. Require the [six new measurements](https://github.com/abhedwig-cell/SWAP5/actions/runs/52398921416) before testing the [guard proposal](MOD28_PERF77.json). Recheck the historical authority, current owners, base, head and test merge before admission.
 
