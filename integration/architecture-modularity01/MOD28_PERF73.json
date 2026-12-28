@@ -1,0 +1,229 @@
+{
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "tree": "335c82cf08182a26fdefcd0e3677381edf4c5a99",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "merge_test": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "canonical_merge": false,
+  "hosted_pass_inferred": false,
+  "local_scope": "PPA-WU01, poisoned workspace, and paired reference and directional tests executed on this commit. KT22 inputs checked separately against the documented earlier execution. This does not replace hosted qualification.",
+  "pins": {
+    "tests/fapp/run_ppa_wu01_production_application_bootstrap.sh": "589b4a85d5bbe8a6f8d9f04ca6b9e28413d51f77",
+    "tests/fpe/run_fpe_zero_waste01_poison_workspace.sh": "42ae725e347c2aa2420c3d6ff532000348fc4658",
+    "tests/fpe/run_fpe_zero_waste01_paired_runtime.sh": "2d708d7e753a43bdd084dad88dd06359a21b9331",
+    "tests/fpe/test_fpe_profile03_h03_application_host_timing.f90": "0dd4e941d140f96d32e2863bc5a9be50c1f94828",
+    "tests/support/augment_bartholomeus_backend_sources.py": "210b086c237857d3aebf7a21f67111c8a93b7943",
+    ".github/workflows/f-perf-canon01-b1.yml": "98c008adfbc1b75ac025848eb62da71025196583"
+  },
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "jobs": {
+    "run_ppa_wu01_production_application_bootstrap": {
+      "seconds": 304,
+      "returncode": 0,
+      "stdout_and_stderr_sha256": "1715713f22f4b3f566df79c2322480821e4c06e866a91ae7ee69dda725a83348",
+      "markers": [
+        "FPE_ZERO_WASTE01_COLUMN_DIAGNOSTICS_OPTOUT_STATIC=PASS",
+        "FPE_ZERO_WASTE01_PREPARED_MVG_FAILSAFE_STATIC=PASS",
+        "FPE_ZERO_WASTE01_H22B_BORROWED_BINDING_STATIC=PASS",
+        "PPA_WU01_FORTRAN_FMR_OWNERSHIP_STATIC=PASS",
+        "PPA_WU01_NO_QUALIFICATION_FIXTURE_PROMOTION_STATIC=PASS",
+        "PPA_WU01_NO_LEGACY_PARSER_STATIC=PASS",
+        "PPA_WU01_PROFILE_FAIL_CLOSED_STATIC=PASS",
+        "PPA_WU01_GROUNDWATER_MODE5_CONTEXT_GUARD_STATIC=PASS",
+        "PPA_WU01_OPTIONAL_GROUNDWATER_OWNERSHIP_STATIC=PASS",
+        "PPA_WU01_O0=PASS",
+        "PPA_WU01_O2=PASS",
+        "PPA_WU01_RUTTER_FMR_TRIAL_COMMIT=PASS",
+        "PPA_WU01_TYPED_CONFIG_TO_FMR_OWNER=PASS",
+        "PPA_WU01_STANDALONE_REFERENCE_RICHARDS_RUNTIME=PASS",
+        "PPA_WU01_STANDALONE_HARD_MASS=PASS",
+        "PPA_WU01_COMMITTED_STATE_FORTRAN_OWNED=PASS",
+        "PPA_WU01_FGC49B_REGISTRY_FORTRAN_OWNED=PASS",
+        "PPA_WU01_MASS_LEDGERS_FORTRAN_OWNED=PASS",
+        "PPA_WU01_FGC49D_CONTEXT_FROM_PRODUCTION_OWNER=PASS",
+        "PPA_WU01_NO_QUALIFICATION_FIXTURE_BOOTSTRAP=PASS",
+        "PPA_WU01_UNADMITTED_PROFILE_FAILS_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_ROOT_EXTRACTION_FAIL_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_DRAINAGE_RESPONSE_FAIL_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_ACTIVE_PROCESS_COMPOSITION_FAIL_CLOSED=PASS",
+        "FPE_MULTI04_P0_DEFAULT_SERIAL_WORKER_COUNT=PASS",
+        "FPE_MULTI04_P0_WORKER_LOCAL_BACKEND_2_OWNERSHIP=PASS",
+        "FPE_MULTI04_P0_WORKER_LOCAL_BACKEND_4_OWNERSHIP=PASS",
+        "FPE_MULTI04_P0_UNSUPPORTED_WORKERS_FAIL_CLOSED=PASS",
+        "FPE_MULTI04_P0_NON_GROUNDWATER_PARALLEL_FAIL_CLOSED=PASS",
+        "F_GC_STORAGE_HEAD_STATE_CAPACITANCE_AUTHORITY=PASS",
+        "F_GC_DRAINAGE_NONE_AUTHORITY=PASS",
+        "F_GC_UNRESOLVED_APPLICATION_AUTHORITY_FAIL_CLOSED=PASS",
+        "F_GC_STALE_SWAP_RESPONSE_ORIGIN_FAIL_CLOSED=PASS",
+        "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP GATE PASS",
+        "PPA_WU01_O0_O2_OUTPUT_IDENTITY=PASS",
+        "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS"
+      ]
+    },
+    "run_fpe_zero_waste01_poison_workspace": {
+      "seconds": 118,
+      "returncode": 0,
+      "stdout_and_stderr_sha256": "48becf3d8c819b6d80c7202dcee5d67098e845e0350dd3134244b1966881c5bc",
+      "markers": [
+        "FPE_ZERO_WASTE01_POISON_WORKSPACE_EQUIVALENCE=PASS",
+        "FPE_ZERO_WASTE01_POISON_FREE_DRAINAGE=PASS",
+        "FKT22_FMR_RUNTIME_O0=PASS",
+        "FPE_ZERO_WASTE01_POISON_WORKSPACE_EQUIVALENCE=PASS",
+        "FPE_ZERO_WASTE01_POISON_FREE_DRAINAGE=PASS",
+        "FKT22_FMR_RUNTIME_O2=PASS",
+        "FPE_ZERO_WASTE01_POISON_O0_O2_IDENTITY=PASS",
+        "FPE_ZERO_WASTE01_POISON_GATE=PASS"
+      ]
+    },
+    "pair-reference": {
+      "seconds": 96,
+      "returncode": 0,
+      "pairs": 10,
+      "calls_each": 5000,
+      "mean_ratio": 0.9314018548476959,
+      "median_ratio": 0.9469683608598067,
+      "range_ratio": [
+        0.7618778580274943,
+        1.1190470484324675
+      ],
+      "all_pair_checksums_match": true,
+      "all_pair_solver_counts_match": true,
+      "ratios": [
+        0.7869203964087775,
+        0.7618778580274943,
+        0.7784178096879848,
+        1.0443871114280694,
+        1.040704593992054,
+        0.9947571829527813,
+        1.0209197251957622,
+        1.1190470484324675,
+        0.8991795387668321,
+        0.8678072835847358
+      ]
+    },
+    "pair-directional": {
+      "seconds": 94,
+      "returncode": 0,
+      "pairs": 10,
+      "calls_each": 5000,
+      "mean_ratio": 0.960671970187261,
+      "median_ratio": 0.9246048284244393,
+      "range_ratio": [
+        0.7886200259448584,
+        1.197422052953622
+      ],
+      "all_pair_checksums_match": true,
+      "all_pair_solver_counts_match": true,
+      "ratios": [
+        1.197422052953622,
+        1.091753811907899,
+        0.9881968412114824,
+        0.7886200259448584,
+        0.8124851455209245,
+        0.8647698713771338,
+        1.139197172078144,
+        0.8750651240296674,
+        0.9000153372123063,
+        0.9491943196365723
+      ]
+    }
+  },
+  "balance": {
+    "sha256": "cbd2050c7e44b2b9dbe0b7bdaa62a266de8d8e285c2f3b079c682332a4ee6319",
+    "t_start": "0E-17",
+    "t_end": "525.000000000000000",
+    "windows": 526,
+    "quantities": {
+      "water": {
+        "unit": "cm",
+        "first": "75.1876359047108025",
+        "last": "75.8903646391454600",
+        "supply": "108.870848756239770614423",
+        "loss": "108.168120021805164258979",
+        "independent_net": "5.1144556E-14",
+        "reported_sum": "5.13825093584330260550E-14",
+        "max_abs_gap": "0E-16",
+        "max_abs_independent": "4.1045E-14",
+        "max_abs_reported": "4.10227407598995342E-14"
+      },
+      "solute": {
+        "unit": "mg_cm2",
+        "first": "0E-17",
+        "last": "24.5242369557938957",
+        "supply": "48.00000000003461590369824627018846",
+        "loss": "23.4757630441666880419468165313701550100880",
+        "independent_net": "-7.40321617514297388183049899120E-11",
+        "reported_sum": "-7.40320505668407218627956E-11",
+        "max_abs_gap": "0E-17",
+        "max_abs_independent": "9.739504931256957100E-12",
+        "max_abs_reported": "9.73953556693274436E-12"
+      }
+    }
+  },
+  "timing_interpretation": "One local environment and a fixed driver. Ratios divide candidate wall time by baseline. Driver checks the printed mass checksum and solver counts, not arbitrary trajectory equivalence. No general speed-up or time threshold inferred.",
+  "git_version": "git version 2.56.1",
+  "thermal": {
+    "scope": "ACTUAL_ACCEPTED_THERMAL_OBSERVATIONS_NOT_COMPLETE_PHYSICAL_ENERGY",
+    "measurement_commit": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+    "generated_driver_sha256": "d3eca11caa948b455e27b4c9590baccafc6d678ed408529705d08b2a5361ddee",
+    "full_energy_balance_complete": false,
+    "status": "ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS",
+    "prior": "b3f161edc02508d39799b3ab5ffa08368a02515c",
+    "seconds": 169,
+    "return_code": 0,
+    "verified_input_count": 193,
+    "changed_inputs": [
+      "src/runtime/mod_fmr_serialized_reference_backend.f90"
+    ],
+    "result_sha256": "83d62d07363f01f3149159c6170612a5364b7706269018b625f24be8d4efb02a",
+    "prior_result_sha256": "1e412a7a1cd14624081c283b53b7191125f8ac4d2125754b57cd21679a7156f9",
+    "builds": {
+      "O0": {
+        "accepted_intervals": 3,
+        "node_rows": 12,
+        "max_nodal_error_j_cm2": 6.240320376071086e-13,
+        "hashes_matching_prior_and_both_builds": {
+          "receipts.csv": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110",
+          "test-0.stdout": "6108fafeea077bfd9d01c5a785e50fed22436f78f8206de18b87013a52064e00",
+          "test-1.stdout": "0eb464683b9f09c80baeef82ecf6d4506a8d7b8f162df4ffcf9e2b941d17156b",
+          "test-2.stdout": "a22b75b1f412070329ce8481cd27533ac356dde163a9b6974c32dd9424a926b6",
+          "test-3.stdout": "c5a61e0efd4306d1bebe4ca190ca0cba4855f3a3ef134978df3c7c6250696c57"
+        }
+      },
+      "O2": {
+        "accepted_intervals": 3,
+        "node_rows": 12,
+        "max_nodal_error_j_cm2": 6.240320376071086e-13,
+        "hashes_matching_prior_and_both_builds": {
+          "receipts.csv": "5a0a168003ab04ea3e5211d06854c58875c1222b62a4567efdf62c5306597110",
+          "test-0.stdout": "6108fafeea077bfd9d01c5a785e50fed22436f78f8206de18b87013a52064e00",
+          "test-1.stdout": "0eb464683b9f09c80baeef82ecf6d4506a8d7b8f162df4ffcf9e2b941d17156b",
+          "test-2.stdout": "a22b75b1f412070329ce8481cd27533ac356dde163a9b6974c32dd9424a926b6",
+          "test-3.stdout": "c5a61e0efd4306d1bebe4ca190ca0cba4855f3a3ef134978df3c7c6250696c57"
+        }
+      }
+    }
+  },
+  "si39": {
+    "matching_log_sha256": "ca852be3876f56110a103fdd2f816ea8c38fc5360f214c4ff69a498f97bbdb45",
+    "markers": [
+      "F_SI39_STATIC_EXACT_FORMULA_AND_OPTIN=PASS",
+      "F_SI39_DEFAULT_DISABLED_PRESERVATION=PASS",
+      "F_SI39_HUPSEL_SATURATED_KSATEXM=PASS",
+      "F_SI39_HUPSEL_NEAR_SATURATED_INTERPOLATION=PASS",
+      "F_SI39_BELOW_THRESHOLD_NOOP=PASS",
+      "F_SI39_OUTPUT_SHA256=13b14016a6eb495fb3863698e843c0a1e524fa0bcf83e6f546f5627c12d33d4f",
+      "F_SI39_OWNER_QUALIFICATION=PASS"
+    ]
+  },
+  "paired_baseline": "82d9938976fd92ff3230e7739539e467c3243225",
+  "workflow_counts_at_capture": {
+    "2136": 72,
+    "2138": 17,
+    "2140": 12,
+    "2144": 7,
+    "2148": 29,
+    "2154": 74
+  },
+  "archive_sha256": "ae4ddafe6a717e79b55a19d156dbe0f1da3410630869ef84a26554fb7f6d4d72"
+}
