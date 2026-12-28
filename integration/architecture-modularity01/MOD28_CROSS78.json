@@ -1,0 +1,260 @@
+{
+  "archive": "MOD28_CROSS78.tar.xz",
+  "archive_sha256": "83d904a7cea47da4e93cdd9997a83e47abbd41748d26126acd44f6c315102a95",
+  "builds": {
+    "O0": {
+      "checked_inputs": 237,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "executable": "94cc0caa62d7d1fcde6bfc835f0ddbb3ed84f477bdb7b5b6aa6e0d93db7048a1",
+      "flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-I$L/build-O0/shared",
+        "-fcheck=all",
+        "-I$L/build-O0/shared",
+        "-J$L/build-O0/column"
+      ],
+      "manifest_sha256": "9bafe5a20b8da3d8a6856f8e83889639c9cf2d6adf66cb3bd17af544ce090b37",
+      "module_symbols": {
+        "fmr_serialized_reference_backend": 226,
+        "macropore_execution_contract": 5,
+        "macropore_runtime_policy": 4,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      },
+      "providers": 233
+    },
+    "O2": {
+      "checked_inputs": 237,
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "executable": "4be2294a3e663e15d9c3c850ea549bddb847c101ec1ed54002c8d8a21f24b445",
+      "flags": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-fopenmp",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-I$L/build-O2/shared",
+        "-fcheck=all",
+        "-I$L/build-O2/shared",
+        "-J$L/build-O2/column"
+      ],
+      "manifest_sha256": "5006fa60c95e83a8cb5f8e9d882e27f738ba67ebc0e4f3edf03e6ac4a310286c",
+      "module_symbols": {
+        "fmr_serialized_reference_backend": 215,
+        "macropore_execution_contract": 5,
+        "macropore_runtime_policy": 4,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      },
+      "providers": 233
+    }
+  },
+  "changed_windows": 26,
+  "controls": "Original verified_run checks. Complete 121 windows, finite budget, both absolute per-window residuals strictly below 1e-10 in cm and mg/cm2. Also verify exact consecutive water and solute storage, restart and output hashes.",
+  "design": "Execute two archived GNU 15.2 prepared inputs unchanged at both optimization levels. Repeat with archived 13.3 O0 data differing from 15.2 O0 only in reader SHA comment. No regeneration of forcing. Same SWP throughout. Fixed-input contrasts are across full builds, including debug checks.",
+  "direct": {
+    "O0-O0": {
+      "solute_max_abs_mg_cm2": 9.56408563457245e-12,
+      "substeps": 151410,
+      "total_solute_mg_cm2": 45.17770242610846,
+      "total_water_cm": 76.18276116411346,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    },
+    "O0-O2": {
+      "solute_max_abs_mg_cm2": 9.635403586116809e-12,
+      "substeps": 151140,
+      "total_solute_mg_cm2": 45.17770546945855,
+      "total_water_cm": 76.18276116852681,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    },
+    "O0-oldO0": {
+      "solute_max_abs_mg_cm2": 9.56408563457245e-12,
+      "substeps": 151410,
+      "total_solute_mg_cm2": 45.17770242610846,
+      "total_water_cm": 76.18276116411346,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    },
+    "O2-O0": {
+      "solute_max_abs_mg_cm2": 9.56408563457245e-12,
+      "substeps": 151410,
+      "total_solute_mg_cm2": 45.17770242610846,
+      "total_water_cm": 76.18276116411346,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    },
+    "O2-O2": {
+      "solute_max_abs_mg_cm2": 9.635403586116809e-12,
+      "substeps": 151140,
+      "total_solute_mg_cm2": 45.17770546945855,
+      "total_water_cm": 76.18276116852681,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    },
+    "O2-oldO0": {
+      "solute_max_abs_mg_cm2": 9.56408563457245e-12,
+      "substeps": 151410,
+      "total_solute_mg_cm2": 45.17770242610846,
+      "total_water_cm": 76.18276116411346,
+      "water_max_abs_cm": 2.3092638912203256e-14,
+      "windows": 121
+    }
+  },
+  "endpoints": [
+    "state.csv",
+    "temperature.csv",
+    "endpoint.csv",
+    "restart.bin",
+    "budget.csv",
+    "checkpoint.bin"
+  ],
+  "exact_for_held_input_and_for_reader_comment_only": true,
+  "fields": {
+    "evaporation_cm_day": {
+      "count": 21,
+      "first_window": 4,
+      "max_abs_delta": 1.1102230246251565e-16
+    },
+    "soil_evaporation_cm_day": {
+      "count": 21,
+      "first_window": 4,
+      "max_abs_delta": 5.551115123125783e-17
+    }
+  },
+  "forcing_at_either_build": {
+    "budget_rows_changed": 110,
+    "exact": [],
+    "first_row": 4,
+    "max_delta_drainage_cm": 1.198143895164705e-05,
+    "max_delta_solute_end_mg_cm2": 8.011369487803677e-06,
+    "max_delta_water_end_cm": 9.195392166816418e-06,
+    "substeps": {
+      "count": 22,
+      "first_row": 28,
+      "first_t0": 26.0,
+      "first_t1": 27.0,
+      "left": 1654.0,
+      "max_abs": 366.0,
+      "peak_right_minus_left": -366.0,
+      "peak_row": 43,
+      "peak_t1": 42.0,
+      "right": 1888.0
+    }
+  },
+  "interpretation": "Changing the prepared input shifts the accepted step count at day 27 on these builds. This contrast does not reproduce the archived GNU 15.2 split on day 5. Separate the GNU 15.2 execution and preparation effects on that exact source and toolchain before assigning a cause.",
+  "matched_saved_runs": {
+    "O0": [
+      "O0-O0",
+      "O0-oldO0",
+      "O2-O0",
+      "O2-oldO0"
+    ],
+    "O2": [],
+    "oldO0": [
+      "O0-O0",
+      "O0-oldO0",
+      "O2-O0",
+      "O2-oldO0"
+    ],
+    "oldO2": [
+      "O0-O0",
+      "O0-oldO0",
+      "O2-O0",
+      "O2-oldO0"
+    ]
+  },
+  "original": {
+    "controls": "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+    "historical": "a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a",
+    "path": "tests/performance/PERF01_MOD27_EVIDENCE.tar.xz",
+    "raw_15_optimization_pair": {
+      "budget_rows_changed": 121,
+      "exact": [],
+      "first_row": 1,
+      "max_delta_drainage_cm": 1.613684089601941e-05,
+      "max_delta_solute_end_mg_cm2": 4.350814919007462e-06,
+      "max_delta_water_end_cm": 2.216238483754296e-05,
+      "substeps": {
+        "count": 23,
+        "first_row": 6,
+        "first_t0": 4.083333333333333,
+        "first_t1": 5.0,
+        "left": 5352.0,
+        "max_abs": 628.0,
+        "peak_right_minus_left": -628.0,
+        "peak_row": 6,
+        "peak_t1": 5.0,
+        "right": 4724.0
+      }
+    },
+    "sha256": "047d8fa3cf00e42d38ce56f7ad4bd22c9e6a585de8dedfae925f0c0e113baa1b",
+    "verified_members": 138
+  },
+  "parents": [
+    "8a453b14502a3396fb547859575c59403d31118f",
+    "32b5a0fec2759a191cc9eebea800259febc25a05"
+  ],
+  "resume_O2": {
+    "O0": {
+      "all_121_budget_rows_exact": true,
+      "endpoints_exact": true,
+      "parent_restart": "8511e8dd8e2294e2e59542f98d27dca5b36f1638fa38202e0482c87d80f2f14d",
+      "parent_unchanged": true,
+      "refusals": [
+        {
+          "code": 1,
+          "input": "O2",
+          "published": false,
+          "reason": "ValueError: restart input or executable identity mismatch"
+        },
+        {
+          "code": 1,
+          "input": "oldO0",
+          "published": false,
+          "reason": "ValueError: restart input or executable identity mismatch"
+        }
+      ],
+      "split_day": 26,
+      "windows": [
+        27,
+        94
+      ]
+    },
+    "O2": {
+      "all_121_budget_rows_exact": true,
+      "endpoints_exact": true,
+      "parent_restart": "8abca2565c88e32560d6c6bad877be0bb626c649d4ed8580547867c81a002ed2",
+      "parent_unchanged": true,
+      "refusals": [
+        {
+          "code": 1,
+          "input": "O0",
+          "published": false,
+          "reason": "ValueError: restart input or executable identity mismatch"
+        },
+        {
+          "code": 1,
+          "input": "oldO0",
+          "published": false,
+          "reason": "ValueError: restart input or executable identity mismatch"
+        }
+      ],
+      "split_day": 26,
+      "windows": [
+        27,
+        94
+      ]
+    }
+  },
+  "scope": "120-day prepared fallow only. Direct GNU 14.2 trials on the test merge, not a new GNU 13.3 or GNU 15.2 run. No rotation, scientific or performance admission.",
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "tree": "335c82cf08182a26fdefcd0e3677381edf4c5a99"
+}

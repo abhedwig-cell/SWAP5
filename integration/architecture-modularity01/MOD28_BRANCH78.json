@@ -1,0 +1,99 @@
+{
+  "scope": "Andelst GNU 13.3 on #2153. Diagnostic comparison only. The test stopped during contact-0. No admission of the enabled case, rollback, full day or physical validity.",
+  "source_comparison": "All 213 source blobs declared in each measurement match #2154 test merge 4a9814650194e4f54223ef8fea38272d2000e1bc. The executable binding differs by build. Origin CRC and binding verified before comparing origin bytes 72 through length minus four.",
+  "prior": "MOD28_CONTACT25.json",
+  "prior_commit": "2bec9f2b106058689c7be066525daf0f3f14e7ef",
+  "run": 52369550274,
+  "timeout_seconds": 90,
+  "cases": {
+    "O0": {
+      "artifact_id": 18093861628,
+      "job": 161981887261,
+      "run_verifier": "python3 -B verify_contact78.py O0 26dcbc8d4b062fdf37f1ee6570a6aafb32b3574d6ab4765fd96055923d404e30",
+      "optimization": "O0",
+      "measurement_commit": "cc50d61567f01dfefff8307422de83784a0089fb",
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "archive_sha256": "26dcbc8d4b062fdf37f1ee6570a6aafb32b3574d6ab4765fd96055923d404e30",
+      "completed_segments": 34,
+      "last_segment": {
+        "day": "3",
+        "segment": "34",
+        "t0": " 2.81399999999958528E+000",
+        "t1": " 2.81599999999958506E+000",
+        "attempts": "17",
+        "solver_rejections": "0",
+        "temporal_rejections": "9",
+        "mass_rejections": "0",
+        "residual_cm": " 1.34805361318157679E-014"
+      },
+      "unpublished_budget": true,
+      "next_case_started": false,
+      "verified_source_blobs": 213,
+      "exe": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+      "binding": "2ac059820a90210e32d668ecbb29ff1276a8909f299c03bd37f1186af98b4096",
+      "origin_crc_checked": true,
+      "verified_overlays": {
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": "52424195d524deb352c1fd4e0740f3c86cb8aaf9a863f9b4d71d74ab19f57e58",
+        "src/legacy/b1_10_port/headcalc.f90": "dc24bff8d9641b8fbaf6ae1c00dc3a4f65bc645ece91eafb510659dd8838edb2",
+        "app/solute_project/main_water.f90": "846a744c69132459b2d187678f23dd8f1c0d4c936278e22d80e15ed50cbdc9e0",
+        "app/solute_column/macro_water_restart.f90": "83bd9d2043eb622bebc35e70295921b5bd66784bf8810cd67c8979bac2c2924c"
+      },
+      "unchanged_hashes_origin_payload_only": {
+        "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+        "actual-thermal.csv": "94da57860c9b4a5232128c14814f538c3ff4cd44d44f77f25f0bfe6f6d84f79a",
+        "input.nml": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+        "input.swp": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+        "input.bbc": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+        "input.dra": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+        "macro.nml": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+        "origin.bin": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1"
+      }
+    },
+    "O2": {
+      "artifact_id": 18094204067,
+      "job": 161981887725,
+      "run_verifier": "python3 -B verify_contact78.py O2 936ec52039e69cfc8fcd731b6ec86aebf9d88ca0a7646d94da4a312062c88762",
+      "optimization": "O2",
+      "measurement_commit": "cc50d61567f01dfefff8307422de83784a0089fb",
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "archive_sha256": "936ec52039e69cfc8fcd731b6ec86aebf9d88ca0a7646d94da4a312062c88762",
+      "completed_segments": 34,
+      "last_segment": {
+        "day": "3",
+        "segment": "34",
+        "t0": " 2.81399999999958528E+000",
+        "t1": " 2.81599999999958506E+000",
+        "attempts": "17",
+        "solver_rejections": "0",
+        "temporal_rejections": "9",
+        "mass_rejections": "0",
+        "residual_cm": " 1.34805361318157679E-014"
+      },
+      "unpublished_budget": true,
+      "next_case_started": false,
+      "verified_source_blobs": 213,
+      "exe": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+      "binding": "6ffa11ada565287c37b7399ee4360aa1b5c858c17e8bf50e936572a7ebe8825d",
+      "origin_crc_checked": true,
+      "verified_overlays": {
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90": "52424195d524deb352c1fd4e0740f3c86cb8aaf9a863f9b4d71d74ab19f57e58",
+        "src/legacy/b1_10_port/headcalc.f90": "dc24bff8d9641b8fbaf6ae1c00dc3a4f65bc645ece91eafb510659dd8838edb2",
+        "app/solute_project/main_water.f90": "846a744c69132459b2d187678f23dd8f1c0d4c936278e22d80e15ed50cbdc9e0",
+        "app/solute_column/macro_water_restart.f90": "83bd9d2043eb622bebc35e70295921b5bd66784bf8810cd67c8979bac2c2924c"
+      },
+      "unchanged_hashes_origin_payload_only": {
+        "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+        "actual-thermal.csv": "94da57860c9b4a5232128c14814f538c3ff4cd44d44f77f25f0bfe6f6d84f79a",
+        "input.nml": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+        "input.swp": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+        "input.bbc": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+        "input.dra": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+        "macro.nml": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+        "origin.bin": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1"
+      }
+    }
+  },
+  "replay": "Use the exact #2154 test merge as working directory. Save each #2153 ZIP beside the verifier as contact-O0.zip or contact-O2.zip. Run the two commands below. The verifier never executes the binaries."
+}
