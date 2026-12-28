@@ -527,6 +527,9 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    '.github/workflows/f-pe-elastic65.yml': '100644 blob 99aaaa1d14caf27a0ec5d712915258e4f4602090',
+    'tests/fpe/run_fpe_elastic65_p2e05_differential.sh': '100644 blob a0084eb8a21590975bf50c811238b4d92091159e',
+    'tests/fpe/run_fpe_elastic65_ebi25_differential.sh': '100644 blob c3ffe2d41923a09bf4d1a1f5bc74da1354ff7efa',
     'tests/fpe/run_fpe_elastic09.sh': '100644 blob 7970bbd1c7daf646c1b8a302b9b0f1b17ead2ae4',
     'tests/fpe/run_fpe_elastic08.sh': '100644 blob 9ae02bd0edef7a9ee5401a8d7a3d389560f7be91',
     'tests/fpe/run_fpe_elastic65.sh': '100644 blob a416cbac4c4197fed222c3d35b438304182a7fdd',

@@ -15,7 +15,11 @@ CANDIDATE="$(git rev-parse HEAD)"
 echo "F_PE_ELASTIC65_EBI25_CANONICAL=$BASE"
 echo "F_PE_ELASTIC65_EBI25_CANDIDATE=$CANDIDATE"
 
-git worktree add --detach "$CANON" "$BASE" >/dev/null
+git worktree add --detach --no-checkout "$CANON" "$BASE" >/dev/null
+git -C "$CANON" sparse-checkout set --no-cone /src/ /tests/support/ \
+  /tests/fsi/fsi04_real_headcalc_stubs.f90 /tests/fkt/run_fkt22_eb_i25_preservation_gate.sh \
+  /tests/eb/test_eb_i25_multisubstep_sensible_boundary_runtime.f90
+git -C "$CANON" checkout --quiet --detach "$BASE"
 # Use one identical dependency-closed harness for both production trees.
 cp tests/fkt/run_fkt22_eb_i25_preservation_gate.sh "$CANON/tests/fkt/run_fkt22_eb_i25_preservation_gate.sh"
 
