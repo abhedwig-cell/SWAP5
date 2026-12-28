@@ -17,6 +17,8 @@ The tested executor actor is `32a3f8ea4febdeb2a675b8e83e6fc662e58427eb`. The int
 
 [GNU15 O2 practical run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52277027243), artifact 18041744856, SHA256 `30b6b24cb0b1aeb4492c31f22758db925920109ff7da96037c8d5b465e7e33e1`. Independent readback checked all 4384 daily balances and 4378 resumed rows against the uninterrupted runs and both native endpoint members per project. Public discard, replay and recovery passed. The previous GNU13 preparation refusal [52276898044](https://github.com/abhedwig-cell/SWAP5/actions/runs/52276898044) was a compiler selection error before execution.
 
+[GNU15 O0 practical run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52277484635), artifact 18042836527, SHA256 `727e8279762ffe4a4c69b50f3ac41a63ea78068bc45ef12a6f027a97437538c7`. All 4384 days and all 4378 resumed rows were rechecked at O0 too. For each of the three projects the entire daily JSONL stream and the final result.end and macro.bin are byte-identical across O0/O2. Maximum absolute daily water residuals were 6.065593187549073e-14 cm (Grassgrowth), 9.996976916e-11 cm (Hupsel) and 5.1042634e-11 cm (SaltFarm), inside the original 1e-10 cm bound. Hupsel's margin is small. The distinct historical 120-day fallow case cannot be used to infer GNU15 equality on that native path.
+
 ## Existing authorities
 
 - [Practical nonmacro scope](../f-ci/nomacro-complete01/RELEASE06_STATUS.json)
