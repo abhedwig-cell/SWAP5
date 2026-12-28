@@ -1,6 +1,6 @@
 {
   "work_unit": "SWAP5-MODULAR-CLOSURE26 / MOD28 executor-only architecture diagnostic",
-  "canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
   "builder": {
     "pr": 2138,
     "prior": "e55615527147237fa39f12148e0f1769272cc913",
@@ -640,8 +640,28 @@
           "digest": "sha256:28ca8cfd92bd087a8b113026632477302f6070fafa2e59e576e79a6defeacf78"
         }
       },
-      "O0": "IN_PROGRESS"
+      "O0": {
+        "status": "PASS",
+        "days": 481,
+        "days_restarted_from": 480,
+        "complete_CSV_and_native_endpoint_exact": true,
+        "max_cumulative_cm_decimal": "3.605047860e-11",
+        "max_day_cm_decimal": "6.038e-13",
+        "max_component_cm_decimal": "6.49329e-13",
+        "artifact": {
+          "name": "mod28-andelst-O0",
+          "id": 18046505975,
+          "digest": "sha256:df8087fad734e51e79c864e1b99f8a2ca2e5e86b4141b17f286a0c2e1e714815"
+        }
+      },
+      "comparison": {
+        "daily_native_hashes_equal": 481,
+        "complete_CSV_equal": true,
+        "final_native_sha256": "86ddb0d8920a8912ca2a1e1ecb5c1c451b4f988b7c9ca79f0c1024096ca0dc52",
+        "scope": "Prescribed v5 water only. No original sharp contact, heat, solutes or mutable biology admission."
+      }
     }
   },
-  "next": "Reconcile remaining push modular feedback on 8a453b1, all 72 PR #2141 workflows, and Andelst O0. Existing draft #58 has its own PR checks against main; do not touch it. Verify canonical tree after any merge."
+  "next": "Verify last builder push check and PR #2141 checks. Distinguish checkout failures from model failures. Leave independent PRs #58 and #2140 untouched. Verify actual canonical tree after any merge.",
+  "starting_canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5"
 }
