@@ -1,0 +1,44 @@
+name: MOD28 executor-only original macro trial regression
+on:
+  push:
+    branches: [codex/modularity27-builder-independent-witness]
+    paths: ['.github/workflows/modularity28-original-macro-trial.yml']
+permissions:
+  contents: read
+jobs:
+  original-real-richards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PIN: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 32a3f8ea4febdeb2a675b8e83e6fc662e58427eb
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+      - name: Original O0 O2 real Richards, explicitly injected macro trial and rollback gates
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          mkdir "$RUNNER_TEMP/mod28-real"
+          mkdir "$RUNNER_TEMP/mod28-compiler"
+          ln -s "$(command -v gfortran-13)" "$RUNNER_TEMP/mod28-compiler/gfortran"
+          export PATH="$RUNNER_TEMP/mod28-compiler:$PATH"
+          gfortran --version | tee "$RUNNER_TEMP/mod28-real/compiler.txt"
+          bash tests/fpm/run_ppa_wu05a8_real_richards.sh 2>&1 | tee "$RUNNER_TEMP/mod28-real/real-gate.log"
+          grep -F 'PPA_WU05A8_REAL_RICHARDS_GATE=PASS' "$RUNNER_TEMP/mod28-real/real-gate.log"
+          grep -F 'SWAP431_HYD_RUNTIME_O0_O2_IDENTITY=PASS' "$RUNNER_TEMP/mod28-real/real-gate.log"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mod28-original-real-macro-trial
+          path: ${{ runner.temp }}/mod28-real
+          retention-days: 30
