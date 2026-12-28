@@ -1,6 +1,6 @@
 # SWAP5 modularity and practical scope, 28 December 2026
 
-This record distinguishes model execution from agreement with the historical model. The observed baseline is `a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5`. The builder and executor branches are separate until their actual canonical receipts are recorded.
+This record distinguishes model execution from agreement with the historical model. The observed baseline is `a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5`. Builder [PR #2138](https://github.com/abhedwig-cell/SWAP5/pull/2138) merged into canonical at `8a453b14502a3396fb547859575c59403d31118f` with the exact tested tree after 17 successful PR workflows. Executor [PR #2141](https://github.com/abhedwig-cell/SWAP5/pull/2141) is still under review. Its head `f01a8e110ba9810e1ca4f972ec889ba3a445c54b` and GitHub's test merge `3f152fc79669e58ec72c16a40529c04ef7eff7a3` share the verified source tree `03e733cf09d7b58e9dca7a20787bbd055bdb0635`.
 
 | Scope | Verified behaviour | Remaining decision or test |
 |---|---|---|
@@ -18,6 +18,13 @@ The tested executor actor is `32a3f8ea4febdeb2a675b8e83e6fc662e58427eb`. The int
 [GNU15 O2 practical run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52277027243), artifact 18041744856, SHA256 `30b6b24cb0b1aeb4492c31f22758db925920109ff7da96037c8d5b465e7e33e1`. Independent readback checked all 4384 daily balances and 4378 resumed rows against the uninterrupted runs and both native endpoint members per project. Public discard, replay and recovery passed. The previous GNU13 preparation refusal [52276898044](https://github.com/abhedwig-cell/SWAP5/actions/runs/52276898044) was a compiler selection error before execution.
 
 [GNU15 O0 practical run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52277484635), artifact 18042836527, SHA256 `727e8279762ffe4a4c69b50f3ac41a63ea78068bc45ef12a6f027a97437538c7`. All 4384 days and all 4378 resumed rows were rechecked at O0 too. For each of the three projects the entire daily JSONL stream and the final result.end and macro.bin are byte-identical across O0/O2. Maximum absolute daily water residuals were 6.065593187549073e-14 cm (Grassgrowth), 9.996976916e-11 cm (Hupsel) and 5.1042634e-11 cm (SaltFarm), inside the original 1e-10 cm bound. Hupsel's margin is small. The distinct historical 120-day fallow case cannot be used to infer GNU15 equality on that native path.
+
+[Andelst water O0 and O2](https://github.com/abhedwig-cell/SWAP5/actions/runs/52277129488) completed 481 days with the original 20-second process cap. Both full CSVs and all 481 daily native SHA256 values match across optimizations. Each own restart from day 480 reproduces the full daily history and native endpoint. Decimal recomputation from daily rows gives maximum absolute daily, cumulative and component residuals of 6.038e-13, 3.605047860e-11 and 6.49329e-13 cm respectively. This is the v5 prescribed water profile. The original source includes heat, which this explicit profile disables. Mutable biology and SWAP 4.3.1 model equivalence remain unqualified.
+
+| Artifact | SHA256 |
+|---|---|
+| O0 18046505975 | `df8087fad734e51e79c864e1b99f8a2ca2e5e86b4141b17f286a0c2e1e714815` |
+| O2 18044520389 | `28ca8cfd92bd087a8b113026632477302f6070fafa2e59e576e79a6defeacf78` |
 
 ## Existing authorities
 
