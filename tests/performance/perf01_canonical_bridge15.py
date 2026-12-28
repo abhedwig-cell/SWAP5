@@ -69,6 +69,12 @@ MOD27_ACTOR = 'a7d8cb0c11f42004ba5c7b95abd1128b60f10c8a'
 MOD27_BUILD_ACTOR = '9a64ac78e97bdbf9a46cd1b743d58268e3bf113b'
 MOD27_EVIDENCE = 'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz'
 MOD27_DRIFT = {'tools/solute/build_project.py'}
+CRLF_BUILD_EVIDENCE = {
+    'integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64':
+        'd28c2def250392ff62c37c20eae5c3bffca03870915baf88b4816a0084bc17dc',
+    'integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64':
+        '4221b5bf89bc979673e88229858f6820e0c8d196083a68d56068c46e61b2d98b',
+}
 ENDPOINTS = ('state.csv','temperature.csv','endpoint.csv','restart.bin')
 OUTPUTS = ENDPOINTS + ('budget.csv','checkpoint.bin')
 READER_FIELD = re.compile(rb'(?m)^! fallow_reader_sha256=([0-9a-f]{64})$')
@@ -127,7 +133,19 @@ def verify_mod27_candidate(live, candidate, drift):
     def check_build_inputs(manifest):
         for path, digest in manifest['build_input_sha256'].items():
             if path not in seen:
-                seen[path] = H(content(MOD27_ACTOR,path))
+                raw = content(MOD27_ACTOR,path)
+                assert candidate[path] == tested[path], ('Build input source drift',path)
+                if path in CRLF_BUILD_EVIDENCE:
+                    # Only these exact immutable legacy archives have the
+                    # explicit CRLF checkout contract; do not normalize others.
+                    assert H(raw) == CRLF_BUILD_EVIDENCE[path]
+                    attrs=git('check-attr','--cached','text','eol','--',path).decode().splitlines()
+                    assert attrs == [path+': text: set',path+': eol: crlf'],attrs
+                    filtered=git('cat-file','--filters',MOD27_ACTOR+':'+path)
+                    assert filtered==raw.replace(b'\n',b'\r\n')
+                    assert (ROOT/path).read_bytes()==filtered
+                    raw=filtered
+                seen[path] = H(raw)
             assert seen[path] == digest, path
     def normalized(raw):
         assert len(READER_FIELD.findall(raw)) == 1
