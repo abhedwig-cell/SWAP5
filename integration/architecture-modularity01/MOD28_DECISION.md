@@ -12,17 +12,17 @@
 
 ### Direct checks and limits
 
-[Results](MOD28_PERF73.json) and [inputs, checks and logs](MOD28_PERF73.tar.xz) bind the following local tests to 32b5a0fec2. The application bootstrap and poisoned workspace tests passed with identical O0 and O2 output. The SI39 historical and current logs matched. The four [KT22](MOD28_KT22.json) input sets matched their earlier execution. This is a source comparison for KT22.
+[Fresh local checks on 4a98146501](MOD28_MERGE75.json) and [commands, hashes, outputs and restart files](MOD28_MERGE75.tar.xz). The 27 source controls passed. Each GNU 14.2 build recompiled 189 shared objects. All nine driver runs and six additional probes per build matched the corresponding output on e07434073d. The evolving off/on/off sequence, midday restart, physical refusal and immediate retry passed. In the native two-cell case, each build preserved the origin through six refusals. Direct and cold continuation produced the same 404-byte endpoint across both builds.
 
-All 20 paired runs against 82d9938976 matched the printed mass checksum and solver counts, with 5,000 calls per variant per pair. Median candidate to baseline wall time ratios were 0.947 for reference and 0.925 for directional. Individual ratios ranged from 0.762 to 1.197. These results do not establish a general speed advantage.
-
-The 193 thermal inputs were checked against HEAD. Only the serialized backend differed from b3f161edc0. At both optimization levels, all four test outputs and the thermal CSV matched the earlier run byte for byte. Across three accepted intervals and 12 node records per build, the largest nodal error was 6.241e-13 J/cm² rounded up. This covers the thermal component and EB-I23 through EB-I25. [Full energy remains open](MOD28_THERMAL71.json).
+The independent policy and profile each built twice with zero reused objects. Both retained Hupsel executables contain the abstract contract and shared backend, with neither concrete executor module present in the symbol table. Both newly built switching executables contain the two concrete modules. Their relinked bytes match the executables used in the test. The Hupsel check covers 231 tracked Fortran sources and the C publisher against the test merge, plus the generated source against its build manifest.
 
 The [cold Hupsel test](MOD28_OWNER72.json) used e0feb61dd3 before the workflow and guard update. Six CSVs and the checkpoint matched across O0 and O2 after 994,976 accepted substeps per build. Restart on day 2 matched. Recalculation over 526 windows from the printed stocks and fluxes gave +5.1145e-14 cm of water and -7.4032e-11 mg/cm² of solute, with zero stock discontinuities. These are SWAP5 consistency checks.
 
+[Other local checks](MOD28_PERF73.json) cover bootstrap, poisoned workspace, SI39, the paired runs and thermal observations. [Previous matrix and scope limits](https://github.com/abhedwig-cell/SWAP5/blob/d0f578ab21fce3d44f5afeb2aa7ee7f7576a95c9/integration/architecture-modularity01/MOD28_DECISION.md).
+
 ### Integration decision
 
-At 22:09 UTC the [architecture](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190) and [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679) checks were pending. All 74 #2154 workflows awaited execution. Check why SI39, KT22 and PERF-CANON01 B1 have no recorded run on this head. Recheck the head, base, test tree and required owner results before merging.
+At 22:20 UTC the [architecture](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190) and [canonical](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393430679) checks were pending. All 74 #2154 workflows awaited execution. Check why SI39, KT22 and PERF-CANON01 B1 have no recorded run on this head. Recheck the head, base, test tree and required owner results before merging. The [earlier hosted architecture run](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299944916) passed all three jobs on d9f68d7500. That head predates the current backend.
 
 In the older [#2149 workflow](https://github.com/abhedwig-cell/SWAP5/actions/runs/52341474580) both native contact jobs timed out in the five-trial executable after 90 seconds. The thermal job was cancelled separately. Neither counts as a #2154 result. Preserve the [contact controls](MOD28_CONTACT25.json) and verify the [current workflow](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393434791).
 
