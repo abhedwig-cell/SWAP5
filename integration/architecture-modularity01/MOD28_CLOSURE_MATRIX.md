@@ -1,5 +1,9 @@
 # SWAP5 modularity and practical scope, 28 December 2026
 
+**Decision.** Independent build admitted. The combined architecture is in [draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144), pending integrated CI. Registered nonmacro use is functionally closed. Complete historical and scientific equivalence remains open.
+
+[Local results on the actual GitHub test merge](MOD28_PR2144_LOCAL.json) include all 47 source tests, PERF01, INT12-C evidence validation and fresh HYST/B1.12 O0/O2 tests. See [combined candidate details](#combined-candidate-for-review) below.
+
 This record distinguishes model execution from agreement with the historical model. The observed baseline is `a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5`. Builder [PR #2138](https://github.com/abhedwig-cell/SWAP5/pull/2138) merged into canonical at `8a453b14502a3396fb547859575c59403d31118f` with the exact tested tree after 17 successful PR workflows. Executor [PR #2141](https://github.com/abhedwig-cell/SWAP5/pull/2141) is still under review. Its head `f01a8e110ba9810e1ca4f972ec889ba3a445c54b` and GitHub's test merge `3f152fc79669e58ec72c16a40529c04ef7eff7a3` share the verified source tree `03e733cf09d7b58e9dca7a20787bbd055bdb0635`.
 
 | Scope | Verified behaviour | Remaining decision or test |
@@ -19,7 +23,26 @@ The [admitted Ubuntu run](https://github.com/abhedwig-cell/SWAP5/actions/runs/47
 
 ## Integration hold
 
-[Dependent PR #2142](https://github.com/abhedwig-cell/SWAP5/pull/2142) corrects two ARCH drivers that omitted the concrete executor. The parent alone cannot be admitted as a successful switch test. The [isolated checkout proof](https://github.com/abhedwig-cell/SWAP5/actions/runs/52291771264) targets `e9aa601` only. A separate [combined tree](https://github.com/abhedwig-cell/SWAP5/commit/1f384abf336a2a344b95475b1e1c889df8ee2b24) preserves the two switch tests and the checkout controls. Its local verification covers the two source guard layers only. Reconcile open heads and run the applicable checks on the actual candidate before integration.
+[Dependent PR #2142](https://github.com/abhedwig-cell/SWAP5/pull/2142) corrects two ARCH drivers that omitted the concrete executor. The parent alone cannot be admitted as a successful switch test. The [isolated checkout proof](https://github.com/abhedwig-cell/SWAP5/actions/runs/52291771264) targets `e9aa601` only. A separate [combined tree](https://github.com/abhedwig-cell/SWAP5/commit/1f384abf336a2a344b95475b1e1c889df8ee2b24) preserves the two switch tests and the checkout controls. The checkout-only witness predates the later source controls and cannot certify the combined candidate.
+
+## Combined candidate for review
+
+[Draft #2144](https://github.com/abhedwig-cell/SWAP5/pull/2144) combines #2141, #2142 and [#2143](https://github.com/abhedwig-cell/SWAP5/pull/2143) without moving their branches. Candidate `d9f68d7500bc5e1e213690f1c687f65458e35332`, canonical `8a453b14502a3396fb547859575c59403d31118f`, GitHub test merge `05d1ddb23c316c0865863d730ecca8cc5f5dfd03`. The actual fetched merge and the locally qualified candidate have identical tree `1f0b9e57b5d66dfe38850f70ee24d181cff4db99`. The source, app and tools match the measured executor actor. The common src tree is `f81edd29eac4f61b619ed20856ca70110897bdca`.
+
+| Evidence | Actual local result | Limit |
+|---|---|---|
+| GNU Fortran 14.2 build | O0 and O2. Ordinary project uses 233 providers without the concrete executor. Native water uses 205 with explicit injection. Nine ARCH executions per optimization include the off/on/off switch, rejected replacement and immediate retry. Seven native cold and refusal cases preserve the accepted endpoint. | Separate physical adapters remain. |
+| Source and dependency controls | 27 ARCH, 5 closure, 8 live literal and 7 original ARCH15 tests. The original literal assertion failed when applied directly to a later tree. It now runs on its actual owner. The new suite compares the inherited proof to the original and exercises live refusals. 93 changes to trees and readers refused. | The selector reports BLOCKED_OWNER_SELECTION. F-CI source checks grant no numerical admission. |
+| Historical and current INT12-C | Original owner `f2e825d99` and 33 controls passed. Five unchanged drivers linked on the current build with identical O0/O2 streams. Restricted Hupsel output matches the original hash. Eight real application drivers passed at both levels, including Black and Boesten. Nine evidence mutations refused. | The old standalone build also hits a compare-reals warning in current code. Current linked drivers use the existing ARCH build. No threshold changed. |
+| Hydraulics and roots | 256 literal cases per optimization with zero mismatches. Seven certificate drivers on 180 providers gave identical O0/O2 output. The density and supply drivers matched across all eight direct, restarted and optimization runs. Rechecked 187 hydraulic and 292 root inputs. | Applies only to the tested forcing and root settings. |
+| Concurrent execution and crop restart | Each worker driver matched its baseline and gave the same output at both optimization levels. All eight native schema files matched legacy bytes at O0 and O2. Atomic read, absent state and reuse controls passed. | This verifies codec and worker behaviour, not a crop-season qualification. |
+| Evolving free drainage | Real macro switch and explicit pressure-history diagnostic matched across O0/O2. Midday in-memory continuation passed. | Default first-step temporal refusal persists. The 1000 versus 64000 interval pressure difference is 0.0094783 cm. The one-day continuation is matrix only. No default-policy or accuracy claim. |
+
+The supported practical nonmacro scope is functionally closed according to the unchanged RELEASE06 authority. It lists no remaining practical blockers or dependencies. The twelve readbacks above show preservation on the same production sources. Keep specialist historical combinations, the censored case, oxygen, precision and thermal questions separate. No new release or denominator expansion.
+
+[Joint source-bound tests](https://github.com/abhedwig-cell/SWAP5/blob/d9f68d7500bc5e1e213690f1c687f65458e35332/integration/architecture-modularity01/MOD28_JOINT_GNU14.tar.xz), SHA256 `46d5b24784888d6f6d2102e76a419fcc789f94e16771c2b4a1e0903c7c20d4ac`. [Supplementary local evidence](MOD28_INTEGRATION_GNU14.tar.xz), 124 members, SHA256 `cbf16b3ec75b6a35b316d493d0ada511bf1a33748cade7f38a4a260b9107ecbf`. The archive contains raw reports and a local comparison script. Its temporary execution paths identify the original runs. It is not a standalone executable distribution.
+
+At submission 72 workflows were queued for this combined head. Inspect [ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299944916), [worker and codec](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299943365), [canonical F-CI](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299942888), [PERF01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299942971), [HYD](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299945007) and [INT12-C](https://github.com/abhedwig-cell/SWAP5/actions/runs/52299943377) on the combined head. Reconcile all other checks against their owners. Verify current base, branches and tested tree before admission. Do not separately admit the superseded parent that lacks the switch repair.
 
 ## Direct evidence
 
