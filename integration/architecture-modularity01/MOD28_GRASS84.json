@@ -1,0 +1,857 @@
+{
+  "merge": "51ee43e6037fd2402fa5c667b91228ac9a79bb46",
+  "tree": "52c6b3318698d2b4d2cce7e451c0c95904529d77",
+  "archive_sha256": {
+    "STRESS_EVIDENCE.tar.xz": "1064b6814b7b7133951b556f808bb43c80dafe5f24ce9653550db2f59634417d",
+    "GRASS_UNION_FULL_EVIDENCE.tar.xz": "ece4d7ca4a7c232aedc4d4dffeb460820f0942514bb825c0cb349b6c3d854d73"
+  },
+  "owner_lf": "75645984cf8b4134eca52360e12e182e6d550c3872273d8f494195bd5bcc145b",
+  "owner_crlf": "30bcfc2324488d8e306c8d474f1eb1939f7c623b4f1fd61604a5f25c4efcf95c",
+  "owner_receipt_matches_crlf": true,
+  "owner_scope": {
+    "status": "SOURCE_BOUND_STRESS_ATTRIBUTION_EVIDENCE_PASS",
+    "accepted_cases": 2922,
+    "stressed_node_evaluations": 7661,
+    "frozen_resolution_gate_pass": false,
+    "frozen_gate_failures": {
+      "0.00125": [
+        "TREDDRY",
+        "PROFILE_temperature_c"
+      ],
+      "0.000625": [
+        "PROFILE_temperature_c"
+      ]
+    },
+    "scientific_equivalence": false
+  },
+  "profile_days": [
+    63,
+    71,
+    72,
+    73,
+    113,
+    140,
+    367,
+    731,
+    918,
+    922,
+    1096,
+    1461,
+    1800,
+    1827
+  ],
+  "fields": {
+    "TREDDRY": {
+      "samples": 1827,
+      "bound": {
+        "unit": "cm/day",
+        "floor": 1e-09,
+        "training_change": 0.00017024156100003962,
+        "limit": 0.0005107256830001189
+      },
+      "reference_change": {
+        "0.0025": {
+          "day": 942,
+          "date": "1982-07-30",
+          "node": null,
+          "mid_depth_cm": null,
+          "left": 0.270776179938,
+          "right": 0.270605938377,
+          "signed_difference": 0.00017024156100003962,
+          "maximum_absolute": 0.00017024156100003962,
+          "ties": 1
+        },
+        "0.00125": {
+          "day": 942,
+          "date": "1982-07-30",
+          "node": null,
+          "mid_depth_cm": null,
+          "left": 0.270953128833,
+          "right": 0.270776179938,
+          "signed_difference": 0.00017694889499997313,
+          "maximum_absolute": 0.00017694889499997313,
+          "ties": 1
+        },
+        "0.000625": {
+          "day": 942,
+          "date": "1982-07-30",
+          "node": null,
+          "mid_depth_cm": null,
+          "left": 0.271043409798,
+          "right": 0.270953128833,
+          "signed_difference": 9.028096500002247e-05,
+          "maximum_absolute": 9.028096500002247e-05,
+          "ties": 1
+        }
+      },
+      "historical_native": {
+        "0.04": {
+          "peak": {
+            "day": 170,
+            "date": "1980-06-18",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.0288927893621857,
+            "right": 0.030553681517,
+            "signed_difference": -0.0016608921548143009,
+            "maximum_absolute": 0.0016608921548143009,
+            "ties": 1
+          },
+          "above_limit": 43
+        },
+        "0.00125": {
+          "peak": {
+            "day": 942,
+            "date": "1982-07-30",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.271281535932099,
+            "right": 0.270953128833,
+            "signed_difference": 0.0003284070990990373,
+            "maximum_absolute": 0.0003284070990990373,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {},
+          "reference_change_decreases": false
+        },
+        "0.000625": {
+          "peak": {
+            "day": 942,
+            "date": "1982-07-30",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.271281535932099,
+            "right": 0.271043409798,
+            "signed_difference": 0.00023812613409901484,
+            "maximum_absolute": 0.00023812613409901484,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {},
+          "reference_change_decreases": true
+        }
+      },
+      "retrospective_native": {
+        "0.04": {
+          "peak": {
+            "day": 170,
+            "date": "1980-06-18",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.02888352420165158,
+            "right": 0.030553681517,
+            "signed_difference": -0.0016701573153484195,
+            "maximum_absolute": 0.0016701573153484195,
+            "ties": 1
+          },
+          "above_limit": 42
+        },
+        "0.00125": {
+          "peak": {
+            "day": 942,
+            "date": "1982-07-30",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.2711524813271535,
+            "right": 0.270953128833,
+            "signed_difference": 0.0001993524941535374,
+            "maximum_absolute": 0.0001993524941535374,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {}
+        },
+        "0.000625": {
+          "peak": {
+            "day": 1351,
+            "date": "1983-09-12",
+            "node": null,
+            "mid_depth_cm": null,
+            "left": 0.000927611514207641,
+            "right": 0.000776014705,
+            "signed_difference": 0.00015159680920764104,
+            "maximum_absolute": 0.00015159680920764104,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {}
+        }
+      }
+    },
+    "PROFILE_temperature_c": {
+      "samples": 1582,
+      "bound": {
+        "unit": "C",
+        "floor": 1e-09,
+        "training_change": 0.0009242553823938238,
+        "limit": 0.002772767147181471
+      },
+      "reference_change": {
+        "0.0025": {
+          "day": 1096,
+          "date": "1982-12-31",
+          "node": 27,
+          "mid_depth_cm": 26.5,
+          "left": 3.1348861698194823,
+          "right": 3.135810425201876,
+          "signed_difference": -0.0009242553823938238,
+          "maximum_absolute": 0.0009242553823938238,
+          "ties": 1
+        },
+        "0.00125": {
+          "day": 1096,
+          "date": "1982-12-31",
+          "node": 27,
+          "mid_depth_cm": 26.5,
+          "left": 3.1344234514317764,
+          "right": 3.1348861698194823,
+          "signed_difference": -0.00046271838770595153,
+          "maximum_absolute": 0.00046271838770595153,
+          "ties": 1
+        },
+        "0.000625": {
+          "day": 1096,
+          "date": "1982-12-31",
+          "node": 27,
+          "mid_depth_cm": 26.5,
+          "left": 3.1341920220223463,
+          "right": 3.1344234514317764,
+          "signed_difference": -0.00023142940943010615,
+          "maximum_absolute": 0.00023142940943010615,
+          "ties": 1
+        }
+      },
+      "historical_native": {
+        "0.04": {
+          "peak": {
+            "day": 73,
+            "date": "1980-03-13",
+            "node": 24,
+            "mid_depth_cm": 23.5,
+            "left": 6.137835701321304,
+            "right": 6.127497270704442,
+            "signed_difference": 0.010338430616862126,
+            "maximum_absolute": 0.010338430616862126,
+            "ties": 1
+          },
+          "above_limit": 465
+        },
+        "0.00125": {
+          "peak": {
+            "day": 1096,
+            "date": "1982-12-31",
+            "node": 26,
+            "mid_depth_cm": 25.5,
+            "left": 3.0595008071812764,
+            "right": 3.0525819033868125,
+            "signed_difference": 0.006918903794463915,
+            "maximum_absolute": 0.006918903794463915,
+            "ties": 1
+          },
+          "above_limit": 174,
+          "exceedance_by_day": {
+            "140": [
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "731": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58
+            ],
+            "918": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "922": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67
+            ],
+            "1096": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "1461": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          "reference_change_decreases": true
+        },
+        "0.000625": {
+          "peak": {
+            "day": 1096,
+            "date": "1982-12-31",
+            "node": 26,
+            "mid_depth_cm": 25.5,
+            "left": 3.0595008071812764,
+            "right": 3.052350545789872,
+            "signed_difference": 0.007150261391404289,
+            "maximum_absolute": 0.007150261391404289,
+            "ties": 1
+          },
+          "above_limit": 188,
+          "exceedance_by_day": {
+            "140": [
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61
+            ],
+            "731": [
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "918": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ],
+            "922": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68
+            ],
+            "1096": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "1461": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          "reference_change_decreases": true
+        }
+      },
+      "retrospective_native": {
+        "0.04": {
+          "peak": {
+            "day": 1096,
+            "date": "1982-12-31",
+            "node": 26,
+            "mid_depth_cm": 25.5,
+            "left": 3.0539649750657456,
+            "right": 3.0665764941199782,
+            "signed_difference": -0.012611519054232634,
+            "maximum_absolute": 0.012611519054232634,
+            "ties": 1
+          },
+          "above_limit": 601
+        },
+        "0.00125": {
+          "peak": {
+            "day": 1096,
+            "date": "1982-12-31",
+            "node": 27,
+            "mid_depth_cm": 26.5,
+            "left": 3.1358066226562027,
+            "right": 3.1344234514317764,
+            "signed_difference": 0.0013831712244263272,
+            "maximum_absolute": 0.0013831712244263272,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {}
+        },
+        "0.000625": {
+          "peak": {
+            "day": 1096,
+            "date": "1982-12-31",
+            "node": 27,
+            "mid_depth_cm": 26.5,
+            "left": 3.1358066226562027,
+            "right": 3.1341920220223463,
+            "signed_difference": 0.0016146006338564334,
+            "maximum_absolute": 0.0016146006338564334,
+            "ties": 1
+          },
+          "above_limit": 0,
+          "exceedance_by_day": {}
+        }
+      }
+    }
+  },
+  "harvest_kg_ha": {
+    "reference": {
+      "0.04": 54049.8709469,
+      "0.005": 54327.61835673,
+      "0.0025": 54344.41520015,
+      "0.00125": 54352.25336877,
+      "0.000625": 54355.92697639
+    },
+    "native": 54354.33726120095,
+    "retrospective": 54354.00135526466
+  },
+  "budget": {
+    "native": {
+      "steps": 323553,
+      "water_peak_cm": 4.7101211819722266e-14,
+      "heat_peak_j_cm2": 3.168642431772284e-12,
+      "net_water_cm": 8.493206138382448e-15
+    },
+    "retrospective": {
+      "steps": 416393,
+      "water_peak_cm": 4.923839114212569e-14,
+      "heat_peak_j_cm2": 3.03817734859102e-12,
+      "net_water_cm": 3.9745984281580604e-14
+    }
+  },
+  "scope": "Archived outputs, no current Fortran run. Reference differences are finer minus coarser. Native differences are SWAP5 minus donor. The literal reference is descriptive only. Refined native DTMAX 0.01 was selected after inspection. No change to the original decision or criteria.",
+  "later_receipts": {
+    "input_sha256": {
+      "input.met": "0475ed569201c4348750ed436cb656792e9388e18731fa179c37e0b1b77d5ddf",
+      "input.swp": "2f21cc9d269b435a9b20d1072bce6433b945946cd72ebebd5285c67acb2ab196",
+      "grass.crp": "d7caaba0c75ff39c3637469840210b22eeec13045974e6c7199c2d63a566a616",
+      "swap.bbc": "533e4dabd926b7bcfa3207dc5bd6c7b66316aa3b0b10435935ede660af012ad4",
+      "swap.dra": "a6dff5617468c646d20f412793e43e65d7943f360aa047911d291f770c0f1060"
+    },
+    "verified_O2": {
+      "grass-current-review-evidence.json": {
+        "source": "a8275101d91f0ab5b413290e9b00bb5666b11917",
+        "blob": "ff286538d976e7b44cf05069d90fad52a5fe88e3",
+        "day188_minus_literal": {
+          "potential_cm": 0.0007155643033230907,
+          "uptake_cm": 0.011301596215703091,
+          "drought_cm": 0.0,
+          "oxygen_cm": -0.010586031912380004
+        },
+        "reported_largest_daily_differences": {
+          "potential_cm": {
+            "day": 205,
+            "native_minus_B0_cm": 0.006906141383167974
+          },
+          "uptake_cm": {
+            "day": 188,
+            "native_minus_B0_cm": 0.011301596215703091
+          },
+          "drought_cm": {
+            "day": 170,
+            "native_minus_B0_cm": -0.0016732685230524784
+          },
+          "oxygen_cm": {
+            "day": 905,
+            "native_minus_B0_cm": -0.01064852911121866
+          }
+        }
+      },
+      "grass-substep4-full-receipt.json": {
+        "source": "c3c99cb6c70edfd652d904306daa63d03a283939",
+        "blob": "28a23310cc781839004815414062a148b1195c35",
+        "day188_minus_literal": {
+          "potential_cm": 0.0007137689191252239,
+          "uptake_cm": 0.011294397305181392,
+          "drought_cm": 0.0,
+          "oxygen_cm": -0.01058062838605614
+        },
+        "reported_largest_daily_differences": {
+          "potential_cm": {
+            "day": 205,
+            "native_minus_B0_cm": 0.006889332768349021
+          },
+          "uptake_cm": {
+            "day": 188,
+            "native_minus_B0_cm": 0.011294397305181392
+          },
+          "drought_cm": {
+            "day": 170,
+            "native_minus_B0_cm": -0.0016711049110009583
+          },
+          "oxygen_cm": {
+            "day": 905,
+            "native_minus_B0_cm": -0.010631484127704139
+          }
+        }
+      },
+      "grass-substep16-full-receipt.json": {
+        "source": "7ef987beb098e9e36c4901adfa865d71ebcd8165",
+        "blob": "1cde813267abe5438a041101177687d738c60b2a",
+        "day188_minus_literal": {
+          "potential_cm": 0.0007121454350789147,
+          "uptake_cm": 0.011289044426740918,
+          "drought_cm": 0.0,
+          "oxygen_cm": -0.01057689899166197
+        },
+        "reported_largest_daily_differences": {
+          "potential_cm": {
+            "day": 205,
+            "native_minus_B0_cm": 0.006878217927861863
+          },
+          "uptake_cm": {
+            "day": 188,
+            "native_minus_B0_cm": 0.011289044426740918
+          },
+          "drought_cm": {
+            "day": 170,
+            "native_minus_B0_cm": -0.0016700549677360656
+          },
+          "oxygen_cm": {
+            "day": 905,
+            "native_minus_B0_cm": -0.010627223958973933
+          }
+        }
+      }
+    },
+    "scope": "Cross-check of archived receipts on distinct source revisions. No controlled comparison of substep counts. No causal inference."
+  },
+  "oxygen_reduction_cm_day": {
+    "188": {
+      "date": "1980-07-06",
+      "reference": {
+        "0.04": 0.01657104661,
+        "0.005": 0.007066771346,
+        "0.0025": 0.006439161445,
+        "0.00125": 0.00617676064,
+        "0.000625": 0.006054618855
+      },
+      "native": 0.0059942256691273045,
+      "retrospective": 0.0059902729960741655
+    },
+    "905": {
+      "date": "1982-06-23",
+      "reference": {
+        "0.04": 0.027438976034,
+        "0.005": 0.017732291795,
+        "0.0025": 0.017192144001,
+        "0.00125": 0.016924597643,
+        "0.000625": 0.016796361121
+      },
+      "native": 0.016810604478950646,
+      "retrospective": 0.016802139894395423
+    }
+  }
+}
