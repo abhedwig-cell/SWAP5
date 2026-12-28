@@ -1,0 +1,219 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "b2fe832299a93ee6a5e4d08695f5701c760a395c",
+  "tree": "b352a234087da5ca7a427e3f35dc3c3e7537df03",
+  "test_merge": "2c58c5b623c3a2f39833c1b302db3b43eaaf4cbd",
+  "before_build_fix": "ab5aeabd091db9374212de73bd87f09aef6a8065",
+  "local_only_mixed": "343fb2a41f8d95882421947173238ef6aa57c59c",
+  "unmerged_sibling": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+  "canonical_merge": false,
+  "contact_qualified": false,
+  "full_energy_balance": false,
+  "original_andelst_complete": false,
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "cold_build_actors": {
+    "canon-O0": "8a453b14502a3396fb547859575c59403d31118f",
+    "canon-O2": "8a453b14502a3396fb547859575c59403d31118f",
+    "stack-O0": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+    "stack-O2": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+    "mixed-O0": "343fb2a41f8d95882421947173238ef6aa57c59c",
+    "mixed-O2": "343fb2a41f8d95882421947173238ef6aa57c59c"
+  },
+  "contact": {
+    "status": "TIMEOUT_CONTACT_0_ALL_SIX",
+    "limit_s": 90,
+    "fully_logged_segments": 34,
+    "last_complete_day_fraction": 2.815999999999585,
+    "counts": {
+      "attempts": 536,
+      "solver_rejections": 0,
+      "mass_rejections": 0,
+      "temporal_rejections": 277
+    },
+    "identical_logged_prefix": {
+      "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+      "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+      "actual-thermal.csv": "94da57860c9b4a5232128c14814f538c3ff4cd44d44f77f25f0bfe6f6d84f79a"
+    },
+    "trial_pair_and_rollback_verified": false
+  },
+  "independent_experiment": {
+    "scope": "Separate original-input native research overlay. Day 1 passed the unchanged analyzer, day 2 received a separate continuity and conduction audit. No contact or full energy qualification.",
+    "cases": [
+      "canon-O0",
+      "canon-O2",
+      "stack-O0",
+      "stack-O2"
+    ],
+    "output_identity": [
+      "diagnostics.csv",
+      "budget.csv",
+      "cost.csv",
+      "progress.csv",
+      "actual-thermal.csv",
+      "state.csv",
+      "temperature.csv"
+    ],
+    "restart_payload_sha256": [
+      "f9dc9ca4a4caf3117223564b421872d650d1a92b8d39a0dd6821d2b92950a949",
+      "be28333f1b0af484850238a7d6c55c2d4b3984f4e3b77910c4ed7f5dcccecea9"
+    ],
+    "negative_runs": 8,
+    "day_water_residual_cm": [
+      1.1053441148489718e-15,
+      -9.219026840381975e-14
+    ],
+    "energy": {
+      "days": [
+        {
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0
+        },
+        {
+          "intervals": 4856,
+          "node_rows": 543872,
+          "independent_conductive_boundary_intervals": 4856,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 9.013741935194695e-14,
+          "max_column_legacy_energy_error_j_cm2": 1.5041162759743543e-12,
+          "legacy_average_capacity_storage_change_j_cm2": -83.57126565331919,
+          "conductive_boundary_into_j_cm2": -83.57126565261899,
+          "raw_theta_domain_error_rows": 0
+        }
+      ],
+      "thermal_sha256": "5e4632afc9962ef23aa980b5f7181c3661f6501a152782bbf8f68c747dc6e02c",
+      "continuous_water_temperature": true,
+      "full_energy_balance_complete": false
+    }
+  },
+  "multistep": {
+    "original_unbuildable": "ab5aeabd091db9374212de73bd87f09aef6a8065",
+    "prior_job": 161744077598,
+    "runner": "tests/fpe/run_fpe_approx02_a2_multistep.sh",
+    "added": "src/process/mod_drainage_dramet3_response.f90",
+    "sources": 49,
+    "cases": 12,
+    "steps_per_case": 20,
+    "tolerance": 1e-08,
+    "optimization": "O2",
+    "all_nontiming_results_identical": true,
+    "max_relative": {
+      "MAX_HEAD_REL": 3.543388167897656e-10,
+      "MAX_THETA_REL": 2.991838867303968e-11,
+      "MAX_FLUX_REL": 1.7873836729934417e-10,
+      "CUM_BOTTOM_REL": 5.698335106180711e-11
+    },
+    "rejected_runner_changes": [
+      "missing",
+      "pre-fix",
+      "executable_mode"
+    ],
+    "performance_qualified": false,
+    "complete_hosted_workflow_pass": false
+  },
+  "eb": {
+    "measurement_commit": "b2fe832299a93ee6a5e4d08695f5701c760a395c",
+    "providers": 184,
+    "status": "CURRENT_EB_I23_I24_I25_RUNTIME_O0_O2_PASS",
+    "stock": "PRODUCTION_STOCK_COMPARISON_PASS_PHYSICAL_ENERGY_OPEN",
+    "identical_O0_O2": true,
+    "earlier_jobs": [
+      161799617180,
+      161799620135,
+      161799618714
+    ],
+    "full_energy_balance_complete": false
+  },
+  "latest": {
+    "head": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+    "tree": "332261a9cb9c476c21b3e56685eae4c495077d33",
+    "test_merge": "5283bc64e00ffee4c466bd63417c69482d242dca",
+    "pr": 2154,
+    "production_change_since_contact": false,
+    "contact_code_revalidated_by_blob": true,
+    "whole_stack_hosted_qualification": false,
+    "canonical_merge": false
+  },
+  "joint": {
+    "cancelled_checkout_job": 161799617154,
+    "last_checkout": [
+      15051,
+      24078
+    ],
+    "paths": 819,
+    "bytes": 7951410,
+    "unchanged_commands": 9,
+    "unchanged_job_timeout_minutes": 5,
+    "component_status": {
+      "joint-contracts": "BORDER_AND_CORRECTED_RATE_HISTORY_O0_O2_PASS",
+      "pocket-contracts": "POSITIVE_POCKET_CLOSURE_O0_O2_PASS",
+      "limiter-ratio-contracts": "ACTUAL_SUBNORMAL_AND_UNMODIFIED_STORAGE_OWNER_O0_O2_PASS",
+      "current-view-contracts": "CURRENT_GROUNDWATER_REAL_INTERFACE_O0_O2_PASS",
+      "positive-pond-contracts": "POSITIVE_POND_REAL_INTERFACES_O0_O2_PASS",
+      "contact-pore-volume": "PORE_VOLUME_REAL_PROJECTION_O0_O2_PASS",
+      "contact-upper-support": "UPPER_SUPPORT_REAL_PROJECTION_O0_O2_PASS",
+      "current-source-contracts": "SCOPED_CURRENT_SOURCE_INTERFACE_O0_O2_PASS",
+      "source-event-contracts": "SOURCE_PHASE_EVENT_AND_ORIGINAL_INT13_O0_O2_PASS"
+    },
+    "nonlinear_contact_gate": false
+  },
+  "architecture": {
+    "head": "e07434073de75c1e822e2b037a96efdf01a0a7a0",
+    "gnu": "14.2.0",
+    "selection": "native required",
+    "optimizations": [
+      "O0",
+      "O2"
+    ],
+    "clean_provider_compilations_each": 189,
+    "driver_cases_each": 9,
+    "additional_linked_cases_each": 6,
+    "native_continuations_and_refusals_each": 7,
+    "exact_native_endpoint": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+    "outputs_equivalent": true,
+    "hosted": false,
+    "scope": "Two-node native schema with four-node legacy bridge. Separate from Andelst."
+  },
+  "forcing": {
+    "executed_on": "ab5aeabd091db9374212de73bd87f09aef6a8065",
+    "unchanged_runner_blobs": true,
+    "tests": {
+      "common_forcing_adapter": {
+        "rc": 0,
+        "marker": "PPA-WU03 COMMON FORCING OWNER QUALIFICATION PASS",
+        "script": "tests/fapp/run_ppa_wu03_common_forcing_adapter.sh",
+        "blob": "588fdbf890a14fc558cbf932f82467df18599d55"
+      },
+      "independent": {
+        "rc": 0,
+        "marker": "PPA-WU03 INDEPENDENT O0 O2 QUALIFICATION PASS",
+        "script": "tests/fapp/run_ppa_wu03_independent.sh",
+        "blob": "4e028359102aaaf9a678284d0b3ce8bad1b9ac72"
+      },
+      "preservation": {
+        "rc": 0,
+        "marker": "PPA-WU03 PRESERVATION GATE PASS",
+        "script": "tests/fapp/run_ppa_wu03_preservation.sh",
+        "blob": "5917a69aa5431b453b046c821010049df64d1527",
+        "split_replay": true,
+        "initial_rc": 1,
+        "resumed_at": "F-SI35 after adding the historical fixture files to the sparse checkout",
+        "uninterrupted_pass": false
+      }
+    },
+    "old_jobs": [
+      161744075940,
+      161744076176,
+      161744076297
+    ]
+  },
+  "archive_sha256": "232460b59dbd1faf9e0e8ad8ada503e47d6214c2c871005a64ba9e059bcb8287",
+  "archive_members": 158
+}
