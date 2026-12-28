@@ -1,0 +1,573 @@
+{
+  "pr": 2149,
+  "head": "16bcf9f9dd20dd0317c9ef8d9486f4373018d165",
+  "parent": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+  "test_merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+  "tested_tree": "b0a5b1d89490ae789a527ec180737a515c13b753",
+  "previous_head": "bdcac98a9896ce035c9d8faca84f62c8eb67c7c3",
+  "scope": "GNU 14.2 Linux checks on the exact Git tree. Local build and source proofs only. No hosted, canonical, full historical or macro scientific admission.",
+  "joint": {
+    "before": [
+      "contact-pore-volume",
+      "contact-upper-support"
+    ],
+    "after": {
+      "joint-contracts": {
+        "status": "BORDER_AND_CORRECTED_RATE_HISTORY_O0_O2_PASS",
+        "commands": 24
+      },
+      "current-view-contracts": {
+        "status": "CURRENT_GROUNDWATER_REAL_INTERFACE_O0_O2_PASS",
+        "commands": 4
+      },
+      "current-source-contracts": {
+        "status": "SCOPED_CURRENT_SOURCE_INTERFACE_O0_O2_PASS",
+        "commands": 6
+      },
+      "limiter-ratio-contracts": {
+        "status": "ACTUAL_SUBNORMAL_AND_UNMODIFIED_STORAGE_OWNER_O0_O2_PASS",
+        "commands": 8
+      },
+      "pocket-contracts": {
+        "status": "POSITIVE_POCKET_CLOSURE_O0_O2_PASS",
+        "commands": 4
+      },
+      "positive-pond-contracts": {
+        "status": "POSITIVE_POND_REAL_INTERFACES_O0_O2_PASS",
+        "commands": 4
+      },
+      "contact-upper-support": {
+        "status": "UPPER_SUPPORT_REAL_PROJECTION_O0_O2_PASS",
+        "commands": 4
+      },
+      "contact-pore-volume": {
+        "status": "PORE_VOLUME_REAL_PROJECTION_O0_O2_PASS",
+        "commands": 4
+      },
+      "source-event-contracts": {
+        "status": "SOURCE_PHASE_EVENT_AND_ORIGINAL_INT13_O0_O2_PASS",
+        "commands": 12
+      }
+    },
+    "negative_mutations": {
+      "ANDELST_JOINT_PORE_VOLUME_CONNECTIVITY_V8": {
+        "block": "c26492038c46e053b7b5ff9a288aa36cb6d8b3958ea254b4ec257e98561da009",
+        "rendered": "1cd49951d7a92b10def037f19e6f0c8fd107b94b33d80091cc8554e1b1891d3e",
+        "rejected": [
+          "single",
+          "multi",
+          "duplicate"
+        ]
+      },
+      "ANDELST_JOINT_PORE_VOLUME_UPPER_SUPPORT_V9": {
+        "block": "c26492038c46e053b7b5ff9a288aa36cb6d8b3958ea254b4ec257e98561da009",
+        "rendered": "1cd49951d7a92b10def037f19e6f0c8fd107b94b33d80091cc8554e1b1891d3e",
+        "rejected": [
+          "single",
+          "multi",
+          "duplicate"
+        ]
+      }
+    },
+    "note": "One fixture block corrected. Both source callback refusals remain mandatory. No change to Fortran solver, maximum time step, acceptance tests or thresholds."
+  },
+  "source_tests": 42,
+  "architecture": {
+    "merge": "9367552d4a872e2add5292a66205dc11e39d9352",
+    "prior_identical_build_inputs": "8bde37d92a9cb3504c83d552ed5bb675abb9b913",
+    "builds": {
+      "O0": {
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "shared_sources": 189,
+        "driver_streams_equal_to_2147": 9,
+        "additional_streams_equal_to_2147": {
+          "ADDITIONAL_free_drainage.json": 0,
+          "ADDITIONAL_legacy_receipt_rollback06.json": 0,
+          "ADDITIONAL_native_cold.json": 0,
+          "ADDITIONAL_physical_receipt.json": 0,
+          "ADDITIONAL_receipt_shortcut.json": 0,
+          "ADDITIONAL_receipt_top_tangent.json": 0
+        },
+        "native_events_equal_to_2147": [
+          "cold-read",
+          "cold-wrong-parameter",
+          "cold-wrong-template",
+          "cold-wrong-forcing",
+          "cold-unsupported",
+          "cold-existing-owner",
+          "cold-existing-file"
+        ],
+        "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "origin_sha256": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+        "bytes_per_file": 404,
+        "steps": [
+          {
+            "rc": 0,
+            "seconds": 9.44402456899843,
+            "step": 0,
+            "opt": "O0"
+          },
+          {
+            "rc": 0,
+            "seconds": 40.061307230997045,
+            "step": 1,
+            "opt": "O0"
+          },
+          {
+            "rc": 0,
+            "seconds": 6.28881816500143,
+            "step": 2,
+            "opt": "O0"
+          },
+          {
+            "rc": 0,
+            "seconds": 2.4943121770011203,
+            "step": 3,
+            "opt": "O0"
+          },
+          {
+            "rc": 0,
+            "seconds": 2.643112214998837,
+            "step": 4,
+            "opt": "O0"
+          }
+        ]
+      },
+      "O2": {
+        "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "shared_sources": 189,
+        "driver_streams_equal_to_2147": 9,
+        "additional_streams_equal_to_2147": {
+          "ADDITIONAL_free_drainage.json": 0,
+          "ADDITIONAL_legacy_receipt_rollback06.json": 0,
+          "ADDITIONAL_native_cold.json": 0,
+          "ADDITIONAL_physical_receipt.json": 0,
+          "ADDITIONAL_receipt_shortcut.json": 0,
+          "ADDITIONAL_receipt_top_tangent.json": 0
+        },
+        "native_events_equal_to_2147": [
+          "cold-read",
+          "cold-wrong-parameter",
+          "cold-wrong-template",
+          "cold-wrong-forcing",
+          "cold-unsupported",
+          "cold-existing-owner",
+          "cold-existing-file"
+        ],
+        "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "origin_sha256": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+        "bytes_per_file": 404,
+        "steps": [
+          {
+            "rc": 0,
+            "seconds": 10.053211394002574,
+            "step": 0,
+            "opt": "O2"
+          },
+          {
+            "rc": 0,
+            "seconds": 116.2408155660014,
+            "step": 1,
+            "opt": "O2"
+          },
+          {
+            "rc": 0,
+            "seconds": 8.59758139099722,
+            "step": 2,
+            "opt": "O2"
+          },
+          {
+            "rc": 0,
+            "seconds": 8.070998478000547,
+            "step": 3,
+            "opt": "O2"
+          },
+          {
+            "rc": 0,
+            "seconds": 4.077077244997781,
+            "step": 4,
+            "opt": "O2"
+          }
+        ]
+      }
+    }
+  },
+  "optional_sibling_composition": {
+    "pr2148": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+    "local_only": true,
+    "tree": "01195ccf058ad2540e7d436619930c3d0748a1ed",
+    "tests": 43,
+    "raw_rejected": true,
+    "patch": "next/if-combined.patch",
+    "native_required": true,
+    "warning": "Conditional one-reference repair on these two exact parents only. No combined numerical qualification or merge."
+  },
+  "fallow": {
+    "archive_path": "fallow/comparison.json",
+    "changed_input": {
+      "soil_evaporation_cm_day": {
+        "first": 4,
+        "count": 21,
+        "max_abs": "6E-17"
+      },
+      "evaporation_cm_day": {
+        "first": 4,
+        "count": 21,
+        "max_abs": "1.1E-16"
+      }
+    },
+    "steps": {
+      "GNU15-input0": 151410,
+      "O2-input0": 151410,
+      "O0-input0": 151410,
+      "GNU15-input2": 149934,
+      "O2-input2": 151140,
+      "O0-input2": 151140
+    },
+    "same_input_six_equal_each": true,
+    "first_substep_count_change_local": 28,
+    "first_substep_count_change_archived": 6,
+    "scope": "120 d, 121 windows each. GNU 14.2 builds match on each unchanged prepared input. GNU 15.2 archives use different prepared inputs. Current and historical toolchain and source cannot be disentangled by this test."
+  },
+  "andelst": {
+    "attempts": {
+      "native-O0": {
+        "build": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "providers": 205,
+        "exe": "e7e7d4b869fab49187183aa4f45f5fa3e5286eba08d50a47d039cfbd0eea0052",
+        "rc": 1,
+        "progress_rows": 34,
+        "last": {
+          "day": "3",
+          "segment": "34",
+          "t0": " 2.81399999999958528E+000",
+          "t1": " 2.81599999999958506E+000",
+          "attempts": "17",
+          "solver_rejections": "0",
+          "temporal_rejections": "9",
+          "mass_rejections": "0",
+          "residual_cm": " 1.34805361318157679E-014"
+        },
+        "prefix_sha256": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "outcome": "TIMEOUT_90S_NO_PASS"
+      },
+      "single-O0": {
+        "build": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "providers": 205,
+        "exe": "f6d6567cfeeb9f73f313187276a47846ca440a4e34abcb2fdb126f1dad05a68d",
+        "rc": 1,
+        "progress_rows": 34,
+        "last": {
+          "day": "3",
+          "segment": "34",
+          "t0": " 2.81399999999958528E+000",
+          "t1": " 2.81599999999958506E+000",
+          "attempts": "17",
+          "solver_rejections": "0",
+          "temporal_rejections": "9",
+          "mass_rejections": "0",
+          "residual_cm": " 1.34805361318157679E-014"
+        },
+        "prefix_sha256": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "outcome": "TIMEOUT_90S_NO_PASS"
+      },
+      "native-O2": {
+        "build": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "providers": 205,
+        "exe": "95077e6b0a202860c7224948cf40c26c5a2ab32ee5e4ca4eb86657f7b40ec34a",
+        "rc": 1,
+        "progress_rows": 34,
+        "last": {
+          "day": "3",
+          "segment": "34",
+          "t0": " 2.81399999999958528E+000",
+          "t1": " 2.81599999999958506E+000",
+          "attempts": "17",
+          "solver_rejections": "0",
+          "temporal_rejections": "9",
+          "mass_rejections": "0",
+          "residual_cm": " 1.34805361318157679E-014"
+        },
+        "prefix_sha256": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "outcome": "TIMEOUT_90S_NO_PASS"
+      },
+      "single-O2": {
+        "build": "c01e4c2cbff9f78b91fb4640e7a62692dd546156",
+        "providers": 205,
+        "exe": "854698b8f8f4d22aec26100e2d0d8880368f96dbf9eb98eacfb7c2dcc006281b",
+        "rc": 1,
+        "progress_rows": 34,
+        "last": {
+          "day": "3",
+          "segment": "34",
+          "t0": " 2.81399999999958528E+000",
+          "t1": " 2.81599999999958506E+000",
+          "attempts": "17",
+          "solver_rejections": "0",
+          "temporal_rejections": "9",
+          "mass_rejections": "0",
+          "residual_cm": " 1.34805361318157679E-014"
+        },
+        "prefix_sha256": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "outcome": "TIMEOUT_90S_NO_PASS"
+      }
+    },
+    "first_day_separate": {
+      "O0": {
+        "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0.0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        }
+      },
+      "O2": {
+        "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0.0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        }
+      }
+    },
+    "first_day_byte_equal": true,
+    "original_step_record": "historical-window.csv",
+    "source_step_owner": "b58deae55640cde16a1e4c667cd231fc9cb59150",
+    "warning": "The frozen November launch uses one interval from day 2.748 to 3. The current input has DTMAX=0.002 day. The last flushed row does not locate the first rejection. No causal inference from wall time. Neither isolated prefix nor component tests qualify the current nonlinear pair, whole energy balance or full seasonal run.",
+    "first_evaluation": {
+      "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+      "canonical_providers": 203,
+      "probe": "tests/dataqual15/research/contact_provider_methods.inc",
+      "probe_sha": "cb150e52166b7b33145ff6c96fb152c87fd9494d287844c06b0436aca03bdee2",
+      "common_first_observation_hashes": {
+        "nonlinear-contact.csv": "cf5d3e8b5c84aa950be4606b7fb147a948f1989872d3a1733716bcb44d2cb3e8",
+        "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+        "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952"
+      },
+      "observations": {
+        "cause-O0": {
+          "ordinary": true,
+          "perched": true,
+          "top": [
+            25,
+            26,
+            25,
+            25,
+            25
+          ],
+          "bottom": [
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "stopped_after_first_capture": true
+        },
+        "cause-O2": {
+          "ordinary": true,
+          "perched": true,
+          "top": [
+            25,
+            26,
+            25,
+            25,
+            25
+          ],
+          "bottom": [
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "stopped_after_first_capture": true
+        },
+        "canon/cause-O0": {
+          "ordinary": true,
+          "perched": true,
+          "top": [
+            25,
+            26,
+            25,
+            25,
+            25
+          ],
+          "bottom": [
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "stopped_after_first_capture": true
+        }
+      },
+      "trials": [
+        [
+          "TRIAL",
+          "0",
+          "F",
+          "0",
+          "1",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000"
+        ],
+        [
+          "TRIAL",
+          "1",
+          "F",
+          "0",
+          "1",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000"
+        ],
+        [
+          "TRIAL",
+          "2",
+          "F",
+          "0",
+          "1",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000"
+        ],
+        [
+          "TRIAL",
+          "3",
+          "F",
+          "0",
+          "1",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000"
+        ],
+        [
+          "TRIAL",
+          "4",
+          "F",
+          "0",
+          "1",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000",
+          " 0.00000000000000000E+000"
+        ]
+      ],
+      "scope": "The ordinary evaluator succeeds. The existing diagnostic refuses all five hypotheses on node 28 before any pair iteration because it requires a perched bottom of 27. The zero result fields are defaults. Identical first observation in unmodified canonical O0 and candidate O2 diagnostics, independently traced at canonical O0 and candidate O0/O2. These are first-observation checks only. No cause of the full-run timeout, change to solver semantics, whole-step or rollback qualification is inferred."
+    },
+    "input_match": {
+      "archive_sha256": "98dc4994f9317e53c000dce7a5e0d9db80b86584fdd0f21b537294fce5ff7cec",
+      "origin": "Exclude header, executable binding and verified trailing CRC only",
+      "fields": {
+        "O0/contact-0/input.bbc": {
+          "archive": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "local": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "same": true
+        },
+        "O0/contact-0/input.dra": {
+          "archive": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "local": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "same": true
+        },
+        "O0/contact-0/input.nml": {
+          "archive": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+          "local": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+          "same": true
+        },
+        "O0/contact-0/input.swp": {
+          "archive": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+          "local": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+          "same": true
+        },
+        "O0/contact-0/macro.nml": {
+          "archive": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+          "local": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+          "same": true
+        },
+        "O0/contact-0/origin.bin": {
+          "archive": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1",
+          "local": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1",
+          "same": true
+        },
+        "O2/contact-0/input.bbc": {
+          "archive": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "local": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+          "same": true
+        },
+        "O2/contact-0/input.dra": {
+          "archive": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "local": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+          "same": true
+        },
+        "O2/contact-0/input.nml": {
+          "archive": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+          "local": "88b0816089b75fbdf82e121155ecd5b62d889838438553fb2983c12bf7f81fe7",
+          "same": true
+        },
+        "O2/contact-0/input.swp": {
+          "archive": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+          "local": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+          "same": true
+        },
+        "O2/contact-0/macro.nml": {
+          "archive": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+          "local": "674a1c12564322e15eccf9c6301fcfa9043a0432e677dc8089d9923b2e4b66cc",
+          "same": true
+        },
+        "O2/contact-0/origin.bin": {
+          "archive": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1",
+          "local": "80f7b494873f5ec0d8c37d09d113ebed59b1905caea547264cf556e75e0bf3d1",
+          "same": true
+        }
+      }
+    },
+    "canonical_O0_contact_0": "TIMEOUT_90S_CONCURRENT_NO_PASS"
+  },
+  "archive_sha256": "f5b2bd506a4693bc121833dd3d471d06dc7c9c026625eca7e9d51c7ada8aa5b0",
+  "file_count": 243
+}
