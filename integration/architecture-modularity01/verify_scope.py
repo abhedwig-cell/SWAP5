@@ -209,8 +209,13 @@ def validate16(now,read):
         'src/legacy/b1_10_port/headcalc.f90',
         'src/adapter/mod_reference_richards_legacy_binding.f90',
         'src/adapter/mod_b110_production_soil_water_task2.f90'}
+    # Authenticate live bytes where the immutable15 object is inherited unchanged.
+    def inherited(historical_tree, historical_read):
+        return legacy.validate(historical_tree, lambda p:
+            read(p) if p in historical_tree and historical_tree[p] == now.get(p)
+            else historical_read(p))
     return owner.validate(now,read,tree,entry,git,
-                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},legacy.validate,operational)
+                          {OWNER16:OWNER16_ENTRY,TEST16:TEST16_ENTRY},inherited,operational)
 
 # Explicit historical API. Its check reads the real current HEAD, so calling it
 # on a16 tree correctly refuses; actual immutable15 controls use its validate.
@@ -229,6 +234,60 @@ def check16():
 # immutable15 controls. No fake HEAD, rewritten reader or inverse chain exists.
 check=check16
 validate=validate16
+
+# MOD27: independent ordinary-project build successor. No Biology14 source,
+# macro state/solver or numerical criteria may enter this finite composition.
+BUILDER27_BASE = 'a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5'
+BUILDER27_ACTOR = '9a64ac78e97bdbf9a46cd1b743d58268e3bf113b'
+BUILDER27_PATH = 'tools/solute/build_project.py'
+BUILDER27_POSTIMAGE = '100644 blob 992fd3252160231b62b81b9728a1b39e9e54a017'
+BUILDER27_ENTRY = PREFIX + 'verify_scope.py'
+BUILDER27_PERF = {
+    'tests/performance/perf01_canonical_bridge15.py': '100644 blob e3bea5c3d27e254b40b349e7b2997d3068fd7726',
+    'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz': '100644 blob 9fb16e4bced864843fde8aa1415448fbf4242fea',
+}
+
+def validate_builder27(now, read):
+    baseline, actor = tree(BUILDER27_BASE), tree(BUILDER27_ACTOR)
+    assert set(actor) == set(baseline), 'Builder actor changes tree inventory'
+    assert {p for p in baseline if actor[p] != baseline[p]} == {BUILDER27_PATH}, 'Builder actor includes unrelated changes'
+    assert actor[BUILDER27_PATH] == BUILDER27_POSTIMAGE
+    expected = dict(actor)
+    assert 'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz' not in expected
+    expected.update(BUILDER27_PERF)
+    assert set(now) == set(expected), ('Unreviewed builder successor inventory', sorted(set(now) ^ set(expected)))
+    for path, prior in expected.items():
+        if path == BUILDER27_ENTRY:
+            assert now[path].startswith('100644 blob '), 'Invalid current entrypoint mode'
+        else:
+            assert now[path] == prior, ('Unreviewed builder successor blob', path)
+    for path in (BUILDER27_PATH, BUILDER27_ENTRY, *BUILDER27_PERF):
+        assert entry(read(path)) == now[path], ('Builder successor reader/tree mismatch', path)
+    # Execute the existing finite16 contract on its actual canonical tree,
+    # reading current bytes wherever objects are identical. In particular this
+    # never substitutes the old builder for the current builder's own check.
+    inherited = validate16(baseline, lambda p:
+        read(p) if baseline[p] == now.get(p) else git('show', BUILDER27_BASE + ':' + p))
+    assert inherited['proof_method'] == 'literal_candidate15_tree_plus_exact16_postimage'
+    return dict(status='LITERAL_CANONICAL16_AND_INDEPENDENT_BUILDER27_SOURCE_BOUND',
+                proof_method='literal_canonical16_plus_exact_independent_builder27',
+                canonical_baseline=BUILDER27_BASE, exact_builder_actor=BUILDER27_ACTOR,
+                changed_builder27_paths=[BUILDER27_PATH], exact_perf27_control_postimages=BUILDER27_PERF,
+                inherited16_proof=inherited,
+                historical_inverse_reexecuted=False, HEAD_projected=False,
+                compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
+                canonical_admission_granted_by_this_source_guard=False)
+
+def check_builder27():
+    assert not git('status','--porcelain'),'Dirty source checkout'
+    assert not git('for-each-ref','--format=%(refname)','refs/replace'),'Replacement refs refused'
+    head=git('rev-parse','HEAD').decode().strip()
+    proof=validate_builder27(tree(head),lambda p:git('show',head+':'+p))
+    return {**proof,'actual_head':head,'actual_tree':git('rev-parse','HEAD^{tree}').decode().strip()}
+
+# Explicit historical validate16/check16 remain strict, not current aliases.
+check=check_builder27
+validate=validate_builder27
 
 def publication_dependencies_preserved():
     check()
