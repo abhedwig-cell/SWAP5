@@ -528,6 +528,9 @@ DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
     'integration/architecture-modularity01/verify_int12c_modular.py': '100644 blob 111d913357db4aef7bcb8dca189eb8b30f9dca26',
+    'tests/fapp/run_ppa_low02_time_application_admission.sh': '100644 blob 62263cf51642db4d6f2ab6715878ad4d3e616a11',
+    'tests/publication/validate_pub_gc_e7_component_domain.py': '100644 blob 1cc700347b6e5ab58f65c29476451f729a64840b',
+    '.github/workflows/pub-gc-e7-component-domain.yml': '100644 blob 4532dca6a6c9eb1ec6f4a5fb31985b2850849609',
     'integration/architecture-modularity01/MOD28_INT12C_RETRY.tar.xz': '100644 blob a3d8d38a1ee53e5a8482496f765f859fd788c7eb',
     '.github/workflows/f-perf-canon01-b2.yml': '100644 blob 479e05844a11f2c4a6566885cde736b48e54a9cd',
     '.github/workflows/f-vq124-fgc49d-independent.yml': '100644 blob 3be6a1e99bc5992f65c70ba8715009553227a37b',
