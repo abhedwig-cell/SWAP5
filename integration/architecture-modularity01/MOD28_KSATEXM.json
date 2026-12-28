@@ -1,0 +1,48 @@
+{
+  "base": "8a453b14502a3396fb547859575c59403d31118f",
+  "previous": "5c4e8521c54892ccb0a8e7470e15292c226c6c45",
+  "github_head": "5b3e948f8c57f779f4c74913d20942c11e39b6e3",
+  "github_test_merge": "02673b4ccdebac30bf5fe9b7a1f8d0fa87df82ef",
+  "tested_local": "27091e7f677a3f2bb5caf583061a356f87490387",
+  "tree": "280381e13c4d9aafbcbb937d17bf4cd2556791c9",
+  "paths": [
+    ".github/workflows/f-si39-b110-ksatexm.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fsi/run_sw431_fsi39_current_preservation.sh"
+  ],
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "historic": {
+    "admission": "20d34024cfe4b981b6c00d5042bdf366f8aae830",
+    "original": "939f6273aca2cc0439495d24eb5c6efd6c835583",
+    "canonical_at_admission": "5d298c221caf4dbb917495f6e6a8718105df7208",
+    "qualification": "Original two-file merge-base guard and original driver on the original sources",
+    "O0_O2": "PASS"
+  },
+  "live": {
+    "reviewed_provider": "38143d9e85556dcc3e3b8e00e0992bd658004759",
+    "physical_driver_unchanged": true,
+    "source_tests": 42,
+    "int12c_refusals": 9,
+    "explicit_fsi39_refusals": 8,
+    "output_matches_historical": true,
+    "O0_O2": "PASS"
+  },
+  "output_sha256": "13b14016a6eb495fb3863698e843c0a1e524fa0bcf83e6f546f5627c12d33d4f",
+  "stdout_sha256": "ca852be3876f56110a103fdd2f816ea8c38fc5360f214c4ff69a498f97bbdb45",
+  "selection": {
+    "path_count": 88,
+    "status": "BLOCKED_OWNER_SELECTION",
+    "inherited_pass": false
+  },
+  "separate_tests": {
+    "Rutter_O0_O2": "PASS on preceding tree with identical sources",
+    "setup04": "static boundary only"
+  },
+  "bundle": {
+    "sha256": "9d461d95c36d178d0ec475fdd8ec2922d91bed17ba315a7d50b6580cfe02e8d3",
+    "file": "MOD28_KSATEXM.tar.xz",
+    "members": 24
+  },
+  "hosted_run": 52336775390,
+  "canonical_admission": false
+}
