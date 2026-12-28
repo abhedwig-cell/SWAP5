@@ -663,5 +663,151 @@
     }
   },
   "next": "Verify last builder push check and PR #2141 checks. Distinguish checkout failures from model failures. Leave independent PRs #58 and #2140 untouched. Verify actual canonical tree after any merge.",
-  "starting_canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5"
+  "starting_canonical": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5",
+  "native_fallow_diagnostic": {
+    "scope": "Historical GNU15.2 O0/O2 comparison on two earlier actors. Neither is the PR #2141 actor. Reported indices are 1-based windows, not day numbers.",
+    "artifacts": {
+      "17758477678.zip": "d70309c2f8f87b4ffc5e4a2a272cedb27c5ff3d0f10ed0140c4cb873d11e7176",
+      "17757878279.zip": "73a7eca4c94091632f52b616b5d917a897012e505852a033bb52c09f219fa4b2"
+    },
+    "actors": [
+      "9a64ac78e97bdbf9a46cd1b743d58268e3bf113b",
+      "790cd7ad2e952a9ef4453a9966c0f815e68b3c71"
+    ],
+    "same_opt_six_outputs_equal_between_actors": true,
+    "original_swp_sha256": "a54d110efa0cf003b23537109a3aea83f17f941fa875a5de6aefd65291405b5b",
+    "namelist_sha256_O0_then_O2": {
+      "baseline": [
+        "ed20cb5c40b162670eccb286e88d2d57c5cae260c0a105943b8764f8581c5241",
+        "cf78c5b2292a590be61ad1f266249d3b27d2326aafde8c9b40506a50574d268c"
+      ],
+      "candidate": [
+        "62041ed1b3e4023ffa50b66be4af366cd982c167662e86e82a9c6fbb7b74254f",
+        "8b1e2b5a1c086215b4ffecbe14b54472902e47b955b0b4a40e27068be04a27f6"
+      ]
+    },
+    "changed_numeric_inputs": {
+      "soil_evaporation_cm_day": {
+        "first": 4,
+        "count": 21,
+        "max_abs": "6E-17"
+      },
+      "evaporation_cm_day": {
+        "first": 4,
+        "count": 21,
+        "max_abs": "1.1E-16"
+      }
+    },
+    "observed_budget_differences": {
+      "water_start_cm": {
+        "first": 6,
+        "first_abs": "1.42E-14",
+        "max_abs": "0.0000221623848376",
+        "count": 116
+      },
+      "water_end_cm": {
+        "first": 5,
+        "first_abs": "1.42E-14",
+        "max_abs": "0.0000221623848376",
+        "count": 117
+      },
+      "water_in_cm": {
+        "first": 12,
+        "first_abs": "1.38E-17",
+        "max_abs": "2.355408E-13",
+        "count": 56
+      },
+      "water_out_cm": {
+        "first": 1,
+        "first_abs": "1.180E-16",
+        "max_abs": "0.000016136840895909",
+        "count": 120
+      },
+      "water_residual_cm": {
+        "first": 1,
+        "first_abs": "1.17961196366422882E-16",
+        "max_abs": "2.539635168830045587E-14",
+        "count": 118
+      },
+      "solute_start_mg_cm2": {
+        "first": 6,
+        "first_abs": "7.1E-15",
+        "max_abs": "0.0000043508149190",
+        "count": 116
+      },
+      "solute_end_mg_cm2": {
+        "first": 5,
+        "first_abs": "7.1E-15",
+        "max_abs": "0.0000043508149190",
+        "count": 117
+      },
+      "solute_in_mg_cm2": {
+        "first": 1,
+        "first_abs": "4.8487189749648443E-16",
+        "max_abs": "1.8642970006182945E-14",
+        "count": 120
+      },
+      "solute_out_mg_cm2": {
+        "first": 6,
+        "first_abs": "1.84812695046310E-10",
+        "max_abs": "0.0000038204477361830",
+        "count": 116
+      },
+      "solute_residual_mg_cm2": {
+        "first": 1,
+        "first_abs": "4.8487189749648443E-16",
+        "max_abs": "6.2289062796594407E-13",
+        "count": 121
+      },
+      "infiltration_cm": {
+        "first": 7,
+        "first_abs": "5.2E-18",
+        "max_abs": "2.355477E-13",
+        "count": 58
+      },
+      "accepted_substeps": {
+        "first": 6,
+        "first_abs": "628",
+        "max_abs": "628",
+        "count": 23
+      },
+      "soil_evaporation_cm": {
+        "first": 2,
+        "first_abs": "8.7E-19",
+        "max_abs": "3.1356445E-12",
+        "count": 108
+      },
+      "drainage_cm": {
+        "first": 1,
+        "first_abs": "1.388E-16",
+        "max_abs": "0.000016136840896020",
+        "count": 108
+      },
+      "observed_heat_residual_j_cm2": {
+        "first": 1,
+        "first_abs": "2.5313084961453569E-14",
+        "max_abs": "4.076808335362613891E-13",
+        "count": 121
+      }
+    },
+    "O0": {
+      "window6_start": "4.08333333333333304E+000",
+      "window6_end": "5.00000000000000000E+000",
+      "window6_accepted_substeps": 5352,
+      "all_substeps": 151410,
+      "end_water_cm": "7.61827611641134581E+001",
+      "budget_sha256": "9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553"
+    },
+    "O2": {
+      "window6_start": "4.08333333333333304E+000",
+      "window6_end": "5.00000000000000000E+000",
+      "window6_accepted_substeps": 4724,
+      "all_substeps": 149934,
+      "end_water_cm": "7.61827611643167870E+001",
+      "budget_sha256": "5d70c91cb0a8724081ddcb8cc05e7e77f79f963092eb84eb8f3cde9b4741e93b"
+    },
+    "executor_GNU13_budget_sha256_both_optimizations": "9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553",
+    "interpretation": "The first reported drainage difference is in window 1. Both numeric forcing arrays first differ in window 4. Accepted substep counts diverge in window 6 within day 5. This ordering does not establish a cause or a solver defect.",
+    "next_experiment": "Cross the two frozen namelists with both GNU15 native column builds on one pinned actor through day 5. Compare first accepted/rejected substep, then repeat all 120 days. Keep original tolerances."
+  }
 }
