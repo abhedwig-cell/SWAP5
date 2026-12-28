@@ -242,6 +242,10 @@ BUILDER27_ACTOR = '9a64ac78e97bdbf9a46cd1b743d58268e3bf113b'
 BUILDER27_PATH = 'tools/solute/build_project.py'
 BUILDER27_POSTIMAGE = '100644 blob 992fd3252160231b62b81b9728a1b39e9e54a017'
 BUILDER27_ENTRY = PREFIX + 'verify_scope.py'
+BUILDER27_PERF = {
+    'tests/performance/perf01_canonical_bridge15.py': '100644 blob 627da6f47ff1f9bfc8021040718387b3c5026707',
+    'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz': '100644 blob 9fb16e4bced864843fde8aa1415448fbf4242fea',
+}
 
 def validate_builder27(now, read):
     baseline, actor = tree(BUILDER27_BASE), tree(BUILDER27_ACTOR)
@@ -249,13 +253,15 @@ def validate_builder27(now, read):
     assert {p for p in baseline if actor[p] != baseline[p]} == {BUILDER27_PATH}, 'Builder actor includes unrelated changes'
     assert actor[BUILDER27_PATH] == BUILDER27_POSTIMAGE
     expected = dict(actor)
+    assert 'tests/performance/PERF01_MOD27_EVIDENCE.tar.xz' not in expected
+    expected.update(BUILDER27_PERF)
     assert set(now) == set(expected), ('Unreviewed builder successor inventory', sorted(set(now) ^ set(expected)))
     for path, prior in expected.items():
         if path == BUILDER27_ENTRY:
             assert now[path].startswith('100644 blob '), 'Invalid current entrypoint mode'
         else:
             assert now[path] == prior, ('Unreviewed builder successor blob', path)
-    for path in (BUILDER27_PATH, BUILDER27_ENTRY):
+    for path in (BUILDER27_PATH, BUILDER27_ENTRY, *BUILDER27_PERF):
         assert entry(read(path)) == now[path], ('Builder successor reader/tree mismatch', path)
     # Execute the existing finite16 contract on its actual canonical tree,
     # reading current bytes wherever objects are identical. In particular this
@@ -266,7 +272,8 @@ def validate_builder27(now, read):
     return dict(status='LITERAL_CANONICAL16_AND_INDEPENDENT_BUILDER27_SOURCE_BOUND',
                 proof_method='literal_canonical16_plus_exact_independent_builder27',
                 canonical_baseline=BUILDER27_BASE, exact_builder_actor=BUILDER27_ACTOR,
-                changed_builder27_paths=[BUILDER27_PATH], inherited16_proof=inherited,
+                changed_builder27_paths=[BUILDER27_PATH], exact_perf27_control_postimages=BUILDER27_PERF,
+                inherited16_proof=inherited,
                 historical_inverse_reexecuted=False, HEAD_projected=False,
                 compiler_calls_by_source_guard=0, model_calls_by_source_guard=0,
                 canonical_admission_granted_by_this_source_guard=False)
