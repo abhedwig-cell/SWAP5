@@ -17,6 +17,15 @@ program test_ppa_wu05a25_rfm_runtime_orchestrator
  cfg%exchange_length_cm=20.0_real64;cfg%mb_contact_length_cm=80.0_real64;cfg%sorptivity_panels=32
  cfg%mb_wall_node_index=1;cfg%endpoint_depth_cm=[40.0_real64,100.0_real64]
  cfg%endpoint_contact_thickness_cm=[20.0_real64,60.0_real64];cfg%endpoint_node_index=[2,3]
+ ! Area belongs to the endpoint geometry. Keep the missing-area case as a rejection control.
+ if(cfg%valid())error stop 'missing endpoint areas admitted'
+ cfg%endpoint_area_fraction=[0.02_real64]
+ if(cfg%valid())error stop 'incomplete endpoint areas admitted'
+ cfg%endpoint_area_fraction=[0.02_real64,0.0_real64]
+ if(cfg%valid())error stop 'zero endpoint area admitted'
+ cfg%endpoint_area_fraction=[0.02_real64,1.01_real64]
+ if(cfg%valid())error stop 'oversized endpoint area admitted'
+ cfg%endpoint_area_fraction=[0.02_real64,0.02_real64]
  if(.not.cfg%valid())error stop 'runtime config'
  call accepted%initialize(2,ok);if(.not.ok)error stop 'init'
  accepted%endpoint_water_cm=[0.10_real64,0.05_real64];accepted%tau_surface_day=0.2_real64
