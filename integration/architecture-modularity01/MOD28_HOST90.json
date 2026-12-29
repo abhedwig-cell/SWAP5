@@ -1,0 +1,2519 @@
+{
+  "snapshot_utc": "2026-12-29T01:58:25.576Z",
+  "head": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+  "merge": "b322a640c70c116cdd997138c9519db98868453c",
+  "tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+  "jobs": {
+    "52420535495": [
+      {
+        "job": 162155062966,
+        "name": "owner-qualification",
+        "start": "2026-12-29T00:53:49Z",
+        "end": "2026-12-29T01:01:31Z",
+        "result": "success"
+      }
+    ],
+    "52420535231": [
+      {
+        "job": 162155062284,
+        "name": "owner-qualification",
+        "start": "2026-12-29T01:00:49Z",
+        "end": "2026-12-29T01:04:29Z",
+        "result": "success"
+      },
+      {
+        "job": 162160271584,
+        "name": "independent-qualification",
+        "start": "2026-12-29T01:18:53Z",
+        "end": "2026-12-29T01:27:13Z",
+        "result": "success"
+      }
+    ],
+    "52420535449": [
+      {
+        "job": 162155063902,
+        "name": "real-existing-contracts (O0)",
+        "start": "2026-12-29T01:03:06Z",
+        "end": "2026-12-29T01:04:47Z",
+        "result": "success"
+      },
+      {
+        "job": 162155064256,
+        "name": "real-existing-contracts (O2)",
+        "start": "2026-12-29T01:04:00Z",
+        "end": "2026-12-29T01:06:55Z",
+        "result": "success"
+      }
+    ],
+    "52420535545": [
+      {
+        "job": 162155063120,
+        "name": "component",
+        "start": "2026-12-29T01:00:50Z",
+        "end": "2026-12-29T01:01:30Z",
+        "result": "success"
+      }
+    ],
+    "52420534758": [
+      {
+        "job": 162155060974,
+        "name": "actual-native-contact (O2)",
+        "start": "2026-12-29T00:58:21Z",
+        "end": "2026-12-29T01:05:45Z",
+        "result": "failure"
+      },
+      {
+        "job": 162155061358,
+        "name": "actual-native-contact (O0)",
+        "start": "2026-12-29T01:08:49Z",
+        "end": "2026-12-29T01:13:53Z",
+        "result": "failure"
+      },
+      {
+        "job": 162155061380,
+        "name": "thermal-runtime",
+        "start": "2026-12-29T01:10:18Z",
+        "end": "2026-12-29T01:15:12Z",
+        "result": "success"
+      }
+    ],
+    "52420534579": [
+      {
+        "job": 162155060515,
+        "name": "native",
+        "start": "2026-12-29T00:57:32Z",
+        "end": "2026-12-29T01:09:49Z",
+        "result": "success"
+      }
+    ],
+    "52420534630": [
+      {
+        "job": 162155469296,
+        "name": "selection-preflight",
+        "start": "2026-12-29T01:15:27Z",
+        "end": "2026-12-29T01:16:15Z",
+        "result": "success"
+      },
+      {
+        "job": 162165859774,
+        "name": "modular-feedback",
+        "start": "2026-12-29T01:28:54Z",
+        "end": "2026-12-29T01:30:06Z",
+        "result": "success"
+      }
+    ],
+    "52420535367": [
+      {
+        "job": 162155062440,
+        "name": "exact-successor",
+        "start": "2026-12-29T01:12:02Z",
+        "end": "2026-12-29T01:21:24Z",
+        "result": "success"
+      }
+    ],
+    "52420534770": [
+      {
+        "job": 162158638366,
+        "name": "source-and-impact",
+        "start": "2026-12-29T01:11:25Z",
+        "end": "2026-12-29T01:12:59Z",
+        "result": "success"
+      },
+      {
+        "job": 162164317172,
+        "name": "native (O2)",
+        "start": "2026-12-29T01:16:19Z",
+        "end": "2026-12-29T01:18:47Z",
+        "result": "success"
+      },
+      {
+        "job": 162164317189,
+        "name": "native (O0)",
+        "start": "2026-12-29T01:21:29Z",
+        "end": "2026-12-29T01:22:48Z",
+        "result": "success"
+      }
+    ],
+    "52420536733": [
+      {
+        "job": 162155066937,
+        "name": "current-writer (O2)",
+        "start": "2026-12-29T01:21:01Z",
+        "end": "2026-12-29T01:28:11Z",
+        "result": "success"
+      },
+      {
+        "job": 162155067406,
+        "name": "current-source-posix",
+        "start": "2026-12-29T01:28:09Z",
+        "end": "2026-12-29T01:33:37Z",
+        "result": "success"
+      },
+      {
+        "job": 162155067635,
+        "name": "exact-current-and-predecessor",
+        "start": "2026-12-29T01:33:46Z",
+        "end": "2026-12-29T01:39:18Z",
+        "result": "success"
+      },
+      {
+        "job": 162155067651,
+        "name": "current-writer (O0)",
+        "start": "2026-12-29T01:35:51Z",
+        "end": "2026-12-29T01:46:03Z",
+        "result": "success"
+      }
+    ],
+    "52420535315": [
+      {
+        "job": 162158933185,
+        "name": "live-e2e",
+        "start": "2026-12-29T01:15:15Z",
+        "end": "2026-12-29T01:22:53Z",
+        "result": "success"
+      }
+    ],
+    "52420534727": [
+      {
+        "job": 162156009342,
+        "name": "column",
+        "start": "2026-12-29T01:22:39Z",
+        "end": "2026-12-29T01:30:52Z",
+        "result": "success"
+      }
+    ],
+    "52420535593": [
+      {
+        "job": 162155064767,
+        "name": "kim-shrinkage",
+        "start": "2026-12-29T01:05:13Z",
+        "end": "2026-12-29T01:10:23Z",
+        "result": "success"
+      },
+      {
+        "job": 162155065291,
+        "name": "native",
+        "start": "2026-12-29T01:17:46Z",
+        "end": "2026-12-29T01:31:32Z",
+        "result": "success"
+      }
+    ],
+    "52420534702": [
+      {
+        "job": 162155060555,
+        "name": "current-canonical-tree",
+        "start": "2026-12-29T01:05:04Z",
+        "end": "2026-12-29T01:05:13Z",
+        "result": "success"
+      },
+      {
+        "job": 162160619691,
+        "name": "canonical-boundary",
+        "start": "2026-12-29T01:16:59Z",
+        "end": "2026-12-29T01:17:10Z",
+        "result": "success"
+      },
+      {
+        "job": 162160619716,
+        "name": "fmr-production-runtime",
+        "start": "2026-12-29T01:26:55Z",
+        "end": "2026-12-29T01:28:06Z",
+        "result": "success"
+      },
+      {
+        "job": 162160619782,
+        "name": "fmr-production-compile",
+        "start": "2026-12-29T01:20:31Z",
+        "end": "2026-12-29T01:22:00Z",
+        "result": "success"
+      },
+      {
+        "job": 162160619796,
+        "name": "eb-i25-preservation",
+        "start": "2026-12-29T01:25:55Z",
+        "end": "2026-12-29T01:27:18Z",
+        "result": "success"
+      }
+    ],
+    "52420535388": [
+      {
+        "job": 162155174111,
+        "name": "owner-selection",
+        "start": "2026-12-29T01:24:38Z",
+        "end": "2026-12-29T01:24:51Z",
+        "result": "success"
+      },
+      {
+        "job": 162169787963,
+        "name": "stress-attribution",
+        "start": "2026-12-29T01:26:24Z",
+        "end": "2026-12-29T01:29:59Z",
+        "result": "success"
+      },
+      {
+        "job": 162169788015,
+        "name": "preservation",
+        "start": "2026-12-29T01:32:20Z",
+        "end": "2026-12-29T01:38:25Z",
+        "result": "success"
+      },
+      {
+        "job": 162169788055,
+        "name": "recovery",
+        "start": "2026-12-29T01:30:01Z",
+        "end": "2026-12-29T01:32:36Z",
+        "result": "success"
+      }
+    ],
+    "52420534754": [
+      {
+        "job": 162155060902,
+        "name": "qualify",
+        "start": "2026-12-29T01:21:50Z",
+        "end": "2026-12-29T01:32:19Z",
+        "result": "success"
+      }
+    ]
+  },
+  "verified_logs": {
+    "162155061380": {
+      "markers": [
+        "SOURCE-BOUND THERMAL SINGLE/TWO-HALF/REJECTION/OFF-ON AND EXISTING EB RUNTIME PASS; ORIGINAL INPUT AND FULL ENERGY NOT QUALIFIED",
+        "  \"status\": \"PRODUCTION_STOCK_COMPARISON_PASS_PHYSICAL_ENERGY_OPEN\",",
+        "    \"status\": \"DIAGNOSTIC_EVIDENCE_PASS_PRODUCTION_COMPOSITION_AND_FULL_ENERGY_OPEN\"",
+        "      \"stdout\": \"EB-I22 whole-column sensible-energy accounting: PASS\\n\",",
+        "      \"stdout\": \"F-VQ88 EB-I22 independent qualification: PASS\\n\",",
+        "      \"stdout\": \"EB-I22 whole-column sensible-energy accounting: PASS\\n\",",
+        "      \"stdout\": \"F-VQ88 EB-I22 independent qualification: PASS\\n\",",
+        "  \"status\": \"ACTUAL_THERMAL_RECEIPTS_O0_O2_AND_EXISTING_EB_RUNTIME_PASS\""
+      ]
+    },
+    "162155060974": {
+      "timeout_seconds": 90
+    },
+    "162155061358": {
+      "timeout_seconds": 90
+    },
+    "162155062284": {
+      "markers": [
+        "PPA_WU02_REVIEWED_MODULAR_SOURCE_TREE=PASS",
+        "PPA_WU02_FVQ75_FCI62_AUTHORITY_INHERITED=PASS",
+        "PPA_WU02_FORTRAN_FMR_OWNERSHIP_STATIC=PASS",
+        "PPA_WU02_NO_QUALIFICATION_FIXTURE_PROMOTION_STATIC=PASS",
+        "PPA_WU02_NO_LEGACY_PARSER_STATIC=PASS",
+        "PPA_WU02_PROFILE_FAIL_CLOSED_STATIC=PASS",
+        "PPA_WU02_GROUNDWATER_MODE5_CONTEXT_GUARD_STATIC=PASS",
+        "PPA_WU02_OPTIONAL_GROUNDWATER_OWNERSHIP_STATIC=PASS",
+        "PPA_WU02_O0=PASS",
+        "PPA_WU02_O2=PASS",
+        "PPA_WU02_TYPED_CONFIG_TO_FMR_OWNER=PASS",
+        "PPA_WU02_STANDALONE_REFERENCE_RICHARDS_RUNTIME=PASS",
+        "PPA_WU02_NONZERO_PRESCRIBED_QBOT_REACHED=PASS",
+        "PPA_WU02_GENERIC_TIME_ENDPOINT=PASS",
+        "PPA_WU02_STANDALONE_HARD_MASS=PASS",
+        "PPA_WU02_COMMITTED_STATE_FORTRAN_OWNED=PASS",
+        "PPA_WU02_FGC49B_REGISTRY_FORTRAN_OWNED=PASS",
+        "PPA_WU02_MASS_LEDGERS_FORTRAN_OWNED=PASS",
+        "PPA_WU02_FGC49D_CONTEXT_FROM_PRODUCTION_OWNER=PASS",
+        "PPA_WU02_NO_QUALIFICATION_FIXTURE_BOOTSTRAP=PASS",
+        "PPA_WU02_UNADMITTED_PROFILE_FAILS_CLOSED=PASS",
+        "PPA-WU02 PRODUCTION APPLICATION BOOTSTRAP GATE PASS",
+        "PPA_WU02_O0_O2_OUTPUT_IDENTITY=PASS",
+        "PPA-WU02 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS"
+      ]
+    },
+    "162155062966": {
+      "markers": [
+        "FPE_ZERO_WASTE01_COLUMN_DIAGNOSTICS_OPTOUT_STATIC=PASS",
+        "FPE_ZERO_WASTE01_PREPARED_MVG_FAILSAFE_STATIC=PASS",
+        "FPE_ZERO_WASTE01_H22B_BORROWED_BINDING_STATIC=PASS",
+        "PPA_WU01_FORTRAN_FMR_OWNERSHIP_STATIC=PASS",
+        "PPA_WU01_NO_QUALIFICATION_FIXTURE_PROMOTION_STATIC=PASS",
+        "PPA_WU01_NO_LEGACY_PARSER_STATIC=PASS",
+        "PPA_WU01_PROFILE_FAIL_CLOSED_STATIC=PASS",
+        "PPA_WU01_GROUNDWATER_MODE5_CONTEXT_GUARD_STATIC=PASS",
+        "PPA_WU01_OPTIONAL_GROUNDWATER_OWNERSHIP_STATIC=PASS",
+        "PPA_WU01_O0=PASS",
+        "PPA_WU01_O2=PASS",
+        "PPA_WU01_RUTTER_FMR_TRIAL_COMMIT=PASS",
+        "PPA_WU01_TYPED_CONFIG_TO_FMR_OWNER=PASS",
+        "PPA_WU01_STANDALONE_REFERENCE_RICHARDS_RUNTIME=PASS",
+        "PPA_WU01_STANDALONE_HARD_MASS=PASS",
+        "PPA_WU01_COMMITTED_STATE_FORTRAN_OWNED=PASS",
+        "PPA_WU01_FGC49B_REGISTRY_FORTRAN_OWNED=PASS",
+        "PPA_WU01_MASS_LEDGERS_FORTRAN_OWNED=PASS",
+        "PPA_WU01_FGC49D_CONTEXT_FROM_PRODUCTION_OWNER=PASS",
+        "PPA_WU01_NO_QUALIFICATION_FIXTURE_BOOTSTRAP=PASS",
+        "PPA_WU01_UNADMITTED_PROFILE_FAILS_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_ROOT_EXTRACTION_FAIL_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_DRAINAGE_RESPONSE_FAIL_CLOSED=PASS",
+        "PPA_WU01_GROUNDWATER_ACTIVE_PROCESS_COMPOSITION_FAIL_CLOSED=PASS",
+        "FPE_MULTI04_P0_DEFAULT_SERIAL_WORKER_COUNT=PASS",
+        "FPE_MULTI04_P0_WORKER_LOCAL_BACKEND_2_OWNERSHIP=PASS",
+        "FPE_MULTI04_P0_WORKER_LOCAL_BACKEND_4_OWNERSHIP=PASS",
+        "FPE_MULTI04_P0_UNSUPPORTED_WORKERS_FAIL_CLOSED=PASS",
+        "FPE_MULTI04_P0_NON_GROUNDWATER_PARALLEL_FAIL_CLOSED=PASS",
+        "F_GC_STORAGE_HEAD_STATE_CAPACITANCE_AUTHORITY=PASS",
+        "F_GC_DRAINAGE_NONE_AUTHORITY=PASS",
+        "F_GC_UNRESOLVED_APPLICATION_AUTHORITY_FAIL_CLOSED=PASS",
+        "F_GC_STALE_SWAP_RESPONSE_ORIGIN_FAIL_CLOSED=PASS",
+        "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP GATE PASS",
+        "PPA_WU01_O0_O2_OUTPUT_IDENTITY=PASS",
+        "PPA-WU01 PRODUCTION APPLICATION BOOTSTRAP OWNER GATE PASS"
+      ]
+    }
+  },
+  "joint89": {
+    "archives": [
+      [
+        18098607571,
+        "56a22efd705bd2bdd4c65f4da2bc864a1d7bd5fa21e97a285a964f21499e72d2",
+        "32b5a0fec2759a191cc9eebea800259febc25a05"
+      ],
+      [
+        18103186505,
+        "61e15fe75a84be7ee4571b0677e49b849811bf8a77615dfa600c1c4f86bd755e",
+        "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128"
+      ]
+    ],
+    "components": 9,
+    "overlays": 6,
+    "verified_sources": {
+      "contact-pore-volume/overlay/src/solver/mod_b111_profile_groundwater_projection.f90": "99947839b37f72e8b3ee6d6d8b63705738f63f9ad818c6327926bf40d1b7b87a",
+      "tests/dataqual15/joint_pore_volume_driver.f90": "4e2f86a2c3282f7c5c584eaae855783280aee5f6bae48f9d8244e1386a601eb1",
+      "contact-upper-support/overlay/src/solver/mod_b111_profile_groundwater_projection.f90": "39ac9ff2a9e39945b041b11b47f04050593d9eb19eb3731d36e3bde285eef3ca",
+      "tests/dataqual15/joint_upper_support_driver.f90": "d38177589aa9a8043215aad68a8715751ff4cee410277c83034cc883fba90b39",
+      "src/solver/mod_soil_water_solver_contract.f90": "93da5627701109b32d8377a71d917c131d7f652bc3471a0f83708e6c8b14e410",
+      "current-source-contracts/overlay/src/solver/mod_b110_source_sink_provider.f90": "9a08c7fedd7ab977af4046815fd19877707db23356ee0672cf75df48e89fc1a8",
+      "tests/dataqual15/joint_source_callback_driver.f90": "132b6b2cc7adb0ceb0d3f2c99a5801475f42abb328afcc4e739b33657a4ca512",
+      "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94",
+      "src/runtime/mod_macropore_continuation_state.f90": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6",
+      "src/process/macropore/mod_ppa_wu05a5_top_partition.f90": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001",
+      "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7",
+      "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d",
+      "current-view-contracts/overlay/src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "94b25fdeccc6a86f54c6092fe75435eafdaa0a2ef2d443a5265cdc5234a50e6a",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+      "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3",
+      "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90": "c3b81fc54a8dce01665b0b915e269138ea9818d7e4bc17dee93ac51632b79e6e",
+      "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90": "26806684e30deeffcd8e00e713cffcea1b77d4ff78c122e6a95a220e89a7d756",
+      "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6",
+      "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef",
+      "current-view-contracts/overlay/src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594",
+      "src/process/macropore/mod_macropore_standard_storage.f90": "fef24207ca3bc27547a58a73277b8d93ff6f24f4b6becf9fff4447dbe5662af8",
+      "src/solver/mod_b111_profile_groundwater_projection.f90": "c6f190a8fb28a0cf5aa12909e5de043058f333e1710e77a247f27e6b9ecd7c66",
+      "current-view-contracts/overlay/src/runtime/mod_macropore_standard_rate_adapter.f90": "19651803b64dbcf8727b8de07671bb59d67c18ef629fc8928860d1c3e6f319b7",
+      "tests/dataqual15/joint_current_view_driver.f90": "23f442a720948235e84907335d7898228efcf0fe9cb7b47697047d85840b15a1",
+      "src/solver/mod_reference_linear_solver.f90": "d2becea870d10dd954e1c3d3072992ccea0d85e3237fd159050379160f13fd33",
+      "src/solver/mod_reference_bordered_solver.f90": "e07787cec9b9c4886d8886d2fe255cccbafb4159b22a058504b05cc43fb9c208",
+      "tests/dataqual15/joint_entry_bordered_driver.f90": "ccb4182b40ab20f42a774eca015d4f17b7d62e9dbe0481e6f6a56bec0e4d8d01",
+      "joint-contracts/overlay/src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "53fff902a70c5da121188d4fc255f974c674e25e66eab989bfaff1ea47ccd129",
+      "joint-contracts/overlay/src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "39b58905393dbf09552353aba480e9c653a1e6ea8afdd4a79b1aa75049f9a594",
+      "tests/dataqual15/joint_entry_rate_driver.f90": "6db4ca53faa607bc7e64a53bc7f857a3655e6e8837e25c5b67ea2e6c4acd5dbf",
+      "tests/dataqual15/joint_contact_rate_driver.f90": "e4b8342d33ed4889580796de2d3ea60b6e19529126803dc3cfb4d951ff366456",
+      "tests/dataqual15/joint_bottom_contact_driver.f90": "8968e864f24d759be2bffe8c4a8bac390edd66508250b83ab0e8371e2525bdeb",
+      "joint-contracts/overlay/src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "3c55437458ca47650fc0d4baf22ab99cad5fd375f8b767c7ed8bf6ffad6de837",
+      "tests/dataqual15/joint_saturation_contact_driver.f90": "79ed6987d348f4d79fe69d314e74e43642a941ebd7fe1b3e3efc096688dcdf03",
+      "tests/dataqual15/limiter_ratio_actual_request.txt": "e33e31912446120ce2978537c3267e8a3c911e7b1e5f8b8b95b5546c22aa2005",
+      "tests/dataqual15/limiter_ratio_driver.f90": "ae0f0578c06b093e5af09fd3baebc31f14355cc6fac69b4f1782facb552ff596",
+      "tests/nut-sol/test_dataqual07_storage_bounds.f90": "352ba2b14d6bdb992225e986b2c89ad7705e372092cc43c5957451580627633b",
+      "src/process/macropore/mod_ppa_wu05a6_vertical_flux_reconstruction.f90": "0c86ae585e64abe3e9663dcaa3e57bb95c3ffdc0552a36305f7c926fe6a3b1e6",
+      "tests/dataqual15/empty_pocket_driver.f90": "1641d437a8aec2af6ff98d49c5b719b7839c33fb0a5329d8534ae9e612ed2a82",
+      "src/solver/mod_b110_default_mvg_provider.f90": "9f1806a45f759bb047b97fcd55a4e88339e4aaa111cb58b2fabe1cea65567f11",
+      "src/process/mod_restricted_surface_evaporation.f90": "7f35440dd71189668c0259d44092a1262f8d09791971347fdfd1f7e6cbb2c475",
+      "positive-pond-contracts/overlay/src/solver/mod_b110_dynamic_top_boundary_provider.f90": "81d3b76f2726e80c9548d49f9c8bdc0fcfc9ba701fd67edef1974fa7abd37f4f",
+      "positive-pond-contracts/overlay/src/solver/mod_b111_profile_groundwater_projection.f90": "2ec9b80a3bbd118f83e38ce09758671db890b9509a67b2e1c1d2032ef69bf8ef",
+      "positive-pond-contracts/overlay/src/runtime/mod_fmr_macropore_top_input.f90": "76c3445af8412fd6222eb789578f10b407f6681fba364d78708e382408e9c8c9",
+      "tests/dataqual15/joint_positive_pond_driver.f90": "54ef23ac44a26e451d47ff3cd5d6f3c18521aaabade35ecefa6852c33a5e971a",
+      "src/runtime/mod_interception_source_window_runtime.f90": "aef9e30f3463b8422301d2d68d4b7f58db355a90e1ec3313ef6918d496caa6d2",
+      "tests/dataqual15/source_event_endpoint_driver.f90": "c4a5f3bb4a0183730b2b13d8f82a0ba81338e8b1e8d5d983e1143a43af692b59",
+      "tests/dataqual15/source_event_phase_driver.F90": "d20d4f37d06cb38f9e21d4a1abcdc7be92b9c14d3633e9c9714aab24ee1a5297",
+      "src/solver/mod_b110_dynamic_top_boundary_provider.f90": "8a13116fb3022124dc32d825ea8118f613ef39feebb69b88a127754ef09a57a6",
+      "src/crop/mod_crop_root_uptake_input_contract.f90": "01c08474c08d65cfca15055acb4aaaea1ca54968c8ae0d408a377a32d6d9f176",
+      "src/process/mod_rutter_interception_process.f90": "7d0bc19366a331d793860e1b22e3407c682b64158a86eb6f59d032e325af17ab",
+      "src/process/mod_rutter_event_integrator.f90": "8033bcca89c8d488db2d754f1b345234e4dcea5f2b8fc7aad5ca45abab91de5f",
+      "src/runtime/mod_rutter_source_window_processor.f90": "8a9ae57b3956ec7e5418d0b450f3158a7cf947a3f25367d0f397270f633c25f5",
+      "src/runtime/mod_fmr_rutter_output_application_binding.f90": "5cab91a8d93d929ed76aeb2ae1b8134f540f4f5c2eead482ba40cd7f836fcd7b",
+      "src/runtime/mod_fmr_rutter_source_window_application.f90": "e2af9559997f8cd561b7d4f5adde919673b757788d6ecfea16a3ec33833e04cf",
+      "tests/fpm/test_f_mig431_int13_rutter_source_window.f90": "a4b0cf399633cb1bf6d991e926a202244b23db5554985acaf34f7256d170af1b"
+    },
+    "expected_drainage_refusals": 2,
+    "zero_returns": 68,
+    "other_byte_differences": [
+      "current-source-contracts/O0/compile-link.stderr",
+      "current-source-contracts/O2/compile-link.stderr"
+    ],
+    "linker_note": "Same executable stack warning in both archives, only temporary linker object names differed. Refusal stack addresses not compared."
+  },
+  "generic90": {
+    "merge": "b322a640c70c116cdd997138c9519db98868453c",
+    "run": 52420535449,
+    "profiles": {
+      "O2": {
+        "archive": 18103611460,
+        "sha256": "391f4ab26f4a57630bfb7935333f69b00025f511484aad517a6c78d4465e18b6",
+        "worker_events": 196,
+        "codec_events": 53,
+        "output": {
+          "v1_regression": [
+            "FMQ26_POSITIVE_N2_B1_O0=PASS",
+            "FMQ26_POSITIVE_N2_B2_O1=PASS",
+            "FMQ26_POSITIVE_N7_B2_O2=PASS",
+            "FMQ26_POSITIVE_N7_B3_O3=PASS",
+            "FMQ26_POSITIVE_N7_B7_O0=PASS",
+            "FMQ26_POSITIVE_N8_B3_O1=PASS",
+            "FMQ26_POSITIVE_N8_B5_O2=PASS",
+            "FMQ26_POSITIVE_N17_B4_O3=PASS",
+            "FMQ26_POSITIVE_N17_B9_O0=PASS",
+            "FMQ26_POSITIVE_N31_B7_O1=PASS",
+            "FMQ26_POSITIVE_N31_B16_O2=PASS",
+            "FMQ26_POSITIVE_N32_B8_O3=PASS",
+            "FMQ26_POSITIVE_N32_B9_O0=PASS",
+            "FMQ26_POSITIVE_N32_B17_O1=PASS",
+            "FMQ26_INPUT_ORDER_INDEPENDENCE=PASS",
+            "FMQ26_REJECTION_AT_BATCH_BOUNDARY=PASS",
+            "FMQ26_REJECTION_INTERIOR=PASS",
+            "FMQ26_TWO_WORKER_SEPARATED_REJECTIONS=PASS",
+            "FMQ26_UNSUPPORTED_PROFILES_FAIL_CLOSED=PASS",
+            "FMQ26_TRUE_MULTIWORKER_OVERLAP_CONTROL=PASS",
+            "FMQ26_HARD_MASS_ALL_CASES=PASS",
+            "FMQ26_WORKER_COUNT_INDEPENDENCE=PASS",
+            "FMQ26_DETERMINISTIC_REPLAY=PASS",
+            "FMQ26_PARALLEL_V1_ADMISSION_TEST PASS"
+          ],
+          "root_attack": [
+            "FMQ30_POSITIVE_N3_B2_O3=PASS",
+            "FMQ30_POSITIVE_N5_B4_O1=PASS",
+            "FMQ30_POSITIVE_N9_B5_O2=PASS",
+            "FMQ30_POSITIVE_N16_B7_O0=PASS",
+            "FMQ30_POSITIVE_N23_B11_O3=PASS",
+            "FMQ30_POSITIVE_N33_B17_O1=PASS",
+            "FMQ30_ROOT_INPUT_ORDER_INDEPENDENCE=PASS",
+            "FMQ30_ROOT_REJECTION_AT_BATCH_BOUNDARY=PASS",
+            "FMQ30_ROOT_REJECTION_INTERIOR=PASS",
+            "FMQ30_ROOT_TWO_WORKER_SEPARATED_REJECTIONS=PASS",
+            "FMQ30_UNSUPPORTED_PROFILES_FAIL_CLOSED=PASS",
+            "FMQ30_NEGATIVE_AND_NAN_QROT_FAIL_PRE_SOLVE=PASS",
+            "FMQ30_WORKER_COUNT_SCOPE_FAIL_CLOSED=PASS",
+            "FMQ30_CANONICAL_PUBLICATION_ORDER=PASS",
+            "FMQ30_ROOT_TRUE_MULTIWORKER_OVERLAP_CONTROL=PASS",
+            "FMQ30_ROOT_HARD_MASS_ALL_CASES=PASS",
+            "FMQ30_ROOT_WORKER_COUNT_INDEPENDENCE=PASS",
+            "FMQ30_ROOT_DETERMINISTIC_REPLAY=PASS",
+            "FMQ30_ROOT_PARALLEL_V1_ADMISSION_TEST PASS"
+          ]
+        },
+        "codec": {
+          "baseline-matrix": "",
+          "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+          "candidate-matrix": "",
+          "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+        },
+        "legacy": {
+          "schema-3-0.bin": "a0e6dfb25f95734620733f2052be8babfa6219bbb98aada44f857e4eba43c663",
+          "schema-1-1.bin": "84acc5d07e1d69090c077c74afe5ec0972888bf8ac5ea3366b9e4fbaa355553c",
+          "schema-1-0.bin": "d984cb600955a4494de6e5f600cd74d6164b4415dae4b369109cada2f1f5617d",
+          "schema-2-0.bin": "669a36887895b8221d09c89491c705fe0f78a33a091d3b4b7a7f2f0ad61307b6",
+          "schema-0-0.bin": "c62c2f1197b89ce5554b47f19585c5baa960acf07a39a9505a428ff0977dc63a",
+          "schema-2-1.bin": "3b655c5d094d718365e62e0bcad6d7378c63892dd7030177aa1d37ad7ea763ae",
+          "schema-3-1.bin": "6a90fcb34a2e31a09f2eeea43c7e566d12cf9ecd469e8017177daf2475768718",
+          "schema-0-1.bin": "5c833582cbde0e77f6045c5901ace392014be42358ca2730644e60497d2e0f32"
+        },
+        "sources": 210
+      },
+      "O0": {
+        "archive": 18102918763,
+        "sha256": "e134b0966324e9343733cd148d5cb81e03f7d59a0debdf37e3e162443b1f5b1b",
+        "worker_events": 196,
+        "codec_events": 53,
+        "output": {
+          "v1_regression": [
+            "FMQ26_POSITIVE_N2_B1_O0=PASS",
+            "FMQ26_POSITIVE_N2_B2_O1=PASS",
+            "FMQ26_POSITIVE_N7_B2_O2=PASS",
+            "FMQ26_POSITIVE_N7_B3_O3=PASS",
+            "FMQ26_POSITIVE_N7_B7_O0=PASS",
+            "FMQ26_POSITIVE_N8_B3_O1=PASS",
+            "FMQ26_POSITIVE_N8_B5_O2=PASS",
+            "FMQ26_POSITIVE_N17_B4_O3=PASS",
+            "FMQ26_POSITIVE_N17_B9_O0=PASS",
+            "FMQ26_POSITIVE_N31_B7_O1=PASS",
+            "FMQ26_POSITIVE_N31_B16_O2=PASS",
+            "FMQ26_POSITIVE_N32_B8_O3=PASS",
+            "FMQ26_POSITIVE_N32_B9_O0=PASS",
+            "FMQ26_POSITIVE_N32_B17_O1=PASS",
+            "FMQ26_INPUT_ORDER_INDEPENDENCE=PASS",
+            "FMQ26_REJECTION_AT_BATCH_BOUNDARY=PASS",
+            "FMQ26_REJECTION_INTERIOR=PASS",
+            "FMQ26_TWO_WORKER_SEPARATED_REJECTIONS=PASS",
+            "FMQ26_UNSUPPORTED_PROFILES_FAIL_CLOSED=PASS",
+            "FMQ26_TRUE_MULTIWORKER_OVERLAP_CONTROL=PASS",
+            "FMQ26_HARD_MASS_ALL_CASES=PASS",
+            "FMQ26_WORKER_COUNT_INDEPENDENCE=PASS",
+            "FMQ26_DETERMINISTIC_REPLAY=PASS",
+            "FMQ26_PARALLEL_V1_ADMISSION_TEST PASS"
+          ],
+          "root_attack": [
+            "FMQ30_POSITIVE_N3_B2_O3=PASS",
+            "FMQ30_POSITIVE_N5_B4_O1=PASS",
+            "FMQ30_POSITIVE_N9_B5_O2=PASS",
+            "FMQ30_POSITIVE_N16_B7_O0=PASS",
+            "FMQ30_POSITIVE_N23_B11_O3=PASS",
+            "FMQ30_POSITIVE_N33_B17_O1=PASS",
+            "FMQ30_ROOT_INPUT_ORDER_INDEPENDENCE=PASS",
+            "FMQ30_ROOT_REJECTION_AT_BATCH_BOUNDARY=PASS",
+            "FMQ30_ROOT_REJECTION_INTERIOR=PASS",
+            "FMQ30_ROOT_TWO_WORKER_SEPARATED_REJECTIONS=PASS",
+            "FMQ30_UNSUPPORTED_PROFILES_FAIL_CLOSED=PASS",
+            "FMQ30_NEGATIVE_AND_NAN_QROT_FAIL_PRE_SOLVE=PASS",
+            "FMQ30_WORKER_COUNT_SCOPE_FAIL_CLOSED=PASS",
+            "FMQ30_CANONICAL_PUBLICATION_ORDER=PASS",
+            "FMQ30_ROOT_TRUE_MULTIWORKER_OVERLAP_CONTROL=PASS",
+            "FMQ30_ROOT_HARD_MASS_ALL_CASES=PASS",
+            "FMQ30_ROOT_WORKER_COUNT_INDEPENDENCE=PASS",
+            "FMQ30_ROOT_DETERMINISTIC_REPLAY=PASS",
+            "FMQ30_ROOT_PARALLEL_V1_ADMISSION_TEST PASS"
+          ]
+        },
+        "codec": {
+          "baseline-matrix": "",
+          "baseline-driver": " BASELINE_MISSING_RETAINED T\n BASELINE_REUSED_TARGET_FAILURE T\n BASELINE_PARTIAL_READ_MUTATION T\n",
+          "candidate-matrix": "",
+          "candidate-driver": " CROP15_COMPLETE_REUSE_ABSENT_ATOMIC_SCHEMA_PASS         660\n"
+        },
+        "legacy": {
+          "schema-3-0.bin": "a0e6dfb25f95734620733f2052be8babfa6219bbb98aada44f857e4eba43c663",
+          "schema-1-1.bin": "84acc5d07e1d69090c077c74afe5ec0972888bf8ac5ea3366b9e4fbaa355553c",
+          "schema-1-0.bin": "d984cb600955a4494de6e5f600cd74d6164b4415dae4b369109cada2f1f5617d",
+          "schema-2-0.bin": "669a36887895b8221d09c89491c705fe0f78a33a091d3b4b7a7f2f0ad61307b6",
+          "schema-0-0.bin": "c62c2f1197b89ce5554b47f19585c5baa960acf07a39a9505a428ff0977dc63a",
+          "schema-2-1.bin": "3b655c5d094d718365e62e0bcad6d7378c63892dd7030177aa1d37ad7ea763ae",
+          "schema-3-1.bin": "6a90fcb34a2e31a09f2eeea43c7e566d12cf9ecd469e8017177daf2475768718",
+          "schema-0-1.bin": "5c833582cbde0e77f6045c5901ace392014be42358ca2730644e60497d2e0f32"
+        },
+        "sources": 210
+      }
+    },
+    "scope": "Concurrent worker and native crop checkpoint contracts only. This is not a full seasonal equivalence test."
+  },
+  "native-current": {
+    "test_merge": "b322a640c70c116cdd997138c9519db98868453c",
+    "metadata": {
+      "native-contact-O0": {
+        "name": "native-contact-O0",
+        "id": 18103727193,
+        "workflow_run": {
+          "id": 52420534758,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/modularity28-e7-publication-preservation",
+          "head_sha": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128"
+        },
+        "digest": "sha256:d875953648a9c2bcac38586939a60c066ab71cd1c732f96160edf846ba9d30b6",
+        "job": 162155061358
+      },
+      "native-contact-O2": {
+        "name": "native-contact-O2",
+        "id": 18102513538,
+        "workflow_run": {
+          "id": 52420534758,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/modularity28-e7-publication-preservation",
+          "head_sha": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128"
+        },
+        "digest": "sha256:3c3d38ed528b7b6bfa1e2b754e6c12d908ed52483a8663b9a06a52b765369c3f",
+        "job": 162155060974
+      }
+    },
+    "current_thermal": {
+      "O0": {
+        "receipt": {
+          "head": "b322a640c70c116cdd997138c9519db98868453c",
+          "optimization": "O0",
+          "exe_sha256": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+          "binding": "2ac059820a90210e32d668ecbb29ff1276a8909f299c03bd37f1186af98b4096",
+          "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+          "contact_qualified": false,
+          "full_energy_balance_complete": false
+        },
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        },
+        "source_count": 213,
+        "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "logged_rows": 34,
+        "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014",
+        "same_as_previous_archive_sha256": {
+          "build/native.exe": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+          "contact-0/progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+          "contact-0/cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+          "independent-prefix/THERMAL_ANALYSIS.json": "3c187ea920b3440c728305bd42b964f0e3012b92bd09a261e23896e9d04ae121",
+          "independent-prefix/actual-thermal.csv": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f"
+        }
+      },
+      "O2": {
+        "receipt": {
+          "head": "b322a640c70c116cdd997138c9519db98868453c",
+          "optimization": "O2",
+          "exe_sha256": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+          "binding": "6ffa11ada565287c37b7399ee4360aa1b5c858c17e8bf50e936572a7ebe8825d",
+          "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+          "contact_qualified": false,
+          "full_energy_balance_complete": false
+        },
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        },
+        "source_count": 213,
+        "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "logged_rows": 34,
+        "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014",
+        "same_as_previous_archive_sha256": {
+          "build/native.exe": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+          "contact-0/progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+          "contact-0/cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+          "independent-prefix/THERMAL_ANALYSIS.json": "3c187ea920b3440c728305bd42b964f0e3012b92bd09a261e23896e9d04ae121",
+          "independent-prefix/actual-thermal.csv": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f"
+        }
+      }
+    },
+    "scope": "Same native binary, contact-0 progress and cost through 34 segments as previous archive at each optimization. A timed-out process is not an accepted trajectory. Fallback thermal day one only. No scientific admission."
+  },
+  "cross52420534770": {
+    "run": 52420534770,
+    "hosted_merge": "b322a640c70c116cdd997138c9519db98868453c",
+    "local_merge": "b322a640c70c116cdd997138c9519db98868453c",
+    "hosted_tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+    "local_tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+    "profiles": {
+      "O0": {
+        "id": 18105020344,
+        "digest": "sha256:d1c73c29732f2e0582cab7010af12161d0414edde373f1fc61187adfd265f5f2",
+        "host": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "local": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources": 196,
+        "objects": 189,
+        "events": 205,
+        "raw_differences": [
+          "macro",
+          "free_drainage"
+        ],
+        "exponent_fields": 45,
+        "native-origin.bin": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+        "native-direct.bin": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "native-restored.bin": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "raw_equal": 13
+      },
+      "O2": {
+        "id": 18103806663,
+        "digest": "sha256:cf1bd674a6ade94fa21489bea5c88cd4185c8ccb0eaa71eb381d5423bb15aa15",
+        "host": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+        "local": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "sources": 196,
+        "objects": 189,
+        "events": 205,
+        "raw_differences": [
+          "macro",
+          "free_drainage"
+        ],
+        "exponent_fields": 45,
+        "native-origin.bin": "5f5a1329104342069800573247c00bbd97f5769dfc8672dfb8c118f29d450e8b",
+        "native-direct.bin": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "native-restored.bin": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+        "raw_equal": 13
+      }
+    },
+    "source": {
+      "id": 18104485159,
+      "digest": "sha256:9e7a9f0ebcf8cc02577309f1d2e9af305944a68bc814ef67dc5d77d35d3efbab",
+      "status": "DRAINAGE30_AND_OWNER28_SOURCE_BOUND"
+    },
+    "limits": "Output comparison removes only leading exponent zeroes in scientific notation. No rounding. Binary comparisons are raw. This native fixture has two cells. It does not establish full-field physical equivalence."
+  },
+  "parity90": {
+    "perf01": {
+      "id": 18104176395,
+      "run": 52420535367,
+      "sha256": "3559d3ae72133a588323f3eb8df75039d53c49e7a27e9dbf685c2c6de713ef3c",
+      "files": {
+        "CURRENT_SOURCE.json": "760c0ed08c2efc9857668d2bb711983f20a56d8fd9eae9abbf283037ef7a16a1",
+        "RESULT.json": "58b38a9c41ea1eb79ccb4b1652576f5086e0908c059ca4588aea9709e888d883",
+        "authority.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "authority.stdout": "995b7b5b2c988bec61f241e98142ca4a2b0a7d49806523f604c338afd8ab487c",
+        "self-test.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "self-test.stdout": "4aa3d570b6cb3f723a85a175dea1a2c45e4c71409acdc76e5d60e41a7cb54054"
+      }
+    },
+    "native": {
+      "O0": {
+        "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+        "identical_objects": 189,
+        "identical_executables": 13,
+        "executables": 13,
+        "identical_driver_or_probe_stdout": 15,
+        "identical_cold_events": 7,
+        "identical_binary_files": 3
+      },
+      "O2": {
+        "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+        "identical_objects": 189,
+        "identical_executables": 13,
+        "executables": 13,
+        "identical_driver_or_probe_stdout": 15,
+        "identical_cold_events": 7,
+        "identical_binary_files": 3
+      }
+    }
+  },
+  "qualification": "Two disabled contact controls timed out. The separate thermal runtime and independent prefix do not qualify free contact. Worker and codec comparisons cover only the recorded interfaces. Pending jobs confer no acceptance.",
+  "workflow_count": 77,
+  "workflows": [
+    [
+      "pub-p2e04-reference-failure-census.yml",
+      52420536574,
+      "success"
+    ],
+    [
+      "ppa-micro06-stack-qualification.yml",
+      52420536467,
+      "success"
+    ],
+    [
+      "swap431-crop-file-weather-production.yml",
+      52420536608,
+      "success"
+    ],
+    [
+      "pub-gc-e7-component-domain.yml",
+      52420536481,
+      "success"
+    ],
+    [
+      "f-pe-elastic65.yml",
+      52420536666,
+      "success"
+    ],
+    [
+      "pub-p2e08-reference-valid-calibration-domain.yml",
+      52420536689,
+      "success"
+    ],
+    [
+      "ppa-wu05b-frost-admission.yml",
+      52420536634,
+      "success"
+    ],
+    [
+      "ppa-low02-time.yml",
+      52420536706,
+      "success"
+    ],
+    [
+      "f-mig431-int12-p0.yml",
+      52420536789,
+      "success"
+    ],
+    [
+      "f-pe-multi04.yml",
+      52420536669,
+      "success"
+    ],
+    [
+      "f-pe-elastic09.yml",
+      52420536816,
+      "success"
+    ],
+    [
+      "hupsel-production-diagnostic.yml",
+      52420536733,
+      "success"
+    ],
+    [
+      "f-ci110-performance-admission.yml",
+      52420536560,
+      "success"
+    ],
+    [
+      "pub-p1e02-postsolver-rollback.yml",
+      52420535708,
+      "success"
+    ],
+    [
+      "fci79-eb-i25-moving-preservation.yml",
+      52420534648,
+      "success"
+    ],
+    [
+      "f-pe-zero-waste01-poison.yml",
+      52420535385,
+      "success"
+    ],
+    [
+      "pub-p2e10-e0-broad-paired-matrix.yml",
+      52420535546,
+      "success"
+    ],
+    [
+      "dataqual15-nonlinear-thermal.yml",
+      52420534758,
+      "failure"
+    ],
+    [
+      "f-gc44-real-fmr-participant.yml",
+      52420535487,
+      "success"
+    ],
+    [
+      "f-pe-baltol02.yml",
+      52420534743,
+      "success"
+    ],
+    [
+      "f-perf-canon01-b1.yml",
+      52420535297,
+      "success"
+    ],
+    [
+      "f-gc-fixed-interface-closeout.yml",
+      52420535653,
+      "success"
+    ],
+    [
+      "f-si39-b110-ksatexm.yml",
+      52420535454,
+      "success"
+    ],
+    [
+      "swap431-crop-fkt-b110-scientific-successor.yml",
+      52420535505,
+      "success"
+    ],
+    [
+      "swap431-root-oxygen-emp.yml",
+      52420535669,
+      "success"
+    ],
+    [
+      "pub-p2e06-reference-local-balance-scaling.yml",
+      52420535589,
+      "success"
+    ],
+    [
+      "swap5-perf01.yml",
+      52420535367,
+      "success"
+    ],
+    [
+      "fci74-eb-i24-moving-preservation.yml",
+      52420535578,
+      "success"
+    ],
+    [
+      "architecture-modularity01.yml",
+      52420534770,
+      "success"
+    ],
+    [
+      "f-gc49d-production-application-context.yml",
+      52420535521,
+      "success"
+    ],
+    [
+      "pub-p2e01-e0-paired-pilot.yml",
+      52420534815,
+      "success"
+    ],
+    [
+      "f-ci109r1-fapp09-current-canonical.yml",
+      52420534654,
+      "success"
+    ],
+    [
+      "swap431-hydraulic-coverage.yml",
+      52420534596,
+      "success"
+    ],
+    [
+      "swap431-crop-co2.yml",
+      52420535705,
+      "success"
+    ],
+    [
+      "f-ross12-serialized-production-wiring.yml",
+      52420535409,
+      "success"
+    ],
+    [
+      "pub-me-d3-origin-authority.yml",
+      52420535230,
+      "success"
+    ],
+    [
+      "f-gc42-live-whole-window-service.yml",
+      52420534734,
+      "success"
+    ],
+    [
+      "pub-p2e09-reference-threshold-freeze.yml",
+      52420535457,
+      "success"
+    ],
+    [
+      "pub-gc-e7-current-canonical-reconciliation.yml",
+      52420535647,
+      "success"
+    ],
+    [
+      "f-mig431-low08a-qualification.yml",
+      52420534617,
+      "success"
+    ],
+    [
+      "pub-p2e02-reference-uncertainty.yml",
+      52420535620,
+      "success"
+    ],
+    [
+      "dataqual15-joint-contact.yml",
+      52420535545,
+      "success"
+    ],
+    [
+      "ppa-wu01-production-application-bootstrap.yml",
+      52420535495,
+      "success"
+    ],
+    [
+      "swap431-crop-fkt-parameter-identity.yml",
+      52420534603,
+      "success"
+    ],
+    [
+      "swap431-root-lrv-constant.yml",
+      52420534794,
+      "success"
+    ],
+    [
+      "f-mig431-int12-d.yml",
+      52420534683,
+      "success"
+    ],
+    [
+      "architecture-generic-closure15.yml",
+      52420535449,
+      "success"
+    ],
+    [
+      "pub-me-d1-transition-authority.yml",
+      52420534649,
+      "success"
+    ],
+    [
+      "swap431-crop-rootgrow-dvs.yml",
+      52420534588,
+      "success"
+    ],
+    [
+      "f-perf-canon01-b2.yml",
+      52420535435,
+      "success"
+    ],
+    [
+      "f-mig431-int12-e.yml",
+      52420535536,
+      "success"
+    ],
+    [
+      "f-mig431-int13-rutter.yml",
+      52420535459,
+      "success"
+    ],
+    [
+      "hupsel-root-accuracy-production.yml",
+      52420534579,
+      "success"
+    ],
+    [
+      "f-pe-zero-waste01-paired-runtime.yml",
+      52420534706,
+      "success"
+    ],
+    [
+      "f-gc44-real-swap-modflow-end-to-end.yml",
+      52420535315,
+      "success"
+    ],
+    [
+      "fci72-eb-i23-moving-preservation.yml",
+      52420535575,
+      "success"
+    ],
+    [
+      "f-pe-timeint16.yml",
+      52420534711,
+      "success"
+    ],
+    [
+      "f-pe-approx02.yml",
+      52420535706,
+      "success"
+    ],
+    [
+      "ppa-wu02-lower-boundary-envelope.yml",
+      52420535231,
+      "success"
+    ],
+    [
+      "fci96-fross12-postimage-preservation.yml",
+      52420535382,
+      "success"
+    ],
+    [
+      "f-vq124-fgc49d-independent.yml",
+      52420535423,
+      "success"
+    ],
+    [
+      "ppa-wu04a-black-evaporation.yml",
+      52420534581,
+      "success"
+    ],
+    [
+      "f-vq116-fgc44-independent.yml",
+      52420535405,
+      "success"
+    ],
+    [
+      "pub-p2e07-reference-cancellation-floor.yml",
+      52420534717,
+      "success"
+    ],
+    [
+      "ppa-wu04b-boesten-evaporation.yml",
+      52420535406,
+      "success"
+    ],
+    [
+      "f-pe-elastic08.yml",
+      52420534656,
+      "success"
+    ],
+    [
+      "pub-p2e04-reference-bc-sweeps.yml",
+      52420535533,
+      "success"
+    ],
+    [
+      "mc-sol01-column-input.yml",
+      52420534727,
+      "success"
+    ],
+    [
+      "grass-thermal-production.yml",
+      52420535593,
+      "success"
+    ],
+    [
+      "f-mig431-int12-c.yml",
+      52420534754,
+      "success"
+    ],
+    [
+      "f-kt22-current-canonical-qualification.yml",
+      52420534702,
+      "success"
+    ],
+    [
+      "fci-canonical.yml",
+      52420534630,
+      "success"
+    ],
+    [
+      "f-pe-temporal08.yml",
+      52420535712,
+      "success"
+    ],
+    [
+      "f-perf-canon01-d-ahl50.yml",
+      52420535384,
+      "success"
+    ],
+    [
+      "ppa-wu03-common-forcing-adapter.yml",
+      52420535214,
+      "success"
+    ],
+    [
+      "dataqual15-grass-sprint.yml",
+      52420535388,
+      "success"
+    ],
+    [
+      "f-pe-setup04.yml",
+      52420535648,
+      "success"
+    ]
+  ],
+  "column": {
+    "archive": 18103777755,
+    "digest": "sha256:b4b779674ac6ea872782a73efeae3012ad95d64a7186031733f9d19d60ca86e9",
+    "source": "b322a640c70c116cdd997138c9519db98868453c",
+    "opt": [
+      "O0",
+      "O2"
+    ],
+    "grids": [
+      "primary",
+      "deep",
+      "deep_dry_short",
+      "refined",
+      "minimum",
+      "maximum"
+    ],
+    "matched": [
+      "split and resumed budget rows reproduce full file",
+      "state.csv",
+      "endpoint.csv",
+      "restart.bin"
+    ],
+    "comparison": "Exact file and manifest checks including restart binding. All six full outputs agree across optimizations. Maxima recomputed from printed decimal stocks and fluxes per window.",
+    "max_water_cm": "8.97264415E-14",
+    "max_solute_mg_cm2": "1.56834125E-14"
+  },
+  "grass": {
+    "archive": 18105235822,
+    "digest": "sha256:1a93089031837f76bda42f2361cf533d38e7b58548e9c283d605de05005e9c03",
+    "scope": "Recovery only from archived binary",
+    "origin_day": 1800,
+    "end_day": 1827,
+    "checkpoint_sha256": "d56815a66e75969faf1afcc221316b2ca857590a4345096abe3b6ec4859e634e",
+    "source_rebound": false,
+    "scientific_equivalence": false
+  },
+  "logged_prefix": {
+    "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+    "comparison": "MOD28_CONTACT.json",
+    "current_run": 52420534758,
+    "source_paths_different_from_canonical": 5,
+    "source_paths_total": 213,
+    "match_optimizations": [
+      "O0",
+      "O2"
+    ],
+    "recorded_segments": 34,
+    "counts": {
+      "attempts": 536,
+      "solver_rejections": 0,
+      "mass_rejections": 0,
+      "temporal_rejections": 277
+    },
+    "verified_sha256": {
+      "progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+      "cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+      "actual-thermal.csv": "94da57860c9b4a5232128c14814f538c3ff4cd44d44f77f25f0bfe6f6d84f79a"
+    },
+    "contact_1_reached": false,
+    "exclusions": "No result after last complete segment. The optional nonlinear contact pair and byte comparison of rejected states are unverified."
+  },
+  "wu02": {
+    "owner": 162155062284,
+    "independent": 162160271584,
+    "scope": "Original PR 324 and current independent checks. Current owner reproduced the O0 and O2 output identity marker."
+  },
+  "hupsel": {
+    "O2_artifact": 18102534944,
+    "day525_checkpoint": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd",
+    "day2_checkpoint": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+    "comparison": "O2 archive matched local writer reports except build identity. 36 corrupt cases rejected and one valid nonadvancing control reached the post-read boundary.",
+    "current_o0": 18106200184,
+    "writer_control_lines": "37 identical hosted PASS lines at O0 and O2. Only hosted O2 archive directly compared with local. O0 checked via live run, job log and artifact metadata."
+  },
+  "checks": [
+    [
+      "independent-qualification",
+      162172856670,
+      "success",
+      52420536706
+    ],
+    [
+      "recovery",
+      162169788055,
+      "success",
+      52420535388
+    ],
+    [
+      "preservation",
+      162169788015,
+      "success",
+      52420535388
+    ],
+    [
+      "stress-attribution",
+      162169787963,
+      "success",
+      52420535388
+    ],
+    [
+      "moving-p2e05",
+      162168781087,
+      "skipped",
+      52420536666
+    ],
+    [
+      "current-restricted-canonical-preservation",
+      162165864788,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci31-reference-et-root-uptake-authority",
+      162165862893,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci24-reference-et-authority",
+      162165862741,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci36-divdra-active-runtime-authority",
+      162165862615,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci30-restricted-parallel-v1-authority",
+      162165862563,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci19-source-lineage",
+      162165862526,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci40-effective-forcing-executor-source-authority",
+      162165862256,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci27-reference-et-runtime-authority",
+      162165862225,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci34-root-attribution-authority",
+      162165862097,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci37-parallel-root-uptake-authority",
+      162165861836,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci29-ptra-ownership-authority",
+      162165861645,
+      "skipped",
+      52420534630
+    ],
+    [
+      "historical-fci03-through-fci18",
+      162165861574,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci19-candidate-preservation",
+      162165861551,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci39-surface-evaporation-capacity-source-authority",
+      162165861468,
+      "skipped",
+      52420534630
+    ],
+    [
+      "frozen-fci28-restart-authority",
+      162165861202,
+      "skipped",
+      52420534630
+    ],
+    [
+      "modular-feedback",
+      162165859774,
+      "success",
+      52420534630
+    ],
+    [
+      "native (O0)",
+      162164317189,
+      "success",
+      52420534770
+    ],
+    [
+      "native (O2)",
+      162164317172,
+      "success",
+      52420534770
+    ],
+    [
+      "eb-i25-preservation",
+      162160619796,
+      "success",
+      52420534702
+    ],
+    [
+      "fmr-production-compile",
+      162160619782,
+      "success",
+      52420534702
+    ],
+    [
+      "fmr-production-runtime",
+      162160619716,
+      "success",
+      52420534702
+    ],
+    [
+      "canonical-boundary",
+      162160619691,
+      "success",
+      52420534702
+    ],
+    [
+      "independent-qualification",
+      162160271584,
+      "success",
+      52420535231
+    ],
+    [
+      "live-e2e",
+      162158933185,
+      "success",
+      52420535315
+    ],
+    [
+      "source-and-impact",
+      162158638366,
+      "success",
+      52420534770
+    ],
+    [
+      "column",
+      162156009342,
+      "success",
+      52420534727
+    ],
+    [
+      "selection-preflight",
+      162155469296,
+      "success",
+      52420534630
+    ],
+    [
+      "owner-selection",
+      162155174111,
+      "success",
+      52420535388
+    ],
+    [
+      "highest-runtime",
+      162155070918,
+      "skipped",
+      52420536634
+    ],
+    [
+      "extended-frost-runtime",
+      162155070336,
+      "skipped",
+      52420536634
+    ],
+    [
+      "analytic-frost-runtime",
+      162155070288,
+      "skipped",
+      52420536634
+    ],
+    [
+      "empirical-frost-runtime",
+      162155070267,
+      "skipped",
+      52420536634
+    ],
+    [
+      "selection-preflight",
+      162155070228,
+      "skipped",
+      52420536634
+    ],
+    [
+      "bounded-frost-qualification",
+      162155070199,
+      "skipped",
+      52420536634
+    ],
+    [
+      "original-thermal-carriers",
+      162155068335,
+      "skipped",
+      52420535593
+    ],
+    [
+      "hybrid-waterhost",
+      162155068292,
+      "skipped",
+      52420535593
+    ],
+    [
+      "qualify",
+      162155068178,
+      "success",
+      52420536816
+    ],
+    [
+      "original-macro-full-evidence",
+      162155068091,
+      "skipped",
+      52420535593
+    ],
+    [
+      "current-writer (O0)",
+      162155067651,
+      "success",
+      52420536733
+    ],
+    [
+      "exact-current-and-predecessor",
+      162155067635,
+      "success",
+      52420536733
+    ],
+    [
+      "external-cauchy-changed-history",
+      162155067613,
+      "skipped",
+      52420535593
+    ],
+    [
+      "external-grass-groundwater",
+      162155067601,
+      "skipped",
+      52420535593
+    ],
+    [
+      "bounded-original-macro-restart",
+      162155067589,
+      "skipped",
+      52420535593
+    ],
+    [
+      "complete-trajectory-scientific-data",
+      162155067512,
+      "skipped",
+      52420535593
+    ],
+    [
+      "p1b-application-context-identity",
+      162155067510,
+      "success",
+      52420536669
+    ],
+    [
+      "p1-candidate-backend-ownership",
+      162155067503,
+      "success",
+      52420536669
+    ],
+    [
+      "external-cauchy-forcing",
+      162155067488,
+      "skipped",
+      52420535593
+    ],
+    [
+      "qualify",
+      162155067411,
+      "success",
+      52420536789
+    ],
+    [
+      "current-source-posix",
+      162155067406,
+      "success",
+      52420536733
+    ],
+    [
+      "original-macro-directional438",
+      162155067405,
+      "skipped",
+      52420535593
+    ],
+    [
+      "external-hupsel-irrigation",
+      162155067392,
+      "skipped",
+      52420535593
+    ],
+    [
+      "p3p4-live-worker4",
+      162155067268,
+      "success",
+      52420536669
+    ],
+    [
+      "thermal-sixteen-policy",
+      162155067246,
+      "skipped",
+      52420535593
+    ],
+    [
+      "p1c-application-context-scaling",
+      162155067242,
+      "success",
+      52420536669
+    ],
+    [
+      "original-macro-day438",
+      162155067241,
+      "skipped",
+      52420535593
+    ],
+    [
+      "original-heat-accounting",
+      162155067142,
+      "skipped",
+      52420535593
+    ],
+    [
+      "thermal-substep-policy",
+      162155067138,
+      "skipped",
+      52420535593
+    ],
+    [
+      "modular-feedback",
+      162155067113,
+      "success",
+      52420536634
+    ],
+    [
+      "ahl-ownership",
+      162155067079,
+      "success",
+      52420536560
+    ],
+    [
+      "ahl-scale",
+      162155067078,
+      "success",
+      52420536560
+    ],
+    [
+      "ahl-application",
+      162155067072,
+      "success",
+      52420536560
+    ],
+    [
+      "fkt22",
+      162155067071,
+      "success",
+      52420536560
+    ],
+    [
+      "ahl-default-off",
+      162155067050,
+      "success",
+      52420536560
+    ],
+    [
+      "ppa",
+      162155067025,
+      "success",
+      52420536560
+    ],
+    [
+      "thermal-subcycle-research",
+      162155067009,
+      "skipped",
+      52420535593
+    ],
+    [
+      "ahl-failclosed",
+      162155066992,
+      "success",
+      52420536560
+    ],
+    [
+      "current-writer (O2)",
+      162155066937,
+      "success",
+      52420536733
+    ],
+    [
+      "ahl-provider",
+      162155066917,
+      "success",
+      52420536560
+    ],
+    [
+      "b1-poison",
+      162155066903,
+      "success",
+      52420536560
+    ],
+    [
+      "external-controlled-instances",
+      162155066875,
+      "skipped",
+      52420535593
+    ],
+    [
+      "ahl-matrix",
+      162155066850,
+      "success",
+      52420536560
+    ],
+    [
+      "owner-qualification",
+      162155066844,
+      "success",
+      52420536706
+    ],
+    [
+      "p2-hybrid-production-scheduling",
+      162155066802,
+      "success",
+      52420536669
+    ],
+    [
+      "qualify",
+      162155066702,
+      "success",
+      52420536666
+    ],
+    [
+      "external-daily",
+      162155066672,
+      "skipped",
+      52420535593
+    ],
+    [
+      "reference-valid-calibration-domain",
+      162155066603,
+      "success",
+      52420536689
+    ],
+    [
+      "planvalid",
+      162155066588,
+      "success",
+      52420536560
+    ],
+    [
+      "reference-failure-census",
+      162155066287,
+      "success",
+      52420536574
+    ],
+    [
+      "source-and-runtime",
+      162155066236,
+      "success",
+      52420536467
+    ],
+    [
+      "authentic-four-day-production",
+      162155066220,
+      "success",
+      52420536608
+    ],
+    [
+      "qualify",
+      162155065853,
+      "success",
+      52420536481
+    ],
+    [
+      "native",
+      162155065291,
+      "success",
+      52420535593
+    ],
+    [
+      "kim-shrinkage",
+      162155064767,
+      "success",
+      52420535593
+    ],
+    [
+      "p2-bootstrap-binding",
+      162155064443,
+      "success",
+      52420535712
+    ],
+    [
+      "p3-live-c065-production",
+      162155064351,
+      "success",
+      52420535712
+    ],
+    [
+      "p3-live-preservation",
+      162155064349,
+      "success",
+      52420535712
+    ],
+    [
+      "p1-registry-equivalence",
+      162155064333,
+      "success",
+      52420535712
+    ],
+    [
+      "real-existing-contracts (O2)",
+      162155064256,
+      "success",
+      52420535449
+    ],
+    [
+      "preserve-eb-i23",
+      162155064116,
+      "success",
+      52420535575
+    ],
+    [
+      "a2c-application-sequence",
+      162155064073,
+      "success",
+      52420535706
+    ],
+    [
+      "a2c-modflow-e2e (3)",
+      162155064032,
+      "success",
+      52420535706
+    ],
+    [
+      "closeout",
+      162155064022,
+      "success",
+      52420535653
+    ],
+    [
+      "fgc44-default-exact",
+      162155064007,
+      "success",
+      52420535706
+    ],
+    [
+      "a2c-modflow-e2e (2)",
+      162155063985,
+      "success",
+      52420535706
+    ],
+    [
+      "qualify",
+      162155063936,
+      "success",
+      52420535705
+    ],
+    [
+      "a2c-modflow-e2e (1)",
+      162155063933,
+      "success",
+      52420535706
+    ],
+    [
+      "real-existing-contracts (O0)",
+      162155063902,
+      "success",
+      52420535449
+    ],
+    [
+      "preserve",
+      162155063898,
+      "success",
+      52420535647
+    ],
+    [
+      "rollback-publication-gate",
+      162155063891,
+      "success",
+      52420535708
+    ],
+    [
+      "a2c-multistep",
+      162155063870,
+      "success",
+      52420535706
+    ],
+    [
+      "p2-performance (10000)",
+      162155063812,
+      "success",
+      52420535648
+    ],
+    [
+      "p2-performance (40000)",
+      162155063795,
+      "success",
+      52420535648
+    ],
+    [
+      "p1-generic-registry",
+      162155063793,
+      "success",
+      52420535648
+    ],
+    [
+      "p0-policy-default-off",
+      162155063763,
+      "success",
+      52420535712
+    ],
+    [
+      "reference-uncertainty-gate",
+      162155063747,
+      "success",
+      52420535620
+    ],
+    [
+      "p3-multi04-identity",
+      162155063715,
+      "success",
+      52420535648
+    ],
+    [
+      "p0-source-boundary",
+      162155063710,
+      "success",
+      52420535648
+    ],
+    [
+      "p2-performance (1000)",
+      162155063706,
+      "success",
+      52420535648
+    ],
+    [
+      "p3-multi04-scaling",
+      162155063693,
+      "success",
+      52420535648
+    ],
+    [
+      "preserve-eb-i24",
+      162155063620,
+      "success",
+      52420535578
+    ],
+    [
+      "reference-local-balance-scaling",
+      162155063603,
+      "success",
+      52420535589
+    ],
+    [
+      "a2c-production-binding",
+      162155063580,
+      "success",
+      52420535706
+    ],
+    [
+      "live-modflow",
+      162155063538,
+      "success",
+      52420535521
+    ],
+    [
+      "qualify",
+      162155063463,
+      "success",
+      52420535536
+    ],
+    [
+      "matrix",
+      162155063437,
+      "success",
+      52420535384
+    ],
+    [
+      "p1-production-bootstrap",
+      162155063398,
+      "success",
+      52420535648
+    ],
+    [
+      "reference-bc-sweeps",
+      162155063382,
+      "success",
+      52420535533
+    ],
+    [
+      "failclosed",
+      162155063378,
+      "success",
+      52420535384
+    ],
+    [
+      "application",
+      162155063349,
+      "success",
+      52420535384
+    ],
+    [
+      "gwview",
+      162155063293,
+      "success",
+      52420535435
+    ],
+    [
+      "gwtopo-paired",
+      162155063279,
+      "success",
+      52420535435
+    ],
+    [
+      "gwplan-paired",
+      162155063273,
+      "success",
+      52420535435
+    ],
+    [
+      "broad-e0-paired-matrix",
+      162155063258,
+      "success",
+      52420535546
+    ],
+    [
+      "gwplan",
+      162155063204,
+      "success",
+      52420535435
+    ],
+    [
+      "scale",
+      162155063191,
+      "success",
+      52420535384
+    ],
+    [
+      "ownership",
+      162155063188,
+      "success",
+      52420535384
+    ],
+    [
+      "default-off",
+      162155063170,
+      "success",
+      52420535384
+    ],
+    [
+      "fkt-b110-micro-b19-successor",
+      162155063161,
+      "success",
+      52420535505
+    ],
+    [
+      "qualify",
+      162155063137,
+      "success",
+      52420535669
+    ],
+    [
+      "component",
+      162155063120,
+      "success",
+      52420535545
+    ],
+    [
+      "owner-qualification",
+      162155062966,
+      "success",
+      52420535495
+    ],
+    [
+      "independent",
+      162155062906,
+      "success",
+      52420535423
+    ],
+    [
+      "independent-qualification",
+      162155062877,
+      "success",
+      52420535214
+    ],
+    [
+      "qualify",
+      162155062804,
+      "success",
+      52420535454
+    ],
+    [
+      "reference-threshold-freeze",
+      162155062802,
+      "success",
+      52420535457
+    ],
+    [
+      "qualify",
+      162155062790,
+      "success",
+      52420535409
+    ],
+    [
+      "production-context",
+      162155062783,
+      "success",
+      52420535521
+    ],
+    [
+      "provider",
+      162155062764,
+      "success",
+      52420535384
+    ],
+    [
+      "poison-workspace",
+      162155062743,
+      "success",
+      52420535385
+    ],
+    [
+      "real-fmr",
+      162155062742,
+      "success",
+      52420535487
+    ],
+    [
+      "independent",
+      162155062734,
+      "success",
+      52420535405
+    ],
+    [
+      "gwctx",
+      162155062733,
+      "success",
+      52420535435
+    ],
+    [
+      "fkt22",
+      162155062684,
+      "success",
+      52420535297
+    ],
+    [
+      "ppa-wu01",
+      162155062683,
+      "success",
+      52420535297
+    ],
+    [
+      "preservation",
+      162155062667,
+      "success",
+      52420535214
+    ],
+    [
+      "qualify",
+      162155062664,
+      "success",
+      52420535459
+    ],
+    [
+      "paired (reference)",
+      162155062647,
+      "success",
+      52420535297
+    ],
+    [
+      "qualification",
+      162155062590,
+      "success",
+      52420535406
+    ],
+    [
+      "paired (directional)",
+      162155062528,
+      "success",
+      52420535297
+    ],
+    [
+      "d3-origin-authority",
+      162155062518,
+      "success",
+      52420535230
+    ],
+    [
+      "preserve-fross12-postimage",
+      162155062488,
+      "success",
+      52420535382
+    ],
+    [
+      "exact-successor",
+      162155062440,
+      "success",
+      52420535367
+    ],
+    [
+      "owner-qualification",
+      162155062284,
+      "success",
+      52420535231
+    ],
+    [
+      "poison",
+      162155062242,
+      "success",
+      52420535297
+    ],
+    [
+      "owner-qualification",
+      162155062072,
+      "success",
+      52420535214
+    ],
+    [
+      "inverse-qualification",
+      162155061638,
+      "success",
+      52420534711
+    ],
+    [
+      "thermal-runtime",
+      162155061380,
+      "success",
+      52420534758
+    ],
+    [
+      "startup-attribution",
+      162155061365,
+      "success",
+      52420534711
+    ],
+    [
+      "actual-native-contact (O0)",
+      162155061358,
+      "failure",
+      52420534758
+    ],
+    [
+      "smooth-mechanism",
+      162155061308,
+      "success",
+      52420534711
+    ],
+    [
+      "qualify",
+      162155061292,
+      "success",
+      52420534656
+    ],
+    [
+      "paired-runtime (directional)",
+      162155061262,
+      "success",
+      52420534706
+    ],
+    [
+      "qualify",
+      162155061253,
+      "success",
+      52420534654
+    ],
+    [
+      "qualify",
+      162155061163,
+      "success",
+      52420534734
+    ],
+    [
+      "g12-effective-request",
+      162155061142,
+      "success",
+      52420534743
+    ],
+    [
+      "provider-consistent-stage",
+      162155061138,
+      "success",
+      52420534711
+    ],
+    [
+      "g3-oracle-replay",
+      162155061125,
+      "success",
+      52420534743
+    ],
+    [
+      "actual-native-contact (O2)",
+      162155060974,
+      "failure",
+      52420534758
+    ],
+    [
+      "paired-runtime (reference)",
+      162155060915,
+      "success",
+      52420534706
+    ],
+    [
+      "reference-cancellation-floor",
+      162155060909,
+      "success",
+      52420534717
+    ],
+    [
+      "qualify",
+      162155060902,
+      "success",
+      52420534754
+    ],
+    [
+      "paired-e0-pilot",
+      162155060892,
+      "success",
+      52420534815
+    ],
+    [
+      "g3-broad-replay",
+      162155060802,
+      "success",
+      52420534743
+    ],
+    [
+      "qualification",
+      162155060787,
+      "success",
+      52420534581
+    ],
+    [
+      "qualify",
+      162155060680,
+      "success",
+      52420534683
+    ],
+    [
+      "qualify",
+      162155060624,
+      "success",
+      52420534617
+    ],
+    [
+      "preserve-eb-i25",
+      162155060594,
+      "success",
+      52420534648
+    ],
+    [
+      "current-canonical-tree",
+      162155060555,
+      "success",
+      52420534702
+    ],
+    [
+      "native",
+      162155060515,
+      "success",
+      52420534579
+    ],
+    [
+      "qualify",
+      162155060500,
+      "success",
+      52420534794
+    ],
+    [
+      "qualify",
+      162155060402,
+      "success",
+      52420534596
+    ],
+    [
+      "d1-transition-authority",
+      162155060338,
+      "success",
+      52420534649
+    ],
+    [
+      "crop-fkt-parameter-identity-o0-o2",
+      162155059932,
+      "success",
+      52420534603
+    ],
+    [
+      "qualify",
+      162155059859,
+      "success",
+      52420534588
+    ]
+  ],
+  "check_counts": {
+    "success": 148,
+    "skipped": 39,
+    "failure": 2
+  },
+  "selected_architecture": "Issue 2105, PR 2154. Only the tested composition, build and transaction boundaries. No admission of nonlinear research contact, full macro season, complete energy or universal legacy equivalence.",
+  "production_blobs": {
+    "src/runtime/mod_fmr_groundwater_application_context.f90": "0b757243bf21b85b838f9ac36895d7f7ac643129",
+    "src/runtime/mod_fmr_macropore_core_profile.f90": "b0606c52d0e614d6e63ae99ffb4104346511d1b0",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "98f186d16ba2c0a65c022f82beb020165688c436",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "849c66bb0f58b86675fc538c4c3f5dd6949a1d40",
+    "src/runtime/mod_macropore_execution_contract.f90": "9ede2b8e1a082e5793794766a89f1b6577dc2662",
+    "src/runtime/mod_macropore_runtime_policy.f90": "5c29ec1e36535d2bc74effa5b064042e2b1569a1",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "6c34aa4d3554be919d36db6e4e60cec2f26e2d36",
+    "app/solute_project/main_water.f90": "47d35623e76f10035f6192a6dccb2c69d8e3fdcb"
+  },
+  "pull_request_ancestry": [
+    {
+      "number": 2154,
+      "head": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+      "covered": true,
+      "base": "8a453b14502a3396fb547859575c59403d31118f"
+    },
+    {
+      "number": 2153,
+      "head": "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      "covered": true,
+      "base": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02"
+    },
+    {
+      "number": 2152,
+      "head": "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+      "covered": true,
+      "base": "148444d1ed5548505b1dec5986e5b1cfb8207f83"
+    },
+    {
+      "number": 2151,
+      "head": "148444d1ed5548505b1dec5986e5b1cfb8207f83",
+      "covered": true,
+      "base": "a707fbd5df88c50444497dc142818ecd90d64e68"
+    },
+    {
+      "number": 2150,
+      "head": "0def5658384568c726461437953e056cdc7bc1c9",
+      "covered": false,
+      "base": "1e40ebcc9a82ce2364351cd2830078125df77afd"
+    },
+    {
+      "number": 2149,
+      "head": "a707fbd5df88c50444497dc142818ecd90d64e68",
+      "covered": true,
+      "base": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    },
+    {
+      "number": 2148,
+      "head": "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      "covered": false,
+      "base": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    },
+    {
+      "number": 2147,
+      "head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "covered": true,
+      "base": "58df60d42d4fa708046ed9d93c42ae931052d92e"
+    },
+    {
+      "number": 2146,
+      "head": "e1c278f2f3bf33a30b2be4e9861be52228883227",
+      "covered": false,
+      "base": "58df60d42d4fa708046ed9d93c42ae931052d92e"
+    },
+    {
+      "number": 2144,
+      "head": "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "covered": true,
+      "base": "8a453b14502a3396fb547859575c59403d31118f"
+    },
+    {
+      "number": 2143,
+      "head": "96bfc7aeffb5c85bfa7da154782aebee6164b745",
+      "covered": true,
+      "base": "d21fbe11f17735c65431c3a876440c7f8e402004"
+    },
+    {
+      "number": 2142,
+      "head": "d21fbe11f17735c65431c3a876440c7f8e402004",
+      "covered": true,
+      "base": "f01a8e110ba9810e1ca4f972ec889ba3a445c54b"
+    },
+    {
+      "number": 2141,
+      "head": "f01a8e110ba9810e1ca4f972ec889ba3a445c54b",
+      "covered": true,
+      "base": "8a453b14502a3396fb547859575c59403d31118f"
+    },
+    {
+      "number": 2140,
+      "head": "063c3b622ea490293c819ff07151a586aa9ff18c",
+      "covered": false,
+      "base": "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5"
+    },
+    {
+      "number": 2136,
+      "head": "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+      "covered": false,
+      "base": "9dbb1e2017298863bbcc00a9d0ffd8da3cb7be1f"
+    }
+  ],
+  "execution": "The workspace disconnected after local testing and prior to the last hosted results. Local audit scripts for this final batch are unavailable. This summary records independent readbacks and GitHub artifact IDs. The source and regression packages from earlier batches remain available."
+}
