@@ -1,0 +1,295 @@
+{
+  "snapshot": "2026-12-29T03:45:06.437Z",
+  "canonical": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+  "direct_push": [
+    [
+      "fci51p-wof43a-moving-preservation.yml",
+      52429671099,
+      "success"
+    ],
+    [
+      "swap5-perf01.yml",
+      52429671035,
+      "success"
+    ],
+    [
+      "fci74-eb-i24-moving-preservation.yml",
+      52429671074,
+      "success"
+    ],
+    [
+      "fci72-eb-i23-moving-preservation.yml",
+      52429671043,
+      "success"
+    ],
+    [
+      "fci79-eb-i25-moving-preservation.yml",
+      52429671083,
+      "success"
+    ],
+    [
+      "mc-sol01-column-input.yml",
+      52429671206,
+      "success"
+    ],
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52429671138,
+      "failure"
+    ],
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52429671070,
+      "failure"
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52429671090,
+      "failure"
+    ],
+    [
+      "ppa-wu05a9-top-input.yml",
+      52429671081,
+      "failure"
+    ],
+    [
+      "f-gc-fixed-interface-closeout.yml",
+      52429671100,
+      "success"
+    ],
+    [
+      "fci-canonical.yml",
+      52429671042,
+      "queued"
+    ],
+    [
+      "fci96-fross12-postimage-preservation.yml",
+      52429671122,
+      "success"
+    ],
+    [
+      "fci58p-fsi35-postimage-reconciliation.yml",
+      52429671056,
+      "success"
+    ]
+  ],
+  "failed_fields": [
+    "workflow",
+    "run",
+    "job",
+    "sha",
+    "result",
+    "initial_steps"
+  ],
+  "failed": [
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52429671138,
+      162185714123,
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+      "failure",
+      [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T02:00:58Z",
+          "completed_at": "2026-12-29T02:00:59Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 2,
+          "started_at": "2026-12-29T02:00:59Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run selective A8 postimage qualification",
+          "status": "pending",
+          "conclusion": null,
+          "number": 3,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    ],
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52429671070,
+      162185714552,
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+      "failure",
+      [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T02:00:58Z",
+          "completed_at": "2026-12-29T02:01:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 2,
+          "started_at": "2026-12-29T02:01:00Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run focused A10 rapid-drain gate",
+          "status": "pending",
+          "conclusion": null,
+          "number": 3,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52429671090,
+      162185714732,
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+      "failure",
+      [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T02:00:57Z",
+          "completed_at": "2026-12-29T02:00:58Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 2,
+          "started_at": "2026-12-29T02:00:58Z",
+          "completed_at": null
+        },
+        {
+          "name": "PERCH20 restart lifecycle",
+          "status": "pending",
+          "conclusion": null,
+          "number": 3,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    ],
+    [
+      "ppa-wu05a9-top-input.yml",
+      52429671081,
+      162185714664,
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+      "failure",
+      [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T02:00:59Z",
+          "completed_at": "2026-12-29T02:01:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 2,
+          "started_at": "2026-12-29T02:01:00Z",
+          "completed_at": null
+        },
+        {
+          "name": "Run focused A9 source-faithful top-input gate",
+          "status": "pending",
+          "conclusion": null,
+          "number": 3,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    ]
+  ],
+  "pr": 2155,
+  "base": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+  "head": "b1be1b21ef8c4f8d6a9a78779d409b2a6cdca45c",
+  "test_merge": "8eb6d9c57c5fdd0c532153ce7aed955f199bad8b",
+  "runs": [
+    [
+      "ppa-wu05a9-top-input.yml",
+      52432154459,
+      "queued"
+    ],
+    [
+      "f-gc42-live-whole-window-service.yml",
+      52432154391,
+      "queued"
+    ],
+    [
+      "swap431-root-oxygen-emp.yml",
+      52432154513,
+      "queued"
+    ],
+    [
+      "f-pe-timeint16.yml",
+      52432154263,
+      "queued"
+    ],
+    [
+      "f-mig431-int12-e.yml",
+      52432154213,
+      "queued"
+    ],
+    [
+      "f-ci110-performance-admission.yml",
+      52432154327,
+      "queued"
+    ],
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52432154167,
+      "queued"
+    ],
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52432154344,
+      "queued"
+    ],
+    [
+      "f-pe-zero-waste01-poison.yml",
+      52432154184,
+      "queued"
+    ],
+    [
+      "f-mig431-int12-p0.yml",
+      52432154307,
+      "queued"
+    ],
+    [
+      "swap431-root-lrv-constant.yml",
+      52432154332,
+      "queued"
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52432154284,
+      "queued"
+    ],
+    [
+      "f-mig431-int12-d.yml",
+      52432154255,
+      "queued"
+    ],
+    [
+      "f-mig431-low08a-qualification.yml",
+      52432154176,
+      "queued"
+    ]
+  ],
+  "limits": "Failure at checkout precedes all model steps. The unavailable logs do not establish why checkout failed. New runs in queue convey no acceptance."
+}
