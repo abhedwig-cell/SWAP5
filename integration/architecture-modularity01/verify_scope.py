@@ -535,6 +535,8 @@ LITERAL28 = {
     'tests/fpm/run_ppa_wu05a10_rapid_drain.sh': '100644 blob ca3e8a408d49bd45a182bb939b41720cc617d2a4',
     'tests/fpm/run_ppa_wu05a8_real_richards.sh': '100644 blob e2a7d89e93d74ba75d23c8d52f0803b12ed1b0f8',
     'tests/fpm/run_ppa_wu05a9_top_input.sh': '100644 blob 4cd1b58d8dfdca70fc4bf19b6ecceb0055106bbb',
+    'tests/fpm/run_ppa_wu05_perch19_reduction_ladder.sh': '100644 blob 296b4b792a1a4536fa70bc7cc2bb7f4d7e2b7571',
+    'tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh': '100644 blob 63c9880e673e3580366bf2a4cebe14a644e0d4ff',
     'tests/performance/perf01_canonical_bridge15.py': '100644 blob e1e767ecb17608258e928b3b511704b21d0e4dfe',
     'tests/performance/MOD28_TRACE_PERF01.tar.xz': '100644 blob 2d6ab1c9363265cf25f7e2b7e153d72d10958d18',
     '.github/workflows/dataqual15-grass-sprint.yml': '100644 blob 828154238edb2ce6a906b5d1f96008001ce2b251',
