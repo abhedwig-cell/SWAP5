@@ -527,6 +527,9 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fpm/run_ppa_wu05a25_rfm_runtime_orchestrator.sh': '100644 blob 891b8e5238d63671705bead24c190d5edf6e93b6',
+    'tests/fpm/run_ppa_wu05a25_rfm_node_sorptivity.sh': '100644 blob 75567c5457d5bf6101df57c30baa5c84d83d4d23',
+    'tests/fpm/run_ppa_wu05a24_rfm_matrix_source_provider.sh': '100644 blob 194ff80adad0861fcfd6d1a27aa0e8775ede0248',
     'tests/fpm/test_ppa_wu05a20_rfm_optional_state_layout.f90': '100644 blob 72cce7305c9f8b61156039bdeac4b403e726e1bd',
     'tests/fpm/run_ppa_wu05a24_real_richards_split.sh': '100644 blob d3cbb3a063eca223587d885176ff47f84cfa82c7',
     'tests/fpm/run_ppa_wu05a20_rfm_optional_state_layout.sh': '100644 blob b3d56f667f09a1e40ffeed5b1682720d264f487a',
