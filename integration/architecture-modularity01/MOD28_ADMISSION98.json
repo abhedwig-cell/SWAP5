@@ -1,0 +1,1859 @@
+{
+  "canonical": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+  "test_merge": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+  "tree": "70d43d63a83e7878314a8fc110e28297bb5a9f28",
+  "parents": [
+    "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+    "67abc5e4e8f3c0eaada3733c7fd173be83bf7287"
+  ],
+  "at": "2026-12-29T09:21:41.241Z",
+  "merged_at": "2026-12-29T09:05:59Z",
+  "same_subtrees": {
+    "src": "be4f86588e8ab7bd5120168678ff2ac985243d44",
+    "app": "9a39f4d3275cfb6b3e989f7ba58e5a83279d8725",
+    "tools": "df80a02e4a96f800dae246c4b8d47d09dabd5325",
+    "reference": "4f95f60d651016bd2b0448c44ccc5f88adcacd36"
+  },
+  "excluded_2140_head": "c309f2ae8c70f1e5a72d1c005d677b0d0cfaeab4",
+  "qualifying_pr": {
+    "pr": 2155,
+    "base": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+    "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+    "test_merge": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+    "tree": "70d43d63a83e7878314a8fc110e28297bb5a9f28",
+    "files": [
+      [
+        ".github/workflows/ppa-wu05-perch21-canonical.yml",
+        "e75e7d0e603465aa6cd2cab4db30c467db5645b5",
+        "3887afd003b14be998da02b248f5bfe6bc87b9af"
+      ],
+      [
+        ".github/workflows/ppa-wu05a10-rapid-drain.yml",
+        "95b71fc04877763551e00b2ad197e33e1fc0e4e3",
+        "475aceff852f0912a673dbb33f380ef3e93e95a9"
+      ],
+      [
+        ".github/workflows/ppa-wu05a8-selective-admission.yml",
+        "81f32a898d553a547db464d60daca611426e8819",
+        "06f99df235f99c309ce2c166d31f63b5cb2237dc"
+      ],
+      [
+        ".github/workflows/ppa-wu05a9-top-input.yml",
+        "fde0d36e16a5a3abc56884435009631f8959a585",
+        "f82158cd2f4c42288b5d842f730ca6f05b5596da"
+      ],
+      [
+        "integration/architecture-modularity01/verify_scope.py",
+        "f4fcb3c3a2960eb440d3dee34c5d8f390fc56eb1",
+        "66086c35beeca92c657448aa9d69405675872163"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05_perch19_reduction_ladder.sh",
+        "ac19a21bec38f711a486b7d9b203bbe5900f998f",
+        "1dfdff22b8971737c5a8bc899fcb76af3f621d6d"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh",
+        "92bdf6b91181789905f4d05941b1d64c74587e81",
+        "63c9880e673e3580366bf2a4cebe14a644e0d4ff"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a10_rapid_drain.sh",
+        "2b46bdd980e98254616f87b7a546f84cd3cfdb8d",
+        "ca3e8a408d49bd45a182bb939b41720cc617d2a4"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a20_rfm_optional_state_layout.sh",
+        "6a56130d693ae51dd30e1548d15ba1729d70e5e8",
+        "b3d56f667f09a1e40ffeed5b1682720d264f487a"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a24_real_richards_split.sh",
+        "cf20600ae0f3dc78b678ba401d1840bb45efac20",
+        "d3cbb3a063eca223587d885176ff47f84cfa82c7"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a24_rfm_matrix_source_provider.sh",
+        "6137796444f3fa9637a2eaa18cc5838c7598273b",
+        "194ff80adad0861fcfd6d1a27aa0e8775ede0248"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a25_rfm_node_sorptivity.sh",
+        "c2c9885f2a18929ef45ce231eb862b8abd1a8326",
+        "75567c5457d5bf6101df57c30baa5c84d83d4d23"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a25_rfm_runtime_orchestrator.sh",
+        "198a3fda204cc743602e4aded7c559e5095effce",
+        "891b8e5238d63671705bead24c190d5edf6e93b6"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a8_real_richards.sh",
+        "220fa0d504ee7c2e327f8890281af2e9829e609a",
+        "e2a7d89e93d74ba75d23c8d52f0803b12ed1b0f8"
+      ],
+      [
+        "tests/fpm/run_ppa_wu05a9_top_input.sh",
+        "dd71f9656d770614167f273ec62aa1316eabfda4",
+        "4cd1b58d8dfdca70fc4bf19b6ecceb0055106bbb"
+      ],
+      [
+        "tests/fpm/test_ppa_wu05a20_rfm_optional_state_layout.f90",
+        "77af6a31f14bd0e5c5fc7ea29d62523e94162724",
+        "72cce7305c9f8b61156039bdeac4b403e726e1bd"
+      ],
+      [
+        "tests/fpm/test_ppa_wu05a25_rfm_runtime_orchestrator.f90",
+        "28f0267d870f49078bdfe5c3ce16dc0ddf9a6fab",
+        "7e3168907d473052b172a0e942f7f5c07da72b39"
+      ]
+    ],
+    "workflows": [
+      [
+        "f-mig431-int12-d.yml",
+        52482122058,
+        "success"
+      ],
+      [
+        "f-mig431-low08a-qualification.yml",
+        52482122033,
+        "success"
+      ],
+      [
+        "swap431-root-oxygen-emp.yml",
+        52482122052,
+        "success"
+      ],
+      [
+        "swap431-hydraulic-coverage.yml",
+        52482122119,
+        "success"
+      ],
+      [
+        "ppa-wu05-perch21-canonical.yml",
+        52482122018,
+        "success"
+      ],
+      [
+        "swap431-crop-rootgrow-dvs.yml",
+        52482122053,
+        "success"
+      ],
+      [
+        "f-pe-timeint16.yml",
+        52482122162,
+        "success"
+      ],
+      [
+        "swap431-crop-co2.yml",
+        52482122059,
+        "success"
+      ],
+      [
+        "ppa-wu05a9-top-input.yml",
+        52482122022,
+        "success"
+      ],
+      [
+        "f-pe-zero-waste01-poison.yml",
+        52482122073,
+        "success"
+      ],
+      [
+        "swap431-root-lrv-constant.yml",
+        52482121988,
+        "success"
+      ],
+      [
+        "ppa-wu05a10-rapid-drain.yml",
+        52482122011,
+        "success"
+      ],
+      [
+        "ppa-wu05a8-selective-admission.yml",
+        52482122076,
+        "success"
+      ],
+      [
+        "f-mig431-int12-e.yml",
+        52482122139,
+        "success"
+      ],
+      [
+        "architecture-modularity01.yml",
+        52482122192,
+        "success"
+      ],
+      [
+        "fci-canonical.yml",
+        52482122168,
+        "success"
+      ],
+      [
+        "f-gc42-live-whole-window-service.yml",
+        52482122040,
+        "success"
+      ],
+      [
+        "f-mig431-int12-p0.yml",
+        52482122150,
+        "success"
+      ],
+      [
+        "f-ci110-performance-admission.yml",
+        52482122107,
+        "success"
+      ]
+    ],
+    "checks": [
+      [
+        "native (O2)",
+        162361827162,
+        "success"
+      ],
+      [
+        "native (O0)",
+        162361827076,
+        "success"
+      ],
+      [
+        "current-restricted-canonical-preservation",
+        162361517911,
+        "skipped"
+      ],
+      [
+        "frozen-fci31-reference-et-root-uptake-authority",
+        162361517866,
+        "skipped"
+      ],
+      [
+        "frozen-fci36-divdra-active-runtime-authority",
+        162361516813,
+        "skipped"
+      ],
+      [
+        "frozen-fci29-ptra-ownership-authority",
+        162361516720,
+        "skipped"
+      ],
+      [
+        "frozen-fci37-parallel-root-uptake-authority",
+        162361516672,
+        "skipped"
+      ],
+      [
+        "frozen-fci30-restricted-parallel-v1-authority",
+        162361516619,
+        "skipped"
+      ],
+      [
+        "frozen-fci19-candidate-preservation",
+        162361516601,
+        "skipped"
+      ],
+      [
+        "frozen-fci34-root-attribution-authority",
+        162361516582,
+        "skipped"
+      ],
+      [
+        "frozen-fci28-restart-authority",
+        162361516537,
+        "skipped"
+      ],
+      [
+        "frozen-fci19-source-lineage",
+        162361516530,
+        "skipped"
+      ],
+      [
+        "frozen-fci27-reference-et-runtime-authority",
+        162361516503,
+        "skipped"
+      ],
+      [
+        "frozen-fci39-surface-evaporation-capacity-source-authority",
+        162361516437,
+        "skipped"
+      ],
+      [
+        "frozen-fci24-reference-et-authority",
+        162361516104,
+        "skipped"
+      ],
+      [
+        "historical-fci03-through-fci18",
+        162361515726,
+        "skipped"
+      ],
+      [
+        "frozen-fci40-effective-forcing-executor-source-authority",
+        162361515361,
+        "skipped"
+      ],
+      [
+        "modular-feedback",
+        162361512897,
+        "success"
+      ],
+      [
+        "smooth-mechanism",
+        162359100800,
+        "success"
+      ],
+      [
+        "inverse-qualification",
+        162359100722,
+        "success"
+      ],
+      [
+        "provider-consistent-stage",
+        162359100696,
+        "success"
+      ],
+      [
+        "startup-attribution",
+        162359100368,
+        "success"
+      ],
+      [
+        "qualify",
+        162359050214,
+        "success"
+      ],
+      [
+        "selection-preflight",
+        162359050072,
+        "success"
+      ],
+      [
+        "ahl-failclosed",
+        162359050011,
+        "success"
+      ],
+      [
+        "fkt22",
+        162359049953,
+        "success"
+      ],
+      [
+        "source-and-impact",
+        162359049858,
+        "success"
+      ],
+      [
+        "ahl-ownership",
+        162359049817,
+        "success"
+      ],
+      [
+        "ahl-scale",
+        162359049747,
+        "success"
+      ],
+      [
+        "ahl-matrix",
+        162359049741,
+        "success"
+      ],
+      [
+        "planvalid",
+        162359049739,
+        "success"
+      ],
+      [
+        "ahl-provider",
+        162359049612,
+        "success"
+      ],
+      [
+        "ahl-default-off",
+        162359049586,
+        "success"
+      ],
+      [
+        "ahl-application",
+        162359049491,
+        "success"
+      ],
+      [
+        "qualify",
+        162359049437,
+        "success"
+      ],
+      [
+        "ppa",
+        162359049423,
+        "success"
+      ],
+      [
+        "b1-poison",
+        162359049161,
+        "success"
+      ],
+      [
+        "qualify",
+        162359049092,
+        "success"
+      ],
+      [
+        "poison-workspace",
+        162359049022,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048963,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048911,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048831,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048716,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048617,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048613,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048591,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048546,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048518,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048469,
+        "success"
+      ],
+      [
+        "qualify",
+        162359048340,
+        "success"
+      ]
+    ],
+    "at": "2026-12-29T09:05:57.466Z",
+    "draft": false,
+    "mergeable": "clean"
+  },
+  "source_checks": [
+    {
+      "job": 162359049858,
+      "name": "source-and-impact",
+      "result": "success",
+      "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Current source and negative controls",
+          "success"
+        ],
+        [
+          "Select native work from retained execution inputs",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "HEAD is now at cf5c643 Merge 67abc5e4e8f3c0eaada3733c7fd173be83bf7287 into 6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "Ran 27 tests in 66.861s",
+        "OK",
+        "DRAINAGE30_AND_OWNER28_SOURCE_BOUND"
+      ]
+    },
+    {
+      "job": 162361827076,
+      "name": "native (O0)",
+      "result": "success",
+      "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Compiler and pinned source authorities",
+          "success"
+        ],
+        [
+          "Exact source and negative controls",
+          "success"
+        ],
+        [
+          "Real direct, macro, private rollback and same-worker composition",
+          "success"
+        ],
+        [
+          "Free drainage with changing pressure and restart at midday",
+          "success"
+        ],
+        [
+          "Existing native cold continuation and actual refusals",
+          "success"
+        ],
+        [
+          "Real required receipt, refusal retry and analytical shortcut nonpublication",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "HEAD is now at cf5c643 Merge 67abc5e4e8f3c0eaada3733c7fd173be83bf7287 into 6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "Ran 27 tests in 50.523s",
+        "OK",
+        "DRAINAGE30_AND_OWNER28_SOURCE_BOUND",
+        "hydraulic valid 0 ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS",
+        "hydraulic invalid-duration 0 ARCH_MOD01_NONFINITE_DURATION_REFUSED=PASS",
+        "hydraulic invalid-head 0 ARCH_MOD01_NONFINITE_HEAD_REFUSED=PASS",
+        "private_poison  0 ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS",
+        "restart  0 FPM08D7_RESTART_EXPORT_EXACT_STATE=PASS",
+        "FPM08D7_RESTART_LAYOUT_TYPE_FAIL_CLOSED=PASS",
+        "FPM08D7_RESTART_REJECTION_ATOMIC=PASS",
+        "FPM08D7_RESTART_ROUNDTRIP_EXACT=PASS",
+        "FPM08D7_RESTART_LIFECYCLE_OWNER_TEST PASS",
+        "surface_composition  0 FPM08D7_INTERNAL_DRAINAGE_MASS_AND_SINGLE_COMMIT=PASS",
+        "FPM08D7_SUPPLY_EXTERNAL_IN=PASS",
+        "FPM08D7_DISCHARGE_EXTERNAL_OUT=PASS",
+        "FPM08D7_SCALAR_NODE_MISMATCH_ROLLBACK=PASS",
+        "FPM08D7_INFEASIBLE_TRIAL_ROLLBACK=PASS",
+        "legacy_optional  0 ARCH_MOD03_REAL_HEADCALC_ABSENT_TYPED_OPTIONALS=PASS",
+        "ARCH_MOD01_REAL_NATIVE_COLD_AND_SIX_REFUSALS=PASS"
+      ]
+    },
+    {
+      "job": 162361827162,
+      "name": "native (O2)",
+      "result": "success",
+      "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Compiler and pinned source authorities",
+          "success"
+        ],
+        [
+          "Exact source and negative controls",
+          "success"
+        ],
+        [
+          "Real direct, macro, private rollback and same-worker composition",
+          "success"
+        ],
+        [
+          "Free drainage with changing pressure and restart at midday",
+          "success"
+        ],
+        [
+          "Existing native cold continuation and actual refusals",
+          "success"
+        ],
+        [
+          "Real required receipt, refusal retry and analytical shortcut nonpublication",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "HEAD is now at cf5c643 Merge 67abc5e4e8f3c0eaada3733c7fd173be83bf7287 into 6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "Ran 27 tests in 33.923s",
+        "OK",
+        "DRAINAGE30_AND_OWNER28_SOURCE_BOUND",
+        "hydraulic valid 0 ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS",
+        "hydraulic invalid-duration 0 ARCH_MOD01_NONFINITE_DURATION_REFUSED=PASS",
+        "hydraulic invalid-head 0 ARCH_MOD01_NONFINITE_HEAD_REFUSED=PASS",
+        "private_poison  0 ARCH_MOD01_REAL_HEADCALC_SOURCE_COMPOSITION_AND_REJECTION_RETRY=PASS",
+        "restart  0 FPM08D7_RESTART_EXPORT_EXACT_STATE=PASS",
+        "FPM08D7_RESTART_LAYOUT_TYPE_FAIL_CLOSED=PASS",
+        "FPM08D7_RESTART_REJECTION_ATOMIC=PASS",
+        "FPM08D7_RESTART_ROUNDTRIP_EXACT=PASS",
+        "FPM08D7_RESTART_LIFECYCLE_OWNER_TEST PASS",
+        "surface_composition  0 FPM08D7_INTERNAL_DRAINAGE_MASS_AND_SINGLE_COMMIT=PASS",
+        "FPM08D7_SUPPLY_EXTERNAL_IN=PASS",
+        "FPM08D7_DISCHARGE_EXTERNAL_OUT=PASS",
+        "FPM08D7_SCALAR_NODE_MISMATCH_ROLLBACK=PASS",
+        "FPM08D7_INFEASIBLE_TRIAL_ROLLBACK=PASS",
+        "legacy_optional  0 ARCH_MOD03_REAL_HEADCALC_ABSENT_TYPED_OPTIONALS=PASS",
+        "ARCH_MOD01_REAL_NATIVE_COLD_AND_SIX_REFUSALS=PASS"
+      ]
+    },
+    {
+      "job": 162359050072,
+      "name": "selection-preflight",
+      "result": "success",
+      "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-24.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Inspect impact or validate stable-candidate qualification decision",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "HEAD is now at cf5c64329 Merge 67abc5e4e8f3c0eaada3733c7fd173be83bf7287 into 6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+        "cf5c64329362119f52cb56cf7a9e060355968ed5"
+      ]
+    },
+    {
+      "job": 162361512897,
+      "name": "modular-feedback",
+      "result": "success",
+      "head": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-24.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Small production contracts or explicit owner-selection block",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "HEAD is now at cf5c64329 Merge 67abc5e4e8f3c0eaada3733c7fd173be83bf7287 into 6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "DRAINAGE30_AND_OWNER28_SOURCE_BOUND"
+      ]
+    }
+  ],
+  "performance": [
+    [
+      "b1-poison",
+      162359049161,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ppa",
+      162359049423,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-application",
+      162359049491,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-default-off",
+      162359049586,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-provider",
+      162359049612,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "planvalid",
+      162359049739,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-matrix",
+      162359049741,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-scale",
+      162359049747,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-ownership",
+      162359049817,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "fkt22",
+      162359049953,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ],
+    [
+      "ahl-failclosed",
+      162359050011,
+      "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "success"
+    ]
+  ],
+  "observed_at": "2026-12-29T09:22:01.296Z",
+  "canonical_push": [
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52487647530,
+      "success"
+    ],
+    [
+      "ppa-wu05a9-top-input.yml",
+      52487647654,
+      "success"
+    ],
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52487647745,
+      "success"
+    ],
+    [
+      "fci58p-fsi35-postimage-reconciliation.yml",
+      52487647713,
+      "success"
+    ],
+    [
+      "fci51p-wof43a-moving-preservation.yml",
+      52487647664,
+      "success"
+    ],
+    [
+      "fci-canonical.yml",
+      52487647529,
+      "queued"
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52487647527,
+      "success"
+    ],
+    [
+      "f-gc-fixed-interface-closeout.yml",
+      52487647633,
+      "success"
+    ]
+  ],
+  "canonical_jobs": [
+    [
+      "ppa-wu05a9-top-input.yml",
+      52487647654,
+      [
+        [
+          "qualify",
+          162377567268,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52487647530,
+      [
+        [
+          "qualify",
+          162377566355,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "fci58p-fsi35-postimage-reconciliation.yml",
+      52487647713,
+      [
+        [
+          "fsi35-permanent-preservation",
+          162377567035,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52487647745,
+      [
+        [
+          "qualify",
+          162377567245,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "f-gc-fixed-interface-closeout.yml",
+      52487647633,
+      [
+        [
+          "closeout",
+          162377566678,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "fci51p-wof43a-moving-preservation.yml",
+      52487647664,
+      [
+        [
+          "preserve-qualified-wof43a",
+          162377567512,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52487647527,
+      [
+        [
+          "qualify",
+          162377566960,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "fci-canonical.yml",
+      52487647529,
+      [
+        [
+          "selection-preflight",
+          162377567267,
+          "success",
+          []
+        ],
+        [
+          "modular-feedback",
+          162378010202,
+          "queued",
+          []
+        ]
+      ]
+    ]
+  ],
+  "canonical_fci": [
+    {
+      "job": 162377567267,
+      "name": "selection-preflight",
+      "result": "success",
+      "head": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-24.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Inspect impact or validate stable-candidate qualification decision",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920"
+      ]
+    }
+  ],
+  "checkout_and_criteria": "All 15 prior historical jobs that were skipped are not counted as passes. Test merge and canonical have identical trees and parents. The separate PR #58 into main is outside this assessment.",
+  "original_comparison": "MOD28_ROUNDING93.json",
+  "comparison_method": "Compare trimmed, timestamp-free log excerpts of A7 (157 lines) and PERCH20 (79 lines) against first O0. The shell cmp tests additionally compare raw O0 and O2 output files in each job.",
+  "pr_receipts": [
+    {
+      "id": 52482122076,
+      "job": 162359048591,
+      "name": "qualify",
+      "result": "success",
+      "sha": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run selective A8 postimage qualification",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A8_REAL_RICHARDS_GATE=PASS",
+        "SWAP431_HYD_RUNTIME_O0_O2_IDENTITY=PASS"
+      ],
+      "checkout": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52482122022,
+      "job": 162359048613,
+      "name": "qualify",
+      "result": "success",
+      "sha": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run focused A9 source-faithful top-input gate",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A9_TOP_INPUT_GATE=PASS"
+      ],
+      "checkout": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52482122011,
+      "job": 162359048546,
+      "name": "qualify",
+      "result": "success",
+      "sha": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run focused A10 rapid-drain gate",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN_GATE=PASS",
+        "PPA_WU05_MIGMAC07_PARTIAL_A10_O0_O2=PASS"
+      ],
+      "checkout": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52482122018,
+      "job": 162359048617,
+      "name": "qualify",
+      "result": "success",
+      "sha": "67abc5e4e8f3c0eaada3733c7fd173be83bf7287",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "PERCH20 restart lifecycle",
+          "success"
+        ],
+        [
+          "PERCH20 transaction continuation",
+          "success"
+        ],
+        [
+          "PERCH19 Andelst active retry",
+          "success"
+        ],
+        [
+          "Preserve admitted A10 rapid drainage",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM optional-state carrier",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM real-Richards split",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM matrix source provider",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM node sorptivity",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM runtime orchestrator",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM wall history",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM initial storage geometry",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM hydrostatic IC head",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cf5c64329362119f52cb56cf7a9e060355968ed5",
+        "PPA_WU05_PERCH20_CLONE_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_LAYOUT_FAIL_CLOSED=PASS",
+        "PPA_WU05_PERCH20_RESTART_EXACT=PASS",
+        "PPA_WU05_PERCH20_RESTART_GATE=PASS",
+        "PPA_WU05_PERCH20_CLONE_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_LAYOUT_FAIL_CLOSED=PASS",
+        "PPA_WU05_PERCH20_RESTART_EXACT=PASS",
+        "PPA_WU05_PERCH20_RESTART_GATE=PASS",
+        "PPA_WU05_PERCH20_O0_O2_IDENTITY=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05_PERCH20_REJECT_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_COMMIT_PUBLICATION=PASS",
+        "PPA_WU05_PERCH20_RESTART_CONTINUATION=PASS",
+        "PPA_WU05_PERCH20_TENTH_STEP_RECOVERY=PASS",
+        "PPA_WU05A17_INNER_DIRECT_ACTUAL_PROVIDER=PASS",
+        "PPA_WU05A17_INNER_SERIALIZED_TRANSACTION=PASS",
+        "PPA_WU05A17_INNER_REJECT_REPLAY=PASS",
+        "PPA_WU05A17_INNER_RESTART=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05_PERCH20_REJECT_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_COMMIT_PUBLICATION=PASS",
+        "PPA_WU05_PERCH20_RESTART_CONTINUATION=PASS",
+        "PPA_WU05_PERCH20_TENTH_STEP_RECOVERY=PASS",
+        "PPA_WU05A17_INNER_DIRECT_ACTUAL_PROVIDER=PASS",
+        "PPA_WU05A17_INNER_SERIALIZED_TRANSACTION=PASS",
+        "PPA_WU05A17_INNER_REJECT_REPLAY=PASS",
+        "PPA_WU05A17_INNER_RESTART=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_O0_O2=PASS",
+        "PPA_WU05_PERCH19_CONTROLLER_ORACLE=PASS",
+        "PPA_WU05_PERCH19_A18_RETRY_LADDER=PASS",
+        "PPA_WU05_PERCH19_RESEARCH_GATE=PASS",
+        "PPA_WU05A18_SOURCE_ACCEPTED_SNAPSHOT=PASS",
+        "PPA_WU05A18_REFERENCE_RICHARDS_BASELINE=PASS",
+        "PPA_WU05A18_PERCHED_TOPOLOGY_RETAINED=PASS",
+        "PPA_WU05A18_BASELINE_GATE=PASS",
+        "PPA_WU05A18_ACTIVE_PERCHED_INNER=PASS",
+        "PPA_WU05A18_INNER_MASS_CLOSURE=PASS",
+        "PPA_WU05_PERCH19_CONTROLLER_ORACLE=PASS",
+        "PPA_WU05_PERCH19_A18_RETRY_LADDER=PASS",
+        "PPA_WU05_PERCH19_RESEARCH_GATE=PASS",
+        "PPA_WU05A18_SOURCE_ACCEPTED_SNAPSHOT=PASS",
+        "PPA_WU05A18_REFERENCE_RICHARDS_BASELINE=PASS",
+        "PPA_WU05A18_PERCHED_TOPOLOGY_RETAINED=PASS",
+        "PPA_WU05A18_BASELINE_GATE=PASS",
+        "PPA_WU05A18_ACTIVE_PERCHED_INNER=PASS",
+        "PPA_WU05A18_INNER_MASS_CLOSURE=PASS",
+        "PPA_WU05A18_BASELINE_O0_O2=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN_GATE=PASS",
+        "PPA_WU05_MIGMAC07_PARTIAL_A10_O0_O2=PASS",
+        "PPA_WU05A20_STATIC_BINDING=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_LAYOUT=PASS",
+        "PPA_WU05A20_RUNTIME_O0=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_LAYOUT=PASS",
+        "PPA_WU05A20_RUNTIME_O2=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_GATE=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT_GATE=PASS",
+        "PPA_WU05A24_RFM_MATRIX_SOURCE_PROVIDER=PASS",
+        "PPA_WU05A25_RFM_NODE_SORPTIVITY=PASS",
+        "PPA_WU05A25_RFM_RUNTIME_ORCHESTRATOR=PASS",
+        "PPA_WU05A26H_WALL_HISTORY=PASS",
+        "PPA_WU05A26J_IC_STORAGE_GEOMETRY=PASS",
+        "PPA_WU05A26K_IC_HYDROSTATIC_HEAD=PASS"
+      ],
+      "checkout": "cf5c64329362119f52cb56cf7a9e060355968ed5",
+      "compared_log_lines": 79,
+      "match_prior_O0": true
+    }
+  ],
+  "canonical_receipts": [
+    {
+      "id": 52487647745,
+      "job": 162377567245,
+      "name": "qualify",
+      "result": "success",
+      "sha": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run selective A8 postimage qualification",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A8_REAL_RICHARDS_GATE=PASS",
+        "SWAP431_HYD_RUNTIME_O0_O2_IDENTITY=PASS"
+      ],
+      "checkout": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52487647654,
+      "job": 162377567268,
+      "name": "qualify",
+      "result": "success",
+      "sha": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run focused A9 source-faithful top-input gate",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A9_TOP_INPUT_GATE=PASS"
+      ],
+      "checkout": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52487647530,
+      "job": 162377566355,
+      "name": "qualify",
+      "result": "success",
+      "sha": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run focused A10 rapid-drain gate",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN_GATE=PASS",
+        "PPA_WU05_MIGMAC07_PARTIAL_A10_O0_O2=PASS"
+      ],
+      "checkout": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "compared_log_lines": 157,
+      "match_prior_O0": true
+    },
+    {
+      "id": 52487647527,
+      "job": 162377566960,
+      "name": "qualify",
+      "result": "success",
+      "sha": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-26.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "PERCH20 restart lifecycle",
+          "success"
+        ],
+        [
+          "PERCH20 transaction continuation",
+          "success"
+        ],
+        [
+          "PERCH19 Andelst active retry",
+          "success"
+        ],
+        [
+          "Preserve admitted A10 rapid drainage",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM optional-state carrier",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM real-Richards split",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM matrix source provider",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM node sorptivity",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM runtime orchestrator",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM wall history",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM initial storage geometry",
+          "success"
+        ],
+        [
+          "Preserve canonical RFM hydrostatic IC head",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "PPA_WU05_PERCH20_CLONE_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_LAYOUT_FAIL_CLOSED=PASS",
+        "PPA_WU05_PERCH20_RESTART_EXACT=PASS",
+        "PPA_WU05_PERCH20_RESTART_GATE=PASS",
+        "PPA_WU05_PERCH20_CLONE_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_LAYOUT_FAIL_CLOSED=PASS",
+        "PPA_WU05_PERCH20_RESTART_EXACT=PASS",
+        "PPA_WU05_PERCH20_RESTART_GATE=PASS",
+        "PPA_WU05_PERCH20_O0_O2_IDENTITY=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05_PERCH20_REJECT_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_COMMIT_PUBLICATION=PASS",
+        "PPA_WU05_PERCH20_RESTART_CONTINUATION=PASS",
+        "PPA_WU05_PERCH20_TENTH_STEP_RECOVERY=PASS",
+        "PPA_WU05A17_INNER_DIRECT_ACTUAL_PROVIDER=PASS",
+        "PPA_WU05A17_INNER_SERIALIZED_TRANSACTION=PASS",
+        "PPA_WU05A17_INNER_REJECT_REPLAY=PASS",
+        "PPA_WU05A17_INNER_RESTART=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05_PERCH20_REJECT_ISOLATION=PASS",
+        "PPA_WU05_PERCH20_COMMIT_PUBLICATION=PASS",
+        "PPA_WU05_PERCH20_RESTART_CONTINUATION=PASS",
+        "PPA_WU05_PERCH20_TENTH_STEP_RECOVERY=PASS",
+        "PPA_WU05A17_INNER_DIRECT_ACTUAL_PROVIDER=PASS",
+        "PPA_WU05A17_INNER_SERIALIZED_TRANSACTION=PASS",
+        "PPA_WU05A17_INNER_REJECT_REPLAY=PASS",
+        "PPA_WU05A17_INNER_RESTART=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_CONTINUATION_GATE=PASS",
+        "PPA_WU05_PERCH20_TRANSACTION_O0_O2=PASS",
+        "PPA_WU05_PERCH19_CONTROLLER_ORACLE=PASS",
+        "PPA_WU05_PERCH19_A18_RETRY_LADDER=PASS",
+        "PPA_WU05_PERCH19_RESEARCH_GATE=PASS",
+        "PPA_WU05A18_SOURCE_ACCEPTED_SNAPSHOT=PASS",
+        "PPA_WU05A18_REFERENCE_RICHARDS_BASELINE=PASS",
+        "PPA_WU05A18_PERCHED_TOPOLOGY_RETAINED=PASS",
+        "PPA_WU05A18_BASELINE_GATE=PASS",
+        "PPA_WU05A18_ACTIVE_PERCHED_INNER=PASS",
+        "PPA_WU05A18_INNER_MASS_CLOSURE=PASS",
+        "PPA_WU05_PERCH19_CONTROLLER_ORACLE=PASS",
+        "PPA_WU05_PERCH19_A18_RETRY_LADDER=PASS",
+        "PPA_WU05_PERCH19_RESEARCH_GATE=PASS",
+        "PPA_WU05A18_SOURCE_ACCEPTED_SNAPSHOT=PASS",
+        "PPA_WU05A18_REFERENCE_RICHARDS_BASELINE=PASS",
+        "PPA_WU05A18_PERCHED_TOPOLOGY_RETAINED=PASS",
+        "PPA_WU05A18_BASELINE_GATE=PASS",
+        "PPA_WU05A18_ACTIVE_PERCHED_INNER=PASS",
+        "PPA_WU05A18_INNER_MASS_CLOSURE=PASS",
+        "PPA_WU05A18_BASELINE_O0_O2=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05A8_FMR_SERIALIZED_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_REJECT_REPLAY=PASS",
+        "PPA_WU05A8_FMR_RESTART=PASS",
+        "PPA_WU05E_SALT_STATE_LAYOUT=PASS",
+        "PPA_WU05A7_REAL_RICHARDS_RUNTIME=PASS",
+        "PPA_WU05A8_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_TOP_INPUT=PASS",
+        "PPA_WU05A9_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_SERIALIZED=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REJECT_REPLAY=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_RESTART=PASS",
+        "PPA_WU05A9_FMR_TOP_INPUT_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN=PASS",
+        "PPA_WU05A10_FMR_MACRO_TRIAL=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_SERIALIZED=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REJECT_REPLAY=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_RESTART=PASS",
+        "PPA_WU05A10_FMR_RAPID_DRAIN_REPLAY_GATE=PASS",
+        "PPA_WU05A10_RAPID_DRAIN_GATE=PASS",
+        "PPA_WU05_MIGMAC07_PARTIAL_A10_O0_O2=PASS",
+        "PPA_WU05A20_STATIC_BINDING=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_LAYOUT=PASS",
+        "PPA_WU05A20_RUNTIME_O0=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_LAYOUT=PASS",
+        "PPA_WU05A20_RUNTIME_O2=PASS",
+        "PPA_WU05A20_RFM_OPTIONAL_STATE_GATE=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT=PASS",
+        "PPA_WU05A24_REAL_RICHARDS_SPLIT_GATE=PASS",
+        "PPA_WU05A24_RFM_MATRIX_SOURCE_PROVIDER=PASS",
+        "PPA_WU05A25_RFM_NODE_SORPTIVITY=PASS",
+        "PPA_WU05A25_RFM_RUNTIME_ORCHESTRATOR=PASS",
+        "PPA_WU05A26H_WALL_HISTORY=PASS",
+        "PPA_WU05A26J_IC_STORAGE_GEOMETRY=PASS",
+        "PPA_WU05A26K_IC_HYDROSTATIC_HEAD=PASS"
+      ],
+      "checkout": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "compared_log_lines": 79,
+      "match_prior_O0": true
+    }
+  ],
+  "recovery": [
+    {
+      "run": 52472228944,
+      "reason": "PERCH19 missing shrinkage dependency after PERCH20 passed",
+      "change": "Existing recursive prerequisite helper on PERCH19, A20 and A24"
+    },
+    {
+      "run": 52476718724,
+      "reason": "A20 used registered Rutter ID 505003 as unknown",
+      "change": "Check Rutter and Rutter-Black, reject unknown 505005 and missing Rutter, set up disabled salt template before refusal test"
+    },
+    {
+      "run": 52478932724,
+      "reason": "A24 line truncation at soil water contract line 385",
+      "change": "Enable free length for A24 and both A25 consumers"
+    },
+    {
+      "run": 52480014714,
+      "reason": "A25 omitted required endpoint area fractions",
+      "change": "Use synthetic 0.02 per endpoint. Also reject missing, wrong-size, zero and above-one cases."
+    }
+  ],
+  "limit": "Separate rounding is explicit in the five affected builds. No product changes in #2155. No free Andelst contact, full season macropore equivalence, or release claim. No edits to PR 2140."
+}
