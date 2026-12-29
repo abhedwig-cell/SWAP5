@@ -1,0 +1,36 @@
+{
+  "status": "MERGED_EXACT_QUALIFIED_TREE",
+  "pull_request": 2119,
+  "canonical_merge": "7e23058a86d08c8dd983fb77f38caf056c7136ca",
+  "parents": [
+    "1900d9715397ee43e52e03de58cf443b2d998f39",
+    "47d4df27f24f40c16a7a6111a9c6cd9af268f9c6"
+  ],
+  "qualified_head": "47d4df27f24f40c16a7a6111a9c6cd9af268f9c6",
+  "tree": "5bd577af733f66632150bb7cc80ab936da230efd",
+  "production_source": "93da0adf16ab87c3e6cdb66e4c0c3cfd01be58d8",
+  "selected_CI": {
+    "ARCH_O0_O2": 49535654917,
+    "FSI35_NATIVE_O0_O2": 49535654994,
+    "CANONICAL_SOURCE": 49535654986,
+    "FROSS_SOURCE": 49535654982,
+    "RC1_WINDOWS_UBUNTU": 49536504329
+  },
+  "reviews": [],
+  "review_threads": [],
+  "raw_receipts": [
+    "CI03_QUALIFIED_RECEIPT.json",
+    "CI03_RC1_QUALIFIED_RECEIPT.json"
+  ],
+  "new_generic_receipt04_admitted": false,
+  "no_release_or_tag": true,
+  "canonical_post_merge_metadata": {
+    "push_source": 49536989408,
+    "aggregate_source": 49537035240,
+    "aggregate_RC1_windows_ubuntu": 49537034722,
+    "aggregate_FROSS": 49537030261,
+    "all_selected_metadata_terminal_success": true,
+    "native_requalification": "INHERITED_EXACT_FULL_TREE_FROM_QUALIFIED47d4; no fresh M2native PASS claimed",
+    "source_tree_and_both_merge_parents_verified": true
+  }
+}

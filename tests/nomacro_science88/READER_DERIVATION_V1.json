@@ -1,0 +1,143 @@
+{
+  "parent": "3290bedb0d90ef961809f564623807ab9eb84444",
+  "original_path": "tests/nomacro_science86/read_workspace86.py",
+  "original_sha256": "9276ecbfd3a989abd25b3ae60d5a5587de11a97ec43c5042f1db5f5c098458e0",
+  "replacements": [
+    {
+      "old": "nomacro_science86",
+      "new": "nomacro_science88",
+      "count": 2
+    },
+    {
+      "old": "build_workspace86",
+      "new": "build_workspace88",
+      "count": 1
+    },
+    {
+      "old": "PRODUCER='602bb0cfb5390c13d201dca0fc4690267bf9fe95'",
+      "new": "PRODUCER='6bc5eaba82ae4febb322d4aae5996a5b322322a2'",
+      "count": 1
+    },
+    {
+      "old": "[(w,layout['witness_magic'],63),(base,layout['base_magic'],110),(failed,layout['failure_magic'],14)]",
+      "new": "[(w,layout['witness_magic'],88),(base,layout['base_magic'],136),(failed,layout['failure_magic'],44)]",
+      "count": 1
+    },
+    {
+      "old": "assert w[4:9]==[1,0,1,0,0]",
+      "new": "assert w[4:10]==[1,0,1,1,1,1] and w[10] in [1,2]",
+      "count": 1
+    },
+    {
+      "old": "failed[7:12]==[1,6601,0,0,0]",
+      "new": "failed[7:14]==[1,6601,0,0,0,0,1]",
+      "count": 1
+    },
+    {
+      "old": "fields(w,9,layout['witness_binary64_fields'])",
+      "new": "fields(w,11,layout['witness_binary64_fields'])",
+      "count": 1
+    },
+    {
+      "old": "assert f64(failed[12:])==b['root_B']==[F(.003),F(.004)]",
+      "new": "fb,end=fields(failed,14,layout['failure_binary64_fields']);assert end==len(failed)\n assert fb['actual_failed_B_root_rates']==b['root_B']==[F(.003),F(.004)]\n assert fb['top_B']==b['top_B'] and fb['point_K']==b['point_K']==f['point_K']\n assert fb['cleared_gross_rates']==[F(0)]*4 and fb['failed_bottom_flux']==[F(0)]\n assert fb['failed_top_flux'][0]!=0",
+      "count": 1
+    },
+    {
+      "old": "b['pond']==b['top_flux']==b['bottom_flux']==[F(0)]",
+      "new": "b['pond']==[F(.1)] and b['top_flux']==b['bottom_flux']==[F(0)]",
+      "count": 1
+    },
+    {
+      "old": "assert f['candidate_pond']==[F(0)] and f['candidate_groundwater']==b['groundwater']",
+      "new": "assert f['candidate_pond'][0]>0 and f['candidate_groundwater']==b['groundwater']",
+      "count": 1
+    },
+    {
+      "old": "assert f['top_flux']==f['bottom_flux']==[F(0)] and f['face_mass'][0]==f['face_mass'][-1]==0",
+      "new": "assert f['bottom_flux']==[F(0)] and f['face_mass'][-1]==0 and f['face_mass'][0]>0 and f['top_flux'][0]<0",
+      "count": 1
+    },
+    {
+      "old": "column=sum(storage)+sum(f['root_mass']);limit('whole_column_water_mass_kg_m2',column,ML)",
+      "new": "column=sum(storage)+sum(f['root_mass'])-face[0]+face[-1];limit('whole_soil_column_water_mass_kg_m2',column,ML)\n # Independent actual native surface owner and frozen point-family law.\n ta,tb=b['top_A'],b['top_B']\n for top,rain,evap in [(ta,F(.1),F(.0001)),(tb,F(100),F(.0002))]:\n  assert top[:3]==[F(.1),dt,rain] and top[3:7]==[F(0)]*4\n  assert top[7:11]==[evap,F(.1),F(.001),F(1)] and top[11]>0\n assert f['workspace_gross_rates']==[F(.1),F(0),F(0),F(0)]\n sd,p0,p1,qtop,rain,bare,evap,runoff=f['surface_native']\n m0,m1,mrain,mbare,mevap,mrunoff,infil=f['surface_mass']\n assert sd==dt and p0==b['pond'][0] and p1==f['candidate_pond'][0]\n assert qtop==f['top_flux'][0] and rain==ta[2] and bare==mbare==0 and evap==ta[7]\n assert min(p0,p1,rain,evap,runoff,m0,m1,mrain,mevap,mrunoff,infil)>=0\n for label,value in [('initial_pond',m0-10*p0),('accepted_pond',m1-10*p1),('rain',mrain-10*dt*rain),('pond_evap',mevap-10*dt*evap),('runoff',mrunoff-10*runoff),('infiltration',infil-face[0]),('top_flux',face[0]+10*dt*qtop)]:\n  limit('surface_unit_binding:'+label,value,ML/16)\n surface=10*(p1-p0)-10*dt*(rain-evap+qtop)+10*runoff\n # Exact rational inventory and rounded native binary128 are separate values.\n # A conservative forward bound covers the literal expression's <16 operations;\n # this is an arithmetic identity check, never a relaxation of physical ML.\n scale=10*(abs(p1)+abs(p0))+10*abs(dt)*(abs(rain)+abs(bare)+abs(evap)+abs(qtop))+10*abs(runoff)\n limit('surface_rational_vs_quad_arithmetic',surface-q['surface_mass_residual'][0],16*F(1,2**112)*scale)\n limit('native_quad_surface_mass_kg_m2',q['surface_mass_residual'][0],ML)\n limit('native_surface_mass_kg_m2',surface,ML)\n limit('extensive_surface_mass_kg_m2',m1-m0-mrain+infil+mevap+mrunoff,ML)\n limit('soil_plus_skin_exterior_mass_kg_m2',sum(storage)+m1-m0-mrain+mevap+mrunoff+sum(f['root_mass']),ML)\n with localcontext() as ctx:\n  ctx.prec=100;dd=lambda v:D(v.numerator)/D(v.denominator)\n  tr,ts,alpha,n,m,lam,omega=map(D.from_float,[.05,.45,.02,1.5,1/3,.5,7.])\n  beta=D(10)**(-omega*dd(b['ice'][0])/(ts-tr))\n  def conductivity(h):\n   se=(1+abs(alpha*h)**n)**(-m)\n   return beta*se**lam*(1-(1-se**(1/m))**m)**2\n  atmospheric,saturated=conductivity(D(-275000)),beta\n  gradient=(dd(p1)-dd(f['head_end'][0]))/D(5)+1\n  for actual,expected in zip(f['point_K'],[atmospheric,saturated]):\n   limit('frozen_point_family_bound_mass',10*dt*(actual-F(expected))*F(gradient),ML/16)\n  node=conductivity(dd(b['head'][0]))\n  limit('frozen_top_node_K_bound_mass',10*dt*(ta[11]-F(node))*F(gradient),ML/16)\n  predicted=10*dd(dt)*(saturated+node)/2*gradient\n  limit('independent_full_point_family_Darcy',face[0]-F(predicted),ML/16)\n  old_warm_ghost=10*dd(dt)*(1+node)/2*gradient\n  assert abs(face[0]-F(old_warm_ghost))>ML\n",
+      "count": 1
+    },
+    {
+      "old": "failed_B_forcing_words=len(failed))",
+      "new": "failed_B_forcing_words=len(failed),actual_surface_regime=w[10],actual_surface_mass_kg_m2=list(map(float,f['surface_mass'])),actual_point_K=list(map(float,f['point_K'])),actual_failed_top_flux_cm_day=float(fb['failed_top_flux'][0]))",
+      "count": 1
+    },
+    {
+      "old": "LOCAL86_ACTUAL_CHANGED_ROOT_FAILURE",
+      "new": "LOCAL88_ACTUAL_CHANGED_ROOT_POINT_FAILURE",
+      "count": 1
+    },
+    {
+      "old": "root_workspace86.exe",
+      "new": "root_point_workspace88.exe",
+      "count": 1
+    },
+    {
+      "old": "SCIENCE86_ACTUAL_ACTIVE_ROOT_CHANGED_FAILED_FORCING",
+      "new": "SCIENCE88_ACTUAL_ROOT_DYNAMIC_POINT_CHANGED_FAILED_FORCING",
+      "count": 1
+    },
+    {
+      "old": "ACTUAL_CHANGED_FAILED_B_ROOT_FORCING_CAPTURED_ACCEPTED_A_PACKET_CLEARED",
+      "new": "ACTUAL_CHANGED_FAILED_B_ROOT_AND_POINT_SURFACE_CAPTURED_ACCEPTED_A_RECEIPTS_CLEARED",
+      "count": 1
+    },
+    {
+      "old": "EXACT_ACTIVE_ROOT_BASELINE_RETRY_AND_FRESH_WITNESSES 63 110",
+      "new": "EXACT_ROOT_POINT_BASELINE_RETRY_AND_FRESH_WITNESSES 88 136",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED_ACTIVE_ROOT_WORKSPACE_RECONSTRUCTION",
+      "new": "BOUNDED_ROOT_POINT_WORKSPACE_RECONSTRUCTION",
+      "count": 1
+    },
+    {
+      "old": "integration/nomacro-science86/UNCHANGED_ENERGY85_BINDINGS_V1.json",
+      "new": "integration/nomacro-science88/UNCHANGED_ENERGY87_BINDINGS_V1.json",
+      "count": 1
+    },
+    {
+      "old": "bindings['pins']['code85']",
+      "new": "bindings['pins']['code87']",
+      "count": 1
+    },
+    {
+      "old": "bindings['pins']['metadata85']",
+      "new": "bindings['pins']['metadata87']",
+      "count": 1
+    },
+    {
+      "old": "053c97f841d845cdab968447938b727b41d2a88c",
+      "new": "fd4d8fb4eff4258c9755ff6811e74c4c5bcd3f2e",
+      "count": 1
+    },
+    {
+      "old": "d659357f8c16ac808d5a49ecceec5b419a5af674",
+      "new": "3290bedb0d90ef961809f564623807ab9eb84444",
+      "count": 1
+    },
+    {
+      "old": "BOUNDED86_ACTIVE_ROOT_CHANGED_FAILED_FORCING",
+      "new": "BOUNDED88_ROOT_DYNAMIC_POINT_CHANGED_FAILED_FORCING",
+      "count": 1
+    },
+    {
+      "old": "unchanged_complete_energy85_admission_reused",
+      "new": "unchanged_complete_energy87_admission_reused",
+      "count": 2
+    },
+    {
+      "old": "w[10] in [1,2]",
+      "new": "w[10]==2",
+      "count": 1
+    }
+  ],
+  "new_sha256": "1640904f15472dd4df86bc6f53d90058c5ee3654c616224090c907f8258e2f5f"
+}

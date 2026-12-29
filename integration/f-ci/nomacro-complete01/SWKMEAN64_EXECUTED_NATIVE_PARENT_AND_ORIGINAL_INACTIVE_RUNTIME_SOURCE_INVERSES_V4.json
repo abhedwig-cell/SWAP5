@@ -1,0 +1,29 @@
+{
+  "status": "EXECUTED_BOUNDARY64_GROUNDWATER_SOURCE_INVERSES_AND_ORIGINAL_INACTIVE_RUNTIME_VALUE_PASS",
+  "actual_observer": "c0cef67e7c466e754af470a05df104e09dbc9564",
+  "contexts": [
+    {
+      "name": "reactive-cde-ordinary-groundwater1",
+      "actual_model_producer": "09dd589937d6d937158abf89536519fdc535de9a",
+      "actual_BUILD_sha256": "66d3a980e4e79395d51f2dc37f432ec4ac1e63e259b9d26f225c7e8f1d8e336b",
+      "whole_executed_macro_parent_inverse_sha256": "a9812be3548678f4f45fae1dc33a235bae70b383ef295f60415c641e4443f4ec"
+    },
+    {
+      "name": "age-log81-groundwater1",
+      "actual_model_producer": "2987efa74809b2cea6ef4e32789e85a76fa0791b",
+      "actual_BUILD_sha256": "63862fdac6f2e127d998c34620100359f8fe1bc32d2b478e71ee8cc2848c8d4e",
+      "whole_executed_macro_parent_inverse_sha256": "4f6c534f96b27f8ff1cddab1583c01ec9d25a1a78b0e491f1f3c15c40c240703",
+      "whole_executed_solute_parent_inverse_exact": true,
+      "existing_stronger_private_reset_flags_preserved": true,
+      "whole_hydraulic_native_module_inverse_exact_except_inactive_guard": true,
+      "actual_native_runtime_heat": 0,
+      "actual_native_runtime_SWCALT": 0,
+      "original_ignored_input_SWCALT": 2,
+      "original_swap_base_sha256": "572f5e99fba692f31a5dc30a7bd438628c1afec37edf5423b7e30a7f5ce40424",
+      "no_SDK_runtime_variable_assignment_added": true
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

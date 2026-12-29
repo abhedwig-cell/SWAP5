@@ -1,0 +1,47 @@
+{
+  "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
+  "base": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "remote_canonical": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "execution_closure_literal": true,
+  "production_delta": [],
+  "reviews": [],
+  "independent_review_approval_claim": false,
+  "B2_head": "9031001207c28010177f1f5955f2cd6692d3f35d",
+  "release_tag": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+  "runs": [
+    {
+      "id": 49794749059,
+      "name": "ARCH-MOD12 full active macro seasons",
+      "head_sha": "207f03edf4412848d4f1b48925422d960af7e72b",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805857062,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805856806,
+      "name": "ARCH-MOD11 complete annual crop and heat seasons",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805944150,
+      "name": "Joint RC1 actual composed-source admission",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "full_fci": "Not triggered: no production/test/canonical-workflow path changed. Impact selector BLOCKED_OWNER_SELECTION is resolved by explicit source19, actual macro12 matrix, actual annual11 matrix and RC1 owners; no broad FCI PASS claimed.",
+  "all_selected_success": true
+}

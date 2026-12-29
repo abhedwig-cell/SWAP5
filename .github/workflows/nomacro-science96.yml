@@ -1,0 +1,54 @@
+name: NOMACRO SCIENCE96 actual-water conservative sensible correction
+on:
+  push:
+    branches: [codex/nomacro-science95-original-water-heat]
+    paths: [tests/nomacro_science96/SELECT_NATIVE96.json]
+permissions:
+  contents: read
+concurrency:
+  group: science96-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-water-conservative-correction:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science96.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science95/read_actual95.py
+            /tests/nomacro_science96/
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact local correction and original source-bound95 raw evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 395c7003b7d6a875fad30f226f5a4a60f6e17f46 8adc9566a6df72667dde970b5bbfa309e551d2ca 2280586f59c59d03aa9c021cc74974d53853afa0 1cd48beb638cd26b3dae1b7bd679ceabeb82f6d9 3535c4308ddc5cb4e557b2067f6d2e0193dacfe5 e37b2845b1a9d441d3afde20b14f8ce1176b8d8f 20ceb67b57c3a37603d55e86490bfce40c3b9fd2
+      - name: Fresh four-unit correction, actual water refusals and rational balance oracle
+        run: python -B -m tests.nomacro_science96.native96 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science96"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE96-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science96
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

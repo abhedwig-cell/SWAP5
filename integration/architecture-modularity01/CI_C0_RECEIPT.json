@@ -1,0 +1,1945 @@
+{
+  "head": "c030077a2f1e2ee305376f00a81e114650a4239d",
+  "runs": [
+    {
+      "id": 49497559761,
+      "name": "F-CI107 RossFast transform cache admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559761",
+      "jobs": [
+        {
+          "id": 152379375838,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:45Z",
+          "completed_at": "2026-12-15T08:28:09Z"
+        }
+      ],
+      "original_logs_sha256": "efdec0f2fe332bb4bae4d41fc7623f8ff65bfdda1d3241f4f88b76cd042ea9b5"
+    },
+    {
+      "id": 49497560429,
+      "name": "F-CI72 EB-I23 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560429",
+      "jobs": [
+        {
+          "id": 152379379893,
+          "name": "preserve-eb-i23",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:09Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560431,
+      "name": "PUB-ME D3 origin authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560431",
+      "jobs": [
+        {
+          "id": 152379382606,
+          "name": "d3-origin-authority",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:06Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560282,
+      "name": "PPA-WU05B bounded frost qualification and admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560282",
+      "jobs": [
+        {
+          "id": 152379379433,
+          "name": "modular-feedback",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:20Z"
+        },
+        {
+          "id": 152379382010,
+          "name": "selection-preflight",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382359,
+          "name": "highest-runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382558,
+          "name": "extended-frost-runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383152,
+          "name": "empirical-frost-runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383436,
+          "name": "analytic-frost-runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379384243,
+          "name": "bounded-frost-qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560293,
+      "name": "PUB-P2E10 broad E0 paired matrix",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560293",
+      "jobs": [
+        {
+          "id": 152379378330,
+          "name": "broad-e0-paired-matrix",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:23Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559847,
+      "name": "Hupsel root numerical accuracy production profile",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559847",
+      "jobs": [
+        {
+          "id": 152379377615,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560434,
+      "name": "F-PE-REPAIR01 root-sink qbot ownership",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560434",
+      "jobs": [
+        {
+          "id": 152379378606,
+          "name": "exact-first-corrector",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379095,
+          "name": "a1-live-control",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379240,
+          "name": "fixed-build-live",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379293,
+          "name": "inactive-root-poison",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379305,
+          "name": "root-active-parity",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379356,
+          "name": "a2c-application",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379442,
+          "name": "a2c-live (5)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379471,
+          "name": "a2c-live (1)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379486,
+          "name": "a2c-live (3)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379495,
+          "name": "a2c-live (6)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379534,
+          "name": "a2c-live (2)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        },
+        {
+          "id": 152379379744,
+          "name": "a2c-live (4)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560407,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560407",
+      "jobs": [
+        {
+          "id": 152379377991,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:21Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560477,
+      "name": "F-KT22 current-canonical qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560477",
+      "jobs": [
+        {
+          "id": 152379378738,
+          "name": "current-canonical-tree",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:18Z"
+        },
+        {
+          "id": 152379723185,
+          "name": "fmr-production-runtime",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:19Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379723467,
+          "name": "fmr-production-compile",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:19Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379724480,
+          "name": "canonical-boundary",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:19Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379724576,
+          "name": "eb-i25-preservation",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:19Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559915,
+      "name": "PUB-P2E08 Reference valid calibration domain",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559915",
+      "jobs": [
+        {
+          "id": 152379376416,
+          "name": "reference-valid-calibration-domain",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560526,
+      "name": "PUB-P2E02 Reference uncertainty",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560526",
+      "jobs": [
+        {
+          "id": 152379378651,
+          "name": "reference-uncertainty-gate",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:15Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560577,
+      "name": "F-PE-APPROX02 A2C production qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560577",
+      "jobs": [
+        {
+          "id": 152379379496,
+          "name": "a2c-production-binding",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379756,
+          "name": "a2c-multistep",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379776,
+          "name": "a2c-modflow-e2e (3)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379803,
+          "name": "a2c-modflow-e2e (1)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379820,
+          "name": "fgc44-default-exact",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379825,
+          "name": "a2c-application-sequence",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        },
+        {
+          "id": 152379379855,
+          "name": "a2c-modflow-e2e (2)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559963,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559963",
+      "jobs": [
+        {
+          "id": 152379376479,
+          "name": "poison-workspace",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:11Z",
+          "completed_at": "2026-12-15T08:28:19Z"
+        }
+      ],
+      "original_logs_sha256": "57604a8ff6982268ce3ed82d331c912f9aa30d682cc2c432eaee5d92bb1bb90d"
+    },
+    {
+      "id": 49497560311,
+      "name": "F-GC42 live whole-window service",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560311",
+      "jobs": [
+        {
+          "id": 152379377947,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:16Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559831,
+      "name": "F-PE-ELASTIC65 mode7 C-SAFE binding",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559831",
+      "jobs": [
+        {
+          "id": 152379377309,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:09Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560009,
+      "name": "F-GC44 real FMR participant",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560009",
+      "jobs": [
+        {
+          "id": 152379376910,
+          "name": "real-fmr",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:45Z",
+          "completed_at": "2026-12-15T08:28:09Z"
+        }
+      ],
+      "original_logs_sha256": "e3a208901626b8a09da16fccac72c462516e689d7ae377b7c4ee0ce0d630c2e2"
+    },
+    {
+      "id": 49497559763,
+      "name": "F-PE-BALTOL02 scaled Reference balance-floor admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559763",
+      "jobs": [
+        {
+          "id": 152379375781,
+          "name": "g3-broad-replay",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:45Z",
+          "completed_at": "2026-12-15T08:28:10Z"
+        },
+        {
+          "id": 152379376241,
+          "name": "g3-oracle-replay",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        },
+        {
+          "id": 152379376467,
+          "name": "g12-effective-request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        }
+      ],
+      "original_logs_sha256": "fd2cfe55e58bcb6bfb3feb0848d36a9e03a464283576414fb398f0c0c7f0ec03"
+    },
+    {
+      "id": 49497559968,
+      "name": "SWAP431 root constant LRV qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559968",
+      "jobs": [
+        {
+          "id": 152379376350,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:13Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560386,
+      "name": "F-PE-ELASTIC08 runtime materialization",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560386",
+      "jobs": [
+        {
+          "id": 152379379424,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:14Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560457,
+      "name": "PPA-WU04-A Black evaporation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560457",
+      "jobs": [
+        {
+          "id": 152379378448,
+          "name": "qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:11Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560573,
+      "name": "PPA-WU01 production application bootstrap",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560573",
+      "jobs": [
+        {
+          "id": 152379379144,
+          "name": "owner-qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:13Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559875,
+      "name": "PUB-GC E7 current-canonical preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559875",
+      "jobs": [
+        {
+          "id": 152379376481,
+          "name": "preserve",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:12Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560281,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560281",
+      "jobs": [
+        {
+          "id": 152379377703,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:15Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560591,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560591",
+      "jobs": [
+        {
+          "id": 152379379023,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:16Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559955,
+      "name": "DATAQUAL15 nonlinear contact and accepted thermal process data",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559955",
+      "jobs": [
+        {
+          "id": 152379376803,
+          "name": "actual-native-contact (O2)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:46Z",
+          "completed_at": "2026-12-15T08:28:16Z"
+        },
+        {
+          "id": 152379377308,
+          "name": "actual-native-contact (O0)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:12Z"
+        },
+        {
+          "id": 152379377412,
+          "name": "thermal-runtime",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:12Z"
+        }
+      ],
+      "original_logs_sha256": "4de4a47546fa1d8d384b648bd1be5e6d65a991fe754e4826d7c415f5433076af"
+    },
+    {
+      "id": 49497560367,
+      "name": "PUB-P2E07 Reference cancellation floor",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560367",
+      "jobs": [
+        {
+          "id": 152379378868,
+          "name": "reference-cancellation-floor",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:10Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560528,
+      "name": "PPA-LOW02-TIME legacy prescribed-qbot application",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560528",
+      "jobs": [
+        {
+          "id": 152379379281,
+          "name": "owner-qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379860278,
+          "name": "independent-qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:33Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560405,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560405",
+      "jobs": [
+        {
+          "id": 152379377979,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:21Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        }
+      ],
+      "original_logs_sha256": "793bb89ea6c71eaaa796ff503ccf0f2f55ea76db22547334a8b8e5a2335a4200"
+    },
+    {
+      "id": 49497560513,
+      "name": "F-PERF-CANON01 D AHL50",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560513",
+      "jobs": [
+        {
+          "id": 152379379423,
+          "name": "provider",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379379752,
+          "name": "application",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379379766,
+          "name": "default-off",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379379793,
+          "name": "failclosed",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379379859,
+          "name": "scale",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379379932,
+          "name": "ownership",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        },
+        {
+          "id": 152379380023,
+          "name": "matrix",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:33Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560605,
+      "name": "F-CI109R1 F-APP09 current canonical admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560605",
+      "jobs": [
+        {
+          "id": 152379379791,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:34Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559861,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559861",
+      "jobs": [
+        {
+          "id": 152379377294,
+          "name": "provider-consistent-stage",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        },
+        {
+          "id": 152379377878,
+          "name": "inverse-qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        },
+        {
+          "id": 152379377887,
+          "name": "startup-attribution",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        },
+        {
+          "id": 152379378027,
+          "name": "smooth-mechanism",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:08Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559784,
+      "name": "PUB-P2E04 Reference failure census",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559784",
+      "jobs": [
+        {
+          "id": 152379376144,
+          "name": "reference-failure-census",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:10Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560416,
+      "name": "PUB-ME D5 workspace authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560416",
+      "jobs": [
+        {
+          "id": 152379378603,
+          "name": "d5-workspace-authority",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:11Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497561705,
+      "name": "F-CI110 reconstructed performance admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497561705",
+      "jobs": [
+        {
+          "id": 152379382907,
+          "name": "b1-poison",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383290,
+          "name": "ahl-provider",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383451,
+          "name": "ahl-ownership",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383466,
+          "name": "ppa",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383488,
+          "name": "ahl-application",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383498,
+          "name": "planvalid",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383534,
+          "name": "fkt22",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383581,
+          "name": "ahl-matrix",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383665,
+          "name": "ahl-scale",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383710,
+          "name": "ahl-default-off",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        },
+        {
+          "id": 152379383781,
+          "name": "ahl-failclosed",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:17Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560579,
+      "name": "VQ reference qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560579",
+      "jobs": [
+        {
+          "id": 152379379192,
+          "name": "Verify current corrected reference",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:18Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559904,
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559904",
+      "jobs": [
+        {
+          "id": 152379376121,
+          "name": "fsi35-permanent-preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:27:45Z",
+          "completed_at": "2026-12-15T08:28:40Z"
+        },
+        {
+          "id": 152379379361,
+          "name": "fci58p-postimage-reconciliation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        }
+      ],
+      "original_logs_sha256": "53b51e1be82999329421f4357bb96b1c09318926750b4cdb074b6a1507888bb7"
+    },
+    {
+      "id": 49497559910,
+      "name": "F-SI39 B1.11 KSATEXM preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559910",
+      "jobs": [
+        {
+          "id": 152379376865,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:46Z",
+          "completed_at": "2026-12-15T08:28:38Z"
+        }
+      ],
+      "original_logs_sha256": "aa4648f78309e4bec744edf4d040edfcce767dba2a0e73704246ecc911cfa80a"
+    },
+    {
+      "id": 49497562020,
+      "name": "F-MIG431-INT13 Rutter physics and production qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497562020",
+      "jobs": [
+        {
+          "id": 152379384363,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:36Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560567,
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560567",
+      "jobs": [
+        {
+          "id": 152379379115,
+          "name": "preserve-fross12-postimage",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:28:31Z",
+          "completed_at": "2026-12-15T08:29:03Z"
+        }
+      ],
+      "original_logs_sha256": "8b009d9ba6b42f8517549ed53db15bdc5373d7dc5d7b2efb8c23e0a1644a6a91"
+    },
+    {
+      "id": 49497560606,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560606",
+      "jobs": [
+        {
+          "id": 152379380560,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:28:39Z",
+          "completed_at": "2026-12-15T08:29:30Z"
+        },
+        {
+          "id": 152379380883,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:28:26Z",
+          "completed_at": "2026-12-15T08:29:33Z"
+        }
+      ],
+      "original_logs_sha256": "ba221bdeff6061571ec99812efafafd7ab6117c1a3d6ffcc8c9c6c4a76ebe2ff"
+    },
+    {
+      "id": 49497560406,
+      "name": "F-GC44 real SWAP MODFLOW6 end-to-end",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560406",
+      "jobs": [
+        {
+          "id": 152379378719,
+          "name": "live-e2e",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:18Z",
+          "completed_at": "2026-12-15T08:28:22Z"
+        }
+      ],
+      "original_logs_sha256": "810bdb993a05feed01a037bc8858a3e416f2be99d6c455dfff589b9e47d0de6e"
+    },
+    {
+      "id": 49497560597,
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560597",
+      "jobs": [
+        {
+          "id": 152379378941,
+          "name": "exact-successor",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:21Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560005,
+      "name": "SWAP431 HYD/HYST hydraulic coverage",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560005",
+      "jobs": [
+        {
+          "id": 152379376946,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:12Z",
+          "completed_at": "2026-12-15T08:28:24Z"
+        }
+      ],
+      "original_logs_sha256": "3b574cc926e107b3ceb3f1b5eea303d07456b459eddd707ad0b5c45f954faa20"
+    },
+    {
+      "id": 49497560474,
+      "name": "F-PE-ZERO-WASTE01 paired runtime",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560474",
+      "jobs": [
+        {
+          "id": 152379378844,
+          "name": "paired-runtime (reference)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:11Z",
+          "completed_at": "2026-12-15T08:28:28Z"
+        },
+        {
+          "id": 152379379415,
+          "name": "paired-runtime (directional)",
+          "status": "in_progress",
+          "conclusion": null,
+          "started_at": "2026-12-15T08:28:24Z",
+          "completed_at": null
+        }
+      ],
+      "logs_unavailable_http": 404
+    },
+    {
+      "id": 49497560522,
+      "name": "PPA MICRO06 stacked source and runtime qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560522",
+      "jobs": [
+        {
+          "id": 152379386895,
+          "name": "source-and-runtime",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:22Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560372,
+      "name": "PUB-P1E02 post-solver rollback",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560372",
+      "jobs": [
+        {
+          "id": 152379378820,
+          "name": "rollback-publication-gate",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:25Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560346,
+      "name": "PUB-P2E06 Reference local-balance scaling",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560346",
+      "jobs": [
+        {
+          "id": 152379378501,
+          "name": "reference-local-balance-scaling",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:23Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497561785,
+      "name": "F-MIG431 LOW08-A qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497561785",
+      "jobs": [
+        {
+          "id": 152379386427,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:29Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560469,
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560469",
+      "jobs": [
+        {
+          "id": 152379379260,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:29Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560560,
+      "name": "Registered Grassgrowth thermal production profile",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560560",
+      "jobs": [
+        {
+          "id": 152379380869,
+          "name": "kim-shrinkage",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:30Z"
+        },
+        {
+          "id": 152379380874,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:30Z"
+        },
+        {
+          "id": 152379382548,
+          "name": "external-cauchy-changed-history",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382584,
+          "name": "hybrid-waterhost",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382720,
+          "name": "original-macro-directional438",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382732,
+          "name": "bounded-original-macro-restart",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382734,
+          "name": "external-controlled-instances",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382839,
+          "name": "external-hupsel-irrigation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382899,
+          "name": "thermal-subcycle-research",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379382978,
+          "name": "original-macro-day438",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383090,
+          "name": "original-macro-full-evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383200,
+          "name": "external-grass-groundwater",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383251,
+          "name": "original-heat-accounting",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383302,
+          "name": "original-thermal-carriers",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383333,
+          "name": "external-daily",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383559,
+          "name": "complete-trajectory-scientific-data",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379383809,
+          "name": "thermal-substep-policy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379442041,
+          "name": "external-cauchy-forcing",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:50Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        },
+        {
+          "id": 152379448965,
+          "name": "thermal-sixteen-policy",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:27:51Z",
+          "completed_at": "2026-12-15T08:27:43Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560612,
+      "name": "PPA-WU04-B Boesten evaporation admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560612",
+      "jobs": [
+        {
+          "id": 152379379755,
+          "name": "qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560487,
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560487",
+      "jobs": [
+        {
+          "id": 152379378610,
+          "name": "paired (reference)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        },
+        {
+          "id": 152379379076,
+          "name": "poison",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        },
+        {
+          "id": 152379379127,
+          "name": "ppa-wu01",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        },
+        {
+          "id": 152379379150,
+          "name": "fkt22",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        },
+        {
+          "id": 152379379224,
+          "name": "paired (directional)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:27Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560549,
+      "name": "F-ROSS12 serialized production wiring",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560549",
+      "jobs": [
+        {
+          "id": 152379379563,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:25Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560485,
+      "name": "SWAP431 crop CO2 response qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560485",
+      "jobs": [
+        {
+          "id": 152379378924,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:28Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560368,
+      "name": "F-VQ116 F-GC44 independent qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560368",
+      "jobs": [
+        {
+          "id": 152379378131,
+          "name": "independent",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:26Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560357,
+      "name": "PUB-P2E09 Reference-only threshold freeze",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560357",
+      "jobs": [
+        {
+          "id": 152379378366,
+          "name": "reference-threshold-freeze",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:28Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560329,
+      "name": "SW431 crop F-KT B110 shared-owner scientific successor",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560329",
+      "jobs": [
+        {
+          "id": 152379378254,
+          "name": "fkt-b110-micro-b19-successor",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:30Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560540,
+      "name": "PUB-P2E01 E0 paired pilot",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560540",
+      "jobs": [
+        {
+          "id": 152379379796,
+          "name": "paired-e0-pilot",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:31Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560532,
+      "name": "F-CI79 EB-I25 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560532",
+      "jobs": [
+        {
+          "id": 152379379165,
+          "name": "preserve-eb-i25",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:43Z",
+          "completed_at": "2026-12-15T08:28:32Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497560475,
+      "name": "PUB-P2E04 Reference B/C sweeps",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560475",
+      "jobs": [
+        {
+          "id": 152379378703,
+          "name": "reference-bc-sweeps",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:34Z",
+          "completed_at": "2026-12-15T08:28:36Z"
+        }
+      ],
+      "original_logs_sha256": "7b1bc4bc84c41420efa5531fe77079ffbad7167a9cb1a5c376f7b1a96db4ea21"
+    },
+    {
+      "id": 49497560421,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560421",
+      "jobs": [
+        {
+          "id": 152379380323,
+          "name": "column",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:44Z",
+          "completed_at": "2026-12-15T08:28:32Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49497559979,
+      "name": "F-CI74 EB-I24 moving preservation",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559979",
+      "jobs": [
+        {
+          "id": 152379376824,
+          "name": "preserve-eb-i24",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:45Z",
+          "completed_at": "2026-12-15T08:28:38Z"
+        }
+      ],
+      "original_logs_sha256": "0c179524ac7ee816441537c00bdee33c637c7530701e3e17ece45d1afdfff4f9"
+    },
+    {
+      "id": 49497559766,
+      "name": "SW431 crop F-KT immutable B110 parameter identity qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497559766",
+      "jobs": [
+        {
+          "id": 152379375664,
+          "name": "crop-fkt-parameter-identity-o0-o2",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:27:46Z",
+          "completed_at": "2026-12-15T08:28:38Z"
+        }
+      ],
+      "original_logs_sha256": "0fd14e090f466d1c632f9c76586df2f2fe747a5cc821094820745dd20dffeb4d"
+    },
+    {
+      "id": 49497560135,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560135",
+      "jobs": [
+        {
+          "id": 152379378356,
+          "name": "source-and-impact",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:28:38Z",
+          "completed_at": "2026-12-15T08:28:47Z"
+        },
+        {
+          "id": 152379995657,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:28:47Z",
+          "completed_at": "2026-12-15T08:28:47Z"
+        }
+      ],
+      "original_logs_sha256": "ee06925cc610583fd6b636ba0a24b51cc283528f3be0b0b488391c5309baa84f"
+    },
+    {
+      "id": 49497562070,
+      "name": "PUB-ME D1 transition authority",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497562070",
+      "jobs": [
+        {
+          "id": 152379384775,
+          "name": "d1-transition-authority",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-15T08:28:33Z",
+          "completed_at": "2026-12-15T08:30:15Z"
+        }
+      ],
+      "original_logs_sha256": "964355e30a0c45816f9ac9cff57695db43b74c35c3117acef7413119e55f5a68"
+    },
+    {
+      "id": 49497560006,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49497560006",
+      "jobs": [
+        {
+          "id": 152379844524,
+          "name": "selection-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:28:40Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380348014,
+          "name": "modular-feedback",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T08:29:26Z",
+          "completed_at": "2026-12-15T08:30:17Z"
+        },
+        {
+          "id": 152380349933,
+          "name": "frozen-fci34-root-attribution-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350063,
+          "name": "frozen-fci24-reference-et-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350181,
+          "name": "historical-fci03-through-fci18",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350343,
+          "name": "frozen-fci19-candidate-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350451,
+          "name": "frozen-fci30-restricted-parallel-v1-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350681,
+          "name": "frozen-fci28-restart-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350703,
+          "name": "frozen-fci39-surface-evaporation-capacity-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380350865,
+          "name": "frozen-fci40-effective-forcing-executor-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380351087,
+          "name": "frozen-fci36-divdra-active-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380351288,
+          "name": "frozen-fci19-source-lineage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380351652,
+          "name": "frozen-fci37-parallel-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380351850,
+          "name": "frozen-fci27-reference-et-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380352068,
+          "name": "frozen-fci29-ptra-ownership-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        },
+        {
+          "id": 152380352456,
+          "name": "current-restricted-canonical-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:25Z"
+        },
+        {
+          "id": 152380353446,
+          "name": "frozen-fci31-reference-et-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-15T08:29:25Z",
+          "completed_at": "2026-12-15T08:29:24Z"
+        }
+      ],
+      "original_logs_sha256": "7c1521aaa0cd6b6a8435335ef273943a362ce645e59692280b0a697368fa123b"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI_C0_LOGS.zip",
+    "bytes": 1355773,
+    "sha256": "4031f97653ca1e543a971b26aacb9035327d45999b69d04d879ccb8181a0ab74"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "complete": true,
+  "scope": "Actual candidate byte/source/native reader, original canonical69 owner authority retained; no relabelled predecessor execution.",
+  "compiled_source_units_checked": 190,
+  "O0_O2_complete_images_exact": true,
+  "paired_inventory_rows": [
+    {
+      "t0": 0.0,
+      "t1": 0.001,
+      "matrix_inventory_residual_cm": -7.58128369110489e-17,
+      "macro_inventory_residual_cm": -2.42861286636753e-19,
+      "exchange_cm": 0.0037507127686727546
+    },
+    {
+      "t0": 0.0,
+      "t1": 0.001,
+      "matrix_inventory_residual_cm": -7.58128369110489e-17,
+      "macro_inventory_residual_cm": -2.42861286636753e-19,
+      "exchange_cm": 0.0037507127686727546
+    }
+  ],
+  "named": [
+    {
+      "profile": "grass",
+      "actual_published_native_days": [
+        1,
+        2
+      ],
+      "cold_complete_native_exact": true,
+      "direct_retry_complete_native_exact": true,
+      "maximum_daily_inventory_residual_cm": 1.1178871640203707e-14,
+      "source_compatibility_fallback_used": false
+    },
+    {
+      "profile": "hupsel",
+      "actual_published_native_days": [
+        1,
+        2
+      ],
+      "cold_complete_native_exact": true,
+      "direct_retry_complete_native_exact": true,
+      "maximum_daily_inventory_residual_cm": 1.0644263248593688e-14,
+      "source_compatibility_fallback_used": false
+    },
+    {
+      "profile": "saltfarm",
+      "actual_published_native_days": [
+        1,
+        2
+      ],
+      "cold_complete_native_exact": true,
+      "direct_retry_complete_native_exact": true,
+      "maximum_daily_inventory_residual_cm": 4.739150391563918e-11,
+      "source_compatibility_fallback_used": false
+    }
+  ],
+  "macro_extended_ready": false,
+  "macro_scientific_equivalence": "NOT_QUALIFIED",
+  "model_calls": 0,
+  "compiler_calls": 0,
+  "data_refusals": [
+    "unbooked_published_matrix_water",
+    "censored_native_success",
+    "native_over_twenty_seconds",
+    "missing_native_duration",
+    "corrupted_complete_macro_native",
+    "unopposed_exchange"
+  ],
+  "negative_role": "Independent reader controls; actual model rollback remains original native test, not these mutations."
+}

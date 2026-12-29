@@ -1,0 +1,42 @@
+{
+  "daily": {
+    "base": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+    "original_sha256": "cdbce004a2a65d1683020531c400c7c18e70db070bedd1ae3f816b1345c6977f",
+    "generated_sha256": "3cc3f61cdafa0fcbb4212917a1e2b56a31714366fd106a7044a8f5e35b3b36d4",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": "        send_reply(self.host, reply)\n",
+        "new": "        self._prepare_native122(column,current,day,stocks,hydraulic,solute_budget)\n        send_reply(self.host, reply)\n",
+        "count": 1
+      },
+      {
+        "old": "        if committed:\n            if extended_enabled(self.project):",
+        "new": "        if committed:\n            budget=self.barriers122[column-1].accept(budget)\n            if extended_enabled(self.project):",
+        "count": 1
+      },
+      {
+        "old": "            current.last_checkpoint = publish_checkpoint(\n                self.output, current.directory, budget, self.binding, self.publish)",
+        "new": "            current.last_checkpoint = self._publish_native122(column,current,budget)",
+        "count": 1
+      }
+    ],
+    "role": "Pre-submit complete native preparation, owned accepted pair, immutable publication only"
+  },
+  "recovery": {
+    "base": "bea0a3188afb3197395a4c1ea59acb6819438c25",
+    "original_sha256": "cee3578e1e06043952a775e2cfc1e1308233ab5d26e9f05bfe89efe0fb6b2544",
+    "generated_sha256": "54b23079e13dfd75113ca1412719d77fcd1642833a98ad4bb406824e056e494c",
+    "complete_inverse": true,
+    "changes": [
+      {
+        "old": "row=super().step(column,checkpoint=True)",
+        "new": "row=self._native_step122(column,checkpoint=True)",
+        "count": 1
+      }
+    ],
+    "role": "Literal SCIENCE116 abort/recovery coordinator with explicit native-aware daily dispatch"
+  },
+  "complete_daily_host_sha256": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9",
+  "complete_recovery_host_sha256": "69547035e725d093740769cdb4941911e27ebebef9787b6ccf4f9ba30f600071"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "JOINT_THERMAL120_MANUFACTURED_FIXTURE_V1",
+  "material": {
+    "role": "Manufactured verification properties, not original crop/field parameters",
+    "soil_theta_sat": 0.45,
+    "soil_solid_Cp_J_cm3_K": 1.5,
+    "soil_liquid_Cp_J_cm3_K": 4.18,
+    "soil_gas_Cp_J_cm3_K": 0.001212,
+    "reference_C": 0,
+    "tissue_Cp_J_g_K": 2,
+    "tissue_identity": "8b145bbc97f0ab362b5358c7b7c04a25e448416a73a6d884778a2a4cbfb8563d"
+  },
+  "geometry": {
+    "dz_cm": [
+      2,
+      3
+    ],
+    "cells": 2
+  },
+  "clock": {
+    "unit": "elapsed_day",
+    "epoch": "explicit manufactured initial clock0",
+    "step": "1/128",
+    "end": "8/128"
+  },
+  "identities": {
+    "material": "ebc891bc2aee6c132bd1a737403f18d6cb83aabee428a651ab56ecf8a032b53e",
+    "geometry": "c4ec73c0245f88b6216179c930b660c41ce37e7a0f188291ee463f4426072108",
+    "clock": "bfdb5153cebb4cb756eb962d5c08d3f9800aadb740b675d629b0cbacd60392ac",
+    "origin": "608ae59468204fe5288fb886a5f7137e3107d72bda4ce7ad036790ddd883ed77",
+    "column": "23be6d3e14d2af483c1a3d48aa2f4f6841a28cfdc806b07341c39aaf266ea8b0",
+    "foreign_column": "ea1aa85027e393c017bcb5e44fccb4fc43d77daad01d8a2be34abc40a488b86e",
+    "foreign_clock": "a440db7a6394f2e4fd4f0e7f8c2aa89137366904e5fdec7fcb7dcb59f26b0172"
+  },
+  "original_field_or_calibration_identity_claimed": false
+}

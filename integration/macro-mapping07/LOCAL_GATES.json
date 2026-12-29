@@ -1,0 +1,39 @@
+{
+  "scope": "One source-bound raw-input plus explicit normalized v5 declaration mapping, not generic public command or Parlange fitter",
+  "baseline": "1eea023439958f565400395c7822d38f7d01eb3b",
+  "archive": "MAPPING_RAW.zip",
+  "sha256": "dfea07bf5f8d63167c3987a760adc38f6b00f12cb6140ed39f96c312f49f3a96",
+  "bytes": 1546482,
+  "actual_variants": [
+    {
+      "optimization": "O0",
+      "actual_source": "8dfd5d59605b496cb7dea9a87315ba74ea2b6801",
+      "maximum_native_seconds": 0.6582446999964304,
+      "native_routes": 10,
+      "preflight_controls": 5,
+      "initial_inventory_cm": 154.7122696654261,
+      "inventory_difference_cm": 0.0,
+      "all_material_coefficients_exact": true
+    },
+    {
+      "optimization": "O2",
+      "actual_source": "8dfd5d59605b496cb7dea9a87315ba74ea2b6801",
+      "maximum_native_seconds": 0.36873020000348333,
+      "native_routes": 10,
+      "preflight_controls": 5,
+      "initial_inventory_cm": 154.7122696654261,
+      "inventory_difference_cm": 0.0,
+      "all_material_coefficients_exact": true
+    }
+  ],
+  "O0_O2_complete_mapping_output_exact": true,
+  "all_initial_material_state_and_first_forcing_checks_pass": true,
+  "physical_equations_changed": false,
+  "budgets_changed": false,
+  "native_limit_seconds": 20,
+  "dynamic_model_steps": 0,
+  "public_command_ready": false,
+  "canonically_admitted": false,
+  "negative_roles": "Material binding and normalization failures; O2 CRC bit-loop censors and incorrect conditional-table result remain distinct raw observations. Final branchless table is literal existing native algorithm, default O2 flags retained. Intermediate005/008 complete flags cover the earlier narrower checks only; 009 correctly refused the raw-dummy material mismatch. Only010 is the complete final local mapping qualification.",
+  "coefficient_independence": "Declared source-initialized Parlange coefficients are material inputs with pinned provenance, not an independently recomputed SWSORP1 fit. Raw geometry, Kim, MvG, state and forcing are independently mapped against original Task1/prepared oracles."
+}

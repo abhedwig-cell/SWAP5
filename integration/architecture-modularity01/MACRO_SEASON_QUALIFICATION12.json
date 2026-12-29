@@ -1,0 +1,183 @@
+{
+  "status": "WINDOWS_LINUX_O0_O2_COMPLETE_ACTIVE_MACRO_SEASONS_QUALIFIED_PENDING_CANONICAL_ADMISSION",
+  "baseline": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "profile": "MACRO_V5_ANDELST_WATER",
+  "original_period": "1998-01-01 to1999-04-26 inclusive",
+  "days": 481,
+  "active_seasons": [
+    {
+      "crop": "wintcer1",
+      "days": 232
+    },
+    {
+      "crop": "wintcer2",
+      "days": 116
+    }
+  ],
+  "bare_gap_days": 133,
+  "nodes": 112,
+  "macropore_domains": 5,
+  "production_source_changes": [],
+  "actual_Windows_producer": "8cfb0903893ef5f850ea6b68bf37216fb122ca5d",
+  "actual_Linux_producer": "207f03edf4412848d4f1b48925422d960af7e72b",
+  "actual_Linux_run": 49794749059,
+  "windows_complete_audit": {
+    "status": "ACTUAL_FULL_ACTIVE_MACRO_SEASONS_SOURCE_NATIVE_MASS_ROLLBACK_COLD_AUDIT_PASS",
+    "contexts": {
+      "O0": {
+        "days": 481,
+        "first_active_crop_days": 232,
+        "bare_days": 133,
+        "second_active_crop_days": 116,
+        "actual_harvests": [
+          232,
+          481
+        ],
+        "actual_source_windows": 3085,
+        "all_source_crop_recurrence_exact": true,
+        "all_daily_native_cold_imports_exact": true,
+        "selected_public_host_cold_exact": true,
+        "source_table_LAI_and_root_calendar": "SEASON_CALENDAR12.json; independent source-table reconstruction, not additional hydraulic solves",
+        "owners": [
+          {
+            "day": 1,
+            "actual_accepted_root_cm": 3.9211163952081573e-07,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 116,
+            "actual_accepted_root_cm": 8.711200810315719e-05,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 366,
+            "actual_accepted_root_cm": 5.980150118578539e-07,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 480,
+            "actual_accepted_root_cm": 0.00024094452688725666,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          }
+        ],
+        "max_cumulative_mass_cm": 3.603872755775228e-11,
+        "max_daily_mass_cm": 6.06514838352723e-13,
+        "max_native_day_seconds": 14.081679499999154,
+        "original_Windows_native_exact": true
+      },
+      "O2": {
+        "days": 481,
+        "first_active_crop_days": 232,
+        "bare_days": 133,
+        "second_active_crop_days": 116,
+        "actual_harvests": [
+          232,
+          481
+        ],
+        "actual_source_windows": 3085,
+        "all_source_crop_recurrence_exact": true,
+        "all_daily_native_cold_imports_exact": true,
+        "selected_public_host_cold_exact": true,
+        "source_table_LAI_and_root_calendar": "SEASON_CALENDAR12.json; independent source-table reconstruction, not additional hydraulic solves",
+        "owners": [
+          {
+            "day": 1,
+            "actual_accepted_root_cm": 3.9211163952081573e-07,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 116,
+            "actual_accepted_root_cm": 8.711200810315719e-05,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 366,
+            "actual_accepted_root_cm": 5.980150118578539e-07,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          },
+          {
+            "day": 480,
+            "actual_accepted_root_cm": 0.00024094452688725666,
+            "actual_rejection_work": 1,
+            "all_native_exact": true
+          }
+        ],
+        "max_cumulative_mass_cm": 3.603872755775228e-11,
+        "max_daily_mass_cm": 6.06514838352723e-13,
+        "max_native_day_seconds": 8.16493569999875,
+        "original_Windows_native_exact": true
+      }
+    },
+    "scope": "Original registered481day v5 water, two source-prescribed IDEV1 seasons; not normalized-project seasonal mapping, heat/chemistry or historical4.3.1 equivalence",
+    "same_host_O0_O2_full_daily_native_exact": true
+  },
+  "windows_audit_sha256": "04845b3f7ba2ae0299a610a16f5ac058379537fcaac4c1479e3aaaa21bd135c0",
+  "Linux_complete_receipts": [
+    "CI12_LINUX_O0_QUALIFIED_RECEIPT.json",
+    "CI12_LINUX_O2_RECEIPT.json",
+    "CI12_LINUX_PAIR_AUDIT.json"
+  ],
+  "full_model_execution_closure": "MACRO_EXECUTION_CLOSURE12.json",
+  "raw_local": [
+    "MACRO12_O2_RAW.json",
+    "MACRO12_RAW.json"
+  ],
+  "all_daily_native_cold_chain": 481,
+  "external_host_cold_boundaries": [
+    [
+      1,
+      2
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      231,
+      232
+    ],
+    [
+      232,
+      233
+    ],
+    [
+      364,
+      365
+    ],
+    [
+      365,
+      366
+    ],
+    [
+      480,
+      481
+    ]
+  ],
+  "actual_owner_refusal_rollback_retry_cold_days": [
+    1,
+    116,
+    366,
+    480
+  ],
+  "strict_refusal_fixture": "One-Newton/no-retry actual process-work rejection; ordinary profile limits unchanged. Native full rollback and immediate ordinary-policy smaller retry equal independent direct. Mid-window two-half own cold is exact.",
+  "no_cross_host_byte_portability_claim": true,
+  "scope_boundaries": [
+    "Existing registered source-input v5 water route; distinct normalized crop-project/phase route remains bounded",
+    "Original source-prescribed IDEV1 crop/ET/root physics; no mutable WOFOST/TSUM macro biology extension",
+    "No macro heat/chemistry or historical4.3.1 equivalence",
+    "One authentic field; no second authentic macro application",
+    "No compact/thread-safe legacy ownership admission"
+  ],
+  "no_release_or_tag": true
+}

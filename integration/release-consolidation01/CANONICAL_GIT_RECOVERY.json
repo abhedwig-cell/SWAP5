@@ -1,0 +1,69 @@
+{
+  "actual_M": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+  "tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+  "parents": [
+    "3f34757c7009657a755dd26308cf2104c28be655",
+    "380bc3cd1e3ac040c0a3ec3a06fb2ad5532fe9db"
+  ],
+  "actual_current_source_guard": {
+    "status": "CURRENT_RC1_SOURCE_AND_RETAINED_ACTUAL_PLATFORM_PROOF_VERIFIED",
+    "source": {
+      "status": "ACTUAL_COMPOSED_CANONICAL_AND_QUALIFIED_RC_SOURCE_BOUND",
+      "actual_head": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+      "actual_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+      "canonical_predecessor": "3f34757c7009657a755dd26308cf2104c28be655",
+      "original_release_review": "904aa205e1a0b94dbc0c109ff74bf9055f183768",
+      "canonical_entries": 22551,
+      "original_release_entries": 22659,
+      "production_Fortran_and_reference_literal": true,
+      "old_closed_owner_methods_and_evidence_literal": true,
+      "RC_source_and_raw_evidence_literal": true,
+      "source_identity_metadata_changes_exact_qualified_bytes": true,
+      "old_owner_HEAD_projected": false,
+      "old_owner_replayed": false,
+      "model_calls": 0,
+      "compiler_calls": 0
+    },
+    "actual_head": "458cfb47f9f6216e896d106b9de1db6ba011d61e",
+    "actual_tree": "dad987f0122ae25cbe8779afa33852e993bbfbc2",
+    "original_physical_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+    "repaired_example_source": "169f8ea935bb27a1d27aa27547a732e0a5509250",
+    "source_package_receipt": {
+      "source_commit": "2b8438dcec8cd19c43b09c9b7a52fab76caca1f2",
+      "archive": "FINAL_SOURCE.zip",
+      "sha256": "de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+      "bytes": 10230679,
+      "members": 3509,
+      "all_members_verified": true
+    },
+    "profile_A_hosted_contexts": 4,
+    "profile_B_joined_hosted_contexts": 4,
+    "normalized_hosted_contexts": 4,
+    "original_main_failure_retained": true,
+    "old_accepted_primary_days_reexecuted": 0,
+    "all_original_source_and_raw_Git_entries_exact": true,
+    "energy46_and_other_closed_owner_entries_literal": true,
+    "original_independent_artifact_readback_inherited": true,
+    "fresh_model_calls": 0,
+    "fresh_compiler_calls": 0,
+    "final_general_release_or_tag_authorized": false,
+    "canonical_admitted": false,
+    "scope": "Two bounded profiles; shared transactional kernel, distinct physical adapters; no second authentic macro field validation or general historical equivalence"
+  },
+  "source_methods": {
+    "tests/release_consolidation01/source.py": "93ddcb523d0130f9d0228fbca1b857fe1928e14d",
+    "tests/release_consolidation01/verify.py": "b5860854122908b59254a5cd98b2f88c66270d2a",
+    "tests/release_consolidation01/test_source.py": "f55e991c386eff058f7e18dc69ca8c5c7fe3b861",
+    "tests/release_consolidation01/mc_controls.py": "a4ab65bfcb3f9f1d13d4a4b54a3cd208cec5e793",
+    ".github/workflows/fci-canonical.yml": "d2af179fc876cc1b3017c7225707bd4df10eba97",
+    ".github/workflows/joint-rc1-admission.yml": "6060aeb6bbc16f4b8f75474f83df8185155a9298",
+    ".github/workflows/mc-sol01-column-input.yml": "b1c2eea2d21b867599e4b61c4c5acbe13062eff5",
+    ".github/workflows/mc-sol01-swp-reader.yml": "e549a701b4a018a9400305df1b8307a471b2f018",
+    "tests/nomacro_drainage/frost_publication_scope.py": "cea643f42d10563e85c380c379d80b762e924be6"
+  },
+  "canonical_receipt_is_metadata_successor_only": true,
+  "restore_checkout": "git worktree add --detach NEW_EXTERNAL_DIRECTORY 458cfb47f9f6216e896d106b9de1db6ba011d61e",
+  "source_package": "FINAL_SOURCE.zip, producer2b8438dcec8cd19c43b09c9b7a52fab76caca1f2, SHA256 de49df59a6a4c8a0b712255aafc88979a952353de0acee9176f9abc91fc76d49",
+  "raw_recovery": "Use tools/solute/restore_joint_rc1.py and the unchanged original raw/MANIFEST.json for scientific raw. Decode CANONICAL_CI_CUSTODY.json objects with base64 then zlib and verify each original length/SHA256 for this admission evidence.",
+  "code_or_scientific_actor_rebound": false
+}

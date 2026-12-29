@@ -1,0 +1,46 @@
+{
+  "status": "EXPLICIT_DRAFT_ACTIVE_RIA_COMPONENT_O0_O2_ORIGINAL_VALUES_AND_DERIVATIVE_ROWS_EXACT_NOT_RUNTIME_ADMITTED",
+  "actual_observer": "39f6db5aba659a64e4f2359f6c98a4e66525df1f",
+  "source_intervention_explicit": true,
+  "model_periods_executed": 0,
+  "original_function_values_per_optimization": 7008,
+  "finite_difference_comparisons_per_optimization": 6816,
+  "maximum_component_relative_error": "8.187755032915802029650130979830274E-13",
+  "streams": {
+    "actual-active-component.stdout": {
+      "original_streams": {
+        "O0": {
+          "bytes": 4244724,
+          "sha256": "b690635891bbc9ff0f0be4e5fabc9bc088fcff857ec6b525b7a9dd65450f6a5b"
+        },
+        "O2": {
+          "bytes": 4244724,
+          "sha256": "497d379c5a48c4aefbd99c835855cb56b58c903dc38bd82194567b0fd9fe49db"
+        }
+      },
+      "O0_O2_selected_original_function_and_derivative_rows_exact": true,
+      "selected_rows": 14017,
+      "whole_stream_equality_claimed": false,
+      "original_streams_normalized": false
+    },
+    "actual-unchanged-original-reference.stdout": {
+      "original_streams": {
+        "O0": {
+          "bytes": 2465735,
+          "sha256": "6d04ac1dc7dec696445f92036b9c6605a3b565cdab091b8661d02796c5e9f613"
+        },
+        "O2": {
+          "bytes": 2465735,
+          "sha256": "294a875e9d9043141a845ddc1463e8e640b37de71ba1db2ad048029713c173c9"
+        }
+      },
+      "O0_O2_selected_original_function_and_derivative_rows_exact": true,
+      "selected_rows": 7008,
+      "whole_stream_equality_claimed": false,
+      "original_streams_normalized": false
+    }
+  },
+  "compiler_runs_only_in_registered_owned_builds": true,
+  "canonical_admission": false,
+  "runtime_admission": false
+}

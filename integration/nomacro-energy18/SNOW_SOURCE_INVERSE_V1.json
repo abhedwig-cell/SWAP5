@@ -1,0 +1,59 @@
+{
+  "baseline": "39ce2fde07fe21b2bc2a6110566eb9ab06d5b29d",
+  "target": "src/process/mod_snow_process.f90",
+  "original_sha256": "1590a91275f99f3412bf71a263c0fa61371b106810c6a662c249b7d1b3c89293",
+  "target_sha256": "1ae72cc99e7ce6853d50623e7c07178a53cc75b68daca6702898df9f9eea3cc5",
+  "complete_inverse": true,
+  "old_public_entry_signature_and_type_layouts_unchanged": true,
+  "one_original_numerical_body": true,
+  "edits": [
+    {
+      "old": "use iso_fortran_env, only: real64, int64",
+      "new": "use iso_fortran_env, only: real64, int64, real128\n  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite"
+    },
+    {
+      "old": "  public :: evaluate_snow_reference_call\n",
+      "new": "\n  ! Read-only source-bound phase observations; existing public layouts stay literal.\n  integer, parameter, public :: SNOW_PHASE18_OK=0, SNOW_PHASE18_DOMAIN=1801\n  integer, parameter, public :: SNOW_PHASE18_DURATION=1802, SNOW_PHASE18_CLIPPED=1803\n  integer, parameter, public :: SNOW_PHASE18_MASS=1804\n  type, public :: snow_phase_observation18_t\n    logical :: available=.false., deficit_clipped=.false., warm_soil_bypass=.false.\n    integer :: status=SNOW_PHASE18_DOMAIN\n    real(real64) :: total0_cm=0d0, total1_cm=0d0, liquid0_cm=0d0, liquid1_cm=0d0\n    real(real64) :: ice0_cm=0d0, ice1_cm=0d0\n    real(real64) :: ice_melt_cm=0d0, liquid_drainage_cm=0d0, liquid_export_cm=0d0\n    real(real64) :: sublimation_cm=0d0, snowfall_cm=0d0, rain_cm=0d0\n    real(real64) :: degree_day_potential_melt_cm=0d0, rain_potential_melt_cm=0d0\n    real(real64) :: original_isothermal_temperature_c=0d0\n    real(real128) :: ice_mass_residual_cm=0.0_real128, liquid_mass_residual_cm=0.0_real128\n  end type snow_phase_observation18_t\n\n  public :: evaluate_snow_reference_call, evaluate_snow_phase_reference_call\n"
+    },
+    {
+      "old": "contains\n",
+      "new": "contains\n\n  pure subroutine evaluate_snow_reference_call(parameters, committed_state, forcing, t0, t1, &\n                                                candidate_state, fluxes, diagnostics)\n    type(snow_parameters_t), intent(in) :: parameters\n    type(snow_state_t), intent(in) :: committed_state\n    type(snow_forcing_t), intent(in) :: forcing\n    real(real64), intent(in) :: t0,t1\n    type(snow_state_t), intent(out) :: candidate_state\n    type(snow_flux_result_t), intent(out) :: fluxes\n    type(snow_diagnostics_t), intent(out) :: diagnostics\n    type(snow_phase_observation18_t) :: ignored_phase\n    call evaluate_snow_core18(parameters,committed_state,forcing,t0,t1,candidate_state,fluxes,diagnostics,ignored_phase,.false.)\n  end subroutine evaluate_snow_reference_call\n\n  pure subroutine evaluate_snow_phase_reference_call(parameters, committed_state, forcing, t0, t1, &\n                                                     candidate_state, fluxes, diagnostics, phase)\n    type(snow_parameters_t), intent(in) :: parameters\n    type(snow_state_t), intent(in) :: committed_state\n    type(snow_forcing_t), intent(in) :: forcing\n    real(real64), intent(in) :: t0,t1\n    type(snow_state_t), intent(out) :: candidate_state\n    type(snow_flux_result_t), intent(out) :: fluxes\n    type(snow_diagnostics_t), intent(out) :: diagnostics\n    type(snow_phase_observation18_t), intent(out) :: phase\n    call evaluate_snow_core18(parameters,committed_state,forcing,t0,t1,candidate_state,fluxes,diagnostics,phase,.true.)\n  end subroutine evaluate_snow_phase_reference_call\n"
+    },
+    {
+      "old": "  pure subroutine evaluate_snow_reference_call(parameters, committed_state, forcing, t0, t1, &\n                                                candidate_state, fluxes, diagnostics)\n    type(snow_parameters_t), intent(in) :: parameters\n    type(snow_state_t), intent(in) :: committed_state\n    type(snow_forcing_t), intent(in) :: forcing\n    real(real64), intent(in) :: t0, t1\n",
+      "new": "  pure subroutine evaluate_snow_core18(parameters, committed_state, forcing, t0, t1, &\n                                                candidate_state, fluxes, diagnostics, phase, capture_phase)\n    type(snow_parameters_t), intent(in) :: parameters\n    type(snow_state_t), intent(in) :: committed_state\n    type(snow_forcing_t), intent(in) :: forcing\n    real(real64), intent(in) :: t0, t1\n"
+    },
+    {
+      "old": "    real(real64) :: maximum_liquid_storage, liquid_drainage\n",
+      "new": "    type(snow_phase_observation18_t), intent(out) :: phase\n    logical, intent(in) :: capture_phase\n    real(real64) :: maximum_liquid_storage, liquid_drainage\n"
+    },
+    {
+      "old": "    diagnostics = snow_diagnostics_t()\n",
+      "new": "    diagnostics = snow_diagnostics_t()\n    phase = snow_phase_observation18_t()\n"
+    },
+    {
+      "old": "      diagnostics%status = SNOW_INVALID_INTERVAL\n",
+      "new": "      diagnostics%status = SNOW_INVALID_INTERVAL\n      phase%status=SNOW_PHASE18_DURATION\n"
+    },
+    {
+      "old": "      diagnostics%status = SNOW_UNADMITTED_DURATION\n",
+      "new": "      diagnostics%status = SNOW_UNADMITTED_DURATION\n      phase%status=SNOW_PHASE18_DURATION\n"
+    },
+    {
+      "old": "      fluxes%melt = forcing%snowfall_input\n",
+      "new": "      fluxes%melt = forcing%snowfall_input\n      phase%warm_soil_bypass=.true.\n      phase%ice_melt_cm=fluxes%melt\n"
+    },
+    {
+      "old": "      fluxes%melt = max(0.0_real64, smelt + smeltr)\n",
+      "new": "      fluxes%melt = max(0.0_real64, smelt + smeltr)\n      phase%ice_melt_cm=fluxes%melt\n      phase%degree_day_potential_melt_cm=smelt\n      phase%rain_potential_melt_cm=smeltr\n"
+    },
+    {
+      "old": "      fluxes%melt = fluxes%melt + liquid_drainage\n",
+      "new": "      fluxes%melt = fluxes%melt + liquid_drainage\n      phase%liquid_drainage_cm=liquid_drainage\n"
+    },
+    {
+      "old": "  end subroutine evaluate_snow_reference_call\n\nend module mod_snow_process",
+      "new": "    if(capture_phase)call observe_snow_phase18(parameters,committed_state,forcing,candidate_state,fluxes,diagnostics,phase)\n  end subroutine evaluate_snow_core18\n\n  pure subroutine observe_snow_phase18(parameters,prior,forcing,candidate,fluxes,diagnostics,phase)\n    type(snow_parameters_t),intent(in)::parameters\n    type(snow_state_t),intent(in)::prior,candidate\n    type(snow_forcing_t),intent(in)::forcing\n    type(snow_flux_result_t),intent(in)::fluxes\n    type(snow_diagnostics_t),intent(in)::diagnostics\n    type(snow_phase_observation18_t),intent(inout)::phase\n    phase%deficit_clipped=diagnostics%snow_deficit_clamped\n    phase%total0_cm=prior%snow_water_storage;phase%total1_cm=candidate%snow_water_storage\n    phase%liquid0_cm=prior%liquid_water_storage;phase%liquid1_cm=candidate%liquid_water_storage\n    phase%ice0_cm=prior%snow_water_storage-prior%liquid_water_storage\n    phase%ice1_cm=candidate%snow_water_storage-candidate%liquid_water_storage\n    phase%snowfall_cm=forcing%snowfall_input;phase%rain_cm=forcing%rain_on_snow_input\n    phase%sublimation_cm=fluxes%sublimation;phase%liquid_export_cm=fluxes%melt\n    if(diagnostics%status/=SNOW_OK)then\n      phase%status=SNOW_PHASE18_DURATION;return\n    endif\n    if(.not.all(ieee_is_finite([parameters%melt_coefficient,forcing%soil_surface_temperature, &\n      forcing%mean_air_temperature,forcing%potential_soil_evaporation,forcing%reduced_soil_evaporation, &\n      forcing%ponding_evaporation,phase%total0_cm,phase%total1_cm,phase%liquid0_cm,phase%liquid1_cm, &\n      phase%ice0_cm,phase%ice1_cm,phase%ice_melt_cm,phase%liquid_drainage_cm,phase%liquid_export_cm, &\n      phase%sublimation_cm,phase%snowfall_cm,phase%rain_cm])))return\n    if(parameters%suppress_sublimation/=0.and.parameters%suppress_sublimation/=1)return\n    if(parameters%melt_coefficient<0d0.or.forcing%potential_soil_evaporation<0d0)return\n    if(phase%deficit_clipped)then\n      phase%status=SNOW_PHASE18_CLIPPED;return\n    endif\n    if(min(phase%total0_cm,phase%total1_cm,phase%liquid0_cm,phase%liquid1_cm, &\n      phase%ice0_cm,phase%ice1_cm,phase%ice_melt_cm,phase%liquid_drainage_cm,phase%liquid_export_cm, &\n      phase%sublimation_cm,phase%snowfall_cm,phase%rain_cm)<0d0)return\n    phase%ice_mass_residual_cm=real(phase%ice1_cm,real128)-real(phase%ice0_cm,real128) &\n      -real(phase%snowfall_cm,real128)+real(phase%sublimation_cm,real128)+real(phase%ice_melt_cm,real128)\n    phase%liquid_mass_residual_cm=real(phase%liquid1_cm,real128)-real(phase%liquid0_cm,real128) &\n      -real(phase%rain_cm,real128)-real(phase%ice_melt_cm,real128)+real(phase%liquid_export_cm,real128)\n    ! Explicit water-equivalent representational guard; the SI caloric ledger\n    ! remains final mass/energy authority after the declared depth/mass binding.\n    if(max(abs(phase%ice_mass_residual_cm),abs(phase%liquid_mass_residual_cm))>1.e-13_real128)then\n      phase%status=SNOW_PHASE18_MASS;return\n    endif\n    phase%available=.true.;phase%status=SNOW_PHASE18_OK\n  end subroutine observe_snow_phase18\n\nend module mod_snow_process"
+    }
+  ]
+}

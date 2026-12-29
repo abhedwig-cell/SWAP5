@@ -1,0 +1,37 @@
+name: PUB-P2E04 Reference failure census
+
+on:
+  pull_request:
+    branches:
+      - integration/f-ci-canonical
+    paths:
+      - 'docs/publication/P2E04_REFERENCE_BALANCE_ADJUDICATION_PREREGISTRATION.json'
+      - 'tests/publication/test_pub_p2e04_reference_failure_census.f90'
+      - 'tests/publication/run_pub_p2e04_reference_failure_census.sh'
+      - '.github/workflows/pub-p2e04-reference-failure-census.yml'
+      - 'src/**'
+      - 'tests/fsi/fsi04_real_headcalc_stubs.f90'
+  workflow_dispatch:
+
+jobs:
+  reference-failure-census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FC: /usr/bin/gfortran-13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
+            /reference/
+            /docs/publication/
+      - name: Install gfortran
+        run: sudo apt-get update && sudo apt-get install -y gfortran-13
+      - name: Census exact P2E03 Reference failure classes
+        run: bash tests/publication/run_pub_p2e04_reference_failure_census.sh

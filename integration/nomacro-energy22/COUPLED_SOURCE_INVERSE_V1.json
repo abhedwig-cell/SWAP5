@@ -1,0 +1,60 @@
+{
+  "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+  "path": "src/process/mod_soil_canopy_energy20.f90",
+  "original_sha256": "6377577c76c59e3e44a6ddb3a3152f604bc5ac5f535a8d22e21ed3977c75d799",
+  "target_sha256": "d0f2b30ac709a355b2d7a9b131f2f0fe1ea2ee9168fd90e685f44774e399e191",
+  "changes": [
+    {
+      "old": " use mod_dry_canopy_energy19,only:dry_canopy19_request_t,dry_canopy19_result_t,trial_dry_canopy19",
+      "new": " use mod_dry_canopy_energy19,only:dry_canopy19_request_t,dry_canopy19_result_t,trial_dry_canopy19, &\n  instantaneous_canopy22_request_t,instantaneous_canopy22_result_t,trial_instantaneous_canopy22",
+      "count": 1
+    },
+    {
+      "old": " public::trial_soil_canopy20",
+      "new": " type,public::soil_canopy22_request_t\n  type(soil_canopy20_request_t)::coupled\n  real(real64)::interception_in=0d0,interception_vapor=0d0,rain_temperature=0d0\n  logical::actual_interception_owned=.false.,rain_donor_available=.false.\n  logical::instantaneous_warm_massless_leaf_declared=.false.\n end type\n type,public::soil_canopy22_result_t\n  integer::status=E20_INPUT,soil_status=0,leaf_status=0\n  logical::produced=.false.,complete_for_declared_soil_skin_instantaneous_leaf=.false.\n  logical::soil_trial_produced=.false.,leaf_trial_attempted=.false.\n  logical::whole_crop_energy_complete=.false.,full_swap_energy_complete=.false.\n  type(soil_canopy20_result_t)::coupled\n  type(instantaneous_canopy22_result_t)::canopy\n end type\n public::trial_soil_canopy20,trial_soil_canopy22",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.r%dry_massless_domain_declared.or.r%other_canopy_heat_or_storage_active.or.r%skin%bare_massless_domain_declared)return",
+      "new": "  if(.not.domain_declared.or.r%other_canopy_heat_or_storage_active.or.r%skin%bare_massless_domain_declared)return",
+      "count": 1
+    },
+    {
+      "old": "  call trial_partitioned_soil_skin20(r%soil,f,r%dry_massless_domain_declared,skin)",
+      "new": "  call trial_partitioned_soil_skin20(r%soil,f,domain_declared,skin)",
+      "count": 1
+    },
+    {
+      "old": " subroutine trial_soil_canopy20(r,result)",
+      "new": " subroutine trial_soil_canopy20(r,result)\n  type(soil_canopy20_request_t),intent(in)::r\n  type(soil_canopy20_result_t),intent(out)::result\n  type(instantaneous_canopy22_request_t)::unused\n  type(instantaneous_canopy22_result_t)::discarded\n  call trial_soil_canopy22_core(r,result,r%dry_massless_domain_declared,.false.,unused,discarded)\n end subroutine\n\n subroutine trial_soil_canopy22(r,result)\n  type(soil_canopy22_request_t),intent(in)::r\n  type(soil_canopy22_result_t),intent(out)::result\n  type(soil_canopy20_result_t)::part\n  type(instantaneous_canopy22_request_t)::wet\n  type(instantaneous_canopy22_result_t)::candidate\n  result=soil_canopy22_result_t()\n  if(.not.r%actual_interception_owned.or..not.r%rain_donor_available)return\n  result%status=E20_DOMAIN\n  if(.not.r%instantaneous_warm_massless_leaf_declared.or.r%coupled%dry_massless_domain_declared)return\n  wet%interception_in=r%interception_in;wet%interception_vapor=r%interception_vapor;wet%rain_temperature=r%rain_temperature\n  wet%actual_interception_owned=r%actual_interception_owned;wet%rain_donor_available=r%rain_donor_available\n  wet%instantaneous_warm_massless_leaf_declared=r%instantaneous_warm_massless_leaf_declared\n  call trial_soil_canopy22_core(r%coupled,part,r%instantaneous_warm_massless_leaf_declared,.true.,wet,candidate)\n  result%status=part%status;result%soil_status=part%soil_status;result%leaf_status=part%leaf_status\n  result%soil_trial_produced=part%soil_trial_produced;result%leaf_trial_attempted=part%leaf_trial_attempted\n  if(.not.part%produced)return\n  result%coupled=part;result%coupled%complete_for_declared_soil_skin_leaf=.false.\n  result%canopy=candidate;result%produced=.true.;result%complete_for_declared_soil_skin_instantaneous_leaf=.true.\n end subroutine\n\n subroutine trial_soil_canopy22_core(r,result,domain_declared,wet_enabled,wet_input,wet_result)",
+      "count": 1
+    },
+    {
+      "old": "  type(bare_surface15_forcing_t)::f",
+      "new": "  logical,intent(in)::domain_declared,wet_enabled\n  type(instantaneous_canopy22_request_t),intent(in)::wet_input\n  type(instantaneous_canopy22_result_t),intent(out)::wet_result\n  type(instantaneous_canopy22_request_t)::wet_request\n  type(bare_surface15_forcing_t)::f",
+      "count": 1
+    },
+    {
+      "old": "  result=soil_canopy20_result_t()",
+      "new": "  result=soil_canopy20_result_t()\n  wet_result=instantaneous_canopy22_result_t()",
+      "count": 1
+    },
+    {
+      "old": "  call trial_dry_canopy19(leaf_request,leaf)",
+      "new": "  if(wet_enabled)then\n   wet_request=wet_input;wet_request%leaf=leaf_request\n   call trial_instantaneous_canopy22(wet_request,wet_result)\n   leaf=wet_result%leaf\n   if(.not.wet_result%produced)leaf%status=wet_result%status\n  else\n  call trial_dry_canopy19(leaf_request,leaf)\n  endif",
+      "count": 1
+    },
+    {
+      "old": "  result%status=E20_ENERGY",
+      "new": "  if(wet_enabled)then\n   combined=combined-real(4.18d0,real128)*real(wet_input%interception_in,real128)*real(wet_input%rain_temperature,real128)+ &\n    real(wet_input%interception_vapor,real128)*(real(2501d0,real128)+real(1.819d0,real128)*real(leaf%leaf_temperature,real128))\n  endif\n  result%status=E20_ENERGY",
+      "count": 1
+    }
+  ],
+  "complete_inverse": true,
+  "old_public_types_and_signatures_literal": true,
+  "old_dry_numeric_statements_literal": true,
+  "actual_soil_solve_calls_in_one_shared_body": 1,
+  "whole_external_ledger_reconstructed_not_residual_sum": true,
+  "root_donor_actual_soil_candidate": true,
+  "whole_SWAP_energy_qualified": false
+}

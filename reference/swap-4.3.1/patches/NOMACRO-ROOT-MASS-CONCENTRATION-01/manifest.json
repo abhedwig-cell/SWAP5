@@ -1,0 +1,14 @@
+{
+  "audit_id": "NOMACRO-ROOT-MASS-CONCENTRATION-01",
+  "status": "DEMONSTRATED_DEFECT_EXPLICIT_REFERENCE_IMPLEMENTATION_ADMISSION_PENDING",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_module_sha256": "c2df137291357553541d4d7026b8859242c32565affe173c66a685d565190ccf",
+  "original_routine": "MOD_cropdevelopment::finalize_wroot_node",
+  "oracle": "kg/ha/cm multiplied by0.01 gives kg/m3; surface extrapolation subtracts densities of identical dimension",
+  "changes": "Remove extra neighbor thickness division in surface extrapolation and extra compartment thickness in unit conversion",
+  "evidence_commit": "6390d5f467562b56dfe51cd3eb5a441d167e3476",
+  "raw_sha256": "8036d6d21cd8ebe41dc20d4ee585855352cdeb42f69a8388233344ec92f2f799",
+  "legacy_roles_retained": true,
+  "whole_oxygen_physics_qualified": false,
+  "canonical_admission": false
+}

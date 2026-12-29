@@ -1,0 +1,480 @@
+{
+  "status": "INDEPENDENT_ORIGINAL_NATIVE113_FOUR_PROFILE_ALLOCATED_STATE_EXACT_REUSED_INPUTS_EXTENT_DIRECT_RETRY_OWNER_PENDING_AND_REAL_WITNESS_PASS",
+  "actual_reader_source": "6ce01e38a87d4c115c54da097f5f2cd2f14143a2",
+  "original_custody": {
+    "status": "ORIGINAL_NATIVE113_ACTUAL_RUN_JOBS_ARTIFACT_CUSTODY_COMPLETE",
+    "run": 49199104406,
+    "actual_source": "f45378da8b64c447ed697312540921b6ed29ed41",
+    "actual_conclusion": "success",
+    "jobs": [
+      {
+        "id": 151352145070,
+        "name": "allocated-private-native (ubuntu-latest)",
+        "head_sha": "f45378da8b64c447ed697312540921b6ed29ed41",
+        "conclusion": "success",
+        "runner_name": "GitHub Actions 1000388517",
+        "labels": [
+          "ubuntu-latest"
+        ]
+      },
+      {
+        "id": 151352145301,
+        "name": "allocated-private-native (windows-latest)",
+        "head_sha": "f45378da8b64c447ed697312540921b6ed29ed41",
+        "conclusion": "success",
+        "runner_name": "GitHub Actions 1000388516",
+        "labels": [
+          "windows-latest"
+        ]
+      }
+    ],
+    "original_HTTPs": [
+      {
+        "artifact": 16711449177,
+        "name": "SCIENCE113-ubuntu-latest-allocated-O0-O2",
+        "bytes": 7148135,
+        "sha256": "f190922c9659cf33f7696bf96eead9b0ab436c17d5396994425a7765f0aa7eeb",
+        "members": 650,
+        "original_role": "success"
+      },
+      {
+        "artifact": 16710644521,
+        "name": "SCIENCE113-windows-latest-allocated-O0-O2",
+        "bytes": 7500868,
+        "sha256": "7d766517deba68d912f10c17a85419cca46ae91bf573a041cea51deaa65df1f9",
+        "members": 650,
+        "original_role": "success"
+      }
+    ],
+    "all_actual_original_API_and_member_bytes_read": true,
+    "scientific_qualification_from_job_status_alone": false,
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "hosts": {
+    "Ubuntu": {
+      "status": "INDEPENDENT_ORIGINAL_NATIVE113_ALLOCATED_STATE_AND_EXACT_REUSED_INPUT_OBJECTS_READ_PASS",
+      "actual_native_source": "f45378da8b64c447ed697312540921b6ed29ed41",
+      "host": "Ubuntu",
+      "contexts": {
+        "O0": {
+          "status": "INDEPENDENT_ACTUAL113_ALLOCATED_N34_PRIVATE_EXTENT_DIRECT_RETRY_OWNER_PENDING_AND_REAL_OMITTED_RESTORE_READ_PASS",
+          "actual_producer": "f45378da8b64c447ed697312540921b6ed29ed41",
+          "optimization": "O0",
+          "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "contexts": {
+            "refuse-root-scalar": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-leaf-range": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-interception-ownership": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            }
+          },
+          "actual_private_managed_refusals": 4,
+          "actual_invalid_private_import_refusals": 9,
+          "actual_private_bytes": 320456,
+          "actual_original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d",
+          "pending_actual_private_mutation_bytes": 740,
+          "actual_omitted_restore_reader_refusal": true,
+          "neutral_caller_compiles": 2,
+          "actual_links": 4,
+          "thermal_driver_processes": 13,
+          "production_component_compiles": 0,
+          "observer_bridge_compiles": 0,
+          "model_executions": 0,
+          "compiler_executions": 0,
+          "whole_SWAP_energy_qualified": false,
+          "cross_process_private_heap_equality_claimed": false
+        },
+        "O2": {
+          "status": "INDEPENDENT_ACTUAL113_ALLOCATED_N34_PRIVATE_EXTENT_DIRECT_RETRY_OWNER_PENDING_AND_REAL_OMITTED_RESTORE_READ_PASS",
+          "actual_producer": "f45378da8b64c447ed697312540921b6ed29ed41",
+          "optimization": "O2",
+          "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+          "contexts": {
+            "refuse-root-scalar": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-leaf-range": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-interception-ownership": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            }
+          },
+          "actual_private_managed_refusals": 4,
+          "actual_invalid_private_import_refusals": 9,
+          "actual_private_bytes": 320456,
+          "actual_original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d",
+          "pending_actual_private_mutation_bytes": 740,
+          "actual_omitted_restore_reader_refusal": true,
+          "neutral_caller_compiles": 2,
+          "actual_links": 4,
+          "thermal_driver_processes": 13,
+          "production_component_compiles": 0,
+          "observer_bridge_compiles": 0,
+          "model_executions": 0,
+          "compiler_executions": 0,
+          "whole_SWAP_energy_qualified": false,
+          "cross_process_private_heap_equality_claimed": false
+        }
+      },
+      "reused_actual_input_files_bound": 856,
+      "prelink_object_inputs_bound": 798,
+      "actual_executed_binary_calls_bound": 26,
+      "actual_driver_sources_bound": 2,
+      "private_managed_refusals": 8,
+      "invalid_private_import_refusals": 18,
+      "actual_omitted_restore_reader_refusals": 2,
+      "production_component_compiles": 0,
+      "public_model_periods_reexecuted": 0,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_SWAP_energy_qualified": false
+    },
+    "Windows": {
+      "status": "INDEPENDENT_ORIGINAL_NATIVE113_ALLOCATED_STATE_AND_EXACT_REUSED_INPUT_OBJECTS_READ_PASS",
+      "actual_native_source": "f45378da8b64c447ed697312540921b6ed29ed41",
+      "host": "Windows",
+      "contexts": {
+        "O0": {
+          "status": "INDEPENDENT_ACTUAL113_ALLOCATED_N34_PRIVATE_EXTENT_DIRECT_RETRY_OWNER_PENDING_AND_REAL_OMITTED_RESTORE_READ_PASS",
+          "actual_producer": "f45378da8b64c447ed697312540921b6ed29ed41",
+          "optimization": "O0",
+          "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+          "contexts": {
+            "refuse-root-scalar": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-leaf-range": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-interception-ownership": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            }
+          },
+          "actual_private_managed_refusals": 4,
+          "actual_invalid_private_import_refusals": 9,
+          "actual_private_bytes": 320456,
+          "actual_original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d",
+          "pending_actual_private_mutation_bytes": 740,
+          "actual_omitted_restore_reader_refusal": true,
+          "neutral_caller_compiles": 2,
+          "actual_links": 4,
+          "thermal_driver_processes": 13,
+          "production_component_compiles": 0,
+          "observer_bridge_compiles": 0,
+          "model_executions": 0,
+          "compiler_executions": 0,
+          "whole_SWAP_energy_qualified": false,
+          "cross_process_private_heap_equality_claimed": false
+        },
+        "O2": {
+          "status": "INDEPENDENT_ACTUAL113_ALLOCATED_N34_PRIVATE_EXTENT_DIRECT_RETRY_OWNER_PENDING_AND_REAL_OMITTED_RESTORE_READ_PASS",
+          "actual_producer": "f45378da8b64c447ed697312540921b6ed29ed41",
+          "optimization": "O2",
+          "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+          "contexts": {
+            "refuse-root-scalar": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-leaf-range": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            },
+            "refuse-interception-ownership": {
+              "private_bytes": 320456,
+              "allocated_TSOILTB_count": 8,
+              "dynamic_fAir_count": 34,
+              "private_before_after_exact": true,
+              "private_direct_retry_exact": true,
+              "semantic_export_owner_bytes": 204,
+              "semantic_export_owner_before_after_exact": true,
+              "invalid_private_import_observations": [
+                [
+                  "payload",
+                  "3"
+                ],
+                [
+                  "signature",
+                  "2"
+                ],
+                [
+                  "allocated_extent",
+                  "2"
+                ]
+              ],
+              "original_table_vector_exact": true
+            }
+          },
+          "actual_private_managed_refusals": 4,
+          "actual_invalid_private_import_refusals": 9,
+          "actual_private_bytes": 320456,
+          "actual_original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d",
+          "pending_actual_private_mutation_bytes": 740,
+          "actual_omitted_restore_reader_refusal": true,
+          "neutral_caller_compiles": 2,
+          "actual_links": 4,
+          "thermal_driver_processes": 13,
+          "production_component_compiles": 0,
+          "observer_bridge_compiles": 0,
+          "model_executions": 0,
+          "compiler_executions": 0,
+          "whole_SWAP_energy_qualified": false,
+          "cross_process_private_heap_equality_claimed": false
+        }
+      },
+      "reused_actual_input_files_bound": 856,
+      "prelink_object_inputs_bound": 798,
+      "actual_executed_binary_calls_bound": 26,
+      "actual_driver_sources_bound": 2,
+      "private_managed_refusals": 8,
+      "invalid_private_import_refusals": 18,
+      "actual_omitted_restore_reader_refusals": 2,
+      "production_component_compiles": 0,
+      "public_model_periods_reexecuted": 0,
+      "model_executions": 0,
+      "compiler_executions": 0,
+      "whole_SWAP_energy_qualified": false
+    }
+  },
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "actual_private_managed_refusals": 16,
+  "actual_invalid_private_import_refusals": 36,
+  "actual_omitted_restore_reader_refusals": 4
+}

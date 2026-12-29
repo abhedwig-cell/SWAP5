@@ -1,0 +1,61 @@
+name: NOMACRO SCIENCE122 original native publication and full warm energy
+on:
+  push:
+    branches: [codex/nomacro-science122-original-joint-publication]
+    paths: [tests/nomacro_science122/SELECT_NATIVE122.json]
+permissions:
+  contents: read
+concurrency:
+  group: science122-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows a160351 passed. The sole production delta is addition of the
+        # retained Ubuntu case identity; exact inverse/preservation is recorded.
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science122.yml
+            /integration/nomacro-science122/*.md
+            /integration/nomacro-science122/*.json
+            /integration/nomacro-science116/CURRENT_CUSTODY_V1.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual original warm CDE native preparation publication retry and cold O0 O2
+        run: python -B -m tests.nomacro_science122.native122 --output "${{ runner.temp }}/science122"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE122-${{ matrix.os }}-original-native-publication-energy-O0-O2
+          path: |
+            ${{ runner.temp }}/science122
+            !${{ runner.temp }}/science122/work/science121-retained-energy112-cache-v1/**
+            !${{ runner.temp }}/science122/work/science122-retained-kernel116-cache-v1/**
+            !${{ runner.temp }}/science122/work/science102-public-provider-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

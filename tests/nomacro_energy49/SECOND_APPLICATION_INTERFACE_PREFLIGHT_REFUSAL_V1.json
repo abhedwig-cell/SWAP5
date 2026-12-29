@@ -1,0 +1,12 @@
+{
+  "schema": "ENERGY49_UNUSED_INHERITED_INTERFACE_PREFLIGHT_REFUSAL_V1",
+  "actual_build_attempt_source": "a5dc7a3f73d140fdb23a3005af0ae646803257de",
+  "observed_assertion": "Incompatible retained module: mod_energy14_original_temperature.mod",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "physical_role": "The pure component provider carries old B43 generated wrapper .mod files as well as current physical interfaces. Those unrelated wrapper interfaces are not dependencies of the new owner and cannot replace the original-water application's actual E47 wrapper interfaces.",
+  "resolution": "Keep the actual E47 original application interface closure. Select explicitly only the eighteen required new owner/cache/word/observer and reused physical/thermal interfaces from the pure provider, and require every shared selected interface to remain byte-identical.",
+  "original_model_numerical_defect": false,
+  "qualified": false,
+  "excluded_pair_actual_selections": 0
+}

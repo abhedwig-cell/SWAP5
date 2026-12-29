@@ -1,0 +1,19 @@
+{
+  "role": "MANUFACTURED_EXPLICIT_PRIVATE_TISSUE_STATE_VERIFICATION_NOT_ORIGINAL_FIELD_OR_CALIBRATION",
+  "material_definition": "tests/nomacro_science117/PHYSICAL_FIXTURE.json",
+  "material_definition_LF_SHA256": "8b145bbc97f0ab362b5358c7b7c04a25e448416a73a6d884778a2a4cbfb8563d",
+  "specific_heat_J_g_K": 2.0,
+  "warm_range_C": [0.0, 80.0],
+  "initial_dry_mass_g_cm2": 0.5,
+  "initial_temperature_C": 10.0,
+  "initial_time": 0.0,
+  "accepted_first_window": {"time": [0.0, 1.0], "radiation_J_cm2": 1.0, "temperature_C": 11.0},
+  "accepted_continuation": {"time": [1.0, 2.0], "radiation_J_cm2": 1.0, "temperature_C": 12.0},
+  "complete_export": {"time": [2.0, 3.0], "dry_mass_out_g_cm2": 0.5, "temperature_C": 12.0, "enthalpy_out_J_cm2": 12.0},
+  "explicit_material_in": {"time": [3.0, 4.0], "dry_mass_in_g_cm2": 0.25, "donor_temperature_C": 20.0, "enthalpy_in_J_cm2": 10.0},
+  "prefixes": {"count": 8, "window": [0.0, 1.0], "radiation_per_prefix_J_cm2": 0.125, "final_temperature_C": 11.0},
+  "thermal_state_does_not_infer_chemical_growth_or_original_tissue_calorics": true,
+  "default_B1_or_old_native_schema_changed": false,
+  "application_native_publication_or_historical_equivalence_claimed": false,
+  "excluded_pair_actual_selections": 0
+}

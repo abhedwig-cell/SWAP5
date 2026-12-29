@@ -1,0 +1,149 @@
+{
+  "role": "Completed own resource disposition, no scientific role changes",
+  "released_resources": [
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-evidence-read-v1",
+      "release": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-evidence-read-v1",
+        "task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713"
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1",
+      "release": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O0-v1",
+        "task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713"
+      }
+    },
+    {
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O2-v1",
+      "release": {
+        "released": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-local-O2-v1",
+        "task": "01a1e8b4-228b-75f1-8ac4-b07ca1e15713"
+      }
+    }
+  ],
+  "deleted": [
+    {
+      "resource": "3754c921473531da-26e6eb94",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-generic-grass-O2-v2",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "f8cd14a067d5fd47-f374ec89",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\release06-saltfarm-Windows-O0-v2",
+      "kind": "build",
+      "status": "deleted"
+    },
+    {
+      "resource": "3383d35654b7e365-9c0034b6",
+      "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science07-evidence-read-v1",
+      "kind": "temp",
+      "status": "deleted"
+    }
+  ],
+  "blocked": [
+    {
+      "resource": "faefee9ad020eff9ff603077",
+      "path": "C:\\Users\\Veldh012\\swap5-implicit-conductivity-canonical01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    },
+    {
+      "resource": "e4cbecf145a311e53fb1501a",
+      "path": "C:\\Users\\Veldh012\\swap5-groundwater-composition-negative01",
+      "kind": "worktree",
+      "status": "blocked",
+      "reason": "Resource is absent; no deletion attempted"
+    }
+  ],
+  "free_before": 109319565312,
+  "free_after": 109271932928,
+  "net_free_change_bytes": -47632384,
+  "net_measurement_is_isolated_resource_saving": false,
+  "latest_released_O0_O2_retained_by_policy": true,
+  "preexisting_historical_active_dependencies_preserved": true,
+  "only_own_resources_released": true,
+  "post_cleanup_Git_raw_read": {
+    "status": "GIT_RAW_CAPSULE_ALL_MEMBERS_ORIGINAL_SOURCES_FULL_NATIVE_AND_INDEPENDENT_LOCAL_LAWS_PASS",
+    "actual_reader_source": "db14b0f4d5257ae8f7d8a09065e6a8015f455325",
+    "data_commit": "fffd066361d6cd2621e82354d119f16c286803f3",
+    "archive_sha256": "0bc7e5819bdbdc1cba68cd11abecc2b85ac9f9c4c30e084ee35a53849aba460d",
+    "members": 356,
+    "contexts": [
+      {
+        "optimization": "O0",
+        "original_source_operations_inverse_exact": true,
+        "all_original_daily_physical_fields_exact": true,
+        "full_native_result_end_macro_bin_control_exact_to_original_prefix": true,
+        "inner_before_after_native_exact": true,
+        "native_bytes": 1466352,
+        "actual_dirty_trial_observed": true,
+        "modes": {
+          "control": {
+            "steps": 81,
+            "node_equations": 2754,
+            "covered_days": "2.000000000023001452349351894",
+            "maximum_local_residual_cm_d": "4.34147336855208995875669507512239315181540888031539899010846879286024485213951660264203876E-12",
+            "maximum_integrated_local_residual_cm": "2.276356007060984118955305245851952380668622672547212792796757164836423194727334696021386846237141710E-14",
+            "maximum_reconstruction_vs_F_difference_cm_d": "1.568007448922576886711882147951079006033529761259421125901417087339150329877068130725E-17",
+            "all_original_node_head_and_column_criteria_pass": true,
+            "interior_Darcy_gradients_independently_reconstructed": true,
+            "reader_control": "OPPOSITE_NODE_SINK_ERRORS_REFUSED"
+          },
+          "forced": {
+            "steps": 80,
+            "node_equations": 2720,
+            "covered_days": "2.000000000020999702460229400",
+            "maximum_local_residual_cm_d": "1.073939537683998811233117308786050498309385726872938658932824377893544328056481672941903441E-11",
+            "maximum_integrated_local_residual_cm": "2.166733988319900041714622031361579843620120325384184470743311119516485499365699332670310874738976454E-14",
+            "maximum_reconstruction_vs_F_difference_cm_d": "1.600852140011235359496546398092955156511030408170183406880960521703579012496869228648E-17",
+            "all_original_node_head_and_column_criteria_pass": true,
+            "interior_Darcy_gradients_independently_reconstructed": true,
+            "reader_control": "OPPOSITE_NODE_SINK_ERRORS_REFUSED"
+          }
+        }
+      },
+      {
+        "optimization": "O2",
+        "original_source_operations_inverse_exact": true,
+        "all_original_daily_physical_fields_exact": true,
+        "full_native_result_end_macro_bin_control_exact_to_original_prefix": true,
+        "inner_before_after_native_exact": true,
+        "native_bytes": 1466352,
+        "actual_dirty_trial_observed": true,
+        "modes": {
+          "control": {
+            "steps": 81,
+            "node_equations": 2754,
+            "covered_days": "2.000000000023001452349351894",
+            "maximum_local_residual_cm_d": "4.34147336855208995875669507512239315181540888031539899010846879286024485213951660264203876E-12",
+            "maximum_integrated_local_residual_cm": "2.276356007060984118955305245851952380668622672547212792796757164836423194727334696021386846237141710E-14",
+            "maximum_reconstruction_vs_F_difference_cm_d": "1.568007448922576886711882147951079006033529761259421125901417087339150329877068130725E-17",
+            "all_original_node_head_and_column_criteria_pass": true,
+            "interior_Darcy_gradients_independently_reconstructed": true,
+            "reader_control": "OPPOSITE_NODE_SINK_ERRORS_REFUSED"
+          },
+          "forced": {
+            "steps": 80,
+            "node_equations": 2720,
+            "covered_days": "2.000000000020999702460229400",
+            "maximum_local_residual_cm_d": "1.073939537683998811233117308786050498309385726872938658932824377893544328056481672941903441E-11",
+            "maximum_integrated_local_residual_cm": "2.166733988319900041714622031361579843620120325384184470743311119516485499365699332670310874738976454E-14",
+            "maximum_reconstruction_vs_F_difference_cm_d": "1.600852140011235359496546398092955156511030408170183406880960521703579012496869228648E-17",
+            "all_original_node_head_and_column_criteria_pass": true,
+            "interior_Darcy_gradients_independently_reconstructed": true,
+            "reader_control": "OPPOSITE_NODE_SINK_ERRORS_REFUSED"
+          }
+        }
+      }
+    ],
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "global_scientific_equivalence": "NOT_QUALIFIED",
+    "full_energy_balance_complete": false
+  },
+  "storage_lifecycle": "Active: full energy reference/input contract and older resumable historical resources remain unresolved; no other task finished"
+}

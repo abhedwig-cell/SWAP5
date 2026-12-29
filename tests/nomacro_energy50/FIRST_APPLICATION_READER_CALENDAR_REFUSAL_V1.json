@@ -1,0 +1,13 @@
+{
+  "schema": "SWAP5_ENERGY50_FIRST_APPLICATION_READER_CALENDAR_REFUSAL_V1",
+  "first_reader_source": "7d14e0b4028078fe8d92d1cc417780f51e974348",
+  "diagnostic_reader_source": "c0e78f2ec4ed5e5976991755ee04ea378d7d7a07",
+  "observed_returncode": 1,
+  "observed_assertion": "(508, 2, 37386.000000000306, 37386.0, True, True)",
+  "meaning": "Day-2 reader continuity required the pre-closure accumulated clock while the actual original native daily closure canonicalized only the owner clock. Water and temperatures were exact.",
+  "corrected_reader_source": "0f5b9d612d5e4f8f6773f8409ed51692acc1051e",
+  "correction": "Require complete native owner payload byte equality after changing only the declared clock word, then continue from that exact native state; also verify the independent caloric proxy water cache.",
+  "model_changes": 0,
+  "model_replays": 0,
+  "first_refusal_reinterpreted_as_pass": false
+}

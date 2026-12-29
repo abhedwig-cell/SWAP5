@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETE_CURRENT_PHYSICAL_SOURCE_INVERSE_TO_ADMITTED_M18_PASS",
+  "actual_observer": "5e91f4d5ca41d4a42a50f91caf52bd7deaf81089",
+  "admitted_parent": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+  "changed_physical_files": {
+    "app/hybrid_water/cde_interval_output.py": {
+      "actual_working_sha256": "f46689b62ed1b8b8d0a64b6044e7cb3acddbcc28e296e4fbd051d2a24b9d5137",
+      "git_sha256": "ace6239da4b629308e712c876175ad9b07381a907adca36bef5a359d7f1517d8",
+      "complete_literal_parent_inverse": true,
+      "explicit_new_source": false
+    },
+    "app/hybrid_water/daily_coupling.py": {
+      "actual_working_sha256": "9a276e51dc2624a8565434e26c81732ef6e3720925fb3e11e6e5b1b2e842e707",
+      "git_sha256": "b21795cb5d4f1b5eac119e5138a331e2cc90dfea4008b031c8428248464c634b",
+      "complete_literal_parent_inverse": true,
+      "explicit_new_source": false
+    },
+    "app/hybrid_water/daily_host.py": {
+      "actual_working_sha256": "7c973d833019ab46c84d05a28944a26e95517d9cce4ad53dcf82eaa6e507ec81",
+      "git_sha256": "fa52da92a87415b28ced8bfbe45262c474a0e81ea4a0c4733bad8f3b0e3cf9ef",
+      "complete_literal_parent_inverse": true,
+      "explicit_new_source": false
+    },
+    "app/hybrid_water/implicit_conductivity.py": {
+      "actual_working_sha256": "4fdf06a7dc0ac345833fea1bc28e3aa7c2d1e7e259b8612d384621d7a042d9d7",
+      "git_sha256": "4fdf06a7dc0ac345833fea1bc28e3aa7c2d1e7e259b8612d384621d7a042d9d7",
+      "complete_literal_parent_inverse": true,
+      "explicit_new_source": false
+    },
+    "app/hybrid_water/implicit_tabular_conductivity.py": {
+      "actual_working_sha256": "3a596c3d8c85f88a7d8553750a58903199cc4599554e07cf5f6b3beb10c243c5",
+      "git_sha256": "706cbcbb0c301591fc92a5719b7b4df52e40e6f3fdd2f038dce6c7cbd68864e2",
+      "complete_literal_parent_inverse": false,
+      "explicit_new_source": true
+    },
+    "app/hybrid_water/implicit_tabular_output_domain.f90": {
+      "actual_working_sha256": "3e2bdf54c46b35f369c18f1f782bd0be410f2535ca58601d1964b86e0dc8c611",
+      "git_sha256": "3e2bdf54c46b35f369c18f1f782bd0be410f2535ca58601d1964b86e0dc8c611",
+      "complete_literal_parent_inverse": false,
+      "explicit_new_source": true
+    },
+    "app/hybrid_water/ordinary_pond_source_guard.py": {
+      "actual_working_sha256": "3172422bbf04d3235338135b00ba5541db6ebe03914000f26e13291ffae4381b",
+      "git_sha256": "3fcca6791e724184c0d367ff08884632ff300bc0ef52932ddd7411deeac5ba17",
+      "complete_literal_parent_inverse": true,
+      "explicit_new_source": false
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-IMPLICIT-TABULAR-DERIVATIVE-01/manifest.json": {
+      "actual_working_sha256": "ff53b1ccb64a58d3c6f70e808555034f3c763646509cfb2ca639a64179510f1c",
+      "git_sha256": "012c944ed259db13a4d5f44e0733f15b10de1e1afde7b1fae10a85c6cfacbd39",
+      "complete_literal_parent_inverse": false,
+      "explicit_new_source": true
+    },
+    "reference/swap-4.3.1/patches/NOMACRO-IMPLICIT-TABULAR-DERIVATIVE-01/source.py": {
+      "actual_working_sha256": "99b7235160fec0567591533e69c35f4b4a129d0444bdeaf77bba43db4bee7a41",
+      "git_sha256": "20b2be0369f903d0b760fc74f67026483879d8fb6aed5304f3ca2a625d49c158",
+      "complete_literal_parent_inverse": false,
+      "explicit_new_source": true
+    }
+  },
+  "other_physical_sources_exact_to_parent": true,
+  "actual_current_source_emissions_for_old_full_water_separately_proven": true,
+  "old_BUILD_identity_rebound": false,
+  "old_scientific_producer_rebound": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false,
+  "whole_completion": "PARTIAL",
+  "whole_equivalence": "NOT_QUALIFIED"
+}

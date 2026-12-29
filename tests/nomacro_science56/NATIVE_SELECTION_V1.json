@@ -1,0 +1,31 @@
+{
+  "work_unit": "SWAP5-NOMACRO-SCIENCE56",
+  "selection": "SELECTED_BEFORE_NATIVE_EXECUTION",
+  "baseline": "33206bed6a5dfee9133dd01490894383ce3cb9c9",
+  "reason": "New generic water/phase coupling validation changes cross-process receipt semantics, including actual no-publication refusal, generic context/time/generation, signed water ports and gross source identity. The two-cell discriminating interface driver is sufficient; no old model period or broad solver campaign selected.",
+  "source": "src/process/mod_soil_phase_inventory_binding56.f90",
+  "unchanged_caloric_kernel": "src/process/mod_phase_energy13.f90",
+  "hosts": [
+    "windows-latest",
+    "ubuntu-latest"
+  ],
+  "optimization": [
+    "O0",
+    "O2"
+  ],
+  "positive_contexts": 2,
+  "actual_refusals_per_process": 12,
+  "component_processes_per_variant": 14,
+  "expected_total_compile_link_commands": 4,
+  "expected_total_component_processes": 56,
+  "expected_binding_calls": 168,
+  "expected_wall_seconds_per_job": 60,
+  "job_timeout_minutes": 5,
+  "original_model_periods_selected": 0,
+  "all_old_field_periods": "NOT_SELECTED_IMPACT_UNCHANGED",
+  "old_closed_owners": "NOT_EXECUTED_AT_NEW_HEAD",
+  "actual_soil_phase_state_producer_qualified": false,
+  "soil_freezing_curve_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

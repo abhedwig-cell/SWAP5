@@ -1,0 +1,9 @@
+{
+  "role": "Explicit native compiler-context derivative of local driver. No arithmetic, input, budget, status assertion or byte test changed.",
+  "original_local_runner": "tests/nomacro_science56/run.py",
+  "compiled_local_source": "299e11d991e646b6264ba42e8ba87d0b1cfe8abf",
+  "replacement_before": "assert H(compiler.read_bytes())=='d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371'",
+  "replacement_after": "assert H(compiler.read_bytes())in('863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6','3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e')",
+  "inverse_derivation_exact": true,
+  "existing_local_raw": "0910abf4d55538dee2e00558f3c72a23e1ba7029"
+}

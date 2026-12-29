@@ -1,0 +1,60 @@
+name: NOMACRO SCIENCE85 frozen root withdrawal complete energy and rollback
+on:
+  push:
+    branches: [codex/nomacro-science85-frozen-root-energy]
+    paths: [tests/nomacro_science85/SELECT_NATIVE85.json]
+permissions:
+  contents: read
+concurrency:
+  group: science85-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  melt-delivery-energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science85.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science82/native_cache82.py
+            /tests/nomacro_science85/
+            /integration/nomacro-science85/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Immutable actual canonical, pilot derivation and same-host original native81 bytes
+        run: git fetch --no-tags --filter=blob:none origin 2880f45a1148637efe19ff65bdb57f54e7509b33 56ccc770738565dbe5de09221df15daf454e1abe 10c81db3a01e277dd960db8b28769bdfba09e087 d09d46c813bba79d7d5ce995b4dbc6bed7af63c9 c187cdced33ffc1e5c417e8a372d0f18424ca765
+      - name: Actual persistent melt Reference feedback and own cold refusal retry
+        run: python -B -m tests.nomacro_science85.native_build85 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science85"
+      - name: Independent full local and fixed-origin global energy
+        run: python -B -m tests.nomacro_science85.read_persistent85 --directory "${{ runner.temp }}/science85" --output "${{ runner.temp }}/science85/PRODUCER_INDEPENDENT_READ85.json"
+      - name: Independent physical phase donor and caloric mutation controls without model
+        run: python -B -m tests.nomacro_science85.control_persistent85 --directory "${{ runner.temp }}/science85" --output "${{ runner.temp }}/science85/PRODUCER_READER_CONTROLS85.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE85-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science85
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

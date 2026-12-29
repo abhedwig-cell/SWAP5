@@ -1,0 +1,165 @@
+{
+  "status": "ACTUAL_CANONICAL1084_BOUNDED_ORIGINAL_IMPLICIT_TABULAR_ADMISSION_VERIFIED",
+  "PR": 1817,
+  "actual_merge": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+  "previous_canonical": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+  "ordered_parents": [
+    "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+    "3c42fcff98f1e9e21750758efb8ff3d2abce7a93"
+  ],
+  "qualified_candidate": "3c42fcff98f1e9e21750758efb8ff3d2abce7a93",
+  "synthetic_merge": "c9b2e0b804c89c5181c428fb4e63814e1e13a775",
+  "whole_tree": "dab607e7b0d0bfaff8a00b9b75f9458a159a3632",
+  "actual_public_observations": {
+    "HISTORICAL_TABULAR_IMPLICIT_STATE19_CANDIDATE3_PUBLIC_V1": {
+      "actual_head": "3c42fcff98f1e9e21750758efb8ff3d2abce7a93",
+      "seconds": 302.98607020033523,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 58876,
+          "sha256": "b4db843deaa8d3d4f01c52ce2063665afdb04ec69606deab70200de91a0e7a89"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HISTORICAL_TABULAR_IMPLICIT_STATE19_CANDIDATE3_PUBLICATION_V1": {
+      "actual_head": "3c42fcff98f1e9e21750758efb8ff3d2abce7a93",
+      "seconds": 290.4318124996498,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HISTORICAL_TABULAR_IMPLICIT_STATE19_ACTUAL_MERGE1_PUBLIC_V1": {
+      "actual_head": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+      "seconds": 205.38335959985852,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 58876,
+          "sha256": "fdcc9d951520ec4f55882f547399501629a0ff06e2073129e667f9f2ad154300"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "HISTORICAL_TABULAR_IMPLICIT_STATE19_ACTUAL_MERGE1_PUBLICATION_V1": {
+      "actual_head": "ca03da410b291a4b278d545cf84b73873b9dbcd3",
+      "seconds": 193.89371949993074,
+      "streams": {
+        "stdout.txt": {
+          "bytes": 124,
+          "sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "successful_PR_workflows": 23,
+  "successful_PR_checks": 38,
+  "skipped_PR_checks": 17,
+  "canonical_push_workflows_success": 4,
+  "original_terminal_PR_logs": 38,
+  "original_terminal_canonical_logs": 5,
+  "actual_committed_pushed_negatives": 4,
+  "coadmission": {
+    "contexts": 1084,
+    "short35_contexts": 974,
+    "year367_contexts": 2,
+    "new_short_calendar_contexts": 12,
+    "new_frost_calendar_state_contexts": 28,
+    "new_frost_boundary_contexts": 24,
+    "new_frost_boundary_state_calendar_contexts": 44,
+    "reopened_parent_plate_contexts": 8,
+    "native_calendar_samples": 7122,
+    "exact_cold_windows": 3192,
+    "compiled_initialization_postimages": 375,
+    "current_unselected_dense_compiled_postimages": 4,
+    "current_bottom5_generated_compiled_postimages": 16,
+    "current_bottom5_object_comparisons": 432,
+    "previous_canonical": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+    "new_frost_implicit_plate_contexts": 32,
+    "new_frost_implicit_plate_current_postimages": 16,
+    "new_frost_implicit_plate_object_comparisons": 468,
+    "new_frost_implicit_hys2_contexts": 48,
+    "requalified_implicit5_contexts": 16,
+    "new_frost_implicit_hys2_current_postimages": 32,
+    "new_frost_implicit_hys2_object_comparisons": 916,
+    "new_frost_undrained_contexts": 64,
+    "new_frost_undrained_year12_contexts": 16,
+    "new_frost_undrained_unchanged_drained_postimages": 32,
+    "new_frost_undrained_whole_object_comparisons": 932,
+    "new_frost_analytical_contexts": 48,
+    "new_frost_analytical_year12_contexts": 16,
+    "new_frost_analytical_model1_postimages": 32,
+    "new_frost_analytical_whole_object_comparisons": 848,
+    "new_frost_analytical_boundary_contexts": 64,
+    "new_frost_analytical_boundary_year12_contexts": 16,
+    "new_frost_analytical_boundary_unaffected_postimages": 32,
+    "new_frost_analytical_boundary_whole_object_comparisons": 808,
+    "new_implicit_analytical_hydraulic_state_contexts": 56,
+    "new_implicit_analytical_hydraulic_state_primary_days": 1960,
+    "new_implicit_analytical_hydraulic_state_compiled_refusals": 320,
+    "new_implicit_analytical_hydraulic_state_external_transactions": 56,
+    "new_implicit_analytical_hydraulic_state_unaffected_objects": 648,
+    "new_implicit_analytical_hydraulic_state_original_parent_postimages": 16,
+    "new_closed_gardner_state_contexts": 68,
+    "new_closed_gardner_state_primary_days": 2380,
+    "new_closed_gardner_state_compiled_refusals": 1140,
+    "new_closed_gardner_state_external_transactions": 68,
+    "new_closed_implicit_state_contexts": 56,
+    "new_closed_implicit_state_primary_days": 1960,
+    "new_closed_implicit_state_compiled_refusals": 1608,
+    "new_closed_implicit_state_external_transactions": 56,
+    "new_closed_default_calendar_contexts": 20,
+    "new_closed_default_calendar_primary_days": 700,
+    "new_closed_default_calendar_compiled_refusals": 584,
+    "new_closed_default_calendar_external_transactions": 20,
+    "new_closed_initialization_contexts": 20,
+    "new_closed_initialization_primary_days": 700,
+    "new_closed_initialization_compiled_refusals": 584,
+    "new_closed_initialization_external_transactions": 20,
+    "new_closed_joint_history_contexts": 24,
+    "new_closed_joint_history_primary_days": 840,
+    "new_closed_joint_history_compiled_refusals": 744,
+    "new_closed_joint_history_external_transactions": 24,
+    "new_corrected_original_TSPACK_contexts": 8,
+    "new_corrected_original_TSPACK_primary_days": 8768,
+    "new_corrected_original_TSPACK_cold_windows": 32,
+    "new_implicit_tabular_contexts": 8,
+    "new_implicit_tabular_primary_days": 8768,
+    "new_implicit_tabular_exact_cold_windows": 32
+  },
+  "scope": "SWKMEAN2 SWBOTB6 SWDRA1 SWSOPHY1 SWKIMPL1 water/CDE, original monthly output, no Snow/Frost/hysteresis/vapor",
+  "unchanged_daily_water_limit_cm": "1e-10",
+  "unchanged_daily_and_cumulative_CDE_limit_mg_cm2": "1e-10",
+  "cumulative_water_below_1e10_claimed": false,
+  "native_own_positives": 4,
+  "compiled_native_refusals": 76,
+  "Windows_CDE_transactions": 2,
+  "canonical_admission": true,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_counts": "UNKNOWN",
+  "global_gap_counts": "UNKNOWN",
+  "fixed_RC3_changed": false,
+  "admission_archive": {
+    "file": "HISTORICAL_TABULAR_IMPLICIT_STATE19_ADMISSION_RAW_V1.zip",
+    "bytes": 5319741,
+    "sha256": "5e439f828d3e627bbf35a28b4d9f849e1eca12443be70a0496ad3deb3448da85"
+  },
+  "next_functional_batch": "Original implicit RIA12 derivative and existing thermal/Snow state composition; complete source reader/dispatch reachability inventory remains open"
+}

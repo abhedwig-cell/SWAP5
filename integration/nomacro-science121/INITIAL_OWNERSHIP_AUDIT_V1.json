@@ -1,0 +1,262 @@
+{
+  "schema": "SCIENCE121_ACTUAL_APPLICATION_THERMAL_TRANSACTION_OWNERSHIP_AUDIT_INITIAL_V1",
+  "actual_source": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+  "source_bindings": {
+    "src/kernel/mod_kernel_transactions.f90": {
+      "blob": "00d3f8d63b98671596a0298edbf7f6af7ad6f4f7",
+      "bytes": 67015,
+      "sha256": "ae14f20d6582699f3a0f575a09c62c95e84e7a7b8048cfb9b188faf47b41e308"
+    },
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": {
+      "blob": "65243f9fa1bbd87cb07ec42464e347eba0d4f169",
+      "bytes": 536390,
+      "sha256": "f2d79525f1f74d4f17eadc7f548d35d8aa4a00c0aaf653a75f1f89fb06b14cd1"
+    },
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": {
+      "blob": "074b170b3615c6f11e1b3b92985f99ecad7ea69d",
+      "bytes": 190406,
+      "sha256": "6ab684083636ef7003e417f1a74e25ebc1cd533deab8036dc8783c7c70271267"
+    },
+    "src/runtime/mod_fmr_b111_matrix_thermal_application.f90": {
+      "blob": "917dc854922bf6c5eaa24384d753d0e086d52f5f",
+      "bytes": 7767,
+      "sha256": "dd7804b3919180a46f0543a8e96ea615153c5a5663058fc5940bbb350a3b5619"
+    },
+    "src/adapter/mod_reference_water_energy_observer66.f90": {
+      "blob": "ddc538c3a657c645488eb574d32b10343fc4f9e9",
+      "bytes": 20226,
+      "sha256": "a05da107d8753b0a2c6e1871bb9e0a71f4b27efa0b21a94abff492c34231a56b"
+    },
+    "src/process/mod_joint_water_energy66.f90": {
+      "blob": "f7cc62fbca2311f6d42eebd090bc73f422c68588",
+      "bytes": 43147,
+      "sha256": "7694cc0807a896897b864e2a5d06b4e816599acf2ad2f65540544333c887545d"
+    },
+    "src/process/mod_joint_soil_tissue_state120.f90": {
+      "blob": "94e66e433775f39911615f7aecbb3de6bf7dfa49",
+      "bytes": 21376,
+      "sha256": "78872e5d05a97ed494cb59e9e143fdc7781dcede3ed72e831a1e63f08e71204f"
+    },
+    "app/hybrid_water/project_window.f90": {
+      "blob": "bbb9d174ae2ba2cbe113f5df01cc207480a54029",
+      "bytes": 11941,
+      "sha256": "864ffc27b290edb79bf17e2ce0021992707e950d57d901bf8d8510b44cac85b5"
+    },
+    "app/hybrid_water/original_output.py": {
+      "blob": "d29bab9a8962cd14ded239fcc85d38ed03b8a534",
+      "bytes": 22336,
+      "sha256": "2408e708f2b7cf73eacb16eda2db68546800129ada40a58b845a5ced7b48836d"
+    },
+    "src/runtime/mod_fmr_water_flux_trace_contract.f90": {
+      "blob": "808874309456031ff65d620d54db55f478456d0a",
+      "bytes": 3922,
+      "sha256": "9554ff2733f07ee40dd3c7d63ca1fd2504c3d6767b0465319fd74f512edb9912"
+    },
+    "src/runtime/mod_fmr_thermal_substep_receipt.f90": {
+      "blob": "1b877c6aecbd26f69a98637116bd6632967fc581",
+      "bytes": 4627,
+      "sha256": "283cf6eda8a9ea4fbfb97ecdc77652e45db1fa6b53f357ab6ec309b4de5e76e4"
+    },
+    "src/process/mod_solute_water_face_flux_reconstruction.f90": {
+      "blob": "1b0fe6c8dcb4a9311a034c2030cf7388b02e6273",
+      "bytes": 3530,
+      "sha256": "d0a1b97386d7383982a407f209ea91604c76ae4ae01841bf4865367d0c24b04a"
+    },
+    "src/kernel/mod_kernel_committed_persistence.f90": {
+      "blob": "ffd886c3401fc12739a456fe60a8741c12b9848b",
+      "bytes": 12873,
+      "sha256": "5b7de4dc602dbd9c83cf121e984d52b3cb99757efaf1a16a4a219881f8bfb147"
+    },
+    "src/runtime/mod_fmr_committed_restart.f90": {
+      "blob": "2fb449cbd26ecf56f7106f3daea015ace1231440",
+      "bytes": 17274,
+      "sha256": "842d87dc68fef7dda6fbe17371d6ed5e4d3ed1a5fa5d2e5e58d42c12ed088b2f"
+    },
+    "docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md": {
+      "blob": "9c18a82be4010b9d4c087f3c6840b60821a7d449",
+      "bytes": 7163,
+      "sha256": "51052e911fe14e2a6f41892b5669b18883df185e5e9130b8d0573522a89e19d2"
+    },
+    "integration/release-consolidation01/nonmacro-release06-authority.json": {
+      "blob": "55bcac7fae878d20f98477d41731e83cef8fc0c3",
+      "bytes": 33582,
+      "sha256": "50b9e1815b49d49abe3d4afc07dbf6d3b2d0d1ddd83240cff1911480e88c79a8"
+    },
+    "tools/solute/run_original_project.py": {
+      "blob": "ce5ddf572536ba714fda3ff1d739909fbcf08802",
+      "bytes": 2275,
+      "sha256": "2eac7682f71f33e84da1b691cdb8260cf096a38395734b5546d9a703563e9f77"
+    },
+    "tools/solute/run_water.py": {
+      "blob": "e6a06bf270ff3e41ad12f8545ecbf19f4e76bf72",
+      "bytes": 30004,
+      "sha256": "cb1755e677e6dc962e3e0750ebef68344a04ac9294f8b96c5f2916364bd325a1"
+    },
+    "app/hybrid_water/main.f90": {
+      "blob": "6dc628b20bed63beb9d99d4dec8446d2a8a5c482",
+      "bytes": 5100,
+      "sha256": "ba1026fe767b219aafe8bae46245fd31dd178a50f6962c745bbe864c6ef73a9d"
+    },
+    "app/hybrid_water/daily_host.py": {
+      "blob": "6e0dde971dfcd4facd68a669dbb0c5921ab0c29e",
+      "bytes": 130359,
+      "sha256": "1eef03d3e584b45d3b0add87089616cae9d83846c9b3f48fa879adb5e09d0ba9"
+    },
+    "app/hybrid_water/donor_sources.py": {
+      "blob": "d4568d8ff4fa8701d52ab1749d55dfe595c3944a",
+      "bytes": 26648,
+      "sha256": "12b0ffc2011e89e4d0492f750ddf963a0ccc64b73b0792b09400036287ff56a4"
+    },
+    "app/hybrid_water/donor_adapter.f90": {
+      "blob": "d7a02a2683cec6f53ece4cb73c392a166c0d33c5",
+      "bytes": 9066,
+      "sha256": "e420bee05ae1ff93e94226f4e1a7399fdc46fa24bbc9668cbbcb8aed55c419b2"
+    },
+    "app/hybrid_water/thermal_carriers.py": {
+      "blob": "c96178e3d9d4fa84a345f59ef39de50d07361bf9",
+      "bytes": 5773,
+      "sha256": "be3b10677406d17f300c0c4d4a39aed67982f91ec654dddb486c2c7d7e9c0e8c"
+    }
+  },
+  "previous_actual120_recovery": {
+    "data": "c55d4b4d2178f3a9c6beeaa7f5e3df127f4aa363",
+    "ref": "refs/heads/codex/nomacro-science120-final-recovery-data-v1",
+    "path": "integration/nomacro-science120/ACTUAL_FINAL_RECOVERY_V1.json",
+    "blob": "23ee40d2c4d773bba4bb33a29778d752eeda5152",
+    "bytes": 13843,
+    "sha256": "3d2fb69d5570a4bcc04e7a0f5129b7296d0427978101cf042c36fa2dee86038f",
+    "actual_code_M": "6444c0b8b384a1c456f4114c509284f28c6ed2a8",
+    "actual_metadata_M": "7b1e7a91eb5403dc27e51e2e2b5a45f5421e9870",
+    "storage_audit": {
+      "path": "integration/nomacro-science120/STORAGE/FINISHED_LOCAL_COPIES_AUDIT_V1.zip",
+      "blob": "2a8fcb8c851077d6b9f3756e3025af9e310f0b16",
+      "bytes": 41804,
+      "sha256": "9a26d51a72e57765018e52cf8199140944f0030c3d28c5a0a02c10b8dd57151a",
+      "location": "Same retained commit as this record",
+      "role": "STORAGE_ONLY_NO_SCIENTIFIC_PROMOTION"
+    },
+    "root_task_active": true,
+    "root_goal_complete": false
+  },
+  "findings": [
+    {
+      "source": "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "lines": [
+        253,
+        269
+      ],
+      "finding": "Actual accepted hydraulic carrier includes head, water, pond, groundwater, optional snow/temperature/macropore/salt/interception/hysteresis/reactive-solute and micro-drought continuation. Copying thermal arrays is not complete application rollback.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "lines": [
+        2560,
+        2584
+      ],
+      "finding": "Actual backend commit also mutates endpoint-origin provenance. Committing only a private water clone before thermal validation can still publish backend bookkeeping; a clone alone is insufficient.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_b111_matrix_thermal_application.f90",
+      "lines": [
+        120,
+        156
+      ],
+      "finding": "Existing coupled thermal/chemical application stages on a private committed-water copy, checks actual accepted trace and publishes water/chemistry only after all checks. This pattern is relevant but cannot silently prove full backend-heap rollback or SCIENCE120 integration.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_production_application_bootstrap.f90",
+      "lines": [
+        2383,
+        2512
+      ],
+      "finding": "The normal public standalone application call is a committing operation. A thermal check appended after it would be too late.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/process/mod_joint_water_energy66.f90",
+      "finding": "Existing joint66 composes actual Reference water with its own surface_gas63 heat owner. Adding SCIENCE120 to that unchanged composition would risk two thermal owners; no such integration is admitted.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_serialized_reference_backend.f90",
+      "lines": [
+        2225,
+        2271
+      ],
+      "finding": "Backend initialization binds an internal executor pointer to its contained model. An intrinsic copy of the complete backend/application is not an admitted independent worker clone; pointer ownership must not be assumed.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_water_flux_trace_contract.f90",
+      "lines": [
+        9,
+        56
+      ],
+      "finding": "Accepted application trace has real water endpoints, top/bottom flow, node sources, roots and reservoir observations, but no raw matrix vertical-face vector. The macro vertical-face array is a different physical domain and cannot be substituted.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/process/mod_solute_water_face_flux_reconstruction.f90",
+      "lines": [
+        15,
+        77
+      ],
+      "finding": "An existing continuity reconstruction provides conservative interval-mean matrix faces and checks independent bottom closure. Its own contract explicitly says this is not a Richards constitutive-flux evaluation. Any use for thermal coupling must retain that provenance and independently preserve mass/energy residuals; do not relabel it raw solver flux.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "src/runtime/mod_fmr_thermal_substep_receipt.f90",
+      "lines": [
+        11,
+        18
+      ],
+      "finding": "Original thermal receipt retains conductive face energy and averaged heat capacity; it explicitly leaves gas transport, advective completeness and full-energy completeness false. It does not fill the missing liquid face-flow provenance.",
+      "codepath_scope": "ALTERNATE_FMR_APPLICATION_NOT_THE_RELEASE06_DONOR_WORKER"
+    },
+    {
+      "source": "docs/science/RELEASE06_PRACTICAL_USER_ROUTE.md",
+      "codepath_scope": "PRIMARY_NONMACRO_RELEASE06",
+      "finding": "Public original-project route delegates to the original donor-worker application. FMR project_window and its endpoint bookkeeping are a different route and do not alone resolve this release qualification."
+    },
+    {
+      "source": "app/hybrid_water/donor_adapter.f90",
+      "lines": [
+        14,
+        20
+      ],
+      "codepath_scope": "PRIMARY_NONMACRO_RELEASE06",
+      "finding": "Outer accepted state carries column/ticket/stock/component stocks/pressure; it does not itself contain all original thermal/private SAVE state. Full original native files remain separate mandatory application continuation."
+    },
+    {
+      "source": "app/hybrid_water/thermal_carriers.py",
+      "codepath_scope": "PRIMARY_NONMACRO_RELEASE06",
+      "finding": "Primary original donor already emits actual per-substep raw upward-positive matrix faces and original initial/final temperatures. Reader verifies face cancellation and local water balance. These raw observations are not the missing-face FMR trace. They do not infer gas displacement or external liquid temperature."
+    },
+    {
+      "source": "app/hybrid_water/daily_host.py",
+      "codepath_scope": "PRIMARY_NONMACRO_RELEASE06",
+      "finding": "DailyHost.step and its accepted original native checkpoint are the real external publication boundary. Audit original generated heat/candidate/rollback hooks before adding any new coupled state or claiming internal donor rollback."
+    }
+  ],
+  "pending_obligations": [
+    "Prioritize actual RELEASE06 donor-worker ownership and raw carrier hooks. Keep alternate FMR findings scoped; do not substitute that backend for the original public application.",
+    "Map actual accepted hydraulic substep stocks and flux receipts to SCIENCE119/120 with exact time, geometry, origin and material binding.",
+    "Determine a genuine application staging/commit boundary, including endpoint provenance and original native checkpoint fields.",
+    "Establish exactly one physical heat owner; refuse unsupported temperature feedback/phase/crop/pond/constituent routes before state publication.",
+    "Locate already retained full application compiler products and source/ABI identities before deciding which actual new units must be built.",
+    "Demonstrate actual late refusal, same-worker direct retry, exact fresh-process native continuation and an omitted-restore control using actual application state.",
+    "Keep actual backend object stationary; a fresh worker must be initialized and bound through its real constructor, never an assumed deep copy.",
+    "Choose a genuine accepted liquid-face observation or an explicitly qualified conservative reconstruction; never infer or relabel constitutive solver flux."
+  ],
+  "code_or_physics_changed": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "joint_original_application_native_publication_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true,
+  "primary_application_route": "run_original_project.py -> run_water.py -> daily_host.py -> main.f90/probe_kernel_donor -> original generated donor worker"
+}

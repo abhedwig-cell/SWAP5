@@ -1,0 +1,59 @@
+{
+  "parent": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "original_path": "tests/nomacro_science83/build_persistent83.py",
+  "replacements": [
+    [
+      "c573eeb38c8effa5f06585199de8146b2f1e1dc2",
+      "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70"
+    ],
+    [
+      "6ebce729bdc102377575af79a4be2db473cf263b",
+      "6150fd0ef42df41bb9265961fa103a5230ec3dc2"
+    ],
+    [
+      "tests/nomacro_science83/phase_exhaustion_persistent83.f90",
+      "tests/nomacro_science84/phase_mixed_persistent84.f90"
+    ],
+    [
+      "tests/nomacro_science83/",
+      "tests/nomacro_science84/"
+    ],
+    [
+      "integration/nomacro-science83/",
+      "integration/nomacro-science84/"
+    ],
+    [
+      ".github/workflows/nomacro-science83.yml",
+      ".github/workflows/nomacro-science84.yml"
+    ],
+    [
+      "EXACT83",
+      "EXACT84"
+    ],
+    [
+      "PERSISTENT83",
+      "PERSISTENT84"
+    ],
+    [
+      "fixture83.o",
+      "fixture84.o"
+    ],
+    [
+      "phase_exhaustion83.exe",
+      "phase_mixed84.exe"
+    ],
+    [
+      "ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE",
+      "ACTUAL_MIXED_PHASE_RETENTION_EXPORT"
+    ],
+    [
+      "ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS",
+      "ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT"
+    ],
+    [
+      "LOCAL83_PERSISTENT_WARM_EXHAUSTION_TO_BARE",
+      "LOCAL84_PERSISTENT_MIXED_RETENTION_AND_COOLING"
+    ]
+  ],
+  "new_sha256": "bdc4ae0ae8239d22b4315c5ba22f664ea9a6547de4c35c13e4c87d628dd94bab"
+}

@@ -1,0 +1,74 @@
+name: Nonmacro Energy49 actual internal liquid soil full energy native cold refusal
+on:
+  push:
+    branches: [codex/nomacro-energy49-liquid-receiver]
+    paths: [tests/nomacro_energy49/SELECT_NATIVE49.json]
+permissions:
+  contents: read
+concurrency:
+  group: energy49-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy49/
+            /.github/workflows/nomacro-energy49.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact original products provider and actual source actors
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 53e0f6b2f871a3cdbf2961ebefab2ea743e64009 b0723e759cd7ce0b08be4061aa015a1caace2ab3 2213abea6633fb591f7e2745def1695195586879 7bb388648b9f44b33da4c938d23cc712e7bf02b8 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Affected component owned state actual-water full energy and original native cold proof
+        shell: bash
+        run: python -B tests/nomacro_energy49/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy49"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY49-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy49/SOURCE.json
+            ${{ runner.temp }}/energy49/RESULT.json
+            ${{ runner.temp }}/energy49/retained/PRODUCT_CUSTODY.json
+            ${{ runner.temp }}/energy49/physics
+            ${{ runner.temp }}/energy49/component
+            ${{ runner.temp }}/energy49/COMPONENT_INDEPENDENT.json
+            ${{ runner.temp }}/energy49/cache-fixture
+            ${{ runner.temp }}/energy49/cache-proof
+            ${{ runner.temp }}/energy49/owned
+            ${{ runner.temp }}/energy49/OWNED_INDEPENDENT.json
+            ${{ runner.temp }}/energy49/final-cold
+            ${{ runner.temp }}/energy49/recovered-provider/REUSED.json
+            ${{ runner.temp }}/energy49/original-emitted
+            ${{ runner.temp }}/energy49/scenario
+            ${{ runner.temp }}/energy49/application-build
+            ${{ runner.temp }}/energy49/full
+            ${{ runner.temp }}/energy49/cold
+            ${{ runner.temp }}/energy49/FULL_INDEPENDENT.json
+            ${{ runner.temp }}/energy49/FULL_COLD_REFUSAL.json
+          compression-level: 9
+          if-no-files-found: error

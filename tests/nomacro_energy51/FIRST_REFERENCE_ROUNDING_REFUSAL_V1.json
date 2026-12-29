@@ -1,0 +1,15 @@
+{
+  "role": "INDEPENDENT_READER_DECIMAL_RENDERING_MIDPOINT_REFUSAL_NOT_MODEL_FAILURE",
+  "actual_first_reader_source": "18910541c9888659503a7b84eeb5f4f5da1a72a7",
+  "actual_build_and_execution_source": "18910541c9888659503a7b84eeb5f4f5da1a72a7",
+  "all_new_driver_cases_executed": 18,
+  "first_assertion": "Byte equality of assembled top heat against contact reconstructed from the printed real128 diagnostic",
+  "actual_binary64_top_heat_hex": "-0x1.eb851eb851eb8p-7",
+  "incorrect_rendered_contact_reconstruction_hex": "-0x1.eb851eb851eb9p-7",
+  "cause": "Exact binary64 K_step times 15 is a binary64 midpoint. The 35-digit real128 rendering slightly perturbs that midpoint; rounding the rendering differs from ties-to-even rounding of the exact input product.",
+  "correction": "Reconstruct contact from exact binary64 inputs at 100 digits before rounding the soil top heat; separately verify the actual printed real128 diagnostic against that exact value. No tolerance, equation or output changes.",
+  "model_reexecution_required": false,
+  "original_B1_defect": false,
+  "qualified_from_failed_reader": false,
+  "excluded_pair_actual_selections": 0
+}

@@ -1,0 +1,16 @@
+{
+  "role": "MANUFACTURED_DECLARED_SENSIBLE_MATERIAL_VERIFICATION_NOT_ORIGINAL_FIELD_OR_CALIBRATION",
+  "model": "finite-dry-tissue-and-intercepted-water-sensible-canopy117-v1",
+  "material": "Declared verification material; no species or original tissue property inferred",
+  "default_heat_capacity_J_g_K": 2.0,
+  "reference_temperature_C": 0.0,
+  "case_count": 36,
+  "accepted_physical_cases": ["isolated-heating", "isolated-cooling", "adiabatic-hold", "partial-material-export", "complete-material-export", "incoming-material-mixing", "throughflow-material", "water-tissue-mixing", "root-rain-vapor-atmosphere", "literal-zero-material-limit"],
+  "refusals": "Existing unanchored zero-material limit, output temperature domain, missing/foreign caloric identity, unavailable/invalid calorics, ownership, water/material mass, chemical/unowned heat, missing arrays, input domain, rounded-energy failure and unrepresentable physical output",
+  "numerical_range_controls": {"case35_material_mass_g_cm2": 1e16, "case36_material_mass_g_cm2": 1e308, "case36_heat_capacity_J_g_K": 1e308, "role": "Deliberately extreme numerical refusal inputs; not a physical field scenario"},
+  "inherited_water_caloric_law": "Original19 binary64 constants liquid4.18 and vapor2501+1.819*T, unchanged",
+  "thermal_prefixes": 16,
+  "production_or_field_defaults_added": false,
+  "whole_crop_or_frost_or_historical_equivalence_claimed": false,
+  "excluded_pair_actual_selections": 0
+}

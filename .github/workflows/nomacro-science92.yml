@@ -1,0 +1,64 @@
+name: NOMACRO SCIENCE92 bounded complete energy and temporal refinement
+on:
+  push:
+    branches: [codex/nomacro-science92-temporal-joint]
+    paths: [tests/nomacro_science92/SELECT_NATIVE92.json]
+permissions:
+  contents: read
+concurrency:
+  group: science92-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  complete-energy-temporal:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science92.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science74/
+            /tests/nomacro_science75/
+            /tests/nomacro_science86/
+            /tests/nomacro_science87/
+            /tests/nomacro_science89/
+            /tests/nomacro_science90/
+            /tests/nomacro_science92/
+            /integration/nomacro-science92/STATUS.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exact admitted source baseline and qualified local model bodies
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin c013693f5d055cbe460d38e2ef746f29d327c0a4 fe089201a7e9efe736b15a888583c464a76abe34 13e816379601ad788b029e6312f8114ab7d48303
+      - name: Fresh current-host45-unit builds and ten selected new trajectories
+        run: python -B -m tests.nomacro_science92.native_build92 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science92/model"
+      - name: Independent every-cell phase stock root leaf and full fixed-origin energy
+        run: python -B -m tests.nomacro_science92.native_read92 --directory "${{ runner.temp }}/science92/model" --output "${{ runner.temp }}/science92/PRODUCER_INDEPENDENT_READ92.json"
+      - name: Nine coherent primitive native-history and internal-port corruptions without models
+        run: python -B -m tests.nomacro_science92.native_control92 --directory "${{ runner.temp }}/science92/model" --output "${{ runner.temp }}/science92/PRODUCER_READER_CONTROLS92.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE92-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science92
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

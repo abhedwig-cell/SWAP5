@@ -1,0 +1,53 @@
+{
+  "PR": 2124,
+  "candidate": "1a94ddcd717dc0897b22ee0ebe3581fecfa55955",
+  "base": "cd5544b51e4b03c7ac0023f90d066f8d79c259e2",
+  "canonical_merge": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "all_selected_premerge_success": [
+    49579277138,
+    49579277262,
+    49579597574
+  ],
+  "scope": "Public original typed existing regional-flux bottom2;7 remains refused",
+  "postmerge": "All selected terminal SUCCESS; original raw custody complete, SHA256 and outer/nested CRC checked",
+  "external_reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "no_release_or_tag": true,
+  "postmerge_selected_workflows": {
+    "push_canonical": 49580516586,
+    "aggregate_canonical": 49580581905,
+    "aggregate_FROSS": 49580581751,
+    "aggregate_composed_source_RC1": 49580587258
+  },
+  "actual_additional_FSI35_push_observed_success": 49580516618,
+  "FSI35_input_selection": "Unchanged and inherited; actual push also completed successfully before cancellation selection, raw role retained",
+  "preserved_release_tag": {
+    "name": "swap5-water-profiles-2026.12.11",
+    "observed_target": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+    "not_modified_by_this_work": true
+  },
+  "latest_canonical_ref_verified": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+  "postmerge_raw_custody": {
+    "CI_M6_PUSH": {
+      "runs": 4,
+      "logs": "CI_M6_PUSH_LOGS.zip",
+      "sha256": "8a04053ad8a477c5d8daebdab6c3924fa0f15914d513c37ed90e1013d6a7d0f5",
+      "outer_and_nested_CRC_readbacks": "PASS"
+    },
+    "CI_M6_AGGREGATE": {
+      "runs": 144,
+      "logs": "CI_M6_AGGREGATE_LOGS.zip",
+      "sha256": "be337f0a8757e337b7784abc003e93f0190e8ff1b3b72bdd9383ab48a14a467f",
+      "outer_and_nested_CRC_readbacks": "PASS"
+    }
+  },
+  "other_CI_failure_retained": {
+    "run": 49580581703,
+    "record": "CI_M6_UNSELECTED_WINDOW09_FAILURE.json",
+    "selected_for_07": false,
+    "current_historical_macro09_successor_qualification": "OPEN; no fresh PASS"
+  }
+}

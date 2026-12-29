@@ -1,0 +1,11 @@
+{
+ "model":"E08-REF-v1",
+ "role":"Independent high-precision reference for explicitly extended soil control-volume energy",
+ "legacy_B1_changed":false,
+ "legacy_classification":"SWAP4 chapter9 intentionally specifies conduction-based temperature. Explicit phase enthalpy is a separately qualified model extension under ADR0005, not a demonstrated B1 implementation bug.",
+ "primary_reference":"https://tmp.swap.alterra.nl/manual/09_soil_temperature.html",
+ "equations":"integration/nomacro-energy08/CONTRACT.md",
+ "algorithm":"Residual operator evaluated at zero and three independent graph-coloured basis vectors; 100-digit Decimal elimination, no production solver or matrix reused",
+ "production_counterpart":"src/process/mod_soil_energy08.f90",
+ "scope":"Fixed soil matrix, static solids, liquid water and dry gas; explicit gross phase/energy transfer and thermal boundary reservoirs. Active phase change/vapor/snow/macropores/mechanics rejected."
+}

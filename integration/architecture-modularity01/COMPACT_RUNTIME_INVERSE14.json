@@ -1,0 +1,125 @@
+{
+  "base": "2dfc7795026ed71a220659a8d79c18513eedaf1d",
+  "implementation": "5b1c7ee41c94a601e97e7241475bf73557e6050c",
+  "files": {
+    "app/hybrid_water/daily_host.py": {
+      "old_sha256": "be2068978b53e64f4a89decbbb5895836b4ab755f5c72afd5b6f9d0b1ba4e967",
+      "new_sha256": "05fc322cbf8669971b8fb04732e1f7546a5183590656ad7f9e354489c1dd1d03",
+      "inverse_splices": [
+        {
+          "new_start": 147,
+          "new_end": 148,
+          "new": "        if private_state_policy not in (POLICY,'compact-module-state-v1') or project.macro or not runtime_checkpoint:\n",
+          "old": "        if private_state_policy!=POLICY or project.macro or not runtime_checkpoint:\n"
+        },
+        {
+          "new_start": 150,
+          "new_end": 153,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            from compact_module_state14 import require_project as require_compact_project\n            require_compact_project(project)\n",
+          "old": ""
+        },
+        {
+          "new_start": 1063,
+          "new_end": 1066,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            from compact_module_state14 import apply_build as compact_build\n            private_process=compact_build(output,private_process)\n",
+          "old": ""
+        },
+        {
+          "new_start": 1192,
+          "new_end": 1194,
+          "new": "        if private_state_policy=='compact-module-state-v1':\n            build_identity['private_process_state10']['compact_generator_sha256']=sha(APP/'compact_module_state14.py')\n",
+          "old": ""
+        }
+      ]
+    },
+    "app/hybrid_water/private_process_state10.py": {
+      "old_sha256": "cd0a7c85e762c0a709a8419a75f99613eabf5da9a0a0482f76895abbf4f026ea",
+      "new_sha256": "002741f58a770a6a36b20b341cff3bc897c62149396968dcaf40b61117454a0b",
+      "inverse_splices": [
+        {
+          "new_start": 528,
+          "new_end": 532,
+          "new": "    if metadata.get('policy') not in (POLICY,'compact-module-state-v1'):raise ValueError('Unknown private process policy')\n    if metadata.get('policy')=='compact-module-state-v1':\n        expected_compact=hashlib.sha256(Path(__file__).with_name('compact_module_state14.py').read_bytes()).hexdigest()\n        if metadata.get('compact_generator_sha256')!=expected_compact:raise ValueError('Compact owner generator changed; rebuild')\n",
+          "old": "    if metadata.get('policy')!=POLICY:raise ValueError('Unknown private process policy')\n"
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "bc82d6982a364bac996b860036924647989d43e17b3a9d8b176dc40e3981cea8",
+      "new_sha256": "f31c65117a73819b2f08863732fcc8710832d0c32d1dda72dbf490f6280df258",
+      "inverse_splices": [
+        {
+          "new_start": 218,
+          "new_end": 219,
+          "new": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1','compact-module-state-v1'),\n",
+          "old": "    parser.add_argument('--private-state-policy',choices=('original-private-crop-root-heat-v1',),\n"
+        }
+      ]
+    },
+    ".github/workflows/architecture-crop-heat-seasons11.yml": {
+      "old_sha256": "2890bf4c7a3f8806835477c2b6fa6bcda7ed25b021fe5378c33b30aee7957a7a",
+      "new_sha256": "233c412851b185ec20e53b93054e89a6531ff726b667b1c55f6c88bd2949ec43",
+      "inverse_splices": [
+        {
+          "new_start": 57,
+          "new_end": 61,
+          "new": "      - name: Select unchanged legacy periods by actual source emission\n        id: selection\n        run: |\n          python -B integration/architecture-modularity01/select_compact_regression14.py --provider \"$RUNNER_TEMP/provider\" --opt ${{ matrix.opt }} --output \"$RUNNER_TEMP/annual-selection14\"\n",
+          "old": ""
+        },
+        {
+          "new_start": 62,
+          "new_end": 63,
+          "new": "        if: steps.selection.outputs.full_legacy_seasons != 'false'\n",
+          "old": ""
+        },
+        {
+          "new_start": 72,
+          "new_end": 73,
+          "new": "            ${{ runner.temp }}/annual-selection14\n",
+          "old": ""
+        }
+      ]
+    },
+    ".github/workflows/mc-sol01-column-input.yml": {
+      "old_sha256": "e15c05d83ff07c90baf94ae2186e330efadeba6749f552586197cd6934626e03",
+      "new_sha256": "bdb1630b83be018cb324b703b382a318eb1f91211f32fb0bedf99fe52123a4e3",
+      "inverse_splices": [
+        {
+          "new_start": 60,
+          "new_end": 62,
+          "new": "            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n",
+          "old": ""
+        },
+        {
+          "new_start": 113,
+          "new_end": 116,
+          "new": "          if [[ -f integration/architecture-modularity01/mc_successor14.py ]]; then\n            python -B integration/architecture-modularity01/mc_successor14.py --report \"$RUNNER_TEMP/solute-column/qualification/rc1-controls.json\" --rc1-report \"$RUNNER_TEMP/solute-column/qualification/rc1-admission.json\"\n          elif [[ -f tests/release_consolidation01/verify.py ]]; then\n",
+          "old": "          if [[ -f tests/release_consolidation01/verify.py ]]; then\n"
+        }
+      ]
+    },
+    ".github/workflows/mc-sol01-swp-reader.yml": {
+      "old_sha256": "454a7f85198c6542d65e6accafeb938912dee618e8b841f9f135fe7a7240b9db",
+      "new_sha256": "2766701c7abcdd099883c32f9b07d792d16f11c6dd7f40f5012b5a7ccc3b4bc2",
+      "inverse_splices": [
+        {
+          "new_start": 44,
+          "new_end": 46,
+          "new": "            /integration/architecture-modularity01/*.py\n            /integration/architecture-modularity01/*.json\n",
+          "old": ""
+        },
+        {
+          "new_start": 116,
+          "new_end": 119,
+          "new": "          if [[ -f integration/architecture-modularity01/mc_successor14.py ]]; then\n            python -B integration/architecture-modularity01/mc_successor14.py --report \"$RUNNER_TEMP/swp-reader/column/rc1-controls.json\" --rc1-report \"$RUNNER_TEMP/swp-reader/column/rc1-admission.json\"\n          elif [[ -f tests/release_consolidation01/verify.py ]]; then\n",
+          "old": "          if [[ -f tests/release_consolidation01/verify.py ]]; then\n"
+        }
+      ]
+    }
+  },
+  "new_files": {
+    "app/hybrid_water/compact_module_state14.py": "d7427f03fe5b237d8bc2485304995baf591f3cc4e151949b527f582616f22777",
+    "integration/architecture-modularity01/compact_rss14.c": "3ddc72741e75340e3dd5e9003829f8b43dd1f704ae4264957941b1f4c834dc61",
+    "integration/architecture-modularity01/mc_successor14.py": "501e3b92bd4c88ffc4cc0eb62ec1c9a794970e1b1911fac3d32f5092589910f9"
+  }
+}

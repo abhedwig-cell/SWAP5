@@ -1,0 +1,110 @@
+{
+  "baseline": "1a5e331ad95a9fd2d9bd5925719dc0805852c2e0",
+  "production_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
+  "mechanical_inverse_restores_complete_previous_bodies": true,
+  "files": {
+    "src/legacy/b1_10_port/headcalc.f90": {
+      "old_sha256": "f3030d5079156e3d0fe711079dd8856e629f411f5c060e28fcbeb6825a645b21",
+      "new_sha256": "8ad493ac9883cb5549811d54862329f59b946e99e3d726bcbbb5b76f7ce82764",
+      "inverse_splices": [
+        {
+          "old_start": 82,
+          "old_end": 82,
+          "new_start": 82,
+          "new_end": 89,
+          "old": "",
+          "new": "   ! The compatibility callbacks temporarily publish their candidate into the\n   ! original modules. A selected physical receipt may reject after that call.\n   ! Keep the existing binding's entry image separate from that candidate.\n   type(reference_richards_state_binding_t) :: legacy_receipt_origin\n   type(a23bu_solver_history_t) :: legacy_receipt_history\n   real(8) :: legacy_receipt_surface_rates(3)\n   logical :: legacy_receipt_origin_ready\n"
+        },
+        {
+          "old_start": 146,
+          "old_end": 146,
+          "new_start": 153,
+          "new_end": 154,
+          "old": "",
+          "new": "   legacy_receipt_origin_ready = .false.\n"
+        },
+        {
+          "old_start": 320,
+          "old_end": 320,
+          "new_start": 328,
+          "new_end": 334,
+          "old": "",
+          "new": "   if (legacy_state_binding .and. receipt_active) then\n      legacy_receipt_origin = state\n      legacy_receipt_history = hist\n      legacy_receipt_surface_rates = [epd,reva,runon]\n      legacy_receipt_origin_ready = .true.\n   end if\n"
+        },
+        {
+          "old_start": 670,
+          "old_end": 671,
+          "new_start": 684,
+          "new_end": 688,
+          "old": "            factmax1 = min(1.0d0, 1.0d0 / factmax)\n",
+          "new": "            ! A zero Newton correction needs no damping. It can still fail a\n            ! separate physical receipt; do not divide by zero at the floor.\n            factmax1 = 1.0d0\n            if (factmax > 0.0d0) factmax1 = min(1.0d0, 1.0d0 / factmax)\n"
+        },
+        {
+          "old_start": 966,
+          "old_end": 966,
+          "new_start": 983,
+          "new_end": 990,
+          "old": "",
+          "new": "   if (legacy_receipt_origin_ready) then\n      ! The historical minimum-step escape may continue an unverified legacy\n      ! solve. It cannot satisfy a selected physical receipt, even at the floor.\n      call refuse_physical_trial_receipt()\n      ctx%diagnostics%internal_retries = ctx%diagnostics%internal_retries + 1\n      return\n   end if\n"
+        },
+        {
+          "old_start": 1041,
+          "old_end": 1041,
+          "new_start": 1065,
+          "new_end": 1066,
+          "old": "",
+          "new": "   call restore_rejected_legacy_receipt_origin()\n"
+        },
+        {
+          "old_start": 1045,
+          "old_end": 1045,
+          "new_start": 1070,
+          "new_end": 1087,
+          "old": "",
+          "new": "\nsubroutine restore_rejected_legacy_receipt_origin()\n   ! Default historical execution is unchanged. For the selected receipt path,\n   ! restore all fields of the existing legacy binding, its surface-rate outputs\n   ! and accepted solver history before returning the numerical retry signal.\n   ! Worker scratch/diagnostics remain trial-local. This does not claim rollback\n   ! of additional root/macro processes outside the qualified fixed-K profile.\n   if (.not. legacy_receipt_origin_ready) return\n   state = legacy_receipt_origin\n   call publish_legacy_state(state)\n   epd = legacy_receipt_surface_rates(1)\n   reva = legacy_receipt_surface_rates(2)\n   runon = legacy_receipt_surface_rates(3)\n   hist = legacy_receipt_history\n   state%fldecdt = .true.\n   fldecdt = .true.\nend subroutine restore_rejected_legacy_receipt_origin\n"
+        }
+      ]
+    },
+    "src/adapter/mod_b110_production_soil_water_task2.f90": {
+      "old_sha256": "639387889a7dea898f479bbc97c48a0cf5ab14d5566423c406d4a81b521260a2",
+      "new_sha256": "bad8c4c83dfa06651c3b56183c5393b7982f613044e5af361ce9d574cfb73046",
+      "inverse_splices": [
+        {
+          "old_start": 4,
+          "old_end": 5,
+          "new_start": 4,
+          "new_end": 5,
+          "old": "       a23bu_discard_unaccepted_trajectory_step\n",
+          "new": "       a23bu_discard_unaccepted_trajectory_step, a23bu_reset_attempt_control\n"
+        },
+        {
+          "old_start": 97,
+          "old_end": 97,
+          "new_start": 97,
+          "new_end": 101,
+          "old": "",
+          "new": "    ! A refusal is an output of the previous attempt, not an input veto for\n    ! this independent retry. Keep the separately owned minimum-step policy.\n    call a23bu_reset_attempt_control(worker)\n    fldecdt = .false.\n"
+        }
+      ]
+    }
+  },
+  "macro_route": "HeadCalc state_binding supplied, legacy_state_binding false, legacy_receipt_origin_ready remains false. New recovery has no path to modify explicit macro state. Task2 absent from all original macro actor compilation inventories.",
+  "fresh_full481_run": false,
+  "full481_authority": "GENERIC_PUBLIC_MACRO04_RAW.json + GENERIC_RC1_ANDELST_O0/O2_COMPARISON.json; previous actual full481 and explicit cold reuse roles retained",
+  "actual_new_macro": {
+    "O0": {
+      "direct_and_own_cold": "PASS",
+      "native_byte_exact_to_prior04": true,
+      "verified_reused": 280,
+      "actual_new_compiles": 1,
+      "final_floor_source_native_byte_exact_to_prior04": true
+    },
+    "O2": {
+      "direct_and_own_cold": "PASS",
+      "native_byte_exact_to_prior04": true,
+      "verified_reused": 280,
+      "actual_new_compiles": 1,
+      "final_floor_source_native_byte_exact_to_prior04": true
+    }
+  }
+}

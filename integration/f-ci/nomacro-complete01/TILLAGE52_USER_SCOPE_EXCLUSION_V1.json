@@ -1,0 +1,25 @@
+{
+  "status": "EXCLUDED_BY_EXPLICIT_USER_SCOPE_IMPLEMENTED_LOCAL_INPUT_ONLY_CHECKS_PASS",
+  "user_instruction": "Niet verder werken aan SWTILL=1 met SWBOTB=9; sluit uit als optie.",
+  "combination": {
+    "SWTILL": 1,
+    "SWBOTB": 9
+  },
+  "classification": "EXCLUDED_BY_USER_SCOPE_NOT_A_REMAINING_MIGRATION_GAP",
+  "actual_parent": "f1274848b797eeccede0df9cac6a3a404be8d080",
+  "ordinary_paired9_without_active_tillage_affected": false,
+  "model_periods_for_excluded_combination_selected": 0,
+  "existing_original_negative_evidence_preserved": true,
+  "physics_or_native_format_changed": false,
+  "canonical_admission": false,
+  "next_action": "No further model work on the excluded combination. Canonical admission remains separate; continue remaining nonmacro scope.",
+  "local_verification": {
+    "record": "TILLAGE52_USER_SCOPE_EXCLUSION_PREFLIGHT_V1.json",
+    "sha256": "642447995c30143f3211f0f47c8404683ec4726b47ab00f72b4690fffe8b82ca",
+    "inline_and_named_refusals": 2,
+    "ordinary_paired9_selections_preserved": 6,
+    "positive_tillage_renderers_byte_exact": 2,
+    "compiler_executions": 0,
+    "model_executions": 0
+  }
+}

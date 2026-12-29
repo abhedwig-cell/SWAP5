@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_ORIGINAL_ARTIFACT_READBACK_PASS",
+  "reports": [
+    {
+      "artifact": "artifact-16299209533.zip",
+      "artifact_sha256": "4153860eeef1017b43957e8a073066bc7f4fd4359ac89f41c2af08b5db9b8963",
+      "scope": "JOINED_ORIGINAL_PREFIX_AND_ONLY_MISSING_SUFFIX",
+      "complete": true,
+      "days": 481,
+      "actual_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+      "original_artifact": 16298740813,
+      "original_artifact_sha256": "8e97c7aae380d4208aa64ef3c5b1065fc3b6c1bc3626c661974dce3b8669c8b4",
+      "original_status": "FAILED_ORIGINAL_EVIDENCE_PRESERVED",
+      "original_failed_roles_retained": true,
+      "old_accepted_days_reexecuted": 0,
+      "new_primary_days": 115,
+      "water_daily_max_cm": 6.06514838352723e-13,
+      "water_prefix_max_cm": 3.6067149267182685e-11,
+      "component_daily_max_cm": 6.488334175491772e-13,
+      "all481_native_budgets_20_seconds": true,
+      "four_native_cold_and_full_output_histories_exact": true,
+      "eight_actual_refusals": true,
+      "model_calls": 0,
+      "compiler_calls": 0
+    },
+    {
+      "artifact": "artifact-16300244952.zip",
+      "artifact_sha256": "8d5f71a97c2a7f7b16f4c662454c645d7cb3591e02e2f63919ceac5a894bfba9",
+      "scope": "JOINED_ORIGINAL_PREFIX_AND_ONLY_MISSING_SUFFIX",
+      "complete": true,
+      "days": 481,
+      "actual_source": "2d5f7e44d6f064ba581c0ea04f9a3a627ca4772a",
+      "original_artifact": 16299630937,
+      "original_artifact_sha256": "518fea9698dc8390228d146b322ffd3264c09b6787550d1efd1a8fa825e232a1",
+      "original_status": "FAILED_ORIGINAL_EVIDENCE_PRESERVED",
+      "original_failed_roles_retained": true,
+      "old_accepted_days_reexecuted": 0,
+      "new_primary_days": 105,
+      "water_daily_max_cm": 6.069589275625731e-13,
+      "water_prefix_max_cm": 3.603872755775228e-11,
+      "component_daily_max_cm": 6.493312831867826e-13,
+      "all481_native_budgets_20_seconds": true,
+      "four_native_cold_and_full_output_histories_exact": true,
+      "eight_actual_refusals": true,
+      "model_calls": 0,
+      "compiler_calls": 0
+    }
+  ],
+  "artifact_count": 2,
+  "model_calls": 0,
+  "compiler_calls": 0
+}

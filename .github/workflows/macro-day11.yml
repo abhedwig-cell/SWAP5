@@ -1,0 +1,56 @@
+name: Bounded macro daily forcing11
+on:
+  pull_request:
+    paths: ['app/hybrid_water/macro_day11*', 'src/adapter/mod_fmr_macropore_day_forcing11.f90', 'tests/macro_day11/**', 'integration/macro-day11/**', '.github/workflows/macro-day11.yml']
+  push:
+    branches: [integration/f-ci-canonical]
+    paths: ['app/hybrid_water/macro_day11*', 'src/adapter/mod_fmr_macropore_day_forcing11.f90', 'tests/macro_day11/**', '.github/workflows/macro-day11.yml']
+permissions:
+  contents: read
+concurrency:
+  group: macro-day11-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 64
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/
+            /tests/macro_mapping07/
+            /tests/macro_public08/
+            /tests/macro_window09/
+            /tests/macro_day11/
+            /tests/support/
+            /integration/macro-day11/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current source and preserved original Windows evidence
+        run: python3 -B tests/macro_day11/source_guard.py --output "$RUNNER_TEMP/day11-source.json"
+      - name: Original own first-day native input, no prefix replay
+        run: git fetch --filter=blob:none --depth=1 origin 610fb009199e047cb0d2c0810f40f95e9605ca37
+      - name: Original fourteen-file source and declaration
+        run: python3 -B tests/macro_window09/prepare.py "$RUNNER_TEMP/day11-prepared"
+      - name: Coherent production daily composition
+        run: python3 -B tests/macro_window09/build.py --opt ${{ matrix.opt }} --probe app/hybrid_water/macro_day11.f90 --build "$RUNNER_TEMP/day11-build" --output "$RUNNER_TEMP/day11-build-record" --prepared "$RUNNER_TEMP/day11-prepared"
+      - name: One original daily handoff, real refusal, rollback, retry and own cold
+        run: python3 -B tests/macro_day11/run.py --build "$RUNNER_TEMP/day11-build-record/result.json" --prepared "$RUNNER_TEMP/day11-prepared" --output "$RUNNER_TEMP/day11-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-day11-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/day11-source.json
+            ${{ runner.temp }}/day11-result/**
+            ${{ runner.temp }}/day11-build-record/**
+            ${{ runner.temp }}/day11-build/window09.exe

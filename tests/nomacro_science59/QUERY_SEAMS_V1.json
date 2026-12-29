@@ -1,0 +1,24 @@
+{
+  "baseline": "a660fc2757aab91b0aac9637b6d2c1a56c6a650d",
+  "role": "Only explicit stateless observation APIs. Existing public layouts, signatures and full numerical bodies literal through whole-source inverse; no old owner at a substituted HEAD.",
+  "queries": {
+    "src/process/mod_open_soil_energy58.f90": {
+      "baseline_sha256": "0e93d0540c17fc6170693923748fbfc812e39974ea80382c84a33b784c851ae0",
+      "insertions": [
+        " public::query_open_soil58\n",
+        " subroutine query_open_soil58(c,mass,t,liquid,ice,total,u,status)\n  type(open_soil58_context_t),intent(in)::c\n  real(real64),intent(in)::mass,t\n  real(real64),intent(out)::liquid,ice\n  real(real128),intent(out)::total,u\n  integer,intent(out)::status\n  type(hydraulic_inventory56_t)::h\n  type(open_soil58_forcing_t)::f\n  type(phase_energy13_request_t)::q\n  type(phase_energy13_result_t)::v\n  ! Stateless stock observation through the unchanged actual request/kernel path.\n  ! No accepted state, origin, generation or cumulative ledger is changed.\n  liquid=0;ice=0;total=0;u=0;status=OS58_STATE\n  if(.not.c%ready)return\n  h%face=[0d0,0d0];h%source_in=[0d0];h%source_out=[0d0];f%heat_known=.true.\n  call request(c,mass,mass,t,t,h,f,q,status);if(status/=OS58_OK)return\n  call evaluate_phase_energy13(q,v);status=OS58_CALORIC\n  if(.not.v%admissible)return\n  liquid=q%m0(1,1);ice=q%m0(2,1);total=sum(real(q%m0(:,1),real128))\n  u=real(v%u0(1),real128);status=OS58_OK\n end subroutine\n"
+      ],
+      "old_complete_body_and_types_inverse_exact": true
+    },
+    "src/process/mod_phase_energy13.f90": {
+      "baseline_sha256": "5ff5ade010ae8d1d1e69625096265fd28fa148afd90b813f89e0f07e84421825",
+      "insertions": [
+        "  public :: observe_exterior_phase_energy13\n",
+        "  subroutine observe_exterior_phase_energy13(r,exterior,status)\n    type(phase_energy13_request_t),intent(in)::r\n    real(real128),intent(out)::exterior\n    integer,intent(out)::status\n    type(phase_energy13_result_t)::v\n    real(real128)::value,t\n    integer::i,j,n\n    ! True exterior assembly, never a stock difference or a closing residual.\n    ! The original evaluator owns readiness, all roles and fixed local budgets.\n    exterior=0\n    call evaluate_phase_energy13(r,v);status=v%status\n    if(.not.v%admissible)return\n    n=size(r%t0)\n    value=real(r%conduction(1),real128)-real(r%conduction(n+1),real128)+sum(real(r%heat,real128))\n    do i=1,size(r%phase)\n      if(r%face(i,1)/=0)then\n        t=real(merge(r%boundary_t(i,1),r%t1(1),r%face(i,1)>0),real128)\n        value=value+real(r%face(i,1),real128)*h(i,t)\n      endif\n      if(r%face(i,n+1)/=0)then\n        t=real(merge(r%t1(n),r%boundary_t(i,2),r%face(i,n+1)>0),real128)\n        value=value-real(r%face(i,n+1),real128)*h(i,t)\n      endif\n      do j=1,n\n        value=value+real(r%source_in(i,j),real128)*h(i,real(r%source_t(i,j),real128)) &\n          -real(r%source_out(i,j),real128)*h(i,real(r%t1(j),real128))\n      enddo\n    enddo\n    status=PE_NUMERIC\n    if(.not.ieee_is_finite(value))return\n    exterior=value;status=PE_OK\n  contains\n    real(real128) function h(i,t)result(value)\n      integer,intent(in)::i\n      real(real128),intent(in)::t\n      value=real(r%href(i),real128)+real(r%cp(i),real128)*(t-real(r%tref,real128))\n    end function\n  end subroutine\n"
+      ],
+      "old_complete_body_and_types_inverse_exact": true
+    }
+  },
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "SCIENCE54_PROSPECTIVE_MICRO_OXYGEN_REAL_REFUSAL_V1",
+  "purpose": "Determine whether literal microscopic uptake and oxygen outputs survive original four-primary restore after a reachable dirty implicit Newton trial; test deterministic revalidation, without claiming a safe public guard.",
+  "original_profile": "reference/swap-4.3.1/projects/1.hupselbrook",
+  "original_selectors": {
+    "SWDROUGHT": 3,
+    "SWOXYGEN": 2,
+    "SWKIMPL": 0,
+    "SWBOTB": 6
+  },
+  "manufactured_changes": {
+    "SWKIMPL": 1,
+    "MAXIT": 1,
+    "FLDTMIN": false,
+    "dt_day": 0.01,
+    "head_cm": -4400,
+    "potential_transpiration_cm_day": 0.1,
+    "rooted_nodes": 2,
+    "root_length_density_cm_cm3": 0.01,
+    "root_depth": "bottom of second original compartment",
+    "groundwater_cm": 999,
+    "pond_cm": 0,
+    "drainage_and_bottom_flux": "zero",
+    "crop_emergence": true
+  },
+  "unchanged": "Original source, root constitutive and oxygen parameters/tables from initialized original Hupsel; SWCSV disabled only by inverse-exact output edit.",
+  "optimization": "O0 new observed HeadCalc and wrapper; 62 unchanged O2 original objects",
+  "maximum_compile_link_commands": 3,
+  "maximum_component_processes": 1,
+  "maximum_real_Newton_attempts": 1,
+  "accepted_model_intervals": 0,
+  "accepted_model_days": 0,
+  "required_observations": [
+    "Actual original FLDECDT and dirty h/theta witness",
+    "Original primary restore exact",
+    "Observe root outputs and active oxygen c_top chain",
+    "Compare explicit literal root revalidation with accepted origin"
+  ],
+  "production_changes": [],
+  "numerical_tail_poison_selected": false,
+  "reason_no_tail_poison": "Original delX extra element is initialized zero and never trial-written; poisoning it would violate the established reachable-state invariant.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "first_original_start_refusal": "Original TSTART2002-01-01 precedes maize emergence; original root selectors were not initialized at first HeadCalc. Guard ERROR STOP543 before any selected real Newton call. Preserve build and stderr; this is not physics or rollback failure.",
+  "revised_input_start": "2004-01-01: actual original grass CROPSTART in unchanged rotation table. No preceding intervals or model years replayed; inherited original initial-condition file is a manufactured component setup, not a 2004 field validation.",
+  "additional_executions_after_first_initialization_guard": {
+    "compile_link_commands": 0,
+    "component_processes": 1,
+    "binary": "exact original three-command O0 build from first attempt"
+  },
+  "second_input_refusal": "Original fixed-irrigation SWIRFIX1 table has no events within revised2004 run window; original readswap refused before first HeadCalc. Process exit0 is not a PASS; required marker absent was detected.",
+  "additional_input_change": "Disable fixed irrigation SWIRFIX1->0 with full byte inverse; this manufactured selected request already explicitly sets zero irrigation/drainage. Keep original schedule table and its historical identity unchanged.",
+  "additional_executions_after_irrigation_input_refusal": {
+    "compile_link_commands": 0,
+    "component_processes": 1,
+    "accepted_intervals": 0
+  },
+  "dry_context_actual_outcome": "Original microscopic uptake ~6.0927135433303195e-9 cm/day at h=-4400; the real original HeadCalc returned without fldecdt after its permitted iteration. Guard542 refused to label this a Newton rollback test. No accepted full model interval.",
+  "selected_wet_discriminator": {
+    "head_cm": -100,
+    "reason": "Dry root demand too small to require more than one Newton iteration; choose a concrete well-watered manufactured context, keeping original micro/oxygen parameters and all tolerances.",
+    "new_compile_link_commands": 2,
+    "reuse": "Exact already observed original headcalc.o and 62 original provider objects",
+    "maximum_additional_component_processes": 1
+  }
+}

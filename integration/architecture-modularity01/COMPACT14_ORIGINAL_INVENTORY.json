@@ -1,0 +1,3714 @@
+{
+  "status": "AUTHENTICATED_COMPLETE_ORIGINAL_INVENTORY_NOT_COMPACT_QUALIFICATION",
+  "canonical_source_head": "c8659a5616e5318d3b9127456857f52896af48c0",
+  "source_authority": {
+    "retained_ref": "988b46c3246e835b6f9bcd97b3f2714c56de30d2",
+    "path": "integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64",
+    "blob": "8d5d088f31d1101b7224395e5413c1e1fac643d9",
+    "blob_sha256": "d28c2def250392ff62c37c20eae5c3bffca03870915baf88b4816a0084bc17dc",
+    "archive_sha256": "18396ecb9ec297e360d9ef720b8f5359522bca05070c6305c5d9608324247f4c",
+    "recipe": "Exact retained Git blob -> base64 decode -> gzip tar -> exact named member bytes",
+    "members": [
+      {
+        "member": "SWAP/interface_plant.f90",
+        "sha256": "2295a17a9597f016ed8ec538eede7c9400da0819914e96f7d641597ce71f64df",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\interface_plant.f90"
+      },
+      {
+        "member": "SWAP/variables.f90",
+        "sha256": "327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\variables.f90"
+      },
+      {
+        "member": "SWAP/fixed.f90",
+        "sha256": "1d57e86f0bf067e8432da69f46cd19e0df6768b9c6bcf560d2221248f3b12f75",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\fixed.f90"
+      },
+      {
+        "member": "SWAP/wofostnut.f90",
+        "sha256": "071e65763be9e771b32b417252584d50874715d9ff11d3482c131826cc80bbb2",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\wofostnut.f90"
+      },
+      {
+        "member": "SWAP/wofost.f90",
+        "sha256": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\wofost.f90"
+      },
+      {
+        "member": "SWAP/MOD_cropdevelopment.f90",
+        "sha256": "aef69feef8561c1b9e52cff5a217a6155f949a039769e5d793df3038f86e4210",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\MOD_cropdevelopment.f90"
+      },
+      {
+        "member": "SWAP/oxygenstress.f90",
+        "sha256": "8c0c27c780b797c829c207a5e96bcb8951dd5399182c55094ffbb88165711a87",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\oxygenstress.f90"
+      },
+      {
+        "member": "SWAP/RWU_micro.f90",
+        "sha256": "cac3d723cc11fb001878d53f2747bbff9fd53fb22949b682906df4361cb90477",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\RWU_micro.f90"
+      },
+      {
+        "member": "SWAP/rootextraction.f90",
+        "sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\rootextraction.f90"
+      },
+      {
+        "member": "SWAP/temperature.f90",
+        "sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+        "materialized_path": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-state14-input-cache\\authority\\temperature.f90"
+      }
+    ]
+  },
+  "owners": [
+    {
+      "module": "plant_interface",
+      "fields": [
+        {
+          "name": "crpfilnam",
+          "declaration": "character(len = fillen) :: crpfilnam",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "icrop",
+          "declaration": "integer :: icrop",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "cropstart",
+          "declaration": "real(8),               dimension(macrop) :: cropstart",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "cropend",
+          "declaration": "real(8),               dimension(macrop) :: cropend",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "cropfil",
+          "declaration": "character(len=fillen), dimension(macrop) :: cropfil",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "croptype",
+          "declaration": "integer,               dimension(macrop) :: croptype",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "co2",
+          "declaration": "real(8) :: co2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fco2amax",
+          "declaration": "real(8) :: fco2amax",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fco2eff",
+          "declaration": "real(8) :: fco2eff",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fco2tra",
+          "declaration": "real(8) :: fco2tra",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_start_croprotation",
+          "declaration": "logical :: fl_start_croprotation",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_start_cropemergence",
+          "declaration": "logical :: fl_start_cropemergence",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_cropemergence",
+          "declaration": "logical :: fl_cropemergence",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_cropharvest",
+          "declaration": "logical :: fl_cropharvest",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_cropharvestday",
+          "declaration": "logical :: fl_cropharvestday",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_cropisreset",
+          "declaration": "logical :: fl_cropisreset",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swcf",
+          "declaration": "integer :: swcf",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "cf",
+          "declaration": "real(8) :: cf",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ch",
+          "declaration": "real(8) :: ch",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "albedo",
+          "declaration": "real(8) :: albedo",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rsc",
+          "declaration": "real(8) :: rsc",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rsw",
+          "declaration": "real(8) :: rsw",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "kdif",
+          "declaration": "real(8) :: kdif",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "kdir",
+          "declaration": "real(8) :: kdir",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "vcover",
+          "declaration": "real(8) :: vcover",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_drought",
+          "declaration": "integer :: sw_drought",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_oxygen",
+          "declaration": "integer :: sw_oxygen",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "mrftb",
+          "declaration": "real(8),               dimension(macroptb) :: mrftb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "max_resp_factor",
+          "declaration": "real(8) :: max_resp_factor",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "q10_root",
+          "declaration": "real(8) :: q10_root",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "c_mroot",
+          "declaration": "real(8) :: c_mroot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "f_senes",
+          "declaration": "real(8) :: f_senes",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_inter",
+          "declaration": "integer :: sw_inter",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dt_interc_event",
+          "declaration": "real(8) :: dt_interc_event",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "cofab",
+          "declaration": "real(8) :: cofab",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "pfreetb",
+          "declaration": "real(8),               dimension(macroptb) :: pfreetb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "pstemtb",
+          "declaration": "real(8),               dimension(macroptb) :: pstemtb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "scanopytb",
+          "declaration": "real(8),               dimension(macroptb) :: scanopytb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "avevaptb",
+          "declaration": "real(8),               dimension(macroptb) :: avevaptb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "avprectb",
+          "declaration": "real(8),               dimension(macroptb) :: avprectb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "siccaplai",
+          "declaration": "real(8) :: siccaplai",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "siccap",
+          "declaration": "real(8) :: siccap",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sicact",
+          "declaration": "real(8) :: sicact",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "crsflx_in",
+          "declaration": "real(8) :: crsflx_in",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "crsflx_out",
+          "declaration": "real(8) :: crsflx_out",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "siccaploss",
+          "declaration": "real(8) :: siccaploss",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swrd",
+          "declaration": "integer :: swrd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swrdc",
+          "declaration": "integer :: swrdc",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swwrtnonox",
+          "declaration": "integer :: swwrtnonox",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "aeratecrit",
+          "declaration": "real(8) :: aeratecrit",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wrtmax",
+          "declaration": "real(8) :: wrtmax",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wroottb",
+          "declaration": "real(8),                dimension(macroptb) :: wroottb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "noddrz",
+          "declaration": "integer :: noddrz",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rd",
+          "declaration": "real(8) :: rd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dvs",
+          "declaration": "real(8) :: dvs",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "lai",
+          "declaration": "real(8) :: lai",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tsum",
+          "declaration": "real(8) :: tsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wrt",
+          "declaration": "real(8) :: wrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wst",
+          "declaration": "real(8) :: wst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wlv",
+          "declaration": "real(8) :: wlv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wso",
+          "declaration": "real(8) :: wso",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwrt",
+          "declaration": "real(8) :: dwrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwst",
+          "declaration": "real(8) :: dwst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwlv",
+          "declaration": "real(8) :: dwlv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "grrt",
+          "declaration": "real(8) :: grrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "drrt",
+          "declaration": "real(8) :: drrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "drst",
+          "declaration": "real(8) :: drst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "drlv",
+          "declaration": "real(8) :: drlv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ipgass",
+          "declaration": "real(8) :: ipgass",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "igass",
+          "declaration": "real(8) :: igass",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "imres",
+          "declaration": "real(8) :: imres",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "laipot",
+          "declaration": "real(8) :: laipot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wrtpot",
+          "declaration": "real(8) :: wrtpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wstpot",
+          "declaration": "real(8) :: wstpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wlvpot",
+          "declaration": "real(8) :: wlvpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "wsopot",
+          "declaration": "real(8) :: wsopot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwrtpot",
+          "declaration": "real(8) :: dwrtpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwstpot",
+          "declaration": "real(8) :: dwstpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dwlvpot",
+          "declaration": "real(8) :: dwlvpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "grrtpot",
+          "declaration": "real(8) :: grrtpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ipgasspot",
+          "declaration": "real(8) :: ipgasspot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "igasspot",
+          "declaration": "real(8) :: igasspot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "imrespot",
+          "declaration": "real(8) :: imrespot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dmhrv",
+          "declaration": "real(8) :: dmhrv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dmloss",
+          "declaration": "real(8) :: dmloss",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "icut",
+          "declaration": "integer :: icut",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tcut",
+          "declaration": "integer :: tcut",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dmhrvpot",
+          "declaration": "real(8) :: dmhrvpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dmlosspot",
+          "declaration": "real(8) :: dmlosspot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "icutpot",
+          "declaration": "integer :: icutpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tcutpot",
+          "declaration": "integer :: tcutpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim3h",
+          "declaration": "real(8) :: hlim3h",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim3l",
+          "declaration": "real(8) :: hlim3l",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim4",
+          "declaration": "real(8) :: hlim4",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [],
+      "excluded": [
+        {
+          "field": "unit_crp",
+          "reason": "live input file unit; reconstructed by original crop initialization"
+        }
+      ],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/interface_plant.f90",
+      "original_source_sha256": "2295a17a9597f016ed8ec538eede7c9400da0819914e96f7d641597ce71f64df",
+      "original_source_LF_sha256": "318b65ebab33fdd3b0897ae9c079aa44400f4e36a219901c284001c6c27e1333"
+    },
+    {
+      "module": "MOD_re_global",
+      "fields": [
+        {
+          "name": "alpwet",
+          "declaration": "real(8), dimension(:),    allocatable :: alpwet",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "alpsol",
+          "declaration": "real(8), dimension(:),    allocatable :: alpsol",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "alpfrs",
+          "declaration": "real(8), dimension(:),    allocatable :: alpfrs",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "alpdry",
+          "declaration": "real(8), dimension(:),    allocatable :: alpdry",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "alptot",
+          "declaration": "real(8), dimension(:),    allocatable :: alptot",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hroot",
+          "declaration": "real(8), dimension(macp) :: hroot",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "mflux",
+          "declaration": "real(8), dimension(macp) :: mflux",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "mroot",
+          "declaration": "real(8), dimension(macp) :: mroot",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qpotrot",
+          "declaration": "real(8), dimension(macp) :: qpotrot",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qrosum",
+          "declaration": "real(8) :: qrosum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "qredwetsum",
+          "declaration": "real(8) :: qredwetsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "qreddrysum",
+          "declaration": "real(8) :: qreddrysum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "qredsolsum",
+          "declaration": "real(8) :: qredsolsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "qredfrssum",
+          "declaration": "real(8) :: qredfrssum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "qredwet",
+          "declaration": "real(8), dimension(macp) :: qredwet",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qreddry",
+          "declaration": "real(8), dimension(macp) :: qreddry",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qredsol",
+          "declaration": "real(8), dimension(macp) :: qredsol",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qredfrs",
+          "declaration": "real(8), dimension(macp) :: qredfrs",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "qredrwu",
+          "declaration": "real(8), dimension(macp) :: qredrwu",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "alpwetnoddrz",
+          "declaration": "real(8) :: alpwetnoddrz",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "alpdrynodrtz",
+          "declaration": "real(8) :: alpdrynodrtz",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/variables.f90",
+      "original_source_sha256": "327a064ca74f6c4bebc327a38de367824c7fe535baa1a8611879f9a6a479c856",
+      "original_source_LF_sha256": "7981e9931f897156658ace79095fa6e9b352d64297bb3fd938b1dceb61252b2b"
+    },
+    {
+      "module": "MOD_fixed",
+      "fields": [
+        {
+          "name": "idev",
+          "declaration": "integer :: idev",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "lcc",
+          "declaration": "integer :: lcc",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tsumea",
+          "declaration": "real(8) :: tsumea",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tsumam",
+          "declaration": "real(8) :: tsumam",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tbase",
+          "declaration": "real(8) :: tbase",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "laitb",
+          "declaration": "real(8), dimension(macroptb) :: laitb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "sw_harv",
+          "declaration": "integer :: sw_harv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dvsend",
+          "declaration": "real(8) :: dvsend",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/fixed.f90",
+      "original_source_sha256": "1d57e86f0bf067e8432da69f46cd19e0df6768b9c6bcf560d2221248f3b12f75",
+      "original_source_LF_sha256": "814072449d645cecd283b6db7f6df77d62040069cd5be9da96ada88c3f0e8225"
+    },
+    {
+      "module": "MOD_wofost_nut",
+      "fields": [
+        {
+          "name": "rdrns",
+          "declaration": "real(8) :: rdrns",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dvsnlt",
+          "declaration": "real(8) :: dvsnlt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dvsnt",
+          "declaration": "real(8) :: dvsnt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fntrt",
+          "declaration": "real(8) :: fntrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "frnx",
+          "declaration": "real(8) :: frnx",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "lrnr",
+          "declaration": "real(8) :: lrnr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "lsnr",
+          "declaration": "real(8) :: lsnr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlai",
+          "declaration": "real(8) :: nlai",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlue",
+          "declaration": "real(8) :: nlue",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nmaxso",
+          "declaration": "real(8) :: nmaxso",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "npart",
+          "declaration": "real(8) :: npart",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nsla",
+          "declaration": "real(8) :: nsla",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rnfrt",
+          "declaration": "real(8) :: rnfrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rnfst",
+          "declaration": "real(8) :: rnfst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rnflv",
+          "declaration": "real(8) :: rnflv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tcnt",
+          "declaration": "real(8) :: tcnt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nfixf",
+          "declaration": "real(8) :: nfixf",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nmxlv",
+          "declaration": "real(8), allocatable :: nmxlv(:)",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fraharlosorm_st",
+          "declaration": "real(8) :: fraharlosorm_st",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fraharlosorm_lv",
+          "declaration": "real(8) :: fraharlosorm_lv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fraharlosorm_so",
+          "declaration": "real(8) :: fraharlosorm_so",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fradeceasedlvtosoil",
+          "declaration": "real(8) :: fradeceasedlvtosoil",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nni",
+          "declaration": "real(8) :: nni",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anlv",
+          "declaration": "real(8) :: anlv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anst",
+          "declaration": "real(8) :: anst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anrt",
+          "declaration": "real(8) :: anrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anso",
+          "declaration": "real(8) :: anso",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anlvi",
+          "declaration": "real(8) :: anlvi",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ansti",
+          "declaration": "real(8) :: ansti",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "anrti",
+          "declaration": "real(8) :: anrti",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ansoi",
+          "declaration": "real(8) :: ansoi",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nmaxrt",
+          "declaration": "real(8) :: nmaxrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nmaxst",
+          "declaration": "real(8) :: nmaxst",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nmaxlv",
+          "declaration": "real(8) :: nmaxlv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlossl",
+          "declaration": "real(8) :: nlossl",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlossr",
+          "declaration": "real(8) :: nlossr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlosss",
+          "declaration": "real(8) :: nlosss",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nuptt",
+          "declaration": "real(8) :: nuptt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nfixtt",
+          "declaration": "real(8) :: nfixtt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nlossldeceasedlvtosoil",
+          "declaration": "real(8) :: nlossldeceasedlvtosoil",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ndeml",
+          "declaration": "real(8) :: ndeml",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ndems",
+          "declaration": "real(8) :: ndems",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ndemr",
+          "declaration": "real(8) :: ndemr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ndemso",
+          "declaration": "real(8) :: ndemso",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ndemto",
+          "declaration": "real(8) :: ndemto",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fstr",
+          "declaration": "real(8) :: fstr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "NdemandBioFix",
+          "declaration": "real(8) :: NdemandBioFix",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_initialize_wofost_nut_first",
+          "declaration": "logical :: hps_initialize_wofost_nut_first",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": ".TRUE."
+        }
+      ],
+      "promoted_locals": [
+        {
+          "procedure": "initialize_wofost_nut",
+          "original_name": "first",
+          "promoted_name": "hps_initialize_wofost_nut_first",
+          "field": {
+            "name": "hps_initialize_wofost_nut_first",
+            "declaration": "logical :: hps_initialize_wofost_nut_first",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": ".TRUE."
+          }
+        }
+      ],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/wofostnut.f90",
+      "original_source_sha256": "071e65763be9e771b32b417252584d50874715d9ff11d3482c131826cc80bbb2",
+      "original_source_LF_sha256": "a6730554cdefe3a1ddd48c9646b8ed5ad2519064a9055b017b5c86676ca02194"
+    },
+    {
+      "module": "MOD_wofost",
+      "fields": [
+        {
+          "name": "fl_tsum",
+          "declaration": "logical :: fl_tsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dtsum",
+          "declaration": "real(8) :: dtsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dvr",
+          "declaration": "real(8) :: dvr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_vernalised",
+          "declaration": "logical :: fl_vernalised",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_anthesis",
+          "declaration": "logical :: fl_anthesis",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_wofost",
+          "declaration": "integer :: sw_wofost",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nofd",
+          "declaration": "integer :: nofd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "atmin7",
+          "declaration": "real(8), dimension (7) :: atmin7",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "daylp",
+          "declaration": "real(8) :: daylp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "vernrate",
+          "declaration": "real(8) :: vernrate",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "vern",
+          "declaration": "real(8) :: vern",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "t_tsumcum",
+          "declaration": "integer :: t_tsumcum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nodtsum",
+          "declaration": "integer :: nodtsum",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "p_wof",
+          "declaration": "type (WOFOST_dvs_param) :: p_wof",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "p_soy",
+          "declaration": "type (SOYBEANS_dvs_param) :: p_soy",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "p_grs",
+          "declaration": "type (GRASS_dvs_param) :: p_grs",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "p",
+          "declaration": "type (WOFOST_param) :: p",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "s_pot",
+          "declaration": "type (WOFOST_states) :: s_pot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "s_act",
+          "declaration": "type (WOFOST_states) :: s_act",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "r_pot",
+          "declaration": "type (WOFOST_rates) :: r_pot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "r_act",
+          "declaration": "type (WOFOST_rates) :: r_act",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "p_agro",
+          "declaration": "type (AGRO_param) :: p_agro",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "m_pot",
+          "declaration": "type (AGRO_management) :: m_pot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "m_act",
+          "declaration": "type (AGRO_management) :: m_act",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_i",
+          "declaration": "integer :: hps_assim_i",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_refh",
+          "declaration": "real(8) :: hps_assim_refh",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_refs",
+          "declaration": "real(8) :: hps_assim_refs",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_kdirbl",
+          "declaration": "real(8) :: hps_assim_kdirbl",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_kdirt",
+          "declaration": "real(8) :: hps_assim_kdirt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_laic",
+          "declaration": "real(8) :: hps_assim_laic",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_visdf",
+          "declaration": "real(8) :: hps_assim_visdf",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_vist",
+          "declaration": "real(8) :: hps_assim_vist",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_visd",
+          "declaration": "real(8) :: hps_assim_visd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_visshd",
+          "declaration": "real(8) :: hps_assim_visshd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_fgrsh",
+          "declaration": "real(8) :: hps_assim_fgrsh",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_vispp",
+          "declaration": "real(8) :: hps_assim_vispp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_fgrsun",
+          "declaration": "real(8) :: hps_assim_fgrsun",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_fslla",
+          "declaration": "real(8) :: hps_assim_fslla",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_assim_fgl",
+          "declaration": "real(8) :: hps_assim_fgl",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_i",
+          "declaration": "integer :: hps_totass_i",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_hour",
+          "declaration": "real(8) :: hps_totass_hour",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_sinb",
+          "declaration": "real(8) :: hps_totass_sinb",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_par",
+          "declaration": "real(8) :: hps_totass_par",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_pardif",
+          "declaration": "real(8) :: hps_totass_pardif",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_pardir",
+          "declaration": "real(8) :: hps_totass_pardir",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_totass_fgros",
+          "declaration": "real(8) :: hps_totass_fgros",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_wofost_first_warning",
+          "declaration": "logical :: hps_wofost_first_warning",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": ".TRUE."
+        }
+      ],
+      "promoted_locals": [
+        {
+          "procedure": "assim",
+          "original_name": "i",
+          "promoted_name": "hps_assim_i",
+          "field": {
+            "name": "hps_assim_i",
+            "declaration": "integer :: hps_assim_i",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "refh",
+          "promoted_name": "hps_assim_refh",
+          "field": {
+            "name": "hps_assim_refh",
+            "declaration": "real(8) :: hps_assim_refh",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "refs",
+          "promoted_name": "hps_assim_refs",
+          "field": {
+            "name": "hps_assim_refs",
+            "declaration": "real(8) :: hps_assim_refs",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "kdirbl",
+          "promoted_name": "hps_assim_kdirbl",
+          "field": {
+            "name": "hps_assim_kdirbl",
+            "declaration": "real(8) :: hps_assim_kdirbl",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "kdirt",
+          "promoted_name": "hps_assim_kdirt",
+          "field": {
+            "name": "hps_assim_kdirt",
+            "declaration": "real(8) :: hps_assim_kdirt",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "laic",
+          "promoted_name": "hps_assim_laic",
+          "field": {
+            "name": "hps_assim_laic",
+            "declaration": "real(8) :: hps_assim_laic",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "visdf",
+          "promoted_name": "hps_assim_visdf",
+          "field": {
+            "name": "hps_assim_visdf",
+            "declaration": "real(8) :: hps_assim_visdf",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "vist",
+          "promoted_name": "hps_assim_vist",
+          "field": {
+            "name": "hps_assim_vist",
+            "declaration": "real(8) :: hps_assim_vist",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "visd",
+          "promoted_name": "hps_assim_visd",
+          "field": {
+            "name": "hps_assim_visd",
+            "declaration": "real(8) :: hps_assim_visd",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "visshd",
+          "promoted_name": "hps_assim_visshd",
+          "field": {
+            "name": "hps_assim_visshd",
+            "declaration": "real(8) :: hps_assim_visshd",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "fgrsh",
+          "promoted_name": "hps_assim_fgrsh",
+          "field": {
+            "name": "hps_assim_fgrsh",
+            "declaration": "real(8) :: hps_assim_fgrsh",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "vispp",
+          "promoted_name": "hps_assim_vispp",
+          "field": {
+            "name": "hps_assim_vispp",
+            "declaration": "real(8) :: hps_assim_vispp",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "fgrsun",
+          "promoted_name": "hps_assim_fgrsun",
+          "field": {
+            "name": "hps_assim_fgrsun",
+            "declaration": "real(8) :: hps_assim_fgrsun",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "fslla",
+          "promoted_name": "hps_assim_fslla",
+          "field": {
+            "name": "hps_assim_fslla",
+            "declaration": "real(8) :: hps_assim_fslla",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "assim",
+          "original_name": "fgl",
+          "promoted_name": "hps_assim_fgl",
+          "field": {
+            "name": "hps_assim_fgl",
+            "declaration": "real(8) :: hps_assim_fgl",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "i",
+          "promoted_name": "hps_totass_i",
+          "field": {
+            "name": "hps_totass_i",
+            "declaration": "integer :: hps_totass_i",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "hour",
+          "promoted_name": "hps_totass_hour",
+          "field": {
+            "name": "hps_totass_hour",
+            "declaration": "real(8) :: hps_totass_hour",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "sinb",
+          "promoted_name": "hps_totass_sinb",
+          "field": {
+            "name": "hps_totass_sinb",
+            "declaration": "real(8) :: hps_totass_sinb",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "par",
+          "promoted_name": "hps_totass_par",
+          "field": {
+            "name": "hps_totass_par",
+            "declaration": "real(8) :: hps_totass_par",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "pardif",
+          "promoted_name": "hps_totass_pardif",
+          "field": {
+            "name": "hps_totass_pardif",
+            "declaration": "real(8) :: hps_totass_pardif",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "pardir",
+          "promoted_name": "hps_totass_pardir",
+          "field": {
+            "name": "hps_totass_pardir",
+            "declaration": "real(8) :: hps_totass_pardir",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "totass",
+          "original_name": "fgros",
+          "promoted_name": "hps_totass_fgros",
+          "field": {
+            "name": "hps_totass_fgros",
+            "declaration": "real(8) :: hps_totass_fgros",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "wofost",
+          "original_name": "first_warning",
+          "promoted_name": "hps_wofost_first_warning",
+          "field": {
+            "name": "hps_wofost_first_warning",
+            "declaration": "logical :: hps_wofost_first_warning",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": ".TRUE."
+          }
+        }
+      ],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/wofost.f90",
+      "original_source_sha256": "3f7daf222835c9b4b395feaa665614e8aef88a03125cdec9e0776ca793c6271b",
+      "original_source_LF_sha256": "54b355c069e06601d69876bab4c5b31d1219be953193ff6bbce647a232dec089"
+    },
+    {
+      "module": "MOD_cropdevelopment",
+      "fields": [
+        {
+          "name": "fl_cropcalendar",
+          "declaration": "logical :: fl_cropcalendar",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_readcropfile",
+          "declaration": "logical :: fl_readcropfile",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rdmax",
+          "declaration": "real(8) :: rdmax",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_prep",
+          "declaration": "integer :: sw_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_prep",
+          "declaration": "logical :: fl_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_sow",
+          "declaration": "integer :: sw_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_sow",
+          "declaration": "logical :: fl_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_germ",
+          "declaration": "integer :: sw_germ",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fl_germ",
+          "declaration": "logical :: fl_germ",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "delay_prep",
+          "declaration": "integer :: delay_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "nodsow",
+          "declaration": "integer :: nodsow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "delay_sow",
+          "declaration": "integer :: delay_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tsumgerm",
+          "declaration": "real(8) :: tsumgerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "adcrh",
+          "declaration": "real(8) :: adcrh",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "adcrl",
+          "declaration": "real(8) :: adcrl",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim1",
+          "declaration": "real(8) :: hlim1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim2u",
+          "declaration": "real(8) :: hlim2u",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hlim2l",
+          "declaration": "real(8) :: hlim2l",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_oxygentype",
+          "declaration": "integer :: sw_oxygentype",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "q10_microbial",
+          "declaration": "real(8) :: q10_microbial",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "specific_resp_humus",
+          "declaration": "real(8) :: specific_resp_humus",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "oxygenslope",
+          "declaration": "real(8) :: oxygenslope(6)",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "oxygenintercept",
+          "declaration": "real(8) :: oxygenintercept(6)",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "campbell_h100",
+          "declaration": "real(8) :: campbell_h100",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "campbell_h500",
+          "declaration": "real(8) :: campbell_h500",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "gfp_h100",
+          "declaration": "real(8) :: gfp_h100",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rootradius_m",
+          "declaration": "real(8) :: rootradius_m",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "srl",
+          "declaration": "real(8) :: srl",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_salinity",
+          "declaration": "integer :: sw_salinity",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "saltmax",
+          "declaration": "real(8) :: saltmax",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "saltslope",
+          "declaration": "real(8) :: saltslope",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_compensate",
+          "declaration": "integer :: sw_compensate",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_stressor",
+          "declaration": "integer :: sw_stressor",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "alphacrit",
+          "declaration": "real(8) :: alphacrit",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "dcritrtz",
+          "declaration": "real(8) :: dcritrtz",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rdtb",
+          "declaration": "real(8), dimension(macroptb) :: rdtb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "rdi",
+          "declaration": "real(8) :: rdi",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rri",
+          "declaration": "real(8) :: rri",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rdc",
+          "declaration": "real(8) :: rdc",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rlwtb",
+          "declaration": "real(8), dimension(macroptb) :: rlwtb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "rdm",
+          "declaration": "real(8) :: rdm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rdpot",
+          "declaration": "real(8) :: rdpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rr",
+          "declaration": "real(8) :: rr",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swdmi2rd",
+          "declaration": "integer :: swdmi2rd",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rrimin",
+          "declaration": "real(8) :: rrimin",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "extentcrit",
+          "declaration": "real(8) :: extentcrit",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "noddrz_old",
+          "declaration": "integer :: noddrz_old",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "mxnoddrz",
+          "declaration": "integer :: mxnoddrz",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "cumdens_top",
+          "declaration": "real(8), dimension(macp) :: cumdens_top",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "wroot_node",
+          "declaration": "real(8), dimension(macp) :: wroot_node",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "lrv_node",
+          "declaration": "real(8), dimension(macp) :: lrv_node",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "wroot_node_top",
+          "declaration": "real(8), dimension(macp) :: wroot_node_top",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "rdctb",
+          "declaration": "real(8), dimension(macroptb) :: rdctb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "wrtmin",
+          "declaration": "real(8) :: wrtmin",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fgwrt",
+          "declaration": "real(8) :: fgwrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fdwrt",
+          "declaration": "real(8) :: fdwrt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swlrvconstant",
+          "declaration": "integer :: swlrvconstant",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "z_prep",
+          "declaration": "real(8) :: z_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "h_prep",
+          "declaration": "real(8) :: h_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "max_delay_prep",
+          "declaration": "integer :: max_delay_prep",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "z_sow",
+          "declaration": "real(8) :: z_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "h_sow",
+          "declaration": "real(8) :: h_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "z_tempsow",
+          "declaration": "real(8) :: z_tempsow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "max_delay_sow",
+          "declaration": "integer :: max_delay_sow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "TempSow",
+          "declaration": "real(8) :: TempSow",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "zgerm",
+          "declaration": "real(8) :: zgerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "agerm",
+          "declaration": "real(8) :: agerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "cgerm",
+          "declaration": "real(8) :: cgerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "bgerm",
+          "declaration": "real(8) :: bgerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hdrygerm",
+          "declaration": "real(8) :: hdrygerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hwetgerm",
+          "declaration": "real(8) :: hwetgerm",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tsumemeopt",
+          "declaration": "real(8) :: tsumemeopt",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "tbasem",
+          "declaration": "real(8) :: tbasem",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "teffmx",
+          "declaration": "real(8) :: teffmx",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_co2",
+          "declaration": "integer :: sw_co2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "co2amaxtb",
+          "declaration": "real(8), dimension(macroptb) :: co2amaxtb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "co2efftb",
+          "declaration": "real(8), dimension(macroptb) :: co2efftb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "co2tratb",
+          "declaration": "real(8), dimension(macroptb) :: co2tratb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "co2year",
+          "declaration": "integer, dimension(mayrs * 10) :: co2year",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "co2ppm",
+          "declaration": "real(8), dimension(mayrs * 10) :: co2ppm",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "chtb",
+          "declaration": "real(8), dimension(macroptb) :: chtb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "cftb",
+          "declaration": "real(8), dimension(macroptb) :: cftb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "cumdens",
+          "declaration": "real(8), dimension((macp+1)*2) :: cumdens",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "do_read_rds",
+          "declaration": "logical :: do_read_rds",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": ".TRUE."
+        }
+      ],
+      "promoted_locals": [],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/MOD_cropdevelopment.f90",
+      "original_source_sha256": "aef69feef8561c1b9e52cff5a217a6155f949a039769e5d793df3038f86e4210",
+      "original_source_LF_sha256": "4d06edf9db9d6276f4bf80bfa95c5823e6085d190e92f15bff1a477c7168875c"
+    },
+    {
+      "module": "O2_pars",
+      "fields": [
+        {
+          "name": "w_root",
+          "declaration": "real(8) :: w_root",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "w_root_z0",
+          "declaration": "real(8) :: w_root_z0",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "soil_temp",
+          "declaration": "real(8) :: soil_temp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sat_water_cont",
+          "declaration": "real(8) :: sat_water_cont",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "gas_filled_porosity",
+          "declaration": "real(8) :: gas_filled_porosity",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "d_o2inwater",
+          "declaration": "real(8) :: d_o2inwater",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "d_root",
+          "declaration": "real(8) :: d_root",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "perc_org_mat",
+          "declaration": "real(8) :: perc_org_mat",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "soil_density",
+          "declaration": "real(8) :: soil_density",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "d_soil",
+          "declaration": "real(8) :: d_soil",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "depth",
+          "declaration": "real(8) :: depth",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "c_top",
+          "declaration": "real(8), dimension(macp) :: c_top",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "r_microbial_z0",
+          "declaration": "real(8) :: r_microbial_z0",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "waterfilm_thickness",
+          "declaration": "real(8) :: waterfilm_thickness",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "bunsencoeff",
+          "declaration": "real(8) :: bunsencoeff",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "c_min_micro",
+          "declaration": "real(8) :: c_min_micro",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "c_macro",
+          "declaration": "real(8) :: c_macro",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "ctopnode",
+          "declaration": "real(8) :: ctopnode",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "d_soil_term1",
+          "declaration": "real(8),dimension(macp) :: d_soil_term1",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "d_soil_term2",
+          "declaration": "real(8),dimension(macp) :: d_soil_term2",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "gfp100",
+          "declaration": "real(8),dimension(macp) :: gfp100",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Capac_term",
+          "declaration": "real(8),dimension(macp) :: Capac_term",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Nmin1",
+          "declaration": "real(8),dimension(macp) :: Nmin1",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Mplus1",
+          "declaration": "real(8),dimension(macp) :: Mplus1",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "ini",
+          "declaration": "logical :: ini",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": ".true."
+        }
+      ],
+      "promoted_locals": [],
+      "excluded": [],
+      "recomputed_scratch": [
+        "OxygenStress per-call locals excluding the six preprocessing arrays and ini",
+        "waterfilmthickness:s (fresh first quadrature before use)"
+      ],
+      "source_member": "SWAP/oxygenstress.f90",
+      "original_source_sha256": "8c0c27c780b797c829c207a5e96bcb8951dd5399182c55094ffbb88165711a87",
+      "original_source_LF_sha256": "ef411b7cf5e6e4ba51b4700c953f5b18c415dae1e2b5d4a5f10e8e9b738c4c8c"
+    },
+    {
+      "module": "mod_RWU_micro",
+      "fields": [
+        {
+          "name": "swAlpTot",
+          "declaration": "integer :: swAlpTot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Tol_2",
+          "declaration": "real(8) :: Tol_2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "myTolX",
+          "declaration": "real(8) :: myTolX",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "TolConv",
+          "declaration": "real(8) :: TolConv",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "factor",
+          "declaration": "real(8) :: factor",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "alptotal",
+          "declaration": "real(8) :: alptotal",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Ntrial",
+          "declaration": "integer :: Ntrial",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "iMicro",
+          "declaration": "integer :: iMicro",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swTypeTred",
+          "declaration": "integer :: swTypeTred",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swDoSatRel",
+          "declaration": "integer :: swDoSatRel",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "jLayer",
+          "declaration": "integer, dimension(:), allocatable :: jLayer",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "X",
+          "declaration": "real(8), dimension(:), allocatable :: X",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "delX",
+          "declaration": "real(8), dimension(:), allocatable :: delX",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Pav",
+          "declaration": "real(8), dimension(:), allocatable :: Pav",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Prz",
+          "declaration": "real(8), dimension(:), allocatable :: Prz",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Q",
+          "declaration": "real(8), dimension(:), allocatable :: Q",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "S",
+          "declaration": "real(8), dimension(:), allocatable :: S",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "Phiav",
+          "declaration": "real(8), dimension(:), allocatable :: Phiav",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "swO2EcT",
+          "declaration": "integer :: swO2EcT",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sw_mxdrought",
+          "declaration": "integer :: sw_mxdrought",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootRadius",
+          "declaration": "real(8) :: RootRadius",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootRadius2",
+          "declaration": "real(8) :: RootRadius2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootXylem",
+          "declaration": "real(8) :: RootXylem",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootCoefA",
+          "declaration": "real(8) :: RootCoefA",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootCoefA2",
+          "declaration": "real(8) :: RootCoefA2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Kroot",
+          "declaration": "real(8) :: Kroot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Lstem",
+          "declaration": "real(8) :: Lstem",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Lstem_A0",
+          "declaration": "real(8) :: Lstem_A0",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Lstem_A1",
+          "declaration": "real(8) :: Lstem_A1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "PLhalf",
+          "declaration": "real(8) :: PLhalf",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "CampA",
+          "declaration": "real(8) :: CampA",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "RootEff",
+          "declaration": "real(8) :: RootEff",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "swHydrLift",
+          "declaration": "integer :: swHydrLift",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "M_table",
+          "declaration": "real(8), dimension(:,:), allocatable :: M_table",
+          "allocatable": true,
+          "rank": 2,
+          "initializer": null
+        },
+        {
+          "name": "K_table",
+          "declaration": "real(8), dimension(:,:), allocatable :: K_table",
+          "allocatable": true,
+          "rank": 2,
+          "initializer": null
+        },
+        {
+          "name": "Neq",
+          "declaration": "integer :: Neq",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "Neq1",
+          "declaration": "integer :: Neq1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "xTpot",
+          "declaration": "real(8) :: xTpot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "r1",
+          "declaration": "real(8) :: r1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rho",
+          "declaration": "real(8) :: rho",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "rhoi",
+          "declaration": "real(8) :: rhoi",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sumQ",
+          "declaration": "real(8) :: sumQ",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "sumQX",
+          "declaration": "real(8) :: sumQX",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "LP",
+          "declaration": "real(8) :: LP",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "DPL",
+          "declaration": "real(8) :: DPL",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "PP",
+          "declaration": "real(8) :: PP",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "PL",
+          "declaration": "real(8) :: PL",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "xp",
+          "declaration": "real(8) :: xp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "UpwPot",
+          "declaration": "real(8), dimension(:), allocatable :: UpwPot",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "j",
+          "declaration": "integer :: j",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "k",
+          "declaration": "integer :: k",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "xp1",
+          "declaration": "real(8) :: xp1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "xp2",
+          "declaration": "real(8) :: xp2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fxp1",
+          "declaration": "real(8) :: fxp1",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fxp2",
+          "declaration": "real(8) :: fxp2",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "fxp",
+          "declaration": "real(8) :: fxp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "funval",
+          "declaration": "real(8) :: funval",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_rwu_micro_upw2",
+          "declaration": "real(8), dimension(:), allocatable :: hps_rwu_micro_upw2",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [
+        {
+          "procedure": "RWU_micro",
+          "original_name": "Upw2",
+          "promoted_name": "hps_rwu_micro_upw2",
+          "field": {
+            "name": "hps_rwu_micro_upw2",
+            "declaration": "real(8), dimension(:), allocatable :: hps_rwu_micro_upw2",
+            "allocatable": true,
+            "rank": 1,
+            "initializer": null
+          }
+        }
+      ],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/RWU_micro.f90",
+      "original_source_sha256": "cac3d723cc11fb001878d53f2747bbff9fd53fb22949b682906df4361cb90477",
+      "original_source_LF_sha256": "fc58936589fe0289b2d8f3b0fb132e9984d324ae93c452ea07224d168a6a77e4"
+    },
+    {
+      "module": "MOD_rootextraction",
+      "fields": [
+        {
+          "name": "hps_rootextraction_micro_imicro",
+          "declaration": "integer :: hps_rootextraction_micro_imicro",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_rootextraction_micro_upw",
+          "declaration": "real(8), dimension(:), allocatable :: hps_rootextraction_micro_upw",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [
+        {
+          "procedure": "RootExtraction_MICRO",
+          "original_name": "iMicro",
+          "promoted_name": "hps_rootextraction_micro_imicro",
+          "field": {
+            "name": "hps_rootextraction_micro_imicro",
+            "declaration": "integer :: hps_rootextraction_micro_imicro",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "RootExtraction_MICRO",
+          "original_name": "Upw",
+          "promoted_name": "hps_rootextraction_micro_upw",
+          "field": {
+            "name": "hps_rootextraction_micro_upw",
+            "declaration": "real(8), dimension(:), allocatable :: hps_rootextraction_micro_upw",
+            "allocatable": true,
+            "rank": 1,
+            "initializer": null
+          }
+        }
+      ],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/rootextraction.f90",
+      "original_source_sha256": "8b7b2846618a8f82f3ed676c2c489d2d34be8c44b0a0d952f7f22ff09af78cd5",
+      "original_source_LF_sha256": "959d5757e7722c603815a46e4e98fa6314af7f362c410ad9f7e16b5f8b850f9f"
+    },
+    {
+      "module": "MOD_SoilTemperature",
+      "fields": [
+        {
+          "name": "tebot",
+          "declaration": "real(8) :: tebot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "tetop",
+          "declaration": "real(8) :: tetop",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "tsoil",
+          "declaration": "real(8), dimension(macp) :: tsoil",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "heacap",
+          "declaration": "real(8), dimension(macp) :: heacap",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "heacon",
+          "declaration": "real(8), dimension(macp) :: heacon",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "ntembottab",
+          "declaration": "integer :: ntembottab",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "ntemtoptab",
+          "declaration": "integer :: ntemtoptab",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "ntgtoptab",
+          "declaration": "integer :: ntgtoptab",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "swbotbhea",
+          "declaration": "integer :: swbotbhea",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "swtopbhea",
+          "declaration": "integer :: swtopbhea",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "nheat",
+          "declaration": "integer :: nheat",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "tembottab",
+          "declaration": "real(8), dimension(mabbc) :: tembottab",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "temtoptab",
+          "declaration": "real(8), dimension(mabbc) :: temtoptab",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "tgtoptab",
+          "declaration": "real(8), dimension(mabbc) :: tgtoptab",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fclay",
+          "declaration": "real(8), dimension(maho) :: fclay",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "forg",
+          "declaration": "real(8), dimension(maho) :: forg",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fquartz",
+          "declaration": "real(8), dimension(maho) :: fquartz",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "ipos_qtop",
+          "declaration": "integer :: ipos_qtop",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "ipos_tetop",
+          "declaration": "integer :: ipos_tetop",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "ipos_tebot",
+          "declaration": "integer :: ipos_tebot",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0"
+        },
+        {
+          "name": "fkk_QCO_dry",
+          "declaration": "real(8), dimension(maho) :: fkk_QCO_dry",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fk_QCO_dry",
+          "declaration": "real(8), dimension(maho) :: fk_QCO_dry",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fkk_QCO_wet",
+          "declaration": "real(8), dimension(maho) :: fkk_QCO_wet",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "fk_QCO_wet",
+          "declaration": "real(8), dimension(maho) :: fk_QCO_wet",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "GAir",
+          "declaration": "real(8) :: GAir",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "GAirdry",
+          "declaration": "real(8) :: GAirdry",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_analytic_halfpi",
+          "declaration": "real(8) :: hps_temperature_analytic_halfpi",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_analytic_omega",
+          "declaration": "real(8) :: hps_temperature_analytic_omega",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_analytic_ddamp",
+          "declaration": "real(8) :: hps_temperature_analytic_ddamp",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "hps_temperature_analytic_tampli",
+          "declaration": "real(8) :: hps_temperature_analytic_tampli",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "hps_temperature_analytic_timref",
+          "declaration": "real(8) :: hps_temperature_analytic_timref",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "hps_temperature_analytic_tmean",
+          "declaration": "real(8) :: hps_temperature_analytic_tmean",
+          "allocatable": false,
+          "rank": 0,
+          "initializer": "0.0d0"
+        },
+        {
+          "name": "hps_devries_fair",
+          "declaration": "real(8), dimension(:), allocatable :: hps_devries_fair",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_tsoiltb",
+          "declaration": "real(8), dimension(:), allocatable :: hps_temperature_numeric_tsoiltb",
+          "allocatable": true,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_tmpold",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_tmpold",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_thoma",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thoma",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_thomb",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomb",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_thomc",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomc",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_thomf",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomf",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_thomx",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomx",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_theave",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_theave",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        },
+        {
+          "name": "hps_temperature_numeric_heacnd",
+          "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_heacnd",
+          "allocatable": false,
+          "rank": 1,
+          "initializer": null
+        }
+      ],
+      "promoted_locals": [
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "halfpi",
+          "promoted_name": "hps_temperature_analytic_halfpi",
+          "field": {
+            "name": "hps_temperature_analytic_halfpi",
+            "declaration": "real(8) :: hps_temperature_analytic_halfpi",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "omega",
+          "promoted_name": "hps_temperature_analytic_omega",
+          "field": {
+            "name": "hps_temperature_analytic_omega",
+            "declaration": "real(8) :: hps_temperature_analytic_omega",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "ddamp",
+          "promoted_name": "hps_temperature_analytic_ddamp",
+          "field": {
+            "name": "hps_temperature_analytic_ddamp",
+            "declaration": "real(8) :: hps_temperature_analytic_ddamp",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": "0.0d0"
+          }
+        },
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "tampli",
+          "promoted_name": "hps_temperature_analytic_tampli",
+          "field": {
+            "name": "hps_temperature_analytic_tampli",
+            "declaration": "real(8) :: hps_temperature_analytic_tampli",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": "0.0d0"
+          }
+        },
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "timref",
+          "promoted_name": "hps_temperature_analytic_timref",
+          "field": {
+            "name": "hps_temperature_analytic_timref",
+            "declaration": "real(8) :: hps_temperature_analytic_timref",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": "0.0d0"
+          }
+        },
+        {
+          "procedure": "temperature_analytic",
+          "original_name": "tmean",
+          "promoted_name": "hps_temperature_analytic_tmean",
+          "field": {
+            "name": "hps_temperature_analytic_tmean",
+            "declaration": "real(8) :: hps_temperature_analytic_tmean",
+            "allocatable": false,
+            "rank": 0,
+            "initializer": "0.0d0"
+          }
+        },
+        {
+          "procedure": "DeVries",
+          "original_name": "fAir",
+          "promoted_name": "hps_devries_fair",
+          "field": {
+            "name": "hps_devries_fair",
+            "declaration": "real(8), dimension(:), allocatable :: hps_devries_fair",
+            "allocatable": true,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "tsoiltb",
+          "promoted_name": "hps_temperature_numeric_tsoiltb",
+          "field": {
+            "name": "hps_temperature_numeric_tsoiltb",
+            "declaration": "real(8), dimension(:), allocatable :: hps_temperature_numeric_tsoiltb",
+            "allocatable": true,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "tmpold",
+          "promoted_name": "hps_temperature_numeric_tmpold",
+          "field": {
+            "name": "hps_temperature_numeric_tmpold",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_tmpold",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "thoma",
+          "promoted_name": "hps_temperature_numeric_thoma",
+          "field": {
+            "name": "hps_temperature_numeric_thoma",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thoma",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "thomb",
+          "promoted_name": "hps_temperature_numeric_thomb",
+          "field": {
+            "name": "hps_temperature_numeric_thomb",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomb",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "thomc",
+          "promoted_name": "hps_temperature_numeric_thomc",
+          "field": {
+            "name": "hps_temperature_numeric_thomc",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomc",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "thomf",
+          "promoted_name": "hps_temperature_numeric_thomf",
+          "field": {
+            "name": "hps_temperature_numeric_thomf",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomf",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "thomx",
+          "promoted_name": "hps_temperature_numeric_thomx",
+          "field": {
+            "name": "hps_temperature_numeric_thomx",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_thomx",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "theave",
+          "promoted_name": "hps_temperature_numeric_theave",
+          "field": {
+            "name": "hps_temperature_numeric_theave",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_theave",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        },
+        {
+          "procedure": "temperature_numeric",
+          "original_name": "heacnd",
+          "promoted_name": "hps_temperature_numeric_heacnd",
+          "field": {
+            "name": "hps_temperature_numeric_heacnd",
+            "declaration": "real(8), dimension(macp) :: hps_temperature_numeric_heacnd",
+            "allocatable": false,
+            "rank": 1,
+            "initializer": null
+          }
+        }
+      ],
+      "excluded": [],
+      "recomputed_scratch": [],
+      "source_member": "SWAP/temperature.f90",
+      "original_source_sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338",
+      "original_source_LF_sha256": "eace46766912d2cf5f0345ee1de8dafe40ec6b36d6adc616bcacf3a4e759825d"
+    }
+  ],
+  "fields": 429,
+  "heap_slots": 21,
+  "classification_complete": false,
+  "compact_implementation": false,
+  "compiler_calls": 0,
+  "model_calls": 0
+}

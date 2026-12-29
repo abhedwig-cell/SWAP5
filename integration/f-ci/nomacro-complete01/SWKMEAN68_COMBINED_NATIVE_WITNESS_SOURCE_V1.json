@@ -1,0 +1,14 @@
+{
+  "status": "PROPOSED_COMBINED_READONLY_ORIGINAL_SNOW_AND_CROP_WITNESS_NOT_EXECUTED",
+  "original_Snow_probe": "tests/nomacro_drainage/mean7_snow67_native_probe.py",
+  "original_crop_probe": "tests/nomacro_drainage/mean7_crop_boundary66_native_probe.py",
+  "original_Snow_block_sha256": "edb17c5fc416ad1c11c3f471b534b4d29a53d37042d9c92b067cea9d4ca98d43",
+  "original_crop_block_sha256": "ba6fc3f18b7de55f706b8fea9c8aa4419dafcf9deb6f19dff5ea141ad31fdda9",
+  "combined_block_sha256": "fe6228cb93549be06622f30f89ba8960de7d2da469a00f498295b7d0abe8c3e1",
+  "proposed_source_sha256": "02defaf0d0b9de50d35e78b0cc5493f1261b11cc7b8b73a5ec876aa7f32ee527",
+  "new_model_days": 0,
+  "proposed_readonly_native_initializations": 4,
+  "proposed_compiler_commands": 2,
+  "scope": "Append exact original crop read-only witness after exact original Snow read-only witness at HYBRID_READY; preserve inverse to actual uninstrumented full main. Read days1/2/3/4, no physical day advance.",
+  "executed": false
+}

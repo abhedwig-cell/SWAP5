@@ -1,0 +1,364 @@
+{
+  "artifacts": [
+    {
+      "id": 16265181402,
+      "name": "ENERGY42-windows-latest-O2",
+      "size_in_bytes": 851354,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16265181402",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16265181402/zip",
+      "expired": false,
+      "created_at": "2026-12-09T08:55:15Z",
+      "expires_at": "2027-03-09T08:54:27Z",
+      "updated_at": "2026-12-09T08:55:15Z",
+      "digest": "sha256:a7004e95f0f77a4a18f2c18123b6d7015f4f7ef8f25e188bc0ea368931a29263",
+      "workflow_run": {
+        "id": 48265356466,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy42-science",
+        "head_sha": "325861eae56d00f845084dc7554a051a793d59cd"
+      }
+    },
+    {
+      "id": 16264773991,
+      "name": "ENERGY42-windows-latest-O0",
+      "size_in_bytes": 940192,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16264773991",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16264773991/zip",
+      "expired": false,
+      "created_at": "2026-12-09T08:55:02Z",
+      "expires_at": "2027-03-09T08:54:27Z",
+      "updated_at": "2026-12-09T08:55:02Z",
+      "digest": "sha256:c97d245d1fb36605fe1a00bd82598fa8bad588fd1e98b3412a96aeda1a5e83d0",
+      "workflow_run": {
+        "id": 48265356466,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy42-science",
+        "head_sha": "325861eae56d00f845084dc7554a051a793d59cd"
+      }
+    },
+    {
+      "id": 16264189793,
+      "name": "ENERGY42-ubuntu-latest-O0",
+      "size_in_bytes": 930125,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16264189793",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16264189793/zip",
+      "expired": false,
+      "created_at": "2026-12-09T08:54:56Z",
+      "expires_at": "2027-03-09T08:54:27Z",
+      "updated_at": "2026-12-09T08:54:56Z",
+      "digest": "sha256:0023fbc6377ebd70b7bd777294de506931a9b115a883738b5c32675809d0705d",
+      "workflow_run": {
+        "id": 48265356466,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy42-science",
+        "head_sha": "325861eae56d00f845084dc7554a051a793d59cd"
+      }
+    },
+    {
+      "id": 16263608697,
+      "name": "ENERGY42-ubuntu-latest-O2",
+      "size_in_bytes": 833481,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16263608697",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16263608697/zip",
+      "expired": false,
+      "created_at": "2026-12-09T08:54:50Z",
+      "expires_at": "2027-03-09T08:54:27Z",
+      "updated_at": "2026-12-09T08:54:50Z",
+      "digest": "sha256:2df197ed28b8b908d3c10b1de575b3fdc253201579ea2d41c9f00b21c6736c4d",
+      "workflow_run": {
+        "id": 48265356466,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy42-science",
+        "head_sha": "325861eae56d00f845084dc7554a051a793d59cd"
+      }
+    }
+  ],
+  "source": "325861eae56d00f845084dc7554a051a793d59cd",
+  "run": 48265356466,
+  "jobs": [
+    {
+      "id": 148169257127,
+      "name": "qualification (ubuntu-latest, O2)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48265356466,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact canonical and retained same-compiler E29 E28 original products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Actual new open-phase warm soil cold empty and post-soil compound refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148169257463,
+      "name": "qualification (windows-latest, O2)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48265356466,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact canonical and retained same-compiler E29 E28 original products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Actual new open-phase warm soil cold empty and post-soil compound refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148169257606,
+      "name": "qualification (ubuntu-latest, O0)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48265356466,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact canonical and retained same-compiler E29 E28 original products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Actual new open-phase warm soil cold empty and post-soil compound refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 148169257691,
+      "name": "qualification (windows-latest, O0)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48265356466,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Native compiler availability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Exact canonical and retained same-compiler E29 E28 original products",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Actual new open-phase warm soil cold empty and post-soil compound refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ]
+}

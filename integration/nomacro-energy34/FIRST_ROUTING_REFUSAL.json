@@ -1,0 +1,17 @@
+{
+  "status": "ACTUAL_NEW_APPLICATION_DAY3_COMPOUND_MASS_JOIN_REFUSAL_NO_QUALIFICATION",
+  "actual_source": "c614e751061480bdb236c4f7a4c345661cb073fa",
+  "accepted_days": 2,
+  "actual_phase_candidate_available": true,
+  "phase_liquid_export_kg_m2": 2,
+  "actual_day3_top_water_cm": "0.39872000000130186875106630406406793554197065532207489013671875",
+  "actual_day3_thermal_frames": 157,
+  "original_Meteo3_recreates_direct_rain_each_step": true,
+  "gate_unchanged": true,
+  "correction": "Explicit new application route after each original Meteo3 and before SoilWater; consume owned direct rain exactly once in new phase volume, validate each recreated forcing then zero direct inlet.",
+  "old_B1_or_Snow_numerical_defect_claimed": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "old_model_periods_repeated": 0,
+  "excluded_pair_actual_selections": 0
+}

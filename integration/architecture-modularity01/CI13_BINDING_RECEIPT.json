@@ -1,0 +1,1382 @@
+{
+  "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+  "run": 49829743328,
+  "original_api_archive": {
+    "path": "CI13_BINDING_API.zip",
+    "sha256": "0e71da47cb5938b171c3c26edc1040aec1cde8ab9005cbb7be1fedd1e3bb9296"
+  },
+  "artifacts": [
+    {
+      "descriptor": {
+        "id": 17014619278,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxNDYxOTI3OA==",
+        "name": "arch-mod13-binding-O2",
+        "size_in_bytes": 6787470,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17014619278",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17014619278/zip",
+        "expired": false,
+        "digest": "sha256:86da68b37ce41566a95c05a177ee0b1599353f743af5195859e50f1ce1d0e3a2",
+        "created_at": "2026-12-16T15:14:16Z",
+        "updated_at": "2026-12-16T15:14:16Z",
+        "expires_at": "2027-01-15T15:14:14Z",
+        "workflow_run": {
+          "id": 49829743328,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-normalized-macro-seasons13",
+          "head_sha": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c"
+        }
+      },
+      "original_bytes": 6787470,
+      "original_sha256": "86da68b37ce41566a95c05a177ee0b1599353f743af5195859e50f1ce1d0e3a2",
+      "parts": [
+        {
+          "path": "CI13_BINDING_arch-mod13-binding-O2_001.zip",
+          "sha256": "7cb01f5cd295658f557f7f0da2a1144413c9292e2393fb6b4af9254e319e3408",
+          "payload_sha256": "86da68b37ce41566a95c05a177ee0b1599353f743af5195859e50f1ce1d0e3a2",
+          "payload_bytes": 6787470
+        }
+      ],
+      "reports": {
+        "binding13/current-binding/FOCUSED_REPORT13.json": {
+          "status": "ACTUAL_NORMALIZED_SOURCE_INTERFACE_REFUSAL_DAY1_ROLLBACK_TWO_DAY_ALIAS_AND_OWN_COLD_PASS",
+          "binding": "4e2d4ca9f06aaaf0ec35b572c6dc22a986882365ea5b0000ec2762a115591cf7",
+          "events": [
+            {
+              "label": "source-controls",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/source_controls13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/source-controls"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 0.26555379599999895
+            },
+            {
+              "label": "interface-controls",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/interface_controls13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 2.2368508249999977
+            },
+            {
+              "label": "pilot-two-days",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--build-bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days",
+                "--days",
+                "2",
+                "--checkpoint-at",
+                "1",
+                "--checkpoint-at",
+                "2"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 3.821272452999999
+            },
+            {
+              "label": "pilot-alias-cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-phase",
+                "--full-seasons",
+                "--build-bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--restart",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/accepted-day-1.zip",
+                "--days",
+                "2",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-cold-one-two"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 2.2119155090000007
+            },
+            {
+              "label": "day1-actual-rollback",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/probe_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--origin",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "--day",
+                "1",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 6.6214738920000045
+            },
+            {
+              "label": "eight-checkpoint-refusals",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/refuse_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--checkpoint",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/accepted-day-2.zip",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/preflight-refusals"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 0.983133801000001
+            }
+          ],
+          "complete_original_history_cold_exact": true,
+          "all_daily_native_bytes_cold_exact": true
+        },
+        "binding13/current-binding/BINDING_REPORT13.json": {
+          "status": "ACTUAL_COMPLETE_RUNTIME_BINDING_EXTENSION_FOCUSED_AND_RETAINED_FULL_SEASON_REVALIDATION_PASS",
+          "opt": "O2",
+          "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "impact": {
+            "scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_host_fields": 14,
+            "new_host_fields": 15,
+            "exact_only_one_added_validator_filename": true,
+            "validator_body_unchanged_since_actual_full_science": true,
+            "all_compiled_source_bodies_unchanged": true,
+            "old_binding": "3ecc83e762629897b527b908c808d87d6c4a48e97038555ea1f0130abb808758",
+            "old_build_source": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_host_source": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_macro_host_git_sha256": "ca46f8c4187c44827fa7fb95a1773bddf5c4d5a6df5770e3a8cf180caab4ed08",
+            "current_macro_host_sha256": "4f4cb2a453d89eb3ea7ec6a1aca56f08dbe3df0e42e531127a2c626daaab5bc4",
+            "new_validator_sha256": "283b6ee51da3e2460adeb651cccabab4185956812b9c3e85bff173ac60a3156f"
+          },
+          "events": [
+            {
+              "label": "normal-current-binding-build",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--build-only",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--kernel-opt",
+                "O2",
+                "--reuse-record",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2/bundle/native-build/BUILD.json"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 0.9416505590000028
+            },
+            {
+              "label": "current-normal-binding-focus",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/focus_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--work",
+                "/home/runner/work/_temp/binding13/current-binding"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 16.253243171
+            },
+            {
+              "label": "all-retained-full481-current-validator-readback",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/audit_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--previous-bundle",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2/bundle",
+                "--prefix",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2/pilot-two-days",
+                "--work",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2",
+                "--reference-zip",
+                "/home/runner/work/_temp/binding13/CI12_LINUX_O2_RAW.zip",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/INHERITED_FULL_REVALIDATION13.json",
+                "--views-output",
+                "/home/runner/work/_temp/binding13/current-binding/INHERITED_SEASON_VIEWS13.json"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 2.8487058290000036
+            }
+          ],
+          "full_model_replays": 0,
+          "compiled_identity": {
+            "all_linked_object_payloads_and_order_exact": true,
+            "all_compiler_options_and_source_bodies_exact": true,
+            "all_native_input_packets_exact": true,
+            "runtime_executable_sections_exact": {
+              ".interp": [
+                28,
+                884,
+                "9097c98ea70f6f3b01d50145eb72bf55ad1f4e9713bccf27bd6405d6254eed00"
+              ],
+              ".gnu.hash": [
+                36,
+                912,
+                "e6a86602266e4388a179a0eaf5339c1cd65a44cb16bd34bff9ba46b207f708e8"
+              ],
+              ".dynsym": [
+                1872,
+                952,
+                "7723e3f413429d58ff6d9c9906342b150135fc540e375738b53eacb6783f350b"
+              ],
+              ".dynstr": [
+                1528,
+                2824,
+                "08a45118f251a66300512d0f7bccd5598dc1e06c6779987486d6b49f614c0f8b"
+              ],
+              ".gnu.version": [
+                156,
+                4352,
+                "1766a2c806b77f61286a906f66afb659f65f9ad8037abab670b0a3b4e8d67662"
+              ],
+              ".gnu.version_r": [
+                240,
+                4512,
+                "7f5cfaa75429037282de047129d0ba981509611418508164a059f52c048ff8b8"
+              ],
+              ".rela.dyn": [
+                55944,
+                4752,
+                "7cfd885138006162f055b5e4c4ed5af1265999df066d2e037b469cf2f4d52c3f"
+              ],
+              ".rela.plt": [
+                1728,
+                60696,
+                "3fcb82e19fa7d56e3799bf808d533b2f2d865f13925d90c7df7c7a7ff6b566fa"
+              ],
+              ".init": [
+                27,
+                65536,
+                "385f1fdf1a2670d71c99a4224e0202bf7ced70e61a69ecaef356a6f791aee40d"
+              ],
+              ".plt": [
+                1168,
+                65568,
+                "a05d77f9ace51e32196346a18c68aa5d70f29ca875ec5ac05cda67de72a58b89"
+              ],
+              ".plt.got": [
+                8,
+                66736,
+                "c53642ba8924ed34260fb9e9d4a9cbdf19ea4e262e74c9580ac79e61cf185880"
+              ],
+              ".text": [
+                4331175,
+                66752,
+                "3b3adfa72dc31266ce8739ca7b98085a43a275ae0e806f757d80a5dcf398a71b"
+              ],
+              ".fini": [
+                13,
+                4397928,
+                "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+              ],
+              ".rodata": [
+                308268,
+                4399104,
+                "f55172775b12dc929f7dd85f1ef6a7a61dde91cba90ecdee3362f84491e08fa2"
+              ],
+              ".eh_frame_hdr": [
+                18532,
+                4707372,
+                "cdea570459fe4e9f0ed50a94d7aaa68f3b09ab32489772bb57d09efb65632228"
+              ],
+              ".eh_frame": [
+                114096,
+                4725904,
+                "fd96b5351b6c4a688148367a9feaff4685694d62de0684a2203c6d320a67be8e"
+              ],
+              ".note.gnu.property": [
+                32,
+                4840000,
+                "3bdfd4490ce4eec87206b962d1c567641092e84b05b1fffb509b6fef1d0b7ee9"
+              ],
+              ".note.ABI-tag": [
+                32,
+                4840032,
+                "6e48317ad93a8ac2dc04321465ede06d1274543fc8ab172e68171a9d684bb313"
+              ],
+              ".init_array": [
+                8,
+                4843760,
+                "dd937afd457bbce55ca100362583defe3c8d140289d98185586e1b62e275cbae"
+              ],
+              ".fini_array": [
+                8,
+                4843768,
+                "dd6f5182073eda42af349ca69308cb8b7a88a87b8710bc8b4e3b66b746fb79a9"
+              ],
+              ".data.rel.ro": [
+                49720,
+                4843776,
+                "fe1d3de75923d1c276c14ce544ff243f381e69745945d0cacaed00528d6d1fc0"
+              ],
+              ".dynamic": [
+                560,
+                4893496,
+                "041d64459f857f8b1f13ef5c8fe5a02085d358767fabec48f87b48848ee05f9c"
+              ],
+              ".got": [
+                664,
+                4894056,
+                "d8333366fd90b1d5c25e4fc8a9fbda79fbe64648d43f696a56799a8840ddca89"
+              ],
+              ".data": [
+                73256,
+                4894720,
+                "444c8ae8879eb8e38dce46b76c12f4f6122e42eb2d8f8f728143e9d46004e361"
+              ],
+              ".bss": [
+                4480,
+                4968000,
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              ]
+            },
+            "excluded_nonruntime_metadata": "PE timestamp/checksum/header and nonruntime debug/symbol tables, ELF build-id note only. Actual original and new complete executable bytes and hashes remain retained.",
+            "old_executable_sha256": "1159f26c1ab915176a7fcaa7b9413b57a202d1e8adae2a0fdd7be8112e0a2065",
+            "new_executable_sha256": "1159f26c1ab915176a7fcaa7b9413b57a202d1e8adae2a0fdd7be8112e0a2065",
+            "native_model_replay_claim": false
+          },
+          "current_binding": "4e2d4ca9f06aaaf0ec35b572c6dc22a986882365ea5b0000ec2762a115591cf7",
+          "new_validator_mutation_refusal": {
+            "reason": "Changed normalized host app/hybrid_water/native_inventory.py",
+            "native_calls": 0,
+            "compiler_calls": 0,
+            "positive_installation_verified_first": true,
+            "mutated_body_sha256": "cd9ebaa8cb9d9ae6237c20bbcbb7822f26653c584eca5f0a818d8bd18a8c4d94"
+          },
+          "old_incomplete_fingerprint_refused": {
+            "returncode": 1,
+            "native_calls": 0
+          },
+          "fresh_two_day_and_own_cold_native_exact_to_actual_full_trajectory": true,
+          "all_unchanged_full481_physics_revalidated": true,
+          "all_old_raw_bundles_capsules_and_bindings_preserved": true,
+          "model_replay_scope": "Only actual current first-two-day/own-cold/rollback acceptance seam; no duplicated full481 or fabricated current-head seasonal run."
+        },
+        "binding13/current-binding/interface-controls/REPORT13.json": {
+          "status": "ACTUAL_OPTIONAL_SOURCE_INTERFACE_FOUR_REFUSALS_PASS",
+          "events": [
+            {
+              "label": "compile",
+              "argv": [
+                "/usr/bin/gfortran",
+                "-O2",
+                "-std=f2008",
+                "-ffree-line-length-none",
+                "-ffp-contract=off",
+                "-I/home/runner/work/_temp/binding13/current-binding/interface-controls",
+                "-J/home/runner/work/_temp/binding13/current-binding/interface-controls",
+                "-I/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2/bundle/native-build",
+                "-c",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/source_interface13.f90",
+                "-o",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/main.o"
+              ],
+              "seconds": 1.8787100019999983,
+              "limit_seconds": 20,
+              "returncode": 0
+            },
+            {
+              "label": "link",
+              "argv": [
+                "/usr/bin/gfortran",
+                "@/home/runner/work/_temp/binding13/current-binding/interface-controls/link.rsp"
+              ],
+              "seconds": 0.190614183000001,
+              "limit_seconds": 20,
+              "returncode": 0
+            },
+            {
+              "label": "actual-four-refusals",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/source_interface13.exe"
+              ],
+              "seconds": 0.021768268000002422,
+              "limit_seconds": 20,
+              "returncode": 0
+            }
+          ],
+          "source_sha256": "cf3bc3f1e2fe0df4f176da89582fb7759d7342ae24753c5374f3135fc61437db",
+          "executable_sha256": "055309d519b4359bbc48029939422a7f1a59cf60c777c0980623304d72f9b3c1",
+          "solver_calls": 0
+        },
+        "binding13/current-binding/owner-day1/REPORT13.json": {
+          "status": "ACTUAL_SEASONAL_MACRO_PROCESS_REFUSAL_FULL_ROLLBACK_INDEPENDENT_RETRY_AND_COLD_PASS",
+          "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "BUILD_source": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "origin_sha256": "eada12c32889bcefcc9a974a2e3dba20b34c976292642ed4c8bd3b711e4d92ef",
+          "day": 1,
+          "events": [
+            {
+              "label": "compile",
+              "argv": [
+                "/usr/bin/gfortran",
+                "-O2",
+                "-std=f2008",
+                "-ffree-line-length-none",
+                "-ffp-contract=off",
+                "-I/home/runner/work/_temp/binding13/current-binding/owner-day1",
+                "-J/home/runner/work/_temp/binding13/current-binding/owner-day1",
+                "-I/home/runner/work/_temp/normalized13/arch-mod13-normalized-O2/bundle/native-build",
+                "-c",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.f90",
+                "-o",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/main.o"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 5.272699201999998,
+              "limit_seconds": 20
+            },
+            {
+              "label": "link",
+              "argv": [
+                "/usr/bin/gfortran",
+                "@/home/runner/work/_temp/binding13/current-binding/owner-day1/link.rsp"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.35568948600000283,
+              "limit_seconds": 20
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/direct.bin",
+                "8150303804892822731",
+                "1.0009999999999999",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.20939277500000486,
+              "limit_seconds": 20
+            },
+            {
+              "label": "retry",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/retry.bin",
+                "8150303804892822731",
+                "1.0009999999999999",
+                "reject"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.2161145359999992,
+              "limit_seconds": 20
+            },
+            {
+              "label": "two-half",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/two-half.bin",
+                "8150303804892822731",
+                "1.002",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.21460784699999635,
+              "limit_seconds": 20
+            },
+            {
+              "label": "cold-half",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/direct.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/cold-half.bin",
+                "8150303804892822731",
+                "1.002",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.2030450939999966,
+              "limit_seconds": 20
+            }
+          ],
+          "scope": "Diagnostic source-bound strict one-Newton refusal, full committed native rollback, immediate ordinary-policy smaller retry and independent direct; no default-budget failure or full-day speed claim",
+          "original_main_sha256": "94c1c32a33c5474623754322d6c636c077474a32fe68959dda089fc10ce48165",
+          "generated_main_sha256": "f37ba3ef006ebcf24345404cf82e7ca9064f98b10837bf7804dcedd4554b9a86",
+          "executable_sha256": "514b82d6335a14bdd2476feff168e1da64a80a032da95bb240cd631169e19d6e",
+          "full_rollback_native_exact": true,
+          "retry_independent_direct_native_exact": true,
+          "two_half_own_cold_native_exact": true,
+          "rejection_headcalc_calls": 1,
+          "rejection_solver_rejections": 1,
+          "accepted_root_amount_cm": 3.9211163952081573e-07,
+          "accepted_root_receipts": [
+            [
+              1.0,
+              1.0000499999999999,
+              1.9605581975997253e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0000499999999999,
+              1.0001,
+              1.960558197608432e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0001,
+              1.0002,
+              3.921116395208157e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0002,
+              1.0003,
+              3.921116395208157e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0003,
+              1.0005,
+              7.842232790416314e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0005,
+              1.0007,
+              7.842232790416314e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0007,
+              1.0008499999999998,
+              5.8816745928078824e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0008499999999998,
+              1.001,
+              5.881674592816589e-08,
+              30.0,
+              0.0007842232790417178
+            ]
+          ]
+        },
+        "binding13/current-binding/source-controls/REPORT13.json": {
+          "status": "ACTUAL_NORMALIZED_SEASON_SOURCE_AND_PACKET_REFUSALS_PASS",
+          "cases": [
+            {
+              "label": "missing-crop",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Complete source crop/calendar binding required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "reordered-crops",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Complete source crop/calendar binding required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "weather-year-missing",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Every complete weather year required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "source-path-escape",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Distinct regular relative source required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "source-hash",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Changed bound source crop1.json",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "unsupported-IDEV",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Unsupported active crop selector IDEV",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "overlapping-calendar",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Ordered source calendar inside full project period required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "material-origin",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Material and full seasonal origin differ",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "CRC-correct-regenerated-controls",
+              "refused": true,
+              "reason": "Changed regenerated normalized packet controls09.bin",
+              "native_calls": 0,
+              "compiler_calls": 0
+            }
+          ],
+          "model_calls": 0,
+          "compiler_calls": 0
+        }
+      }
+    },
+    {
+      "descriptor": {
+        "id": 17014097960,
+        "node_id": "MDg6QXJ0aWZhY3QxNzAxNDA5Nzk2MA==",
+        "name": "arch-mod13-binding-O0",
+        "size_in_bytes": 15966283,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17014097960",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/17014097960/zip",
+        "expired": false,
+        "digest": "sha256:57759f8c09f70d2b4ee1ff374001bda0c3ac6c1c29b22b4ab8fb9c250dc3e7fb",
+        "created_at": "2026-12-16T15:14:21Z",
+        "updated_at": "2026-12-16T15:14:21Z",
+        "expires_at": "2027-01-15T15:14:19Z",
+        "workflow_run": {
+          "id": 49829743328,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-normalized-macro-seasons13",
+          "head_sha": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c"
+        }
+      },
+      "original_bytes": 15966283,
+      "original_sha256": "57759f8c09f70d2b4ee1ff374001bda0c3ac6c1c29b22b4ab8fb9c250dc3e7fb",
+      "parts": [
+        {
+          "path": "CI13_BINDING_arch-mod13-binding-O0_001.zip",
+          "sha256": "16ae24542b7982be7586bda027549b2f84194d3a853753109098a2b269cb2b87",
+          "payload_sha256": "57759f8c09f70d2b4ee1ff374001bda0c3ac6c1c29b22b4ab8fb9c250dc3e7fb",
+          "payload_bytes": 15966283
+        }
+      ],
+      "reports": {
+        "binding13/current-binding/BINDING_REPORT13.json": {
+          "status": "ACTUAL_COMPLETE_RUNTIME_BINDING_EXTENSION_FOCUSED_AND_RETAINED_FULL_SEASON_REVALIDATION_PASS",
+          "opt": "O0",
+          "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "impact": {
+            "scientific_actor": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_host_fields": 14,
+            "new_host_fields": 15,
+            "exact_only_one_added_validator_filename": true,
+            "validator_body_unchanged_since_actual_full_science": true,
+            "all_compiled_source_bodies_unchanged": true,
+            "old_binding": "af6623b01689b1a5763aae68d328bfef0c0ddd372cfd52d56a70898de70f5e61",
+            "old_build_source": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_host_source": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+            "old_macro_host_git_sha256": "ca46f8c4187c44827fa7fb95a1773bddf5c4d5a6df5770e3a8cf180caab4ed08",
+            "current_macro_host_sha256": "4f4cb2a453d89eb3ea7ec6a1aca56f08dbe3df0e42e531127a2c626daaab5bc4",
+            "new_validator_sha256": "283b6ee51da3e2460adeb651cccabab4185956812b9c3e85bff173ac60a3156f"
+          },
+          "events": [
+            {
+              "label": "normal-current-binding-build",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--build-only",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--kernel-opt",
+                "O0",
+                "--reuse-record",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0/bundle/native-build/BUILD.json"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 0.7509087259999987
+            },
+            {
+              "label": "current-normal-binding-focus",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/focus_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--work",
+                "/home/runner/work/_temp/binding13/current-binding"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 16.706714714999997
+            },
+            {
+              "label": "all-retained-full481-current-validator-readback",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/audit_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--previous-bundle",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0/bundle",
+                "--prefix",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0/pilot-two-days",
+                "--work",
+                "/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0",
+                "--reference-zip",
+                "/home/runner/work/_temp/binding13/CI12_LINUX_O0_QUALIFIED_arch-mod12-O0_RAW.zip",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/INHERITED_FULL_REVALIDATION13.json",
+                "--views-output",
+                "/home/runner/work/_temp/binding13/current-binding/INHERITED_SEASON_VIEWS13.json"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 3.005601170999995
+            }
+          ],
+          "full_model_replays": 0,
+          "compiled_identity": {
+            "all_linked_object_payloads_and_order_exact": true,
+            "all_compiler_options_and_source_bodies_exact": true,
+            "all_native_input_packets_exact": true,
+            "runtime_executable_sections_exact": {
+              ".interp": [
+                28,
+                884,
+                "9097c98ea70f6f3b01d50145eb72bf55ad1f4e9713bccf27bd6405d6254eed00"
+              ],
+              ".gnu.hash": [
+                36,
+                912,
+                "e6a86602266e4388a179a0eaf5339c1cd65a44cb16bd34bff9ba46b207f708e8"
+              ],
+              ".dynsym": [
+                1872,
+                952,
+                "8f6ad78edba120d3126636992379746966500177b5879425e3cbb742c8be8ecb"
+              ],
+              ".dynstr": [
+                1529,
+                2824,
+                "087335cc5878f5d9107ef9fefa643f73da1f8885eb03c94fb49271540c961854"
+              ],
+              ".gnu.version": [
+                156,
+                4354,
+                "5c7e605ab3a01e312d0e6ba8afe066383e65ffa16b09146374b1640fa7a1c02d"
+              ],
+              ".gnu.version_r": [
+                208,
+                4512,
+                "3beaefb55432af4d8f88de84678f38d6a94dd885ff218da9b3fcb732a6fd2d2b"
+              ],
+              ".rela.dyn": [
+                55608,
+                4720,
+                "922fd4259baf2233454bdc39913e7da2782a3d64c1493a504c14b1ed6ec017ad"
+              ],
+              ".rela.plt": [
+                1728,
+                60328,
+                "3f7a1065d5942dc87fab428b9893bdc5e9728d045a224563491cbd730294c6db"
+              ],
+              ".init": [
+                27,
+                65536,
+                "4a3fc8ad7386a3150c4067920eb8c1e706c0bbcc4457087d01bd27d5c452458b"
+              ],
+              ".plt": [
+                1168,
+                65568,
+                "e7302f58c58cfef1ed4f058697676f9a0b39e72b7c538360bf9b06d629e2a091"
+              ],
+              ".plt.got": [
+                8,
+                66736,
+                "a5d79f3687b761f5f1e64c2dcc4f5d675c063eead46869c9abbd452c0b5b43ee"
+              ],
+              ".text": [
+                12536674,
+                66752,
+                "38fcbe8105f55a44401d79db24db80a09d252ba90796d2e4b2c1440153b62cc9"
+              ],
+              ".fini": [
+                13,
+                12603428,
+                "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+              ],
+              ".rodata": [
+                2143712,
+                12607488,
+                "610af7f5858a732853a38d024295706c97d5eacc417b8ac2c299c9487390111d"
+              ],
+              ".eh_frame_hdr": [
+                20468,
+                14751200,
+                "b59829eed42b155996b52645e439ccf8354372501d9b3f79ca3b390759eb7ddf"
+              ],
+              ".eh_frame": [
+                91368,
+                14771672,
+                "7bceadc13927725f1fb169bc217c229a30f4b6ef030bd0498d1cfec05a7a2e77"
+              ],
+              ".note.gnu.property": [
+                32,
+                14863040,
+                "3bdfd4490ce4eec87206b962d1c567641092e84b05b1fffb509b6fef1d0b7ee9"
+              ],
+              ".note.ABI-tag": [
+                32,
+                14863072,
+                "6e48317ad93a8ac2dc04321465ede06d1274543fc8ab172e68171a9d684bb313"
+              ],
+              ".init_array": [
+                8,
+                14866800,
+                "2f9a84e773315f4a6755ca5815d39e68638f6688cd36764531471529bb9cd280"
+              ],
+              ".fini_array": [
+                8,
+                14866808,
+                "bba31c35643058f7bca11c281989d5a71922deb11a3f2659eab03a94b495cd98"
+              ],
+              ".data.rel.ro": [
+                49624,
+                14866816,
+                "cbe0a350f0a6e1edf78dd127a1d6131e61b5a6ebb1abc1f9bbb503da6beb05e1"
+              ],
+              ".dynamic": [
+                544,
+                14916440,
+                "4f61f85e3e3f85edc4153a35d1a245541577a1b3934cc29d69718ccffa065ba5"
+              ],
+              ".got": [
+                640,
+                14916984,
+                "6c9d753a583e0d37c8ba741e3e780c36cd72118cba8f3b75cec4bcf29424fdb0"
+              ],
+              ".data": [
+                73248,
+                14917632,
+                "4e8ba7b26279d698912330ff7be5a9aa0e205957a27650678a3ac8ec455ae6cd"
+              ],
+              ".bss": [
+                11616,
+                14990880,
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              ]
+            },
+            "excluded_nonruntime_metadata": "PE timestamp/checksum/header and nonruntime debug/symbol tables, ELF build-id note only. Actual original and new complete executable bytes and hashes remain retained.",
+            "old_executable_sha256": "a5c24c8aa823d2f9c7cc640edae81b0a1e9f3ae224cf6d73017079cb83b5d592",
+            "new_executable_sha256": "a5c24c8aa823d2f9c7cc640edae81b0a1e9f3ae224cf6d73017079cb83b5d592",
+            "native_model_replay_claim": false
+          },
+          "current_binding": "e903307e56748a77543166269d74a2f747cf56c177ab19a4888e39fcfb280640",
+          "new_validator_mutation_refusal": {
+            "reason": "Changed normalized host app/hybrid_water/native_inventory.py",
+            "native_calls": 0,
+            "compiler_calls": 0,
+            "positive_installation_verified_first": true,
+            "mutated_body_sha256": "cd9ebaa8cb9d9ae6237c20bbcbb7822f26653c584eca5f0a818d8bd18a8c4d94"
+          },
+          "old_incomplete_fingerprint_refused": {
+            "returncode": 1,
+            "native_calls": 0
+          },
+          "fresh_two_day_and_own_cold_native_exact_to_actual_full_trajectory": true,
+          "all_unchanged_full481_physics_revalidated": true,
+          "all_old_raw_bundles_capsules_and_bindings_preserved": true,
+          "model_replay_scope": "Only actual current first-two-day/own-cold/rollback acceptance seam; no duplicated full481 or fabricated current-head seasonal run."
+        },
+        "binding13/current-binding/FOCUSED_REPORT13.json": {
+          "status": "ACTUAL_NORMALIZED_SOURCE_INTERFACE_REFUSAL_DAY1_ROLLBACK_TWO_DAY_ALIAS_AND_OWN_COLD_PASS",
+          "binding": "e903307e56748a77543166269d74a2f747cf56c177ab19a4888e39fcfb280640",
+          "events": [
+            {
+              "label": "source-controls",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/source_controls13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--input",
+                "/home/runner/work/_temp/normalized13/source-cache/input/season.json",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/source-controls"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 0.2501073899999966
+            },
+            {
+              "label": "interface-controls",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/interface_controls13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 2.137710897000005
+            },
+            {
+              "label": "pilot-two-days",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-project",
+                "--full-seasons",
+                "--build-bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days",
+                "--days",
+                "2",
+                "--checkpoint-at",
+                "1",
+                "--checkpoint-at",
+                "2"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 6.506241709000001
+            },
+            {
+              "label": "pilot-alias-cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--macro-v5-crop-phase",
+                "--full-seasons",
+                "--build-bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--restart",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/accepted-day-1.zip",
+                "--days",
+                "2",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-cold-one-two"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 3.789615548999997
+            },
+            {
+              "label": "day1-actual-rollback",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/probe_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--origin",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "--day",
+                "1",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 2.82057125499999
+            },
+            {
+              "label": "eight-checkpoint-refusals",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/refuse_normalized13.py",
+                "--bundle",
+                "/home/runner/work/_temp/binding13/current-binding/bundle",
+                "--checkpoint",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/accepted-day-2.zip",
+                "--output",
+                "/home/runner/work/_temp/binding13/current-binding/preflight-refusals"
+              ],
+              "returncode": 0,
+              "orchestration_seconds": 1.0746283370000071
+            }
+          ],
+          "complete_original_history_cold_exact": true,
+          "all_daily_native_bytes_cold_exact": true
+        },
+        "binding13/current-binding/interface-controls/REPORT13.json": {
+          "status": "ACTUAL_OPTIONAL_SOURCE_INTERFACE_FOUR_REFUSALS_PASS",
+          "events": [
+            {
+              "label": "compile",
+              "argv": [
+                "/usr/bin/gfortran",
+                "-O0",
+                "-std=f2008",
+                "-ffree-line-length-none",
+                "-ffp-contract=off",
+                "-g",
+                "-fcheck=all",
+                "-ffpe-trap=invalid,zero,overflow",
+                "-I/home/runner/work/_temp/binding13/current-binding/interface-controls",
+                "-J/home/runner/work/_temp/binding13/current-binding/interface-controls",
+                "-I/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0/bundle/native-build",
+                "-c",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/source_interface13.f90",
+                "-o",
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/main.o"
+              ],
+              "seconds": 1.7887879010000063,
+              "limit_seconds": 20,
+              "returncode": 0
+            },
+            {
+              "label": "link",
+              "argv": [
+                "/usr/bin/gfortran",
+                "@/home/runner/work/_temp/binding13/current-binding/interface-controls/link.rsp"
+              ],
+              "seconds": 0.1388451669999995,
+              "limit_seconds": 20,
+              "returncode": 0
+            },
+            {
+              "label": "actual-four-refusals",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/interface-controls/source_interface13.exe"
+              ],
+              "seconds": 0.04463394399999743,
+              "limit_seconds": 20,
+              "returncode": 0
+            }
+          ],
+          "source_sha256": "cf3bc3f1e2fe0df4f176da89582fb7759d7342ae24753c5374f3135fc61437db",
+          "executable_sha256": "1da14875313e42afd62ead0366daffdad0a1e22c08ad8c78956f58668525e3d2",
+          "solver_calls": 0
+        },
+        "binding13/current-binding/owner-day1/REPORT13.json": {
+          "status": "ACTUAL_SEASONAL_MACRO_PROCESS_REFUSAL_FULL_ROLLBACK_INDEPENDENT_RETRY_AND_COLD_PASS",
+          "head": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "BUILD_source": "7ee1cd21bea803d64459866730f7a4eb7ab5e12c",
+          "origin_sha256": "eada12c32889bcefcc9a974a2e3dba20b34c976292642ed4c8bd3b711e4d92ef",
+          "day": 1,
+          "events": [
+            {
+              "label": "compile",
+              "argv": [
+                "/usr/bin/gfortran",
+                "-O0",
+                "-std=f2008",
+                "-ffree-line-length-none",
+                "-ffp-contract=off",
+                "-g",
+                "-fcheck=all",
+                "-ffpe-trap=invalid,zero,overflow",
+                "-I/home/runner/work/_temp/binding13/current-binding/owner-day1",
+                "-J/home/runner/work/_temp/binding13/current-binding/owner-day1",
+                "-I/home/runner/work/_temp/normalized13/arch-mod13-normalized-O0/bundle/native-build",
+                "-c",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.f90",
+                "-o",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/main.o"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 1.5893029149999904,
+              "limit_seconds": 20
+            },
+            {
+              "label": "link",
+              "argv": [
+                "/usr/bin/gfortran",
+                "@/home/runner/work/_temp/binding13/current-binding/owner-day1/link.rsp"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.14550898200000972,
+              "limit_seconds": 20
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/direct.bin",
+                "8150303804892822731",
+                "1.0009999999999999",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.2310079949999988,
+              "limit_seconds": 20
+            },
+            {
+              "label": "retry",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/retry.bin",
+                "8150303804892822731",
+                "1.0009999999999999",
+                "reject"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.2309013240000013,
+              "limit_seconds": 20
+            },
+            {
+              "label": "two-half",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/pilot-two-days/day-0001/native.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/two-half.bin",
+                "8150303804892822731",
+                "1.002",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.2321147889999935,
+              "limit_seconds": 20
+            },
+            {
+              "label": "cold-half",
+              "argv": [
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/seasonal_probe.exe",
+                "/home/runner/work/_temp/binding13/current-binding/bundle/input/native-input",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/direct.bin",
+                "/home/runner/work/_temp/binding13/current-binding/owner-day1/cold-half.bin",
+                "8150303804892822731",
+                "1.002",
+                "direct"
+              ],
+              "returncode": 0,
+              "censored": false,
+              "seconds": 0.20654767899999626,
+              "limit_seconds": 20
+            }
+          ],
+          "scope": "Diagnostic source-bound strict one-Newton refusal, full committed native rollback, immediate ordinary-policy smaller retry and independent direct; no default-budget failure or full-day speed claim",
+          "original_main_sha256": "94c1c32a33c5474623754322d6c636c077474a32fe68959dda089fc10ce48165",
+          "generated_main_sha256": "f37ba3ef006ebcf24345404cf82e7ca9064f98b10837bf7804dcedd4554b9a86",
+          "executable_sha256": "e869d081121b369a00782c44522151d699cb86bd02a1310ab64c3406d4c6605a",
+          "full_rollback_native_exact": true,
+          "retry_independent_direct_native_exact": true,
+          "two_half_own_cold_native_exact": true,
+          "rejection_headcalc_calls": 1,
+          "rejection_solver_rejections": 1,
+          "accepted_root_amount_cm": 3.9211163952081573e-07,
+          "accepted_root_receipts": [
+            [
+              1.0,
+              1.0000499999999999,
+              1.9605581975997253e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0000499999999999,
+              1.0001,
+              1.960558197608432e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0001,
+              1.0002,
+              3.921116395208157e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0002,
+              1.0003,
+              3.921116395208157e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0003,
+              1.0005,
+              7.842232790416314e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0005,
+              1.0007,
+              7.842232790416314e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0007,
+              1.0008499999999998,
+              5.8816745928078824e-08,
+              30.0,
+              0.0007842232790417178
+            ],
+            [
+              1.0008499999999998,
+              1.001,
+              5.881674592816589e-08,
+              30.0,
+              0.0007842232790417178
+            ]
+          ]
+        },
+        "binding13/current-binding/source-controls/REPORT13.json": {
+          "status": "ACTUAL_NORMALIZED_SEASON_SOURCE_AND_PACKET_REFUSALS_PASS",
+          "cases": [
+            {
+              "label": "missing-crop",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Complete source crop/calendar binding required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "reordered-crops",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Complete source crop/calendar binding required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "weather-year-missing",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Every complete weather year required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "source-path-escape",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Distinct regular relative source required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "source-hash",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Changed bound source crop1.json",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "unsupported-IDEV",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Unsupported active crop selector IDEV",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "overlapping-calendar",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Ordered source calendar inside full project period required",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "material-origin",
+              "refused": true,
+              "error_type": "ValueError",
+              "reason": "Material and full seasonal origin differ",
+              "native_calls": 0,
+              "compiler_calls": 0
+            },
+            {
+              "label": "CRC-correct-regenerated-controls",
+              "refused": true,
+              "reason": "Changed regenerated normalized packet controls09.bin",
+              "native_calls": 0,
+              "compiler_calls": 0
+            }
+          ],
+          "model_calls": 0,
+          "compiler_calls": 0
+        }
+      }
+    }
+  ],
+  "selected_terminal_job": null,
+  "full_run_terminal_success": true,
+  "omitted_artifacts": [],
+  "decoding": "For each artifact concatenate payload.bin from numbered containers in recorded order. These are exact original API ZIP bytes, not a regenerated archive."
+}

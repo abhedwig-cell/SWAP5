@@ -1,0 +1,9 @@
+{
+  "status": "ORIGINAL95_INACTIVE_CUSTOM_CSV_LIST_REFUSAL_PRESERVED",
+  "actual_execution_source": "a8cddfd7b82c43ebff74b4947c813b4e1460db8d",
+  "original_error": " Data file   ./SWAP.SWP with 208 variables parsed by RDINDX\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Contents of ./SWAP.SWP recovered from TMP file\n Data file   283.MET with  12 variables parsed by RDINDX\n METFIL: all meteo data read and stored.\n Contents of ./SWAP.SWP recovered from TMP file\n Data file   ZERO95.TGS with   2 variables parsed by RDINDX\n ERROR in csv_write: Item S_CONC in userlist not known in vars%name. Adjust inlist_csv!\n ERROR in csv_write: Item S_CONC in userlist not known in vars%name. Adjust inlist_csv!\n",
+  "new_model_processes": 1,
+  "selected_endpoint_or_thermal_frames_produced": false,
+  "correction": "Disable optional custom CSV SWCSV=0 for these new standalone controls; preserve original numerical code and dedicated95 trace. No current public CSV qualification claim.",
+  "whole_SWAP_energy_qualified": false
+}

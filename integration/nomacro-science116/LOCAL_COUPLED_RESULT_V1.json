@@ -1,0 +1,114 @@
+{
+  "status": "INDEPENDENT_REAL_WARM_CDE_ABORT_RECOVERY_ENERGY_NATIVE_AND_ORIGINAL112_BYTE_PRESERVATION_PASS",
+  "actual_reader_source": "9f1c745a488d44bebd15d4f744783864f47b32ab",
+  "original_retained": {
+    "data": "1688d5eed12b2794a6b8f0663a9df221a588fc45",
+    "ref": "refs/heads/codex/nomacro-science112-local-data",
+    "manifest_path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.parts.json",
+    "bytes": 48210474,
+    "sha256": "edfc57892efae1f23ad64b6d19571491fa886acbe6fa5474c9fae45b0378e72a",
+    "parts": [
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "547600f6300e4de1165838c0812431653726540825a70aaf75fd53cec3dac40a",
+        "blob": "4d351b3efec15434d964702944a9d2b1928e909c"
+      },
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part001",
+        "bytes": 14656042,
+        "sha256": "1149a9123ec24841fe75da89e64544d81f17df618d16b7b30e00d67f66514480",
+        "blob": "8de57e505b8817a11460e528e26066a7464845b3"
+      }
+    ],
+    "logical_files": 1824,
+    "unique_new_bodies": 324,
+    "external_exact_unchanged_members": 1190,
+    "actual_retention_source": "fdccef3d4779ee2fa137bf03074dc202ef7e0473",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "same_legacy_worker_private_heap_restored": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "root_task_active": true,
+  "contexts": {
+    "O0": {
+      "native": {
+        "result.end": {
+          "bytes": 1340,
+          "sha256": "6def9637cf14088ed929cdecfdf9b3a944ca540125ad743c27eb7aa0dfe5e3f4",
+          "equal_original112": true
+        },
+        "macro.bin": {
+          "bytes": 1466360,
+          "sha256": "55baf71e990ac5e15faf8aaea71634682dcdcb788ce14246a33f1f06867a5598",
+          "equal_original112": true
+        }
+      },
+      "physical_trace_sha256": {
+        "energy08-trace.txt": "2d08b006f728d0916d9c4b11f414f33b17e07890bd7bbdc407dacc265d33b224",
+        "energy24-surface.txt": "cfea0012a72ab81aa7f01fe68bdbeaa985046a98232708ffe71f03e9fe78e818",
+        "energy24-original-input.txt": "0bc541b89a2bc58a96d1ca887a6c6444db59baf7539a74d157ea931051d88866",
+        "energy24-inventory.txt": "99e065e4c6e0db81bc826f40d5e83647a107e63e78fa973a71328479ee217f18",
+        "energy26-export.txt": "3fa49413f3f9302187598d35c9a25c96b998c9c1e0ef3f8dea7fe4cc6e55e6bd"
+      },
+      "thermal_refusal": 2006,
+      "same_kernel": true,
+      "fresh_worker": true,
+      "unchanged_original112_thermal_frames": 463,
+      "omitted_native_restore_refused_before_commit": true,
+      "energy_prefix_summary": {
+        "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+        "prefix_count": 463,
+        "thermal_prefixes": 463,
+        "completed_event_prefixes": 0,
+        "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+        "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+        "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+        "precision_digits": 100,
+        "reported_residual_used_as_closing_term": false
+      }
+    },
+    "O2": {
+      "native": {
+        "result.end": {
+          "bytes": 1340,
+          "sha256": "6def9637cf14088ed929cdecfdf9b3a944ca540125ad743c27eb7aa0dfe5e3f4",
+          "equal_original112": true
+        },
+        "macro.bin": {
+          "bytes": 1466360,
+          "sha256": "55baf71e990ac5e15faf8aaea71634682dcdcb788ce14246a33f1f06867a5598",
+          "equal_original112": true
+        }
+      },
+      "physical_trace_sha256": {
+        "energy08-trace.txt": "08310417ee63f30f3e0de0625d998519f1ccce67bd9db117ed68a0b61c5701bc",
+        "energy24-surface.txt": "cfea0012a72ab81aa7f01fe68bdbeaa985046a98232708ffe71f03e9fe78e818",
+        "energy24-original-input.txt": "0bc541b89a2bc58a96d1ca887a6c6444db59baf7539a74d157ea931051d88866",
+        "energy24-inventory.txt": "99e065e4c6e0db81bc826f40d5e83647a107e63e78fa973a71328479ee217f18",
+        "energy26-export.txt": "3fa49413f3f9302187598d35c9a25c96b998c9c1e0ef3f8dea7fe4cc6e55e6bd"
+      },
+      "thermal_refusal": 2006,
+      "same_kernel": true,
+      "fresh_worker": true,
+      "unchanged_original112_thermal_frames": 463,
+      "omitted_native_restore_refused_before_commit": true,
+      "energy_prefix_summary": {
+        "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+        "prefix_count": 463,
+        "thermal_prefixes": 463,
+        "completed_event_prefixes": 0,
+        "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+        "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+        "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+        "precision_digits": 100,
+        "reported_residual_used_as_closing_term": false
+      }
+    }
+  }
+}

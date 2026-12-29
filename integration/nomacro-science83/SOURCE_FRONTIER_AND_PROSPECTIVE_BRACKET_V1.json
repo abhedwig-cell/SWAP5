@@ -1,0 +1,41 @@
+{
+  "stage": "SOURCE_FRONTIER_AND_PROSPECTIVE_SURFACE_DISCRIMINATOR_ONLY_NO_MODEL_SELECTED",
+  "baseline": "c573eeb38c8effa5f06585199de8146b2f1e1dc2",
+  "source_sha256": {
+    "src/process/mod_surface_gas_energy63.f90": "1bbdf501b7a446ba95e26263216da6722f266ee8a50a0f3e89864c6b3cbbaaac",
+    "src/process/mod_open_water_phase33.f90": "59e59d4659ae32fd5257b501be742b062cad4e052e441d564aba6e86780a9b05",
+    "tests/nomacro_science82/phase_delivery_persistent82.f90": "51b3035733d025fa8513e5d94acdb690b3985b5d414de61d59773966a79a6e4b"
+  },
+  "existing_phase33_supports_warm_liquid_drain_and_empty_unavailable_temperature": true,
+  "existing_SG63_supports_empty_stocks_and_phase_to_bare_route": true,
+  "accepted82_carrier_deliberately_requires_remaining_ice": true,
+  "production_kernel_change_selected": false,
+  "production_B1_heat_defect_established": false,
+  "prospective_manufactured_discriminator": {
+    "initial_ice_kg_m2": 0.05,
+    "initial_surface_C": -1,
+    "shortwave_W_m2": 260,
+    "longwave_W_m2": 310,
+    "requested_dt_day": 0.001,
+    "actual_seconds": 86.40000000000008,
+    "snow_kg_m2": 0.001,
+    "snow_temperature_C": -2,
+    "sublimation_kg_m2": 1e-05,
+    "prospective_export_mass_kg_m2": 0.05099,
+    "surface_only_bracket_soil_temperature_C": -0.02,
+    "prospective_complete_surface_energy_at_zero_C_J_m2": 356.57849221663196,
+    "prospective_complete_surface_energy_at_twenty_C_J_m2": -24465.298167548972,
+    "joint_soil_surface_solution_not_established": true,
+    "model_seed_temperature_not_inferred_from_this_bracket": true
+  },
+  "concrete_new_energy_question": "Nonzero sensible enthalpy in actual melt export and empty accepted surface state, then an explicitly selected bare continuation; no new public model option.",
+  "energy_limit_J_m2": 1e-05,
+  "mass_limit_kg_m2": 1e-12,
+  "interface_mass_limit_kg_m2": 6.25e-14,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "accepted_intervals": 0,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

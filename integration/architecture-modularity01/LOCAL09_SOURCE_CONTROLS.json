@@ -1,0 +1,39 @@
+{
+  "actual_final_batch": {
+    "source_head": "7b2c57d8371dfc7e81928f58015eb2fa50e91ffc",
+    "events": [
+      {
+        "script": "integration/architecture-modularity01/test_scope.py",
+        "script_sha256": "0789602a1b9c935298d69ac4f74bace4836b883b8002750c2122712b65df0068",
+        "returncode": 0,
+        "seconds": 33.85200140000234
+      },
+      {
+        "script": "integration/architecture-modularity01/verify_scope.py",
+        "script_sha256": "36d0f9707469a629ed1547fe8603af70e6030867361da406dd957c594d6124d3",
+        "returncode": 0,
+        "seconds": 31.243863199997577
+      },
+      {
+        "script": "integration/architecture-modularity01/select_native.py",
+        "script_sha256": "095b9869137aa6dfda0c73c1019221feebba548239d08d4f03259f4ca5b9c0ec",
+        "returncode": 0,
+        "seconds": 5.207975499994063
+      }
+    ],
+    "status": "ALL_PASS"
+  },
+  "raw_archive": "LOCAL09_SOURCE_CONTROLS_RAW.zip",
+  "sha256": "524f3bf258e922807054801cf6734fcc2bd1a6c67a32b70cbb88d0602884ea36",
+  "members": {
+    "RESULT.json": "f088d43e31b4cca0bd02e1baa2ab6dab0ef97da5666d3a7b83fdb277d8965c7b",
+    "SCOPE.json": "5ae83716c32e263d754fe0738593c9bd8a09983d4acf977d8ed4d390e0198bee",
+    "select_native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "select_native.stdout": "e5998fc83297f0960c6903a684bb6ea7095bf92e2f12992cca621c19036b01ab",
+    "test_scope.stderr": "819a51205e6fd46702871a115a09cd3b52bef17428f0bb8406008e23e95c3224",
+    "test_scope.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_scope.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_scope.stdout": "2fb36760c16e3cf63fb68a2ab842cdb71529531a61542dbb4c77be9ffbf80e2f"
+  },
+  "all_readbacks": true
+}

@@ -1,0 +1,184 @@
+{
+  "base": "787544cc71ae84fafadbf683a64153c9a007454a",
+  "parts": [
+    {
+      "original_path": "src/process/mod_frozen_ice_surface_energy80.f90",
+      "original_sha256": "3c0d4a257577f726b019051ccd65450c95c65365d0c416b3d2f6c0550a173015",
+      "replacements": [
+        {
+          "old": "mod_frozen_ice_surface_energy80",
+          "new": "mod_frozen_phase_delivery82",
+          "count": 1
+        },
+        {
+          "old": "frozen_ice80",
+          "new": "frozen_phase82",
+          "count": 53
+        },
+        {
+          "old": "pure_ice_surface80",
+          "new": "melting_ice_surface82",
+          "count": 3
+        },
+        {
+          "old": "derive_heads80",
+          "new": "derive_heads82",
+          "count": 4
+        },
+        {
+          "old": "valid80",
+          "new": "valid82",
+          "count": 6
+        },
+        {
+          "old": "FI80_",
+          "new": "FP82_",
+          "count": 37
+        },
+        {
+          "old": "! Opt-in actual Reference / literal SG63 pure-ice skin, snowfall and sublimation.\n! Zero liquid top/bottom face; no melt/pond/rain or default B1 activation.",
+          "new": "! Isolated research carrier: actual Reference / literal SG63 melt delivery.\n! No new physical kernel, original/default modification, retained pond or rain.",
+          "count": 1
+        },
+        {
+          "old": "FP82_NATIVE=8016",
+          "new": "FP82_NATIVE=8216,FP82_COUPLING=8217",
+          "count": 1
+        },
+        {
+          "old": "FP82_INPUT=8011",
+          "new": "FP82_INPUT=8211",
+          "count": 1
+        },
+        {
+          "old": "FP82_STATE=8012",
+          "new": "FP82_STATE=8212",
+          "count": 1
+        },
+        {
+          "old": "FP82_WATER=8013",
+          "new": "FP82_WATER=8213",
+          "count": 1
+        },
+        {
+          "old": "FP82_HEAT=8014",
+          "new": "FP82_HEAT=8214",
+          "count": 1
+        },
+        {
+          "old": "FP82_BINDING=8015",
+          "new": "FP82_BINDING=8215",
+          "count": 1
+        },
+        {
+          "old": "5335464943453830",
+          "new": "5335464D454C3832",
+          "count": 1
+        },
+        {
+          "old": "integer::heat_iterations=0,heat_attempts=0,heat_evaluations=0",
+          "new": "integer::heat_iterations=0,heat_attempts=0,heat_evaluations=0\n  integer::coupling_iterations=0,water_calls=0,heat_calls=0\n  real(real128)::surface_mass_interface_error=0",
+          "count": 1
+        },
+        {
+          "old": "if(s%water%liquid/=0.or.s%water%ice<=0.or.s%water%temperature>=0)return",
+          "new": "if(s%water%liquid/=0.or.s%water%ice<=0.or.s%water%temperature>0)return",
+          "count": 1
+        },
+        {
+          "old": "real(real64)::time,gas_change(c%n)",
+          "new": "real(real64)::time,gas_change(c%n),actual_dt\n  real(real128)::next_rate\n  integer::pass\n  character(32)::tag",
+          "count": 1
+        },
+        {
+          "old": "  q%parameters=>c%geometry;q%base_state%active_nodes=c%n;q%base_state%pressure_head=s%head;q%base_state%water_content=theta",
+          "new": "  actual_dt=(time+dt)-time\n  if(.not.ieee_is_finite(actual_dt).or.actual_dt<=0)return\n  q%parameters=>c%geometry;q%base_state%active_nodes=c%n;q%base_state%pressure_head=s%head;q%base_state%water_content=theta",
+          "count": 1
+        },
+        {
+          "old": "q%boundary%top_flux=0;q%boundary%bottom_flux=0;q%step_duration=dt;q%numerical=water_policy",
+          "new": "q%boundary%top_flux=0;q%boundary%bottom_flux=0;q%step_duration=actual_dt;q%numerical=water_policy",
+          "count": 1
+        },
+        {
+          "old": "call bind_frozen_liquid75(hyd,c%hydraulic,dt,s%ice,c%omega,k)",
+          "new": "call bind_frozen_liquid75(hyd,c%hydraulic,actual_dt,s%ice,c%omega,k)",
+          "count": 1
+        },
+        {
+          "old": "  call solver%solve(q,workspace,r);out%observation%water_status=r%status;out%observation%status=FP82_WATER\n  if(r%status/=SW_SOLVE_CONVERGED)return\n  call observe_reference_water_energy75(q,r,workspace,out%observation%water,k);out%observation%packet_status=k\n  if(k/=WE66_OK)return\n  f=thermal_forcing\n  interval%ready=.true.;interval%context=c%identity;interval%generation=generation+1\n  interval%t0=time;interval%t1=time+dt\n  water_receipt%known=.true.;water_receipt%liquid_only_known=.true.\n  water_receipt%owner='ACTUAL_REFERENCE_FROZEN_ICE80'\n  water_receipt%interior_face=out%observation%water%face_kg_m2(2:c%n)\n  water_receipt%bottom_face=out%observation%water%face_kg_m2(c%n+1)\n  allocate(water_receipt%source_in(c%n),water_receipt%source_out(c%n))\n  water_receipt%source_in=0;water_receipt%source_out=0\n  ! Reference owns exact zero top/bottom liquid faces. The independent all-ice\n  ! surface may receive snow and export vapor, but may not export liquid.\n  if(out%observation%water%face_kg_m2(1)/=0.or.out%observation%water%face_kg_m2(c%n+1)/=0)return\n  call trial_surface_gas63(c%thermal,s%thermal,interval,water_receipt,f,heat_policy,heat)\n  call inspect_trial_surface_gas63(heat,out%observation%surface,candidate)\n  out%observation%heat_status=out%observation%surface%status\n  out%observation%status=FP82_HEAT\n  if(.not.out%observation%surface%available.or.out%observation%heat_status/=SG63_OK)return\n  out%observation%status=FP82_BINDING\n  if(out%observation%surface%liquid_face/=out%observation%water%face_kg_m2(1))return\n",
+          "new": "  f=thermal_forcing\n  interval%ready=.true.;interval%context=c%identity;interval%generation=generation+1\n  interval%t0=time;interval%t1=time+dt\n  water_receipt%known=.true.;water_receipt%liquid_only_known=.true.\n  water_receipt%owner='ACTUAL_REFERENCE_FROZEN_PHASE_DELIVERY82'\n  allocate(water_receipt%source_in(c%n),water_receipt%source_out(c%n))\n  water_receipt%source_in=0;water_receipt%source_out=0\n  do pass=1,16\n   out%observation%coupling_iterations=pass\n   out%observation%water_calls=out%observation%water_calls+1\n   call solver%solve(q,workspace,r)\n   out%observation%water_status=r%status;out%observation%status=FP82_WATER\n   if(r%status/=SW_SOLVE_CONVERGED)return\n   call observe_reference_water_energy75(q,r,workspace,out%observation%water,k);out%observation%packet_status=k\n   if(k/=WE66_OK)return\n   water_receipt%interior_face=out%observation%water%face_kg_m2(2:c%n)\n   water_receipt%bottom_face=out%observation%water%face_kg_m2(c%n+1)\n   if(out%observation%water%face_kg_m2(c%n+1)/=0)return\n   out%observation%heat_calls=out%observation%heat_calls+1\n   call trial_surface_gas63(c%thermal,s%thermal,interval,water_receipt,f,heat_policy,heat)\n   call inspect_trial_surface_gas63(heat,out%observation%surface,candidate)\n   out%observation%heat_status=out%observation%surface%status;out%observation%status=FP82_HEAT\n   if(.not.out%observation%surface%available.or.out%observation%heat_status/=SG63_OK)return\n   if(.not.ieee_is_finite(out%observation%surface%liquid_face))return\n   if(out%observation%surface%liquid_face<0)return\n   out%observation%surface_mass_interface_error=real(out%observation%surface%liquid_face,real128)- &\n     out%observation%water%face_kg_m2(1)\n   write(tag,'(a,i0)')'MELT_ITERATION_',pass\n   write(*,'(a,1x,i0,*(1x,z16.16))')trim(tag),pass, &\n    transfer([q%boundary%top_flux,actual_dt,out%observation%surface%liquid_face],[0_int64]), &\n    transfer(out%observation%water%face_kg_m2(1),[0_int64])\n   if(abs(out%observation%surface_mass_interface_error)<=ML/16)exit\n   out%observation%status=FP82_COUPLING\n   if(pass==16)return\n   ! Legacy Reference qtop is outward-positive: observed downward mass=-10*dt*qtop.\n   next_rate=-real(out%observation%surface%liquid_face,real128)/(10*real(actual_dt,real128))\n   if(.not.ieee_is_finite(next_rate).or.abs(next_rate)>real(huge(1d0),real128))return\n   q%boundary%top_flux=real(next_rate,real64)\n  enddo\n  out%observation%status=FP82_BINDING\n",
+          "count": 1
+        }
+      ],
+      "new_part_sha256": "1bcc555a30670fc770944b1ebea354688762ab74ff884f4ab860e61bb65653b7"
+    },
+    {
+      "original_path": "tests/nomacro_science80/ice_surface_driver80.f90",
+      "original_sha256": "36d0f2ca879ae6def74d5d292119565d1496e760a8929c8de28be2acc11f90b7",
+      "replacements": [
+        {
+          "old": "mod_frozen_ice_surface_energy80",
+          "new": "mod_frozen_phase_delivery82",
+          "count": 1
+        },
+        {
+          "old": "frozen_ice80",
+          "new": "frozen_phase82",
+          "count": 48
+        },
+        {
+          "old": "FI80_",
+          "new": "FP82_",
+          "count": 20
+        },
+        {
+          "old": "program ice_surface_driver80",
+          "new": "program phase_delivery_driver82",
+          "count": 1
+        },
+        {
+          "old": "sw(3)=[1d0,2d0,.5d0]",
+          "new": "sw(3)=[400d0,400d0,400d0]",
+          "count": 1
+        },
+        {
+          "old": "8011801180118011801180118011801180118011801180118011801180118011",
+          "new": "8211821182118211821182118211821182118211821182118211821182118211",
+          "count": 1
+        },
+        {
+          "old": "8055805580558055805580558055805580558055805580558055805580558055",
+          "new": "8255825582558255825582558255825582558255825582558255825582558255",
+          "count": 1
+        },
+        {
+          "old": "if(trim(scenario)/='frozen'.and.trim(scenario)/='mixed')error stop 'unselected scenario'",
+          "new": "if(trim(scenario)/='frozen')error stop 'unselected pilot scenario'",
+          "count": 1
+        },
+        {
+          "old": "DECLARED_PURE_ICE_ATMOSPHERE_FROZEN_REFERENCE80",
+          "new": "DECLARED_MELT_DELIVERY_FROZEN_REFERENCE82",
+          "count": 1
+        },
+        {
+          "old": " first=1;last=3\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  call export_frozen_phase82(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_frozen_phase82(c,before,s,status);if(status/=FP82_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif\n",
+          "new": " first=1;last=1\n if(trim(mode)/='hot')error stop 'unselected pilot process mode'\n",
+          "count": 1
+        },
+        {
+          "old": "  if(.not.o%available.or.o%status/=FP82_OK)error stop 'pure ice cold coupled trial'",
+          "new": "  if(.not.o%available.or.o%status/=FP82_OK)error stop 'pure ice cold coupled trial'\n  if(o%surface%liquid_face<=0.or.o%surface%phase%liquid_export<=0)error stop 'actual melt delivery absent'\n  if(o%surface%surface_temperature_used/=0)error stop 'melt donor is not coexistence zero'\n  write(*,*)'ACTUAL_MELT_COUPLING',o%coupling_iterations,o%water_calls,o%heat_calls\n  call quads('MELT_MASS_INTERFACE',[o%surface_mass_interface_error])",
+          "count": 1
+        }
+      ],
+      "new_part_sha256": "b7f94ebbf0f95da71190cf56f2cf5c5800a23bad49a558049cf7826b86a78a84"
+    }
+  ],
+  "join_separator": "\n",
+  "new_path": "tests/nomacro_science82/phase_delivery_driver82.f90",
+  "new_sha256": "50945838e95591cba2ee091ff39bd376370073f707f6573fd7e8926f17dd14c2",
+  "production_changes": false,
+  "only_isolated_research_state_carrier_and_melt_mass_feedback_protocol": true
+}

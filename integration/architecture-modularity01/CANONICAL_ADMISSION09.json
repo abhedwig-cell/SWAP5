@@ -1,0 +1,60 @@
+{
+  "PR": 2125,
+  "base": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+  "candidate": "7b2c57d8371dfc7e81928f58015eb2fa50e91ffc",
+  "canonical_merge": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "all_selected_premerge_success": [
+    49600660483,
+    49600660498,
+    49600660972,
+    49601042400
+  ],
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "public_interface": "typed-original-continuous-mvg-v1",
+  "profile": "Selected original113-cell35-day bottom7; no general all-states or old discontinuous/frozen-K trajectory equivalence",
+  "rollback_and_own_cold": "Actual O0/O2 missing/nonfinite/valid Newton2 faults,661 physical/history values and1529476 private bytes; complete retry and cold endpoints exact",
+  "postmerge": {
+    "status": "COMPLETE",
+    "selected_success": [
+      49603439567,
+      49603499507,
+      49603495419,
+      49603494449
+    ],
+    "additional_actual_success": [
+      49603439472
+    ],
+    "raw_log_custody": [
+      {
+        "path": "CI_M7_PUSH_LOGS.zip",
+        "bytes": 1349732,
+        "sha256": "76e37d10d88715adddc5029a6c401ff9d054a9bd30795e9648940efde69f2940",
+        "run_count": 8,
+        "all_terminal": true,
+        "outer_and_nested_CRC": "PASS",
+        "failures": []
+      },
+      {
+        "path": "CI_M7_AGGREGATE_LOGS.zip",
+        "bytes": 2275379,
+        "sha256": "45ba1e5391ecaa332083ea9f778d7636e7da457c10bd70311c3dc0019c3b914d",
+        "run_count": 144,
+        "all_terminal": true,
+        "outer_and_nested_CRC": "PASS",
+        "failures": []
+      }
+    ],
+    "selected_native_evidence": "Inherited only from qualified exact-tree candidate7b2c57; no fresh postmerge native execution claim",
+    "cancelled_roles": "Preserved with actual partial logs; no zero-execution or success claim",
+    "tag_remote_verified": {
+      "name": "swap5-water-profiles-2026.12.11",
+      "target": "63ca89974a4b2d0552c462d410a18ea977a0eaed"
+    },
+    "remote_canonical_verified": "afec0682814f98765be2829ad913b74d9bab4b30"
+  },
+  "no_release_or_tag": true
+}

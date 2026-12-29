@@ -1,0 +1,54 @@
+{
+  "status": "ALL_CURRENT_SCIENCE55_LOCAL_COPIES_VERIFIED_AGAINST_ACTUAL_RETAINED_GIT_BYTES",
+  "files": 89,
+  "logical_bytes": 5575263,
+  "cache_files": 15,
+  "retained_archives": [
+    {
+      "data": "a466613c28256106bc8306f53134b0140afc616c",
+      "ref": "refs/heads/codex/nomacro-science55-local-retry-data",
+      "path": "integration/nomacro-science55/RAW/SCIENCE55_LOCAL_RETRY_AND_CONSTITUTIVE_RAW_V1.zip",
+      "bytes": 1415736,
+      "sha256": "37ead73161d53926dc3f796e68635726d8f60cd2ad7a043f6708d4cfe00165c5",
+      "actual_storage_source": "f0521eab22dedc8b484fd4f4c36ebedfc3245007",
+      "logical_files": 100,
+      "unique_bodies": 60,
+      "actual_Git_bytes_read_back": true,
+      "all_logical_member_SHA256_verified": true,
+      "canonical_admitted": false,
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "excluded_pair_actual_selections": 0
+    },
+    {
+      "data": "5059f4a33eb76ac5fbe3347ee6d96a3abb4db679",
+      "ref": "refs/heads/codex/nomacro-science55-energy-source-data",
+      "path": "integration/nomacro-science55/RAW/SCIENCE55_ENERGY_SOURCE_CONTRACT_RAW_V1.zip",
+      "bytes": 36284,
+      "sha256": "e54a1ed2d005c058ee8735d6bb6e27c6f742b1227a3e39dd15da640fb807b4ad",
+      "actual_storage_source": "61664c09ade48b4554aa7c897fe367767a7e06ba",
+      "logical_files": 16,
+      "unique_bodies": 16,
+      "actual_Git_bytes_read_back": true,
+      "all_logical_member_SHA256_verified": true,
+      "canonical_admitted": false,
+      "whole_SWAP_energy_qualified": false,
+      "historical_scientific_equivalence": "NOT_QUALIFIED",
+      "excluded_pair_actual_selections": 0
+    }
+  ],
+  "completed_owned_resource_folders": [
+    "science55-independent-constitutive-read-v1",
+    "science55-local-equation-read-v1",
+    "science55-original-energy-scope-v1",
+    "science55-original-retry-equations-O0-v1",
+    "science55-original-retry-read-v1",
+    "science55-original-unrevalidated-retry-O0-v1",
+    "science55-original-retry-git-cache-v1"
+  ],
+  "root_task_active": true,
+  "unprotect_only_own_cache": true,
+  "no_unique_raw_deleted": true,
+  "admission_state": "UNADMITTED_LOCAL_DIAGNOSTIC",
+  "excluded_pair_actual_selections": 0
+}

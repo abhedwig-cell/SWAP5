@@ -1,0 +1,427 @@
+{
+  "work_unit": "SWAP5-MACRO-ROUTE06",
+  "baseline": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+  "production_SRC": "9e246577a1246a7d97f18cefd06d4b7f48cea169",
+  "status": "SOURCE_AND_ADMITTED_EVIDENCE_COVERAGE_CATALOG_NOT_NEW_RUNTIME_QUALIFICATION",
+  "inventory_scope": "Complete list of42 fields read by original read_macropore, named original global compatibility restrictions and current interface/state gates. Not a complete historical Cartesian product.",
+  "original_reader_inventory_complete": true,
+  "historical_functional_denominator_complete": false,
+  "historical_functional_denominator": "PARTIAL_EXPLICIT_SCOPE",
+  "public_v5_route_implemented": false,
+  "new_native_or_compiler_calls": 0,
+  "qualification_authorities": [
+    {
+      "id": "macro-integration05",
+      "source": "1efcbdac76287ab4f680b3b2e4e3211af7e57b49",
+      "path": "integration/macro-integration05/CANONICAL_ADMISSION_RECEIPT.json",
+      "role": "Actual bounded macro core/integration; full481 water/calendar and own native scopes"
+    },
+    {
+      "id": "nonmacro-release06",
+      "source": "c44348fda5bab6acbd7bbfcc8ce5f17a125dcf41",
+      "path": "integration/f-ci/nomacro-complete01/RELEASE06_CANONICAL_ADMISSION_RECEIPT_V1.json",
+      "role": "Current nonmacro public release; not macro1/v5 authority"
+    }
+  ],
+  "inherited_readiness": {
+    "MACRO_CORE_READY": true,
+    "MACRO_INTEGRATED_READY": true,
+    "MACRO_EXTENDED_READY": false,
+    "MACRO_HISTORICAL_COMPLETE": false,
+    "MACRO_SCIENTIFIC_EQUIVALENCE": "NOT_QUALIFIED"
+  },
+  "rows": [
+    {
+      "id": "M01",
+      "capability": "Main bypass and kinematic wave",
+      "original_reader_fields": [
+        "SWMBF",
+        "NKWT"
+      ],
+      "historical_source_domain": "SWMBF1 instantaneous; SWMBF2 kinematic, NKWT2..4",
+      "current_implementation": "standard config and v5 rate gate require SWMBF1",
+      "current_qualification": "QUALIFIED_BOUNDED_SWMBF1",
+      "proposed_public_v5_action": "Require1; reject2 and active NKWT",
+      "missing_evidence_or_contract": "Kinematic-wave state/rates/transaction/native contract not admitted",
+      "source_fact_ids": [
+        "configuration",
+        "v5_rates"
+      ]
+    },
+    {
+      "id": "M02",
+      "capability": "Absorption operator identity",
+      "original_reader_fields": [
+        "SWABS"
+      ],
+      "historical_source_domain": "SWABS1 sorptivity; SWABS2 updated/diffusion",
+      "current_implementation": "Named v1..v5 options exist; public binding must explicitly set hydraulic_potential_wall=true",
+      "current_qualification": "QUALIFIED_BOUNDED_EXPLICIT_V5_SWABS1",
+      "proposed_public_v5_action": "Require explicit v5 and SWABS1; reject2 or implicit/other named operator",
+      "missing_evidence_or_contract": "No generic original SWABS2 or default-v1-to-v5 equivalence",
+      "source_fact_ids": [
+        "profile",
+        "v5_rates"
+      ]
+    },
+    {
+      "id": "M03",
+      "capability": "Saturated seepage",
+      "original_reader_fields": [
+        "SWSEP"
+      ],
+      "historical_source_domain": "1 Ernst;2 Youngs",
+      "current_implementation": "swsep argument exists; original selected binding explicitly passes1",
+      "current_qualification": "QUALIFIED_SELECTED_SWSEP1_ONLY",
+      "proposed_public_v5_action": "Require1 in initial public scope",
+      "missing_evidence_or_contract": "General SWSEP2 v5 composition/original application not qualified",
+      "source_fact_ids": [
+        "configuration",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M04",
+      "capability": "Domain/grid and static geometry",
+      "original_reader_fields": [
+        "Z_IC",
+        "Z_ST",
+        "VLMPSTSS",
+        "NUMSBDM",
+        "DIPOMI",
+        "DIPOMA",
+        "ZNCRAR",
+        "ZDIPOMA",
+        "Z_TP",
+        "Z_MB50"
+      ],
+      "historical_source_domain": "Conditional geometry, potential bottoms, cover depth; finite reader ranges",
+      "current_implementation": "Typed per-cell volume/fractions/top/bottom geometry; raw SWP derivation is outside kernel",
+      "current_qualification": "QUALIFIED_SELECTED_GEOMETRIES_ONLY",
+      "proposed_public_v5_action": "Require lossless geometry mapping receipt; initial envelope matches selected domains; unsupported cover rejected",
+      "missing_evidence_or_contract": "Generic raw-to-derived domain/covered-layer mapper not public; validity is not domain-wide qualification",
+      "source_fact_ids": [
+        "configuration",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M05",
+      "capability": "Internal catchment distribution",
+      "original_reader_fields": [
+        "PPICSS",
+        "Z_AH",
+        "RZAH",
+        "POWM",
+        "SPOINT",
+        "SWPOWM"
+      ],
+      "historical_source_domain": "NumSbDm>0 conditional inputs; optional values/defaults depend on initialization",
+      "current_implementation": "Typed domain fractions derive from original initialization oracle in selected case",
+      "current_qualification": "QUALIFIED_SELECTED_GEOMETRIES_ONLY",
+      "proposed_public_v5_action": "Explicit normalized fractions and source-bound defaults; no arbitrary distribution family promotion",
+      "missing_evidence_or_contract": "Full raw distribution/default/branch mapping and reference comparisons",
+      "source_fact_ids": [
+        "configuration",
+        "initialization_oracle"
+      ]
+    },
+    {
+      "id": "M06",
+      "capability": "Surface inlet, wall exchange and availability",
+      "original_reader_fields": [
+        "PNDMXMP",
+        "SHAPEFACMP",
+        "CRITUNDSATVOL",
+        "SWDARCY"
+      ],
+      "historical_source_domain": "SWDARCY0 removes Darcy,1 retains; threshold and deficit parameters",
+      "current_implementation": "v5 hydraulic wall and active supply bounds; original selected threshold0/Darcy1",
+      "current_qualification": "QUALIFIED_BOUNDED_V5_INVENTORY",
+      "proposed_public_v5_action": "Initial public scope PNDMXMP0 and SWDARCY1; retain shape/deficit mapping, no forced flux reduction",
+      "missing_evidence_or_contract": "Nonzero inlet thresholds or eliminated-Darcy variant need explicit mapping and qualification",
+      "source_fact_ids": [
+        "profile",
+        "v5_rates",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M07",
+      "capability": "Rapid drainage",
+      "original_reader_fields": [
+        "SWDRRAP",
+        "RAPDRARESREF",
+        "RAPDRAREAEXP",
+        "NUMLEVRAPDRA"
+      ],
+      "historical_source_domain": "Rapid off/on,1..5 connected levels",
+      "current_implementation": "Typed rapid module; selected binding one source-backed level/reference",
+      "current_qualification": "QUALIFIED_SELECTED_RAPID_DRAINAGE",
+      "proposed_public_v5_action": "Only selected one-level rapid scope; no silent first-level truncation",
+      "missing_evidence_or_contract": "Multilevel/reference-unit mapping and independent macro/ordinary-drain allocation",
+      "source_fact_ids": [
+        "configuration",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M08",
+      "capability": "Dynamic crack volume and shrinkage",
+      "original_reader_fields": [
+        "SWSOILSHR",
+        "SWSHRINP",
+        "THETCRMP",
+        "GEOMFAC",
+        "SHRPARA",
+        "SHRPARB",
+        "SHRPARC",
+        "SHRPARD",
+        "SHRPARE"
+      ],
+      "historical_source_domain": "Soil0 rigid/1 clay/2 peat; reader accepts SwShrInp1..3 although case comments describe1..2",
+      "current_implementation": "Selected bridge uses post-initialization Kim parameters, soil kind1; dynamic volumes/subsidence explicit state",
+      "current_qualification": "QUALIFIED_SELECTED_CLAY_DYNAMICS",
+      "proposed_public_v5_action": "Require source-bound raw-to-normalized conversion; reject unknown soil/input branches",
+      "missing_evidence_or_contract": "Raw ShrPar typical points are not direct Kim coefficients; peat/reader3 require reference classification",
+      "source_fact_ids": [
+        "configuration",
+        "research_binding",
+        "initialization_oracle"
+      ]
+    },
+    {
+      "id": "M09",
+      "capability": "Sorptivity parameter meaning",
+      "original_reader_fields": [
+        "SWSORP",
+        "SORPFACPARL",
+        "SORPMAX",
+        "SORPALFA"
+      ],
+      "historical_source_domain": "SWSORP1 hydraulic Parlange with other fields documented dummy;2 empirical",
+      "current_implementation": "v5 selected bridge passes explicit SorpMax/Alfa; typed seed uses these coefficients and does not dispatch on raw SWSORP",
+      "current_qualification": "QUALIFIED_SELECTED_EXPLICIT_V5_COEFFICIENTS_ONLY",
+      "proposed_public_v5_action": "Require explicit active-v5 parameter meaning/receipt; never silently activate original dummies",
+      "missing_evidence_or_contract": "Generic SWSORP1/2 translation and equivalence unproved; preserve selected v5 law",
+      "source_fact_ids": [
+        "sorptivity",
+        "research_binding",
+        "v5_rates"
+      ]
+    },
+    {
+      "id": "M10",
+      "capability": "Detailed original macro output",
+      "original_reader_fields": [
+        "SWBMA"
+      ],
+      "historical_source_domain": "Optional0/1 detailed yearly BMA",
+      "current_implementation": "Current generic original-output selector rejects macro; native/diagnostic core outputs exist",
+      "current_qualification": "ORIGINAL_BMA_FORMAT_NOT_QUALIFIED",
+      "proposed_public_v5_action": "Reject requested BMA1 until separate output contract; output request must not be ignored",
+      "missing_evidence_or_contract": "Original BAL/BMA/CSV cadence and complete cumulatives are not granted by native-state proof",
+      "source_fact_ids": [
+        "public_output",
+        "native_surface"
+      ]
+    },
+    {
+      "id": "M11",
+      "capability": "Original initialization and SWINCO",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original SWINCO1/2 input; SWINCO3 warns macro-state I/O not implemented",
+      "current_implementation": "Source-only task1 oracle stops before dynamic; typed initial binding and own native restart exist",
+      "current_qualification": "QUALIFIED_SELECTED_INITIAL_AND_OWN_NATIVE",
+      "proposed_public_v5_action": "Explicit original initial-to-typed conversion; reject original restart-as-v5; no research evolved-state transfer",
+      "missing_evidence_or_contract": "Public generic initializer not implemented; original warning is historical limitation, not missing supported reference capability",
+      "source_fact_ids": [
+        "initialization_oracle",
+        "native_standard",
+        "native_surface"
+      ]
+    },
+    {
+      "id": "M12",
+      "capability": "Same-state acceptance and rollback",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original sequential/reduction behavior is a distinct reference role",
+      "current_implementation": "Shared Full Richards/FMR coupled state, accepted trace and transactional owner",
+      "current_qualification": "QUALIFIED_BOUNDED_CURRENT_CORE",
+      "proposed_public_v5_action": "Preserve full returned matrix/macro residual, opposite exchange, actual stock, rollback/direct retry",
+      "missing_evidence_or_contract": "No natural30-iteration refusal claim from deliberately one-Newton control",
+      "source_fact_ids": [
+        "profile",
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "M13",
+      "capability": "Top-input cross-domain redistribution tangent",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original supply splitting exists; derivative coverage is a separate question",
+      "current_implementation": "Current active redistribution derivative can be unavailable/fail closed",
+      "current_qualification": "NOT_QUALIFIED_ACTIVE_REDISTRIBUTION",
+      "proposed_public_v5_action": "Reject unavailable derivative; no finite-difference or frozen derivative fallback by input route",
+      "missing_evidence_or_contract": "Complete active-branch tangent and coupled acceptance contract needed",
+      "source_fact_ids": [
+        "v5_rates",
+        "redistribution_evidence"
+      ]
+    },
+    {
+      "id": "M14",
+      "capability": "Rutter/Boesten and fixed crop calendar",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original crop/surface controls and actual calendar are separate from macro switches",
+      "current_implementation": "Existing certified compound bootstrap and source-bound original fixed-crop forcing",
+      "current_qualification": "QUALIFIED_SELECTED_481_WATER_CALENDAR",
+      "proposed_public_v5_action": "Use same explicit certified compound layout; preserve canopy/evaporation histories, events/time origin",
+      "missing_evidence_or_contract": "Other crop/interception families are not implied",
+      "source_fact_ids": [
+        "bootstrap",
+        "research_binding",
+        "native_surface"
+      ]
+    },
+    {
+      "id": "M15",
+      "capability": "Dynamic crop growth/WOFOST and root memory",
+      "original_reader_fields": [],
+      "historical_source_domain": "SWCROP1 alone does not identify a qualified growth model",
+      "current_implementation": "Selected macro route uses fixed/calendar forcing; no generic macro crop-native release authority",
+      "current_qualification": "NOT_QUALIFIED_MACRO_DYNAMIC_CROP",
+      "proposed_public_v5_action": "Reject outside fixed declared crop envelope",
+      "missing_evidence_or_contract": "Qualify crop/root feedback, shared water withdrawal, accepted growth state, event rollback and full native first",
+      "source_fact_ids": [
+        "bootstrap",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M16",
+      "capability": "Heat requested by original Andelst project",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original case explicitly SWHEA1",
+      "current_implementation": "Core bootstrap rejects soil-temperature state; accepted481 scope is water/calendar, not full thermal PDE",
+      "current_qualification": "NOT_QUALIFIED_MACRO_HEAT",
+      "proposed_public_v5_action": "Initial full-project contract requires SWHEA0; SWHEA1 rejects; never silently project water-only",
+      "missing_evidence_or_contract": "Explicit separately qualified thermal scope/projection required before using original full case unchanged",
+      "source_fact_ids": [
+        "bootstrap",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M17",
+      "capability": "Snow and frost",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original macro+SWFROST1 explicitly refused; snow is separately selectable",
+      "current_implementation": "Standard macro gate rejects both snow and frost active state",
+      "current_qualification": "FROST_HISTORICALLY_EXCLUDED_SNOW_UNQUALIFIED",
+      "proposed_public_v5_action": "Reject both in first v5 route",
+      "missing_evidence_or_contract": "Frost is beyond the original supported denominator; snow requires actual composition/state proof",
+      "source_fact_ids": [
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "M18",
+      "capability": "Solute and age",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original read_macropore explicitly refuses all SWSOLU>0",
+      "current_implementation": "Standard macro gate rejects solute/reactive/mobile-dispersion state",
+      "current_qualification": "HISTORICALLY_EXCLUDED_AND_CURRENT_UNQUALIFIED",
+      "proposed_public_v5_action": "Require SWSOLU0; no transport/age inheritance from macro-off SaltFarm",
+      "missing_evidence_or_contract": "Any future chemical/age macro extension is separately selected science beyond this original capability",
+      "source_fact_ids": [
+        "bootstrap",
+        "public_project"
+      ]
+    },
+    {
+      "id": "M19",
+      "capability": "Hydraulic variants and stress composition",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original macro+IHWCKmodel>1 explicitly refused",
+      "current_implementation": "Standard macro gate rejects tabulated/direct/hysteretic/elastic/extended hydraulic and additional stress state",
+      "current_qualification": "QUALIFIED_DEFAULT_MVG_ONLY",
+      "proposed_public_v5_action": "Require default declared MvG/SWSOPHY0/SWKIMPL0 and mapped mean1; reject unsupported variants",
+      "missing_evidence_or_contract": "Separate constitutive/state/tangent and original branch qualification",
+      "source_fact_ids": [
+        "bootstrap",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M20",
+      "capability": "Lower boundary, perched GWL and external coupling",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original selectors/forcing families distinct; internal mode IDs are not raw selector aliases",
+      "current_implementation": "Macro gate admits internal bottom_mode2/3/7 with restrictions; selected original uses implicit3; external datum/ledger refused",
+      "current_qualification": "QUALIFIED_SELECTED_INTERNAL_GWL_DRAINAGE",
+      "proposed_public_v5_action": "First original-project envelope implicit-Cauchy mapping3; external MODFLOW/other BCs reject",
+      "missing_evidence_or_contract": "Do not cast arbitrary raw SWBOTB to internal mode; source validity does not qualify every BC",
+      "source_fact_ids": [
+        "bootstrap",
+        "research_binding"
+      ]
+    },
+    {
+      "id": "M21",
+      "capability": "Tiles, parallel workers and optional memory",
+      "original_reader_fields": [],
+      "historical_source_domain": "No generic v5 parallel macro release established",
+      "current_implementation": "Standard macro bootstrap requires one tile/one worker; macro-off allocates no macro owner",
+      "current_qualification": "QUALIFIED_SERIAL_ISOLATION_ONLY",
+      "proposed_public_v5_action": "Require one tile/worker and inactive no-macro state; refuse unsupported batch profile",
+      "missing_evidence_or_contract": "Shared-worker isolation is not multithread/multitile qualification",
+      "source_fact_ids": [
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "M22",
+      "capability": "Own native state and cumulative history",
+      "original_reader_fields": [],
+      "historical_source_domain": "Legacy macro SWINCO3 output/input incomplete; compare only supported original state roles",
+      "current_implementation": "Standard/certified-surface native adapters preserve appropriate physical/numerical state; selected full481 cumulative history independently read",
+      "current_qualification": "QUALIFIED_SELECTED_V5_NATIVE_AND_481_PREFIX",
+      "proposed_public_v5_action": "Own matching v5 codec, inputs/material/layout/time plus separate cumulative prefix; unknown prefix reports interval-only",
+      "missing_evidence_or_contract": "No generic original-output/full-period claim from restart stock alone; no cross-operator relabelling",
+      "source_fact_ids": [
+        "native_standard",
+        "native_surface"
+      ]
+    },
+    {
+      "id": "M23",
+      "capability": "Public original-project route",
+      "original_reader_fields": [],
+      "historical_source_domain": "Original SWMACRO1 requests macro flow, not the new v5 operator",
+      "current_implementation": "Canonical generic preflight requires SWMACRO0; registered ANDELST donor macro is a different research route",
+      "current_qualification": "PUBLIC_V5_ADAPTER_NOT_IMPLEMENTED",
+      "proposed_public_v5_action": "Require explicit v5 selector and new qualified input binding through existing FMR; keep current macro rejection until implemented",
+      "missing_evidence_or_contract": "Project parsing, normalized material/initial/forcing mapping and user output/native envelope need implementation",
+      "source_fact_ids": [
+        "public_project",
+        "public_output",
+        "profile"
+      ]
+    },
+    {
+      "id": "M24",
+      "capability": "Historical and scientific denominator",
+      "original_reader_fields": [],
+      "historical_source_domain": "42 read_macropore fields plus named global restrictions inventoried; not all historical branches/combinations",
+      "current_implementation": "B0/B1/v5 identities and their deliberate law differences remain separate",
+      "current_qualification": "HISTORICAL_DENOMINATOR_PARTIAL_SCIENCE_NOT_QUALIFIED",
+      "proposed_public_v5_action": "No historical/extended/scientific readiness promotion from this document",
+      "missing_evidence_or_contract": "Pin corrected B1 for each selected branch; establish required original cases, observables and error budgets before campaigns",
+      "source_fact_ids": [
+        "profile",
+        "initialization_oracle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "schema": "SWAP5_ENERGY50_ACTUAL_CANONICAL_CODE_ADMISSION_RECEIPT_V1",
+  "actual_admission": {
+    "P": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+    "C": "1ef2b02d858ce2ed85b25734ca9e887911348c94",
+    "S": "d276533e1decdcaad8975eda73dcc387429e4d6a",
+    "M": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "actual_C_S_M_reports_equal_except_actual_head_fields": true,
+    "actual_S_and_M_parents_exact_P_C": true,
+    "all_source_C_S_M_tree_and_reports_exact": true,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "actual_tree": "ed439ef45c5fb8479f6e3720ef25f446142e07d2",
+    "actual_PR": 1975,
+    "premerge_guard_observed_zero_exit_before_separate_merge_call": true,
+    "premerge_guard_shell_exit_code_observed": 0,
+    "merge_was_separate_later_tool_call": true,
+    "old_closed_owners_not_executed": true,
+    "excluded_pair_actual_selections": 0,
+    "PR_selected_terminal_success": 11,
+    "canonical_selected_terminal_success": 5,
+    "original_PR_source_HTTP_equals_actual_genuine_S": true,
+    "original_canonical_source_HTTP_equals_actual_M": true,
+    "original_two_host_joint_S_and_M_reports_exact": true,
+    "actual_job_roles": [
+      {
+        "run": 48448481327,
+        "event": "pull_request",
+        "name": "Joint RC1 actual composed-source admission",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481329,
+        "event": "pull_request",
+        "name": "MC-NUT01 focused native qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481265,
+        "event": "pull_request",
+        "name": "F-MIG431-INT12-P0 qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481249,
+        "event": "pull_request",
+        "name": "PUB-P2E01 E0 paired pilot",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481246,
+        "event": "pull_request",
+        "name": "SWAP431 root constant LRV qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481125,
+        "event": "pull_request",
+        "name": "PUB-P2E09 Reference-only threshold freeze",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448480948,
+        "event": "pull_request",
+        "name": "PUB-P2E10 broad E0 paired matrix",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481090,
+        "event": "pull_request",
+        "name": "PUB-ME D1 transition authority",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481122,
+        "event": "pull_request",
+        "name": "PUB-P2E07 Reference cancellation floor",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481010,
+        "event": "pull_request",
+        "name": "F-GC42 live whole-window service",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448480895,
+        "event": "pull_request",
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481004,
+        "event": "pull_request",
+        "name": "PUB-P2E04 Reference failure census",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481035,
+        "event": "pull_request",
+        "name": "F-MIG431 LOW08-A qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448480943,
+        "event": "pull_request",
+        "name": "PUB-P1E02 post-solver rollback",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481059,
+        "event": "pull_request",
+        "name": "F-PERF-CANON01 B1 recomposition",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481088,
+        "event": "pull_request",
+        "name": "SWAP431 crop rootgrow DVS qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481066,
+        "event": "pull_request",
+        "name": "SWAP431 crop CO2 response qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481116,
+        "event": "pull_request",
+        "name": "SWAP431 empirical root oxygen qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481005,
+        "event": "pull_request",
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481058,
+        "event": "pull_request",
+        "name": "PUB-P2E04 Reference B/C sweeps",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481108,
+        "event": "pull_request",
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448480934,
+        "event": "pull_request",
+        "name": "F-CI110 reconstructed performance admission",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481074,
+        "event": "pull_request",
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448480997,
+        "event": "pull_request",
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448480964,
+        "event": "pull_request",
+        "name": "PUB-P2E02 Reference uncertainty",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481141,
+        "event": "pull_request",
+        "name": "F-PERF-CANON01 D AHL50",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48448481050,
+        "event": "pull_request",
+        "name": "PUB-P2E06 Reference local-balance scaling",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481037,
+        "event": "pull_request",
+        "name": "VQ reference qualification",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481070,
+        "event": "pull_request",
+        "name": "PUB-P2E08 Reference valid calibration domain",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481031,
+        "event": "pull_request",
+        "name": "PUB-ME D3 origin authority",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481129,
+        "event": "pull_request",
+        "name": "F-CI canonical qualification",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48448481071,
+        "event": "pull_request",
+        "name": "F-CI96 F-ROSS12 postimage preservation",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48449830124,
+        "event": "push",
+        "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48449830172,
+        "event": "push",
+        "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48449830118,
+        "event": "push",
+        "name": "F-GC fixed-interface groundwater closeout",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48449830211,
+        "event": "push",
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "conclusion": "cancelled",
+        "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+      },
+      {
+        "run": 48449830133,
+        "event": "push",
+        "name": "Joint RC1 actual composed-source admission",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48449830198,
+        "event": "push",
+        "name": "F-CI96 F-ROSS12 postimage preservation",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      },
+      {
+        "run": 48449830136,
+        "event": "push",
+        "name": "F-CI canonical qualification",
+        "conclusion": "success",
+        "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+      }
+    ],
+    "scientific_source": "52d36011d2e02e8df514588732efc8d50a383f73",
+    "scientific_run": 48440871947,
+    "original_HTTP_readers": {
+      "16353470314": "33536d82a44602aca79387e5d0e4be3f155d3c53",
+      "16351208322": "33536d82a44602aca79387e5d0e4be3f155d3c53",
+      "16351597161": "7c1c7f41f852255cc2276f9cb93327d9fbd93055",
+      "16351467420": "7c1c7f41f852255cc2276f9cb93327d9fbd93055"
+    },
+    "original_native_raw": "f148ae3e17c5fb443353cb293dccaeaceb0dcf8c",
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "original_B1_and_default_equations_unchanged": true,
+    "actual_original_B1_numerical_defect_established": false
+  },
+  "actual_code_custody": {
+    "data_commit": "6d58a45b46af450bd6f0d909f95c1ecd4ac69333",
+    "path": "integration/nomacro-energy50/AUDIT/ENERGY50_CODE_ADMISSION_RAW_V1.zip",
+    "sha256": "d44d5a6a1cf5be7afd416ebc62361b6d6f0fa858344faba9346b1648893f13db",
+    "bytes": 200590,
+    "actual_storage_checkout": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "actual_C": "1ef2b02d858ce2ed85b25734ca9e887911348c94",
+    "actual_S": "d276533e1decdcaad8975eda73dcc387429e4d6a",
+    "actual_M": "5d80af6ba3ab4a03bed2dcb488832d11e2af7caf",
+    "all_actual_Git_CRC_and_member_SHA_verified": true,
+    "all_original_source_HTTP_verified": true,
+    "source_actor_trees_and_reports_exact": true,
+    "premerge_guard_observed_zero_exit_before_separate_merge_call": true,
+    "PR_selected_terminal_success": 11,
+    "canonical_selected_terminal_success": 5,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "qualification_scope": "Manufactured warm original-water soil and persistent positive surface ice without liquid export; conservative primary total phase mass, full soil/phase energy and fixed mass/energy origins, four native contexts, complete cold bytes and genuine refusal/direct retry. No frozen soil, crop tissue, pond or partial liquid-drain qualification.",
+  "source_candidate_status_reports_preserved_as_original_historical_snapshots": true,
+  "metadata_admission_still_requires_actual_C_S_M_four_file_scope": true,
+  "actual_original_water_persistent_phase_qualified": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

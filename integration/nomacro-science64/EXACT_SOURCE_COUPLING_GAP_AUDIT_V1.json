@@ -1,0 +1,97 @@
+{
+  "schema": "SCIENCE64_EXACT_SOURCE_COUPLING_GAP_AUDIT_V1",
+  "actual_source": "85d17a6f19a90efa050e06390385151da47408e7",
+  "source_inventory": {
+    "integration/nomacro-science63/CONTRACT.json": {
+      "bytes": 62902,
+      "sha256": "8588321d64d653ae31a764695c525a3602894accd670ca063cf91f5128e4f7ed"
+    },
+    "tests/nomacro_science63/INTERFACE_AND_STATE_PLAN_V1.json": {
+      "bytes": 5197,
+      "sha256": "87c32d75e869c9f5905bd446bf8d4049917fb399aee37b9bc33b6f894678b2f4"
+    },
+    "src/process/mod_surface_gas_energy63.f90": {
+      "bytes": 34917,
+      "sha256": "87f953cd8336f0f9935c557acac7172944ac782507625eee24364c502b7371cd"
+    },
+    "src/process/mod_profile_gas_soil_energy62.f90": {
+      "bytes": 32193,
+      "sha256": "6f95e825eb9a9b770c316716bffff4d191031f312a92a86f3ce562b444b8fdd4"
+    },
+    "integration/nomacro-energy52/STATUS.json": {
+      "bytes": 5009,
+      "sha256": "44d573a88d18e6398d78fad6c3331bc865fbc40317f978d00dbcf03a8a298a2c"
+    },
+    "tests/nomacro_energy52/ORIGINAL_WATER_PROSPECTIVE_V1.json": {
+      "bytes": 3999,
+      "sha256": "f35cf70495b052be5d373249b429d2c4b98d20dc46ef4592e67a4b069995b373"
+    },
+    "app/soil_energy52/runtime.f90": {
+      "bytes": 36117,
+      "sha256": "348481b27a766c25448f523a26d87062f73822143922e45969b6747681032f71"
+    },
+    "app/soil_energy52/owner.f90": {
+      "bytes": 17044,
+      "sha256": "4e1772d0bb7839a82d0fc023ced21ddb68db53fb3b858b3d963c0598640b6a6b"
+    },
+    "tests/nomacro_energy52/read_application.py": {
+      "bytes": 17632,
+      "sha256": "e6f76bea63e851c2582f38b38b8532a022a82644e1fe18a3f76e039e01e596e3"
+    },
+    "app/soil_energy08/packet.f90": {
+      "bytes": 3056,
+      "sha256": "fa7798bd977b973961daa89a58d812ed8b41538a03302ffc0fc8daef554ad08e"
+    },
+    "integration/nomacro-science55/ENERGY_BOUNDARY_CONTRACT.md": {
+      "bytes": 4727,
+      "sha256": "9a469c3ec4d7c1b680359b50a66bde9499e18fbd13652c4824511b115fc54d1e"
+    },
+    "integration/nomacro-science55/STATUS.json": {
+      "bytes": 2918,
+      "sha256": "b6431d3d825803b9144ee1b30f727b284e7d9874c4d5624d14fc559891a2e47e"
+    },
+    "integration/nomacro-science54/STATUS.json": {
+      "bytes": 3359,
+      "sha256": "1d8f16dfa07e2afeb8fde9cd1c96958e0b02a43805ba57a3ab778468b6b97fcc"
+    }
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "original_periods_reexecuted": 0,
+  "old_closed_owners_executed": false,
+  "qualified_scopes_reused": [
+    {
+      "owner": "E52",
+      "scope": "Declared manufactured warm-soil original-water partial-liquid-drain to terminal heated export to actual bare evaporation; same full energy/mass origins, actual exterior ports, all cells, all actual phase/E08/E15 parents, explicit accepted/pending/public thermal rollback and full native cold.",
+      "actual_science": "5a6cca5101a367dc150415be4cdf028b88e595eb",
+      "actual_raw": "bbad2b6a9faa629100659407421f292c31e3dadb"
+    },
+    {
+      "owner": "SCIENCE63",
+      "scope": "Complete surface-atmosphere plus prescribed-water dry-gas rigid equal-density freezing N1/N2/N4/N34 control-volume energy and atomic own state",
+      "actual_science": "ef125d4aae16dbc8f2c21640d106c6783e35717d",
+      "actual_raw": "4fd8b66ef47b4e277e2161cdbe2d2c21a8726027",
+      "actual_independent_read": "06497b8d78f60bbc31b03c134d4a0c77823ac462"
+    }
+  ],
+  "unqualified_composition": "Neither immutable scope establishes the coupled original hydraulic caller plus63 freezing/atmosphere transaction:52 is actual-water warm-soil with declared donor/displacement model;63 owns thermal and surface state but receives remaining soil water transports as external prescribed forcing. Combining their PASS labels is not a new coupled proof.",
+  "next_dependency_order": [
+    "Locate the original accepted hydraulic pressure and water state from retained input/native bytes, including saturated cells; do not infer original pressure from saturated mass.",
+    "Declare which physical model is being coupled: original conduction B1 or explicit new water/ice/gas calorics. Declare all actual surface/water/source/donor interfaces and reject incompatible double ownership.",
+    "Audit every original mutable hydraulic dependency touched by repeated thermal/coupling trials; choose caller-owned staging or a demonstrated revalidation contract before any speculative retry against legacy globals.",
+    "Persist a small discriminating prospective coupling contract, fixed budgets and expected cost before compiling or selecting new model executions. Reuse unchanged equations/native artifacts.",
+    "Qualify real local and whole transactions, active donor availability, late refusal/direct retry and complete own cold state before application or historical claims."
+  ],
+  "numerical_B1_repair_selected": false,
+  "reason_no_default_repair": "The actual admitted diagnostic establishes no accepted original trajectory or original B1 numerical defect. A fuller caloric model is an explicit model extension, not retrospective evidence of a default implementation defect.",
+  "missing_boundary_owners": [
+    "general pressure/freezing feedback and real hydraulic transaction coupling",
+    "universal private original water/crop rollback",
+    "general crop biomass/reaction and external reservoir thermal stock/ports when active"
+  ],
+  "excluded_pair_actual_selections": 0,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}

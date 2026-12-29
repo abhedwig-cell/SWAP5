@@ -1,0 +1,96 @@
+{
+  "source_ref": "8ae31922bb0c7c8ac2b2e1b7fb23a186a3829934",
+  "source_path": "tests/nomacro_science73/read_joint.py",
+  "source_sha256": "6a2701e70d0994fed559d8dfe868cb5fed1980d761705e2f304a5de86f6f1294",
+  "result_sha256": "b62a6647a5e3d23bc27317ee4f84395df5bc040bbc4815bf12f010a9cf3444db",
+  "replacements": [
+    {
+      "before": "from tests.nomacro_science73.source_scope import check",
+      "after": "from tests.nomacro_science74.build74 import scope"
+    },
+    {
+      "before": "    for variant in b['completed_variants']:",
+      "after": "    for step in range(1,4):\n        variant='step'+str(step)"
+    },
+    {
+      "before": "        inp=(directory/(variant+'.bits')).read_bytes();assert H(inp)==b['inputs'][variant]['input_sha256']",
+      "after": "        inp=(directory/'original.bits').read_bytes();assert H(inp)==b['input_sha256']"
+    },
+    {
+      "before": "assert H(material_raw)==b['material_input_sha256']",
+      "after": "assert H(material_raw)==b['material_sha256']"
+    },
+    {
+      "before": "            text=(directory/f'model_{variant}_{mode}.stdout').read_text().splitlines()",
+      "after": "            base=directory/('hot' if mode=='hot' else 'cold_step'+str(step))\n            before=(base/(variant+'-before.bin')).read_bytes();accepted=(base/(variant+'-accepted.bin')).read_bytes()\n            bw,bv=native(before);aw,av=native(accepted)\n            text=(directory/('hot_three_steps.stdout' if mode=='hot' else 'cold_step'+str(step)+'.stdout')).read_text().splitlines()\n            begin=text.index('STEP_BEGIN74 '+str(step));end=text.index('STEP_END74 '+str(step))\n            text=text[begin+1:end]"
+    },
+    {
+      "before": "assert records['ORIGINAL_PROFILE73_ACTUAL_REFERENCE_MATERIAL_V1']==[]",
+      "after": "assert records['MULTISTEP74_ACTUAL_REFERENCE_MATERIAL_V1']==[]"
+    },
+    {
+      "before": "            p=row('PROPERTIES',21);assert p==prop",
+      "after": "            p=row('PROPERTIES',21)\n            assert p[1]==prop[1] and p[3:]==prop[3:] and p[0]==bv(13) and p[2]==F((float(p[0])+float(p[1]))-float(p[0]))"
+    },
+    {
+      "before": "            assert [h0,th0,t0,dz,bg]==[[node[j] for node in nodes] for j in range(5)]",
+      "after": "            assert [dz,bg]==[[node[j] for node in nodes] for j in [3,4]]\n            assert h0==[bv(14+j) for j in range(N)] and th0==[bv(14+N+j) for j in range(N)] and t0==[bv(80+2*N+9*j) for j in range(N)]\n            if step==1:assert [h0,th0,t0]==[[node[j] for node in nodes] for j in range(3)]"
+    },
+    {
+      "before": "                limit('origin_residual_'+str(a),residual[a]-ledger[12+a],tol/64 if a==0 else tol)",
+      "after": "                origin_before=quad(bw,16+2*N+2*a);origin_after=quad(aw,16+2*N+2*a)\n                exterior_before=quad(bw,22+2*N+2*a);exterior_after=quad(aw,22+2*N+2*a)\n                assert origin_before==origin_after\n                cumulative_by_mode[mode][a]+=[ext,wm,gm][a]\n                limit('cumulative_exterior_'+str(a),exterior_after-cumulative_by_mode[mode][a],tol/64 if a==0 else tol)\n                limit('native_exterior_increment_'+str(a),exterior_after-exterior_before-[ext,wm,gm][a],tol/64 if a==0 else tol)\n                cumulative=jstocks[1][a]-origin_before-cumulative_by_mode[mode][a]\n                limit('cumulative_energy_water_gas_'+str(a),cumulative,tol)\n                limit('origin_residual_'+str(a),cumulative-ledger[12+a],tol/64 if a==0 else tol)\n                start_values=list(map(lambda x:F(Decimal(x)),records['START_ORIGIN_EXTERIOR74']))\n                end_values=list(map(lambda x:F(Decimal(x)),records['END_ORIGIN_EXTERIOR74']))\n                limit('measured_origin_before_'+str(a),origin_before-start_values[a],tol/64 if a==0 else tol)\n                limit('measured_origin_after_'+str(a),origin_after-end_values[a],tol/64 if a==0 else tol)\n                limit('measured_exterior_before_'+str(a),exterior_before-start_values[3+a],tol/64 if a==0 else tol)\n                limit('measured_exterior_after_'+str(a),exterior_after-end_values[3+a],tol/64 if a==0 else tol)"
+    },
+    {
+      "before": "            base=directory/variant/mode;before=(base/'before.bin').read_bytes();accepted=(base/'accepted.bin').read_bytes()",
+      "after": "            # Full native images were read before decoding measured records."
+    },
+    {
+      "before": "assert bw[12]==0 and aw[12]==1 and bv(13)==p[0] and av(13)==p[0]+p[2]",
+      "after": "assert bw[12]==step-1 and aw[12]==step and bv(13)==p[0] and av(13)==p[0]+p[2]"
+    },
+    {
+      "before": "            if variant=='original' and mode=='hot':",
+      "after": "            if step==2 and mode=='hot':"
+    },
+    {
+      "before": "(base/f'negative-{k}-after.bin')",
+      "after": "(base/(variant+f'-negative-{k}-after.bin'))"
+    },
+    {
+      "before": "(base/f'foreign-material-{k}-after.bin')",
+      "after": "(base/(variant+f'-foreign-material-{k}-after.bin'))"
+    },
+    {
+      "before": "(base/'late-refusal-after.bin')",
+      "after": "(base/(variant+'-late-refusal-after.bin'))"
+    },
+    {
+      "before": "        hot=directory/variant/'hot';cold=directory/variant/'cold'",
+      "after": "        hot=directory/'hot';cold=directory/('cold_step'+str(step))"
+    },
+    {
+      "before": "        assert (hot/'before.bin').read_bytes()==(cold/'before.bin').read_bytes()",
+      "after": "        assert (hot/(variant+'-before.bin')).read_bytes()==(cold/(variant+'-before.bin')).read_bytes()"
+    },
+    {
+      "before": "        assert (hot/'accepted.bin').read_bytes()==(cold/'accepted.bin').read_bytes()==(cold/'terminal-cold.bin').read_bytes()",
+      "after": "        assert (hot/(variant+'-accepted.bin')).read_bytes()==(cold/(variant+'-accepted.bin')).read_bytes()==(cold/(variant+'-terminal-cold.bin')).read_bytes()"
+    },
+    {
+      "before": "status='ORIGINAL_PROFILE73_MATERIAL_INDEPENDENT_LOCAL_EXTERIOR_NATIVE_READ_PASS'",
+      "after": "status='MULTISTEP74_INDEPENDENT_LOCAL_CUMULATIVE_EXTERIOR_NATIVE_READ_PASS'"
+    },
+    {
+      "before": "variants=b['completed_variants']",
+      "after": "steps=3"
+    },
+    {
+      "before": "own_joint_rollback_qualified_for_selected_intervals='original' in b['completed_variants']",
+      "after": "own_joint_rollback_qualified_at_nonzero_generation=True"
+    }
+  ],
+  "unmodified_caloric_and_external_physical_formula_blocks": true,
+  "reader_compiler_executions": 0,
+  "reader_model_executions": 0,
+  "additional_discriminating_check": "All three actual water midpoints, material conductivities and accepted temperatures must differ on hot and cold trajectories."
+}

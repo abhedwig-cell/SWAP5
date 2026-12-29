@@ -1,0 +1,60 @@
+{
+  "status": "CURRENT62_EXACT_REVIEWED_TWO_DESCRIPTORS_AND_READ_ONLY_NATIVE_THERMAL_GUARD_WHOLE_CANONICAL61_SOURCE_INVERSES_PASS",
+  "actual_candidate": "f04bfa1f12ed1c82b8ff773acaf78bdde8a463d8",
+  "actual_parent": "b49a8b625dc8ab253fcec9369ceaba0695f602cd",
+  "actual_reviewed_production_source": "d60ae2521ac5b2298e3ecaaa7541b1954bb7a69b",
+  "production_files": {
+    "app/hybrid_water/mean7_constituents61.py": {
+      "sha256": "1e2c3af1a857c35e38b552291eaba767ddbff83c18e7c6cc5d1fc56afe1b1624",
+      "parent_sha256": "0b1e336e42ed3fe84891d47bfe9b284826c9c9c6f3e23e03864746a109b5e222",
+      "exact_literal_replacements": [
+        {
+          "new_fragment": "SWHEA={0, 1}",
+          "parent_fragment": "SWHEA={0}"
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    },
+    "app/hybrid_water/mean7_dispatch61.py": {
+      "sha256": "787eafd7b4f32ec000fb5b5ebd1f48947742b8deea012b6a37aacced5bcba19e",
+      "parent_sha256": "fdb2a8e561a139e8ede9de1a39b80aa71d4a85a10880c23382f69a0f7825a0b4",
+      "exact_literal_replacements": [
+        {
+          "new_fragment": " from mean7_thermal62_native_guard import apply_build as thermal_build\n return thermal_build(output,project,patched)\n",
+          "parent_fragment": " return patched\n"
+        },
+        {
+          "new_fragment": " from mean7_thermal62_native_guard import validate_sources as validate_thermal_sources\n validate_thermal_sources(bundle,project)\n",
+          "parent_fragment": ""
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    },
+    "app/hybrid_water/mean7_table60.py": {
+      "sha256": "c95444347ae8dd1272e97fa83b29adaaa67ddaeb71eefb7fc3be65480d83bac2",
+      "parent_sha256": "a14aa9f80392564470404c4d32b40aedc0be321f7925b0f829888495fe56499c",
+      "exact_literal_replacements": [
+        {
+          "new_fragment": "SWHEA={0, 1}",
+          "parent_fragment": "SWHEA={0}"
+        }
+      ],
+      "whole_parent_inverse_exact": true
+    },
+    "app/hybrid_water/mean7_thermal62_native_guard.py": {
+      "sha256": "c2108aa6bcae8e9700c5f4b8e073f4a0fdc404c5b6e68db5ecb38cc0679042a3",
+      "new_module": true,
+      "role": "Read-only restored and day-return finite TSOIL gate; no state writes or new store"
+    }
+  },
+  "whole_src_tools_reference_unchanged": true,
+  "physical_equations_changed": false,
+  "new_physical_stores": false,
+  "heat_energy_PDE_equivalence_claimed": false,
+  "old_SOURCE_BUILD_checkpoint_or_reader_identity_rebound": false,
+  "acceptance_limits_relaxed": false,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

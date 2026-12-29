@@ -1,0 +1,13 @@
+{
+  "path": "tests/nomacro_energy39/CASES_PROSPECTIVE.json",
+  "original_fragment": "  \"all_fixed_before_energy39_execution\": true,\n",
+  "current_fragment": "  \"first_31_controls_fixed_before_initial_energy39_execution\": true,\n",
+  "original_source": "a4f0d5be2a21502d4fbc88e8c634801d3704112a",
+  "original_sha256": "7259ec34d22325206044960136b5fd02c77662620978e0590d9423867c227679",
+  "current_sha256": "1418c3ca81cb079d04a19248b1004dd746b097f2425b2174ce915b2e6934d608",
+  "reason": "The first31 controls were fixed before initial execution; the four additional transport controls were fixed before their own execution. An inherited generic flag in V2 otherwise suggested all35 predated the first31 local run. Preserve original bytes and correct only this metadata label.",
+  "original_35_cases_and_numerical_inputs_literal": true,
+  "all_scientific_gates_unchanged": true,
+  "compiler_executions": 0,
+  "model_periods_repeated": 0
+}

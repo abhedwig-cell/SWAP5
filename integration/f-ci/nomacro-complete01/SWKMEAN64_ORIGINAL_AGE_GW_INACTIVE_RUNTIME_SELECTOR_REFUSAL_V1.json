@@ -1,0 +1,20 @@
+{
+  "status": "ACTUAL_FIRST_AGE_GW_NATIVE_DOMAIN_FAILURE_RETAINED_CANONICAL_INACTIVE_SELECTOR_FIXED",
+  "actual_source": "aec167a4708cbca8462c782981cfb41f67e827fc",
+  "actual_profile": "mean64-gwage-O0-prototype-v3",
+  "actual_error": "ERROR STOP Invalid groundwater history native domain",
+  "actual_accepted_primary_days": 0,
+  "physical_day_attempted_before_checkpoint_return": 1,
+  "cause": "New noheat adapter incorrectly expected the inactive input SWCALT2 to be the runtime SWCALT value. Original swap_base initializes swcalt=0 and reads it only when swhea==1.",
+  "original_source_authority": [
+    "SWAP/swap_base.f90: integer save swcalt=0",
+    "SWAP/swap_base.f90: if(swhea==1) call rdsinr(swcalt,1,2,swcalt)"
+  ],
+  "correction": "Noheat64 domain serializes and checks actual inactive runtime SWCALT0. The untouched input SWCALT2 remains explicitly recorded and cryptographically bound by the existing full mean7 input footer. No original field is assigned to force an inactive selector.",
+  "native_layout_changed": false,
+  "original_physics_or_numerical_policy_changed": false,
+  "original_invalid_partial_native_retained_not_rebound": true,
+  "affected_first_unqualified_native_interface_only_selected_for_retest": true,
+  "completed_CDE_primary_and_cold_not_replayed": true,
+  "canonical_admission": false
+}

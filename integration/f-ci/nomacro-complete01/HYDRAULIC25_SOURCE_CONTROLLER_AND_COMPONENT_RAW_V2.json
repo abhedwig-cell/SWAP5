@@ -1,0 +1,618 @@
+{
+  "status": "ACTUAL_WINDOWS_MODEL_SOURCE_CONTROLLER_AND_SAME_POLICY_COMPONENT_BYTES_SEALED",
+  "archive": "HYDRAULIC25_SOURCE_CONTROLLER_AND_COMPONENT_RAW_V2.zip",
+  "bytes": 12082408,
+  "sha256": "a6e4c8d3591de600680d64bffcb76a66ec26a08a2f0433c975190016092c0229",
+  "parts": [
+    {
+      "file": "HYDRAULIC25_SOURCE_CONTROLLER_AND_COMPONENT_RAW_V2.zip",
+      "bytes": 12082408,
+      "sha256": "a6e4c8d3591de600680d64bffcb76a66ec26a08a2f0433c975190016092c0229"
+    }
+  ],
+  "members": {
+    "actual-controller-source.json": {
+      "bytes": 470116,
+      "sha256": "e1983cc10bb6dfc7541d1b8a443b707ad5fac82c31d3f8d390653897f08a3409"
+    },
+    "actual-controller-source.tar": {
+      "bytes": 9840640,
+      "sha256": "70af789de66faecfa685835112cecab500ceb5601d9d1e9578ca56e48663b965"
+    },
+    "actual-observations/HYDRAULIC25_CURRENT_SCALAR_TEMPERATURE_UNDEFINED_SYMBOLS_V1.txt": {
+      "bytes": 998,
+      "sha256": "6c61b02a347602963019348af86153a0f0fa0c05b03c00753c7633b8dc82206b"
+    },
+    "actual-observations/HYDRAULIC25_ORIGINAL_MIXED_TEMPERATURE_UNDEFINED_SYMBOLS_V1.txt": {
+      "bytes": 2298,
+      "sha256": "0b88bea7c3a66cd533c669a8197f429fad423682e7a66d6f1d3cd158da66b787"
+    },
+    "actual-observations/HYDRAULIC25_PORTABLE_ORACLE_CARRIER_V2.json": {
+      "bytes": 969,
+      "sha256": "cfef58a071ffe24403c06f01902857482dbe0ce869a1c3447ee59511624977b6"
+    },
+    "actual-observations/ORIGINAL_SOURCE_STATE26_COMPILER_READER_BINDINGS_V1.json": {
+      "bytes": 883350,
+      "sha256": "c96ae18f94e6b65296463f5b2fe7c915bf15ceb648f399d5fc0895e3bf135c72"
+    },
+    "actual-source-custody/RESULT.json": {
+      "bytes": 576071,
+      "sha256": "aeb46d6516ac3fa1f0740d09aae8599fa48639c32ba5899bae11b9bfa7bc1e94"
+    },
+    "actual-source-custody/actual-producer-source.zip": {
+      "bytes": 4539977,
+      "sha256": "84a40f30aa1d9e9b2d63b38f76dafb8b779ed587cb7c559faa7363e87499c04e"
+    },
+    "compiled-current-component/O0/actual.swp": {
+      "bytes": 36646,
+      "sha256": "4f1bbd1eea49481fce9ce88b2dff92f18c9daf8cbc49071ec8df0b9a19809355"
+    },
+    "compiled-current-component/O0/actualrd$00001.tmp": {
+      "bytes": 22308,
+      "sha256": "650190c1a5e903eb741c4edb42a1a17ed74c32126c02a1c21e78a6ed719874b8"
+    },
+    "compiled-current-component/O0/current-0.o": {
+      "bytes": 43713,
+      "sha256": "6a5126db38551091267e52cda7cd4d84bbdddb2cc1af6b6d262ddef488b2bd43"
+    },
+    "compiled-current-component/O0/current-1.o": {
+      "bytes": 61349,
+      "sha256": "302dcccf14eaa1ee68393c90d829a5c8ac1e32cdd5d014e191340edfb881f008"
+    },
+    "compiled-current-component/O0/current-2.o": {
+      "bytes": 13334,
+      "sha256": "c5dfc77e18e4343c59116aca12c97a5fe336fb0e02455bd74dea8097a57a3906"
+    },
+    "compiled-current-component/O0/current-3.o": {
+      "bytes": 58150,
+      "sha256": "817176a2fcf46cde67b6ac56f2d235748892868fb297074438a6a026333c9baa"
+    },
+    "compiled-current-component/O0/current-4.o": {
+      "bytes": 164023,
+      "sha256": "e149b381b2e3bda471f7f28d679148e96c90470b0914e835901675220b24f28a"
+    },
+    "compiled-current-component/O0/current-5.o": {
+      "bytes": 20982,
+      "sha256": "f9fdcb418fa9539fea562e67ba01da91569eb20d80ae09dde8a20b272027ea50"
+    },
+    "compiled-current-component/O0/mixed_sdk_temperature_diagnostic.exe": {
+      "bytes": 2073306,
+      "sha256": "f3aacc65dfb3a337a2159ed3c38e0c306aa8ba15c735bc6b6e31658dae38a6cd"
+    },
+    "compiled-current-component/O0/mod_process_hydraulic_view.mod": {
+      "bytes": 11836,
+      "sha256": "2490d466df88446796474b769ae4ed421b5d5caa0a218b1cb5153bb6d27509d8"
+    },
+    "compiled-current-component/O0/mod_restricted_soil_temperature.mod": {
+      "bytes": 22186,
+      "sha256": "1b625510848d27b47837323048e5ed9ebcc30c86e0e089e6c8f67ee43d4d07f1"
+    },
+    "compiled-current-component/O0/mod_soil_temperature_contract.mod": {
+      "bytes": 11730,
+      "sha256": "2309a19af8ce8aa3b623f87e32272fbe407825d7ea7c721a0357690a20ba3609"
+    },
+    "compiled-current-component/O0/mod_soil_water_solver_contract.mod": {
+      "bytes": 13257,
+      "sha256": "3fbfd1496a0da4053372cf7e2b99788541ec3e50d77b784635104bf3f0924f60"
+    },
+    "compiled-current-component/O0/mod_soiltemperature.mod": {
+      "bytes": 1131,
+      "sha256": "345b7f3c52dda1a88735a13b70dec3bf3566ecadc4617c6eec9e8524bb07e9c7"
+    },
+    "compiled-current-component/O0/mod_transaction_reference.mod": {
+      "bytes": 6802,
+      "sha256": "f2330783c19f2e0a8f97c49d3e54fecc0ac5a406b63b91d61905ffa661649889"
+    },
+    "compiled-current-component/O0/same_policy_original_temperature.o": {
+      "bytes": 102562,
+      "sha256": "75383c9a1621f8ac4241fb048a0e44154644adc69a62d73a428889e30570b3cd"
+    },
+    "compiled-current-component/O0/temperature_routes.exe": {
+      "bytes": 2120708,
+      "sha256": "eef5e5df6aeb4dc34cb335ea06ff8d43117bb2742145626819a0ddf670202f52"
+    },
+    "compiled-current-component/O2/actual.swp": {
+      "bytes": 36646,
+      "sha256": "4f1bbd1eea49481fce9ce88b2dff92f18c9daf8cbc49071ec8df0b9a19809355"
+    },
+    "compiled-current-component/O2/actualrd$00001.tmp": {
+      "bytes": 22308,
+      "sha256": "650190c1a5e903eb741c4edb42a1a17ed74c32126c02a1c21e78a6ed719874b8"
+    },
+    "compiled-current-component/O2/current-0.o": {
+      "bytes": 36493,
+      "sha256": "b0f3786e636ba7a495b8f16fa97d12a119aaa2b2ed02d1bdafaac8a268e66c9c"
+    },
+    "compiled-current-component/O2/current-1.o": {
+      "bytes": 29237,
+      "sha256": "1be9ab66d42c4a50ea2326f49b455f8ca998f88dea24ea4a70bf83d964cbbb31"
+    },
+    "compiled-current-component/O2/current-2.o": {
+      "bytes": 6564,
+      "sha256": "a4e4691e528e3e97da74a34d6c4ab5bd4ed890fb77936e2ef3f0c0b0635b0886"
+    },
+    "compiled-current-component/O2/current-3.o": {
+      "bytes": 32112,
+      "sha256": "b44f43b1e07c43503adcd4579bedf76b812ba453dcfa9360cda25435eca383e4"
+    },
+    "compiled-current-component/O2/current-4.o": {
+      "bytes": 72323,
+      "sha256": "44f848efa19206091ff1b78dc45a5d47bd015b31eea40c53bc13ea0c515df32a"
+    },
+    "compiled-current-component/O2/current-5.o": {
+      "bytes": 13535,
+      "sha256": "f10536c1d6a35fcf2aee02d91ba6b8ea12c482b7cd67121ad5004e4e40be560e"
+    },
+    "compiled-current-component/O2/mixed_sdk_temperature_diagnostic.exe": {
+      "bytes": 1935521,
+      "sha256": "69146a6812331923e0b579765362079c6a357187cce353e007a5d86bedfd35cc"
+    },
+    "compiled-current-component/O2/mod_process_hydraulic_view.mod": {
+      "bytes": 11836,
+      "sha256": "2490d466df88446796474b769ae4ed421b5d5caa0a218b1cb5153bb6d27509d8"
+    },
+    "compiled-current-component/O2/mod_restricted_soil_temperature.mod": {
+      "bytes": 22186,
+      "sha256": "1b625510848d27b47837323048e5ed9ebcc30c86e0e089e6c8f67ee43d4d07f1"
+    },
+    "compiled-current-component/O2/mod_soil_temperature_contract.mod": {
+      "bytes": 11730,
+      "sha256": "2309a19af8ce8aa3b623f87e32272fbe407825d7ea7c721a0357690a20ba3609"
+    },
+    "compiled-current-component/O2/mod_soil_water_solver_contract.mod": {
+      "bytes": 13257,
+      "sha256": "3fbfd1496a0da4053372cf7e2b99788541ec3e50d77b784635104bf3f0924f60"
+    },
+    "compiled-current-component/O2/mod_soiltemperature.mod": {
+      "bytes": 1131,
+      "sha256": "345b7f3c52dda1a88735a13b70dec3bf3566ecadc4617c6eec9e8524bb07e9c7"
+    },
+    "compiled-current-component/O2/mod_transaction_reference.mod": {
+      "bytes": 6802,
+      "sha256": "f2330783c19f2e0a8f97c49d3e54fecc0ac5a406b63b91d61905ffa661649889"
+    },
+    "compiled-current-component/O2/same_policy_original_temperature.o": {
+      "bytes": 47718,
+      "sha256": "121a76c516c7cd82dedd596fb8f3167d73e792c8d9e40805df8aac8101af2c81"
+    },
+    "compiled-current-component/O2/temperature_routes.exe": {
+      "bytes": 1942951,
+      "sha256": "532a1644d9b6a782e44f6a093c8869e46b0375be0953423c4daab55dd296e74b"
+    },
+    "current-component/O0/RESULT.json": {
+      "bytes": 35539,
+      "sha256": "21920a02390e1ec831bcac79c2288fa6dd8c36476da80c48f14a059282c9c92d"
+    },
+    "current-component/O0/actual-mixed-SDK-diagnostic-not-qualification.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/actual-mixed-SDK-diagnostic-not-qualification.stdout": {
+      "bytes": 2698,
+      "sha256": "64d8a2f2112fd5b49d85c3ba8ce9dcd25392e7853005929a956696e1d8e8d92f"
+    },
+    "current-component/O0/actual-original-and-current-profiles.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/actual-original-and-current-profiles.stdout": {
+      "bytes": 2137,
+      "sha256": "49621987db41909479ade652e5e8a8d9539bcb739de2db2f2ab25b334bc4c797"
+    },
+    "current-component/O0/actual-original-input.swp": {
+      "bytes": 36646,
+      "sha256": "4f1bbd1eea49481fce9ce88b2dff92f18c9daf8cbc49071ec8df0b9a19809355"
+    },
+    "current-component/O0/compile-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-3.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-4.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-5.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-5.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-exact-original-temperature-same-policy.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/compile-exact-original-temperature-same-policy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/current-scalar-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/current-scalar-temperature-undefined-symbols.stdout": {
+      "bytes": 998,
+      "sha256": "6c61b02a347602963019348af86153a0f0fa0c05b03c00753c7633b8dc82206b"
+    },
+    "current-component/O0/link-actual-same-policy-production-providers.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/link-actual-same-policy-production-providers.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/link-original-mixed-SDK-diagnostic.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/link-original-mixed-SDK-diagnostic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/mixed_sdk_temperature_diagnostic.exe": {
+      "bytes": 2073306,
+      "sha256": "f3aacc65dfb3a337a2159ed3c38e0c306aa8ba15c735bc6b6e31658dae38a6cd"
+    },
+    "current-component/O0/mod_process_hydraulic_view.f90": {
+      "bytes": 2452,
+      "sha256": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e"
+    },
+    "current-component/O0/mod_restricted_soil_temperature.f90": {
+      "bytes": 38624,
+      "sha256": "9af666723775e3170fd1396f864e7eb9161f2293472bd842f69f66474130c46e"
+    },
+    "current-component/O0/mod_soil_temperature_contract.f90": {
+      "bytes": 15119,
+      "sha256": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74"
+    },
+    "current-component/O0/mod_soil_water_solver_contract.f90": {
+      "bytes": 27266,
+      "sha256": "7c80677d43a4abc0ef493076ed1984ad793e14d5ea4b64dbdbebbd4170e87732"
+    },
+    "current-component/O0/mod_transaction_reference.f90": {
+      "bytes": 41180,
+      "sha256": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27"
+    },
+    "current-component/O0/original-mixed-SDK-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/original-mixed-SDK-temperature-undefined-symbols.stdout": {
+      "bytes": 2204,
+      "sha256": "dbf41ffc1874396e069b3dd0566fb20b3c28661ecd810481c2e4b5db28e95c2c"
+    },
+    "current-component/O0/ria12_temperature_routes_component.py": {
+      "bytes": 9831,
+      "sha256": "9b51ce148b8176e0d4c53f6ce0282594f39b688d7a98d094ec94d2b4c5dd736a"
+    },
+    "current-component/O0/ria12_temperature_routes_probe.f90": {
+      "bytes": 3953,
+      "sha256": "511d6500d07af507d2f6a6b6b589325c60a412904fcb164071a0aa052cb6ccf1"
+    },
+    "current-component/O0/same-policy-original-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O0/same-policy-original-temperature-undefined-symbols.stdout": {
+      "bytes": 2250,
+      "sha256": "bce635a055815c96b2e08c4d2e13d0c6caf17b35045a3a497148787350aa93d5"
+    },
+    "current-component/O0/swap-selected-temperature.f90": {
+      "bytes": 32708,
+      "sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338"
+    },
+    "current-component/O0/swap-src-SWAP-temperature.f90": {
+      "bytes": 32708,
+      "sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338"
+    },
+    "current-component/O0/temperature_routes.exe": {
+      "bytes": 2120708,
+      "sha256": "eef5e5df6aeb4dc34cb335ea06ff8d43117bb2742145626819a0ddf670202f52"
+    },
+    "current-component/O2/RESULT.json": {
+      "bytes": 35536,
+      "sha256": "ca54d7b3272b06310faad1a26fd5abe58924089f0637c9280f1175cb61b08b9c"
+    },
+    "current-component/O2/actual-mixed-SDK-diagnostic-not-qualification.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/actual-mixed-SDK-diagnostic-not-qualification.stdout": {
+      "bytes": 2698,
+      "sha256": "64d8a2f2112fd5b49d85c3ba8ce9dcd25392e7853005929a956696e1d8e8d92f"
+    },
+    "current-component/O2/actual-original-and-current-profiles.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/actual-original-and-current-profiles.stdout": {
+      "bytes": 2137,
+      "sha256": "49621987db41909479ade652e5e8a8d9539bcb739de2db2f2ab25b334bc4c797"
+    },
+    "current-component/O2/actual-original-input.swp": {
+      "bytes": 36646,
+      "sha256": "4f1bbd1eea49481fce9ce88b2dff92f18c9daf8cbc49071ec8df0b9a19809355"
+    },
+    "current-component/O2/compile-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-0.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-1.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-2.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-3.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-3.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-4.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-5.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-5.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-exact-original-temperature-same-policy.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/compile-exact-original-temperature-same-policy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/current-scalar-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/current-scalar-temperature-undefined-symbols.stdout": {
+      "bytes": 954,
+      "sha256": "407e8723f9300636d601ddf59edefc6b2c6191fcee1fae2424f74c103c8ccf73"
+    },
+    "current-component/O2/link-actual-same-policy-production-providers.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/link-actual-same-policy-production-providers.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/link-original-mixed-SDK-diagnostic.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/link-original-mixed-SDK-diagnostic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/mixed_sdk_temperature_diagnostic.exe": {
+      "bytes": 1935521,
+      "sha256": "69146a6812331923e0b579765362079c6a357187cce353e007a5d86bedfd35cc"
+    },
+    "current-component/O2/mod_process_hydraulic_view.f90": {
+      "bytes": 2452,
+      "sha256": "fb741e2274f179a7cff636fce8f618ed7ddb4b84fc68d60be8898bb80742d72e"
+    },
+    "current-component/O2/mod_restricted_soil_temperature.f90": {
+      "bytes": 38624,
+      "sha256": "9af666723775e3170fd1396f864e7eb9161f2293472bd842f69f66474130c46e"
+    },
+    "current-component/O2/mod_soil_temperature_contract.f90": {
+      "bytes": 15119,
+      "sha256": "4aba8c668e1985dbb79fe0dc6e3fea4496c93905a7cb089a66147d614ef3ed74"
+    },
+    "current-component/O2/mod_soil_water_solver_contract.f90": {
+      "bytes": 27266,
+      "sha256": "7c80677d43a4abc0ef493076ed1984ad793e14d5ea4b64dbdbebbd4170e87732"
+    },
+    "current-component/O2/mod_transaction_reference.f90": {
+      "bytes": 41180,
+      "sha256": "7682f14b5d7023fc8bdd62b64e73faa5d41d99780deaf80ea800a14b8cb36b27"
+    },
+    "current-component/O2/original-mixed-SDK-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/original-mixed-SDK-temperature-undefined-symbols.stdout": {
+      "bytes": 2204,
+      "sha256": "dbf41ffc1874396e069b3dd0566fb20b3c28661ecd810481c2e4b5db28e95c2c"
+    },
+    "current-component/O2/ria12_temperature_routes_component.py": {
+      "bytes": 9831,
+      "sha256": "9b51ce148b8176e0d4c53f6ce0282594f39b688d7a98d094ec94d2b4c5dd736a"
+    },
+    "current-component/O2/ria12_temperature_routes_probe.f90": {
+      "bytes": 3953,
+      "sha256": "511d6500d07af507d2f6a6b6b589325c60a412904fcb164071a0aa052cb6ccf1"
+    },
+    "current-component/O2/same-policy-original-temperature-undefined-symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current-component/O2/same-policy-original-temperature-undefined-symbols.stdout": {
+      "bytes": 2251,
+      "sha256": "8dbe3aa69bd3a5ea6244aa2fa1d83472d95450dbf3a0fdf743cc4c4bee0f0a6e"
+    },
+    "current-component/O2/swap-selected-temperature.f90": {
+      "bytes": 32708,
+      "sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338"
+    },
+    "current-component/O2/swap-src-SWAP-temperature.f90": {
+      "bytes": 32708,
+      "sha256": "92c39d296f41a60cfe3b66f8d1886ea938a53b4e0ea49e7ae1a23dd9680bd338"
+    },
+    "current-component/O2/temperature_routes.exe": {
+      "bytes": 1942951,
+      "sha256": "532a1644d9b6a782e44f6a093c8869e46b0375be0953423c4daab55dd296e74b"
+    },
+    "external-controllers/hydraulic25-actual-source-preflight-v1.py": {
+      "bytes": 2546,
+      "sha256": "164b959a4c62f9e9913d75fa7d473b031dbdb219be5d3e1d25f77f6150965680"
+    },
+    "external-controllers/hydraulic25-create-coherent-controllers-v1.py": {
+      "bytes": 2917,
+      "sha256": "4012ef11b9ef7e91eefcad5728df20b5487c7094c0e776e5220758a58a0767e2"
+    },
+    "external-controllers/hydraulic25-create-context-readers-v1.py": {
+      "bytes": 4549,
+      "sha256": "73110f481b96839c05c46a049a90bd341c92b2047bd1c19368550a1ab501e97b"
+    },
+    "external-controllers/hydraulic25-create-default-source-preservation-v1.py": {
+      "bytes": 593,
+      "sha256": "e082542c66557809c2dc7ba7f1ed6826228b530e65f506aade696b5e7dc6a3ca"
+    },
+    "external-controllers/hydraulic25-create-failed-portable-custody-v1.py": {
+      "bytes": 1129,
+      "sha256": "e8ee536d7f83c5b825928c7491ccd9b83e9a9980bf699dfe352c5a9cc3c26dd2"
+    },
+    "external-controllers/hydraulic25-create-portable-bootstrap-v1.py": {
+      "bytes": 4623,
+      "sha256": "71f8d629bb1576409ce307b294b94f97942983b7467a116f528405175911f1f0"
+    },
+    "external-controllers/hydraulic25-create-success-portable-custody-v2.py": {
+      "bytes": 872,
+      "sha256": "b7b871420aa2dd21359b4b13c71be065a393ffc6223e2c5db97d698ce8288179"
+    },
+    "external-controllers/hydraulic25-create-windows-sealer-v1.py": {
+      "bytes": 2384,
+      "sha256": "f3907641b19867f81dbeb401ddb67a70ac5be9edbb02ce3f95f9879a2303fceb"
+    },
+    "external-controllers/hydraulic25-default-source-preservation-v1.py": {
+      "bytes": 4615,
+      "sha256": "c76a41d28230b0344b638e29c85b29b0f8d63e3bd750dd6b5766fb679fb0a395"
+    },
+    "external-controllers/hydraulic25-failed-original-artifact-custody-v1.py": {
+      "bytes": 5886,
+      "sha256": "80972016c75bf3dbc20fbd6f271ad8ccf1e655839e975da08f97533e23214137"
+    },
+    "external-controllers/hydraulic25-install-temperature-checkpoint-v1.py": {
+      "bytes": 7731,
+      "sha256": "a44ec10ae458186357ffefcba4a9edbddb15f049da6bc4d0257b1288abe7e12a"
+    },
+    "external-controllers/hydraulic25-original-portable-ci-observer-v1.py": {
+      "bytes": 2412,
+      "sha256": "1e9a42c10db0ff88b25a174242476b26f33a4417f4e3ac5e9b900e13e57a9d5f"
+    },
+    "external-controllers/hydraulic25-original-success-artifact-custody-v2.py": {
+      "bytes": 5904,
+      "sha256": "f6e10097a77deb61225e9013e1ba8e9eecddb5911fa5c0419a59d9c992ff04ef"
+    },
+    "external-controllers/hydraulic25-persist-parent-and-portable-selection-v1.py": {
+      "bytes": 4374,
+      "sha256": "8cb97e1b9097d719d69c41b93ea897fa3c259d27fecf4155530365d568d3ef65"
+    },
+    "external-controllers/hydraulic25-persist-qualified-feedback-selection-v1.py": {
+      "bytes": 6291,
+      "sha256": "77176cf828ae8c8c0eb9de8c9cb5a0c6152af402440e1ba57f6689f4f58815f9"
+    },
+    "external-controllers/hydraulic25-retain-closed-proof-git-v1.py": {
+      "bytes": 3188,
+      "sha256": "3f124fcd20a0649a91ac1ba784f9025a33bccc1459ac57cdd28db72c5100a2f4"
+    },
+    "external-controllers/hydraulic25-retain-portable-oracle-carrier-v2.py": {
+      "bytes": 4893,
+      "sha256": "a069f1e5e560ac2a0363e464bed4af6d7a993abd3e29b6d5186c4a499a73de36"
+    },
+    "external-controllers/hydraulic25-seal-accepted-platform-subset-v1.py": {
+      "bytes": 3743,
+      "sha256": "233ae67c10fe2dcfdab02cfc3bdbaabf3de78a82e6a2a9403119d36b01eb031a"
+    },
+    "external-controllers/hydraulic25-seal-closed-preflight-v1.py": {
+      "bytes": 4419,
+      "sha256": "d92e641751b99988eadfb28077fa80cf43e21f9828b0ef86e93fd350583530a5"
+    },
+    "external-controllers/hydraulic25-seal-source-controller-components-v2.py": {
+      "bytes": 3496,
+      "sha256": "a1e38a78ce1f648ad3302aaa3f536238d3212e5f8931d4e9301bed05b5ce91cd"
+    },
+    "external-controllers/hydraulic25-seal-windows-cohort-v1.py": {
+      "bytes": 6388,
+      "sha256": "932bf78f22035cdbfb7113c163a29e5bb3b94fc77b98f64b0cbba504ce484ba7"
+    },
+    "external-controllers/hydraulic25-short-feedback-source-preservation-v1.py": {
+      "bytes": 2705,
+      "sha256": "041486213e5351855f249e511722010642a27c70138b13a9bc622423650c7ef7"
+    },
+    "external-controllers/hydraulic25-stage-same-policy-oracle-v2.py": {
+      "bytes": 7185,
+      "sha256": "4a9a07972e71bdd7fd0249fac922fc65a66cd8a938cc9d3a6503c6f6e5afff7b"
+    },
+    "external-controllers/hydraulic25-stage-temperature-domain-v1.py": {
+      "bytes": 4331,
+      "sha256": "084c66d272d25bc821246e3bf58548306b32b735e78d23b8ae881369822e5cfd"
+    },
+    "external-controllers/original-source26-compiler-bindings-v1.py": {
+      "bytes": 5685,
+      "sha256": "ee1d787014ec5912b77f13b0b29036ac36d34271a53870d2f8d5bb78874bee45"
+    }
+  },
+  "actual_packaging_observer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+  "actual_Windows_full_model_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+  "actual_current_component_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+  "original_source_BUILD_and_failure_roles_unmodified": true,
+  "compiler_executions_by_packager": 0,
+  "model_executions_by_packager": 0,
+  "canonical_admission": false
+}

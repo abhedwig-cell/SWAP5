@@ -1,0 +1,41 @@
+{
+  "head": "f14b8818da7dd86a4e4bf4cc286aeac08c52ee27",
+  "event": "push",
+  "branch": "codex/architecture-normalized-macro-seasons13",
+  "runs": [
+    {
+      "id": 49818156429,
+      "name": "ARCH-MOD13 normalized active macro seasons",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49818156429",
+      "jobs": [
+        {
+          "id": 153492952739,
+          "name": "normalized-macro-seasons (O0)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T14:19:58Z",
+          "completed_at": "2026-12-16T15:07:38Z"
+        },
+        {
+          "id": 153492953645,
+          "name": "normalized-macro-seasons (O2)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T14:19:58Z",
+          "completed_at": "2026-12-16T14:38:14Z"
+        }
+      ],
+      "original_logs_sha256": "7bc87c4512cf0e47fefe30b814288e58ed20cee1bd33d037dc2996d848fba44d"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI13_FULL_SCIENCE_LOGS.zip",
+    "bytes": 35497,
+    "sha256": "41b8f0c641e0ae64950b304dbbfa14ff99c0dbe88c14d197faa76cd00da88366"
+  }
+}

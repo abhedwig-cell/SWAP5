@@ -1,0 +1,15 @@
+{
+  "role": "Clarify the retained explicit-model gas history; no forcing, equation or context-binding change",
+  "retained_native_history": "E52 bbad2b6a9faa629100659407421f292c31e3dadb, original scientific actor5a6cca5101a367dc150415be4cdf028b88e595eb",
+  "gas_history_origin": "Original E52 native HTTP packets contain the previously declared E08 constant-density local-displacement gas model. They are actual recorded model packets, not independent historical SWAP4.3.1 gas-flow measurements.",
+  "literal_parent_source": "app/soil_energy08/original_temperature.f90",
+  "literal_parent_operations": [
+    "r%water_face=-q(1:numnod+1)*dt;r%gas_face=0d0",
+    "change=dz(i)*(theta(i)-thetm1(i));r%gas_in(i)=max(-change,0d0);r%gas_out(i)=max(change,0d0)"
+  ],
+  "reuse_policy": "New62 preserves and uses these explicitly selected recorded gas packets as prescribed model forcing. It does not infer a new missing gas flux, claim those packets were measured in the original historical model, or promote the general missing-gas historical energy contract.",
+  "new_fields_still_synthetic": "Freezing coefficients, thermal initial temperature and explicit saturated zero-gauge reference; constant gas density/Cp split. Original saturated pressure remains unknown.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

@@ -1,0 +1,182 @@
+{
+  "status": "ACTUAL_CANONICAL_BOUNDED_EXPLICIT_MEAN7_SNOW67_ADMISSION_VERIFIED_FROM_GENUINE_C_S_M_EXECUTIONS",
+  "actual_PR": 1863,
+  "qualified_candidate": "62c179ca3541ec9adba5b89fe46231e66d506a61",
+  "synthetic_merge": "46388ff1b98aa5cd49ccb95595bd4ac215976d23",
+  "actual_merge": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623",
+  "actual_parent_canonical": "eb778d199e00657812c506381ec7f8a569863f6f",
+  "ordered_parents": [
+    "eb778d199e00657812c506381ec7f8a569863f6f",
+    "62c179ca3541ec9adba5b89fe46231e66d506a61"
+  ],
+  "whole_tree": "bfdefa7b7198208ec46ad3642f0af1e570887ff7",
+  "actual_source_anchor": "83ff1f5b57cb0210d376b78019386c6ab9f9afec",
+  "qualified_science_data": "4d490938b48be73eefd9c1a3ecff678a5e4fdbfe",
+  "actual_premerge_data": "7f878fac26fc0a5f09e6d68f1505680eee95d048",
+  "canonical_admission": true,
+  "actual_commands": {
+    "ACTUAL_C2_PUBLIC": {
+      "record": "SWKMEAN67_ACTUAL_C2_PUBLIC_V1.json",
+      "record_sha256": "7d337cc6e7d1efb41e38d63d5c1a762a4c858ce2656dbef0b12ef84def947f10",
+      "stdout_sha256": "93a77a49e83b81ee5b4376413d05716f7ef6e89a1218a7ac5d076925171c382d",
+      "seconds": 108.6607772000134,
+      "actual_HEAD": "62c179ca3541ec9adba5b89fe46231e66d506a61"
+    },
+    "ACTUAL_C2_PUBLICATION": {
+      "record": "SWKMEAN67_ACTUAL_C2_PUBLICATION_V1.json",
+      "record_sha256": "0e6adb262c7521ea26716afc66c2939fb09bf30649002df54fe070f9505ad0d7",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 92.20763160008937,
+      "actual_HEAD": "62c179ca3541ec9adba5b89fe46231e66d506a61"
+    },
+    "ACTUAL_S1_PUBLIC": {
+      "record": "SWKMEAN67_ACTUAL_S1_PUBLIC_V1.json",
+      "record_sha256": "da8c2b84032b3f8720290f514cba96e9c620ec758d7a0d7fa84a86e0e2c7d052",
+      "stdout_sha256": "0e21d2ad4426c3aa320055213c1d214953c4252fc2692f2cacaf94f0eaa810a7",
+      "seconds": 1782.1716148997657,
+      "actual_HEAD": "46388ff1b98aa5cd49ccb95595bd4ac215976d23"
+    },
+    "ACTUAL_S1_PUBLICATION": {
+      "record": "SWKMEAN67_ACTUAL_S1_PUBLICATION_V1.json",
+      "record_sha256": "4f6590eb5d0da3754f924149e77122cd58114e5beb17ee10e9419de405661394",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 487.565222799778,
+      "actual_HEAD": "46388ff1b98aa5cd49ccb95595bd4ac215976d23"
+    },
+    "ACTUAL_MERGE1_PUBLIC": {
+      "record": "SWKMEAN67_ACTUAL_MERGE1_PUBLIC_V1.json",
+      "record_sha256": "7e520f962dc7f4a1e1d678bbfc4c2d169042370ed28d246ff9cf65728a6f6395",
+      "stdout_sha256": "5a0c22ccaba42f8b9be5ed070c5a965707d4eace1aff1fbfdd43869a536ef177",
+      "seconds": 1084.588825199753,
+      "actual_HEAD": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623"
+    },
+    "ACTUAL_MERGE1_PUBLICATION": {
+      "record": "SWKMEAN67_ACTUAL_MERGE1_PUBLICATION_V1.json",
+      "record_sha256": "4d137ca25fb5df5b9dab2534f41d797156975bcf37940cb3733a6fb04a73670d",
+      "stdout_sha256": "b7a46d07c983f3c14ce7985e592af223c2b5cc506e9939a60cb25a504563c0b7",
+      "seconds": 166.27628920041025,
+      "actual_HEAD": "377c52d52a5fb779e775fb28b2ebc4f7cdb34623"
+    }
+  },
+  "actual_PR_CI": {
+    "successful_original_HTTP_logs": 30,
+    "skipped_jobs": 17,
+    "workflow_count": 16
+  },
+  "actual_canonical_CI": {
+    "successful_original_HTTP_logs": 6,
+    "skipped_jobs": 16,
+    "workflow_count": 5
+  },
+  "qualified_raw_records": {
+    "SWKMEAN67_ORIGINAL_SNOW_SOURCE_SEAMS_WINDOWS_B_EVENT_CACHE_NATIVE_PUBLIC_AND_FAILURE_ROLES_RAW_V2": {
+      "manifest_sha256": "abc467477ced17fb66fb8d0b20d1f1bfac4f5b09d517e366080718000da565fd",
+      "sha256": "4cb4c9fc7b663e0e7e00774c42d0023483b7f669d2d299e576083413c5f2a9d5",
+      "bytes": 24069313,
+      "parts": [
+        {
+          "file": "SWKMEAN67_ORIGINAL_SNOW_SOURCE_SEAMS_WINDOWS_B_EVENT_CACHE_NATIVE_PUBLIC_AND_FAILURE_ROLES_RAW_V2.zip",
+          "bytes": 24069313,
+          "sha256": "4cb4c9fc7b663e0e7e00774c42d0023483b7f669d2d299e576083413c5f2a9d5"
+        }
+      ]
+    },
+    "SWKMEAN67_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3": {
+      "manifest_sha256": "aac00feabfb6e72887a1db06601886a2a5d8722c1b4285dc268a84f0c76bf105",
+      "sha256": "f2a79449bd9a76bad23a69d0980e847c68f8b4b5799379d35b237fc31b060dbc",
+      "bytes": 45652301,
+      "parts": [
+        {
+          "file": "SWKMEAN67_UBUNTU_O0_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip",
+          "bytes": 45652301,
+          "sha256": "f2a79449bd9a76bad23a69d0980e847c68f8b4b5799379d35b237fc31b060dbc"
+        }
+      ]
+    },
+    "SWKMEAN67_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3": {
+      "manifest_sha256": "533ad07881c193626c96371cc6ce889a1b7845e62ef938f6ab3199d5c4bb9c5d",
+      "sha256": "e81590649a50d21c882f99cc50192b0e6af4b782518285d9c53bd0b7f6a8d485",
+      "bytes": 45574638,
+      "parts": [
+        {
+          "file": "SWKMEAN67_UBUNTU_O2_ORIGINAL_EVENT_CACHE_C_ARTIFACT_V3.zip",
+          "bytes": 45574638,
+          "sha256": "e81590649a50d21c882f99cc50192b0e6af4b782518285d9c53bd0b7f6a8d485"
+        }
+      ]
+    },
+    "SWKMEAN67_ORIGINAL_UBUNTU_HTTP_CUSTODY_WINDOWS_PUBLIC_TRANSACTIONS_AND_OBSERVER_FAILURE_ROLES_RAW_V3": {
+      "manifest_sha256": "6db18cb75b1f7f99323616ef94ef7a9c9f4ecec3b214e514e5b43c056c3d82b8",
+      "sha256": "366587767cda2f0490ecbef31386530f33f81e59a4c152b5905662e997e84ed5",
+      "bytes": 1320287,
+      "parts": [
+        {
+          "file": "SWKMEAN67_ORIGINAL_UBUNTU_HTTP_CUSTODY_WINDOWS_PUBLIC_TRANSACTIONS_AND_OBSERVER_FAILURE_ROLES_RAW_V3.zip",
+          "bytes": 1320287,
+          "sha256": "366587767cda2f0490ecbef31386530f33f81e59a4c152b5905662e997e84ed5"
+        }
+      ]
+    },
+    "SWKMEAN67_QUALIFIED_FOUR_HOST_INDEPENDENT_SNOW_EVENT_CACHE_NATIVE_PUBLIC_SOURCE_PARENT_AND_OBSERVER_ROLES_RAW_V4": {
+      "manifest_sha256": "d3720d22c0447608d146649e8360cd17761b4f1b8a4f3399a5b163b074aeb3be",
+      "sha256": "e5aa323a253c4f13b96818922adb0edcccb4dd18173dbab3f0a38f17e50839c6",
+      "bytes": 50977,
+      "parts": [
+        {
+          "file": "SWKMEAN67_QUALIFIED_FOUR_HOST_INDEPENDENT_SNOW_EVENT_CACHE_NATIVE_PUBLIC_SOURCE_PARENT_AND_OBSERVER_ROLES_RAW_V4.zip",
+          "bytes": 50977,
+          "sha256": "e5aa323a253c4f13b96818922adb0edcccb4dd18173dbab3f0a38f17e50839c6"
+        }
+      ]
+    },
+    "SWKMEAN67_ACTUAL_C2_S1_FOUR_GENUINE_SAME_BODY_NEGATIVES_DOCS_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5": {
+      "manifest_sha256": "163eb3543a4eb9b7579f1447575568abb72713a1772bd42b7b8dee7f192df54d",
+      "sha256": "da1de62afb8d1e5b9c73535df1eef4ef939107619db4cfc74e00e921cdb78e36",
+      "bytes": 341176,
+      "parts": [
+        {
+          "file": "SWKMEAN67_ACTUAL_C2_S1_FOUR_GENUINE_SAME_BODY_NEGATIVES_DOCS_AND_ORIGINAL_OBSERVER_ROLES_RAW_V5.zip",
+          "bytes": 341176,
+          "sha256": "da1de62afb8d1e5b9c73535df1eef4ef939107619db4cfc74e00e921cdb78e36"
+        }
+      ]
+    },
+    "SWKMEAN67_ACTUAL_C2_S1_TERMINAL_ORIGINAL_PR_CI_ARTIFACT_AND_SOURCE_CUSTODY_RAW_V6": {
+      "manifest_sha256": "4c167fdcf67c088beb7f8559ea0f88435519436ec3d619484ccb47b4d900647d",
+      "sha256": "ba00f920688592f8faeafdbf508492f6a3d47c6dde513008fad9141d48285e96",
+      "bytes": 1589052,
+      "parts": [
+        {
+          "file": "SWKMEAN67_ACTUAL_C2_S1_TERMINAL_ORIGINAL_PR_CI_ARTIFACT_AND_SOURCE_CUSTODY_RAW_V6.zip",
+          "bytes": 1589052,
+          "sha256": "ba00f920688592f8faeafdbf508492f6a3d47c6dde513008fad9141d48285e96"
+        }
+      ]
+    }
+  },
+  "qualified_raw_archives": 7,
+  "qualified_raw_parts": 7,
+  "qualified_raw_bytes": 118597744,
+  "qualified_current_runtime_contexts": 8,
+  "qualified_unique_primary_days": 32,
+  "qualified_exact_full_native_and_original_output_cold_windows": 8,
+  "original_temperature_node_observations": 816,
+  "CDE_native_pointwise_nodes": 408,
+  "compiled_footer_refusals": 116,
+  "public_early_footer_refusals": 116,
+  "compiled_cache_or_root_refusals": 28,
+  "public_transaction_endpoints": 16,
+  "public_interface_one_day_trials": 8,
+  "canonical_original_artifacts": 1,
+  "whole_C_S_M_source_trees_equal": true,
+  "source_or_HEAD_projected": false,
+  "old_primary_periods_reexecuted": 0,
+  "new_physical_inventory": false,
+  "full_heat_energy_PDE_equivalence_claimed": false,
+  "excluded_tillage9_model_or_negative_selections": 0,
+  "Hupsel1096_daily_cm": "9.99765498e-11",
+  "Hupsel1096_stronger_prefix_failure_cm": "2.6692277665e-10",
+  "global_functional_completion": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "global_scientific_equivalence": "NOT_QUALIFIED",
+  "named_release_readiness": "QUALIFIED_TECHNICAL_ONLY_FIXED_RC3"
+}

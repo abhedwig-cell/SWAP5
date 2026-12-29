@@ -1,0 +1,79 @@
+{
+  "base": "294fa484ca21173b79f259289604343f13840763",
+  "implementation": "a0547b898d05d58d9e022cd828116ecd70c21d35",
+  "files": {
+    "app/hybrid_water/macro_project.py": {
+      "old_sha256": "194c87e3b332e6a092c982c385bcf088b2bd719264bd9e9375a211d5d9e18c62",
+      "new_sha256": "9fb3c1b48815172e4593e3b929e385805969af323cb0a5f412c9a1d52a96a5b4",
+      "inverse_splices": [
+        {
+          "new_start": 85,
+          "new_end": 91,
+          "new": " meta,exe=verify_bundle(bundle)\n return run_verified_application(meta,exe,bundle,output,days,restart,checkpoints)\n\ndef run_verified_application(meta,exe,bundle,output,days=None,restart=None,checkpoints=()):\n \"\"\"Shared orchestration after the owning public adapter verifies its bundle.\"\"\"\n bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days\n",
+          "old": " meta,exe=verify_bundle(bundle);bundle=Path(bundle).resolve();output=new_output(output,bundle,*([restart]if restart else[]));last=meta['project']['complete_days']if days is None else days\n"
+        }
+      ]
+    },
+    "src/adapter/mod_fmr_project_sources.f90": {
+      "old_sha256": "e2379c9897fac3e1596f4160002f9e49ff092572f1139b5e55b8a8c60344d508",
+      "new_sha256": "3b8551035fb5ab3972a6881194d9a914495464f06e83299a96c36555fa0f6cab",
+      "inverse_splices": [
+        {
+          "new_start": 39,
+          "new_end": 40,
+          "new": " subroutine initialize_sources(self,directory,material_id,config,status,prepared_config,prepared_material)\n",
+          "old": " subroutine initialize_sources(self,directory,material_id,config,status)\n"
+        },
+        {
+          "new_start": 45,
+          "new_end": 47,
+          "new": "  type(fmr_production_application_config_t),optional,intent(in)::prepared_config\n  type(mapped_v5_water_input_t),optional,intent(in)::prepared_material\n",
+          "old": ""
+        },
+        {
+          "new_start": 56,
+          "new_end": 66,
+          "new": "  ! ARCH-MOD13-BEGIN: all-or-none normalized constructor, no physical fork.\n  if(present(prepared_config).neqv.present(prepared_material))return\n  if(present(prepared_config))then\n   if(.not.prepared_material%ready.or.prepared_material%material_id/=material_id)return\n   if(.not.allocated(prepared_config%tiles))return\n   if(size(prepared_config%tiles)/=1)return\n   if(prepared_config%tiles(1)%parameters%parameter_set_id/=material_id)return\n   config=prepared_config;self%material=prepared_material\n  else\n  ! ARCH-MOD13-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 67,
+          "new_end": 70,
+          "new": "  ! ARCH-MOD13-BEGIN\n  endif\n  ! ARCH-MOD13-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 73,
+          "new_end": 76,
+          "new": "  ! ARCH-MOD13-BEGIN\n  if(.not.present(prepared_material))then\n  ! ARCH-MOD13-END\n",
+          "old": ""
+        },
+        {
+          "new_start": 77,
+          "new_end": 80,
+          "new": "  ! ARCH-MOD13-BEGIN\n  endif\n  ! ARCH-MOD13-END\n",
+          "old": ""
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "bb22e8ed26d6f0e2fc0525f681be2128cb52b33c75e028d4403ddc0c53372d34",
+      "new_sha256": "bc82d6982a364bac996b860036924647989d43e17b3a9d8b176dc40e3981cea8",
+      "inverse_splices": [
+        {
+          "new_start": 19,
+          "new_end": 25,
+          "new": "# ARCH-MOD13-BEGIN: explicit shared seasonal extension; old bounded flags unchanged.\nif __name__ == '__main__' and '--full-seasons' in sys.argv and any(\n        flag in sys.argv for flag in ('--macro-v5-crop-project', '--macro-v5-crop-phase')):\n    from macro_season13 import main as macro_season13_main\n    raise SystemExit(macro_season13_main(sys.argv[1:]))\n# ARCH-MOD13-END\n",
+          "old": ""
+        }
+      ]
+    }
+  },
+  "new_files": {
+    ".github/workflows/architecture-normalized-binding13.yml": "d02355994fba197e83cdbd038f11201d085e69a30e2e69a9f3b37cd70eafb064",
+    ".github/workflows/architecture-normalized-macro-seasons13.yml": "df5fc35d526c5ca07b23a7fe11e630376f89498f5fa9c96aae2edb85cbf5823e",
+    "app/hybrid_water/macro_season13.f90": "94c1c32a33c5474623754322d6c636c077474a32fe68959dda089fc10ce48165",
+    "app/hybrid_water/macro_season13.py": "4f4cb2a453d89eb3ea7ec6a1aca56f08dbe3df0e42e531127a2c626daaab5bc4",
+    "app/hybrid_water/macro_season13_build.py": "b85bc226befd54a6226bac535b09162b8316e8f19869c30989140202a535efd8"
+  }
+}

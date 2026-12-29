@@ -1,0 +1,14 @@
+{
+  "status": "NATIVE_SOURCE_PREFLIGHT_REFUSAL_BEFORE_ANY_MODEL",
+  "actual_source": "afdcb7c3952b8d462e1299c98cc5b90137b9399d",
+  "run": 49348878664,
+  "job": 151864288938,
+  "actual_image": "windows-2025-vs2026",
+  "image_version": "20261207.335.1",
+  "missing_sparse_member": ".github/workflows/nomacro-science124-windows-diagnostic.yml",
+  "cause": "Current source manifest correctly required the diagnostic workflow, but the explicit sparse checkout did not materialize it",
+  "fix": "Add that exact file to the native workflow sparse checkout, keeping all source and scientific conditions unchanged",
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "failure_not_PROMOTED_to_PASS": true
+}

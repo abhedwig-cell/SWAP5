@@ -1,0 +1,144 @@
+{
+  "schema": "SWAP5_ENERGY50_EXACT_REPEATED_OWNER_DERIVATION_V1",
+  "source_before_derivation": "2403fd8518a83401db05a81486ff978e1cd75656",
+  "baseline": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "original_path": "app/soil_energy49/owner.f90",
+  "original_sha256": "1628a791870627a1b2a5adacb08d72b0538fcaafe501136e9b1be3210d1e4c63",
+  "result_path": "app/soil_energy50/owner.f90",
+  "result_sha256": "729607844915f2719e395ad3dd8fd59ac1007f87219bbd753f24b51fe1f10ed7",
+  "ordered_transformations": [
+    {
+      "old": " subroutine trial_bare49(c,prior,r,f,a,clock,dt,out,observer)\n  type(phase_bare49_context_t),intent(in)::c\n  type(phase_bare49_state_t),intent(in)::prior\n  type(soil_energy08_request_t),intent(in)::r\n  type(bare_surface15_forcing_t),intent(in)::f\n  type(atmosphere39_forcing_t),intent(in)::a\n  real(real64),intent(in)::clock,dt\n  type(phase_bare49_trial_t),intent(out)::out\n  procedure(bare_atmosphere45_observer_t),optional::observer\n  type(phase_bare49_state_t)::candidate\n  type(thermal47_trial_t)::heat\n  real(real128)::qe,qw\n  integer::code,n\n  out=phase_bare49_trial_t();call precheck(c,prior,r,clock,dt,code);out%status=code;if(code/=O49_OK)return\n  out%status=O49_MODE;if(.not.prior%bare_ready.or.prior%phase%temperature_available)return\n  call trial_thermal47(c%soil,prior%bare,r,f,a,clock,dt,heat,observer,1.e-10_real128)\n  out%status=O49_PARENT;out%parent_status=heat%status;out%physical_parent_status=heat%parent_status\n  out%parent_calls=heat%parent_calls;if(.not.heat%produced)return\n  candidate=prior;candidate%bare=heat%candidate;candidate%water=heat%candidate%water\n  candidate%temperature=heat%candidate%temperature;candidate%clock=heat%candidate%clock\n  candidate%steps=prior%steps+1;candidate%bare_steps=prior%bare_steps+1;candidate%last_kind=2\n  qe=thermal47_exterior(r,f,a,candidate%temperature,heat%candidate%last%bare%surface_temperature)\n  n=size(r%water0);qw=10*(sum(real(r%water_in,real128)-real(r%water_out,real128))-real(r%water_face(n+1),real128) &\n   +real(f%rain,real128)-real(f%evaporation,real128)-real(f%runoff,real128))\n  candidate%energy_exterior=prior%energy_exterior+qe;candidate%water_exterior=prior%water_exterior+qw\n  call check_candidate(c,prior,candidate,qe,qw,out,code);out%status=code;if(code/=O49_OK)return\n  out%candidate=candidate;out%produced=.true.\n end subroutine",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": ",trial_bare49",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "phase_bare_owner49",
+      "new": "phase_storage_owner50",
+      "count": 1
+    },
+    {
+      "old": "phase_bare49",
+      "new": "phase_storage50",
+      "count": 50
+    },
+    {
+      "old": "phase_soil49_policy_t",
+      "new": "phase_storage50_policy_t",
+      "count": 3
+    },
+    {
+      "old": "terminal_liquid_soil49",
+      "new": "persistent_phase_soil50",
+      "count": 5
+    },
+    {
+      "old": "phase_liquid_soil49_receiver_t",
+      "new": "phase_storage50_boundary_t",
+      "count": 2
+    },
+    {
+      "old": "TLS49_SOIL_TOP_LIQUID",
+      "new": "PS50_NO_LIQUID_EXPORT",
+      "count": 2
+    },
+    {
+      "old": "TLS49",
+      "new": "PS50",
+      "count": 1
+    },
+    {
+      "old": "O49",
+      "new": "O50",
+      "count": 32
+    },
+    {
+      "old": "trial_phase49",
+      "new": "trial_storage50",
+      "count": 2
+    },
+    {
+      "old": "internal_receiver_validated",
+      "new": "no_liquid_export_validated",
+      "count": 1
+    },
+    {
+      "old": "4921",
+      "new": "5021",
+      "count": 1
+    },
+    {
+      "old": "4922",
+      "new": "5022",
+      "count": 1
+    },
+    {
+      "old": "4923",
+      "new": "5023",
+      "count": 1
+    },
+    {
+      "old": "4924",
+      "new": "5024",
+      "count": 1
+    },
+    {
+      "old": "4925",
+      "new": "5025",
+      "count": 1
+    },
+    {
+      "old": "4926",
+      "new": "5026",
+      "count": 1
+    },
+    {
+      "old": "4927",
+      "new": "5027",
+      "count": 1
+    },
+    {
+      "old": "  if(s%phase_steps>1)return",
+      "new": "  if(s%bare_ready.or.s%bare_steps/=0.or.s%phase_steps/=s%steps)return",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.s%last_phase%no_liquid_export_validated.or..not.s%last_phase%empty_phase_after.or..not.s%bare_ready)return",
+      "new": "  if(.not.s%last_phase%no_liquid_export_validated.or.s%last_phase%empty_phase_after.or.s%bare_ready)return",
+      "count": 1
+    },
+    {
+      "old": "   ok=.not.s%temperature_available.and.s%water%temperature==0d0;return",
+      "new": "   return ! This separate owner never accepts an empty phase.",
+      "count": 1
+    },
+    {
+      "old": "r%water_face(1)<=0d0",
+      "new": "r%water_face(1)/=0d0",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.candidate%phase%temperature_available)then\n   next=r;next%water0=candidate%water;next%temperature0=candidate%temperature\n   call seed_thermal47(c%soil,next,candidate%clock,candidate%bare,code)\n   out%status=O50_CONTEXT;if(code/=T47_OK)return\n   candidate%bare_ready=.true.\n  endif\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "! One combined soil-plus-phase origin across an internal liquid transfer and bare skin.",
+      "new": "! One combined soil-plus-retained-phase origin across repeated positive-ice intervals.",
+      "count": 1
+    },
+    {
+      "old": "  ! zero skin mass ports. Top liquid/contact are internal and cancel once.",
+      "new": "  ! zero skin mass ports. There is no top liquid transfer; contact cancels once.",
+      "count": 1
+    }
+  ],
+  "no_bare_trial_entry": true,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

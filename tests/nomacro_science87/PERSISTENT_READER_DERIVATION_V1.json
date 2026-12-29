@@ -1,0 +1,56 @@
+{
+  "parent": "224a1cb41eb62609701825f3498cd1a81f850871",
+  "original_path": "tests/nomacro_science87/read_pilot87.py",
+  "original_sha256": "d552ff25d57e4bca5987dc6b226e662b4bf3dbd9eb77306f5083084a962c0455",
+  "physical_100_digit_function_literal": true,
+  "new_sha256": "606c091a81ecce08c0975e3fe0d8d3d40ea5d6338edbeec968cf38b1663e3485",
+  "body_replacements": [
+    {
+      "old": "for scenario in ['frozen']:",
+      "new": "for scenario in ['frozen','mixed']:",
+      "count": 1
+    },
+    {
+      "old": "assert set(hot)=={1}",
+      "new": "assert set(hot)=={1,2,3}",
+      "count": 1
+    },
+    {
+      "old": "[('hot',[1])]",
+      "new": "[('hot',[1,2,3]),('cold2',[2]),('cold3',[3])]",
+      "count": 1
+    },
+    {
+      "old": "parse((directory/(scenario+'_cold2.stdout')).read_text())",
+      "new": "parse((directory/(scenario+'_'+mode+'.stdout')).read_text())",
+      "count": 1
+    },
+    {
+      "old": "    bw,bi,bp,bs,bc,bv=native(before)",
+      "new": "    if mode=='cold3':assert before==(directory/(scenario+'-cold2')/'step2-accepted.bin').read_bytes()\n    bw,bi,bp,bs,bc,bv=native(before)",
+      "count": 1
+    },
+    {
+      "old": "if mode=='cold2':",
+      "new": "if mode in ['cold2','cold3']:",
+      "count": 1
+    },
+    {
+      "old": "8113",
+      "new": "8713",
+      "count": 1
+    },
+    {
+      "old": "8114",
+      "new": "8714",
+      "count": 4
+    },
+    {
+      "old": "    assert r['ACTUAL_CLOSED81_85_COMBINED_REFUSALS']==['6601','6601']",
+      "new": "    assert r['ACTUAL_CLOSED81_85_COMBINED_REFUSALS']==['6601','6601']\n    if mode=='hot' and step==2:\n     assert r['ACTUAL_SAME_SOLVE_ROOT_POINT_BINDING_REFUSALS']==['6'] and r['ACTUAL_SAME_SOLVE_BINDING_STATUSES']==['6601','6602','6602','6601','6601','6601']\n    else:assert r['ACTUAL_SAME_SOLVE_ROOT_POINT_BINDING_REFUSALS']==['0'] and r['ACTUAL_SAME_SOLVE_BINDING_STATUSES']==['0']*6",
+      "count": 1
+    }
+  ],
+  "all_original_energy_and_mass_limits_unchanged": true,
+  "original_pilot_refusal_roles_remain_in_retained_pilot": true
+}

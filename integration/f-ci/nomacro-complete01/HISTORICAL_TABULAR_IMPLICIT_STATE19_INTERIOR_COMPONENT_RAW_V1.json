@@ -1,0 +1,221 @@
+{
+  "status": "ORIGINAL_TABLE_PREPROCESSING_AND_PROPOSED_DERIVATIVE_COMPONENT_PASS_NOT_FULL_RUNTIME_OR_CANONICAL_ADMISSION",
+  "archive": "HISTORICAL_TABULAR_IMPLICIT_STATE19_INTERIOR_COMPONENT_RAW_V1.zip",
+  "bytes": 1879914,
+  "sha256": "acca0b4586b2dff60a419f4525e6f81b27f8210aaf3795a4743f0167b1a55f9c",
+  "parts": [
+    {
+      "file": "HISTORICAL_TABULAR_IMPLICIT_STATE19_INTERIOR_COMPONENT_RAW_V1.zip",
+      "bytes": 1879914,
+      "sha256": "acca0b4586b2dff60a419f4525e6f81b27f8210aaf3795a4743f0167b1a55f9c"
+    }
+  ],
+  "members": {
+    "compiled/O0-v1/RESULT.json": {
+      "bytes": 17047,
+      "sha256": "46483d799922cda5752e852a65249e6d195a27d4b8fa658197a78dc460235af7"
+    },
+    "compiled/O0-v1/compile-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0-v1/compile-original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0-v1/derivative.exe": {
+      "bytes": 1949406,
+      "sha256": "d0026b18b20c16ee2a397e78d0a39622df39d91bc5fa65d1c1e55eed512f42d4"
+    },
+    "compiled/O0-v1/mod_mvg.mod": {
+      "bytes": 1385,
+      "sha256": "501a0f4cff69940dc5c25b1f62ab4b23a9c84bdb23505c1df8d3a75867a3554e"
+    },
+    "compiled/O0-v1/original_mvg.o": {
+      "bytes": 210002,
+      "sha256": "5c569821d23f2ea0c84e61d4984058dec1a61815a8fc45034e5ec9e240763700"
+    },
+    "compiled/O0-v2/RESULT.json": {
+      "bytes": 17406,
+      "sha256": "7fda6a75e82c29363ae80f99c3c3e0e39cd8074c8cfa2b4341209e29bc35a803"
+    },
+    "compiled/O0-v2/compile-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0-v2/compile-original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O0-v2/derivative.exe": {
+      "bytes": 1949918,
+      "sha256": "4ef589e475df027b2133290ba0dc634c6f993c91e73ee23035b4eea2835a19e6"
+    },
+    "compiled/O0-v2/mod_mvg.mod": {
+      "bytes": 1385,
+      "sha256": "501a0f4cff69940dc5c25b1f62ab4b23a9c84bdb23505c1df8d3a75867a3554e"
+    },
+    "compiled/O0-v2/original_mvg.o": {
+      "bytes": 210002,
+      "sha256": "5c569821d23f2ea0c84e61d4984058dec1a61815a8fc45034e5ec9e240763700"
+    },
+    "compiled/O2-v2/RESULT.json": {
+      "bytes": 17405,
+      "sha256": "2661477921ae144b3d2495c2b4db12a5a6ebea4d8b459a762c6a49b0e8d3b0f0"
+    },
+    "compiled/O2-v2/compile-link.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O2-v2/compile-original.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiled/O2-v2/derivative.exe": {
+      "bytes": 1842702,
+      "sha256": "d30e07831cb784d5baef8223a61178f4ae66b48cc26786167b2489433b8ca18a"
+    },
+    "compiled/O2-v2/mod_mvg.mod": {
+      "bytes": 1385,
+      "sha256": "501a0f4cff69940dc5c25b1f62ab4b23a9c84bdb23505c1df8d3a75867a3554e"
+    },
+    "compiled/O2-v2/original_mvg.o": {
+      "bytes": 109334,
+      "sha256": "1cef250746c4a0e846685c1579c889217f094db524b604ab547eeff696883d45"
+    },
+    "controller/HISTORICAL_TABULAR_IMPLICIT_STATE19_DERIVATIVE_PROPOSAL_V1.json": {
+      "bytes": 1373,
+      "sha256": "ff53b1ccb64a58d3c6f70e808555034f3c763646509cfb2ca639a64179510f1c"
+    },
+    "controller/historical-tabular-implicit19-corrected-MOD_MvG_functions-v1.f90": {
+      "bytes": 38459,
+      "sha256": "0599b6e67753ef8aeb7197da003786401a4a43d2f607334de8442051bd9e8cc2"
+    },
+    "controller/historical-tabular-implicit19-interior-controller-v1.py": {
+      "bytes": 4833,
+      "sha256": "78afca14cfef66ada1c543261c89b875f05609d9c760c3b8afdb1b8149fde0f4"
+    },
+    "controller/historical-tabular-implicit19-interior-controller-v2.py": {
+      "bytes": 5162,
+      "sha256": "85e481b6e559cd08a191665556fafae5cf74f7002edb7deb38bfa8a2107a8368"
+    },
+    "controller/historical-tabular-implicit19-interior-driver-v1.f90": {
+      "bytes": 3998,
+      "sha256": "c88fe12dcc3ef1d5e201f0fdd6f359b80f484ff701e5a485450c1607aafafe36"
+    },
+    "controller/historical-tabular-implicit19-interior-driver-v2.f90": {
+      "bytes": 4084,
+      "sha256": "d4f2dc0caf4f0061cac75db8d1f1643cd1746122e2191a28aa874a7f390be05d"
+    },
+    "proposed-implicit-inputs/SOURCE.json": {
+      "bytes": 5515,
+      "sha256": "1a512f091d6f52052dbf3689575335788b73f9c7702f2c36327086959fe08e7a"
+    },
+    "proposed-implicit-inputs/soil-tables/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "proposed-implicit-inputs/soil-tables/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "proposed-implicit-inputs/soil-tables/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "proposed-implicit-inputs/soil-tables/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "proposed-implicit-inputs/soil-tables/subsoil_sand_o2.csv": {
+      "bytes": 213,
+      "sha256": "2cedf42af0e77bf1969c502337bef7069f47f4f73417a7b8fdd0738a47707621"
+    },
+    "proposed-implicit-inputs/soil-tables/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "proposed-implicit-inputs/soil-tables/swap.swp": {
+      "bytes": 36198,
+      "sha256": "68bdecf3aca886fdcbedd57d81b19b24a6f1abce3372b54d52afd8d19315652b"
+    },
+    "proposed-implicit-inputs/soil-tables/topsoil_sand_b2.csv": {
+      "bytes": 210,
+      "sha256": "0697b7e3c85558df3b512906dc2b0f30512309b823bfcd41a61b5a2cc94d5df5"
+    },
+    "proposed-implicit-inputs/water-soil-tables/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "proposed-implicit-inputs/water-soil-tables/grass.crp": {
+      "bytes": 30659,
+      "sha256": "6b7d994c3908f198100104f935c05536d0fdce7a56c0ef32286471738ea0e31a"
+    },
+    "proposed-implicit-inputs/water-soil-tables/maize.crp": {
+      "bytes": 24168,
+      "sha256": "2fe2fd36d0d6901775278ee7288d04d95db09b3c1fc3b20b7ee00b7dcbc8aa33"
+    },
+    "proposed-implicit-inputs/water-soil-tables/potato.crp": {
+      "bytes": 30701,
+      "sha256": "8c7bd67acd0119e82a13b1fec84fc1cf19a3679116a4b1da1124644f7c996a01"
+    },
+    "proposed-implicit-inputs/water-soil-tables/subsoil_sand_o2.csv": {
+      "bytes": 213,
+      "sha256": "2cedf42af0e77bf1969c502337bef7069f47f4f73417a7b8fdd0738a47707621"
+    },
+    "proposed-implicit-inputs/water-soil-tables/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "proposed-implicit-inputs/water-soil-tables/swap.swp": {
+      "bytes": 36198,
+      "sha256": "937aa322364f07be6b6cbd7c291a22626799a83c0f3bb6ac32d0f0b659639a09"
+    },
+    "proposed-implicit-inputs/water-soil-tables/topsoil_sand_b2.csv": {
+      "bytes": 210,
+      "sha256": "0697b7e3c85558df3b512906dc2b0f30512309b823bfcd41a61b5a2cc94d5df5"
+    }
+  },
+  "records": [
+    {
+      "optimization": "O0",
+      "version": "v1",
+      "actual_controller_source_observer": "d42676008e018e7d411e49d95bb89d2692ef3774",
+      "actual_stdout_sha256": "3bb8b129ba8c283369f348e1306f34d55a997bbb60a8a051d0eb4a80b8ece5e1",
+      "role": "first_raw_head_lookup_technical_prototype_not_original_initialization_admission",
+      "actual_borrowed_TSPACK_object_sha256": "e647d89859aea6730bf4199088decc4fc471ab527e2181c25f970086d7646037",
+      "actual_borrowed_TSPACK_object_original_archive_member": "compiled/closure18-default-soil-tables-O0-v1/bundle/sptabulated.o",
+      "source_raw_archive_sha256": "3318af531df5564c6437e6bc3b1ed9dcff8c781a31d9d417e64d052baa41bab7"
+    },
+    {
+      "optimization": "O0",
+      "version": "v2",
+      "actual_controller_source_observer": "d42676008e018e7d411e49d95bb89d2692ef3774",
+      "actual_stdout_sha256": "3bb8b129ba8c283369f348e1306f34d55a997bbb60a8a051d0eb4a80b8ece5e1",
+      "role": "actual_original_reverse_log_lookup_and_preprocessing_derivative_component",
+      "actual_borrowed_TSPACK_object_sha256": "e647d89859aea6730bf4199088decc4fc471ab527e2181c25f970086d7646037",
+      "actual_borrowed_TSPACK_object_original_archive_member": "compiled/closure18-default-soil-tables-O0-v1/bundle/sptabulated.o",
+      "source_raw_archive_sha256": "3318af531df5564c6437e6bc3b1ed9dcff8c781a31d9d417e64d052baa41bab7"
+    },
+    {
+      "optimization": "O2",
+      "version": "v2",
+      "actual_controller_source_observer": "d42676008e018e7d411e49d95bb89d2692ef3774",
+      "actual_stdout_sha256": "3bb8b129ba8c283369f348e1306f34d55a997bbb60a8a051d0eb4a80b8ece5e1",
+      "role": "actual_original_reverse_log_lookup_and_preprocessing_derivative_component",
+      "actual_borrowed_TSPACK_object_sha256": "abde8e91b05772cbed72dcd082f263016cc6bada920503f75a85c2e50192aca6",
+      "actual_borrowed_TSPACK_object_original_archive_member": "compiled/closure18-default-soil-tables-O2-v1/bundle/sptabulated.o",
+      "source_raw_archive_sha256": "3318af531df5564c6437e6bc3b1ed9dcff8c781a31d9d417e64d052baa41bab7"
+    }
+  ],
+  "packaging_actual_observer": "443be49a250a0c80f7a2b38220267d2ac4429cf7",
+  "actual_compiler_component_observer": "d42676008e018e7d411e49d95bb89d2692ef3774",
+  "actual_V2_O0_O2_stdout_exact": true,
+  "actual_points_per_optimization": 46,
+  "preregistered_component_relative_limit": 2e-06,
+  "actual_maximum_component_relative_error": "9.11793327749761083e-10",
+  "source_controller_in_Git_at_execution": false,
+  "model_executions": 0,
+  "production_source_changed": false,
+  "canonical_admission": false
+}

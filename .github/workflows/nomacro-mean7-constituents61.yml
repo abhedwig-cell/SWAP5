@@ -1,0 +1,34 @@
+name: Original nonmacro mean7 CDE and AGE61 qualification
+on:
+  push:
+    branches: [codex/nomacro-mean7-constituents61-portable]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Fresh original providers and six constituent contexts
+        run: python -B tests/nomacro_drainage/mean7_constituents61_portable.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/mean7-constituents61"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-mean7-constituents61-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/mean7-constituents61

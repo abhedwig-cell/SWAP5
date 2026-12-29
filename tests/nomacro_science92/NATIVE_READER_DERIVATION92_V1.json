@@ -1,0 +1,22 @@
+{
+  "original_ref": "c013693f5d055cbe460d38e2ef746f29d327c0a4",
+  "original_path": "tests/nomacro_science90/read_joint90.py",
+  "original_function_sha256": "77ae0fe88a75c12947c4fe873e9a4353834c700d16b97248eeb651100385444d",
+  "new_function_sha256": "d17eb1ba4761da82134672baf692d8e7bba455862ad626e0a2c8e2f3f201a213",
+  "new_path": "tests/nomacro_science92/native_balance92.py",
+  "new_whole_sha256": "7c782a3df5b6b56ae63da4819d6561fdb77b42955b04dece4628c2b0378fef01",
+  "replacements": [
+    {
+      "old": "def joint_balance(",
+      "new": "def joint_balance92(",
+      "count": 1
+    },
+    {
+      "old": "out=physical.soil_leaf_balance(case,leaf,cumulative)",
+      "new": "out=soil_leaf_balance92(case,leaf,cumulative)",
+      "count": 1
+    }
+  ],
+  "all_other_actual_native_book_stock_fixed_origin_and_local_mass_equations_literal": true,
+  "closed_source_and_science_entrypoints_executed": false
+}

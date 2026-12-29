@@ -1,0 +1,44 @@
+{
+  "status": "SELECTED_BOUNDED_AGE61_NUMERICAL_CARRY_ADAPTER_AFTER_REAL_PROVIDER_A",
+  "actual_parent_source": "61b225c45bcb9a77fba72962d37b5bafd6f17545",
+  "actual_pre_activation_data": "d31a7ca91dc97395e8e223c6c8286bf3ff2d6bae",
+  "A_result": "O0/O2 exact original default-route observations; compensated1M-step residual-3.552713678800501e-15 against unchanged policy; three actual carry-refusal controls and one genuine control per variant",
+  "activation": "Only existing mean7 constituent61 AGE descriptor, no shared source/default API activation",
+  "state_ownership": {
+    "physical": "Existing Agemsy only",
+    "numerical_cache": "One real64 compensated-add carry per cell,8 existing cumulative-source carries,16 existing water/age-effluent-counter carries",
+    "derived_density_roundtrip": "Track amount-density conversion error in the same numerical carry; no second physical inventory",
+    "candidate_refusal": "Optional provider carry remains candidate-local and returns committed carry on refusal",
+    "reset": "Initialize carries with original state; reset interval-effluent carries exactly where original effluent counters reset"
+  },
+  "native": {
+    "codec": "Existing pre-admission S5MAT061 plus required bounded numerical-cache block immediately before S5KAV061 immutable footer",
+    "cache_tag": "S5ARC061",
+    "duplicated_header": [
+      1,
+      "actual_nodes",
+      8,
+      16
+    ],
+    "two_identical_binary64_cache_copies": true,
+    "cache_bytes": "40+16*(actual_nodes+24)",
+    "read": "Require exact tag/header/duplicate bits, finite bounded roundoff and actual node domain before READY",
+    "write": "Check same numerical-cache bounds before publication",
+    "cache_bound": "256*epsilon*max(1,actual corresponding physical amount or cumulative counter); this is cache validation, not a physical acceptance tolerance",
+    "no_generic_native_schema_rewrite": true
+  },
+  "new_physical_equations_or_stores": false,
+  "physical_and_numerical_acceptance_limits_relaxed": false,
+  "B_selection": [
+    "Complete actual original AGE solute and provider source inverses; existing CDE/water generated sources unchanged",
+    "Read-only actual cache observation with nonzero carries",
+    "Compiled and public coherent cache forgeries plus genuine controls",
+    "Exact full-native cold2to4 crossing daily/effluent reset; public discard/replay/accept/disk recovery"
+  ],
+  "C_selection": "Fresh affected AGE ordinary O2 four-day pilot first; broader ordinary/log81 Windows/Ubuntu O0/O2 only after this B/C passes",
+  "expected_first_pilot_seconds": 130,
+  "old_complete_qualified_periods_reexecuted": 0,
+  "original_AGE_failure_retained": true,
+  "universal_inner_substep_rollback_claimed": false,
+  "canonical_admission": false
+}

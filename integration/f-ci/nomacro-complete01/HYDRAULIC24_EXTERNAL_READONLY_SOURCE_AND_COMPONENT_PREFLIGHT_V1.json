@@ -1,0 +1,2370 @@
+{
+  "status": "EXTERNAL_READONLY_WHOLE_SOURCE_PARENT_ADMISSION_DEFAULT_ACTIVE_SOURCE_COMPONENT_AND_FOUR_COMPLETED_CONTEXTS_PASS_NOT_FINAL_COHORT_ADMISSION",
+  "actual_source": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+  "source_controller_in_Git_at_execution": false,
+  "external_controllers": {
+    "hydraulic24-readonly-source-component-preflight-v1.py": "77eddc2a20a5780ebe1abac3b89368c816c0e067affe3c14e02bdad1baeb51f5",
+    "ria12_active_mean_limits_source_inverse.py": "908813d5800638cfd2d243fdaafe5fb12e17fc5a8a67a212832ac9e28bef3a16",
+    "ria12_active_mean_limits_inherited.py": "05a8dcbe6cd074d69acafaea780f3a2ecd83a025cb3653fb3897ced1466c7b1e",
+    "ria12_active_mean_limits_preservation.py": "b73cc4323b161308887d83359a259b51c9f1074c8b165afc08ed593432e8f743",
+    "ria12_active_mean_limits_component_science.py": "4a1e5ed446c2f35ed5bab7bd22e6a88e9c628f1dbc145cfd49f8118f73095a4e",
+    "ria12_active_mean_limits_context_science.py": "61d4f7c8787ac9ead52cc9b1bff1013a4ab1bb72d87fec0458377bdb5ab3fc67"
+  },
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "final_field_cohort_qualification": false,
+  "canonical_admission": false,
+  "whole_source_inverse": {
+    "status": "WHOLE_ACTIVE_RIA_MEAN_LIMIT_SOURCE_AND_NINE_CI_TRANSPORT_INVERSES_PASS",
+    "actual_head": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+    "actual_admitted_parent": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+    "production_files": {
+      "app/hybrid_water/daily_host.py": {
+        "actual_git_sha256": "7c2da74fd60fb9e140705c710764c3b57a3ed4d5386c9ba0c2fb6d2243330795",
+        "actual_working_sha256": "7c2da74fd60fb9e140705c710764c3b57a3ed4d5386c9ba0c2fb6d2243330795",
+        "role": "complete_literal_parent_inverse"
+      },
+      "app/hybrid_water/ordinary_pond_source_guard.py": {
+        "actual_git_sha256": "410bda4ec88aa3c0a8bf2f9ddac891dab9822a64ab83a8768d90bbee9f25ddc4",
+        "actual_working_sha256": "ae5d044468ca99907f353747576c312c86da8638d0c7b36dc1791775c5626c2b",
+        "role": "complete_literal_parent_inverse"
+      },
+      "app/hybrid_water/ria12_active_mean_limits.py": {
+        "actual_git_sha256": "0e58d1de5f515843b5d8234faaf639b4cc617a5f59c9f5c0a74695ff3542e98b",
+        "actual_working_sha256": "0e58d1de5f515843b5d8234faaf639b4cc617a5f59c9f5c0a74695ff3542e98b",
+        "role": "explicit_new_source"
+      },
+      "app/hybrid_water/ria12_active_state.py": {
+        "actual_git_sha256": "393f0c3469f4e4cc0f1cc23d3e97825e83db7a3973763d6b7f15f109494bd3c1",
+        "actual_working_sha256": "393f0c3469f4e4cc0f1cc23d3e97825e83db7a3973763d6b7f15f109494bd3c1",
+        "role": "complete_literal_parent_inverse"
+      }
+    },
+    "workflow_transport": {
+      ".github/workflows/f-gc-fixed-interface-closeout.yml": {
+        "original_sha256": "f92ccf6fa344558383a043a18232dd3d51c0fe25500a152356e873f7ba7d5d6a",
+        "actual_current_sha256": "f14ee1035bcc201a77170bf50b09b16bd23586461eced1cd709ccc2c438a5d45",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-me-d1-transition-authority.yml": {
+        "original_sha256": "2624e36c91f4e6e512185c13f6c6ddd58672085467365636a7e50b4a508a266b",
+        "actual_current_sha256": "416927772e9761934587ce67b12464baca96758e1fe557105126caa2e0dcd13e",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-me-d3-origin-authority.yml": {
+        "original_sha256": "44d9b7246b59f178762422a2e800e95584acf995f5bfdd33a8d323ade4848a4a",
+        "actual_current_sha256": "e863b256bfa7bd298ef98c0eec638013b11bdead16aec93163a916353c22d7f3",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-p2e06-reference-local-balance-scaling.yml": {
+        "original_sha256": "a754ef809943b8283ce4bb4c13ee1f484b823676fe231806dac2e9533fc74332",
+        "actual_current_sha256": "afb4447a77e07ea7356264ec37c0b3e6d3484322b824ffd1b9beae1e0739d9bc",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-p2e07-reference-cancellation-floor.yml": {
+        "original_sha256": "a2be4259934533e22e6a049923aa575d79297a7dbdb1ef71cb689d1e8694ba14",
+        "actual_current_sha256": "71f2e5648295c14775a28d4bec720fcd7705a5d8b73edcb27379b89a005f97cf",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-p2e08-reference-valid-calibration-domain.yml": {
+        "original_sha256": "dff4600298a90724834ad1890d8c0c7f878d56b79b07626840c6af91a5dcd353",
+        "actual_current_sha256": "941282d9bfdb876e7dbd5e1b94f57d9d3c4a7b04f20ba1fbe441a5b46e58e5b1",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-p2e09-reference-threshold-freeze.yml": {
+        "original_sha256": "f7e97811bbc8677a80ba711b865b49bb4ed29106f5c181a71e73bfd5d4c3cb74",
+        "actual_current_sha256": "cc9ae2372c342a578a1782321de991b9527205c74033bcdec66595859a4c5e94",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/pub-p2e10-e0-broad-paired-matrix.yml": {
+        "original_sha256": "05ce3bf0846f85363f9a88ac6ea7a3edd2c5ca387dc1dc26799defe27e50657a",
+        "actual_current_sha256": "4454e925572e3a3fddcfe17fef0323f15882b3e2dacf948b52a53db7c30b027c",
+        "whole_inverse_exact": true
+      },
+      ".github/workflows/vq-reference.yml": {
+        "original_sha256": "177f050cd026278caa70f8b7793ecace3097d08a73b1e6e6012ff1eb81a4b1fd",
+        "actual_current_sha256": "b94664891dd1674d8da32f451fb2718ed61caf51c5d041f3fd74b87308e50efa",
+        "whole_inverse_exact": true
+      }
+    },
+    "prior_FSI_transport_literal": true,
+    "native_state_or_codec_changed": false,
+    "actual_K_or_pressure_normalized": false,
+    "mass_or_nonlinear_limits_relaxed": false,
+    "source_or_HEAD_projected": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "actual_parent_admission": {
+    "status": "ACTUAL_M23_CANONICAL_ADMISSION_AND_ALL_ORIGINAL_CUSTODY_BYTES_PASS",
+    "actual_current_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+    "admitted_parent": "49ce65ebbba6791eb1a9790295ea7ae28d507e4a",
+    "inherited_admitted_contexts": 1644,
+    "inherited_short35_contexts": 1534,
+    "inherited_exact_cold_windows": 4872,
+    "inherited_native_calendar_samples": 7122,
+    "actual_public_and_ordinary_publication_pass": true,
+    "original_PR_successful_workflows": 24,
+    "original_PR_successful_checks": 39,
+    "original_canonical_successful_workflows": 4,
+    "original_terminal_logs_verified": 44,
+    "all_original_admission_members_verified": true,
+    "old_scientific_or_BUILD_identities_rebound": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "source_preservation": {
+    "status": "ACTUAL_CURRENT_DEFAULT64_SOURCE_CLOSURES_EXACT_AND_ACTIVE120_WHOLE_SOURCE_BRIDGES_PASS",
+    "actual_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+    "actual_source_emitter": "ef65bcdab61c7d3fe86d7887c0a99338e5089eef",
+    "whole_production_unchanged_since_actual_emission": true,
+    "default_complete_source_flags_and_SDK_closures_exact": 64,
+    "original_SDK_manifest_members_verified": 281,
+    "active_source_contexts": [
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b5-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b5-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b5-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b5-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d1-b5-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d1-b5-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d1-b6-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d1-b6-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d1-b6-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d1-b6-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d0-b6-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d0-b6-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d0-b6-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-d0-b6-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b8-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b8-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b8-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-water-d0-b8-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-wet8-d1-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-wet8-d1-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "noheat",
+        "case": "noheat-cde-wet8-d1-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h1-v0",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h0-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+        "optimization": "O0",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 18,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean2-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 17,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow0-mean6-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 22,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean2-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-water-snow1-mean6-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 21,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean2-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 26,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 20,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow0-mean6-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 25,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 24,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean2-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 2,
+        "whole_generated_sources_exact": 29,
+        "complete_source_inverse_files": []
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i0-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 23,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h1-v0",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h0-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      },
+      {
+        "family": "thermal",
+        "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+        "optimization": "O2",
+        "mean": 6,
+        "whole_generated_sources_exact": 28,
+        "complete_source_inverse_files": [
+          "headcalc.f90",
+          "functions.f90"
+        ]
+      }
+    ],
+    "unchanged_mean2_emitted_source_contexts": 60,
+    "inherited_unchanged_mean2_physical_contexts": 120,
+    "mean6_emitted_source_inverse_contexts": 60,
+    "mean6_changed_implementation_requires_separate_physical_requalification": true,
+    "old_source_or_BUILD_rebound": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "actual_same_platform_operator_components": [
+    {
+      "status": "ACTUAL_CURRENT_AND_SAME_PLATFORM_ORIGINAL_OPERATOR_BYTES_AND_RAW_OUTCOMES_PASS",
+      "actual_original_record_sha256": "98b5e1d6179df9ec84147b5946374e6f382d60db5c97cf6178eca98d209aaf19",
+      "actual_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+      "optimization": "O0",
+      "positive_original_rows_exact": 48,
+      "original_zero_interface_refusals": 5,
+      "corrected_zero_mean_cases": 5,
+      "undefined_bare_geometric_tangent_refusals": 1,
+      "actual_toolchain": {
+        "gfortran": {
+          "version": "GNU Fortran (Rev4, Built by MSYS2 project) 16.2.0",
+          "sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+          "target": "x86_64-w64-mingw32"
+        },
+        "gcc": {
+          "version": "gcc.EXE (Rev4, Built by MSYS2 project) 16.2.0",
+          "sha256": "f4120ffea38b73efaf4d770c1942905e220819ae97299c94bfeab3c396b686e2",
+          "target": "x86_64-w64-mingw32"
+        },
+        "ar": {
+          "version": "GNU ar (GNU Binutils) 2.47.20260726",
+          "sha256": "294780eb7e0f0d26035e8b3e59c66046a7472680a4bbdd1d4e36ee4912643d30"
+        }
+      },
+      "exact_original_object_closure_members": 40,
+      "original_K_or_pressure_floored": false,
+      "model_executions": 0,
+      "compiler_executions": 0
+    },
+    {
+      "status": "ACTUAL_CURRENT_AND_SAME_PLATFORM_ORIGINAL_OPERATOR_BYTES_AND_RAW_OUTCOMES_PASS",
+      "actual_original_record_sha256": "6c5ea9a6052dc5a6e45653b90337fd9ee96279267fdc706ba0874c11c63002f8",
+      "actual_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+      "optimization": "O2",
+      "positive_original_rows_exact": 48,
+      "original_zero_interface_refusals": 5,
+      "corrected_zero_mean_cases": 5,
+      "undefined_bare_geometric_tangent_refusals": 1,
+      "actual_toolchain": {
+        "gfortran": {
+          "version": "GNU Fortran (Rev4, Built by MSYS2 project) 16.2.0",
+          "sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+          "target": "x86_64-w64-mingw32"
+        },
+        "gcc": {
+          "version": "gcc.EXE (Rev4, Built by MSYS2 project) 16.2.0",
+          "sha256": "f4120ffea38b73efaf4d770c1942905e220819ae97299c94bfeab3c396b686e2",
+          "target": "x86_64-w64-mingw32"
+        },
+        "ar": {
+          "version": "GNU ar (GNU Binutils) 2.47.20260726",
+          "sha256": "294780eb7e0f0d26035e8b3e59c66046a7472680a4bbdd1d4e36ee4912643d30"
+        }
+      },
+      "exact_original_object_closure_members": 40,
+      "original_K_or_pressure_floored": false,
+      "model_executions": 0,
+      "compiler_executions": 0
+    }
+  ],
+  "four_actual_completed_NoHeat_and_Snow_CDE_readonly_examples": [
+    {
+      "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+      "optimization": "O0",
+      "science": {
+        "science": {
+          "status": "ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED",
+          "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+          "optimization": "O0",
+          "actual_science_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_science_controller_sha256": "1ce9c0316c1e9931551c2ab1e3edee01aa5f69019d376c8594444d9f32113971",
+          "actual_trajectory_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_raw_profile_sha256": "8d1e2405219f2288953e952cbfba8551d76608fe07085a0e99708549db957d15",
+          "budgets": {
+            "days": 35,
+            "independent_Decimal80_water_max_cm": "1.133E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.968E-15",
+            "every_chemical_prefix_max_mg_cm2": "2.780E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "full_period_water_residual_cm_measured": "-5.61E-15",
+          "NoHeat_original_full_period_water_limit_cm": "1e-10",
+          "new_thermal_global_water_limit_invented": false,
+          "cold": [
+            {
+              "first": 1,
+              "last": 3,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "1.133E-14",
+                "independent_Decimal80_solute_max_mg_cm2": "3.5E-16",
+                "every_chemical_prefix_max_mg_cm2": "3.5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "7ab090cca7047ccccbc23bc8969060979115057d367a5107559c057e77ea0f52",
+                "result.end": "e5f86aeec1445f4026521ed61c52ea625e4d1e2a0f9e34de47540dc235d77a66"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 15,
+              "last": 17,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "6.1E-16",
+                "independent_Decimal80_solute_max_mg_cm2": "1.554E-15",
+                "every_chemical_prefix_max_mg_cm2": "1.794E-15",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "663ea3278ea0db23565377de8cd64d2c31db333f11d385bb667366f5cab8d0ba",
+                "result.end": "dcd1655e0a13a6dbc044524543a6c80a180178381863e3c335d1739e07324058"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 33,
+              "last": 35,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "4.91E-15",
+                "independent_Decimal80_solute_max_mg_cm2": "2.05E-16",
+                "every_chemical_prefix_max_mg_cm2": "2.05E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "0a21f1dab4d13faf037b4774282a7c6726d09e9af7a5b809ceed5d0e71248ac6",
+                "result.end": "632c55d2a956db8cb7609493d00840f6d02e58e72c1c511fc36c2946b7bed3c9"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            }
+          ],
+          "original_input_inventory": {
+            "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+            "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+            "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+            "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+            "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+            "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+            "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+            "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+            "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+            "swap.swp": "9f46d5bb3f1f5f14958b8463f38588ef912841f576762b94f0a846bbf8095ef3"
+          },
+          "native_codec": "S5RAPC01",
+          "runtime_canonical_admission": false
+        },
+        "native": {
+          "own_positive_ready": true,
+          "compiled_native_refusals": 30,
+          "original_reader_parameters_and_fixed_cache_exact": true,
+          "original_reader_dump_sha256": "6335115d27c39a81445168e58c7d02ce8c0a94e140e043c895bd151cb71f3f8a",
+          "actual_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "model_days": 0
+        },
+        "transactions": {
+          "discard_replay_accept_complete_native_exact": true,
+          "recovery_next_day_exact_to_original_full_ledger": true
+        },
+        "complete_endpoints": {
+          "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+          "records": [
+            {
+              "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+              "original_uninterrupted_day": 17,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "663ea3278ea0db23565377de8cd64d2c31db333f11d385bb667366f5cab8d0ba",
+                "result.end": "dcd1655e0a13a6dbc044524543a6c80a180178381863e3c335d1739e07324058"
+              }
+            }
+          ],
+          "original_transaction_raw_sha256": "6cb46494ac76af6bc91ebb7ab32cc896e6c9e6e7a5c9a40396094837017442af"
+        },
+        "mean_source_inverse": {
+          "actual_mean": 6,
+          "complete_functions_inverse": true,
+          "complete_eight_site_head_inverse": true,
+          "original_internal_derivative_body_exact": true,
+          "actual_K_or_pressure_normalized": false,
+          "native_codec_unchanged": true
+        },
+        "declared_context_role": "existing-mean6-requalification"
+      }
+    },
+    {
+      "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+      "optimization": "O0",
+      "science": {
+        "science": {
+          "status": "ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED",
+          "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+          "optimization": "O0",
+          "actual_science_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_science_controller_sha256": "1ce9c0316c1e9931551c2ab1e3edee01aa5f69019d376c8594444d9f32113971",
+          "actual_trajectory_observer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_raw_profile_sha256": "7e1b12248f49cda1003ceacdf6d30f49ae25a703f2b5a77dee25383367fd61c7",
+          "budgets": {
+            "days": 35,
+            "independent_Decimal80_water_max_cm": "3.3E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.5E-15",
+            "every_chemical_prefix_max_mg_cm2": "1.9E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "full_period_water_residual_cm_measured": "-2.13223E-13",
+          "NoHeat_original_full_period_water_limit_cm": null,
+          "new_thermal_global_water_limit_invented": false,
+          "cold": [
+            {
+              "first": 1,
+              "last": 3,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "7E-17",
+                "independent_Decimal80_solute_max_mg_cm2": "0",
+                "every_chemical_prefix_max_mg_cm2": "0",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "154d2890e6ce3dc3e7c63b6fbaa96be12477913d01f5a07c3d9d79a4cbdc1930",
+                "result.end": "2114f8521c9cee10a3143e27f6bb3ee02665e1a8c169657874057658c7eb0873"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "8cf54abf2a828f04d41f8177847c6c1609420be852ef701a1715007aba81b243"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 15,
+              "last": 17,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "4E-15",
+                "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+                "every_chemical_prefix_max_mg_cm2": "5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "77e74d7d14f8adf132a9b57cbf9e8984e02417b3b0cf10fc0a3f801161e24bde",
+                "result.end": "00f3a255b229543ee3d4d09a03abd82c619a7df87b2c2ea4182f44a1c7d911d2"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "deb6ad1658c38856eadf22cc4b5c231a5b6d9f8a1766259b6e347c8871cd6fd2"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 33,
+              "last": 35,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "1.1E-14",
+                "independent_Decimal80_solute_max_mg_cm2": "5E-16",
+                "every_chemical_prefix_max_mg_cm2": "5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "43acaae9ef98cd5d50168aaaabae7135fbdb632ed1bf935367ac3685f656fb2f",
+                "result.end": "8f2d4bf317c5a9f9b3f334566dd3ab6ae495dce462308930ba21eb15d9cb9902"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "4ae691ff0f17ce6f1e1370715c5a0d688c203d8a2befd4fcf0aa9b209c373156"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            }
+          ],
+          "original_input_inventory": {
+            "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+            "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+            "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+            "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+            "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+            "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+            "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+            "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+            "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+            "swap.swp": "0fdd2d8f61c4fdf5a9131745a3b867095ba79b29c654510aed7bd4aa04e01f71"
+          },
+          "native_codec": "S5RAPC01",
+          "runtime_canonical_admission": false
+        },
+        "native": {
+          "own_positive_ready": true,
+          "compiled_native_refusals": 30,
+          "original_reader_parameters_and_fixed_cache_exact": true,
+          "original_reader_dump_sha256": "631ed92e009df16116d8483f091836116f69d8571ab5af0a88515c87508832d7",
+          "actual_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "model_days": 0
+        },
+        "transactions": {
+          "discard_replay_accept_complete_native_exact": true,
+          "recovery_next_day_exact_to_original_full_ledger": true
+        },
+        "complete_endpoints": {
+          "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+          "records": [
+            {
+              "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+              "original_uninterrupted_day": 17,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "77e74d7d14f8adf132a9b57cbf9e8984e02417b3b0cf10fc0a3f801161e24bde",
+                "result.end": "00f3a255b229543ee3d4d09a03abd82c619a7df87b2c2ea4182f44a1c7d911d2"
+              }
+            }
+          ],
+          "original_transaction_raw_sha256": "28b81880b4b2303ea0427bf01ded13cdb940ce16c5d666b1f121d9be4ffe7a13"
+        },
+        "mean_source_inverse": {
+          "actual_mean": 6,
+          "complete_functions_inverse": true,
+          "complete_eight_site_head_inverse": true,
+          "original_internal_derivative_body_exact": true,
+          "actual_K_or_pressure_normalized": false,
+          "native_codec_unchanged": true
+        },
+        "declared_context_role": "existing-mean6-requalification"
+      }
+    },
+    {
+      "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+      "optimization": "O2",
+      "science": {
+        "science": {
+          "status": "ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED",
+          "case": "noheat-cde-d1-b5-mean6-i0-h0-v1",
+          "optimization": "O2",
+          "actual_science_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_science_controller_sha256": "1ce9c0316c1e9931551c2ab1e3edee01aa5f69019d376c8594444d9f32113971",
+          "actual_trajectory_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_raw_profile_sha256": "a3539d1dd0dddae38260d91baffc1faf0805535e322f16626e027b3012b3ad78",
+          "budgets": {
+            "days": 35,
+            "independent_Decimal80_water_max_cm": "1.133E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.968E-15",
+            "every_chemical_prefix_max_mg_cm2": "2.780E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "full_period_water_residual_cm_measured": "-5.61E-15",
+          "NoHeat_original_full_period_water_limit_cm": "1e-10",
+          "new_thermal_global_water_limit_invented": false,
+          "cold": [
+            {
+              "first": 1,
+              "last": 3,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "1.133E-14",
+                "independent_Decimal80_solute_max_mg_cm2": "3.5E-16",
+                "every_chemical_prefix_max_mg_cm2": "3.5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "7ab090cca7047ccccbc23bc8969060979115057d367a5107559c057e77ea0f52",
+                "result.end": "e5f86aeec1445f4026521ed61c52ea625e4d1e2a0f9e34de47540dc235d77a66"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 15,
+              "last": 17,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "6.1E-16",
+                "independent_Decimal80_solute_max_mg_cm2": "1.554E-15",
+                "every_chemical_prefix_max_mg_cm2": "1.794E-15",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "663ea3278ea0db23565377de8cd64d2c31db333f11d385bb667366f5cab8d0ba",
+                "result.end": "dcd1655e0a13a6dbc044524543a6c80a180178381863e3c335d1739e07324058"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 33,
+              "last": 35,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "4.91E-15",
+                "independent_Decimal80_solute_max_mg_cm2": "2.05E-16",
+                "every_chemical_prefix_max_mg_cm2": "2.05E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "0a21f1dab4d13faf037b4774282a7c6726d09e9af7a5b809ceed5d0e71248ac6",
+                "result.end": "632c55d2a956db8cb7609493d00840f6d02e58e72c1c511fc36c2946b7bed3c9"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1466320,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467056,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "6da43b4f98ff44c7012e88b59faeefc1d6dc300587df5a71ada9d422f9f8ce4a"
+                },
+                "fixed_cache_offset": 1467184,
+                "fixed_cache_bytes": 64,
+                "fixed_cache": {
+                  "bytes": 64,
+                  "sha256": "919d386b028628e1541ca787829780037e9c697b0c3e5c1fb74ff036e9c7cb88"
+                },
+                "cache_present_offset": 1467312,
+                "cache_present": 0,
+                "dynamic_cache_offset": 1467320,
+                "dynamic_cache_bytes": 0,
+                "dynamic_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            }
+          ],
+          "original_input_inventory": {
+            "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+            "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+            "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+            "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+            "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+            "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+            "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+            "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+            "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+            "swap.swp": "9f46d5bb3f1f5f14958b8463f38588ef912841f576762b94f0a846bbf8095ef3"
+          },
+          "native_codec": "S5RAPC01",
+          "runtime_canonical_admission": false
+        },
+        "native": {
+          "own_positive_ready": true,
+          "compiled_native_refusals": 30,
+          "original_reader_parameters_and_fixed_cache_exact": true,
+          "original_reader_dump_sha256": "6335115d27c39a81445168e58c7d02ce8c0a94e140e043c895bd151cb71f3f8a",
+          "actual_binary_producer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "model_days": 0
+        },
+        "transactions": {
+          "discard_replay_accept_complete_native_exact": true,
+          "recovery_next_day_exact_to_original_full_ledger": true
+        },
+        "complete_endpoints": {
+          "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+          "records": [
+            {
+              "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "d57a3086154666925a51e8130c067d168f1fd9945fff1292ec5701f0cabe17f0",
+                "result.end": "ab82a620993f115cf1f9cce7e72fb59feb30009996333c5d31573cd4c8ff3948"
+              }
+            },
+            {
+              "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+              "original_uninterrupted_day": 17,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "663ea3278ea0db23565377de8cd64d2c31db333f11d385bb667366f5cab8d0ba",
+                "result.end": "dcd1655e0a13a6dbc044524543a6c80a180178381863e3c335d1739e07324058"
+              }
+            }
+          ],
+          "original_transaction_raw_sha256": "5ff1b574b9ac39c916aae17c1021af2ca5b1127095e2a9c039c038bca76f90f7"
+        },
+        "mean_source_inverse": {
+          "actual_mean": 6,
+          "complete_functions_inverse": true,
+          "complete_eight_site_head_inverse": true,
+          "original_internal_derivative_body_exact": true,
+          "actual_K_or_pressure_normalized": false,
+          "native_codec_unchanged": true
+        },
+        "declared_context_role": "existing-mean6-requalification"
+      }
+    },
+    {
+      "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+      "optimization": "O2",
+      "science": {
+        "science": {
+          "status": "ACTUAL_ACTIVE_RIA_FULL35_INDEPENDENT_BUDGET_COLD_NATIVE_PASS_NOT_ADMITTED",
+          "case": "thermal-cde-snow1-mean6-i1-h1-v1",
+          "optimization": "O2",
+          "actual_science_observer": "b211e133cc657d53b13c1a2a26f25050bd425afa",
+          "actual_science_controller_sha256": "1ce9c0316c1e9931551c2ab1e3edee01aa5f69019d376c8594444d9f32113971",
+          "actual_trajectory_observer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "actual_raw_profile_sha256": "69fb22535ec4534ae6eb5cbb930212d4b26b4b6d17beb55ca3d60676e4dc7f8b",
+          "budgets": {
+            "days": 35,
+            "independent_Decimal80_water_max_cm": "3.3E-14",
+            "independent_Decimal80_solute_max_mg_cm2": "1.5E-15",
+            "every_chemical_prefix_max_mg_cm2": "1.9E-15",
+            "unchanged_daily_limits": true,
+            "accumulated_water_limit_not_invented": true
+          },
+          "full_period_water_residual_cm_measured": "-2.13223E-13",
+          "NoHeat_original_full_period_water_limit_cm": null,
+          "new_thermal_global_water_limit_invented": false,
+          "cold": [
+            {
+              "first": 1,
+              "last": 3,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "7E-17",
+                "independent_Decimal80_solute_max_mg_cm2": "0",
+                "every_chemical_prefix_max_mg_cm2": "0",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "154d2890e6ce3dc3e7c63b6fbaa96be12477913d01f5a07c3d9d79a4cbdc1930",
+                "result.end": "2114f8521c9cee10a3143e27f6bb3ee02665e1a8c169657874057658c7eb0873"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "8cf54abf2a828f04d41f8177847c6c1609420be852ef701a1715007aba81b243"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 15,
+              "last": 17,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "4E-15",
+                "independent_Decimal80_solute_max_mg_cm2": "9E-16",
+                "every_chemical_prefix_max_mg_cm2": "5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "77e74d7d14f8adf132a9b57cbf9e8984e02417b3b0cf10fc0a3f801161e24bde",
+                "result.end": "00f3a255b229543ee3d4d09a03abd82c619a7df87b2c2ea4182f44a1c7d911d2"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "deb6ad1658c38856eadf22cc4b5c231a5b6d9f8a1766259b6e347c8871cd6fd2"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            },
+            {
+              "first": 33,
+              "last": 35,
+              "budgets": {
+                "days": 2,
+                "independent_Decimal80_water_max_cm": "1.1E-14",
+                "independent_Decimal80_solute_max_mg_cm2": "5E-16",
+                "every_chemical_prefix_max_mg_cm2": "5E-16",
+                "unchanged_daily_limits": true,
+                "accumulated_water_limit_not_invented": true
+              },
+              "all_physical_fields_exact": true,
+              "complete_native_exact": {
+                "macro.bin": "43acaae9ef98cd5d50168aaaabae7135fbdb632ed1bf935367ac3685f656fb2f",
+                "result.end": "8f2d4bf317c5a9f9b3f334566dd3ab6ae495dce462308930ba21eb15d9cb9902"
+              },
+              "active_native_layout": {
+                "parameter_offset": 1467100,
+                "parameter_bytes": 368,
+                "parameter_bits": {
+                  "bytes": 368,
+                  "sha256": "aa5075df60aa66d983ee3c704f75f14dfd56b9de43d21667339713a58366a9da"
+                },
+                "header_offset": 1467836,
+                "header_bytes": 64,
+                "header": {
+                  "bytes": 64,
+                  "sha256": "7bb1c53d3ef8116c685cf7a1e37c519786f588c981db2744b78280b6774f1eb6"
+                },
+                "fixed_cache_offset": 1467964,
+                "fixed_cache_bytes": 0,
+                "fixed_cache": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "cache_present_offset": 1467964,
+                "cache_present": 1,
+                "dynamic_cache_offset": 1467972,
+                "dynamic_cache_bytes": 64,
+                "dynamic_cache": {
+                  "bytes": 64,
+                  "sha256": "4ae691ff0f17ce6f1e1370715c5a0d688c203d8a2befd4fcf0aa9b209c373156"
+                }
+              },
+              "original_user_output_exact": {
+                "result_output.bin": {
+                  "exact": true,
+                  "continuation_records": 2,
+                  "kind": "original_REAL4_binary"
+                }
+              }
+            }
+          ],
+          "original_input_inventory": {
+            "283.met": "138547fa9f8885a1352de44feba560e88ac45d6b24be66d4e7d26ecc916c72d4",
+            "control_plot.inp": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8",
+            "fixed-irrigation.irg": "12ebdc64ce69c74e102428813551d4117c78e9721f1b3d3b3c723808460bb2dd",
+            "grass.crp": "84f138f7e6ba4b20818d3bab15b70c1166b6e355081fb72740f6bc5b2a4884bf",
+            "maize.crp": "13855f12f18b2a2024a5ee1a82cd398722a6a8c680955d506c6e215b13a92900",
+            "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+            "potato.crp": "5ec8406e555ec4f5958a7c9f405482a66414454fafdf5a24c9c06a861b9098e9",
+            "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+            "swap.dra": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17",
+            "swap.swp": "0fdd2d8f61c4fdf5a9131745a3b867095ba79b29c654510aed7bd4aa04e01f71"
+          },
+          "native_codec": "S5RAPC01",
+          "runtime_canonical_admission": false
+        },
+        "native": {
+          "own_positive_ready": true,
+          "compiled_native_refusals": 30,
+          "original_reader_parameters_and_fixed_cache_exact": true,
+          "original_reader_dump_sha256": "631ed92e009df16116d8483f091836116f69d8571ab5af0a88515c87508832d7",
+          "actual_binary_producer": "71da1d18c1c05c2e2ae06d8087a18892124b9946",
+          "model_days": 0
+        },
+        "transactions": {
+          "discard_replay_accept_complete_native_exact": true,
+          "recovery_next_day_exact_to_original_full_ledger": true
+        },
+        "complete_endpoints": {
+          "status": "FOUR_COMPLETE_NATIVE_TRANSACTION_ENDPOINTS_EXACT_TO_ORIGINAL_UNINTERRUPTED",
+          "records": [
+            {
+              "transaction_endpoint": "external/trial-1/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "external/trial-2/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "external/accepted-column-1-day-16.zip",
+              "original_uninterrupted_day": 16,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "754ccf8fd5c59aef1ee9582ddb57f09f0c37c70a6ef3f695d6e1b43f28ce85d9",
+                "result.end": "58d0abb15b378652e70820365b8b7d0f172f727ac1e258c58bc9f032e80ee2e6"
+              }
+            },
+            {
+              "transaction_endpoint": "recovered/trial-1/accepted-column-1-day-17.zip",
+              "original_uninterrupted_day": 17,
+              "complete_native_and_original_end_state_exact": {
+                "macro.bin": "77e74d7d14f8adf132a9b57cbf9e8984e02417b3b0cf10fc0a3f801161e24bde",
+                "result.end": "00f3a255b229543ee3d4d09a03abd82c619a7df87b2c2ea4182f44a1c7d911d2"
+              }
+            }
+          ],
+          "original_transaction_raw_sha256": "c46e7002a483a7088cbebbf530d9f841e798b8a62dbe11f859fcf6134d4ab36a"
+        },
+        "mean_source_inverse": {
+          "actual_mean": 6,
+          "complete_functions_inverse": true,
+          "complete_eight_site_head_inverse": true,
+          "original_internal_derivative_body_exact": true,
+          "actual_K_or_pressure_normalized": false,
+          "native_codec_unchanged": true
+        },
+        "declared_context_role": "existing-mean6-requalification"
+      }
+    }
+  ],
+  "seconds": 31.701251400168985
+}

@@ -1,0 +1,34 @@
+{
+  "base": "d8ba8b769aaa32e5464083cbe703e09571fae150",
+  "implementation": "4cc17af3a53d37d15c0a2fcec6f12b632b085fba",
+  "files": {
+    "app/hybrid_water/daily_host.py": {
+      "old_sha256": "ab74a664ef7864eb1745041c97f81379ec807c1e00e47df6d3e2c392d638b71f",
+      "new_sha256": "ad5b572e1faa9564f396cecb752946feca33fb89030352a6a84e0dbc3fa4d2f0",
+      "inverse_splices": [
+        {
+          "old_start": 1054,
+          "old_end": 1055,
+          "new_start": 1054,
+          "new_end": 1055,
+          "old": "        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record)\n",
+          "new": "        typed_original,typed_objects=prepare_typed_original(reference,output,common,donor_opt,patched,source_only,typed_reuse_record,interface=hydraulic_interface)\n"
+        }
+      ]
+    },
+    "tools/solute/run_water.py": {
+      "old_sha256": "452202163647476d45cb911262d97050e21933e61d9c99aebe528fe6e66ac7e4",
+      "new_sha256": "a48a1468ee206d13a95820c7b380148800b1567f326daf5c3e33f3d716bd17e0",
+      "inverse_splices": [
+        {
+          "old_start": 208,
+          "old_end": 209,
+          "new_start": 208,
+          "new_end": 209,
+          "old": "    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1',),\n",
+          "new": "    parser.add_argument('--experimental-hydraulic-interface',choices=('typed-original-candidate-v1','typed-original-continuous-mvg-v1'),\n"
+        }
+      ]
+    }
+  }
+}

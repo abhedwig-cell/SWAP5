@@ -1,0 +1,64 @@
+name: Nonmacro Energy34 actual atmospheric snow rain sublimation energy
+on:
+  push:
+    branches: [codex/nomacro-energy34-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy34-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy34/
+            /.github/workflows/nomacro-energy34.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact canonical and retained same-compiler E29 E28 original products
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin ccacc824064d347b72032ff778473b28fba31160 4a87cfc693bb52cedcae80e21161a3cc117ccfbe d17d3748246e3c41144975e61a41214ef8ec38d4 9d0b55807653867ade6559c19c6e2e88c7bcea40 ca720699c778f8b61f40f5a5fd3e14c94419cd2d 8495f9d0adebf0804ed5a641a24b5203eb608782 32c7c8c6ccf08a48a7abd6c8c43d2b9f2bb91e0a 2424c5549db618f978b095538d37c5c85784a3c1 771dc381e723cc31e624d9874d841bfbadefff68 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Actual new open-phase warm soil cold empty and post-soil compound refusal
+        shell: bash
+        run: python tests/nomacro_energy34/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy34"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY34-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy34/SOURCE.json
+            ${{ runner.temp }}/energy34/RESULT.json
+            ${{ runner.temp }}/energy34/retained/REUSED.json
+            ${{ runner.temp }}/energy34/retained/phase
+            ${{ runner.temp }}/energy34/recovered/REUSED.json
+            ${{ runner.temp }}/energy34/scenario
+            ${{ runner.temp }}/energy34/emitted
+            ${{ runner.temp }}/energy34/build
+            ${{ runner.temp }}/energy34/full
+            ${{ runner.temp }}/energy34/suite
+          compression-level: 9
+          if-no-files-found: error

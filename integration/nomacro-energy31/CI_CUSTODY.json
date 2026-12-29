@@ -1,0 +1,42 @@
+{
+  "scientific_source": "4d8031d18006d3b32f507fb6a5fd31791dec02d9",
+  "scientific_run": 48197651867,
+  "original_native_HTTP_artifacts": [
+    16235155028,
+    16233573322,
+    16232908794,
+    16232344803
+  ],
+  "original_independent_reader": "0ea4e94228186ca1523df348ffd92a23d4246348",
+  "original_scientific_raw_data": "0e7109d1693fc2edaeac880345953859fae6af9d",
+  "original_PR_source_HTTP": {
+    "status": "ORIGINAL_PR_HTTP_COMPLETE_JSON_EQUALS_ACTUAL_GENUINE_S",
+    "artifact": 16235545774,
+    "run": 48198611337,
+    "sha256": "d00597dc9ef560d4414fd94cdfc7c8a1c07a15c24c92a51ab8da0fd3bfb14001",
+    "member_sha256": "ba042c81cbdeaa4173ccc8f0b7cb404ec5ebcfd7ff44cf6cf1a405294f7bbfeb"
+  },
+  "original_canonical_source_HTTP": {
+    "status": "ORIGINAL_CANONICAL_HTTP_COMPLETE_JSON_EQUALS_ACTUAL_M",
+    "artifact": 16237050013,
+    "run": 48199665026,
+    "sha256": "3a5b9126bac9759a54800c6c97037a9d957db9abf956247ddac762ad274ce400",
+    "member_sha256": "7b0e6fe234c4328cea11cdb936dc1326c010fec94470280df0b7073c235bbc55"
+  },
+  "selected_workflows": {
+    "PR": {
+      "selected_success": 10,
+      "not_selected_cancelled_not_PASS": 21
+    },
+    "CANONICAL": {
+      "selected_success": 4,
+      "not_selected_cancelled_not_PASS": 2
+    }
+  },
+  "unselected_is_not_numerical_PASS": true,
+  "admission_raw_data": "ce4a49254b05c3ecac5952b1975fb66b93dddc15",
+  "admission_raw_path": "integration/nomacro-energy31/AUDIT/ENERGY31_CODE_ADMISSION_RAW_V1.zip",
+  "admission_raw_sha256": "b1efbe8ae9b894f0e194cd98dc8a28b07a5029b775934235543c6ebe225d7075",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

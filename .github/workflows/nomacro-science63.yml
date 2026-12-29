@@ -1,0 +1,58 @@
+name: Nonmacro Science63 complete surface soil gas energy and atomic own state
+on:
+  push:
+    branches: [codex/nomacro-science63-surface-gas-energy-contract]
+    paths: [tests/nomacro_science63/SELECT_NATIVE63.json]
+permissions:
+  contents: read
+concurrency:
+  group: science63-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+            /src/process/mod_phase_energy13.f90
+            /src/process/mod_pure_water_phase31.f90
+            /src/process/mod_open_water_phase33.f90
+            /src/process/mod_atmosphere_phase_soil39.f90
+            /src/process/mod_soil_phase_inventory_binding56.f90
+            /src/process/mod_closed_soil_freezing57.f90
+            /src/process/mod_profile_gas_soil_energy62.f90
+            /src/process/mod_surface_gas_energy63.f90
+            /tests/nomacro_science63/
+            /integration/nomacro-science63/
+            /.github/workflows/nomacro-science63.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Selected actual complete surface atmosphere and three-species soil with full own state only
+        shell: bash
+        run: python -B tests/nomacro_science63/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science63"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE63-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science63
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+{
+  "schema": "E52_FIRST_OWNER_INTERFACE_COMPILE_REFUSAL_V1",
+  "actual_source": "94e1ec3019002d0c308d4f9a01351989a5c5d4e7",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "compiler_executions": 1,
+  "model_executions": 0,
+  "status": "COMPILE_REFUSAL_NO_MODEL_OR_QUALIFICATION",
+  "stderr_sha256": "2922ef7a9223a8a075eb872465b22454b2426806498925a870811c911a6e40ec",
+  "finding": "The new wrapper declaration accidentally renamed the inherited partial51_soil_observer_t interface without defining an alias. Restore the actual unchanged E51 numerical component interface name; its request/result signature also matches the new terminal component. No physics or fixed limits change.",
+  "raw_resource": "energy52-transition-owner-compile-O0-v1/build",
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

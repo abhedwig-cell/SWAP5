@@ -1,0 +1,56 @@
+name: Hupsel production native crop logical successor
+on:
+  pull_request:
+    branches: [integration/f-ci-canonical]
+    paths:
+      - src/adapter/mod_wofost_crop_native_codec.f90
+      - tests/dataqual15/verify_current_native_admission.py
+      - tests/dataqual15_hupsel/production_crop_logical*
+      - tests/dataqual15_hupsel/test_production_crop_logical.py
+      - tests/dataqual15_hupsel/hupsel_canonical_bridge15.py
+      - integration/dataqual15_hupsel/PRODUCTION_CROP_LOGICAL_*
+      - .github/workflows/hupsel-production-crop-logical.yml
+permissions:
+  contents: read
+jobs:
+  current-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /tests/
+            /tools/
+            /reference/
+            /integration/architecture-modularity01/*.py
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+            /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.json
+            /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.tar.xz
+      - run: sudo apt-get update && sudo apt-get install -y gfortran
+      - run: python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt
+      - name: Exact historical logical and native writer authorities
+        run: |
+          python3 -B tests/dataqual15_hupsel/hupsel_canonical_bridge15.py \
+            --output "$RUNNER_TEMP/hupsel-history"
+      - name: Current Hupsel native restart and refusals against canonical at O0 and O2
+        run: |
+          for opt in O0 O2; do
+            python3 -B tests/dataqual15_hupsel/hupsel_canonical_bridge15.py \
+              --history "$RUNNER_TEMP/hupsel-history/HISTORY.json" --compiler /usr/bin/gfortran \
+              --opt "$opt" --output "$RUNNER_TEMP/hupsel-current-$opt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hupsel-current-archive-bridge
+          path: |
+            ${{ runner.temp }}/hupsel-history
+            ${{ runner.temp }}/hupsel-current-O0
+            ${{ runner.temp }}/hupsel-current-O2

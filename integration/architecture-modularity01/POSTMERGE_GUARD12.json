@@ -1,0 +1,90 @@
+{
+  "candidate": "7b72249fbe555ad31216d24123166cd4d71791c8",
+  "base": "beac63c43d9eb4399a36611af2f9ab453190562c",
+  "remote_canonical": "294fa484ca21173b79f259289604343f13840763",
+  "execution_closure_literal": true,
+  "production_delta": [],
+  "reviews": [],
+  "independent_review_approval_claim": false,
+  "B2_head": "9031001207c28010177f1f5955f2cd6692d3f35d",
+  "release_tag": "63ca89974a4b2d0552c462d410a18ea977a0eaed",
+  "runs": [
+    {
+      "id": 49794749059,
+      "name": "ARCH-MOD12 full active macro seasons",
+      "head_sha": "207f03edf4412848d4f1b48925422d960af7e72b",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805857062,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805856806,
+      "name": "ARCH-MOD11 complete annual crop and heat seasons",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49805944150,
+      "name": "Joint RC1 actual composed-source admission",
+      "head_sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "full_fci": "Not triggered: no production/test/canonical-workflow path changed. Impact selector BLOCKED_OWNER_SELECTION is resolved by explicit source19, actual macro12 matrix, actual annual11 matrix and RC1 owners; no broad FCI PASS claimed.",
+  "canonical_merge": "294fa484ca21173b79f259289604343f13840763",
+  "exact_parents": true,
+  "exact_qualified_tree": true,
+  "git_commit": {
+    "sha": "294fa484ca21173b79f259289604343f13840763",
+    "node_id": "C_kwDOUOUgWdoAKDI5NGZhNDg0Y2EyMTE3M2I3OWYyNTkyODk2MDQzNDNmMTM4NDA3NjM",
+    "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/294fa484ca21173b79f259289604343f13840763",
+    "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/294fa484ca21173b79f259289604343f13840763",
+    "author": {
+      "name": "abhedwig-cell",
+      "email": "abhedwig@gmail.com",
+      "date": "2026-12-16T13:22:25Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-16T13:22:25Z"
+    },
+    "tree": {
+      "sha": "fcc062d258a0b32f54bf5c70473a771e4da77b93",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees/fcc062d258a0b32f54bf5c70473a771e4da77b93"
+    },
+    "message": "Qualify registered full active macro water seasons O0/O2 with rollback and cold restart (#2128)\n\nQualify full original active macro water seasons on O0/O2 with rollback and cold restart",
+    "parents": [
+      {
+        "sha": "beac63c43d9eb4399a36611af2f9ab453190562c",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/beac63c43d9eb4399a36611af2f9ab453190562c",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/beac63c43d9eb4399a36611af2f9ab453190562c"
+      },
+      {
+        "sha": "7b72249fbe555ad31216d24123166cd4d71791c8",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/7b72249fbe555ad31216d24123166cd4d71791c8",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/7b72249fbe555ad31216d24123166cd4d71791c8"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrIpCRCRC1aQ7uu5UhlAAAHQUQACadAux5QeFtzGkbjnMj+DLo\nma/qBCx68S4d3nCIP8pgTTYCWVLkTvKHe00lnol5jTMIDbUAhSdZzWFPCuqinCiv\nmflbIPPGECykT1YPrlGJDIfVh8P6ZSVa/3UoDF0VJHAx1D7XAup0sU4BtCCC7UGs\nKV+/4mb0M8gJQCH3G5d5MkXBmAyxF7TgfO1EDeTy4Sia4x79YrfWZSotnXl5pHUn\n78ROXWKPEENUki3ys+smxsDJvzSQPhrSFhZwAOOnxZHDgjbe5RFS6QQ6UlPcstgF\nOIjXqaibZoefPx6nyNeclbKpOHzrKiwfIwgOGOWcR0C6RaU0m/9RfMuI3NjTyOh+\nHPL3UzIS9B2NoAE5ZKG1VUUVwVObuNCipJsPAM9vYiUZPhL29fS9qZbE7CfxMjeP\np6Ix23BqWDykrCGBm9RK1ot26AabigTvu+RR/GKqWofuP084HmQz1Z2wxavp83f9\nx2sB2UElI7LoFuMRhIbP1+DOoVOFssoq1K7WKb6gf2bOthrbqLMyvJnJr5H+51pE\nDQ+G0ictiMvRdYfWJWO60e1DJnk82ijT0l/vkTkE0WWtFTBXfDDkwVshAH48zqjF\nd0i/9Klu2KDSWRM9gdPLzkLYyDpaN3tTE32ZaQYbhpojnM6ufet5L8QXAgwLUT9d\nR0nlINol5mVuY167/pES\n=ooUQ\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree fcc062d258a0b32f54bf5c70473a771e4da77b93\nparent beac63c43d9eb4399a36611af2f9ab453190562c\nparent 7b72249fbe555ad31216d24123166cd4d71791c8\nauthor abhedwig-cell <abhedwig@gmail.com> 1797427345 +0100\ncommitter GitHub <noreply@github.com> 1797427345 +0100\n\nQualify registered full active macro water seasons O0/O2 with rollback and cold restart (#2128)\n\nQualify full original active macro water seasons on O0/O2 with rollback and cold restart",
+      "verified_at": "2026-12-16T13:22:26Z"
+    }
+  },
+  "all_selected_success": true
+}

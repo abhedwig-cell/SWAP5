@@ -1,0 +1,19 @@
+{
+  "candidate": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "canonical_baseline": "afec0682814f98765be2829ad913b74d9bab4b30",
+  "PR": 2126,
+  "reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "observed_review_source": "GitHub connector list reviews and list threads at frozen PR head",
+  "resolved_findings": [
+    "Conservative inactive owner storage now explicitly defined before original Initialize",
+    "Complete private owner image applied before dependent daily weather; redundant crop cold initialization suppressed",
+    "Fallow checkpoint retains actual crop payload without overwriting physical calendar; genuine new crop retains warm event reset"
+  ],
+  "remaining_profile_blockers": [],
+  "remaining_overall_criteria": "CLOSURE_ASSESSMENT10.md",
+  "baseline_and_B2_rechecked": true,
+  "B2_head": "9031001207c28010177f1f5955f2cd6692d3f35d",
+  "no_release_or_tag": true
+}

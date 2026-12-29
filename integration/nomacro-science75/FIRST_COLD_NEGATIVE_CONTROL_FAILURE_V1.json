@@ -1,0 +1,24 @@
+{
+  "role": "ORIGINAL_N1_NEGATIVE_CONTROL_FAILURE_NOT_PASS",
+  "actual_source": "c68afceb5872cca7aa14b9cabd93ed7f81331a17",
+  "failed_event": {
+    "returncode": 1,
+    "kind": "N1_hot",
+    "command": [
+      "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science75-cold-reference-O0-v2\\compiled\\cold75.exe",
+      "1",
+      "hot",
+      "unused"
+    ],
+    "working_directory": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\science75-cold-reference-O0-v2\\compiled\\N1-hot",
+    "seconds": 0.1869905000203289,
+    "stdout_sha256": "2ecb9ad9c766acd807c0b2758b2e7232325b417347addb27960a79cd4d5d592a",
+    "stderr_sha256": "11126bb4f3495443c56827c64dbc6cece0abbcda9eb7e5b4c95b9e8d82daf4d3",
+    "actual_source": "c68afceb5872cca7aa14b9cabd93ed7f81331a17"
+  },
+  "original_stderr": "ERROR STOP forged frame accepted\n\nError termination. Backtrace:\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\rpcrt4_hotpatch.dll: No such file or directory\n\nCould not print backtrace: \\Device\\HarddiskVolume3\\Windows\\WinSxS\\amd64_microsoft-windows-hotpatches_31bf3856ad364e35_10.0.26100.9911_none_e12678f3e1e7a275\\1\\advapi32_hotpatch.dll: No such file or directory\n#0  0xcca39b94\n#1  0xcc9b4471\n#2  0xcc8628f4\n#3  0xaf8dcd07\n#4  0xaf8de090\n#5  0xaf701156\n#6  0x7a22dda6\n#7  0x7b61ee4b\n#8  0xffffffff\n",
+  "actual_N1_accepted_intervals_before_test_refusal": 1,
+  "actual_N2_intervals": 0,
+  "reason": "The probe perturbed a binary128 low-word gas exterior integral below ML, which literal PG62 legitimately permits. No model defect is established. Correct test to perturb high word above fixed ML; preserve original failed assertion and raw.",
+  "new_model_code_unchanged": true
+}

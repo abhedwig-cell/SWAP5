@@ -1,0 +1,906 @@
+{
+  "archive": "SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3.zip",
+  "bytes": 2531020,
+  "sha256": "b2a0e1feeddbf194faa2817ea9868ca2bcdd40198f7e8a057d227c4cf46c5a52",
+  "parts": [
+    {
+      "file": "SWKMEAN63_ORIGINAL_STRESS_INACTIVE_COUNTEREXAMPLE_AND_LABELLED_DRY_INPUT_DELTA_RAW_V3.zip",
+      "bytes": 2531020,
+      "sha256": "b2a0e1feeddbf194faa2817ea9868ca2bcdd40198f7e8a057d227c4cf46c5a52"
+    }
+  ],
+  "members": {
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry-read-only/readonly-main.o": {
+      "bytes": 17978,
+      "sha256": "73dc179fdd33fe905b716e3c3ecfe95f1cd24c73811cc37771e61ca918b5f925"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry-read-only/readonly-theta-main.f90": {
+      "bytes": 12127,
+      "sha256": "bd2e29fd768967d1d525822c770aecc1c70cb41f033b5af7b5727a819af0475d"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry-read-only/readonly-theta.exe": {
+      "bytes": 2145127,
+      "sha256": "0911399e0cd5b5bae6164f1c2f44bf5f454246b430e37dec0b366ce849962637"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/BUILD.json": {
+      "bytes": 42208,
+      "sha256": "c7d7064360b0fbff5e8700125d32d75a1a2881d59792b54cef70329743d80f46"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/MOD_Kavg_Szym.f90": {
+      "bytes": 9244,
+      "sha256": "63ef6b7110c266da9cc0823c7dff2543d333b34a93528514274fe99a8f7c4a23"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/MOD_Kavg_Szym.o": {
+      "bytes": 23712,
+      "sha256": "75e16ff3ebaa14ce4af49881d829516f37f3f1891be2b045c9cddad7e872869a"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/MOD_cropdevelopment.f90": {
+      "bytes": 81515,
+      "sha256": "5b24571a58487d3bb7ba045c79183d60d310b7d7ce73fde80d3aad747893acb5"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/MOD_cropdevelopment.o": {
+      "bytes": 113751,
+      "sha256": "9bf4457fe26b84c3ae397b53de7155bbfd3166d84d99be0da681e88ba84da4f4"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/age_output_calendar_probe.f90": {
+      "bytes": 870,
+      "sha256": "6082d492aaa0a921971384a8bb3c85d09b852d4758b2aeb72eeef8ea9c48756b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/age_output_calendar_probe.o": {
+      "bytes": 5584,
+      "sha256": "e7512d4b94901de98c6e3f5c3a9232c8b943a6b1679a0c718907f6659c659c79"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/boundtop.f90": {
+      "bytes": 12149,
+      "sha256": "e8ea2890edd6bdcf0446ce6e7c60562da23ecd6dc0019584b9ea6a2de9c24010"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/boundtop.o": {
+      "bytes": 21317,
+      "sha256": "0d525256795be44c8452acf4948b794270517c082c74aaca34f57d9304e8d96c"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/day_donor.exe": {
+      "bytes": 2143567,
+      "sha256": "3b90eb942825fd9b5146a3f90dab3375099bf024ff8df5be65b02c7f54807a52"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/day_kernel.exe": {
+      "bytes": 364079,
+      "sha256": "91706b4ac89d4343f89dda1159b108555f14861d3c114814d19cca0845ebdfa7"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/headcalc.f90": {
+      "bytes": 27262,
+      "sha256": "fa7d96c944d14dfa08d76d3b9939e7d01f4ae3077ba1542b084760bbfe17176b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/headcalc.o": {
+      "bytes": 56054,
+      "sha256": "b0cff3d8f4448acc06984e550f57cfddaa0d491fdbec1f97451110ca2a9167a7"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_age_output_state.f90": {
+      "bytes": 852,
+      "sha256": "362afae54b2b5ef8fb49f7105eaef884a77a3a1ed051e16ac5903c92ceb12015"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_age_output_state.mod": {
+      "bytes": 2766,
+      "sha256": "9248b2f701d58f25103874f0edf237de1d556a78aeb3f705920716f4467a8042"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_age_output_state.o": {
+      "bytes": 1761,
+      "sha256": "b3e9a4e89705374a630b80131fcb675d57a99cd134e263f5abc35be8d5a346df"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_day_window.mod": {
+      "bytes": 366,
+      "sha256": "911b49f55990e262040cce187c963668eba4d0993e826894a20bec2d971f04fc"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_step_budget.mod": {
+      "bytes": 1099,
+      "sha256": "fea8cd19ba097c0487ec766ecd545e1d61609f06459de05dc4fa3016ff22d4f7"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/hybrid_step_budget.o": {
+      "bytes": 12352,
+      "sha256": "e000a43d12f7e5d184597a72d6cb5cc2af1a07b5cb13a417f1acc529869808bd"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/integral.f90": {
+      "bytes": 34807,
+      "sha256": "34f11e21dab1a568bb273215ebb2808d1d9b5227d4fe2709cebfd5a5717e038a"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/integral.o": {
+      "bytes": 80152,
+      "sha256": "36e4ede6f22333518d29ba4931740c6bfac1b7682ee551d5b26bc602154b5ed6"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/irrigation.f90": {
+      "bytes": 82594,
+      "sha256": "eed36446c49d3d5fc72b4f1765aecf69c39f8121098db9aeece57b7a691696b7"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/irrigation.o": {
+      "bytes": 81228,
+      "sha256": "9b935e7c0de41c23150d4d7c479ce72d8be218c42bbd18b73af3465bb680594b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/macropore.f90": {
+      "bytes": 90628,
+      "sha256": "7d4819acfc87493a271affaa1b2964465cad3f4f42e396d0ac88da2d7db04737"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/macropore.o": {
+      "bytes": 505231,
+      "sha256": "4d81f01d9937eecaf934b960ef2cffea8e5377888ea8709cf76d600ca558b64b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_accepted_trajectory_directional_publication.mod": {
+      "bytes": 4417,
+      "sha256": "54184df44f860cbba7c53c94035f4df3d4ec150403dcdf1c6b8444934489a92f"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_accepted_trajectory_directional_sensitivity.mod": {
+      "bytes": 4709,
+      "sha256": "cadc559986ceecd90866c3f9e9635224699063d96052f409a4e272c0922d7f93"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_canonical_contracts.mod": {
+      "bytes": 12974,
+      "sha256": "9e38688b54853b5c7a1b4ed4f8a4a90f27edbe8719edafe8c5fb95d74e095482"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_canonical_interval_runtime.mod": {
+      "bytes": 12951,
+      "sha256": "48b870166a41bd2323be5ecd7dce5632faebfe590ee7b3e52ee9d29d30bac263"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_cropdevelopment.mod": {
+      "bytes": 4009,
+      "sha256": "a41356a36a4447d608aafcf20c4d45c497cbb83b5139d1f07cb26fa0ec772717"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_fmr_soil_water_application_host.mod": {
+      "bytes": 1313,
+      "sha256": "0f29a4e295f13b5cac97fe7900e8dd0829e1ab4d7adcd25b4f43b1cbf721101c"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_groundwater_coupling_contract.mod": {
+      "bytes": 4100,
+      "sha256": "dd3624fda727a7dd40cb1458256662d7c107636179f6d8e3e0b32ce019c0e6b0"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_groundwater_interface_mass_ledger.mod": {
+      "bytes": 6592,
+      "sha256": "a8f874e48ac1c86f42d29003b7ac0c2a4e5c067fd69999582370eeecfc9bb6c8"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_groundwater_swap_forcing_adapter.mod": {
+      "bytes": 24540,
+      "sha256": "3ac8dbbdaa9632a473fef14721974b5de64dbb39d1df3c8ced8f02bc3a49189f"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_groundwater_swap_transaction_participant.mod": {
+      "bytes": 27203,
+      "sha256": "d792c0b8ae3e103cc9bd1a73370a91b1c92ef0555e836c7f3395e1bfb5b3fc78"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_integral.mod": {
+      "bytes": 4235,
+      "sha256": "edde717d3fb4939b0215f9e5552a57754effec4551016e32bdf2e105653ce4d9"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_irrigation.mod": {
+      "bytes": 4286,
+      "sha256": "618b437ce47a9911ba93e91d8c30f32cd14683088d2669449f63c694a0409765"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_kavg_szym.mod": {
+      "bytes": 512,
+      "sha256": "e36fa097376fc5d16c7d6e414f7f78ee9bd101df7665ef0668095a884f5e1535"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_kernel_transactions.mod": {
+      "bytes": 23972,
+      "sha256": "1721cee5a08145e6945c26002cc2e126a41449672c8d767da799a79cb0f903d3"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_macropore.mod": {
+      "bytes": 4157,
+      "sha256": "458782f1f2ac8affcbfdd7e1f2c32bf765bdc2c4431d3a530a40fc77c560e92b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_original_output_receipt.f90": {
+      "bytes": 2735,
+      "sha256": "fef3897c3b59efb198f601f50e01ce1f206294a13d6003e7ddff8d12c1ac060e"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_original_output_receipt.mod": {
+      "bytes": 2331,
+      "sha256": "5ec8ae83688d32ed90ce6b06b41ec605d5c08cbd530191bd870131e221bfec92"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_original_output_receipt.o": {
+      "bytes": 3663,
+      "sha256": "7ad0e5b64149f31ca86a78d64946971fafa6a308fa071bf848c9b76157138b8d"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_soil_water_accepted_step_direction_contract.mod": {
+      "bytes": 2006,
+      "sha256": "db54ebc9c6d2f1e5db4c907169f53bb1ae0bb5ca8c55e0863ba22d629068f58f"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_top.mod": {
+      "bytes": 433,
+      "sha256": "1eb23fb10c946b5bedbedc0fde0dd2d2a743e8e80e89782138c2486aa241208d"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_transaction_reference.mod": {
+      "bytes": 6815,
+      "sha256": "b46e6f85c656b446bab5ab0359533fc06c39198baaa5a21303714461fcd61bef"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/mod_wofost.mod": {
+      "bytes": 4134,
+      "sha256": "9cd3f46ded050cc8678a2f51b40f6b69aadb31ba25fd64f0166430e304fab08a"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/probe_kernel_donor.mod": {
+      "bytes": 36537,
+      "sha256": "1ef66137dc1539d56845abf27a661c11ec953fd9888bd84a1f89a74a655ee922"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/restart_publish.dll": {
+      "bytes": 30291,
+      "sha256": "9771f744b1adb002389d37b22187289d284081b35ffe555b55549bc0179634d8"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap.f90": {
+      "bytes": 33558,
+      "sha256": "e2380d660dc714db6ad1297416a80beea7318d13b49826f61d0d9047c6ea0e12"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap.o": {
+      "bytes": 60599,
+      "sha256": "b4139fbaa871a44839b117cca6080a4cd16576ed151314fcdc7185cc5fa5b41f"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_csv_output.f90": {
+      "bytes": 135925,
+      "sha256": "05a616bc317c7ee2aaf04de94c23f5c2dee7faafc3df697e8541eb5c3f4d70f6"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_csv_output.mod": {
+      "bytes": 2955,
+      "sha256": "9cf061d7f26367fe26da8438746e423134b9c0fbeaf813fa68b1047fb9b16388"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_csv_output.o": {
+      "bytes": 296761,
+      "sha256": "2d00aecb56704650e1f830e94e2404cbcb14c7e8a5ec5b0b8b4efa25fb23fbfc"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_exchange.mod": {
+      "bytes": 1470,
+      "sha256": "1f666015d2741e0835066e4d51345d88165a713dd7f8fe068c3a7a5057ddf876"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_main.f90": {
+      "bytes": 11679,
+      "sha256": "2b2363057809cde4c8b5deb1091b148c5d5295b8f497b6c887b9042f64f2c1cc"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swap_main.o": {
+      "bytes": 11150,
+      "sha256": "f38c2284ee5eb087fc50cec116ab2f8ad1b6e006ca87b60bc7adf07bc8f31e3a"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swapoutput.f90": {
+      "bytes": 47749,
+      "sha256": "5f932aa8e9e9cea51b057ac625a6075f20ff4b6925b4b89bd1ef89b15231bf6f"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/swapoutput.o": {
+      "bytes": 108454,
+      "sha256": "f64f57828a50b2f8b692e61cdbd852523eb617e71e60e07f3cb40698b415a213"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/wofost.f90": {
+      "bytes": 79125,
+      "sha256": "034bb5fa7d4e58c2022b1ae99f9e71d0fc97e1468d4462aff94a0fd72606d29b"
+    },
+    "actual-generated-and-builds/m63-matrix-O0-v1/water-simple-ordinary-analytical-dry/bundle/wofost.o": {
+      "bytes": 105790,
+      "sha256": "36af1649a1a29edc122add1b6afd6a8e71d60a462d535468802f5fa4d5c36822"
+    },
+    "original-records/SWKMEAN63_CURRENT_GUARD_GIT_CUSTODY_V2.json": {
+      "bytes": 431,
+      "sha256": "4c7f18930a31f436476d4baba680725e4f4f1fba2bc71a88308771d2105cf8c9"
+    },
+    "original-records/mean7-crop63-retain-dry-input-delta-v3.py": {
+      "bytes": 5302,
+      "sha256": "58c2fbcdb6b28a16dca635417ebf144d2b849836a839e67d507959c39c31dabc"
+    },
+    "original-stress-inactive-counterexample/CAMPAIGN.json": {
+      "bytes": 8074,
+      "sha256": "a7f80ba1a224eee1e521d541848d941c638358586f39348190f988994038122a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-independent-science.json": {
+      "bytes": 699,
+      "sha256": "841167cffa172867f4999a421f0e34aa8ce60232ec9764f247075b70e6acc41a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-independent-science.stderr": {
+      "bytes": 773,
+      "sha256": "705b99bd8ee428fdd34c74fac6b0cda28de96bab901ef6caaa581b4b953f78b4"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-independent-science.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/RESULT.json": {
+      "bytes": 30583,
+      "sha256": "1c289ef03ec9d23371f75e029deb08ed27a80c9de5b7456e3b5b928cf1718f45"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/compile-readonly-main.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/compile-readonly-main.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/origin/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "6347a792bcba77379f4e460fbda2f95760d19fc0966df31d7033b6872ddf05fc"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/origin/result.end": {
+      "bytes": 740,
+      "sha256": "1f3af34c6bdaf1b2118ecad233015c5a73b26e4fc06de71211f33b61e9fb8faf"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/Kavg_Szymkiewicz_0001_0034.unf": {
+      "bytes": 14244,
+      "sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/macro-origin.bin": {
+      "bytes": 1465508,
+      "sha256": "6347a792bcba77379f4e460fbda2f95760d19fc0966df31d7033b6872ddf05fc"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/native-crop-root-temperature-witness.bin": {
+      "bytes": 1976,
+      "sha256": "06ec384265e4c73429d14a3e85eb619d15e0e38051f8e91131402a293a0228ea"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/restart.end": {
+      "bytes": 740,
+      "sha256": "1f3af34c6bdaf1b2118ecad233015c5a73b26e4fc06de71211f33b61e9fb8faf"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/result.bal": {
+      "bytes": 194,
+      "sha256": "3adc2a6a2d630783409afb77fbeafab679dcaba77c3f0c6292bbc86809776b31"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/result.blc": {
+      "bytes": 190,
+      "sha256": "31b3d92f183ad61c3edb6c4e86deac56709ac6f0707f3584538f5de6faeefd62"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/result_output.csv": {
+      "bytes": 1182,
+      "sha256": "3451e43fb802c7b811c6c9389129f9182de69ebf8863f5cbdb5b6353fc5651e7"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/swap.log": {
+      "bytes": 848,
+      "sha256": "aea6868e3b67f4c3e474204e33b7314255b090df0010f00dde6e636d74c04943"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "2bf83443822f740259f26a078989bf395635cb9984e334cdcdfea2d49b116dbc"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/swap.swp": {
+      "bytes": 36464,
+      "sha256": "5863f5dfdf36a90d2a89a3af747d75be6972803e21f3207723e6ef43c6a1b4ad"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-1/original/swap.wrn": {
+      "bytes": 72,
+      "sha256": "7d5c1f5c91dc1c505a34b92862d6dc3743a2708a7f51fc8ba47f6652a66a8ead"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/origin/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "c3abe0eaa046f03cd8844cedb858e184d8b5f47d7b2dfd3bb0c5a4216e41912c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/origin/result.end": {
+      "bytes": 1044,
+      "sha256": "4c649894510f49b72e353f6720469c1917515c228a335cee00d01b0adeb2ca86"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/Kavg_Szymkiewicz_0001_0034.unf": {
+      "bytes": 14244,
+      "sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/macro-origin.bin": {
+      "bytes": 1465508,
+      "sha256": "c3abe0eaa046f03cd8844cedb858e184d8b5f47d7b2dfd3bb0c5a4216e41912c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/native-crop-root-temperature-witness.bin": {
+      "bytes": 1976,
+      "sha256": "72ccc249f4f5d48a8fe67bdfb162b47720eb9577f1362c8e3063e0a7d7dc3c54"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/restart.end": {
+      "bytes": 1044,
+      "sha256": "4c649894510f49b72e353f6720469c1917515c228a335cee00d01b0adeb2ca86"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/result.bal": {
+      "bytes": 194,
+      "sha256": "dc4fd6a2d54c54d799e4f88a84ca16aafb9b7625d2d02c138743710d77d875e8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/result.blc": {
+      "bytes": 190,
+      "sha256": "8bc12a88b6973bdfccefd58f0d7b31db1f6602de7bc5b7f93e9b450b2dfbfb58"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/result_output.csv": {
+      "bytes": 1182,
+      "sha256": "f402bd31423f91f518bdebf04ab455de7fc291e1882da9988a3bcda6bfc72244"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/swap.log": {
+      "bytes": 848,
+      "sha256": "ae20e1783d85d2e01c3234653bd58d839f887e858c3e47627244fe96556d6d0e"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "5418fc4da37673d6ecd2de479a6bf007fa6ad4f1b9c17d403cd69b81ce48ed6c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/swap.swp": {
+      "bytes": 36464,
+      "sha256": "bdca4864edf94353feb71d2e7045da78d8d1d3f88f1e99b74ee15a85ad6fa23c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-2/original/swap.wrn": {
+      "bytes": 72,
+      "sha256": "7d5c1f5c91dc1c505a34b92862d6dc3743a2708a7f51fc8ba47f6652a66a8ead"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/origin/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "a25592d8170f38f1fe88fde691fa22eca57c49e81b713daf77aebbf7ddec24e0"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/origin/result.end": {
+      "bytes": 764,
+      "sha256": "20690a3f93f6e18a6d2bf4eae30bb2298f94fea1dccb9f8836e6699fb663eccb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/Kavg_Szymkiewicz_0001_0034.unf": {
+      "bytes": 14244,
+      "sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/macro-origin.bin": {
+      "bytes": 1465508,
+      "sha256": "a25592d8170f38f1fe88fde691fa22eca57c49e81b713daf77aebbf7ddec24e0"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/native-crop-root-temperature-witness.bin": {
+      "bytes": 1976,
+      "sha256": "669f52819b9b388fba72dd48ac6f51cafff7f6b05919c7b62e82fee443b33724"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/restart.end": {
+      "bytes": 764,
+      "sha256": "20690a3f93f6e18a6d2bf4eae30bb2298f94fea1dccb9f8836e6699fb663eccb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/result.bal": {
+      "bytes": 194,
+      "sha256": "dc4fd6a2d54c54d799e4f88a84ca16aafb9b7625d2d02c138743710d77d875e8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/result.blc": {
+      "bytes": 190,
+      "sha256": "8bc12a88b6973bdfccefd58f0d7b31db1f6602de7bc5b7f93e9b450b2dfbfb58"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/result_output.csv": {
+      "bytes": 1182,
+      "sha256": "47db4cb1721a4a598e6d2cccf0501f64091e77bde7d7b7b3258a15b0f3abb7ea"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/swap.log": {
+      "bytes": 848,
+      "sha256": "f8e20f10249a4047bb5e8c8f51655acfcca107c7210bdfa68dab263275b6d2bc"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "5418fc4da37673d6ecd2de479a6bf007fa6ad4f1b9c17d403cd69b81ce48ed6c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/swap.swp": {
+      "bytes": 36464,
+      "sha256": "55300d9be180b435a889fa346548b78982c99d4e5f107686b47b69f7ff3b829b"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/day-4/original/swap.wrn": {
+      "bytes": 72,
+      "sha256": "7d5c1f5c91dc1c505a34b92862d6dc3743a2708a7f51fc8ba47f6652a66a8ead"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/link-readonly-main.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/link-readonly-main.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-1.stdout": {
+      "bytes": 2134,
+      "sha256": "bb052914c3de03a7d3d79e30251220694fad2f0f497dfa7f68dc2b597e152fea"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-2.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-2.stdout": {
+      "bytes": 2134,
+      "sha256": "33d254aab8e303b95efede3afed04244a34fab7001a0ff4504c2d349d46c737d"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-4.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/native-day-4.stdout": {
+      "bytes": 2134,
+      "sha256": "626c83ab6f00d88bc7b8e59d6db329471579a5fb17e55719a9cd59ef7a88ce52"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/original-swap_main.f90": {
+      "bytes": 11679,
+      "sha256": "2b2363057809cde4c8b5deb1091b148c5d5295b8f497b6c887b9042f64f2c1cc"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-native/readonly-theta-main.f90": {
+      "bytes": 12127,
+      "sha256": "bd2e29fd768967d1d525822c770aecc1c70cb41f033b5af7b5727a819af0475d"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary-and-own-cold.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary-and-own-cold.stdout": {
+      "bytes": 125,
+      "sha256": "f57403266862f281e41f2919459905cbacf81eafc462c92eaa60cb1af23942f4"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/RESULT.json": {
+      "bytes": 8685,
+      "sha256": "4e828caa583fc82ab7765ddea6445eca3c895c74b2d8b83730f390e13f517d9b"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/build.stdout": {
+      "bytes": 101,
+      "sha256": "d021fa9b8bb72bfb22f3a967492ae8e6a333a4ba3ae5c9497610ce5a26a3175f"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2-origin/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "c3abe0eaa046f03cd8844cedb858e184d8b5f47d7b2dfd3bb0c5a4216e41912c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2-origin/result.end": {
+      "bytes": 1044,
+      "sha256": "4c649894510f49b72e353f6720469c1917515c228a335cee00d01b0adeb2ca86"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/accepted-column-1-day-4.zip": {
+      "bytes": 1489683,
+      "sha256": "bb9b8bdb6a9fd8f73e5c094d962aeb859582b54f7d0b8a88aede454c4bcc6c98"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/daily.jsonl": {
+      "bytes": 2642,
+      "sha256": "40e1860e60c553ed1560ec9885b0fda68d2dc570b504385aa98866cd5c734995"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/kernel.stdout": {
+      "bytes": 288,
+      "sha256": "4b0847cf8fcd65a549eee9f239b4057130708a05b00b4e5f1bf9d3fa5c0f1081"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/Kavg_Szymkiewicz_0001_0034.unf": {
+      "bytes": 14244,
+      "sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/donor.stdout": {
+      "bytes": 7404,
+      "sha256": "b086d6e277451f4610b2d9727a655d15ed1b6fcce9d2e2eb1c4f9042ec81795f"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/macro-origin.bin": {
+      "bytes": 1465508,
+      "sha256": "c3abe0eaa046f03cd8844cedb858e184d8b5f47d7b2dfd3bb0c5a4216e41912c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "a25592d8170f38f1fe88fde691fa22eca57c49e81b713daf77aebbf7ddec24e0"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/restart.end": {
+      "bytes": 1044,
+      "sha256": "4c649894510f49b72e353f6720469c1917515c228a335cee00d01b0adeb2ca86"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/result.bal": {
+      "bytes": 194,
+      "sha256": "53ed1d88c421c03f41e56839a1db9007b7a22fe96d3aa84e128374aaa31fbbeb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/result.blc": {
+      "bytes": 190,
+      "sha256": "19295efc22db3decd12d09a39949e5cf2e9b200ddbe5b3da7d643f9f7f790460"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/result.end": {
+      "bytes": 764,
+      "sha256": "20690a3f93f6e18a6d2bf4eae30bb2298f94fea1dccb9f8836e6699fb663eccb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/result_output.csv": {
+      "bytes": 1652,
+      "sha256": "4249a998c6e6454d83fabf21373b2ac402da6f33829ffc536ddcdfb1a0b9a452"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/swap.log": {
+      "bytes": 918,
+      "sha256": "c668fb4b46eff74012a2effedbd8a59dac886ee83c005e2a86519ac70f2b4dec"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "39ab5859e0a5abe259a34d9ed0aceb17e243e532e94281c3cfded9ec9c7aa19d"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/swap.swp": {
+      "bytes": 36464,
+      "sha256": "bdca4864edf94353feb71d2e7045da78d8d1d3f88f1e99b74ee15a85ad6fa23c"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/own-cold-2/original/swap.wrn": {
+      "bytes": 72,
+      "sha256": "7d5c1f5c91dc1c505a34b92862d6dc3743a2708a7f51fc8ba47f6652a66a8ead"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/BUILD.json": {
+      "bytes": 42206,
+      "sha256": "e2a9b8a64c7010e89255f41eca955218ae64ca03b20e97bfc4ecfcba33482000"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/accepted-column-1-day-1.zip": {
+      "bytes": 1489653,
+      "sha256": "a76c443bed3b3e410461dc87978108d0dc8370a63b58aa7db64568c62e4ace70"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/accepted-column-1-day-2.zip": {
+      "bytes": 1489995,
+      "sha256": "907631d12977b5e96701f1361dc5302575f2ecb6c878b6e0a71a436a28d107a0"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/accepted-column-1-day-4.zip": {
+      "bytes": 1489683,
+      "sha256": "51665e73617c473804a9d80d81d84f8c365c991013ef478f35ed55a104160354"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/daily.jsonl": {
+      "bytes": 5288,
+      "sha256": "7b92fe418f941ad1b4874041afe5ebbf9de864a8f4ede86cd75dc51de0458da2"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/kernel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/kernel.stdout": {
+      "bytes": 542,
+      "sha256": "38a73da0e0893d2a47d0894f1a2c5e049536a5ca28297f73671c22a2f369a3bb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/283.met": {
+      "bytes": 71884,
+      "sha256": "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/Kavg_Szymkiewicz_0001_0034.unf": {
+      "bytes": 14244,
+      "sha256": "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/control_plot.inp": {
+      "bytes": 1140,
+      "sha256": "6eeb70e90f051b0f01dbd61e33c0790347a10cd03eb18e4a4bf394c42fbf4fc8"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/donor.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/donor.stdout": {
+      "bytes": 12674,
+      "sha256": "d3a486eb7de3001bd54a3edea00500ca9b208e88eb369b3fd4539b83385e96aa"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/grass.crp": {
+      "bytes": 30659,
+      "sha256": "8ca3bcfd14c415b1fdbfd2980f1c1ad077f509cfb25bf753fe1bdcd1c820b882"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/macro.bin": {
+      "bytes": 1465508,
+      "sha256": "a25592d8170f38f1fe88fde691fa22eca57c49e81b713daf77aebbf7ddec24e0"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/maize.crp": {
+      "bytes": 24168,
+      "sha256": "713ad08f6728eb9b8bfd4b1e5bcea26b46145a6978ebe1fa29f2689baa744a68"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/mean7-crop-reference.json": {
+      "bytes": 399,
+      "sha256": "274f5fa6b034cb084b4027aa6dbc6d081db39aa2a6a98a5b134351c76447268a"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/plot_swap.cmd": {
+      "bytes": 88,
+      "sha256": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/potato.crp": {
+      "bytes": 30701,
+      "sha256": "96b8591c2401a8363c6a2a35f9d535c01c78e10ebf25d3dba88a9b807381a707"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/result.bal": {
+      "bytes": 194,
+      "sha256": "2d0b015e1288573782e8fbf486ccd8668c5e39fbd3ae596583e3e3d50f5e9630"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/result.blc": {
+      "bytes": 190,
+      "sha256": "ec4faddb17d7958aa012285256924e7553e8fc8deb17cf573dee9c5c1853db9b"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/result.end": {
+      "bytes": 764,
+      "sha256": "20690a3f93f6e18a6d2bf4eae30bb2298f94fea1dccb9f8836e6699fb663eccb"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/result_output.csv": {
+      "bytes": 2110,
+      "sha256": "705e5821297add4dc789e8f8a2e8e77b1993f63e8593ac8b7b5a313c1a5b5656"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/run_swap.cmd": {
+      "bytes": 51,
+      "sha256": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/swap.dra": {
+      "bytes": 11733,
+      "sha256": "070f6adee26fbf750d38bb01b99c014b587b297a5203a6429e22ded58c22ea17"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/swap.log": {
+      "bytes": 918,
+      "sha256": "f7ccd4c630ba125e1fdc39d50cff548019cf8e7a2c8b123941948fbe8ee6b9c5"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/swap.ok": {
+      "bytes": 170,
+      "sha256": "9d6f21dfdc3b44a445e6afa517fcb72902ad4752454368c1de656666ba2242d9"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/swap.swp": {
+      "bytes": 36520,
+      "sha256": "9049a7479ee70cbbbbf4283584758dd8251f61a41efb58eb075d19da7d3b6d00"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-primary/trajectory/original/swap.wrn": {
+      "bytes": 72,
+      "sha256": "7d5c1f5c91dc1c505a34b92862d6dc3743a2708a7f51fc8ba47f6652a66a8ead"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-zero-day-native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-stress-inactive-counterexample/water-simple-ordinary-analytical-dry-zero-day-native.stdout": {
+      "bytes": 81,
+      "sha256": "1f617cb5e9b275d422fe1dd318084a1821dc4563fc760a1999b0441da25c042f"
+    },
+    "revised-inputs/INPUTS.json": {
+      "bytes": 42229,
+      "sha256": "5e464d13a56359519223ed9fccb78bae0fe5832d6c884b09b7840aa76674a29b"
+    },
+    "revised-inputs/age-simple-ordinary-analytical-dry/swap.swp": {
+      "bytes": 35853,
+      "sha256": "7c9d1a11788cdd56c8ceabcd2d03d90ee631391079e357ded7fa59913cd0c8ca"
+    },
+    "revised-inputs/age-wofost-log81-numerical-dry/swap.swp": {
+      "bytes": 35853,
+      "sha256": "f6fac058f5b3a4bb570bf97dbd4f202ccedbf81cf77c2d17b201666dcd0f0afe"
+    },
+    "revised-inputs/conservative-cde-wofost-log81-numerical-dry/swap.swp": {
+      "bytes": 35736,
+      "sha256": "9eb9e03b357736a5a3f2ee3eae454dcc7665b29cf4504c62c52ee78621a7dd08"
+    },
+    "revised-inputs/reactive-cde-simple-ordinary-analytical-dry/swap.swp": {
+      "bytes": 35691,
+      "sha256": "4b9730ec5b02aa363d40350c4a4ba407207f6dd7cab16df4ecdf0bb907bba4a8"
+    },
+    "revised-inputs/reactive-cde-wofost-log81-numerical-dry/swap.swp": {
+      "bytes": 35691,
+      "sha256": "70b604f5f9b2aa0614748ac902becf2bb3f71a66a7d58963249c42ede1cc211c"
+    },
+    "revised-inputs/water-simple-ordinary-analytical-dry/swap.swp": {
+      "bytes": 35734,
+      "sha256": "ef563d05b2d910f2f80e16be374dd3300172d45d04c96c513f54b1cff97973fc"
+    },
+    "revised-inputs/water-wofost-log81-numerical-dry/swap.swp": {
+      "bytes": 35734,
+      "sha256": "fbc7df980fc45d9c74b01e164c51cf946a76199ff7d3e8be5343e7b6bf14dc35"
+    },
+    "original-records/INPUT_DELTA_AND_ORIGINAL_ACTIVITY_FAILURE_ROLES_V1.json": {
+      "bytes": 31683,
+      "sha256": "be386e50ace764f5ae85d0583ff785036e1b312e51636d641ddf1e8ac1cf1c73"
+    }
+  },
+  "actual_source": "a6e024243d32af73844da7ff81fb8f5e7f413397",
+  "original_input_data": "ddd99e760228a509ee29abe1379d6508225555e3",
+  "revised_manifest_sha256": "5e464d13a56359519223ed9fccb78bae0fe5832d6c884b09b7840aa76674a29b",
+  "canonical_admission": false
+}

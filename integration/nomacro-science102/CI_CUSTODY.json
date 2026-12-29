@@ -1,0 +1,373 @@
+{
+  "stage": "ORIGINAL_CODE_ADMISSION_CI_CUSTODY",
+  "qualified_code_M": "34580a55db3305e30b538bb22d8f7153e4729fde",
+  "code_admission_custody": {
+    "data": "44a45e29361fc0aac9ca266ffa18a627101a89cc",
+    "ref": "refs/heads/codex/nomacro-science102-code-admission-data",
+    "path": "integration/nomacro-science102/AUDIT/SCIENCE102_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 1590309,
+    "sha256": "62dd45e7028449264613a55b48f6261d18df2ef4c54cd70d42fe583e5ca6e02e"
+  },
+  "actual_code_actors": {
+    "P": "5473e9a653f0f7c8e488c60721cc74c32f1d71a8",
+    "C": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940",
+    "S": "e468aa25b9c4782b9f02b2c8dafd74d74a94f0fb",
+    "M": "34580a55db3305e30b538bb22d8f7153e4729fde",
+    "actual_tree": "dc6b54e48e3934b9fa351bb683751e6637e8ed26",
+    "PR": 2074,
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science102-pr2074-genuine-s-v3",
+    "hard_guard_observed_tool_chunk": "c5eaff"
+  },
+  "PR_selected_terminal_success": 11,
+  "canonical_selected_terminal_success": 4,
+  "original_source_HTTP_custody": {
+    "PR": {
+      "data": "2d805e7f8a030a13825038ffdc1e83f08987c0fb",
+      "ref": "refs/heads/codex/nomacro-science102-pr-source-http-data",
+      "path": "integration/nomacro-science102/AUDIT/SCIENCE102_PR_SOURCE_HTTP_V1.zip",
+      "bytes": 196777,
+      "sha256": "c922b70b6c0d7175e4a1b9cd8aa64c037796e1d0d80470c254e328b6fb851126",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "PR",
+      "original_role_preserved": true
+    },
+    "M": {
+      "data": "ca5d9dc6af89e128e1264a8099a26effb4710af5",
+      "ref": "refs/heads/codex/nomacro-science102-m-source-http-data",
+      "path": "integration/nomacro-science102/AUDIT/SCIENCE102_M_SOURCE_HTTP_V1.zip",
+      "bytes": 196629,
+      "sha256": "e6e3dd64da2396b3cf86ca5ccf10948febf409a77b44f48e6e2ce00c6984d69d",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "M",
+      "original_role_preserved": true
+    },
+    "FIRST_FAILED": {
+      "data": "e5303c0f299d050142623eadbf0fb3ce7ed61d9b",
+      "ref": "refs/heads/codex/nomacro-science102-first-failed-source-http-data",
+      "path": "integration/nomacro-science102/AUDIT/SCIENCE102_FIRST_FAILED_SOURCE_HTTP_V1.zip",
+      "bytes": 16119,
+      "sha256": "5fc42b77334637ed70e43d39446ca38fbd0ba0f6cb2f1f356be5b401dced7220",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "FIRST_FAILED",
+      "original_role_preserved": true
+    }
+  },
+  "original_PR_HTTP_reports_equal_actual_genuine_S": true,
+  "original_canonical_HTTP_reports_equal_actual_M": true,
+  "original_FCI96_full_decoded_checkout_and_owner_markers_preserved": true,
+  "FCI96_full_payload_not_published_by_original_workflow": true,
+  "original_unselected_PR_contexts": {
+    "actual_head": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [],
+    "unselected": [
+      {
+        "id": 49104851523,
+        "name": "F-CI107 RossFast transform cache admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851629,
+        "name": "SWAP431 crop rootgrow DVS qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851557,
+        "name": "F-CI110 reconstructed performance admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851546,
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851583,
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851622,
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851552,
+        "name": "SWAP431 empirical root oxygen qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851582,
+        "name": "F-MIG431 LOW08-A qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851631,
+        "name": "SWAP431 crop CO2 response qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851522,
+        "name": "F-MIG431-INT12-P0 qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851554,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851589,
+        "name": "F-GC42 live whole-window service",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      },
+      {
+        "id": 49104851559,
+        "name": "SWAP431 root constant LRV qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a9ee162ca5e09ac32a6059a96a3bb8ce28a1b940"
+      }
+    ]
+  },
+  "original_unselected_canonical_contexts": {
+    "actual_head": "34580a55db3305e30b538bb22d8f7153e4729fde",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [
+      {
+        "run": 49105373720,
+        "job": 151052671230,
+        "file": "M_UNSELECTED_JOB151052671230_ORIGINAL_FULL_DECODED102.log",
+        "bytes": 748273
+      }
+    ],
+    "unselected": [
+      {
+        "id": 49105373720,
+        "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "failure",
+        "event": "push",
+        "head_sha": "34580a55db3305e30b538bb22d8f7153e4729fde"
+      },
+      {
+        "id": 49105373706,
+        "name": "F-GC fixed-interface groundwater closeout",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "push",
+        "head_sha": "34580a55db3305e30b538bb22d8f7153e4729fde"
+      }
+    ]
+  },
+  "original_C1_unselected_contexts": {
+    "actual_head": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [
+      {
+        "run": 49103293830,
+        "job": 151046081770,
+        "file": "FIRST_PR_UNSELECTED_JOB151046081770_ORIGINAL_FULL_DECODED102.log",
+        "bytes": 921544
+      }
+    ],
+    "unselected": [
+      {
+        "id": 49103293830,
+        "name": "F-CI107 RossFast transform cache admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "failure",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293838,
+        "name": "SWAP431 root constant LRV qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "success",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293790,
+        "name": "F-CI110 reconstructed performance admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293972,
+        "name": "F-MIG431-INT12-P0 qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293852,
+        "name": "F-GC42 live whole-window service",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103294004,
+        "name": "SWAP431 crop CO2 response qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293837,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293980,
+        "name": "F-MIG431 LOW08-A qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293846,
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103294019,
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293797,
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293833,
+        "name": "SWAP431 empirical root oxygen qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      },
+      {
+        "id": 49103293805,
+        "name": "SWAP431 crop rootgrow DVS qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "a54dec8a3ddd1e0fdeed50fd551fea5f982f24eb"
+      }
+    ]
+  },
+  "original_first_C1_PR_checkout_failure_preserved": true,
+  "code_M_main_preview": {
+    "contexts": 143,
+    "terminal_cancelled": 143,
+    "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS",
+    "actual_model_executions": "NOT_INFERRED"
+  },
+  "real_public_water_refusals": 6,
+  "real_public_missing_heat_refusals": 6,
+  "scoped_state_words": 15250,
+  "unequal_native_pairs": 16,
+  "unequal_trace_frame_pairs": 1248,
+  "unpaired_trace_frames": 16,
+  "unequal_source_level_cause": "NOT_ESTABLISHED",
+  "metadata_proof_contract": "Pure actual C/genuineS/M four-file scope and separate coherent corruption controls; no closed owner at a new HEAD.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}

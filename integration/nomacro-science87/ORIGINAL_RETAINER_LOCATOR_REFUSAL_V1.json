@@ -1,0 +1,16 @@
+{
+  "schema": "SCIENCE87_ORIGINAL_RETAINER_LOGICAL_LOCATOR_REFUSAL_V1",
+  "data": "d8fc8b8d4825613f243e9021251eabbed3e30c55",
+  "ref": "refs/heads/codex/nomacro-science87-local-root-point-pilot-data",
+  "path": "integration/nomacro-science87/RAW/SCIENCE87_LOCAL_ONE_INTERVAL_ROOT_DYNAMIC_FROZEN_SURFACE_COMPLETE_ENERGY_PILOT_V1.zip",
+  "bytes": 1502589,
+  "sha256": "4779e46f3d145173aa2e324e18f2df6249598420e6d45c73f678b7ee661a927e",
+  "original_tool_chunk": "0f9239",
+  "observed_exit_code": 1,
+  "reason": "Retainer used a logical archive manifest key as a physical ZIP member. The reused85 archive contains external81 locators; actual scientific model/reader/control bytes remain unchanged.",
+  "original_script_preserved": true,
+  "all_original_member_readback": false,
+  "scientific_qualification_from_this_retention_attempt": false,
+  "additional_compiler_executions": 0,
+  "additional_model_executions": 0
+}

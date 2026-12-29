@@ -1,0 +1,87 @@
+name: Original implicit RIA12 five means NoHeat heat and Snow Ubuntu
+on:
+  push:
+    branches: [codex/nomacro-implicit-ria12-means22]
+    paths: ['.github/workflows/nomacro-implicit-ria12-means22-ubuntu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nomacro-implicit-ria12-means22-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        optimization: [O0, O2]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      GFORTRAN_UNBUFFERED_ALL: '1'
+      SWAP5_TEST_SELECTION_RECORD: integration/f-ci/nomacro-complete01/STATUS.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/**
+            /src/**
+            /tools/solute/**
+            /tools/vq/**
+            /tests/nomacro_mixtures/**
+            /tests/nomacro_scheduled_subsurface/**
+            /tests/nomacro_drainage/**
+            /tests/saltfarm_newton/**
+            /tests/modularity/run_modular_tests.py
+            /tests/support/augment_bartholomeus_backend_sources.py
+            /docs/development/workstream-execution-protocol.md
+            /docs/science/NOMACRO_IMPLICIT_RIA12_MEANS22.md
+            /.github/workflows/**
+            /reference/swap-4.3.1/projects/**
+            /reference/swap-4.3.1/source-archives/**
+            /reference/swap-4.3.1/patches/**
+            /reference/swap-4.3.1/frost-corrections/**
+            /reference/swap-4.3.1/hydraulic-corrections/**
+            /integration/f-ci/nomacro-complete01/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install original GNU build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Actual source, compiler, selected qualification and original SDK
+        env:
+          PYTHONPATH: app/hybrid_water
+        run: |
+          proof="$RUNNER_TEMP/proof"
+          mkdir -p "$proof"
+          git fetch --no-tags --depth=64 --filter=blob:none origin "$GITHUB_SHA"
+          python3 -B tests/modularity/run_modular_tests.py --check-selection implicit_ria12_means22_portable > "$proof/actual-test-selection.json"
+          python3 -B tests/nomacro_scheduled_subsurface/implicit_conductivity_source_capsule.py --output "$proof/source"
+          python3 -B tests/nomacro_drainage/controller_source_capsule.py --output "$proof/controller-source.tar"
+          cp .github/workflows/nomacro-implicit-ria12-means22-ubuntu.yml "$proof/actual-workflow.yml"
+          git rev-parse HEAD:.github/workflows/nomacro-implicit-ria12-means22-ubuntu.yml > "$proof/actual-workflow-git-blob.txt"
+          gfortran --version > "$proof/actual-compiler.txt"
+          sha256sum "$(command -v gfortran)" > "$proof/actual-compiler-sha256.txt"
+          python3 -B -c 'import os,user_prepare; user_prepare.prepare(os.environ["RUNNER_TEMP"]+"/provider")'
+          cp -a "$RUNNER_TEMP/provider" "$proof/original-provider"
+      - name: Forty original NoHeat mean applications and twenty heat Snow applications
+        run: |
+          proof="$RUNNER_TEMP/proof"
+          python3 -B tests/nomacro_drainage/implicit_ria12_means_batch.py --reference-work "$RUNNER_TEMP/provider" --build-root "$proof/compiled-noheat" --output "$proof/noheat" --optimization '${{ matrix.optimization }}'
+          python3 -B tests/nomacro_drainage/implicit_ria12_means_thermal_inputs.py --output "$proof/thermal-inputs"
+          python3 -B tests/nomacro_drainage/implicit_ria12_means_thermal_batch.py --reference-work "$RUNNER_TEMP/provider" --build-root "$proof/compiled-thermal" --output "$proof/thermal" --input-root "$proof/thermal-inputs" --event-closure-case cde-snow1-mean6 --optimization '${{ matrix.optimization }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: implicit-ria12-means22-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/proof
+          compression-level: 6
+          retention-days: 30

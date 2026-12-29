@@ -1,0 +1,44 @@
+{
+  "schema": "SWAP5_PROSPECTIVE_FINITE_CANOPY_FIXED_ORIGIN_PREFIX106_V1",
+  "baseline": "87b8c1b6bf2bac2a90e954a34ee7a72d27a77a1e",
+  "original_energy24": {
+    "data": "8539a2462579f317f682fd06612713daddde7133",
+    "path": "integration/nomacro-energy24/RAW/ENERGY24_RAW_V1.zip",
+    "sha256": "48826bc85fdd0a0e1d6596e52bf00756ad2e6eb135b491a831b6c77e1015abd4",
+    "actual_scientific_source": "9a801a7e0fcb687f9c561612b8551f6c002a53a1",
+    "original_run": 48068971693,
+    "original_HTTPs": [
+      16171213810,
+      16172280379,
+      16171756361,
+      16172435615
+    ]
+  },
+  "accepted_period_endpoint": {
+    "data": "11b518d640a645bab8b7168b0cd195c750f7bca5",
+    "path": "integration/nomacro-energy24/AUDIT/ENERGY24_ADMISSION_RAW_V1.zip",
+    "sha256": "75207235876fb276e7757325ceda7211982c76779bb534a802c791f0372ef30d",
+    "observer": "audit/period_inventory.py",
+    "observer_sha256": "ceea072103335fe2077a9d8efc15ac62eeb1707e3f56d1c4460d54034c93f99b",
+    "report": "audit/PERIOD_INVENTORY_V1.json",
+    "report_sha256": "3e13a2aaa402255b29f6f40fcc5a096b5d376778e440a25e8b2c85cd4cc59668"
+  },
+  "scope": "Read-only every-prefix full declared warm soil liquid/gas/solid sensible and massless skin/leaf plus finite Rutter intercepted liquid sensible storage; actual root enthalpy internal cancellation",
+  "precision_digits": 100,
+  "energy_prefix_limit_J_cm2": "1e-9",
+  "limit_scaled_by_frame_count": false,
+  "model_executions_before_contract": 0,
+  "compiler_executions_before_contract": 0,
+  "new_model_executions_selected": 0,
+  "new_compiler_executions_selected": 0,
+  "unchanged_native_periods_reexecuted": 0,
+  "new_native_runtime_qualification_claimed": false,
+  "new_private_E24_B1_rollback_qualification_claimed": false,
+  "whole_SWAP_energy_qualified": false,
+  "whole_crop_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "global_liquid_prefix_diagnostic_limit_kg_m2": "1e-12",
+  "global_liquid_prefix_is_separate_judgment": true,
+  "global_liquid_diagnostic_failure_must_be_preserved_without_energy_or_mass_gate_relaxation": true
+}

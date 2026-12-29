@@ -1,0 +1,160 @@
+{
+  "status": "INDEPENDENT_WINDOWS_ORIGINAL_WORKSPACE_SOURCE_CODEC_SDK_NATIVE_AND_ALL_REFUSAL_ROLES_PASS",
+  "archive_source": "e0d9ab6bdefe7f6a5311a17d7aa7fb548a43e17c",
+  "actual_compiler_source": "9665f990bef14faa65f04c72d9d83e78212a2f52",
+  "contexts": [
+    {
+      "optimization": "O0",
+      "phase": "initial",
+      "model": 1,
+      "native": {
+        "actual_bytes": 312,
+        "actual_sha256": "7c9a7a984e0ab7d6624836a7ea7ee1221f51a8b27a4af0016f77f65cc1dc620f",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O0",
+      "phase": "initial",
+      "model": 2,
+      "native": {
+        "actual_bytes": 312,
+        "actual_sha256": "cd6ceb44220789357813bd986417073c787162e59e26ba0b3dfdacec488f0845",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O0",
+      "phase": "initial",
+      "model": 3,
+      "native": {
+        "actual_bytes": 344,
+        "actual_sha256": "e4249cae225083b1e8688e6876ad3a75ae7d9770a0a2f10cbde738a06cf68485",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O0",
+      "phase": "post",
+      "model": 1,
+      "native": {
+        "actual_bytes": 360,
+        "actual_sha256": "4dc8647fd4c741deb30e864c2e389a2068aec5caa90603ce63a2dfbf8a91f3f5",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O0",
+      "phase": "post",
+      "model": 2,
+      "native": {
+        "actual_bytes": 360,
+        "actual_sha256": "77e8ceb006155e63bbbc7c20af6dc01afb93194122d98aa80e7f2d0fd63d19cb",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O0",
+      "phase": "post",
+      "model": 3,
+      "native": {
+        "actual_bytes": 440,
+        "actual_sha256": "d41e8acb18f9fc2a88fe4b88fb36d55212d71fd26cbdaaa3bc932da30e89162c",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "initial",
+      "model": 1,
+      "native": {
+        "actual_bytes": 312,
+        "actual_sha256": "7c9a7a984e0ab7d6624836a7ea7ee1221f51a8b27a4af0016f77f65cc1dc620f",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "initial",
+      "model": 2,
+      "native": {
+        "actual_bytes": 312,
+        "actual_sha256": "cd6ceb44220789357813bd986417073c787162e59e26ba0b3dfdacec488f0845",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "initial",
+      "model": 3,
+      "native": {
+        "actual_bytes": 344,
+        "actual_sha256": "e4249cae225083b1e8688e6876ad3a75ae7d9770a0a2f10cbde738a06cf68485",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "post",
+      "model": 1,
+      "native": {
+        "actual_bytes": 360,
+        "actual_sha256": "4dc8647fd4c741deb30e864c2e389a2068aec5caa90603ce63a2dfbf8a91f3f5",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "post",
+      "model": 2,
+      "native": {
+        "actual_bytes": 360,
+        "actual_sha256": "77e8ceb006155e63bbbc7c20af6dc01afb93194122d98aa80e7f2d0fd63d19cb",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    },
+    {
+      "optimization": "O2",
+      "phase": "post",
+      "model": 3,
+      "native": {
+        "actual_bytes": 440,
+        "actual_sha256": "d41e8acb18f9fc2a88fe4b88fb36d55212d71fd26cbdaaa3bc932da30e89162c",
+        "complete_explicit_native_layout": true
+      },
+      "fresh_cold_exact": true,
+      "all_eight_exact_corruption_roles": true
+    }
+  ],
+  "actual_cold_contexts": 12,
+  "actual_corruption_refusals": 96,
+  "original_physical_source_and_four_codecs_literal": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "physical_tillage_qualified": false,
+  "canonical_admission": false,
+  "functional_completeness": "PARTIAL_DENOMINATOR_UNKNOWN",
+  "scientific_equivalence": "NOT_QUALIFIED"
+}

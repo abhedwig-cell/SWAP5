@@ -1,0 +1,64 @@
+name: Nonmacro Energy40 actual radiative open phase original-water full energy
+on:
+  push:
+    branches: [codex/nomacro-energy40-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy40-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /src/
+            /reference/
+            /tests/
+            /integration/nomacro-energy40/
+            /.github/workflows/nomacro-energy40.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Exact canonical and retained same-compiler E37 E39 original products
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 9e086202d161e1d19e752a9b65b77d03927e6415 99ca882e0e677788db7f3ece054789fa600499a4 cb3851a5969901ea471673826eae3d2ab18cef10 e24154f9aa7dae36df4e961ef21a467e2eeb4d1e a4f0d5be2a21502d4fbc88e8c634801d3704112a a4e794773eb567c034d9104002d11fa5e3c3eedd 569198dc71c07daae25fe627fd07f645fc695365 adfd79d271c8c354de4c9dad85260f65fda8ab49 c2c51bec1d96ca8ea4df6ac0d01d1f4571e7829d 5e8e4d6ce488de1770712460b89170eee9526761 014b0fdc99f22d20bd1f3a9a62a8becd686647ea fd1cb3b01c0b754f25a10cc3c88e151b490b3db8 9e75b04eb5dc7dbec03b2077ffe04108169cbbf6 d3371a24dfde57df504fb4dd2d59c27bc7093b07 4a87cfc693bb52cedcae80e21161a3cc117ccfbe d17d3748246e3c41144975e61a41214ef8ec38d4 9d0b55807653867ade6559c19c6e2e88c7bcea40 ca720699c778f8b61f40f5a5fd3e14c94419cd2d 8495f9d0adebf0804ed5a641a24b5203eb608782 32c7c8c6ccf08a48a7abd6c8c43d2b9f2bb91e0a 2424c5549db618f978b095538d37c5c85784a3c1 771dc381e723cc31e624d9874d841bfbadefff68 8539a2462579f317f682fd06612713daddde7133 9a801a7e0fcb687f9c561612b8551f6c002a53a1
+      - name: Actual radiative open phase original-water complete external energy native cold and late refusal
+        shell: bash
+        run: python tests/nomacro_energy40/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy40"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY40-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/energy40/SOURCE.json
+            ${{ runner.temp }}/energy40/RESULT.json
+            ${{ runner.temp }}/energy40/retained/REUSED.json
+            ${{ runner.temp }}/energy40/retained/contact
+            ${{ runner.temp }}/energy40/recovered/REUSED.json
+            ${{ runner.temp }}/energy40/scenario
+            ${{ runner.temp }}/energy40/emitted
+            ${{ runner.temp }}/energy40/build
+            ${{ runner.temp }}/energy40/full
+            ${{ runner.temp }}/energy40/suite
+          compression-level: 9
+          if-no-files-found: error

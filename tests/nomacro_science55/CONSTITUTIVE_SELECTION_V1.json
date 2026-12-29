@@ -1,0 +1,24 @@
+{
+  "schema": "SCIENCE55_PROSPECTIVE_OBSERVED_ANALYTICAL_MVG_CONSTITUTIVE_ORACLE_V1",
+  "reason": "Local F and Darcy gradients pass at actual logged constitutive operands. Actual material coefficients, heads, water contents and conductivities are now retained, so check the observed constitutive relations and independent interior face fluxes without any additional model execution.",
+  "model_runs_selected": 0,
+  "compiler_calls_selected": 0,
+  "reuse": "The unchanged existing55 equation/material raw and independent original snapshot/source identities only.",
+  "declared_domain": "Original Hupsel SWSOPHY0/SWHYST0, default MvG model1, negative heads below hcrit, no air-entry modification, no saturation/excess-K branch, no h_power input, no frost. Reject unsupported regimes rather than invent a law.",
+  "source_flags_evidence": "Actual original readswap initializes fl_use_tables/kh_power false; tables true is confined to the negative SWSOPHY input branch, and power activation requires h_power input. Actual source ZIP and exact input bytes must be checked.",
+  "precision_digits": 100,
+  "theta_roundoff_bound": "128 * binary64 epsilon * max(1,abs(theta))",
+  "conductivity_roundoff_bound": "4096 * binary64 epsilon * max(abs(independent_K),1e-300)",
+  "face_mean_roundoff_bound": "128 * binary64 epsilon * max(abs(independent_mean),1e-300)",
+  "independent_physical_local_residual_limit_cm_day": "1e-9",
+  "law": "Observed analytical MvG retention and Mualem conductivity; original SWKMEAN2 uses same-thickness weighted arithmetic means, not crossed weights. Reconstruct physical local F using independently calculated theta(head), K(theta(head)), gradients and actual measured exterior boundary/source/root operands.",
+  "negative_controls": [
+    "A forged nodal conductivity that leaves reported F unchanged must be rejected by the independent constitutive law.",
+    "No whole energy or field qualification follows from an accepted water-only numerical solve."
+  ],
+  "whole_SWAP_energy_qualified": false,
+  "original_B1_heat_defect_established": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

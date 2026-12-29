@@ -1,0 +1,139 @@
+{
+  "status": "INDEPENDENT_ORIGINAL_NATIVE116_FOUR_PROFILES_REAL_COUPLED_ENERGY_ABORT_RECOVERY_NATIVE_AND_OMISSION_PASS",
+  "actual_reader_source": "80193c2143fb77e572bdab3d022e56527ec7ab33",
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "original_custody": {
+    "status": "ORIGINAL_NATIVE116_ACTUAL_RUN_JOBS_ARTIFACT_CUSTODY_COMPLETE",
+    "run": 49222030163,
+    "actual_source": "03e2cd4777d12279ac2a3f98f5a6242e0541ca8c",
+    "actual_conclusion": "success",
+    "jobs": [
+      {
+        "id": 151425631829,
+        "name": "coupled-recovery-native (windows-latest)",
+        "head_sha": "03e2cd4777d12279ac2a3f98f5a6242e0541ca8c",
+        "conclusion": "success",
+        "runner_name": "GitHub Actions 1000388746",
+        "labels": [
+          "windows-latest"
+        ]
+      },
+      {
+        "id": 151425632280,
+        "name": "coupled-recovery-native (ubuntu-latest)",
+        "head_sha": "03e2cd4777d12279ac2a3f98f5a6242e0541ca8c",
+        "conclusion": "success",
+        "runner_name": "GitHub Actions 1000388747",
+        "labels": [
+          "ubuntu-latest"
+        ]
+      }
+    ],
+    "original_HTTPs": [
+      {
+        "artifact": 16721298044,
+        "name": "SCIENCE116-ubuntu-latest-coupled-O0-O2",
+        "bytes": 11059425,
+        "sha256": "eaac051aaadd16ef02ed2d1edde5863741090f78665f9b0202884ac053aa62d1",
+        "members": 359,
+        "original_role": "success"
+      },
+      {
+        "artifact": 16721221632,
+        "name": "SCIENCE116-windows-latest-coupled-O0-O2",
+        "bytes": 11153319,
+        "sha256": "5e62aa5476085fbc6e9a703ec4496cc7d10656b808ecabcd6d1a7a74e5643a86",
+        "members": 359,
+        "original_role": "success"
+      }
+    ],
+    "all_actual_original_API_and_member_bytes_read": true,
+    "scientific_qualification_from_job_status_alone": false,
+    "model_executions": 0,
+    "compiler_executions": 0
+  },
+  "hosts": {
+    "Ubuntu": {
+      "status": "INDEPENDENT_ORIGINAL_NATIVE116_SOURCE_OBJECTS_ENERGY_NATIVE_ABORT_RECOVERY_AND_OMISSION_PASS",
+      "actual_native_source": "03e2cd4777d12279ac2a3f98f5a6242e0541ca8c",
+      "host": "Ubuntu",
+      "actual_reused_files_bound": 873,
+      "actual_prelink_dependencies_bound": 180,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "whole_SWAP_energy_qualified": false,
+      "contexts": {
+        "O0": {
+          "thermal_frames": 465,
+          "energy_summary": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 465,
+            "thermal_prefixes": 465,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.8131362927601042425235818330666803919144015894071764899546624567852309756338182745285162E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.07205940102189936074572916785684279856339378363140565067267214098563825063969844053166134E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          }
+        },
+        "O2": {
+          "thermal_frames": 465,
+          "energy_summary": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 465,
+            "thermal_prefixes": 465,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.8131362927601042425235818330666803919144015894071764899546624567852309756338182745285162E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.07205940102189936074572916785684279856339378363140565067267214098563825063969844053166134E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          }
+        }
+      }
+    },
+    "Windows": {
+      "status": "INDEPENDENT_ORIGINAL_NATIVE116_SOURCE_OBJECTS_ENERGY_NATIVE_ABORT_RECOVERY_AND_OMISSION_PASS",
+      "actual_native_source": "03e2cd4777d12279ac2a3f98f5a6242e0541ca8c",
+      "host": "Windows",
+      "actual_reused_files_bound": 873,
+      "actual_prelink_dependencies_bound": 180,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "whole_SWAP_energy_qualified": false,
+      "contexts": {
+        "O0": {
+          "thermal_frames": 463,
+          "energy_summary": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 463,
+            "thermal_prefixes": 463,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          }
+        },
+        "O2": {
+          "thermal_frames": 463,
+          "energy_summary": {
+            "status": "ORIGINAL_E26_COMPLETE_DECLARED_ENERGY_EVERY_THERMAL_AND_EXPORT_PREFIX_PASS",
+            "prefix_count": 463,
+            "thermal_prefixes": 463,
+            "completed_event_prefixes": 0,
+            "maximum_absolute_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+            "maximum_absolute_local_residual_J_cm2": "1.08809305963809127346131202275284917138719681513755801180854577468085087315216250257147816E-12",
+            "fixed_prefix_and_local_gate_J_cm2": "1e-9",
+            "precision_digits": 100,
+            "reported_residual_used_as_closing_term": false
+          }
+        }
+      }
+    }
+  }
+}

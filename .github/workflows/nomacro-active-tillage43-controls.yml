@@ -1,0 +1,33 @@
+name: Active tillage43 original-reader controls and public transactions
+on:
+  push:
+    branches: [codex/nomacro-active-tillage43-controls]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Current readers, immutable native refusals and fresh public endpoints
+        run: python -B tests/nomacro_drainage/active_tillage43_portable_controls.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/tillage43-current-controls"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-active-tillage43-current-controls-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/tillage43-current-controls

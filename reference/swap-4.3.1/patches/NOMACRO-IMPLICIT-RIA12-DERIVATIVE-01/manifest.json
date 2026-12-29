@@ -1,0 +1,52 @@
+{
+  "audit_id": "NOMACRO-IMPLICIT-RIA12-DERIVATIVE-01",
+  "status": "COMPONENT_IMPLEMENTED_NOT_QUALIFIED",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "scope": "NoVapor NoHeat RIA12 liquid Jacobian; original K and all physical inputs unchanged",
+  "files": {
+    "MOD_RIA.f90": {
+      "ordered_literal_edits": [
+        {
+          "before": " END SUBROUTINE SingleKcomponents\n",
+          "after": " END SUBROUTINE SingleKcomponents\n\n! Derivative of the unchanged original SingleKcomponents liquid branches.\n! No vapor/temperature-dependent constitutive extension is selected here.\n FUNCTION RIA12LiquidDerivative(hIn) RESULT(dKdh)\n USE DoublePrec, ONLY: dp\n USE Numbers, ONLY: zero, one\n USE SHPvariables, ONLY: iLayer, mu, UHCChj, UHCCExpo, hdTarget, UHCCpars, HeatOn\n USE KVapor, ONLY: VaporCond\n IMPLICIT NONE\n REAL(dp), INTENT(IN) :: hIn\n REAL(dp) :: dKdh,h,k,alpha,n,gamma,tau,x,g,ag,f,dlogg,dlogk\n IF (VaporCond.OR.HeatOn) ERROR STOP 'RIA12 liquid Jacobian requires inactive VaporCond and HeatOn'\n dKdh=zero\n h=-ABS(hIn)\n ! Preserve the exact original branch order and strict/inclusive boundaries.\n IF (hIn>UHCCpars(iLayer,1)) RETURN\n IF (h < -ABS(hdTarget(iLayer))) RETURN\n IF (h >= -ABS(UHCCpars(iLayer,1))) RETURN\n CALL SingleKcomponents(hIn,zero,k)\n ! SingleKcomponents owns both original Kmin floors, including their equality.\n IF (k==zero) RETURN\n IF (h < -ABS(UHCChj(iLayer))) THEN\n   dKdh=k*mu/h\n ELSE\n   alpha=UHCCpars(iLayer,2)\n   n=UHCCpars(iLayer,3)\n   gamma=UHCCpars(iLayer,5)\n   tau=UHCCpars(iLayer,6)\n   x=ABS(alpha*h)**n\n   g=vGfactor(h,alpha,n)\n   dlogg=(one-n)*x/(h*(one+x))\n   dlogk=tau*dlogg\n   IF (gamma/=zero) THEN\n     ag=ABS(alpha*h)**UHCCExpo(iLayer)*g\n     f=one-ag\n     dlogk=dlogk-gamma*ag*(UHCCExpo(iLayer)/h+dlogg)/f\n   END IF\n   dKdh=k*dlogk\n END IF\n END FUNCTION RIA12LiquidDerivative\n\n"
+        }
+      ],
+      "variants": [
+        {
+          "ending": "CRLF",
+          "original_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+          "corrected_sha256": "c73a40e1aea3a834af5c2f92344a562d48e7fbe1fa5ab4bdfa9dd96c50f54e6f"
+        },
+        {
+          "ending": "LF",
+          "original_sha256": "454b3949827917ce0ca32ce044e6368faffbf6c4c14266f1f969c2e3b038a01a",
+          "corrected_sha256": "e9e83ae452afa6949f5c7b93cc3d02b58288dff495f9b94e05243d43bf04af7c"
+        }
+      ]
+    },
+    "MOD_MvG_functions.f90": {
+      "ordered_literal_edits": [
+        {
+          "before": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative\n",
+          "after": "   use MOD_RIA,      only: WCRIA, SingleKcomponents, RIAderivative, RIA12LiquidDerivative\n"
+        },
+        {
+          "before": "            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else  ! use default MvG",
+          "after": "            dhconduc = alfamg(node)*ksatfit(node)*dexp(alfamg(node)*head)\n\n         else if (imod == 12) then\n            iLayer = layer(node)\n            dhconduc = dble(RIA12LiquidDerivative(real(head,dp)))\n\n         else  ! use default MvG"
+        }
+      ],
+      "variants": [
+        {
+          "ending": "CRLF",
+          "original_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+          "corrected_sha256": "9abe9c164c1649310994eefc3e1a0277d77ffe7337a188aa71e8dca745a4a714"
+        },
+        {
+          "ending": "LF",
+          "original_sha256": "bdff5a553bd7587e10bdb7cb802d31ee0d4923649f8adae3583426940545ae6d",
+          "corrected_sha256": "59537c494563c6e2a7cb154db892048a43d5f0c1fdc834954fe0e1c610c1db2e"
+        }
+      ]
+    }
+  }
+}

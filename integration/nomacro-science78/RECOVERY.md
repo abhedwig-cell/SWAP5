@@ -1,0 +1,13 @@
+# Bounded actual frozen bare liquid evaporation admission
+
+Actual code PR2034 M=aee74d05a621bed247bbac449c876be89963c684, C=bd96d769aca309478a5e52e21f22bb3aaba1ccdc, genuine S=b65d24ee65010edfa7c4289970c446136ebf7873. All11 selected PR and4 selected canonical workflows succeeded. Standalone hard guard exited0 in tool chunk20d512 before a separate merge call. Genuine S retained at refs/heads/codex/nomacro-science78-genuine-s.
+
+CANONICAL_ADMISSION_RECEIPT.json and CI_CUSTODY.json bind actual source HTTP and code custody. FIRST_INPUT_GUARD_CUSTODY_V1.json, FIRST_NATIVE_SETUP_FAILURE_CUSTODY_V1.json, LOCAL_CUSTODY_V1.json and NATIVE_CUSTODY_V1.json give immutable data, hashes and recovery locators. All540 original nested native members and complete original packages were actually read back. Materialize whole package, decompress exact original member, check CRC/SHA; regeneration is not evidence replacement.
+
+Qualified: manufactured rigid unsaturated N2 frozen/mixed actual Reference outgoing liquid evaporation. Actual observed top face owns mass; no caller thermal mass duplication. Literal SG63 skin liquid-to-vapor conversion and atmosphere, PG62 soil liquid/ice/dry-gas latent and sensible stocks, fixed-origin local/global complete balances, declared contacts. Windows/Ubuntu O0/O2; actual own Newton/outer-heat/active-gas refusal, malformed rate/mass-owner rejection, full unchanged committed state, exact retry, stale/forged rejection and cold continuation. All96 selected native pairs exact. Prior production/default290/application/reference and closed owners literal.
+
+Original new78 O0 quietNaN comparison SIGFPE stays failure: only new78 finite-first guard repaired. Original four78 workflow wrong-ref setup jobs stay failure, no compile/model selected there. Original77 fixture/reader failures, original71 unresolved runtime failure and older censors/native differences preserve their roles. No original/default B1 heat defect or heat repair is claimed.
+
+Whole historical/whole energy/pond/sublimation/original ice-dependent thermal transport/general runtime/universal private rollback remain NOT_QUALIFIED. Short76 ice stays NOT_RESOLVED; retained76 empirical trend is not transferred to this evaporation model. Temporal refinement is next. Excluded tillage/bottom9 pair zero selections. Root task remains active after this batch.
+
+This four-file closure changes no source/science qualification and runs no closed owner at metadata actors. Automatic metadata jobs are NOT_SELECTED, pending ordinary cancellation is recorded as pending, never new PASS. Git materializations use registered compressed caches released after last use.

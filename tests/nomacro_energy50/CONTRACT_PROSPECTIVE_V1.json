@@ -1,0 +1,89 @@
+{
+  "schema": "SWAP5_ENERGY50_PROSPECTIVE_PERSISTENT_PHASE_WITH_NO_UNOWNED_LIQUID_EXPORT_V1",
+  "declared_before_new_component_or_model_execution": true,
+  "baseline_code_M": "18e367a91b15a3644353db797aabf73d49c8b701",
+  "prerequisite": "Finish genuine E49 canonical postimage and formal four-file metadata admission before changing the current source checkout.",
+  "scientific_gap": "E49 admits exactly one complete-drain phase interval. Persistent ice/liquid caloric stock over multiple original hydraulic intervals and cold restart is not covered.",
+  "original_snow_facts": {
+    "path": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\energy28-retained-provider-O0-v1\\recovered\\provider\\build\\swap-selected\\snow.f90",
+    "sha256": "02f36d30448b94dfdf386bc43424f1fe0feff9eafd24a768a8c702843a0bf9b2",
+    "selected_literal_rows": [
+      {
+        "line": 57,
+        "text": "           ssnow = snowinco"
+      },
+      {
+        "line": 67,
+        "text": "      subl = 0.0d0"
+      },
+      {
+        "line": 70,
+        "text": "           subl = peva"
+      },
+      {
+        "line": 80,
+        "text": "        ssnow = 0.0d0"
+      },
+      {
+        "line": 82,
+        "text": "        subl = 0.d0"
+      },
+      {
+        "line": 99,
+        "text": "        ssnow = ssnow + gsnow - subl - melt- slw"
+      },
+      {
+        "line": 102,
+        "text": "        slw = slw + snrai"
+      },
+      {
+        "line": 104,
+        "text": "        slw_max = 0.07d0 * (slw + ssnow)"
+      },
+      {
+        "line": 106,
+        "text": "        qlw = max(0.0d0,slw-slw_max)"
+      },
+      {
+        "line": 108,
+        "text": "        slw = slw - qlw"
+      },
+      {
+        "line": 110,
+        "text": "        ssnow = ssnow + slw"
+      }
+    ],
+    "conclusion": "Original SSNOW is total liquid-equivalent snow storage, SLW is contained liquid; original retained-liquid maximum is 0.07 of total. It does not supply a caloric ice inventory or measured snow heat capacity."
+  },
+  "planned_first_domain": "Separate no-liquid-export persistent explicit phase over warm soil. Positive final ice and independently available final temperature; every actual drain must be zero, actual top hydraulic transfer zero; no silent redirection or erased export. Subsequent internal partial drainage needs a separate coupled mass/heat contract.",
+  "physics_reuse": "Use unchanged E42 actual open phase/soil/atmosphere parents only in their documented positive-ice domain. Do not execute its closed source admission owner at a projected HEAD. Retain all original numeric and phase-parent identities.",
+  "storage": "One combined soil plus liquid/ice real128 energy/mass origin and true atmospheric, vapor, donor, bottom and distributed exterior prefixes over all accepted intervals. No per-step origin reset, residual source, caloric coefficient fit or unavailable temperature sentinel used as physical.",
+  "retention": "Use E33 retained-liquid-per-ice definition explicitly. Original 7 percent of total corresponds mathematically to 7/93 liquid per ice; any binary64 conversion is declared and measured. Never reinterpret the old Snow degree-day equations as the new caloric model.",
+  "fixed_limits": {
+    "cell_and_combined_origin_J_cm2": "1e-9",
+    "mass_kg_m2": "1e-12",
+    "phase_root_J_m2": "1e-10",
+    "independent_digits": 100
+  },
+  "required_before_promotion": [
+    "Prospective exact controlled cases, actual source/flags/compiler/module products and every caloric/soil parent independently reconstructed",
+    "Multiple accepted persistent-phase intervals with one origin, complete last-cache ownership and typed canonical cold words",
+    "Real physical refusal after accepted phase work, every accepted/pending/cache/public thermal word unchanged and direct valid retry without an owned restore",
+    "Actual original-water Snow SSNOW/SLW and integral SUBL*dt join; no invented zero or clipped actual PEVA demand",
+    "Four native contexts only once the affected integrated runtime boundary is ready, immutable evidence reuse elsewhere",
+    "Actual C/S/M source admission and exact canonical postimage before any admitted claim"
+  ],
+  "original_B1_defect_established": false,
+  "component_implemented": false,
+  "scientifically_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "baseline_formal_metadata_M": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "prerequisite_completed": true,
+  "original_E49_code_data": "640dea047e90723e306b4fa57e95d8483dd346f6",
+  "original_E49_metadata_data": "778bf3ebbb261b39f1627a7c438cb48a2c5ff510"
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "SWAP5_ENERGY49_ANCHORED_NEW_INTERNAL_RECEIVER_KERNEL_V1",
+  "original_source": "7bb388648b9f44b33da4c938d23cc712e7bf02b8",
+  "original_path": "src/process/mod_terminal_phase_surface48.f90",
+  "original_sha256": "c4b03828c1e56ed672d55e89db84dcf69e96347a138199069d0e82a2b72740b3",
+  "new_path": "src/process/mod_terminal_liquid_soil49.f90",
+  "new_sha256": "4fe692c8bceeba47df0cae47c094173b443cf4efac464c5a956869cdf7e8a4ae",
+  "namespace_changes": {
+    "mod_terminal_phase_surface48": {
+      "new": "mod_terminal_liquid_soil49",
+      "occurrences": 1
+    },
+    "terminal_phase_surface48_result_t": {
+      "new": "terminal_liquid_soil49_result_t",
+      "occurrences": 3
+    },
+    "phase_surface48_receiver_t": {
+      "new": "phase_liquid_soil49_receiver_t",
+      "occurrences": 2
+    },
+    "terminal_phase_surface48_observer_t": {
+      "new": "terminal_liquid_soil49_observer_t",
+      "occurrences": 3
+    },
+    "trial_terminal_phase_surface48": {
+      "new": "trial_terminal_liquid_soil49",
+      "occurrences": 2
+    },
+    "atmosphere_heat48": {
+      "new": "atmosphere_heat49",
+      "occurrences": 5
+    },
+    "valid_forcing48": {
+      "new": "valid_forcing49",
+      "occurrences": 2
+    },
+    "external_receiver_validated": {
+      "new": "internal_receiver_validated",
+      "occurrences": 2
+    },
+    "external_phase_energy_j_m2": {
+      "new": "phase_boundary_energy_j_m2",
+      "occurrences": 2
+    },
+    "external_soil_energy_j_m2": {
+      "new": "soil_boundary_energy_j_m2",
+      "occurrences": 2
+    },
+    "TPS48_ENERGY": {
+      "new": "TLS49_ENERGY",
+      "occurrences": 2
+    },
+    "TPS48_EXTERIOR_LIQUID": {
+      "new": "TLS49_SOIL_TOP_LIQUID",
+      "occurrences": 2
+    },
+    "TPS48_INPUT": {
+      "new": "TLS49_INPUT",
+      "occurrences": 2
+    },
+    "TPS48_NUMERIC": {
+      "new": "TLS49_NUMERIC",
+      "occurrences": 5
+    },
+    "TPS48_OK": {
+      "new": "TLS49_OK",
+      "occurrences": 10
+    },
+    "TPS48_PHASE": {
+      "new": "TLS49_PHASE",
+      "occurrences": 3
+    },
+    "TPS48_RANGE": {
+      "new": "TLS49_RANGE",
+      "occurrences": 3
+    },
+    "TPS48_RECEIVER": {
+      "new": "TLS49_RECEIVER",
+      "occurrences": 6
+    },
+    "TPS48_SOIL": {
+      "new": "TLS49_SOIL",
+      "occurrences": 2
+    },
+    "TPS48_WATER": {
+      "new": "TLS49_WATER",
+      "occurrences": 2
+    }
+  },
+  "status_literal_changes": {
+    "4801": 4901,
+    "4802": 4902,
+    "4803": 4903,
+    "4804": 4904,
+    "4805": 4905,
+    "4806": 4906,
+    "4807": 4907,
+    "4808": 4908
+  },
+  "anchored_changes": [
+    {
+      "old": "! New explicit exterior-drain interface; original E42/default remains literal.\n! Empty phase U=0 and unavailable bulk T; the heated drain/interface T is separate.\n! Explicit atmosphere boundary and two storage volumes. Original components remain literal.",
+      "new": "! New complete liquid-to-soil receiver; admitted E48 exterior/default stays literal.\n! Full predicted transfer is confirmed after the caloric root; donor T is actual heated liquid.\n! One combined soil-plus-phase exterior excludes this internal mass/heat transfer."
+    },
+    {
+      "old": " integer,parameter,public::TLS49_SOIL_TOP_LIQUID=1",
+      "new": " integer,parameter,public::TLS49_SOIL_TOP_LIQUID=1,TLS49_TRANSFER=4909"
+    },
+    {
+      "old": "  integer::kind=0\n end type",
+      "new": "  integer::kind=0\n  real(real64)::expected_export_kg_m2=0\n  character(128)::owner=''\n end type"
+    },
+    {
+      "old": "  real(real128)::water_residual_kg_m2=0,phase_source_closure_j_m2=0",
+      "new": "  real(real128)::water_residual_kg_m2=0,phase_source_closure_j_m2=0\n  real(real128)::internal_mass_residual_kg_m2=0,internal_enthalpy_residual_j_m2=0\n  real(real64)::soil_liquid_receive_energy_j_m2=0,combined_exterior_energy_j_m2=0"
+    },
+    {
+      "old": "  real(real128)::water_residual,heat_span,temperature_span,mass_span",
+      "new": "  real(real128)::water_residual,heat_span,temperature_span,mass_span\n  real(real128)::predicted_export,transfer_mass,receive,transfer_heat,combined_exterior"
+    },
+    {
+      "old": "  if(.not.receiver%available.or.receiver%kind/=TLS49_SOIL_TOP_LIQUID)then",
+      "new": "  if(.not.receiver%available.or.receiver%kind/=TLS49_SOIL_TOP_LIQUID.or.len_trim(receiver%owner)==0)then"
+    },
+    {
+      "old": "  if(r%water_face(1)/=0d0)return ! Drain is exterior, never silently a soil donor.",
+      "new": "  if(.not.ieee_is_finite(receiver%expected_export_kg_m2).or.receiver%expected_export_kg_m2<=0d0)return\n  if(.not.ieee_is_finite(r%water_face(1)).or.r%water_face(1)<=0d0)return\n  if(r%water_boundary_available(1))return ! Donor T is owned here, not by an independent receiver.\n  if(.not.allocated(r%gas_face))return\n  if(size(r%gas_face)/=size(r%water_face))return\n  if(r%gas_face(1)/=0d0.or.r%heat_into(1)/=0d0)return\n  if(any(.not.ieee_is_finite([prior%water%liquid,prior%water%ice,open_forcing%snow, &\n   open_forcing%rain,open_forcing%sublimation])).or.open_forcing%retention/=0d0)return\n  predicted_export=real(prior%water%liquid,real128)+real(prior%water%ice,real128) &\n   +real(open_forcing%snow,real128)+real(open_forcing%rain,real128)-real(open_forcing%sublimation,real128)\n  if(predicted_export<=0.or.abs(predicted_export-real(receiver%expected_export_kg_m2,real128))>1.e-12_real128.or. &\n   abs(10*real(r%water_face(1),real128)-predicted_export)>1.e-12_real128)then\n   out%status=TLS49_TRANSFER;return\n  endif"
+    },
+    {
+      "old": "  ! Fresh full inventories and real exterior amounts, not parent residual sums.",
+      "new": "  if(best_phase%candidate%temperature_available.or.best_phase%candidate%water%liquid/=0d0.or. &\n   best_phase%candidate%water%ice/=0d0.or.best_phase%candidate%water%temperature/=0d0)then\n   out%status=TLS49_TRANSFER;return\n  endif\n  transfer_mass=10*real(r%water_face(1),real128)-real(best_phase%liquid_export,real128)\n  if(.not.ieee_is_finite(transfer_mass).or.abs(transfer_mass)>1.e-12_real128)then\n   out%status=TLS49_TRANSFER;return\n  endif\n  ! Fresh full inventories and actual exterior amounts, not parent residual sums."
+    },
+    {
+      "old": "boundary(r%water_face,cw,r%water_boundary_t)+boundary(r%gas_face,cg,r%gas_boundary_t)",
+      "new": "bottom_water49()+boundary(r%gas_face,cg,r%gas_boundary_t)"
+    },
+    {
+      "old": "  exterior=SCALE*exterior;whole=soil_change+phase_change-exterior-phase_exterior",
+      "new": "  exterior=SCALE*exterior\n  receive=SCALE*cw*real(r%water_face(1),real128)*(real(best_phase%liquid_export_t,real128)-ref)\n  transfer_heat=receive-drain\n  out%status=TLS49_TRANSFER\n  if(.not.ieee_is_finite(transfer_heat).or.abs(transfer_heat)>LIMIT)return\n  combined_exterior=exterior+atmos_actual+incoming-vapor\n  whole=soil_change+phase_change-combined_exterior"
+    },
+    {
+      "old": "   -10*(real(r%water_face(1),real128)-real(r%water_face(n+1),real128) &",
+      "new": "   -10*(-real(r%water_face(n+1),real128) &"
+    },
+    {
+      "old": "   +real(best_phase%vapor_export,real128)+real(best_phase%liquid_export,real128)",
+      "new": "   +real(best_phase%vapor_export,real128)"
+    },
+    {
+      "old": "soil_change,phase_change,exterior,whole,best_contact,best_law,best_rounding,atmos_actual,atmos_terms,incoming,vapor,drain,phase_exterior",
+      "new": "soil_change,phase_change,exterior,whole,best_contact,best_law,best_rounding,atmos_actual,atmos_terms,incoming,vapor,drain,phase_exterior,receive,exterior+receive,combined_exterior"
+    },
+    {
+      "old": "  out%soil_boundary_energy_j_m2=real(exterior,real64);out%external_phase_heat_j_m2=real(atmos_actual,real64)",
+      "new": "  out%soil_boundary_energy_j_m2=real(exterior+receive,real64);out%external_phase_heat_j_m2=real(atmos_actual,real64)"
+    },
+    {
+      "old": "  out%water_residual_kg_m2=water_residual",
+      "new": "  out%water_residual_kg_m2=water_residual\n  out%internal_mass_residual_kg_m2=transfer_mass;out%internal_enthalpy_residual_j_m2=transfer_heat\n  out%soil_liquid_receive_energy_j_m2=real(receive,real64)\n  out%combined_exterior_energy_j_m2=real(combined_exterior,real64)"
+    },
+    {
+      "old": "   work%contact_t(1)=phase%heated%temperature;out%soil_calls=out%soil_calls+1",
+      "new": "   if(phase%candidate%water%liquid/=0d0.or.phase%candidate%water%ice/=0d0)then\n    ! Stage4 is an actual available phase parent outside the complete-drain\n    ! receiver branch. No soil call or fictional liquid donor is made.\n    if(present(observer))call observer(4,work,soil,properties,prior,active_forcing,initial,phase)\n    direction=-1;status=TLS49_OK;return\n   endif\n   if(phase%liquid_export<=0d0.or..not.phase%export_available)then\n    status=TLS49_TRANSFER;return\n   endif\n   work%water_boundary_t(1)=phase%liquid_export_t;work%water_boundary_available(1)=.true.\n   work%contact_t(1)=phase%heated%temperature;out%soil_calls=out%soil_calls+1"
+    },
+    {
+      "old": "  function boundary(volume,cp,donor)result(value)",
+      "new": "  function bottom_water49()result(value)\n   real(real128)::value,bottom\n   bottom=real(best_soil%temperature(n),real128)\n   if(r%water_face(n+1)<0d0)bottom=real(r%water_boundary_t(2),real128)\n   value=-cw*real(r%water_face(n+1),real128)*(bottom-ref)\n  end function\n  function boundary(volume,cp,donor)result(value)"
+    }
+  ],
+  "old_source_unchanged": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0
+}

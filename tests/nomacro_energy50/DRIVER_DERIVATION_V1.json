@@ -1,0 +1,94 @@
+{
+  "actual_accepted_baseline": "87ae2ecb690497088b19fc9ff2b67ad4a9599ed4",
+  "original_path": "tests/nomacro_energy49/driver.f90",
+  "original_sha256": "8516e19f0ab28fa6712c85941666ed6a1405650de38bba1f9ecb13d5d0fec9b7",
+  "transformations": [
+    {
+      "old": "terminal_liquid49_driver",
+      "new": "persistent_phase50_driver",
+      "count": 1
+    },
+    {
+      "old": "mod_terminal_liquid_soil49",
+      "new": "mod_persistent_phase_soil50",
+      "count": 1
+    },
+    {
+      "old": "terminal_liquid_soil49",
+      "new": "persistent_phase_soil50",
+      "count": 7
+    },
+    {
+      "old": "phase_liquid_soil49_receiver_t",
+      "new": "phase_storage50_boundary_t",
+      "count": 2
+    },
+    {
+      "old": "TLS49_SOIL_TOP_LIQUID",
+      "new": "PS50_NO_LIQUID_EXPORT",
+      "count": 1
+    },
+    {
+      "old": "internal_receiver_validated",
+      "new": "no_liquid_export_validated",
+      "count": 2
+    },
+    {
+      "old": "CASE49",
+      "new": "CASE50",
+      "count": 1
+    },
+    {
+      "old": "INTERFACE49",
+      "new": "INTERFACE50",
+      "count": 1
+    },
+    {
+      "old": "TRANSFER49",
+      "new": "TRANSFER50",
+      "count": 1
+    },
+    {
+      "old": "REFUSAL49",
+      "new": "REFUSAL50",
+      "count": 1
+    },
+    {
+      "old": "INTERNAL_SOIL49",
+      "new": "PERSISTENT_PHASE50",
+      "count": 2
+    },
+    {
+      "old": "pure_water31_state_t(0d0,.001d0,-5d0)",
+      "new": "pure_water31_state_t(0d0,10d0,-5d0)",
+      "count": 1
+    },
+    {
+      "old": "PS50_NO_LIQUID_EXPORT,.001d0",
+      "new": "PS50_NO_LIQUID_EXPORT,0d0",
+      "count": 1
+    },
+    {
+      "old": "0d0,0d0,-5d0,15d0,0d0,0d0,0d0,.true.",
+      "new": "0d0,0d0,-5d0,15d0,0d0,0d0,7d0/93d0,.true.",
+      "count": 1
+    },
+    {
+      "old": "  q%water_face(1)=.0001d0;q%water1(1)=q%water0(1)+q%water_face(1)/q%dz(1)\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "  if(which==7)then\n",
+      "new": "  if(which==8)q%temperature0(1)=-1d0\n  if(which==7)then\n",
+      "count": 1
+    },
+    {
+      "old": "   final_request=r;final_request%water_boundary_t(1)=result%phase%liquid_export_t;final_request%water_boundary_available(1)=.true.",
+      "new": "   final_request=r",
+      "count": 1
+    }
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0
+}

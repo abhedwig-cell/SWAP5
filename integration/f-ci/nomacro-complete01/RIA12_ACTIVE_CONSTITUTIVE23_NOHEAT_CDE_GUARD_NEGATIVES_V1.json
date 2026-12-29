@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_TYPED_CDE_HEADCALC_ORIGINAL_POSITIVE_AND_SIX_WHOLE_SOURCE_MUTANTS_REFUSED",
+  "actual_observer": "a76cecd79ccd5a65fbfb09944a9d3b787ec541db",
+  "actual_original_provider_producer": "68df0a70dbea17b600da88d753da861e28b8f7d0",
+  "records": [
+    {
+      "case": "original",
+      "sha256": "69379f0fcf3fd4e8a2165d8f0406e0b47929ba37400375e7c674e6a3edac503a",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "case": "append-comment",
+      "sha256": "d93241f1826d07673a4266ee8c3431d0fb6ca852b4b1ec4d635a036b1fc66d84",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    },
+    {
+      "case": "append-space",
+      "sha256": "e69fb16c180ec60ef829314fd9c66ba8ccd661abddd38a5ddb4cbb4154903e42",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    },
+    {
+      "case": "truncate",
+      "sha256": "5657603551932f71a7fb1cf13c947d7282f28e2e16df34a8172849ddcbc65d8c",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    },
+    {
+      "case": "prepend-comment",
+      "sha256": "79821a073b1463d63fffa7a756aa9e9b2a22868913c49fe3454d541ddeda5698",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    },
+    {
+      "case": "first-character",
+      "sha256": "de4e2d2cf10eb2822a788508ea68581d52e699990ae580afdb3f840fdc9ac423",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    },
+    {
+      "case": "append-statement",
+      "sha256": "4bb03fc1911909d226764ace57279c4a4d2bcc33565cc12d2c59890167af6313",
+      "accepted": false,
+      "error": "ValueError('Foreign actual ordinary implicit coupled HeadCalc provider')"
+    }
+  ],
+  "HEADS_authority_table_changed": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

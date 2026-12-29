@@ -1,0 +1,10 @@
+{
+  "status": "ACTUAL_COMPILED_AGE_GW_PROVIDER_VALIDATION_INTERFACE_REFUSAL_BEFORE_ANY_PRIMARY_MODEL_DAY",
+  "actual_source": "0534dcdf11",
+  "profile": "mean64-gwage-O0-prototype-v1",
+  "original_failure": "Foreign actual original AGE groundwater state provider",
+  "cause": "State generator and metadata correctly received the real project, but the final bundle validator still called state_source() without it and compared against the old default heated domain.",
+  "correction": "Pass the actual project into the existing exact whole-source provider comparison. No source comparison, native guard, state field, equation or criterion removed.",
+  "SWAP_primary_days_executed": 0,
+  "next": "Fresh correctly identified build for AGE GW; no primary replay. Preserve first compiled build/source/refusal. Reuse completed original groundwater CDE primary/cold, whose production provider is unaffected."
+}

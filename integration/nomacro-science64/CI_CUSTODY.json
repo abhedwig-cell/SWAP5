@@ -1,0 +1,112 @@
+{
+  "actual_code_PR": 2009,
+  "actual_C": "70b343635aa74af8e768162da32197002822620b",
+  "actual_genuine_S": "e827bfe095af5a23f153b8b7cfe357b9d84c063f",
+  "actual_M": "94e1461c26f1b582261bc5c1f991c4ab5ef3c8a3",
+  "actual_tree": "da6f4b2ccb5e2cb364278803602de5693dcdf198",
+  "PR_selected_source_gates_terminal_success": 11,
+  "canonical_selected_source_gates_terminal_success": 5,
+  "original_PR_HTTP": {
+    "data": "f8c09a496d71565dfa80491c841d3bf4a5fbccae",
+    "ref": "refs/heads/codex/nomacro-science64-pr-source-http-data",
+    "path": "integration/nomacro-science64/AUDIT/PR_SOURCE_ORIGINAL_HTTP_V1.zip",
+    "bytes": 16996,
+    "sha256": "90fa847e95356503a8d53ba85cced6205477f6f5edccc7b9558d0157cd7c5400",
+    "actual_source": "e827bfe095af5a23f153b8b7cfe357b9d84c063f",
+    "phase": "PR",
+    "original_source_reports_exact": true,
+    "all_actual_Git_and_original_HTTP_bytes_read_back": true
+  },
+  "original_canonical_HTTP": {
+    "data": "1691ae64ad675cd95928973f44a24433b25e5fa9",
+    "ref": "refs/heads/codex/nomacro-science64-canonical-source-http-data",
+    "path": "integration/nomacro-science64/AUDIT/M_SOURCE_ORIGINAL_HTTP_V1.zip",
+    "bytes": 17206,
+    "sha256": "21aad526ea01d4fc9bebd5d2740e92ce81d4f175634dda906acbd8f230443299",
+    "actual_source": "94e1461c26f1b582261bc5c1f991c4ab5ef3c8a3",
+    "phase": "M",
+    "original_source_reports_exact": true,
+    "all_actual_Git_and_original_HTTP_bytes_read_back": true
+  },
+  "native_independent_custody": {
+    "data": "8c42637fff5c37a87621e142dc351fbb6b7e2acd",
+    "ref": "refs/heads/codex/nomacro-science64-native-input-read-data",
+    "path": "integration/nomacro-science64/RAW/SCIENCE64_NATIVE_INPUT_INDEPENDENT_READ_V1.zip",
+    "bytes": 71887,
+    "sha256": "9637c64d208e256e2d71befd230646cdfc53ab69df013037cdd5c8aaa91c3703",
+    "logical_files": 32,
+    "unique_bodies": 32,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "actual_fresh_reader": "19cfe84e996c79703818a9b5390a1d33a5c89aa5",
+    "original_input_actor": "f3bdda1c922ce5c197bb7526b081f128a6e620cd",
+    "native_two_current_host_input_qualified": true,
+    "new_native_four_physical_qualification": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "original_input_actor": "f3bdda1c922ce5c197bb7526b081f128a6e620cd",
+  "original_input_run": 48697020982,
+  "original_two_host_job_conclusions": "success",
+  "actual_native_input_receipts": 24,
+  "actual_intended_input_refusals": 240,
+  "actual_current_input_hosts": [
+    "Windows",
+    "Linux"
+  ],
+  "original_native_input_contexts": 4,
+  "new_native_four_physical_qualification": false,
+  "active_freezing_qualified": false,
+  "missing_original_HTTP_workflow_members_not_invented": true,
+  "retained_original_workflow_source_locations": [
+    {
+      "artifact_id": 16478852912,
+      "path": ".github/workflows/nomacro-science64.yml",
+      "original_source": "f3bdda1c922ce5c197bb7526b081f128a6e620cd",
+      "actual_storage": "ORIGINAL_GIT_BLOB_AT_ACTUAL_SOURCE_NOT_AN_HTTP_MEMBER",
+      "original_HTTP_member_present": false,
+      "observed_manifest_profile": "CRLF",
+      "actual_Git_blob_sha256": "b6e47c588cf12d8b1a3fbc5a660cd61eba0b7cb1c79bb8738c08575e3bb756b1",
+      "original_snapshot_manifest_sha256": "4e5e37ee0a62eff74f323064d0a7e27e53172f7d56ee3c4c09fb950b773a437f"
+    },
+    {
+      "artifact_id": 16478623264,
+      "path": ".github/workflows/nomacro-science64.yml",
+      "original_source": "f3bdda1c922ce5c197bb7526b081f128a6e620cd",
+      "actual_storage": "ORIGINAL_GIT_BLOB_AT_ACTUAL_SOURCE_NOT_AN_HTTP_MEMBER",
+      "original_HTTP_member_present": false,
+      "observed_manifest_profile": "LF",
+      "actual_Git_blob_sha256": "b6e47c588cf12d8b1a3fbc5a660cd61eba0b7cb1c79bb8738c08575e3bb756b1",
+      "original_snapshot_manifest_sha256": "b6e47c588cf12d8b1a3fbc5a660cd61eba0b7cb1c79bb8738c08575e3bb756b1"
+    }
+  ],
+  "current_FCI96_source_only_provenance": {
+    "PR": {
+      "role": "Actual current source-only F-CI96 result extracted from original connector-decoded log; not a new physical numerical PASS or raw HTTP ZIP byte claim",
+      "phase": "PR",
+      "actual_actor": "e827bfe095af5a23f153b8b7cfe357b9d84c063f",
+      "run_id": 48699554618,
+      "job_id": 149695394998,
+      "source_log_json_sha256": "9d0cfd90127f9ae6c067d294b1e7ec4fc829e447530796092758c287e6d9cbc0",
+      "source_report_equals_actual_C_after_only_real_head_fields": true,
+      "current_FROSS_numerics": "NOT_SELECTED_IMPACT",
+      "new_FROSS_physical_PASS": false
+    },
+    "M": {
+      "role": "Actual current source-only F-CI96 result extracted from original connector-decoded log; not a new physical numerical PASS or raw HTTP ZIP byte claim",
+      "phase": "M",
+      "actual_actor": "94e1461c26f1b582261bc5c1f991c4ab5ef3c8a3",
+      "run_id": 48700471591,
+      "job_id": 149698482816,
+      "source_log_json_sha256": "efab3701014b2a78d7de0a2573c258e41cc3f63fe7d6245a4b0cb0ef124f5524",
+      "source_report_equals_actual_C_after_only_real_head_fields": true,
+      "current_FROSS_numerics": "NOT_SELECTED_IMPACT",
+      "new_FROSS_physical_PASS": false
+    }
+  },
+  "current_FROSS_numerics": "NOT_SELECTED_IMPACT",
+  "new_FROSS_physical_PASS": false,
+  "unselected_automatic_jobs": "NOT_SELECTED_IMPACT_OR_CONTEXT; terminal cancellation/skip is not physical PASS",
+  "metadata_role": "Four own metadata records only. Original source/input gates belong to admitted code M; pure metadata checks do not rerun or relabel the closed owner.",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

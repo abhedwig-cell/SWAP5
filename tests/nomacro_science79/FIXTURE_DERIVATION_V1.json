@@ -1,0 +1,83 @@
+{
+  "baseline": "50c2693711e14488205f88f93e28627817008147",
+  "original_path": "tests/nomacro_science78/evaporation_driver78.f90",
+  "new_path": "tests/nomacro_science79/temporal_driver79.f90",
+  "original_sha256": "ae532f9e2bf01dc09d352d568c01653cd97c1a9b59fff4e4ed9c64f1b65186b4",
+  "new_sha256": "398af04b4f0324c9bbab01cb574ca394c1aa328e5baedb6ce5315eef5d11bf27",
+  "replacements": [
+    {
+      "old": "program evaporation_driver78",
+      "new": "program temporal_driver79",
+      "count": 1
+    },
+    {
+      "old": "real(real64),parameter::dt=1e-3_real64,heats(3)=",
+      "new": "real(real64),parameter::heats(3)=",
+      "count": 1
+    },
+    {
+      "old": " real(real64)::time\n",
+      "new": " real(real64)::time,dt,macro_dt,target_time,exposure_factor\n",
+      "count": 1
+    },
+    {
+      "old": " integer::j,step,first,last,status,u,code,at",
+      "new": " integer::j,step,first,last,status,u,code,at,refinement,macro,substep",
+      "count": 1
+    },
+    {
+      "old": "character(16)::mode,arg,stem,scenario",
+      "new": "character(16)::mode,arg,stem,scenario,exposure",
+      "count": 1
+    },
+    {
+      "old": "call get_command_argument(1,scenario);call get_command_argument(2,mode);call get_command_argument(3,checkpoint)",
+      "new": "call get_command_argument(1,scenario);call get_command_argument(2,exposure)\n call get_command_argument(3,arg);read(arg,*)refinement\n call get_command_argument(4,mode);call get_command_argument(5,checkpoint)\n if(.not.any(refinement==[1,2,4]))error stop 'unselected refinement'\n if(trim(exposure)=='short')then\n  if(refinement==1)error stop 'original78 short coarse is data only'\n  macro_dt=.001d0;exposure_factor=1\n elseif(trim(exposure)=='long')then\n  macro_dt=.01d0;exposure_factor=10\n else\n  error stop 'unselected exposure'\n endif\n dt=macro_dt/refinement",
+      "count": 1
+    },
+    {
+      "old": "first=1;last=3",
+      "new": "first=1;last=3*refinement",
+      "count": 1
+    },
+    {
+      "old": "call get_command_argument(4,arg);read(arg,*)first;last=first",
+      "new": "first=refinement+1;last=2*refinement",
+      "count": 1
+    },
+    {
+      "old": "  call bits('EVAPORATION_RATE_CM_DAY',[evap(step)]);call bits('DT',[dt]);",
+      "new": "  macro=(step-1)/refinement+1;substep=mod(step-1,refinement)+1\n  target_time=.125d0+(real(macro-1,real64)+real(substep,real64)/refinement)*macro_dt\n  if(substep==refinement)target_time=.125d0+real(macro,real64)*macro_dt\n  dt=target_time-time\n  if(dt<=0)error stop 'nonpositive physical subinterval'\n  write(*,*)'EXPOSURE_MODE',trim(exposure)\n  write(*,*)'MACRO_GRID',macro,substep,refinement\n  call bits('MACRO_DT',[macro_dt]);call bits('TIME0',[time]);call bits('TARGET_TIME',[target_time])\n  call bits('EVAPORATION_RATE_CM_DAY',[evap(macro)]);call bits('DT',[dt]);",
+      "count": 1
+    },
+    {
+      "old": "f%soil_heat=heats(step);f%shortwave=real(real(sw(step),real128)*actual_seconds,real64)",
+      "new": "f%soil_heat=heats(macro)*exposure_factor/refinement;f%shortwave=real(real(sw(macro),real128)*actual_seconds,real64)",
+      "count": 1
+    },
+    {
+      "old": "call bits('ATMOSPHERE_RATES_W_M2',[sw(step),310d0])",
+      "new": "call bits('ATMOSPHERE_RATES_W_M2',[sw(macro),310d0])",
+      "count": 1
+    },
+    {
+      "old": "  if(trim(mode)=='hot'.and.step==2)then\n   ! Independent malformed mass-owner/rate probes never enter a physical solve.\n   badf=f;badf%evaporation=.001d0\n   call trial_frozen_evap78(c,s,dt,evap(step),badf,wp,hp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FE78_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'duplicate evaporation owner accepted'\n   call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'duplicate owner committed'\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'duplicate owner mutated state'\n   call trial_frozen_evap78(c,s,dt,-evap(step),f,wp,hp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FE78_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'negative evaporation accepted'\n   call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'negative rate committed'\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'negative rate mutated state'\n   call trial_frozen_evap78(c,s,dt,ieee_value(dt,ieee_quiet_nan),f,wp,hp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FE78_INPUT.or.bado%water_status/=SW_SOLVE_NOT_RUN)error stop 'nonfinite evaporation accepted'\n   call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'nonfinite rate committed'\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'nonfinite rate mutated state'\n   write(*,*)'DUPLICATE_OWNER_NEGATIVE_NONFINITE_RATE_REFUSALS',3\n   badwp=wp;badwp%max_iterations=1\n   call trial_frozen_evap78(c,s,dt,evap(step),f,badwp,hp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   write(*,*)'ACTUAL_ONE_NEWTON_OUTCOME',bado%status,bado%water_status,merge(1,0,bado%available)\n   if(.not.bado%available)then\n    if(bado%status/=FE78_WATER.or.bado%water_status==SW_SOLVE_CONVERGED)error stop 'unexpected single Newton outcome'\n    call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'water refusal committed'\n   endif\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'single Newton probe mutated state'\n   badhp=hp;badhp%max_iterations=1\n   call trial_frozen_evap78(c,s,dt,evap(step),f,wp,badhp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   if(bado%available.or.bado%status/=FE78_HEAT.or.bado%water_status/=SW_SOLVE_CONVERGED)error stop 'outer heat refusal absent'\n   call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'heat refusal committed'\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'heat refusal mutated state'\n   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL',bado%status,bado%heat_status,bado%surface%iterations\n   if(maxval(o%surface%active_soil%source_in(2,:))<=0)error stop 'no active incoming gas selected'\n   badf=f;badf%gas_source_known=.false.\n   call trial_frozen_evap78(c,s,dt,evap(step),badf,wp,hp,badtrial)\n   call inspect_trial_frozen_evap78(badtrial,bado,refused)\n   if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=FE78_HEAT.or. &\n    bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n   call commit_frozen_evap78(c,s,badtrial,status);if(status==FE78_OK)error stop 'gas refusal committed'\n   call export_frozen_evap78(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n   call trial_frozen_evap78(c,s,dt,evap(step),f,wp,hp,retry)\n   call inspect_trial_frozen_evap78(retry,ro,pristine);if(.not.ro%available)error stop 'direct retry refused'\n   call export_frozen_evap78(c,pristine,direct,status)\n   call export_frozen_evap78(c,candidate,accepted,status);if(any(direct/=accepted))error stop 'retry differs'\n   write(*,*)'ACTIVE_GAS_DONOR_REFUSAL_AND_DIRECT_RETRY',bado%status,bado%heat_status,bado%surface%soil_status\n  endif\n",
+      "new": "  ! Unchanged78 inner refusal proof is reused as immutable data; new grids test their own cold continuation.\n",
+      "count": 1
+    },
+    {
+      "old": "evap(step)",
+      "new": "evap(macro)",
+      "count": 1
+    },
+    {
+      "old": "  call bits('HEAD1',heads);call bits('REFERENCE1',refs);call bits('ICE1',ice);call bits('T1',t);call bits('THETA1',theta)",
+      "new": "  call bits('HEAD1',heads);call bits('REFERENCE1',refs);call bits('ICE1',ice);call bits('T1',t);call bits('THETA1',theta)\n  call warm%evaluate(heads,v,k,cap,dk);call bits('LIQUID_CAPACITY_END',cap)\n  call warm%evaluate(refs,v,k,cap,dk);call bits('REFERENCE_CAPACITY_END',cap)",
+      "count": 1
+    }
+  ],
+  "literal_material_geometry_initial_factory_sha256": "10fd69d77153ba2d264663cec34b34d105537d7d07833569eadfad8345f66196",
+  "same78_context_material_and_native_identities": true,
+  "no_SRC_change": true,
+  "no_original_short_coarse_rerun": true
+}

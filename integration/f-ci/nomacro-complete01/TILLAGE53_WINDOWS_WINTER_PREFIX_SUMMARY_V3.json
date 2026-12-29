@@ -1,0 +1,37 @@
+{
+  "status": "TWO_CONSTANT_HOURLY_WINTER35DAY_CONTEXTS_EXACT_COLD_PASS_WITH_ZERO_ROOT_CARRY_COVERAGE_LIMIT",
+  "contexts": [
+    {
+      "profile": "t53c0f1",
+      "optimization": "O0",
+      "actual_binary_producer": "92538df9bb0cf663b4233ccafdb2f65bc0ba574d",
+      "actual_BUILD_sha256": "f9d4a4ab34fc77c82be948fb6371ec3ab583d313375fbcb22d500b909cad01c3",
+      "primary_days": 35,
+      "exact_own_cold_windows": 9,
+      "nonzero_original_rain_days": 20,
+      "nonzero_root_carry_days": 0
+    },
+    {
+      "profile": "t53c2f1",
+      "optimization": "O2",
+      "actual_binary_producer": "92538df9bb0cf663b4233ccafdb2f65bc0ba574d",
+      "actual_BUILD_sha256": "372c9a74928d4f72bfd7c8fe565fcfaba91f2461790349c74cf32b5f012b4c99",
+      "primary_days": 35,
+      "exact_own_cold_windows": 9,
+      "nonzero_original_rain_days": 20,
+      "nonzero_root_carry_days": 0
+    }
+  ],
+  "primary_days": 70,
+  "exact_own_cold_windows": 18,
+  "additional_preliminary_three_day_contexts": 2,
+  "additional_preliminary_primary_days": 6,
+  "nonzero_root_memory_exercised": false,
+  "failed_interception_input_preserved": true,
+  "failed_link_build_preserved": true,
+  "original_BUILD_SOURCE_or_native_identities_rewritten": false,
+  "original_failure_roles_reclassified": false,
+  "canonical_admission": false,
+  "scientific_qualification": false,
+  "next_changed_composition": "May calendar to exercise active nonzero original root carry; retain all winter and failure roles."
+}

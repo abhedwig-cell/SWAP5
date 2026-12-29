@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "One explicitly projected original Andelst water/calendar mapping only",
+  "source_commit": "1eea023439958f565400395c7822d38f7d01eb3b",
+  "source_directory": "reference/swap-4.3.1/projects/3.macroporeflow/",
+  "source_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_inputs": {
+    "andelst_meteo.998": "4a78610169f6356ee739ecb939c4e6befb564a2898ea007f6d7421280c01b7d9",
+    "andelst_meteo.999": "ba5c1f880f6166842ed292c18fd12a142cfda4158002f9487fd1420e734e7b72",
+    "andelst_rain.998": "a65461b5291bb146033302cc86a13713885585c1a262ed1a4bcb3eab165b7f62",
+    "andelst_rain.999": "3cc22751f89d46eef91c82607fdba432a2cd32505a9651dc58727ea2f8fd7060",
+    "control_plot.inp": "d85c898b8b6bd6b5fe5f6dd34e582b3da2c574610eb22f9c5e1f824d2c467bdc",
+    "observed/DRN.csv": "9addc10fba3fd5c1f4ce5dc3a2080f6ffe3c5d1c1619844b7e4720a565664ad2",
+    "observed/GWL.csv": "05d53759c2f00877dd93b773cce91c96dad235bbc2c2e3a067eefb7ea02b3505",
+    "plot_swap.cmd": "2a01535cd1cd3249d39f7f52c36adc1490524e4e1900bb4f8dcf214b7b9ce357",
+    "run_swap.cmd": "0c2afb35af45ee22e5b49ba9c4a7330589dcb874164399532f6ae8b52365fcb9",
+    "swap.bbc": "ed83fe31870676cef7a57a27ce2372abc53cc0755b0f4ea6b0b6248e152480ff",
+    "swap.dra": "4c23dec437ee72338db01b04d82829d57b2cf994f9395bba1691aebaa32cface",
+    "swap.swp": "c87ef0f8561f90277a2ae22f74fd12e050e4cafb26cb3b475768a737c76c059b",
+    "wintcer1.crp": "214a3c59a1ec83e2be9bb3889a18ce773cc7730dbd8b23558d0520a764e3fcd7",
+    "wintcer2.crp": "5818576bb56ff54404af66b9235a83629d7e9480df76bb603d3b2b71a532debe"
+  },
+  "projected_swp_sha256": "9144676d90104e6508d8b47fc678a58e034a026ea6d525bfe0452c1c0fbf9b3f",
+  "projection": {
+    "field": "SWHEA",
+    "original": 1,
+    "projected": 0,
+    "other_byte_changes": 0
+  },
+  "physical_operator": "hydraulic-potential-wall-v5",
+  "active_v5_sorptivity": {
+    "meaning": "Explicit v5 seed and parallel coefficients. Values are the source-initialized SWSORP1 Parlange fit already used by the admitted typed fixture; raw SWP SorpMax/Alfa dummies are not coefficient authority. This mapping transfers a declared material and does not reimplement or generically qualify Parlange fitting.",
+    "maximum_cm_per_sqrt_day": [
+      2.129973435840454,
+      3.7380882091182452,
+      1.7803260787646729,
+      3.612117626291869,
+      4.547230977200203,
+      4.492668254462822,
+      5.702713831392845,
+      15.407113970372682
+    ],
+    "alpha": [
+      0.7873493975544719,
+      0.7873493975544719,
+      0.992212225651055,
+      0.6551686551299005,
+      0.5926564965661602,
+      0.6673554033932819,
+      0.6528880385316372,
+      0.6528880385316372
+    ],
+    "parallel": [
+      0.33000000000000007,
+      0.33000000000000007,
+      0.33000000000000007,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "source_of_values": {
+      "commit": "4358898220ef6753088e1e295bb422d5df518844",
+      "archive": "integration/macro-complete01/PRIORITY04_HYDRAULIC_WALL_ORIGINAL_O0_EVIDENCE.zip",
+      "archive_sha256": "6e04b189753e8873d3965ab5ea4ccf776ec540945a874e7600f45adbc5cc8735",
+      "original_path": "raw/original-initialization-003/initial-context.bin",
+      "payload_sha256": "01e1e9506eae590931107e8036f646cadf7ef316764708ff3f8b859cf71f4ef1",
+      "fields": [
+        "sorption_max",
+        "sorption_alpha",
+        "sorption_parallel"
+      ],
+      "original_normalization": "SWAP.ZIP/SWAP/macropore.f90:914-1000 PARLANGE, called before Task1 export; explicit values are fixed material inputs, not an independently recomputed fit"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "SCIENCE87_ORIGINAL_SOIL_HEAT_UNIT_LABEL_ERROR_V1",
+  "original_contract": "integration/nomacro-science87/ROOT_POINT_ENERGY_CONTRACT_V1.md",
+  "original_contract_first_commit": "ab2ea230d1a4c7f00f90d6819bb3d592460fa7a6",
+  "incorrect_original_label": "original81 heat500W/m2",
+  "actual_source_soil_heat_values": [500, -200, 300],
+  "actual_source_soil_heat_unit": "J/m2 per soil cell, integrated over each interval",
+  "actual_source_assignment": "f%soil_heat=heats(step)",
+  "original_caloric_contract": "All amounts are step-integrated SI quantities per m2.",
+  "all_original_independent_readers_used_integrated_J_per_m2": true,
+  "incorrectly_labelled_500W_per_m2_soil_power_condition": "NOT_SELECTED_NOT_QUALIFIED",
+  "source_model_inputs_changed": false,
+  "physical_equations_changed": false,
+  "mass_or_energy_limits_changed": false,
+  "numerical_results_changed": false,
+  "additional_compiler_executions": 0,
+  "additional_model_executions": 0,
+  "production_B1_heat_defect_established": false,
+  "whole_SWAP_energy_qualified": false
+}

@@ -1,0 +1,313 @@
+{
+  "status": "FOUR_ACTUAL_WINDOWS_FULL_DEFAULT_CORRECTED_TSPACK_AND_SIXTEEN_NATIVE_COLD_WINDOWS_PASS_NOT_ADMITTED",
+  "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+  "contexts": [
+    {
+      "case": "soil-tables",
+      "optimization": "O0",
+      "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+      "warm": {
+        "status": "FULL_PASS",
+        "days": 1096,
+        "budgets": {
+          "days": 1096,
+          "max_water_cm": 9.895259308126403e-11,
+          "max_kernel_cm": 9.895884112154363e-11,
+          "max_solute_mg_cm2": 1.9167317010887008e-13,
+          "sum_water_residual_cm": 2.3970538042954485e-10
+        },
+        "model_seconds": 72.29655109997839,
+        "build_sha256": "b5ebc2f824272dc46b30c0325135d6f1e1a66abd4acf758d38f39ce93122d103"
+      },
+      "cold": [
+        {
+          "first": 2,
+          "last": 4,
+          "seconds": 0.8080873000435531,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 2.2658958043209054e-14,
+            "max_kernel_cm": 2.2658958043209054e-14,
+            "max_solute_mg_cm2": 0.0,
+            "sum_water_residual_cm": 2.3149396895932872e-14
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "seconds": 0.9785567000508308,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 9.895259308126403e-11,
+            "max_kernel_cm": 9.895884112154363e-11,
+            "max_solute_mg_cm2": 9.71445146547012e-15,
+            "sum_water_residual_cm": 7.155676615480666e-11
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "seconds": 0.915998499840498,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 4.3619621803436814e-15,
+            "max_kernel_cm": 4.3576253716537394e-15,
+            "max_solute_mg_cm2": 4.98212582300539e-15,
+            "sum_water_residual_cm": 3.5171518475429764e-15
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "seconds": 0.7919554002583027,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 8.461113754076877e-15,
+            "max_kernel_cm": 1.0935696792557792e-14,
+            "max_solute_mg_cm2": 2.192690473634684e-15,
+            "sum_water_residual_cm": -5.110495360227674e-15
+          }
+        }
+      ],
+      "actual_record": "historical-tspack18-full-soil-tables-O0-v2/RESULT.json"
+    },
+    {
+      "case": "soil-tables",
+      "optimization": "O2",
+      "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+      "warm": {
+        "status": "FULL_PASS",
+        "days": 1096,
+        "budgets": {
+          "days": 1096,
+          "max_water_cm": 9.895259308126403e-11,
+          "max_kernel_cm": 9.895884112154363e-11,
+          "max_solute_mg_cm2": 1.9167317010887008e-13,
+          "sum_water_residual_cm": 2.3970538042954485e-10
+        },
+        "model_seconds": 93.11226279987022,
+        "build_sha256": "6afb1c7fb0da39b72a8c4125b1dafefb5b2b05e501634d02eb1efaeff664de38"
+      },
+      "cold": [
+        {
+          "first": 2,
+          "last": 4,
+          "seconds": 0.8262840998359025,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 2.2658958043209054e-14,
+            "max_kernel_cm": 2.2658958043209054e-14,
+            "max_solute_mg_cm2": 0.0,
+            "sum_water_residual_cm": 2.3149396895932872e-14
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "seconds": 1.4478790001012385,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 9.895259308126403e-11,
+            "max_kernel_cm": 9.895884112154363e-11,
+            "max_solute_mg_cm2": 9.71445146547012e-15,
+            "sum_water_residual_cm": 7.155676615480666e-11
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "seconds": 3.0784690002910793,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 4.3619621803436814e-15,
+            "max_kernel_cm": 4.3576253716537394e-15,
+            "max_solute_mg_cm2": 4.98212582300539e-15,
+            "sum_water_residual_cm": 3.5171518475429764e-15
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "seconds": 1.1936071999371052,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 8.461113754076877e-15,
+            "max_kernel_cm": 1.0935696792557792e-14,
+            "max_solute_mg_cm2": 2.192690473634684e-15,
+            "sum_water_residual_cm": -5.110495360227674e-15
+          }
+        }
+      ],
+      "actual_record": "historical-tspack18-full-soil-tables-O2-v1/RESULT.json"
+    },
+    {
+      "case": "water-soil-tables",
+      "optimization": "O0",
+      "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+      "warm": {
+        "status": "FULL_PASS",
+        "days": 1096,
+        "budgets": {
+          "days": 1096,
+          "max_water_cm": 9.895259308126403e-11,
+          "max_kernel_cm": 9.895884112154363e-11,
+          "max_solute_mg_cm2": 0,
+          "sum_water_residual_cm": 2.3970538042954485e-10
+        },
+        "model_seconds": 67.93722150009125,
+        "build_sha256": "1380dd0237a5844401e6cd3a407765badd7eb78a2302f196f35cf4d46b4632ad"
+      },
+      "cold": [
+        {
+          "first": 2,
+          "last": 4,
+          "seconds": 0.9019384998828173,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 2.2658958043209054e-14,
+            "max_kernel_cm": 2.2658958043209054e-14,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 2.3149396895932872e-14
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "seconds": 0.9028221000917256,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 9.895259308126403e-11,
+            "max_kernel_cm": 9.895884112154363e-11,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 7.155676615480666e-11
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "seconds": 0.923787800129503,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 4.3619621803436814e-15,
+            "max_kernel_cm": 4.3576253716537394e-15,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 3.5171518475429764e-15
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "seconds": 0.8126856000162661,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 8.461113754076877e-15,
+            "max_kernel_cm": 1.0935696792557792e-14,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": -5.110495360227674e-15
+          }
+        }
+      ],
+      "actual_record": "historical-tspack18-full-water-soil-tables-O0-v1/RESULT.json"
+    },
+    {
+      "case": "water-soil-tables",
+      "optimization": "O2",
+      "actual_scientific_producer": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+      "warm": {
+        "status": "FULL_PASS",
+        "days": 1096,
+        "budgets": {
+          "days": 1096,
+          "max_water_cm": 9.895259308126403e-11,
+          "max_kernel_cm": 9.895884112154363e-11,
+          "max_solute_mg_cm2": 0,
+          "sum_water_residual_cm": 2.3970538042954485e-10
+        },
+        "model_seconds": 63.82834320003167,
+        "build_sha256": "4a0b542eb05098fd9a1ff579527f4e5b51243f604fce14c35c940bbfff26994e"
+      },
+      "cold": [
+        {
+          "first": 2,
+          "last": 4,
+          "seconds": 0.8530946997925639,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 2.2658958043209054e-14,
+            "max_kernel_cm": 2.2658958043209054e-14,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 2.3149396895932872e-14
+          }
+        },
+        {
+          "first": 364,
+          "last": 367,
+          "seconds": 1.1484566000290215,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 9.895259308126403e-11,
+            "max_kernel_cm": 9.895884112154363e-11,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 7.155676615480666e-11
+          }
+        },
+        {
+          "first": 729,
+          "last": 732,
+          "seconds": 0.932326499838382,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 3,
+            "max_water_cm": 4.3619621803436814e-15,
+            "max_kernel_cm": 4.3576253716537394e-15,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": 3.5171518475429764e-15
+          }
+        },
+        {
+          "first": 1094,
+          "last": 1096,
+          "seconds": 0.8176885000430048,
+          "exact_physical_and_complete_native": true,
+          "budgets": {
+            "days": 2,
+            "max_water_cm": 8.461113754076877e-15,
+            "max_kernel_cm": 1.0935696792557792e-14,
+            "max_solute_mg_cm2": 0,
+            "sum_water_residual_cm": -5.110495360227674e-15
+          }
+        }
+      ],
+      "actual_record": "historical-tspack18-full-water-soil-tables-O2-v1/RESULT.json"
+    }
+  ],
+  "full_contexts": 4,
+  "primary_days": 4384,
+  "exact_cold_windows": 16,
+  "maximum_daily_water_cm": 9.895259308126403e-11,
+  "maximum_daily_solute_mg_cm2": 1.9167317010887008e-13,
+  "original_prior_TSPACK_censor_preserved": true,
+  "interpolation_policy_substituted": false,
+  "physical_inputs_changed": false,
+  "water_or_chemical_tolerance_changed": false,
+  "source_roles_rebound": false,
+  "canonical_admission": false,
+  "whole_migration": "PARTIAL",
+  "whole_scientific_equivalence": "NOT_QUALIFIED",
+  "global_counts": "UNKNOWN",
+  "RC3_changed": false
+}

@@ -1,0 +1,42 @@
+name: SW431 crop F-KT B110 shared-owner scientific successor
+on:
+  pull_request:
+    paths:
+      - 'src/kernel/mod_kernel_transactions.f90'
+      - 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+      - 'src/runtime/mod_fmr_crop_certified_hydrothermal_forcing.f90'
+      - 'src/runtime/mod_fmr_crop_certified_sowing_source.f90'
+      - 'tests/fmig431/run_crop_fkt_b110_scientific_successor.sh'
+      - '.github/workflows/swap431-crop-fkt-b110-scientific-successor.yml'
+  workflow_dispatch:
+jobs:
+  fkt-b110-micro-b19-successor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+          fetch-depth: 0
+      - run: gfortran --version
+      - name: Preserve the candidate-only certificate at its exact kernel and backend
+        run: |
+          set -euo pipefail
+          owner=9bbb39aee4395ad4b51e7dab34da8c4723cd14f8
+          historic="$RUNNER_TEMP/fkt-certificate"
+          git worktree add --no-checkout --detach "$historic" "$owner"
+          git -C "$historic" sparse-checkout set --no-cone '/tests/fci/run_crop_fkt_b110_exact_source_successor.sh'
+          git -C "$historic" checkout --quiet --detach "$owner"
+          (cd "$historic" && bash tests/fci/run_crop_fkt_b110_exact_source_successor.sh --verify-only)
+      - name: Bind the current production kernel, backend, and original scientific runner
+        run: |
+          set -euo pipefail
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/fkt-source.json"
+          git diff --exit-code 8a453b14502a3396fb547859575c59403d31118f HEAD -- src/kernel reference
+          git diff --exit-code 9bbb39aee4395ad4b51e7dab34da8c4723cd14f8 HEAD -- tests/fmig431/run_crop_fkt_b110_scientific_successor.sh
+      - run: bash tests/fmig431/run_crop_fkt_b110_scientific_successor.sh

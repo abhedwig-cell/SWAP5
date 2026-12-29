@@ -1,0 +1,14 @@
+{
+  "base": "edb590270a9c8d87c6a7f3b6066d195a1efbcd0c",
+  "source": "4cc17af3a53d37d15c0a2fcec6f12b632b085fba",
+  "headcalc_old_sha256": "8ad493ac9883cb5549811d54862329f59b946e99e3d726bcbbb5b76f7ce82764",
+  "headcalc_new_sha256": "a1dfbdb63a6fcb346c27632e7486c53ffae4b270141314420a4d5c0e2864cf17",
+  "only_added_headcalc_body": "   ! A legacy process shell can supply an explicit constitutive owner without\n   ! transferring its root/top/drainage or accepted-state ownership.\n   if (legacy_state_binding .and. present(evaluation_context)) then\n      provider_constitutive_active = associated(evaluation_context%constitutive)\n      if (provider_constitutive_active) &\n           provider_point_conductivity_supported = evaluation_context%constitutive%supports_point_conductivity()\n      if (present(numerical_config)) consistent_provider_conductivity = numerical_config%consistent_provider_conductivity\n      if (consistent_provider_conductivity .and. .not. provider_constitutive_active) &\n           error stop 'HeadCalc: consistent legacy conductivity requires its explicit physical provider'\n   end if\n",
+  "whole_inverse_to_predecessor_exact": true,
+  "activation_condition": "legacy_state_binding AND present(evaluation_context); explicit macro state binding is not legacy",
+  "macro_compile_inventory_authority": "PRIVATE06_MACRO_PRESERVATION.json; Task2 absent from real macro build inventory",
+  "current_local_macro_gate": "fresh full187 closure and actual macro/restart/off-on-off drivers O0/O2",
+  "daily_host_dispatch_change": "One added keyword inside hydraulic_interface is not None block; require_project refuses macro projects before compile. Default macro generation follows the unchanged branch.",
+  "published_full481_authority": "GENERIC_PUBLIC_MACRO04_RAW.json and existing explicit inactive-branch preservation06; no new full481 claim",
+  "physical_model_or_solver_tolerances_changed_for_existing_macro": false
+}

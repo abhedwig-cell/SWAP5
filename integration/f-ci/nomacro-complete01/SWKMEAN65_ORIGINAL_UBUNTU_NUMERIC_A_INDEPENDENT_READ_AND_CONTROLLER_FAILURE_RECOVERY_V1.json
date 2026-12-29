@@ -1,0 +1,97 @@
+{
+  "status": "TWO_ORIGINAL_UBUNTU_NUMERIC_A_RESULTS_INDEPENDENTLY_READ_BEFORE_CONTROLLER_ONLY_RECOVERY_NO_PRIMARY_REPLAY",
+  "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+  "actual_observer": "1d264ef8d2c32c3571db21809782a7b52555663e",
+  "original_run": 47531999976,
+  "original_component_reports": {
+    "O0": {
+      "status": "INDEPENDENT_ORIGINAL_MEAN7_NUMERIC_RAW_A_20100_QUERIES_AND19830_EXACT_TABLE_NODES_PASS",
+      "actual_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "actual_report_sha256": "2722973829c021e2c9ce2c4cda38d17ab35d5234c54515a06010731d06958943",
+      "optimization": "O0",
+      "tables": [
+        {
+          "table": "ordinary",
+          "actual_queries": 171,
+          "exact_parameter_node_bits": 147,
+          "maximum_error_over_unchanged_conditioned_binary64_limit": "0.0023098885397965632528545073495909671508439283098380641684905369549604048851446068"
+        },
+        {
+          "table": "log81",
+          "actual_queries": 19929,
+          "exact_parameter_node_bits": 19683,
+          "maximum_error_over_unchanged_conditioned_binary64_limit": "0.0053044638304427346279180011749662629696166964787252405062276695777285027167121213"
+        }
+      ],
+      "original_error_formatting_qualified": false,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "canonical_admission": false,
+      "original_numeric_result_sha256": "2722973829c021e2c9ce2c4cda38d17ab35d5234c54515a06010731d06958943",
+      "actual_literal_SDK_excerpt_LF_sha256": {
+        "arrays.f90": "e750e8d1650341b1fbd8516c973d26214d3b8c2c0ae8a9e8ab0cf78b8943d199",
+        "grid.f90": "944dd5bff0657a76e4bd74d1f32ec63401afddbdbafbd717d3f1316e5b17a58d",
+        "MOD_Kavg_Szym.f90": "9c0dc1115bab0645337d7e60cd9de59eb5f28f7bb19faa8a0c0acf2261cfedc5",
+        "hcomean.f90": "a54f0d7ab0b1fdec7cf1d4b9cbeb73fdaec4b3a866370829f1ba76242d096ba8"
+      },
+      "original_numeric_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "original_objects_not_rewritten": true,
+      "original_and_current_Git_driver_bytes_sha256": "6f273211aaea932603f0463d0a5b12a9d794dc5bdcb4db2f763c6b564e3b7268",
+      "full_source_and_literal_excerpts_exact": true
+    },
+    "O2": {
+      "status": "INDEPENDENT_ORIGINAL_MEAN7_NUMERIC_RAW_A_20100_QUERIES_AND19830_EXACT_TABLE_NODES_PASS",
+      "actual_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "actual_report_sha256": "51f490c87475e0578e6579877c0f630ffd3c7a6fc46ab1da9bb1274991e3a5c9",
+      "optimization": "O2",
+      "tables": [
+        {
+          "table": "ordinary",
+          "actual_queries": 171,
+          "exact_parameter_node_bits": 147,
+          "maximum_error_over_unchanged_conditioned_binary64_limit": "0.0023098885397965632528545073495909671508439283098380641684905369549604048851446068"
+        },
+        {
+          "table": "log81",
+          "actual_queries": 19929,
+          "exact_parameter_node_bits": 19683,
+          "maximum_error_over_unchanged_conditioned_binary64_limit": "0.0053044638304427346279180011749662629696166964787252405062276695777285027167121213"
+        }
+      ],
+      "original_error_formatting_qualified": false,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "canonical_admission": false,
+      "original_numeric_result_sha256": "51f490c87475e0578e6579877c0f630ffd3c7a6fc46ab1da9bb1274991e3a5c9",
+      "actual_literal_SDK_excerpt_LF_sha256": {
+        "arrays.f90": "e750e8d1650341b1fbd8516c973d26214d3b8c2c0ae8a9e8ab0cf78b8943d199",
+        "grid.f90": "944dd5bff0657a76e4bd74d1f32ec63401afddbdbafbd717d3f1316e5b17a58d",
+        "MOD_Kavg_Szym.f90": "9c0dc1115bab0645337d7e60cd9de59eb5f28f7bb19faa8a0c0acf2261cfedc5",
+        "hcomean.f90": "a54f0d7ab0b1fdec7cf1d4b9cbeb73fdaec4b3a866370829f1ba76242d096ba8"
+      },
+      "original_numeric_compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "original_objects_not_rewritten": true,
+      "original_and_current_Git_driver_bytes_sha256": "6f273211aaea932603f0463d0a5b12a9d794dc5bdcb4db2f763c6b564e3b7268",
+      "full_source_and_literal_excerpts_exact": true
+    }
+  },
+  "original_artifacts": {
+    "O0": {
+      "stem": "SWKMEAN65_UBUNTU_O0_ORIGINAL_PRE_MODEL_ARTIFACT_V1",
+      "sha256": "35ef4e2da1bd39512a6bf8d03b6047b7c444c162d53233e2ba61d42a63960575",
+      "manifest_sha256": "a74ac7053b98e7c7b948ce56f3436d3f0309311e3cf871e7e1499e2851a28247",
+      "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "original_numeric_A_report_sha256": "2722973829c021e2c9ce2c4cda38d17ab35d5234c54515a06010731d06958943"
+    },
+    "O2": {
+      "stem": "SWKMEAN65_UBUNTU_O2_ORIGINAL_PRE_MODEL_ARTIFACT_V1",
+      "sha256": "e27be5c44c4e4ec79b3d6253eba5593f2e5fffd929073a2f73b119a7cb9d8b98",
+      "manifest_sha256": "efb3990dda8e85ddeb4e1be06dc66411aa6b77cdd698e331daf08529b3c81f71",
+      "actual_original_source": "1d264ef8d2c32c3571db21809782a7b52555663e",
+      "original_numeric_A_report_sha256": "51f490c87475e0578e6579877c0f630ffd3c7a6fc46ab1da9bb1274991e3a5c9"
+    }
+  },
+  "new_compiler_executions": 0,
+  "new_model_executions": 0,
+  "canonical_admission": false
+}

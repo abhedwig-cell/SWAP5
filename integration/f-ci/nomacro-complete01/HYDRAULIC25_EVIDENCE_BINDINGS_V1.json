@@ -1,0 +1,68 @@
+{
+  "status": "ACTUAL_FOUR_WAY_TEMPERATURE_RAW_IDENTITIES_FIXED_CURRENT_QUALIFICATION_PENDING",
+  "admitted_parent": "0805908fc55c5c74951053a4803a6e6134311523",
+  "parent_admission_source": "bb3982a16f725bdafef4a99db157e55794176f64",
+  "actual_Windows_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+  "actual_Ubuntu_and_current_component_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+  "archives": {
+    "HYDRAULIC25_WINDOWS_O0_FULL40_RAW_V1": {
+      "sha256": "8c3be070c7d7e401a12e87de33baef6eca82f6c90fa395c460abdea11dcfb49a",
+      "bytes": 225130007,
+      "actual_scientific_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+      "official_artifact_id": null,
+      "original_run": null
+    },
+    "HYDRAULIC25_WINDOWS_O2_FULL40_RAW_V1": {
+      "sha256": "1861a9e0e2532ecf6ac755a437856368c82623e2dbdd6fc0e1da767ecc1f91b7",
+      "bytes": 225369431,
+      "actual_scientific_producer": "1b1bbfdfb457fccaad77e14fef4ebd9797d88c16",
+      "official_artifact_id": null,
+      "original_run": null
+    },
+    "HYDRAULIC25_FIRST_SUCCESS_UBUNTU_O0_ORIGINAL_V2": {
+      "sha256": "905e6c1b2a50fdd101da5b99ac756edb6f4fe9d44ec80cf8aa7850d453bd5320",
+      "bytes": 249585597,
+      "actual_scientific_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+      "official_artifact_id": 15457897939,
+      "original_run": 46586353732
+    },
+    "HYDRAULIC25_FIRST_SUCCESS_UBUNTU_O2_ORIGINAL_V2": {
+      "sha256": "1506a429d54a0efe11ef4906512394484a0faffd138fd3130e040f1e3aebdcc2",
+      "bytes": 249667960,
+      "actual_scientific_producer": "2c7936ce7ea861de2874029bb02debdaf2cded16",
+      "official_artifact_id": 15459470355,
+      "original_run": 46586353732
+    },
+    "HYDRAULIC25_ACCEPTED_ORIGINAL_PLATFORM_DEPENDENCIES_RAW_V1": {
+      "sha256": "dc0878c98fb1f0e9663aa091bd2ac1d0dcc92d356ff3f99957a5714f2a93ef68",
+      "bytes": 24424407,
+      "actual_scientific_producer": null,
+      "official_artifact_id": null,
+      "original_run": null
+    },
+    "HYDRAULIC25_SOURCE_CONTROLLER_AND_COMPONENT_RAW_V2": {
+      "sha256": "a6e4c8d3591de600680d64bffcb76a66ec26a08a2f0433c975190016092c0229",
+      "bytes": 12082408,
+      "actual_scientific_producer": null,
+      "official_artifact_id": null,
+      "original_run": null
+    }
+  },
+  "current_component_policy": "same-platform-scalar-original-and-current-strict-bit-identity-v2",
+  "full_period_contexts_per_platform_optimization": 40,
+  "physically_executed_new_full_period_contexts": 160,
+  "new_full_primary_days": 5600,
+  "new_exact_cold_windows": 480,
+  "new_native_own_positives": 160,
+  "new_compiled_native_refusals": 4608,
+  "new_public_transactions": 160,
+  "proposed_bounded_contexts": 1900,
+  "proposed_short35_contexts": 1790,
+  "proposed_exact_cold_windows": 5640,
+  "existing_native_calendar_samples": 7122,
+  "canonical_admission": false,
+  "functional_completeness": "PARTIAL",
+  "scientific_equivalence": "NOT_QUALIFIED",
+  "global_family_and_gap_counts": "UNKNOWN",
+  "RC3_changed": false
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "SCIENCE101_PROSPECTIVE_ORIGINAL_PRESCRIBED_HEAT_PORT_FULL_SENSIBLE_ENERGY_V1",
+  "status": "PROSPECTIVE_NOT_EXECUTED_NOT_QUALIFIED",
+  "source_parent": "2a8172e2f18682fa497e97a9f370a467d86e60a7",
+  "canonical_baseline": "8acaedad2ddcb977d4b7ed7cd05769e586700c14",
+  "original95": {
+    "data": "2280586f59c59d03aa9c021cc74974d53853afa0",
+    "path": "integration/nomacro-science95/RAW/SCIENCE95_LOCAL_ORIGINAL_WATER_HEAT_DISCRIMINATOR_V1.zip",
+    "sha256": "abbc07079b979f895fbd989422327c6354f9794cbfc267db58bb3fd22fec0a70"
+  },
+  "local99": {
+    "data": "848ce402534186746cc6ef49d8a2c194f3cf9b1d",
+    "ref": "refs/heads/codex/nomacro-science99-local-full-original-warm-continuation-data",
+    "path": "integration/nomacro-science99/RAW/SCIENCE99_LOCAL_FULL_ORIGINAL_CONSERVATIVE_WARM_ENERGY_AND_NATIVE_CONTINUATION_V1.zip",
+    "bytes": 3207729,
+    "sha256": "9c37e8ef6c335f4a82a2ab873e0e4346fc9f42d1e8d88cf5b394613a188de3a5",
+    "logical_files": 675,
+    "retained_original_provider_product_locators": 578,
+    "actual_source": "d6736f9fe89c933bbaa048efa566df0a32f85f25",
+    "actual_independent_reader": "eae485860c168458dce4f5cb894bfe6a157d381a",
+    "local_qualified": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "native99": {
+    "data": "78088f7ea8356030adeca6f824c205f1a619a8c5",
+    "ref": "refs/heads/codex/nomacro-science99-four-native-full-original-warm-continuation-data",
+    "path": "integration/nomacro-science99/RAW/SCIENCE99_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_FULL_WARM_ENERGY_NATIVE_CONTINUATION_V1.zip",
+    "bytes": 26277232,
+    "sha256": "b3ab3863ab76989b4f78eee59e2b5995c7b7caf3e7eb61634b80160d95399e49",
+    "logical_files": 81,
+    "original_HTTP_regular_members": 5404,
+    "native_counts": {
+      "actual_compiles": 880,
+      "actual_links": 8,
+      "actual_archive_calls": 4,
+      "actual_model_processes": 12,
+      "accepted_corrected_callbacks": 456,
+      "actual_original_thermal_calls": 456,
+      "actual_E08_trial_calls": 480,
+      "actual_E08_positive_calls": 468,
+      "actual_real_E08_water_refusals": 12,
+      "physical_controls_refused": 152,
+      "source_bindings_rederived": 456,
+      "independent_fresh_controls_refused": 152
+    },
+    "actual_native_source": "56d633c3fbaf78b7ca2c353476cf0fdb9558a465",
+    "full_original_conservative_warm_period_and_native_continuation_native_four_qualified": true,
+    "selected_six_context_binary_pairs": 3870,
+    "selected_six_context_exact_binary_pairs": 2726,
+    "selected_six_context_unequal_binary_pairs": 1144,
+    "selected_six_context_trace_frame_pairs": 3420,
+    "selected_six_context_exact_trace_frame_pairs": 2364,
+    "selected_six_context_unequal_trace_frame_pairs": 1056,
+    "source_level_difference_cause": "NOT_ESTABLISHED",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_nested_HTTP_member_bytes_read_back": true
+  },
+  "local100": {
+    "data": "a1a63bdf6cb564aaf843aa29a08f8e3d21aa2d30",
+    "ref": "refs/heads/codex/nomacro-science100-local-full-original-profiles-data",
+    "path": "integration/nomacro-science100/RAW/SCIENCE100_LOCAL_ORIGINAL_UNIFORM_REVERSE_FULL_ENERGY_AND_NATIVE_CONTINUATION_V1.zip",
+    "bytes": 2398987,
+    "sha256": "2c334356e57de73df83dd8fc778aebdc9f0d15222ad78f9c2dfab5c4587202b0",
+    "logical_files": 1294,
+    "actual_execution_driver_source100": "b0ce091d622d0f7ff5d0538d99ee9122ef852e5d",
+    "actual_program_source99": "d6736f9fe89c933bbaa048efa566df0a32f85f25",
+    "actual_independent_reader": "5a438b8fc9102cde40ec6f8ebc590ce533649d4a",
+    "local_qualified": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_and_qualified_program_bytes_read_back": true
+  },
+  "native100": {
+    "data": "27d929f5e92a512502f34ab9c5269444240e7478",
+    "ref": "refs/heads/codex/nomacro-science100-four-native-full-original-profiles-data",
+    "path": "integration/nomacro-science100/RAW/SCIENCE100_FOUR_ORIGINAL_NATIVE_HTTP_AND_FRESH_FULL_PROFILES_V1.zip",
+    "bytes": 15489894,
+    "sha256": "181fddad27f05ddaba12b2e733a82897dfbcf475a3f6d92829e8ba2ea138ff9c",
+    "logical_files": 100,
+    "original_HTTP_regular_members": 2500,
+    "actual_native_execution_source100": "51ca827601a4304a46be5872abf39ce099c961ba",
+    "native_four_qualified": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_nested_member_bytes_read_back": true
+  },
+  "new_input_domain": {
+    "original95_profile": 1,
+    "initial_temperature_C": [
+      5,
+      20
+    ],
+    "new_explicit_manufactured_prescribed_top_flux_W_m2": [
+      1,
+      -1
+    ],
+    "bottom_heat_into": 0,
+    "all_other_original_physical_inputs_literal": true,
+    "full_period_days": 2,
+    "routes": [
+      "full-two-day",
+      "hot-day1",
+      "cold-day2"
+    ]
+  },
+  "energy_contract": {
+    "storage": "sum dz*(solid + 4.18*water + .001212*(porosity-water))*T; reference 0 C",
+    "transport": "actual original internal water volume -dt*q; explicit compensating gas=-water; implicit upwind sensible enthalpy",
+    "conduction": "original constitutive conductivity, dt*K/distance internal faces; prescribed top heat amount from actual original public input table",
+    "heat_port": "original AFGEN_2(tgtoptab,2*ntgtoptab,t1900,QtRaw,local_index); top heat_into=dt*(QtRaw*8.64), bottom=0 J/cm2; no fit from T or residual",
+    "positive_sign": "positive enters soil at top; negative extracts heat",
+    "cell_equation": "U1-U0 = conductive_in-out + water_enthalpy_in-out + gas_enthalpy_in-out",
+    "column_equation": "sum(U1-U0) - sum(prescribed heat_into) = 0",
+    "fixed_origin": "end stock - same original hot initial stock - every actual prescribed interval heat amount across hot/cold",
+    "top_publication": "accepted Tcell1 + (QtRaw*8.64)*0.5*dz1/original_conductivity1",
+    "mechanical_energy": "outside this declared sensible comparison; pressure work/Darcy dissipation/kinetic/gravitational energy not inferred",
+    "limits": {
+      "cell_and_column_energy_J_cm2": 1e-09,
+      "fixed_origin_energy_J_cm2": 1e-09,
+      "water_mass_kg_m2": 1e-12,
+      "rational_temperature_C": 1e-10
+    }
+  },
+  "rollback": {
+    "after_accepted_callbacks": 4,
+    "real_water_guard_status": 2,
+    "real_missing_prescribed_heat_guard_status": 5,
+    "declared_public_image_words": 352,
+    "no_global_state_restore_after_refusals": true,
+    "direct_valid_retry_exact_unpublished_candidate": true,
+    "private_original_variables_not_in_image_qualified": false
+  },
+  "cost": {
+    "local_new_callback_compiles": 2,
+    "local_new_links": 2,
+    "local_model_processes": 12,
+    "maximum_callbacks_per_process": 512,
+    "timeout_seconds_per_process": 30,
+    "original99_case1_zeroheat_periods_reexecuted": 0,
+    "native_changed_seam_requires_new_explicit_selection": true
+  },
+  "unchanged_sources": [
+    "src/process/mod_linear_mixture_sensible_storage.f90",
+    "src/solver/mod_reference_linear_solver.f90",
+    "src/process/mod_soil_energy08.f90"
+  ],
+  "production_default_B1_patch_selected": false,
+  "public_B1_correction_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

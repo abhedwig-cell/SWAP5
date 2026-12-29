@@ -1,0 +1,43 @@
+{
+  "stage": "ACTUAL_COMPOSED120_WHOLE_THERMAL_STATE_COLD_AND_SENSIBLE_ENERGY_CODE_ADMISSION_RECEIPT",
+  "qualified_code_M": "6444c0b8b384a1c456f4114c509284f28c6ed2a8",
+  "actual_code_actors": {
+    "PR": 2110,
+    "P": "3bd225563925c95ad80ef0e86e035c858992cb8e",
+    "C": "09ee6aee1c7c2fad8c26c37763e2813a7b8d0e87",
+    "S": "e99499c5d3fda8cb21b439ace3438386a81788c6",
+    "M": "6444c0b8b384a1c456f4114c509284f28c6ed2a8",
+    "actual_tree": "8bf0067ab347a856c1d97b85e30ea20bcc1a48df",
+    "branch": "codex/nomacro-science120-joint-thermal-state",
+    "hard_guard_observed_tool_chunk": "f87c1a",
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science120-pr2110-genuine-s"
+  },
+  "code_admission_custody": {
+    "data": "75bf1a23ab162da049512a37fb2dbd6816eacedc",
+    "ref": "refs/heads/codex/nomacro-science120-code-admission-data",
+    "path": "integration/nomacro-science120/AUDIT/SCIENCE120_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 4996104,
+    "sha256": "4ad42fc09691aca61c651160152b38e94d272e7cabe99390ec28da9277399392",
+    "logical_files": 330,
+    "reused_prior_audit_members": 0,
+    "actual_code_M": "6444c0b8b384a1c456f4114c509284f28c6ed2a8",
+    "actual_C": "09ee6aee1c7c2fad8c26c37763e2813a7b8d0e87",
+    "actual_S": "e99499c5d3fda8cb21b439ace3438386a81788c6",
+    "hard_guard_observed_tool_chunk": "f87c1a",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_and_external_source_bytes_read_back": true
+  },
+  "PR_selected_terminal_success": 11,
+  "canonical_selected_terminal_success": 4,
+  "actual_C_genuine_S_M_tree_exact": true,
+  "actual_C_S_M_reports_equal_after_only_two_actual_head_fields": true,
+  "coherent_source_controls_per_actor": 465,
+  "new_optional_whole_thermal_state_qualified": true,
+  "original120_compile_only_refusal_preserved": true,
+  "original_failed118_integrity_source_preserved_unqualified": true,
+  "new_default_physical_model_selected": false,
+  "joint_original_application_native_publication_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}

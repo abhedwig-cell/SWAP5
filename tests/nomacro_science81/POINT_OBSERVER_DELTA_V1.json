@@ -1,0 +1,33 @@
+{
+  "base": "9469bcf870e257db970032d103ef999004bd7b3a",
+  "original_path": "src/adapter/mod_reference_water_energy_observer66.f90",
+  "original_sha256": "cf12d71feca56b5aa92f82cdb9a9c0eb9c83ac2375fb6e22d9a9a568aa3a477d",
+  "new_sha256": "a05da107d8753b0a2c6e1871bb9e0a71f4b27efa0b21a94abff492c34231a56b",
+  "replacements": [
+    {
+      "old": "use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t",
+      "new": "use mod_b110_dynamic_top_boundary_solver_adapter,only:b110_dynamic_top_boundary_solver_provider_t, &\n  point_law_dynamic_top81_provider_t,inspect_point_law_dynamic_top81\n use mod_b110_dynamic_top_boundary_provider,only:B110_DYN_TOP_ATMOSPHERIC_HEAD_CM",
+      "count": 1
+    },
+    {
+      "old": "  logical::cold75,bound75,cold_surface81",
+      "new": "  logical::cold75,bound75,cold_surface81,point_bound81,point_ok81",
+      "count": 1
+    },
+    {
+      "old": "  real(real64)::dt75",
+      "new": "  real(real64)::dt75,atmospheric81,saturated81,expected_point81",
+      "count": 1
+    },
+    {
+      "old": "   type is(b110_dynamic_top_boundary_solver_provider_t)\n    if(.not.associated(top%geometry",
+      "new": "   class is(b110_dynamic_top_boundary_solver_provider_t)\n    select type(kind81=>top)\n    type is(b110_dynamic_top_boundary_solver_provider_t)\n     if(cold_surface81)return\n    type is(point_law_dynamic_top81_provider_t)\n     if(.not.cold_surface81)return\n    class default\n     return\n    end select\n    if(.not.associated(top%geometry",
+      "count": 1
+    },
+    {
+      "old": "     if(top%fixed_top_node_conductivity/=k75(1))return\n     deallocate",
+      "new": "     if(top%fixed_top_node_conductivity/=k75(1))return\n     if(.not.allocated(q%base_state%water_content))return\n     if(size(q%base_state%water_content)/=n)return\n     if(any(.not.ieee_is_finite(q%base_state%water_content)))return\n     select type(point81=>top)\n     type is(point_law_dynamic_top81_provider_t)\n      call inspect_point_law_dynamic_top81(point81,point_bound81,atmospheric81,saturated81)\n      if(.not.point_bound81)return\n     class default\n      return\n     end select\n     call q%evaluation%constitutive%evaluate_point_conductivity(1,B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, &\n      q%base_state%water_content(1),expected_point81,point_ok81)\n     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return\n     if(expected_point81/=atmospheric81)return\n     call q%evaluation%constitutive%evaluate_point_conductivity(1,0d0,q%base_state%water_content(1), &\n      expected_point81,point_ok81)\n     if(.not.point_ok81.or..not.ieee_is_finite(expected_point81))return\n     if(expected_point81/=saturated81)return\n     deallocate",
+      "count": 1
+    }
+  ]
+}

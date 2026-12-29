@@ -1,0 +1,21 @@
+{
+  "status": "PREREGISTERED_DIRECT_ORIGINAL_OPTIONAL_OUTPUT_AND_TABLE_COMPONENT",
+  "observer_source": "57b2fe2ce1",
+  "patch": "NOMACRO-TSPACK-OPTIONAL-COSH-01",
+  "original_inner_stagnation": "SIG2 at finite .189894240496395278; NIT128, both O0/O2",
+  "hypothesis": "Omitted COSHMM produces COSHM=X**2/2 instead of cosh(X)-1 in small branch, breaking SIG2 residual/derivative consistency; negative large X also writes absent SINHM.",
+  "math_grid": "16 signed original API arguments including zero, small X, branch boundary and original stalled SIG2 argument",
+  "independent_oracle": "Decimal100 exp on exact original binary64 argument",
+  "gates": [
+    "Four-output original/corrected bit identity",
+    "Corrected optional-output bit identity",
+    "Independent modified hyperbolic values",
+    "Genuine original optional negative failure retained",
+    "Actual original default table preprocessing plus convergence parameters and every coefficient retained"
+  ],
+  "original_tspack_tolerances_or_policy_changed": false,
+  "physical_input_values_changed": false,
+  "original_topsoil_censor_not_repeated": true,
+  "full_model_periods": 0,
+  "scientific_admission": false
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "713c17771070fbfe753d1f683942e3f79a8207d6",
+  "original_path": "src/adapter/mod_reference_root_energy_observer85.f90",
+  "original_sha256": "af40bb7ab95c2d0f05d8ec7a92cd19923021854a595ec1205c8a798aa1f6c597",
+  "new_path": "src/adapter/mod_reference_root_surface_energy_observer87.f90",
+  "new_sha256": "c9c8d3bf50a2fa48f6e6daf0604c9a0b4e9b940ec25d7757a82c583567f08e4a",
+  "replacements": [
+    {
+      "old": "mod_reference_root_energy_observer85",
+      "new": "mod_reference_root_surface_energy_observer87",
+      "count": 1
+    },
+    {
+      "old": "observe_reference_root_energy85",
+      "new": "observe_reference_root_surface_energy87",
+      "count": 4
+    },
+    {
+      "old": "subroutine observe_reference_root_surface_energy87(q,r,w,packet,status)",
+      "new": "subroutine observe_reference_root_surface_energy87(q,r,w,packet,surface,status)",
+      "count": 1
+    },
+    {
+      "old": "  type(water_energy_packet66_t),intent(out)::packet\n  integer,intent(out)::status\n  packet=water_energy_packet66_t();status=WE66_ROUTE",
+      "new": "  type(water_energy_packet66_t),intent(out)::packet\n  type(surface_water71_t),intent(out)::surface\n  integer,intent(out)::status\n  packet=water_energy_packet66_t();surface=surface_water71_t();status=WE66_ROUTE",
+      "count": 1
+    },
+    {
+      "old": "call observe_reference_root_surface_energy87_core(q,r,w,packet,status,.true.,frozen75=.true.)",
+      "new": "call observe_reference_root_surface_energy87_core(q,r,w,packet,status,.true.,surface,.true.,.true.)",
+      "count": 1
+    },
+    {
+      "old": "  if(.not.cold75.or..not.allow_ports.or.present(surface71))return\n  if(present(frozen_surface81))return",
+      "new": "  if(.not.cold75.or..not.allow_ports.or..not.present(surface71).or..not.cold_surface81)return\n  if(.not.present(frozen_surface81))return",
+      "count": 1
+    },
+    {
+      "old": "if(cold_surface81.and.(.not.cold75.or.allow_ports.or..not.present(surface71)))return",
+      "new": "if(cold_surface81.and.(.not.cold75.or..not.allow_ports.or..not.present(surface71)))return",
+      "count": 1
+    }
+  ],
+  "physical_kernel_changes": 0,
+  "role": "New isolated read-only conjunction only; old81/85 observers literal. No claim before independent binding/mass/energy qualification."
+}

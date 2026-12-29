@@ -1,0 +1,26 @@
+{
+  "schema": "SCIENCE89_LEAF_ONLY_COMPILE_CLOSURE_AUTHORITY_V1",
+  "generic_project_closure": [
+    "src/process/mod_dry_canopy_energy19.f90",
+    "src/process/mod_cold_root_warm_leaf89.f90",
+    "src/legacy/b1_10_port/headcalc.f90",
+    "tests/nomacro_science89/cold_root_leaf_driver89.f90"
+  ],
+  "actual_module_leaf_closure": [
+    "src/process/mod_dry_canopy_energy19.f90",
+    "src/process/mod_cold_root_warm_leaf89.f90",
+    "tests/nomacro_science89/cold_root_leaf_driver89.f90"
+  ],
+  "excluded_unconditional_external": "src/legacy/b1_10_port/headcalc.f90",
+  "reason": "General project helper always appends external HeadCalc; none of the three leaf-only units references it. No soil/skin/heat solver is selected or linked.",
+  "generic_helper_unchanged_sha256": "fe6b14bc834ae5e7e896e262236113896297cce7f301c9f0d567fe254136cd60",
+  "original_precompile_selector_refusal": {
+    "observed_tool_chunk": "0ac0ff",
+    "actual_closure_observed_tool_chunk": "dd06ee",
+    "exit_code": 1,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "production_builder_changes": 0,
+  "new_heat_periods": 0
+}

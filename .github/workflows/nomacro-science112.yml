@@ -1,0 +1,54 @@
+name: NOMACRO SCIENCE112 current finite-canopy export energy and private rollback
+on:
+  push:
+    branches: [codex/nomacro-science112-export-private-interface]
+    paths: [tests/nomacro_science112/SELECT_NATIVE112.json]
+permissions:
+  contents: read
+concurrency:
+  group: science112-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  current-finite-canopy-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science112.yml
+            /integration/nomacro-science112/*.md
+            /integration/nomacro-science112/*.json
+            /integration/nomacro-science108/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current paired E26 full cold prefix energy and N34 private export-owner rollback O0 O2
+        run: python -B -m tests.nomacro_science112.native112 --output "${{ runner.temp }}/science112"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE112-${{ matrix.os }}-O0-O2
+          path: ${{ runner.temp }}/science112
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

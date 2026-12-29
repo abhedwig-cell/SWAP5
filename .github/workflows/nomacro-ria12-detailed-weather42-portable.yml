@@ -1,0 +1,52 @@
+name: Original detailed weather RIA42 portable cohort
+on:
+  push:
+    branches: [codex/nomacro-ria12-detailed-weather42-portable]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        optimization: [O0, O2]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - name: Record actual producer and complete source closure
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ria-weather42/source"
+          git rev-parse HEAD > "$RUNNER_TEMP/ria-weather42/actual-source.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/ria-weather42/actual-tree.txt"
+          cp .github/workflows/nomacro-ria12-detailed-weather42-portable.yml "$RUNNER_TEMP/ria-weather42/actual-workflow.yml"
+          git archive --format=zip -o "$RUNNER_TEMP/ria-weather42/source/actual-producer-source.zip" HEAD app src tools tests/nomacro_drainage tests/nomacro_scheduled_subsurface .github/workflows/nomacro-ria12-detailed-weather42-portable.yml
+      - name: Restore exact accepted original SDK and reader bytes
+        shell: bash
+        run: |
+          python -B tests/nomacro_drainage/ria12_inactive_aquifer_portable_provider.py --optimization ${{ matrix.optimization }} --output "$RUNNER_TEMP/ria-weather42/original-platform-custody"
+      - name: Materialize six original weather and hydraulic input compositions
+        shell: bash
+        run: |
+          python -B tests/nomacro_drainage/ria12_detailed_weather42_inputs.py --output "$RUNNER_TEMP/ria-weather42/inputs"
+      - name: Qualify actual full periods native controls public transactions and independent budgets
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ria-weather42/builds"
+          python -B tests/nomacro_drainage/ria12_detailed_weather42_batch.py --reference-work "$RUNNER_TEMP/provider" --oracle "$RUNNER_TEMP/proof/reader" --input-root "$RUNNER_TEMP/ria-weather42/inputs" --build-root "$RUNNER_TEMP/ria-weather42/builds" --output "$RUNNER_TEMP/ria-weather42/observations" --optimization ${{ matrix.optimization }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-detailed-weather-ria42-${{ matrix.optimization }}
+          path: ${{ runner.temp }}/ria-weather42

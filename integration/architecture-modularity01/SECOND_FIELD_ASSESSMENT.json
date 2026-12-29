@@ -1,0 +1,44 @@
+{
+  "retained_source": "1900d9715397ee43e52e03de58cf443b2d998f39",
+  "registered_original_input_inventory": [
+    {
+      "path": "reference/swap-4.3.1/projects/1.hupselbrook/swap.swp",
+      "SWMACRO": [
+        "0"
+      ],
+      "Andelst_named_in_source": false
+    },
+    {
+      "path": "reference/swap-4.3.1/projects/2.grassgrowth/swap.swp",
+      "SWMACRO": [
+        "0"
+      ],
+      "Andelst_named_in_source": false
+    },
+    {
+      "path": "reference/swap-4.3.1/projects/3.macroporeflow/swap.swp",
+      "SWMACRO": [
+        "1"
+      ],
+      "Andelst_named_in_source": true
+    },
+    {
+      "path": "reference/swap-4.3.1/projects/4.salinitystress-04dS/swap.swp",
+      "SWMACRO": [
+        "0"
+      ],
+      "Andelst_named_in_source": false
+    },
+    {
+      "path": "reference/swap-4.3.1/projects/4.salinitystress/tools/template/swap.swp",
+      "SWMACRO": [
+        "0"
+      ],
+      "Andelst_named_in_source": false
+    }
+  ],
+  "normalized_example_role": "manufactured software verification, explicitly not a second authentic field",
+  "public_original_macro_mapper": "app/hybrid_water/macro_project.py prepare_project requires the original registered Andelst inventory",
+  "why_second_authentic_field_not_qualified": "The retained original input inventory has one active macro case, Andelst. No second independent source-complete site input/measurement and admission authority was identified in this registered inventory. Manufacturing another normalized example cannot establish this requirement. This is not a claim that no other dataset exists outside this repository.",
+  "no_second_field_or_historical_equivalence_promotion": true
+}

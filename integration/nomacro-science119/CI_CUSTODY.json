@@ -1,0 +1,4377 @@
+{
+  "stage": "ACTUAL119_COUPLED_SOIL_SKIN_TISSUE_FULL_EXTERNAL_SENSIBLE_ENERGY_EVIDENCE_CUSTODY",
+  "qualified_code_M": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+  "actual_code_actors": {
+    "PR": 2108,
+    "P": "310a20daad21850ebd3a184bd844de2049a0c45c",
+    "C": "dc7f9806b987a00041b7b86c1771493d43536c76",
+    "S": "2ad47d735fdbbd08991710308aceee2f7e0ae0cc",
+    "M": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+    "actual_tree": "76c6201d13a3ac526aa4f030333659a8a1c43ef2",
+    "branch": "codex/nomacro-science119-coupled-tissue-energy",
+    "hard_guard_observed_tool_chunk": "a7df59",
+    "genuine_S_retained_ref": "refs/heads/codex/nomacro-science119-pr2108-genuine-s"
+  },
+  "code_admission_custody": {
+    "data": "075f004e21317cba4541f597c6d069d2866a51ab",
+    "ref": "refs/heads/codex/nomacro-science119-code-admission-data",
+    "path": "integration/nomacro-science119/AUDIT/SCIENCE119_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 4416494,
+    "sha256": "74b01167d9971da6a6dc87e662c890e5c0bfb4f5c898a3bfde1fdf7210f13d5f",
+    "logical_files": 320,
+    "reused_prior_audit_members": 0,
+    "actual_code_M": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+    "actual_C": "dc7f9806b987a00041b7b86c1771493d43536c76",
+    "actual_S": "2ad47d735fdbbd08991710308aceee2f7e0ae0cc",
+    "hard_guard_observed_tool_chunk": "a7df59",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_and_external_source_bytes_read_back": true
+  },
+  "original_source_HTTP_custody": {
+    "PR": {
+      "data": "30e43db5320a4c1d14d1630885e6030fa4a36571",
+      "ref": "refs/heads/codex/nomacro-science119-pr-source-http-data",
+      "path": "integration/nomacro-science119/AUDIT/SCIENCE119_PR_SOURCE_HTTP_V1.zip",
+      "bytes": 54541,
+      "sha256": "494da574f194f6dd867b060ee0721171d9788e841da652609b1e2cd15ca2a28c",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "PR",
+      "original_role_preserved": true
+    },
+    "M": {
+      "data": "00dbca540d811cbc288cbdf64f3f9508addd4918",
+      "ref": "refs/heads/codex/nomacro-science119-m-source-http-data",
+      "path": "integration/nomacro-science119/AUDIT/SCIENCE119_M_SOURCE_HTTP_V1.zip",
+      "bytes": 54658,
+      "sha256": "695d0c5ae29fd94febfb3cf68486b6599491579e07e3ab72692a5795c55f045c",
+      "all_actual_Git_and_original_member_bytes_read_back": true,
+      "phase": "M",
+      "original_role_preserved": true
+    }
+  },
+  "original_unselected_PR_contexts": {
+    "actual_head": "dc7f9806b987a00041b7b86c1771493d43536c76",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [],
+    "unselected": [
+      {
+        "id": 49268045323,
+        "name": "SWAP431 root constant LRV qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045624,
+        "name": "SWAP431 crop rootgrow DVS qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045744,
+        "name": "F-MIG431-INT12-P0 qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045688,
+        "name": "PUB-P2E02 Reference uncertainty",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045771,
+        "name": "F-MIG431-INT12-E detailed interception qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045742,
+        "name": "F-PERF-CANON01 D AHL50",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045240,
+        "name": "PUB-P2E01 E0 paired pilot",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045093,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045151,
+        "name": "F-MIG431 LOW08-A qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045668,
+        "name": "F-PERF-CANON01 B1 recomposition",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045237,
+        "name": "SWAP431 crop CO2 response qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045855,
+        "name": "F-CI107 RossFast transform cache admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045642,
+        "name": "SWAP431 empirical root oxygen qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045199,
+        "name": "F-GC42 live whole-window service",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045280,
+        "name": "MC-NUT01 focused native qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045117,
+        "name": "PUB-P2E04 Reference failure census",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045198,
+        "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045202,
+        "name": "PUB-P2E04 Reference B/C sweeps",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045194,
+        "name": "F-CI110 reconstructed performance admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045104,
+        "name": "PUB-P1E02 post-solver rollback",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045715,
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      },
+      {
+        "id": 49268045619,
+        "name": "F-MIG431-INT12-D Gash qualification",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "pull_request",
+        "head_sha": "dc7f9806b987a00041b7b86c1771493d43536c76"
+      }
+    ]
+  },
+  "original_unselected_canonical_contexts": {
+    "actual_head": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [
+      {
+        "run": 49269172012,
+        "job": 151582662240,
+        "file": "M_UNSELECTED_JOB151582662240_ORIGINAL_FULL_DECODED119.log",
+        "bytes": 776881
+      }
+    ],
+    "unselected": [
+      {
+        "id": 49269172012,
+        "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "failure",
+        "event": "push",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532"
+      },
+      {
+        "id": 49269171860,
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "push",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532"
+      },
+      {
+        "id": 49269171950,
+        "name": "F-GC fixed-interface groundwater closeout",
+        "selected": false,
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "event": "push",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532"
+      }
+    ]
+  },
+  "original_code_main_preview_roles": {
+    "actual_head": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+    "all_observed_terminal": true,
+    "all_observed_failures_original_full_logs_preserved": true,
+    "unselected_contexts_not_new_scientific_PASS": true,
+    "unselected_actual_models_not_inferred": true,
+    "failures": [],
+    "unselected": [
+      {
+        "id": 49269218828,
+        "name": "F-PE-SETUP04 scalable bootstrap production admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218831,
+        "name": "Cold current limiter graph native writer publication",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218832,
+        "name": "DATAQUAL15 contact action memory and macro liquid temperature",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218833,
+        "name": "F-PE-SHORTSTEP01 Reference Richards short-duration pathology",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218834,
+        "name": "PUB-ME D4 speculative restart",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218852,
+        "name": "F-APP08 Rutter output typed composition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218857,
+        "name": "PUB-ME D1 transition authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218860,
+        "name": "PPA-WU05-A macropore authority review",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218870,
+        "name": "MC-SOL01 original SWP chemistry",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218872,
+        "name": "PPA-WU04-B Boesten evaporation admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218873,
+        "name": "F-PE-ELASTIC08 runtime materialization",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218889,
+        "name": "MC-SOL01 nonlinear persistent pond",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218919,
+        "name": "Bounded macro source window09",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218931,
+        "name": "F-PE-MULTI03 deterministic load-balanced groundwater scheduling",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218943,
+        "name": "SWAP5-PERF01 exact implementation admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218945,
+        "name": "F-GC50 iMOD Coupler product integration reconcile",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269218996,
+        "name": "F-PE-APPROX01 A1 production qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219081,
+        "name": "DATAQUAL15 nonlinear contact and accepted thermal process data",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219138,
+        "name": "Bounded macro daily forcing11",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219243,
+        "name": "DATAQUAL15 bounded joint contact contracts",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219284,
+        "name": "F-PE-REPRO02 difficult-origin admissibility",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219294,
+        "name": "Current Reference uncertainty build qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219299,
+        "name": "DATAQUAL15 full-column contact and transport donor evidence",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219300,
+        "name": "F-PE-LIVE01 required live-trial rebaseline",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219306,
+        "name": "SW431 crop B1.11 sowing temperature node qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219320,
+        "name": "F-CI110 reconstructed performance admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219325,
+        "name": "SW431 crop F-KT B110 shared-owner scientific successor",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219336,
+        "name": "F-CI72 EB-I23 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219344,
+        "name": "DATAQUAL15 native coupled heat feedback and acceptance",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219347,
+        "name": "F-PE-TEMPORAL03 dynamic-history oracle qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219349,
+        "name": "Exact deployed current native writer publication and immutable authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219365,
+        "name": "MC-NUT01 historical actual B112 project startup",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219367,
+        "name": "MC-SOL01 dynamic accepted temperature decay",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219389,
+        "name": "F-CI109R1 F-APP09 current canonical admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219393,
+        "name": "F-PE-PROFILE06 difficult Richards characterization",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219397,
+        "name": "F-PE-TEMPORAL08 production c0.65 admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219400,
+        "name": "DATAQUAL15 current contact and energy diagnostics",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219405,
+        "name": "F-CI canonical qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219417,
+        "name": "DATAQUAL15 contact constraint and conservative physical heat research",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219419,
+        "name": "SW431 crop accepted physical soil temperature",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219420,
+        "name": "Private standalone pond thermal native layouts",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219425,
+        "name": "F-PE-MULTI01 current-canonical scaling",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219431,
+        "name": "MC-NUT01 source field inventory",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219432,
+        "name": "F-CI71 F-SI37 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219439,
+        "name": "F-PE-BALTOL01 Reference balance tolerance qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219447,
+        "name": "PUB-ME D5 workspace authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219459,
+        "name": "F-CI67P RossFast D3R policy preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219465,
+        "name": "F-CI96 F-ROSS12 postimage preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219467,
+        "name": "MC-SOL01 dynamic thermal pond and file application",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219477,
+        "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219488,
+        "name": "PPA-WU04-A Black evaporation admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219501,
+        "name": "SW431 crop F-KT immutable B110 parameter identity qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219523,
+        "name": "Private complete pond thermal writer qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219530,
+        "name": "PPA-WU04 stateful ET interception scientific review",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219538,
+        "name": "SW431 crop B1.11 pressure-head average qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219539,
+        "name": "SW431 crop B110 grid sowing preflight qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219541,
+        "name": "TRACE research integrity",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219544,
+        "name": "F-PE-ZERO-WASTE01 paired runtime",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219553,
+        "name": "F-PE-TEMPORAL10 demand-directed temporal constitutive evaluation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219569,
+        "name": "Bounded macro public bootstrap08",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219617,
+        "name": "Documentation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219619,
+        "name": "F-APP07 Hupsel TCS1 DCS2 irrigation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269219655,
+        "name": "F-PE-REPRO01 exact coupled nondeterminism",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269220461,
+        "name": "F-PE-TEMPORAL02 corrector temporal frontier",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221103,
+        "name": "F-PE-ELASTIC05 production typed elastic storage",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221194,
+        "name": "F-PE-PHYS01 physical backend decomposition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221293,
+        "name": "F-PE-PROFILE05R2 post-repair practical stack",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221442,
+        "name": "Private three-codec native writer publication",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221794,
+        "name": "F-SI39 B1.11 KSATEXM preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221882,
+        "name": "F-VQ87 F-GC25 MultiSWAP independent qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221941,
+        "name": "Current complete joint native and occupied target qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269221999,
+        "name": "F-PE-APPROX02 A2C production qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222213,
+        "name": "Bounded macro source mapping07",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222281,
+        "name": "F-PERF-CANON01 B1 recomposition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222299,
+        "name": "Selected current optional macro integration05",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222326,
+        "name": "F-PE-PROFILE04 end-to-end rebaseline",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222356,
+        "name": "F-PE-MULTI02 worker-local groundwater research",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222388,
+        "name": "F-CI73 F-GC25 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222450,
+        "name": "Exact PR1605 cold335 writer dependency research",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222539,
+        "name": "F-TB13 legacy analytical reference preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222552,
+        "name": "PPA-WU05-C oxygen authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222553,
+        "name": "Exact deployed three joint native readers and immutable history",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222594,
+        "name": "MC-NUT01 historical activation focused",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222603,
+        "name": "F-PE-TANGENT01 accepted-trajectory tangent authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222670,
+        "name": "F-PE-SETUP05 post-admission setup reprofile",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222699,
+        "name": "F-PE-PROFILE05 practical-stack rebaseline",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222725,
+        "name": "F-PE-BALTOL02 scaled Reference balance-floor admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222819,
+        "name": "PPA-WU03 common forcing adapter",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269222969,
+        "name": "MC-SOL01 file-driven Reference column",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223021,
+        "name": "F-PE-TEMPORAL06 production-shaped coupling qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223033,
+        "name": "SW431 crop accepted F-KT head depth binding",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223034,
+        "name": "F-VQ89 F-SI37 independent qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223035,
+        "name": "F-PE-APPROX04 response surrogate research",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223057,
+        "name": "MC-SOL01 SURFACE-AGE01 isolated native process",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223081,
+        "name": "F-PE-ENDPOINT01 dynamic endpoint authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223161,
+        "name": "SWAP431 unified root-growth transaction qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223232,
+        "name": "Unmodified original pond thermal build qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223288,
+        "name": "Performance measurement tools",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223299,
+        "name": "Joint RC1 actual composed-source admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223310,
+        "name": "F-CI73P F-GC25 canonical postimage reconciliation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223318,
+        "name": "F-PE-TEMPORAL09 temporal service decomposition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223345,
+        "name": "MC-CROP01 file weather production",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223461,
+        "name": "MC-NUT01 source ages B1.12 owner",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223494,
+        "name": "F-PE-TEMPORAL07 c0.65 coupling admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223495,
+        "name": "F-CI79 EB-I25 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223499,
+        "name": "F-CI70 EB-I22 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223509,
+        "name": "F-PERF-CANON01 B2 large-N",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223513,
+        "name": "PUB-ME D3 origin authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223547,
+        "name": "F-PE-ORCH01 hot-loop orchestration decomposition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223551,
+        "name": "PPA-WU02 lower-boundary prescribed-qbot admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223593,
+        "name": "SW431 crop atomic accepted hydrothermal snapshot qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223601,
+        "name": "F-PE-APPROX03 temporal effort research",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223607,
+        "name": "Exact current phase writer publication and immutable authority",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223615,
+        "name": "SW431 crop accepted hydraulic provenance qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223624,
+        "name": "Bounded macro full wet day12",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223644,
+        "name": "F-PERF-CANON01 C PLANVALID01",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223649,
+        "name": "PPA-LOW02-TIME legacy prescribed-qbot application",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223663,
+        "name": "Current Reference drainage build qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223685,
+        "name": "PPA-WU05 advanced water-process triage",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223716,
+        "name": "F-PE-DIR01 active repair qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223752,
+        "name": "F-PE-TEMPORAL04 oracle-based temporal policy qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223768,
+        "name": "F-PE-TEMPORAL05 blinded temporal Pareto frontier",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223787,
+        "name": "F-PE-ELASTIC09 application bootstrap",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223801,
+        "name": "MC-NUT01 focused native qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223834,
+        "name": "SWAP431 nutrient fixation qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223835,
+        "name": "PPA-WU01 production application bootstrap",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223857,
+        "name": "Cold current event graph native writer publication",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223892,
+        "name": "SW431 crop certified daily preflight O0 O2",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223929,
+        "name": "F-CI74 EB-I24 moving preservation",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223960,
+        "name": "VQ reference qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269223963,
+        "name": "F-PE-REPAIR01 root-sink qbot ownership",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269224069,
+        "name": "F-CI73 F-GC25 current-canonical admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269224571,
+        "name": "F-PE-BASE01 base q-state decomposition",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269224616,
+        "name": "F-PE-TEMPORAL11 production admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269225127,
+        "name": "F-PERF-CANON01 D AHL50",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269225715,
+        "name": "Private complete age and native N logical reader qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269226052,
+        "name": "Complete joint occupied target atomic refusal",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269226822,
+        "name": "PUB-P2E01 E0 paired pilot",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269227190,
+        "name": "PUB-ME D6 rejected publication",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269227581,
+        "name": "Private pond thermal native logical qualification",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269227592,
+        "name": "F-APP06 Hupsel SWINTER0 identity",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269227930,
+        "name": "F-PE-MULTI04 production groundwater parallel admission",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      },
+      {
+        "id": 49269227960,
+        "name": "F-APP05 Rutter typed envelope",
+        "head_sha": "67d5ced74953198b852bac69f1e5f3df7d5ba532",
+        "event": "pull_request",
+        "status_before": "completed",
+        "conclusion_before": "cancelled",
+        "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS"
+      }
+    ]
+  },
+  "code_M_main_preview": {
+    "contexts": 143,
+    "terminal_conclusions": {
+      "cancelled": 143
+    },
+    "role": "NOT_SELECTED_MAIN_PREVIEW_NOT_NEW_SCIENTIFIC_PASS",
+    "actual_model_executions": "NOT_INFERRED"
+  },
+  "original_negative_and_diagnostic_roles_preserved": {
+    "previous_actual118": {
+      "status": "ACTUAL118_GENUINE_SOURCE_AND_PURE_METADATA_SIGNATURES_WITH_UNQUALIFIED_ORIGINAL_CRC_FAILURE_PRESERVED",
+      "actual_code_M": "dbbfe8b696502173d14b0ee0f746b1da3172c6b9",
+      "actual_metadata_M": "310a20daad21850ebd3a184bd844de2049a0c45c",
+      "source_controls_per_actor": 433,
+      "metadata_controls_per_actor": 10,
+      "positive_trials": 90,
+      "refused_trials": 66,
+      "thermal_prefixes": 48,
+      "prior117_thermal_prefixes": 768,
+      "prior116_actual_thermal_prefixes": 2782,
+      "original116_wrong_summary_count": 2778,
+      "original_failed_O2_integrity_source_preserved_unqualified": true,
+      "old_closed_owners_executed": false,
+      "old_owner_HEAD_projected": false,
+      "all_original_failure_censor_unequal_and_wrong_summary_roles_preserved": true,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "whole_SWAP_energy_qualified": false
+    },
+    "current_actual_late_coupled_refusals": 54
+  },
+  "current_read_qualification_summary": {
+    "status": "CURRENT119_SIX_PROFILE_ACTUAL_COUPLED_CELL_SKIN_TISSUE_AND_FULL_EXTERNAL_ENERGY_WITH_ATOMIC_LATE_REFUSAL_BYTES_READ",
+    "previous118": {
+      "status": "ACTUAL118_GENUINE_SOURCE_AND_PURE_METADATA_SIGNATURES_WITH_UNQUALIFIED_ORIGINAL_CRC_FAILURE_PRESERVED",
+      "actual_code_M": "dbbfe8b696502173d14b0ee0f746b1da3172c6b9",
+      "actual_metadata_M": "310a20daad21850ebd3a184bd844de2049a0c45c",
+      "source_controls_per_actor": 433,
+      "metadata_controls_per_actor": 10,
+      "positive_trials": 90,
+      "refused_trials": 66,
+      "thermal_prefixes": 48,
+      "prior117_thermal_prefixes": 768,
+      "prior116_actual_thermal_prefixes": 2782,
+      "original116_wrong_summary_count": 2778,
+      "original_failed_O2_integrity_source_preserved_unqualified": true,
+      "old_closed_owners_executed": false,
+      "old_owner_HEAD_projected": false,
+      "all_original_failure_censor_unequal_and_wrong_summary_roles_preserved": true,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "whole_SWAP_energy_qualified": false
+    },
+    "profiles": {
+      "local/O0": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      },
+      "local/O2": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      },
+      "Windows/O0": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "actual_binary_sha256": "265a968f93f9a5fc820bf63273c6111070ee47ab4fced4368fc23fc15f765eb8",
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      },
+      "Windows/O2": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "actual_binary_sha256": "b63306c43ee44df6621792a8ad69e07348fb80ffe5683bc2873a8b30d770fd4e",
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      },
+      "Ubuntu/O0": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "actual_binary_sha256": "27a42e52005871e1b3511cd30315fb0dc3265d3de2dd064f90112998f61bd7e7",
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      },
+      "Ubuntu/O2": {
+        "observations": [
+          {
+            "case": 1,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 2,
+            "produced": true,
+            "cell_residuals": [
+              "-1.101891487794628557525570370254837541735597136668441686359930397678822561459880388366E-14",
+              "9.459694884906199772471844298626045907839253526009837072139727635224989221054986718284E-15"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "3.34535003340607637789052844199836156285931577925030211417833925224840641021728515625E-15",
+            "leaf_residual": "2.86148177022146312233680229612675736229131295167384547663785671564406389949266068490E-16",
+            "material_storage_change": "4.56905546325111622252279630629345774650573730468750",
+            "water_storage_change": "0E-96",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-5.1907182034683084929080680755333668086051649150922664533017012653760491937103683901167E-15",
+            "actual_root_energy": "0.02618651315492888961109703095875348770597429138599191141820137243771805203236063489771299308650426914",
+            "incorrect_initial_root_energy": "0.02591599999999999936649459908455376364323995068445349113061253983395209460338648455035581719130277634",
+            "soil_temperature": [
+              26.95357254172808,
+              34.23691885361846
+            ],
+            "skin_temperature": 30.24311360025996,
+            "leaf_temperature": 14.569055463251116
+          },
+          {
+            "case": 3,
+            "produced": true,
+            "cell_residuals": [
+              "-1.606986026247558395083809474936596138173951504602629186623291556195245323902614176887E-14",
+              "8.803674000951138252892797376057873104772141319853188273719082141685883389400142707752E-15"
+            ],
+            "water_mass_residuals": [
+              "4.5511080255973557218140967961517162621021270751953125E-17",
+              "3.551100928068928741510035251849330961704254150390625E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-54"
+            ],
+            "skin_residual": "1.405099920264538103918350271543342519253445409982417046990121889393776655197143554688E-15",
+            "leaf_residual": "5.88303994251209072510932137116477497123059360595309641439598635770380496978759765625E-16",
+            "material_storage_change": "4.909165937186607209241628879681229591369628906250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "-9.259590176040192874374579781967908293343878496750830280943553945430727001801902381423E-15",
+            "actual_root_energy": "0E-95",
+            "incorrect_initial_root_energy": "0E-47",
+            "soil_temperature": [
+              17.21005891678511,
+              24.2612429465637
+            ],
+            "skin_temperature": 21.56529947241016,
+            "leaf_temperature": 14.909165937186607
+          },
+          {
+            "case": 4,
+            "produced": true,
+            "cell_residuals": [
+              "1.63730957002658736540230844132474253728401302041544139385999859878517896197484124447E-15",
+              "1.1816527135019813218037741987392202144098691231407718843896861354369710417465937971694E-14"
+            ],
+            "water_mass_residuals": [
+              "5.4535369276020873030574875883758068084716796875000E-17",
+              "-1.2237932021930131298859123489819467067718505859375E-17"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.8585163301782381285515344137943666543892351276570909375816028140868865365326078530485E-16",
+            "leaf_residual": "9.83499806068280964346936266540114710366509317174744628627519513351913002559304369340E-16",
+            "material_storage_change": "4.563184995962934920044062891975045204162597656250",
+            "water_storage_change": "0E-94",
+            "material_in": "0",
+            "material_out": "0E-47",
+            "complete_external_residual": "1.2284485265960295806237960720797393305577271421882706515371180158394287723228214061514432E-14",
+            "actual_root_energy": "0.01791119665562559283180086683000767300094184249728571217010441179591149742120531287736745933245028354",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.17573550644106,
+              24.2576369662514
+            ],
+            "skin_temperature": 21.385030601780848,
+            "leaf_temperature": 14.563184995962935
+          },
+          {
+            "case": 5,
+            "produced": true,
+            "cell_residuals": [
+              "-2.54176833729022845289330644247225796158889556223551965335475284295266530912580800768E-15",
+              "-1.3004205281781717017112694084849574605361330750748649617798419205060776552725643552975E-14"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-6.7288297329881618935587539453990757465362548828125E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "3.38813178901720135627329000271856784820556640625E-21"
+            ],
+            "skin_residual": "2.558976614613967799015434060486727371081197460016276590266670609707944095134735107422E-15",
+            "leaf_residual": "8.76094585752245834049322037156533472473510907725872765051682526291030342342358006364E-16",
+            "material_storage_change": "4.5631382052238684821077185915783047676086425781250",
+            "water_storage_change": "0E-95",
+            "material_in": "0",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.89810448194381591030707566249650934105049346807263186264715251840124162993285446744458E-14",
+            "actual_root_energy": "0.01784523799237040395942609791782201170050510801118648664700735720603778049853374904604309645162385145",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.192018395352548,
+              24.115285169386986
+            ],
+            "skin_temperature": 21.549232137998015,
+            "leaf_temperature": 14.563138205223868
+          },
+          {
+            "case": 6,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-4.83532250598174166373676091389375592487529585864652778575571171883961098006169473331E-16",
+            "material_storage_change": "9.227702604446341716482038464164361357688903808593750",
+            "water_storage_change": "0E-95",
+            "material_in": "5.000",
+            "material_out": "0E-48",
+            "complete_external_residual": "-1.4658016321284738305053869008388156117289353656641107937652051970203485395867958573961E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 15.382162083557073
+          },
+          {
+            "case": 7,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "0.9223958159951202162574190879240632057189941406250",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "3.6407986053317067387524730293080210685729980468750",
+            "complete_external_residual": "-1.5134693252532864554230069690036464962937269793340869310535619837147029004797677704584E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 8,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "4.6375060777594468939122417449380730913467095696602029533225129044297842168460901079E-17",
+            "material_storage_change": "4.54970331953586359929886384634301066398620605468750",
+            "water_storage_change": "0.01901775987565990894785244765534915504107069960621966973185647205046600059007607985321339493948493589",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.51879236326605069403666675172269124406903503382023627457608482711317443360425889483678E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.549703319535864
+          },
+          {
+            "case": 9,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-5.12539151010350142651402620793943472387111696240181391435028530483641608860229505886E-16",
+            "material_storage_change": "4.51532420946089807500811730278655886650085449218750",
+            "water_storage_change": "0.02069427685141294117561206352687237944040706384223385466874458495435353030192101880032997703233464777",
+            "material_in": "0",
+            "material_out": "0E-49",
+            "complete_external_residual": "-1.46290094208725623287761424789835882373897715462655793247925946116038048850138985414051E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.515324209460898
+          },
+          {
+            "case": 10,
+            "produced": true,
+            "cell_residuals": [
+              "-1.396928338506971518653414411772190281389951556098344400016871007157191641907942189269E-14",
+              "-3.8049418224650201046390870793609759976498259691822039474846232838729287345823097956E-17"
+            ],
+            "water_mass_residuals": [
+              "-3.4491181612195109806862092227675020694732666015625E-17",
+              "-1.21972744404619248825838440097868442535400390625E-18"
+            ],
+            "gas_mass_residuals": [
+              "0E-54",
+              "0E-55"
+            ],
+            "skin_residual": "1.134215768588547083847010111262019135900869421830494676584066837676800787448883056641E-15",
+            "leaf_residual": "-6.855319350047917197475409741066746839613449164891405692003304940417489076450342708E-18",
+            "material_storage_change": "4.56319442132682695500989211723208427429199218750",
+            "water_storage_change": "0E-93",
+            "material_in": "0",
+            "material_out": "0E-46",
+            "complete_external_residual": "-1.51346932525328645542300696900364649629372697933408693105356198371470290047976777045855E-14",
+            "actual_root_energy": "0.01792448313956170404225103267857458957720835785855241893768707141508149754616296004655885956330357796",
+            "incorrect_initial_root_energy": "0.01755599999999999953430307453317022516153059880496349508200127850516408800629619690880645066499710083",
+            "soil_temperature": [
+              17.210058949887028,
+              24.261242876235013
+            ],
+            "skin_temperature": 21.56529950189155,
+            "leaf_temperature": 14.563194421326827
+          },
+          {
+            "case": 11,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 12,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 13,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11802
+          },
+          {
+            "case": 14,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11704
+          },
+          {
+            "case": 15,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 16,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 17,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          },
+          {
+            "case": 18,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 102,
+            "leaf_status": 0
+          },
+          {
+            "case": 19,
+            "produced": false,
+            "status": 11905,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 2,
+            "leaf_status": 0
+          },
+          {
+            "case": 20,
+            "produced": false,
+            "status": 11904,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 21,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11702
+          },
+          {
+            "case": 22,
+            "produced": false,
+            "status": 11901,
+            "actual_soil_trial_produced": false,
+            "leaf_trial_attempted": false,
+            "soil_status": 0,
+            "leaf_status": 0
+          },
+          {
+            "case": 23,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11701
+          },
+          {
+            "case": 24,
+            "produced": false,
+            "status": 11906,
+            "actual_soil_trial_produced": true,
+            "leaf_trial_attempted": true,
+            "soil_status": 0,
+            "leaf_status": 11803
+          }
+        ],
+        "actual_binary_sha256": "90fec2e50f557100520d096469156400558b82eb92ea94763ebbc90e4dfcd33e",
+        "positive_controls": 10,
+        "refusal_controls": 14,
+        "late_refusals_after_actual_soil": 9,
+        "actual_exact_input_and_state_controls": 24,
+        "actual_full_direct_retries": 24
+      }
+    },
+    "positive_controls": 60,
+    "refusal_controls": 84,
+    "late_refusals_after_actual_soil": 54,
+    "actual_exact_input_and_state_controls": 144,
+    "actual_full_direct_retries": 144,
+    "fixed_energy_gate_J_cm2": "1e-9",
+    "maximum_absolute_local_or_full_residual_J_cm2": "1.898104481943815910307075662E-14",
+    "actual_driver_calls": {
+      "per_profile_coupled_trials": 49,
+      "total_coupled_trials": 294,
+      "accepted_including_initial_and_retries": 210,
+      "refused": 84
+    },
+    "joint_native_publication_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "old_closed_owners_executed": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "inherited118_actual_admission": {
+    "status": "ACTUAL118_GENUINE_SOURCE_AND_PURE_METADATA_SIGNATURES_WITH_UNQUALIFIED_ORIGINAL_CRC_FAILURE_PRESERVED",
+    "actual_code_M": "dbbfe8b696502173d14b0ee0f746b1da3172c6b9",
+    "actual_metadata_M": "310a20daad21850ebd3a184bd844de2049a0c45c",
+    "source_controls_per_actor": 433,
+    "metadata_controls_per_actor": 10,
+    "positive_trials": 90,
+    "refused_trials": 66,
+    "thermal_prefixes": 48,
+    "prior117_thermal_prefixes": 768,
+    "prior116_actual_thermal_prefixes": 2782,
+    "original116_wrong_summary_count": 2778,
+    "original_failed_O2_integrity_source_preserved_unqualified": true,
+    "old_closed_owners_executed": false,
+    "old_owner_HEAD_projected": false,
+    "all_original_failure_censor_unequal_and_wrong_summary_roles_preserved": true,
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "whole_SWAP_energy_qualified": false
+  },
+  "original_failure_censor_unqualified_unequal_and_wrong_summary_roles_preserved": true,
+  "new_default_physical_model_selected": false,
+  "production_default_B1_patch_selected": false,
+  "joint_native_publication_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "whole_crop_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "root_task_active": true
+}

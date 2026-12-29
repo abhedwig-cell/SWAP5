@@ -1,0 +1,32 @@
+{
+  "status": "EXPLICIT_STORAGE_METADATA_ROLE_CLARIFICATION_ORIGINAL_BYTES_AND_PRIOR_MANIFESTS_PRESERVED",
+  "original_retention_data": "1637aefe86ac7188f7f5064b396d8768d5bffa19",
+  "changes": [
+    {
+      "path": "integration/f-ci/nomacro-complete01/SWKMEAN65_TEN_TARGETED_WINDOWS_O0_PRIMARY_COLD_NATIVE_TEMPERATURE_HYDRAULIC_POINT_LAWS_AND_ORIGINAL_READER_FAILURE_ROLES_RAW_V3.json",
+      "original_manifest_sha256": "6cb20e4ac9c7045354f9bed59805a489b50449b143366e277f19fd727f28d246",
+      "original_manifest_blob": "51b32de9e9bfad54f2f0a17c46e0a551c3e6160d",
+      "original_copied_retainer_fields": {
+        "model_executions": 0,
+        "compiler_executions": 0
+      },
+      "corrected_manifest_sha256": "8b318227880b68f2a6f6ca75dffb5fb300562b2ac58e8226678f6d681f12783e",
+      "archive_sha256_unchanged": "f635fdf470f884d6f0062f1c5bb6c4d279ba181d1c7bd2222317c4151887a2d4"
+    },
+    {
+      "path": "integration/f-ci/nomacro-complete01/SWKMEAN65_TEN_PUBLIC_TRANSACTIONS_COHERENT_FOOTER_HYDRAULIC_TEMPERATURE_CONTROLS_AND_TRUE64_PARENT_CUSTODY_RAW_V4.json",
+      "original_manifest_sha256": "50859dc35d41d56914f54098d46ff5b3c18f2c9f83028adb25dccd54916f00a6",
+      "original_manifest_blob": "65962b753d6b22bef616857ddc23bd3efa57f957",
+      "original_copied_retainer_fields": {
+        "model_executions": 0,
+        "compiler_executions": 0,
+        "source_only_not_runtime_qualified": true
+      },
+      "corrected_manifest_sha256": "956b8274deb70c16f11ce62f8135cd36c432da83b27659e60a4da41a55418530",
+      "archive_sha256_unchanged": "47d1e4de3848d28d6fa5f5d684048b9ca16409455f256a409ed282d938f73f14"
+    }
+  ],
+  "scientific_evidence_bytes_changed": false,
+  "original_failure_or_producer_roles_changed": false,
+  "canonical_admission": false
+}

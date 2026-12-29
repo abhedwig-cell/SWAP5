@@ -1,0 +1,44 @@
+{
+  "PR": 2123,
+  "base": "b29085df7edbdee01d220478856029b28379fbe5",
+  "candidate": "8ea879ac00336aa86c0a974bfa110f652af7e56d",
+  "canonical_merge": "cd5544b51e4b03c7ac0023f90d066f8d79c259e2",
+  "exact_parents_verified": true,
+  "full_tree_equals_qualified_candidate": true,
+  "production_source": "337b171b192b7683398f4065acad4b5d1cccefc4",
+  "fresh_867_native187": 49566269357,
+  "fresh_8ea_source_canonical_FSI35_RC1": [
+    49568115458,
+    49568115469,
+    49568115476,
+    49568247939
+  ],
+  "initial_RC1_shallow_failure_retained": true,
+  "external_reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "scope": "Selected original legacy physical/accepted solver history rollback; real private capsule witness; immediate retry; zero-damping and required-receipt minimum-step refusal",
+  "complete_original_private_state_or_full_functional_closure_claim": false,
+  "release_or_tag_created": false,
+  "postmerge_selected_workflows": {
+    "push_canonical": 49571959757,
+    "aggregate_canonical": 49572025325,
+    "aggregate_FROSS": 49572031441,
+    "aggregate_RC1": 49572024224
+  },
+  "postmerge_selected_state": "All selected terminal SUCCESS; original raw custody complete, ZIP CRC and SHA-256 verified",
+  "postmerge_raw_custody": {
+    "PUSH": {
+      "receipt": "CI_M5_PUSH_RECEIPT.json",
+      "zip": "CI_M5_PUSH_LOGS.zip",
+      "sha256": "dfc3a08600690233df59a3693f932d3b40d57ac2f647234e2df2bad5a3869089",
+      "crc_readback": "PASS"
+    },
+    "AGGREGATE": {
+      "receipt": "CI_M5_AGGREGATE_RECEIPT.json",
+      "zip": "CI_M5_AGGREGATE_LOGS.zip",
+      "sha256": "cbc0973931b7b5048c9403e9a53340965cfa06906f836afb6f38c312d19fca47",
+      "crc_readback": "PASS"
+    }
+  }
+}

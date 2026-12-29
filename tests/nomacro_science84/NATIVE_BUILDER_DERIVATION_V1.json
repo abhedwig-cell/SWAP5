@@ -1,0 +1,53 @@
+{
+  "parent": "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+  "original_path": "tests/nomacro_science83/native_build83.py",
+  "original_sha256": "48d34e6a91bac82eba3f6a91d74c4a2c755a4efba5952bdb629e59d81097cd31",
+  "replacements": [
+    [
+      "nomacro_science83",
+      "nomacro_science84"
+    ],
+    [
+      "build_persistent83",
+      "build_persistent84"
+    ],
+    [
+      "SELECT_NATIVE83",
+      "SELECT_NATIVE84"
+    ],
+    [
+      "EXACT83",
+      "EXACT84"
+    ],
+    [
+      "PERSISTENT83",
+      "PERSISTENT84"
+    ],
+    [
+      "fixture83.o",
+      "fixture84.o"
+    ],
+    [
+      "phase_exhaustion83.exe",
+      "phase_mixed84.exe"
+    ],
+    [
+      "ACTUAL_PHASE_EXHAUSTION_EMPTY_SURFACE",
+      "ACTUAL_MIXED_PHASE_RETENTION_EXPORT"
+    ],
+    [
+      "ACTUAL_BARE_CONTINUATION_NO_PHASE_EQUATIONS",
+      "ACTUAL_MIXED_PHASE_COOLING_NO_EXPORT"
+    ],
+    [
+      "COMPILER_INPUT_CUSTODY83",
+      "COMPILER_INPUT_CUSTODY84"
+    ],
+    [
+      "LOCAL83_PERSISTENT_WARM_EXHAUSTION_TO_BARE",
+      "LOCAL84_PERSISTENT_MIXED_RETENTION_AND_COOLING"
+    ]
+  ],
+  "new_sha256": "d12f33716112563891b18c048d13195cd1b0ffbe6ba97bca453f4277e1bff299",
+  "same_host_cache_helper": "tests/nomacro_science82/native_cache82.py"
+}

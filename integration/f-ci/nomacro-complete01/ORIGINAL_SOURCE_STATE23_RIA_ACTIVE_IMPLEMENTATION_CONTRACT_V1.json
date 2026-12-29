@@ -1,0 +1,58 @@
+{
+  "status": "NEXT_COHERENT_IMPLEMENTATION_CONTRACT_SOURCE_DERIVED_NOT_IMPLEMENTED",
+  "actual_observer": "39f6db5aba659a64e4f2359f6c98a4e66525df1f",
+  "original_archive_sha256": "1a2d798994c2990b397f9349317e3a26f40662fbcff55c9ea484dd638af45151",
+  "original_RIA_member_sha256": "a8695bbcb45ae4967686ae4dfbb7e365e91658a190165e86487ee9e5f1ffa9b3",
+  "original_MvG_functions_member_sha256": "a27252d216da65ce20ed3a173ade5404a0f31241ac87349edadb3b3ff9d63390",
+  "scope": "All12 original liquid plus optional vapor conductivity at fixed actual soil-node temperature; explicit and implicit state composition considered together",
+  "unchanged_original_K": "SingleKcomponents and CondVap remain byte-exact; distinguish original storage capacity from dWCRIA/dh",
+  "derivative_contract": {
+    "liquid": "Differentiate exact selected Kcap/Kad branch using returned Kliq; do not differentiate Kliq+Kvap as liquid",
+    "retention": "Differentiate WCRIA wet/dry/saturated branches directly; do not include SpecificStorage",
+    "vapor": "For negative internal h with active unfloored vapor, dKvap/dh = Kvap*(M*g/(100*R*T) -(10/3)*dWCRIA_dh/(porosity-WCRIA(h)))",
+    "signed_argument": "Internal h=-abs(hIn), hence vapor derivative reverses sign for positive original arguments; preserve separate hIn liquid saturated branch",
+    "limits": "Preserve individual original Kmin floors, strict air-entry and oven-dry branch order; test knots as one-sided branches rather than false smoothness",
+    "temperature": "dhconduc must pass actual tsoil(node); HeatOn true refreshes actual KvapV through unchanged original SingleKcomponents, false uses initialized original temperature cache"
+  },
+  "native_contract": {
+    "immutable": "Original HeatOn/VaporCond flags and initialized parameters/default temperature captured before any native read; no deserialization of immutable inputs",
+    "mutable": "Retain actual original KvapV and original Temp cache bytes where mutable; verify complete rollback/cold/native identity and transaction state",
+    "old_domain": "Keep all inactive-flag generated sources/codecs byte-identical; select a distinct active-domain codec and source only on actual active flags"
+  },
+  "qualification": {
+    "component": "Independent actual unchanged original K/WCRIA at positive/negative heads, wet/dry/junction/floor branches, both flag values and temperatures; O0/O2 finite differences plus byte-identical inactive parent outputs",
+    "runtime": "Only source-derived valid original thermal/NoHeat flag domains; preserve original dates/inputs except declared flag selector. Exact own/native refusal, cold restart, outputs, water/CDE and public transactions.",
+    "forbidden": "No invented original input, old BUILD rebinding, temperature/date/counter normalization, automatic fallback or tolerance relaxation"
+  },
+  "original_temperature_cache_references": [
+    "   TYPE KvapVariables ",
+    "     REAL (KIND = DP) :: WaterDensity, T, SaturatedVaporDensity, Diffusivity",
+    "!    - WaterDensity: the density of liquid water at the specified temperature",
+    "   END TYPE KvapVariables",
+    "                                  AbsTemp = -273.15000000000000000000_DP, DefaultTemperature = 12.0000000000000000000_DP, LowTemp = zero,                   &",
+    "!  DefaultTemperature: the temperature in degrees Celcius if none is given on input.",
+    "!  KvapV: This data structure stores temperature-dependent variables that govern water vapor diffusion: WaterDensity, T (in",
+    " IF (VaporCond .AND. (.NOT. HeatOn)) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)",
+    "     IF (HeatOn) CALL TempDependentTerms(Temp, KvapV%WaterDensity, KvapV%T, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)",
+    "     Kvap = CondVap(h, SWRCpars(iLayer,1), WCRIA(h), KvapV%T, KvapV%WaterDensity, KvapV%SaturatedVaporDensity, KvapV%Diffusivity)",
+    " SUBROUTINE TempDependentTerms(Temp, WaterDensity, AbsoluteTemp, SaturatedVaporDensity, VaporDiffusivity)",
+    "! - WaterDensity: the density of liquid water (arbitrary units, as long as they are consistent with those of the density of",
+    " REAL (KIND = DP), Intent(Out) :: WaterDensity, AbsoluteTemp, SaturatedVaporDensity, VaporDiffusivity",
+    "   WaterDensity = DensC1 + (DensC2 * LowTemp) - (DensC3 * (LowTemp**2)) + (DensC4 * (LowTemp**3))",
+    "   WaterDensity = DensC1 + (DensC2 * HighTemp) - (DensC3 * (HighTemp**2)) + (DensC4 * (HighTemp**3))",
+    "   WaterDensity = DensC1 + (DensC2 * Temp) - (DensC3 * (Temp**2)) + (DensC4 * (Temp**3))",
+    "   USE KVapor, ONLY: Temp, DefaultTemperature, VaporCond",
+    "   Temp = DefaultTemperature",
+    "   USE KVapor,                ONLY: Temp, DefaultTemperature, VaporCond",
+    "   Temp = DefaultTemperature",
+    " pure FUNCTION CondVap(h_in_cm, Porosity, WaterContent, T, WaterDensity, SaturatedVaporDensity, Diffusivity)",
+    "! - WaterDensity: the water density for T",
+    " REAL (KIND = DP), INTENT(IN) :: h_in_cm, Porosity, WaterContent, T, WaterDensity, SaturatedVaporDensity, Diffusivity",
+    "   CondVap = SaturatedVaporDensity * CondVap * M_H2O * g * RelativeHumidity / (R * T * WaterDensity)"
+  ],
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "global_valid_reachability": "NOT_SOLVED",
+  "global_family_and_gap_counts": "UNKNOWN",
+  "macro_work_touched": false
+}

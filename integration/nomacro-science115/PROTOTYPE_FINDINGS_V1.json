@@ -1,0 +1,70 @@
+{
+  "finite_rejection_only": {
+    "status": "INDEPENDENT_ORIGINAL_SDK_CANDIDATE_FINITE_NEWTON_RESULT_READ_POND_MASS_UNQUALIFIED",
+    "actual_reader_source": "c783ecb8f745211290593b04590dc6382e68a369",
+    "actual_candidate_source": "0326dc5fc182616f2a8d15f5361eefbfea3fa959",
+    "residual_predictor_selected": false,
+    "actual_current_matrices_finite": 4304,
+    "original_strict_byte_equal_initial_matrix_prefix": 315,
+    "first_affected_matrix": {
+      "call": 316,
+      "time": 37262.0,
+      "dt": 0.013333333333333334
+    },
+    "actual_original_binary_daily_records_finite": 36,
+    "actual_seed_events": 0,
+    "actual_nonfinite_trial_rejections": 5,
+    "actual_original_convergence_warnings": [
+      " WARNING from headcalc:          0 No convergence was reached of Richards equation at 2002-01-07,00:00:01 no more than 4 warnings per date - SWAP did continue!",
+      " WARNING from headcalc:          0 No convergence was reached of Richards equation at 2002-01-07,00:00:01 no more than 4 warnings per date - SWAP did continue!",
+      " WARNING from headcalc:          0 No convergence was reached of Richards equation at 2002-01-07,00:00:01 no more than 4 warnings per date - SWAP did continue!",
+      " WARNING from headcalc:          0 No convergence was reached of Richards equation at 2002-01-07,00:00:01 no more than 4 warnings per date - SWAP did continue!"
+    ],
+    "original_BLC_rounded_balance_line": "Balance Deviation   0.00    0.00   -0.50    0.00",
+    "original_BLC_rounded_pond_deviation_cm": "-0.50",
+    "interpretation": "Finite primitive/matrix/output and removal of convergence warnings do not qualify independent water conservation. Current strict all-node/pond receipt remains required.",
+    "physical_mass_qualified": false,
+    "convergence_warning_free_observed": false,
+    "current_public_runtime_qualified": false,
+    "native_four_qualified": false,
+    "canonical_admitted": false,
+    "production_default_selected": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "finite_rejection_with_original_inverse_predictor": {
+    "status": "INDEPENDENT_ORIGINAL_SDK_CANDIDATE_FINITE_NEWTON_RESULT_READ_POND_MASS_UNQUALIFIED",
+    "actual_reader_source": "c783ecb8f745211290593b04590dc6382e68a369",
+    "actual_candidate_source": "ec72000d49c73761ed6733f3b694a9b9b6ce0f5a",
+    "residual_predictor_selected": true,
+    "actual_current_matrices_finite": 2643,
+    "original_strict_byte_equal_initial_matrix_prefix": 314,
+    "first_affected_matrix": {
+      "call": 315,
+      "time": 37262.0,
+      "dt": 0.04
+    },
+    "actual_original_binary_daily_records_finite": 36,
+    "actual_seed_events": 1,
+    "actual_nonfinite_trial_rejections": 0,
+    "actual_original_convergence_warnings": [],
+    "original_BLC_rounded_balance_line": "Balance Deviation   0.00    0.00   -0.50    0.00",
+    "original_BLC_rounded_pond_deviation_cm": "-0.50",
+    "interpretation": "Finite primitive/matrix/output and removal of convergence warnings do not qualify independent water conservation. Current strict all-node/pond receipt remains required.",
+    "physical_mass_qualified": false,
+    "convergence_warning_free_observed": true,
+    "current_public_runtime_qualified": false,
+    "native_four_qualified": false,
+    "canonical_admitted": false,
+    "production_default_selected": false,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "model_executions": 0,
+    "compiler_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "neither_is_current_public_or_mass_qualified": true
+}

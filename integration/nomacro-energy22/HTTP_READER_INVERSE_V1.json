@@ -1,0 +1,48 @@
+{
+  "base": "8bbe16b51e120527b56809f884e9ebe76083215b",
+  "original_sha256": "fcd7edfcb1c38c7dece8fac286adb7d7a9053b2dcaa18df4e58fff084aeddd3f",
+  "generated_sha256": "4ce8c3e5210c02623232fb578f39c7ff08a5f924b7152b21d2b7c3446397b32b",
+  "complete_inverse": true,
+  "changes": [
+    {
+      "old": "energy21",
+      "new": "energy22",
+      "count": 7
+    },
+    {
+      "old": "SCI='e06ff9fa6808e061ecf3207384572b61f084fb68'",
+      "new": "SCI='15243a18e8e653907068ecd36c6ac343b697fb23'",
+      "count": 1
+    },
+    {
+      "old": "assert build['reused_component_receipt']==receipt and build['reused_component_archive']==provenance and len(build['reused_component_objects'])==14",
+      "new": "assert build['reused_component_receipt']['provenance']['unchanged_E20']==provenance and len(build['reused_component_objects'])==14\n        assert build['reused_component_receipt']['production_compiles']==2 and build['reused_component_receipt']['unchanged_physics_compiles']==0",
+      "count": 1
+    },
+    {
+      "old": "for name,pin in build['reused_component_objects'].items():assert H(z.read('native/energy/'+name))==pin and z.read('native/energy/'+name)==original.read(zprefix+name)",
+      "new": "for name,pin in build['reused_component_objects'].items():\n            assert H(z.read('native/energy/'+name))==pin\n            if not name.startswith(('mod_dry_canopy_energy19.','mod_soil_canopy_energy20.')):assert z.read('native/energy/'+name)==original.read(zprefix+name)\n        from app.soil_energy22.render_interception import source as corrected_meteo\n        generated_meteo,meteo_inverse=corrected_meteo();assert z.read('native/energy/MOD_meteo.f90')==generated_meteo and build['interception_routing_inverse']==meteo_inverse\n        assert build['corrected_original_units_compiled']==1 and build['old_unmodified_legacy_units_recompiled']==0\n        component=json.loads(z.read('coupled/RESULT.json'));assert component['actual_source']==SCI and component['reused_actual_component_producer']==SCI and component['changed_production_units_compiled']==0\n        assert component['compiler_sha256']==compiler and component['optimization']==opt\n        from tests.nomacro_energy22.coupled import reference\n        observer,observer_source,_=reference();assert z.read('coupled/REFERENCE_OBSERVER.py')==observer_source\n        assert observer(z.read('coupled/run-coupled.stdout'))==component['observations']\n        assert component['positive_controls']==9 and component['refusal_controls']==24 and component['full_input_result_retry_controls']==33 and component['late_leaf_refusals_after_actual_soil']==11\n        assert z.read('coupled/run-actual-old-caller.stdout')==original.read(zprefix+'run.stdout')\n        for name,pin in component['reused_dependency_bytes'].items():assert H(z.read('coupled/'+name))==pin==build['reused_component_objects'][name]\n        for name in ('fixture.o','fixture_energy20.mod'):assert z.read('coupled/'+name)==original.read(zprefix+name)\n        assert z.read('coupled/old_driver.o')==original.read(zprefix+'driver.o')",
+      "count": 1
+    },
+    {
+      "old": "endpoint('full',2)==endpoint('cold',2)",
+      "new": "endpoint('full',3)==endpoint('cold',3)",
+      "count": 1
+    },
+    {
+      "old": "rollback['positive_contexts']==5",
+      "new": "rollback['positive_contexts']==6",
+      "count": 1
+    },
+    {
+      "old": "INDEPENDENT_ORIGINAL_NATIVE_DRY_SIMPLE_CROP_COMPLETE_ENERGY_ROLLBACK_HTTP_PASS",
+      "new": "INDEPENDENT_ORIGINAL_NATIVE_INSTANTANEOUS_WET_CROP_COMPLETE_ENERGY_ROLLBACK_HTTP_PASS",
+      "count": 1
+    },
+    {
+      "old": "actual_late_leaf_refusals=2,",
+      "new": "actual_late_leaf_refusals=2,actual_wet_coupled_positive_controls=9,actual_wet_coupled_refusals=24,actual_wet_coupled_retries=33,actual_wet_coupled_late_refusals=11,whole_original_Gash_application_qualified=False,",
+      "count": 1
+    }
+  ]
+}

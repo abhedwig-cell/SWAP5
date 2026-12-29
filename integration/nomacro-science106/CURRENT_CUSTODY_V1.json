@@ -1,0 +1,50 @@
+{
+  "unchanged_science105_metadata_admission": {
+    "data": "a3d17f5d87fb538ce964883f075c45b04adfe50e",
+    "ref": "refs/heads/codex/nomacro-science105-metadata-admission-data",
+    "path": "integration/nomacro-science105/AUDIT/SCIENCE105_METADATA_SCOPE_V1.zip",
+    "bytes": 673551,
+    "sha256": "7d3e166632d2720adc2a9b25e9a1289c44f71bf8059049d6fe03a972a501b5ba",
+    "logical_files": 234,
+    "reused_prior_audit_members": 277,
+    "actual_metadata_M": "87b8c1b6bf2bac2a90e954a34ee7a72d27a77a1e",
+    "actual_code_M": "c30162cc6b62084a2c97cd5d9c4c22927d729070",
+    "hard_guard_observed_tool_chunk": "d52035",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "original_energy24": {
+    "data": "8539a2462579f317f682fd06612713daddde7133",
+    "path": "integration/nomacro-energy24/RAW/ENERGY24_RAW_V1.zip",
+    "sha256": "48826bc85fdd0a0e1d6596e52bf00756ad2e6eb135b491a831b6c77e1015abd4",
+    "actual_scientific_source": "9a801a7e0fcb687f9c561612b8551f6c002a53a1",
+    "original_run": 48068971693,
+    "original_HTTPs": [
+      16171213810,
+      16172280379,
+      16171756361,
+      16172435615
+    ]
+  },
+  "accepted_energy24_period_endpoint": {
+    "data": "11b518d640a645bab8b7168b0cd195c750f7bca5",
+    "path": "integration/nomacro-energy24/AUDIT/ENERGY24_ADMISSION_RAW_V1.zip",
+    "sha256": "75207235876fb276e7757325ceda7211982c76779bb534a802c791f0372ef30d",
+    "observer": "audit/period_inventory.py",
+    "observer_sha256": "ceea072103335fe2077a9d8efc15ac62eeb1707e3f56d1c4460d54034c93f99b",
+    "report": "audit/PERIOD_INVENTORY_V1.json",
+    "report_sha256": "3e13a2aaa402255b29f6f40fcc5a096b5d376778e440a25e8b2c85cd4cc59668"
+  },
+  "prefix106": {
+    "data": "ab4de559bdc55452c7a67183267307ccee09a31e",
+    "ref": "refs/heads/codex/nomacro-science106-original-prefix-data",
+    "path": "integration/nomacro-science106/RAW/SCIENCE106_ORIGINAL_FINITE_CANOPY_PREFIX_BOOKS_AND_FIRST_CONTROL_ROLES_V1.zip",
+    "bytes": 1033300,
+    "sha256": "7984a21b5de3ac2b0318095a52f8e0acb6a1fadf2cbb724d0048797f519554b3",
+    "logical_files": 29,
+    "unique_bodies": 25,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  }
+}

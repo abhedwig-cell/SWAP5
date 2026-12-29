@@ -1,0 +1,72 @@
+{
+  "status": "INDEPENDENT_ACTUAL_CALLER_PREPARATION_RECOVERY_SAME_PAIR_RETRY_AND_PERSISTENT_UNPUBLISHED_ENERGY_PASS",
+  "actual_original_source": "9be915255c722b2326fb62dc985c1fb1b71e54ea",
+  "contexts": [
+    {
+      "mode": "preparation",
+      "opt": "O0",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "ACTUAL_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    },
+    {
+      "mode": "publication-once",
+      "opt": "O0",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "ACTUAL_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    },
+    {
+      "mode": "publication-persistent",
+      "opt": "O0",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "IN_MEMORY_ACCEPTED_PAIR_EVIDENCE_NOT_A_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    },
+    {
+      "mode": "preparation",
+      "opt": "O2",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "ACTUAL_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    },
+    {
+      "mode": "publication-once",
+      "opt": "O2",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "ACTUAL_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    },
+    {
+      "mode": "publication-persistent",
+      "opt": "O2",
+      "thermal_prefixes": 463,
+      "original_native_pair_equal": true,
+      "endpoint_role": "IN_MEMORY_ACCEPTED_PAIR_EVIDENCE_NOT_A_DURABLE_PUBLIC_ENDPOINT",
+      "max_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+      "energy_independently_recomputed": true
+    }
+  ],
+  "context_count": 6,
+  "actual_preparation_refusals": 2,
+  "actual_successful_same_pair_publication_retries": 2,
+  "actual_persistent_accepted_not_durable_failures": 2,
+  "actual_durable_endpoints": 4,
+  "actual_unpublished_accepted_pair_evidence_capsules": 2,
+  "actual_accepted_thermal_prefixes": 2778,
+  "maximum_prefix_residual_J_cm2": "6.3877835343705223484936401955744906006313006151751715060045844098603087142392693766566267E-11",
+  "same_legacy_worker_private_heap_restored": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}

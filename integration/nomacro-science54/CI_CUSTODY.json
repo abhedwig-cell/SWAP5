@@ -1,0 +1,74 @@
+{
+  "schema": "SCIENCE54_ORIGINAL_CI_CUSTODY_V1",
+  "actual_science_source": "93f342e84d21784d447e4fe643cb1c1c77c49c76",
+  "original_native_run": 48520386791,
+  "original_native_jobs": [
+    149061292735,
+    149061293216,
+    149061293258,
+    149061294660
+  ],
+  "original_native_artifacts": [
+    16392685160,
+    16392086333,
+    16391801289,
+    16391164122
+  ],
+  "all_four_original_HTTP_artifacts_independently_read": true,
+  "raw_data": "0e4349eb53d281b643ee886feb001b955d70140a",
+  "raw_sha256": "d42227789d8daee93e3fc25de0d0dccbb97e75f23138b26a3bec37bc62ed869a",
+  "selected_scientific_model_periods": 0,
+  "unselected_cancelled_jobs_are_not_new_scientific_PASS": true,
+  "canonical_admission_status": "CODE_AND_POSTIMAGE_QUALIFIED_FORMAL_METADATA_SCOPE_PENDING",
+  "work_unit": "SWAP5-NOMACRO-SCIENCE54",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "universal_private_water_crop_rollback_qualified": false,
+  "production_default_integrated": false,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "actual_code_custody": {
+    "data_commit": "d23de1c43580f3ddc5ff4299023244bce881c47c",
+    "ref": "refs/heads/codex/nomacro-science54-code-admission-data",
+    "path": "integration/nomacro-science54/AUDIT/SCIENCE54_CODE_ADMISSION_RAW_V1.zip",
+    "sha256": "20d933e94a5747f7535eff258dee27cc07fbc0b5ed1fba4bba327ba0e51a0fad",
+    "bytes": 234551,
+    "actual_C": "60c4ff411f7d79ac01ce492408450f7a36bf4a69",
+    "actual_S": "ae49d33aaaf67e5b0f9321e41c9258a3bdfc779d",
+    "actual_M": "9c99bbcd09d997a926b1482c25dcde4bbdb09e39",
+    "all_actual_Git_bytes_read_back": true,
+    "all_manifest_member_hashes_verified": true
+  },
+  "original_scientific_source": "93f342e84d21784d447e4fe643cb1c1c77c49c76",
+  "original_scientific_run": 48520386791,
+  "original_PR_source_HTTP": {
+    "actual_S": "ae49d33aaaf67e5b0f9321e41c9258a3bdfc779d",
+    "actual_S_report_exact": true,
+    "source_member": "modular-feedback/nomacro-science54.json",
+    "original_HTTP_sha256": "dd7246af241df6f9439ecb1801b5e986209c646d6484ba63db478eb6ede2c285",
+    "original_HTTP_bytes": 5687,
+    "artifact_id": 16394043340,
+    "original_run": 48524652473
+  },
+  "original_canonical_source_HTTP": {
+    "actual_M": "9c99bbcd09d997a926b1482c25dcde4bbdb09e39",
+    "actual_M_report_exact": true,
+    "source_member": "modular-feedback/nomacro-science54.json",
+    "original_HTTP_sha256": "8da10cd561e1c010af14fbfb7cad8d84dcf4270fc87d04f4c91a7cda4a43b7c9",
+    "original_HTTP_bytes": 5689,
+    "artifact_id": 16398070565,
+    "original_run": 48526074706
+  },
+  "actual_code_admission_actors": {
+    "P": "eb636b3f571a23cd66be190d1a4561c209d49c79",
+    "C": "60c4ff411f7d79ac01ce492408450f7a36bf4a69",
+    "S": "ae49d33aaaf67e5b0f9321e41c9258a3bdfc779d",
+    "M": "9c99bbcd09d997a926b1482c25dcde4bbdb09e39",
+    "actual_tree": "70182c6c59c81f3be0a5fec0f98b19fcb99eb381"
+  },
+  "selected_PR_source_workflows_terminal_success": 11,
+  "selected_canonical_source_workflows_terminal_success": 5,
+  "original_twohost_joint_reports_exact_to_real_S_and_M": true,
+  "premerge_guard_observed_zero_before_separate_merge": true,
+  "unselected_auto_runs_not_new_scientific_PASS": true
+}

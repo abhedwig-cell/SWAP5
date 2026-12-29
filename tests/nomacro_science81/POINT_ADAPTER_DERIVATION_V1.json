@@ -1,0 +1,58 @@
+{
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "original_path": "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90",
+  "original_sha256": "c863927a8974a5753b71fe6d6d19e995576af102446953ca9527797cf78e767b",
+  "new_sha256": "db0f4b50a673e3a552f1395270aa3aba9782e370d3a91fb883e2170163dc5ab2",
+  "replacements": [
+    {
+      "old": "       soil_water_top_boundary_result_t, soil_water_parameter_set_t, &",
+      "new": "       soil_water_top_boundary_result_t, soil_water_parameter_set_t,constitutive_hydraulics_provider_t, &",
+      "count": 1
+    },
+    {
+      "old": "       b110_dynamic_top_boundary_result_t, evaluate_b110_dynamic_top_boundary, &",
+      "new": "       b110_dynamic_top_boundary_result_t, evaluate_b110_dynamic_top_boundary,evaluate_b110_dynamic_top_boundary_points81, &\n       B110_DYN_TOP_ATMOSPHERIC_HEAD_CM, &",
+      "count": 1
+    },
+    {
+      "old": "  public :: bind_b110_dynamic_top_boundary_solver_provider\n",
+      "new": "  public :: bind_b110_dynamic_top_boundary_solver_provider\n\n  ! Explicit point-law route. The inherited old provider layout is unchanged.\n  integer,parameter,public::POINT81_OK=0,POINT81_INPUT=8101\n  type,extends(b110_dynamic_top_boundary_solver_provider_t),public::point_law_dynamic_top81_provider_t\n     private\n     logical::point81_available=.false.\n     real(real64)::point81_atmospheric_K=0,point81_saturated_K=0\n   contains\n     procedure::evaluate=>b110_point_law_top_evaluate81\n  end type\n  public::bind_point_law_dynamic_top81,inspect_point_law_dynamic_top81\n",
+      "count": 1
+    },
+    {
+      "old": "  subroutine b110_dynamic_solver_top_evaluate(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result)\n    class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n",
+      "new": "  subroutine b110_dynamic_solver_top_evaluate_core(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result,point81,point_atmospheric,point_saturated)\n    class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n    logical,intent(in)::point81\n    real(real64),intent(in)::point_atmospheric,point_saturated\n",
+      "count": 1
+    },
+    {
+      "old": "  end subroutine b110_dynamic_solver_top_evaluate\n",
+      "new": "  end subroutine b110_dynamic_solver_top_evaluate_core\n",
+      "count": 1
+    },
+    {
+      "old": "  subroutine b110_dynamic_solver_top_evaluate_core(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result,point81,point_atmospheric,point_saturated)\n    class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n    logical,intent(in)::point81\n    real(real64),intent(in)::point_atmospheric,point_saturated\n",
+      "new": "  subroutine bind_point_law_dynamic_top81(provider,geometry,hydraulics,constitutive,accepted_theta_top, &\n       conductivity_mean_method,previous_ponding_depth,step_duration,precipitation_rate,irrigation_rate, &\n       snowmelt_rate,runon_rate,potential_bare_soil_evaporation,potential_pond_evaporation, &\n       ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity,status)\n    type(point_law_dynamic_top81_provider_t),intent(out)::provider\n    type(soil_water_parameter_set_t),target,intent(in)::geometry\n    type(b110_default_mvg_parameters_t),target,intent(in)::hydraulics\n    class(constitutive_hydraulics_provider_t),intent(in)::constitutive\n    real(real64),intent(in)::accepted_theta_top,previous_ponding_depth,step_duration,precipitation_rate, &\n      irrigation_rate,snowmelt_rate,runon_rate,potential_bare_soil_evaporation,potential_pond_evaporation, &\n      ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity\n    integer,intent(in)::conductivity_mean_method\n    integer,intent(out)::status\n    logical::ok\n    status=POINT81_INPUT\n    if(conductivity_mean_method/=1)return\n    if(any(.not.ieee_is_finite([accepted_theta_top,fixed_top_node_conductivity])))return\n    if(fixed_top_node_conductivity<0)return\n    if(.not.constitutive%supports_point_conductivity())return\n    call constitutive%evaluate_point_conductivity(1,B110_DYN_TOP_ATMOSPHERIC_HEAD_CM,accepted_theta_top, &\n      provider%point81_atmospheric_K,ok)\n    if(.not.ok)return\n    call constitutive%evaluate_point_conductivity(1,0d0,accepted_theta_top,provider%point81_saturated_K,ok)\n    if(.not.ok)return\n    if(any(.not.ieee_is_finite([provider%point81_atmospheric_K,provider%point81_saturated_K])))return\n    if(min(provider%point81_atmospheric_K,provider%point81_saturated_K)<0)return\n    call bind_b110_dynamic_top_boundary_solver_provider(provider%b110_dynamic_top_boundary_solver_provider_t, &\n      geometry,hydraulics,conductivity_mean_method,previous_ponding_depth,step_duration,precipitation_rate, &\n      irrigation_rate,snowmelt_rate,runon_rate,potential_bare_soil_evaporation,potential_pond_evaporation, &\n      ponding_max,runoff_resistance,runoff_exponent,fixed_top_node_conductivity)\n    provider%point81_available=.true.;status=POINT81_OK\n  end subroutine\n  subroutine inspect_point_law_dynamic_top81(provider,ready,atmospheric,saturated)\n    type(point_law_dynamic_top81_provider_t),intent(in)::provider\n    logical,intent(out)::ready\n    real(real64),intent(out)::atmospheric,saturated\n    ready=provider%point81_available;atmospheric=provider%point81_atmospheric_K;saturated=provider%point81_saturated_K\n  end subroutine\n\n  subroutine b110_dynamic_solver_top_evaluate(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result)\n    class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n    call b110_dynamic_solver_top_evaluate_core(self,pressure_head_top,water_content_top,candidate_ponding_depth, &\n      requested,result,.false.,0d0,0d0)\n  end subroutine b110_dynamic_solver_top_evaluate\n\n  subroutine b110_point_law_top_evaluate81(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result)\n    class(point_law_dynamic_top81_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n    result=soil_water_top_boundary_result_t()\n    if(.not.self%point81_available.or.self%implicit_conductivity.or.self%implicit_pond_evaporation.or. &\n       self%macropore_pond_donor_active.or.self%matrix_source_area_partition.or.self%conductivity_mean_method/=1)then\n      result%status=SW_TOP_BOUNDARY_UNAVAILABLE;result%route='point81-unbound-or-unsupported';return\n    endif\n    call b110_dynamic_solver_top_evaluate_core(self,pressure_head_top,water_content_top,candidate_ponding_depth, &\n      requested,result,.true.,self%point81_atmospheric_K,self%point81_saturated_K)\n  end subroutine b110_point_law_top_evaluate81\n\n  subroutine b110_dynamic_solver_top_evaluate_core(self, pressure_head_top, water_content_top, &\n       candidate_ponding_depth, requested, result,point81,point_atmospheric,point_saturated)\n    class(b110_dynamic_top_boundary_solver_provider_t), intent(in) :: self\n    real(real64), intent(in) :: pressure_head_top, water_content_top, candidate_ponding_depth\n    type(soil_water_boundary_conditions_t), intent(in) :: requested\n    type(soil_water_top_boundary_result_t), intent(out) :: result\n    logical,intent(in)::point81\n    real(real64),intent(in)::point_atmospheric,point_saturated\n",
+      "count": 1
+    },
+    {
+      "old": "    call evaluate_b110_dynamic_top_boundary(self%geometry, self%hydraulics, b110_request, b110_result)",
+      "new": "    call evaluate_bound_request(b110_request,b110_result)",
+      "count": 1
+    },
+    {
+      "old": "call evaluate_b110_dynamic_top_boundary(self%geometry,self%hydraulics,shifted,plus)",
+      "new": "call evaluate_bound_request(shifted,plus)",
+      "count": 2
+    },
+    {
+      "old": "call evaluate_b110_dynamic_top_boundary(self%geometry,self%hydraulics,shifted,minus)",
+      "new": "call evaluate_bound_request(shifted,minus)",
+      "count": 1
+    },
+    {
+      "old": "  end subroutine b110_dynamic_solver_top_evaluate_core\n",
+      "new": "  contains\n    subroutine evaluate_bound_request(q,r)\n      type(b110_dynamic_top_boundary_request_t),intent(in)::q\n      type(b110_dynamic_top_boundary_result_t),intent(out)::r\n      if(point81)then\n        call evaluate_b110_dynamic_top_boundary_points81(self%geometry,self%hydraulics,q,r,point_atmospheric,point_saturated)\n      else\n        call evaluate_b110_dynamic_top_boundary(self%geometry,self%hydraulics,q,r)\n      endif\n    end subroutine\n  end subroutine b110_dynamic_solver_top_evaluate_core\n",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema": "SWAP5_ENERGY49_ORIGINAL_ACTUAL_SCIENTIFIC_AND_SOURCE_CI_CUSTODY_V1",
+  "original_scientific_source": "f9bdb9d8fdd18deda2f489cbde9fe2e4febd687e",
+  "original_scientific_run": 48412084445,
+  "original_scientific_reader": "2abf900caca772594430cb2dbf78c8d22d8f7aa4",
+  "original_scientific_raw": "6d1a418ab31caa6b585555ebe229949cbd150aa0",
+  "original_PR_source_HTTP": {
+    "original_artifact": {
+      "id": 16343246001,
+      "name": "current-native-admission-68d1fd482730dbad5456e10ca6cfcb06d9d525eb",
+      "size_in_bytes": 4876,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343246001",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343246001/zip",
+      "expired": false,
+      "created_at": "2026-12-09T22:29:28Z",
+      "expires_at": "2026-12-23T22:29:26Z",
+      "updated_at": "2026-12-09T22:29:28Z",
+      "digest": "sha256:5c2c3ff59133239ccdb45b955d31634af46e7135542e672cab312fda6b54be56",
+      "workflow_run": {
+        "id": 48419393817,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "codex/nomacro-energy49-liquid-receiver",
+        "head_sha": "23edc6e1023e0f631b00dae4dcbfe3703eb839f8"
+      }
+    },
+    "original_HTTP_sha256": "5c2c3ff59133239ccdb45b955d31634af46e7135542e672cab312fda6b54be56",
+    "actual_S": "68d1fd482730dbad5456e10ca6cfcb06d9d525eb",
+    "actual_S_report_exact": true,
+    "source_member": "modular-feedback/nomacro-energy49.json"
+  },
+  "original_canonical_source_HTTP": {
+    "original_artifact": {
+      "id": 16343985785,
+      "name": "current-native-admission-18e367a91b15a3644353db797aabf73d49c8b701",
+      "size_in_bytes": 4876,
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343985785",
+      "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343985785/zip",
+      "expired": false,
+      "created_at": "2026-12-09T22:40:31Z",
+      "expires_at": "2026-12-23T22:40:30Z",
+      "updated_at": "2026-12-09T22:40:31Z",
+      "digest": "sha256:875247fe301bd54708df156b69d6ecf2cf2788c035d5caa27dd06159c682f75b",
+      "workflow_run": {
+        "id": 48421484704,
+        "repository_id": 1357193305,
+        "head_repository_id": 1357193305,
+        "head_branch": "integration/f-ci-canonical",
+        "head_sha": "18e367a91b15a3644353db797aabf73d49c8b701"
+      }
+    },
+    "original_HTTP_sha256": "875247fe301bd54708df156b69d6ecf2cf2788c035d5caa27dd06159c682f75b",
+    "actual_M": "18e367a91b15a3644353db797aabf73d49c8b701",
+    "actual_M_report_exact": true,
+    "source_member": "modular-feedback/nomacro-energy49.json"
+  },
+  "original_joint_PR": {
+    "artifacts": [
+      {
+        "id": 16341596996,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 7154,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16341596996",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16341596996/zip",
+        "expired": false,
+        "created_at": "2026-12-09T22:24:07Z",
+        "expires_at": "2027-01-08T22:24:06Z",
+        "updated_at": "2026-12-09T22:24:07Z",
+        "digest": "sha256:0ed436aefc6dda1d802b81801003a7d815ffb662a7795c9da9fbbd7d2e7d20b6",
+        "workflow_run": {
+          "id": 48419393983,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy49-liquid-receiver",
+          "head_sha": "23edc6e1023e0f631b00dae4dcbfe3703eb839f8"
+        }
+      },
+      {
+        "id": 16340828410,
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 7181,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16340828410",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16340828410/zip",
+        "expired": false,
+        "created_at": "2026-12-09T22:24:37Z",
+        "expires_at": "2027-01-08T22:24:36Z",
+        "updated_at": "2026-12-09T22:24:37Z",
+        "digest": "sha256:eeae0ffbec9e678380bf264499c329e047cb646e635a641cb0c8a782c5dcf1b2",
+        "workflow_run": {
+          "id": 48419393983,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/nomacro-energy49-liquid-receiver",
+          "head_sha": "23edc6e1023e0f631b00dae4dcbfe3703eb839f8"
+        }
+      }
+    ]
+  },
+  "original_joint_canonical": {
+    "artifacts": [
+      {
+        "id": 16343501878,
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 7183,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343501878",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16343501878/zip",
+        "expired": false,
+        "created_at": "2026-12-09T22:34:58Z",
+        "expires_at": "2027-01-08T22:34:57Z",
+        "updated_at": "2026-12-09T22:34:58Z",
+        "digest": "sha256:6939e0822b42d57d938962a6c25c260b8adea12dadb5cd1262e930a00e5bc073",
+        "workflow_run": {
+          "id": 48421484714,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "18e367a91b15a3644353db797aabf73d49c8b701"
+        }
+      },
+      {
+        "id": 16342312123,
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 7157,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16342312123",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16342312123/zip",
+        "expired": false,
+        "created_at": "2026-12-09T22:34:42Z",
+        "expires_at": "2027-01-08T22:34:41Z",
+        "updated_at": "2026-12-09T22:34:42Z",
+        "digest": "sha256:495cb76a8ad7782f9bf1bd75be4205492b7748f16f70715a824f1012588e9495",
+        "workflow_run": {
+          "id": 48421484714,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "integration/f-ci-canonical",
+          "head_sha": "18e367a91b15a3644353db797aabf73d49c8b701"
+        }
+      }
+    ]
+  },
+  "actual_code_custody": {
+    "data_commit": "640dea047e90723e306b4fa57e95d8483dd346f6",
+    "path": "integration/nomacro-energy49/AUDIT/ENERGY49_CODE_ADMISSION_RAW_V1.zip",
+    "sha256": "46a3414965126c4d897f9fbfe4520777480683a955c2b5b178045f8aa540a727",
+    "bytes": 214699,
+    "actual_storage_checkout": "18e367a91b15a3644353db797aabf73d49c8b701",
+    "actual_C": "23edc6e1023e0f631b00dae4dcbfe3703eb839f8",
+    "actual_S": "68d1fd482730dbad5456e10ca6cfcb06d9d525eb",
+    "actual_M": "18e367a91b15a3644353db797aabf73d49c8b701",
+    "all_actual_Git_CRC_and_member_SHA_verified": true,
+    "all_original_source_HTTP_verified": true,
+    "source_actor_trees_and_reports_exact": true,
+    "premerge_guard_observed_zero_exit_before_separate_merge_call": true,
+    "PR_selected_terminal_success": 11,
+    "canonical_selected_terminal_success": 5,
+    "whole_SWAP_energy_qualified": false,
+    "historical_scientific_equivalence": "NOT_QUALIFIED",
+    "compiler_executions": 0,
+    "model_executions": 0,
+    "excluded_pair_actual_selections": 0
+  },
+  "automatic_job_roles": [
+    {
+      "run": 48419393948,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-P0 qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393856,
+      "event": "pull_request",
+      "name": "PUB-P2E08 Reference valid calibration domain",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393818,
+      "event": "pull_request",
+      "name": "SWAP431 empirical root oxygen qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393848,
+      "event": "pull_request",
+      "name": "PUB-P1E02 post-solver rollback",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394066,
+      "event": "pull_request",
+      "name": "PUB-P2E04 Reference B/C sweeps",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393867,
+      "event": "pull_request",
+      "name": "PUB-P2E04 Reference failure census",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393943,
+      "event": "pull_request",
+      "name": "F-MIG431 LOW08-A qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393814,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394070,
+      "event": "pull_request",
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394093,
+      "event": "pull_request",
+      "name": "SWAP431 crop CO2 response qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393812,
+      "event": "pull_request",
+      "name": "PUB-P2E02 Reference uncertainty",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394124,
+      "event": "pull_request",
+      "name": "F-CI110 reconstructed performance admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394245,
+      "event": "pull_request",
+      "name": "MC-NUT01 focused native qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393866,
+      "event": "pull_request",
+      "name": "F-PERF-CANON01 B1 recomposition",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393829,
+      "event": "pull_request",
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393963,
+      "event": "pull_request",
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393857,
+      "event": "pull_request",
+      "name": "SWAP431 crop rootgrow DVS qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393808,
+      "event": "pull_request",
+      "name": "F-GC42 live whole-window service",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394178,
+      "event": "pull_request",
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393830,
+      "event": "pull_request",
+      "name": "PUB-P2E01 E0 paired pilot",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393821,
+      "event": "pull_request",
+      "name": "F-PERF-CANON01 D AHL50",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419394108,
+      "event": "pull_request",
+      "name": "SWAP431 root constant LRV qualification",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48419393983,
+      "event": "pull_request",
+      "name": "Joint RC1 actual composed-source admission",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419394034,
+      "event": "pull_request",
+      "name": "PUB-ME D3 origin authority",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393840,
+      "event": "pull_request",
+      "name": "VQ reference qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393853,
+      "event": "pull_request",
+      "name": "PUB-P2E07 Reference cancellation floor",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393787,
+      "event": "pull_request",
+      "name": "PUB-P2E10 broad E0 paired matrix",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419394118,
+      "event": "pull_request",
+      "name": "PUB-ME D1 transition authority",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393925,
+      "event": "pull_request",
+      "name": "PUB-P2E09 Reference-only threshold freeze",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419394152,
+      "event": "pull_request",
+      "name": "PUB-P2E06 Reference local-balance scaling",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419394281,
+      "event": "pull_request",
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48419393817,
+      "event": "pull_request",
+      "name": "F-CI canonical qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48421484653,
+      "event": "push",
+      "name": "F-CI58P F-SI35 postimage reconciliation and preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48421484714,
+      "event": "push",
+      "name": "Joint RC1 actual composed-source admission",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48421484788,
+      "event": "push",
+      "name": "F-CI51P R3 WOF43A moving current-canonical preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48421484753,
+      "event": "push",
+      "name": "F-GC fixed-interface groundwater closeout",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48421484848,
+      "event": "push",
+      "name": "SWAP5-PERF01 exact implementation admission",
+      "conclusion": "cancelled",
+      "role": "NOT_SELECTED_IMPACT_NOT_NEW_QUALIFICATION"
+    },
+    {
+      "run": 48421484668,
+      "event": "push",
+      "name": "F-CI96 F-ROSS12 postimage preservation",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    },
+    {
+      "run": 48421484704,
+      "event": "push",
+      "name": "F-CI canonical qualification",
+      "conclusion": "success",
+      "role": "SELECTED_CURRENT_SOURCE_PRESERVATION"
+    }
+  ],
+  "automatic_execution_not_inferred_from_cancelled_conclusion": true,
+  "unselected_jobs_not_new_scientific_PASS": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

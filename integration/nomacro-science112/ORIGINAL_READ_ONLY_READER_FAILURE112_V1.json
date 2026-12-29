@@ -1,0 +1,38 @@
+{
+  "status": "INDEPENDENT_LOCAL112_READER_FAILURE_PRESERVED_NOT_QUALIFIED",
+  "actual_reader_source": "ac54ef1310267a8fb2ed17dd1f8e94736779dc9c",
+  "pin": {
+    "data": "1688d5eed12b2794a6b8f0663a9df221a588fc45",
+    "ref": "refs/heads/codex/nomacro-science112-local-data",
+    "manifest_path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.parts.json",
+    "bytes": 48210474,
+    "sha256": "edfc57892efae1f23ad64b6d19571491fa886acbe6fa5474c9fae45b0378e72a",
+    "parts": [
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part000",
+        "bytes": 33554432,
+        "sha256": "547600f6300e4de1165838c0812431653726540825a70aaf75fd53cec3dac40a",
+        "blob": "4d351b3efec15434d964702944a9d2b1928e909c"
+      },
+      {
+        "path": "integration/nomacro-science112/RAW/SCIENCE112_LOCAL_PUBLIC_E26_ENERGY_N34_PRIVATE_OWNER_OLD_CALLER_AND_PENDING_WITNESS_RAW_V1.zip.part001",
+        "bytes": 14656042,
+        "sha256": "1149a9123ec24841fe75da89e64544d81f17df618d16b7b30e00d67f66514480",
+        "blob": "8de57e505b8817a11460e528e26066a7464845b3"
+      }
+    ],
+    "logical_files": 1824,
+    "unique_new_bodies": 324,
+    "external_exact_unchanged_members": 1190,
+    "actual_retention_source": "fdccef3d4779ee2fa137bf03074dc202ef7e0473",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "whole_SWAP_energy_qualified": false,
+  "contexts": {},
+  "exception": "AttributeError",
+  "reason": "'LogicalPath' object has no attribute 'open'",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science112\\fresh_local.py\", line 14, in run\n    q['contexts'][opt]=dict(binding=binding(a.read,'local/'+opt+'/build','input-cache',opt),public=public(a.read,'local/'+opt+'/public'),rollback=rollback(a.read,'local/'+opt+'/rollback'))\n                                                                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Veldh012\\swap5-nomacro-scheduled-chemical01\\tests\\nomacro_science112\\inspect.py\", line 63, in public\n    result=dict(local=local(directory,**kwargs),complete_period_and_prefix=prefix_audit(directory,origin,final),events=read_events(directory))\n                      ~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 13, in observe\nAttributeError: 'LogicalPath' object has no attribute 'open'\n"
+}

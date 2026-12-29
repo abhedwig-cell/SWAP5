@@ -1,0 +1,148 @@
+{
+  "role": "Document/source checks and unselected automatic CI censor custody, not numerical qualification",
+  "PR": 1870,
+  "candidate": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+  "synthetic_merge": "6632153905c22ea30c1a32ce9411f16a1759b8d9",
+  "actual_merge": "24dfb6d686fa1da04335c4a1406fa7e9bcfb6f2f",
+  "Documentation_run": 47811801955,
+  "Documentation_job": 146603832349,
+  "Documentation_result": "success",
+  "actual_document_build_seconds": 15.65,
+  "log_representation": "Original connector decoded GitHub log string encoded UTF-8 for documentation job; censored log is line-preserved export of decoded GitHub text. No raw model result is inferred.",
+  "archive": "CI_LOGS.zip",
+  "archive_sha256": "b7330fa7fccfb9696b655352d5224539db14f72481b8b96db9e4025e732ac7d9",
+  "members": [
+    {
+      "path": "source-candidate.json",
+      "sha256": "544212ea51147939d7af2a0b41ed2b9dd7dfd037ffbaf9180f905797e1ce7837",
+      "bytes": 1366
+    },
+    {
+      "path": "source-S.json",
+      "sha256": "8e404b4d6d2bfbb6cdf18f3501af0307cbf6a2f9a0da2f79507f17cf7d1ebe01",
+      "bytes": 1366
+    },
+    {
+      "path": "source-M.json",
+      "sha256": "85dcee2fa05bdd77edfc5c6437f6f17aac88a68bb85f1a83d815c47186a162b2",
+      "bytes": 1366
+    },
+    {
+      "path": "automatic-cancelled-jobs.json",
+      "sha256": "8179d26c99540b6433bb2f95cb76460df0e963a31252967106fe0cc61c261fd3",
+      "bytes": 22800
+    },
+    {
+      "path": "automatic-root-lrv-censored.log",
+      "sha256": "7da5db8b7b78182736b64144c391f621363567a2fb85f7fd654ae57ef92c255c",
+      "bytes": 12415
+    },
+    {
+      "path": "documentation-job.log",
+      "sha256": "f3e122df020c2e4c74d573e1a04a2ae5f8d5b2f64e135a35ec6bb483f1506a7f",
+      "bytes": 166605
+    },
+    {
+      "path": "docs-source.log",
+      "sha256": "f1d4798e9e81b657a787f8dbb15d82f6b4f248d4827fce9ba9ccbeb9d424bf0e",
+      "bytes": 37
+    },
+    {
+      "path": "local-mkdocs.log",
+      "sha256": "38e4b97c38014baf4ac6e5c931a7f21b9ea0c2277ec002f89057761a1590edf0",
+      "bytes": 80031
+    }
+  ],
+  "unselected_automatic_runs": [
+    {
+      "id": 47811802033,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802193,
+      "name": "SWAP431 root constant LRV qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802056,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802144,
+      "name": "F-CI110 reconstructed performance admission",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802126,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802020,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802064,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802294,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811801964,
+      "name": "F-MIG431 LOW08-A qualification",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    },
+    {
+      "id": 47811802081,
+      "name": "F-GC42 live whole-window service",
+      "head": "5669c15cc305b62ba6b17e381ec9d5ca2856c5ad",
+      "action": "CANCEL_REQUESTED",
+      "selection": "NOT_SELECTED_IMPACT_DOCUMENT_ONLY",
+      "result_before": null
+    }
+  ],
+  "censor_notice": {
+    "run": 47811802193,
+    "job": 146603831169,
+    "status": "CANCELLED_NOT_PASS",
+    "observed": "Automatic unrelated root-LRV runner started at11:36:56.9804093Z, canceled11:37:52.0462041Z; cleanup terminated Python/gfortran/f951. No completed qualification result or model-duration ledger was published in the log.",
+    "compiler_and_native_counts": "UNKNOWN_FROM_CANCELED_LOG_NOT_ZERO",
+    "role": "Unselected automatic external CI, not a selected macro qualification; local inventory-phase native/compiler counters remain zero at their recorded checkpoint.",
+    "all_other_automatic_jobs": "Canceled during checkout or before job execution; see original normalized job/step snapshots.",
+    "qualification_used": false
+  }
+}

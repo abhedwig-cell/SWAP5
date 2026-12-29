@@ -1,0 +1,40 @@
+{
+  "status": "BOUNDED_TYPED_REQUEST_ISOLATION_SOURCE_BOUND",
+  "baseline": "d56aaaaf513f9dc060477ff4697043370e2e30f0",
+  "qualified_implementation": "0155d659b9afc81500f3dfbd2bafbe328cf33843",
+  "production_changes": [
+    "src/adapter/mod_b110_production_soil_water_task2.f90",
+    "src/adapter/mod_reference_richards_legacy_binding.f90",
+    "src/legacy/b1_10_port/headcalc.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/solver/mod_reference_richards_workspace.f90",
+    "src/solver/mod_soil_water_solver_contract.f90"
+  ],
+  "shared_complete_HeadCalc_ABI": true,
+  "shared_interface_implementation": "4cc17af3a53d37d15c0a2fcec6f12b632b085fba",
+  "all_other_prior_source_inputs_raw_evidence_and_closed_owners_literal": true,
+  "old_closed_owner_executed_or_HEAD_projected": false,
+  "all_registered_dispatch_groups_complete_inverse": true,
+  "immutable_RC1_distribution_and_original_failure_roles_literal": true,
+  "public_original_donor_unified_solver_claim": false,
+  "optional_original_candidate_receipt_source_bound": [
+    "app/hybrid_water/original_trial_receipt.f90",
+    "app/hybrid_water/original_trial_receipt_build.py"
+  ],
+  "new_generic_receipt_full_default_application_qualification_claim": false,
+  "normal_optional_original_typed_builder_source_bound": [
+    "app/hybrid_water/daily_coupling.py",
+    "app/hybrid_water/daily_host.py",
+    "app/hybrid_water/original_typed_build.py",
+    "tools/solute/run_water.py"
+  ],
+  "all_prior_builder_bytes_recovered_by_exact_inverse": true,
+  "normal_public_source_implementation": "d8ba8b769aaa32e5464083cbe703e09571fae150",
+  "all_original_private_SAVE_heap_claim": false,
+  "full_functional_or_second_field_promotion": false,
+  "compiler_calls_by_source_guard": 0,
+  "model_calls_by_source_guard": 0,
+  "canonical_admission_granted_by_this_source_guard": false,
+  "actual_head": "aae0838377f48b47c826cac9fb48f803f9600329",
+  "actual_tree": "80de1ca591117f53f2df6de9b9586d08575ddd85"
+}

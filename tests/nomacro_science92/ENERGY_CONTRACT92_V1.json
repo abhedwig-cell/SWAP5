@@ -1,0 +1,71 @@
+{
+  "status": "PROSPECTIVE_ONLY_NO_NEW_MODEL_EXECUTIONS_OR_ACCURACY_CLAIM",
+  "scientific_question": "Does temporal refinement of the declared bounded persistent90 soil/skin/stateless warm-leaf model preserve its complete energy/mass balance and approach a stable endpoint under the same externally integrated forcing?",
+  "unchanged_components": "All44 non-main physical compile units in SELECT_LOCAL90_V1 remain byte-literal. Do not execute or bypass the closed90 whole-app source gate. A new explicit source owner must check literal physical dependencies and prior admission.",
+  "scenarios": [
+    "frozen",
+    "mixed"
+  ],
+  "temporal_refinement_factors": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "coarse_interval_days": "2^-10 exactly binary representable, deliberately a NEW prospective forcing schedule rather than a replay of the retained90 dt=0.001 trajectory",
+  "intervals_per_trajectory": "3*refinement_factor",
+  "initial_time_days": 0.125,
+  "soil_heat_per_coarse_interval_J_m2_per_cell": [
+    500,
+    -200,
+    300
+  ],
+  "soil_heat_per_subinterval": "coarse integral/refinement_factor; never interpret these as W/m2 or multiply by duration again",
+  "shortwave_rates_W_m2": [
+    1,
+    2,
+    0.5
+  ],
+  "downward_longwave_rate_W_m2": 310,
+  "surface_radiation_integration": "literal63 incoming SW/LW rate times measured actual seconds; dyadic times give exact common coarse endpoints",
+  "rain_rates_cm_day": [
+    0.1,
+    100,
+    0.1
+  ],
+  "pond_evaporation_rates_cm_day": [
+    0.0001,
+    0.0002,
+    0.0001
+  ],
+  "root_rates_cm_day": [
+    0.001,
+    0.002
+  ],
+  "leaf_radiation_J_cm2_per_coarse_interval": 0.1,
+  "leaf_air_contact_J_cm2_K_per_coarse_interval": 0.01,
+  "leaf_subinterval_integration": "divide the actual binary64 coarse integrated Q and Hair by refinement_factor; pass through existing explicit optional trial90 arguments; do not retain defaults once per refined step",
+  "leaf_air_temperature_C": 15,
+  "energy_gate_J_m2": 1e-05,
+  "mass_gate_kg_m2": 1e-12,
+  "independent_reader": "Derive actual new every-cell liquid/ice/gas and full fixed-origin energy from primitive stdout and complete native images with exact rational arithmetic. Old89/90 readers hard-code the original three-step fixture: do not call their guarded entrypoints or monkeypatch them for new data. Pure unchanged byte decoders and elementary leaf balance may be reused under a literal dependency contract. New actual forcing/heat assertions and new complete-energy reader require separate source identity and corruption controls.",
+  "endpoint_observations": [
+    "soil head",
+    "soil temperature",
+    "soil liquid and ice",
+    "skin mass and temperature",
+    "last algebraic leaf temperature",
+    "fixed-origin exterior energy and water",
+    "every-cell conservation residual"
+  ],
+  "accuracy_verdict": "Record adjacent-grid endpoint differences and observed ratios/orders where defined. Conservation PASS alone is not temporal accuracy. No assumed monotonic convergence, manufactured exact solution, universal order, continuum certification or promotion of old79 short11/long9 failures.",
+  "execution_budget_initial_local": "Two optimizations, two scenarios, factors1/2/4/8: 180 newly committed intervals, 8 model processes per optimization, one fresh driver compile/link per optimization if all44 exact retained objects and compiler/runtime ABI can be proved; otherwise fresh compile the necessary closure. No separate unchanged baseline campaigns.",
+  "rollback": "Reuse admitted90 actual late-leaf-refusal/unchanged committed image/exact retry/own-cold proof for literal transaction bodies. Do not infer universal private rollback from this refinement study.",
+  "whole_SWAP_energy_qualified": false,
+  "whole_crop_energy_qualified": false,
+  "B1_patch_selected": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "new_model_executions": 0
+}

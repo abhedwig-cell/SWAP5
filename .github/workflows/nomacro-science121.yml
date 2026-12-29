@@ -1,0 +1,62 @@
+name: NOMACRO SCIENCE121 original B1 internal retry and forward clock energy
+on:
+  push:
+    branches: [codex/nomacro-science121-application-thermal-transaction]
+    paths: [tests/nomacro_science121/SELECT_NATIVE121.json]
+permissions:
+  contents: read
+concurrency:
+  group: science121-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science121.yml
+            /integration/nomacro-science121/*.md
+            /integration/nomacro-science121/*.json
+            /integration/nomacro-science120/*.json
+            /integration/nomacro-science119/*.json
+            /integration/nomacro-science118/*.json
+            /integration/nomacro-science117/*.json
+            /integration/nomacro-science112/CURRENT_CUSTODY_V1.json
+            /tests/
+            /app/
+            /src/
+            /tools/solute/
+            /tools/vq/*.py
+            /reference/swap-4.3.1/
+            /reference/soil-energy08/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual original warm CDE same-worker B1 rollback and retry O0 O2
+        run: python -B -m tests.nomacro_science121.native121 --output "${{ runner.temp }}/science121"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE121-${{ matrix.os }}-original-internal-retry-clock-energy-O0-O2
+          path: |
+            ${{ runner.temp }}/science121
+            !${{ runner.temp }}/science121/work/science121-clock-core-cache-v1/**
+            !${{ runner.temp }}/science121/work/science121-retained-energy112-cache-v1/**
+            !${{ runner.temp }}/science121/work/science102-public-provider-v1/**
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

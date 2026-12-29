@@ -1,0 +1,2729 @@
+{
+  "status": "EIGHTY_ACTUAL_BUILD_EXECUTABLE_AND_ORIGINAL_MIXED_SDK_BINDINGS_PASS",
+  "records": [
+    {
+      "case": "water-d0-b5-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "99247767bc8613791f02a2d4696c7ff42998aabcb01a150a657729e148cb9f12",
+      "executables": {
+        "donor": "fd1a9143e5d023e7f88bd9f83b156919651028c02fd408e770776526a2b269b9",
+        "kernel": "15a406617f4ee49d0b8179a9e013a70fda5112bb84202659011f7582ce16153a"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "6c46fdb2bda467f85151c40e2900b3c16bf4bfd058fea6eaa272151cc753245f",
+      "executables": {
+        "donor": "7a3bccf6b6b0a7e7ee36cecf29936db85542ca62df1c0375558251de6fcb60c7",
+        "kernel": "3d0107e36d843981c5099d891dc4e877ad172542f1b96ba70a57b03e8617c238"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "5f986c5dbd396665687f42bf4227a211c544e0b92dc5a4885e99eb4770707d91",
+      "executables": {
+        "donor": "d20013a740c368eff28bc296b0bc984317b50068f4ef477f5096304c8debd6c3",
+        "kernel": "0697ddd1f002b2f9d917c5635e2cf95075436abdb78848bedec29bcd23e98f40"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "cb6df236028e45add5810e373237a50fa8ee13ddfee76f03d3c68f613dccbc41",
+      "executables": {
+        "donor": "70ff8e77d4ef1b8d53def04595abf9318a2d56dbe631e5296a08d5fe79ca798c",
+        "kernel": "49093b62d9159027a35552dcf204fc949d67a38baed2630e66793c86ca9160aa"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "38ccb35c30aa09c83eff53618bf81636190ffd1e905ff0faa73ee250e5a024d7",
+      "executables": {
+        "donor": "4d5d6a340ec053315024811178839972436a9f5a4aba0f7b1004d531f57e1b51",
+        "kernel": "cfe7d5027b5f3915b344729fba5680e1d5e507d5ae61d2a4466ba2aa969ecab6"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "902cb0f1997a7e7571b719c2ce7f16aa08fccaf5478c78ee7c8fdcb5d17fbf6e",
+      "executables": {
+        "donor": "5a58b64d2920c46b3a6afd263e5da2e0498cc39ec75418f9d19c976fd2bf1a7c",
+        "kernel": "e6deca4997ace250236feede37006643183ae56c885fe9c89dcfb55d1fa49ce7"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "01f9df26c203e5a3c8f97371549d31e0a5c8d798eff7b945ad81f80254d0cba9",
+      "executables": {
+        "donor": "1e8d7c8fb9c4f46e19617c53a16e9b82043e15fb6c72c3c2138118c5a23c883a",
+        "kernel": "7a0e1c7ed8099791315cc38148f6868e6df7372d1f354f38a39180c36a2e3a62"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "9a68aee8779880ac2bc7a5636a582c80ba9c58e10c1d7af9f07acbd149db609a",
+      "executables": {
+        "donor": "3471c204794a3ac4489eb88bcd7893ba86e387f79e0efbaf0c2d38133938c168",
+        "kernel": "8f05e296654dbfc2d67bb49d6d6d8ee768b4843a19bd1d69a833fb32d46cae6a"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "a5769eb780fcc60b4e8a3a94c8041cd42f82ec2a006e6eac998f6afd13295f76",
+      "executables": {
+        "donor": "a9367d2a8f53583ddacd17806935c033c3a9973942463c9de5f516fe8de93a36",
+        "kernel": "5e279bfa82aec16581cea6451df1b06c5fa65f299c2a9a2bbc860aafc1a2affe"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "62cd08d390a449f70bbd5d51fa502d02eb1d9a0cfdb8ce69acf991e956e020a0",
+      "executables": {
+        "donor": "d4e9905e7f7622499479b7c99dd7f48f90a1eb4e0c36299f4eb46f41695cc015",
+        "kernel": "467b1fbd8ab97ca4eefb94563781379803859f64cf937ac9099436562977ad78"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "bd1e28e50e07243ee58b2b9e453c4038f83d35fb2f22db1d20335e03d8bf3879",
+      "executables": {
+        "donor": "64191a241d84ebfe6c906175c6f16503ea489dddf803da6e7330c40d76c84526",
+        "kernel": "0ee1aab7b1fb05071c9231a9b2d555c16547fe546bff195937765537adc39aa8"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "365ca0ae8150607c94fdca1f72da735891a301ff72d824f4a1ed1934896e7d44",
+      "executables": {
+        "donor": "88ef665c401d182047b49a11554aea5de4dd24dca81db72acb43f426fa927e7f",
+        "kernel": "39b9003866b0bed0a3783c51a707dcb460fa7586683060c07383d311b40e7f24"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "6f7d6e07d5f8a06eacfefe64acb9b54bf88c668f18d428eb8360eb83825363c0",
+      "executables": {
+        "donor": "461c424917be7b535cba14d94e870b5f914f3f9d80bf2277fe5461f86964cec4",
+        "kernel": "9821152bc157f0e3935209426fb092a57d123a12723989824150cb9d6a8793d2"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "62525af32df90141738a1d9b319438c8fec8a3efcce37733ddd44c2ec35439e2",
+      "executables": {
+        "donor": "79cf93f657e5610e8ee1edd06406252b8f5eba3bb191af66e85b2fa74723ba09",
+        "kernel": "19cb35f170e63dca4b81fcd4ba1c45f99b513f14b3288c7a0ab1d96676466551"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "23e10a0927874e535b2d58583c1f93d68149b3065350ff32194dea7d73d6c9fe",
+      "executables": {
+        "donor": "9ed6628674d86e00448a14b57e4b98973d072b8437ebde3966efc2681edc46b7",
+        "kernel": "0d97d418f8458773e3b3a19f81e113f9cd64eb173682d639b3765f6dfdc3d775"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "db5be849a50a65e9a789e02760d7457380bdc7391a61837c01aaa1bc56f87243",
+      "executables": {
+        "donor": "fa45aa8d5b88b25c8ce06f5df754fe93fe2078f3061247f45994fb6a63093160",
+        "kernel": "c5e4da5cbbc283941c109d862b0be1475ab2cca6dfb61734044718ccf40245da"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "3a2250c14c7796741cb5378a3171904329d1415bcc2946aad3520747381e03ec",
+      "executables": {
+        "donor": "55a11b1f823a7c650c6ffe568e080e61db7f823a7a6baa3e119ceb5f7527eea6",
+        "kernel": "38be34b30e7319e4c11823d7684ed3ee1cfe8a5817781249d19cdf525954b44f"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "2ef4f3e92fa139fed32a0d96e5a8bc9b934943f8490621c309be61433da3f5b5",
+      "executables": {
+        "donor": "6fda4540bf95e7a55229af030e2bb00b2ea187284ba52c796c54b4fc9f3dc8f0",
+        "kernel": "c8ea77eeed58979aec072b08bcbe8452bf741b6d4fcd2ef716a7f040068f0020"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "a2361342894f325090b881ff35c7386fc5440dcf08648e8bd1bfa128fa0a3841",
+      "executables": {
+        "donor": "b413848e16d7bd54c9dc2217a5d742d5348986c98bf13d9e289ba77391544612",
+        "kernel": "c795d169bb4dacade6765c5f981994e7ded6e3e1f9bda64d95a3fcf57360644d"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "3648529f4e0601af77155cb8c0c192f7d4a7b664dad7b7390f40a6df64429dc5",
+      "executables": {
+        "donor": "9f0e23cb701edc5673bba8a1b3a318e2ce1a0e1966014e541a1ac358a0969fef",
+        "kernel": "fd20ca5fd22572a1286ce15cd6a1a9e975b8a1232514d75b776fe103473b5b75"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "349310394c22a914e00390abf5402a542b29580521c4a6b552dec94231fc7fe9",
+      "executables": {
+        "donor": "1b2942eaef4e1f4d4cfc44c1773eac83b0fb81ad592527ce6a77b02298a30fbe",
+        "kernel": "294d77d93c8d3a47ca3dd640443905384a32d1bc7dcb6da2db2a848ff413b328"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "273cf2251333727a8d9737e57628eeec46d2809d48c6efcd4aad62012a1c6c60",
+      "executables": {
+        "donor": "e21a0265eb00a5b6e84a46ed8c3fe6947550370410d20b12db2758421cdf7f30",
+        "kernel": "51b61f5eb4da4c0d450866042a4a3417edd4e4df197b3fee6eb4627d2f4427b6"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b5fcc2643262ff1bea6d71ec070dfd148919c6211927d4b48f8ddbeed8bc8157",
+      "executables": {
+        "donor": "44e20a56e09238ac61c3a35486ced5990d4c69018fb3327efd401b3fa60f51d8",
+        "kernel": "dcf54d5020f6c2372bc787b2da94b500ca37a07e0cb73b608996859b10e0c670"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "499d7aee78f27bb4f1d8a990167f60344c05b8c0187dca11fdb5450139019980",
+      "executables": {
+        "donor": "2d72c0d780676a6466eac7039f2241e35b305fc3124ca2b65f4d0fa2a499ec06",
+        "kernel": "597cc7013abf251dc1c7fb8a51e35d010640d47977cf2203da6516c71760fde1"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "d5deac71c23c0b4df653af7d2b2dc9ceeba5a0cbc5f777eac833fe98be4c4452",
+      "executables": {
+        "donor": "924d4372eb1373f2c76d4465a21a61fcb09cf744b7150408e5e0832822014b3c",
+        "kernel": "86f5ad90ca7d015f3435ca9fa5c2acc0db23801e48ddd554621747ee2f39d7a7"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "7bd00808d980580e53b74351ba84d01a0e500f72517b08e4636b50bfd979e2e0",
+      "executables": {
+        "donor": "cd4e1b5f2da6ecc46f4b6a5ff8c7655245c01a1df2d6fcc6c3aec5d300f65421",
+        "kernel": "c40c6abe6511126160b2159eb336a99305c6d000e54c6297d95ac0b2d3f02e1d"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "96e545c6b3be83dbcc7efc192601787b4cafb9c5e65469037aa5dfe30dfc3e66",
+      "executables": {
+        "donor": "fa4eb0387f09b92f4a542cca12d1692f960d7ea6ac89045335d00d0fe312dd62",
+        "kernel": "747cfd31a57b007c977cd8652fe9accbf9a8add1c277f0e00863e4c535b90764"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "348a691ea4b59cbdfd41082bd3f10088cb066010ada8a050d6aed67e88853bfe",
+      "executables": {
+        "donor": "a9d4322f36b5ebc35dd26d2e8cdfc7ef9de3de3c088200a2681680ffcb12f597",
+        "kernel": "b8928077209f3bf659a8d2266934364cacc474b4d3f0f071ac6c9d31b94835a4"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "9dfc5a3228869b96aab2d3ba787817bdbba3df28e2924571bfc06b1e44e7d2f7",
+      "executables": {
+        "donor": "7be609ff2cc7f97d12821c762a750ba70a540406e2b055dfba7e5b9b38b5f1e0",
+        "kernel": "21c63efe048560c8bf19c1d49ab00e8e639fbdb520ea834711da4765c46628cb"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "9df681df92816ce902c8ed8f6d3d771fa8c274983e97ad2eede14a146a7104ac",
+      "executables": {
+        "donor": "1d61d1f0503ffb330f9dab2f74133d8ee5b391d4b4d5782c22fe5b5c785e1b30",
+        "kernel": "2e47fe36a578cd196e6b376aa98c997f4ae2806759935b62fd0c47e4ca37dbbe"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b63a388c7c716fb4363dc21e73be0073819c0c142d769a07cd19e4e949c0363a",
+      "executables": {
+        "donor": "a7166c9c217c25638c61d420fda02959a92a4f9bd6c6d3cff52b6bf7fdf0e02f",
+        "kernel": "d17a21ce00f5a3bea7868372539a8a8373d1505de0969f009a38d3473070745a"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "0ba70f011eca2562172048a6cb35fe90049158dc6ded383334a4a5a0fdccf8ed",
+      "executables": {
+        "donor": "bc44bc8649d10a99e153a79e4bca0da4cef0c1f2b4c7bf95c3b97bf13ac12c17",
+        "kernel": "b9672aedc41b4a4957d89e7c2c6662f339dc0295e04bb76ffa99237245cfa9d5"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "3fbdcbeb3aed8a32b1fa57a6e9ffcf6a4c80646746ee3cb84e97539edec1e8b3",
+      "executables": {
+        "donor": "86fba0fa2c419fde1c7d4492e65d865a27fa0e487c64f4148298e49e1e149e7c",
+        "kernel": "3506b284f18aa9c6692235799530bf1fe0e7cc3ab0296d17a7829b72c8fb3040"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "d57aac5adb64760e06439f7876ff13c06d51efdc5ee24d363d53f1d795cf6572",
+      "executables": {
+        "donor": "b3d2b2e1dae61b9fa7b17e4e44669dc57c28384bbc2aa67090bba20a5cf1a88c",
+        "kernel": "ab3dba0410182a3cdf9d3745891b4dd2464fbb00167bc9bd1a760788f8c4a300"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "20a2bc90868ee8762c2ee6ffab640c4fe54fe5710ec5d0f2f4da165016bc0a9c",
+      "executables": {
+        "donor": "16bea667bcba144248180d8f5019f446eb1399f92f2c3c23e3ba3277690b9106",
+        "kernel": "d573c0353a14e04d283001c4fac463d9e46ca126952bc1f86593094ac3126c1f"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean2",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "c659b78e66be0521e0cccebcea6c02b9cf2654721002d3d27d7085fca7ed992e",
+      "executables": {
+        "donor": "0270331c2f80df7d6c3b3a80e607ca45d981aad8ba36c8ed3be11a89549ca25f",
+        "kernel": "d7907f1d3236dd6ca94b8774a59bec0502babfbb700f8ec9bca0a5c0ee741ee9"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean3",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "49cfff1b2b3ac20bd6b198e81fcdf1d675f11b69a152d3ec3ee42dc50d043c49",
+      "executables": {
+        "donor": "b1994c16be52087447fcfa541b8d7ea591c40d717d14b7b43ccb578b220c7403",
+        "kernel": "06827f3518adf371bbe197fe357292caa917fa48d8450551f4b9e6d746df5987"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean4",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "a8cb92612b70893ea0da672f932fee9d7cb3d338d9614bbb1e9a46f9160b501d",
+      "executables": {
+        "donor": "923e0623c345690844abaca5b2f94e91484c348529d2d6e67d34e0820bc9b7ab",
+        "kernel": "34841d238ddb0f8c28184db20173d45e4594c679bae95af179550f1352a7baa1"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean5",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "3fda8107fcecdbd9dd8fa309915e22978f34eaf55955a96a8e614f18641132db",
+      "executables": {
+        "donor": "d0e16a0ada4ba8e214ae9aff55226a074fd11498baf0cd809971277a8c805656",
+        "kernel": "ef5bc97e32f0c8dcfcf9982012bbbe083f07e470972ef2a2bad5f37a05def49f"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean6",
+      "optimization": "O0",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O0",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "21e1475735deb2b3640011c5632ca1715de8a9d3ac0c5acb92d153b27bcb2655",
+      "executables": {
+        "donor": "3d5a9e140fd41ce8377380fa0eef194ac12a8610b9bb0564c86ab2e9ed5eac0d",
+        "kernel": "a9b922179681fc4e4b598eb0665ee1fc45a152b6f0d5a807ec9cd9ccdc6f6567"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "77c712047e43ecf89477dd73e529db5dbe12a3ad7feb81888544ef9ee2a593ae",
+      "executables": {
+        "donor": "c4875b8b90d1a580650b8a5ac94fb9f399a88807c933d70b340ff67473d6fc79",
+        "kernel": "fb473140eb6989560b1d7e6370cfdfb6043a6b615b35508c13b11a8910984562"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "f72f6af1b282d1dd72aba5e0c9fc2772442b8561d356d8d62193d7089ccdc54d",
+      "executables": {
+        "donor": "322b058785cb2c4544e66b0c16dddcbe8a6c2db6d5bea41ca53af71a3a01838c",
+        "kernel": "786e7f22a9298aafe4ed4ec5354645cc2edac14d520e994567ffa1a3a9e857d1"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "48f7a4f5b63bdc443a89b78d2051803909d2a0656aee5c5022824bf0b7f3bfe3",
+      "executables": {
+        "donor": "486c5948c912606d966c2c9fa314fa5c296039e881f852b753bd7bcd904f9c3a",
+        "kernel": "e82826874602e224cdd17f7d7b9407bf132984d1d7c1fc0e6bf793f6992ee28f"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b75614e2838f9d3ba1c13a56fd5e7ed145e474fdb0c27952014958d8b879335c",
+      "executables": {
+        "donor": "9cf9ced455f970899dbd85cbbcf0dcedb2b65ec6fc562efecddbbaf97b634412",
+        "kernel": "960c274b8bf29d19e12f2d13e63ad03cb913e213f972972a609b011da5220b64"
+      }
+    },
+    {
+      "case": "water-d0-b5-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "2cef6cf069f84556b1b1272a7c42614ec19607521f06c47aee1508b862a4a14a",
+      "executables": {
+        "donor": "2b990e5f0e39b36c9742d8487f428b4c2a3f8ed44c8c54aa23c9c22b59fd9ddd",
+        "kernel": "8cf17a50451e248a911824fb8457cb45626491d9736a3d9c71830f5ff5d14bbb"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "cbc0e80098e9cdb6fc03d5d9013fee85df44f6e59de66721b01b5971696aafa9",
+      "executables": {
+        "donor": "a92e7915ef64c2f95831f9fb86ac42e06e62d6a6478df4312fd52b2a9f0d2809",
+        "kernel": "adc480bfe1dcaa64a89373e25420744806d964c1a0f74181e4fe251e98ad8983"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "358378622a4560f001390afd0a30d9c4121c90d241c73a04077a84c3bc17a06c",
+      "executables": {
+        "donor": "215f7666d784db555d1dd329441b658a0b0a0cf24c93a7a66866d1ba954797f4",
+        "kernel": "093eb8037103795480f100e82ab71d929d42f4ca544b6a22229c061c56ee702f"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "5dce89fb356b53c0ebb6d9133e9718437bc1db5d4e4526ce3157e48a9e687dc3",
+      "executables": {
+        "donor": "17e5b53749f2388350b4322f522bd95fbd998896afe47d1718b7e4b75542ab05",
+        "kernel": "62297841ee54b0b6ba324eed2f6eef0864818fa460612c7dc85249d6bd5aee3d"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "32d30b827e0220f5c4835419950fad740eb3f54b75aaf8adfc1607286413a815",
+      "executables": {
+        "donor": "b209aee99fb48f018655d37913ff05e2e1b792a23e1f9dfddfe65fd6b8e314e1",
+        "kernel": "fa42ccbe8ca067c13e3248ec86d9023875dd80c089e9bb457f4c35fb7e20c044"
+      }
+    },
+    {
+      "case": "cde-d1-b5-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "5b4c6b48accf7140645731b171d7f022f1734e7ff0199224bb941b83ddd4f80f",
+      "executables": {
+        "donor": "82296487cf073b3e31d9a00369bb372644622b6df61fda4bd1ecd256473db147",
+        "kernel": "0e4c6f6727e353e1df804512f6fd3e573cf603ed306d38bc3133c6728611727b"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "2779e6db184f89b7553a8e0432a2c933fdb27f50900ae651bc5d4aa5968b6fbb",
+      "executables": {
+        "donor": "c9451c7910a3257f9a506f480ae1662e36126c20241bbad695e5b1e92722fc8a",
+        "kernel": "ccb42af4068266b00039ae5f16053e1eeabf3d85aaf866ec0de3c15010cb028c"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "88c7934fec8863f3f1a315e9220e7e6cd93c577996b10ad9e8326a00b012530f",
+      "executables": {
+        "donor": "8f18a39291533f85516e5873c80f48fab1e53ccef3ec240834d52a63cffc1d76",
+        "kernel": "46f6f2739b7f9dc1540f85131240cc3b1ed8f5cf2f2dc4e2d3626d02d625e708"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "104774b7100ce32cd5bcd113719164402fbad2e4f8045e68053c836b0ff473c5",
+      "executables": {
+        "donor": "a91e0caa954e03681973916ff187b7c8c2fb765d32413b066f02eaffbddf9c8d",
+        "kernel": "5c194526d41c9edfb8d5f1a7571b02e97ce8c6b742b2baa8588e41487426d12a"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "7c7a1d0a4ea2c6b9b2bb6fae858f2fdc8596d958ea60b325392cf7e869e235bc",
+      "executables": {
+        "donor": "f87fc64f4be87775dab36b951f91f8d45ed7c0cebcd4f0d5004414d724a8920e",
+        "kernel": "dc4637b243c9453ee1cd1c7f844a5ed2382f0ca4f85d57662731df72d429c6f3"
+      }
+    },
+    {
+      "case": "water-d1-b6-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "5a64b4ff1302bfc4eab0aefaf333c98fff8de7ec5becec54c5de7baa197a9ebf",
+      "executables": {
+        "donor": "0e20200dfd05b6a4799228e438d679805b96158ad1164149908ffb653ef20160",
+        "kernel": "22ae1cd94295028df28c4d6da322770ea57ce280c8c819962d4a651bf9fe79b7"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b9a8cd020753f0953097556415c53200b67a33564db47f9573800f8cbd6cddc6",
+      "executables": {
+        "donor": "198cbe81fe5ad4aeedd61e3d51c1985dc2175f00f522f954ec954d9a548cd998",
+        "kernel": "6c076f2e68cc095a1a2a2f0a48b53255109504af825c8354d39783a5de86f126"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "bbed530042ebe98cc80b4dc888f1cfd9cf56692d82128fa6eeb4ccf75b712f02",
+      "executables": {
+        "donor": "5b6560bb53fe75f26bd10c88b620126bfcef99f0dec7675fcb0139185f1821a7",
+        "kernel": "c95bdbb8a5958bad04519ae404b3b06fff92ea4e67de18e27d140a17becfdfe6"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "c46d55cd7139f60ef4026003288ec550bf7026ef8b6667b5c10086e1149ded1b",
+      "executables": {
+        "donor": "fc87e73107b3720da62fa166104a1c2913dcf93607bf1f2eab1d36c7815dee3f",
+        "kernel": "523d1762837129dec6d861d689b78a497e71be2f1bb7faf73dfbae34e0bba331"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b23f8af93f84bdbabf6c80d97fc49baa0485d9122519dc735953d952d36281a2",
+      "executables": {
+        "donor": "c04f0015f60da619c10929be6e98a24add3a62997935257233628f3d3824b9c9",
+        "kernel": "f1136c44dce1a2738eb614607f54df16f3906db042ff42c2c4ab220ebb0fc415"
+      }
+    },
+    {
+      "case": "cde-d0-b6-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "245c2531916862c2a47763f128eae1e765f3817833e4c084c5af39fb8556ab88",
+      "executables": {
+        "donor": "3addf27ea3108a5e5388ce9c7ed763d2175ec028f32825e515680be1d6d0695e",
+        "kernel": "7923a93a0fa749f933f14efa0af369c50ed50e19108b74f6c1d7f368cee24929"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "13dcd11241a4b48e79e19f901bbb5cd54d62e6f78f3df762ecd15ea6afa09d6d",
+      "executables": {
+        "donor": "ee8f8c4199b631f9b18536a2a88cb637e586a884ace4ad28995c7a595ff1407e",
+        "kernel": "8a8b1fcfbfa3638c692cd8a0752a071cf7f74e52fb26eb9ac7e593ce4d7bb86f"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "a51b42c08a420f9c820657e3a4fb776185f136184f1306bf4de780295e62e317",
+      "executables": {
+        "donor": "5dc41eea8af72a3f4ca344e291803e0d38edeb0f04c615b70935ff04602a30a9",
+        "kernel": "3b20e59553a9f0990dd9921167f433c4b3154640d4b78b989e85759b4fab78cf"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b5ee9705fa2f5b0799ea496938bcd65c777055ab1bc31936adb797d35a9c325d",
+      "executables": {
+        "donor": "1e01731250a3cd3e6ca0d6802a5ed0f275b680ac38e255a3eb3472971a37c8fc",
+        "kernel": "7dfe617a86d39cef5d48cebb0350f854870ba45ba32b9808153e415b711e7cf2"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "19232d7c72d66b3482b7007fb4d1f93527b265696f708e7d4818ba7b436dd116",
+      "executables": {
+        "donor": "65cf8f3e45c128473ab5747cce6e9866981c76d30e76f60aa40906c3fa5a653f",
+        "kernel": "35637cdf74d293adf08049cc236e1242fa4557279c85542306df2e3a153a8dcc"
+      }
+    },
+    {
+      "case": "water-d0-b8-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "d339fc97d7219f0ba12a08cb9aa8f0edfe4161e0d6132b60cbebd65aaf27b2d2",
+      "executables": {
+        "donor": "2f9daf011fb126856f3a5ac29ede264840f767201b5fb32e7faf80aaa6e38863",
+        "kernel": "b902bf0dc6ed37c65bddf628dde951627be1a41d82edb4949b62213d1ec507b5"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "12d91d0dfb76fe1f41c0fd911321275ba612f644d72144208cb8eadf6ae602f0",
+      "executables": {
+        "donor": "f751c85c705b740a48852a235b0763ca2c1ae7a48d8393b0cd18c2a7776ac784",
+        "kernel": "bcbbb40ccb31795092f76b0c025280a514e1f4b272425a4afee5177f5d44ee6d"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "b04ce4b2051e608e432cc605673baa903917676432c617ec85bdc624cc3059b9",
+      "executables": {
+        "donor": "21195afdbd3e650b5b1ee4eae37fc9926321264634d1e15d7bf71f6dda725f04",
+        "kernel": "68bcc558985203de48bbcc3b8921a6a2734b3882c162f170dfcb79b81cca4da1"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "38788c96a6a35c3eb987f7a7956066e3474b7a25c948a13cec1ea69cd6ea7469",
+      "executables": {
+        "donor": "ea8656c59de67ef7f9f045d261ae263967665185f93e62340edc755aa8f89617",
+        "kernel": "259e10937c0580abe07b1623561b88edfb234bf70d89ef54048127ed2fb371d1"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "6aa55dc0e91ddb1b1c15cbf42c2024b4a125ae4a3090c6efab0150c8e83df3e2",
+      "executables": {
+        "donor": "9327c7286921a9f2a131cb2e180fa559158b1b4c1b53a8718502833162bd2a75",
+        "kernel": "950d9964f0979c1f44f5c4f4c69d37c6a82454ac8cd3bd49ac72fcdd6cbd70be"
+      }
+    },
+    {
+      "case": "cde-wet8-d1-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "f517bee1b375c095f3532614b247e1ce83aa324c9ba2b613384ed1068cbd8d13",
+      "executables": {
+        "donor": "1e80bc79dbfaa4b79256d9e6fbf3f0ddb3b6df9b8bd72770882f0991a82d6c3f",
+        "kernel": "2c84c14a68b972f1f6b40589d864ce405a6eb48a0d8de4e837be49326d23c0ed"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "03d7e53f7dcda56b91a1245bdca6992059e8d3bc9820dc35226a7d0d5f79c47f",
+      "executables": {
+        "donor": "c79439fa57ad06d41f25e95442f79021e370dfcc0ad408005b0b462e869ef1ad",
+        "kernel": "9d5d1cde348f383ae39045c891c351e58f84ca98fded79ab085056cd5392d819"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "77827b3b460e2a5cb916f9a703939c2f43dc140e7f30476b38aaf2f70e55f3b5",
+      "executables": {
+        "donor": "eeb05a2c66dfa4a06924c87d27689b1be548543913679f62cd84ca76c89c99c1",
+        "kernel": "395ea0c4ee462966a8a4d56fcff50842e73de4c7565e1eefa680aa2039a63e7a"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "93842773961738661e24f8a4431a25ce4bce3712c1e8c035b21c85a362f80f22",
+      "executables": {
+        "donor": "7faa8157c0d99dd93351d25414e96e9a5dbe5747f8f40e68982b1a1966e1ee91",
+        "kernel": "021257e297220df4bf22217885346708acd30bd290406d5dce73bdc374ff8043"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "21f18858860e43eae868e129cae7e5266c7cc2fe6a0ad812235723cbdca913c8",
+      "executables": {
+        "donor": "8b05970e964d65dcb03d0487574f55d1e794568bbeb522efbc820847c5ef605c",
+        "kernel": "4f79ed9b437e53fbf1c2ca6b8cf328362391e2e677afa9705d30b030de6f6ced"
+      }
+    },
+    {
+      "case": "water-wet-primary-top-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 46,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "0dc9b5d333bc81b183c12101912570c727012ad6e578b9f7a2a7c5ec607cf022",
+      "executables": {
+        "donor": "8457e53982b06c7e62ec5d0d73e6bb74dc487aed3ee6a1621b75ff8fdf680bac",
+        "kernel": "4c774a2d1b47cc1c88bdff4e76d5c5035dac93d549f1920c4cafdb34285051c6"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean2",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "02cc6d3ee28f6a9b8c098b1d75115dab5a56207963c30ec35f66bc8b161c84ef",
+      "executables": {
+        "donor": "3fea0477634458b693f2955230563dfb2afa6b5fd182e3f66a43a65d6e45571c",
+        "kernel": "24b6a022236563be24a89a7a818034b6c1314b79f3dd90c176c37f7ba667c97a"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean3",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "e30e93f1eef64c3f7b2d4449b50e2db920ffe8697073958affc8e30a06a91106",
+      "executables": {
+        "donor": "7b6d07dd8ea325803867d22b2f73feebfe71b41a16c7ffe8801eeed7a7bd4026",
+        "kernel": "5ba34742bf9f380b3bdb5052833a14e6c62379702fd0b9bf56e781ece1086a6f"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean4",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "a8b503f7e1fb7904c92862033b5d80f81e7afb3ceb4fca9a2c9580ee1980d638",
+      "executables": {
+        "donor": "b583df7236fc492c7184cee07fb0160c6bd96d1f587d28acfd11835913455d04",
+        "kernel": "3ac082321b474b9fd12b01eb501681f6cc9efa5f70a0d519fb535c372d35d3de"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean5",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "8bae1e6864f6e37e7ad0da9523fb669ea3b1c5c87902cba37c4e2de9a44483d5",
+      "executables": {
+        "donor": "b3fb2b78fc5d04b469b4bf80ede5abb5dd9fe453847982d09443929f151d922a",
+        "kernel": "71b1b8adf7216c50ad704a6fd66799f8fb33ca6e19711bc1d2d76022a5e16521"
+      }
+    },
+    {
+      "case": "cde-wet-primary-top-mean6",
+      "optimization": "O2",
+      "SDK_binding": {
+        "donor_objects": 45,
+        "donor_modules": 60,
+        "ttutil_modules": 4,
+        "actual_compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+        "actual_donor_flags": [
+          "-O2",
+          "-cpp",
+          "-Dlinux",
+          "-finit-local-zero",
+          "-ffree-line-length-none",
+          "-fallow-argument-mismatch",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ],
+        "actual_kernel_flags": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fcheck=all",
+          "-ffp-contract=off",
+          "-march=x86-64",
+          "-mtune=generic"
+        ]
+      },
+      "actual_BUILD_sha256": "acb66cb3748a06d830778b4a1b62417af717802818cf8c8388592423961e9651",
+      "executables": {
+        "donor": "8f6e6c3eb928054baba573ffb38f704a928b827898618f58ddfb6ac8a6ffa622",
+        "kernel": "def63cd89e76bf3809ee192ce5cc75cd6fa4ee9991ccc42c33833d65bc5a703e"
+      }
+    }
+  ],
+  "original_SDK_digest_poison_refused": true,
+  "all_O0_provider_claimed": false,
+  "compiler_executions": 0,
+  "model_executions": 0
+}

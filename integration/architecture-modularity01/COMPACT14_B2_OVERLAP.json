@@ -1,0 +1,2383 @@
+{
+  "PR": 2122,
+  "head": "d3238823acf388823fe7561923ea1eaefd5b9ada",
+  "files": 594,
+  "paths": [
+    {
+      "path": "app/b2_native/VEGETATION.md",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/build.py",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/legacy_abi.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/main.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/seasonal_main.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/seasonal_probe.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/vegetation_build.py",
+      "status": "added"
+    },
+    {
+      "path": "app/b2_native/vegetation_column.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ABSENT_CANOPY_JACOBIAN_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ABSENT_CANOPY_JACOBIAN_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ACTUAL_VAPOR_BINDING_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ACTUAL_VAPOR_BINDING_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CALORIC_OBSERVER_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CANOPY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CANOPY_QUADRATURE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CANOPY_QUADRATURE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CAPACITY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CAPACITY_RECONCILE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CATSHRUB_TERMINAL_DIAGNOSIS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/COLD_CHILD_ENDPOINT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/COLD_DRY_AIR_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/COMPOSED_DRY_AIR_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CORRECTOR_BUDGET_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CORRECTOR_BUDGET_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CURRENT_WET_SUPPLY_SEED_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/CURRENT_WET_SUPPLY_SEED_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/DRY_GRAPH_MATERIAL_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/DRY_GRAPH_MATERIAL_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/EXACT_POINT_ZERO_END_CONTRACT.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/EXACT_POINT_ZERO_END_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/FULL_LEDGER_OBSERVER_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/FULL_LEDGER_OBSERVER_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_CALLBACK_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_ENDPOINT_CHART_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_MIXED_CURRENT_SEED_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_MIXED_CURRENT_SEED_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_MIXED_LIQUID_BINDING_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_MIXED_LIQUID_SEED.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_MIXED_LIQUID_SEED_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_NEWTON_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_POND_CAPACITY_VIEW_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_POND_CONNECTED_COMPONENT_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_POND_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_POND_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/GROUND_POND_V3_COMPONENT_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/HELS_MIXED_ENDPOINT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/HELS_MIXED_ENDPOINT_COMPONENT.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/HOURTAIL_HISTORY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/HOURTAIL_HISTORY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/INITIAL_ACTUAL_PORT_PROBE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/INITIAL_ACTUAL_PORT_PROBE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/JACOBIAN_PROFILE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/JACOBIAN_PROFILE_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/LOCAL_NUMERICAL_DIAGNOSIS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/MATERIAL_CONTEXT_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/MATERIAL_COORDINATE_HINT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/MATERIAL_COORDINATE_HINT_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/MFP_ENDPOINT_REPAIR.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/NATIVE_DAILY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/NEXT_PROPOSAL_GUARDS_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/NEXT_PROPOSAL_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/OPERATIONAL_FULL_ONE_SIDED_FD.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/OPERATIONAL_FULL_ONE_SIDED_FD_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PARTITIONED_ACTUAL_POINT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PARTITIONED_ACTUAL_POINT_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POINT_COORDINATE_CERTIFICATE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POND_CONDENSATION_SUPPLY_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POND_SIGNED_INCOMING_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POND_SMALL_RUNOFF_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POND_VAPOR_PORT_CONTRACT.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/POND_VAPOR_PORT_ROUTING_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PREVIOUS_JACOBIAN_CARRY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PREVIOUS_JACOBIAN_CARRY_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PREVIOUS_JACOBIAN_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PREVIOUS_JACOBIAN_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PROBE_PHASE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PURE_BRANCH_ENERGY_RETRY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/PURE_BRANCH_ENERGY_RETRY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/QUASI_NEWTON_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/QUASI_NEWTON_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/RWU_ENDPOINT_REFRESH_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/RWU_ENDPOINT_REFRESH_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/RWU_FLOW_PRECISION_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/RWU_FLOW_PRECISION_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SCALAR_HINT_BUDGET_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SCALAR_HINT_BUDGET_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SHARED_PROBE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SHARED_PROBE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SHARED_TRANSFER_CACHE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SHARED_TRANSFER_CACHE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/SNOW_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/STEP_OUTPUT_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/THERMAL_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/THERMAL_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_CACHE_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_CACHE_PROOF.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_GEOMETRY_MEMO_BUILD_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_GEOMETRY_MEMO_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_GEOMETRY_MEMO_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_ROOT_CONTINUATION.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/TRANSFER_ROOT_CONTINUATION_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_CLEAR_CHILD_OBSERVER.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_CLEAR_CHILD_OBSERVER_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_DOUBLE_SIGN_RETRY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_DOUBLE_SIGN_RETRY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_DRY_RETRY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_UNPONDED_INTERFACE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WARM_UNPONDED_INTERFACE_DESIGN.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WET_CALLBACK_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WET_CURRENT_MIXED_RETRY.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WET_CURRENT_MIXED_RETRY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WET_DRY_SAT_RETRY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/WET_DRY_SAT_RETRY_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/absent_canopy_jacobian_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/actual_vapor_binding_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/air_branch_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/boundary_timestep_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/build.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/caloric_observer_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/canopy_quadrature_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/capacity_event_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/capacity_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/cat_current_wet_seed_shadow_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/cold_air_branch_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/cold_dry_air_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/composed_dry_air_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/corrector_budget_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/corrector_budget_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/corrector_budget_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/current_wet_supply_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/current_wet_supply_seed_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/current_wet_supply_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/daily_event_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/daily_output_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/dry_branch_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/dry_graph_material_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/exact_point_coordinate_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/full_ledger_observer_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_callback_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_endpoint_chart_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_current_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_current_seed_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_current_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_liquid_binding_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_liquid_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_liquid_seed_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_mixed_liquid_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/ground_pond_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/hels_mixed_endpoint_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/hels_mixed_endpoint_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/hourtail_history_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/hourtail_history_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/hourtail_history_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/initial_actual_port_probe_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/material_context_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/material_coordinate_hint_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mfp_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_boundary.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_canopy_closure.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_capacity_event.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_corrector_budget.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_daily_output.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_ground_callback.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_ground_closure.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_ground_pond.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_hourtail_history.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_snow.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_step_output.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_timing.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_transfer_cache.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_wet_callback.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/mod_operational_b2_zero_end_comparison.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/native_daily_dispatch.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/native_dispatch.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/operational_one_sided_fd_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/operational_one_sided_fd_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/operational_one_sided_fd_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/operational_probe_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/partitioned_actual_point_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/phase_callback_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/phase_event_newton_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/previous_jacobian_carry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/previous_jacobian_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/probe_phase_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/profile_callback_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/pure_branch_energy_retry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/pure_branch_energy_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/pure_branch_energy_retry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/quasi_newton_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rebuild_transfer_postimage.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/run_connected.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/run_six_controls.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_endpoint_refresh_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_endpoint_refresh_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_endpoint_refresh_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_flow_precision_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_flow_precision_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_flow_precision_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_precision_snapshot_build.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/rwu_precision_snapshot_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/scalar_hint_budget_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/scalar_hint_budget_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/scalar_hint_budget_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/shared_probe_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/shared_transfer_cache_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/AIR_RETRY_COMPILE.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/BARE05_STAGE_PROFILE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/CALORIC_CONDENSATE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/CALORIC_OBSERVER_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/CANOPY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/CAPACITY_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/EMPTY_GROUND_TEMPLATE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/GROUND_CALLBACK_TEST_O0.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/GROUND_CALLBACK_TEST_O2.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/GROUND_CLOSURE_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/GROUND_INTERNAL_DRAIN_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/GROUND_NEWTON_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/KALM74_RWU_ENDPOINT_STATE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/MATERIAL_CONTEXT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/NATIVE_DAILY_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/OPERATIONAL_PROBE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/POND_NATIVE_GROUPING_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/PROBE_CANOPY_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/PROBE_PHASE_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/SCALAR_CERTIFICATE_POINT_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/SNOW_BRIDGE_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/STEP_OUTPUT_TEST.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/WARM_COORDINATE_COMPILE.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/WARM_DRY_RETRY_COMPILE.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/WET_CALLBACK_CHECKS.json",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/absent_canopy_jacobian_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/absent_canopy_jacobian_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/actual_vapor_binding_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/actual_vapor_binding_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/bare05_profile_observer.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/bare05_stage_profile.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/build_cold_dry_air_candidate.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/caloric_observer_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/caloric_observer_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/canopy_closure_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/canopy_closure_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/canopy_quadrature_actual_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/canopy_quadrature_domain_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/capacity_observer.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/capacity_reconcile_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/capacity_reconcile_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/capacity_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/cold_child_diagnostic_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/cold_dry_air_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/cold_dry_air_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/composed_dry_air_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/composed_dry_air_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/dry_graph_material_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/dry_graph_material_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/empty_ground_template_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/empty_ground_template_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/exact_point_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/full_ledger_observer_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_callback_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_closure_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_closure_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_endpoint_chart_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_internal_drain_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_internal_drain_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_one_newton_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_one_newton_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_pond_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_pond_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/ground_vapor_ports_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/initial_actual_port_probe_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/initial_actual_port_probe_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/kalm74_rwu_branch_trace.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/material_coordinate_hint_cases.inc",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/material_coordinate_hint_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/native_daily_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/native_daily_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/next_proposal_guard_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/next_proposal_guard_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/partitioned_actual_point_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/partitioned_actual_point_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/point_coordinate_certificate_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/pond_condensation_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/pond_condensation_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/pond_native_grouping_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/pond_runoff_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/pond_runoff_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/previous_jacobian_carry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/previous_jacobian_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/quasi_newton_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/snow_bridge_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/snow_bridge_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/step_output_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/step_output_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/warm_unponded_coupled_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/warm_unponded_interface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/warm_unponded_interface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/zero_end_comparison_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/tests/zero_end_comparison_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/thermal_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/thermal_response.inc",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/thermal_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/thermal_tridag.inc",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/trace_existing_failure.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_cache_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_cache_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_geometry_memo_compile.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_geometry_memo_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_geometry_memo_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_root_continuation_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_root_continuation_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/transfer_root_continuation_test.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/warm_clear_child_observer_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/warm_double_sign_retry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/warm_double_sign_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/warm_double_sign_retry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/warm_unponded_interface_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_dry_saturated_retry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_dry_saturated_retry_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_dry_saturated_retry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_mixed_current_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_mixed_current_seed_patch.py",
+      "status": "added"
+    },
+    {
+      "path": "app/operational_b2/wet_mixed_current_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/B2_CANOPY_CAPACITY_RELEASE.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/B2_CLEAR_REGIME_NUMERICAL_RETRY.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/SYMPHONICA_B2_NATIVE.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/SYMPHONICA_B2_PG62_PRIOR.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/SYMPHONICA_B2_SATURATION.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/SYMPHONICA_B2_TRANSFER.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/absent-canopy-hint.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/clear-air-interpolation.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/clear-air-reduction-diagnostic.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/clear-air-reduction-production.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/clear-air-regime-routing.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/documentation-checks.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/fog-after-interpolation.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/pg62-prepared-prior.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/previous-heat-temperature.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/previous-surface-seed.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/unselected-auto-runs.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/windows-empty-cold-canopy.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/windows-native-receipts.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/windows-streaming-audit.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/development/b2-native-evidence/windows-transfer-phase-contracts.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/science/B2_RETAINED_FORCING_STEP.md",
+      "status": "added"
+    },
+    {
+      "path": "integration/symphonica-b2-seasonal/CONTRACT.md",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b110_dynamic_top_boundary_solver_adapter.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/adapter/mod_b2_accepted_crop_root_binding.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_annual_owner_packet.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_canopy_demand_comparison.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_canopy_dry_material_seed.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_checkpoint_observation.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_crop_day_preparation.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_four_coordinate_step.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_grass_owner_packet.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_ground_surface_ownership.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_joint_surface_graph.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_kernel_state_adapter.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_micro_root_packet.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_native_crop_daily_bridge.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_newton_phase_heat.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_phase_coordinate.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_phase_trial_bounds.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_prescribed_vegetation_packet.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_restart_file.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_root_fixed_point.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_soil_heat_response.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_surface_newton_trace.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_two_coordinate_step.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_vegetation_column_owner.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_vegetation_image_identity.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_winter_heat.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_wofost_parameter_packet.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/adapter/mod_b2_zero_end_phase_throughflow.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/crop/mod_wofost_finalize_rates.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/crop/mod_wofost_grass_daily_growth.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/crop/mod_wofost_one_day_structural_evolution.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/legacy/b1_10_port/headcalc.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/process/mod_b2_air_condensate_export.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_atmospheric_transfer.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_canopy_capacity_release.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_canopy_interval.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_phase_canopy.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_saturation_vapor.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_shared_surface_energy.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_surface_phase_pool.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_b2_vegetation_root_composition.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/process/mod_closed_soil_freezing57.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/process/mod_profile_gas_soil_energy62.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/process/mod_restricted_soil_temperature.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/process/mod_root_micro_de_willigen_process.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/runtime/mod_b2_coupled_interval.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/runtime/mod_b2_forcing_step_controller.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/runtime/mod_b2_interval_state.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/runtime/mod_b2_seasonal_coupled_interval.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/runtime/mod_b2_winter_state.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/runtime/mod_fmr_wofost_crop_transaction.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/solver/mod_b110_dynamic_top_boundary_provider.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/solver/mod_b110_surface_evaporation_capacity_provider.f90",
+      "status": "modified"
+    },
+    {
+      "path": "src/solver/mod_b2_darcian_surface_capacity_provider.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/solver/mod_b2_frozen_pore_hydraulics.f90",
+      "status": "added"
+    },
+    {
+      "path": "src/solver/mod_b2_trial_root_sink_provider.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/CANOPY_DEMAND_COMPARISON.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/CANOPY_NONPOSITIVE_CAP_RATE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/CHECKPOINT_OBSERVATION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/DARCIAN_GATE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/DRY_COMPLEMENTARITY_RETRY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/INSTANTANEOUS_POOL_OVERFLOW.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/MICRO_LOOKUP_MEMO.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/MICRO_SMALL_DEMAND.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/OPPOSITE_DRY_RECERTIFICATION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/SATURATED_REGIME_RECERTIFICATION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/SEASONAL_EVIDENCE_CUSTODY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/TRANSFER_PREPARED_GEOMETRY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/TRANSFER_SHARED_LOCAL_CONTEXT.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/TWO_COORDINATE_NUMERICAL_STEP.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WARM_PHASE_DOMAIN.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_CANOPY_EXCHANGE_CERTIFICATE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_CANOPY_OBSERVABILITY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_CAPACITY_COMPOSITION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_COUPLING_TRACE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_DECLARED_HOT_COMPOSITION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_DRY_ONSET_GLOBALIZATION.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_EMPTY_GROUND_HANDBACK.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_FINITE_POOL_JOINT_CONTROL.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_HEAT_ORIGIN.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_HEAT_SEED.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_INTERFACE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_JOINT_SURFACE_STEP.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_LOCAL_FD.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_PRE_POOL_SUPPLY_COUNTEREXAMPLE.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_ROOT_FIXED_POINT.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_RUNTIME_RECOVERY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_SUBNORMAL_STOCK.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_SUPPLY_RECOVERY.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_SURFACE_SEED.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/WINTER_ZERO_END_PHASE_THROUGHFLOW.md",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/annual_daily_bridge_contract.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/app_zero_end_cli_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/app_zero_end_output_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/bonan_ground_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/bonan_ground_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/caloric_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/caloric_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/caloric_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/caloric_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_capacity_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_capacity_roundoff_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_capacity_roundoff_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_capacity_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_comparison_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_comparison_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_comparison_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_dry_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_dry_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_signed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_signed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/canopy_verify.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/checkpoint_observation_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/checkpoint_observation_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/clear_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/clear_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/condensate_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/condensate_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/coupled_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/coupled_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/crop_daily_bridge_contract.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/darcian_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/darcian_verify.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dew_le_control_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dew_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dew_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dry_onset_graph_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dry_retry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dry_retry_positive_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/dry_retry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/empty_ground_owner_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/empty_ground_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/empty_ground_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/fog_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/fog_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/forcing_step_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/forcing_step_verify.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/four_coordinate_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/heat_caloric_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/heat_caloric_verify.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/heat_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/heat_verify.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/kernel_state_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_campbell_overflow_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_campbell_overflow_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_lookup_memo_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_lookup_memo_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_small_demand_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/micro_small_demand_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/native_build_snapshot.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/opposite_dry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/opposite_dry_positive_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pg62_prepared_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pg62_prepared_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pool_joint_persisted_rerun.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pool_joint_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pre_pool_packet_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pre_pool_persisted_rerun.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pre_pool_preservation_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pre_pool_recovery_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/pre_pool_recovery_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/previous_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/previous_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/reduced_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/reduced_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/richards_contract.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/richards_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/root_contract.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/root_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturated_regime_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturated_regime_positive_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturated_regime_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturation_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturation_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/saturation_surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/seasonal_audit.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/seasonal_cold_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/seasonal_compare_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/seasonal_refinement_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/seasonal_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/state_coupled_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/state_coupled_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/state_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/state_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/surface_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_actual_compare.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_actual_probe.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_actual.in",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_actual.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_replay.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_geometry_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_local_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_local_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_phase_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/transfer_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/two_coordinate_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/two_coordinate_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/vegetation_build_custody_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/vegetation_contract.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/vegetation_phase_packet_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/vegetation_restart_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/vegetation_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/warm_domain_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/warm_domain_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/warm_domain_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_canopy_exchange_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_canopy_material_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_canopy_observability_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_canopy_overflow_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_canopy_rounding_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_capacity_composition_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_extended_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_forest_cold_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_front_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_front_slope_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_heat_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_hot_domain_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_joint_surface_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_kink_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_material_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_material_golden.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_origin_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_outer_extraction_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_overflow_default_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_overflow_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_pool_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_pool_empty_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_pool_joint_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_pore_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_root_fixed_point_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_root_fixed_point_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_seed_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_seed_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_snow_tracer_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_subnormal_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/winter_supply_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/zero_end_coupled_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/zero_end_coupled_run.py",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/zero_end_throughflow_driver.f90",
+      "status": "added"
+    },
+    {
+      "path": "tests/b2-native/zero_end_throughflow_proof.json",
+      "status": "added"
+    },
+    {
+      "path": "tests/support/augment_bartholomeus_backend_sources.py",
+      "status": "modified"
+    }
+  ]
+}

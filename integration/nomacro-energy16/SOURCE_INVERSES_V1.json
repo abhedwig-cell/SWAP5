@@ -1,0 +1,319 @@
+{
+  "baseline": "998d4593656ab21aa3c01c763932edd6bb30c40d",
+  "files": {
+    "src/process/mod_pmdirect_swetr0_process.f90": {
+      "original_sha256": "fe57c128bb42d9c124398dc939e27dd5cfc94f9b403a34f99ab161dc2131391d",
+      "target_sha256": "6cc1775cc3ddfd8f7995d9b5bf51aa812f0c4a2fa6533fa53a4a8bc856aec8c0",
+      "edits": [
+        {
+          "old_start": 5,
+          "old_end": 5,
+          "new_start": 5,
+          "new_end": 6,
+          "old": "",
+          "new": "  public :: evaluate_pmdirect_bare_surface16_daily\n"
+        },
+        {
+          "old_start": 95,
+          "old_end": 95,
+          "new_start": 96,
+          "new_end": 98,
+          "old": "",
+          "new": "    call evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics)\n  end subroutine evaluate_pmdirect_swetr0_daily\n"
+        },
+        {
+          "old_start": 96,
+          "old_end": 96,
+          "new_start": 99,
+          "new_end": 119,
+          "old": "",
+          "new": "  pure subroutine evaluate_pmdirect_bare_surface16_daily(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)\n    type(pmdirect_swetr0_weather_t), intent(in) :: weather\n    type(pmdirect_swetr0_site_t), intent(in) :: site\n    type(pmdirect_swetr0_canopy_t), intent(in) :: canopy\n    type(pmdirect_swetr0_daily_result_t), intent(out) :: result\n    type(pmdirect_swetr0_diagnostics_t), intent(out) :: diagnostics\n    real(real64),intent(out)::surface_energy(3)\n    logical,intent(out)::bare_surface_available\n    call evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)\n  end subroutine evaluate_pmdirect_bare_surface16_daily\n\n  pure subroutine evaluate_pmdirect_swetr0_daily_core(weather, site, canopy, result, diagnostics, surface_energy, bare_surface_available)\n    type(pmdirect_swetr0_weather_t), intent(in) :: weather\n    type(pmdirect_swetr0_site_t), intent(in) :: site\n    type(pmdirect_swetr0_canopy_t), intent(in) :: canopy\n    type(pmdirect_swetr0_daily_result_t), intent(out) :: result\n    type(pmdirect_swetr0_diagnostics_t), intent(out) :: diagnostics\n\n    real(real64), intent(out), optional :: surface_energy(3)\n    logical, intent(out), optional :: bare_surface_available\n"
+        },
+        {
+          "old_start": 103,
+          "old_end": 103,
+          "new_start": 126,
+          "new_end": 128,
+          "old": "",
+          "new": "    if(present(surface_energy)) surface_energy=0.0_real64\n    if(present(bare_surface_available)) bare_surface_available=.false.\n"
+        },
+        {
+          "old_start": 245,
+          "old_end": 246,
+          "new_start": 270,
+          "new_end": 280,
+          "old": "  end subroutine evaluate_pmdirect_swetr0_daily\n",
+          "new": "    ! Read-only actual Penman intermediates, only for the explicit bare domain.\n    if(present(surface_energy).and.present(bare_surface_available)) then\n      if(.not.canopy%crop_emerged.and.canopy%vegetation_cover_fraction==0.0_real64.and.canopy%lai==0.0_real64) then\n        surface_energy=[(rns-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]\n        bare_surface_available=all(ieee_is_finite(surface_energy)).and.surface_energy(2)>0.0_real64\n        if(.not.bare_surface_available) surface_energy=0.0_real64\n      end if\n    end if\n\n  end subroutine evaluate_pmdirect_swetr0_daily_core\n"
+        }
+      ]
+    },
+    "src/process/mod_reference_et_demand_process.f90": {
+      "original_sha256": "e1cb4efe5918dc3c964608405e7556d40f3bfec4ca7655d336a1c8264e85aa24",
+      "target_sha256": "bdec810284204c35c21267bd9cff269a0d74e235640c1ec586557e79364dc998",
+      "edits": [
+        {
+          "old_start": 5,
+          "old_end": 5,
+          "new_start": 5,
+          "new_end": 6,
+          "old": "",
+          "new": "  public :: evaluate_traditional_bare_surface16_daily\n"
+        },
+        {
+          "old_start": 261,
+          "old_end": 261,
+          "new_start": 262,
+          "new_end": 280,
+          "old": "",
+          "new": "    type(traditional_pm_daily_result_t), intent(out) :: result\n    type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics\n    call evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics)\n  end subroutine evaluate_traditional_pm_daily\n\n  pure subroutine evaluate_traditional_bare_surface16_daily(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)\n    type(traditional_pm_weather_t), intent(in) :: weather\n    type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters\n    type(traditional_pm_daily_result_t), intent(out) :: result\n    type(reference_et_demand_diagnostics_t), intent(out) :: diagnostics\n    real(real64),intent(out)::surface_energy(3)\n    logical,intent(out)::bare_surface_available\n    call evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)\n  end subroutine evaluate_traditional_bare_surface16_daily\n\n  pure subroutine evaluate_traditional_pm_daily_core(weather, parameters, result, diagnostics, surface_energy, bare_surface_available)\n    type(traditional_pm_weather_t), intent(in) :: weather\n    type(daily_atmospheric_demand_parameters_t), intent(in) :: parameters\n"
+        },
+        {
+          "old_start": 266,
+          "old_end": 266,
+          "new_start": 285,
+          "new_end": 287,
+          "old": "",
+          "new": "    real(real64), intent(out), optional :: surface_energy(3)\n    logical, intent(out), optional :: bare_surface_available\n"
+        },
+        {
+          "old_start": 274,
+          "old_end": 274,
+          "new_start": 295,
+          "new_end": 297,
+          "old": "",
+          "new": "    if(present(surface_energy)) surface_energy=0.0_real64\n    if(present(bare_surface_available)) bare_surface_available=.false.\n"
+        },
+        {
+          "old_start": 410,
+          "old_end": 411,
+          "new_start": 433,
+          "new_end": 443,
+          "old": "  end subroutine evaluate_traditional_pm_daily\n",
+          "new": "    ! Read-only actual Penman intermediates, only for the explicit bare domain.\n    if(present(surface_energy).and.present(bare_surface_available)) then\n      if(.not.canopy%crop_emerged.and.canopy%vegetation_cover_fraction==0.0_real64.and.canopy%lai==0.0_real64) then\n        surface_energy=[(rns-rnl)*1.0e6_real64,rho*cp*1000.0_real64/ras,tav]\n        bare_surface_available=all(ieee_is_finite(surface_energy)).and.surface_energy(2)>0.0_real64\n        if(.not.bare_surface_available) surface_energy=0.0_real64\n      end if\n    end if\n\n  end subroutine evaluate_traditional_pm_daily_core\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_project.py": {
+      "original_sha256": "5be4833b11abe16ef358f15298d8584c6d46bb9a8ce2674284a0f631c160f277",
+      "target_sha256": "df2176c1e7af14889182957db7a4f4a34a2474dda2b3eb9543c67bb5e9206987",
+      "edits": [
+        {
+          "old_start": 11,
+          "old_end": 12,
+          "new_start": 11,
+          "new_end": 12,
+          "old": "SOURCE_PATHS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_temperature.f90']\n",
+          "new": "SOURCE_PATHS=['src/transaction/mod_transaction_reference.f90','src/solver/mod_soil_water_solver_contract.f90','src/solver/mod_process_hydraulic_view.f90','src/process/mod_soil_temperature_contract.f90','src/process/mod_restricted_soil_temperature.f90','src/process/mod_linear_mixture_sensible_storage.f90','src/solver/mod_reference_linear_solver.f90','src/process/mod_soil_energy08.f90','src/process/mod_bare_surface_energy15.f90','src/process/mod_pmdirect_swetr0_process.f90','src/process/mod_reference_et_demand_process.f90','app/soil_energy08/packet.f90','app/soil_energy08/original_surface16.f90','app/soil_energy08/original_temperature.f90']\n"
+        },
+        {
+          "old_start": 16,
+          "old_end": 17,
+          "new_start": 16,
+          "new_end": 17,
+          "old": "def identity(bundle,case,forcing,enabled=True):\n",
+          "new": "def identity(bundle,case,forcing,enabled=True,*,surface_energy=False):\n"
+        },
+        {
+          "old_start": 23,
+          "old_end": 24,
+          "new_start": 23,
+          "new_end": 26,
+          "old": " return dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':meta['model'],'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})\n",
+          "new": " model=meta['model']\n if surface_energy:model='original-daily-bare-surface-energy16-v1'\n return dict(case=parent['binding']['case'],inputs=parent['binding']['inputs'],original_water_reference_parent=parent['binding'],build={'restart_publisher':parent['identity']['restart_publisher'],'actual_energy_donor_sha256':meta['donor_sha256'],'actual_kernel_sha256':meta['kernel_sha256'],'actual_energy_sources':meta['sources'],'runtime_sources':meta['runtime_sources']},energy_model={'contract':model,'enabled':enabled,'external_forcing_sha256':H(forcing.read_bytes()),'parent_BUILD_sha256':meta['parent_BUILD_sha256']})\n"
+        },
+        {
+          "old_start": 25,
+          "old_end": 26,
+          "new_start": 27,
+          "new_end": 28,
+          "old": "def preflight(case,forcing=None):\n",
+          "new": "def preflight(case,forcing=None,*,surface_energy=False):\n"
+        },
+        {
+          "old_start": 38,
+          "old_end": 38,
+          "new_start": 40,
+          "new_end": 49,
+          "old": "",
+          "new": " if surface_energy:\n  if top!=1:raise ValueError('Energy16 requires original atmospheric heat boundary1')\n  if selected.get('SWETR')!=0 or selected.get('SWMETDETAIL',0)!=0:raise ValueError('Energy16 requires actual daily Penman meteorology')\n  if forcing is None:raise ValueError('Energy16 requires explicit gross-inlet thermal forcing')\n  lines=Path(forcing).read_text(encoding='utf8').splitlines()\n  if not lines or lines[0].rstrip()!='ENERGY16_BARE_SURFACE_V1':raise ValueError('Energy16 requires its separate explicit gross-inlet forcing header')\n  try:mode=int(lines[1].split('!',1)[0].strip())\n  except (IndexError,ValueError):raise ValueError('Energy16 requires explicit boundary mode0') from None\n  if mode!=0:raise ValueError('Energy16 requires explicit boundary mode0')\n"
+        },
+        {
+          "old_start": 67,
+          "old_end": 69,
+          "new_start": 78,
+          "new_end": 81,
+          "old": "def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0):\n bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case,forcing);output.mkdir(exist_ok=False)\n",
+          "new": "def run(bundle,case,forcing,output,days,*,enabled=True,restart=None,restart_day=0,surface_energy=False):\n bundle=bundle.resolve();case=case.resolve();forcing=forcing.resolve();output=output.resolve();preflight(case,forcing,surface_energy=surface_energy);output.mkdir(exist_ok=False)\n if surface_energy and not enabled:raise ValueError('Energy16 requires the explicitly enabled thermal bridge')\n"
+        },
+        {
+          "old_start": 71,
+          "old_end": 72,
+          "new_start": 83,
+          "new_end": 84,
+          "old": " binding=identity(bundle,case,forcing,enabled)\n",
+          "new": " binding=identity(bundle,case,forcing,enabled,surface_energy=surface_energy)\n"
+        },
+        {
+          "old_start": 76,
+          "old_end": 76,
+          "new_start": 88,
+          "new_end": 89,
+          "old": "",
+          "new": " os.environ['SWAP5_ENERGY16']='1' if surface_energy else '0'\n"
+        },
+        {
+          "old_start": 86,
+          "old_end": 87,
+          "new_start": 99,
+          "new_end": 100,
+          "old": " p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--build-only',action='store_true');a=p.parse_args()\n",
+          "new": " p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,required=True);p.add_argument('--forcing',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--build-bundle',type=Path);p.add_argument('--parent-bundle',type=Path);p.add_argument('--provider-build',type=Path);p.add_argument('--opt',choices=['O0','O2'],default='O2');p.add_argument('--days',type=int,default=2);p.add_argument('--restart',type=Path);p.add_argument('--restart-day',type=int,default=0);p.add_argument('--surface-energy',action='store_true');p.add_argument('--build-only',action='store_true');a=p.parse_args()\n"
+        },
+        {
+          "old_start": 88,
+          "old_end": 89,
+          "new_start": 101,
+          "new_end": 102,
+          "old": "  preflight(a.project,a.forcing)\n",
+          "new": "  preflight(a.project,a.forcing,surface_energy=a.surface_energy)\n"
+        },
+        {
+          "old_start": 91,
+          "old_end": 92,
+          "new_start": 104,
+          "new_end": 105,
+          "old": "  assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day)))\n",
+          "new": "  assert a.build_bundle;print(json.dumps(run(a.build_bundle,a.project,a.forcing,a.output,a.days,restart=a.restart,restart_day=a.restart_day,surface_energy=a.surface_energy)))\n"
+        }
+      ]
+    },
+    "app/soil_energy08/original_temperature.f90": {
+      "original_sha256": "9b24d5a74eed93c4f6bc85902feb4c79ff63508e9e9929f87b37e6420f3bbb4a",
+      "target_sha256": "bb50b6cb78feac3b491f4d7ca7996b7470f2b4e35d451a7e99fb1e38e1e0f913",
+      "edits": [
+        {
+          "old_start": 21,
+          "old_end": 22,
+          "new_start": 21,
+          "new_end": 22,
+          "old": " use variables,only:theta,thetm1,thetas,t1900,dt,q,qrot,qimmob\n",
+          "new": " use variables,only:theta,thetm1,thetas,t1900,dt,q,qtop,qrot,qimmob\n"
+        },
+        {
+          "old_start": 27,
+          "old_end": 27,
+          "new_start": 27,
+          "new_end": 29,
+          "old": "",
+          "new": " use mod_original_surface16,only:trial_original_surface16,E16_DOMAIN\n use mod_bare_surface_energy15,only:bare_surface15_forcing_t,bare_surface15_result_t\n"
+        },
+        {
+          "old_start": 37,
+          "old_end": 37,
+          "new_start": 39,
+          "new_end": 42,
+          "old": "",
+          "new": " type(bare_surface15_forcing_t)::surface_forcing\n type(bare_surface15_result_t)::surface_result\n real(real64)::surface_atmosphere(3),surface_contact\n"
+        },
+        {
+          "old_start": 47,
+          "old_end": 48,
+          "new_start": 52,
+          "new_end": 54,
+          "old": " logical,save::configured=.false.,enabled=.false.\n",
+          "new": " logical,save::configured=.false.,enabled=.false.,surface_enabled=.false.\n integer,save::surface_trace=0\n"
+        },
+        {
+          "old_start": 64,
+          "old_end": 64,
+          "new_start": 70,
+          "new_end": 73,
+          "old": "",
+          "new": "  call get_environment_variable('SWAP5_ENERGY16',selection)\n  surface_enabled=trim(selection)=='1'\n  if(surface_enabled.and..not.enabled)error stop 'Energy16 requires explicit Energy08 bridge selection'\n"
+        },
+        {
+          "old_start": 70,
+          "old_end": 71,
+          "new_start": 79,
+          "new_end": 85,
+          "old": "   if(ios/=0.or.trim(header)/='ENERGY08_LOCAL_DISPLACEMENT_V1')error stop 'Unknown energy08 forcing model'\n",
+          "new": "   if(ios/=0)error stop 'Missing explicit energy forcing model'\n   if(surface_enabled)then\n    if(trim(header)/='ENERGY16_BARE_SURFACE_V1')error stop 'Energy16 requires its explicit gross-inlet forcing model'\n   else\n    if(trim(header)/='ENERGY08_LOCAL_DISPLACEMENT_V1')error stop 'Unknown energy08 forcing model'\n   end if\n"
+        },
+        {
+          "old_start": 100,
+          "old_end": 100,
+          "new_start": 114,
+          "new_end": 117,
+          "old": "",
+          "new": " end if\n if(surface_enabled.and.(swtopbhea/=1.or.boundary_mode/=0))then\n  trial_status=E16_DOMAIN;exit thermal_trial\n"
+        },
+        {
+          "old_start": 185,
+          "old_end": 186,
+          "new_start": 202,
+          "new_end": 223,
+          "old": " if(swtopbhea==4)then\n",
+          "new": " if(surface_enabled)then\n  ! headcalc owns qtop at the surface. fluxes reconstructs q(1) backwards\n  ! from cell inventories and the lower boundary; accumulated roundoff there\n  ! is not a second atmospheric water exchange. Preserve both original fields.\n  r%water_face(1)=-qtop*dt\n  surface_contact=r%contact(1);r%contact(1)=0d0\n  call trial_original_surface16(r,donor_t(1),surface_contact,surface_forcing,surface_result,surface_atmosphere,status)\n  if(status/=0.or..not.surface_result%produced)then\n   ! Refused worker diagnostics are not an accepted trace or a balancing flux.\n   if(surface_forcing%forcing_available)write(*,'(a,i0,8(1x,es26.17e3))')'ENERGY16_REJECTED_SURFACE ',status, &\n    t1900,dt,r%water_face(1),surface_forcing%rain,surface_forcing%evaporation,surface_forcing%runoff, &\n    surface_forcing%rain-r%water_face(1)-surface_forcing%evaporation-surface_forcing%runoff,surface_forcing%air_temperature\n   trial_status=status;if(trial_status==0)trial_status=E14_RESULT\n   exit thermal_trial\n  end if\n  result=surface_result%soil\n  ! Existing soil trace owns the actual physical boundary Ts after the coupled\n  ! solve; the separate surface trace owns radiation and gross phase enthalpies.\n  r%contact(1)=surface_contact;r%contact_t(1)=surface_result%surface_temperature\n  r%water_boundary_t(1)=surface_result%surface_temperature\n else if(swtopbhea==4)then\n"
+        },
+        {
+          "old_start": 203,
+          "old_end": 204,
+          "new_start": 240,
+          "new_end": 243,
+          "old": " if(swtopbhea==3)then\n",
+          "new": " if(surface_enabled)then\n  tetop=surface_result%surface_temperature\n else if(swtopbhea==3)then\n"
+        },
+        {
+          "old_start": 224,
+          "old_end": 224,
+          "new_start": 263,
+          "new_end": 273,
+          "old": "",
+          "new": " if(surface_enabled)then\n  if(surface_trace==0)open(newunit=surface_trace,file='energy16-surface.txt',status='new',action='write')\n  write(surface_trace,'(a,20(1x,es26.17e3))')'ENERGY16_SURFACE',t1900,dt,surface_atmosphere, &\n   surface_forcing%radiation,surface_forcing%air_contact,surface_forcing%soil_contact, &\n   surface_forcing%rain,surface_forcing%rain_temperature,surface_forcing%evaporation,surface_forcing%runoff, &\n   surface_result%surface_temperature,surface_result%air_energy,surface_result%rain_energy, &\n   surface_result%vapor_energy,surface_result%runoff_energy,surface_result%surface_mass_residual, &\n   surface_result%surface_energy_residual,surface_result%combined_energy_residual\n  flush(surface_trace)\n end if\n"
+        }
+      ]
+    },
+    "docs/status-a/CURRENT_STATUS.md": {
+      "original_sha256": "1432a1de0bd149ef2fec18a0302ae00f9ae461715981f42f492e9cde4274bedb",
+      "target_sha256": "9e631911759bd3c42c597726d5210c5c5b23f326461c6f304046f99f64f73702",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 17,
+          "old": "",
+          "new": "\n## Explicit bare-surface energy and actual forcing coupling (2026-12-08)\n\n[Energy15 admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CANONICAL_ADMISSION_RECEIPT.json)\nowns the explicit massless bare-soil skin plus soil energy model. Its four\noriginal scientific observations qualify that declared control volume; the\noriginal Windows O2 job lifecycle remains separately recorded as cancelled.\nWhole soil/plant/atmosphere and historical scientific equivalence remain open.\n\n[Energy16 status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/STATUS.json)\ntracks the actual daily Penman and original surface-water connection. Local\nO0/O2 tests prove exact admitted ET/default outputs, actual original Penman\nintermediates, managed thermal refusal/restore/retry and complete original native\ncold continuation. Its portable and actual canonical admission are pending in\nthis source checkpoint. This explicit option does not change RELEASE06 defaults.\nSWTILL1/SWBOTB9 has zero actual model or negative selections.\n"
+        }
+      ]
+    },
+    "docs/status-a/CURRENT_ARCHITECTURE.md": {
+      "original_sha256": "068c8a9e855e13cda872c1af02938a0d934a3b1c605144f8bec1fc4f07438e7e",
+      "target_sha256": "21a3900754cca0802ddfc4837a20dd8ecc5c6230be63f68648007711029a30e0",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 19,
+          "old": "",
+          "new": "\n## Explicit atmosphere and surface ownership (2026-12-08)\n\n[Energy15](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CONTRACT.md)\neliminates a massless bare-soil skin algebraically into the same E08/reference\nthermal solve. Radiation, sensible air exchange, actual evaporation, gross liquid\ninlet enthalpy and runoff are explicit. It adds no second temperature solver.\n\nThe [Energy16 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CONTRACT.md)\nconnects actual original daily meteorology and water behind an explicit model\nheader/selection. Existing Penman entries retain their signatures and delegate\nto the same calculation as new read-only forcing queries. At the surface,\nheadcalc qtop owns the external water boundary; fluxes q(1) is reconstructed\nbackwards from storage. Interior/lower faces retain q. No original water value,\nB1 equation, mass/energy limit or native schema is changed. The E14 thermal\ntransaction restores managed refusals; full water/crop private rollback is a\nseparate requirement. Energy16 portable/current-source admission remains pending\nat this checkpoint; its status record owns later promotion.\n"
+        }
+      ]
+    },
+    "docs/status-a/TRACEABILITY.md": {
+      "original_sha256": "6b14f76218adb092a60cfd3167113c628be5190e2a576a873f9cf748bcdbab89",
+      "target_sha256": "0263c145c8ec26282637ee87f18a945cc775478d49cdb19490cc960c570be053",
+      "edits": [
+        {
+          "old_start": 1,
+          "old_end": 1,
+          "new_start": 1,
+          "new_end": 15,
+          "old": "",
+          "new": "\n## Bare-soil skin and real forcing continuation (2026-12-08)\n\n| Claim | Owning authority |\n| --- | --- |\n| Explicit massless bare-surface and soil energy; single existing thermal solve | [Energy15 actual admission](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy15/CANONICAL_ADMISSION_RECEIPT.json), original raw c61165b2, actual metadata scope86ac8984 |\n| Actual original Penman/water ownership, exact old ET/default behavior, thermal rollback and full native cold | [Energy16 contract](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/CONTRACT.md) and [status](https://github.com/abhedwig-cell/SWAP5/blob/integration/f-ci-canonical/integration/nomacro-energy16/STATUS.json); local qualified, portable/current admission pending at this source checkpoint |\n\nEnergy16 retains the original q(1)-based native refusal and diagnostics. The\ncorrection selects the actual original qtop surface boundary rather than a\nbackwards reconstructed inventory diagnostic; both original quantities and all\nacceptance limits remain unchanged. Closed predecessor source owners retain\ntheir historical actors. Whole crop/snow/pond/phase energy and historical\nscientific equivalence remain separate unfinished requirements.\n"
+        }
+      ]
+    }
+  }
+}

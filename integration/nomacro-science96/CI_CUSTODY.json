@@ -1,0 +1,198 @@
+{
+  "stage": "ACTUAL96_CODE_C_GENUINE_S_M_AND_ORIGINAL_SOURCE_HTTP_CUSTODY",
+  "actual_code_actors": {
+    "P": "395c7003b7d6a875fad30f226f5a4a60f6e17f46",
+    "C": "3e8afe02a90ecfdb07d64544074a6ccdac3ab8f0",
+    "S": "a5484fa4f69877a02681d894be864452dd6e002a",
+    "M": "7fad0f2a29708b50320c45db5af8d254c68bd919",
+    "actual_tree": "b404f2cb09f3e9970ff3cd2cb76a44541909fc7e",
+    "PR": 2066,
+    "hard_guard_observed_tool_chunk": "85450c"
+  },
+  "code_admission_custody": {
+    "data": "abfa07613738c4adcc638727ca9a678a0c2763f4",
+    "ref": "refs/heads/codex/nomacro-science96-code-admission-data",
+    "path": "integration/nomacro-science96/AUDIT/SCIENCE96_CODE_ADMISSION_RAW_V1.zip",
+    "bytes": 539456,
+    "sha256": "665cb5f5cf7a443be0922b9ef18e94794e48772bbde3c82826a0878122486235",
+    "logical_files": 173,
+    "actual_code_M": "7fad0f2a29708b50320c45db5af8d254c68bd919",
+    "actual_C": "3e8afe02a90ecfdb07d64544074a6ccdac3ab8f0",
+    "actual_S": "a5484fa4f69877a02681d894be864452dd6e002a",
+    "hard_guard_observed_tool_chunk": "85450c",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "source_HTTP_custody": {
+    "PR": {
+      "data": "8f6258e810c9e7a1841094b52386a4bbb5c8e445",
+      "ref": "refs/heads/codex/nomacro-science96-pr-source-http-data",
+      "path": "integration/nomacro-science96/AUDIT/SCIENCE96_PR_SOURCE_HTTP_V1.zip",
+      "bytes": 164655,
+      "sha256": "d6e87d04d0ed0e9abaddcec7d7422f7b89a92ef2906b56e86c62f90be98904fa",
+      "all_original_HTTP_and_actual_Git_bytes_read_back": true,
+      "expected_report_head": "a5484fa4f69877a02681d894be864452dd6e002a",
+      "whole_SWAP_energy_qualified": false
+    },
+    "M": {
+      "data": "546a78f43b2022dcf1f7625ed56fab2c8021aa7f",
+      "ref": "refs/heads/codex/nomacro-science96-m-source-http-data",
+      "path": "integration/nomacro-science96/AUDIT/SCIENCE96_M_SOURCE_HTTP_V1.zip",
+      "bytes": 164931,
+      "sha256": "0df719f60bdb004dece5d5447c8f431b326b158f4e1d7284b7e838e5034de8b9",
+      "all_original_HTTP_and_actual_Git_bytes_read_back": true,
+      "expected_report_head": "7fad0f2a29708b50320c45db5af8d254c68bd919",
+      "whole_SWAP_energy_qualified": false
+    }
+  },
+  "PR_selected_terminal_success": 11,
+  "canonical_selected_terminal_success": 4,
+  "actual_original95": {
+    "actual_native_source": "3535c4308ddc5cb4e557b2067f6d2e0193dacfe5",
+    "actual_native_run": 49060833178,
+    "original_jobs_terminal_success": 4,
+    "original_HTTP_members_read": 4052,
+    "actual_local_counts": {
+      "actual_compiles": 434,
+      "actual_links": 4,
+      "actual_archive_calls": 2,
+      "actual_model_processes": 15,
+      "successful_model_processes": 12,
+      "failed_original_attempts": 3,
+      "actual_successful_original_project_days": 24,
+      "successful_thermal_callbacks": 684,
+      "additional_failed_annual_output_thermal_callbacks": 57,
+      "known_original_thermal_callbacks": 741,
+      "detailed_thermal_frames_read": 342,
+      "actual_cells_per_frame": 34,
+      "conduction_equation_pass_frames": 342,
+      "original_strict_inventory_energy_failure_frames": 244,
+      "robust_gradient_inventory_negative_frames": 228,
+      "uniform_water_error_bound_control_frames": 114,
+      "uniform_strict_inventory_failure_frames_included": 16,
+      "physical_reader_controls_refused": 16,
+      "exact_local_optimization_trace_pairs": 3
+    },
+    "actual_native_counts": {
+      "actual_compiles": 868,
+      "actual_links": 8,
+      "actual_archive_calls": 4,
+      "actual_model_processes": 24,
+      "actual_original_calendar_days": 48,
+      "actual_heat_callbacks": 1368,
+      "detailed_frames_read": 684,
+      "robust_inventory_negative_frames": 456,
+      "original_strict_inventory_failure_frames": 488,
+      "physical_controls_refused": 32,
+      "independent_fresh_controls_refused": 32
+    },
+    "all_six_context_actual_original_frames_reaudited": true,
+    "current_readonly_physical_controls_refused": 48,
+    "strict_inventory_failure_frames_local": 244,
+    "strict_inventory_failure_frames_native": 488,
+    "whole_trace_pairs": 45,
+    "exact_whole_trace_pairs": 21,
+    "frame_pairs": 2565,
+    "exact_frame_pairs": 1701,
+    "unequal_frame_pairs": 864,
+    "different_fields": {
+      "water1": {
+        "unequal_primitive_comparisons": 6720,
+        "maximum_absolute_difference": 2.220446049250313e-16
+      },
+      "q": {
+        "unequal_primitive_comparisons": 11400,
+        "maximum_absolute_difference": 4.85722573273506e-14
+      },
+      "water0": {
+        "unequal_primitive_comparisons": 6336,
+        "maximum_absolute_difference": 2.220446049250313e-16
+      },
+      "head": {
+        "unequal_primitive_comparisons": 11424,
+        "maximum_absolute_difference": 3.126388037344441e-13
+      },
+      "T1": {
+        "unequal_primitive_comparisons": 15448,
+        "maximum_absolute_difference": 6.039613253960852e-14
+      },
+      "capacity": {
+        "unequal_primitive_comparisons": 3840,
+        "maximum_absolute_difference": 1.3322676295501878e-15
+      },
+      "conductivity": {
+        "unequal_primitive_comparisons": 3192,
+        "maximum_absolute_difference": 6.821210263296962e-13
+      },
+      "T0": {
+        "unequal_primitive_comparisons": 14848,
+        "maximum_absolute_difference": 6.039613253960852e-14
+      }
+    },
+    "difference_source_level_cause": "NOT_ESTABLISHED",
+    "original_input_CSV_annual_output_and_duration_failure_roles_preserved": true,
+    "original_full_sensible_energy_qualified": false,
+    "strict_prescribed_boundary_water_balance_qualified": false,
+    "default_B1_patch_selected": false,
+    "whole_SWAP_energy_qualified": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "actual_correction96": {
+    "actual_native_source": "e43cc40c2ed08dcd47c372b926d35e34285aacb9",
+    "actual_native_run": 49063793178,
+    "original_jobs_terminal_success": 4,
+    "original_HTTP_members_read": 188,
+    "actual_local_counts": {
+      "actual_compiles": 8,
+      "actual_links": 2,
+      "actual_model_processes": 2,
+      "actual_E08_trial_calls": 12,
+      "positive_complete_sensible_corrections": 6,
+      "original_real_water_guard_refusals": 6,
+      "physical_reader_controls_refused": 16,
+      "unique_requests": 6,
+      "original_source_frame_bindings": 36,
+      "exact_local_optimization_result_pairs": 6,
+      "original_hydraulic_thermal_or_project_periods_reexecuted": 0
+    },
+    "actual_native_counts": {
+      "actual_compiles": 16,
+      "actual_links": 4,
+      "actual_model_processes": 4,
+      "actual_E08_trial_calls": 24,
+      "positive_complete_sensible_corrections": 12,
+      "original_real_water_guard_refusals": 12,
+      "physical_controls_refused": 32,
+      "actual_source_bindings_rederived": 144,
+      "independent_fresh_controls_refused": 32
+    },
+    "all36_original_source_bindings_rederived": true,
+    "all90_six_context_selected_result_pairs_exact": true,
+    "all_original_and_fresh_report_fields_and_bodies_preserved": true,
+    "complete_declared_sensible_correction_cases": 18,
+    "actual_real_water_refusals_preserved": 18,
+    "maximum_cell_energy_residual_J_cm2": 6.988713504539384e-14,
+    "maximum_column_energy_residual_J_cm2": 1.5612719283444582e-13,
+    "maximum_rational_temperature_difference_C": 5.01210678828326e-15,
+    "current_readonly_controls_refused": 8,
+    "declared_fixed_pore_gas_not_historical_airflow_calibration": true,
+    "mechanical_pressure_work_Darcy_dissipation_kinetic_gravitational_energy_outside_declared_sensible_model": true,
+    "original_hydraulic_thermal_or_project_periods_reexecuted": 0,
+    "full_original_project_energy_corrected": false,
+    "production_default_B1_patch_selected": false,
+    "whole_SWAP_energy_qualified": false,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "unchanged92_phase_energy_unequal_image_pairs_preserved": 1374,
+  "unchanged_actual90_physical_dependencies": 45,
+  "unchanged_default_compile_inputs": 290,
+  "unchanged_energy90_and_internal_rollback_proof_reused": true,
+  "closed90_source_and_science_owners_executed": false,
+  "production_default_B1_patch_selected": false,
+  "full_original_project_energy_corrected": false,
+  "whole_crop_energy_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

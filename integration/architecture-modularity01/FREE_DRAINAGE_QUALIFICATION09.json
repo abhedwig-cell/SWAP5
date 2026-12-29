@@ -1,0 +1,81 @@
+{
+  "status": "BOUNDED_PUBLIC_FREE_DRAINAGE_QUALIFIED_O0_O2",
+  "source_head": "6450f5190d70587807f22ed17ac890a3a8c97ccb",
+  "opts": {
+    "O0": {
+      "public35_and_own_cold": "PASS",
+      "independent_decimal_daily_max_cm": "7.17325E-14",
+      "whole_native_direct_cold_byte_exact": true,
+      "refusal_and_retry": {
+        "proof-retry": {
+          "fault": "missing",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        },
+        "proof-newton02-retry": {
+          "fault": "newton",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        },
+        "proof-nonfinite-retry": {
+          "fault": "nonfinite",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        }
+      },
+      "old_v1_bottom6_eight_physical_groups_exact": true,
+      "default_emitted_sources_and_flags_literal": true,
+      "fresh_shared_source_compiles": 187,
+      "fresh_core_native_cold_and_receipt_gates": "PASS",
+      "public_build_seconds": 17.993016499996884,
+      "new_hydraulic_closure_compiles": 2,
+      "unchanged_hydraulic_closure_compiles_avoided": 23,
+      "initial_closure_plus_driver_source_count": 194,
+      "shared_count_audit_note": "Pre-admission field194 counted187 shared units plus7 initial drivers; same raw REPORT, no model rerun or physics change."
+    },
+    "O2": {
+      "public35_and_own_cold": "PASS",
+      "independent_decimal_daily_max_cm": "7.17325E-14",
+      "whole_native_direct_cold_byte_exact": true,
+      "refusal_and_retry": {
+        "proof-retry": {
+          "fault": "missing",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        },
+        "proof-newton02-retry": {
+          "fault": "newton",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        },
+        "proof-nonfinite-retry": {
+          "fault": "nonfinite",
+          "private_bytes_exact": 1529476,
+          "physical_history_numeric_words_exact": 661,
+          "complete_native_matches_independent_direct": true
+        }
+      },
+      "old_v1_bottom6_eight_physical_groups_exact": true,
+      "default_emitted_sources_and_flags_literal": true,
+      "fresh_shared_source_compiles": 187,
+      "fresh_core_native_cold_and_receipt_gates": "PASS",
+      "public_build_seconds": 12.447645699998247,
+      "new_hydraulic_closure_compiles": 2,
+      "unchanged_hydraulic_closure_compiles_avoided": 23,
+      "initial_closure_plus_driver_source_count": 194,
+      "shared_count_audit_note": "Pre-admission field194 counted187 shared units plus7 initial drivers; same raw REPORT, no model rerun or physics change."
+    }
+  },
+  "O0_O2_eight_physical_groups_exact": true,
+  "physical_and_numerical_policy": "Existing continuous MvG plus consistent conductivity, explicitly selected; not legacy discontinuous/frozen-K trajectory equality",
+  "unchanged_acceptance_limits": true,
+  "old_discontinuous_v1_bottom7_still_refused": true,
+  "extra_corner_failure": "EXTRA_CORNER_BASELINE_CONTROL09.json; baseline and current fail, retained without PASS claim",
+  "full_season_or_general_all_states_claim": false,
+  "release_or_tag_created": false
+}

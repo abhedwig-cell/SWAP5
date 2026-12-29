@@ -1,0 +1,64 @@
+name: Nonmacro actual meteorology water and complete bare soil energy
+on:
+  push:
+    branches: [codex/nomacro-energy16-science]
+    paths:
+      - '.github/workflows/nomacro-energy16.yml'
+      - 'app/soil_energy08/**'
+      - 'src/process/mod_pmdirect_swetr0_process.f90'
+      - 'src/process/mod_reference_et_demand_process.f90'
+      - 'tests/nomacro_energy16/**'
+      - 'integration/nomacro-energy16/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy16-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  energy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact admitted source and compiler-compatible original objects
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 998d4593656ab21aa3c01c763932edd6bb30c40d f8fbe82c8df0cee9f5de513f69e6e169a108428a
+      - name: Actual original meteorology water full energy internal restore and native cold
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy16" -ErrorAction Stop
+          python -B tests/nomacro_energy16/source.py --output "$env:RUNNER_TEMP/energy16/SOURCE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy16/portable.py --provider-energy12 --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy16/qualification"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy16-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy16
+          retention-days: 30

@@ -1,0 +1,116 @@
+{
+  "schema": "SCIENCE99_EXPLICIT_FOUR_FRESH_NATIVE_FULL_ORIGINAL_WARM_PERIOD_AND_NATIVE_CONTINUATION_V1",
+  "baseline": "bcc635cf4409815e49e9ef4238d5ba824cfa144f",
+  "qualified_parent": "30e398579fa9283dc7e96c2d3594eff922ee29b3",
+  "source_sha256": {
+    ".github/workflows/nomacro-science99.yml": "4baec997e68e8270bec8e7aef9aec0c38482c80e98011970e97097b87f86b6f1",
+    "integration/nomacro-science99/LOCAL_CUSTODY_V1.json": "d61e8998522c0235c86ee0a2676fa23360e4fef1034fff6eec17cc4c8539b945",
+    "integration/nomacro-science99/PRIOR98_OPERATIONS_CUSTODY_V1.json": "62717dd8e9c5024034c4dcba00af76faeddb93b4c63ca73da600800be606c87e",
+    "integration/nomacro-science99/RECOVERY.md": "10155af50b91affa20c26c5a4f624fe80a28c64934bf57eb88ed92714a2c6ea5",
+    "integration/nomacro-science99/STATUS.json": "fc6fd9fb707cf18bca1d6dedb4458db31c45253ccb1c8e729bc99e34c834f085",
+    "tests/nomacro_science99/PROSPECTIVE_FULL_WARM99_V1.json": "ba84060f0a81849bbf799a14d8ef194cdb4461c393fa01ec096cdcd3ccaa6e9b",
+    "tests/nomacro_science99/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/nomacro_science99/build_full99.py": "7a0d22becab3d276dd944b922026d4b37ccd0ded87a04a1c06ae95218fc438cc",
+    "tests/nomacro_science99/native99.py": "2aae1250b715187227c897452db553eb973ecc09e6e2875db9a4b016f45ceac2",
+    "tests/nomacro_science99/native_scope99.py": "73d7d43509332dac482d60c4daaf75b96ae54a25b4224dcb6a3caf82133f0a81",
+    "tests/nomacro_science99/original_warm_callback99.f90": "c7529888b996e987fec685043f91a19ee27cdd59f0fc0fcfb4f96ef935288e04",
+    "tests/nomacro_science99/read_full99.py": "6a3d60d7a0958aa27c236fbf6e759ec38f296466f08c54214249cd452a3b5b96"
+  },
+  "local99_custody": {
+    "data": "848ce402534186746cc6ef49d8a2c194f3cf9b1d",
+    "ref": "refs/heads/codex/nomacro-science99-local-full-original-warm-continuation-data",
+    "path": "integration/nomacro-science99/RAW/SCIENCE99_LOCAL_FULL_ORIGINAL_CONSERVATIVE_WARM_ENERGY_AND_NATIVE_CONTINUATION_V1.zip",
+    "bytes": 3207729,
+    "sha256": "9c37e8ef6c335f4a82a2ab873e0e4346fc9f42d1e8d88cf5b394613a188de3a5",
+    "logical_files": 675,
+    "retained_original_provider_product_locators": 578,
+    "actual_source": "d6736f9fe89c933bbaa048efa566df0a32f85f25",
+    "actual_independent_reader": "eae485860c168458dce4f5cb894bfe6a157d381a",
+    "local_qualified": true,
+    "native_four_qualified": false,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "original95_custody": {
+    "data": "2280586f59c59d03aa9c021cc74974d53853afa0",
+    "path": "integration/nomacro-science95/RAW/SCIENCE95_LOCAL_ORIGINAL_WATER_HEAT_DISCRIMINATOR_V1.zip",
+    "sha256": "abbc07079b979f895fbd989422327c6354f9794cbfc267db58bb3fd22fec0a70"
+  },
+  "generated_strict_headcalc_sha256": "d9c5b202230bc93388e7f5d6a4947b5e848817f5c28edec7c8726253a7e8d08e",
+  "contexts": [
+    "windows-latest/O0",
+    "windows-latest/O2",
+    "ubuntu-latest/O0",
+    "ubuntu-latest/O2"
+  ],
+  "actual_compiles_per_context": 220,
+  "actual_links_per_context": 2,
+  "actual_archive_calls_per_context": 1,
+  "actual_original_model_processes_per_context": 3,
+  "maximum_accepted_callbacks_per_original_process": 512,
+  "observed_local_accepted_corrected_callbacks_per_context": 114,
+  "local_callback_count_not_assumed_native_pass": true,
+  "physical_controls_per_context": 38,
+  "scoped_state_words": 352,
+  "all_compiler_products_fresh_current_host": true,
+  "historical_compiler_product_ABI_reuse": false,
+  "reused_objects": {},
+  "original_unchanged95_94_92_90_campaigns_selected": false,
+  "scientific_impact": "Changed full-period original conservative warm route and actual original native hot-day1/cold-day2 continuation. Fresh original63 including unchanged strict97 generated headcalc,153 TTUTIL,3 literal qualified E08 units and new99 full-window callback. One generic plain link unexecuted and one actual corrected link, three changed-policy CLI processes. Require natural original completion, exact native writer/reader binding, every-cell and same-fixed-original-origin energy/mass through restart, scoped genuine refusal/direct retry and38 independent physical controls per context. This extends the admitted ten-callback98 prefix without modifying or replaying its evidence.",
+  "expected_seconds_per_context": 180,
+  "selected_timeout_minutes": 20,
+  "completed_calendar_days_per_context": 4,
+  "distinct_simulated_calendar_days": 2,
+  "original_configured_CLI_periods_per_context": 3,
+  "original_full_CLI_period_censored": false,
+  "production_default_B1_patch_selected": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0,
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "original_failed_native99": {
+    "source": "445ef2fc3bee69df3bf9db76c4a274c86c6148c5",
+    "run": 49075201300,
+    "jobs": [
+      {
+        "job": 150957508532,
+        "original_conclusion": "failure",
+        "original_full_decoded_log": "ORIGINAL_FAILED_NATIVE99_JOB_150957508532_LOG_V1.json",
+        "role": "ORIGINAL_NATIVE99_WRONG_EXPECTED_MANIFEST_LITERAL_REFUSAL_BEFORE_COMPILER_AND_MODEL_NOT_SCIENTIFIC_PASS",
+        "actual_compiler_calls_reached": false,
+        "actual_model_calls_reached": false,
+        "unreached_calls_established_from_exact_original_control_flow_and_original_logs": true
+      },
+      {
+        "job": 150957508716,
+        "original_conclusion": "failure",
+        "original_full_decoded_log": "ORIGINAL_FAILED_NATIVE99_JOB_150957508716_LOG_V1.json",
+        "role": "ORIGINAL_NATIVE99_WRONG_EXPECTED_MANIFEST_LITERAL_REFUSAL_BEFORE_COMPILER_AND_MODEL_NOT_SCIENTIFIC_PASS",
+        "actual_compiler_calls_reached": false,
+        "actual_model_calls_reached": false,
+        "unreached_calls_established_from_exact_original_control_flow_and_original_logs": true
+      },
+      {
+        "job": 150957508722,
+        "original_conclusion": "failure",
+        "original_full_decoded_log": "ORIGINAL_FAILED_NATIVE99_JOB_150957508722_LOG_V1.json",
+        "role": "ORIGINAL_NATIVE99_WRONG_EXPECTED_MANIFEST_LITERAL_REFUSAL_BEFORE_COMPILER_AND_MODEL_NOT_SCIENTIFIC_PASS",
+        "actual_compiler_calls_reached": false,
+        "actual_model_calls_reached": false,
+        "unreached_calls_established_from_exact_original_control_flow_and_original_logs": true
+      },
+      {
+        "job": 150957508775,
+        "original_conclusion": "failure",
+        "original_full_decoded_log": "ORIGINAL_FAILED_NATIVE99_JOB_150957508775_LOG_V1.json",
+        "role": "ORIGINAL_NATIVE99_WRONG_EXPECTED_MANIFEST_LITERAL_REFUSAL_BEFORE_COMPILER_AND_MODEL_NOT_SCIENTIFIC_PASS",
+        "actual_compiler_calls_reached": false,
+        "actual_model_calls_reached": false,
+        "unreached_calls_established_from_exact_original_control_flow_and_original_logs": true
+      }
+    ],
+    "original_artifacts": 0,
+    "original_failure_preserved": true,
+    "no_scientific_physical_change": true
+  }
+}

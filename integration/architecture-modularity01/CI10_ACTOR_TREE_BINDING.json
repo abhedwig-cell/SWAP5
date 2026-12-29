@@ -1,0 +1,54 @@
+{
+  "workflow_event_head": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "actual_checkout_role": "GitHub pull_request synthetic merge; original REPORT head retained unchanged",
+  "actors": [
+    {
+      "actual_native_actor": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+      "tree": "7e85a97a34493212450c584d031e788a0d5cba8c",
+      "api_response_sha256": "501000aa9dd66b952ece96723de748bdf54cf328f4b7f8bdb5c0e0e40fb84071",
+      "api_response": {
+        "sha": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+        "node_id": "C_kwDOUOUgWdoAKDI0ZWFhZGRjNGY3MWZmOGE5Mjc2MjM0YTkzYmQwNzgzYmQzN2FmZjc",
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+        "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+        "author": {
+          "name": "abhedwig-cell",
+          "email": "abhedwig@gmail.com",
+          "date": "2026-12-16T09:17:01Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2026-12-16T09:17:01Z"
+        },
+        "tree": {
+          "sha": "7e85a97a34493212450c584d031e788a0d5cba8c",
+          "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/trees/7e85a97a34493212450c584d031e788a0d5cba8c"
+        },
+        "message": "Merge ac22bdda3ef4ba6bb3835313ccf8d05349023217 into afec0682814f98765be2829ad913b74d9bab4b30",
+        "parents": [
+          {
+            "sha": "afec0682814f98765be2829ad913b74d9bab4b30",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/afec0682814f98765be2829ad913b74d9bab4b30",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/afec0682814f98765be2829ad913b74d9bab4b30"
+          },
+          {
+            "sha": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+            "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/git/commits/ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+            "html_url": "https://github.com/abhedwig-cell/SWAP5/commit/ac22bdda3ef4ba6bb3835313ccf8d05349023217"
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrIlcNCRC1aQ7uu5UhlAAAjEwQABI2gX+vckLdg9aC6kQYnoAC\nUXpFhygmShhaXgBX8D7HCbYOdXD8NKQ/iv2PpUn7ZasdCxdnnK1A7jAZ/lF4NFX4\nls7+KSmcR4EqiqwF1xSeV8q8kwbyNm5i9jzCT5BGz7S4uRdhvg0sOMKksQjx0ZpH\n2HBJnIH17C0zvMosAR33kgYfqed7xFBJAhIo5shMEfcQxhMv7v4tFTQ0dZz6Vp7O\nt3T2Z/KXzrgkmqtIey+VNkAYXmYFiPsUMAi0hk6yt8w1e44K1Rhs14s6IRjCDYYu\nDtOiTCiF9LRTsXl2F4XNKfgxQSB8bzlkZOxfT/1DsIO6v/crU4/18LY+yIcfkgr1\nlvt6oni/TYy9GaMYXuPqHiwzKtFX5jnMaa/4IRNiLVTWEtx6gRqhourj0XXyj0jC\nsiBA+LDd7stQVwLsj8BdsbOpiev0hAiRcgKkNX0l4Da6Z1FE7SoBfv1mILRd3Zq1\nbArutAGC+3s0q5FaTFoqziBZt1C1o6exjunuwB7sZjKWrpAGFpUCp9A02R5q+Jgp\n2wtZPLb4cLdDEVu2SNYwmShmdJ+PF4xm7uHUbvfNKmbxRJrkg7Axko0QUpMGu96V\nwYyCy5BPPrOuyJfpPARaOfAFUw8wmvs+nk5CPG5DVnfPybgVSQvL3E8A0zzIL6Hx\nGn1cu26YgtBI8dlMD5/w\n=/BTB\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 7e85a97a34493212450c584d031e788a0d5cba8c\nparent afec0682814f98765be2829ad913b74d9bab4b30\nparent ac22bdda3ef4ba6bb3835313ccf8d05349023217\nauthor abhedwig-cell <abhedwig@gmail.com> 1797412621 +0100\ncommitter GitHub <noreply@github.com> 1797412621 +0100\n\nMerge ac22bdda3ef4ba6bb3835313ccf8d05349023217 into afec0682814f98765be2829ad913b74d9bab4b30\n",
+          "verified_at": "2026-12-16T09:17:02Z"
+        }
+      }
+    }
+  ],
+  "canonical_merge": "1c3badbffccf662873522a744f0a3b58d6bc7416",
+  "whole_tree_equal": true,
+  "no_actor_rebinding": true
+}

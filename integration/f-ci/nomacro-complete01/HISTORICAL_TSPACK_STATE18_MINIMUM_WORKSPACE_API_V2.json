@@ -1,0 +1,45 @@
+{
+  "status": "O0_O2_NONPERIODIC_AND_PERIODIC_MINIMUM_WORKSPACE_EXACT_INSUFFICIENT_REFUSED",
+  "actual_observer_head": "35df9496e03dd99f334d416b99e7cf976e64dafb",
+  "driver_source_sha256": "fd11537d7a0d6c4610d7f157105375747758be93e0e592570e3922132106554b",
+  "one_literal_driver_correction": {
+    "before": "any(flags_a/=flags_b)",
+    "after": "any(flags_a(1:n-1)/=flags_b(1:n-1))",
+    "reason": "Original SIGBI defines N-1 constraint flags; nth allocated flag was undefined and must not be compared."
+  },
+  "original_v1_harness_failure_retained": true,
+  "contexts": [
+    {
+      "optimization": "O0",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O0",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-workspace-O0-v1",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-minimum-workspace-v1\\v2\\O0\\minimum.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-minimum-workspace-v1\\v2\\driver.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-workspace-O0-v1\\sptabulated.o"
+      ],
+      "returncode": 0,
+      "stdout": "TSPACK_MINIMUM_WORKSPACE_EXACT_AND_SHORT_REFUSED 0 6 1\r\nTSPACK_MINIMUM_WORKSPACE_EXACT_AND_SHORT_REFUSED 1 9 1\r\n"
+    },
+    {
+      "optimization": "O2",
+      "command": [
+        "C:/msys64/ucrt64/bin/gfortran.exe",
+        "-O2",
+        "-fcheck=all",
+        "-ffree-line-length-none",
+        "-IC:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-workspace-O2-v1",
+        "-o",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-minimum-workspace-v1\\v2\\O2\\minimum.exe",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-minimum-workspace-v1\\v2\\driver.f90",
+        "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\closure18-tspack-workspace-O2-v1\\sptabulated.o"
+      ],
+      "returncode": 0,
+      "stdout": "TSPACK_MINIMUM_WORKSPACE_EXACT_AND_SHORT_REFUSED 0 6 1\r\nTSPACK_MINIMUM_WORKSPACE_EXACT_AND_SHORT_REFUSED 1 9 1\r\n"
+    }
+  ]
+}

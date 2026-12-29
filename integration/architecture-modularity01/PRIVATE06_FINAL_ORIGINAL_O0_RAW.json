@@ -1,0 +1,28 @@
+{
+  "archive": "PRIVATE06_FINAL_ORIGINAL_O0_RAW.zip",
+  "bytes": 8175528,
+  "sha256": "9efd08659752cdf98896a8ae87db687dbfc0789f3a2c4a59586a35212dcd2618",
+  "all_member_CRC_and_SHA256_readbacks": true,
+  "source_view_records": 91,
+  "raw_model_scientific_roles": {
+    "REJECTION06.json": "ACTUAL_REJECTION_FAILURE_RETAINED",
+    "candidate\\REJECTION06.json": "ACTUAL_OBSERVED_PHYSICAL_WORDS_PRESERVED",
+    "direct\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_DIRECT",
+    "final-private-direct\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_DIRECT",
+    "final-private-retry\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_RETRY",
+    "private-direct\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_DIRECT",
+    "private-retry\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_RETRY",
+    "retry\\REJECTION06.json": "ACTUAL_REJECTION_FAILURE_RETAINED",
+    "retry02\\REJECTION06.json": "ACTUAL_REJECTION_FAILURE_RETAINED",
+    "retry03\\REJECTION06.json": "ACTUAL_COMPLETE_NATIVE_RETRY"
+  },
+  "original_provider_dependency": "PUBLIC_COMPOSITION_O0_RAW.json immutable_provider_recovery; exact retained original source/module/object provider",
+  "old_source_or_failed_native_actors_relabelled": false,
+  "central_base": {
+    "retained_ref": "bc9d3442b8ef2aacca8dffcc38d487bbbe75e20c",
+    "path": "integration/architecture-modularity01/PRIVATE06_ORIGINAL_O0_RAW.zip",
+    "sha256": "99fcc619a2e838a45e9018235e77df469250ef95da52fe75a205329a7dc3bf4c",
+    "git_blob": "455c2c5f728a15a1b6784987802ef29e99eb2cf5"
+  },
+  "unchanged_members_stored_only_in_base": 372
+}

@@ -1,0 +1,41 @@
+{
+  "head": "4cd3fca533eecfd465c2a110521f6b31c1f391ea",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-public-interface05",
+  "runs": [
+    {
+      "id": 49553447182,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49553447182",
+      "jobs": [
+        {
+          "id": 152573696973,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T13:40:29Z",
+          "completed_at": "2026-12-15T13:42:11Z"
+        },
+        {
+          "id": 152573697847,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T13:41:29Z",
+          "completed_at": "2026-12-15T13:42:30Z"
+        }
+      ],
+      "original_logs_sha256": "4b3a18f286da662f1037ca346f485f087b5830ed655e49d285e03700f37656ca"
+    }
+  ],
+  "artifacts": [],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI05_RC1_QUALIFIED_LOGS.zip",
+    "bytes": 42000,
+    "sha256": "9df54037ecda9be4cc212e6962654e8e56e656269ee797a6abc01270e4671f78"
+  }
+}

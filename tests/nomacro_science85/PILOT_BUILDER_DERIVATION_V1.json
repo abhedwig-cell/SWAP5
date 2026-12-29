@@ -1,0 +1,44 @@
+{
+  "parent": "2880f45a1148637efe19ff65bdb57f54e7509b33",
+  "original_path": "tests/nomacro_science84/build_pilot84.py",
+  "replacements": [
+    [
+      "25d4cb1c20d76253fe7436c65b76fa5ad1bb5f70",
+      "2880f45a1148637efe19ff65bdb57f54e7509b33"
+    ],
+    [
+      "tests/nomacro_science84/phase_mixed_driver84.f90",
+      "tests/nomacro_science85/phase_root_driver85.f90"
+    ],
+    [
+      "tests/nomacro_science84/",
+      "tests/nomacro_science85/"
+    ],
+    [
+      "integration/nomacro-science84/",
+      "integration/nomacro-science85/"
+    ],
+    [
+      "EXACT84",
+      "EXACT85"
+    ],
+    [
+      "PILOT84",
+      "PILOT85"
+    ],
+    [
+      "fixture84.o",
+      "fixture85.o"
+    ],
+    [
+      "phase_mixed84.exe",
+      "phase_root85.exe"
+    ],
+    [
+      "LOCAL84_ONE_INTERVAL_MIXED_PHASE_RETENTION_EXPORT_PILOT",
+      "LOCAL85_ONE_INTERVAL_ACTUAL_FROZEN_ROOT_PORT_PILOT"
+    ]
+  ],
+  "new_sha256": "da8386a3a19c62101068ea30abd9c6a22254fdbb41c966301110a70337d6a2f6",
+  "new_adapter_compile_before_fixture": true
+}

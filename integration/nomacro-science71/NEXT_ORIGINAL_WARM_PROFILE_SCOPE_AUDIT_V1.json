@@ -1,0 +1,50 @@
+{
+  "status": "NEXT_AUTHENTIC_WARM_PROFILE_GAPS_SOURCE_AUDIT_ONLY",
+  "actual_source": "6bfa8119f35aadc83e6f23310e064a41366083bc",
+  "source_sha256": {
+    "integration/nomacro-science66/INPUTS/original_warm_day1_seed.json": "40457819a58cdb9c970207b13950c29af528db5c38bf3ba7a93a6de117f6c1a3",
+    "integration/nomacro-science66/ORIGINAL_MATERIAL_OBSERVATION_V1.json": "03019f3e0e1a574305d9f8d73f4d14df26da77b052d5809d5152348149f002ed",
+    "reference/swap-4.3.1/b1_11_frost_source/SWAP/boundbottom.f90": "5735f2b6e70408d304f6f5fa35ba659fb3422e03109630e27368933f5c10836e",
+    "src/adapter/mod_reference_richards_legacy_binding.f90": "dea8990c15e0097f49e762d1a3e8c2669a3148cfd6ac14f1f14d5c21e6f8572c",
+    "src/adapter/mod_reference_water_energy_observer66.f90": "820d73d134bf0d5c0c299ea4fb5c3f0d6953e518d1266a47b8f542bb58513677",
+    "src/process/mod_joint_water_energy66.f90": "325a7cd1d973f8d71226dae1824fb2e49898031eaac2d41f425df2a84a6cc3b8"
+  },
+  "original_profile_nodes": 34,
+  "original_time": 37386.0,
+  "original_positive_pressure_nodes": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "temperature_range_C": [
+    9.758669962106527,
+    12.96137603855967
+  ],
+  "no_pressure_projection_allowed": true,
+  "current_joint71_grid_qualification": [
+    2,
+    4
+  ],
+  "old_joint66_original_material_profile_qualified": true,
+  "original_boundary_SWBOTB6": "Original boundbottom sets qbot=0 literally. Typed actual Reference dispatch currently defers mode6; joint71 and readonly observer explicitly accept bottom2 only.",
+  "boundary_mapping_requirement": "Any future adapter may explicitly bind original impermeable6 to prescribed zero-flux2 only after auditing all mode-sensitive solver/control paths and preserving original provenance; this source equality alone is not a measured trajectory equivalence.",
+  "next_discriminating_scope": "Original34-cell warm material/heads with actual dynamic top and complete energy/own cold, without clipping twelve positive-pressure cells. Physical conductivity/forcing/boundary substitutions must remain explicit; not a replay of the original field trajectory.",
+  "remaining_authentic_trajectory_inputs": "Original interval conductivity ownership, complete contemporaneous forcing/donor ports, crop/private inventories and thermal surface observations. Retained endpoint states alone do not supply these.",
+  "runtime_finding_remains_open": true,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "new_qualification": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0
+}

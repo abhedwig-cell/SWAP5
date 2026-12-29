@@ -1,0 +1,53 @@
+{
+  "unchanged_science112_metadata_admission": {
+    "data": "2b6f203d921ce7e1ad3b1d2c7646450576e44617",
+    "ref": "refs/heads/codex/nomacro-science112-metadata-admission-data",
+    "path": "integration/nomacro-science112/AUDIT/SCIENCE112_METADATA_SCOPE_V1.zip",
+    "bytes": 715726,
+    "sha256": "173d4cb15eea9bd31b07a9a46233f7af2f68d019f0ff99b34978d28eea52779b",
+    "logical_files": 238,
+    "reused_prior_audit_members": 271,
+    "actual_metadata_M": "a7b77d0226bf5212a91c66202d5d02c44e39394e",
+    "actual_code_M": "d12f68c1efdcb3ddfefcf444ebc65560da24ae75",
+    "hard_guard_observed_tool_chunk": "b78918",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true
+  },
+  "local113": {
+    "data": "eefb12b013d329cc050783057b95ce91d57303a8",
+    "ref": "refs/heads/codex/nomacro-science113-local-allocated-data",
+    "path": "integration/nomacro-science113/RAW/SCIENCE113_LOCAL_ORIGINAL_TABLE_ALLOCATED_N34_PRIVATE_EXTENT_OWNER_AND_PENDING_RAW_V1.zip",
+    "bytes": 6746157,
+    "sha256": "fb3a7a597a9c9cbb1f1d89301de79877808ba61c3441a254124f82c1042c72d3",
+    "blob": "3a6bcf43dce8f9b379ddefd26839c7d3c2a68101",
+    "logical_files": 674,
+    "unique_bodies": 81,
+    "actual_retention_source": "1717b077fa70dd8813c075b432622f272b7c341f",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "native113": {
+    "data": "108609a625f11dad91ea684c94d3524f1c89c5cc",
+    "ref": "refs/heads/codex/nomacro-science113-native-allocated-data",
+    "path": "integration/nomacro-science113/RAW/SCIENCE113_NATIVE_ORIGINAL_HTTP_REUSED_INPUT_BINDING_AND_INDEPENDENT_READ_RAW_V1.zip",
+    "bytes": 13568243,
+    "sha256": "b22cf00a291c599348bb9dbcefd341ac09a1215d3d6567564be9648ed8959da7",
+    "blob": "1ad3e6ee06605a549f8e18f449542c498929798a",
+    "logical_files": 34,
+    "unique_bodies": 34,
+    "actual_native_source": "f45378da8b64c447ed697312540921b6ed29ed41",
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  },
+  "qualified113_audit": {
+    "data": "476ed221b2969656ef6ba5e459e244a35d7627c1",
+    "ref": "refs/heads/codex/nomacro-science113-qualified-audit-data",
+    "path": "integration/nomacro-science113/AUDIT/SCIENCE113_SIX_PROFILE_ALLOCATED_CENTRAL_READ_AND_OPERATIONAL_RAW_V1.zip",
+    "bytes": 66819,
+    "sha256": "11366368f109c284194b4c7078799f0bee0ca82c08fc147774ffcf4131b0deb3",
+    "blob": "9ba2eee69e66576e195588303d4c5a535945eb14",
+    "logical_files": 25,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_member_bytes_read_back": true
+  }
+}

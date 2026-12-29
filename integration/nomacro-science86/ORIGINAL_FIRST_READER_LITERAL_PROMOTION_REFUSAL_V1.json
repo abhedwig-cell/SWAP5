@@ -1,0 +1,17 @@
+{
+  "actual_first_reader": "f1842f6c2134c91735f504652b3466ba6c0d8a10",
+  "actual_producer": "602bb0cfb5390c13d201dca0fc4690267bf9fe95",
+  "original_observed_tool_chunk": "5ca14a",
+  "original_observed_exit_code": 1,
+  "role": "ORIGINAL_FIRST_READER_LITERAL_PROMOTION_REFUSAL_REMAINS_READER_FAILURE",
+  "error": "AssertionError: (0, 22)",
+  "actual_cause": "The literal85/86 Fortran coeff(23,j)=1e-12 first rounds a default real32 literal, then promotes to real64. The first Python reader incorrectly expected a directly rounded binary64 literal. No coefficient or model source was altered.",
+  "physical_route": "Conductivity power tail is inactive; the exact supplied coefficient still remains an immutable source/input witness.",
+  "correction": "Decode the declared Fortran binary32-to-binary64 promotion exactly in the reader; keep the original contract, model images and failed-reader role.",
+  "unchanged_reader_failure_capture": "audit/FIRST_READER86_UNCHANGED_RECAPTURE.stderr",
+  "unchanged_reader_failure_capture_sha256": "78a59a147b4ec0864fedd4c828de47f4981fe1f8dd9ed407fb17a3f0e8e04d97",
+  "original_decoded_tool_observation_and_recaptured_stderr_not_conflated": true,
+  "additional_compiler_executions": 0,
+  "additional_model_executions": 0,
+  "whole_SWAP_energy_qualified": false
+}

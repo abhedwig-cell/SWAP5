@@ -1,0 +1,12 @@
+{
+  "role": "OWN_READ_ONLY_OPERATIONAL_GIT_DIAGNOSTIC_ABORT_NOT_SCIENTIFIC_MODEL_FAILURE",
+  "command": "git show -s --format=%H %P <three historical data commits>",
+  "process_id": 24484,
+  "verified_parent_pid": 28636,
+  "reason": "Unexpected ~4GB resident memory and sustained CPU for optional ancestry display; stopped only exact observed own git show child",
+  "following_shell_commands_completed": true,
+  "following_checkpoint": "c00354fc5dd058214c5e80e3463e082ec9c392e8",
+  "scientific_inputs_or_evidence_modified": false,
+  "model_or_compiler_executions": 0,
+  "replacement": "Use exact bounded cat-file commit or retained part/member reads instead of optional multi-commit display"
+}

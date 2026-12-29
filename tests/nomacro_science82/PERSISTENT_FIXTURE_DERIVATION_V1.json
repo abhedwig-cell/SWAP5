@@ -1,0 +1,44 @@
+{
+  "parent": "5e73902dc0a3c9b8570c949aa6fad6d11cd4d9eb",
+  "original_path": "tests/nomacro_science82/phase_delivery_driver82.f90",
+  "original_sha256": "50945838e95591cba2ee091ff39bd376370073f707f6573fd7e8926f17dd14c2",
+  "replacements": [
+    {
+      "old": "program phase_delivery_driver82",
+      "new": "program phase_delivery_persistent82",
+      "count": 1
+    },
+    {
+      "old": "real(real128)::surface_mass_interface_error=0",
+      "new": "real(real128)::surface_mass_interface_error=0\n  real(real64)::actual_top_rate=0,actual_duration=0",
+      "count": 1
+    },
+    {
+      "old": "   write(tag,'(a,i0)')'MELT_ITERATION_',pass\n   write(*,'(a,1x,i0,*(1x,z16.16))')trim(tag),pass, &\n    transfer([q%boundary%top_flux,actual_dt,out%observation%surface%liquid_face],[0_int64]), &\n    transfer(out%observation%water%face_kg_m2(1),[0_int64])\n",
+      "new": "   out%observation%actual_top_rate=q%boundary%top_flux\n   out%observation%actual_duration=actual_dt\n",
+      "count": 1
+    },
+    {
+      "old": " first=1;last=1\n if(trim(mode)/='hot')error stop 'unselected pilot process mode'",
+      "new": " first=1;last=3\n if(trim(mode)=='cold')then\n  call get_command_argument(4,arg);read(arg,*)first;last=first\n  if(first/=2)error stop 'unselected cold interval'\n  call export_frozen_phase82(c,s,before,status)\n  open(newunit=u,file=trim(checkpoint),access='stream',form='unformatted',status='old');read(u)before;close(u)\n  call import_frozen_phase82(c,before,s,status);if(status/=FP82_OK)error stop 'own cold import'\n elseif(trim(mode)/='hot')then\n  error stop 'unselected process mode'\n endif",
+      "count": 1
+    },
+    {
+      "old": "  call quads('MELT_MASS_INTERFACE',[o%surface_mass_interface_error])",
+      "new": "  call quads('MELT_MASS_INTERFACE',[o%surface_mass_interface_error])\n  call bits('MELT_FINAL_RATE_DURATION',[o%actual_top_rate,o%actual_duration])",
+      "count": 1
+    },
+    {
+      "old": "   if(maxval(o%surface%active_soil%source_in(2,:))<=0)error stop 'no active incoming gas selected'\n   badf=f;badf%gas_source_known=.false.\n   call trial_frozen_phase82(c,s,dt,badf,wp,hp,badtrial)\n   call inspect_trial_frozen_phase82(badtrial,bado,refused)\n   if(bado%available.or.bado%water_status/=SW_SOLVE_CONVERGED.or.bado%status/=FP82_HEAT.or. &\n    bado%surface%soil_status/=PG62_WATER)error stop 'late actual gas donor refusal absent'\n   call commit_frozen_phase82(c,s,badtrial,status);if(status==FP82_OK)error stop 'gas refusal committed'\n   call export_frozen_phase82(c,s,after,status);if(any(after/=before))error stop 'gas refusal mutated state'\n",
+      "new": "   if(maxval(o%surface%active_soil%source_in(2,:))>0)then\n    error stop 'unselected active incoming gas needs explicit donor refusal selection'\n   endif\n   write(*,*)'INCOMING_GAS_DONOR_REFUSAL_NOT_SELECTED_INACTIVE',1\n",
+      "count": 1
+    },
+    {
+      "old": "   write(*,*)'ACTIVE_GAS_DONOR_REFUSAL_AND_DIRECT_RETRY',bado%status,bado%heat_status,bado%surface%soil_status",
+      "new": "   write(*,*)'ACTUAL_OUTER_HEAT_REFUSAL_DIRECT_RETRY_EXACT',1",
+      "count": 1
+    }
+  ],
+  "new_path": "tests/nomacro_science82/phase_delivery_persistent82.f90",
+  "new_sha256": "51b3035733d025fa8513e5d94acdb690b3985b5d414de61d59773966a79a6e4b"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "SWAP5_NATIVE104_SELECTED_CURRENT_PUBLIC_SOIL_SURFACE_V1",
+  "baseline": "bdff1dcb05c07c869a5801c271e8ae3a2645151e",
+  "local_qualified_source": "205dd5729d7881bc875dbfc807fcbb4e867ce818",
+  "qualified_parent": "a2575191a8ed95e5df9fc927be3043f4a5694f11",
+  "local104": {
+    "data": "630405e46cb25e3f336b53375c2ab93ffaf43a81",
+    "ref": "refs/heads/codex/nomacro-science104-local-soil-surface-data",
+    "path": "integration/nomacro-science104/RAW/SCIENCE104_LOCAL_CURRENT_SOIL_SURFACE_ENERGY_NATIVE_AND_ORIGINAL_REFUSALS_V1.zip",
+    "bytes": 9688278,
+    "sha256": "5c2897f152d155013a1972bbcd7158f763bcf112185e44db60aea7176df08c8f"
+  },
+  "source_sha256": {
+    ".github/workflows/nomacro-science104.yml": "0f23e42e045bb98b681aab63c7283f94ce94807256209a26413dd9cc8de51266",
+    "integration/nomacro-science104/CONTRACT.md": "289d3ad66281d34e428db8532569877857c62c8fea32743e6961a9f9c6a4b899",
+    "integration/nomacro-science104/CURRENT_CUSTODY_V1.json": "f39ce355df661be606dd8825e4eaff9a9001adb00eac6a5de954394c780eaba8",
+    "integration/nomacro-science104/STATUS.json": "923eff4363cfbf42f23a4f5b7fa70670893f82611fd709850b11feb1037ef9c7",
+    "tests/nomacro_science104/PROSPECTIVE_SURFACE104_V1.json": "3ed0d6cf7104776db65e4ca046132828c42bab56639cabe85c35d3137c9b8a86",
+    "tests/nomacro_science104/current_application.py": "9ce5280f8fab10c24cdd4787db38a53f117c115cab4fb73a5dde8e82161b5039",
+    "tests/nomacro_science104/ledger.py": "e8f6c517d0608eb330f9ee4d090468d40bbc29361a4d86eec06ce56980398289",
+    "tests/nomacro_science104/native104.py": "63d435290166800fd19ad0a88e71ed80df928af9418a9e579ae21adf6279f4a2",
+    "tests/nomacro_science104/native_scope.py": "80a2fd9ad4957bf963566618378f38218bb553f92397a3ae34f3cfa334b21f18",
+    "tests/nomacro_science104/prepare.py": "b76e938f1f86d3453d61252a807759beeb75ca381f505ea6f6b91dd6874dd435"
+  },
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "excluded_pair_actual_selections": 0
+}

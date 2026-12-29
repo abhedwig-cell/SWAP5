@@ -1,0 +1,25 @@
+{
+  "status": "ACTUAL_NORMAL_BUNDLE_VALIDATION_AND_FOUR_REFUSALS_PASS",
+  "events": [
+    {
+      "case": "unknown-interface",
+      "actual_refusal": "Unknown explicit original hydraulic interface"
+    },
+    {
+      "case": "changed-owner",
+      "actual_refusal": "Typed original application source differs; rebuild without rebinding"
+    },
+    {
+      "case": "missing-production-module",
+      "actual_refusal": "Incomplete actual original Task2 source closure"
+    },
+    {
+      "case": "changed-generated-kernel",
+      "actual_refusal": "Typed original build artifact differs: original_trial_receipt_kernel.f90"
+    }
+  ],
+  "original_BUILD_unchanged": true,
+  "compiler_calls": 0,
+  "model_calls": 0,
+  "source_only_not_a_new_physical_PASS": true
+}

@@ -1,0 +1,23 @@
+{
+  "base": "6d1a6327af3a0cd1ecd2f6ab9989e13990345f1a",
+  "path": "src/process/mod_joint_water_energy66.f90",
+  "baseline_sha256": "8fe480cfefba8c0e2df2546bc562b2b9639fc7a5a8d9d360c3740b10e3a54590",
+  "replacements": [
+    {
+      "before": " public::export_joint66,import_joint66,joint66_words,observe_joint66_heat_trial",
+      "after": " public::trial_joint69_with_bottom\n public::export_joint66,import_joint66,joint66_words,observe_joint66_heat_trial"
+    },
+    {
+      "before": " subroutine trial_joint66(c,s,dt,f,n,out)\n  type(joint66_context_t),target,intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  real(real64),intent(in)::dt\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint66_trial_t),intent(out)::out\n",
+      "after": " subroutine trial_joint66(c,s,dt,f,n,out)\n  type(joint66_context_t),target,intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  real(real64),intent(in)::dt\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint66_trial_t),intent(out)::out\n  call trial_joint69_core(c,s,dt,f,n,0d0,out)\n end subroutine\n subroutine trial_joint69_with_bottom(c,s,dt,f,n,bottom_flux_cm_day,out)\n  type(joint66_context_t),target,intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  real(real64),intent(in)::dt,bottom_flux_cm_day\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint66_trial_t),intent(out)::out\n  call trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)\n end subroutine\n subroutine trial_joint69_core(c,s,dt,f,n,bottom_flux_cm_day,out)\n  type(joint66_context_t),target,intent(in)::c\n  type(joint66_state_t),intent(in)::s\n  real(real64),intent(in)::dt,bottom_flux_cm_day\n  type(surface_gas63_forcing_t),intent(in)::f\n  type(joint66_numerics_t),intent(in)::n\n  type(joint66_trial_t),intent(out)::out\n"
+    },
+    {
+      "before": "  if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return",
+      "after": "  if(.not.ieee_is_finite(bottom_flux_cm_day))return\n  if(.not.ieee_is_finite(dt).or.dt<=0.or.dt>1.or.s%time+dt<=s%time)return"
+    },
+    {
+      "before": "q%boundary%bottom_flux=0",
+      "after": "q%boundary%bottom_flux=bottom_flux_cm_day"
+    }
+  ]
+}

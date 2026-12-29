@@ -1,0 +1,46 @@
+{
+  "scientific_source": "fd1cb3b01c0b754f25a10cc3c88e151b490b3db8",
+  "scientific_run": 48206286840,
+  "original_native_HTTP_artifacts": [
+    16239110669,
+    16238317726,
+    16238261466,
+    16238367588
+  ],
+  "original_independent_reader": "5c6c8a4633fc7bf5599c3d1c40745c20ea66ea41",
+  "original_scientific_raw_data": "014b0fdc99f22d20bd1f3a9a62a8becd686647ea",
+  "original_PR_source_HTTP": {
+    "run": 48208710716,
+    "artifact": 16239825939,
+    "bytes": 2908,
+    "sha256": "4ea22411b14d2850ea1d1519d6d49ba0b60dcca8c932cbea4c1c74000389387f",
+    "member": "modular-feedback/nomacro-energy32.json",
+    "member_sha256": "fc4d2f1849b7d3ddfda71dfbbda2786ee1a90c06ed4fd8bdc602c903e42c16c1",
+    "complete_original_HTTP_equals_actual_genuine_S": true
+  },
+  "original_canonical_source_HTTP": {
+    "run": 48210433655,
+    "artifact": 16241495212,
+    "bytes": 2908,
+    "sha256": "52057cef55bfaacc3bbbe092186d90544ab55c6818f9834c21933aa7e7688107",
+    "member": "modular-feedback/nomacro-energy32.json",
+    "member_sha256": "c04ebd4925a0b8bb3824c9e792199c8c8c64dbfea3cf67952c6eb36d3c35509d",
+    "complete_original_HTTP_equals_actual_M": true
+  },
+  "selected_workflows": {
+    "PR": {
+      "selected_success": 10,
+      "not_selected_cancelled_not_PASS": 21
+    },
+    "CANONICAL": {
+      "selected_success": 4,
+      "not_selected_cancelled_not_PASS": 2
+    }
+  },
+  "unselected_is_not_numerical_PASS": true,
+  "admission_raw_data": "c754bfc20ea15d163eed4eff50c9e8e445b3f61e",
+  "admission_raw_path": "integration/nomacro-energy32/AUDIT/ENERGY32_CODE_ADMISSION_RAW_V1.zip",
+  "admission_raw_sha256": "7bea67d3d47323907dec1a9fa44ea28d2b15e24c4c50f9831b5f98ee7542bdee",
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED"
+}

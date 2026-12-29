@@ -1,0 +1,80 @@
+{
+  "archive": "SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+  "bytes": 252631,
+  "sha256": "e16f68a98c90c9c17274a1d87a7249d673fe068efe70f8a3d2adc54cfc74b648",
+  "parts": [
+    {
+      "file": "SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_API_HTTP_LOG_AND_CUSTODY_RAW_V1.zip",
+      "bytes": 252631,
+      "sha256": "e16f68a98c90c9c17274a1d87a7249d673fe068efe70f8a3d2adc54cfc74b648"
+    }
+  ],
+  "members": {
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_RUN_API_V1.json": {
+      "bytes": 12408,
+      "sha256": "7b2bc82ec689e529ce69f059483f83471af2a57f6c02d946aaf22333daba7d02"
+    },
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_JOBS_API_V1.json": {
+      "bytes": 3996,
+      "sha256": "a0a7c837755b0e191afb61381d52bf7162dec2356e30ff81432fe95d4f610019"
+    },
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_ARTIFACTS_API_V1.json": {
+      "bytes": 1531,
+      "sha256": "f00a965061f7d64f96642d1006bcea8edf5d65cf9ba67d3784f0babf8bf8f120"
+    },
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_ORIGINAL_JOB_LOG_CUSTODY_V1.json": {
+      "bytes": 1527,
+      "sha256": "6a4df3a2afa35c7cdf57b61216a80e1a3d81580c03c62ffd886ad0e56f652fc9"
+    },
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_O0_ORIGINAL_ARTIFACT_DOWNLOAD_V1.json": {
+      "bytes": 237083,
+      "sha256": "45f310086e1265806603abc865547fb89d1dde8f76df8a290014e0d873954e97"
+    },
+    "original-records/SWKMEAN61_UBUNTU_NATIVE_THETA_O2_ORIGINAL_ARTIFACT_DOWNLOAD_V1.json": {
+      "bytes": 237066,
+      "sha256": "07ce5ffa6b3be19530ca6312d31d082580c197741272b126a0c84c27f167e6c4"
+    },
+    "original-records/mean7-constituents61-native-theta-original-api-v1.py": {
+      "bytes": 2078,
+      "sha256": "1d9c24b04affb2c5520c07823b07bb73f3add32d805b1679d820b0624f191429"
+    },
+    "original-records/mean7-constituents61-native-theta-original-job-logs-v1.py": {
+      "bytes": 3018,
+      "sha256": "8e302ecc28d892149cb5dc206bb907293e9ce0b12ba972effe9cd473f197406c"
+    },
+    "original-records/mean7-constituents61-retain-original-native-theta-Ubuntu-v1.py": {
+      "bytes": 5154,
+      "sha256": "5cdf2c559ceae0b6b672f49e6ac2a7ed0225fb1789b91f43b778688a94124690"
+    },
+    "original-HTTP-job-logs/SWKMEAN61_UBUNTU_NATIVE_THETA_JOB_145494158146_ORIGINAL_HTTP_V1.log": {
+      "bytes": 615277,
+      "sha256": "4369e358d6d3f23c0801bfe924169ff148641328d6e06ae8e004fec7bb709626"
+    },
+    "original-HTTP-job-logs/SWKMEAN61_UBUNTU_NATIVE_THETA_JOB_145494159790_ORIGINAL_HTTP_V1.log": {
+      "bytes": 615212,
+      "sha256": "92ad96aed939c975f2520712a3c6546e66cd9ce1308793f62ee0a33d7f68170b"
+    }
+  },
+  "roles": {
+    "actual_source": "f2cf7aa743202f4190489a852a168f39d3afde10",
+    "original_run": 47463397695,
+    "physical_model_days": 0,
+    "original_artifacts": {
+      "O0": {
+        "archive": "SWKMEAN61_UBUNTU_NATIVE_THETA_O0_ORIGINAL_ARTIFACT_V1",
+        "archive_sha256": "c96e40dec8844314c479e39e0f50d1cce82096b9df52d3161f76ccf5a80918a4",
+        "manifest_sha256": "fc04f698e363153b6e23e3784c30ba1dfd76324aaadc1d59843d0f64324f386b",
+        "members": 513,
+        "actual_observer": "f2cf7aa743202f4190489a852a168f39d3afde10"
+      },
+      "O2": {
+        "archive": "SWKMEAN61_UBUNTU_NATIVE_THETA_O2_ORIGINAL_ARTIFACT_V1",
+        "archive_sha256": "72fe112c2bc72ab7a7acf341ba69acd3f890bc43ca62b2ddcccea0ee82a2724c",
+        "manifest_sha256": "61a1c3abe306afdf1274a21b3e82bdc197aa35f1162a50d077b7d810bca3e95d",
+        "members": 513,
+        "actual_observer": "f2cf7aa743202f4190489a852a168f39d3afde10"
+      }
+    },
+    "canonical_admission": false
+  }
+}

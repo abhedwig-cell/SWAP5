@@ -1,0 +1,57 @@
+name: NOMACRO SCIENCE94 original closed inventory and unchanged conservative energy
+on:
+  push:
+    branches: [codex/nomacro-science94-original-B1-energy-ports]
+    paths: [tests/nomacro_science94/SELECT_NATIVE94.json]
+permissions:
+  contents: read
+concurrency:
+  group: science94-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  closed-original-and-conservative:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science94.yml
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science94/
+            /src/process/mod_linear_mixture_sensible_storage.f90
+            /src/solver/mod_reference_linear_solver.f90
+            /src/process/mod_soil_energy08.f90
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact baseline and original accepted scientific source capsules
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin 909abc7d6c17c81879e515c370cecd3eb2a07f15 fa03595a1123f086d19e7856c949c8b04c505fa9 036c8edbc5811d60e6c048d7bf01a1b591497c25
+      - name: Fresh current-host13-unit compilation and eight new bounded component calls
+        run: python -B -m tests.nomacro_science94.native_build94 --optimization ${{ matrix.opt }} --output "${{ runner.temp }}/science94/model"
+      - name: Independent original negatives and every-cell complete conservative inventory
+        run: python -B -m tests.nomacro_science94.native_read94 --directory "${{ runner.temp }}/science94/model" --output "${{ runner.temp }}/science94/PRODUCER_COMPARISON_READ94.json"
+      - name: Coherent cancelling local errors and missing thermal transport controls
+        run: python -B -m tests.nomacro_science94.native_control94 --directory "${{ runner.temp }}/science94/model" --output "${{ runner.temp }}/science94/PRODUCER_CONTROLS94.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE94-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/science94
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

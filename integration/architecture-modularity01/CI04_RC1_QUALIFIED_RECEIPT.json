@@ -1,0 +1,99 @@
+{
+  "head": "60d3463644d612c13c8ef1b36803722af3658593",
+  "event": "workflow_dispatch",
+  "branch": "codex/architecture-candidate-receipt04",
+  "runs": [
+    {
+      "id": 49539779423,
+      "name": "Joint RC1 actual composed-source admission",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49539779423",
+      "jobs": [
+        {
+          "id": 152525584846,
+          "name": "verify (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T12:27:14Z",
+          "completed_at": "2026-12-15T12:28:24Z"
+        },
+        {
+          "id": 152525585408,
+          "name": "verify (windows-2022)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-15T12:27:23Z",
+          "completed_at": "2026-12-15T12:28:45Z"
+        }
+      ],
+      "original_logs_sha256": "2ae98afddbd4cfa4c82741d19c2d8288baa56a2d8bd54955c063f3068a709128"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CI04_RC1_QUALIFIED_rc1-current-source-ubuntu-26.04_RAW.zip",
+      "sha256": "6ff4c9d8d3a8be6c19917a25740072f7fcbd7d0f6f0d4f5f79ce85e3b2a00d0c",
+      "bytes": 3043,
+      "reports": {}
+    },
+    {
+      "path": "CI04_RC1_QUALIFIED_rc1-current-source-windows-2022_RAW.zip",
+      "sha256": "6fd84f011db75bc46cd48ed33bffa7f22716ad98b1ab16d28d7f5d5a01304315",
+      "bytes": 3061,
+      "reports": {}
+    }
+  ],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI04_RC1_QUALIFIED_LOGS.zip",
+    "bytes": 42103,
+    "sha256": "46917e5521380706692beaecac81367e615b207accc3ee81f59dc01435044b0a"
+  },
+  "artifacts_api_response": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16879457227,
+        "node_id": "MDg6QXJ0aWZhY3QxNjg3OTQ1NzIyNw==",
+        "name": "rc1-current-source-ubuntu-26.04",
+        "size_in_bytes": 3043,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16879457227",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16879457227/zip",
+        "expired": false,
+        "digest": "sha256:6ff4c9d8d3a8be6c19917a25740072f7fcbd7d0f6f0d4f5f79ce85e3b2a00d0c",
+        "created_at": "2026-12-15T12:28:20Z",
+        "updated_at": "2026-12-15T12:28:20Z",
+        "expires_at": "2027-01-14T12:28:19Z",
+        "workflow_run": {
+          "id": 49539779423,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-candidate-receipt04",
+          "head_sha": "60d3463644d612c13c8ef1b36803722af3658593"
+        }
+      },
+      {
+        "id": 16879163650,
+        "node_id": "MDg6QXJ0aWZhY3QxNjg3OTE2MzY1MA==",
+        "name": "rc1-current-source-windows-2022",
+        "size_in_bytes": 3061,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16879163650",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16879163650/zip",
+        "expired": false,
+        "digest": "sha256:6fd84f011db75bc46cd48ed33bffa7f22716ad98b1ab16d28d7f5d5a01304315",
+        "created_at": "2026-12-15T12:28:42Z",
+        "updated_at": "2026-12-15T12:28:42Z",
+        "expires_at": "2027-01-14T12:28:41Z",
+        "workflow_run": {
+          "id": 49539779423,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-candidate-receipt04",
+          "head_sha": "60d3463644d612c13c8ef1b36803722af3658593"
+        }
+      }
+    ]
+  }
+}

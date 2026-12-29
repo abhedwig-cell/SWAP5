@@ -1,0 +1,65 @@
+name: Nonmacro actual original thermal internal rollback qualification
+on:
+  push:
+    branches: [codex/nomacro-energy14-science]
+    paths:
+      - '.github/workflows/nomacro-energy14.yml'
+      - 'app/soil_energy08/**'
+      - 'tests/nomacro_energy14/**'
+      - 'integration/nomacro-energy14/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: energy14-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  thermal:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-26.04]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/soil_energy08/
+            /tests/nomacro_energy14/
+            /reference/soil-energy08/
+            /integration/nomacro-energy14/
+            /.github/workflows/nomacro-energy14.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: fortran-lang/setup-fortran@v1
+        if: runner.os == 'Windows'
+        with:
+          compiler: gcc
+          version: '15'
+      - name: Fetch exact baseline and retained original four-host objects
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin fba8b98a8e087e61bacd9a4a8609f323e37b7367 f8fbe82c8df0cee9f5de513f69e6e169a108428a
+      - name: Actual B1 mutation then checked refusal restoration and retry
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/energy14" -ErrorAction Stop
+          python -B tests/nomacro_energy14/source.py --output "$env:RUNNER_TEMP/energy14/SOURCE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/nomacro_energy14/run.py --provider-energy12 --opt ${{ matrix.opt }} --output "$env:RUNNER_TEMP/energy14/qualification"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy14-${{ matrix.os }}-${{ matrix.opt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/energy14
+          retention-days: 30

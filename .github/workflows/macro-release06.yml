@@ -1,0 +1,59 @@
+name: Public macro release06 selected qualification
+on:
+  push:
+    branches: [codex/macro-release06,integration/f-ci-canonical]
+    paths: ['.github/workflows/macro-release06.yml','integration/macro-release06/CI_FULL_SELECTION.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macro-release06-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 256
+          filter: blob:none
+          sparse-checkout: |
+            src
+            app
+            tools/solute
+            tests/macro_release06
+            tests/macro_core
+            tests/macro_integration05
+            tests/support
+            reference/swap-4.3.1/projects/3.macroporeflow
+            integration/macro-release06
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual compiler
+        run: gfortran --version
+      - name: Preselected authentic application and affected interfaces
+        run: python3 -B tests/macro_release06/portable.py --root "$RUNNER_TEMP/release06" --opt ${{ matrix.opt }} ${{ github.ref == 'refs/heads/integration/f-ci-canonical' && '--postimage' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-release06-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/release06/PORTABLE.json
+            ${{ runner.temp }}/release06/PRESERVATION.json
+            ${{ runner.temp }}/release06/FULL_AUDIT.json
+            ${{ runner.temp }}/release06/*.stdout
+            ${{ runner.temp }}/release06/*.stderr
+            ${{ runner.temp }}/release06/macro-release06-evidence/**
+            ${{ runner.temp }}/release06/macro-release06-*/build006/APPLICATION.json
+            ${{ runner.temp }}/release06/macro-release06-*/build006/input/**
+            ${{ runner.temp }}/release06/macro-release06-*/build006/native-build/BUILD.json
+            ${{ runner.temp }}/release06/macro-release06-*/build006/native-build/project_window
+            ${{ runner.temp }}/release06/macro-release06-*/accepted-output-controls*/*.f90
+            ${{ runner.temp }}/release06/macro-release06-*/accepted-output-controls*/controls.exe
+            ${{ runner.temp }}/release06/macro-release06-*/accepted-output-controls*/link.rsp

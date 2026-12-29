@@ -1,0 +1,65 @@
+{
+  "local102": {
+    "data": "5824f1ea69bb819bcd6a884cfe822306592f71c5",
+    "ref": "refs/heads/codex/nomacro-science102-local-public-energy-data",
+    "path": "integration/nomacro-science102/RAW/SCIENCE102_LOCAL_PUBLIC_ENERGY_NATIVE_AND_REAL_CALLBACK_ROLLBACK_V1.zip",
+    "bytes": 11923569,
+    "sha256": "b4c1a9f539bdb44a448f843d84e688b08537906bcc071ef9191b04b81b6b319e",
+    "logical_files": 1858,
+    "unique_bodies": 870,
+    "original_bytes": 146911463,
+    "actual_reader_source": "70b2b60284600b5098fdb9cd4d3194fc7561db8d",
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "native_four_qualified": false,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "first_native102": {
+    "data": "219687196022d219ff856b9456febccaba02a94e",
+    "ref": "refs/heads/codex/nomacro-science102-first-native-original-http-data",
+    "path": "integration/nomacro-science102/RAW/SCIENCE102_FIRST_NATIVE_ORIGINAL_HTTP_AND_FAILURE_ROLES_V1.zip",
+    "bytes": 28660051,
+    "sha256": "542f95e803dff77a0073fd3b7571020e4b43ab46b73de3764365e5d552650c46",
+    "actual_source": "be0cc748adf1e4e3e7f5fb61307c7f2afa8c0010",
+    "original_run": 49097025675,
+    "original_run_conclusion": "failure",
+    "Windows_two_contexts": "PASS",
+    "Ubuntu_O0_application": "PASS",
+    "Ubuntu_probe": "PermissionError before process start; kernel mode0644 after copyfile, original standard kernel0755",
+    "Ubuntu_O2": "NOT_SELECTED_AFTER_ORIGINAL_FAILURE",
+    "nested_members": 3035,
+    "all_actual_Git_and_original_and_nested_member_bytes_read_back": true,
+    "original_failed_probe_counter": "Prelaunch attempt count1; starts0 by original no-PID child record. Original field remains literal; future counters increment actual only after successful creation.",
+    "whole_SWAP_energy_qualified": false
+  },
+  "native102": {
+    "data": "eb4325ca5a5547f0c515a9744fe2b03dea09a102",
+    "ref": "refs/heads/codex/nomacro-science102-four-native-public-energy-data",
+    "path": "integration/nomacro-science102/RAW/SCIENCE102_FOUR_NATIVE_PUBLIC_ENERGY_ACTUAL_CALLBACK_AND_FRESH_READ_V1.zip",
+    "bytes": 8997018,
+    "sha256": "af0c02eb449898832ea60a8e9cca183e9e4be6db733e4b80bad4e0c5e294e2df",
+    "logical_files": 106,
+    "external_unchanged_members": 273,
+    "actual_native_sources": [
+      "be0cc748adf1e4e3e7f5fb61307c7f2afa8c0010",
+      "6eee9152b1b3ee8855b206e071d58ce5fa462b78"
+    ],
+    "actual_independent_reader_source": "6eee9152b1b3ee8855b206e071d58ce5fa462b78",
+    "native_four_qualified": true,
+    "bounded_public_energy_profile_qualified": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false,
+    "all_actual_Git_and_original_and_external_member_bytes_read_back": true,
+    "corrected_original_nested_members": 529
+  },
+  "code101": {
+    "data": "b1fbb77900741803213ecbcb69c32ec3746e03c8",
+    "path": "integration/nomacro-science101/AUDIT/SCIENCE101_CODE_ADMISSION_RAW_V1.zip",
+    "sha256": "1793e8d8428d8a2fd01660be8102e19aba0549954fb36f0ee6f965a40b071a3c"
+  },
+  "metadata101": {
+    "data": "707bdbc91a46164f4cf46166eff54534e0486c51",
+    "path": "integration/nomacro-science101/AUDIT/SCIENCE101_METADATA_SCOPE_V1.zip",
+    "sha256": "a867d814be9f99516bc15c288d74b00b7a653e7847af4b055c8735f027be2d16"
+  }
+}

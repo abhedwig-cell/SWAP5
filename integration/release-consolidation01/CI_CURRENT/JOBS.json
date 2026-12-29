@@ -1,0 +1,901 @@
+{
+  "total_count": 8,
+  "jobs": [
+    {
+      "id": 148371435421,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6BvnQ",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371435421",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371435421",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:41:32Z",
+      "completed_at": "2026-12-09T15:05:17Z",
+      "name": "qualify (ubuntu-26.04, O2, B)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:41:32Z",
+          "completed_at": "2026-12-09T14:41:34Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:41:34Z",
+          "completed_at": "2026-12-09T14:41:35Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:41:35Z",
+          "completed_at": "2026-12-09T14:41:35Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-09T14:41:35Z",
+          "completed_at": "2026-12-09T14:41:35Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:41:35Z",
+          "completed_at": "2026-12-09T14:41:37Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-09T14:41:37Z",
+          "completed_at": "2026-12-09T15:05:10Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T15:05:10Z",
+          "completed_at": "2026-12-09T15:05:15Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-09T15:05:15Z",
+          "completed_at": "2026-12-09T15:05:15Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T15:05:15Z",
+          "completed_at": "2026-12-09T15:05:15Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T15:05:15Z",
+          "completed_at": "2026-12-09T15:05:15Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371435421",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000379384,
+      "runner_name": "GitHub Actions 1000379384",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371435941,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6BxpQ",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371435941",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371435941",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:32:54Z",
+      "completed_at": "2026-12-09T15:03:49Z",
+      "name": "qualify (ubuntu-26.04, O0, B)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:32:55Z",
+          "completed_at": "2026-12-09T14:32:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:32:57Z",
+          "completed_at": "2026-12-09T14:32:59Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:32:59Z",
+          "completed_at": "2026-12-09T14:32:59Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-09T14:32:59Z",
+          "completed_at": "2026-12-09T14:32:59Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:32:59Z",
+          "completed_at": "2026-12-09T14:33:00Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-09T14:33:00Z",
+          "completed_at": "2026-12-09T15:03:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T15:03:43Z",
+          "completed_at": "2026-12-09T15:03:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-09T15:03:47Z",
+          "completed_at": "2026-12-09T15:03:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T15:03:47Z",
+          "completed_at": "2026-12-09T15:03:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T15:03:47Z",
+          "completed_at": "2026-12-09T15:03:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371435941",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000379376,
+      "runner_name": "GitHub Actions 1000379376",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371435979,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6Bxyw",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371435979",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371435979",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:23:46Z",
+      "completed_at": "2026-12-09T14:57:05Z",
+      "name": "qualify (windows-2022, O0, B)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:23:46Z",
+          "completed_at": "2026-12-09T14:23:48Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:23:48Z",
+          "completed_at": "2026-12-09T14:23:53Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:23:53Z",
+          "completed_at": "2026-12-09T14:23:53Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T14:23:53Z",
+          "completed_at": "2026-12-09T14:26:00Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:26:00Z",
+          "completed_at": "2026-12-09T14:26:04Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-09T14:26:04Z",
+          "completed_at": "2026-12-09T14:56:57Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:56:57Z",
+          "completed_at": "2026-12-09T14:57:02Z"
+        },
+        {
+          "name": "Post Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T14:57:02Z",
+          "completed_at": "2026-12-09T14:57:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-09T14:57:02Z",
+          "completed_at": "2026-12-09T14:57:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:57:02Z",
+          "completed_at": "2026-12-09T14:57:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:57:04Z",
+          "completed_at": "2026-12-09T14:57:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371435979",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000379372,
+      "runner_name": "GitHub Actions 1000379372",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371436083,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6ByMw",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371436083",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371436083",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:32:28Z",
+      "completed_at": "2026-12-09T14:37:08Z",
+      "name": "qualify (ubuntu-26.04, O0, A)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:32:29Z",
+          "completed_at": "2026-12-09T14:32:30Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:32:30Z",
+          "completed_at": "2026-12-09T14:32:32Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:32:32Z",
+          "completed_at": "2026-12-09T14:32:32Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-09T14:32:32Z",
+          "completed_at": "2026-12-09T14:32:32Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:32:32Z",
+          "completed_at": "2026-12-09T14:32:33Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T14:32:33Z",
+          "completed_at": "2026-12-09T14:37:00Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:37:00Z",
+          "completed_at": "2026-12-09T14:37:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T14:37:06Z",
+          "completed_at": "2026-12-09T14:37:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:37:06Z",
+          "completed_at": "2026-12-09T14:37:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:37:07Z",
+          "completed_at": "2026-12-09T14:37:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371436083",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000379375,
+      "runner_name": "GitHub Actions 1000379375",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371436118,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6ByVg",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371436118",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371436118",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:37:16Z",
+      "completed_at": "2026-12-09T14:41:30Z",
+      "name": "qualify (ubuntu-26.04, O2, A)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:37:16Z",
+          "completed_at": "2026-12-09T14:37:19Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:37:19Z",
+          "completed_at": "2026-12-09T14:37:21Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:37:21Z",
+          "completed_at": "2026-12-09T14:37:21Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-09T14:37:21Z",
+          "completed_at": "2026-12-09T14:37:21Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:37:21Z",
+          "completed_at": "2026-12-09T14:37:22Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T14:37:22Z",
+          "completed_at": "2026-12-09T14:41:19Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:41:19Z",
+          "completed_at": "2026-12-09T14:41:26Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T14:41:26Z",
+          "completed_at": "2026-12-09T14:41:26Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:41:26Z",
+          "completed_at": "2026-12-09T14:41:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:41:27Z",
+          "completed_at": "2026-12-09T14:41:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371436118",
+      "labels": [
+        "ubuntu-26.04"
+      ],
+      "runner_id": 1000379379,
+      "runner_name": "GitHub Actions 1000379379",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371436168,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6ByiA",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371436168",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371436168",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:23:46Z",
+      "completed_at": "2026-12-09T14:51:49Z",
+      "name": "qualify (windows-2022, O2, B)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:23:46Z",
+          "completed_at": "2026-12-09T14:23:49Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:23:49Z",
+          "completed_at": "2026-12-09T14:23:55Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:23:55Z",
+          "completed_at": "2026-12-09T14:23:55Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T14:23:55Z",
+          "completed_at": "2026-12-09T14:25:25Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:25:25Z",
+          "completed_at": "2026-12-09T14:25:28Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-09T14:25:28Z",
+          "completed_at": "2026-12-09T14:51:39Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:51:39Z",
+          "completed_at": "2026-12-09T14:51:44Z"
+        },
+        {
+          "name": "Post Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T14:51:44Z",
+          "completed_at": "2026-12-09T14:51:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-09T14:51:44Z",
+          "completed_at": "2026-12-09T14:51:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:51:44Z",
+          "completed_at": "2026-12-09T14:51:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:51:46Z",
+          "completed_at": "2026-12-09T14:51:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371436168",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000379373,
+      "runner_name": "GitHub Actions 1000379373",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371436189,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6BynQ",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371436189",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371436189",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:23:47Z",
+      "completed_at": "2026-12-09T14:32:26Z",
+      "name": "qualify (windows-2022, O0, A)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:23:48Z",
+          "completed_at": "2026-12-09T14:23:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:23:51Z",
+          "completed_at": "2026-12-09T14:23:56Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:23:56Z",
+          "completed_at": "2026-12-09T14:23:57Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T14:23:57Z",
+          "completed_at": "2026-12-09T14:25:50Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:25:50Z",
+          "completed_at": "2026-12-09T14:25:54Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T14:25:54Z",
+          "completed_at": "2026-12-09T14:32:13Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:32:13Z",
+          "completed_at": "2026-12-09T14:32:21Z"
+        },
+        {
+          "name": "Post Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T14:32:21Z",
+          "completed_at": "2026-12-09T14:32:21Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T14:32:21Z",
+          "completed_at": "2026-12-09T14:32:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:32:21Z",
+          "completed_at": "2026-12-09T14:32:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:32:23Z",
+          "completed_at": "2026-12-09T14:32:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371436189",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000379374,
+      "runner_name": "GitHub Actions 1000379374",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148371436195,
+      "run_id": 48323298585,
+      "workflow_name": "Joint RC1 frozen standalone profiles",
+      "head_branch": "codex/release-consolidation01",
+      "run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/runs/48323298585",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUOUgWc8AAAAii6Byow",
+      "head_sha": "d985ace4547f8255316f2c9c7bed553cc1b72c35",
+      "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/jobs/148371436195",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/48323298585/job/148371436195",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T14:23:44Z",
+      "started_at": "2026-12-09T14:23:46Z",
+      "completed_at": "2026-12-09T14:32:53Z",
+      "name": "qualify (windows-2022, O2, A)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T14:23:46Z",
+          "completed_at": "2026-12-09T14:23:49Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T14:23:49Z",
+          "completed_at": "2026-12-09T14:23:54Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T14:23:54Z",
+          "completed_at": "2026-12-09T14:23:55Z"
+        },
+        {
+          "name": "Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T14:23:55Z",
+          "completed_at": "2026-12-09T14:25:49Z"
+        },
+        {
+          "name": "Preserve exact package and extract outside Git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T14:25:49Z",
+          "completed_at": "2026-12-09T14:25:53Z"
+        },
+        {
+          "name": "Actual public full applications, own cold, independent ledgers and rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T14:25:53Z",
+          "completed_at": "2026-12-09T14:32:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T14:32:41Z",
+          "completed_at": "2026-12-09T14:32:48Z"
+        },
+        {
+          "name": "Post Run fortran-lang/setup-fortran@v1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T14:32:48Z",
+          "completed_at": "2026-12-09T14:32:48Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-09T14:32:48Z",
+          "completed_at": "2026-12-09T14:32:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-09T14:32:48Z",
+          "completed_at": "2026-12-09T14:32:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-09T14:32:50Z",
+          "completed_at": "2026-12-09T14:32:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/check-runs/148371436195",
+      "labels": [
+        "windows-2022"
+      ],
+      "runner_id": 1000379371,
+      "runner_name": "GitHub Actions 1000379371",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

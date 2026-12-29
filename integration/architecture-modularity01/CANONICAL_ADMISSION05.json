@@ -1,0 +1,43 @@
+{
+  "PR": 2121,
+  "url": "https://github.com/abhedwig-cell/SWAP5/pull/2121",
+  "base": "908ef870d072b71e170c5a3d2280f6465887b71c",
+  "candidate": "4cd3fca533eecfd465c2a110521f6b31c1f391ea",
+  "canonical_merge": "b29085df7edbdee01d220478856029b28379fbe5",
+  "parents_verified": [
+    "908ef870d072b71e170c5a3d2280f6465887b71c",
+    "4cd3fca533eecfd465c2a110521f6b31c1f391ea"
+  ],
+  "complete_tree_equals_qualified_candidate": true,
+  "tree": "5bb4371f1304b88d1abf1674279a7cb224070c2d",
+  "fresh_CI": [
+    49553363039,
+    49553363293,
+    49553447182
+  ],
+  "retained_receipts": [
+    "CI05_QUALIFIED_RECEIPT.json",
+    "CI05_RC1_QUALIFIED_RECEIPT.json",
+    "CI05_NATIVE_REUSE.json",
+    "REVIEW_PUBLIC05.json"
+  ],
+  "external_reviews": 0,
+  "unresolved_threads": 0,
+  "independent_review_approval_claim": false,
+  "admission": "Bounded normal original typed public35/cold water route; no complete functional closure",
+  "release_or_tag_created": false,
+  "postmerge_selected_workflows": {
+    "push_canonical": 49554757362,
+    "aggregate_canonical": 49554800290,
+    "aggregate_RC1_Windows_Ubuntu": 49554803937,
+    "aggregate_FROSS": 49554799728
+  },
+  "postmerge_selected_state": "All selected workflows terminal SUCCESS; original raw run/jobs/log ZIP custody complete and hash/CRC read back",
+  "automatic_additional_FSI35_push_success": 49554757477,
+  "postmerge_native_inheritance": "Exact qualified full tree and unchanged core/test/workflow/recipe inputs; no fresh native187 claim",
+  "recovery_branch": "codex/architecture-public-interface05-evidence",
+  "postmerge_receipts": [
+    "CI_M4_PUSH_RECEIPT.json",
+    "CI_M4_AGGREGATE_RECEIPT.json"
+  ]
+}

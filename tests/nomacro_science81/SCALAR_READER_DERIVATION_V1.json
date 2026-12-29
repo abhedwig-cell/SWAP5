@@ -1,0 +1,69 @@
+{
+  "base": "3286261986168fdaa86bb1aa21cee56e1b4e5d7d",
+  "original_path": "tests/nomacro_science71/read_surface_energy.py",
+  "new_path": "tests/nomacro_science81/read_scalar81.py",
+  "original_sha256": "6a4964c18a3f53103d5773e8d1be049648e2f8297b3d4929d81d9a36eecdd098",
+  "new_sha256": "7f9e73cee8f91adf75489cb58670d3291db81317ee32b54bed722bae91aa15c8",
+  "replacements": [
+    {
+      "old": "from pathlib import Path",
+      "new": "from pathlib import Path\nfrom tests.nomacro_science71.git_bytes import RetainedArchive\nfrom tests.nomacro_science81.build_scalar81 import WATER",
+      "count": 1
+    },
+    {
+      "old": "b['status']=='REAL_SCALAR_SURFACE_ENERGY_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "new": "b['status']=='COLD_SCALAR81_EXECUTED_INDEPENDENT_READ_PENDING'",
+      "count": 1
+    },
+    {
+      "old": "assert b['compiled_closure_files']==11 and b['model_executions']==1 and b['new_water_model_executions']==0",
+      "new": "assert len(b['source_sha256'])==12 and b['actual_compiles']==3 and b['actual_links']==2 and b['actual_scalar_processes']==2 and b['actual_water_model_processes']==0",
+      "count": 1
+    },
+    {
+      "old": "b['model_source_sha256'].items()",
+      "new": "b['source_sha256'].items()",
+      "count": 1
+    },
+    {
+      "old": "custody=json.loads((directory/'WATER_INPUT_CUSTODY.json').read_bytes())",
+      "new": "custody=json.loads((directory/'COLD_WATER_INPUT_CUSTODY.json').read_bytes())",
+      "count": 1
+    },
+    {
+      "old": "assert custody['data']=='aec3288487b246f50326fd9a215cd31c35a5a7a0' and H((directory/'ACTUAL_WATER_INPUT.txt').read_bytes())==custody['input_sha256']",
+      "new": "assert custody['pin']==WATER and H((directory/'COLD_ACTUAL_WATER_INPUT.txt').read_bytes())==custody['input_sha256']\n    water=RetainedArchive(WATER)\n    for r in custody['rows']:\n        raw=water.read(r['retained_member']);assert H(raw)==r['retained_member_sha256']\n        block=raw.decode().split('CASE ')[r['case']];lines=block.splitlines();assert lines[0].split()==[str(r['nodes']),str(r['case'])]\n        def values(label):return [struct.unpack('>d',bytes.fromhex(v))[0] for v in next(s for s in lines if s.startswith(label+' ')).split()[1:]]\n        assert r['surface_mass']==values('SURFACE_MASS') and r['dt_day']==values('FORCING')[0]\n    scalar=RetainedArchive(b['original_scalar71_pin']);prefix='science71-scalar-surface-energy-'+b['optimization']+'-v1/compiled/'\n    assert (directory/'warm_scalar.stdout').read_bytes()==scalar.read(prefix+'model.stdout')\n    assert (directory/'WARM_ORIGINAL_INPUT.txt').read_bytes()==scalar.read(prefix+'ACTUAL_WATER_INPUT.txt')\n    for row in b['reused_objects'].values():assert H(scalar.read(row['member']))==row['sha256']\n    for event in b['events']:\n        for stream in ['stdout','stderr']:assert H((directory/(event['kind']+'.'+stream)).read_bytes())==event[stream+'_sha256']\n        assert not (directory/(event['kind']+'.stderr')).read_bytes()\n    for kind,pin in b['executable_sha256'].items():assert H((directory/(kind+'_scalar81.exe')).read_bytes())==pin",
+      "count": 1
+    },
+    {
+      "old": "directory/'model.stdout'",
+      "new": "directory/'cold_scalar.stdout'",
+      "count": 1
+    },
+    {
+      "old": "SCIENCE71_ACTUAL_WATER_SURFACE_ENERGY_V1",
+      "new": "SCIENCE81_ACTUAL_FROZEN_WATER_LIQUID_SKIN_SCALAR_ENERGY_V1",
+      "count": 1
+    },
+    {
+      "old": "        assert next(lines).split()==['CASE',str(source['nodes']),str(source['case'])]",
+      "new": "        assert next(lines).split()==['CLOSED_WARM_SOIL_GUARD_REFUSAL','7111']\n        assert next(lines).split()==['CASE',str(source['nodes']),str(source['case'])]",
+      "count": 1
+    },
+    {
+      "old": "assert inp[9]==source['dt_day'] and bare==0 and 0<t<=20 and finalmass==m1",
+      "new": "assert inp[9]==source['dt_day'] and soil==F(-.02) and bare==0 and 0<t<=20 and finalmass==m1",
+      "count": 1
+    },
+    {
+      "old": "status='REAL_SCALAR_SURFACE_ENERGY_ON_RETAINED_ACTUAL_WATER_INDEPENDENTLY_READ'",
+      "new": "status='COLD_RECEIVER_POSITIVE_LIQUID_SKIN_ON_RETAINED_FROZEN_WATER_INDEPENDENTLY_READ'",
+      "count": 1
+    },
+    {
+      "old": "scalar_component_locally_qualified=True",
+      "new": "cold_receiver_scalar_component_locally_qualified=True,optimization=b['optimization'],closed_warm_soil_guard_refusals=8,warm71_original_outputs_exact=True,actual_new_water_model_executions=0",
+      "count": 1
+    }
+  ]
+}

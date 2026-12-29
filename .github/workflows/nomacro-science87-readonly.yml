@@ -1,0 +1,59 @@
+name: NOMACRO SCIENCE87 corrected read-only original native qualification
+on:
+  push:
+    branches: [codex/nomacro-science87-root-point-energy]
+    paths: [tests/nomacro_science87/SELECT_READONLY87.json]
+permissions:
+  contents: read
+concurrency:
+  group: science87-readonly-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  corrected-original-native-read:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 100
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/nomacro-science87-readonly.yml
+            /app/hybrid_water/
+            /app/solute_column/link_context.f90
+            /src/
+            /tests/__init__.py
+            /tests/nomacro_science71/git_bytes.py
+            /tests/nomacro_science75/
+            /tests/nomacro_science86/
+            /tests/nomacro_science87/
+            /integration/nomacro-science87/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact original data and immutable source only
+        run: git fetch --no-tags --filter=blob:none origin 713c17771070fbfe753d1f683942e3f79a8207d6 798b51861010ede9ae25d8bab95299cccdbfdac0 8239a4c475412895edcdf8dde8a37a400a2633ae
+      - name: Current independent full energy and corrected36 controls no models
+        run: python -B -m tests.nomacro_science87.read_only_native87 --opt ${{ matrix.opt }} --output "${{ runner.temp }}/science87-readonly"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SCIENCE87-READONLY-${{ matrix.os }}-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/science87-readonly/READ_ONLY87_RESULT.json
+            ${{ runner.temp }}/science87-readonly/CURRENT_INDEPENDENT_READ87.json
+            ${{ runner.temp }}/science87-readonly/original-model-input/CORRECTED_CURRENT_CONTROLS87.json
+          include-hidden-files: true
+          compression-level: 9
+          if-no-files-found: error

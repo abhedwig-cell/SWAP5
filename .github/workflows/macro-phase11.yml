@@ -1,0 +1,62 @@
+name: First source-bound macro crop phase qualification
+on:
+  push:
+    branches: [codex/macro-phase11]
+    paths: ['integration/macro-phase11/CI_SELECTION.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macro-phase11-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0,O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 256
+          filter: blob:none
+          sparse-checkout: |
+            src
+            app
+            tools/solute
+            tests/macro_phase11
+            tests/macro_zero10
+            tests/macro_crop09
+            tests/macro_project08
+            tests/macro_general07
+            tests/macro_release06
+            tests/macro_core
+            tests/macro_integration05
+            tests/support
+            integration/macro-phase11
+            reference/swap-4.3.1/projects/3.macroporeflow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Actual compiler
+        run: gfortran --version
+      - name: Literal existing physical operators and inverse composition guard
+        run: python3 -B tests/macro_phase11/source.py
+      - name: First original source phase and own boundary restart
+        run: python3 -B tests/macro_phase11/qualify.py --build "$RUNNER_TEMP/phase-build" --output "$RUNNER_TEMP/phase-evidence" --opt ${{ matrix.opt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-phase11-${{ matrix.opt }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/phase-evidence/**
+            ${{ runner.temp }}/phase-build/**/APPLICATION.json
+            ${{ runner.temp }}/phase-build/**/source/**
+            ${{ runner.temp }}/phase-build/**/sources/**
+            ${{ runner.temp }}/phase-build/**/*.bin
+            ${{ runner.temp }}/phase-build/**/BUILD.json
+            ${{ runner.temp }}/phase-build/**/link.rsp
+            ${{ runner.temp }}/phase-build/**/macro_phase11

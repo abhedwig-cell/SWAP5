@@ -1,0 +1,2175 @@
+{
+  "head": "ac22bdda3ef4ba6bb3835313ccf8d05349023217",
+  "event": "pull_request",
+  "branch": "codex/architecture-private-process10",
+  "runs": [
+    {
+      "id": 49762107154,
+      "name": "ARCH-MOD10 original crop root heat private state",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107154",
+      "jobs": [
+        {
+          "id": 153299315030,
+          "name": "original-owners (O2)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:18:21Z"
+        },
+        {
+          "id": 153299315835,
+          "name": "original-owners (O0)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:18:40Z"
+        }
+      ],
+      "original_logs_sha256": "d642c43edb942113470fe2392f02f3b5d3354d786b69120b21c8041c5ec8d182"
+    },
+    {
+      "id": 49762107278,
+      "name": "F-CI canonical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107278",
+      "jobs": [
+        {
+          "id": 153299316717,
+          "name": "selection-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T09:17:21Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300050479,
+          "name": "modular-feedback",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T09:18:18Z",
+          "completed_at": "2026-12-16T09:19:37Z"
+        },
+        {
+          "id": 153300052965,
+          "name": "frozen-fci19-source-lineage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053146,
+          "name": "historical-fci03-through-fci18",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053401,
+          "name": "frozen-fci40-effective-forcing-executor-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053603,
+          "name": "frozen-fci29-ptra-ownership-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053682,
+          "name": "frozen-fci34-root-attribution-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053871,
+          "name": "frozen-fci36-divdra-active-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053951,
+          "name": "frozen-fci27-reference-et-runtime-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300053983,
+          "name": "frozen-fci24-reference-et-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:15Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300054350,
+          "name": "frozen-fci30-restricted-parallel-v1-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300054440,
+          "name": "frozen-fci37-parallel-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300054442,
+          "name": "frozen-fci39-surface-evaporation-capacity-source-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300054610,
+          "name": "frozen-fci28-restart-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300055184,
+          "name": "frozen-fci19-candidate-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300055739,
+          "name": "frozen-fci31-reference-et-root-uptake-authority",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        },
+        {
+          "id": 153300056532,
+          "name": "current-restricted-canonical-preservation",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:18:16Z",
+          "completed_at": "2026-12-16T09:18:15Z"
+        }
+      ],
+      "original_logs_sha256": "145f43621493c781c4c79decc6729b131d249bc43765f58d9e70bf82cb0105e3"
+    },
+    {
+      "id": 49762107325,
+      "name": "F-PE-TIMEINT16 moisture Thomas-Gladwell",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107325",
+      "jobs": [
+        {
+          "id": 153299316014,
+          "name": "provider-consistent-stage",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:16Z"
+        },
+        {
+          "id": 153299316323,
+          "name": "smooth-mechanism",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:16Z"
+        },
+        {
+          "id": 153299316371,
+          "name": "inverse-qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:16Z"
+        },
+        {
+          "id": 153299316483,
+          "name": "startup-attribution",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:16Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49762107779,
+      "name": "ARCH-MOD01 explicit hydraulic isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107779",
+      "jobs": [
+        {
+          "id": 153299317862,
+          "name": "source-and-impact",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T09:17:21Z",
+          "completed_at": "2026-12-16T09:17:37Z"
+        },
+        {
+          "id": 153299670140,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-16T09:17:39Z",
+          "completed_at": "2026-12-16T09:17:38Z"
+        }
+      ],
+      "original_logs_sha256": "13f12ba8feb0a01611caa3856eda3dceacb0e76f3b8a4f0099f5ef0938bbf211"
+    },
+    {
+      "id": 49762107546,
+      "name": "F-GC42 live whole-window service",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107546",
+      "jobs": [
+        {
+          "id": 153299316125,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:19Z"
+        }
+      ],
+      "original_logs_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    {
+      "id": 49762107099,
+      "name": "F-MIG431-INT12-E detailed interception qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107099",
+      "jobs": [
+        {
+          "id": 153299314223,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:22Z"
+        }
+      ],
+      "original_logs_sha256": "db9d76023a969ab7a95f02e0dbaef17270a9688050be571811e8d6a49f9a2865"
+    },
+    {
+      "id": 49762107334,
+      "name": "SWAP431 root constant LRV qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107334",
+      "jobs": [
+        {
+          "id": 153299315180,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:19Z"
+        }
+      ],
+      "original_logs_sha256": "7ec51ad20862ba05a7652d29d83e24c3b1299714dc6abdc7f95335e3186a4f4d"
+    },
+    {
+      "id": 49762107146,
+      "name": "MC-SOL01 original SWP chemistry",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107146",
+      "jobs": [
+        {
+          "id": 153299315096,
+          "name": "original-reader",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:28Z"
+        }
+      ],
+      "original_logs_sha256": "f217a6f7a141b4efe4d1f08cfb4d2bca9af7f80f73df0e0292080f494eb04450"
+    },
+    {
+      "id": 49762107231,
+      "name": "F-MIG431-INT12-P0 qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107231",
+      "jobs": [
+        {
+          "id": 153299315212,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:26Z"
+        }
+      ],
+      "original_logs_sha256": "06abaa6eb8a292b603abf4ce5eef7e0ae08e24c0bff5b289c1b52f0b241d41e8"
+    },
+    {
+      "id": 49762107121,
+      "name": "Closed Hupsel pond balance repair",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107121",
+      "jobs": [
+        {
+          "id": 153299315458,
+          "name": "dependency-impact",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:24Z"
+        },
+        {
+          "id": 153299518840,
+          "name": "qualification",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:24Z",
+          "completed_at": "2026-12-16T09:17:24Z"
+        }
+      ],
+      "original_logs_sha256": "9e9b5aa83084361e2537f3cea8b045c67f79634ae2766425c5fdce4eaf9f5f08"
+    },
+    {
+      "id": 49762107453,
+      "name": "SWAP431 empirical root oxygen qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107453",
+      "jobs": [
+        {
+          "id": 153299317002,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:29Z"
+        }
+      ],
+      "original_logs_sha256": "b1dcab3e731030000095201795c016d0859bac03d9a14757140d67c9b68af465"
+    },
+    {
+      "id": 49762107228,
+      "name": "F-PE-ZERO-WASTE01 poisoned workspace",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107228",
+      "jobs": [
+        {
+          "id": 153299314881,
+          "name": "poison-workspace",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:25Z"
+        }
+      ],
+      "original_logs_sha256": "021db6986b7fc04c86c9862f1759bd1749dc81562285b7bd18e9f358a2843498"
+    },
+    {
+      "id": 49762107263,
+      "name": "F-MIG431 LOW08-A qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107263",
+      "jobs": [
+        {
+          "id": 153299315097,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:24Z"
+        }
+      ],
+      "original_logs_sha256": "284a7a167b76dfbed30aa71ff9bd365c28eb5a1cd63b8ff9516f8c9d2634f63a"
+    },
+    {
+      "id": 49762107190,
+      "name": "MC-SOL01 file-driven Reference column",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107190",
+      "jobs": [
+        {
+          "id": 153299314815,
+          "name": "column",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:31Z"
+        }
+      ],
+      "original_logs_sha256": "cfb4ce00a4408ce7dde43d1c74d616cbd96aa6cce4bd0ed0a068cb7eafb1b390"
+    },
+    {
+      "id": 49762107162,
+      "name": "F-MIG431-INT12-D Gash qualification",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107162",
+      "jobs": [
+        {
+          "id": 153299314707,
+          "name": "qualify",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:19Z"
+        }
+      ],
+      "original_logs_sha256": "6bd70e3ab09b407b3b8b48fc60c730afa58af0da8a2dc1d7fd9ee036db281be9"
+    },
+    {
+      "id": 49762107191,
+      "name": "F-CI110 reconstructed performance admission",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "html_url": "https://github.com/abhedwig-cell/SWAP5/actions/runs/49762107191",
+      "jobs": [
+        {
+          "id": 153299314934,
+          "name": "b1-poison",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:06Z",
+          "completed_at": "2026-12-16T09:17:20Z"
+        },
+        {
+          "id": 153299315349,
+          "name": "ahl-provider",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:21Z"
+        },
+        {
+          "id": 153299315444,
+          "name": "ahl-ownership",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:20Z"
+        },
+        {
+          "id": 153299315456,
+          "name": "ahl-failclosed",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:20Z"
+        },
+        {
+          "id": 153299315467,
+          "name": "ahl-matrix",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:21Z"
+        },
+        {
+          "id": 153299315642,
+          "name": "ahl-default-off",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:21Z"
+        },
+        {
+          "id": 153299315772,
+          "name": "planvalid",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:18Z"
+        },
+        {
+          "id": 153299315780,
+          "name": "ahl-scale",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:07Z",
+          "completed_at": "2026-12-16T09:17:20Z"
+        },
+        {
+          "id": 153299315892,
+          "name": "fkt22",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:18Z"
+        },
+        {
+          "id": 153299315927,
+          "name": "ppa",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:18Z"
+        },
+        {
+          "id": 153299315961,
+          "name": "ahl-application",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-16T09:17:04Z",
+          "completed_at": "2026-12-16T09:17:18Z"
+        }
+      ],
+      "original_logs_sha256": "a2597f0adf39d8d0cdc61eaf4eb1f0eb88abc1aba88275a178c1312cc9b3eb77"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CI10_QUALIFIED_arch-mod10-O0_RAW.zip",
+      "sha256": "a858d4026d604dff1aaec3616f02483954099683df7110c7a399b0304cdd44b6",
+      "bytes": 10070696,
+      "reports": {
+        "private10/external/REPORT.json": {
+          "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+          "origin_sha256": "9b3ac0a254448194468a6f4261836cd87e817226ba716632526abafafa0eb3b4",
+          "BUILD_sha256": "6174d7ff6fbb258c10221d8fea469536f0e2024b0ca8947b10d3ee4dc0cbd7dd",
+          "stale_discarded_accept_refused": true,
+          "origin_day": 150,
+          "immediate_retry_complete_native_exact": true,
+          "disk_recovery_complete_native_exact": true,
+          "actual_warm_physical_receipts_exact": true,
+          "private_bytes": 2270184,
+          "complete_native": {
+            "result.end": {
+              "bytes": 4072,
+              "sha256": "23a70c8bca25e24c93f861400da249e537eda699f1737d8b5a0fc4e79abb8bc0"
+            },
+            "macro.bin": {
+              "bytes": 3751792,
+              "sha256": "cb331806a4b5d301fad2625ed9ee07403d454f74576819be916e745171957803"
+            }
+          }
+        },
+        "private10/owner/REPORT.json": {
+          "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "BUILD_sha256": "6174d7ff6fbb258c10221d8fea469536f0e2024b0ca8947b10d3ee4dc0cbd7dd",
+          "original_owner_objects": {
+            "wofost.o": "99d79fd1eb45566d1c9e6c42625abe0a496a157e26456df7400813818c601e58",
+            "swap_csv_output.o": "7db3b71d7ec700cce36f40205c58b27d1a8358d4694e05c83ebd577351cbcd6b",
+            "rootextraction.o": "d3175aa1b2f422e2cb168e7ee9a3a860499dd971b5d39ffb40796a79308c1dd1",
+            "interface_plant.o": "b51dee5761a75e626871f9e54ade579ae2e3b1c1fe81edf008dd10bb324e0abb",
+            "age_output_calendar_probe.o": "4f1df132d0aaa7cc6f74babfd6c6b552b10ddf3515df3d12d4e342963df369c6",
+            "variables.o": "0fe33ed49fa2cf9279b278b787e3fb60d267688e2b4b5a7b123928922177d67a",
+            "oxygenstress.o": "846ce47ed98ffc059af1e1fe2968d8ddd3aefae2c3f89da9664b226511807225",
+            "irrigation.o": "5dfc75aba577420f692dc0ee5d1382671368eceeb34e3e106acbadc1db98de0e",
+            "macropore.o": "b8da63ed15e84551acd834f00a811fe56a159b79d7f2d7b3b67c91a81a622993",
+            "mod_original_output_receipt.o": "3fba115e62b834fa66ab050fd38c8c05518847d570a007ddf272a6e20c67a14a",
+            "swap.o": "ea5c624a087a874c9053e87cd5aa2b27f21b163bb89d086240d0cc119cc9dc69",
+            "swap_main.o": "cfedf4637e38fbc059a0d46ee91e820033125a147aa9aa8c301a9fab6c84ecd6",
+            "RWU_micro.o": "c9f5df83b6c915784f7c2a29a9e0811b46a74cf1ffdb5a4f3b65445a6d0eb4b7",
+            "wofostnut.o": "6dbee9dd85cf4aaca3d12489573069912b5e2d1c152b77cf08819e82b0ea55ec",
+            "private_process_state10.o": "1b62be5ac77c4be697f3986738915036e73d6e74863e0ba4f1e5df3409f57d46",
+            "integral.o": "93cda952bbd103529df8ab17410d53ed8b7d6e574e4dbe2dc77433470026fcf2",
+            "hybrid_age_output_state.o": "67b77334d513582eaae0303ec5f72c61c6899e466e19a1913c17e65ffed84f9e",
+            "boundtop.o": "996e263b0c5048d13e9a4559cce0f2d949a438631c4f4736be706f959042abcd",
+            "MOD_cropdevelopment.o": "c38b45f8f0b05b74a0366cd9d27e5748098a301bfc87cfc53e603010db448181",
+            "fixed.o": "8951d551af89ed41b31d5013e4ee38ff2d68ff52a655874ca182449bd351c901",
+            "swapoutput.o": "bf7b7736516e57a270ca0980adb5b0be66f57f15d3a17fdc5f17cbc5310cf349",
+            "temperature.o": "ec3e471da85b8a1665a72bf6e6e96ccec5a0f28c400fd52cb21accbe982d7d56"
+          },
+          "events": [
+            {
+              "label": "heap-variables",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "variables.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-wofostnut",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "wofostnut.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-RWU_micro",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "RWU_micro.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-rootextraction",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "rootextraction.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-temperature",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "temperature.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-helper",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "heap_helper10.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "engine",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "/home/runner/work/SWAP5/SWAP5/src/transaction/mod_transaction_reference.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "observer",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/private_owner_probe10.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "main",
+              "argv": [
+                "gfortran",
+                "-O0",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "swap_main.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "link",
+              "argv": [
+                "gfortran",
+                "-o",
+                "/home/runner/work/_temp/private10/owner/private_owner_probe.exe",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_Kavg_Szym.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_MvG_functions.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_RIA.o",
+                "/home/runner/work/_temp/private10/public/bundle/MOD_cropdevelopment.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_drainage.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_meteo.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_out_PEARL_ANIMO.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_runon.o",
+                "/home/runner/work/_temp/private10/owner/RWU_micro.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/WC_K_models_04_11.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/arrays.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/boundbottom.o",
+                "/home/runner/work/_temp/private10/public/bundle/boundtop.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/calcgwl.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/description.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/divdra.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/drainage.o",
+                "/home/runner/work/_temp/private10/public/bundle/fixed.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/fluxes.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/frozencond.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/functions.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/headcalc.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/hysteresis.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/initialize.o",
+                "/home/runner/work/_temp/private10/public/bundle/integral.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/interface_atmosphere.o",
+                "/home/runner/work/_temp/private10/public/bundle/interface_plant.o",
+                "/home/runner/work/_temp/private10/public/bundle/irrigation.o",
+                "/home/runner/work/_temp/private10/public/bundle/macropore.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/macroporeoutput.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/macrorate.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/management_soil.o",
+                "/home/runner/work/_temp/private10/public/bundle/oxygenstress.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/params.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/readswap.o",
+                "/home/runner/work/_temp/private10/owner/rootextraction.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/snow.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/soilwater.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/solute.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/sptabulated.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/surfacewater.o",
+                "/home/runner/work/_temp/private10/public/bundle/swap.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/swap_base.o",
+                "/home/runner/work/_temp/private10/public/bundle/swap_csv_output.o",
+                "/home/runner/work/_temp/private10/owner/swap_main.o",
+                "/home/runner/work/_temp/private10/public/bundle/swapoutput.o",
+                "/home/runner/work/_temp/private10/owner/temperature.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/tillage.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/timecontrol.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/tridag.o",
+                "/home/runner/work/_temp/private10/owner/variables.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/watstor.o",
+                "/home/runner/work/_temp/private10/public/bundle/wofost.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_amendments.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_balancecheck.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_cropresidues.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_declarations.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_interface.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_orgmatn.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_parameters.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_rateconstants.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_watern.o",
+                "/home/runner/work/_temp/private10/owner/wofostnut.o",
+                "/home/runner/work/_temp/private10/public/bundle/age_output_calendar_probe.o",
+                "/home/runner/work/_temp/private10/public/bundle/mod_original_output_receipt.o",
+                "/home/runner/work/_temp/private10/public/bundle/private_process_state10.o",
+                "/home/runner/work/_temp/private10/public/bundle/hybrid_age_output_state.o",
+                "/home/runner/work/_temp/private10/owner/mod_transaction_reference.o",
+                "/home/runner/work/_temp/private10/owner/private_owner_probe10.o",
+                "/home/runner/work/_temp/private10/owner/heap_helper10.o",
+                "/home/runner/work/_temp/provider/build/ttutil-obj/libttutil.a"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "retry",
+              "returncode": 0,
+              "seconds": 0.8660182870000028
+            },
+            {
+              "label": "direct",
+              "returncode": 0,
+              "seconds": 0.7660232559999969
+            }
+          ],
+          "scope": "Actual process-owner calls and existing transaction engine; synthetic missing-accounting fault, not a second water solve",
+          "manufactured_heap_slots": 21,
+          "observer_executable_sha256": "d64305fc50dd77dada114c77e04103688ff8610af7790ca9efc3e4118f13ba8f",
+          "owner_image_bytes": 2270184,
+          "images": {
+            "retry/owner-after-engine-refusal.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-origin.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-heap-rollback.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            },
+            "retry/owner-heap-seed.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            },
+            "retry/owner-rollback.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-end.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "retry/owner-heap-mutated.bin": {
+              "sha256": "8dbc5e2aae7b58cfb81edbb3f639a740591cf419d4e67f4488868b25480ed201",
+              "bytes": 2269616
+            },
+            "retry/owner-public-qrot.bin": {
+              "sha256": "2b9c81bfc45888557fcf6ea599b89ee469287172ba79ff46cb0d193ef33ed22d",
+              "bytes": 40000
+            },
+            "retry/owner-mutated.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "direct/owner-origin.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "direct/owner-end.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "direct/owner-public-qrot.bin": {
+              "sha256": "2b9c81bfc45888557fcf6ea599b89ee469287172ba79ff46cb0d193ef33ed22d",
+              "bytes": 40000
+            },
+            "direct/owner-heap-cold.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            }
+          }
+        },
+        "private10/public/REPORT.json": {
+          "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "opt": "O0",
+          "case": "2.grassgrowth",
+          "days": 152,
+          "cut": 150,
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/public/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 5.024996724000005
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/direct"
+              ],
+              "returncode": 0,
+              "seconds": 5.675958595999994
+            },
+            {
+              "label": "prefix",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "150",
+                "--checkpoint-at",
+                "150",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/prefix"
+              ],
+              "returncode": 0,
+              "seconds": 5.374988934000001
+            },
+            {
+              "label": "cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--restart",
+                "/home/runner/work/_temp/private10/public/prefix/accepted-column-1-day-150.zip",
+                "--restart-day",
+                "150",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/cold"
+              ],
+              "returncode": 0,
+              "seconds": 1.1670549090000009
+            }
+          ],
+          "complete_native_byte_exact": true,
+          "direct_rows": 152,
+          "cold_rows": 2,
+          "unchanged_origin_sha256": "9b3ac0a254448194468a6f4261836cd87e817226ba716632526abafafa0eb3b4"
+        },
+        "private10/reference/REPORT.json": {
+          "status": "ACTUAL_WARM_PHYSICAL_RECEIPTS_AND_PREEXISTING_NATIVE_EXACT",
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/reference/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 3.6722507620000044
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/reference/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/reference/direct"
+              ],
+              "returncode": 0,
+              "seconds": 5.3241182010000045
+            }
+          ],
+          "scope": "Actual newly compiled unchanged default application bodies; optional private policy absent",
+          "unchanged_existing_native_bytes": 1481608,
+          "physical_days": 152,
+          "reference_default_source_emission_authority": "DEFAULT_PRESERVATION10.json; exact afec068 source inverse"
+        },
+        "private10/rotation/REPORT.json": {
+          "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "opt": "O0",
+          "case": "2.grassgrowth",
+          "days": 10,
+          "cut": 4,
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 4.975190271000002
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "10",
+                "--checkpoint-at",
+                "10",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/direct"
+              ],
+              "returncode": 0,
+              "seconds": 1.3174619570000061
+            },
+            {
+              "label": "prefix",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "4",
+                "--checkpoint-at",
+                "4",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/prefix"
+              ],
+              "returncode": 0,
+              "seconds": 1.1673017950000002
+            },
+            {
+              "label": "cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O0",
+                "--donor-opt",
+                "O0",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "10",
+                "--checkpoint-at",
+                "10",
+                "--restart",
+                "/home/runner/work/_temp/private10/rotation/prefix/accepted-column-1-day-4.zip",
+                "--restart-day",
+                "4",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/cold"
+              ],
+              "returncode": 0,
+              "seconds": 1.2683645700000028
+            }
+          ],
+          "complete_native_byte_exact": true,
+          "direct_rows": 10,
+          "cold_rows": 6,
+          "unchanged_origin_sha256": "ef471510dee036269807e780534d8aa664049f0f08e9631744edd34ef9f9b261"
+        },
+        "private10/rotation-external/REPORT.json": {
+          "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+          "origin_sha256": "ef471510dee036269807e780534d8aa664049f0f08e9631744edd34ef9f9b261",
+          "BUILD_sha256": "09009c61ddec93c3f38bebb070fa2d44fdeb1cffff501c9bc95f5f11322a5052",
+          "stale_discarded_accept_refused": true,
+          "origin_day": 4,
+          "immediate_retry_complete_native_exact": true,
+          "disk_recovery_complete_native_exact": true,
+          "actual_warm_physical_receipts_exact": true,
+          "private_bytes": 2270184,
+          "complete_native": {
+            "result.end": {
+              "bytes": 3616,
+              "sha256": "a5a3edbe90586273892cc0352452f3ff5eb4131244ba78a500a9cdbc5eeb2930"
+            },
+            "macro.bin": {
+              "bytes": 3751792,
+              "sha256": "854543e28e5e84dc82fa15e626c069446b47844ed2e98a1660a736c87047b9df"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "CI10_QUALIFIED_arch-mod10-O2_RAW.zip",
+      "sha256": "2f0d4c9cb8397b0e0765662863deb7e0b79d874c5483de9f90ba43513307e2f1",
+      "bytes": 10031150,
+      "reports": {
+        "private10/external/REPORT.json": {
+          "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+          "origin_sha256": "91e5be427f25c2a5707e55d9cd7994794462eda6a735749306c5ecbbdc63aaa0",
+          "BUILD_sha256": "c4b28ff21d7fc3b160cc5ed9dd89a900c34d9008115c06d6bf75a67df6d0c267",
+          "stale_discarded_accept_refused": true,
+          "origin_day": 150,
+          "immediate_retry_complete_native_exact": true,
+          "disk_recovery_complete_native_exact": true,
+          "actual_warm_physical_receipts_exact": true,
+          "private_bytes": 2270184,
+          "complete_native": {
+            "result.end": {
+              "bytes": 4072,
+              "sha256": "23a70c8bca25e24c93f861400da249e537eda699f1737d8b5a0fc4e79abb8bc0"
+            },
+            "macro.bin": {
+              "bytes": 3751792,
+              "sha256": "cb331806a4b5d301fad2625ed9ee07403d454f74576819be916e745171957803"
+            }
+          }
+        },
+        "private10/owner/REPORT.json": {
+          "status": "ACTUAL_OWNER_ROLLBACK_ENGINE_REFUSAL_AND_INDEPENDENT_RETRY_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "BUILD_sha256": "c4b28ff21d7fc3b160cc5ed9dd89a900c34d9008115c06d6bf75a67df6d0c267",
+          "original_owner_objects": {
+            "wofost.o": "24c47c9f4068fad4feb897c27ae0d21c908b74e09c984c1361dbee0cbf1ac812",
+            "swap_csv_output.o": "5dabcaf14e982033188cbcd8691fe263c560fdb2cad772925f73891000eb0136",
+            "rootextraction.o": "47a94f94477254e42ae88ef7b8fd6b836798bae5d19d7e0e9847d9812818d5c6",
+            "interface_plant.o": "ccbb37f61d92888f0d14c29933ac0f94a1354e7697fed7fa19e8e2fe5f1d78d6",
+            "age_output_calendar_probe.o": "8fa07631c121ee3f10a737f3a98ed76336afd295a5580a46afe4447c73ac1c73",
+            "variables.o": "ce2c120a3c8fcdc68a407b36891e8d558da95e236dc0876ca48eea7dfb853dc3",
+            "oxygenstress.o": "79015bc8ccabde8347dc73f021ac3645fafb41c54a1994c3d351ec4446a3565f",
+            "irrigation.o": "3832fc6e9cb4e55878d21019623fbb8f72a4134b796c4b7788c8ae473b9d29e5",
+            "macropore.o": "b27412f9878e92ceeb96e63ba9f0dc1fa70740b412931e3bf95649f4d332d6c1",
+            "mod_original_output_receipt.o": "70748c1a1673c8cb0dfd80a3288682f47af8e51fa1f94fea71c5ea43463a069f",
+            "swap.o": "764d0cf8ddfa4ea90b6cde600a928e7bf71a3282736244325c4e818554f26edf",
+            "swap_main.o": "cecec1a0d3218c6b04396592564c5989c37364cdbf8ccf403757f16c5ba19855",
+            "RWU_micro.o": "dec65e9aaf19ddc113be8ecf68b9cb2d98a8575f57afe7d3e4d6e8a19e61a59c",
+            "wofostnut.o": "8f1053e5f39792d0b746958d25a44b118ad306e8bdbf3e936326725427082264",
+            "private_process_state10.o": "14c302049cb70ee6b1d8269dcf2d513d75ef136aad5f3340aa9a5d59d5f8f0f4",
+            "integral.o": "0e04b66be0743e7b6a0abaeb0713ca9881fd58758c5251b56715d10462e40d20",
+            "hybrid_age_output_state.o": "eeb47fcbe280c380c423952a0fae2034f9e86d35d71f9c6c6f497f02c478eeb1",
+            "boundtop.o": "d55806b37f5f531762ed16d9303a16207adb93535a63ae2d96b5caf1d45d9361",
+            "MOD_cropdevelopment.o": "84407db024590587adf5445f50b24b73087abef958afedb15ef6e248250eb04d",
+            "fixed.o": "23678423cd497618769c202f523f9f956b00646a24ccbda7334807f4dff63de7",
+            "swapoutput.o": "da0e2224f11c277a1d4639821f66cc8621a9adc8cf930bf01d27a70106ee8afc",
+            "temperature.o": "3c371dff8d24a22fa53f89d8d82ce33b89d25fde56ee33cecdb352b83a82c6ad"
+          },
+          "events": [
+            {
+              "label": "heap-variables",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "variables.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-wofostnut",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "wofostnut.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-RWU_micro",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "RWU_micro.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-rootextraction",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "rootextraction.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-temperature",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "temperature.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "heap-helper",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "heap_helper10.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "engine",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "/home/runner/work/SWAP5/SWAP5/src/transaction/mod_transaction_reference.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "observer",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "/home/runner/work/SWAP5/SWAP5/integration/architecture-modularity01/private_owner_probe10.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "main",
+              "argv": [
+                "gfortran",
+                "-O2",
+                "-cpp",
+                "-Dlinux",
+                "-finit-local-zero",
+                "-ffree-line-length-none",
+                "-fallow-argument-mismatch",
+                "-ffp-contract=off",
+                "-march=x86-64",
+                "-mtune=generic",
+                "-fcheck=all",
+                "-I/home/runner/work/_temp/private10/owner",
+                "-I/home/runner/work/_temp/private10/public/bundle",
+                "-I/home/runner/work/_temp/provider/build/swap-obj",
+                "-I/home/runner/work/_temp/provider/build/ttutil-obj",
+                "-c",
+                "swap_main.f90"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "link",
+              "argv": [
+                "gfortran",
+                "-o",
+                "/home/runner/work/_temp/private10/owner/private_owner_probe.exe",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_Kavg_Szym.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_MvG_functions.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_RIA.o",
+                "/home/runner/work/_temp/private10/public/bundle/MOD_cropdevelopment.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_drainage.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_meteo.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_out_PEARL_ANIMO.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/MOD_runon.o",
+                "/home/runner/work/_temp/private10/owner/RWU_micro.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/WC_K_models_04_11.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/arrays.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/boundbottom.o",
+                "/home/runner/work/_temp/private10/public/bundle/boundtop.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/calcgwl.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/description.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/divdra.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/drainage.o",
+                "/home/runner/work/_temp/private10/public/bundle/fixed.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/fluxes.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/frozencond.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/functions.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/headcalc.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/hysteresis.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/initialize.o",
+                "/home/runner/work/_temp/private10/public/bundle/integral.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/interface_atmosphere.o",
+                "/home/runner/work/_temp/private10/public/bundle/interface_plant.o",
+                "/home/runner/work/_temp/private10/public/bundle/irrigation.o",
+                "/home/runner/work/_temp/private10/public/bundle/macropore.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/macroporeoutput.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/macrorate.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/management_soil.o",
+                "/home/runner/work/_temp/private10/public/bundle/oxygenstress.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/params.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/readswap.o",
+                "/home/runner/work/_temp/private10/owner/rootextraction.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/snow.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/soilwater.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/solute.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/sptabulated.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/surfacewater.o",
+                "/home/runner/work/_temp/private10/public/bundle/swap.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/swap_base.o",
+                "/home/runner/work/_temp/private10/public/bundle/swap_csv_output.o",
+                "/home/runner/work/_temp/private10/owner/swap_main.o",
+                "/home/runner/work/_temp/private10/public/bundle/swapoutput.o",
+                "/home/runner/work/_temp/private10/owner/temperature.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/tillage.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/timecontrol.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/tridag.o",
+                "/home/runner/work/_temp/private10/owner/variables.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/watstor.o",
+                "/home/runner/work/_temp/private10/public/bundle/wofost.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_amendments.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_balancecheck.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_cropresidues.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_declarations.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_interface.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_orgmatn.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_parameters.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_rateconstants.o",
+                "/home/runner/work/_temp/provider/build/swap-obj/wofost_soil_watern.o",
+                "/home/runner/work/_temp/private10/owner/wofostnut.o",
+                "/home/runner/work/_temp/private10/public/bundle/age_output_calendar_probe.o",
+                "/home/runner/work/_temp/private10/public/bundle/mod_original_output_receipt.o",
+                "/home/runner/work/_temp/private10/public/bundle/private_process_state10.o",
+                "/home/runner/work/_temp/private10/public/bundle/hybrid_age_output_state.o",
+                "/home/runner/work/_temp/private10/owner/mod_transaction_reference.o",
+                "/home/runner/work/_temp/private10/owner/private_owner_probe10.o",
+                "/home/runner/work/_temp/private10/owner/heap_helper10.o",
+                "/home/runner/work/_temp/provider/build/ttutil-obj/libttutil.a"
+              ],
+              "returncode": 0
+            },
+            {
+              "label": "retry",
+              "returncode": 0,
+              "seconds": 0.36462465099999974
+            },
+            {
+              "label": "direct",
+              "returncode": 0,
+              "seconds": 0.3145950190000093
+            }
+          ],
+          "scope": "Actual process-owner calls and existing transaction engine; synthetic missing-accounting fault, not a second water solve",
+          "manufactured_heap_slots": 21,
+          "observer_executable_sha256": "5d28f8957472b404aed191d2e97f35b0b69628db97e0a921de2e04300d5fe629",
+          "owner_image_bytes": 2270184,
+          "images": {
+            "retry/owner-after-engine-refusal.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-origin.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-heap-rollback.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            },
+            "retry/owner-heap-seed.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            },
+            "retry/owner-rollback.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "retry/owner-end.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "retry/owner-heap-mutated.bin": {
+              "sha256": "8dbc5e2aae7b58cfb81edbb3f639a740591cf419d4e67f4488868b25480ed201",
+              "bytes": 2269616
+            },
+            "retry/owner-public-qrot.bin": {
+              "sha256": "2b9c81bfc45888557fcf6ea599b89ee469287172ba79ff46cb0d193ef33ed22d",
+              "bytes": 40000
+            },
+            "retry/owner-mutated.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "direct/owner-origin.bin": {
+              "sha256": "9c62309c71963aa695e35154168f0e0b5cf09784d63a55bb72e68d4826864f59",
+              "bytes": 2270184
+            },
+            "direct/owner-end.bin": {
+              "sha256": "5170b061d1577b096f3eade5fe3732489be9275b6b697ff1c7732aeca5bd5551",
+              "bytes": 2270184
+            },
+            "direct/owner-public-qrot.bin": {
+              "sha256": "2b9c81bfc45888557fcf6ea599b89ee469287172ba79ff46cb0d193ef33ed22d",
+              "bytes": 40000
+            },
+            "direct/owner-heap-cold.bin": {
+              "sha256": "8a1fdfbc7193180da15f41e1e99ab10eac4ba9223a06aed697343d27eeddac83",
+              "bytes": 2271024
+            }
+          }
+        },
+        "private10/public/REPORT.json": {
+          "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "opt": "O2",
+          "case": "2.grassgrowth",
+          "days": 152,
+          "cut": 150,
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/public/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 9.134577929000002
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/direct"
+              ],
+              "returncode": 0,
+              "seconds": 2.7691743699999876
+            },
+            {
+              "label": "prefix",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "150",
+                "--checkpoint-at",
+                "150",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/prefix"
+              ],
+              "returncode": 0,
+              "seconds": 2.769569785999991
+            },
+            {
+              "label": "cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/public/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--restart",
+                "/home/runner/work/_temp/private10/public/prefix/accepted-column-1-day-150.zip",
+                "--restart-day",
+                "150",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/public/cold"
+              ],
+              "returncode": 0,
+              "seconds": 0.6653487530000035
+            }
+          ],
+          "complete_native_byte_exact": true,
+          "direct_rows": 152,
+          "cold_rows": 2,
+          "unchanged_origin_sha256": "91e5be427f25c2a5707e55d9cd7994794462eda6a735749306c5ecbbdc63aaa0"
+        },
+        "private10/reference/REPORT.json": {
+          "status": "ACTUAL_WARM_PHYSICAL_RECEIPTS_AND_PREEXISTING_NATIVE_EXACT",
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/reference/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 5.524308109999993
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/provider/distribution/SWAP_4.3.1/cases/2.grassgrowth",
+                "--original-output",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/reference/bundle",
+                "--days",
+                "152",
+                "--checkpoint-at",
+                "152",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/reference/direct"
+              ],
+              "returncode": 0,
+              "seconds": 2.668000544999998
+            }
+          ],
+          "scope": "Actual newly compiled unchanged default application bodies; optional private policy absent",
+          "unchanged_existing_native_bytes": 1481608,
+          "physical_days": 152,
+          "reference_default_source_emission_authority": "DEFAULT_PRESERVATION10.json; exact afec068 source inverse"
+        },
+        "private10/rotation/REPORT.json": {
+          "status": "ACTUAL_DIRECT_AND_COLD_PASS",
+          "head": "24eaaddc4f71ff8a9276234a93bd0783bd37aff7",
+          "opt": "O2",
+          "case": "2.grassgrowth",
+          "days": 10,
+          "cut": 4,
+          "events": [
+            {
+              "label": "bundle",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-only",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/bundle"
+              ],
+              "returncode": 0,
+              "seconds": 8.981856649000008
+            },
+            {
+              "label": "direct",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "10",
+                "--checkpoint-at",
+                "10",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/direct"
+              ],
+              "returncode": 0,
+              "seconds": 0.7154409409999971
+            },
+            {
+              "label": "prefix",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "4",
+                "--checkpoint-at",
+                "4",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/prefix"
+              ],
+              "returncode": 0,
+              "seconds": 0.6671997470000122
+            },
+            {
+              "label": "cold",
+              "argv": [
+                "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+                "-B",
+                "/home/runner/work/SWAP5/SWAP5/tools/solute/run_water.py",
+                "--model",
+                "HYBRID_NOMACRO_WATER",
+                "--experimental-project",
+                "/home/runner/work/_temp/private10/rotation-input",
+                "--original-output",
+                "--private-state-policy",
+                "original-private-crop-root-heat-v1",
+                "--reference-work",
+                "/home/runner/work/_temp/provider",
+                "--kernel-opt",
+                "O2",
+                "--donor-opt",
+                "O2",
+                "--build-bundle",
+                "/home/runner/work/_temp/private10/rotation/bundle",
+                "--days",
+                "10",
+                "--checkpoint-at",
+                "10",
+                "--restart",
+                "/home/runner/work/_temp/private10/rotation/prefix/accepted-column-1-day-4.zip",
+                "--restart-day",
+                "4",
+                "--timeout-seconds",
+                "20",
+                "--output",
+                "/home/runner/work/_temp/private10/rotation/cold"
+              ],
+              "returncode": 0,
+              "seconds": 0.7156725950000009
+            }
+          ],
+          "complete_native_byte_exact": true,
+          "direct_rows": 10,
+          "cold_rows": 6,
+          "unchanged_origin_sha256": "faa4e9aec1e7191840ddb642eb9dcd4eea0bfb39ba844c09a7670a2bab1391d9"
+        },
+        "private10/rotation-external/REPORT.json": {
+          "status": "ACTUAL_COMPLETE_NATIVE_EXTERNAL_DISCARD_RETRY_AND_COLD_PASS",
+          "origin_sha256": "faa4e9aec1e7191840ddb642eb9dcd4eea0bfb39ba844c09a7670a2bab1391d9",
+          "BUILD_sha256": "bc948c84ffaf0c164a3af5d555927fb018dfbdf4e569c3abbed482eba481108e",
+          "stale_discarded_accept_refused": true,
+          "origin_day": 4,
+          "immediate_retry_complete_native_exact": true,
+          "disk_recovery_complete_native_exact": true,
+          "actual_warm_physical_receipts_exact": true,
+          "private_bytes": 2270184,
+          "complete_native": {
+            "result.end": {
+              "bytes": 3616,
+              "sha256": "a5a3edbe90586273892cc0352452f3ff5eb4131244ba78a500a9cdbc5eeb2930"
+            },
+            "macro.bin": {
+              "bytes": 3751792,
+              "sha256": "854543e28e5e84dc82fa15e626c069446b47844ed2e98a1660a736c87047b9df"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "partial_cancelled_and_failed_roles_preserved": true,
+  "unselected_model_execution_counts": "UNKNOWN; original logs retained, no zero claim",
+  "logs_archive": {
+    "path": "CI10_QUALIFIED_LOGS.zip",
+    "bytes": 954899,
+    "sha256": "73af51cf7ce31b3329ce645206015cbad13921d7d0a85aed2007ebe196f0c2ab"
+  },
+  "artifacts_api_response": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16981457829,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk4MTQ1NzgyOQ==",
+        "name": "arch-mod10-O0",
+        "size_in_bytes": 10070696,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16981457829",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16981457829/zip",
+        "expired": false,
+        "digest": "sha256:a858d4026d604dff1aaec3616f02483954099683df7110c7a399b0304cdd44b6",
+        "created_at": "2026-12-16T09:18:38Z",
+        "updated_at": "2026-12-16T09:18:38Z",
+        "expires_at": "2027-01-15T09:18:35Z",
+        "workflow_run": {
+          "id": 49762107154,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-private-process10",
+          "head_sha": "ac22bdda3ef4ba6bb3835313ccf8d05349023217"
+        }
+      },
+      {
+        "id": 16980812533,
+        "node_id": "MDg6QXJ0aWZhY3QxNjk4MDgxMjUzMw==",
+        "name": "arch-mod10-O2",
+        "size_in_bytes": 10031150,
+        "url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16980812533",
+        "archive_download_url": "https://api.github.com/repos/abhedwig-cell/SWAP5/actions/artifacts/16980812533/zip",
+        "expired": false,
+        "digest": "sha256:2f0d4c9cb8397b0e0765662863deb7e0b79d874c5483de9f90ba43513307e2f1",
+        "created_at": "2026-12-16T09:18:19Z",
+        "updated_at": "2026-12-16T09:18:19Z",
+        "expires_at": "2027-01-15T09:18:17Z",
+        "workflow_run": {
+          "id": 49762107154,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/architecture-private-process10",
+          "head_sha": "ac22bdda3ef4ba6bb3835313ccf8d05349023217"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "5e73902dc0a3c9b8570c949aa6fad6d11cd4d9eb",
+  "original_path": "tests/nomacro_science82/build_pilot82.py",
+  "replacements": [
+    {
+      "old": "TARGET='tests/nomacro_science82/phase_delivery_driver82.f90'",
+      "new": "TARGET='tests/nomacro_science82/phase_delivery_persistent82.f90'"
+    },
+    {
+      "old": " d=json.loads(git('show',actor+':tests/nomacro_science82/PILOT_FIXTURE_DERIVATION_V1.json'));assert d['base']==BASE\n parts=[]\n for part in d['parts']:\n  body=git('show',BASE+':'+part['original_path']).decode();assert H(body.encode())==part['original_sha256']\n  for row in part['replacements']:assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])\n  assert H(body.encode())==part['new_part_sha256'];parts.append(body)\n body=d['join_separator'].join(parts).encode();assert H(body)==d['new_sha256'] and body==git('show',actor+':'+TARGET)\n",
+      "new": " d=json.loads(git('show',actor+':tests/nomacro_science82/PERSISTENT_FIXTURE_DERIVATION_V1.json'))\n body=git('show',d['parent']+':'+d['original_path']).decode();assert H(body.encode())==d['original_sha256']\n for row in d['replacements']:assert body.count(row['old'])==row['count'];body=body.replace(row['old'],row['new'])\n assert H(body.encode())==d['new_sha256'] and body.encode()==git('show',actor+':'+TARGET)\n"
+    },
+    {
+      "old": "def main(output,preflight):",
+      "new": "def main(output,opt,preflight):"
+    },
+    {
+      "old": "SELECT_PILOT_V1.json'));assert selection['optimization']=='O0'",
+      "new": "SELECT_PERSISTENT_V1.json'));assert opt in selection['optimizations']"
+    },
+    {
+      "old": "prefix='coupled-O0/'",
+      "new": "prefix='coupled-'+opt+'/'"
+    },
+    {
+      "old": "optimization='O0'",
+      "new": "optimization=opt"
+    },
+    {
+      "old": " hot=output/'frozen-hot';hot.mkdir();report['actual_model_processes']=1;run([exe,'frozen','hot'],'frozen_hot',hot)\n lines=(output/'frozen_hot.stdout').read_text().splitlines();count=[s.split() for s in lines if s.startswith('ACTUAL_MELT_COUPLING')];assert len(count)==1;values=list(map(int,count[0][1:]));assert len(values)==3 and 1<=values[0]<=16 and values[0]==values[1]==values[2]\n assert report['committed_intervals']==1 and actor==scope()\n report.update(status='LOCAL82_ONE_INTERVAL_ACTUAL_MELT_FEEDBACK_PILOT_EXECUTED_INDEPENDENT_READ_PENDING',actual_coupling_previews=values[0],actual_Reference_calls=values[1],actual_thermal_calls=values[2]);flush()\n print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals','actual_coupling_previews']}))\n\n",
+      "new": " hot=output/'frozen-hot';hot.mkdir();report['actual_model_processes']+=1;run([exe,'frozen','hot'],'frozen_hot',hot)\n cold=output/'frozen-cold2';cold.mkdir();report['actual_model_processes']+=1;run([exe,'frozen','cold',hot/'step1-accepted.bin','2'],'frozen_cold2',cold)\n for kind in ['before','accepted']:assert (hot/('step2-'+kind+'.bin')).read_bytes()==(cold/('step2-'+kind+'.bin')).read_bytes()\n assert report['committed_intervals']==4 and actor==scope()\n lines=(output/'frozen_hot.stdout').read_text().splitlines();counts=[list(map(int,s.split()[1:])) for s in lines if s.lstrip().startswith('ACTUAL_MELT_COUPLING')];assert len(counts)==3 and all(1<=v[0]<=16 and v[0]==v[1]==v[2] for v in counts)\n report.update(status='LOCAL82_PERSISTENT_MELT_FEEDBACK_EXECUTED_INDEPENDENT_READ_PENDING',baseline_accepted_coupling_previews=counts,additional_refusal_retry_calls='See original driver outcomes; baseline counts do not count negative/retry calls.');flush()\n print(json.dumps({k:report[k] for k in ['status','actual_source','actual_compiles','actual_links','actual_model_processes','committed_intervals']}))\n\n"
+    },
+    {
+      "old": "p.add_argument('--preflight-only',action='store_true');a=p.parse_args();main(a.output.resolve(),a.preflight_only)",
+      "new": "p.add_argument('--preflight-only',action='store_true');p.add_argument('--optimization',choices=['O0','O2'],required=True);a=p.parse_args();main(a.output.resolve(),a.optimization,a.preflight_only)"
+    }
+  ],
+  "new_sha256": "e7e34c7673fe7253a6d80df6b5eedb613f1336c4f8dd3ccf63ae4964bd1c4a2d"
+}

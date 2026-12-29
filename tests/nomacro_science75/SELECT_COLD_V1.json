@@ -1,0 +1,22 @@
+{
+  "stage": "BOUNDED_LOCAL_COLD_REFERENCE_PG62_SELECTED",
+  "actual_new_compiles_per_opt": 4,
+  "actual_reused_objects_per_opt": 27,
+  "actual_links_per_opt": 1,
+  "actual_model_processes_per_opt": 8,
+  "physical_grids": [
+    1,
+    2
+  ],
+  "hot_steps": 3,
+  "cold_independent_processes_per_grid": 3,
+  "first_model_process_cap_seconds": 120,
+  "material": "manufactured57, explicit Ksat1cm/day and omega7",
+  "gas_model": "declared local rigid-pore dry-gas vents with explicit incoming reservoir temperatures",
+  "temporal_model": "Lie split, frozen ice during actual Reference hydraulic substep; literal PG62 energy then phase and liquid-head feedback for next physical interval",
+  "scope": "Prescribed thermal contacts only, no surface/atmosphere owner or physical frozen-conductivity law qualification",
+  "new_scope_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "excluded_pair_actual_selections": 0,
+  "complete_actual_compile_closure_units": 31
+}

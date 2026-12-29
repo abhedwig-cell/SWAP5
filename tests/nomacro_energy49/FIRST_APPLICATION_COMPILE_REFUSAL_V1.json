@@ -1,0 +1,12 @@
+{
+ "schema": "ENERGY49_NEW_PHASE_OBSERVER_CALLER_COMPILE_REFUSAL_V1",
+ "actual_source": "4ecfffe600793439236bfc66cfd4c30475d2fc9a",
+ "compiler_executions": 1,
+ "model_executions": 0,
+ "observed": "Type mismatch in argument unit: passed character filename to original state-free initial_packet encoder requiring an already opened integer unit.",
+ "role": "New diagnostic caller type error, no physical result and no original B1/water numerical defect.",
+ "resolution": "Open a new raw stream in the new observer, call the unchanged encoder with its actual unit and close it. Original encoder bytes and every physical equation stay literal.",
+ "original_raw_location": "energy49-original-water-internal-liquid-O0-v3/build/runtime49.stderr and BUILD.json",
+ "qualified": false,
+ "excluded_pair_actual_selections": 0
+}

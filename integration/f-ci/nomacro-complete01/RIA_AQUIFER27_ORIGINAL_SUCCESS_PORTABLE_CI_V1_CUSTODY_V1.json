@@ -1,0 +1,40 @@
+{
+  "status": "ORIGINAL_PORTABLE_RUN_TWO_SUCCESS_JOBS_AND_EXACT_ARTIFACTS_RETAINED",
+  "actual_producer": "5384eafc1db12ed1794de495492b4169233131f2",
+  "run": 46633576281,
+  "logs": [
+    {
+      "id": 142594141245,
+      "name": "qualify (O0)",
+      "log": "RIA_AQUIFER27_ORIGINAL_SUCCESS_PORTABLE_CI_V1_JOB142594141245_ORIGINAL_V1.log",
+      "bytes": 595621,
+      "sha256": "daebb638d12f9b75a9e42ff12086659ceea924b0d153d9a325d51c68c2220ddc",
+      "actual_producer": "5384eafc1db12ed1794de495492b4169233131f2"
+    },
+    {
+      "id": 142594141525,
+      "name": "qualify (O2)",
+      "log": "RIA_AQUIFER27_ORIGINAL_SUCCESS_PORTABLE_CI_V1_JOB142594141525_ORIGINAL_V1.log",
+      "bytes": 594603,
+      "sha256": "80b90513215e471c884000ee51019a2f4b5249c23a0e71232c1077e0a4c87fcd",
+      "actual_producer": "5384eafc1db12ed1794de495492b4169233131f2"
+    }
+  ],
+  "artifacts": [
+    {
+      "optimization": "O0",
+      "artifact_id": 15481113472,
+      "bytes": 200890520,
+      "sha256": "e05624967f319fc15ca1325cef8008a01891ef922b2792186d70f16a5a96d128",
+      "members": 38791
+    },
+    {
+      "optimization": "O2",
+      "artifact_id": 15481013837,
+      "bytes": 200357423,
+      "sha256": "81ffc3212a0614a5f6e389c0e8e33b7146038450d4bbff4d45e471a499df7837",
+      "members": 38791
+    }
+  ],
+  "canonical_admission": false
+}

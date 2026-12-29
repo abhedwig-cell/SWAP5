@@ -1,0 +1,78 @@
+name: Bounded macro source window09
+on:
+  pull_request:
+    paths:
+      - 'app/hybrid_water/macro_window09*'
+      - 'src/adapter/mod_fmr_macropore_public_input08.f90'
+      - 'src/adapter/mod_fmr_macropore_source_window09.f90'
+      - 'tests/macro_window09/**'
+      - 'integration/macro-window09/**'
+      - '.github/workflows/macro-window09.yml'
+  push:
+    branches: [integration/f-ci-canonical]
+    paths:
+      - 'app/hybrid_water/macro_window09*'
+      - 'src/adapter/mod_fmr_macropore_public_input08.f90'
+      - 'src/adapter/mod_fmr_macropore_source_window09.f90'
+      - 'tests/macro_window09/**'
+      - '.github/workflows/macro-window09.yml'
+permissions:
+  contents: read
+concurrency:
+  group: macro-window09-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 64
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/
+            /tests/macro_mapping07/
+            /tests/macro_public08/
+            /tests/macro_window09/
+            /tests/support/
+            /integration/macro-window09/
+            /.github/workflows/
+            /mkdocs.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Current source and preserved Windows evidence
+        run: python3 -B tests/macro_window09/source_guard.py --output "$RUNNER_TEMP/window09-source.json"
+      - name: Prepare original input and exact earlier own native state
+        run: python3 -B tests/macro_window09/prepare.py "$RUNNER_TEMP/window09-prepared"
+      - name: Coherent production window build
+        run: python3 -B tests/macro_window09/build.py --opt ${{ matrix.opt }} --probe app/hybrid_water/macro_window09.f90 --build "$RUNNER_TEMP/window09-build" --output "$RUNNER_TEMP/window09-build-record" --prepared "$RUNNER_TEMP/window09-prepared"
+      - name: Build affected producer from verified current components
+        run: python3 -B tests/macro_window09/build.py --opt ${{ matrix.opt }} --probe app/hybrid_water/macro_public08.f90 --build "$RUNNER_TEMP/window09-producer-build" --output "$RUNNER_TEMP/window09-producer-record" --prepared "$RUNNER_TEMP/window09-prepared" --reuse "$RUNNER_TEMP/window09-build-record/result.json"
+      - name: Requalify exact local producer endpoint only
+        run: python3 -B tests/macro_window09/producer.py --build "$RUNNER_TEMP/window09-producer-record/result.json" --original "$RUNNER_TEMP/window09-prepared/original-hot.bin" --output "$RUNNER_TEMP/window09-producer-result"
+      - name: Affected corrected first-window own cold continuation
+        run: python3 -B tests/macro_window09/producer_cold.py --build "$RUNNER_TEMP/window09-producer-record/result.json" --producer "$RUNNER_TEMP/window09-producer-result" --output "$RUNNER_TEMP/window09-producer-cold"
+      - name: Original incomplete refusal and genuine next wet window
+        run: python3 -B tests/macro_window09/window.py --build "$RUNNER_TEMP/window09-build-record/result.json" --corrected "$RUNNER_TEMP/window09-producer-result/corrected.bin" --original "$RUNNER_TEMP/window09-prepared/original-hot.bin" --output "$RUNNER_TEMP/window09-result"
+      - name: Ordinary public continuation and refusal
+        run: python3 -B tests/macro_window09/public.py --build "$RUNNER_TEMP/window09-build-record/result.json" --prepared "$RUNNER_TEMP/window09-prepared" --window "$RUNNER_TEMP/window09-result" --original "$RUNNER_TEMP/window09-prepared/original-hot.bin" --output "$RUNNER_TEMP/window09-public-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-window09-${{ matrix.opt }}
+          path: |
+            ${{ runner.temp }}/window09-source.json
+            ${{ runner.temp }}/window09-result/**
+            ${{ runner.temp }}/window09-public-result/**
+            ${{ runner.temp }}/window09-producer-result/**
+            ${{ runner.temp }}/window09-producer-cold/**
+            ${{ runner.temp }}/window09-build-record/**
+            ${{ runner.temp }}/window09-producer-record/**
+            ${{ runner.temp }}/window09-build/window09.exe

@@ -1,0 +1,24 @@
+{
+  "status": "ALL_35_DAYS_PHYSICAL_FIELDS_EXACT",
+  "baseline": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod07-bottom2-reference-O0\\attempt02\\direct\\daily.jsonl",
+  "candidate": "C:\\Users\\Veldh012\\SWAP5-work\\01a24f5e-1454-76e1-a6bc-657eaaac74af-363dd972\\arch-mod07-bottom2-typed-O0\\qualified-final\\direct\\daily.jsonl",
+  "baseline_sha256": "446fe3a67501fba6f69bfbd33de35f9cd5fe846a3a16ea33a2b53b9a58462c46",
+  "candidate_sha256": "446fe3a67501fba6f69bfbd33de35f9cd5fe846a3a16ea33a2b53b9a58462c46",
+  "days": 35,
+  "exact_physical_field_groups": [
+    "stock_start_cm",
+    "stock_end_cm",
+    "external_flux_cm",
+    "pressure_head_cm",
+    "groundwater_cm",
+    "drainage_outward_cm",
+    "bottom_outward_cm",
+    "active_tillage_memory"
+  ],
+  "independent_decimal_daily_max_cm": "5.88267E-13",
+  "numerical_policy_or_complete_historical_model_equivalence_claim": false,
+  "second_authentic_field_claim": false,
+  "own_cold_all_physical_and_numerical_receipts_exact": true,
+  "cold_sha256": "de6173598f5e0b6a8f688d3fc98fcf79156d8f654079cfb3a39c9a26cab6b594",
+  "cold_rows": 33
+}

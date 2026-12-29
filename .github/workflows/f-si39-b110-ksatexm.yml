@@ -1,0 +1,76 @@
+name: F-SI39 B1.11 KSATEXM preservation
+
+on:
+  push:
+    branches:
+      - work/f-si39-b110-ksatexm-preservation
+    paths:
+      - 'src/solver/mod_b110_default_mvg_provider.f90'
+      - 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+      - 'tests/fsi/test_fsi39_b110_ksatexm.f90'
+      - 'tests/fsi/run_fsi39_b110_ksatexm.sh'
+      - 'tests/fsi/run_sw431_fsi39_current_preservation.sh'
+      - 'integration/f-si/F-SI39_*'
+      - '.github/workflows/f-si39-b110-ksatexm.yml'
+  pull_request:
+    paths:
+      - 'src/solver/mod_b110_default_mvg_provider.f90'
+      - 'src/runtime/mod_fmr_serialized_reference_backend.f90'
+      - 'tests/fsi/test_fsi39_b110_ksatexm.f90'
+      - 'tests/fsi/run_fsi39_b110_ksatexm.sh'
+      - 'tests/fsi/run_sw431_fsi39_current_preservation.sh'
+      - 'integration/f-si/F-SI39_*'
+      - '.github/workflows/f-si39-b110-ksatexm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
+          fetch-depth: 0
+      - run: gfortran --version
+      - name: Replay the original two-file F-SI39 qualification at admission
+        run: |
+          set -euo pipefail
+          # Keep the original merge-base test intact in an isolated historical repository.
+          # These are the two parents of the F-SI39 admission, in their original order.
+          admission=20d34024cfe4b981b6c00d5042bdf366f8aae830
+          base=$(git rev-parse "$admission^1")
+          owner=$(git rev-parse "$admission^2")
+          files=(src/solver/mod_b110_default_mvg_provider.f90
+                 src/solver/mod_soil_water_solver_contract.f90
+                 src/runtime/mod_fmr_serialized_reference_backend.f90
+                 tests/fsi/test_fsi39_b110_ksatexm.f90 tests/fsi/run_fsi39_b110_ksatexm.sh)
+          git diff --exit-code "$owner" HEAD -- "${files[@]:3}"
+          # Materialize the five historical blobs in the partial clone before sharing objects.
+          for path in "${files[@]}"; do git cat-file blob "$owner:$path" > /dev/null; done
+          objects=$(git rev-parse --path-format=absolute --git-path objects)
+          historic=$(mktemp -d "$RUNNER_TEMP/fsi39.XXXXXX")
+          (
+            unset GIT_OBJECT_DIRECTORY
+            export GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
+            cd "$historic"
+            git init -q
+            git update-ref refs/remotes/origin/integration/f-ci-canonical "$base"
+            git sparse-checkout set --no-cone "${files[@]/#//}"
+            git checkout --quiet --detach "$owner"
+            bash tests/fsi/run_fsi39_b110_ksatexm.sh
+          ) | tee "$RUNNER_TEMP/fsi39-history.log"
+          grep -Fxq 'F_SI39_OUTPUT_SHA256=13b14016a6eb495fb3863698e843c0a1e524fa0bcf83e6f546f5627c12d33d4f' "$RUNNER_TEMP/fsi39-history.log"
+      - name: Verify the live provider and compare the four O0/O2 cases
+        run: |
+          set -euo pipefail
+          bash tests/fsi/run_sw431_fsi39_current_preservation.sh | tee "$RUNNER_TEMP/fsi39-current.log"
+          cmp "$RUNNER_TEMP/fsi39-history.log" "$RUNNER_TEMP/fsi39-current.log"

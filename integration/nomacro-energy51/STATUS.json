@@ -1,0 +1,112 @@
+{
+  "status": "E51_BOUNDED_PARTIAL_DRAIN_FULL_ENERGY_NATIVE4_CANONICALLY_ADMITTED",
+  "actual_reader_source": "50f440011583f29928d282bf70b61348dcfeac7a",
+  "actual_build_and_execution_source": "78d9478f46443a7b656bb98f3f59611b39234230",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "actual_intervals": 566,
+  "actual_cold_intervals": 77,
+  "actual_hot_phase_parents": 1134,
+  "actual_hot_soil_parents": 567,
+  "actual_cold_phase_parents": 154,
+  "maximum_cell_J_cm2": "2.132280479551210099113278131690851962485332963262766185772968775204413995317673783636337623500E-13",
+  "maximum_interval_J_cm2": "1.07761273045530371131380102638902687289737553567096019817142084198998015810470956588771666E-11",
+  "maximum_full_origin_J_cm2": "7.50134005720938655714515659414217053857347278726057173732544544888612203638097486060806956E-11",
+  "maximum_origin_mass_kg_m2": "1.922738923998634991488487777644422749290242791175842285156250000000000000000000000000000E-13",
+  "native_state_coverage": {
+    "type": "partial51_state_t",
+    "all_components": [
+      "ready",
+      "identity",
+      "steps",
+      "clock",
+      "liquid",
+      "phase_mass",
+      "energy_origin",
+      "energy_exterior",
+      "mass_origin",
+      "mass_exterior",
+      "water",
+      "temperature"
+    ],
+    "accepted_diagnostic_caches_exist": false
+  },
+  "full_original_native_files": {
+    "result.end": {
+      "bytes": 772,
+      "sha256": "32be3ead36b4b2008d7878d724a80ccd3adf5f498ac6e416ae0e38c09782ca4f"
+    },
+    "macro.bin": {
+      "bytes": 1466748,
+      "sha256": "be0693a2449327ea12f70d1f292f31dc5583fe08a6d38b0ab5cb7a5dbb235b8d"
+    }
+  },
+  "refusal_snapshot": {
+    "bytes": 121852,
+    "sha256": "ec016c793f8a9501633f51624188c40dd72d22b1f021cac68681c556c7fd55d1",
+    "full_accepted_pending_and_declared_original_public_thermal_bytes_exact": true
+  },
+  "all_cold_state_and_actual_parent_bytes_exact": true,
+  "cold_parent_arithmetic_inherited_only_after_actual_full_byte_identity": true,
+  "manufactured_scope_not_historical_or_field_parameters": true,
+  "original_B1_default_unchanged": true,
+  "original_B1_numerical_defect_established": false,
+  "universal_private_water_crop_rollback_qualified": false,
+  "native_four_contexts_qualified": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "old_original_periods_reexecuted": 0,
+  "model_executions": 0,
+  "compiler_executions": 0,
+  "excluded_pair_actual_selections": 0,
+  "full_independent_report_sha256": "9eedb29c3ef9e058423fa5e3093461a34e5b936d7b9228c5d64bccd6ac9de921",
+  "full_independent_report_bytes": 5740983,
+  "full_report_retention": {
+    "data_commit": "d7a6513025bf177bb14ce2bcef4fb6c55919fe82",
+    "index_path": "integration/nomacro-energy51/RAW/ENERGY51_APPLICATION_LOCAL_RAW_V1.zip.parts.json",
+    "archive_sha256": "54c8dcd4c8d3ae94b9886b03be8a6fa68b67a6503d4e62570048620ccd7c5065",
+    "logical_original_path": "audit/ACTUAL_WATER_QUALIFICATION_V2.json",
+    "all_actual_Git_bytes_read_back": true
+  },
+  "canonical_admitted": true,
+  "qualification_role": "FOUR_GENUINE_NATIVE_CONTEXTS_BOUNDED_PARTIAL_DRAIN_POSITIVE_ICE_FULL_ENERGY",
+  "next_action": "Continue energy-contract qualification of the remaining domains after exact canonical metadata admission; reuse unchanged source-bound evidence and exclude SWTILL=1 with SWBOTB=9.",
+  "work_unit": "SWAP5-NOMACRO-ENERGY51",
+  "baseline": "5476bb991ea392778a8204a0bfd1eeba378b5076",
+  "last_reconciled_upstream": "integration/f-ci-canonical",
+  "last_reconciled_head": "5476bb991ea392778a8204a0bfd1eeba378b5076",
+  "checkpoint_commit": "45336caf8ddc60d4668794589ed28a823d3c5d9e",
+  "implemented": true,
+  "persisted": true,
+  "tested": "LOCAL_CHANGED_O0_O2_AND_GENUINE_NATIVE4_FRESH_100_DIGIT_FULL_ENERGY_COMPLETE_COLD_REAL_REFUSAL_PASS",
+  "qualified": true,
+  "recovery_point": "integration/nomacro-energy51/APPLICATION_LOCAL_RAW_CUSTODY_V1.json",
+  "blockers": [],
+  "relevant_paths": [
+    "src/process/mod_partial_phase_soil51.f90",
+    "app/soil_energy51",
+    "tests/nomacro_energy51",
+    "integration/nomacro-energy51"
+  ],
+  "authority_paths": [
+    "docs/decisions/ADR-0005-reference-baseline-chain.md",
+    "integration/nomacro-energy50/CANONICAL_ADMISSION_RECEIPT.json",
+    "integration/nomacro-energy51/CONTRACT.md"
+  ],
+  "dependency_surface": "Original B1/default and every baseline entry literal; exact compatible compiler products, E08/E33 physical/caloric sources, E51 phase/soil coupling, owned primary state, codec, actual water callers and fixed source/input/native custody.",
+  "local_changed_E51_O2_with_retained_O0_primitives_pass": true,
+  "whole_old_numeric_closure_O2_not_inferred": true,
+  "native_scientific_actor": "bce38ccbc1e49a6ef771f0fb1e7afea2981d3c60",
+  "native_run_id": 48464456289,
+  "all_original_HTTP_independently_read": true,
+  "maximum_native_origin_J_cm2": "1.624892131963207152683829044466963693510935266015580672147550590597968809985251060693751476E-10",
+  "native_raw_data": "df616698fb75ad8a514ae7a34c3907f1b661d12c",
+  "science_closure_data": "165598b1011ac76fa9b62b5630e43cd83e4c8668",
+  "canonical_code_PR": 1977,
+  "canonical_code_M": "e0536290049a9f48ed593585dab9820666b4675c",
+  "actual_code_custody_data": "c43c91ab311001d7acbc28550a9b06fd2e19e017",
+  "actual_code_custody_sha256": "57f511ca1bcff3f43ed6df3a54f207b1d51a7d98d77d1a0fce66beeaaa3e92ff",
+  "original_B1_and_default_equations_unchanged": true,
+  "actual_original_B1_numerical_defect_established": false,
+  "actual_original_water_partial_drain_qualified": true,
+  "qualification_scope": "Manufactured warm original-water soil plus positive surface liquid and ice at 0 C, with positive partial liquid export; all local cells, exterior ports, fixed energy/mass origins, native4 cold state and genuine refusal/direct retry. No general frozen soil, crop tissue, pond, historical field or universal private rollback qualification."
+}

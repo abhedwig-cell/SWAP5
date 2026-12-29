@@ -1,0 +1,192 @@
+{
+  "records": [
+    {
+      "receipt": "CI11_CANARY_PARTIAL_RECEIPT.json",
+      "head": "264d8ee0a609aab627217de63be749bd3a556225",
+      "event": "push",
+      "roles": 1,
+      "all_roles_terminal": true,
+      "selected_success": {},
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": [
+        {
+          "id": 49781660051,
+          "name": "ARCH-MOD11 complete annual crop and heat seasons"
+        }
+      ]
+    },
+    {
+      "receipt": "CI11_SEASONS_QUALIFIED_RECEIPT.json",
+      "head": "0e198b79fcc3427793a05a70d96931997d3b58d0",
+      "event": "workflow_dispatch",
+      "roles": 1,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49783840235": "success"
+      },
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI11_PACKAGING_INITIAL_RECEIPT.json",
+      "head": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e",
+      "event": "pull_request",
+      "roles": 14,
+      "all_roles_terminal": false,
+      "selected_success": {},
+      "artifact_count": 0,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": [
+        {
+          "id": 49785452447,
+          "name": "ARCH-MOD01 explicit hydraulic isolation"
+        },
+        {
+          "id": 49785452565,
+          "name": "F-CI canonical qualification"
+        }
+      ]
+    },
+    {
+      "receipt": "CI11_PACKAGING_TERMINAL_RECEIPT.json",
+      "head": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e",
+      "event": "pull_request",
+      "roles": 14,
+      "all_roles_terminal": true,
+      "selected_success": {},
+      "artifact_count": 0,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": [
+        {
+          "id": 49785452447,
+          "name": "ARCH-MOD01 explicit hydraulic isolation"
+        },
+        {
+          "id": 49785452565,
+          "name": "F-CI canonical qualification"
+        }
+      ]
+    },
+    {
+      "receipt": "CI11_RC1_PACKAGING_INITIAL_RECEIPT.json",
+      "head": "3fa75ec8a59a78ced9fca823ba7d06e3bc13965e",
+      "event": "workflow_dispatch",
+      "roles": 1,
+      "all_roles_terminal": true,
+      "selected_success": {},
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": [
+        {
+          "id": 49785556699,
+          "name": "Joint RC1 actual composed-source admission"
+        }
+      ]
+    },
+    {
+      "receipt": "CI11_QUALIFIED_RECEIPT.json",
+      "head": "91c914ec5d99d39558c25d153ec3e7237ef6bf11",
+      "event": "pull_request",
+      "roles": 14,
+      "all_roles_terminal": false,
+      "selected_success": {
+        "49785881685": "success",
+        "49785881676": "success"
+      },
+      "artifact_count": 1,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI11_QUALIFIED_TERMINAL_RECEIPT.json",
+      "head": "91c914ec5d99d39558c25d153ec3e7237ef6bf11",
+      "event": "pull_request",
+      "roles": 14,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49785881685": "success",
+        "49785881676": "success"
+      },
+      "artifact_count": 1,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI11_RC1_QUALIFIED_RECEIPT.json",
+      "head": "91c914ec5d99d39558c25d153ec3e7237ef6bf11",
+      "event": "workflow_dispatch",
+      "roles": 1,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49785957072": "success"
+      },
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI_M9_PUSH_RECEIPT.json",
+      "head": "beac63c43d9eb4399a36611af2f9ab453190562c",
+      "event": "push",
+      "roles": 4,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49786572923": "success",
+        "49786572802": "success"
+      },
+      "artifact_count": 0,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI_M9_RC1_RECEIPT.json",
+      "head": "beac63c43d9eb4399a36611af2f9ab453190562c",
+      "event": "workflow_dispatch",
+      "roles": 1,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49786705102": "success"
+      },
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI_M9_AGGREGATE_RECEIPT.json",
+      "head": "beac63c43d9eb4399a36611af2f9ab453190562c",
+      "event": "pull_request",
+      "roles": 146,
+      "all_roles_terminal": false,
+      "selected_success": {
+        "49786615551": "success",
+        "49786613668": "success",
+        "49786614371": "success",
+        "49786611523": "success"
+      },
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    },
+    {
+      "receipt": "CI_M9_AGGREGATE_TERMINAL_RECEIPT.json",
+      "head": "beac63c43d9eb4399a36611af2f9ab453190562c",
+      "event": "pull_request",
+      "roles": 146,
+      "all_roles_terminal": true,
+      "selected_success": {
+        "49786615551": "success",
+        "49786613668": "success",
+        "49786614371": "success",
+        "49786611523": "success"
+      },
+      "artifact_count": 2,
+      "all_retained_original_and_nested_CRC": "PASS",
+      "failures": []
+    }
+  ],
+  "partial_originals_preserved": true,
+  "no_zero_execution_claim_for_cancelled_roles": true,
+  "no_new_release_or_tag": true
+}

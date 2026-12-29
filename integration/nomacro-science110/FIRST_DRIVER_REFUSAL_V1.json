@@ -1,0 +1,70 @@
+{
+  "status": "ORIGINAL110_FIRST_HARNESS_REFUSAL_PRESERVED_NOT_QUALIFIED",
+  "source": "c22f66ad7532a4507481acf779efd9340de6f3f3",
+  "original_output": "science110-other-warm-private-closure-v1/Braden-O0-rollback",
+  "reason": "E24 runtime environment selector remained in new instantaneous driver; E22 adapter rejected ENERGY22 config as unknown ENERGY08 config before warm callback",
+  "fix": "Use SWAP5_ENERGY22=1, unchanged model equations and bounds",
+  "scientific_PASS": false,
+  "original_failure_preserved": true,
+  "additional_original_harness_roles": [
+    {
+      "source": "367be27dd70",
+      "output": "Braden-O0-allocated-table-v1",
+      "reason": "original legacy reader short filename was truncated and error unit collided with reader buffer; before any warm trial",
+      "fix": "Exact original swap.swp copied per run with SHA identity under short original.swp; normal separate legacy unit ranges800 and100",
+      "scientific_PASS": false
+    },
+    {
+      "source": "367be27dd70",
+      "reason": "preflight dirty stat after LF/CRLF restoration; no process started; index normalization refreshed",
+      "scientific_PASS": false
+    },
+    {
+      "source": "66a17618779",
+      "output": "bare-O0-allocated-table-v1",
+      "reason": "Bare test report header used old paired-directory locator before compiler/model invocation; original literal BUILD is in retained cache",
+      "scientific_PASS": false
+    },
+    {
+      "source": "d5bf024b525",
+      "reason": "Prospective generated reader stock syntax error before any model or independent read; corrected in7c313f120d4",
+      "scientific_PASS": false
+    },
+    {
+      "source": "05c219d01b3",
+      "output": "bare-O0-public-v1",
+      "reason": "Selected model/full-cold and independent energy already PASS; added preservation reader requested nonexistent E22-style native_magic field in E16 binding; original E16 complete energy_model dictionaries are exactly equal",
+      "fix": "Compare actual full original E16 energy_model contract; read existing outputs without replay",
+      "scientific_PASS": false
+    },
+    {
+      "source": "156eff0ff886bf37d47e443af855a8c2de7c7f90",
+      "run": 49167391739,
+      "jobs": [
+        151250003436,
+        151250003810
+      ],
+      "reason": "Sparse native checkout omitted own contract/status files required by full source preflight; both jobs failed before compiler/model; artifact upload had no initial preflight report",
+      "fix": "Checkout exact own small md/json contract files and write negative report before source preflight",
+      "full_original_logs_and_actual_REST_run_jobs_artifacts_retained": true,
+      "compiler_executions": 0,
+      "model_executions": 0,
+      "scientific_PASS": false
+    },
+    {
+      "source": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "run": 49167699819,
+      "job": 151250972515,
+      "reason": "Ubuntu O0 Braden/Gash full-cold and all allocated private drivers passed; restored original104 parent day_kernel was byte-exact but ZIP default mode0644 caused PermissionError before bare public kernel launch; O2 not reached",
+      "fix": "Restore user-execute bit only on SHA-validated known cached ELF executables; reuse all completed O0 proof and binaries; continue only missing Ubuntu profiles; Windows6contexts retained without replay",
+      "scientific_PASS": false,
+      "original_windows_job_separate_success": 151250972228,
+      "original_partial_ubuntu_HTTP": 16698586742,
+      "original_full_windows_HTTP": 16697938770
+    },
+    {
+      "reason": "Original FETCH_NATIVE110 custody V1 copied overall run failure into artifact role; actual API and original NATIVE110 reports show Windows complete positive, Ubuntu partial failure; V1 retained and V2 host-role correction explicit",
+      "scientific_PASS": false
+    }
+  ]
+}

@@ -1,0 +1,577 @@
+{
+  "status": "CURRENT110_EIGHTEEN_WARM_PROFILE_FULL_COLD_DECLARED_ENERGY_LOCAL_CELL_REFERENCE_ALLOCATED_PRIVATE_AND_OLD_CALLER_PRESERVATION",
+  "actual_selected_prefixes": 26734,
+  "actual_selected_soil_frames": 26734,
+  "actual_private_managed_refusals": 54,
+  "actual_invalid_private_import_controls": 108,
+  "actual_compiler_profiles": [
+    "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+    "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+    "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371"
+  ],
+  "actual_build_producers": [
+    "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+    "0c71a9bffe7d7daf821c22c11a65106e506010c1",
+    "6379691651f71df187b6cc9b84a44e9e8bba63fa",
+    "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+    "ba238b3491641d3776a708ba63842affdc46d8db",
+    "c22f66ad7532a4507481acf779efd9340de6f3f3"
+  ],
+  "native_strict_profile_comparisons": {
+    "local/Braden/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/Braden/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/Braden/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Braden/full/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "Braden/full/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "local/Braden/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/Braden/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/Braden/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Braden/cold/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "Braden/cold/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "local/Gash/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/Gash/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/Gash/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Gash/full/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "Gash/full/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "local/Gash/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/Gash/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/Gash/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Gash/cold/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "Gash/cold/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "local/bare/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/bare/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/bare/full/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "bare/full/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "bare/full/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "local/bare/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Windows/bare/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "Ubuntu/bare/cold/O0-O2": {
+      "result.end": true,
+      "macro.bin": true
+    },
+    "bare/cold/O0/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    },
+    "bare/cold/O2/Windows-Ubuntu": {
+      "result.end": false,
+      "macro.bin": false
+    }
+  },
+  "native_exact_pairs": 36,
+  "native_unequal_pairs": 24,
+  "source_level_cause": "NOT_ESTABLISHED",
+  "universal_cross_host_bitwise_qualified": false,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "whole_water_crop_private_rollback_qualified": false,
+  "cold_process_private_memory_equality": false,
+  "automatic_CLI_internal_retry_claimed": false,
+  "old_closed_owners_executed": false,
+  "old_owner_HEAD_projected": false,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "unchanged_completed_models_reexecuted": 0,
+  "excluded_pair_actual_selections": 0,
+  "contexts": {
+    "local/O0/Braden": {
+      "actual_build_producer": "c22f66ad7532a4507481acf779efd9340de6f3f3",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1251,
+          "max_declared_energy_prefix_J_cm2": "8.1222620157973531549625891088834130607728286048973505764628847450937525447290892847443E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "4.197658974987940371306760489744647202314808964729309082031250E-13"
+        },
+        "cold": {
+          "frames": 730,
+          "max_declared_energy_prefix_J_cm2": "6.20612360796105759852387053687592859938807963197146633990195685429640557601898445040433E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "2.026551165547091793578404761433375824708491563796997070312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "local/O0/Gash": {
+      "actual_build_producer": "0c71a9bffe7d7daf821c22c11a65106e506010c1",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1192,
+          "max_declared_energy_prefix_J_cm2": "1.06748881907624410543548809156828505446250042999340768649191173920794768590307273007089E-10",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "3.454078544977309773653106894641950930235907435417175292968750E-13"
+        },
+        "cold": {
+          "frames": 671,
+          "max_declared_energy_prefix_J_cm2": "8.7587497829261454979161623436753660832402553270081926283581895012821298903206224663680E-11",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "1.12290111731812736889368764536811795551329851150512695312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "local/O0/bare": {
+      "actual_build_producer": "ba238b3491641d3776a708ba63842affdc46d8db",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_soil_reference_temperature_error_K": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_soil_reference_temperature_error_K": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "local/O2/Braden": {
+      "actual_build_producer": "6379691651f71df187b6cc9b84a44e9e8bba63fa",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1251,
+          "max_declared_energy_prefix_J_cm2": "8.1222620157973531549625891088834130607728286048973505764628847450937525447290892847443E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "4.197658974987940371306760489744647202314808964729309082031250E-13"
+        },
+        "cold": {
+          "frames": 730,
+          "max_declared_energy_prefix_J_cm2": "6.20612360796105759852387053687592859938807963197146633990195685429640557601898445040433E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "2.026551165547091793578404761433375824708491563796997070312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "local/O2/Gash": {
+      "actual_build_producer": "0c71a9bffe7d7daf821c22c11a65106e506010c1",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1192,
+          "max_declared_energy_prefix_J_cm2": "1.06748881907624410543548809156828505446250042999340768649191173920794768590307273007089E-10",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "3.454078544977309773653106894641950930235907435417175292968750E-13"
+        },
+        "cold": {
+          "frames": 671,
+          "max_declared_energy_prefix_J_cm2": "8.7587497829261454979161623436753660832402553270081926283581895012821298903206224663680E-11",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "1.12290111731812736889368764536811795551329851150512695312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "local/O2/bare": {
+      "actual_build_producer": "ba238b3491641d3776a708ba63842affdc46d8db",
+      "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_soil_reference_temperature_error_K": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_soil_reference_temperature_error_K": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O0/Braden": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1251,
+          "max_declared_energy_prefix_J_cm2": "8.1222620157973531549625891088834130607728286048973505764628847450937525447290892847443E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "4.197658974987940371306760489744647202314808964729309082031250E-13"
+        },
+        "cold": {
+          "frames": 730,
+          "max_declared_energy_prefix_J_cm2": "6.20612360796105759852387053687592859938807963197146633990195685429640557601898445040433E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "2.026551165547091793578404761433375824708491563796997070312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O0/Gash": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1192,
+          "max_declared_energy_prefix_J_cm2": "1.06748881907624410543548809156828505446250042999340768649191173920794768590307273007089E-10",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "3.454078544977309773653106894641950930235907435417175292968750E-13"
+        },
+        "cold": {
+          "frames": 671,
+          "max_declared_energy_prefix_J_cm2": "8.7587497829261454979161623436753660832402553270081926283581895012821298903206224663680E-11",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "1.12290111731812736889368764536811795551329851150512695312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O0/bare": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_soil_reference_temperature_error_K": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_soil_reference_temperature_error_K": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O2/Braden": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1251,
+          "max_declared_energy_prefix_J_cm2": "8.1222620157973531549625891088834130607728286048973505764628847450937525447290892847443E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "4.197658974987940371306760489744647202314808964729309082031250E-13"
+        },
+        "cold": {
+          "frames": 730,
+          "max_declared_energy_prefix_J_cm2": "6.20612360796105759852387053687592859938807963197146633990195685429640557601898445040433E-11",
+          "max_soil_reference_temperature_error_K": "1.991612410020245562955204326031791663373099310559545058468939286401198728955114676326E-14",
+          "max_liquid_prefix_kg_m2": "2.026551165547091793578404761433375824708491563796997070312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O2/Gash": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1192,
+          "max_declared_energy_prefix_J_cm2": "1.06748881907624410543548809156828505446250042999340768649191173920794768590307273007089E-10",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "3.454078544977309773653106894641950930235907435417175292968750E-13"
+        },
+        "cold": {
+          "frames": 671,
+          "max_declared_energy_prefix_J_cm2": "8.7587497829261454979161623436753660832402553270081926283581895012821298903206224663680E-11",
+          "max_soil_reference_temperature_error_K": "1.928090508311660626163762920496708215461597942036868778868056315886914100576882482512E-14",
+          "max_liquid_prefix_kg_m2": "1.12290111731812736889368764536811795551329851150512695312500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Windows/O2/bare": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "863582f2ac4f4b8d6856ba89bbc6135c0c323538fa45c3f10b3b38e30c80eaa6",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "4.55903445533525395151727626785597608356960391633488415200745710324553460824765558650275E-11",
+          "max_soil_reference_temperature_error_K": "1.971968848667176764749633202969625113040452176504816492504207880932732479113213611486E-14",
+          "max_liquid_prefix_kg_m2": "9.72536802609433315147668963618343695998191833496093750E-14"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "2.88711035282212549094338726642370190700908219749557430283440909974855048053947248060003E-11",
+          "max_soil_reference_temperature_error_K": "1.944959233965861132630531586762337952521870410511159213842387413316177911204242205201E-14",
+          "max_liquid_prefix_kg_m2": "8.5848212219574726589144120225682854652404785156250E-14"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O0/Braden": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1238,
+          "max_declared_energy_prefix_J_cm2": "6.6542647899761126255657016168864350658316125503267212387048166439421692087586801630669E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "2.943368457408154564500235572666042571654543280601501464843750E-13"
+        },
+        "cold": {
+          "frames": 731,
+          "max_declared_energy_prefix_J_cm2": "5.48231290916633257421871806582078034785231927526571218162703443043113331753189134580214E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "3.336068654804331609642353839717543451115489006042480468750000E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O0/Gash": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 1195,
+          "max_declared_energy_prefix_J_cm2": "8.3328015967793009403599742623822758586016442238097891367843766049524872626411161527025E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "2.96057867135381445151606771837293763383058831095695495605468750E-13"
+        },
+        "cold": {
+          "frames": 688,
+          "max_declared_energy_prefix_J_cm2": "7.1608497159695208890129907113166211406223509487487800797065943914414513714143273354371E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "3.35327886874999149665818598542443851329153403639793395996093750E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O0/bare": {
+      "actual_build_producer": "a501a6b4058ee86a3e93c0fef745bdf70bba7505",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O0",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "5.15193106009915866531155323651598508809884308219049945943257798075476919420380912499821E-11",
+          "max_soil_reference_temperature_error_K": "1.790964055066085071956966919255192166170127255137591915102963056124627660287386767448E-14",
+          "max_liquid_prefix_kg_m2": "1.097855665968885952032962904922896996140480041503906250E-13"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "3.35734342467897776610633573489980803969453691648009924910448189978985523721981111646961E-11",
+          "max_soil_reference_temperature_error_K": "1.738525964530700998869875837566809736993150252877103016196539545183752245823527116337E-14",
+          "max_liquid_prefix_kg_m2": "1.00616130010999782484759634826332330703735351562500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O2/Braden": {
+      "actual_build_producer": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1238,
+          "max_declared_energy_prefix_J_cm2": "6.6542647899761126255657016168864350658316125503267212387048166439421692087586801630669E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "2.943368457408154564500235572666042571654543280601501464843750E-13"
+        },
+        "cold": {
+          "frames": 731,
+          "max_declared_energy_prefix_J_cm2": "5.48231290916633257421871806582078034785231927526571218162703443043113331753189134580214E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "3.336068654804331609642353839717543451115489006042480468750000E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O2/Gash": {
+      "actual_build_producer": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 1195,
+          "max_declared_energy_prefix_J_cm2": "8.3328015967793009403599742623822758586016442238097891367843766049524872626411161527025E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "2.96057867135381445151606771837293763383058831095695495605468750E-13"
+        },
+        "cold": {
+          "frames": 688,
+          "max_declared_energy_prefix_J_cm2": "7.1608497159695208890129907113166211406223509487487800797065943914414513714143273354371E-11",
+          "max_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+          "max_liquid_prefix_kg_m2": "3.35327886874999149665818598542443851329153403639793395996093750E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    },
+    "Ubuntu/O2/bare": {
+      "actual_build_producer": "0b8602b87deef07a6b8cb3d27bf0d61f97919286",
+      "compiler_sha256": "3f4cea0ce047346e79e904b35102352fd6021cfd9795458e3115480a02ba1d0e",
+      "optimization": "O2",
+      "books": {
+        "full": {
+          "frames": 409,
+          "max_declared_energy_prefix_J_cm2": "5.15193106009915866531155323651598508809884308219049945943257798075476919420380912499821E-11",
+          "max_soil_reference_temperature_error_K": "1.790964055066085071956966919255192166170127255137591915102963056124627660287386767448E-14",
+          "max_liquid_prefix_kg_m2": "1.097855665968885952032962904922896996140480041503906250E-13"
+        },
+        "cold": {
+          "frames": 200,
+          "max_declared_energy_prefix_J_cm2": "3.35734342467897776610633573489980803969453691648009924910448189978985523721981111646961E-11",
+          "max_soil_reference_temperature_error_K": "1.738525964530700998869875837566809736993150252877103016196539545183752245823527116337E-14",
+          "max_liquid_prefix_kg_m2": "1.00616130010999782484759634826332330703735351562500E-13"
+        }
+      },
+      "managed_private_refusals": 3,
+      "private_snapshot_bytes": 320208,
+      "old_compiled_caller_public_results_exact": true,
+      "complete_own_native_cold_exact": true
+    }
+  },
+  "maximum_declared_energy_prefix_J_cm2": "1.06748881907624410543548809156828505446250042999340768649191173920794768590307273007089E-10",
+  "maximum_soil_reference_temperature_error_K": "2.120614674691698439503584519705711072543915747159547090588027907722565085456126333603E-14",
+  "qualification_reader_source": "4d307ecc0d4cbff86b6e212b576805baa02ccf81",
+  "scientific_app_tree": "2da9d1e4cb179577911cd95bd7d0670461024e65"
+}

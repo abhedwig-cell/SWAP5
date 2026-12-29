@@ -1,0 +1,17 @@
+{
+  "role": "MANUFACTURED_THERMAL_INERTIA_VERIFICATION_NOT_ORIGINAL_FIELD_DATA",
+  "model": "finite-dry-tissue117-backward-Euler-well-mixed-sensible-body",
+  "heat_capacity_J_g_K": 2.0,
+  "material_mass_g_cm2": 0.5,
+  "initial_temperature_C": 10.0,
+  "air_temperature_C": 20.0,
+  "contact_rate_J_cm2_K_per_time": 1.0,
+  "total_time": 1.0,
+  "subinterval_counts": [16, 32, 64],
+  "other_heat_and_mass_ports": "Explicitly zero and owned",
+  "discrete_formula": "20-10*(1+1/N)^(-N)",
+  "continuous_limit": "20-10*exp(-1)",
+  "energy_gate_J_cm2": "1e-9",
+  "old_massless_equilibrium_temperature_C": 20.0,
+  "whole_crop_or_frost_or_historical_equivalence_claimed": false
+}

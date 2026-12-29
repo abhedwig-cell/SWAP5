@@ -1,0 +1,348 @@
+{
+  "status": "CURRENT_PUBLIC113_ORIGINAL_READER_ALLOCATED_N34_PRIVATE_EXPORT_OWNER_REFUSAL_EXTENT_GUARDS_DIRECT_RETRY_AND_PENDING_WITNESS_PASS",
+  "actual_source": "32ad035c5fb7badf62c660dfaed5cd4682a4af30",
+  "optimization": "O0",
+  "compiler_sha256": "d818d364c3f0a422fc195f80539554d4ea38fdcd719046771233dbac294bc371",
+  "actual_public_bundle_sources": {
+    "literal": "6f24d2745391f7aa257977f9707e205f3fc050f2",
+    "selected": "6f24d2745391f7aa257977f9707e205f3fc050f2"
+  },
+  "actual_public_BUILD_sha256": {
+    "literal": "0551caa90ca0b35efb4f2c55037d0c79a216d50ea18fcc318e10b81beb35f8cc",
+    "selected": "eb68cf58e7b43877d1c2329e5608bce829826d106eb53f20e50716d4db4d89de"
+  },
+  "neutral_caller_compiles": 2,
+  "actual_links": 4,
+  "observer_bridge_compiles": 0,
+  "production_component_compiles": 0,
+  "thermal_driver_processes": 13,
+  "original_periods_reexecuted": 0,
+  "excluded_pair_actual_selections": 0,
+  "whole_SWAP_energy_qualified": false,
+  "qualified_scope": "Manufactured N34 SWINCO3 original-reader allocated table, accepted warm prefix, three genuine post-B1 private/direct-retry contexts plus positive pending-event refusal; no new model period, old-compiled-caller allocation or universal private/cold-heap claim",
+  "contexts": {
+    "refuse-root-scalar": {
+      "public_results_inputs_traces_exact_to_literal": {
+        "selected-extended": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "3346254f288953cd3999f5b3aca1e6074401f0b5076f7b3c6bcabd0182492529",
+          "REFUSAL_INPUT_AFTER.bin": "3346254f288953cd3999f5b3aca1e6074401f0b5076f7b3c6bcabd0182492529",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "6d1854cf73ecbc102f947593fd86dbbc9326f3c45f8f9b46db59932da6997726",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "7e8e99d1ee9da51ba9fd569d9c607d263e5601940e38c3d4fb178aa371dd8c55",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        },
+        "selected-private": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "3346254f288953cd3999f5b3aca1e6074401f0b5076f7b3c6bcabd0182492529",
+          "REFUSAL_INPUT_AFTER.bin": "3346254f288953cd3999f5b3aca1e6074401f0b5076f7b3c6bcabd0182492529",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "6d1854cf73ecbc102f947593fd86dbbc9326f3c45f8f9b46db59932da6997726",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "7e8e99d1ee9da51ba9fd569d9c607d263e5601940e38c3d4fb178aa371dd8c55",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        }
+      },
+      "complete_private_snapshot": {
+        "header": [
+          4769681794709991733,
+          2,
+          5000,
+          34,
+          8,
+          34,
+          -7871274922427701748,
+          -127394945596625239,
+          4081733843720380026,
+          -2188118464985836744,
+          8,
+          8,
+          -8202061375174905394
+        ],
+        "bytes": 320456,
+        "actual_TSOILTB_count": 8,
+        "actual_fAir_count": 34,
+        "actual_TSOILTB_offset": 320120,
+        "original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d"
+      },
+      "managed_refusal_private_changed_bytes": 0,
+      "managed_refusal_export_owner_changed_bytes": 0,
+      "semantic_export_owner_bytes": 204,
+      "meaningful_private_accepted_transition_observed": true,
+      "private_direct_retry_exact": true,
+      "invalid_private_import_observations": [
+        [
+          "payload",
+          "3"
+        ],
+        [
+          "signature",
+          "2"
+        ],
+        [
+          "allocated_extent",
+          "2"
+        ]
+      ],
+      "invalid_private_import_refusals": 3,
+      "no_external_restore_between_managed_refusal_and_retry": true
+    },
+    "refuse-leaf-range": {
+      "public_results_inputs_traces_exact_to_literal": {
+        "selected-extended": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "5784756f1c3f3cbc50426c4764d92309a9438fcaa55840ad0ddd8f1c13608cbe",
+          "REFUSAL_INPUT_AFTER.bin": "5784756f1c3f3cbc50426c4764d92309a9438fcaa55840ad0ddd8f1c13608cbe",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "6d1854cf73ecbc102f947593fd86dbbc9326f3c45f8f9b46db59932da6997726",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "42213e0ec012b59543cc3b85757edd4cb4f590afd70dbaed491d60f670abcd84",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        },
+        "selected-private": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "5784756f1c3f3cbc50426c4764d92309a9438fcaa55840ad0ddd8f1c13608cbe",
+          "REFUSAL_INPUT_AFTER.bin": "5784756f1c3f3cbc50426c4764d92309a9438fcaa55840ad0ddd8f1c13608cbe",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "6d1854cf73ecbc102f947593fd86dbbc9326f3c45f8f9b46db59932da6997726",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "42213e0ec012b59543cc3b85757edd4cb4f590afd70dbaed491d60f670abcd84",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        }
+      },
+      "complete_private_snapshot": {
+        "header": [
+          4769681794709991733,
+          2,
+          5000,
+          34,
+          8,
+          34,
+          -7871274922427701748,
+          -127394945596625239,
+          4081733843720380026,
+          -2188118464985836744,
+          8,
+          8,
+          -8202061375174905394
+        ],
+        "bytes": 320456,
+        "actual_TSOILTB_count": 8,
+        "actual_fAir_count": 34,
+        "actual_TSOILTB_offset": 320120,
+        "original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d"
+      },
+      "managed_refusal_private_changed_bytes": 0,
+      "managed_refusal_export_owner_changed_bytes": 0,
+      "semantic_export_owner_bytes": 204,
+      "meaningful_private_accepted_transition_observed": true,
+      "private_direct_retry_exact": true,
+      "invalid_private_import_observations": [
+        [
+          "payload",
+          "3"
+        ],
+        [
+          "signature",
+          "2"
+        ],
+        [
+          "allocated_extent",
+          "2"
+        ]
+      ],
+      "invalid_private_import_refusals": 3,
+      "no_external_restore_between_managed_refusal_and_retry": true
+    },
+    "refuse-interception-ownership": {
+      "public_results_inputs_traces_exact_to_literal": {
+        "selected-extended": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "a30d68aa8f5a4a8fb84cfcee5f3543b0a4dfc24a3cb4ccb4950813adb5602463",
+          "REFUSAL_INPUT_AFTER.bin": "a30d68aa8f5a4a8fb84cfcee5f3543b0a4dfc24a3cb4ccb4950813adb5602463",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "e6e448808a0e8040bf7ade47fc191e89955e801f7d73e0b5b208d27f4464b602",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "42213e0ec012b59543cc3b85757edd4cb4f590afd70dbaed491d60f670abcd84",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        },
+        "selected-private": {
+          "DIRECT_CONTROL_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "DIRECT_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CONTROL_VALUES.txt": "958959aa52d0080e2209802b1899900f21bf80f5d1f019146d06230a2b36ce6d",
+          "REFUSAL_PHYSICAL_BEFORE.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_PHYSICAL_AFTER.bin": "764e85ab161ca04e816ad2e103f54aab05358f0e95ec9133d0731b99275b1b39",
+          "REFUSAL_INPUT_BEFORE.bin": "a30d68aa8f5a4a8fb84cfcee5f3543b0a4dfc24a3cb4ccb4950813adb5602463",
+          "REFUSAL_INPUT_AFTER.bin": "a30d68aa8f5a4a8fb84cfcee5f3543b0a4dfc24a3cb4ccb4950813adb5602463",
+          "UNWRAPPED_ORIGINAL_MUTATED.bin": "933cecf589e195d9b45a29b42a2d8f453aaf496c03fdddd6ace64eed3b2b7fce",
+          "RETRY_STATE.bin": "af5491b30d1824cbd4117c5c7c43f1c45f930a44007b02eeb4be2d1712498768",
+          "RETRY_CANOPY_HEAT.bin": "18513b5e5888e73769dd1d3f3a28ce4b4e1c91381c51d7cfdffe156dd2133dfe",
+          "CANOPY_REFUSAL_BEFORE.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "CANOPY_REFUSAL_AFTER.bin": "5c1ebaf25b1aa2b4abf76a35de8c8f22d8f044c00f578e4acb0d388a1d924173",
+          "REFUSAL.txt": "e6e448808a0e8040bf7ade47fc191e89955e801f7d73e0b5b208d27f4464b602",
+          "energy08-trace.txt": "3ae433d274d88a4f8b113873bcdd9ff93d4f01c0ef2871fd3c24b337c5fc4b7a",
+          "energy24-surface.txt": "d6ec140d26cfb4591ad3212f82ccbeb23058ef95a69fa1afb78d0b8a45aae9ed",
+          "energy24-original-input.txt": "42213e0ec012b59543cc3b85757edd4cb4f590afd70dbaed491d60f670abcd84",
+          "energy24-inventory.txt": "356afbafcd6a54051840b930738508f1ee7284e44909ea5b36f44941e0b646d5"
+        }
+      },
+      "complete_private_snapshot": {
+        "header": [
+          4769681794709991733,
+          2,
+          5000,
+          34,
+          8,
+          34,
+          -7871274922427701748,
+          -127394945596625239,
+          4081733843720380026,
+          -2188118464985836744,
+          8,
+          8,
+          -8202061375174905394
+        ],
+        "bytes": 320456,
+        "actual_TSOILTB_count": 8,
+        "actual_fAir_count": 34,
+        "actual_TSOILTB_offset": 320120,
+        "original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d"
+      },
+      "managed_refusal_private_changed_bytes": 0,
+      "managed_refusal_export_owner_changed_bytes": 0,
+      "semantic_export_owner_bytes": 204,
+      "meaningful_private_accepted_transition_observed": true,
+      "private_direct_retry_exact": true,
+      "invalid_private_import_observations": [
+        [
+          "payload",
+          "3"
+        ],
+        [
+          "signature",
+          "2"
+        ],
+        [
+          "allocated_extent",
+          "2"
+        ]
+      ],
+      "invalid_private_import_refusals": 3,
+      "no_external_restore_between_managed_refusal_and_retry": true
+    }
+  },
+  "pending_contexts": {
+    "literal-extended": {
+      "status": "ACTUAL_ALLOCATED_POST_B1_PENDING_HARVEST_REFUSAL_WITH_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": null,
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    },
+    "selected-extended": {
+      "status": "ACTUAL_ALLOCATED_POST_B1_PENDING_HARVEST_REFUSAL_WITH_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": null,
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    },
+    "selected-private": {
+      "status": "ACTUAL_ALLOCATED_POST_B1_PENDING_HARVEST_REFUSAL_WITH_UNCHANGED_OWNER",
+      "export_owner_bytes": 204,
+      "export_owner_changed_bytes": 0,
+      "pending_flag_still_true": true,
+      "actual_positive_staged_stock": 0.002,
+      "actual_refusal_status": 2404,
+      "physical_globals_unchanged": true,
+      "private": {
+        "header": [
+          4769681794709991733,
+          2,
+          5000,
+          34,
+          8,
+          34,
+          -7871274922427701748,
+          -127394945596625239,
+          4081733843720380026,
+          -2188118464985836744,
+          8,
+          8,
+          -8202061375174905394
+        ],
+        "bytes": 320456,
+        "actual_TSOILTB_count": 8,
+        "actual_fAir_count": 34,
+        "actual_TSOILTB_offset": 320120,
+        "original_table_vector_sha256": "948b4f96c8e6e01c9bae97bc7c1fee7f793946dcd865d50029f7bb610e23748d"
+      },
+      "no_fabricated_final_zero_or_harvest_reset": true,
+      "valid_retry_while_incomplete_not_attempted": true
+    }
+  },
+  "pending_no_restore_observer": {
+    "role": "REUSED112_TEST_ONLY_ACTUAL_ALLOCATED_PENDING_PRIVATE_MUTATION_WITNESS_NOT_PRODUCTION_PASS",
+    "actual_private_changed_bytes": 740,
+    "complete_private_bytes": 320456,
+    "actual_reused_bridge_object_sha256": "751f99cab59766c1ee3a7356385d80b41758fcc502d8726367012b5da718fbf6",
+    "original_table_vector_unchanged": true,
+    "export_owner_and_physical_globals_unchanged": true,
+    "numerical_effect_on_later_solution_not_inferred": true
+  }
+}

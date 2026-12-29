@@ -1,0 +1,51 @@
+name: Nonmacro Energy24 finite Rutter complete energy
+on:
+  push:
+    branches: [codex/nomacro-energy24-science]
+permissions:
+  contents: read
+concurrency:
+  group: energy24-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        opt: [O0, O2]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      OMP_NUM_THREADS: '1'
+      OMP_DYNAMIC: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/**/*.zip
+            !/integration/**/*.zip.part*
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Native compiler availability
+        shell: bash
+        run: gfortran --version
+      - name: Actual canonical source and retained original compiled caller evidence
+        run: git fetch --no-tags --filter=blob:none --depth=1 origin ddf0016abd58355020553e1738301700d71d5428 bea0a3188afb3197395a4c1ea59acb6819438c25 4881f3a5eb56626963c5e108d02fd968b4c7e4df 8bbe16b51e120527b56809f884e9ebe76083215b e66285e9ccfedbbdf2bdfd8a5b0f08986078b248 bbbedeb4dff088f30931bf3e71029712f0ed28b9 3f3e5fc84a0ff6c46285146215299500bc6838e7 b154ec055d51863fed87be504a56875e7f4f5e82
+      - name: New finite Rutter complete inventories native positive-stock cold and true B1 refusal retry
+        shell: bash
+        run: python tests/nomacro_energy24/portable.py --opt ${{ matrix.opt }} --output "${{ runner.temp }}/energy24"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ENERGY24-${{ matrix.os }}-${{ matrix.opt }}
+          path: ${{ runner.temp }}/energy24
+          compression-level: 9
+          if-no-files-found: error

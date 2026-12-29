@@ -1,0 +1,49 @@
+{
+  "status": "ORIGINAL_PARENT_INPUT_FILES_VERIFIED_DATE_AND_ACTIVITY_COMPOSITION_DEPENDENCY_RECORDED_NOT_NEW_RUNTIME",
+  "records": [
+    {
+      "root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean7-crop63-inputs-v2",
+      "actual_input_manifest_sha256": "5e464d13a56359519223ed9fccb78bae0fe5832d6c884b09b7840aa76674a29b",
+      "cases": 14,
+      "actual_local_input_files_hashed": 154,
+      "mean7_tables": [
+        "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328",
+        "a67afb04d10c3a1a528dc56a5b45649ca81b85192bdf602b04e42c54db50c736"
+      ],
+      "weather": [
+        "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+      ],
+      "every_local_file_equals_original_manifest_pin": true,
+      "primary_window": {
+        "start": "2002-04-30",
+        "days": 4,
+        "cold_from_day": 2,
+        "cold_to_day": 4,
+        "upcoming_crop_end": "2002-05-03"
+      }
+    },
+    {
+      "root": "C:\\Users\\Veldh012\\SWAP5-work\\01a1e8b4-228b-75f1-8ac4-b07ca1e15713-a9ded600\\evidence\\mean7-thermal-boundary65-inputs-v1",
+      "actual_input_manifest_sha256": "b7256df1fec47e815656256fb76d5b9485ded3a25710c3fbac1b7628554b6792",
+      "cases": 80,
+      "actual_local_input_files_hashed": 800,
+      "mean7_tables": [
+        "87f8f5aab7c36b5a12f9f3ccf8397a2daa661eb88cbe9a5692a4ffbd7c8e4328",
+        "a67afb04d10c3a1a528dc56a5b45649ca81b85192bdf602b04e42c54db50c736"
+      ],
+      "weather": [
+        "1de5ba86caded630f8c5b828648e8bda091115acd243891fe7d8b3551bc5add6"
+      ],
+      "every_local_file_equals_original_manifest_pin": true,
+      "primary_window": "thermal65 starts2002-03-29; futureApril1knot"
+    }
+  ],
+  "temporal_dependency": "crop63 fixtures start2002-04-30 and active crop spansMay1-May3; thermal65 startsMarch29 with futureApril1boundaryknot. A naive file overlay would produce inactive crop or past boundary knot and cannot qualify the coupling.",
+  "future_factory_requirement": "Keep explicit original/corrected crop references and weather/matrix bytes. Prospectively align crop activity and a future lower-boundary knot to the same primary/cold window; enumerate exact SWP date/table/input deltas. Observe root/growth/stress/temperature and hydraulic activity rather than presume it.",
+  "original_crop63_inactive_stress_counterexample_retained": true,
+  "original_counterexample_and_corrected_input_data": "5e8e478e615690641415e056889f77bde56a2c3a",
+  "new_input_profiles_written": 0,
+  "compiler_executions": 0,
+  "model_executions": 0,
+  "canonical_admission": false
+}

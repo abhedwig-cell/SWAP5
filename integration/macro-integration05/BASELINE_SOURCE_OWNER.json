@@ -1,0 +1,88 @@
+{
+  "actual_head": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+  "source_anchor": "194f266c601ad850d4e612749a274d1fa8860b55",
+  "materialized_files_checked": 6203,
+  "actual_working_metadata": {
+    "actual_directory_scans": 178,
+    "actual_cached_metadata_entries": 6380,
+    "materialized_regular_files": 6203,
+    "observed_absent_skip_worktree_files": 15126,
+    "actual_metadata_read_from_current_filesystem": true,
+    "filesystem_or_source_namespace_projected": false
+  },
+  "actual_eol_batch_commands": 0,
+  "actual_git_attribute_commands": 1,
+  "physical_source_inverse": {
+    "status": "WHOLE_NINE_PRODUCTION_BRIDGES_AND_NEW_SELECTOR_EXACT_SOURCE_INVERSES_PASS_NOT_RUNTIME_QUALIFICATION",
+    "actual_source": "5b28544af10acfa9f23a49ccc7fb0140bef78821",
+    "actual_parent_canonical": "557eddb496e9b65b2a21b3debafa440a703fbfdc",
+    "rows": [
+      {
+        "file": "app/hybrid_water/mean7_crop63.py",
+        "actual_sha256": "df9f734dc38e2f145ebbfcce1f12c7ab26bf4064a5818c606cd84eb4fd04d294",
+        "parent_sha256": "0cb3bbd80fb5b7f316647f9f0b36f4bbff44297797af3bc0e74610dc506eebd2",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/mean7_snow67.py",
+        "actual_sha256": "3e487779ec897282fa8b80d1cc1b901dabbafbfc52b4cb25e80ab08af0bfdb40",
+        "parent_sha256": "d0490cff3ee8f05bf04bb37dd1ede16801c50303a529e7ec8e556e82685bc6e2",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/mean7_thermal_boundary65.py",
+        "actual_sha256": "8408ce4ab110b5051018330a2477be355172af174a5cb8d008b0856446886c6d",
+        "parent_sha256": "88a0c3ddc025ac78b9aa84dcba9d33580e88ba9e6c40d129a21c7a95d7ebda0a",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/mean7_table60.py",
+        "actual_sha256": "efc59db9f28f5750601299283cb454b4510144ad2f467ba9b4889180fc3900c5",
+        "parent_sha256": "13ba45c25a6f55e3c097242e49048bac12891f9a8aefadb1a3014139a486ab86",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/mean7_constituents61.py",
+        "actual_sha256": "0dde56813e79ab07a96ba4d4e3f034b40652b8a6ad7368ae0eea3e61dd0e4360",
+        "parent_sha256": "32546904111485faa2f42c01cad0559e3f5e939de1fba61230dec3bd30091e1a",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/snow_undrained.py",
+        "actual_sha256": "492a191d6ba5c3e140ffcd12be1a607076f4cf55ce4a2ee396e37c78a98c7451",
+        "parent_sha256": "981ef532b9f9412a32a5994612a4d3a8a0036e31850dcb475ee6df96eba7caa8",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/snow_undrained_state.py",
+        "actual_sha256": "89fbbe4a89bdbf9c99d74caab4cef9b8b1773981233ab03ebbd3967d04fa8fe1",
+        "parent_sha256": "9e021cdc70e71a20eef21e1d04fecbd62f34069b324ef353b0cdc65a59857b1a",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/snow_undrained_source_guard.py",
+        "actual_sha256": "79bc895ba4690911616631d24746e4a4f0cff911ef38986621cedc5980485682",
+        "parent_sha256": "bc86221c18bfc938c7f1ca252e1daad56e9c4c9b72faed45ab161c4ab697989b",
+        "whole_inverse_equal": true
+      },
+      {
+        "file": "app/hybrid_water/mean7_constituents61_chemical_state.py",
+        "actual_sha256": "31b8c794cae13731e3b6808aff6537a9daf207d698e29515ea8c8d86811d3068",
+        "parent_sha256": "cdc12c4eadd566c04d6672c4deef3a142dc172a91beae6109ca8596e56e1235d",
+        "whole_inverse_equal": true
+      }
+    ],
+    "all_SRC_tools_reference_unchanged": true,
+    "compiler_executions": 0,
+    "model_executions": 0
+  },
+  "unchanged_inherited_owner_registration": {
+    "actual_canonical": "557eddb496e9b65b2a21b3debafa440a703fbfdc",
+    "whole_production_SRC_unchanged": true,
+    "existing_RossFast_and_FSI_owner_bodies_and_guards_unchanged": true,
+    "whole_original_source_attributes_preserved": true
+  },
+  "source_or_HEAD_projected": false,
+  "observed_seconds": 7.109553299989784,
+  "role": "Actual pristine canonical69 source-owner baseline, no model/compiler calls and no HEAD projection"
+}

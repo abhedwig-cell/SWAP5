@@ -1,0 +1,94 @@
+{
+  "schema": "E52_PROSPECTIVE_SHARED_ORIGIN_TERMINAL_OWNER_V1",
+  "declared_before_owner_compilation_or_execution": true,
+  "original_B1_and_default_literal": true,
+  "model": "Separate opt-in warm-soil manufactured transition, partial positive ice -> complete actual liquid export -> explicit warm bare soil E08 boundary forcing",
+  "primary_state_components": [
+    "ready",
+    "identity",
+    "phase_empty",
+    "steps",
+    "clock",
+    "liquid",
+    "phase_mass_balance",
+    "energy_origin",
+    "energy_exterior",
+    "mass_origin",
+    "mass_exterior",
+    "water",
+    "temperature"
+  ],
+  "accepted_diagnostic_caches": false,
+  "phase_mass_balance": "real128 bookkeeping advanced ONLY by actual rain+snow-vapor-liquid-export. For a nonempty coexistence state this is physical total phase mass. After actual E52 complete export, physical phase stock is empty as returned by the caloric parent; the remaining signed bookkeeping value is the explicitly retained terminal rounding discrepancy, not an available liquid/ice reservoir or physical source. It must remain within 1e-12 kg/m2 and must never be set to zero to improve closure.",
+  "physical_inventory": "Physical surface phase mass and enthalpy are zero iff phase_empty is true; otherwise mass is phase_mass_balance and ice is mass minus actual liquid, T=0. Soil inventory includes every declared sensible solid/liquid/gas cell. Full-origin energy and physical mass errors are computed from these physical stocks and fixed origins, with all actual exterior integrals. Terminal rounding discrepancies remain visible in those physical residuals.",
+  "terminal_mapping": "phase_empty may be set only from the actual produced empty phase-parent state with positive full liquid export and no phase temperature. No change to requested/actual water, parent phase state, caloric donor, origins or exterior demand is allowed. Phase_mass_balance is not overwritten by that branch.",
+  "bare_domain": "Only an already-empty surface, zero external phase mass/heat demand and disabled phase-atmosphere owner. Actual E08 soil heat/contact and water/gas boundary/source inputs are explicit sole owners and are independently checked. This is not a new atmospheric surface formulation or a general original-water bare-route qualification.",
+  "coupling": "Use unchanged E51 partial component for nonterminal trials and new E52 explicit terminal component for complete export. Both use the same previous-soil-temperature contact and atmosphere at initial coexistence 0 C. A caller supplies the branch explicitly and must confirm actual previewed liquid transfer. Missing or incompatible branch/domain refuses transactionally.",
+  "fixed_limits": {
+    "cell_interval_origin_J_cm2": "1e-9",
+    "physical_mass_and_terminal_rounding_kg_m2": "1e-12",
+    "independent_digits": 100
+  },
+  "manufactured_sequence": [
+    {
+      "step": 1,
+      "kind": "partial",
+      "initial_liquid": 1.0,
+      "initial_ice": 1.0,
+      "retention": 1.0,
+      "shortwave_J_m2": 83395.0,
+      "contact_J_cm2_K": 0.0,
+      "expected_liquid_export_kg_m2": 0.5,
+      "expected_liquid_after": 0.75,
+      "expected_ice_after": 0.75
+    },
+    {
+      "step": 2,
+      "kind": "terminal",
+      "shortwave_J_m2": 312885.0,
+      "contact_J_cm2_K": 0.0,
+      "expected_liquid_export_kg_m2": 1.5,
+      "expected_export_temperature_c": 10.0,
+      "expected_empty": true
+    },
+    {
+      "step": 3,
+      "kind": "bare",
+      "explicit_soil_top_heat_J_cm2": 0.125,
+      "no_phase_or_atmospheric_demand": true
+    }
+  ],
+  "additional_controls": [
+    "Repeat terminal step with the existing non-dyadic component control to expose and retain real rounding discrepancy without stock/port/origin adjustment",
+    "Genuine excessive-heat refusal after a prior accepted step, exact accepted state bytes and valid direct retry without restore",
+    "Refuse partial mode on empty state and bare mode with phase demand",
+    "Refuse unavailable actual receiver/donor and altered accepted prefix",
+    "Typed native mutations cover every state component, allocation/shape, source/context identity, finite values, regime and origins",
+    "Cold worker reads checkpoint before terminal switch and reproduces all subsequent native state/parent bytes"
+  ],
+  "native_format": {
+    "magic": "S5TE5201",
+    "version": 1,
+    "word_count": "30+2*n",
+    "all_13_state_components_serialized": true,
+    "decode_transactional": true
+  },
+  "independent_reader_requirements": [
+    "All actual phase E33 parents and caloric stages independently read at 100 digits",
+    "All actual E08 soil request/result packets and every local cell",
+    "Actual physical mass and full-origin energy after every interval, including terminal rounding discrepancy",
+    "No origin reset, residual heat source, stock repair, altered demand or inferred missing donor",
+    "Full before/after refusal and direct/retry/cold word equality",
+    "Original local O0/O2 component raw reused only after exact source/body dependency identity"
+  ],
+  "whole_transition_owner_implemented": true,
+  "whole_transition_owner_qualified": false,
+  "actual_original_water_coupling_qualified": false,
+  "native_four_contexts_qualified": false,
+  "manufactured_controls_not_historical_or_field_parameters": true,
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "SWTILL1_with_SWBOTB9_excluded": true,
+  "excluded_pair_actual_selections": 0,
+  "native_negative_imports_per_process": 22
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "SWAP5_SELECT_NATIVE105_V1",
+  "baseline": "3a0420f465d29ef5642459925303239aa8b5434c",
+  "qualified_parent": "478846f12508260d57ea787672d7ed5152c081a2",
+  "local_qualified_source": "7086caf3a53409bf5974d71162457a52d294b2fb",
+  "local105": {
+    "data": "2dfd49cc885d43fa67a65bafbfa16a17d2dcd148",
+    "ref": "refs/heads/codex/nomacro-science105-local-private-b1-data",
+    "path": "integration/nomacro-science105/RAW/SCIENCE105_LOCAL_PRIVATE_B1_ROLLBACK_LITERAL_WITNESSES_FULL_DECLARED_ENERGY_AND_COLD_V1.zip",
+    "bytes": 21636116,
+    "sha256": "f592da963cefe0b689bdfe25cf65a0f958f49b50149e4640dab841c6f0fc9596",
+    "logical_files": 928,
+    "unique_bodies": 233,
+    "all_actual_Git_and_original_member_bytes_read_back": true,
+    "canonical_admitted": false,
+    "whole_SWAP_energy_qualified": false
+  },
+  "source_sha256": {
+    ".github/workflows/nomacro-science105.yml": "daeb20acec4422362b08983b01505f508156c8b0f5dd601ece1ade6e41ae1485",
+    "app/soil_energy08/original_project.py": "56a8661b5adc323af5a99939715e1d2d03e59a7a79d675b9364a254780cf743b",
+    "app/soil_energy105/backend.py": "c19b151079b9d817688d996bcd481fcfe069c4068a627f7a1eaa3ebaaaa4563e",
+    "app/soil_energy105/bridge_source.py": "02b2b7f41d3b5b42974887b119c7148894074dcb1b2f06835e830e02df396f3c",
+    "app/soil_energy105/private_source.py": "2709d5d8d19859d6700638fa704ea3a9f3c92ca472cf9941d9c864d5f583621f",
+    "integration/nomacro-science105/CONTRACT.md": "3dbec2dc7166411814a339b12259a7ddff648de97920831f16e5349aefc0c923",
+    "tests/nomacro_science105/PROSPECTIVE_PRIVATE105_V1.json": "5718faede726c7bd292bd158561dd82b84ed3a013e0e0a756ed8364007727aaf",
+    "tests/nomacro_science105/bridge_source.py": "5668904b8f543066deb33604bd38bbcf604ae5645b06e5cc115a35909af962f6",
+    "tests/nomacro_science105/callback.py": "e37ccdc193a4d710f5bfcc0d5ea05629fc80a24c387721b12245506d31981ed8",
+    "tests/nomacro_science105/current_public.py": "ba8d1228018f0f34865f8e8550eb8d4ed86c49d3aae61323a842ed75d5b6468d",
+    "tests/nomacro_science105/driver_source.py": "f155b3eed3212db47fe5b49d13f9a270dc80ce1bb74da65dcf71e59f302b203e",
+    "tests/nomacro_science105/inputs.py": "8671192dec9e945ceab83ef23f96e2c17bd1bc49cc1bf9ec11ac63e1cb024c06",
+    "tests/nomacro_science105/native105.py": "d26528c5e62cbc5ff8e1429293c690b504ca862e81e3a4adb0751f7c50d563df",
+    "tests/nomacro_science105/native_scope.py": "e0d2362507f62daebf6de7d1b2419b36a0a4274c7d79cb6164d6d1a874fd3d39",
+    "tests/nomacro_science105/private_source.py": "bb6bf886d35251af4712a775c0ce109378a9e981c84626d1c78b9e549d7f0b97",
+    "tests/nomacro_science105/public_build.py": "4987734f65159a5884196fee7be5f363c1482f063edd74154250706982f628cf"
+  },
+  "whole_SWAP_energy_qualified": false,
+  "historical_scientific_equivalence": "NOT_QUALIFIED",
+  "all_private_water_crop_rollback_qualified": false,
+  "excluded_pair_actual_selections": 0
+}
