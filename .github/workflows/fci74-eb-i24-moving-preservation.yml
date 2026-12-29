@@ -27,6 +27,7 @@ on:
       - 'integration/f-ci/F-CI79_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci74-eb-i24-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   pull_request:
     paths:
       - 'src/process/mod_external_liquid_water_temperature.f90'
@@ -39,6 +40,7 @@ on:
       - 'qualification/F-VQ93_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci74-eb-i24-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   workflow_dispatch:
 
 permissions:
@@ -50,6 +52,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Preserve EB-I24 under admitted EB-I25 and F-ROSS12 backend successors
         shell: bash
@@ -58,7 +66,7 @@ jobs:
           if test -f integration/dataqual15/STOCK_RUNTIME_PRODUCTION_20261103.json; then
             # Source-bound successor, current real runtime oracles and exact
             # unchanged physical owners; historical guards below remain intact.
-            python3 -B tests/dataqual15/verify_stock_runtime_production.py
+            bash integration/architecture-modularity01/verify_energy_owners.sh eb
             exit 0
           fi
           I24_ADMISSION=e189b141b6efa695197de1e59a41b4800ef3d5a2

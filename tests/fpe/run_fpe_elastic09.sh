@@ -44,16 +44,34 @@ cmp -s "$BUILD/o0/output.txt" "$BUILD/o2/output.txt" || {
 }
 echo "F_PE_ELASTIC09_O0_O2=PASS"
 
-python3 - <<'PY'
+ELASTIC_SCOPE="$BUILD/scope.json" python3 - <<'PY'
 import subprocess
 canonical="origin/integration/f-ci-canonical"
 base=subprocess.check_output(["git","merge-base","HEAD",canonical],text=True).strip()
 names=subprocess.check_output(["git","diff","--name-only",base+"..HEAD"],text=True).splitlines()
 prod=[p for p in names if p.startswith("src/")]
 allowed=["src/runtime/mod_fmr_production_application_bootstrap.f90"]
-if prod != allowed:
-    raise SystemExit("F_PE_ELASTIC09_SOURCE_SCOPE_FAIL="+repr(prod))
-print("F_PE_ELASTIC09_SOURCE_SCOPE=PASS")
+if prod == allowed:
+    print("F_PE_ELASTIC09_SOURCE_SCOPE=PASS")
+else:
+    # Preserve the preregistered one-file change on its own commits. Check the
+    # modular successor independently, including its entire source inventory.
+    import os
+    before="f73372ec97e431e10d03b1cf6eb9db4368dfb97f"
+    bound="a6b776f6cb32ce01cc509e2352bd1cff03653987"
+    subprocess.run(["git","merge-base","--is-ancestor",before,bound],check=True)
+    subprocess.run(["git","merge-base","--is-ancestor",bound,"HEAD"],check=True)
+    original=subprocess.check_output(["git","diff","--name-only",before,bound,"--","src"],text=True).splitlines()
+    if original != allowed:
+        raise SystemExit("F_PE_ELASTIC09_SOURCE_SCOPE_FAIL="+repr(original))
+    subprocess.run(["git","diff","--exit-code",bound,"HEAD","--",
+        "tests/fpe/test_fpe_elastic09_application.f90",
+        "tests/rom/materialize_f_rom0_headcalc_stubs.py",
+        "tests/rom/compile_f_rom0_fortran_closure.py",
+        "tests/fsi/fsi04_real_headcalc_stubs.f90"],check=True)
+    subprocess.run(["python3","-B","integration/architecture-modularity01/verify_scope.py",
+                    "--output",os.environ["ELASTIC_SCOPE"]],check=True)
+    print("F_PE_ELASTIC09_HISTORICAL_AND_MODULAR_SCOPE=PASS")
 PY
 
 echo "F_PE_ELASTIC09=PASS"

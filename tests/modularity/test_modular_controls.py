@@ -29,17 +29,53 @@ class DependencyControls(unittest.TestCase):
 
 class ProductionClosureControls(unittest.TestCase):
     def test_component_closure_budgets(self):
-        # Reconciled fd3c3a69f -> canonical 1844fad45: Richards adds the
-        # dynamic-top adapter/provider and evaporation owner (3 providers).
-        # Runtime adds 18 admitted hydraulic/solute/drainage/trace providers.
-        # Canonical8367ca0c9 already has173 runtime providers, including the
-        # read-only thermal substep receipt. This candidate adds no provider.
-        # Exact paired closure: integration/dataqual15/THERMAL_PROFILE_CLOSURE_BASELINE_20261105.json.
-        # These are structural budgets, never scientific admission evidence.
-        expected={'hydraulics':2,'richards':20,'timestep':2,'transaction':1,'evaporation':1,'root':3,'drainage':1,'crop':1,'temperature':5,'runtime':173}
+        # Exact structural budgets only. Compare the runtime membership
+        # with canonical 8a453b1450 below, including its DRAMET3 provider.
+        expected={'hydraulics':2,'richards':20,'timestep':2,'transaction':1,'evaporation':1,'root':3,'drainage':1,'crop':1,'temperature':5,'runtime':169}
         for name,target in M.COMPONENTS.items():
             order,_=M.DEP.strict_closure(M.ROOT,[target],[M.STUB])
             self.assertEqual(len(order),expected[name],name+' closure changed: reassess contract and build budget')
+            if name == 'runtime':
+                self.check_runtime_membership(set(M.relative(order)))
+
+    def check_runtime_membership(self, paths):
+        # The crop/temperature target reaches the shared backend. It must
+        # depend on policy and contract, with execution supplied separately.
+        removed = {
+            'src/process/macropore/mod_macropore_covering_layer_input.f90',
+            'src/process/macropore/mod_macropore_standard_storage.f90',
+            'src/process/macropore/mod_ppa_wu05a15_exchange_derivative.f90',
+            'src/runtime/mod_macropore_single_column_runtime.f90',
+            'src/runtime/mod_macropore_standard_rate_adapter.f90',
+            'src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90',
+            'src/solver/mod_macropore_exchange_overlay_provider.f90',
+        }
+        added = {
+            'src/runtime/mod_macropore_execution_contract.f90',
+            'src/runtime/mod_macropore_runtime_policy.f90',
+        }
+        self.assertFalse(removed & paths)
+        self.assertTrue(added <= paths)
+        baseline = (paths - added) | removed
+        self.assertEqual(len(baseline), 174)
+        # Sorted POSIX paths, one per line, including a final LF.
+        digest = hashlib.sha256(('\n'.join(sorted(baseline)) + '\n').encode()).hexdigest()
+        self.assertEqual(digest, 'd5571e5a93de8b939e11e6fe6fd842254aead2651e93aecd8f6d722bfa4d43a6')
+
+    def test_runtime_rejects_equal_size_substitutions(self):
+        order,_ = M.DEP.strict_closure(M.ROOT,[M.COMPONENTS['runtime']],[M.STUB])
+        paths = set(M.relative(order))
+        for missing, replacement in (
+            ('src/runtime/mod_macropore_execution_contract.f90', 'src/runtime/mod_macropore_single_column_runtime.f90'),
+            ('src/process/mod_drainage_dramet3_response.f90', 'src/unreviewed.f90'),
+        ):
+            with self.subTest(missing=missing):
+                self.assertIn(missing, paths)
+                changed = (paths - {missing}) | {replacement}
+                self.assertEqual(len(changed), len(paths))
+                with self.assertRaises(AssertionError):
+                    self.check_runtime_membership(changed)
+
     def test_no_duplicate_original_or_focused_sources(self):
         for case in M.CASES:
             for broad in [False,True]:

@@ -21,4 +21,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
       - run: bash tests/fvq/run_fvq124_fgc49d_independent.sh

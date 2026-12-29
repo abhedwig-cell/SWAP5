@@ -17,12 +17,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
       - run: bash tests/fpe/run_fpe_zero_waste01_gwplan01.sh
   gwplan-paired:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
           fetch-depth: 0
       - run: bash tests/fpe/run_fpe_zero_waste01_gwplan01_paired.sh
   gwtopo-paired:
@@ -30,15 +45,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
           fetch-depth: 0
       - run: bash tests/fpe/run_fpe_zero_waste01_gwtopo01_paired.sh
   gwctx:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
       - run: bash tests/fpe/run_fpe_zero_waste01_gwctx01.sh
   gwview:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /app/
+            /tools/
       - run: bash tests/fpe/run_fpe_zero_waste01_gwview01.sh

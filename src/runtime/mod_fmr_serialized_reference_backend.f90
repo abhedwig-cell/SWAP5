@@ -192,7 +192,8 @@ module mod_fmr_serialized_reference_backend
        bind_b111_linear_table_provider, B111_LINEAR_TABLE_OK
   use mod_fmr_macropore_configuration, only: fmr_macropore_physical_config_t
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t
-  use mod_macropore_single_column_runtime, only: macropore_single_column_runtime_t, macropore_runtime_policy_t, &
+  use mod_macropore_runtime_policy, only: macropore_runtime_policy_t
+  use mod_macropore_execution_contract, only: macropore_executor_t, &
        macropore_runtime_result_t, MACRO_RUNTIME_CONVERGED, MACRO_RUNTIME_RETRY
   use mod_fmr_legacy_head_bottom_boundary_provider, only: fmr_hbot5_control_t, fmr_hbot5_proposal_t, FMR_HBOT5_OK
   use mod_fmr_legacy_cauchy_bottom_boundary_provider, only: fmr_cauchy3_control_t, fmr_cauchy3_proposal_t, &
@@ -889,7 +890,7 @@ module mod_fmr_serialized_reference_backend
     type(fmr_macropore_top_input_forcing_t) :: macropore_top_input_forcing
     type(macropore_runtime_policy_t) :: macropore_policy
     logical :: macropore_policy_configured = .false.
-    type(macropore_single_column_runtime_t) :: macropore_runtime
+    class(macropore_executor_t), allocatable :: macropore_runtime
     type(rfm_runtime_configuration_t) :: rfm_configuration
     type(rfm_surface_forcing_t) :: rfm_surface_forcing
     logical :: trusted_prepared_default_mvg = .false.
@@ -2260,6 +2261,7 @@ contains
     call self%clear_fixed_weir_surface_water()
     self%model%macropore_active = .false.
     if (allocated(self%model%macropore_config)) deallocate(self%model%macropore_config)
+    if (allocated(self%model%macropore_runtime)) deallocate(self%model%macropore_runtime)
     self%model%macropore_policy = macropore_runtime_policy_t()
     self%model%base_salt_temporal_policy = fmr_base_salt_temporal_policy_t()
     if(allocated(self%model%mobile_dispersion))deallocate(self%model%mobile_dispersion)
@@ -2340,15 +2342,24 @@ contains
     self%initialized = ok
   end subroutine fmr_serialized_backend_configure_soil_water_model
 
-  subroutine fmr_serialized_backend_configure_macropore_policy(self, policy, ok)
+  subroutine fmr_serialized_backend_configure_macropore_policy(self, policy, ok, executor)
     class(fmr_serialized_reference_backend_t), intent(inout) :: self
     type(macropore_runtime_policy_t), intent(in) :: policy
     logical, intent(out) :: ok
+    class(macropore_executor_t), intent(in), optional :: executor
+    class(macropore_executor_t), allocatable :: candidate
+    integer :: allocation_status
 
     ok = .false.
     if (.not. self%initialized) return
     if (.not. policy%valid()) return
     if (.not. policy%enabled) return
+    ! A configured optional process requires an explicitly supplied executor.
+    ! Clone into backend-owned storage before replacing the current configuration.
+    if (.not. present(executor)) return
+    allocate(candidate, source=executor, stat=allocation_status)
+    if (allocation_status /= 0) return
+    call move_alloc(candidate,self%model%macropore_runtime)
     self%model%macropore_policy = policy
     self%model%macropore_policy_configured = .true.
     ok = .true.
@@ -3773,6 +3784,7 @@ contains
         ! production config from the parameter carrier here; configure_parameters
         ! materializes the model-owned copy only after this gate succeeds.
         ok = ok .and. allocated(parameters%macropore) .and. self%macropore_policy_configured .and. &
+             allocated(self%macropore_runtime) .and. &
              self%macropore_policy%valid() .and. self%macropore_policy%enabled .and. &
              self%soil_water_selection%uses_reference() .and. &
              .not. parameters%snow_active .and. &
@@ -6158,6 +6170,7 @@ contains
     end if
 
     if (self%macropore_active) then
+      if (.not. allocated(self%macropore_runtime)) return
       if (self%soil_water_selection%uses_rossfast() .or. trajectory_request_ok) return
       macro_top_input_trial = self%macropore_top_input_forcing
       if (self%rutter_active) then
@@ -6179,23 +6192,9 @@ contains
             self%accepted_water_flux_trace_failed=.true.
           end if
         end if
-        if (self%macropore_config%covering_parameters_available) then
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, reduction_accepted=physical_macro%reduction_continuation, &
-               covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
-               covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        else
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, reduction_accepted=physical_macro%reduction_continuation, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        end if
+        call self%macropore_runtime%execute_configured(self%solver, self%workspace, request, physical_macro%macropore, &
+             self%macropore_config, self%macropore_policy, macropore_result, top_input=macro_top_input_trial, &
+             reduction_accepted=physical_macro%reduction_continuation)
         if(macropore_result%status==MACRO_RUNTIME_CONVERGED) &
              physical_macro%reduction_continuation=macropore_result%reduction_candidate
       class is (fmr_b110_physical_state_t)
@@ -6207,23 +6206,8 @@ contains
             self%accepted_water_flux_trace_failed=.true.
           end if
         end if
-        if (self%macropore_config%covering_parameters_available) then
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, &
-               covering_minimum_polygon_diameter_cm=self%macropore_config%covering_minimum_polygon_diameter_cm, &
-               covering_ksat_cm_per_day=self%macropore_config%covering_ksat_cm_per_day, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        else
-          call self%macropore_runtime%execute(self%solver, self%workspace, request, physical_macro%macropore, &
-               self%macropore_config%geometry, self%macropore_config%rate_template, &
-               self%macropore_config%history_template, self%macropore_policy, macropore_result, &
-               top_input=macro_top_input_trial, &
-               shrinkage_config=self%macropore_config%shrinkage, &
-               matrix_area_fraction=self%macropore_config%matrix_area_fraction)
-        end if
+        call self%macropore_runtime%execute_configured(self%solver, self%workspace, request, physical_macro%macropore, &
+             self%macropore_config, self%macropore_policy, macropore_result, top_input=macro_top_input_trial)
       class default
         return
       end select
@@ -6344,7 +6328,7 @@ contains
     outcome%alternative_solver_calls = solve_result%diagnostics%alternative_solver_calls
     outcome%workspace_full_resets = solve_result%diagnostics%workspace_full_resets
     if(self%macropore_policy%anchored_cauchy_step_ceiling) &
-      call diagnose_macro_step(t0,t1,solve_result%status)
+      call diagnose_macro_step(t0,t1,solve_result%status,self%trace_count)
     outcome%workspace_zeroed_bytes = solve_result%diagnostics%workspace_zeroed_bytes
     if (trajectory_solver_used) then
       outcome%linear_solves = outcome%linear_solves + direction_result%additional_tridiagonal_backsolves
@@ -7588,45 +7572,39 @@ contains
     flush(error_unit)
   end subroutine diagnose_macro_rejection
 
-  subroutine diagnose_macro_step(t0,t1,status_code)
+  ! Sample the current trial trace, never a process-wide invocation count.
+  ! A retry can revisit the same trace position. No log state survives rollback.
+  subroutine diagnose_macro_step(t0,t1,status_code,trace_count)
     real(real64),intent(in)::t0,t1
-    integer,intent(in)::status_code
-    integer,save::calls=0
+    integer,intent(in)::status_code,trace_count
     integer::env_status
     character(8)::setting
     real::cpu
     call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=env_status)
     if(env_status/=0.or.trim(setting)/='1')return
-    calls=calls+1
-    if(calls>20.and.mod(calls,128)/=0.and.t1-t0>=1.e-7_real64)return
+    if(trace_count>=20.and.mod(trace_count,128)/=0.and.t1-t0>=1.e-7_real64)return
     call cpu_time(cpu)
-    write(error_unit,*) 'MACRO_STEP',calls,t0,t1,status_code,cpu
+    write(error_unit,*) 'MACRO_STEP',trace_count,t0,t1,status_code,cpu
     flush(error_unit)
   end subroutine diagnose_macro_step
 
   ! Opt-in observation only; never modifies candidates or acceptance policy.
-  subroutine diagnose_macro_temporal(full_state,half_state,dt,value)
+  subroutine diagnose_macro_temporal(full_state,half_state,dt,value,trace_count)
     class(transaction_state_t),intent(in)::full_state,half_state
     real(real64),intent(in)::dt,value
-    integer,save::calls=0
-    logical,save::initialized=.false.,enabled=.false.
+    integer,intent(in)::trace_count
     character(8)::setting
     integer::status,j
-    if(.not.initialized)then
-      call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=status)
-      enabled=status==0.and.trim(setting)=='1'
-      initialized=.true.
-    end if
-    if(.not.enabled)return
-    calls=calls+1
-    if(calls>20.and.mod(calls,256)/=0.and.dt>=1.e-7_real64)return
+    call get_environment_variable('SWAP5_DIAG_MACRO_TEMPORAL',setting,status=status)
+    if(status/=0.or.trim(setting)/='1')return
+    if(trace_count>20.and.mod(trace_count,256)/=0.and.dt>=1.e-7_real64)return
     select type(f=>full_state)
     class is(fmr_b110_physical_state_t)
       select type(h=>half_state)
       class is(fmr_b110_physical_state_t)
         if(.not.allocated(f%macropore).or..not.allocated(h%macropore))return
         j=maxloc(abs(f%pressure_head-h%pressure_head),dim=1)
-        write(error_unit,*) 'MACRO_TEMPORAL',calls,dt,value,' head_node ',j, &
+        write(error_unit,*) 'MACRO_TEMPORAL',trace_count,dt,value,' head_node ',j, &
           f%pressure_head(j),h%pressure_head(j),' pond ',f%ponding_depth,h%ponding_depth, &
           ' gwl ',f%groundwater_level,h%groundwater_level,' stocks ', &
           maxval(abs(f%macropore%water_domain_cp-h%macropore%water_domain_cp)), &
@@ -7651,7 +7629,7 @@ contains
     if(.not.self%water_flux_temporal%enabled)then
       value=self%temporal_error(full_state,half_state)
       if(self%macropore_policy%anchored_cauchy_step_ceiling) &
-        call diagnose_macro_temporal(full_state,half_state,attempt_dt,value)
+        call diagnose_macro_temporal(full_state,half_state,attempt_dt,value,self%trace_count)
       return
     end if
     value=huge(0.0_real64)
@@ -7796,16 +7774,14 @@ contains
           block
             character(8)::setting
             integer::status,j
-            integer,save::calls=0
             call get_environment_variable('SWAP5_DIAG_BLACK_TEMPORAL',setting,status=status)
             if(status==0.and.trim(setting)=='1')then
-              calls=calls+1
-              if(calls<=24.or.mod(calls,1000)==0)then
+              if(self%trace_count<=24.or.mod(self%trace_count,1000)==0)then
                 j=maxloc(abs(full%pressure_head-half%pressure_head),dim=1)
-                write(error_unit,*)'BLACK_TEMPORAL',calls,endpoint,value, &
+                write(error_unit,*)'BLACK_TEMPORAL',self%trace_count,endpoint,value, &
                   maxval(abs(full%pressure_head-half%pressure_head)), &
                   full%groundwater_level,half%groundwater_level,full%black_evaporation%ldwet,half%black_evaporation%ldwet
-                write(error_unit,*)'BLACK_HEAD_CONTACT',calls,j,full%pressure_head(j),half%pressure_head(j), &
+                write(error_unit,*)'BLACK_HEAD_CONTACT',self%trace_count,j,full%pressure_head(j),half%pressure_head(j), &
                   full%water_content(j),half%water_content(j),full%pressure_head(1),half%pressure_head(1), &
                   full%ponding_depth,half%ponding_depth
                 flush(error_unit)

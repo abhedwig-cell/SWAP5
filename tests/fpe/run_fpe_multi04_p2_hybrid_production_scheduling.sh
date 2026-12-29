@@ -201,6 +201,10 @@ for raw in m.group(1).splitlines():
         print(p)
 PY
 )
+# The extracted TEMPORAL08 array omits its dependency expansion.
+(( ${#BASE_MODULES[@]} )) || fail "empty TEMPORAL08 source list"
+python3 tests/support/augment_bartholomeus_backend_sources.py --all "${BASE_MODULES[@]}" > "$BUILD/ordered-sources.txt"
+mapfile -t BASE_MODULES < "$BUILD/ordered-sources.txt"
 
 compile_variant(){
   local name="$1" ctx="$2"

@@ -51,6 +51,32 @@ CASES['age_effluent_observer']={'driver':'tests/modularity/test_age_effluent_obs
 CASES['original_output_receipt']={'driver':'tests/modularity/test_original_output_receipt.f90',
     'marker':'ORIGINAL_OUTPUT_RECEIPT_INCREMENT_UNITS_NONMUTATION_ABA=PASS','flags':COMMON}
 
+# MOD22 independent production contracts. These are opt-in local feedback:
+# they do not discharge the shared backend's physical or admission gates.
+MACRO_EXECUTION_PROVIDERS = {
+    'src/runtime/mod_macropore_single_column_runtime.f90',
+    'src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90',
+    'src/runtime/mod_fmr_serialized_reference_backend.f90',
+    'src/runtime/mod_macropore_execution_contract.f90',
+    'src/solver/mod_soil_water_solver_contract.f90',
+}
+CASES['macropore_policy'] = {
+    'driver': 'tests/modularity/test_macropore_runtime_policy_independent.f90',
+    'marker': 'MACROPORE_RUNTIME_POLICY_INDEPENDENT_COMPILE_LINK_AND_VALIDATION_PASS',
+    'flags': COMMON,
+    'required_providers': ['src/runtime/mod_macropore_runtime_policy.f90'],
+    'forbidden_providers': sorted(MACRO_EXECUTION_PROVIDERS),
+    'exact_provider_count': 1,
+}
+CASES['macropore_core_profile'] = {
+    'driver': 'tests/modularity/test_macropore_core_profile_independent.f90',
+    'marker': 'MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS',
+    'flags': COMMON,
+    'required_providers': ['src/runtime/mod_fmr_macropore_core_profile.f90',
+                           'src/runtime/mod_macropore_runtime_policy.f90'],
+    'forbidden_providers': sorted(MACRO_EXECUTION_PROVIDERS),
+}
+
 COMPONENTS={
  'hydraulics':'src/solver/mod_b110_default_mvg_provider.f90',
  'richards':'src/adapter/mod_reference_richards_legacy_binding.f90',
@@ -80,7 +106,17 @@ def plan(case,broad=False):
     modules=relative(ordered[:-1])
     if broad and case=='boesten': modules=original_boesten()
     external=['src/legacy/b1_10_port/headcalc.f90'] if (STUB in modules or 'tests/modularity/low_air_consistent_grid_stubs.f90' in modules) and 'src/legacy/b1_10_port/headcalc.f90' not in modules else []
-    return modules+external+[cfg['driver']]
+    providers = modules + external
+    # Deliberately fail closed if an independent contract starts importing
+    # a real solver/executor. A larger closure is a reviewed design decision,
+    # never silently accepted by the standalone test.
+    missing = set(cfg.get('required_providers', ())) - set(providers)
+    forbidden = set(cfg.get('forbidden_providers', ())) & set(providers)
+    if missing or forbidden:
+        raise ValueError(f'{case} independent provider boundary: missing={sorted(missing)}, forbidden={sorted(forbidden)}')
+    if 'exact_provider_count' in cfg and len(providers) != cfg['exact_provider_count']:
+        raise ValueError(f'{case} unexpected provider count: {len(providers)}')
+    return providers+[cfg['driver']]
 
 class Session:
     """Artifacts reusable only in this live transaction; no cross-run cache."""
@@ -215,6 +251,14 @@ LOCAL_SEAMS = {
  'src/crop/mod_wofost81_assimilation.f90': ['assimilation'],
 }
 
+# These paths remain shared, unresolved owner dependencies. Select the local
+# feedback in addition to the existing shared feedback; do not make a local
+# PASS an admission decision or silently remove owner selection.
+SHARED_CONTRACT_FEEDBACK = {
+    'src/runtime/mod_macropore_runtime_policy.f90': ['macropore_policy', 'macropore_core_profile'],
+    'src/runtime/mod_fmr_macropore_core_profile.f90': ['macropore_core_profile'],
+}
+
 def descriptive(path):
     return path == 'AGENTS.md' or (path.startswith('docs/') and path.endswith('.md'))
 
@@ -226,6 +270,7 @@ def select_changes(paths):
         if path in LOCAL_SEAMS:
             cases.update(LOCAL_SEAMS[path])
         else:
+            cases.update(SHARED_CONTRACT_FEEDBACK.get(path, ()))
             unresolved.append(path)
             if path.startswith(('src/runtime/', 'src/solver/', 'src/transaction/', 'src/adapter/')):
                 shared.append(path)

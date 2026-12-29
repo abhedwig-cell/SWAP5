@@ -26,6 +26,7 @@ on:
       - 'integration/f-ci/F-CI79_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci79-eb-i25-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   pull_request:
     paths:
       - 'src/runtime/mod_eb_i25_multisubstep_sensible_boundary_runtime.f90'
@@ -49,6 +50,7 @@ on:
       - 'integration/f-ci/F-CI79_STATUS.json'
       - 'integration/f-ci/F-CI79P_STATUS.json'
       - '.github/workflows/fci79-eb-i25-moving-preservation.yml'
+      - 'integration/architecture-modularity01/verify_energy_owners.sh'
   workflow_dispatch:
 
 permissions:
@@ -60,6 +62,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
 
       - name: Preserve admitted EB-I25 authority surface with F-ROSS12 backend successor
@@ -69,7 +77,7 @@ jobs:
           if test -f integration/dataqual15/STOCK_RUNTIME_PRODUCTION_20261103.json; then
             # Source-bound successor, current real runtime oracles and exact
             # unchanged physical owners; historical guards below remain intact.
-            python3 -B tests/dataqual15/verify_stock_runtime_production.py
+            bash integration/architecture-modularity01/verify_energy_owners.sh eb
             exit 0
           fi
           ADMISSION=b7c2e510c68e5799a138e881793d27037c482b8a

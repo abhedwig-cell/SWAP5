@@ -10,6 +10,7 @@ on:
       - tests/dataqual15_hupsel/test_production_diagnostic_admission.py
       - integration/dataqual15_hupsel/PRODUCTION_DIAGNOSTIC_*
       - integration/dataqual15/STATUS.json
+      - integration/architecture-modularity01/current_hupsel_writer.py
 permissions:
   contents: read
 jobs:
@@ -21,11 +22,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
           fetch-depth: 0
-      - name: Select exact diagnostic authority when crop codec has a successor
+      - name: Select the recorded CRC and diagnostic owners, verify current modular inputs
         shell: bash
         run: |
-          owner="$GITHUB_WORKSPACE"
+          set -euo pipefail
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          origin=1e800df2a85c2945d36a1e0c9320274935e5da7f
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/rotation-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
           if python3 -c "import json;import sys;sys.exit(not bool(json.load(open('integration/dataqual15/STATUS.json')).get('native_rotation_crc_successor_20261105')))"; then
             python3 -B tests/dataqual15_hupsel/rotation_native_admission.py --prepare-only --output "$RUNNER_TEMP/crc-diagnostic-view"
             owner="$RUNNER_TEMP/crc-diagnostic-view/predecessor"
@@ -35,7 +51,7 @@ jobs:
             owner="$RUNNER_TEMP/diagnostic-source-view/predecessor"
           fi
           echo "DIAGNOSTIC_OWNER_ROOT=$owner" >> "$GITHUB_ENV"
-      - name: Cold source-bound diagnostic app O0 O2 publication, writer and owner qualification
+      - name: Historical cold source-bound diagnostic app and publication controls
         working-directory: ${{ env.DIAGNOSTIC_OWNER_ROOT }}
         run: python3 -B tests/dataqual15_hupsel/production_diagnostic_posix.py --compiler /usr/bin/gfortran-13 --output "$RUNNER_TEMP/production-diagnostic"
       - uses: actions/upload-artifact@v4
@@ -53,12 +69,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
           fetch-depth: 0
       - run: python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt
       - name: Select exact unmodified diagnostic tests
         shell: bash
         run: |
-          owner="$GITHUB_WORKSPACE"
+          set -euo pipefail
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          origin=1e800df2a85c2945d36a1e0c9320274935e5da7f
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/rotation-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
           if python3 -c "import json;import sys;sys.exit(not bool(json.load(open('integration/dataqual15/STATUS.json')).get('native_rotation_crc_successor_20261105')))"; then
             python3 -B tests/dataqual15_hupsel/rotation_native_admission.py --prepare-only --output "$RUNNER_TEMP/crc-diagnostic-view"
             owner="$RUNNER_TEMP/crc-diagnostic-view/predecessor"
@@ -74,8 +105,19 @@ jobs:
           python3 -B tests/dataqual15_hupsel/test_production_diagnostic_admission.py
           python3 -B tests/dataqual15/test_current_native_admission.py
           python3 -B tests/dataqual15/verify_current_native_admission.py --output "$RUNNER_TEMP/production-admission"
-      - name: Current complete native successor is independently required
-        run: python3 -B tests/dataqual15/verify_current_native_admission.py --output "$RUNNER_TEMP/complete-current-admission"
+      - name: Independently verify the deployed three-writer historical admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=b7be629f0e4cfdf849e1dd2f33a2d8b820c62b0e
+          git merge-base --is-ancestor "$origin" HEAD
+          owner="$RUNNER_TEMP/writer-owner"
+          git worktree add --quiet --no-checkout --detach "$owner" "$origin"
+          git -C "$owner" sparse-checkout set --no-cone '/*'
+          git -C "$owner" checkout --quiet --detach "$origin"
+          test "$(git -C "$owner" rev-parse HEAD)" = "$origin"
+          cd "$owner"
+          python3 -B tests/dataqual15/verify_current_native_admission.py --output "$RUNNER_TEMP/complete-current-admission"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -85,4 +127,56 @@ jobs:
             ${{ runner.temp }}/production-admission/*.stdout
             ${{ runner.temp }}/production-admission/*.stderr
             ${{ runner.temp }}/production-admission/old-admission/
+          retention-days: 14
+  current-writer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        opt: [O0, O2]
+    env:
+      OPT: ${{ matrix.opt }}
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /integration/architecture-modularity01/*.py
+            /integration/architecture-modularity01/*.json
+            /tests/dataqual15_hupsel/requirements-science.txt
+            /tools/vq/reference_identity.py
+            /tools/vq/b0_source_runner.py
+            /tests/dataqual15/original_sources.py
+            /src/
+            /app/solute_project/
+            /app/solute_column/
+            /app/support/restart_publish.c
+            /tests/dataqual15_hupsel/*.py
+            /tools/solute/*.py
+            /integration/audits/evidence/SWAP431_B111_AUTHORITY.tar.gz.b64
+            /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
+            /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.*
+          fetch-depth: 0
+      - run: python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt
+      - name: Check current cold build, own day two restart and day 525 corruption controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B integration/architecture-modularity01/verify_scope.py --output "$RUNNER_TEMP/current-source.json"
+          FC=$(command -v gfortran-13)
+          opt="$OPT"
+          python3 -B tests/dataqual15_hupsel/build_and_run.py --compiler "$FC" --optimization "$opt" --output "$RUNNER_TEMP/build-$opt"
+          python3 -B integration/architecture-modularity01/current_hupsel_writer.py --build "$RUNNER_TEMP/build-$opt" --compiler "$FC" --output "$RUNNER_TEMP/current-$opt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-hupsel-writer-${{ matrix.opt }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/current-source.json
+            ${{ runner.temp }}/build-*/BUILD.json
+            ${{ runner.temp }}/current-*/report.json
+            ${{ runner.temp }}/current-*/**/RESULT.json
           retention-days: 14

@@ -25,6 +25,13 @@ jobs:
       APPROX02_CANDIDATE_TOL: 1e-8
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - run: bash tests/fpe/run_fpe_approx02_a2_multistep.sh
 
   a2c-application-sequence:
@@ -33,6 +40,13 @@ jobs:
       APPROX02_CANDIDATE_TOL: 1e-8
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - run: bash tests/fpe/run_fpe_approx02_a2_application_sequence.sh
 
   a2c-modflow-e2e:
@@ -45,6 +59,13 @@ jobs:
       APPROX02_CANDIDATE_TOL: 1e-8
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - name: Install compiler and pinned MODFLOW Python dependencies
         run: |
           sudo apt-get update
@@ -57,10 +78,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - run: bash tests/fpe/run_fpe_approx02_a2c_production_binding.sh
 
   fgc44-default-exact:
-    runs-on: ubuntu-latest
+    # Match the standalone exact-identity owner on the same runner family.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
       - run: bash tests/fgc/run_fgc44_real_fmr_participant.sh

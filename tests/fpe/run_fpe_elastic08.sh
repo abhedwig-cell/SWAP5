@@ -108,14 +108,34 @@ echo "F_PE_ELASTIC08_O0_O2=PASS"
 echo "F_PE_ELASTIC08_PREPARATION_GATE=PASS"
 echo "F_PE_ELASTIC08_RUNTIME_GATE=PASS"
 
-python3 - <<'PY'
+ELASTIC_SCOPE="$BUILD/scope.json" python3 - <<'PY'
 import subprocess
 canonical="origin/integration/f-ci-canonical"
 base=subprocess.check_output(["git","merge-base","HEAD",canonical],text=True).strip()
 names=subprocess.check_output(["git","diff","--name-only",base+"..HEAD"],text=True).splitlines()
 prod=[p for p in names if p.startswith("src/")]
 allowed=["src/runtime/mod_fmr_serialized_reference_backend.f90"]
-if prod != allowed:
-    raise SystemExit("F_PE_ELASTIC08_SOURCE_SCOPE_FAIL="+repr(prod))
-print("F_PE_ELASTIC08_SOURCE_SCOPE=PASS")
+if prod == allowed:
+    print("F_PE_ELASTIC08_SOURCE_SCOPE=PASS")
+else:
+    # Preserve the preregistered one-file change on its own commits. Check the
+    # modular successor independently, including its entire source inventory.
+    import os
+    before="d71cdae32abac62bd76e78a1f8897fc9e879c1c6"
+    bound="e7e78eb2d09f27015b5057721fefd7ea122ab314"
+    subprocess.run(["git","merge-base","--is-ancestor",before,bound],check=True)
+    subprocess.run(["git","merge-base","--is-ancestor",bound,"HEAD"],check=True)
+    original=subprocess.check_output(["git","diff","--name-only",before,bound,"--","src"],text=True).splitlines()
+    if original != allowed:
+        raise SystemExit("F_PE_ELASTIC08_SOURCE_SCOPE_FAIL="+repr(original))
+    subprocess.run(["git","diff","--exit-code",bound,"HEAD","--",
+        "tests/fpe/data/fpe_elastic05_staringreeks_2018.csv",
+        "tests/fpe/test_fpe_elastic08_prepare.f90",
+        "tests/fpe/test_fpe_elastic08_runtime.f90",
+        "tests/fpe/run_fpe_elastic08_prepare.py",
+        "tests/fpe/run_fpe_elastic08_runtime_matrix.py",
+        "tests/fsi/fsi04_real_headcalc_stubs.f90"],check=True)
+    subprocess.run(["python3","-B","integration/architecture-modularity01/verify_scope.py",
+                    "--output",os.environ["ELASTIC_SCOPE"]],check=True)
+    print("F_PE_ELASTIC08_HISTORICAL_AND_MODULAR_SCOPE=PASS")
 PY

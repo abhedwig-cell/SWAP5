@@ -50,6 +50,28 @@ def instrument(source):
     return source.replace(marker,marker+procedure,1)
 
 
+def check_modular_writer_inputs(bundle, record, objects):
+    """Bind the clean POSIX rotation build before replacing only its last object."""
+    assert record['status'] == 'BUILT' and record['build_mode'] == 'clean-source'
+    assert record['reuse_candidate'] is None
+    sources = record['source_sha256']
+    assert len(sources) == len(objects) == record['provider_count'] == 232
+    names = []
+    for i, (name, pin) in enumerate(sources.items()):
+        path = Path(name)
+        if path == bundle/'legacy_swp_original.f90':
+            names.append(path.name)
+        else:
+            names.append(path.relative_to(ROOT).as_posix())
+        assert Path(objects[i]) == bundle/f'{i}.o'
+        assert sha(path) == pin, name
+    # Ordered repository paths plus the generated reader basename, one LF each.
+    assert names[-1] == 'app/solute_project/main.f90'
+    assert hashlib.sha256(('\n'.join(names)+'\n').encode()).hexdigest() == (
+        'c29da562d86261f3ca4aa7c885169a944d32b7865f245a38dbd834e15a38aa0b')
+    assert sha(bundle/'swap5_hupsel_germination') == record['executable_sha256']
+
+
 def writer_build(bundle, out, compiler, windows=False):
     out.mkdir(); r = json.loads((bundle/'BUILD.json').read_text())
     record = r['baseline'] if windows else r
@@ -60,7 +82,11 @@ def writer_build(bundle, out, compiler, windows=False):
         assert sha(bundle/'hupsel_rotation_restart.f90') == r['source_sha256']
         assert hashlib.sha256((ROOT/'app/solute_project/hupsel_rotation_restart.f90').read_bytes().replace(b'\r\n',b'\n')).hexdigest() == r['source_sha256']
     else: objects = list(record['object_sha256']); pins = record['object_sha256']
-    assert len(objects) == 236 and all(sha(Path(p)) == digest for p,digest in pins.items())
+    if not windows and (ROOT/'src/runtime/mod_macropore_runtime_policy.f90').is_file():
+        check_modular_writer_inputs(bundle, record, objects)
+    else:
+        assert len(objects) == 236
+    assert all(sha(Path(p)) == digest for p,digest in pins.items())
     provider = record['publication_provider']
     for key in ('source','object'): assert sha(Path(provider[key])) == provider[key+'_sha256']
     assert sha(Path(record['ttutil_archive'])) == record['archive_sha256']

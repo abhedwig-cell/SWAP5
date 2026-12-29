@@ -18,6 +18,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /integration/architecture-modularity01/*.py
+            /integration/f-ci/F-CI62P_STATUS.json
+            /qualification/F-VQ75_STATUS.json
           fetch-depth: 0
       - name: Install gfortran
         run: |
@@ -32,10 +40,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /tests/
+            /integration/architecture-modularity01/*.py
+            /integration/f-ci/F-CI62P_STATUS.json
+            /qualification/F-VQ75_STATUS.json
           fetch-depth: 0
       - name: Install gfortran
         run: |
           sudo apt-get update
           sudo apt-get install -y gfortran
-      - name: PPA-WU02 independent qualification
+      - name: Original PPA-WU02 admission and independent checks at the PR 324 merge
+        run: |
+          set -euo pipefail
+          original=013c549686a8f310834ddb3e8d1270166f8283f1
+          historic="$RUNNER_TEMP/wu02-original"
+          git worktree add --no-checkout --detach "$historic" "$original"
+          git -C "$historic" sparse-checkout set --no-cone '/src/' '/tests/fapp/*wu01*' '/tests/fapp/*wu02*' '/tests/fvq/*wu02*' '/tests/fsi/fsi04_real_headcalc_stubs.f90' '/integration/f-ci/F-CI62P_STATUS.json' '/qualification/F-VQ75_STATUS.json'
+          git -C "$historic" checkout --quiet --detach "$original"
+          (cd "$historic" && bash tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh)
+      - name: Current PPA-WU02 independent qualification
         run: bash tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh

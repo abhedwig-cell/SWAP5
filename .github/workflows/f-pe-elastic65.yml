@@ -40,16 +40,39 @@ on:
       - 'tests/ross/run_ross12_serialized_production_wiring.sh'
       - '.github/workflows/f-pe-elastic65.yml'
   workflow_dispatch:
+    inputs:
+      candidate_record:
+        description: Existing full_fci selection JSON on the candidate
+        type: string
+        required: true
+      canonical_record:
+        description: Existing full_fci selection JSON on the canonical baseline
+        type: string
+        required: true
+
+permissions:
+  contents: read
 
 jobs:
   qualify:
-    runs-on: ubuntu-latest
+    # Original admitted ELASTIC65 run 36706279185 used this image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/integration/f-ci/nomacro-complete01/*.zip
+            !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
       - name: Fetch canonical authority
         run: git fetch origin integration/f-ci-canonical
+      - name: Identify the compiler and target used for exact comparisons
+        run: |
+          gfortran --version
+          gfortran -O2 -Q --help=target | grep -E '(-march=|-mfma[[:space:]])'
       - name: Run ELASTIC65 qualification
         run: bash tests/fpe/run_fpe_elastic65.sh
       - name: Preserve F-KT22 serialized compile closure
@@ -58,5 +81,21 @@ jobs:
         run: bash tests/fkt/run_fkt22_fmr_runtime_gate.sh
       - name: Reconcile EB-I25 current-canonical baseline
         run: bash tests/fpe/run_fpe_elastic65_ebi25_differential.sh
+      - name: Report the separate moving qualification
+        if: github.event_name != 'workflow_dispatch'
+        run: echo 'P2E05 NOT_SELECTED. Full moving admission requires an explicit comparison on both trees.' >> "$GITHUB_STEP_SUMMARY"
+
+  moving-p2e05:
+    if: github.event_name == 'workflow_dispatch'
+    needs: qualify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          fetch-depth: 0
       - name: Reconcile P2E05 current-canonical baseline
+        env:
+          SWAP5_TEST_SELECTION_RECORD: ${{ inputs.candidate_record }}
+          SWAP5_CANONICAL_SELECTION_RECORD: ${{ inputs.canonical_record }}
         run: bash tests/fpe/run_fpe_elastic65_p2e05_differential.sh

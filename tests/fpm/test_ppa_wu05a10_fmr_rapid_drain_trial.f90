@@ -13,13 +13,14 @@ program test_ppa_wu05a10_fmr_rapid_drain_trial
        fmr_new_b110_committed_state
   use mod_fmr_macropore_configuration, only: initialize_fmr_macropore_standard_config
   use mod_fmr_macropore_top_input, only: fmr_macropore_top_input_forcing_t
-  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t
+  use mod_macropore_single_column_runtime, only: macropore_runtime_policy_t, macropore_single_column_runtime_t
   use mod_ppa_wu05a5_multi_domain_process, only: macropore_geometry_result_t, evaluate_macropore_geometry
   use mod_macropore_standard_storage, only: macropore_standard_storage_view_t, canonicalize_macropore_standard_storage
   use mod_b110_default_mvg_provider, only: b110_default_mvg_parameters_t, b110_default_mvg_provider_t, &
        initialize_b110_default_mvg_parameters, bind_b110_default_mvg_provider
   use mod_fixed_flux_top_boundary_provider, only: fixed_flux_top_boundary_provider_t
   implicit none
+  type(macropore_single_column_runtime_t) :: injected_macro_executor
 
   integer(int64),parameter :: column_id=508001_int64
   real(real64),parameter :: dt=1.0e-3_real64
@@ -125,7 +126,7 @@ program test_ppa_wu05a10_fmr_rapid_drain_trial
   policy%internal_exchange_tolerance_cm=1.0e-9_real64
 
   call backend%initialize(top)
-  call backend%configure_macropore_policy(policy,ok)
+  call backend%configure_macropore_policy(policy,ok,executor=injected_macro_executor)
   call require(ok,'macropore policy configured independently')
 
   call backend%run_trial(column,template,parameters,committed,forcing,config,0.0_real64,dt,checkpoint, &

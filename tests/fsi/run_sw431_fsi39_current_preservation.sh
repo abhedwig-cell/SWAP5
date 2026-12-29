@@ -7,10 +7,17 @@ mkdir -p "$BUILD/o0" "$BUILD/o2"
 trap 'rm -rf "$BUILD"' EXIT
 fail(){ echo "F_SI39_FAIL $*" >&2; exit 1; }
 
-# Moving-head preservation: original historical two-file delta guard is not applicable.
-# The model/provider owner is byte-identical to current canonical; runtime integration is
-# tested separately by the complete SW431 HYD/HYST physical O0/O2 qualification.
-test "$(git rev-parse HEAD:src/solver/mod_b110_default_mvg_provider.f90)" = 226dec2740dd3cf2eb677928f54f433086354c3f
+# Retain the previous hydraulic owner. A modular successor must prove its
+# complete source inventory as well as the exact conductivity provider.
+provider=src/solver/mod_b110_default_mvg_provider.f90
+git diff --exit-code HEAD -- "$provider" src/runtime/mod_fmr_serialized_reference_backend.f90 \
+  src/solver/mod_soil_water_solver_contract.f90 tests/fsi/test_fsi39_b110_ksatexm.f90
+case "$(git rev-parse "HEAD:$provider")" in
+  226dec2740dd3cf2eb677928f54f433086354c3f) ;;
+  38143d9e85556dcc3e3b8e00e0992bd658004759)
+    python3 -B integration/architecture-modularity01/verify_scope.py --output "$BUILD/modular-source.json" >&2 ;;
+  *) fail 'unreviewed KSATEXM provider' ;;
+esac
 
 python3 - <<'PY'
 from pathlib import Path

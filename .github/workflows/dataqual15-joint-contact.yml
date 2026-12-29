@@ -23,6 +23,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /app/solute_column/
+            /app/solute_project/
+            /tests/dataqual15/
+            /tests/fpm/test_f_mig431_int13_rutter_source_window.f90
+            /tests/nut-sol/test_dataqual07_storage_bounds.f90
       - name: Real border and entry/both perched/ordinary/zero-head contact O0/O2
         run: python -B tests/dataqual15/run_joint_entry_contracts.py --connectivity-contact --compiler /usr/bin/gfortran --output joint-contracts
       - name: Real positive-pocket candidate and vertical closure O0/O2
