@@ -71,6 +71,7 @@ MODULE_SRC=(
   src/adapter/mod_reference_richards_accepted_step_directional_service.f90
   src/adapter/mod_b110_serialized_context_binding.f90
 )
+mapfile -t MODULE_SRC < <(python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}")
 for opt in 0 2; do
   OUT="$BUILD/o$opt"; mkdir -p "$OUT"; objects=()
   for source in "${MODULE_SRC[@]}"; do
