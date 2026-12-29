@@ -1,0 +1,72 @@
+{
+  "status": "LOCAL_WU02_REPAIRED_OWNER_AND_INDEPENDENT_MATCH",
+  "proposal": {
+    "sha": "e159f666e4fa9ca004c7494b73eb64bb6846243c",
+    "tree": "0897b811e37718fac1be123f3e5b6eff5ec89a0b",
+    "base": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "entries": [
+      {
+        "path": "integration/architecture-modularity01/verify_scope.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "876687760333382c392533f3543b7ac500989f6f"
+      },
+      {
+        "path": "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "e9934353d23d3e5227af4d277ba5eeee85eedc8d"
+      },
+      {
+        "path": "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "26fc0f8596666d2fc2908b8fd18aca252aeb9bae"
+      }
+    ]
+  },
+  "production_change": false,
+  "patch_sha256": "889c7510602800a6e01d3c491c8ca39c8dcb44dcddb173984153bd8301bb1ddc",
+  "previous_pin": "f81edd29eac4f61b619ed20856ca70110897bdca",
+  "proposed_pin": "be4f86588e8ab7bd5120168678ff2ac985243d44",
+  "reviewed_changes": [
+    "Reject nonfinite cell heads before starting any tile",
+    "Trial-local macro logging and diagnostic counters"
+  ],
+  "checked_job": 162063500282,
+  "hosted_head_failed": true,
+  "hosted_proposal_pass": false,
+  "pr_ref_updated": false,
+  "local_compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "source_tests": 27,
+  "literal_tests": 10,
+  "extra_negative_controls": 8,
+  "owner_markers": 24,
+  "independent_markers_per_revision": 6,
+  "prior_hosted_jobs": [
+    161799622753,
+    162006178576
+  ],
+  "historic_324": "013c549686a8f310834ddb3e8d1270166f8283f1",
+  "trace_control": "Pre-existing caller arrays with different extents and bounds replaced on both tiles. Deliberate residual trace on second tile refused at O0 and O2.",
+  "warnings": {
+    "array_temporaries": 3,
+    "compiler_diagnostic_categories": [
+      "-Wcompare-reals",
+      "-Wdo-subscript",
+      "-Wfunction-elimination",
+      "-Wmaybe-uninitialized",
+      "-Wuninitialized",
+      "-Wunused-dummy-argument",
+      "-Wunused-function",
+      "-Wunused-parameter",
+      "-Wunused-variable"
+    ]
+  },
+  "cost": "The independent script replays WU02 and WU01. Runtime, compile and link times are not separately measured.",
+  "limitations": [
+    "Initial concurrent compilation and scope test interrupted by killed local processes. Serial rerun successful.",
+    "GNU 14.2 warned about uninitialized allocatable descriptor bounds in the multiswap observation. No failing runtime example in the checked cases. This does not resolve every compiler warning.",
+    "Exact current hosted rerun required after updating the PR. No new hydrological admission."
+  ]
+}

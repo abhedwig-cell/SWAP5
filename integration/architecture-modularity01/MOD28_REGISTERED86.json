@@ -1,0 +1,303 @@
+{
+  "archived": "32a3f8ea4febdeb2a675b8e83e6fc662e58427eb",
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "artifacts": {
+    "18042836527": {
+      "id": 18042836527,
+      "name": "mod28-practical-O0",
+      "workflow": 52277484635,
+      "workflow_sha": "e85e0bac91e4b8962a20d6f6bd18c9c54fc65361",
+      "workflow_path": ".github/workflows/modularity28-practical-preservation-o0.yml",
+      "conclusion": "success",
+      "digest": "sha256:727e8279762ffe4a4c69b50f3ac41a63ea78068bc45ef12a6f027a97437538c7",
+      "size": 11382562,
+      "expired": false
+    },
+    "18041744856": {
+      "id": 18041744856,
+      "name": "mod28-practical-O2",
+      "workflow": 52277027243,
+      "workflow_sha": "b78767f46ae3769f9a89d1ec4e2088a392e97843",
+      "workflow_path": ".github/workflows/modularity28-practical-preservation.yml",
+      "conclusion": "success",
+      "digest": "sha256:30b6b24cb0b1aeb4492c31f22758db925920109ff7da96037c8d5b465e7e33e1",
+      "size": 11382575,
+      "expired": false
+    },
+    "16045471120": {
+      "id": 16045471120,
+      "name": "release06-ubuntu-26.04-O2-bd70199cb1e8c294309e7d19f339e9d85d40c448",
+      "workflow": 47785891088,
+      "workflow_sha": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+      "workflow_path": ".github/workflows/nomacro-practical-release06.yml",
+      "conclusion": "success",
+      "digest": "sha256:ab67fac3981c06981bbd37a5bf0d55ea3a0e3a30c847cc1035e79f4e3241afe1",
+      "size": 37574056,
+      "expired": false
+    },
+    "16045325270": {
+      "id": 16045325270,
+      "name": "release06-ubuntu-26.04-O0-bd70199cb1e8c294309e7d19f339e9d85d40c448",
+      "workflow": 47785891088,
+      "workflow_sha": "bd70199cb1e8c294309e7d19f339e9d85d40c448",
+      "workflow_path": ".github/workflows/nomacro-practical-release06.yml",
+      "conclusion": "success",
+      "digest": "sha256:49fe58ed563db15bdd82e0b46eb73e81dbbed7d7657fe80aaa281a9e37c14875",
+      "size": 37550306,
+      "expired": false
+    }
+  },
+  "verified_input_count": 44,
+  "outputs": {
+    "O0": {
+      "grass": {
+        "full": {
+          "count": 1827,
+          "water_max_cm": "6.065593187549073E-14",
+          "day_water": 1192,
+          "solute_max_mg_cm2": "0",
+          "day_solute": null,
+          "water_prefix_max_cm": "1.8349761817849073E-13",
+          "water_signed_sum_cm": "-1.067701565346164687201E-13",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+            "macro.bin": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3"
+          },
+          "daily_digest": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9"
+        },
+        "cold": {
+          "count": 1825,
+          "water_max_cm": "6.065593187549073E-14",
+          "day_water": 1192,
+          "solute_max_mg_cm2": "0",
+          "day_solute": null,
+          "water_prefix_max_cm": "1.7012404957549073E-13",
+          "water_signed_sum_cm": "-9.33965879316164687201E-14",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+            "macro.bin": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3"
+          },
+          "daily_digest": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c"
+        }
+      },
+      "hupsel": {
+        "full": {
+          "count": 1096,
+          "water_max_cm": "9.996976916E-11",
+          "day_water": 367,
+          "solute_max_mg_cm2": "2.656039276E-13",
+          "day_solute": 5,
+          "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+          "water_signed_sum_cm": "2.664871948250000000000000000E-10",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+            "macro.bin": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a"
+          },
+          "daily_digest": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909"
+        },
+        "cold": {
+          "count": 1094,
+          "water_max_cm": "9.996976916E-11",
+          "day_water": 367,
+          "solute_max_mg_cm2": "2.656039276E-13",
+          "day_solute": 5,
+          "water_prefix_max_cm": "2.664695882250000000000000000E-10",
+          "water_signed_sum_cm": "2.664695644250000000000000000E-10",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+            "macro.bin": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a"
+          },
+          "daily_digest": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9"
+        }
+      },
+      "saltfarm": {
+        "full": {
+          "count": 1461,
+          "water_max_cm": "5.1042634E-11",
+          "day_water": 95,
+          "solute_max_mg_cm2": "7.75956E-12",
+          "day_solute": 67,
+          "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+          "water_signed_sum_cm": "2.029469918612827652402319300E-8",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+            "macro.bin": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9"
+          },
+          "daily_digest": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815"
+        },
+        "cold": {
+          "count": 1459,
+          "water_max_cm": "5.1042634E-11",
+          "day_water": 95,
+          "solute_max_mg_cm2": "7.75956E-12",
+          "day_solute": 67,
+          "water_prefix_max_cm": "2.081777437582827652402319300E-8",
+          "water_signed_sum_cm": "2.020198752912827652402319300E-8",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+            "macro.bin": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9"
+          },
+          "daily_digest": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6"
+        }
+      }
+    },
+    "O2": {
+      "grass": {
+        "full": {
+          "count": 1827,
+          "water_max_cm": "6.065593187549073E-14",
+          "day_water": 1192,
+          "solute_max_mg_cm2": "0",
+          "day_solute": null,
+          "water_prefix_max_cm": "1.8349761817849073E-13",
+          "water_signed_sum_cm": "-1.067701565346164687201E-13",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+            "macro.bin": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3"
+          },
+          "daily_digest": "6d7fd1c7170356782d6ae37895b865168d156abfe6a6bf1a0f12016a721cc1d9",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        },
+        "cold": {
+          "count": 1825,
+          "water_max_cm": "6.065593187549073E-14",
+          "day_water": 1192,
+          "solute_max_mg_cm2": "0",
+          "day_solute": null,
+          "water_prefix_max_cm": "1.7012404957549073E-13",
+          "water_signed_sum_cm": "-9.33965879316164687201E-14",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "e02c744eb4628574a31b668835378a163f7d53b56f61caacd8d9774166331291",
+            "macro.bin": "99e0dcbf78accd591db2acebaf5c9124de8a58880ac1b8bf595a864136b4c6c3"
+          },
+          "daily_digest": "c9c4c0b4c986aaa2c75fa33fc7f4823b7aa9a819da63dfbbf057310762377f4c",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        }
+      },
+      "hupsel": {
+        "full": {
+          "count": 1096,
+          "water_max_cm": "9.996976916E-11",
+          "day_water": 367,
+          "solute_max_mg_cm2": "2.656039276E-13",
+          "day_solute": 5,
+          "water_prefix_max_cm": "2.664872186250000000000000000E-10",
+          "water_signed_sum_cm": "2.664871948250000000000000000E-10",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+            "macro.bin": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a"
+          },
+          "daily_digest": "eb5d4b4200adf4e885b6efacf5fe2f005318e96531fb13a996bf474a0153b909",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        },
+        "cold": {
+          "count": 1094,
+          "water_max_cm": "9.996976916E-11",
+          "day_water": 367,
+          "solute_max_mg_cm2": "2.656039276E-13",
+          "day_solute": 5,
+          "water_prefix_max_cm": "2.664695882250000000000000000E-10",
+          "water_signed_sum_cm": "2.664695644250000000000000000E-10",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "5a3e7ea8dff7f1bf4bfbaa75a1d6d6b72785b080cbac3e3ebb1615c37878d11e",
+            "macro.bin": "890b76862087eca1e09772f6e00c2f0c3a26dd32d401af9d8c908c0d9945e87a"
+          },
+          "daily_digest": "df1777aeba9faaf31eebfa8fff570ac20e7df28c34d047bc4e40a96a5c50a2e9",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        }
+      },
+      "saltfarm": {
+        "full": {
+          "count": 1461,
+          "water_max_cm": "5.1042634E-11",
+          "day_water": 95,
+          "solute_max_mg_cm2": "7.75956E-12",
+          "day_solute": 67,
+          "water_prefix_max_cm": "2.091048603282827652402319300E-8",
+          "water_signed_sum_cm": "2.029469918612827652402319300E-8",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+            "macro.bin": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9"
+          },
+          "daily_digest": "7a579d4202344611f54fa82def8892530d8b2c535975368c96ee7cc80f5c0815",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        },
+        "cold": {
+          "count": 1459,
+          "water_max_cm": "5.1042634E-11",
+          "day_water": 95,
+          "solute_max_mg_cm2": "7.75956E-12",
+          "day_solute": 67,
+          "water_prefix_max_cm": "2.081777437582827652402319300E-8",
+          "water_signed_sum_cm": "2.020198752912827652402319300E-8",
+          "prefix_limit_claimed": false,
+          "water_vector_breaks": 0,
+          "water_stock_gap_cm": "0",
+          "solute_stock_gap_mg_cm2": "0",
+          "endpoint": {
+            "result.end": "14c1bf9f602d9991199d0c0384ee573d0c7d2203f650e2759b53440f1d7f2db9",
+            "macro.bin": "8ffdb983b2288ecf385b2a33e776f4f8cd6e609b25503a3f6136f6674a1494c9"
+          },
+          "daily_digest": "97bb6eeefe503b5cf84e873edb3a6724275a8dedac39dea900c74b4574000af6",
+          "daily_bytes_equal_O0": true,
+          "endpoint_bytes_equal_O0": true
+        }
+      }
+    }
+  },
+  "full_days_per_opt": 4384,
+  "cold_days_per_opt": 4378,
+  "original_provider": "O2",
+  "scope": "Independent verification of retained outputs on three registered cases and direct dependency comparison. No fresh simulation or assumption of whole SWAP 4.3.1 accuracy. The process-local revision restarts at one on day three. The native endpoint payloads match, and only the build identity differs between releases. No bound asserted on cumulative residuals."
+}

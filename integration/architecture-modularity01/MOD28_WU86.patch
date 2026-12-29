@@ -1,0 +1,41 @@
+diff --git a/integration/architecture-modularity01/verify_scope.py b/integration/architecture-modularity01/verify_scope.py
+index 9cb0e9af28f..87668776033 100644
+--- a/integration/architecture-modularity01/verify_scope.py
++++ b/integration/architecture-modularity01/verify_scope.py
+@@ -574,8 +574,8 @@ LITERAL28 = {
+     '.github/workflows/hupsel-root-accuracy-production.yml': '100644 blob f85e74055c3b224a1c23da7580734a5ffd67b99d',
+     'tests/dataqual15_hupsel/production_diagnostic_native.py': '100644 blob 9b1defd909cb3430de5b4f41859e635714510b8e',
+     '.github/workflows/grass-thermal-production.yml': '100644 blob 70cf32b002cd5531fb96686ace3bf47f04dd324a',
+-    'tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh': '100755 blob 588f5fea020c6034a2dea8df895309631894b445',
+-    'tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh': '100755 blob 08026a3ddbb971a1c961fc20ba56dee97ab71757',
++    'tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh': '100755 blob e9934353d23d3e5227af4d277ba5eeee85eedc8d',
++    'tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh': '100755 blob 26fc0f8596666d2fc2908b8fd18aca252aeb9bae',
+     'tests/fapp/test_ppa_wu02_prescribed_qbot_application_admission.f90': '100644 blob d53efd46924a67f57f7d157f66efb29a458eebc3',
+     '.github/workflows/ppa-wu02-lower-boundary-envelope.yml': '100644 blob 81b561e9682bcc0c777d5c8c38dfdbc2e6736adc',
+     'tests/modularity/test_modular_controls.py': '100644 blob e0b6c5d9ee3f2f965e0611dc14041daf709a8a08',
+diff --git a/tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh b/tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh
+index 588f5fea020..e9934353d23 100755
+--- a/tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh
++++ b/tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh
+@@ -13,7 +13,7 @@ fail(){ echo "PPA_WU02_GATE_FAIL $*" >&2; exit 1; }
+ # The original single-file admission runs on its immutable #324 merge in CI.
+ # This preservation run accepts only the reviewed modular tree and recipes.
+ python3 -B integration/architecture-modularity01/verify_scope.py --output "$BUILD/scope.json"
+-[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'unreviewed modular sources'
++[[ "$(git rev-parse HEAD:src)" == be4f86588e8ab7bd5120168678ff2ac985243d44 ]] || fail 'unreviewed modular sources'
+ grep -Fq '"production_canonical_admitted": true' integration/f-ci/F-CI62P_STATUS.json || fail 'F-CI62 prescribed-qbot canonical authority missing'
+ grep -Fq '"decision": "QUALIFIED_FOR_CURRENT_CANONICAL_ADMISSION_REVIEW"' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 independent authority missing'
+ echo 'PPA_WU02_REVIEWED_MODULAR_SOURCE_TREE=PASS'
+diff --git a/tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh b/tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh
+index 08026a3ddbb..26fc0f85966 100755
+--- a/tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh
++++ b/tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh
+@@ -7,7 +7,7 @@ fail(){ echo "PPA_WU02_INDEPENDENT_FAIL $*" >&2; exit 1; }
+ CANONICAL="0d1798aafbf43417801d75a140e4f4f3cef74bd8"
+ # Require the complete production tree independently of the owner's check.
+ [[ -z "$(git status --porcelain)" ]] || fail 'dirty checkout'
+-[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'production tree drift'
++[[ "$(git rev-parse HEAD:src)" == be4f86588e8ab7bd5120168678ff2ac985243d44 ]] || fail 'production tree drift'
+ grep -Fq '"conclusion": "success"' qualification/F-VQ75_STATUS.json || fail 'independent F-VQ75 PASS absent'
+ grep -Fq '"unsupported_nearby_bottom_mode_fail_closed": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 fail-closed evidence absent'
+ grep -Fq '"O0_O2_semantic_identity": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 O0/O2 evidence absent'

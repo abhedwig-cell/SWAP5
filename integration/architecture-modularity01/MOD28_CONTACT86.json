@@ -1,0 +1,169 @@
+{
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "metadata": {
+    "joint-contact-component": {
+      "id": 18098607571,
+      "digest": "sha256:56a22efd705bd2bdd4c65f4da2bc864a1d7bd5fa21e97a285a964f21499e72d2",
+      "run": 52393431137,
+      "head": "32b5a0fec2759a191cc9eebea800259febc25a05"
+    },
+    "native-contact-O0": {
+      "id": 18099745147,
+      "digest": "sha256:c517e9aa213bf599f58116596441baa0385be0aa393cce439a4bf80a01e09cbd",
+      "run": 52389494616,
+      "head": "e0feb61dd3415f2160cb7de4bead5403e2869388"
+    },
+    "native-contact-O2": {
+      "id": 18099680191,
+      "digest": "sha256:d7661f0b9b360fbc905044b457c5b31594ed0120764223b5781a7a2f177aae9d",
+      "run": 52389494616,
+      "head": "e0feb61dd3415f2160cb7de4bead5403e2869388"
+    }
+  },
+  "current_components": {
+    "joint-contracts": {
+      "verdict": "BORDER_AND_CORRECTED_RATE_HISTORY_O0_O2_PASS",
+      "events": 24,
+      "expected_refusals": 0,
+      "sources": 12,
+      "of_which_overlay": 3
+    },
+    "pocket-contracts": {
+      "verdict": "POSITIVE_POCKET_CLOSURE_O0_O2_PASS",
+      "events": 4,
+      "expected_refusals": 0,
+      "sources": 6,
+      "of_which_overlay": 0
+    },
+    "limiter-ratio-contracts": {
+      "verdict": "ACTUAL_SUBNORMAL_AND_UNMODIFIED_STORAGE_OWNER_O0_O2_PASS",
+      "events": 8,
+      "expected_refusals": 0,
+      "sources": 4,
+      "of_which_overlay": 0
+    },
+    "current-view-contracts": {
+      "verdict": "CURRENT_GROUNDWATER_REAL_INTERFACE_O0_O2_PASS",
+      "events": 4,
+      "expected_refusals": 0,
+      "sources": 18,
+      "of_which_overlay": 3
+    },
+    "positive-pond-contracts": {
+      "verdict": "POSITIVE_POND_REAL_INTERFACES_O0_O2_PASS",
+      "events": 4,
+      "expected_refusals": 0,
+      "sources": 10,
+      "of_which_overlay": 3
+    },
+    "contact-pore-volume": {
+      "verdict": "PORE_VOLUME_REAL_PROJECTION_O0_O2_PASS",
+      "events": 4,
+      "expected_refusals": 0,
+      "sources": 2,
+      "of_which_overlay": 1
+    },
+    "contact-upper-support": {
+      "verdict": "UPPER_SUPPORT_REAL_PROJECTION_O0_O2_PASS",
+      "events": 4,
+      "expected_refusals": 0,
+      "sources": 2,
+      "of_which_overlay": 1
+    },
+    "current-source-contracts": {
+      "verdict": "SCOPED_CURRENT_SOURCE_INTERFACE_O0_O2_PASS",
+      "events": 6,
+      "expected_refusals": 2,
+      "sources": 3,
+      "of_which_overlay": 1
+    },
+    "source-event-contracts": {
+      "verdict": "SOURCE_PHASE_EVENT_AND_ORIGINAL_INT13_O0_O2_PASS",
+      "events": 12,
+      "expected_refusals": 0,
+      "sources": 14,
+      "of_which_overlay": 0
+    }
+  },
+  "earlier_thermal": {
+    "O0": {
+      "receipt": {
+        "head": "9cb2d6c7c6aef6cf0d55bfeac25fbfdd6400c409",
+        "optimization": "O0",
+        "exe_sha256": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+        "binding": "2ac059820a90210e32d668ecbb29ff1276a8909f299c03bd37f1186af98b4096",
+        "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+        "contact_qualified": false,
+        "full_energy_balance_complete": false
+      },
+      "analysis": {
+        "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+        "intervals": 1038,
+        "node_rows": 116256,
+        "independent_conductive_boundary_intervals": 1038,
+        "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+        "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+        "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+        "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+        "conductive_boundary_into_j_cm2": 70.69694642034443,
+        "raw_theta_domain_error_rows": 0,
+        "max_raw_theta_domain_error": 0.0,
+        "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+        "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+        "native_root_rate_integral_cm": 0.0020373806217213147,
+        "full_energy_balance_complete": false,
+        "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+        "missing": [
+          "gas flow and external gas donor temperatures",
+          "external liquid donor temperatures and advective time quadrature",
+          "macropore sensible-energy partition/transport",
+          "atmospheric latent/radiation, vapor and phase-change ownership"
+        ]
+      },
+      "source_count": 213,
+      "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+      "logged_rows": 34,
+      "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014"
+    },
+    "O2": {
+      "receipt": {
+        "head": "9cb2d6c7c6aef6cf0d55bfeac25fbfdd6400c409",
+        "optimization": "O2",
+        "exe_sha256": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+        "binding": "6ffa11ada565287c37b7399ee4360aa1b5c858c17e8bf50e936572a7ebe8825d",
+        "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+        "contact_qualified": false,
+        "full_energy_balance_complete": false
+      },
+      "analysis": {
+        "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+        "intervals": 1038,
+        "node_rows": 116256,
+        "independent_conductive_boundary_intervals": 1038,
+        "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+        "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+        "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+        "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+        "conductive_boundary_into_j_cm2": 70.69694642034443,
+        "raw_theta_domain_error_rows": 0,
+        "max_raw_theta_domain_error": 0.0,
+        "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+        "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+        "native_root_rate_integral_cm": 0.0020373806217213147,
+        "full_energy_balance_complete": false,
+        "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+        "missing": [
+          "gas flow and external gas donor temperatures",
+          "external liquid donor temperatures and advective time quadrature",
+          "macropore sensible-energy partition/transport",
+          "atmospheric latent/radiation, vapor and phase-change ownership"
+        ]
+      },
+      "source_count": 213,
+      "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+      "logged_rows": 34,
+      "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014"
+    }
+  },
+  "scope": "Current component workflow only. Earlier native contact trials timed out at 90 s at both levels. The separate day-one thermal analysis uses the same code and source digests as the candidate. No coupled contact, original trajectory or full energy qualification."
+}
