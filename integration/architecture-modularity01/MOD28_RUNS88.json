@@ -1,0 +1,870 @@
+{
+  "canonical": "8a453b14502a3396fb547859575c59403d31118f",
+  "measured": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "candidate": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+  "tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+  "changes": [
+    ".github/workflows/hupsel-production-diagnostic.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+    "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+    "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+    "tests/performance/perf01_canonical_bridge15.py"
+  ],
+  "local_merge_tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+  "perf01": {
+    "status": "HISTORICAL_PERF01_EXECUTOR28_AND_TRACE_PRESERVATION_PASS",
+    "historical": "5b03f3587d983606f854596b84edc767ea853b5b",
+    "self_tests": 16,
+    "scope_and_literal_tests": 37,
+    "verified_inputs": 252,
+    "run": 52398921416,
+    "receipt": "58b38a9c41ea1eb79ccb4b1652576f5086e0908c059ca4588aea9709e888d883",
+    "native_in_bridge": false
+  },
+  "hosted": {
+    "mod28-hupsel-O0": {
+      "id": 18102705085,
+      "digest": "sha256:d4d8935c4cf312213d0d90f52ffd4c1d317dd8b3dacea5eafd6863990efeef5d"
+    },
+    "mod28-hupsel-O2": {
+      "id": 18100268924,
+      "digest": "sha256:9f7f404a0eb90a1afac41b5601bbbe5bd5fb25881b8801d48d2617304f689f58"
+    },
+    "mod28-independent-contracts": {
+      "id": 18101516548,
+      "digest": "sha256:18d04caf476204dbc46df9a02acb49428a751533d6199a7b51a7770c8b4378cc"
+    },
+    "mod28-original-real-macro-trial": {
+      "id": 18101577910,
+      "digest": "sha256:5b695949f040e38b442fb8e7a39005ff37b8c259ef203fac11610147ceacade7"
+    },
+    "mod28-project-O0": {
+      "id": 18102546643,
+      "digest": "sha256:f54a0435c7c8d729de6153143d1aeb1c1dab4bd819356eb876235634aa960275",
+      "builds": {
+        "ordinary": {
+          "provider_count": 233,
+          "concrete_executor_linked": false,
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "executable_sha256": "84a2f8866c72e73d1fc025b4c6d9b79e869687f6cf2719b104e8ad5ccf06e592"
+        },
+        "native": {
+          "provider_count": 205,
+          "concrete_executor_linked": true,
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "executable_sha256": "52f45f5cd259fc8f9421ab2961749a99c82db166c10d30ea7d1d76b880fd7b8b"
+        }
+      }
+    },
+    "mod28-project-O2": {
+      "id": 18102705674,
+      "digest": "sha256:6e3632b14ace183d38dbff52b8c2960a25c4ce5ffe780c54a7b5f127fb9d5af2",
+      "builds": {
+        "ordinary": {
+          "provider_count": 233,
+          "concrete_executor_linked": false,
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "executable_sha256": "f3cb73ab20b03fa456d8ae6cd54a344dd320f5a2374cc7e0451860422bbf8b79"
+        },
+        "native": {
+          "provider_count": 205,
+          "concrete_executor_linked": true,
+          "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+          "executable_sha256": "bb53584a811d8864a12552cdf059efa1d2ba3f00ba65bb8881b98b40454e8fad"
+        }
+      }
+    }
+  },
+  "selection": {
+    "native_required": true,
+    "paths": 113,
+    "status": "BLOCKED_OWNER_SELECTION",
+    "inherited_pass": false,
+    "required_followup": [
+      "affected state/solver physical composition",
+      "affected owner integration/admission and restart/coupling gates",
+      "full moving F-CI when admission authority requires it"
+    ]
+  },
+  "independent_local": {
+    "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "events": 116,
+    "records": 16,
+    "stdout_sha256": {
+      "assimilation": {
+        "0": "e5f227eb3bb865909f679ba93e901b2c23c7de1c7f15010ff7ea73171e454d99",
+        "2": "e5f227eb3bb865909f679ba93e901b2c23c7de1c7f15010ff7ea73171e454d99"
+      },
+      "boesten": {
+        "0": "cdc46bcf142ebd693c82a7bc4c64a35e255fab8785653ce9eb6ca5ce79f9a679",
+        "2": "cdc46bcf142ebd693c82a7bc4c64a35e255fab8785653ce9eb6ca5ce79f9a679"
+      },
+      "drainage": {
+        "0": "c9b261c8ea7de9801ca29ad9f6437873095f92221fd6f4f8edb8c02a310244d9",
+        "2": "c9b261c8ea7de9801ca29ad9f6437873095f92221fd6f4f8edb8c02a310244d9"
+      },
+      "low_air_policy": {
+        "0": "861b510aa8c08dd700d657ac34ec0fbd91c016b4d024a75feebb670724a98cc4",
+        "2": "861b510aa8c08dd700d657ac34ec0fbd91c016b4d024a75feebb670724a98cc4"
+      },
+      "macropore_core_profile": {
+        "0": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
+        "2": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d"
+      },
+      "macropore_policy": {
+        "0": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
+        "2": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c"
+      },
+      "root_contract": {
+        "0": "085ed8177eb05b3ca94d42755a75359cf16832f94ce2e7331f95fff99893a6fd",
+        "2": "085ed8177eb05b3ca94d42755a75359cf16832f94ce2e7331f95fff99893a6fd"
+      },
+      "root_oxygen": {
+        "0": "06110dd0c447ed9f601198daab2f6d938f67fd43620682848077eb9bdc9229f7",
+        "2": "06110dd0c447ed9f601198daab2f6d938f67fd43620682848077eb9bdc9229f7"
+      }
+    }
+  },
+  "writer88": {
+    "staged": "f13e39a382b77560c1306786f57917e3a3d7d48c",
+    "tree": "e7eeba4f7eea86e3353ee37be1ebc872c38cf67c",
+    "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+    "builds": {
+      "O0": {
+        "candidate": "1b89e797f4d22e16c7b2021f894da88992e30d9b",
+        "cold_build_sha256": "65b02526f0a6549da0070549214c0b95dca9d979e5c8d85c82abf487efcdd495",
+        "exe": "0bc326e11274e4fec0678a48068550b2e6ea6278522a31f2af364df869891416",
+        "ci_exe": "ff0f17608051a04cae10833369b13dc233bfd5678c6b87b3b2c002730039475a",
+        "ci_build_artifact": 18101396602,
+        "ci_compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "local_compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "matched_provider_digests": 232,
+        "matched_input_digests": 153,
+        "matched_publication_source": true,
+        "matched_compiler_flags_excluding_module_directories": [
+          "-O0",
+          "-ffree-line-length-none",
+          "-fopenmp",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow"
+        ],
+        "normalized_sha256": "34d7702f1f033e875f604e98b6b58037c49a3b93fd16d8b3286aff1599167a02"
+      },
+      "O2": {
+        "candidate": "1b89e797f4d22e16c7b2021f894da88992e30d9b",
+        "cold_build_sha256": "2bae2cee4877d712feca80a760546483ac8690433f0f42af992c043e8d0c0cd2",
+        "exe": "b3a81f6fec8418250a38772ce805d96f38c468aae1746f5fbc9c68794a5328af",
+        "ci_exe": "1e93c794bc2cd34d8502f2202d2c42c89829d5ac4fbc1f3772f45f47885a6a0a",
+        "ci_build_artifact": 18100172491,
+        "ci_compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "local_compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+        "matched_provider_digests": 232,
+        "matched_input_digests": 153,
+        "matched_publication_source": true,
+        "matched_compiler_flags_excluding_module_directories": [
+          "-O2",
+          "-ffree-line-length-none",
+          "-fopenmp",
+          "-fcheck=all",
+          "-fbacktrace",
+          "-ffpe-trap=invalid,zero,overflow"
+        ],
+        "normalized_sha256": "cf1867a90f94bd42ca7ce389ab6d90bab63b79bbf37d98b62410579e616a694f"
+      }
+    },
+    "runs": {
+      "O0": {
+        "files": {
+          "temperature.csv": "877c852a29d28aa407a094d3543d98e34805bd747811a54d58c1e3fd66514b2c",
+          "endpoint.csv": "5c1a20021e2a8823d2f157aa6b9644d3a3dc62f191960382acba9c436d66aaf0",
+          "state.csv": "847b662d0f055d636dbc469549ec89c9ca1ae7490413ef86ce727362512faed9",
+          "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+          "crop.csv": "5dca4f93e486e8fc0960778ddc048f4aa7d8d4b4f6125f9d1164be257bd1cec2",
+          "budget.csv": "cbd2050c7e44b2b9dbe0b7bdaa62a266de8d8e285c2f3b079c682332a4ee6319",
+          "checkpoint.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd",
+          "restart.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd"
+        },
+        "day2": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+        "balances": {
+          "water": {
+            "unit": "cm",
+            "net": "5.1144556E-14",
+            "absolute_max": "4.1045E-14",
+            "discontinuities": 0
+          },
+          "solute": {
+            "unit": "mg_cm2",
+            "net": "-7.40321617514297388183049899120E-11",
+            "absolute_max": "9.739504931256957100E-12",
+            "discontinuities": 0
+          }
+        },
+        "substeps": 994976,
+        "windows": 526,
+        "cold_day": 525,
+        "controls": {
+          "writer_refusals": 6,
+          "application_refusals": 11,
+          "day525_rejected": 36,
+          "nonadvancing_control": 1
+        }
+      },
+      "O2": {
+        "files": {
+          "temperature.csv": "877c852a29d28aa407a094d3543d98e34805bd747811a54d58c1e3fd66514b2c",
+          "endpoint.csv": "5c1a20021e2a8823d2f157aa6b9644d3a3dc62f191960382acba9c436d66aaf0",
+          "state.csv": "847b662d0f055d636dbc469549ec89c9ca1ae7490413ef86ce727362512faed9",
+          "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+          "crop.csv": "5dca4f93e486e8fc0960778ddc048f4aa7d8d4b4f6125f9d1164be257bd1cec2",
+          "budget.csv": "cbd2050c7e44b2b9dbe0b7bdaa62a266de8d8e285c2f3b079c682332a4ee6319",
+          "checkpoint.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd",
+          "restart.bin": "2c4c49527419a0591dad0c129c84d6f2b5fbfee100966bc71376d161e01d75fd"
+        },
+        "day2": "b7b9e4d294a7880f4ff3105f43342384fc6fd1a90b78e24ec34fe01f6491f84a",
+        "balances": {
+          "water": {
+            "unit": "cm",
+            "net": "5.1144556E-14",
+            "absolute_max": "4.1045E-14",
+            "discontinuities": 0
+          },
+          "solute": {
+            "unit": "mg_cm2",
+            "net": "-7.40321617514297388183049899120E-11",
+            "absolute_max": "9.739504931256957100E-12",
+            "discontinuities": 0
+          }
+        },
+        "substeps": 994976,
+        "windows": 526,
+        "cold_day": 525,
+        "controls": {
+          "writer_refusals": 6,
+          "application_refusals": 11,
+          "day525_rejected": 36,
+          "nonadvancing_control": 1
+        }
+      }
+    }
+  },
+  "thermal88": {
+    "actor": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "run": 52393432796,
+    "job": 162063510854,
+    "artifact": 18101851301,
+    "grass": {
+      "O0": {
+        "days": 3,
+        "own_restart": "1 to 3",
+        "strict_checkpoint": "f77e5e6e0a8134bd78f8a29fbfa2c355015e52a174b396f1fcbb632065593e12",
+        "raw": {
+          "budget.csv": "c23437a782757407e54fa02ef1ea9fe42b11d21a5229caefae1e82f9616514d8",
+          "crop.csv": "a00ec8c49ae9f3e58a429c719e80f738fab65489efd56aa63b6b6e1319a28a5d",
+          "conductive_budget.csv": "f5bcf7c75cf2b124bdb5558f21e6d38ed8435cd2fbd378be33d3892c03a2e42b",
+          "state.csv": "ae9613e58f27ee1fb64564d86130c1608d4c020b13a79d2ad291411fea7d6861",
+          "endpoint.csv": "a8949965d7ad92304f66b31aeeb78ada459a24e512a683db9f9262d6458840e1"
+        },
+        "accepted_steps": 5155,
+        "max_water_cm": 2.3619994848900205e-14,
+        "max_conductive_residual_J_cm2": 4.7407411329913884e-11,
+        "invalid_restarts": 10,
+        "profile_controls": 8
+      },
+      "O2": {
+        "days": 3,
+        "own_restart": "1 to 3",
+        "strict_checkpoint": "48d74da64e78e03c464d00b80e56c03fec83d94da627c73a5696a8fefeb6a63e",
+        "raw": {
+          "budget.csv": "c23437a782757407e54fa02ef1ea9fe42b11d21a5229caefae1e82f9616514d8",
+          "crop.csv": "a00ec8c49ae9f3e58a429c719e80f738fab65489efd56aa63b6b6e1319a28a5d",
+          "conductive_budget.csv": "f5bcf7c75cf2b124bdb5558f21e6d38ed8435cd2fbd378be33d3892c03a2e42b",
+          "state.csv": "ae9613e58f27ee1fb64564d86130c1608d4c020b13a79d2ad291411fea7d6861",
+          "endpoint.csv": "a8949965d7ad92304f66b31aeeb78ada459a24e512a683db9f9262d6458840e1"
+        },
+        "accepted_steps": 5155,
+        "max_water_cm": 2.3619994848900205e-14,
+        "max_conductive_residual_J_cm2": 4.7407411329913884e-11,
+        "invalid_restarts": 10,
+        "profile_controls": 8
+      }
+    },
+    "andelst": {
+      "O0": {
+        "endpoint": 1.0169999999998254,
+        "seed_sha256": "c9b2511ca1d529b9d702e8b050a169006f59976e9d2bcab55a2b9414d92473b7",
+        "own_restart_sha256": "3d33bc6951161a9b6939e50bfdb29cb372569de933d89e197cd41565635d59fd",
+        "physical_sha256": "3f3766de476f362cf8db5377b13d782d948c50372c83b287869873a58832902c",
+        "max_water_cm": 2.2854764955559936e-14,
+        "direct_macro_cm": [
+          0.0012339179054972613,
+          0.0001542740292562361
+        ],
+        "refusals": 3
+      },
+      "O2": {
+        "endpoint": 1.0169999999998254,
+        "seed_sha256": "49676abb9533a31a1ace3b871c9b94019b71dbc8029ee0122ab845d75dc13a7a",
+        "own_restart_sha256": "9138fab2d8fc67b23b282eea88df9f5d3187267eb4804f7e702e3386370681bc",
+        "physical_sha256": "3f3766de476f362cf8db5377b13d782d948c50372c83b287869873a58832902c",
+        "max_water_cm": 2.2854764955559936e-14,
+        "direct_macro_cm": [
+          0.0012339179054972613,
+          0.0001542740292562361
+        ],
+        "refusals": 3
+      }
+    },
+    "scope": "Own disk recovery and original controls in the short profiles only. The macro payload excludes the 8-byte magic, executable binding and CRC in cross-optimization checks. No full Andelst, free contact, crop equivalence or seasonal energy claim."
+  },
+  "native87": {
+    "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+    "metadata": {
+      "native-contact-O0": {
+        "name": "native-contact-O0",
+        "id": 18102410120,
+        "workflow_run": {
+          "id": 52393434791,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/modularity28-e7-publication-preservation",
+          "head_sha": "32b5a0fec2759a191cc9eebea800259febc25a05"
+        },
+        "digest": "sha256:5250eac8740cd737998f54b8e8b51d050415d689e035ecae50d666713560741f",
+        "size_in_bytes": 22274621
+      },
+      "native-contact-O2": {
+        "name": "native-contact-O2",
+        "id": 18101026504,
+        "workflow_run": {
+          "id": 52393434791,
+          "repository_id": 1357193305,
+          "head_repository_id": 1357193305,
+          "head_branch": "codex/modularity28-e7-publication-preservation",
+          "head_sha": "32b5a0fec2759a191cc9eebea800259febc25a05"
+        },
+        "digest": "sha256:55579b0e155885b51ca6fdde4e097e0beda619260c138a1fb3e8c360a52a05c7",
+        "size_in_bytes": 20796326
+      }
+    },
+    "current_thermal": {
+      "O0": {
+        "receipt": {
+          "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+          "optimization": "O0",
+          "exe_sha256": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+          "binding": "2ac059820a90210e32d668ecbb29ff1276a8909f299c03bd37f1186af98b4096",
+          "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+          "contact_qualified": false,
+          "full_energy_balance_complete": false
+        },
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0.0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        },
+        "source_count": 213,
+        "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "logged_rows": 34,
+        "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014",
+        "same_as_previous_archive_sha256": {
+          "build/native.exe": "59c7820a2528f2d4ed22b1abdbc46de339fc4d31956c7a4d07cca3f16d6a50c9",
+          "contact-0/progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+          "contact-0/cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+          "independent-prefix/THERMAL_ANALYSIS.json": "3c187ea920b3440c728305bd42b964f0e3012b92bd09a261e23896e9d04ae121",
+          "independent-prefix/actual-thermal.csv": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f"
+        }
+      },
+      "O2": {
+        "receipt": {
+          "head": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+          "optimization": "O2",
+          "exe_sha256": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+          "binding": "6ffa11ada565287c37b7399ee4360aa1b5c858c17e8bf50e936572a7ebe8825d",
+          "thermal_sha256": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f",
+          "contact_qualified": false,
+          "full_energy_balance_complete": false
+        },
+        "analysis": {
+          "status": "ACTUAL_FIRST_DAY_THERMAL_DATA_INDEPENDENTLY_VERIFIED",
+          "intervals": 1038,
+          "node_rows": 116256,
+          "independent_conductive_boundary_intervals": 1038,
+          "max_capacity_reconstruction_error_j_cm3_k": 1.3322676295501878e-15,
+          "max_nodal_legacy_energy_error_j_cm2": 7.3779489818848e-14,
+          "max_column_legacy_energy_error_j_cm2": 2.3604312948677375e-12,
+          "legacy_average_capacity_storage_change_j_cm2": 70.69694642035095,
+          "conductive_boundary_into_j_cm2": 70.69694642034443,
+          "raw_theta_domain_error_rows": 0,
+          "max_raw_theta_domain_error": 0.0,
+          "diagnostic_unclipped_theta_profile_stock_change_j_cm2": 69.54984235604901,
+          "diagnostic_profile_stock_minus_conduction_j_cm2": -1.1471040642954193,
+          "native_root_rate_integral_cm": 0.0020373806217213147,
+          "full_energy_balance_complete": false,
+          "diagnostic_scope": "Raw matrix theta-profile linear-mixture extension; not whole matrix/macro physical stock qualification. No heat flux inferred from residual.",
+          "missing": [
+            "gas flow and external gas donor temperatures",
+            "external liquid donor temperatures and advective time quadrature",
+            "macropore sensible-energy partition/transport",
+            "atmospheric latent/radiation, vapor and phase-change ownership"
+          ]
+        },
+        "source_count": 213,
+        "progress": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+        "logged_rows": 34,
+        "last_logged": "3,34, 2.81399999999958528E+000, 2.81599999999958506E+000,17,0,9,0, 1.34805361318157679E-014",
+        "same_as_previous_archive_sha256": {
+          "build/native.exe": "e14c582ef4d9b542167dc47d4f1cf8fd2fa90a786cb0b9a95b05ba06d517f5e0",
+          "contact-0/progress.csv": "e5790b88261be308ad4e81d6dcb349d9523cd8d0c1e0fb7f3679359f5f058952",
+          "contact-0/cost.csv": "896e6009383b9b128d3fd14814823c5bd02fe5a2589145d88e4afe48ae23afa6",
+          "independent-prefix/THERMAL_ANALYSIS.json": "3c187ea920b3440c728305bd42b964f0e3012b92bd09a261e23896e9d04ae121",
+          "independent-prefix/actual-thermal.csv": "66322762998abff3803e2debbc2080f97ee24cf93c222e99ff13f358f8dc240f"
+        }
+      }
+    },
+    "scope": "Same native binary, contact-0 progress and cost through 34 segments as previous archive at each optimization. A timed-out process is not an accepted trajectory. Fallback thermal day one only. No scientific admission."
+  },
+  "root88": {
+    "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "job": 162063504245,
+    "artifact": 18102466061,
+    "component": "CURRENT_ROOT_API_DEFAULT_AND_REFINED_FROZEN_ALGORITHM_CONTRACTS_PASS",
+    "selected_nodes": 64,
+    "thermal": "SPRINT03_CURRENT_RUNTIME_AND_THERMAL_TEMPORAL_CONTRACT_PASS",
+    "profiles": {
+      "O0": {
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "source_match_with_local_writer": true,
+        "exe": "ab42b1c96f5d77b3c49b851a57b941644b1cf7f765ac7ae66930e3c6d1b37396",
+        "writer_refusals": 6,
+        "app_refusals": 11,
+        "additional_owner_cases": 0,
+        "selector": [
+          "profile-switch",
+          "unknown-profile"
+        ],
+        "exact_disk_windows": [
+          {
+            "start": 1,
+            "end": 2,
+            "matching_rows": {
+              "budget.csv": 1,
+              "crop.csv": 0
+            }
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "matching_rows": {
+              "budget.csv": 1,
+              "crop.csv": 0
+            }
+          }
+        ],
+        "full7": {
+          "budget.csv": "de92f5146bd71f4f290c4439858c91fd439eb3557534b73b20776894fbc796ba",
+          "checkpoint-1.bin": "65b141721c70d7aa8b71ad8be0ab009948e425c5303fc58e57c51f985ae4cee0",
+          "checkpoint-6.bin": "9013ad0cb87cb2676d8115b9d7e05e5d38a9fa0046e4fd48bde0c6535bdcf193",
+          "checkpoint-2.bin": "302db9fb2ce70f7356a0658d514665390bcbffa4f11662a22726649e23f907eb",
+          "checkpoint-7.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d",
+          "endpoint.csv": "fbd8840e47949631380edb3fd1bbfa4d3ede1b40f1e95bd3e51429bf6d2fd3eb",
+          "checkpoint.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+          "restart.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "state.csv": "94645850c9b76a24e2cd3f9ec8e59e6fb6e8fae985709ddba36f8f39aa56c421",
+          "temperature.csv": "9a7ef0736ae21272738ba55a57b37e338aab929e43daf5c60849d7eae272501d"
+        }
+      },
+      "O2": {
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "source_match_with_local_writer": true,
+        "exe": "e2377c54cefd233f34d816046adcc7adf901b3cbd96017b14bb8f8d41c7a0d02",
+        "writer_refusals": 6,
+        "app_refusals": 11,
+        "additional_owner_cases": 0,
+        "selector": [
+          "profile-switch",
+          "unknown-profile"
+        ],
+        "exact_disk_windows": [
+          {
+            "start": 1,
+            "end": 2,
+            "matching_rows": {
+              "budget.csv": 1,
+              "crop.csv": 0
+            }
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "matching_rows": {
+              "budget.csv": 1,
+              "crop.csv": 0
+            }
+          }
+        ],
+        "full7": {
+          "budget.csv": "de92f5146bd71f4f290c4439858c91fd439eb3557534b73b20776894fbc796ba",
+          "checkpoint-1.bin": "65b141721c70d7aa8b71ad8be0ab009948e425c5303fc58e57c51f985ae4cee0",
+          "checkpoint-2.bin": "302db9fb2ce70f7356a0658d514665390bcbffa4f11662a22726649e23f907eb",
+          "checkpoint-6.bin": "9013ad0cb87cb2676d8115b9d7e05e5d38a9fa0046e4fd48bde0c6535bdcf193",
+          "checkpoint-7.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "checkpoint.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "crop.csv": "24bdf5126d0261b825e6779db798c20bfc84eadc038138882fa4afb91c337d2d",
+          "endpoint.csv": "fbd8840e47949631380edb3fd1bbfa4d3ede1b40f1e95bd3e51429bf6d2fd3eb",
+          "germination.csv": "50e1c94cf87e2cd3623fab954a781da23a823c1747a1ebd51a34f951054ca3dc",
+          "state.csv": "94645850c9b76a24e2cd3f9ec8e59e6fb6e8fae985709ddba36f8f39aa56c421",
+          "restart.bin": "d068544063d0fca7516947affd0ec4776e69cfcc3e286528a9691deb0b1d01b7",
+          "temperature.csv": "9a7ef0736ae21272738ba55a57b37e338aab929e43daf5c60849d7eae272501d"
+        }
+      }
+    },
+    "whole_scientific_admission": false,
+    "different_outputs": []
+  },
+  "fallow88": {
+    "actor": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "run": 52398921416,
+    "results": [
+      {
+        "artifact": 18102705085,
+        "digest": "sha256:d4d8935c4cf312213d0d90f52ffd4c1d317dd8b3dacea5eafd6863990efeef5d",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "optimization": "O0",
+        "rows": 121,
+        "joined_windows": [
+          6,
+          25,
+          90
+        ],
+        "checks": {
+          "water": {
+            "unit": "cm",
+            "net": "-2.375485E-14",
+            "absolute_max": "2.302898E-14",
+            "discontinuities": 0
+          },
+          "solute": {
+            "unit": "mg_cm2",
+            "net": "-5.976491655085854324738872561146E-11",
+            "absolute_max": "9.564089309277843322E-12",
+            "discontinuities": 0
+          }
+        },
+        "records": {
+          "five": {
+            "day": 5,
+            "water": 2.3092638912203256e-14,
+            "solute": 4.249045559845399e-12,
+            "windows": 6,
+            "parent": null,
+            "sha256": {
+              "state.csv": "83306a1abcf4406d988527b7c51367f92060c43d064e573b3dbacd7aaa9c43a2",
+              "temperature.csv": "952589f730f7920185c778fe6f8cdf30d8282b8cd8060648805784831a2cbe50",
+              "endpoint.csv": "d5eea4c7dbeb0baff0e6cdcfa5d1c6c222a4623f995a6d50501260eb7bb5d447",
+              "restart.bin": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848",
+              "budget.csv": "10c3b048e7474f5639ff030438c91196689e4e32263a6fb4c97f66e44835badf",
+              "checkpoint.bin": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848"
+            }
+          },
+          "full120": {
+            "day": 120,
+            "water": 2.3092638912203256e-14,
+            "solute": 9.56408563457245e-12,
+            "windows": 121,
+            "parent": null,
+            "sha256": {
+              "state.csv": "2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b",
+              "temperature.csv": "423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e",
+              "endpoint.csv": "7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1",
+              "restart.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c",
+              "budget.csv": "9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553",
+              "checkpoint.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c"
+            }
+          },
+          "direct30": {
+            "day": 30,
+            "water": 2.3092638912203256e-14,
+            "solute": 4.249045559845399e-12,
+            "windows": 31,
+            "parent": null,
+            "sha256": {
+              "state.csv": "54e8000ad33ce502d1e66f0e66c5cd384cd022aa7d7145848b4212ca6a637aaf",
+              "temperature.csv": "15a01c1030d9a49685722c218fffde4e324e62588b002261a11062f1abed7319",
+              "endpoint.csv": "381e13723b1a085c5c7ca1ec89f2e6ebd9c391ad541e20870548de665d84a223",
+              "restart.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+              "budget.csv": "3202ee28201264992aadecb1e0e629dbb180a70449a02da3650b79804f41cad7",
+              "checkpoint.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c"
+            }
+          },
+          "restart30": {
+            "day": 30,
+            "water": 1.0685896612017132e-14,
+            "solute": 1.6772000455134162e-12,
+            "windows": 25,
+            "parent": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848",
+            "sha256": {
+              "state.csv": "54e8000ad33ce502d1e66f0e66c5cd384cd022aa7d7145848b4212ca6a637aaf",
+              "temperature.csv": "15a01c1030d9a49685722c218fffde4e324e62588b002261a11062f1abed7319",
+              "endpoint.csv": "381e13723b1a085c5c7ca1ec89f2e6ebd9c391ad541e20870548de665d84a223",
+              "restart.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+              "budget.csv": "9441528eb6440c0c991b125c41e63bd4958a9e374eb3af1f2a4839c4021290ea",
+              "checkpoint.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c"
+            }
+          },
+          "restart120": {
+            "day": 120,
+            "water": 2.1760371282653068e-14,
+            "solute": 9.56408563457245e-12,
+            "windows": 90,
+            "parent": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+            "sha256": {
+              "state.csv": "2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b",
+              "temperature.csv": "423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e",
+              "endpoint.csv": "7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1",
+              "restart.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c",
+              "budget.csv": "5b07a878ca41081089746997b878cc32a0d59b89957c55392360a30fad2f5fc4",
+              "checkpoint.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c"
+            }
+          }
+        }
+      },
+      {
+        "artifact": 18100268924,
+        "digest": "sha256:9f7f404a0eb90a1afac41b5601bbbe5bd5fb25881b8801d48d2617304f689f58",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "optimization": "O2",
+        "rows": 121,
+        "joined_windows": [
+          6,
+          25,
+          90
+        ],
+        "checks": {
+          "water": {
+            "unit": "cm",
+            "net": "-2.375485E-14",
+            "absolute_max": "2.302898E-14",
+            "discontinuities": 0
+          },
+          "solute": {
+            "unit": "mg_cm2",
+            "net": "-5.976491655085854324738872561146E-11",
+            "absolute_max": "9.564089309277843322E-12",
+            "discontinuities": 0
+          }
+        },
+        "records": {
+          "five": {
+            "day": 5,
+            "water": 2.3092638912203256e-14,
+            "solute": 4.249045559845399e-12,
+            "windows": 6,
+            "parent": null,
+            "sha256": {
+              "state.csv": "83306a1abcf4406d988527b7c51367f92060c43d064e573b3dbacd7aaa9c43a2",
+              "temperature.csv": "952589f730f7920185c778fe6f8cdf30d8282b8cd8060648805784831a2cbe50",
+              "endpoint.csv": "d5eea4c7dbeb0baff0e6cdcfa5d1c6c222a4623f995a6d50501260eb7bb5d447",
+              "restart.bin": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848",
+              "budget.csv": "10c3b048e7474f5639ff030438c91196689e4e32263a6fb4c97f66e44835badf",
+              "checkpoint.bin": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848"
+            }
+          },
+          "full120": {
+            "day": 120,
+            "water": 2.3092638912203256e-14,
+            "solute": 9.56408563457245e-12,
+            "windows": 121,
+            "parent": null,
+            "sha256": {
+              "state.csv": "2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b",
+              "temperature.csv": "423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e",
+              "endpoint.csv": "7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1",
+              "restart.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c",
+              "budget.csv": "9681b57322c224b1a8f8728ab2c2ef464d054aefe2c129c55121d88d1bcc1553",
+              "checkpoint.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c"
+            }
+          },
+          "direct30": {
+            "day": 30,
+            "water": 2.3092638912203256e-14,
+            "solute": 4.249045559845399e-12,
+            "windows": 31,
+            "parent": null,
+            "sha256": {
+              "state.csv": "54e8000ad33ce502d1e66f0e66c5cd384cd022aa7d7145848b4212ca6a637aaf",
+              "temperature.csv": "15a01c1030d9a49685722c218fffde4e324e62588b002261a11062f1abed7319",
+              "endpoint.csv": "381e13723b1a085c5c7ca1ec89f2e6ebd9c391ad541e20870548de665d84a223",
+              "restart.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+              "budget.csv": "3202ee28201264992aadecb1e0e629dbb180a70449a02da3650b79804f41cad7",
+              "checkpoint.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c"
+            }
+          },
+          "restart30": {
+            "day": 30,
+            "water": 1.0685896612017132e-14,
+            "solute": 1.6772000455134162e-12,
+            "windows": 25,
+            "parent": "3cef8dce14bd46403b3fe8417645e13791a6e049baf925be5207e3eae34e4848",
+            "sha256": {
+              "state.csv": "54e8000ad33ce502d1e66f0e66c5cd384cd022aa7d7145848b4212ca6a637aaf",
+              "temperature.csv": "15a01c1030d9a49685722c218fffde4e324e62588b002261a11062f1abed7319",
+              "endpoint.csv": "381e13723b1a085c5c7ca1ec89f2e6ebd9c391ad541e20870548de665d84a223",
+              "restart.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+              "budget.csv": "9441528eb6440c0c991b125c41e63bd4958a9e374eb3af1f2a4839c4021290ea",
+              "checkpoint.bin": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c"
+            }
+          },
+          "restart120": {
+            "day": 120,
+            "water": 2.1760371282653068e-14,
+            "solute": 9.56408563457245e-12,
+            "windows": 90,
+            "parent": "21e539cba47d6e7c710432ba145b15f97bb5d98b39189243c779d30f5b8c3c1c",
+            "sha256": {
+              "state.csv": "2c7c7230db93738139b6568bdfe8ac7b65141f2ea9beb2e4600d030fd3a52a0b",
+              "temperature.csv": "423be0cde7fdae4bc80cbd17c7408726632bd3a6d27bc6d27cc6164bb5cd4d5e",
+              "endpoint.csv": "7c531c06d1e914c2991038688984b60dcaa8d50ba80ba306c0b8aa2593caf9e1",
+              "restart.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c",
+              "budget.csv": "5b07a878ca41081089746997b878cc32a0d59b89957c55392360a30fad2f5fc4",
+              "checkpoint.bin": "909bf2dee047a96d49d040fc46530536c4595d7130e27795ace0efdb7914141c"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "contract-evidence": {
+    "head": "32b5a0fec2759a191cc9eebea800259febc25a05",
+    "workflow_run": 52398921416,
+    "job": 162082074436,
+    "artifact": 18101516548,
+    "digest": "18d04caf476204dbc46df9a02acb49428a751533d6199a7b51a7770c8b4378cc",
+    "events": 48,
+    "absent_from_inputs_and_symbols": [
+      "mod_macropore_single_column_runtime",
+      "mod_fmr_serialized_reference_backend",
+      "mod_macropore_execution_contract",
+      "mod_ppa_wu05a16_inner_macropore_provider"
+    ],
+    "records": [
+      {
+        "case": "macropore_policy",
+        "opt": 0,
+        "providers": 1,
+        "artifacts_verified": 4,
+        "marker": "MACROPORE_RUNTIME_POLICY_INDEPENDENT_COMPILE_LINK_AND_VALIDATION_PASS",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "executable_sha256": "6252246dd3e82d555fc1ac4a283db6425f560e4ef56d6f226d47133df5bc5b41",
+        "sources": {
+          "src/runtime/mod_macropore_runtime_policy.f90": "76821f1736b9bf5665bdd5e8cf1123d0b74b5b24c535d3ed261247c9230430de",
+          "tests/modularity/test_macropore_runtime_policy_independent.f90": "e26139fbcc2c6065f6d9b7dba882a76cbb29ac15a2ee28f6f2ebd501d9f4f925"
+        }
+      },
+      {
+        "case": "macropore_policy",
+        "opt": 2,
+        "providers": 1,
+        "artifacts_verified": 4,
+        "marker": "MACROPORE_RUNTIME_POLICY_INDEPENDENT_COMPILE_LINK_AND_VALIDATION_PASS",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "executable_sha256": "560533a1a42983ba93e80df9d9b877127cf90cbeb17e43b9807675e13c7cbcf3",
+        "sources": {
+          "src/runtime/mod_macropore_runtime_policy.f90": "76821f1736b9bf5665bdd5e8cf1123d0b74b5b24c535d3ed261247c9230430de",
+          "tests/modularity/test_macropore_runtime_policy_independent.f90": "e26139fbcc2c6065f6d9b7dba882a76cbb29ac15a2ee28f6f2ebd501d9f4f925"
+        }
+      },
+      {
+        "case": "macropore_core_profile",
+        "opt": 0,
+        "providers": 17,
+        "artifacts_verified": 36,
+        "marker": "MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "executable_sha256": "1cff131accdce4ac314404254ac5474e53d7f8a3a97968ce7187e5b98a8fd3dc",
+        "sources": {
+          "src/process/macropore/mod_macropore_dynamic_shrinkage.f90": "aab6a789802c575adcb5e37dd17f5d925cb416a4d9c293802c9df0069f1ad8fb",
+          "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90": "c3b81fc54a8dce01665b0b915e269138ea9818d7e4bc17dee93ac51632b79e6e",
+          "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90": "26806684e30deeffcd8e00e713cffcea1b77d4ff78c122e6a95a220e89a7d756",
+          "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7",
+          "src/process/macropore/mod_ppa_wu05a5_top_partition.f90": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001",
+          "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94",
+          "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d",
+          "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6",
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+          "src/runtime/mod_fmr_macropore_configuration.f90": "8c71e63e5d4787b1c1b8d167542c3226bcc37ac1c607c59e0823f663c149283c",
+          "src/runtime/mod_fmr_macropore_core_profile.f90": "25df57d4567bf78a25893f420a8642d59b93dac2f164c4707ef7d7578974d90b",
+          "src/runtime/mod_macropore_continuation_state.f90": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6",
+          "src/runtime/mod_macropore_runtime_policy.f90": "76821f1736b9bf5665bdd5e8cf1123d0b74b5b24c535d3ed261247c9230430de",
+          "tests/modularity/test_macropore_core_profile_independent.f90": "2537469ef9a2b7e3511f81099a4435da9dcc9af270ec449396469f27580fb315"
+        }
+      },
+      {
+        "case": "macropore_core_profile",
+        "opt": 2,
+        "providers": 17,
+        "artifacts_verified": 36,
+        "marker": "MACROPORE_CORE_PROFILE_INDEPENDENT_EXECUTOR_FREE_LINK_PASS",
+        "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "executable_sha256": "35666fc97fa6bbe26dff3fd36ed4428f2737fc3a26ef42e4da8ed9388faeaa11",
+        "sources": {
+          "src/process/macropore/mod_macropore_dynamic_shrinkage.f90": "aab6a789802c575adcb5e37dd17f5d925cb416a4d9c293802c9df0069f1ad8fb",
+          "src/process/macropore/mod_macropore_hydraulic_wall_exchange.f90": "c3b81fc54a8dce01665b0b915e269138ea9818d7e4bc17dee93ac51632b79e6e",
+          "src/process/macropore/mod_macropore_hydraulic_wall_rates.f90": "26806684e30deeffcd8e00e713cffcea1b77d4ff78c122e6a95a220e89a7d756",
+          "src/process/macropore/mod_ppa_wu05a5_multi_domain_process.f90": "6482e11f9c95f5e8ec338507238a230702355f7b53be311816f341d6a6cb10b7",
+          "src/process/macropore/mod_ppa_wu05a5_top_partition.f90": "86f0af006c8ae3a2d58124b0bd1fa2a61d85813051da38eef84c8b9df946a001",
+          "src/process/macropore/mod_ppa_wu05a6_rapid_drain_rate.f90": "75e49a060ff8bf5b8e45a95ac0ea7872daf7380afab95de244780e92f02dac94",
+          "src/process/macropore/mod_ppa_wu05a6_rate_bundle.f90": "30818a51fcc7e65ca9d44efa802a78a44a9462eb900c12a828fa9ca30b1105ef",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_exchange_rate.f90": "f5b7da3d5e657812593b7851561d83fa7f64d69394d86216b1ae04ef23f5510e",
+          "src/process/macropore/mod_ppa_wu05a6_saturated_sources.f90": "b352cbd98fec32eadeef31ee6dd42d065a491c90a4ae11d631d6af081fb1dec3",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_history.f90": "ea1b5008abcf6241b82acc38e33526ca0833f9ac592884f729c42655c1b855c9",
+          "src/process/macropore/mod_ppa_wu05a6_sorptivity_rate.f90": "5336c5b456cf9bb65ad62ca62a91849fe05503da2957dc5067d0a16c8613aa6d",
+          "src/process/macropore/mod_ppa_wu05a6_top_inflow_limiter.f90": "62bdc0e3b5891c41737f24f2b918182f495f15cbccd37642e3c7baf7e0503cd6",
+          "src/process/macropore/mod_ppa_wu05a6_unsat_absorption_rate.f90": "d81c388c6f765e432b596d121da2ca96a7b8ee7b547d833e8602bb3198d7a6ee",
+          "src/runtime/mod_fmr_macropore_configuration.f90": "8c71e63e5d4787b1c1b8d167542c3226bcc37ac1c607c59e0823f663c149283c",
+          "src/runtime/mod_fmr_macropore_core_profile.f90": "25df57d4567bf78a25893f420a8642d59b93dac2f164c4707ef7d7578974d90b",
+          "src/runtime/mod_macropore_continuation_state.f90": "ce0e8289429f7bacfb4c04ce49fbec4a6d2500f0d383ce7fb8970e34eb216dc6",
+          "src/runtime/mod_macropore_runtime_policy.f90": "76821f1736b9bf5665bdd5e8cf1123d0b74b5b24c535d3ed261247c9230430de",
+          "tests/modularity/test_macropore_core_profile_independent.f90": "2537469ef9a2b7e3511f81099a4435da9dcc9af270ec449396469f27580fb315"
+        }
+      }
+    ]
+  },
+  "github_test_merge_local": {
+    "sha": "b322a640c70c116cdd997138c9519db98868453c",
+    "tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+    "first_parent": "8a453b14502a3396fb547859575c59403d31118f",
+    "second_parent": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+    "perf01_status": "HISTORICAL_PERF01_EXECUTOR28_AND_TRACE_PRESERVATION_PASS",
+    "self_tests": 16,
+    "scope_and_literal_tests": 37,
+    "same_selection": true
+  },
+  "limits": "Local candidate checks, hosted predecessor measurements. Scope excludes whole-season macro and energy, full legacy science and integration. Historical acceptance thresholds unchanged."
+}
