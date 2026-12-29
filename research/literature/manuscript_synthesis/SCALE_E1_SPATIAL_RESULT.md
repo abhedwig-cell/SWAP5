@@ -42,3 +42,5 @@ patch -p1 < /pad/naar/SCALE_E1_SPATIAL.patch
 ```
 
 Gebruik afzonderlijke checkouts per rooster. Draai de [roostersplitser](SCALE_E1_SPATIAL_GRID.py) op de consistente viercelfixture met factor 2, 4 of 8. Voer beide Python-runners vanuit de hoofdmap uit met GNU Fortran 14.2.0 zoals in de transactiediagnose, met `OMP_NUM_THREADS=1`. Stel `LOW05A_RESULT` per reeks en rooster in op een eigen uitvoerpad. O0 en O2 leverden identieke diagnostische regels. De [meetuitvoer en bronhashes](SCALE_E1_SPATIAL_RESULT.json) bewaren die regels één keer per proef.
+
+De [terugkoppelingsproef](SCALE_E1_FEEDBACK_RESULT.md) hergebruikt de strenge viercelinstelling en controleert het eindpunt afzonderlijk met MODFLOW 6.
