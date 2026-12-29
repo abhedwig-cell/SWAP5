@@ -1,6 +1,11 @@
 name: PPA-WU05-PERCH21 canonical reconstruction
 
 on:
+  pull_request:
+    branches:
+      - integration/f-ci-canonical
+    paths:
+      - '.github/workflows/ppa-wu05-perch21-canonical.yml'
   workflow_dispatch:
   push:
     branches:
@@ -36,6 +41,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/fpm
+            tests/fsi
+            tests/support
       - name: PERCH20 restart lifecycle
         run: bash tests/fpm/run_ppa_wu05_perch20_restart_lifecycle.sh
       - name: PERCH20 transaction continuation

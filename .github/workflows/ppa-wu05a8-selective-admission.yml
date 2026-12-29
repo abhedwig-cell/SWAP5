@@ -1,6 +1,11 @@
 name: PPA-WU05-A8 selective admission
 
 on:
+  pull_request:
+    branches:
+      - integration/f-ci-canonical
+    paths:
+      - '.github/workflows/ppa-wu05a8-selective-admission.yml'
   push:
     branches:
       - admission/ppa-wu05-a8-fmr-macropore
@@ -26,5 +31,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/fpm
+            tests/fsi
+            tests/support
       - name: Run selective A8 postimage qualification
         run: bash tests/fpm/run_ppa_wu05a8_real_richards.sh

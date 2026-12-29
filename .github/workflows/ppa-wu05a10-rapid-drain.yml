@@ -1,6 +1,11 @@
 name: PPA-WU05-A10 rapid drain
 
 on:
+  pull_request:
+    branches:
+      - integration/f-ci-canonical
+    paths:
+      - '.github/workflows/ppa-wu05a10-rapid-drain.yml'
   push:
     branches:
       - work/ppa-wu05-a10-fmr-rapid-drain
@@ -23,5 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/fpm
+            tests/fsi
+            tests/support
       - name: Run focused A10 rapid-drain gate
         run: bash tests/fpm/run_ppa_wu05a10_rapid_drain.sh
