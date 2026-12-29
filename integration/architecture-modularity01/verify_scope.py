@@ -527,6 +527,8 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/performance/perf01_canonical_bridge15.py': '100644 blob e1e767ecb17608258e928b3b511704b21d0e4dfe',
+    'tests/performance/MOD28_TRACE_PERF01.tar.xz': '100644 blob 2d6ab1c9363265cf25f7e2b7e153d72d10958d18',
     '.github/workflows/dataqual15-grass-sprint.yml': '100644 blob 828154238edb2ce6a906b5d1f96008001ce2b251',
     '.github/workflows/hupsel-production-diagnostic.yml': '100644 blob e6f9d8eb5f6ac18f51dc48f6dceb2a8a1acf2f25',
     'integration/architecture-modularity01/current_hupsel_writer.py': '100644 blob ef6300fc4f6083ce9b7b3865cba824b3b0806740',

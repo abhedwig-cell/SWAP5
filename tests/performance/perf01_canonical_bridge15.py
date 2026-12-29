@@ -239,25 +239,66 @@ def verify_mod28(live, candidate, baseline, paths, drift):
         MOD28_PARENT, prior_tree, [p for p in paths if baseline[p] != prior_tree[p]])
     for source in (MOD28_ACTOR, MOD28_PARENT):
         git('merge-base', '--is-ancestor', source, live)
-    tested = literal_tree(MOD28_ACTOR)
+    return earlier, verify_executor_records(live, candidate, earlier, MOD28_ACTOR, MOD28_EVIDENCE)
+
+# PERF01 after removal of shared diagnostic counters. Keep the independent
+# historical receipt and its exact sources separate from the current ones.
+TRACE_PREVIOUS = '475e3e0c7f4557e564f26254b8cbd21ec05e8f02'
+TRACE_ACTOR = '32b5a0fec2759a191cc9eebea800259febc25a05'
+TRACE_RUN = 52398921416
+TRACE_EVIDENCE = 'tests/performance/MOD28_TRACE_PERF01.tar.xz'
+
+
+def verify_trace(live, candidate, baseline, paths, drift):
+    for ref in (TRACE_PREVIOUS, TRACE_ACTOR):
+        git('merge-base', '--is-ancestor', ref, live)
+    previous = literal_tree(TRACE_PREVIOUS)
+    earlier, prior = verify_mod28(TRACE_PREVIOUS, previous, baseline, paths,
+                                  [p for p in paths if baseline[p] != previous[p]])
+    assert set(drift) == MOD27_DRIFT | {MOD28_BACKEND, MOD28_EXECUTOR}, drift
+    assert content(live, MOD28_EVIDENCE) == content(TRACE_PREVIOUS, MOD28_EVIDENCE)
+    tested = literal_tree(TRACE_ACTOR)
+    assert {p for p in set(previous) | set(tested)
+            if p.startswith(('src/', 'app/', 'tools/solute/')) and previous.get(p) != tested.get(p)} == {MOD28_BACKEND}
+    # No post-measurement production, input or driver changes.
+    roots = ('src/', 'app/', 'reference/', 'tools/', 'tests/fpm/', 'tests/fsi/',
+             'tests/support/', 'tests/modularity/')
+    assert {p: v for p, v in candidate.items() if p.startswith(roots)} == {
+        p: v for p, v in tested.items() if p.startswith(roots)}
+    current = verify_executor_records(live, candidate, earlier, TRACE_ACTOR, TRACE_EVIDENCE)
+    return earlier, prior, current
+
+
+def verify_executor_records(live, candidate, earlier, actor, evidence):
+    tested = literal_tree(actor)
     seen = {}
 
     def check_inputs(inputs):
         for path, digest in inputs.items():
             assert candidate[path] == tested[path], path
             if path not in seen:
-                raw = content(MOD28_ACTOR, path)
+                raw = content(actor, path)
                 if path in CRLF_BUILD_EVIDENCE:
                     assert H(raw) == CRLF_BUILD_EVIDENCE[path]
-                    raw = git('cat-file', '--filters', MOD28_ACTOR + ':' + path)
+                    raw = git('cat-file', '--filters', actor + ':' + path)
                 seen[path] = H(raw)
             assert seen[path] == digest, path
 
-    with tarfile.open(fileobj=io.BytesIO(content(live, MOD28_EVIDENCE)), mode='r:xz') as package:
+    with tarfile.open(fileobj=io.BytesIO(content(live, evidence)), mode='r:xz') as package:
         index = json.load(package.extractfile('INDEX.json'))
         assert set(index) == {'mod28-hupsel-O0', 'mod28-hupsel-O2',
                               'mod28-project-O0', 'mod28-project-O2',
                               'mod28-independent-contracts', 'mod28-original-real-macro-trial'}
+        if evidence == TRACE_EVIDENCE:
+            assert actor == TRACE_ACTOR
+            assert len({row['id'] for row in index.values()}) == 6
+            for name, row in index.items():
+                assert row['name'] == name and row['run'] == TRACE_RUN
+                assert re.fullmatch(r'sha256:[a-f0-9]{64}', row['digest'])
+            with tarfile.open(fileobj=io.BytesIO(content(TRACE_PREVIOUS, MOD28_EVIDENCE)), mode='r:xz') as old:
+                original = json.load(old.extractfile('INDEX.json'))
+            for name, row in index.items():
+                assert set(row['files']) == set(original[name]['files']), name
         entries = {'INDEX.json'}
         for name, metadata in index.items():
             for path, digest in metadata['files'].items():
@@ -278,7 +319,7 @@ def verify_mod28(live, candidate, baseline, paths, drift):
                 return json.loads(self.read(path))
 
         independent = Receipt('mod28-independent-contracts').record('RESULTS.json')
-        assert independent['head'] == MOD28_ACTOR and independent['status'] == 'PASS'
+        assert independent['head'] == actor and independent['status'] == 'PASS'
         cases = {'macropore_policy': 1, 'macropore_core_profile': 17}
         outputs = {}
         for record in independent['records']:
@@ -302,10 +343,10 @@ def verify_mod28(live, candidate, baseline, paths, drift):
         for opt in ('O0', 'O2'):
             build = Receipt('mod28-project-' + opt)
             result = build.record('RESULT.json')
-            assert result['actor'] == MOD28_ACTOR and result['optimization'] == opt
+            assert result['actor'] == actor and result['optimization'] == opt
             for mode in ('ordinary', 'native'):
                 column = build.record(mode + '/column/build-complete.json')
-                assert column['status'] == 'BUILT' and column['candidate'] == MOD28_ACTOR
+                assert column['status'] == 'BUILT' and column['candidate'] == actor
                 assert column['flags'][0] == '-' + opt
                 assert column['executable_sha256'] == result['results'][mode]['executable_sha256']
                 inputs = column['input_sha256']
@@ -318,13 +359,13 @@ def verify_mod28(live, candidate, baseline, paths, drift):
 
             receipt = Receipt('mod28-hupsel-' + opt)
             result = receipt.record('RESULT.json')
-            assert result['source'] == MOD28_ACTOR and result['optimization'] == opt
+            assert result['source'] == actor and result['optimization'] == opt
             assert result['status'] == 'ACTUAL_INDEPENDENT_HISTORICAL_COMPILER_120_AND_COLD_PASS'
             assert '13.3.0' in result['compiler']
             bundle = receipt.record('build/bundle.json')
             assert bundle['status'] == 'BUILT' and bundle['optimization'] == opt
             roles = {'five': 5, 'full120': 120, 'direct30': 30, 'restart30': 30, 'restart120': 120}
-            runs = {role: verified_run(receipt, role, MOD28_ACTOR, opt, day, result['compiler'])
+            runs = {role: verified_run(receipt, role, actor, opt, day, result['compiler'])
                     for role, day in roles.items()}
             full, data = runs['full120']
             assert full['build_input_sha256'] == ordinary
@@ -345,7 +386,7 @@ def verify_mod28(live, candidate, baseline, paths, drift):
                 prior_input = prev.extractfile(prefix + 'input.nml').read()
                 # Both reader identities were independently bound to their actual executables.
                 assert READER_FIELD.sub(b'', prior_input) == READER_FIELD.sub(b'', data['input.nml'])
-    return earlier, dict(actor=MOD28_ACTOR, artifacts=index, verified_inputs=len(seen),
+    return dict(actor=actor, artifacts=index, verified_inputs=len(seen),
                          historical_gnu13_exact=True, gnu15_executor_parity_claimed=False,
                          full_macro_season_qualified=False)
 
@@ -384,19 +425,19 @@ def main():
     baseline, candidate = literal_tree(CANONICAL), literal_tree(live)
     assert paths <= baseline.keys() and paths <= candidate.keys()
     drift = sorted(path for path in paths if baseline[path] != candidate[path])
-    successor, executor = verify_mod28(live, candidate, baseline, paths, drift)
+    successor, executor, trace = verify_trace(live, candidate, baseline, paths, drift)
     subprocess.run([sys.executable, '-B',
                     ROOT / 'integration/architecture-modularity01/verify_scope.py',
                     '--output', args.output / 'CURRENT_SOURCE.json'], cwd=ROOT, check=True)
     proof = json.loads((args.output / 'CURRENT_SOURCE.json').read_bytes())
     assert proof['actual_head'] == live
-    result = dict(status='HISTORICAL_PERF01_AND_EXECUTOR28_PRESERVATION_PASS',
+    result = dict(status='HISTORICAL_PERF01_EXECUTOR28_AND_TRACE_PRESERVATION_PASS',
                   historical_commit=HISTORICAL, historical_tree=HISTORICAL_TREE,
                   historical_capsule_sha256=archive, canonical=CANONICAL,
                   current_commit=live, current_tree=proof['actual_tree'],
                   literal_dependency_entries={path: candidate[path] for path in sorted(paths)},
                   current_native_model_executed=False, independent_builder27_evidence=successor,
-                  executor28_evidence=executor)
+                  executor28_evidence=executor, trace_evidence=trace)
     (args.output / 'RESULT.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(result['status'])
 
