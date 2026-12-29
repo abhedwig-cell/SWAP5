@@ -73,7 +73,8 @@ contains
         q%full_wall_sorptivity_rate=sorp%rate_cm_per_day(id,ic)
         call evaluate_hydraulic_wall_exchange(q,r)
         if(.not.r%valid)return
-        delta=q%macro_level-(q%matrix_head+q%cell_elevation)
+        ! Match the exchange kernel: use local pressure before branch selection.
+        delta=(q%macro_level-q%cell_elevation)-q%matrix_head
         lower_rate=q%flow_reduction*r%saturated_wet_darcy_rate
         upper_rate=q%flow_reduction*max(r%unsaturated_wet_darcy_rate,r%unsaturated_sorptivity_rate)
         upper%sorptivity_amount_cm(id,ic)=dt*r%unsaturated_sorptivity_rate

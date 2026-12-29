@@ -31,11 +31,13 @@ contains
     if(q%cell_thickness<=0d0.or.min(q%wet_conductance,q%dry_conductance,q%full_wall_sorptivity_rate)<0d0)return
     if(q%unsaturated_mobility<0d0.or.q%unsaturated_mobility>1d0)return
     if(q%flow_reduction<0d0.or.q%flow_reduction>1d0)return
-    bottom=q%cell_elevation-.5d0*q%cell_thickness
-    top=q%cell_elevation+.5d0*q%cell_thickness
-    matrix_level=q%matrix_head+q%cell_elevation
-    delta=q%macro_level-matrix_level
-    wet_top=min(top,max(bottom,q%macro_level))
+    ! Work relative to the cell centre; adding elevation to a nearly equilibrated
+    ! matrix head can round away the driving potential and quantize Newton residuals.
+    bottom=-.5d0*q%cell_thickness
+    top=.5d0*q%cell_thickness
+    matrix_level=q%matrix_head
+    delta=(q%macro_level-q%cell_elevation)-q%matrix_head
+    wet_top=min(top,max(bottom,q%macro_level-q%cell_elevation))
     wet_length=min(q%cell_thickness,max(0d0,wet_top-bottom))
     fw=wet_length/q%cell_thickness
     fu=min(fw,max(0d0,(wet_top-max(bottom,matrix_level))/q%cell_thickness))
@@ -78,9 +80,10 @@ contains
     real(real64)::bottom,top,wet_top,wet_fraction
     fraction=-1d0
     if(.not.all(ieee_is_finite([h,z,dz,macro_level])).or.dz<=0d0)return
-    bottom=z-.5d0*dz;top=z+.5d0*dz
-    wet_top=min(top,max(bottom,macro_level))
+    ! Use the same cell-relative geometry as the exchange kernel.
+    bottom=-.5d0*dz;top=.5d0*dz
+    wet_top=min(top,max(bottom,macro_level-z))
     wet_fraction=min(1d0,max(0d0,(wet_top-bottom)/dz))
-    fraction=min(wet_fraction,max(0d0,(wet_top-max(bottom,h+z))/dz))
+    fraction=min(wet_fraction,max(0d0,(wet_top-max(bottom,h))/dz))
   end function
 end module
