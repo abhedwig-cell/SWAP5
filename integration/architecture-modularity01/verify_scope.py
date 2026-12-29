@@ -527,6 +527,14 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    # WU05 sparse checkout and separate rounding in the A7 comparison builds.
+    '.github/workflows/ppa-wu05-perch21-canonical.yml': '100644 blob 3887afd003b14be998da02b248f5bfe6bc87b9af',
+    '.github/workflows/ppa-wu05a10-rapid-drain.yml': '100644 blob 475aceff852f0912a673dbb33f380ef3e93e95a9',
+    '.github/workflows/ppa-wu05a8-selective-admission.yml': '100644 blob 06f99df235f99c309ce2c166d31f63b5cb2237dc',
+    '.github/workflows/ppa-wu05a9-top-input.yml': '100644 blob f82158cd2f4c42288b5d842f730ca6f05b5596da',
+    'tests/fpm/run_ppa_wu05a10_rapid_drain.sh': '100644 blob ca3e8a408d49bd45a182bb939b41720cc617d2a4',
+    'tests/fpm/run_ppa_wu05a8_real_richards.sh': '100644 blob e2a7d89e93d74ba75d23c8d52f0803b12ed1b0f8',
+    'tests/fpm/run_ppa_wu05a9_top_input.sh': '100644 blob 4cd1b58d8dfdca70fc4bf19b6ecceb0055106bbb',
     'tests/performance/perf01_canonical_bridge15.py': '100644 blob e1e767ecb17608258e928b3b511704b21d0e4dfe',
     'tests/performance/MOD28_TRACE_PERF01.tar.xz': '100644 blob 2d6ab1c9363265cf25f7e2b7e153d72d10958d18',
     '.github/workflows/dataqual15-grass-sprint.yml': '100644 blob 828154238edb2ce6a906b5d1f96008001ce2b251',
