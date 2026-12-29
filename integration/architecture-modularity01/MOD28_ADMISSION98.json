@@ -6,7 +6,7 @@
     "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
     "67abc5e4e8f3c0eaada3733c7fd173be83bf7287"
   ],
-  "at": "2026-12-29T09:21:41.241Z",
+  "at": "2026-12-29T13:16:03.214Z",
   "merged_at": "2026-12-29T09:05:59Z",
   "same_subtrees": {
     "src": "be4f86588e8ab7bd5120168678ff2ac985243d44",
@@ -822,7 +822,7 @@
       "success"
     ]
   ],
-  "observed_at": "2026-12-29T09:22:01.296Z",
+  "observed_at": "2026-12-29T13:16:06.704Z",
   "canonical_push": [
     [
       "ppa-wu05a10-rapid-drain.yml",
@@ -850,11 +850,6 @@
       "success"
     ],
     [
-      "fci-canonical.yml",
-      52487647529,
-      "queued"
-    ],
-    [
       "ppa-wu05-perch21-canonical.yml",
       52487647527,
       "success"
@@ -863,21 +858,14 @@
       "f-gc-fixed-interface-closeout.yml",
       52487647633,
       "success"
+    ],
+    [
+      "fci-canonical.yml",
+      52487647529,
+      "success"
     ]
   ],
   "canonical_jobs": [
-    [
-      "ppa-wu05a9-top-input.yml",
-      52487647654,
-      [
-        [
-          "qualify",
-          162377567268,
-          "success",
-          []
-        ]
-      ]
-    ],
     [
       "ppa-wu05a10-rapid-drain.yml",
       52487647530,
@@ -885,6 +873,18 @@
         [
           "qualify",
           162377566355,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52487647745,
+      [
+        [
+          "qualify",
+          162377567245,
           "success",
           []
         ]
@@ -903,12 +903,42 @@
       ]
     ],
     [
-      "ppa-wu05a8-selective-admission.yml",
-      52487647745,
+      "ppa-wu05a9-top-input.yml",
+      52487647654,
       [
         [
           "qualify",
-          162377567245,
+          162377567268,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "fci-canonical.yml",
+      52487647529,
+      [
+        [
+          "selection-preflight",
+          162377567267,
+          "success",
+          []
+        ],
+        [
+          "modular-feedback",
+          162378010202,
+          "success",
+          []
+        ]
+      ]
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52487647527,
+      [
+        [
+          "qualify",
+          162377566960,
           "success",
           []
         ]
@@ -934,36 +964,6 @@
           "preserve-qualified-wof43a",
           162377567512,
           "success",
-          []
-        ]
-      ]
-    ],
-    [
-      "ppa-wu05-perch21-canonical.yml",
-      52487647527,
-      [
-        [
-          "qualify",
-          162377566960,
-          "success",
-          []
-        ]
-      ]
-    ],
-    [
-      "fci-canonical.yml",
-      52487647529,
-      [
-        [
-          "selection-preflight",
-          162377567267,
-          "success",
-          []
-        ],
-        [
-          "modular-feedback",
-          162378010202,
-          "queued",
           []
         ]
       ]
@@ -1002,9 +1002,47 @@
         "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
         "cd00a529353ceeb01e0e265d79c9fd1a33f41920"
       ]
+    },
+    {
+      "job": 162378010202,
+      "name": "modular-feedback",
+      "result": "success",
+      "head": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+      "runner": "Image: ubuntu-24.04",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Small production contracts or explicit owner-selection block",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "receipts": [
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
+        "DRAINAGE30_AND_OWNER28_SOURCE_BOUND"
+      ]
     }
   ],
-  "checkout_and_criteria": "All 15 prior historical jobs that were skipped are not counted as passes. Test merge and canonical have identical trees and parents. The separate PR #58 into main is outside this assessment.",
+  "checkout_and_criteria": "The 15 skipped checks give no historical replay credit. Test merge and canonical have identical trees and parents. The separate PR #58 into main is outside this assessment.",
   "original_comparison": "MOD28_ROUNDING93.json",
   "comparison_method": "Compare trimmed, timestamp-free log excerpts of A7 (157 lines) and PERCH20 (79 lines) against first O0. The shell cmp tests additionally compare raw O0 and O2 output files in each job.",
   "pr_receipts": [
