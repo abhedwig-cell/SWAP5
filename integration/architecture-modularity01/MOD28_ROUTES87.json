@@ -1,0 +1,411 @@
+{
+  "test_merge": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+  "registered": {
+    "bindings": {
+      "tools/solute/run_original_project.py": "2eac7682f71f33e84da1b691cdb8260cf096a38395734b5546d9a703563e9f77",
+      "tools/solute/run_water.py": "b5a93e202e1a1e4bc54e1c1f8fa93ae6c6bc48cee41305cbec3acb65e1b270b4",
+      "app/hybrid_water/daily_host.py": "960c7165cb3b68612d9e6d56cac9ba1c1f592337cf2f667604d52edfc754052e",
+      "app/hybrid_water/main.f90": "ba1026fe767b219aafe8bae46245fd31dd178a50f6962c745bbe864c6ef73a9d",
+      "app/hybrid_water/donor_adapter.f90": "e420bee05ae1ff93e94226f4e1a7399fdc46fa24bbc9668cbbcb8aed55c419b2",
+      "app/hybrid_water/direct_day_kernel.py": "6ca6f5aa2613e09cfa33cfe0712747ef660d2c54331ebf9221436695e2b90dd7",
+      "app/hybrid_water/direct_day_kernel.f90": "4f2b11a7add8a708a3b8d803faec1a22385899f42159ecb85107cd2016f5d429"
+    },
+    "builds": {
+      "O0": {
+        "grass": {
+          "model": "HYBRID_NOMACRO_WATER",
+          "wrapper": "tools/solute/run_original_project.py",
+          "kernel": "main.f90",
+          "library_sha256": null,
+          "archive_id": "18042836527"
+        },
+        "hupsel": {
+          "model": "HYBRID_NOMACRO_WATER",
+          "wrapper": "tools/solute/run_original_project.py",
+          "kernel": "main.f90",
+          "library_sha256": null,
+          "archive_id": "18042836527"
+        },
+        "saltfarm": {
+          "model": "HYBRID_SALTFARM_WATER",
+          "wrapper": "tools/solute/run_water.py",
+          "kernel": "direct_day_kernel.f90",
+          "library_sha256": "367c3bde03688202e20b66d87ca285933870acd5404c90991b466fae70b5843d",
+          "archive_id": "18042836527"
+        }
+      },
+      "O2": {
+        "grass": {
+          "model": "HYBRID_NOMACRO_WATER",
+          "wrapper": "tools/solute/run_original_project.py",
+          "kernel": "main.f90",
+          "library_sha256": null,
+          "archive_id": "18041744856"
+        },
+        "hupsel": {
+          "model": "HYBRID_NOMACRO_WATER",
+          "wrapper": "tools/solute/run_original_project.py",
+          "kernel": "main.f90",
+          "library_sha256": null,
+          "archive_id": "18041744856"
+        },
+        "saltfarm": {
+          "model": "HYBRID_SALTFARM_WATER",
+          "wrapper": "tools/solute/run_water.py",
+          "kernel": "direct_day_kernel.f90",
+          "library_sha256": "3a3e32883a70e7da5b01c2cab4f000a36ad9aad7244559192946bf9b3e3ec6b3",
+          "archive_id": "18041744856"
+        }
+      }
+    }
+  },
+  "profile": {
+    "O0_switch": {
+      "driver_sha256": {
+        "macro_switch_supported.f90": "d3f324259751e60c70bb7131d83243b87ad9f36b1752322ed3441aa7f86ecf34"
+      },
+      "objects": 189,
+      "instrumented_sources": [
+        "src/adapter/mod_reference_richards_legacy_binding.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "src/kernel/mod_kernel_transactions.f90",
+        "src/runtime/mod_fmr_checkpoint_orchestrator.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/kernel/mod_kernel_committed_persistence.f90",
+        "src/runtime/mod_fmr_committed_restart.f90",
+        "src/legacy/b1_10_port/headcalc.f90"
+      ],
+      "entry_count": 16962,
+      "trace_file_sha256": "859b227bf33f97470650ff6cd9a3a813c8f69318b8153a8d03c7ceba12dd573f"
+    },
+    "O0_refuse": {
+      "driver_sha256": {
+        "refusing.f90": "54e45ca22d7be54a6a6a61ea9324226d2aaa5acd75ea78843829d72eb32dacb1",
+        "owner.f90": "b51ae345e2a2f2494296d7afffa3f1269d06f399d54367a9bd54eba516be15dd"
+      },
+      "objects": 187,
+      "instrumented_sources": [
+        "src/adapter/mod_reference_richards_legacy_binding.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "src/kernel/mod_kernel_transactions.f90",
+        "src/runtime/mod_fmr_checkpoint_orchestrator.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/kernel/mod_kernel_committed_persistence.f90",
+        "src/runtime/mod_fmr_committed_restart.f90",
+        "src/legacy/b1_10_port/headcalc.f90"
+      ],
+      "entry_count": 1854,
+      "trace_file_sha256": "6463b27368fa37754d0a200381e5d1098626b8517cf82ccb16c9a1cf61286aed"
+    },
+    "O2_switch": {
+      "driver_sha256": {
+        "macro_switch_supported.f90": "d3f324259751e60c70bb7131d83243b87ad9f36b1752322ed3441aa7f86ecf34"
+      },
+      "objects": 189,
+      "instrumented_sources": [
+        "src/adapter/mod_reference_richards_legacy_binding.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "src/kernel/mod_kernel_transactions.f90",
+        "src/runtime/mod_fmr_checkpoint_orchestrator.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_ppa_wu05a16_inner_macropore_provider.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90",
+        "src/kernel/mod_kernel_committed_persistence.f90",
+        "src/runtime/mod_fmr_committed_restart.f90",
+        "src/legacy/b1_10_port/headcalc.f90"
+      ],
+      "entry_count": 16946,
+      "trace_file_sha256": "b5942ab4e6a8246d5ee5cf8d9018523410f863d54ea103139975e574b09f3fc4"
+    },
+    "O2_refuse": {
+      "driver_sha256": {
+        "refusing.f90": "54e45ca22d7be54a6a6a61ea9324226d2aaa5acd75ea78843829d72eb32dacb1",
+        "owner.f90": "b51ae345e2a2f2494296d7afffa3f1269d06f399d54367a9bd54eba516be15dd"
+      },
+      "objects": 187,
+      "instrumented_sources": [
+        "src/adapter/mod_reference_richards_legacy_binding.f90",
+        "src/transaction/mod_transaction_reference.f90",
+        "src/kernel/mod_kernel_transactions.f90",
+        "src/runtime/mod_fmr_checkpoint_orchestrator.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/kernel/mod_kernel_committed_persistence.f90",
+        "src/runtime/mod_fmr_committed_restart.f90",
+        "src/legacy/b1_10_port/headcalc.f90"
+      ],
+      "entry_count": 1822,
+      "trace_file_sha256": "d57370e47ef01c209b8ff024f3b508952dd4b4aa96c322112c1df4f6a9001c6f"
+    }
+  },
+  "phases": {
+    "switch": [
+      {
+        "checkpoints": 1,
+        "advances": [
+          1,
+          1,
+          1
+        ],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 2,
+        "restores": 1
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          20,
+          20,
+          19
+        ],
+        "injected": 0,
+        "concrete": 3,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          1,
+          1,
+          1
+        ],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 0,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 0,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          20,
+          20,
+          19
+        ],
+        "injected": 0,
+        "concrete": 3,
+        "commit_requests": 0,
+        "exports": 0,
+        "restores": 0
+      }
+    ],
+    "refuse": [
+      {
+        "checkpoints": 1,
+        "advances": [
+          1,
+          1,
+          1
+        ],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 2,
+        "restores": 1
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "injected": 5,
+        "concrete": 0,
+        "commit_requests": 1,
+        "exports": 0,
+        "restores": 0
+      },
+      {
+        "checkpoints": 1,
+        "advances": [
+          1,
+          1,
+          1
+        ],
+        "injected": 0,
+        "concrete": 0,
+        "commit_requests": 0,
+        "exports": 0,
+        "restores": 0
+      }
+    ]
+  },
+  "outer_exchange": [
+    {
+      "dt_days": 0.001,
+      "predictor": 1,
+      "correctors": 19,
+      "retained_headcalc": 1,
+      "retained_nonlinear": 3,
+      "relative_damped_change": 9.77123824812009e-11,
+      "tolerance": 1e-10,
+      "damping_previous": 0.5,
+      "raw_gap_max_cm_per_day": 3.239152002176837e-12,
+      "normalizer_cm_per_day": 0.01657493103701583,
+      "transfer_cm": 1.657493103701583e-05,
+      "receipt_cm": 1.657493103701583e-05,
+      "exchange_residual_cm": 0.0,
+      "macro_balance_cm": -8.538092108323347e-19,
+      "internal_tolerance_cm": 1e-09,
+      "vertical_flux_valid": true,
+      "matrix_available": true,
+      "solver_tolerance_cm": 1e-09,
+      "matrix_residual_cm": -4.881635528209034e-18,
+      "raw_relative_gap": 1.954247649624018e-10
+    },
+    {
+      "dt_days": 0.0005,
+      "predictor": 1,
+      "correctors": 19,
+      "retained_headcalc": 1,
+      "retained_nonlinear": 3,
+      "relative_damped_change": 7.256683264341003e-11,
+      "tolerance": 1e-10,
+      "damping_previous": 0.5,
+      "raw_gap_max_cm_per_day": 3.4020494754649633e-12,
+      "normalizer_cm_per_day": 0.023440801751555516,
+      "transfer_cm": 1.1720400875777758e-05,
+      "receipt_cm": 1.1720400875777758e-05,
+      "exchange_residual_cm": 0.0,
+      "macro_balance_cm": 7.89265300251557e-18,
+      "internal_tolerance_cm": 1e-09,
+      "vertical_flux_valid": true,
+      "matrix_available": true,
+      "solver_tolerance_cm": 1e-09,
+      "matrix_residual_cm": -3.868320907804532e-18,
+      "raw_relative_gap": 1.4513366528682005e-10
+    },
+    {
+      "dt_days": 0.0005,
+      "predictor": 1,
+      "correctors": 18,
+      "retained_headcalc": 1,
+      "retained_nonlinear": 3,
+      "relative_damped_change": 6.013605362341488e-11,
+      "tolerance": 1e-10,
+      "damping_previous": 0.5,
+      "raw_gap_max_cm_per_day": 1.1677308425772637e-12,
+      "normalizer_cm_per_day": 0.009709088865502685,
+      "transfer_cm": 4.854544432751342e-06,
+      "receipt_cm": 4.854544432751342e-06,
+      "exchange_residual_cm": 0.0,
+      "macro_balance_cm": 3.876869799582933e-18,
+      "internal_tolerance_cm": 1e-09,
+      "vertical_flux_valid": true,
+      "matrix_available": true,
+      "solver_tolerance_cm": 1e-09,
+      "matrix_residual_cm": -3.833512724111827e-18,
+      "raw_relative_gap": 1.2027192857677124e-10
+    }
+  ],
+  "linker_counter": [
+    3,
+    59,
+    3,
+    0,
+    59
+  ],
+  "scope": "Local closed two-cell observation. Entries do not imply commit success. Physical balances and revisions checked by unchanged driver. Raw gap is descriptive. No timing, general macro convergence, scientific equivalence or integration claim."
+}
