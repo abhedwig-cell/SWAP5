@@ -26,6 +26,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            docs/publications
+            src
+            tests
       - name: Install GNU Fortran
         run: |
           sudo apt-get update

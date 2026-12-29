@@ -32,6 +32,9 @@ jobs:
             !/integration/f-ci/nomacro-complete01/*.zip
             !/integration/f-ci/nomacro-complete01/*.zip.part[0-9]*
           fetch-depth: 0
+          sparse-checkout: |
+            src
+            tests
       - name: Compiler identity
         run: gfortran --version
       - name: Measure H03 baseline versus zero-waste candidate
