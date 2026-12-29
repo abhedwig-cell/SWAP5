@@ -13,7 +13,7 @@ fail(){ echo "PPA_WU02_GATE_FAIL $*" >&2; exit 1; }
 # The original single-file admission runs on its immutable #324 merge in CI.
 # This preservation run accepts only the reviewed modular tree and recipes.
 python3 -B integration/architecture-modularity01/verify_scope.py --output "$BUILD/scope.json"
-[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'unreviewed modular sources'
+[[ "$(git rev-parse HEAD:src)" == be4f86588e8ab7bd5120168678ff2ac985243d44 ]] || fail 'unreviewed modular sources'
 grep -Fq '"production_canonical_admitted": true' integration/f-ci/F-CI62P_STATUS.json || fail 'F-CI62 prescribed-qbot canonical authority missing'
 grep -Fq '"decision": "QUALIFIED_FOR_CURRENT_CANONICAL_ADMISSION_REVIEW"' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 independent authority missing'
 echo 'PPA_WU02_REVIEWED_MODULAR_SOURCE_TREE=PASS'

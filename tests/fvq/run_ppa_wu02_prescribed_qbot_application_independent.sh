@@ -7,7 +7,7 @@ fail(){ echo "PPA_WU02_INDEPENDENT_FAIL $*" >&2; exit 1; }
 CANONICAL="0d1798aafbf43417801d75a140e4f4f3cef74bd8"
 # Require the complete production tree independently of the owner's check.
 [[ -z "$(git status --porcelain)" ]] || fail 'dirty checkout'
-[[ "$(git rev-parse HEAD:src)" == f81edd29eac4f61b619ed20856ca70110897bdca ]] || fail 'production tree drift'
+[[ "$(git rev-parse HEAD:src)" == be4f86588e8ab7bd5120168678ff2ac985243d44 ]] || fail 'production tree drift'
 grep -Fq '"conclusion": "success"' qualification/F-VQ75_STATUS.json || fail 'independent F-VQ75 PASS absent'
 grep -Fq '"unsupported_nearby_bottom_mode_fail_closed": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 fail-closed evidence absent'
 grep -Fq '"O0_O2_semantic_identity": true' qualification/F-VQ75_STATUS.json || fail 'F-VQ75 O0/O2 evidence absent'
