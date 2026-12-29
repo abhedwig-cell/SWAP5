@@ -1,0 +1,615 @@
+{
+  "canonical": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+  "tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+  "merged_at": "2026-12-29T02:00:47Z",
+  "parents": [
+    "8a453b14502a3396fb547859575c59403d31118f",
+    "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128"
+  ],
+  "production": {
+    "src/runtime/mod_fmr_groundwater_application_context.f90": "0b757243bf21b85b838f9ac36895d7f7ac643129",
+    "src/runtime/mod_fmr_macropore_core_profile.f90": "b0606c52d0e614d6e63ae99ffb4104346511d1b0",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90": "64bbadc54bcfee81fe6701a48a8fe574b06cf51e",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90": "98f186d16ba2c0a65c022f82beb020165688c436",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90": "849c66bb0f58b86675fc538c4c3f5dd6949a1d40",
+    "src/runtime/mod_macropore_execution_contract.f90": "9ede2b8e1a082e5793794766a89f1b6577dc2662",
+    "src/runtime/mod_macropore_runtime_policy.f90": "5c29ec1e36535d2bc74effa5b064042e2b1569a1",
+    "src/runtime/mod_macropore_single_column_runtime.f90": "6c34aa4d3554be919d36db6e4e60cec2f26e2d36",
+    "app/solute_project/main_water.f90": "47d35623e76f10035f6192a6dccb2c69d8e3fdcb"
+  },
+  "pr": 2154,
+  "verified_utc": "2026-12-29T02:20:50.768Z",
+  "head": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+  "test_merge": "b322a640c70c116cdd997138c9519db98868453c",
+  "pr_workflows": {
+    "passed": 76,
+    "failed": 1
+  },
+  "pr_checks": {
+    "success": 148,
+    "skipped": 39,
+    "failure": 2
+  },
+  "route_comparison": {
+    "earlier": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+    "canonical": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+    "changed_roots": [
+      ".github",
+      "integration",
+      "tests"
+    ],
+    "identical_subtrees": {
+      "src": "be4f86588e8ab7bd5120168678ff2ac985243d44",
+      "app": "9a39f4d3275cfb6b3e989f7ba58e5a83279d8725",
+      "tools": "df80a02e4a96f800dae246c4b8d47d09dabd5325",
+      "reference": "4f95f60d651016bd2b0448c44ccc5f88adcacd36"
+    }
+  },
+  "direct_push_at_utc": "2026-12-29T02:20:06.018Z",
+  "direct_push": [
+    [
+      "ppa-wu05a8-selective-admission.yml",
+      52429671138,
+      "in_progress"
+    ],
+    [
+      "ppa-wu05a10-rapid-drain.yml",
+      52429671070,
+      "in_progress"
+    ],
+    [
+      "fci-canonical.yml",
+      52429671042,
+      "queued"
+    ],
+    [
+      "fci96-fross12-postimage-preservation.yml",
+      52429671122,
+      "success"
+    ],
+    [
+      "fci58p-fsi35-postimage-reconciliation.yml",
+      52429671056,
+      "success"
+    ],
+    [
+      "fci51p-wof43a-moving-preservation.yml",
+      52429671099,
+      "success"
+    ],
+    [
+      "swap5-perf01.yml",
+      52429671035,
+      "success"
+    ],
+    [
+      "fci74-eb-i24-moving-preservation.yml",
+      52429671074,
+      "success"
+    ],
+    [
+      "fci72-eb-i23-moving-preservation.yml",
+      52429671043,
+      "success"
+    ],
+    [
+      "fci79-eb-i25-moving-preservation.yml",
+      52429671083,
+      "success"
+    ],
+    [
+      "mc-sol01-column-input.yml",
+      52429671206,
+      "success"
+    ],
+    [
+      "f-gc-fixed-interface-closeout.yml",
+      52429671100,
+      "success"
+    ],
+    [
+      "ppa-wu05-perch21-canonical.yml",
+      52429671090,
+      "failure"
+    ],
+    [
+      "ppa-wu05a9-top-input.yml",
+      52429671081,
+      "failure"
+    ]
+  ],
+  "selected_jobs": {
+    "52429671070": [
+      [
+        "qualify",
+        162185714552,
+        "in_progress",
+        [
+          "Run actions/checkout@v4"
+        ]
+      ]
+    ],
+    "52429671056": [
+      [
+        "fsi35-permanent-preservation",
+        162185714577,
+        "success",
+        []
+      ]
+    ],
+    "52429671138": [
+      [
+        "qualify",
+        162185714123,
+        "in_progress",
+        [
+          "Run actions/checkout@v4"
+        ]
+      ]
+    ],
+    "52429671122": [
+      [
+        "preserve-fross12-postimage",
+        162185714627,
+        "success",
+        []
+      ]
+    ],
+    "52429671042": [
+      [
+        "selection-preflight",
+        162185715185,
+        "success",
+        []
+      ],
+      [
+        "modular-feedback",
+        162186077142,
+        "queued",
+        []
+      ]
+    ],
+    "52429671035": [
+      [
+        "exact-successor",
+        162185714607,
+        "success",
+        []
+      ]
+    ],
+    "52429671043": [
+      [
+        "preserve-eb-i23",
+        162185714161,
+        "success",
+        []
+      ]
+    ],
+    "52429671083": [
+      [
+        "preserve-eb-i25",
+        162185714716,
+        "success",
+        []
+      ]
+    ],
+    "52429671074": [
+      [
+        "preserve-eb-i24",
+        162185715873,
+        "success",
+        []
+      ]
+    ],
+    "52429671099": [
+      [
+        "preserve-qualified-wof43a",
+        162185714640,
+        "success",
+        []
+      ]
+    ],
+    "52429671206": [
+      [
+        "column",
+        162185714800,
+        "success",
+        []
+      ]
+    ],
+    "52429671081": [
+      [
+        "qualify",
+        162185714664,
+        "failure",
+        [
+          "Run actions/checkout@v4"
+        ]
+      ]
+    ],
+    "52429671090": [
+      [
+        "qualify",
+        162185714732,
+        "failure",
+        [
+          "Run actions/checkout@v4"
+        ]
+      ]
+    ],
+    "52429671100": [
+      [
+        "closeout",
+        162185714298,
+        "success",
+        []
+      ]
+    ]
+  },
+  "failed_checkout": {
+    "52429671090": [
+      {
+        "id": 162185714732,
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T02:00:57Z",
+            "completed_at": "2026-12-29T02:00:58Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-29T02:00:58Z",
+            "completed_at": null
+          },
+          {
+            "name": "PERCH20 restart lifecycle",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          }
+        ]
+      }
+    ],
+    "52429671081": [
+      {
+        "id": 162185714664,
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T02:00:59Z",
+            "completed_at": "2026-12-29T02:01:00Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 2,
+            "started_at": "2026-12-29T02:01:00Z",
+            "completed_at": null
+          },
+          {
+            "name": "Run focused A9 source-faithful top-input gate",
+            "status": "pending",
+            "conclusion": null,
+            "number": 3,
+            "started_at": null,
+            "completed_at": null
+          }
+        ]
+      }
+    ]
+  },
+  "checkout_followup": {
+    "pr": 2155,
+    "base": "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+    "head": "b1be1b21ef8c4f8d6a9a78779d409b2a6cdca45c",
+    "test_merge": "8eb6d9c57c5fdd0c532153ce7aed955f199bad8b",
+    "tree": "fa7c15a54da3f2f7bff133784722df6621be88b2",
+    "parents": [
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3",
+      "b1be1b21ef8c4f8d6a9a78779d409b2a6cdca45c"
+    ],
+    "state": "open",
+    "draft": true,
+    "mergeable": "unstable",
+    "reviews": [],
+    "review_comments": 0,
+    "files": [
+      [
+        ".github/workflows/ppa-wu05-perch21-canonical.yml",
+        "3887afd003b14be998da02b248f5bfe6bc87b9af",
+        11,
+        0
+      ],
+      [
+        ".github/workflows/ppa-wu05a10-rapid-drain.yml",
+        "475aceff852f0912a673dbb33f380ef3e93e95a9",
+        11,
+        0
+      ],
+      [
+        ".github/workflows/ppa-wu05a8-selective-admission.yml",
+        "06f99df235f99c309ce2c166d31f63b5cb2237dc",
+        11,
+        0
+      ],
+      [
+        ".github/workflows/ppa-wu05a9-top-input.yml",
+        "f82158cd2f4c42288b5d842f730ca6f05b5596da",
+        11,
+        0
+      ]
+    ],
+    "utc": "2026-12-29T02:20:36.603Z"
+  },
+  "push_scope": "The 14 direct push runs only. PR 58 compares the branch with main. Pending checks are not passes.",
+  "ancestry_fields": [
+    "pr",
+    "head",
+    "included_by_2154",
+    "base"
+  ],
+  "ancestry": [
+    [
+      2154,
+      "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+      true,
+      "8a453b14502a3396fb547859575c59403d31118f"
+    ],
+    [
+      2153,
+      "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      true,
+      "475e3e0c7f4557e564f26254b8cbd21ec05e8f02"
+    ],
+    [
+      2152,
+      "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+      true,
+      "148444d1ed5548505b1dec5986e5b1cfb8207f83"
+    ],
+    [
+      2151,
+      "148444d1ed5548505b1dec5986e5b1cfb8207f83",
+      true,
+      "a707fbd5df88c50444497dc142818ecd90d64e68"
+    ],
+    [
+      2150,
+      "0def5658384568c726461437953e056cdc7bc1c9",
+      false,
+      "1e40ebcc9a82ce2364351cd2830078125df77afd"
+    ],
+    [
+      2149,
+      "a707fbd5df88c50444497dc142818ecd90d64e68",
+      true,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    ],
+    [
+      2148,
+      "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      false,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    ],
+    [
+      2147,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      true,
+      "58df60d42d4fa708046ed9d93c42ae931052d92e"
+    ],
+    [
+      2146,
+      "e1c278f2f3bf33a30b2be4e9861be52228883227",
+      false,
+      "58df60d42d4fa708046ed9d93c42ae931052d92e"
+    ],
+    [
+      2144,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      true,
+      "8a453b14502a3396fb547859575c59403d31118f"
+    ],
+    [
+      2143,
+      "96bfc7aeffb5c85bfa7da154782aebee6164b745",
+      true,
+      "d21fbe11f17735c65431c3a876440c7f8e402004"
+    ],
+    [
+      2142,
+      "d21fbe11f17735c65431c3a876440c7f8e402004",
+      true,
+      "f01a8e110ba9810e1ca4f972ec889ba3a445c54b"
+    ],
+    [
+      2141,
+      "f01a8e110ba9810e1ca4f972ec889ba3a445c54b",
+      true,
+      "8a453b14502a3396fb547859575c59403d31118f"
+    ],
+    [
+      2140,
+      "063c3b622ea490293c819ff07151a586aa9ff18c",
+      false,
+      "a00e65e942d73f3d516f9a8fef768ceb5e4d4ed5"
+    ],
+    [
+      2136,
+      "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+      false,
+      "9dbb1e2017298863bbcc00a9d0ffd8da3cb7be1f"
+    ]
+  ],
+  "post_merge_fields": [
+    "pr",
+    "state",
+    "merged",
+    "head",
+    "base_ref",
+    "merge_commit_or_github_test_merge"
+  ],
+  "post_merge": [
+    [
+      2136,
+      "open",
+      false,
+      "c3bdf4f7875c95f1e4782774176c6b8d5b00e1ce",
+      "integration/f-ci-canonical",
+      null
+    ],
+    [
+      2138,
+      "closed",
+      true,
+      "cbf6334c1b11badc5c93ec5ef521a05212ec46da",
+      "integration/f-ci-canonical",
+      "8a453b14502a3396fb547859575c59403d31118f"
+    ],
+    [
+      2140,
+      "open",
+      false,
+      "063c3b622ea490293c819ff07151a586aa9ff18c",
+      "integration/f-ci-canonical",
+      "ef9eb56b34a8a02eb6ca5873c63036ce0a5e9283"
+    ],
+    [
+      2141,
+      "closed",
+      true,
+      "f01a8e110ba9810e1ca4f972ec889ba3a445c54b",
+      "integration/f-ci-canonical",
+      "f01a8e110ba9810e1ca4f972ec889ba3a445c54b"
+    ],
+    [
+      2142,
+      "open",
+      false,
+      "d21fbe11f17735c65431c3a876440c7f8e402004",
+      "codex/modularity28-executor-only-candidate",
+      "92fdded3e37cf7655693b9504d22046be34cedd2"
+    ],
+    [
+      2143,
+      "open",
+      false,
+      "96bfc7aeffb5c85bfa7da154782aebee6164b745",
+      "codex/mod29-macro-switch-requalification",
+      "77ed981e2a0a6a9cf62a11815bc84065ac5d0d4b"
+    ],
+    [
+      2144,
+      "closed",
+      true,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "integration/f-ci-canonical",
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb"
+    ],
+    [
+      2146,
+      "open",
+      false,
+      "e1c278f2f3bf33a30b2be4e9861be52228883227",
+      "codex/modularity28-drainage-dependency-order",
+      "89088a7415ef3285d94bbfbade373f88797ff4ae"
+    ],
+    [
+      2147,
+      "open",
+      false,
+      "74277f7fbf3f5cd5815ea4b2617edef6fc541cbb",
+      "codex/modularity28-drainage-dependency-order",
+      "8bde37d92a9cb3504c83d552ed5bb675abb9b913"
+    ],
+    [
+      2148,
+      "open",
+      false,
+      "1e40ebcc9a82ce2364351cd2830078125df77afd",
+      "codex/modularity28-live-and-immutable-controls",
+      "ffeb888fcd8472e6aa1dd3ede69e58acde2d7df7"
+    ],
+    [
+      2149,
+      "open",
+      false,
+      "a707fbd5df88c50444497dc142818ecd90d64e68",
+      "codex/modularity28-live-and-immutable-controls",
+      "e5c9c2c9c6976c9f9dcb6ceb1ed0154555f4fecc"
+    ],
+    [
+      2150,
+      "open",
+      false,
+      "0def5658384568c726461437953e056cdc7bc1c9",
+      "codex/mod32-fresh-coupled-balance",
+      "afc97c3232d386c470bb00dc1925bf00fe20e245"
+    ],
+    [
+      2151,
+      "open",
+      false,
+      "148444d1ed5548505b1dec5986e5b1cfb8207f83",
+      "codex/modularity28-hupsel-root-owner",
+      "6c2ce2a8d074043f083571dbe3e04ae4dfa6843a"
+    ],
+    [
+      2152,
+      "open",
+      false,
+      "475e3e0c7f4557e564f26254b8cbd21ec05e8f02",
+      "codex/modularity28-cell-head-retry",
+      "f721350336e8f9cfdf69fb01ce122cede5ee779a"
+    ],
+    [
+      2153,
+      "open",
+      false,
+      "8845b4afe3e1a20964f1cf4233a724dad5666c0e",
+      "codex/modularity28-e7-tile-boundary",
+      "cc50d61567f01dfefff8307422de83784a0089fb"
+    ],
+    [
+      2154,
+      "closed",
+      true,
+      "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+      "integration/f-ci-canonical",
+      "6b4e4616b70ed3de3cd5e2c37de90a6ccfa25db3"
+    ]
+  ],
+  "superseded_in_canonical": [
+    2141,
+    2142,
+    2143,
+    2144,
+    2147,
+    2149,
+    2151,
+    2152,
+    2153
+  ],
+  "excluded_unchanged": [
+    2136,
+    2140,
+    2146,
+    2148,
+    2150
+  ]
+}
