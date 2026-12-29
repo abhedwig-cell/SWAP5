@@ -7,7 +7,8 @@ mkdir -p "$BUILD"
 trap 'rm -rf "$BUILD"' EXIT
 fail(){ echo "PPA_WU05A18_FAIL $*" >&2; exit 1; }
 
-COMMON=(-std=f2008 -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace)
+# Compare unrounded Richards balances with the same separate rounding as A8-A10.
+COMMON=(-std=f2008 -ffp-contract=off -ffree-line-length-none -Wall -Wextra -fcheck=all -fbacktrace)
 MODULE_SRC=(
   tests/fsi/ppa_wu05a18_andelst_headcalc_stubs.f90
   src/solver/mod_soil_water_accepted_step_direction_contract.f90
@@ -102,7 +103,7 @@ MODULE_SRC=(
   src/runtime/mod_fmr_restart_state_contract.f90
 )
 # Additive C3A backend prerequisites; existing gate semantics stay fixed.
-mapfile -t MODULE_SRC < <(python3 tests/support/augment_bartholomeus_backend_sources.py "${MODULE_SRC[@]}")
+mapfile -t MODULE_SRC < <(python3 tests/support/augment_bartholomeus_backend_sources.py --all "${MODULE_SRC[@]}")
 
 for opt in 0 2; do
   OUT="$BUILD/o$opt"; mkdir -p "$OUT"; objects=()

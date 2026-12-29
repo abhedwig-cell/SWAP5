@@ -527,6 +527,23 @@ DEP_HELPER28 = 'tests/support/augment_bartholomeus_backend_sources.py'
 DEP_HELPER28_ENTRY = '100644 blob 210b086c237857d3aebf7a21f67111c8a93b7943'
 
 LITERAL28 = {
+    'tests/fpm/test_ppa_wu05a25_rfm_runtime_orchestrator.f90': '100644 blob 7e3168907d473052b172a0e942f7f5c07da72b39',
+    'tests/fpm/run_ppa_wu05a25_rfm_runtime_orchestrator.sh': '100644 blob 891b8e5238d63671705bead24c190d5edf6e93b6',
+    'tests/fpm/run_ppa_wu05a25_rfm_node_sorptivity.sh': '100644 blob 75567c5457d5bf6101df57c30baa5c84d83d4d23',
+    'tests/fpm/run_ppa_wu05a24_rfm_matrix_source_provider.sh': '100644 blob 194ff80adad0861fcfd6d1a27aa0e8775ede0248',
+    'tests/fpm/test_ppa_wu05a20_rfm_optional_state_layout.f90': '100644 blob 72cce7305c9f8b61156039bdeac4b403e726e1bd',
+    'tests/fpm/run_ppa_wu05a24_real_richards_split.sh': '100644 blob d3cbb3a063eca223587d885176ff47f84cfa82c7',
+    'tests/fpm/run_ppa_wu05a20_rfm_optional_state_layout.sh': '100644 blob b3d56f667f09a1e40ffeed5b1682720d264f487a',
+    # WU05 sparse checkout and separate rounding in the A7 comparison builds.
+    '.github/workflows/ppa-wu05-perch21-canonical.yml': '100644 blob 3887afd003b14be998da02b248f5bfe6bc87b9af',
+    '.github/workflows/ppa-wu05a10-rapid-drain.yml': '100644 blob 475aceff852f0912a673dbb33f380ef3e93e95a9',
+    '.github/workflows/ppa-wu05a8-selective-admission.yml': '100644 blob 06f99df235f99c309ce2c166d31f63b5cb2237dc',
+    '.github/workflows/ppa-wu05a9-top-input.yml': '100644 blob f82158cd2f4c42288b5d842f730ca6f05b5596da',
+    'tests/fpm/run_ppa_wu05a10_rapid_drain.sh': '100644 blob ca3e8a408d49bd45a182bb939b41720cc617d2a4',
+    'tests/fpm/run_ppa_wu05a8_real_richards.sh': '100644 blob e2a7d89e93d74ba75d23c8d52f0803b12ed1b0f8',
+    'tests/fpm/run_ppa_wu05a9_top_input.sh': '100644 blob 4cd1b58d8dfdca70fc4bf19b6ecceb0055106bbb',
+    'tests/fpm/run_ppa_wu05_perch19_reduction_ladder.sh': '100644 blob 1dfdff22b8971737c5a8bc899fcb76af3f621d6d',
+    'tests/fpm/run_ppa_wu05_perch20_transaction_continuation.sh': '100644 blob 63c9880e673e3580366bf2a4cebe14a644e0d4ff',
     'tests/performance/perf01_canonical_bridge15.py': '100644 blob e1e767ecb17608258e928b3b511704b21d0e4dfe',
     'tests/performance/MOD28_TRACE_PERF01.tar.xz': '100644 blob 2d6ab1c9363265cf25f7e2b7e153d72d10958d18',
     '.github/workflows/dataqual15-grass-sprint.yml': '100644 blob 828154238edb2ce6a906b5d1f96008001ce2b251',

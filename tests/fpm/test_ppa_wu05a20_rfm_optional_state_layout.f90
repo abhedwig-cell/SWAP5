@@ -5,6 +5,7 @@ program test_ppa_wu05a20_rfm_optional_state_layout
   use mod_fmr_runtime_core, only: FMR_OPTIONAL_STATE_LAYOUT_RFM, fmr_optional_state_layout_known, &
        FMR_SOLUTE_STATE_LAYOUT_NONE, FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED, &
        FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE, FMR_BACKEND_SERIALIZED_REFERENCE, &
+       FMR_OPTIONAL_STATE_LAYOUT_RUTTER, FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK, &
        FMR_OPTIONAL_STATE_LAYOUT_BASE, fmr_template_t, fmr_solute_state_layout_known
   use mod_fmr_serialized_reference_backend, only: fmr_b110_physical_state_t, fmr_b110_rfm_state_t, &
        fmr_new_b110_rfm_committed_state
@@ -14,7 +15,7 @@ program test_ppa_wu05a20_rfm_optional_state_layout
   implicit none
 
   type(fmr_b110_physical_state_t) :: base, salt_physical, salt_disabled_physical
-  type(fmr_template_t) :: salt_template, disabled_template
+  type(fmr_template_t) :: salt_template, disabled_template, probe_template
   type(rfm_physical_state_t) :: rfm, expected_rfm
   type(kernel_committed_state_t) :: committed
   type(kernel_checkpoint_t) :: checkpoint
@@ -23,7 +24,13 @@ program test_ppa_wu05a20_rfm_optional_state_layout
 
   call require(FMR_OPTIONAL_STATE_LAYOUT_RFM == 505002_int64, 'A20 layout id')
   call require(fmr_optional_state_layout_known(FMR_OPTIONAL_STATE_LAYOUT_RFM), 'A20 layout unknown')
-  call require(.not. fmr_optional_state_layout_known(505003_int64), 'A20 nearby optional layout unknown admitted')
+  ! Optional and solute IDs occupy separate template fields. Rutter and
+  ! Rutter-Black now occupy the two IDs immediately following RFM.
+  call require(FMR_OPTIONAL_STATE_LAYOUT_RUTTER == 505003_int64, 'A20 Rutter layout id')
+  call require(FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK == 505004_int64, 'A20 Rutter-Black layout id')
+  call require(fmr_optional_state_layout_known(FMR_OPTIONAL_STATE_LAYOUT_RUTTER), 'A20 Rutter layout unknown')
+  call require(fmr_optional_state_layout_known(FMR_OPTIONAL_STATE_LAYOUT_RUTTER_BLACK), 'A20 Rutter-Black layout unknown')
+  call require(.not. fmr_optional_state_layout_known(505005_int64), 'A20 unknown optional layout admitted')
   call require(fmr_solute_state_layout_known(FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED), &
        'A20 mobile salt layout unknown')
   call require(fmr_solute_state_layout_known(FMR_SOLUTE_STATE_LAYOUT_MOBILE_DISSOLVED_MACROPORE), &
@@ -123,14 +130,22 @@ program test_ppa_wu05a20_rfm_optional_state_layout
   allocate(salt_disabled_physical%pressure_head(2),salt_disabled_physical%water_content(2))
   salt_disabled_physical%pressure_head = salt_physical%pressure_head
   salt_disabled_physical%water_content = salt_physical%water_content
-  call require(.not. fmr_restart_state_matches_template(salt_physical,disabled_template), &
-       'A20 disabled template rejects allocated salinity')
   disabled_template = salt_template
   disabled_template%solute_state_layout_id = FMR_SOLUTE_STATE_LAYOUT_NONE
+  call require(.not. fmr_restart_state_matches_template(salt_physical,disabled_template), &
+       'A20 disabled template rejects allocated salinity')
   call require(fmr_restart_state_matches_template(salt_disabled_physical,disabled_template), &
        'A20 disabled salinity layout matches absent component')
   call require(.not. fmr_restart_template_identity_matches(salt_template,disabled_template), &
        'A20 restart identity includes independent salinity layout')
+
+  probe_template = disabled_template
+  probe_template%optional_state_layout_id = FMR_OPTIONAL_STATE_LAYOUT_RUTTER
+  call require(.not. fmr_restart_state_matches_template(salt_disabled_physical,probe_template), &
+       'A20 missing Rutter state admitted')
+  probe_template%optional_state_layout_id = 505005_int64
+  call require(.not. fmr_restart_state_matches_template(salt_disabled_physical,probe_template), &
+       'A20 unknown optional layout admitted on restart')
 
   print '(a)', 'PPA_WU05A20_RFM_OPTIONAL_STATE_LAYOUT=PASS'
 

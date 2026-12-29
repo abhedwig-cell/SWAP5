@@ -1,6 +1,11 @@
 name: PPA-WU05-A9 top input
 
 on:
+  pull_request:
+    branches:
+      - integration/f-ci-canonical
+    paths:
+      - '.github/workflows/ppa-wu05a9-top-input.yml'
   push:
     branches:
       - work/ppa-wu05-a9-fmr-top-input
@@ -23,5 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            tests/fpm
+            tests/fsi
+            tests/support
       - name: Run focused A9 source-faithful top-input gate
         run: bash tests/fpm/run_ppa_wu05a9_top_input.sh
