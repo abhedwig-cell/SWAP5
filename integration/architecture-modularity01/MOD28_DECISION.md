@@ -10,6 +10,14 @@
 | Grassgrowth | Registered route, 1,827 days. Three original thermal days with exact restart, 5,155 accepted steps per build. | The [earlier frozen test](MOD28_GRASS84.json) fails on day 942 for donor drought convergence and day 1096 for temperature at node 26. Keep the day 188 uptake and day 905 oxygen comparisons and whole energy open. |
 | Andelst | [#1855](https://github.com/abhedwig-cell/SWAP5/pull/1855) covered 481 days with a fixed calendar and v5 hydraulic wall. Separate short original-input water tests passed to day 1.017 with nonzero direct macro flux after restart. | Free contact control timed out at 90 s at both optimizations after 34 logged steps. Resolve the step near day 2.81746 and node 25. Preserve the five trials and rollback comparison. MIGMAC01 requires separate qualification of #2148 and #2150. Full energy, chemistry and biology remain open. |
 
+### Native composition
+
+[Fresh local checks](MOD28_MERGE89.json) on the GitHub test merge compiled 189 objects per optimization. At O0 and O2 all nine driver runs and six extra probes reproduced the preceding local outputs, including off/on/off with free drainage. All six refusal cases preserved the origin and restored native state matched the direct 404-byte endpoint. The measurement covers the two-cell fixture.
+
+[Previous hosted ARCH-MOD01](https://github.com/abhedwig-cell/SWAP5/actions/runs/52393432190) passed at 32b5a0fec2. [Comparison scripts and records](MOD28_MERGE89.tar.xz) verify the two earlier hosted archives against the new local build. The 196 source digests agree. With GNU 15.2 on GitHub and GNU 14.2 locally, 13 of 15 outputs matched verbatim at each optimization. Only the width of printed exponents differs for macro and free drainage. Origin, direct and restored files match their counterparts byte for byte. Still require the current hosted run.
+
+[Workflow selection](MOD28_IMPACT89.json). Both heads triggered the same 77 workflows. Eight filters match the six repaired files. Ten workflows lack a path filter. The remaining 59 match other changes in the cumulative PR. No workflow was removed and no run-time saving is inferred.
+
 ### What changed
 
 [Results and identities](MOD28_RUNS88.json) and [audit scripts](MOD28_REPLAY88.tar.xz). The six changed files since 32b5a0fec2 leave src, app, tools and reference intact. Local independent testing passed all eight selected cases at O0 and O2 without object reuse. The two output digests match for each case. Both the exact head and test merge passed 37 scope tests, 16 historical self-tests and the current PERF01 verification of 252 inputs. The selector still reports BLOCKED_OWNER_SELECTION across the 113-path delta to canonical. No numerical admission follows from selection alone.

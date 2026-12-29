@@ -1,0 +1,872 @@
+{
+  "base": "8a453b14502a3396fb547859575c59403d31118f",
+  "previous": "32b5a0fec2759a191cc9eebea800259febc25a05",
+  "head": "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128",
+  "changed_paths": {
+    "pr": 113,
+    "preceding": 112,
+    "increment": 6
+  },
+  "model_sources": [
+    "app/solute_project/main_water.f90",
+    "src/runtime/mod_fmr_groundwater_application_context.f90",
+    "src/runtime/mod_fmr_macropore_core_profile.f90",
+    "src/runtime/mod_fmr_production_application_bootstrap.f90",
+    "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+    "src/runtime/mod_fmr_serialized_reference_backend.f90",
+    "src/runtime/mod_macropore_execution_contract.f90",
+    "src/runtime/mod_macropore_runtime_policy.f90",
+    "src/runtime/mod_macropore_single_column_runtime.f90"
+  ],
+  "increment": [
+    ".github/workflows/hupsel-production-diagnostic.yml",
+    "integration/architecture-modularity01/verify_scope.py",
+    "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+    "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+    "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+    "tests/performance/perf01_canonical_bridge15.py"
+  ],
+  "counts": {
+    "only_cumulative_diff_matches": 59,
+    "no_path_filter": 10,
+    "repair_matches_filter": 8
+  },
+  "source_matched": 64,
+  "jobs_by_workflow": {
+    "ppa-wu05b-frost-admission.yml": {
+      "previous_run": 52393430539,
+      "current_run": 52420536634,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e04-reference-failure-census.yml": {
+      "previous_run": 52393432454,
+      "current_run": 52420536574,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-gc-e7-component-domain.yml": {
+      "previous_run": 52393434951,
+      "current_run": 52420536481,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e08-reference-valid-calibration-domain.yml": {
+      "previous_run": 52393432842,
+      "current_run": 52420536689,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-multi04.yml": {
+      "previous_run": 52393431319,
+      "current_run": 52420536669,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-elastic65.yml": {
+      "previous_run": 52393434526,
+      "current_run": 52420536666,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-elastic09.yml": {
+      "previous_run": 52393431643,
+      "current_run": 52420536816,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "ppa-low02-time.yml": {
+      "previous_run": 52393434482,
+      "current_run": 52420536706,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-int12-p0.yml": {
+      "previous_run": 52393430469,
+      "current_run": 52420536789,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "ppa-micro06-stack-qualification.yml": {
+      "previous_run": 52393431761,
+      "current_run": 52420536467,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-ci110-performance-admission.yml": {
+      "previous_run": 52393434847,
+      "current_run": 52420536560,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "swap431-crop-file-weather-production.yml": {
+      "previous_run": 52393435040,
+      "current_run": 52420536608,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "hupsel-production-diagnostic.yml": {
+      "previous_run": 52393431233,
+      "current_run": 52420536733,
+      "reason": "repair_matches_filter",
+      "source_matches": [],
+      "incremental_matches": [
+        ".github/workflows/hupsel-production-diagnostic.yml"
+      ]
+    },
+    "f-ci109r1-fapp09-current-canonical.yml": {
+      "previous_run": 52393430433,
+      "current_run": 52420534654,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": [
+        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh"
+      ]
+    },
+    "pub-me-d1-transition-authority.yml": {
+      "previous_run": 52393431360,
+      "current_run": 52420534649,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-baltol02.yml": {
+      "previous_run": 52393432405,
+      "current_run": 52420534743,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-gc42-live-whole-window-service.yml": {
+      "previous_run": 52393434580,
+      "current_run": 52420534734,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "ppa-wu03-common-forcing-adapter.yml": {
+      "previous_run": 52393431166,
+      "current_run": 52420535214,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap431-crop-fkt-b110-scientific-successor.yml": {
+      "previous_run": 52393432223,
+      "current_run": 52420535505,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap431-root-lrv-constant.yml": {
+      "previous_run": 52393430453,
+      "current_run": 52420534794,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "f-pe-zero-waste01-poison.yml": {
+      "previous_run": 52393432325,
+      "current_run": 52420535385,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "pub-me-d3-origin-authority.yml": {
+      "previous_run": 52393432711,
+      "current_run": 52420535230,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-si39-b110-ksatexm.yml": {
+      "previous_run": 52393432414,
+      "current_run": 52420535454,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-int12-c.yml": {
+      "previous_run": 52393430869,
+      "current_run": 52420534754,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-zero-waste01-paired-runtime.yml": {
+      "previous_run": 52393432586,
+      "current_run": 52420534706,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "architecture-generic-closure15.yml": {
+      "previous_run": 52393431313,
+      "current_run": 52420535449,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "f-kt22-current-canonical-qualification.yml": {
+      "previous_run": 52393435009,
+      "current_run": 52420534702,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-int12-e.yml": {
+      "previous_run": 52393430915,
+      "current_run": 52420535536,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "pub-gc-e7-current-canonical-reconciliation.yml": {
+      "previous_run": 52393432583,
+      "current_run": 52420535647,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap5-perf01.yml": {
+      "previous_run": 52393431721,
+      "current_run": 52420535367,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": [
+        "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+        "tests/performance/perf01_canonical_bridge15.py"
+      ]
+    },
+    "f-pe-setup04.yml": {
+      "previous_run": 52393432609,
+      "current_run": 52420535648,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-gc-fixed-interface-closeout.yml": {
+      "previous_run": 52393430981,
+      "current_run": 52420535653,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-temporal08.yml": {
+      "previous_run": 52393430478,
+      "current_run": 52420535712,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p1e02-postsolver-rollback.yml": {
+      "previous_run": 52393432800,
+      "current_run": 52420535708,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "grass-thermal-production.yml": {
+      "previous_run": 52393432796,
+      "current_run": 52420535593,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "app/solute_project/main_water.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "mc-sol01-column-input.yml": {
+      "previous_run": 52393432660,
+      "current_run": 52420534727,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-gc44-real-fmr-participant.yml": {
+      "previous_run": 52393431228,
+      "current_run": 52420535487,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e02-reference-uncertainty.yml": {
+      "previous_run": 52393431953,
+      "current_run": 52420535620,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap431-root-oxygen-emp.yml": {
+      "previous_run": 52393431167,
+      "current_run": 52420535669,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "f-perf-canon01-b2.yml": {
+      "previous_run": 52393432662,
+      "current_run": 52420535435,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90"
+      ],
+      "incremental_matches": []
+    },
+    "dataqual15-grass-sprint.yml": {
+      "previous_run": 52393432786,
+      "current_run": 52420535388,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "architecture-modularity01.yml": {
+      "previous_run": 52393432190,
+      "current_run": 52420534770,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": [
+        "integration/architecture-modularity01/verify_scope.py"
+      ]
+    },
+    "pub-p2e10-e0-broad-paired-matrix.yml": {
+      "previous_run": 52393432483,
+      "current_run": 52420535546,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "fci74-eb-i24-moving-preservation.yml": {
+      "previous_run": 52393430436,
+      "current_run": 52420535578,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-perf-canon01-d-ahl50.yml": {
+      "previous_run": 52393432361,
+      "current_run": 52420535384,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e06-reference-local-balance-scaling.yml": {
+      "previous_run": 52393435115,
+      "current_run": 52420535589,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e04-reference-bc-sweeps.yml": {
+      "previous_run": 52393432749,
+      "current_run": 52420535533,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "hupsel-root-accuracy-production.yml": {
+      "previous_run": 52393430827,
+      "current_run": 52420534579,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "dataqual15-nonlinear-thermal.yml": {
+      "previous_run": 52393434791,
+      "current_run": 52420534758,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-vq124-fgc49d-independent.yml": {
+      "previous_run": 52393434623,
+      "current_run": 52420535423,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap431-crop-rootgrow-dvs.yml": {
+      "previous_run": 52393432647,
+      "current_run": 52420534588,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": [
+        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+        "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+        "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+        "tests/performance/perf01_canonical_bridge15.py"
+      ]
+    },
+    "pub-p2e01-e0-paired-pilot.yml": {
+      "previous_run": 52393434968,
+      "current_run": 52420534815,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "dataqual15-joint-contact.yml": {
+      "previous_run": 52393431137,
+      "current_run": 52420535545,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "app/solute_project/main_water.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e09-reference-threshold-freeze.yml": {
+      "previous_run": 52393432197,
+      "current_run": 52420535457,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-approx02.yml": {
+      "previous_run": 52393432222,
+      "current_run": 52420535706,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "ppa-wu02-lower-boundary-envelope.yml": {
+      "previous_run": 52393431710,
+      "current_run": 52420535231,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90"
+      ],
+      "incremental_matches": [
+        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+        "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh"
+      ]
+    },
+    "f-pe-timeint16.yml": {
+      "previous_run": 52393431872,
+      "current_run": 52420534711,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "fci72-eb-i23-moving-preservation.yml": {
+      "previous_run": 52393432875,
+      "current_run": 52420535575,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-low08a-qualification.yml": {
+      "previous_run": 52393432292,
+      "current_run": 52420534617,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "swap431-crop-co2.yml": {
+      "previous_run": 52393430550,
+      "current_run": 52420535705,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": [
+        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+        "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+        "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+        "tests/performance/perf01_canonical_bridge15.py"
+      ]
+    },
+    "fci79-eb-i25-moving-preservation.yml": {
+      "previous_run": 52393432522,
+      "current_run": 52420534648,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-int13-rutter.yml": {
+      "previous_run": 52393432737,
+      "current_run": 52420535459,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-perf-canon01-b1.yml": {
+      "previous_run": 52393434935,
+      "current_run": 52420535297,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-gc49d-production-application-context.yml": {
+      "previous_run": 52393430808,
+      "current_run": 52420535521,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90"
+      ],
+      "incremental_matches": []
+    },
+    "swap431-crop-fkt-parameter-identity.yml": {
+      "previous_run": 52393432754,
+      "current_run": 52420534603,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-mig431-int12-d.yml": {
+      "previous_run": 52393432853,
+      "current_run": 52420534683,
+      "reason": "no_path_filter",
+      "source_matches": [],
+      "incremental_matches": []
+    },
+    "ppa-wu01-production-application-bootstrap.yml": {
+      "previous_run": 52393430377,
+      "current_run": 52420535495,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-gc44-real-swap-modflow-end-to-end.yml": {
+      "previous_run": 52393431822,
+      "current_run": 52420535315,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "ppa-wu04b-boesten-evaporation.yml": {
+      "previous_run": 52393432850,
+      "current_run": 52420535406,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-pe-elastic08.yml": {
+      "previous_run": 52393435026,
+      "current_run": 52420534656,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "ppa-wu04a-black-evaporation.yml": {
+      "previous_run": 52393432931,
+      "current_run": 52420534581,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "fci-canonical.yml": {
+      "previous_run": 52393430679,
+      "current_run": 52420534630,
+      "reason": "repair_matches_filter",
+      "source_matches": [
+        "app/solute_project/main_water.f90",
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": [
+        "tests/fapp/run_ppa_wu02_prescribed_qbot_application_admission.sh",
+        "tests/fvq/run_ppa_wu02_prescribed_qbot_application_independent.sh",
+        "tests/performance/MOD28_TRACE_PERF01.tar.xz",
+        "tests/performance/perf01_canonical_bridge15.py"
+      ]
+    },
+    "swap431-hydraulic-coverage.yml": {
+      "previous_run": 52393430441,
+      "current_run": 52420534596,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-vq116-fgc44-independent.yml": {
+      "previous_run": 52393431136,
+      "current_run": 52420535405,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "fci96-fross12-postimage-preservation.yml": {
+      "previous_run": 52393432856,
+      "current_run": 52420535382,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "f-ross12-serialized-production-wiring.yml": {
+      "previous_run": 52393431118,
+      "current_run": 52420535409,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_serialized_reference_backend.f90"
+      ],
+      "incremental_matches": []
+    },
+    "pub-p2e07-reference-cancellation-floor.yml": {
+      "previous_run": 52393430847,
+      "current_run": 52420534717,
+      "reason": "only_cumulative_diff_matches",
+      "source_matches": [
+        "src/runtime/mod_fmr_groundwater_application_context.f90",
+        "src/runtime/mod_fmr_macropore_core_profile.f90",
+        "src/runtime/mod_fmr_production_application_bootstrap.f90",
+        "src/runtime/mod_fmr_serialized_multiswap_runtime.f90",
+        "src/runtime/mod_fmr_serialized_reference_backend.f90",
+        "src/runtime/mod_macropore_execution_contract.f90",
+        "src/runtime/mod_macropore_runtime_policy.f90",
+        "src/runtime/mod_macropore_single_column_runtime.f90"
+      ],
+      "incremental_matches": []
+    }
+  },
+  "limits": "Actual pull request run IDs on two commits, mapped to declared path filters on the 77 observed workflows only. Match on six files is a diagnostic counterfactual, not a workflow skip decision, timing estimate or evidence that other checks are redundant."
+}

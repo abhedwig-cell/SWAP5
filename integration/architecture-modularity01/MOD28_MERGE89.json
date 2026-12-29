@@ -1,0 +1,230 @@
+{
+  "test_merge": "b322a640c70c116cdd997138c9519db98868453c",
+  "parents": [
+    "8a453b14502a3396fb547859575c59403d31118f",
+    "cce3f75a1817a66fe29fd9bc4a3bdb350dbd3128"
+  ],
+  "tree": "9abdc62b2397b94b724642ad4742b634d2bde3a3",
+  "canonical_merge": false,
+  "hosted_pass": false,
+  "scope": "Local workflow commands from the exact GitHub test merge. Focused sparse checkout. Fresh executables retained through all probes. GNU/Linux, no inherited GitHub result. Native two-cell restart, no full field or energy claim.",
+  "python": "3.12.16",
+  "source_status": "DRAINAGE30_AND_OWNER28_SOURCE_BOUND",
+  "negative_and_source_checks": 37,
+  "native_required": true,
+  "selector": "BLOCKED_OWNER_SELECTION",
+  "changed_paths": 113,
+  "independent": [
+    {
+      "case": "macropore_policy",
+      "opt": "O0",
+      "providers": 1,
+      "executable_sha256": "4701760f3ff2a0175e6ea4ff19dca13ccc7bc55c4110e8676871c34c9a9184fb",
+      "stdout_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 0,
+        "macropore_execution_contract": 0,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    },
+    {
+      "case": "macropore_policy",
+      "opt": "O2",
+      "providers": 1,
+      "executable_sha256": "8742a2013f2c6d35025c0bbf176a79e956296cf5613f2a7bd62c0703b3b49d34",
+      "stdout_sha256": "4073cfc21ace0374cd453018db829d6720eace139632a1a7074d6d74c320e49c",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 0,
+        "macropore_execution_contract": 0,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    },
+    {
+      "case": "macropore_core_profile",
+      "opt": "O0",
+      "providers": 17,
+      "executable_sha256": "65aa52d1ad4db68c3027a2433dd52fd360e75bd2ec1d1285f322d8ff42c4bcc1",
+      "stdout_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 3,
+        "fmr_serialized_reference_backend": 0,
+        "macropore_execution_contract": 0,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    },
+    {
+      "case": "macropore_core_profile",
+      "opt": "O2",
+      "providers": 17,
+      "executable_sha256": "ddfba6c754c78839a84e4f83a2698d692139c4a85e7376fdbd829692620738d1",
+      "stdout_sha256": "7335cb7c695cc369f389cdd4ba981c768ecc57a5e5e0de875863f6757428657d",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 3,
+        "fmr_serialized_reference_backend": 0,
+        "macropore_execution_contract": 0,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    }
+  ],
+  "hupsel": {
+    "O0": {
+      "retained_build": "1b89e797f4d22e16c7b2021f894da88992e30d9b",
+      "source_checks": "231 tracked Fortran sources and C publisher match test merge, one generated legacy provider checked against build manifest. No fresh Hupsel simulation.",
+      "executable_sha256": "0bc326e11274e4fec0678a48068550b2e6ea6278522a31f2af364df869891416",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 226,
+        "macropore_execution_contract": 5,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    },
+    "O2": {
+      "retained_build": "1b89e797f4d22e16c7b2021f894da88992e30d9b",
+      "source_checks": "231 tracked Fortran sources and C publisher match test merge, one generated legacy provider checked against build manifest. No fresh Hupsel simulation.",
+      "executable_sha256": "b3a81f6fec8418250a38772ce805d96f38c468aae1746f5fbc9c68794a5328af",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 215,
+        "macropore_execution_contract": 5,
+        "macropore_single_column_runtime": 0,
+        "ppa_wu05a16_inner_macropore_provider": 0
+      }
+    }
+  },
+  "native": {
+    "O0": {
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "flags": [
+        "-O0",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp"
+      ],
+      "sources": 196,
+      "cold_objects": 189,
+      "driver_runs": 9,
+      "additional_stdout_sha256": {
+        "free_drainage": "00edcb1f3c28f1802d522a0e9cd5da3338ebcea3ddc63d94403dfb372c550852",
+        "native_cold": "4de57b9139754b10ae19289fd6471716ea717468907d2b32888c3eaae5f29c5c",
+        "physical_receipt": "f471d4254ddde37f02b1db8f74e1a7e18ae5fa81b46313d82e3747f4d67d5fb7",
+        "receipt_shortcut": "1da883ab14dd3d461045843e000512b3e289b85d3b28bd972cdfda3fe7d257a4",
+        "receipt_top_tangent": "0bd60d2f9ccdc1fe94f252106d6092e3aaf2bd525ebcd41a2cd3edabe7a0bbaf",
+        "legacy_receipt_rollback06": "a841bceea7bcbdbe516fc3c310bb9666ec8a6a58bc5c4692706cdd803bb50f5f"
+      },
+      "matching_driver_and_additional_outputs": 15,
+      "seconds": [
+        33,
+        6,
+        2,
+        2
+      ],
+      "switch_sha256": "666814d3bc069ca300c73b872bbb598e1c097ae898d447d7b0b99f6c670d55e4",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 226,
+        "macropore_execution_contract": 5,
+        "macropore_single_column_runtime": 8,
+        "ppa_wu05a16_inner_macropore_provider": 16
+      },
+      "restart_modes": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "origin_preserved": true,
+      "endpoint_bytes": 404,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "model_limit": "Original standard native2; no Andelst native4 or field-equivalence claim"
+    },
+    "O2": {
+      "compiler": "GNU Fortran (Debian 14.2.0-19) 14.2.0",
+      "compiler_sha256": "4e3c7636984f745a332049d2f66a80e3709fd8dfc50d2f538be78e71aabbe96d",
+      "flags": [
+        "-O2",
+        "-std=f2008",
+        "-ffree-line-length-none",
+        "-ffp-contract=off",
+        "-fcheck=all",
+        "-fbacktrace",
+        "-ffpe-trap=invalid,zero,overflow",
+        "-fopenmp"
+      ],
+      "sources": 196,
+      "cold_objects": 189,
+      "driver_runs": 9,
+      "additional_stdout_sha256": {
+        "free_drainage": "00edcb1f3c28f1802d522a0e9cd5da3338ebcea3ddc63d94403dfb372c550852",
+        "native_cold": "4de57b9139754b10ae19289fd6471716ea717468907d2b32888c3eaae5f29c5c",
+        "physical_receipt": "f471d4254ddde37f02b1db8f74e1a7e18ae5fa81b46313d82e3747f4d67d5fb7",
+        "receipt_shortcut": "1da883ab14dd3d461045843e000512b3e289b85d3b28bd972cdfda3fe7d257a4",
+        "receipt_top_tangent": "0bd60d2f9ccdc1fe94f252106d6092e3aaf2bd525ebcd41a2cd3edabe7a0bbaf",
+        "legacy_receipt_rollback06": "a841bceea7bcbdbe516fc3c310bb9666ec8a6a58bc5c4692706cdd803bb50f5f"
+      },
+      "matching_driver_and_additional_outputs": 15,
+      "seconds": [
+        108,
+        5,
+        6,
+        3
+      ],
+      "switch_sha256": "9e3e1318441bc0ea7b20d976a761ae98ab1f9107b764c450197679301b052a24",
+      "symbols": {
+        "macropore_runtime_policy": 4,
+        "fmr_macropore_core_profile": 0,
+        "fmr_serialized_reference_backend": 215,
+        "macropore_execution_contract": 5,
+        "macropore_single_column_runtime": 8,
+        "ppa_wu05a16_inner_macropore_provider": 15
+      },
+      "restart_modes": [
+        "cold-read",
+        "cold-wrong-parameter",
+        "cold-wrong-template",
+        "cold-wrong-forcing",
+        "cold-unsupported",
+        "cold-existing-owner",
+        "cold-existing-file"
+      ],
+      "origin_preserved": true,
+      "endpoint_bytes": 404,
+      "endpoint_sha256": "2bcd2b41481e58825c33ff5db30df92e4800341c3173cda5c064a4907a1aca6c",
+      "model_limit": "Original standard native2; no Andelst native4 or field-equivalence claim"
+    }
+  },
+  "workflow_blob": "35ba0af56a357fce16b205e5c09392524419f48f",
+  "native_command_blocks_matched": 4,
+  "comparison": "4a9814650194e4f54223ef8fea38272d2000e1bc",
+  "symbol_units": [
+    "macropore_runtime_policy",
+    "fmr_macropore_core_profile",
+    "fmr_serialized_reference_backend",
+    "macropore_execution_contract",
+    "macropore_single_column_runtime",
+    "ppa_wu05a16_inner_macropore_provider"
+  ],
+  "symbol_test": "nm --defined-only. Count symbols by gfortran module prefix. The ordinary executable retains the abstract execution contract. The positive control is the actual macro_switch_supported binary, retained and verified against its executed binary digest.",
+  "archive_sha256": "8d1bc69330d8991345cfcea5ae4e2112edc956b8365f1fa97c25562a28732981"
+}
