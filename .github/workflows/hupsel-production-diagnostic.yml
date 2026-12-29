@@ -160,6 +160,7 @@ jobs:
             /integration/audits/evidence/SWAP431_TTUTIL_AUTHORITY.zip.b64
             /integration/dataqual15_hupsel/PRESSURE_DIAGNOSTIC_INPUTS_20261104.*
           fetch-depth: 0
+      - run: python3 -m pip install -r tests/dataqual15_hupsel/requirements-science.txt
       - name: Check current cold build, own day two restart and day 525 corruption controls
         shell: bash
         run: |
