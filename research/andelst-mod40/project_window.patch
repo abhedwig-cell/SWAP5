@@ -1,0 +1,97 @@
+--- a/app/hybrid_water/project_window.f90
++++ b/app/hybrid_water/project_window.f90
+@@ -30,12 +30,25 @@
+  integer(int64)::material_id
+  real(real64)::t0,start,target,until,next_time,dt,previous,before,after,ins,outs
+  real(real64)::stocks0(4),stocks1(4),previous_stocks(4),components(10),part(10),max_child_residual
+- integer::s,j,limit,copy_status
++ integer::s,j,limit,copy_status,reductions
++ real(real64)::outer_end
++ character(2048)::prior_path,retained_path
++ character(8)::suffix
+  logical::ok
+  call get_command_argument(1,directory);call get_command_argument(2,input);call get_command_argument(3,output)
+  call get_command_argument(4,word);read(word,*,iostat=s)material_id;call require(s==0,'material identity')
+  call get_command_argument(5,word);read(word,*,iostat=s)target;call require(s==0,'planned job endpoint')
++ call require(material_id==RESEARCH_ID_int64,'research material identity')
+  call sources%initialize(trim(directory),material_id,config,s);call require(s==0,'complete original project sources')
++ associate(c=>config%tiles(1)%parameters%macropore)
++ call require(c%geometry%top_node==1,'exposed')
++ call require(c%geometry%static_volume_cp(1)/c%geometry%dz(1)==0.04d0,'area')
++ call require(c%geometry%characteristic_diameter(1)==10.0d0,'polygon')
++ c%rate_template%limiter%conservative_storage_bounds=.true.
++ c%surface_pond_inflow_enabled=.true.
++ c%surface_macropore_conductivity_cm_per_day=1000.0d0
++ c%surface_pond_threshold_cm=0.0d0
++ end associate
+  call read_source_bound_v5_material(trim(directory)//'/material.bin',material_id,material,s);call require(s==0,'immutable material')
+  column%column_id=PUBLIC08_COLUMN_ID;column%template_id=config%tiles(1)%template%template_id
+  column%parameter_ref=1;column%state_handle=1;column%forcing_handle=1;column%backend_id=FMR_BACKEND_SERIALIZED_REFERENCE
+@@ -51,6 +64,7 @@
+  call require(t0==anint(t0).and.target==t0+1d0.and.target<=sources%last_day(),'one predeclared original day')
+  call initialize_column_context(config%tiles(1)%parameters%dz)
+  legacy_z=config%tiles(1)%parameters%z;legacy_distance(:size(legacy_z))=config%tiles(1)%parameters%node_distance
++ config%tiles(1)%base_forcing%experimental_process_combinations=.true.
+  if(trim(input)=='-')then
+   call app%initialize(config,s)
+  else
+@@ -67,17 +81,39 @@
+   call sources%propose(owner,forcing,until,s);call require(s==0,'actual daily source proposal')
+  endif
+  limit=ceiling((target-t0)/config%tiles(1)%parameters%min_step_duration)+1
++ reductions=0;outer_end=t0
+  do j=1,limit
+   if(t0==until)then
+    call sources%propose(owner,forcing,until,s);call require(s==0,'next original source window')
+   endif
+   next_time=min(target,until,t0+dt)
+   if(abs(min(target,until)-next_time)<=64d0*epsilon(1d0)*max(1d0,abs(target)))next_time=min(target,until)
++  if(t0==outer_end)outer_end=next_time
++  next_time=min(next_time,outer_end)
++  do
++  forcing%experimental_process_combinations=.true.
+   call app%run_standalone_with_forcing(t0,next_time,[forcing],results,s)
+   if(allocated(results))then
+    if(size(results)>0)print *,'PROJECT_INTERVAL',j,t0,next_time,s,results(1)%solver_headcalc_calls, &
+     results(1)%solver_rejections,results(1)%temporal_rejections,results(1)%mass_rejections,results(1)%mass%residual
+   endif
++  if(s/=FMR_APP_BOOT_RUNTIME_FAILED.or..not.allocated(results))exit
++  if(size(results)/=1)exit
++  if(results(1)%completed.or.results(1)%committed.or.results(1)%mass_rejections/=0.or. &
++     results(1)%solver_rejections+results(1)%temporal_rejections<1)exit
++  if(reductions>=32.or.(next_time-t0)*.5d0<config%tiles(1)%parameters%min_step_duration)exit
++  reductions=reductions+1
++  write(suffix,'(i0)')reductions
++  prior_path=trim(output)//'.pre'//trim(suffix)
++  retained_path=trim(output)//'.post'//trim(suffix)
++  call publish(trim(prior_path))
++  call app%copy_committed_for_crop(1,owner,copy_status)
++  call require(copy_status==0,'retained state')
++  call publish(trim(retained_path))
++  call require_equal(trim(prior_path),trim(retained_path))
++  next_time=t0+.5d0*(next_time-t0)
++  print *,'STUDY_SPLIT',reductions,t0,next_time,outer_end
++  enddo
+   if(s/=0)then
+    call app%copy_committed_for_crop(1,owner,copy_status)
+    if(copy_status==0)call publish(trim(output)//'-retained.bin')
+@@ -117,6 +153,19 @@
+  print *,'PROJECT_COMPONENTS',start,target,components,max_child_residual
+  print *,'PROJECT_DAY_COMPLETE',target,j
+ contains
++ subroutine require_equal(a,b)
++  character(*),intent(in)::a,b
++  integer::i,j,u
++  character(:),allocatable::left,right
++  inquire(file=a,size=i);inquire(file=b,size=j)
++  call require(i>0.and.i==j,'rollback sizes')
++  allocate(character(i)::left,right)
++  open(newunit=u,file=a,access='stream',form='unformatted',status='old',action='read')
++  read(u)left;close(u)
++  open(newunit=u,file=b,access='stream',form='unformatted',status='old',action='read')
++  read(u)right;close(u)
++  call require(left==right,'rollback bytes')
++ end subroutine
+  subroutine component_inventory(amounts)
+   real(real64),intent(out)::amounts(10)
+   real(real64)::elapsed,h,c(10),covered,mr,wr
