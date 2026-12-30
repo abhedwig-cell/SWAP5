@@ -3,21 +3,32 @@
   "work_unit": "SCALE-E1P",
   "branch": "work/pub-sg-scale-e1p-production-interface",
   "baseline": "cd00a529353ceeb01e0e265d79c9fd1a33f41920",
-  "state": "PREREGISTERED_RESEARCH_DESIGN_NO_RUNS",
-  "checkpoint": "The commit introducing this status file and preregistration",
-  "implementation": "design and matrix frozen; production research fixture not yet implemented",
-  "test_status": "matrix shape and unique identifiers checked; no numerical execution",
+  "state": "PILOT_IMPLEMENTED_AWAITING_LIVE_VALIDATION",
+  "checkpoint": "commit introducing additive fixture and runner",
+  "implementation": "candidate FGC49D-based Fortran fixture, fresh real-SWAP and WEL oracle, matrix runner and signed comparison; not compiled",
+  "test_status": "PASS: static Python syntax, shell syntax, grid generation and synthetic arithmetic; BLOCKED_LOCAL: gfortran absent; no numerical execution",
   "qualification_status": "NOT_RUN",
   "canonical_admission_status": "OUT_OF_SCOPE",
   "interfaces_changed": [],
-  "invariants": ["same committed origin", "hard mass and cellwise interface closure", "exactly once publication", "F-GC49D ownership", "no legacy forcing promotion"],
+  "invariants": [
+    "same committed origin",
+    "hard mass and cellwise interface closure",
+    "exactly once publication",
+    "F-GC49D ownership",
+    "no legacy forcing promotion"
+  ],
   "test_selection": {
     "local_first": "SCALE-E1P focused production ABI fixture, D1 pilot O0/O2 and independent endpoints",
     "full_fci": "NOT_SELECTED_IMPACT: research-only branch; no production mutation or admission requested",
     "owner_closeout": "unchanged F-GC fixed-interface composed gate, selected only after the new fixture can execute; cost UNKNOWN; no duplicated unrelated gates",
     "reused_evidence": "pinned historical evidence only, not a PASS of SCALE-E1P"
   },
-  "dependencies": ["gfortran, live MF6 6.8.0, pinned FloPy/XMI", "verify supported fixed-budget registry route and geometry", "read existing production participant, context, service and independently verify head/flux endpoint"],
-  "next_safe_step": "create additive fixture/runner using canonical FGC49D ABI; freeze predictor seed, compile closure and material/geometry provenance; execute pilot before D0/D2",
-  "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta"
+  "dependencies": [
+    "gfortran, live MF6 6.8.0, pinned FloPy/XMI",
+    "verify supported fixed-budget registry route and geometry",
+    "read existing production participant, context, service and independently verify head/flux endpoint"
+  ],
+  "next_safe_step": "collect exact-head research pilot workflow or run locally in qualified environment; inspect compile closure and all D1 cases; no refinement before review",
+  "recovery_point": "read SCALE_E1P_PREREGISTRATION.json and SCALE_E1P_EXPERIMENT_MATRIX.csv on this branch, check exact HEAD and canonical delta",
+  "publication_scope": "separate research branch only, source and gates untouched"
 }
